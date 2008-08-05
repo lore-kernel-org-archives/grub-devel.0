@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQPjN-00059Y-1A
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 12:49:53 -0400
+	id 1KQQ9s-0003Zb-EQ
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 13:17:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQPjK-00054U-Lb
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 12:49:50 -0400
+	id 1KQQ9q-0003Yx-H3
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 13:17:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQPjJ-00052P-MZ
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 12:49:50 -0400
-Received: from [199.232.76.173] (port=54212 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQPjJ-00051t-HE
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 12:49:49 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:28055)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KQPjJ-0005YO-2N
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 12:49:49 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 05 Aug 2008 12:49:48 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id BF479618F22
-	for <grub-devel@gnu.org>; Tue,  5 Aug 2008 12:49:47 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4897FA04.1060001@nic.fi>
-References: <20080803192839.GA12627@thorin> <20080803193027.GA12766@thorin>
-	<1217825941.10989.26.camel@dv>  <4897FA04.1060001@nic.fi>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Tue, 05 Aug 2008 12:49:46 -0400
-Message-Id: <1217954986.2722.4.camel@dv>
+	id 1KQQ9n-0003Xn-PS
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 13:17:14 -0400
+Received: from [199.232.76.173] (port=54106 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQQ9n-0003Xf-JG
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 13:17:11 -0400
+Received: from gateway10.websitewelcome.com ([67.18.103.10]:55085)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KQQ9n-0001an-8O
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 13:17:11 -0400
+Received: (qmail 22708 invoked from network); 5 Aug 2008 17:24:08 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway10.websitewelcome.com with SMTP; 5 Aug 2008 17:24:08 -0000
+Received: from spk.venturedesignservices.com ([65.61.115.34]:6897
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KQQ9k-00040P-7t
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 12:17:08 -0500
+Date: Tue, 5 Aug 2008 10:15:53 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080805101553.43b8e727@gibibit.com>
+In-Reply-To: <1217891426.15145.38.camel@localhost>
+References: <1215137528.26019.58.camel@localhost> <87bq0sibu0.fsf@xs4all.nl>
+	<1216601741.8334.122.camel@localhost> <877ib1khe9.fsf@xs4all.nl>
+	<1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
+	<1217891426.15145.38.camel@localhost>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: RFC: conf/i386.rmk
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Drivemap module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +55,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 16:49:51 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 17:17:14 -0000
 
-On Tue, 2008-08-05 at 09:58 +0300, Vesa J‰‰skel‰inen wrote:
+On Tue, 05 Aug 2008 01:10:25 +0200
+Javier Mart=C3=ADn <lordhabbit@gmail.com> wrote:
 
-> > I tried moving more stuff to common.rmk many times but gave up every
-> > time.  One of the reasons is that the sparc64 support is very
-> > out-of-date and doesn't use common.rmk at all.  I cannot even test it
-> > (well, I haven't tries hard).
-> 
-> If sparc64 support is out of date and the maintainer is nowhere to be 
-> seen then I think you can put that support to graveyard until someone 
-> comes up to update it. Putting all common stuff to every platform to 
-> common.rmk is a good way and the only way (in my opinion) to go forward.
+> Besides, sometimes checks like "if (a=3Db)", or more
+> frequently "if (a=3Df())" are intentionally used in C, so the error
+> might become even more difficult to spot and correct.
 
-OK, then there is an issue that it doesn't work if done naively.  Either
-genmk.rb should sort statements or we need some makefile magic
-(recursively expanded variables, perhaps) that would be transparent to
-genmk.rb.  Maybe we need both.
+Respect and heed the gcc warnings!!
 
-We may want to have another common file for all ieee1275 pratforms.
+Note that gcc will warn you (you *are* using -Wall, at least, right?)
+if you try to do
 
--- 
+  if (a =3D b)
+
+but if you really mean it, you should surround the expression with an
+extra pair of parentheses:
+
+  if ((a =3D b))
+
+Use of the value of an assignment in an expression is common in code
+like
+
+  if ((n =3D read (fd, buf, sz)) > 0)
+    /* ... use the data in buf ... */
+
+Here's an example showing gcc being helpful:
+
+  $ cat a.c
+  int f()
+  {
+      int a =3D 1;
+      int b;
+      if ((b =3D a))
+        return 1;
+      return 0;
+  }
+  $ cat b.c
+  int f()
+  {
+      int a =3D 1;
+      int b;
+      if (b =3D a)
+        return 1;
+      return 0;
+  }
+  $ gcc -Wall -c a.c
+  $ gcc -Wall -c b.c
+  b.c: In function =E2=80=98f=E2=80=99:
+  b.c:5: warning: suggest parentheses around assignment used as truth
+  $=20
+
+> New version of the patch follows. I must say that the discussion here
+> has become pretty interesting without degrading into flamewarring -
+> who whats to call Mr. Torvalds and Prof. Tanembaum? ^^
+
+Well, it sounds to me like you are trying your best to set Marco ablaze,
+but he is delightfully fire-retardant.
+
 Regards,
-Pavel Roskin
+Colin
 
 
