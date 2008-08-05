@@ -1,56 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQCOq-0003Ou-5Y
-	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2008 22:35:48 -0400
+	id 1KQDLN-00033D-Tt
+	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2008 23:36:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQCOo-0003MU-M2
-	for grub-devel@gnu.org; Mon, 04 Aug 2008 22:35:46 -0400
+	id 1KQDLL-00032m-Ka
+	for grub-devel@gnu.org; Mon, 04 Aug 2008 23:36:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQCOm-0003Ji-K3
-	for grub-devel@gnu.org; Mon, 04 Aug 2008 22:35:46 -0400
-Received: from [199.232.76.173] (port=37755 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQCOm-0003J2-3m
-	for grub-devel@gnu.org; Mon, 04 Aug 2008 22:35:44 -0400
-Received: from an-out-0708.google.com ([209.85.132.247]:43770)
+	id 1KQDLK-00032L-2M
+	for grub-devel@gnu.org; Mon, 04 Aug 2008 23:36:15 -0400
+Received: from [199.232.76.173] (port=58992 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQDLJ-00032I-Vl
+	for grub-devel@gnu.org; Mon, 04 Aug 2008 23:36:13 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:57489)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KQCOl-0002QU-As
-	for grub-devel@gnu.org; Mon, 04 Aug 2008 22:35:44 -0400
-Received: by an-out-0708.google.com with SMTP id c38so443614ana.84
-	for <grub-devel@gnu.org>; Mon, 04 Aug 2008 19:35:40 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KQDLI-0002S2-GX
+	for grub-devel@gnu.org; Mon, 04 Aug 2008 23:36:13 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so568492tia.10
+	for <grub-devel@gnu.org>; Mon, 04 Aug 2008 20:36:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=lfhR6IIYnoQEhDp3UYPxLckQAI3W25dzPFe+6KJegKc=;
-	b=DJ5hzJa6B5j7eyiNQ9SUJDDHVN0hg19lLw650SGXsbZ7fGLJyBVmQmn1LxaeARp+Qr
-	HJsYkwVYmwdjDn9kqfxGKBrXLCQ+XC4L8A+IqdiMWNg/5T9+Lgle0KQFJJYnUW4g/7A3
-	6Au4F26Yxzh3PO3WpdZ4j4jvrUFRC/tM5UZKI=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=OPvJ7JDSGTx5ZAFpYgVg+ussepLhSejNo3kZ96bQLYI=;
+	b=UuyVNnO5/mn+5vP3DLxjsRuKIY268SSQhKYaBJYZWPH4SQF+/Szky4VM8T36fzWZRm
+	a04it/NIHMIXXu+OIuky+4ouutXjEhZNqreD4D6YfB8ib5sQDpdqJyxGNxJ+I0CMDtNK
+	t7gXt4zBQSr0yDjsOaKCGDdEXNGvyNCCm+RE0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=XXuPQ/Ja2jY27w+qJF8jGfYZAXJaqDL0TbuRzqzcu6eikgeuD5PGskM3jh0XvdZjHT
-	F06sz8q6XENI/kMi0o9i4uSD44OJD6YzKmAMs/4ZTPvQKrm7pBvFbXgCw9KPTSAnH5VG
-	5mvg/icmaKAb6zQoVx8hy7/GFjPSXig6UlnA8=
-Received: by 10.100.144.11 with SMTP id r11mr704683and.52.1217903740851;
-	Mon, 04 Aug 2008 19:35:40 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id h18sm21889213wxd.9.2008.08.04.19.35.38
-	(version=SSLv3 cipher=RC4-MD5); Mon, 04 Aug 2008 19:35:40 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4897A3DC.4050705@isaac.cedarswampstudios.org>
-References: <1215137528.26019.58.camel@localhost> <87bq0sibu0.fsf@xs4all.nl>
-	<1216601741.8334.122.camel@localhost> <877ib1khe9.fsf@xs4all.nl>
-	<1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
-	<1217891426.15145.38.camel@localhost>
-	<4897A3DC.4050705@isaac.cedarswampstudios.org>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-9ehhK7CSYudqTAvs3mJQ"
-Date: Tue, 05 Aug 2008 04:38:00 +0200
-Message-Id: <1217903880.5754.14.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=P9z/1g2LaXaGUUX2dJroZuzqmJr+YRvJJbk+n+V12SMctnR/vQNsDEzxcNiQlI/O67
+	8xuS2vcH0X7xc29pjeGtmJnxk5LuJOPjotwAhbKK5APybRzABKt/i200JnXO+SyoazZ2
+	kLoF0mBgN5VsCgyvg+3vcMgSK6g0WVWsoZxuA=
+Received: by 10.110.8.5 with SMTP id 5mr300346tih.3.1217907366130;
+	Mon, 04 Aug 2008 20:36:06 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Mon, 4 Aug 2008 20:36:06 -0700 (PDT)
+Message-ID: <ca0f59980808042036u275bb1acrcfd0050e28a2140d@mail.gmail.com>
+Date: Tue, 5 Aug 2008 11:36:06 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87abfs32u9.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
+	<87abfs32u9.fsf@xs4all.nl>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Drivemap module
+Subject: Re: [PATCH] PXE support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,107 +59,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 02:35:47 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 03:36:15 -0000
 
+On Tue, Aug 5, 2008 at 5:08 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Actually, I would prefer:
+>
+> pxe --info
+>
+> pxe --blksize=size
+>
+> pxe --unload
+>
+> You kinda reimplemented an argument parser.  The advantage of the
+> build in argument parser is that it supports generation of --help
+> documentation and it supports tab completion.
 
---=-9ehhK7CSYudqTAvs3mJQ
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Ok.
 
-Hi there and thanks for playing The Game!
+>>
+>>          /* Root drive will default to boot drive */
+>> -        movb    $0xFF, %dh
+>> +        movb $0xFF, %dh
+>> +        movb $0x7F, %dl
+>
+> Please update the copyright year of files you change.  IIRC this file
+> is not from this year.  I often forget to mention this, but it applies
+> in general.
+>
+>
 
-El lun, 04-08-2008 a las 20:50 -0400, Isaac Dupree escribi=C3=B3:
-> Javier Mart=C3=ADn wrote:
-> > You understand my concern, but seemingly do not understand that in orde=
-r
-> > to conform to the Holy Coding Style you are asking me to write code tha=
-t
-> > can become buggy (and with a very hard to trace bug) with a simple
-> > deltion! (point: did you notice that last word _without_ a spelling
-> > checker? Now try to do so in a multithousand-line program).
->=20
-> well, maybe a bit off topic.
-> But I can't imagine how, after code is written, I could=20
-> accidentally delete an "=3D" character even when editing it.=20
-> I prefer the (to me) intuitive meaning of (variable =3D=3D=20
-> value) in my own code.  That particular problem has never=20
-> bitten me.  Although, in C++ coding style, a lot more local=20
-> variables are "const" and therefore the error could be=20
-> caught by the compiler anyway.  It seems like an odd=20
-> paranoia to choose.  Say, take "uint32_t".  It's only a=20
-> one-character deletion to become int32_t and then there is=20
-> subtle breakage.  "htons" and many other functions with=20
-> similar names and suffixes.  Etc.?  It's half C language and=20
-> culture, and half inevitable in programming, IMHO.
-Sigh... Maybe I'm just a bit paranoid because I have been bitten by
-similar problems (not in "if"s, but mainly in loop condition checks) and
-they were painstakingly difficult to hunt down even in a good IDE like
-Netbeans: I sometimes considered the possibility of my computer having
-lost all sense of logic because I saw it singlestep into the "wrong"
-branch until I noticed the =3D instead of =3D=3D. True, the possibilities o=
-f
-causing such a change are very low.
->=20
-> point[2]: I half did notice the typo (only "half" because=20
-> I've trained myself not to be too distracted by people's=20
-> spelling), and I'm generally more precise when looking at=20
-> code (maybe). ;-)
-So I thought, but even my own code dodges me at times, not to speak of
-others' code...
->=20
-> Anyway, since "they" are more likely to maintain the code in=20
-> the long run than you, in general, the question is whether=20
-> the code is more likely to become buggy by their hacking on=20
-> it, if it follows project coding style or someone else's=20
-> (your) "safer" coding style.  Likely it's safer if using a=20
-> consistent programming style.  Although I personally don't=20
-> see that it's very helpful to have a style that makes things=20
-> down to the order of "=3D=3D" arguments be consistent within the=20
-> project; haphazard only slows reading the tiniest bit, and I=20
-> don't think it makes a different what order the arguments are...
-=EF=BB=BF
-Hmm... I was partially expecting a flamefest to start. Pity ^^
-Well, let's spill a little napalm: the GNU style bracing is extremely
-silly!! Why the hell are the "if" and "else" blocks indented differently
-in this example?
-  if (condition)
-    return 0;
-  else
-    {
-      return -1;
-    }
-Nah, I'm not really bringing that issue, I was just joking, and in fact
-I'm reconsidering my objections to the operator=3D=3D arguments order rule,
-even though I still consider my style safer and more sensible. If
-someone else wants to express their opinion on that issue, do it fast
-before I completely submit to Master Marco's will :D
+Oh, I forget that.
 
-Habbit
+>> +  c.buffer = SEGOFS (GRUB_MEMORY_MACHINE_SCRATCH_ADDR);
+>> +  while (pn >= data->packet_number)
+>> +    {
+>> +      c.buffer_size = grub_pxe_blksize;
+>> +      grub_pxe_call (GRUB_PXENV_TFTP_READ, &c);
+>> +      if (c.status)
+>> +        {
+>> +          grub_error (GRUB_ERR_BAD_FS, "read fails");
+>> +          return -1;
+>> +        }
+>> +      data->packet_number++;
+>> +    }
+>> +
+>> +  grub_memcpy (buf, (char *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR, len);
+>
+> Is it save to use this memory?
+>
 
---=-9ehhK7CSYudqTAvs3mJQ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+This is only used by the real mode service. Once the data is
+retrieved, it's copied to another buffer.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+>> +GRUB_MOD_INIT(pxe)
+>> +{
+>> +  (void) mod;                        /* To stop warning. */
+>> +
+>> +  grub_pxe_detect ();
+>> +  if (grub_pxe_pxenv)
+>> +    {
+>> +      grub_disk_dev_register (&grub_pxe_dev);
+>> +      grub_fs_register (&grub_pxefs_fs);
+>
+> filesystems belong in fs/
 
-iQIVAwUASJe9CKSl+Fbdeo72AQLeLBAAoAVwidaPYQ3qanMeJDwX65XBPMQ/2aCu
-V/b09D4Dse8hbbOpnpoalZSMau88iO+V9/XFh6jc825WBUaOjVbpKXGh7zGkCnuV
-Al7p12bN6ulsPTrUSpwwdkiT4VGgfl8x/ktjCVp3LaD1/qbgokAQ3e52ofpydgFN
-zJXKLtNQT9AKwHx9r7nxNLWqgSkt5XTiSxVCSlpX4CT7kbPp09bmdScF2cJKBWZ4
-hjgKvfy0bVVArXlSu+OlfoSWfNozpxeDKGHBPa/pckTlvID5m/Rth6s6cyHkGZ6K
-Xc8oE1k+/ID3dtE/imcWCFtcR7NbyvOJeOv9AAeHCWQYVn8sptX3mb0apTY2LYM8
-nxfIs/OEyUzpEYdn1sjKJRvGU3nMtOwWCu3WHpfpP3Kzwn53Zvv63/HXkv1RkbE9
-8H1oCBdWefTYyHG6YIS+HGXlE8D4ennnX0QDdKAjWysabk18BR9oUhe2IR6kihhS
-EyN6H18I4KjmDVnOtCjQxpBCpcXHrePwPjyBgYch/KQ2k3NkC44QFhRfstiV28Po
-8qLlNgFRExlf2oRq/Au9B9Z8u3zuoZZAHhJnZP4JlD05L1dd9b0OtJwVAOIXafm5
-vK4btIZ6v1VgEmr370qxNpLnMEIy5M79rVCIe+FOixpLpqBUAvE3ZTX3MKNMRzes
-G6y4TsxiPKs=
-=oRIv
------END PGP SIGNATURE-----
+Perhaps I should place it in fs/i386/pc ?
 
---=-9ehhK7CSYudqTAvs3mJQ--
+>> +struct grub_pxenv
+>> +{
+>> +  grub_uint8_t signature[6]; /* 'PXENV+' */
+>> +  grub_uint16_t version;     /* MSB = major, LSB = minor */
+>> +  grub_uint8_t length;               /* structure length */
+>> +  grub_uint8_t checksum;     /* checksum pad */
+>> +  grub_uint32_t rm_entry;    /* SEG:OFF to PXE entry point */
+>> +  grub_uint32_t      pm_offset;      /* Protected mode entry */
+>> +  grub_uint16_t pm_selector; /* Protected mode selector */
+>> +  grub_uint16_t stack_seg;   /* Stack segment address */
+>> +  grub_uint16_t      stack_size;     /* Stack segment size (bytes) */
+>> +  grub_uint16_t bc_code_seg; /* BC Code segment address */
+>> +  grub_uint16_t      bc_code_size;   /* BC Code segment size (bytes) */
+>> +  grub_uint16_t      bc_data_seg;    /* BC Data segment address */
+>> +  grub_uint16_t      bc_data_size;   /* BC Data segment size (bytes) */
+>> +  grub_uint16_t      undi_data_seg;  /* UNDI Data segment address */
+>> +  grub_uint16_t      undi_data_size; /* UNDI Data segment size (bytes) */
+>> +  grub_uint16_t      undi_code_seg;  /* UNDI Code segment address */
+>> +  grub_uint16_t      undi_code_size; /* UNDI Code segment size (bytes) */
+>> +  grub_uint32_t pxe_ptr;     /* SEG:OFF to !PXE struct */
+>> +} __attribute__ ((packed));
+>
+> Can you GRUB-ify the comments here and below a bit?
 
+What do you mean by "GRUB-ify the comments" ?
+
+-- 
+Bean
 
 
