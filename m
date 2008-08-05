@@ -1,54 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQOFf-00078T-K2
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 11:15:07 -0400
+	id 1KQONY-0006KB-CM
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 11:23:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQOFe-00076e-0K
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:15:06 -0400
+	id 1KQONW-0006HQ-A7
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:23:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQOFc-00074N-Du
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:15:05 -0400
-Received: from [199.232.76.173] (port=41717 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQOFb-000748-Sy
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:15:03 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:38110)
+	id 1KQONS-0006BR-7M
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:23:11 -0400
+Received: from [199.232.76.173] (port=41509 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQONR-0006Ay-SW
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:23:09 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:58220)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KQOFb-0006Xc-DE
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:15:03 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so727761tia.10
-	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 08:15:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=okqDNrb5lkOzyV0FdjmOCu6iz7iDa6EzhjnMZW758kY=;
-	b=xt9lRs6eYEaBghThYv7Mjfouejx6C/NTukthFsAmD9+302euRlfPnPgzXU6VL7qDYp
-	xEK0k9AW1siuYlc/2zufwBe717CNXzssX1SQs5Pr/8bSeGrW0g45PMP24H2IC9+k7v8a
-	NSqvNkAiudyzLNbYAueYjPiTSxmwPD59MziuM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Z1YOH9f1JFKINjQDo+N0Y6UVvEm2jqTk+eL4l8dPwNGeWz9e3l9uafvnB/UPFP/qRv
-	UqIHaoJxnlV9km7EMQoAR5a4GAiu4rBt/e5zZ9NntqAe+FmT+I10qg4Tzj1oC3NCeM7t
-	n/HPhHsW2bPlSeUsdmwGdjuc+/TE2qhfWPI2w=
-Received: by 10.110.105.10 with SMTP id d10mr1111368tic.52.1217949301476;
-	Tue, 05 Aug 2008 08:15:01 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 08:15:01 -0700 (PDT)
-Message-ID: <ca0f59980808050815k799ce5d2j82e8d4dcf59679f4@mail.gmail.com>
-Date: Tue, 5 Aug 2008 23:15:01 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <871w133mi2.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <fzielcke@z-51.de>) id 1KQONR-0007uh-Gp
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:23:09 -0400
+Received: from [85.180.54.43] (e180054043.adsl.alicedsl.de [85.180.54.43])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KQONL2WcB-0004jF; Tue, 05 Aug 2008 17:23:06 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080805081134.2cbe1366@gibibit.com>
+References: <20080805074229.3e5862c5@gibibit.com>
+	<1217948757.20298.20.camel@fz.local>
+	<20080805081134.2cbe1366@gibibit.com>
+Content-Type: text/plain
+Date: Tue, 05 Aug 2008 17:23:11 +0200
+Message-Id: <1217949791.20298.29.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
-	<87abfs32u9.fsf@xs4all.nl>
-	<ca0f59980808042036u275bb1acrcfd0050e28a2140d@mail.gmail.com>
-	<871w133mi2.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] PXE support for grub2
+X-Provags-ID: V01U2FsdGVkX1/RnqTpbSZ8QcYhnJA3hVNEK++jCaYZIuStt87
+	IOX59FDyDI5xEYCk3wEQUUw9ttlPKevZuvbGVXb2gq4j+7Bcss
+	JCkFvwqWG6WndmMsoCnIXOYvwgrjZVP
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH][RFC] gdb support in GRUB build system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,60 +46,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 15:15:06 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 15:23:14 -0000
 
-On Tue, Aug 5, 2008 at 4:16 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
->>>> +GRUB_MOD_INIT(pxe)
->>>> +{
->>>> +  (void) mod;                        /* To stop warning. */
->>>> +
->>>> +  grub_pxe_detect ();
->>>> +  if (grub_pxe_pxenv)
->>>> +    {
->>>> +      grub_disk_dev_register (&grub_pxe_dev);
->>>> +      grub_fs_register (&grub_pxefs_fs);
->>>
->>> filesystems belong in fs/
->>
->> Perhaps I should place it in fs/i386/pc ?
->
-> I think it would make things clearer, although I am not too sure :-)
->
->>>> +struct grub_pxenv
->>>> +{
->>>> +  grub_uint8_t signature[6]; /* 'PXENV+' */
->>>> +  grub_uint16_t version;     /* MSB = major, LSB = minor */
->>>> +  grub_uint8_t length;               /* structure length */
->>>> +  grub_uint8_t checksum;     /* checksum pad */
->>>> +  grub_uint32_t rm_entry;    /* SEG:OFF to PXE entry point */
->>>> +  grub_uint32_t      pm_offset;      /* Protected mode entry */
->>>> +  grub_uint16_t pm_selector; /* Protected mode selector */
->>>> +  grub_uint16_t stack_seg;   /* Stack segment address */
->>>> +  grub_uint16_t      stack_size;     /* Stack segment size (bytes) */
->>>> +  grub_uint16_t bc_code_seg; /* BC Code segment address */
->>>> +  grub_uint16_t      bc_code_size;   /* BC Code segment size (bytes) */
->>>> +  grub_uint16_t      bc_data_seg;    /* BC Data segment address */
->>>> +  grub_uint16_t      bc_data_size;   /* BC Data segment size (bytes) */
->>>> +  grub_uint16_t      undi_data_seg;  /* UNDI Data segment address */
->>>> +  grub_uint16_t      undi_data_size; /* UNDI Data segment size (bytes) */
->>>> +  grub_uint16_t      undi_code_seg;  /* UNDI Code segment address */
->>>> +  grub_uint16_t      undi_code_size; /* UNDI Code segment size (bytes) */
->>>> +  grub_uint32_t pxe_ptr;     /* SEG:OFF to !PXE struct */
->>>> +} __attribute__ ((packed));
->>>
->>> Can you GRUB-ify the comments here and below a bit?
->>
->> What do you mean by "GRUB-ify the comments" ?
->
-> ".  */
->
-> Although it is not too important for structs, I think :-)
+Am Dienstag, den 05.08.2008, 08:11 -0700 schrieb Colin D Bennett:
+> 
+> Interesting.  Well, I think I used the 'load_all_modules' function
+> instead of just 'load_modules'.  And IIRC, I first used the GRUB legacy
+> floppy image that was provided to chainload GRUB 2 over QEMU's built-in
+> tftp, but I think that directly booting GRUB 2 in QEMU for debugging
+> did not work... I'll have to try it again to verify that.
+> 
 
-Fixed and committed.
+The gdb-macros patch on his fedora page[0] has only load_modules where
+the help text of it says it loads all symbols.
+I didn't try the chainload grub2 with tftp way.
+I have used directly a grub2 floppy img for that and it did work for the
+functions not in a module.
+I didn't make anything special, just recompiled grub2 with that page, we
+both updated, and CFLAGS="-O0 -g3"
+and then created the grub2_floppy.img
 
--- 
-Bean
+[0] http://fedorapeople.org/~lkundrak/grub2/
+
+
 
 
