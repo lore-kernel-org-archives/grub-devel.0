@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQTll-0005xP-Fe
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 17:08:37 -0400
+	id 1KQUUq-0004Em-P6
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 17:55:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQTlj-0005sS-J3
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:08:35 -0400
+	id 1KQUUp-0004EJ-Sd
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:55:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQTlh-0005nt-Ok
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:08:35 -0400
-Received: from [199.232.76.173] (port=39730 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQTlh-0005ng-Lp
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:08:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:1511)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KQTlh-0007Bc-CU
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:08:33 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 05 Aug 2008 17:08:30 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 557A1618F22
-	for <grub-devel@gnu.org>; Tue,  5 Aug 2008 17:08:30 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KQUUo-0004Dj-F2
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:55:11 -0400
+Received: from [199.232.76.173] (port=51050 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQUUo-0004De-Av
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:55:10 -0400
+Received: from aybabtu.com ([69.60.117.155]:45532)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQUUn-0005zn-Cz
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 17:55:10 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQUNR-0002y6-2S
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 23:47:33 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KQUTi-0001Ft-BN
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 23:54:02 +0200
+Date: Tue, 5 Aug 2008 23:54:02 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080805200715.GA1113@thorin>
-References: <20080803192839.GA12627@thorin> <20080803193027.GA12766@thorin>
-	<1217825941.10989.26.camel@dv> <4897FA04.1060001@nic.fi>
-	<1217954986.2722.4.camel@dv>  <20080805200715.GA1113@thorin>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Tue, 05 Aug 2008 17:08:29 -0400
-Message-Id: <1217970509.2908.3.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 8bit
+Message-ID: <20080805215402.GA4756@thorin>
+References: <20080805074229.3e5862c5@gibibit.com>
+	<20080805201403.GD1113@thorin>
+	<20080805135021.55c9a2e8@gibibit.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20080805135021.55c9a2e8@gibibit.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: RFC: conf/i386.rmk
+Subject: Re: [PATCH][RFC] gdb support in GRUB build system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,35 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 21:08:35 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 21:55:12 -0000
 
-On Tue, 2008-08-05 at 22:07 +0200, Robert Millan wrote:
-> On Tue, Aug 05, 2008 at 12:49:46PM -0400, Pavel Roskin wrote:
-> > On Tue, 2008-08-05 at 09:58 +0300, Vesa Jääskeläinen wrote:
-> > 
-> > > > I tried moving more stuff to common.rmk many times but gave up every
-> > > > time.  One of the reasons is that the sparc64 support is very
-> > > > out-of-date and doesn't use common.rmk at all.  I cannot even test it
-> > > > (well, I haven't tries hard).
-> > > 
-> > > If sparc64 support is out of date and the maintainer is nowhere to be 
-> > > seen then I think you can put that support to graveyard until someone 
-> > > comes up to update it. Putting all common stuff to every platform to 
-> > > common.rmk is a good way and the only way (in my opinion) to go forward.
-> > 
-> > OK, then there is an issue that it doesn't work if done naively.
+On Tue, Aug 05, 2008 at 01:50:21PM -0700, Colin D Bennett wrote:
+> On Tue, 5 Aug 2008 22:14:03 +0200
+> Robert Millan <rmh@aybabtu.com> wrote:
 > 
-> What is the problem exactly?
+> > On Tue, Aug 05, 2008 at 07:42:29AM -0700, Colin D Bennett wrote:
+> > > 
+> > > We could make it a 'configure' option like '--enable-debug' or
+> > > something, but it seems like minimal overhead to generate the .elf
+> > > files for gdb in addition to "real" GRUB files.
+> > 
+> > I'd favour the --enable-debug.  Even if it's a small overhead, it
+> > becomes a big problem when you are out of space and need to start
+> > looking around to see what can be shaved off.
+> 
+> In that case, should --enable-debug be the default, or --disable-debug?
 
-Take all text in conf/i386-pc.rmk from "For grub-emu" to "Scripts" and
-move it to the end of conf/common.rmk.  Run autogen.sh, configure
---enable-grub-emu and make.  You'll get:
-
-make: *** No rule to make target `grub-emu', needed by `all-local'.
-Stop.
+I'd prefer to disable debug as default.  What do others think?
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
