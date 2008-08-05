@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQKik-0007Iu-TE
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 07:28:54 -0400
+	id 1KQKrq-0007ml-N8
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 07:38:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQKij-0007G2-3h
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:28:53 -0400
+	id 1KQKrn-0007k4-Tp
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:38:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQKih-0007EN-QQ
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:28:52 -0400
-Received: from [199.232.76.173] (port=54412 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQKih-0007E4-4j
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:28:51 -0400
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29]:4374)
+	id 1KQKrn-0007iw-0g
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:38:15 -0400
+Received: from [199.232.76.173] (port=55589 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQKrm-0007ib-M0
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:38:14 -0400
+Received: from qb-out-1314.google.com ([72.14.204.168]:40698)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQKig-0002K0-BN
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:28:50 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75BSnMd069875
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 13:28:49 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke87@googlemail.com>) id 1KQKrm-00047W-8L
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 07:38:14 -0400
+Received: by qb-out-1314.google.com with SMTP id d2so2807588qbc.30
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 04:38:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=VlcZsgY4SfBrbhrt7nA4EjkWHqhtsJZt2MKsXXGiPS0=;
+	b=FRWMUXhxZ6uqRdbk8N8F/KIYFl1hhe3LqZgsIvW/JOCtrc36B9Xkf+KNwR2gtpjYa5
+	IumC/3DEyZZd/U3A8XKaZ4oV0cREsWUqwOlrhAL4TFGzrHOC9qIq5jVXRcLw9Wr+vH2L
+	QA2PEBuAwVDA4Wjb9MqM0P2mnTePH5x+UaymY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=qiRlrdc6zck+DveuMpN9VXuskjmZzcuFD+kg7fiF7Q8G9MGAOutSJfn2Pwi4sFDmEl
+	7GSzcXTeeKsqNrtGRqwUjtaFR133y6jHdq1lxZeaSJefD6mzUwRJzy8PMpKDhxIF/C/E
+	cp4yI9f1hF2kG5FU3L3ioTzayt5JMhMQojUow=
+Received: by 10.86.98.10 with SMTP id v10mr11521590fgb.46.1217936293127;
+	Tue, 05 Aug 2008 04:38:13 -0700 (PDT)
+Received: from ?85.180.54.43? ( [85.180.54.43])
+	by mx.google.com with ESMTPS id d4sm2034186fga.8.2008.08.05.04.38.11
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 05 Aug 2008 04:38:12 -0700 (PDT)
+From: Felix Zielcke <fzielcke87@googlemail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1215137528.26019.58.camel@localhost> <87bq0sibu0.fsf@xs4all.nl>
-	<1216601741.8334.122.camel@localhost> <877ib1khe9.fsf@xs4all.nl>
-	<1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
-	<1217891426.15145.38.camel@localhost>
-	<4897A3DC.4050705@isaac.cedarswampstudios.org>
-	<1217903880.5754.14.camel@localhost>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 13:31:28 +0200
-In-Reply-To: <1217903880.5754.14.camel@localhost> (Javier =?iso-8859-1?Q?M?=
-	=?iso-8859-1?Q?art=EDn's?= message of
-	"Tue, 05 Aug 2008 04:38:00 +0200")
-Message-ID: <87r693em0f.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Drivemap module
+In-Reply-To: <1217933393.7116.1.camel@fz.local>
+References: <1217459965.26275.14.camel@fz-deb.local>
+	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
+	<87k5evhimz.fsf@xs4all.nl>  <1217933393.7116.1.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-WLos+ABMUA6jDfHP0TWw"
+Date: Tue, 05 Aug 2008 13:38:18 +0200
+Message-Id: <1217936298.14245.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] skip over invalid BSD partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +61,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 11:28:53 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 11:38:16 -0000
 
-Hi,
 
-Javier Mart=C3=ADn <lordhabbit@gmail.com> writes:
+--=-WLos+ABMUA6jDfHP0TWw
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
->> Anyway, since "they" are more likely to maintain the code in=20
->> the long run than you, in general, the question is whether=20
->> the code is more likely to become buggy by their hacking on=20
->> it, if it follows project coding style or someone else's=20
->> (your) "safer" coding style.  Likely it's safer if using a=20
->> consistent programming style.  Although I personally don't=20
->> see that it's very helpful to have a style that makes things=20
->> down to the order of "=3D=3D" arguments be consistent within the=20
->> project; haphazard only slows reading the tiniest bit, and I=20
->> don't think it makes a different what order the arguments are...
-> =EF=BB=BF
-> Hmm... I was partially expecting a flamefest to start. Pity ^^
-> Well, let's spill a little napalm: the GNU style bracing is extremely
-> silly!! Why the hell are the "if" and "else" blocks indented differently
-> in this example?
->   if (condition)
->     return 0;
->   else
->     {
->       return -1;
->     }
-> Nah, I'm not really bringing that issue, I was just joking, and in fact
-> I'm reconsidering my objections to the operator=3D=3D arguments order rul=
-e,
-> even though I still consider my style safer and more sensible. If
-> someone else wants to express their opinion on that issue, do it fast
-> before I completely submit to Master Marco's will :D
+Am Dienstag, den 05.08.2008, 12:49 +0200 schrieb Felix Zielcke:
+> Am Dienstag, den 05.08.2008, 12:16 +0200 schrieb Marco Gerards:
+> > Robert Millan <rmh@aybabtu.com> writes:
+> 
+> > >
+> > > How about using grub_dprintf instead?
+> > 
+> > Agreed.
+> > 
+> 
+> Attached.
 
-Please don't be sarcastic, start flame wars or call names.  It will not
-help anyone.
+I forgot 2 little spaces ;)
 
---
-Marco
+> I hope I get soon used to your changelog :)
+> 
+> 
+2008-08-05  Felix Zielcke  <fzielcke@z-51.de>
+
+	* partmap/pc.c (pc_partition_map_iterate): Do not abort on an invalid BSD
+	magic or if there's no space left, use grub_dprintf to issue a warning.
+
+
+--=-WLos+ABMUA6jDfHP0TWw
+Content-Disposition: attachment; filename=skip_invalid_bsd_parts.diff
+Content-Type: text/x-patch; name=skip_invalid_bsd_parts.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: partmap/pc.c
+===================================================================
+--- partmap/pc.c	(Revision 1770)
++++ partmap/pc.c	(Arbeitskopie)
+@@ -160,9 +160,10 @@
+ 		{
+ 		  /* Check if the BSD label is within the DOS partition.  */
+ 		  if (p.len <= GRUB_PC_PARTITION_BSD_LABEL_SECTOR)
+-		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
+-				       "no space for disk label");
+-
++		    {
++		      grub_dprintf ("partition", "no space for disk label\n");
++		      continue;
++		    }
+ 		  /* Read the BSD label.  */
+ 		  if (grub_disk_read (&raw,
+ 				      (p.start
+@@ -175,10 +176,12 @@
+ 		  /* Check if it is valid.  */
+ 		  if (label.magic
+ 		      != grub_cpu_to_le32 (GRUB_PC_PARTITION_BSD_LABEL_MAGIC))
+-		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
+-				       "invalid disk label magic 0x%x",
+-				       label.magic);
+-
++		    {
++		      grub_dprintf ("partition",
++				    "invalid disk label magic 0x%x on partition %d\n"
++				    label.magic, p.index);
++		      continue;
++		    }
+ 		  for (pcdata.bsd_part = 0;
+ 		       pcdata.bsd_part < grub_cpu_to_le16 (label.num_partitions);
+ 		       pcdata.bsd_part++)
+
+--=-WLos+ABMUA6jDfHP0TWw--
 
 
 
