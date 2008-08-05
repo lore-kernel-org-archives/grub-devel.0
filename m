@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQK07-0004TN-2y
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:42:47 -0400
+	id 1KQK7F-0007dU-4K
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:50:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQJzy-0004RV-6n
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:42:39 -0400
+	id 1KQK78-0007Uz-Om
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:50:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQJzt-0004Qj-B5
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:42:35 -0400
-Received: from [199.232.76.173] (port=50165 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJzp-0004QT-Qj
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:42:30 -0400
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:3317)
+	id 1KQK6y-0007K9-Lg
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:49:58 -0400
+Received: from [199.232.76.173] (port=43556 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQK6y-0007Jt-AI
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:49:52 -0400
+Received: from qb-out-1314.google.com ([72.14.204.169]:33512)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQJzp-00016C-Fv
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:42:29 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75Ag7et065103;
-	Tue, 5 Aug 2008 12:42:08 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke87@googlemail.com>) id 1KQK6x-0002de-Vm
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:49:52 -0400
+Received: by qb-out-1314.google.com with SMTP id d2so2785834qbc.30
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 03:49:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=ZmPQOruxjxGpmdfCofQvj72fYgwKGzrnU8efke7uQNc=;
+	b=LXhf61GMlVlvfGAb1dq06AHkCM/1WyN1IdHrfSavuxFPE9ZicA9GfKk3RWtEEYJ1cj
+	DdKThXM039OkqqAkQW6N87rebHY+MIqK9b3hc0ilLLqTcNzJD786OnEBjvDqZn2zu4GT
+	IQ5btNfUdMP3h38APBln7A4+n1L3OkiFw+SBI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=MzveupAWAJdFkTSLY2jW5HGT9/7IU3i+diAHW9GPvI1dKzl/nP0Mxm5ayHbhVQAfhS
+	huy2Lnc7VedU3fVLH+Xs53Vl2k435EU7NXivHWOAbBmAJcdAbXykkyCgMuZcw5ySXvov
+	KF401aonGt9cRB8g2wD/gjIXcC23jZDJQX+P8=
+Received: by 10.86.31.19 with SMTP id e19mr4657165fge.45.1217933388406;
+	Tue, 05 Aug 2008 03:49:48 -0700 (PDT)
+Received: from ?85.180.54.43? ( [85.180.54.43])
+	by mx.google.com with ESMTPS id 4sm7795216fge.5.2008.08.05.03.49.46
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 05 Aug 2008 03:49:47 -0700 (PDT)
+From: Felix Zielcke <fzielcke87@googlemail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <0DFB020F860A4320BA3DE2814B0CE305@fz>
-	<200807220210.20507.Chris.Knadle@coredump.us>
-	<20080725201516.GA17686@thorin>
-	<200807251936.25684.Chris.Knadle@coredump.us>
-	<20080726000610.GA29219@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 12:44:46 +0200
-In-Reply-To: <20080726000610.GA29219@thorin> (Robert Millan's message of "Sat, 
-	26 Jul 2008 02:06:10 +0200")
-Message-ID: <87hc9zg2qp.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: 475718@bugs.debian.org, Felix Zielcke <fzielcke@z-51.de>,
-	Chris Knadle <Chris.Knadle@coredump.us>
-Subject: Re: Bug#475718: Bug #475718 grub gets confused by hybrid apple/pc
-	partmap
+In-Reply-To: <87k5evhimz.fsf@xs4all.nl>
+References: <1217459965.26275.14.camel@fz-deb.local>
+	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
+	<87k5evhimz.fsf@xs4all.nl>
+Content-Type: multipart/mixed; boundary="=-RBIZm93um4GGypXCihNs"
+Date: Tue, 05 Aug 2008 12:49:53 +0200
+Message-Id: <1217933393.7116.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] skip over invalid BSD partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,32 +61,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 10:42:41 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 10:50:05 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
 
-> On Fri, Jul 25, 2008 at 07:36:25PM -0400, Chris Knadle wrote:
->> 
->>    If you ask me, I think this unfortunately looks like a complex detection 
->> problem -- which I think is eventually going to start with a *successful* 
->> detection of the Apple partition (because Apple + PC partitions can 
->> co-exist), followed by somehow *rejecting* that based on not finding any 
->> Apple HFS+ partitions (avoiding scanning partition 0), re-detecting partmaps 
->> (avoiding the failed Apple detection), and then going from there.  :-/  I've 
->> been thinking about that problem.  No matter how I look at this issue, it's 
->> messy.
->
-> It can't be so complicated;  your layout is properly detected on Linux, isn't
-> it?
->
-> Maybe we just need to give preference to MSDOS partitions.
->
-> Btw, adding grub-devel to CC.  Let's try to have discussions in upstream list..
+--=-RBIZm93um4GGypXCihNs
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-If I only know what you were talking about here... ;-)
+Am Dienstag, den 05.08.2008, 12:16 +0200 schrieb Marco Gerards:
+> Robert Millan <rmh@aybabtu.com> writes:
 
---
-Marco
+> >
+> > How about using grub_dprintf instead?
+> 
+> Agreed.
+> 
+
+Attached.
+I hope I get soon used to your changelog :)
+
+
+2008-08-05  Felix Zielcke  <fzielcke@z-51.de>
+
+	* partmap/pc.c (pc_partition_map_iterate): Do not abort on an invalid BSD
+	magic or if there's no space left, use grub_dprintf to issue a warning.
+
+
+--=-RBIZm93um4GGypXCihNs
+Content-Disposition: attachment; filename=skip_invalid_bsd_parts.diff
+Content-Type: text/x-patch; name=skip_invalid_bsd_parts.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: partmap/pc.c
+===================================================================
+--- partmap/pc.c	(Revision 1770)
++++ partmap/pc.c	(Arbeitskopie)
+@@ -160,9 +160,10 @@
+ 		{
+ 		  /* Check if the BSD label is within the DOS partition.  */
+ 		  if (p.len <= GRUB_PC_PARTITION_BSD_LABEL_SECTOR)
+-		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
+-				       "no space for disk label");
+-
++		    {
++		      grub_dprintf ("partition","no space for disk label\n");
++		      continue;
++		    }
+ 		  /* Read the BSD label.  */
+ 		  if (grub_disk_read (&raw,
+ 				      (p.start
+@@ -175,10 +176,12 @@
+ 		  /* Check if it is valid.  */
+ 		  if (label.magic
+ 		      != grub_cpu_to_le32 (GRUB_PC_PARTITION_BSD_LABEL_MAGIC))
+-		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
+-				       "invalid disk label magic 0x%x",
+-				       label.magic);
+-
++		    {
++		      grub_dprintf ("partition",
++				    "invalid disk label magic 0x%x on partition %d\n"
++				    label.magic,p.index);
++		      continue;
++		    }
+ 		  for (pcdata.bsd_part = 0;
+ 		       pcdata.bsd_part < grub_cpu_to_le16 (label.num_partitions);
+ 		       pcdata.bsd_part++)
+
+--=-RBIZm93um4GGypXCihNs--
 
 
 
