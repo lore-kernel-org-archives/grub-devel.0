@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQNJN-0004Z3-2W
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:14:53 -0400
+	id 1KQNNo-0002Dv-2W
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQNJI-0004Tx-Su
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:14:48 -0400
+	id 1KQNNk-00028q-Vh
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQNJF-0004NM-K9
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:14:47 -0400
-Received: from [199.232.76.173] (port=35579 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNJD-0004Ms-VL
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:14:44 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:32713)
+	id 1KQNNj-00025N-CL
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:24 -0400
+Received: from [199.232.76.173] (port=41269 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNNj-000256-7S
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:23 -0400
+Received: from ti-out-0910.google.com ([209.85.142.185]:31057)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KQNJA-0002lf-Rm
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:14:41 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so718449tia.10
-	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 07:14:37 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KQNNi-000400-PA
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:23 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so719379tia.10
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 07:19:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=74OIeFeuBREvfacbQZP7qfQ2ek0jwvz1D4T4ovPEcp4=;
-	b=ZjnLI8vQTSR/YUCEV+5m2aswK6b0HUJo8CKUoy+UI0GDhAOou7AwDyzE6eswnbHyg3
-	ht6g7bB+lcYuIbpB8Kh0H3yASscBgVYQ97RiAi+A6I6DsHXtk8KIk7+/ryKssAzNUdrY
-	0zWeGzjp6MhG8z/099zYxnqSCW5H6LtCoSZ1I=
+	bh=31F7SF/WpBcR9wqJ8tPNAvXbnEXQa+RqkP9kbBX1qQI=;
+	b=CgzQCphhHbegAYEm0wmtyvBToyrXvxa3o9FVt1pHDd+D9gmn9P3K0W2b0V9jQzcFwd
+	33G66qaO+VrhbW033IuVx8tBv0Mwp5DffGYZpTBSSCFeG76kYLLZYXcpOyR2wj1ig4Fn
+	rXCDaImKz1Mn/1ASti+xxlra9m25fxABFEr9g=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=agJWnIeZRB2Wq8uupG6qDKSMnYauJPDu1J3VwqzTz+hHvgzn9NStjLL5IRV1ej/96c
-	9kFu9IW/GiU7st+F2Y1FIbqNdXnys64xIJK1Z9nDPXpnBQUmfC8UvdlWgtNcZgaOBahZ
-	YoKtb7waRf3/RCjTQPDf+Hx+CAZhMzce6VVTk=
-Received: by 10.110.20.17 with SMTP id 17mr1041800tit.12.1217945677697;
-	Tue, 05 Aug 2008 07:14:37 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 07:14:37 -0700 (PDT)
-Message-ID: <ca0f59980808050714r239985a4x47ec91c2fd7f965b@mail.gmail.com>
-Date: Tue, 5 Aug 2008 22:14:37 +0800
+	b=Ia9TKpDtfUvD8dam1vLRP+xQ5i6+hvqO6A+cUxvXuA3ekg4RqC76wdKvXLfPkA2N/J
+	MF2+xYUm2BYB4GdZ0K1S6swehmUayyhP65ajjjtQZ9XtFMbtP1HLyZbcq/bWh8qePMAk
+	Qx+QrxXfToyXrZMd0dQJTlEgqCfBK1ABZp7qM=
+Received: by 10.110.28.15 with SMTP id b15mr1046073tib.26.1217945957497;
+	Tue, 05 Aug 2008 07:19:17 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 07:19:16 -0700 (PDT)
+Message-ID: <ca0f59980808050719q6109fe68k83ea1b4e6578a72a@mail.gmail.com>
+Date: Tue, 5 Aug 2008 22:19:16 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87wsivg355.fsf@xs4all.nl>
+In-Reply-To: <871w13hi5b.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
-	<87wsivg355.fsf@xs4all.nl>
+References: <1217239936.4016.14.camel@fz-deb.local>
+	<ca0f59980807290448r1427f0f4t2c55c37cab21c17f@mail.gmail.com>
+	<871w13hi5b.fsf@xs4all.nl>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Misc patches for grub2
+Subject: Re: GRUB has a problem with a big grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,50 +60,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 14:14:50 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 14:19:25 -0000
 
-On Tue, Aug 5, 2008 at 6:36 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+On Tue, Aug 5, 2008 at 6:26 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
 > Hi,
 >
 > Bean <bean123ch@gmail.com> writes:
 >
->> This is a collection of miscellaneous patches, it includes:
+>> I have found the bug, it's caused by buffer overflown. In get_line
+>> (normal/main.c), if the string length is multiple of 64, the ending \0
+>> will overflow the buffer, this patch fix the problem:
 >
-> Please do not collect patches.  Independant changes can better go into
-> independant patches.  Mails like this are easily overseen and so are
-> important changes made by such patch.
->
+> Looks fine to me.
 
-ok, I'd remember this the next time, :-).
-
->> 1, move util/envblk.c to lib/envblk.c
->>
->> As envblk.c is used by module loadenv and tool grub-editenv, I think
->> it's better to move it to lib directory.
->
->
-> For some reason I have some doubts about lib/.  But I do not have a
-> better name in mind either.  What does belong in there?  Do you happen
-> to have other names in mind as a suggestion? :-)
-
-The files in this directory are used by both modules and utilities,
-while files in util/ are only used by utilities.
-
-I also sense that lib is a little strange, but I can't think of a
-better name. Some alternative name could be: shared, common, helper.
-
->> 4. rename appleloader command to bootcamp
->>
->> The name appleloader may be a little confusing, bootcamp seems to be a
->> better choice.
->
-> How about legacyloader or even legacy?  Isn't that what it does
-> without actually using possibly trademarked names people are afraid of
-> using?
-
-There is a legacy boot protocol in efi, but apple doesn't use it.
-Therefore, I think it's better to use a name to indicate that this is
-apple related, to distinguish from the generic service.
+It's already committed.
 
 -- 
 Bean
