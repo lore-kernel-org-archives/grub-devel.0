@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQJWp-0006UZ-VO
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:32 -0400
+	id 1KQJXo-0006lZ-CF
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQJWm-0006Ti-0d
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:28 -0400
+	id 1KQJXl-0006jQ-Cz
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQJWj-0006TQ-Q7
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:27 -0400
-Received: from [199.232.76.173] (port=54287 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJWj-0006TA-8o
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:25 -0400
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37]:2848)
+	id 1KQJXj-0006iW-KO
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:28 -0400
+Received: from [199.232.76.173] (port=54311 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJXj-0006iL-E8
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:27 -0400
+Received: from smtp-vbr1.xs4all.nl ([194.109.24.21]:1911)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQJWh-0004WF-Rf
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:25 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1KQJXj-0004f2-71
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:27 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75ACMDN084222
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:12:22 +0200 (CEST)
+	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75ADPNf049098
+	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:13:26 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
+References: <1217459965.26275.14.camel@fz-deb.local>
+	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 12:15:00 +0200
-In-Reply-To: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Sat, 2 Aug 2008 12:33:39 +0800")
-Message-ID: <87od47hior.fsf@xs4all.nl>
+Date: Tue, 05 Aug 2008 12:16:04 +0200
+In-Reply-To: <20080801130222.GA12405@thorin> (Robert Millan's message of "Fri, 
+	1 Aug 2008 15:02:22 +0200")
+Message-ID: <87k5evhimz.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Fix color problem the grub-emu
+Subject: Re: [PATCH] skip over invalid BSD partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,56 +46,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 10:12:28 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 10:13:29 -0000
 
-Hi,
+Robert Millan <rmh@aybabtu.com> writes:
 
-Bean <bean123ch@gmail.com> writes:
-
-> Currently, the color handling in grub-emu is broken, sometimes you see
-> nothing on screen. This patch fix it, now variable menu_color_normal
-> and menu_color_highlight works properly in grub-emu.
+> On Fri, Aug 01, 2008 at 12:40:17PM +0200, Marco Gerards wrote:
+>> > -		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
+>> > -				       "no space for disk label");
+>> > -
+>> > +		    {
+>> > +		      grub_error (GRUB_ERR_BAD_PART_TABLE,
+>> > +				  "no space for disk label");
+>> > +		      continue;
+>> > +		    }
+>> 
+>> If you continue as no error occured, why do you throw an error?
 >
-> 2008-08-02  Bean  <bean123ch@gmail.com>
+> Uhm nobody's going to handle this error.  The caller will simply see that
+> some partitions are not processed.
 >
-> 	* util/console.c (grub_console_cur_color): New variable.
-> 	(grub_console_standard_color): Likewise.
-> 	(grub_console_normal_color): Likewise.
-> 	(grub_console_highlight_color): Likewise.
-> 	(color_map): Likewise.
-> 	(use_color): Likewise.
-> 	(NUM_COLORS): New macro.
-> 	(grub_ncurses_setcolorstate): Handle color properly.
-> 	(grub_ncurses_setcolor): Don't change color here, just remember the
-> 	settings, color will be set in grub_ncurses_setcolorstate.
-> 	(grub_ncurses_getcolor): New function.
-> 	(grub_ncurses_init): Initialize color pairs.
-> 	(grub_term grub_ncurses_term): New member grub_ncurses_getcolor.
+> How about using grub_dprintf instead?
 
-This should be:
-
- 	(grub_ncurses_term): New member grub_ncurses_getcolor.
-
-> -- 
-> Bean
->
-> diff --git a/util/console.c b/util/console.c
-> index 8c9401c..53fc5d0 100644
-> --- a/util/console.c
-> +++ b/util/console.c
-> @@ -41,6 +41,28 @@
->  
->  static int grub_console_attr = A_NORMAL;
->  
-> +grub_uint8_t grub_console_cur_color = 7;
-
-Any reason why this is not static?
-
-
-
-Otherwise, like usual, your patch looks fine at first sight.  If it
-works and no one else has objections just commit it after making these
-two changes :-)
+Agreed.
 
 --
 Marco
