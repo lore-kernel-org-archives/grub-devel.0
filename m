@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQJSi-0004Nq-M4
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:08:16 -0400
+	id 1KQJWp-0006UZ-VO
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQJSh-0004MD-Ev
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:08:15 -0400
+	id 1KQJWm-0006Ti-0d
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQJSe-0004Hu-Qj
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:08:15 -0400
-Received: from [199.232.76.173] (port=46558 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJSe-0004Hj-NH
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:08:12 -0400
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29]:3704)
+	id 1KQJWj-0006TQ-Q7
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:27 -0400
+Received: from [199.232.76.173] (port=54287 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJWj-0006TA-8o
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:25 -0400
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37]:2848)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQJSe-0003bz-Br
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:08:12 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1KQJWh-0004WF-Rf
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:12:25 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75A8Ai1002103
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:08:11 +0200 (CEST)
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75ACMDN084222
+	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:12:22 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080803210435.GA24267@thorin>
+References: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 12:10:49 +0200
-In-Reply-To: <20080803210435.GA24267@thorin> (Robert Millan's message of "Sun, 
-	3 Aug 2008 23:04:35 +0200")
-Message-ID: <87sktjhivq.fsf@xs4all.nl>
+Date: Tue, 05 Aug 2008 12:15:00 +0200
+In-Reply-To: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Sat, 2 Aug 2008 12:33:39 +0800")
+Message-ID: <87od47hior.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] grub-mkelfimage
+Subject: Re: [PATCH] Fix color problem the grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,22 +45,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 10:08:15 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 10:12:28 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Hi,
 
-> The elf version of grub-mkimage is multiplatform, so it makes no sense to
-> keep it as arch-specific in the build system IMHO.
+Bean <bean123ch@gmail.com> writes:
+
+> Currently, the color handling in grub-emu is broken, sometimes you see
+> nothing on screen. This patch fix it, now variable menu_color_normal
+> and menu_color_highlight works properly in grub-emu.
 >
-> This patch renames it to grub-mkelfimage, and arranges the build system &
-> headers so that its build parameters are shared between i386-ieee1275 and
-> i386-coreboot (and in the future, among powerpc-* platforms).
+> 2008-08-02  Bean  <bean123ch@gmail.com>
 >
-> Aside from making life easier for distributors (less duplicated space), the
-> big advantage in doing this is that one can now install grub-coreboot at
-> the same time as grub-pc without causing a file conflict.
+> 	* util/console.c (grub_console_cur_color): New variable.
+> 	(grub_console_standard_color): Likewise.
+> 	(grub_console_normal_color): Likewise.
+> 	(grub_console_highlight_color): Likewise.
+> 	(color_map): Likewise.
+> 	(use_color): Likewise.
+> 	(NUM_COLORS): New macro.
+> 	(grub_ncurses_setcolorstate): Handle color properly.
+> 	(grub_ncurses_setcolor): Don't change color here, just remember the
+> 	settings, color will be set in grub_ncurses_setcolorstate.
+> 	(grub_ncurses_getcolor): New function.
+> 	(grub_ncurses_init): Initialize color pairs.
+> 	(grub_term grub_ncurses_term): New member grub_ncurses_getcolor.
 
-Good idea.  Can you send in a changelog entry?
+This should be:
+
+ 	(grub_ncurses_term): New member grub_ncurses_getcolor.
+
+> -- 
+> Bean
+>
+> diff --git a/util/console.c b/util/console.c
+> index 8c9401c..53fc5d0 100644
+> --- a/util/console.c
+> +++ b/util/console.c
+> @@ -41,6 +41,28 @@
+>  
+>  static int grub_console_attr = A_NORMAL;
+>  
+> +grub_uint8_t grub_console_cur_color = 7;
+
+Any reason why this is not static?
+
+
+
+Otherwise, like usual, your patch looks fine at first sight.  If it
+works and no one else has objections just commit it after making these
+two changes :-)
 
 --
 Marco
