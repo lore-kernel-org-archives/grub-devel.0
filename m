@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQNNo-0002Dv-2W
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:28 -0400
+	id 1KQNOF-0002jv-IJ
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQNNk-00028q-Vh
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:25 -0400
+	id 1KQNOD-0002go-4i
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQNNj-00025N-CL
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:24 -0400
-Received: from [199.232.76.173] (port=41269 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNNj-000256-7S
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:23 -0400
+	id 1KQNOC-0002fr-Co
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
+Received: from [199.232.76.173] (port=41290 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNOC-0002fj-7r
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
 Received: from ti-out-0910.google.com ([209.85.142.185]:31057)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KQNNi-000400-PA
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:23 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1KQNOB-000400-OX
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
 Received: by ti-out-0910.google.com with SMTP id u5so719379tia.10
-	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 07:19:21 -0700 (PDT)
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 07:19:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=31F7SF/WpBcR9wqJ8tPNAvXbnEXQa+RqkP9kbBX1qQI=;
-	b=CgzQCphhHbegAYEm0wmtyvBToyrXvxa3o9FVt1pHDd+D9gmn9P3K0W2b0V9jQzcFwd
-	33G66qaO+VrhbW033IuVx8tBv0Mwp5DffGYZpTBSSCFeG76kYLLZYXcpOyR2wj1ig4Fn
-	rXCDaImKz1Mn/1ASti+xxlra9m25fxABFEr9g=
+	bh=vWkJZqHRdVLoLQLmxAJi0Sruli1330c9C5AQyJDnLZ0=;
+	b=O9olz0F4WxWRV3DPvmpa06s/WvnsprdNLmZGwySjHtlNAg1uRcJHJRa6iAWrnqwLcI
+	qIWU+VS4DLoN3h0Mui7i3pBTlX+unKgjpqd6bdh2A/iMHg9GRihVhN1JfnapnzMTQ8Mp
+	K0iI7nJq/0gZE5LWKt69ZQLrjMD5vOvRY/FQw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=Ia9TKpDtfUvD8dam1vLRP+xQ5i6+hvqO6A+cUxvXuA3ekg4RqC76wdKvXLfPkA2N/J
-	MF2+xYUm2BYB4GdZ0K1S6swehmUayyhP65ajjjtQZ9XtFMbtP1HLyZbcq/bWh8qePMAk
-	Qx+QrxXfToyXrZMd0dQJTlEgqCfBK1ABZp7qM=
-Received: by 10.110.28.15 with SMTP id b15mr1046073tib.26.1217945957497;
-	Tue, 05 Aug 2008 07:19:17 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 07:19:16 -0700 (PDT)
-Message-ID: <ca0f59980808050719q6109fe68k83ea1b4e6578a72a@mail.gmail.com>
-Date: Tue, 5 Aug 2008 22:19:16 +0800
+	b=AIjbJ97J9ip5gWh1OVavzXBNQzkjfeMDeo7wVVy7E/cOurnDs/TcIA8f2VGax6cVH/
+	PW7FpfXFLUJZrEjWjk+EhitoOX/aFpxx9nKsrHD6cwVNl0W9MI8BLDcfcxLpAnvyO1E0
+	fK6TpElmdLXFGWKJ1Ddnwf4skWd7YcdF31qu0=
+Received: by 10.110.15.19 with SMTP id 19mr1043811tio.42.1217945990843;
+	Tue, 05 Aug 2008 07:19:50 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 07:19:50 -0700 (PDT)
+Message-ID: <ca0f59980808050719g1de9896du4b68c94c2ac4a108@mail.gmail.com>
+Date: Tue, 5 Aug 2008 22:19:50 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <871w13hi5b.fsf@xs4all.nl>
+In-Reply-To: <878wvbg22m.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <1217239936.4016.14.camel@fz-deb.local>
-	<ca0f59980807290448r1427f0f4t2c55c37cab21c17f@mail.gmail.com>
-	<871w13hi5b.fsf@xs4all.nl>
+References: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
+	<87od47hior.fsf@xs4all.nl>
+	<ca0f59980808050332h2bb361d0xa5e77f95724c5e12@mail.gmail.com>
+	<878wvbg22m.fsf@xs4all.nl>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: GRUB has a problem with a big grub.cfg
+Subject: Re: [PATCH] Fix color problem the grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,20 +61,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 14:19:25 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 14:19:53 -0000
 
-On Tue, Aug 5, 2008 at 6:26 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Hi,
->
+On Tue, Aug 5, 2008 at 6:59 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
 > Bean <bean123ch@gmail.com> writes:
 >
->> I have found the bug, it's caused by buffer overflown. In get_line
->> (normal/main.c), if the string length is multiple of 64, the ending \0
->> will overflow the buffer, this patch fix the problem:
+>> On Tue, Aug 5, 2008 at 6:15 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>>> Hi,
+>>>
+>>> Bean <bean123ch@gmail.com> writes:
+>>>
+>>>> Currently, the color handling in grub-emu is broken, sometimes you see
+>>>> nothing on screen. This patch fix it, now variable menu_color_normal
+>>>> and menu_color_highlight works properly in grub-emu.
+>>>>
+>>>> 2008-08-02  Bean  <bean123ch@gmail.com>
+>>>>
+>>>>       * util/console.c (grub_console_cur_color): New variable.
+>>>>       (grub_console_standard_color): Likewise.
+>>>>       (grub_console_normal_color): Likewise.
+>>>>       (grub_console_highlight_color): Likewise.
+>>>>       (color_map): Likewise.
+>>>>       (use_color): Likewise.
+>>>>       (NUM_COLORS): New macro.
+>>>>       (grub_ncurses_setcolorstate): Handle color properly.
+>>>>       (grub_ncurses_setcolor): Don't change color here, just remember the
+>>>>       settings, color will be set in grub_ncurses_setcolorstate.
+>>>>       (grub_ncurses_getcolor): New function.
+>>>>       (grub_ncurses_init): Initialize color pairs.
+>>>>       (grub_term grub_ncurses_term): New member grub_ncurses_getcolor.
+>>>
+>>> This should be:
+>>>
+>>>        (grub_ncurses_term): New member grub_ncurses_getcolor.
+>>>
+>>>> --
+>>>> Bean
+>>>>
+>>>> diff --git a/util/console.c b/util/console.c
+>>>> index 8c9401c..53fc5d0 100644
+>>>> --- a/util/console.c
+>>>> +++ b/util/console.c
+>>>> @@ -41,6 +41,28 @@
+>>>>
+>>>>  static int grub_console_attr = A_NORMAL;
+>>>>
+>>>> +grub_uint8_t grub_console_cur_color = 7;
+>>>
+>>> Any reason why this is not static?
+>>
+>> Hi,
+>>
+>> This files include <grub/i386/pc/console.h>, which define
+>> grub_console_cur_color as global variable. Although grub-emu doesn't
+>> use this variable itself, but if I define it as static, it will
+>> generate a warning message.
 >
-> Looks fine to me.
+> Ah, ok :-)
 
-It's already committed.
+Committed.
 
 -- 
 Bean
