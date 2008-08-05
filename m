@@ -1,46 +1,63 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQT6b-0002Os-Ma
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 16:26:05 -0400
+	id 1KQTAO-00005u-LT
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 16:30:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQT6a-0002OO-DI
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:26:04 -0400
+	id 1KQTAM-0008TB-5V
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:29:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQT6Y-0002Ns-EZ
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:26:03 -0400
-Received: from [199.232.76.173] (port=53073 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQT6Y-0002Nj-3w
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:26:02 -0400
-Received: from aybabtu.com ([69.60.117.155]:45123)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQT6X-0000iS-P1
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:26:02 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KQSzE-0002mj-82; Tue, 05 Aug 2008 22:18:28 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KQT5U-0000W2-Jc; Tue, 05 Aug 2008 22:24:56 +0200
-Date: Tue, 5 Aug 2008 22:24:56 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080805202456.GA1921@thorin>
-References: <20080623075438.5861e6d1@gibibit.com> <878wwi6bqy.fsf@xs4all.nl>
-	<20080704112801.470827ea@gibibit.com> <87tzekiecu.fsf@xs4all.nl>
-	<20080728100533.19118c0b@gibibit.com> <87hc9zekpr.fsf@xs4all.nl>
+	id 1KQTAK-0008PI-Aj
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:29:57 -0400
+Received: from [199.232.76.173] (port=54370 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQTAK-0008P2-6L
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:29:56 -0400
+Received: from mx1.jovenclub.cu ([200.55.154.1]:64526)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <administrador02032@mtz.jovenclub.cu>)
+	id 1KQTAJ-0001Dy-Dz
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 16:29:56 -0400
+Received: from mailnull by mx1.jovenclub.cu with spam-scanned (Exim 4.63
+	(FreeBSD)) (envelope-from <administrador02032@mtz.jovenclub.cu>)
+	id 1KQU3m-000JRD-Om
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 21:27:15 +0000
+Received: from imap.jovenclub.cu ([192.168.250.7] helo=tinored.jovenclub.cu)
+	by mx1.jovenclub.cu with esmtp (Exim 4.63 (FreeBSD))
+	(envelope-from <administrador02032@mtz.jovenclub.cu>)
+	id 1KQU3m-000JR0-NF
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 21:27:14 +0000
+Received: from [192.168.22.10] (helo=tinomtz.mtz.jovenclub.cu)
+	by tinored.jovenclub.cu with esmtp (Exim 4.63)
+	(envelope-from <administrador02032@mtz.jovenclub.cu>)
+	id 1KQU3T-000KRO-7I
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 21:26:55 +0000
+Received: from linux.cardenas3.mtz.jovenclub.cu ([192.168.23.2])
+	(authenticated bits=0)
+	by tinomtz.mtz.jovenclub.cu (8.13.5/8.13.5) with ESMTP id
+	m75LQp4U031150
+	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 17:26:51 -0400
+Received: from mail.cardenas3.mtz.jovenclub.cu (localhost [127.0.0.1])
+	by linux.cardenas3.mtz.jovenclub.cu (Postfix) with ESMTP id AC55C58346
+	for <grub-devel@gnu.org>; Tue,  5 Aug 2008 16:02:37 -0400 (EDT)
+Received: from 192.168.0.10
+	(SquirrelMail authenticated user administrador02032)
+	by mail.cardenas3.mtz.jovenclub.cu with HTTP;
+	Tue, 5 Aug 2008 16:02:37 +0400 (EDT)
+Message-ID: <2499.192.168.0.10.1217966557.squirrel@mail.cardenas3.mtz.jovenclub.cu>
+In-Reply-To: <87sktjcvit.fsf@xs4all.nl>
+References: <414717.45608.qm@web31604.mail.mud.yahoo.com>
+	<20080725081827.42534c83@gibibit.com> <87ljzbg2yb.fsf@xs4all.nl>
+	<48987410.3030005@nic.fi> <87sktjcvit.fsf@xs4all.nl>
+Date: Tue, 5 Aug 2008 16:02:37 +0400 (EDT)
+From: administrador02032@mtz.jovenclub.cu
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.9a
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87hc9zekpr.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Colin D Bennett <colin@gibibit.com>
-Subject: Re: [PATCH] High resolution time/TSC patch v3
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Seeking for the start
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,32 +70,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 20:26:04 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 20:29:58 -0000
 
-On Tue, Aug 05, 2008 at 01:59:28PM +0200, Marco Gerards wrote:
-> Hi Colin,
-> 
-> Colin D Bennett <colin@gibibit.com> writes:
-> 
-> > Another updated TSC patch.  Now it detects TSC support for x86 CPUs at
-> > runtime and selects either the TSC or RTC time source.  This way 386
-> > and 486 CPUs without RDTSC instruction support are supported.
-> >
-> > Robert Millan was interested in getting this patch merged for the
-> > Coreboot port, so I decided to take another crack at it.
-> >
-> > Comments are welcome!
-> 
-> I have just committed your patch, with the ChangeLog changes I
-> proposed.  Please have a look to see what I changed.
+Hi:
 
-Ok I committed my followup patch too.
+I am new. You know. I have around two months studying grub. But I feel 
+myself lost. I understand the structure and the language. But I do not
+have a start ( except boot's module ). What I want to know in general
+terms is :
 
--- 
-Robert Millan
+General characteristics of the kernel. (It was maded in order to do what?)
+General characteristics out of every module.
+I want knowing if exists some engineering design associated with grub and
+his development.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+I hope not to seem so lost as actually I seat  myself.
+
+Thanks
+
+Alex
+
+
 
 
