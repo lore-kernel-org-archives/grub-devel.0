@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQgYW-0004hj-I4
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 06:47:48 -0400
+	id 1KQgnB-0006Gv-Ag
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 07:02:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQgYT-0004ea-8v
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:47:45 -0400
+	id 1KQgn5-0006Cg-6d
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:02:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQgNn-0005fF-E1
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:36:51 -0400
-Received: from [199.232.76.173] (port=50268 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQgNf-0005dy-2g
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:36:35 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:58172)
+	id 1KQgn4-0006BR-9j
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:02:50 -0400
+Received: from [199.232.76.173] (port=36980 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQgn4-0006Aq-1Y
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:02:50 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189]:21570)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KQgNe-00009s-EB
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:36:34 -0400
-Received: from [85.180.21.167] (e180021167.adsl.alicedsl.de [85.180.21.167])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KQgNd09z5-0000zH; Wed, 06 Aug 2008 12:36:33 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1217956995.24045.8.camel@fz.local>
-References: <ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
-	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
-	<1214937759.9353.64.camel@localhost> <20080701204816.GA31206@thorin>
-	<1214954927.9353.91.camel@localhost> <20080702142245.GA21064@thorin>
-	<1215027160.9353.125.camel@localhost> <20080703140211.GA19341@thorin>
-	<1215104875.8123.23.camel@localhost>  <20080704000829.GE4074@thorin>
-	<1215134432.26019.42.camel@localhost>
-	<1217956995.24045.8.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 06 Aug 2008 12:36:41 +0200
-Message-Id: <1218019001.4743.15.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/yYg3F9dEzchQOT/4kXxYSdBrmD4NUDJLFuTI
-	y7Fnd60RlyoPGU2WsO+J3pKnqAYn3R2hbITg6KRhuhrAN0C1XG
-	+vFuVagx2vBqpUWZ883QVIyxEg38DHj
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: grub-probe detects ext4 wronly as ext2
+	(envelope-from <bean123ch@gmail.com>) id 1KQgn2-0000hG-PN
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:02:49 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so910175tia.10
+	for <grub-devel@gnu.org>; Wed, 06 Aug 2008 04:02:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=8gneGQ0wnMjxFrPTs9yqHyIV9p8rjW1KBi9KHsMbhVw=;
+	b=qiCz9szzTKGiHIgeTxOQzC80kIMtF6a5O0dtWpYlSv31pTR/bTagjQIXWKzw/8tJPT
+	MhhH1Vkb3q8ACXkA2wMcPyOa3X3v9q8OoumrjmRssMWmcnvAEP77/gK6s08dD2Iji+HB
+	ktH5AB/YjO9j4y2ZiQpNEiWf8ZeOKYKi0cXLU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=wjvL4HMj18REWFnu6l9aMNs7wWJsGfKHaqYbrH5y5WxlzGPX/a+xhb2qRwENu7pqJX
+	AMXSsXQsCnMAqXYtrGp+9McC8d2EVoeJKQEpTjOlUE1c3CuigGVgYRs9Dv9LlpvfDPYr
+	bv3I/XlUnGI5lZyQb+c9iSsdfmZgmZnzzyDu8=
+Received: by 10.110.60.2 with SMTP id i2mr2315352tia.0.1218020567102;
+	Wed, 06 Aug 2008 04:02:47 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Wed, 6 Aug 2008 04:02:46 -0700 (PDT)
+Message-ID: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
+Date: Wed, 6 Aug 2008 19:02:46 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_18389_5678711.1218020567063"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,54 +52,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 10:47:46 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 11:02:52 -0000
 
-Am Dienstag, den 05.08.2008, 19:23 +0200 schrieb Felix Zielcke:
-> Am Freitag, den 04.07.2008, 03:20 +0200 schrieb Javier Mart=C3=ADn:
->=20
-> > That was it. I will post no more in this thread. Do whatever you please
-> > with the patch - I'll just request some more people from the GRUB dev
-> > team to review the thing, instead of the tennis match we've had here
-> > (and I appreciate all matches, even the ones I lose).
->=20
-> I'd like to bring this topic now up again and yes I know this isn't the
-> last message about it :)
->=20
+------=_Part_18389_5678711.1218020567063
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Maybe it helps more if I give you a link to the thread start on the
-archive if you want to read through the whole story again ;) [0]
-The last mails aboit this was only between Javier and me about which
-flags should be ignored and which should be marked as supported.
-Robert was the only one from the "official's" who commented on the code
-and from his is even the last message about the topic actually [1].
+Hi,
 
-I really think that it's a good idea.
-For example currently there exists INCOMPAT_64BIT which only the kernel
-currently supports but not the e2fsprogs.
-AFAIK it's probable used for filesystems >=3D max ext3 size, the german
-Wikipedia ext3 article says 32 TiB the english one 16 TiB
+I implement this command for grub4dos some time ago, now it's ported to grub2.
 
-Anyway if you use such a real big filesystem in the future even
-for /boot then in the beginning the /boot stuff is probable at the very
-beginning of it, but with the time you probable want to make use of it.
-And then maybe update once the kernel which then probable moves to an
-area which needs 64bit inode support or whatever this 64bit are used
-for.
-Then I think it's better to refuse to install grub to it (e.g. by
-failing grub-probe) then people leaving in the uncertainness that they
-may not be able anymore to boot this system.
+Usage:
 
-Ok probable nobody ever uses such a big filesystem for their /boot too,
-but as Javier already said in the thread: There's maybe an ext5, ext6
-and so on.
+  checktime min hour day_of_month month day_of_week
 
-By the way: I suggest to rename ext2.mod to extN.mod, on IRC there was
-already a guy who wondered why it says ext2 instead of ext3 which he had
-and ext4 extents are now supported which will probable never backported
-to ext2.
+The five parameters for checktime is the same as in crontab: minute,
+hour, day, month and day of week. This command check if the current
+daytime is within the range specified by the parameters, and return
+true or false accordingly. Combined this with the script support for
+grub2, you can perform some operation in a selected time range.
 
-[0] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00008.html
-[1] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00333.html
+The range of the five parameters are:
+minute: 0-59
+hour: 0-23
+day of month: 1-31
+month 1-12
+day of week 0-6 (0 is Sunday)
 
+checktime * 12-15 * 1,3-5 *
+Return true on afternoon of Jan, March, April and May.
+
+checktime * * * */2 *
+Return true on Month 1,3,5,7,9,11
+
+For example, you can use a different background image according to the
+current season:
+
+if checktime * * * 3-5 *; then
+  background_image /spring.png
+fi
+
+if checktime * * * 6-8 *; then
+  background_image /summer.png
+fi
+
+if checktime * * * 9-11 *; then
+  background_image /fall.png
+fi
+
+if checktime * * * 1-2,12 *; then
+  background_image /winter.png
+fi
+
+Or boot a different item in the morning, afternoon and evening.
+
+2008-08-06  Bean  <bean123ch@gmail.com>
+
+	* conf/i386-pc.rmk (kernel_img_HEADERS): Add machine/time.h.
+	(pkglib_MODULES): Add chktime.mod.
+	(chktime_mod_SOURCES): New macro.
+	(chktime_mod_CFLAGS): Likewise.
+	(chktime_mod_LDFLAGS): Likewise.
+
+	* include/grub/i386/pc/time.h: Add function grub_get_datetime.
+
+	* kern/i386/pc/startup.S: Add function grub_get_datetime.
+
+	* commands/i386/pc/checktime.c: New file.
+
+-- 
+Bean
+
+------=_Part_18389_5678711.1218020567063
+Content-Type: text/x-diff; name=checktime.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fjjttq550
+Content-Disposition: attachment; filename=checktime.diff
+
+ZGlmZiAtLWdpdCBhL2NvbW1hbmRzL2kzODYvcGMvY2hlY2t0aW1lLmMgYi9jb21tYW5kcy9pMzg2
+L3BjL2NoZWNrdGltZS5jCm5ldyBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAuLmE5ZDAx
+NWMKLS0tIC9kZXYvbnVsbAorKysgYi9jb21tYW5kcy9pMzg2L3BjL2NoZWNrdGltZS5jCkBAIC0w
+LDAgKzEsMTY1IEBACisvKiBjaGVja3RpbWUuYyAtIGNvbW1hbmQgdG8gdGVzdCBjdXJyZW50IGRh
+dGUvdGltZS4gICovCisvKgorICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIK
+KyAqICBDb3B5cmlnaHQgKEMpIDIwMDggIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgor
+ICoKKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFu
+ZC9vciBtb2RpZnkKKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1
+YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5k
+YXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisgKiAgKGF0IHlvdXIg
+b3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KKyAqCisgKiAgR1JVQiBpcyBkaXN0cmlidXRlZCBp
+biB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAorICogIGJ1dCBXSVRIT1VUIEFOWSBX
+QVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mCisgKiAgTUVSQ0hB
+TlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQor
+ICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuCisgKgorICog
+IFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1Ymxp
+YyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6Ly93d3cu
+Z251Lm9yZy9saWNlbnNlcy8+LgorICovCisKKyNpbmNsdWRlIDxncnViL25vcm1hbC5oPgorI2lu
+Y2x1ZGUgPGdydWIvZGwuaD4KKyNpbmNsdWRlIDxncnViL2FyZy5oPgorI2luY2x1ZGUgPGdydWIv
+ZXJyLmg+CisjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+CisjaW5jbHVkZSA8Z3J1Yi9tYWNoaW5lL3Rp
+bWUuaD4KKworc3RhdGljIGludAorZ3J1Yl9jbWRfY2hlY2t0aW1lIChzdHJ1Y3QgZ3J1Yl9hcmdf
+bGlzdCAqc3RhdGUgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAorICAgICAgICAgICAgICAgICAg
+ICBpbnQgYXJnYywgY2hhciAqKmFyZ3MpCit7CisgIGdydWJfdWludDMyX3QgZGF0ZSwgdGltZTsK
+KyAgaW50IGRheSwgbW9udGgsIHllYXIsIHNlYywgbWluLCBob3VyLCBkb3csIGk7CisgIGludCBs
+aW1pdFs1XVsyXSA9IHt7MCwgNTl9LCB7MCwgMjN9LCB7MSwgMzF9LCB7MSwgMTJ9LCB7MCwgN319
+OworICBpbnQgZmllbGRbNV07CisKKyAgYXV0byBpbnQgZ2V0X2RheV9vZl93ZWVrICh2b2lkKTsK
+KyAgaW50IGdldF9kYXlfb2Zfd2VlayAodm9pZCkKKyAgICB7CisgICAgICBpbnQgYSwgeSwgbTsK
+KworICAgICAgYSA9ICgxNCAtIG1vbnRoKSAvIDEyOworICAgICAgeSA9IHllYXIgLSBhOworICAg
+ICAgbSA9IG1vbnRoICsgMTIgKiBhIC0gMjsKKyAgICAgIHJldHVybiAoZGF5ICsgeSArIHkgLyA0
+IC0geSAvIDEwMCArIHkgLyA0MDAgKyAoMzEgKiBtIC8gMTIpKSAlIDc7CisgICAgfQorCisgIGdy
+dWJfZ2V0X2RhdGV0aW1lICgmZGF0ZSwgJnRpbWUpOworCisgIGRheSA9ICgoZGF0ZSA+PiA0KSAm
+IDB4RikgKiAxMCArIChkYXRlICYgMHhGKTsKKyAgZGF0ZSA+Pj0gODsKKworICBtb250aCA9ICgo
+ZGF0ZSA+PiA0KSAmIDB4RikgKiAxMCArIChkYXRlICYgMHhGKTsKKyAgZGF0ZSA+Pj0gODsKKwor
+ICB5ZWFyID0gKChkYXRlID4+IDQpICYgMHhGKSAqIDEwICsgKGRhdGUgJiAweEYpOworICBkYXRl
+ID4+PSA4OworICB5ZWFyICs9ICgoKGRhdGUgPj4gNCkgJiAweEYpICogMTAgKyAoZGF0ZSAmIDB4
+RikpICogMTAwOworCisgIHRpbWUgPj49IDg7CisKKyAgc2VjID0gKCh0aW1lID4+IDQpICYgMHhG
+KSAqIDEwICsgKHRpbWUgJiAweEYpOworICB0aW1lID4+PSA4OworCisgIG1pbiA9ICgodGltZSA+
+PiA0KSAmIDB4RikgKiAxMCArICh0aW1lICYgMHhGKTsKKyAgdGltZSA+Pj0gODsKKworICBob3Vy
+ID0gKCh0aW1lID4+IDQpICYgMHhGKSAqIDEwICsgKHRpbWUgJiAweEYpOworCisgIGRvdyA9IGdl
+dF9kYXlfb2Zfd2VlayAoKTsKKworICBmaWVsZFswXSA9IG1pbjsKKyAgZmllbGRbMV0gPSBob3Vy
+OworICBmaWVsZFsyXSA9IGRheTsKKyAgZmllbGRbM10gPSBtb250aDsKKyAgZmllbGRbNF0gPSBk
+b3c7CisKKyAgaWYgKGFyZ2MgPT0gMCkKKyAgICB7CisgICAgICBncnViX3ByaW50ZiAoIiVkLSUw
+MmQtJTAyZCAlMDJkOiUwMmQ6JTAyZCAlZFxuIiwKKyAgICAgICAgICAgICAgICAgICB5ZWFyLCBt
+b250aCwgZGF5LCBob3VyLCBtaW4sIHNlYywgZG93KTsKKworICAgICAgcmV0dXJuIDA7CisgICAg
+fQorCisgIGZvciAoaSA9IDA7IGkgPCA1OyBpKyspCisgICAgeworICAgICAgY2hhciAqcDsKKyAg
+ICAgIGludCBvayA9IDA7CisKKyAgICAgIGlmIChpID49IGFyZ2MpCisgICAgICAgIHJldHVybiAw
+OworCisgICAgICBwID0gYXJnc1tpXTsKKyAgICAgIHdoaWxlICgxKQorICAgICAgICB7CisgICAg
+ICAgICAgaW50IG0xLCBtMiwgbTMsIGo7CisKKyAgICAgICAgICBpZiAoKnAgPT0gJyonKQorICAg
+ICAgICAgICAgeworICAgICAgICAgICAgICBtMSA9IGxpbWl0W2ldWzBdOworICAgICAgICAgICAg
+ICBtMiA9IGxpbWl0W2ldWzFdOworICAgICAgICAgICAgICBwKys7CisgICAgICAgICAgICB9Cisg
+ICAgICAgICAgZWxzZQorICAgICAgICAgICAgeworICAgICAgICAgICAgICBtMSA9IGdydWJfc3Ry
+dG91bCAocCwgJnAsIDApOworCisgICAgICAgICAgICAgIGlmICgqcCA9PSAnLScpCisgICAgICAg
+ICAgICAgICAgeworICAgICAgICAgICAgICAgICAgcCsrOworICAgICAgICAgICAgICAgICAgbTIg
+PSBncnViX3N0cnRvdWwgKHAsICZwLCAwKTsKKyAgICAgICAgICAgICAgICB9CisgICAgICAgICAg
+ICAgIGVsc2UKKyAgICAgICAgICAgICAgICBtMiA9IG0xOworICAgICAgICAgICAgfQorCisgICAg
+ICAgICAgaWYgKChtMSA8IGxpbWl0W2ldWzBdKSB8fCAobTIgPiBsaW1pdFtpXVsxXSkgfHwgKG0x
+ID4gbTIpKQorICAgICAgICAgICAgYnJlYWs7CisKKyAgICAgICAgICBpZiAoKnAgPT0gJy8nKQor
+ICAgICAgICAgICAgeworICAgICAgICAgICAgICBwKys7CisgICAgICAgICAgICAgIG0zID0gZ3J1
+Yl9zdHJ0b3VsIChwLCAmcCwgMCk7CisgICAgICAgICAgICB9CisgICAgICAgICAgZWxzZQorICAg
+ICAgICAgICAgbTMgPSAxOworCisgICAgICAgICAgZm9yIChqID0gbTE7IGogPD0gbTI7IGorPSBt
+MykKKyAgICAgICAgICAgIHsKKyAgICAgICAgICAgICAgaWYgKGogPT0gZmllbGRbaV0pCisgICAg
+ICAgICAgICAgICAgeworICAgICAgICAgICAgICAgICAgb2sgPSAxOworICAgICAgICAgICAgICAg
+ICAgYnJlYWs7CisgICAgICAgICAgICAgICAgfQorICAgICAgICAgICAgfQorCisgICAgICAgICAg
+aWYgKG9rKQorICAgICAgICAgICAgYnJlYWs7CisKKyAgICAgICAgICBpZiAoKnAgPT0gJywnKQor
+ICAgICAgICAgICAgcCsrOworICAgICAgICAgIGVsc2UKKyAgICAgICAgICAgIGJyZWFrOworICAg
+ICAgICB9CisKKyAgICAgIGlmICghIG9rKQorICAgICAgICBicmVhazsKKyAgICB9CisKKyAgcmV0
+dXJuIChpID09IDUpID8gMCA6IGdydWJfZXJyb3IgKEdSVUJfRVJSX1RFU1RfRkFJTFVSRSwgImZh
+bHNlIik7Cit9CisKK0dSVUJfTU9EX0lOSVQoY2hlY2t0aW1lKQoreworICAodm9pZCkgbW9kOwkJ
+CS8qIFRvIHN0b3Agd2FybmluZy4gKi8KKyAgZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgiY2hlY2t0
+aW1lIiwgZ3J1Yl9jbWRfY2hlY2t0aW1lLAorICAgICAgICAgICAgICAgICAgICAgICAgIEdSVUJf
+Q09NTUFORF9GTEFHX0JPVEgsCisJCQkgImNoZWNrdGltZSBtaW4gaG91ciBkYXlfb2ZfbW9udGgg
+bW9udGggZGF5X29mX3dlZWsiLAorICAgICAgICAgICAgICAgICAgICAgICAgICJDb21tYW5kIHRv
+IHRlc3QgY3VycmVudCBkYXRlL3RpbWUuIiwgMCk7Cit9CisKK0dSVUJfTU9EX0ZJTkkoY2hlY2t0
+aW1lKQoreworICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoImNoZWNrdGltZSIpOworfQpkaWZm
+IC0tZ2l0IGEvY29uZi9pMzg2LXBjLnJtayBiL2NvbmYvaTM4Ni1wYy5ybWsKaW5kZXggYzFlNGFj
+NC4uYjljOGYzNSAxMDA2NDQKLS0tIGEvY29uZi9pMzg2LXBjLnJtaworKysgYi9jb25mL2kzODYt
+cGMucm1rCkBAIC01NSw3ICs1NSw3IEBAIGtlcm5lbF9pbWdfSEVBREVSUyA9IGFyZy5oIGJvb3Qu
+aCBjYWNoZS5oIGRldmljZS5oIGRpc2suaCBkbC5oIGVsZi5oIGVsZmxvYWQuaCBcCiAJcGFydGl0
+aW9uLmggcGNfcGFydGl0aW9uLmggcmVzY3VlLmggc3ltYm9sLmggdGVybS5oIHRpbWUuaCB0eXBl
+cy5oIFwKIAltYWNoaW5lL2Jpb3NkaXNrLmggbWFjaGluZS9ib290LmggbWFjaGluZS9jb25zb2xl
+LmggbWFjaGluZS9pbml0LmggXAogCW1hY2hpbmUvbWVtb3J5LmggbWFjaGluZS9sb2FkZXIuaCBt
+YWNoaW5lL3ZnYS5oIG1hY2hpbmUvdmJlLmggXAotCW1hY2hpbmUva2VybmVsLmggbWFjaGluZS9w
+eGUuaAorCW1hY2hpbmUva2VybmVsLmggbWFjaGluZS9weGUuaCBtYWNoaW5lL3RpbWUuaAoga2Vy
+bmVsX2ltZ19DRkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCiBrZXJuZWxfaW1nX0FTRkxBR1MgPSAk
+KENPTU1PTl9BU0ZMQUdTKQoga2VybmVsX2ltZ19MREZMQUdTID0gJChDT01NT05fTERGTEFHUykg
+JChUQVJHRVRfSU1HX0xERkxBR1MpIC1XbCwtVHRleHQsJChHUlVCX01FTU9SWV9NQUNISU5FX0xJ
+TktfQUREUikgJChDT01NT05fQ0ZMQUdTKQpAQCAtMTYzLDcgKzE2Myw3IEBAIHBrZ2xpYl9NT0RV
+TEVTID0gYmlvc2Rpc2subW9kIF9jaGFpbi5tb2QgX2xpbnV4Lm1vZCBsaW51eC5tb2Qgbm9ybWFs
+Lm1vZCBcCiAJdmJlLm1vZCB2YmV0ZXN0Lm1vZCB2YmVpbmZvLm1vZCB2aWRlby5tb2QgZ2Z4dGVy
+bS5tb2QgXAogCXZpZGVvdGVzdC5tb2QgcGxheS5tb2QgYml0bWFwLm1vZCB0Z2EubW9kIGNwdWlk
+Lm1vZCBzZXJpYWwubW9kCVwKIAlhdGEubW9kIHZnYS5tb2QgbWVtZGlzay5tb2QganBlZy5tb2Qg
+cG5nLm1vZCBwY2kubW9kIGxzcGNpLm1vZCBcCi0JYW91dC5tb2QgX2JzZC5tb2QgYnNkLm1vZCBw
+eGUubW9kIHB4ZWNtZC5tb2QKKwlhb3V0Lm1vZCBfYnNkLm1vZCBic2QubW9kIHB4ZS5tb2QgcHhl
+Y21kLm1vZCBjaGt0aW1lLm1vZAogCiAjIEZvciBiaW9zZGlzay5tb2QuCiBiaW9zZGlza19tb2Rf
+U09VUkNFUyA9IGRpc2svaTM4Ni9wYy9iaW9zZGlzay5jCkBAIC0zNDAsNCArMzQwLDkgQEAgcHhl
+Y21kX21vZF9TT1VSQ0VTID0gY29tbWFuZHMvaTM4Ni9wYy9weGVjbWQuYwogcHhlY21kX21vZF9D
+RkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCiBweGVjbWRfbW9kX0xERkxBR1MgPSAkKENPTU1PTl9M
+REZMQUdTKQogCisjIEZvciBjaGt0aW1lLm1vZAorY2hrdGltZV9tb2RfU09VUkNFUyA9IGNvbW1h
+bmRzL2kzODYvcGMvY2hlY2t0aW1lLmMKK2Noa3RpbWVfbW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NG
+TEFHUykKK2Noa3RpbWVfbW9kX0xERkxBR1MgPSAkKENPTU1PTl9MREZMQUdTKQorCiBpbmNsdWRl
+ICQoc3JjZGlyKS9jb25mL2NvbW1vbi5tawpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2kzODYv
+cGMvdGltZS5oIGIvaW5jbHVkZS9ncnViL2kzODYvcGMvdGltZS5oCmluZGV4IDk4Mzk5YjYuLmY0
+MWNjMWQgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9pMzg2L3BjL3RpbWUuaAorKysgYi9pbmNs
+dWRlL2dydWIvaTM4Ni9wYy90aW1lLmgKQEAgLTI2LDQgKzI2LDYgQEAKIC8qIFJldHVybiB0aGUg
+cmVhbCB0aW1lIGluIHRpY2tzLiAgKi8KIGdydWJfdWludDMyX3QgRVhQT1JUX0ZVTkMgKGdydWJf
+Z2V0X3J0YykgKHZvaWQpOwogCit2b2lkIEVYUE9SVF9GVU5DKGdydWJfZ2V0X2RhdGV0aW1lKSAo
+Z3J1Yl91aW50MzJfdCAqZGF0ZSwgZ3J1Yl91aW50MzJfdCAqdGltZSk7CisKICNlbmRpZiAvKiAh
+IEtFUk5FTF9NQUNISU5FX1RJTUVfSEVBREVSICovCmRpZmYgLS1naXQgYS9rZXJuL2kzODYvcGMv
+c3RhcnR1cC5TIGIva2Vybi9pMzg2L3BjL3N0YXJ0dXAuUwppbmRleCAxOTdjNDQ3Li4wYWVjZWRk
+IDEwMDY0NAotLS0gYS9rZXJuL2kzODYvcGMvc3RhcnR1cC5TCisrKyBiL2tlcm4vaTM4Ni9wYy9z
+dGFydHVwLlMKQEAgLTIxNTMsMyArMjE1Myw1NyBAQCBGVU5DVElPTihncnViX3B4ZV9jYWxsKQog
+CXBvcGwJJWVzaQogCXBvcGwJJWVicAogCXJldAorCisvKgorICogIHZvaWQgZ3J1Yl9nZXRfZGF0
+ZXRpbWUgKGdydWJfdWludDMyX3QgKmRhdGUsCisgKiAgICAgICAgICAgICAgICAgICAgICAgICAg
+Z3J1Yl91aW50MzJfdCAqdGltZSk7CisgKi8KK0ZVTkNUSU9OKGdydWJfZ2V0X2RhdGV0aW1lKQor
+CXB1c2hsCSVlYnAKKwlwdXNobAklZWJ4CisKKwlwdXNobAklZWF4CisJcHVzaGwJJWVkeAorCisJ
+Y2FsbAlwcm90X3RvX3JlYWwKKwkuY29kZTE2CisKKwltb3ZiCSQyLCAlYWgKKwljbGMKKwlpbnQJ
+JDB4MWEKKwlqYwkyZgorCisJcHVzaHcJJWN4CisJcHVzaHcJJWR4CisKKwltb3ZiCSQ0LCAlYWgK
+KwljbGMKKwlpbnQJJDB4MWEKKwlqYwkzZgorCisJcHVzaHcJJWN4CisJcHVzaHcJJWR4CisJcG9w
+bAklZWR4CisJcG9wbAklZWN4CisJam1wCTFmCisKKzM6CisJcG9wbAklZWF4CisKKzI6CisJeG9y
+bAklZWN4LCAlZWN4CisJeG9ybAklZWR4LCAlZWR4CisKKzE6CisJREFUQTMyICBjYWxsCXJlYWxf
+dG9fcHJvdAorCS5jb2RlMzIKKworCXBvcGwJJWVheAorCW1vdmwJJWVjeCwgKCVlYXgpCisKKwlw
+b3BsCSVlYXgKKwltb3ZsCSVlZHgsICglZWF4KQorCisJcG9wbAklZWJ4CisJcG9wbAklZWJwCisJ
+cmV0Cg==
+------=_Part_18389_5678711.1218020567063--
 
 
