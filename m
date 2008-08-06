@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQnnO-0002Ws-VY
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 14:31:38 -0400
+	id 1KQo3u-0004Ht-V4
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQnnO-0002Wn-9G
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:31:38 -0400
+	id 1KQo3t-0004EG-9E
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQnnN-0002WZ-JW
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:31:37 -0400
-Received: from [199.232.76.173] (port=50447 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQnnN-0002WW-Db
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:31:37 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:40568
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KQnnM-0002sc-Rz
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:31:37 -0400
-Received: from pinux (144.81.221.87.dynamic.jazztel.es [87.221.81.144])
-	by mail.pina.cat (Postfix) with ESMTP id 4E0F72890653C
-	for <grub-devel@gnu.org>; Wed,  6 Aug 2008 20:31:35 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 206772B78; Wed,  6 Aug 2008 20:31:32 +0200 (CEST)
-Date: Wed, 6 Aug 2008 20:31:32 +0200
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080806183131.GA5815@pina.cat>
-References: <20080721180723.GC7501@pina.cat> <20080805120200.GA15143@pina.cat>
-	<8763qfeh54.fsf@xs4all.nl>
+	id 1KQo3r-0004AW-BN
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:40 -0400
+Received: from [199.232.76.173] (port=37125 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQo3r-0004AK-7p
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:39 -0400
+Received: from mailout02.t-online.de ([194.25.134.17]:45029)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KQo3q-0005of-Km
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:38 -0400
+Received: from fwd25.aul.t-online.de by mailout02.sul.t-online.de with smtp 
+	id 1KQo3o-0001b1-02; Wed, 06 Aug 2008 20:48:36 +0200
+Received: from [10.3.2.2]
+	(E3X9tvZHrhrFwox4ZSBMCres4T4Rw0JLwGcg1Adl45lDCauTSRXaJHgz+J6is0NwxO@[217.235.210.107])
+	by fwd25.aul.t-online.de
+	with esmtp id 1KQo3e-1umZpw0; Wed, 6 Aug 2008 20:48:26 +0200
+Message-ID: <4899F1F4.70906@t-online.de>
+Date: Wed, 06 Aug 2008 20:48:20 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="HcAYCG3uE/tztfnV"
-Content-Disposition: inline
-In-Reply-To: <8763qfeh54.fsf@xs4all.nl>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4888E3C5.9090707@t-online.de>
+	<4888E868.10404@t-online.de>	<20080725204222.GE18149@thorin>
+	<48922F66.4050803@t-online.de>	<48975C7B.7060803@t-online.de>
+	<20080804200002.GA28904@thorin>	<48976922.3090109@t-online.de>
+	<20080804214151.GB11798@thorin>	<489843F7.1070303@t-online.de>
+	<20080805200944.GB1113@thorin>
+In-Reply-To: <20080805200944.GB1113@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: E3X9tvZHrhrFwox4ZSBMCres4T4Rw0JLwGcg1Adl45lDCauTSRXaJHgz+J6is0NwxO
+X-TOI-MSGID: e495423a-7acb-489d-9ce4-5b78ce786924
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Home-End keys in menu
+Subject: Re: [PATCH] update-grub for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,91 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 18:31:38 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 18:48:41 -0000
 
+Robert Millan wrote:
+> On Tue, Aug 05, 2008 at 02:13:43PM +0200, Christian Franke wrote:
+>   
+>>> Why not have the user write a custom entry then?  I think it clutters the
+>>> user interface to add options for everything.  If a corner case (boot a non
+>>> native disk, can't use os-prober) can be supported by creating a new config
+>>> file, why not do that?  It was the whole reason for designing update-grub 
+>>> to
+>>> be easily extensible.
+>>>       
+>> Even with the new configuration parameter, user can still decide to 
+>> leave the parameter unset and write a custom entry.
+>>     
+>
+> My concern is not with presenting too many options to the user, but with having
+> to support them.  In general, if a use case can be supported without adding a
+> new user option, I think it's much better not to add it.
+>
+>   
 
---HcAYCG3uE/tztfnV
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+OK. I committed the simplified version (no configuration parameter).
 
+Christian
 
-
-Hello,
-
-On Aug/05/2008, Marco Gerards wrote:
-
-> > Some weeks ago I sent a patch that didn't have any discussion. I'm
-> > sending it again, maybe everybody was in holidays :-)
-> >
-> > Actually I updated the patch (added some spaces to comply with the
-> > coding style).
-> >
-> > * menu/normal.c: Add Home and End keys in grub-menu
-> 
-> The first line of the changelog entry is missing (name + e-mail
-> address).  Please mention the function you change like:
-
-done! (see below)
-
-[...]
-
-> The indentation of the case statement doesn't seem right...
-
-[...]
-
-> This indentation also looks funny...
-
-was not right (not a problem, it's fixed now).
-
-Also, the indentation got worst in the mail :-)
-
-Changelog:
--------
-2008-08-06  Carles Pina i Estany  <carles@pina.cat>
-
-	* menu/normal.c (run_menu): Add Home and End keys in grub-menu.
--------
-
-Patch is attached.
-
-Thank you,
-
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
-
---HcAYCG3uE/tztfnV
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="home_end3.patch"
-
-Index: normal/menu.c
-===================================================================
---- normal/menu.c	(revision 1786)
-+++ normal/menu.c	(working copy)
-@@ -405,6 +405,22 @@
- 	  
- 	  switch (c)
- 	    {
-+	    case GRUB_TERM_HOME:
-+	      first = 0;
-+	      offset = 0;
-+	      print_entries (menu, first, offset);
-+	      break;
-+
-+	    case GRUB_TERM_END:
-+	      offset = menu->size - 1;
-+	      if (offset > GRUB_TERM_NUM_ENTRIES - 1)
-+		{
-+		  first = offset - (GRUB_TERM_NUM_ENTRIES - 1);
-+		  offset = GRUB_TERM_NUM_ENTRIES - 1;
-+		}
-+		print_entries (menu, first, offset);
-+	      break;
-+
- 	    case 16:
- 	    case '^':
- 	      if (offset > 0)
-
---HcAYCG3uE/tztfnV--
 
 
