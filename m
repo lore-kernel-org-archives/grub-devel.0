@@ -1,37 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQfy6-00078P-7k
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 06:10:10 -0400
+	id 1KQgV4-0002sj-8B
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 06:44:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQfxz-00077H-Qq
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:10:04 -0400
+	id 1KQgV0-0002om-Jw
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:44:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQfxv-00076Z-BH
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:10:01 -0400
-Received: from [199.232.76.173] (port=59815 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQfxu-00076B-2C
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:09:58 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:51933)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KQfxt-0002N3-C2
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:09:57 -0400
-Received: from [85.180.21.167] (e180021167.adsl.alicedsl.de [85.180.21.167])
-	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
-	id 0ML2xA-1KQfxn1eTU-0004wO; Wed, 06 Aug 2008 12:09:51 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KQgUy-0002nN-3j
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:44:09 -0400
+Received: from [199.232.76.173] (port=50268 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQgO1-0005dy-8s
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:36:57 -0400
+Received: from aybabtu.com ([69.60.117.155]:32782)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQgE5-0006Au-T2
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 06:26:42 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQg6i-0004wO-9Z
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 12:19:04 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KQgD1-0006wY-TV
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 12:25:35 +0200
+Date: Wed, 6 Aug 2008 12:25:35 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20831001.694611218007913773.JavaMail.coremail@bj163app93.163.com>
+Message-ID: <20080806102535.GA26651@thorin>
 References: <4898B364.2E79F4.20479@m12-69.163.com>
 	<20831001.694611218007913773.JavaMail.coremail@bj163app93.163.com>
-Content-Type: text/plain
-Date: Wed, 06 Aug 2008 12:09:59 +0200
-Message-Id: <1218017399.4743.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+MET2D1eT7nezuVl6Fh5zzSBvMfODgHDrVWBG
-	2j4y46AEK3C9m00fDmyt2GN4m5A2R55i+m6cF/Fj5Y7DEbMfUo
-	13bFawZkWHXHLNVTsJb36gFda+F+slE
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20831001.694611218007913773.JavaMail.coremail@bj163app93.163.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: make cycling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,25 +51,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 10:10:05 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 10:44:12 -0000
 
-Am Mittwoch, den 06.08.2008, 15:31 +0800 schrieb Albert:
+On Wed, Aug 06, 2008 at 03:31:53PM +0800, Albert wrote:
 >  hi,
 > 
->     i check out the latest grub2 from svn, and try to make it, but i
-> failed:
-> when i 'configure' it, things are OK. after that, i make it. the
-> screen shows me it is doing the `configure' again and again. is there
-> something wrong?
+>     i check out the latest grub2 from svn, and try to make it, but i failed:
+> when i 'configure' it, things are OK. after that, i make it. the screen shows me it is doing the `configure' again and again. is there something wrong?
 > 
->     any suggestion? ( slackware with gcc. i compiled grub2 before on
-> the same env. )
-> 
+>     any suggestion? ( slackware with gcc. i compiled grub2 before on the same env. )
 
-I have that somethis too if I just do 'svn up' and then 'make'
-But I hadn't it yet when I removed everything and did a clean checkout.
-Maybe it helps when you run ./autogen.sh before running ./configure but
-then you need to have ruby installed.
+Check your system time.
 
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
