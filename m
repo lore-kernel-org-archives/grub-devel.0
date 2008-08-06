@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQp9o-0001Px-N6
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:52 -0400
+	id 1KQpDS-0002oK-11
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 16:02:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQp9l-0001KP-3O
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:49 -0400
+	id 1KQpDQ-0002o1-Jm
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 16:02:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQp9h-0001F8-VH
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:47 -0400
-Received: from [199.232.76.173] (port=57842 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQp9h-0001Ej-Oz
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:45 -0400
-Received: from aybabtu.com ([69.60.117.155]:43240)
+	id 1KQpDP-0002nb-NH
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 16:02:36 -0400
+Received: from [199.232.76.173] (port=38440 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQpDP-0002nS-HU
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 16:02:35 -0400
+Received: from aybabtu.com ([69.60.117.155]:42712)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQp9h-0000Yf-79
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:45 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQpDP-0001Lk-5H
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 16:02:35 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQp2E-0006hE-Rd
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 21:51:03 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQp5z-0006hT-76
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 21:54:55 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KQp8b-0001qL-0C
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 21:57:37 +0200
-Date: Wed, 6 Aug 2008 21:57:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KQpCL-0001sQ-Dh
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 22:01:29 +0200
+Date: Wed, 6 Aug 2008 22:01:29 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080806195736.GA30755@thorin>
-References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
-	<20080806113530.GA2718@thorin>
-	<ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>
+Message-ID: <20080806200129.GB30755@thorin>
+References: <e34e015f6dd4b2d4798cef96b3b96755.squirrel@mail.voxel.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>
+In-Reply-To: <e34e015f6dd4b2d4798cef96b3b96755.squirrel@mail.voxel.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] New command checktime
+Subject: Re: Encryption Support for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 19:58:49 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 20:02:36 -0000
 
-On Wed, Aug 06, 2008 at 11:09:44PM +0800, Bean wrote:
-> On Wed, Aug 6, 2008 at 7:35 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> > Can we make this portable by accessing 0x70 / 0x71 I/O ports instead?
+On Wed, Aug 06, 2008 at 11:04:16AM -0500, W. Michael Petullo wrote:
+> I am interested in seeing support for encrypted partitions added to GRUB.
+> On the GRUB Wiki, encryption support is listed as a suggested project for
+> Google's Summer of Code 2008. Did anyone pick up this project? If not, I
+> would like to take a stab at it. Before I start looking closely at this, I
+> have two questions:
 > 
-> Hi,
+> 1.  How do I know exactly what subset of libc is available to me as a GRUB
+> developer? Obviously, system calls would not be expected to work because
+> the operating system has not yet been loaded, but I would expect libmath
+> routines to be usable by GRUB. What about other libraries?
 > 
-> Good point. The new patch uses cmos to get datetime setting, it should
-> be generic among i386 platforms.
+> 2.  Does anyone have any tips on how this could be implemented? I have a
+> lot of experience working with encrypted root filesystems, but this is my
+> first shot at an encrypted boot filesystem. I would appreciate comments
+> from seasoned GRUB developers as I delve into the project's code myself.
 
-Yep, this works on Coreboot as well (with the obvious i386-coreboot.rmk
-adjustment).  Nice work!
-
-> +      grub_printf ("%d-%02d-%02d %02d:%02d:%02d %d\n",
-> +                   year, month, day, hour, min, sec, dow);
-
-Btw, the dow part looks weird when printed.  Without looking at the code,
-it's difficult to tell what that final number means.
+I think the first you should do is check the list archives.  IIRC there was
+someone else already working on this (not sure if he's still active, though).
 
 -- 
 Robert Millan
