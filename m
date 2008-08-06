@@ -1,43 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQhJp-00048b-If
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 07:36:41 -0400
+	id 1KQjEZ-0003ll-Qf
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 09:39:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQhJn-000453-6a
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:36:39 -0400
+	id 1KQjEX-0003ii-Du
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 09:39:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQhJl-00041w-8D
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:36:38 -0400
-Received: from [199.232.76.173] (port=59464 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQhJl-00041g-2j
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:36:37 -0400
-Received: from aybabtu.com ([69.60.117.155]:45514)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQhJk-00082H-Hu
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 07:36:36 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQhCN-00055g-1v
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 13:28:59 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KQhIg-0000pu-Q5
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 13:35:30 +0200
-Date: Wed, 6 Aug 2008 13:35:30 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KQjEU-0003e2-9i
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 09:39:20 -0400
+Received: from [199.232.76.173] (port=37292 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQjEU-0003dk-3V
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 09:39:18 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:27374)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KQjET-0004AI-NT
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 09:39:17 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 06 Aug 2008 09:39:16 -0400
+Received: from [192.168.1.225] (pool-71-185-138-248.phlapa.east.verizon.net
+	[71.185.138.248])
+	by relay.cesmail.net (Postfix) with ESMTP id 4F995618F22
+	for <grub-devel@gnu.org>; Wed,  6 Aug 2008 09:39:16 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080806113530.GA2718@thorin>
-References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Content-Type: text/plain
+Date: Wed, 06 Aug 2008 09:39:02 -0400
+Message-Id: <1218029942.27785.3.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.23.4 (2.23.4-3.fc10) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] New command checktime
+Subject: [PATCH] Warning fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,48 +43,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 11:36:39 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 13:39:21 -0000
 
-On Wed, Aug 06, 2008 at 07:02:46PM +0800, Bean wrote:
-> if checktime * * * 3-5 *; then
->   background_image /spring.png
-> fi
-> 
-> if checktime * * * 6-8 *; then
->   background_image /summer.png
-> fi
-> 
-> if checktime * * * 9-11 *; then
->   background_image /fall.png
-> fi
-> 
-> if checktime * * * 1-2,12 *; then
->   background_image /winter.png
-> fi
+Hello!
 
-Nifty :-)
+I've fixed the trivial stuff, but this may require comments.  I'll be
+mostly offline for the next 3 weeks, so if it's OK, please apply it for
+me.
 
-> +FUNCTION(grub_get_datetime)
-> +	pushl	%ebp
-> +	pushl	%ebx
-> +
-> +	pushl	%eax
-> +	pushl	%edx
-> +
-> +	call	prot_to_real
-> +	.code16
-> +
-> +	movb	$2, %ah
-> +	clc
-> +	int	$0x1a
+ChangeLog:
 
-Can we make this portable by accessing 0x70 / 0x71 I/O ports instead?
+	* disk/ata.c (grub_ata_pciinit): Mark pciid unused.
+	* commands/i386/pc/pxecmd.c (grub_cmd_pxe): Mark argc and args
+	unused.
+	* include/grub/i386/pc/pxe.h (grub_pxenv_tftp_open): Use char
+	instead of grub_uint8_t for strings.
+	(grub_pxenv_tftp_get_fsize): Likewise.
+
+Index: disk/ata.c
+===================================================================
+--- disk/ata.c	(revision 1784)
++++ disk/ata.c	(working copy)
+@@ -429,7 +429,8 @@
+ }
+ 
+ static int
+-grub_ata_pciinit (int bus, int device, int func, grub_pci_id_t pciid)
++grub_ata_pciinit (int bus, int device, int func,
++		  grub_pci_id_t pciid __attribute__ ((unused)))
+ {
+   static int compat_use[2] = { 0 };
+   grub_pci_address_t addr;
+Index: include/grub/i386/pc/pxe.h
+===================================================================
+--- include/grub/i386/pc/pxe.h	(revision 1784)
++++ include/grub/i386/pc/pxe.h	(working copy)
+@@ -236,7 +236,7 @@
+   grub_uint16_t status;
+   grub_uint32_t server_ip;
+   grub_uint32_t gateway_ip;
+-  grub_uint8_t filename[128];
++  char filename[128];
+   grub_uint16_t tftp_port;
+   grub_uint16_t packet_size;
+ } __attribute__ ((packed));
+@@ -259,7 +259,7 @@
+   grub_uint16_t status;
+   grub_uint32_t server_ip;
+   grub_uint32_t gateway_ip;
+-  grub_uint8_t filename[128];
++  char filename[128];
+   grub_uint32_t file_size;
+ } __attribute__ ((packed));
+ 
+Index: commands/i386/pc/pxecmd.c
+===================================================================
+--- commands/i386/pc/pxecmd.c	(revision 1784)
++++ commands/i386/pc/pxecmd.c	(working copy)
+@@ -46,7 +46,9 @@
+ }
+ 
+ static grub_err_t
+-grub_cmd_pxe (struct grub_arg_list *state, int argc, char **args)
++grub_cmd_pxe (struct grub_arg_list *state,
++	      int argc __attribute__ ((unused)),
++	      char **args __attribute__ ((unused)))
+ {
+   if (! grub_pxe_pxenv)
+     return grub_error (GRUB_ERR_FILE_NOT_FOUND, "no pxe environment");
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
