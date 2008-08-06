@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQbCY-0007AI-Jx
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 01:04:46 -0400
+	id 1KQbT3-0004YW-8s
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 01:21:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQbCX-0007AD-5p
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:04:45 -0400
+	id 1KQbT0-0004YE-9g
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:21:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQbCU-0007A0-1U
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:04:44 -0400
-Received: from [199.232.76.173] (port=47971 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQbCT-00079x-R7
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:04:41 -0400
-Received: from m13-93.163.com ([220.181.13.93]:35046)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <f22_storm@163.com>) id 1KQbCS-0002Dg-Nh
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:04:41 -0400
-Received: from 221.218.31.193 ( 221.218.31.193 [221.218.31.193] ) by
-	ajax-webmail-wmsvr93 (Coremail) ; Wed, 6 Aug 2008 12:19:18 +0800 (CST)
-Date: Wed, 6 Aug 2008 12:19:18 +0800 (CST)
-From: Albert <f22_storm@163.com>
-To: grub-devel@gnu.org
-Message-ID: <16894976.606971217996358418.JavaMail.coremail@bj163app93.163.com>
-In-Reply-To: <4898D7E5.2B9E34.12415@m12-73.163.com>
-References: <4898D7E5.2B9E34.12415@m12-73.163.com>
+	id 1KQbSz-0004Xz-6j
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:21:45 -0400
+Received: from [199.232.76.173] (port=50038 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQbSy-0004Xw-OT
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:21:44 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:30334)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KQbSy-0004R2-ET
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:21:44 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so828237tia.10
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 22:21:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=V6jZIRGnTLv67UZ26xGoJ54GLyRvcJBrTnZVqnVidr0=;
+	b=MqwhPA6oaEKvL4UEVnO64Sv+7SBhbwYP2a4WDnrqcna2GdhcjM8DBIrfbqw0wAQ4fF
+	7Pg8AQag5f++tcUJMvkV5rA/AeI0+ljBwMshxXe4YgWGVq77qMdL9RYKzD3KTayGlxE/
+	Ovjj9jA9tqVrVQvL5I2bagEAQnhDYIdS2jNwk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=dmywCiz57qGc1CRFcKetin8aloigzgIlPzugNnEptUpgxTjRzxmGaygZOqMOnYYJ84
+	M5p+jp4CV25Zd51MFs7OFg97nJ7JLliD7YX+pVfnW6dtrrE1GkaFi8fm2SwXRTUJjLrO
+	DQk+F/xXALYwnnRuKvUdZFVlFDnrr1Sb5QtuQ=
+Received: by 10.110.70.5 with SMTP id s5mr1994843tia.21.1218000102073;
+	Tue, 05 Aug 2008 22:21:42 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 22:21:42 -0700 (PDT)
+Message-ID: <ca0f59980808052221s77a61a2ct19df6d77bdd2f091@mail.gmail.com>
+Date: Wed, 6 Aug 2008 13:21:42 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <16894976.606971217996358418.JavaMail.coremail@bj163app93.163.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_162294_24256094.1217996358417"
-X-Originating-IP: [192.168.208.60 (221.218.31.193)]
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version XT_Ux_snapshot build
-	080718(5706.1785.1782) Copyright (c) 2002-2008 www.mailtech.cn 163com
-X-CM-SenderInfo: zisss2pwruzqqrwthudrp/xtbBcgNIV0gYsqyHegAAsd
-X-Coremail-Antispam: 1U50xBIdaVrnGkC62BYpTIE1TZKA3svLVAKvSnIqfZI6r4lFV
-	CF04k20xvEw2I207IF0wCS07vEb7Iv0xC_Jr1lV2xY6c02F40EFcxC0VAKzVAqx4xG6I80
-	ewCS07vEYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lV2xY6cIj6I8E87Iv67AKxVWUJVW8JwCS07
-	vE7I0Y64k_MIAIbVCY1Ik26cxK6x8YrwCS07vEc7Ca8VAvwVCFzxkY4VCF77xAMIAIbVCY
-	0x0Ix7I2Y4AK64vIr4UvcSsGvfC2KfnxnUU==
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-X-Greylist: delayed 2717 seconds by postgrey-1.27 at monty-python;
-	Wed, 06 Aug 2008 01:04:36 EDT
-Subject: `initrd' grub2's mods or not
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <4898D7E5.2B9E34.12415@m12-73.163.com>
+	<16894976.606971217996358418.JavaMail.coremail@bj163app93.163.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: `initrd' grub2's mods or not
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,24 +59,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 05:04:45 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 05:21:46 -0000
 
-------=_Part_162294_24256094.1217996358417
-Content-Type: text/plain; charset=gbk
-Content-Transfer-Encoding: 7bit
+On Wed, Aug 6, 2008 at 12:19 PM, Albert <f22_storm@163.com> wrote:
+> hi all,
+>
+>     i have an idea about loading grub2' file (.mod, fonts, images) from
+> disk: since core.img is the kernel why not make related stuffs into a
+> 'initrd' file? the reason is, so many files will be loaded from media, we
+> may need more time to do this from a cd/dvd.
+>
+>     is there any possible?
 
-hi all,
+Hi,
 
-    i have an idea about loading grub2' file (.mod, fonts, images) from disk: since core.img is the kernel why not make related stuffs into a 'initrd' file? the reason is, so many files will be loaded from media, we may need more time to do this from a cd/dvd.
+This function is already in grub2, it's called memdisk. The basic idea
+is that you can pack all the files you want into a archive file such
+as cpio or tar, then embed it in core.img. After startup, the files
+can be accessed with the (memdisk) device.
 
-    is there any possible?
-
-------=_Part_162294_24256094.1217996358417
-Content-Type: text/html; charset=gbk
-Content-Transfer-Encoding: 7bit
-
-hi all,<br><br>&nbsp;&nbsp;&nbsp; i have an idea about loading grub2' file (.mod, fonts, images) from disk: since core.img is the kernel why not make related stuffs into a 'initrd' file? the reason is, so many files will be loaded from media, we may need more time to do this from a cd/dvd.<br><br>&nbsp;&nbsp;&nbsp; is there any possible?<br>
-------=_Part_162294_24256094.1217996358417--
-
+-- 
+Bean
 
 
