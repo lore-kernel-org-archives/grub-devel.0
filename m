@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQo3u-0004Ht-V4
-	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:42 -0400
+	id 1KQp9o-0001Px-N6
+	for mharc-grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQo3t-0004EG-9E
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:41 -0400
+	id 1KQp9l-0001KP-3O
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQo3r-0004AW-BN
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:40 -0400
-Received: from [199.232.76.173] (port=37125 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQo3r-0004AK-7p
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:39 -0400
-Received: from mailout02.t-online.de ([194.25.134.17]:45029)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KQo3q-0005of-Km
-	for grub-devel@gnu.org; Wed, 06 Aug 2008 14:48:38 -0400
-Received: from fwd25.aul.t-online.de by mailout02.sul.t-online.de with smtp 
-	id 1KQo3o-0001b1-02; Wed, 06 Aug 2008 20:48:36 +0200
-Received: from [10.3.2.2]
-	(E3X9tvZHrhrFwox4ZSBMCres4T4Rw0JLwGcg1Adl45lDCauTSRXaJHgz+J6is0NwxO@[217.235.210.107])
-	by fwd25.aul.t-online.de
-	with esmtp id 1KQo3e-1umZpw0; Wed, 6 Aug 2008 20:48:26 +0200
-Message-ID: <4899F1F4.70906@t-online.de>
-Date: Wed, 06 Aug 2008 20:48:20 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	id 1KQp9h-0001F8-VH
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:47 -0400
+Received: from [199.232.76.173] (port=57842 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQp9h-0001Ej-Oz
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:45 -0400
+Received: from aybabtu.com ([69.60.117.155]:43240)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQp9h-0000Yf-79
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 15:58:45 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQp2E-0006hE-Rd
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 21:51:03 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KQp8b-0001qL-0C
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 21:57:37 +0200
+Date: Wed, 6 Aug 2008 21:57:36 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4888E3C5.9090707@t-online.de>
-	<4888E868.10404@t-online.de>	<20080725204222.GE18149@thorin>
-	<48922F66.4050803@t-online.de>	<48975C7B.7060803@t-online.de>
-	<20080804200002.GA28904@thorin>	<48976922.3090109@t-online.de>
-	<20080804214151.GB11798@thorin>	<489843F7.1070303@t-online.de>
-	<20080805200944.GB1113@thorin>
-In-Reply-To: <20080805200944.GB1113@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: E3X9tvZHrhrFwox4ZSBMCres4T4Rw0JLwGcg1Adl45lDCauTSRXaJHgz+J6is0NwxO
-X-TOI-MSGID: e495423a-7acb-489d-9ce4-5b78ce786924
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] update-grub for Cygwin
+Message-ID: <20080806195736.GA30755@thorin>
+References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
+	<20080806113530.GA2718@thorin>
+	<ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,31 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Aug 2008 18:48:41 -0000
+X-List-Received-Date: Wed, 06 Aug 2008 19:58:49 -0000
 
-Robert Millan wrote:
-> On Tue, Aug 05, 2008 at 02:13:43PM +0200, Christian Franke wrote:
->   
->>> Why not have the user write a custom entry then?  I think it clutters the
->>> user interface to add options for everything.  If a corner case (boot a non
->>> native disk, can't use os-prober) can be supported by creating a new config
->>> file, why not do that?  It was the whole reason for designing update-grub 
->>> to
->>> be easily extensible.
->>>       
->> Even with the new configuration parameter, user can still decide to 
->> leave the parameter unset and write a custom entry.
->>     
->
-> My concern is not with presenting too many options to the user, but with having
-> to support them.  In general, if a use case can be supported without adding a
-> new user option, I think it's much better not to add it.
->
->   
+On Wed, Aug 06, 2008 at 11:09:44PM +0800, Bean wrote:
+> On Wed, Aug 6, 2008 at 7:35 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > Can we make this portable by accessing 0x70 / 0x71 I/O ports instead?
+> 
+> Hi,
+> 
+> Good point. The new patch uses cmos to get datetime setting, it should
+> be generic among i386 platforms.
 
-OK. I committed the simplified version (no configuration parameter).
+Yep, this works on Coreboot as well (with the obvious i386-coreboot.rmk
+adjustment).  Nice work!
 
-Christian
+> +      grub_printf ("%d-%02d-%02d %02d:%02d:%02d %d\n",
+> +                   year, month, day, hour, min, sec, dow);
 
+Btw, the dow part looks weird when printed.  Without looking at the code,
+it's difficult to tell what that final number means.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
