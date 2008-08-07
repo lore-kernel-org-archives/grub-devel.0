@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRF1u-0006uy-7i
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 19:36:26 -0400
+	id 1KRF40-0007z4-Jg
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 19:38:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRF1s-0006u4-IH
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:36:24 -0400
+	id 1KRF3z-0007yb-56
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:38:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRF1o-0006py-DA
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:36:23 -0400
-Received: from [199.232.76.173] (port=36114 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRF1o-0006pf-2l
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:36:20 -0400
-Received: from aybabtu.com ([69.60.117.155]:48270)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KRF1n-0002kX-FH
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:36:19 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KREu5-0005Zr-N0
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 01:28:22 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KRF0X-0007bs-CR
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 01:35:01 +0200
-Date: Fri, 8 Aug 2008 01:35:01 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080807233501.GA29218@thorin>
+	id 1KRF3x-0007y4-8e
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:38:34 -0400
+Received: from [199.232.76.173] (port=36200 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRF3x-0007y1-4C
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:38:33 -0400
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27]:3218)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KRF3u-00032b-7e
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:38:31 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m77NcOdR011598
+	for <grub-devel@gnu.org>; Fri, 8 Aug 2008 01:38:25 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87vdycqw7z.fsf@xs4all.nl> <489B7EFD.1010701@t-online.de>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 08 Aug 2008 01:41:22 +0200
+In-Reply-To: <489B7EFD.1010701@t-online.de> (Christian Franke's message of
+	"Fri, 08 Aug 2008 01:02:21 +0200")
+Message-ID: <87r690qtp9.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="n8g4imXOkfNTN/H1"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: NEWS
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: NEWS update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,56 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 23:36:25 -0000
+X-List-Received-Date: Thu, 07 Aug 2008 23:38:35 -0000
 
+Christian Franke <Christian.Franke@t-online.de> writes:
 
---n8g4imXOkfNTN/H1
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> Marco Gerards wrote:
+>> I have just updated the NEWS file.  Can you please look at it to see
+>> if I forgot something important?
+>>
+>>
+> Builds & runs out-of-the-box on Cygwin?
 
+Good one, can you please add it if you have the time?  We can wait for
+more suggestions and add them as a batch :-)
 
-(sorry to break the thread)
+--
+Marco
 
-The os-prober item isn't accurate;  os-prober is an external utility GRUB
-interacts with.
-
-As for AT keyboard, there hasn't been any significant change on it other
-than new features.  In particular it's still not used on i386-pc.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---n8g4imXOkfNTN/H1
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="NEWS.diff"
-
-Index: NEWS
-===================================================================
---- NEWS	(revision 1795)
-+++ NEWS	(working copy)
-@@ -26,7 +26,7 @@
- * Create partmap.lst and use it to automatically load partition map
-   modules.
- 
--* Add os-prober that can add operating systems to the boot menu.
-+* update-grub can use os-prober to add operating systems to the boot menu.
- 
- * The ATA driver supports filesystems bigger than 2TB.
- 
-@@ -38,8 +38,6 @@
- 
- * Add new command `sleep'.
- 
--* Support for direct access to AT keyboards.
--
- * New utility `grub-fstest'.
- 
- New in 1.96 - 2008-02-03:
-
---n8g4imXOkfNTN/H1--
 
 
