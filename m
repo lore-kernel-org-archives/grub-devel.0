@@ -1,51 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRAve-0001ZR-Kc
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 15:13:42 -0400
+	id 1KRBPz-0006hd-0O
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 15:45:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRAvd-0001XJ-2P
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:13:41 -0400
+	id 1KRBPx-0006gl-5N
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:45:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRAvb-0001Uw-TM
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:13:40 -0400
-Received: from [199.232.76.173] (port=40369 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRAvb-0001Um-Qa
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:13:39 -0400
-Received: from aybabtu.com ([69.60.117.155]:43632)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KRAvb-0000kQ-U4
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:13:40 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KRAo5-0004qf-F8
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:05:53 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KRAuU-0001DZ-JD
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:12:30 +0200
-Date: Thu, 7 Aug 2008 21:12:30 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080807191230.GB4413@thorin>
-References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
-	<20080806113530.GA2718@thorin>
-	<ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>
-	<20080806195736.GA30755@thorin>
-	<ca0f59980808070105w56c4fd23uc0345c6bc2b6f8f5@mail.gmail.com>
-	<20080807102150.GB23424@thorin>
-	<ca0f59980808070419n4500babfh4fc5a2016b4199d2@mail.gmail.com>
-	<ca0f59980808071052h2c94ba23qa30057c934dd1545@mail.gmail.com>
-	<20080807111714.2b1f36e9@gibibit.com>
+	id 1KRBPv-0006fI-TL
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:45:00 -0400
+Received: from [199.232.76.173] (port=50645 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRBPv-0006f8-Np
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:44:59 -0400
+Received: from mailout03.t-online.de ([194.25.134.81]:55922)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KRBPv-0004uq-MJ
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:44:59 -0400
+Received: from fwd26.aul.t-online.de by mailout03.sul.t-online.de with smtp 
+	id 1KRBPs-0006Pb-00; Thu, 07 Aug 2008 21:44:56 +0200
+Received: from [10.3.2.2]
+	(G-f3rrZeZhpktDqiPZPOK-8+1VHD1sf3fxFwTzHmQfgvRTHfHBZTTBcpt8xpXeHwX7@[217.235.250.31])
+	by fwd26.aul.t-online.de
+	with esmtp id 1KRBPe-1YCdqi0; Thu, 7 Aug 2008 21:44:42 +0200
+Message-ID: <489B50AB.1040403@t-online.de>
+Date: Thu, 07 Aug 2008 21:44:43 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080807111714.2b1f36e9@gibibit.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] New command checktime
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <489B159A.2000106@t-online.de> <20080807161059.GB14153@thorin>
+In-Reply-To: <20080807161059.GB14153@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: G-f3rrZeZhpktDqiPZPOK-8+1VHD1sf3fxFwTzHmQfgvRTHfHBZTTBcpt8xpXeHwX7
+X-TOI-MSGID: 432e6def-e60b-4026-86d1-fd461d5c19f4
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Fix infinite loop in grub_pit_wait()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,56 +47,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 19:13:41 -0000
+X-List-Received-Date: Thu, 07 Aug 2008 19:45:01 -0000
 
-On Thu, Aug 07, 2008 at 11:17:14AM -0700, Colin D Bennett wrote:
-> I just have a couple of suggestions:
-> 
-> On Fri, 8 Aug 2008 01:52:07 +0800
-> Bean <bean123ch@gmail.com> wrote:
-> 
-> > On Thu, Aug 7, 2008 at 7:19 PM, Bean <bean123ch@gmail.com> wrote:
-> > 1.  date [MMDDhhmm[[CC]YY][.ss]]
-> > 
-> > Set/Display current datetime, to set date, The format is the same as
-> > the date command, you can also use - or : to seperate the numbers. For
-> > example:
-> > 
-> > date 0902
-> > Sep, 2.
-> > 
-> > date 10-05-13-15
-> > Oct 5, 13:15
-> 
-> I know the reason for using that format is to be compatible with the
-> Unix 'date' command, but I find it impossible to remember the arcane
-> format it accepts.
+Robert Millan wrote:
+> On Thu, Aug 07, 2008 at 05:32:42PM +0200, Christian Franke wrote:
+>   
+>> grub2 from current SVN hangs if run in VirtualPC, the problem was 
+>> introduced with 'svn diff -r 1779:1780'.
+>>     
+>
+> I'm not familiar with this part of the PIT interface;  why does it hang
+> only on VirtualPC?
+>
+>   
 
-We could have its --help include this "[MMDDhhmm[[CC]YY][.ss]]" boilerplate,
-like with gnu date.
+Possibly different BIOS init of 0x61? Or different implementation of the 
+legacy hardware, which IIRC looks like this:
 
-IMHO it's an advantage that the input for changing the date is defined
-simple instead of accepting lots of different layouts.  This means less code
-size, less complexity and also makes the commands more usable in scripts and
-such.
+.                 +-------+     /--------->0x61[5]
+.    ...--Clock-->| Timer |     |
+.0x61[0]---Gate-->|   2   |-Out-+->+---+
+.                 +-------+        | & |-->Speaker
+.0x61[1]-------------------------->+---+
 
-> > 2. crontab min hour day_of_month month day_of_week
-> 
-> This really doesn't allow you to edit a crontab, does it?  If not, is
-> there a more appropriate name we could use instead of 'crontab'?
-> Perhaps 'testdate' or something?
 
-I think it's good that it mentions crontab, since it basicaly works with
-that format, but I agree that it isn't consistent with the crontab command.
+Resulting values of "tsc_ticks_per_ms" (AMD 3.2@2Ghz):
 
-How about something that contains 'crontab' but isn't 'crontab'?  Like
-'test_crontab', 'crontab_check' or something like this?
+.           orig    with patch
+VMware:     ~1500    ~2000000
+VirtualBox: ~2000000 ~2000000
+VirtualPC:  hang     ~2000000
 
--- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+>> ...
+>> +  /* Disable timer2 gate and speaker.  */
+>> +  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
+>>  }
+>>     
+>
+> This doesn't AFAICT preserve the existing value of the timer2 gate and speaker.
+> I assume that is ok?
+>
+>   
+
+IMO yes. The timer state itself cannot be preserved, so it should be 
+safe to leave it disabled. To test, try If BIOS speaker output (echo -e 
+"\a") still works.
+
+
+> Thanks!
+>
+>   
+
+You're welcome.
+
+Patch committed.
+
+Christian
+
 
 
