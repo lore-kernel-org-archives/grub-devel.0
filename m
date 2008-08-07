@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRBRf-0008Gp-UH
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 15:46:47 -0400
+	id 1KRCJR-0000up-UA
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 16:42:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRBRe-0008E6-70
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:46:46 -0400
+	id 1KRCJP-0000s3-Po
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:42:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRBRb-00088v-NC
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:46:45 -0400
-Received: from [199.232.76.173] (port=41118 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRBRb-00088S-KB
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:46:43 -0400
-Received: from mailout04.t-online.de ([194.25.134.18]:60969)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KRBRb-0005NJ-Ap
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 15:46:43 -0400
-Received: from fwd28.aul.t-online.de by mailout04.sul.t-online.de with smtp 
-	id 1KRBRZ-0006S1-01; Thu, 07 Aug 2008 21:46:41 +0200
-Received: from [10.3.2.2]
-	(ZSLM30Z-QhxAzOhhf3humeN9TKwmdCwsiJyHymfD88ghrI2gPunLye3FEyv+28SwIx@[217.235.250.31])
-	by fwd28.aul.t-online.de
-	with esmtp id 1KRBRM-1pmwlc0; Thu, 7 Aug 2008 21:46:28 +0200
-Message-ID: <489B5114.7070201@t-online.de>
-Date: Thu, 07 Aug 2008 21:46:28 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+	id 1KRCJO-0000qx-Ss
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:42:19 -0400
+Received: from [199.232.76.173] (port=44536 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRCJO-0000qj-Gc
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:42:18 -0400
+Received: from norkia.v3.sk ([92.240.234.41]:42350 helo=norkia.kexik.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <lkundrak@v3.sk>) id 1KRCJO-000637-1g
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:42:18 -0400
+Received: from mail.netbsd.sk (localhost.localdomain [127.0.0.1])
+	by norkia.kexik.net (Postfix) with ESMTP id BEDF470001
+	for <grub-devel@gnu.org>; Thu,  7 Aug 2008 22:42:14 +0200 (CEST)
+Received: from 89.103.133.237 (SquirrelMail authenticated user lkundrak@v3.sk)
+	by mail.netbsd.sk with HTTP; Thu, 7 Aug 2008 16:42:14 -0400 (EDT)
+Message-ID: <39131.89.103.133.237.1218141734.squirrel@mail.netbsd.sk>
+Date: Thu, 7 Aug 2008 16:42:14 -0400 (EDT)
+From: lkundrak@v3.sk
+To: grub-devel@gnu.org
+User-Agent: SquirrelMail/1.4.8-4.0.1.el5.centos.2
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <489B159A.2000106@t-online.de> <87hc9wssed.fsf@xs4all.nl>
-In-Reply-To: <87hc9wssed.fsf@xs4all.nl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: ZSLM30Z-QhxAzOhhf3humeN9TKwmdCwsiJyHymfD88ghrI2gPunLye3FEyv+28SwIx
-X-TOI-MSGID: b226d576-fdc2-4959-b62f-260f3e9ea3af
+Content-Type: text/plain;charset=iso-8859-1
+X-Priority: 3 (Normal)
+Importance: Normal
+Content-Transfer-Encoding: quoted-printable
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix infinite loop in grub_pit_wait()
+Subject: [PATCH] Do not mess with libc's prototypes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,31 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 19:46:46 -0000
+X-List-Received-Date: Thu, 07 Aug 2008 20:42:20 -0000
 
-Marco Gerards wrote:
-> Christian Franke <Christian.Franke@t-online.de> writes:
->
-> ...
->> 	(grub_pit_wait): Add enable/disable of the timer2 gate
->> 	bit of port 0x61. This fixes a possible infinite loop.
->>     
->
-> Small nitpick: use a double space
->
->   
->> ...
->> +
->> +  /* Disable timer2 gate and speaker.  */
->> +  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
->>     
-> These lines are too long, please break them properly.
->
->   
+According to POSIX memmove and memcpy can actually be macros or whatever
+(IIRC). We'd better not play with those in code that uses libc's headers
+and is to be linked with libc.
 
-Included in commit. Thanks.
+2008-08-07  Lubomir Rintel  <lkundrak@v3.sk>
 
-Christian
+        * include/grub/misc.h: Surround memmove and memcpy prototypes wit=
+h
+#ifndef GRUB_UTIL
+
+Index: include/grub/misc.h
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+--- include/grub/misc.h (revision 1791)
++++ include/grub/misc.h (working copy)
+@@ -39,8 +39,10 @@
+ char *EXPORT_FUNC(grub_strncat) (char *dest, const char *src, int c);
+
+ /* Prototypes for aliases.  */
++#ifndef GRUB_UTIL
+ void *EXPORT_FUNC(memmove) (void *dest, const void *src, grub_size_t n);
+ void *EXPORT_FUNC(memcpy) (void *dest, const void *src, grub_size_t n);
++#endif
+
+ int EXPORT_FUNC(grub_memcmp) (const void *s1, const void *s2, grub_size_=
+t
+n);
+ int EXPORT_FUNC(grub_strcmp) (const char *s1, const char *s2);
 
 
 
