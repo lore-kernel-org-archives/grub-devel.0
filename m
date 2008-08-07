@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KR6bC-0004J9-7J
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 10:36:18 -0400
+	id 1KR7U7-0003Zd-CZ
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KR6bA-0004IS-A9
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 10:36:16 -0400
+	id 1KR7U4-0003WI-SG
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KR6b8-0004Hf-Gk
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 10:36:15 -0400
-Received: from [199.232.76.173] (port=33357 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KR6b8-0004Hb-Df
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 10:36:14 -0400
-Received: from aybabtu.com ([69.60.117.155]:44783)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KR6b7-0000wd-J1
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 10:36:13 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KR6Tc-00048Y-QJ
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:28:29 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KR6a2-0006S0-Iu
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 16:35:06 +0200
-Date: Thu, 7 Aug 2008 16:35:06 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080807143506.GA16062@thorin>
-References: <20080807123934.GA11577@thorin> <489AEE76.4020801@coresystems.de>
+	id 1KR7U1-0003T0-Fc
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:00 -0400
+Received: from [199.232.76.173] (port=52355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KR7U1-0003Sr-8E
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:32:57 -0400
+Received: from mailout04.t-online.de ([194.25.134.18]:59233)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KR7U0-0001QE-Qm
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:32:57 -0400
+Received: from fwd33.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1KR7Tz-0001Hl-03; Thu, 07 Aug 2008 17:32:55 +0200
+Received: from [10.3.2.2]
+	(XYESz0ZSwhobww5Wazq9M2HcW4ktsAHg+a+O4LEbg3l9UYyGnQY9q8hbNMKMxiTwIm@[217.235.235.41])
+	by fwd33.aul.t-online.de
+	with esmtp id 1KR7Tn-04TSLY0; Thu, 7 Aug 2008 17:32:43 +0200
+Message-ID: <489B159A.2000106@t-online.de>
+Date: Thu, 07 Aug 2008 17:32:42 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <489AEE76.4020801@coresystems.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: equivalent of cvsignore?
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------010606020906090409000404"
+X-ID: XYESz0ZSwhobww5Wazq9M2HcW4ktsAHg+a+O4LEbg3l9UYyGnQY9q8hbNMKMxiTwIm
+X-TOI-MSGID: 0bed326a-39ce-4ac5-b775-0484abfc2bca
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Fix infinite loop in grub_pit_wait()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,25 +44,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 14:36:16 -0000
+X-List-Received-Date: Thu, 07 Aug 2008 15:33:01 -0000
 
-On Thu, Aug 07, 2008 at 02:45:42PM +0200, Stefan Reinauer wrote:
-> You need to do this via the svn property svn:ignore. See
-> http://svnbook.red-bean.com/nightly/de/svn.advanced.props.html
+This is a multi-part message in MIME format.
+--------------010606020906090409000404
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thanks, this did the trick.
+grub2 from current SVN hangs if run in VirtualPC, the problem was 
+introduced with 'svn diff -r 1779:1780'.
 
-For the record, when adding new files the magic is:
+Here is a proposed fix.
 
-  svn propedit svn:ignore .
+Christian
 
-then commit as usual (. will be registered as a modified file).
+2008-08-07  Christian Franke  <franke@computer.org>
 
--- 
-Robert Millan
+	* kern/i386/pit.c (TIMER2_SPEAKER): New define.
+	(TIMER2_GATE): Likewise.
+	(grub_pit_wait): Add enable/disable of the timer2 gate
+	bit of port 0x61. This fixes a possible infinite loop.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+
+
+--------------010606020906090409000404
+Content-Type: text/x-diff;
+ name="grub2-pit-gate.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-pit-gate.patch"
+
+diff --git a/kern/i386/pit.c b/kern/i386/pit.c
+index d0a6eda..a3fab26 100644
+--- a/kern/i386/pit.c
++++ b/kern/i386/pit.c
+@@ -28,13 +28,26 @@
+ #define TIMER_ENABLE_LSB	0x20
+ #define TIMER_ENABLE_MSB	0x10
+ #define TIMER2_LATCH		0x20
++#define TIMER2_SPEAKER		0x02
++#define TIMER2_GATE		0x01
+ 
+ void
+ grub_pit_wait (grub_uint16_t tics)
+ {
++  /* Disable timer2 gate and speaker.  */
++  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
++
++  /* Set tics.  */
+   grub_outb (TIMER2_SELECT | TIMER_ENABLE_LSB | TIMER_ENABLE_MSB, TIMER_REG_COMMAND);
+   grub_outb (tics & 0xff, TIMER2_REG_CONTROL);
+   grub_outb (tics >> 8, TIMER2_REG_CONTROL);
+ 
++  /* Enable timer2 gate, keep speaker disabled.  */
++  grub_outb ((grub_inb (TIMER2_REG_LATCH) & ~ TIMER2_SPEAKER) | TIMER2_GATE, TIMER2_REG_LATCH);
++
++  /* Wait.  */
+   while ((grub_inb (TIMER2_REG_LATCH) & TIMER2_LATCH) == 0x00);
++
++  /* Disable timer2 gate and speaker.  */
++  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
+ }
+
+--------------010606020906090409000404--
 
 
