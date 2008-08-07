@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KR7U7-0003Zd-CZ
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:03 -0400
+	id 1KR7mN-0003Uk-3T
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 11:51:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KR7U4-0003WI-SG
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:00 -0400
+	id 1KR7mK-0003QA-LJ
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:51:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KR7U1-0003T0-Fc
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:33:00 -0400
-Received: from [199.232.76.173] (port=52355 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KR7U1-0003Sr-8E
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:32:57 -0400
-Received: from mailout04.t-online.de ([194.25.134.18]:59233)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KR7U0-0001QE-Qm
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:32:57 -0400
-Received: from fwd33.aul.t-online.de by mailout04.sul.t-online.de with smtp 
-	id 1KR7Tz-0001Hl-03; Thu, 07 Aug 2008 17:32:55 +0200
-Received: from [10.3.2.2]
-	(XYESz0ZSwhobww5Wazq9M2HcW4ktsAHg+a+O4LEbg3l9UYyGnQY9q8hbNMKMxiTwIm@[217.235.235.41])
-	by fwd33.aul.t-online.de
-	with esmtp id 1KR7Tn-04TSLY0; Thu, 7 Aug 2008 17:32:43 +0200
-Message-ID: <489B159A.2000106@t-online.de>
-Date: Thu, 07 Aug 2008 17:32:42 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------010606020906090409000404"
-X-ID: XYESz0ZSwhobww5Wazq9M2HcW4ktsAHg+a+O4LEbg3l9UYyGnQY9q8hbNMKMxiTwIm
-X-TOI-MSGID: 0bed326a-39ce-4ac5-b775-0484abfc2bca
+	id 1KR7mJ-0003OY-Mk
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:51:52 -0400
+Received: from [199.232.76.173] (port=51214 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KR7mJ-0003OO-JJ
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:51:51 -0400
+Received: from gateway15.websitewelcome.com ([69.41.245.9]:40621)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KR7mJ-0003jZ-2h
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 11:51:51 -0400
+Received: (qmail 24272 invoked from network); 7 Aug 2008 15:58:18 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway15.websitewelcome.com with SMTP; 7 Aug 2008 15:58:18 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:48035
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KR7mE-0003G0-QN
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 10:51:46 -0500
+Date: Thu, 7 Aug 2008 08:50:45 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080807085045.4afa096f@gibibit.com>
+In-Reply-To: <1218094642.4021.7.camel@fz.local>
+References: <20080805074229.3e5862c5@gibibit.com>
+	<20080805201403.GD1113@thorin>
+	<20080805135021.55c9a2e8@gibibit.com>
+	<20080805215402.GA4756@thorin> <1218094642.4021.7.camel@fz.local>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Fix infinite loop in grub_pit_wait()
+Subject: Re: [PATCH][RFC] gdb support in GRUB build system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,68 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 15:33:01 -0000
+X-List-Received-Date: Thu, 07 Aug 2008 15:51:53 -0000
 
-This is a multi-part message in MIME format.
---------------010606020906090409000404
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+On Thu, 07 Aug 2008 09:37:22 +0200
+Felix Zielcke <fzielcke@z-51.de> wrote:
 
-grub2 from current SVN hangs if run in VirtualPC, the problem was 
-introduced with 'svn diff -r 1779:1780'.
+> Am Dienstag, den 05.08.2008, 23:54 +0200 schrieb Robert Millan:
+> > On Tue, Aug 05, 2008 at 01:50:21PM -0700, Colin D Bennett wrote:
+> > > In that case, should --enable-debug be the default, or
+> > > --disable-debug?
+> > 
+> > I'd prefer to disable debug as default.  What do others think?
+> > 
+> Have it disabled by default.
+> I don't think it's useful to have them for everyone i.e. the average
+> user.
 
-Here is a proposed fix.
+I agree that having debug info for the installed GRUB is not helpful,
+especially for the general end-user.  So files installed by the GRUB
+install process certainly don't need debugging symbols.
 
-Christian
+My concern was only to generate the required symbol information at
+build time, not to install it for a real GRUB install, or to package
+these files for distribution in .rpm, .deb, etc.
 
-2008-08-07  Christian Franke  <franke@computer.org>
+I don't really care if it's the default or not since I can simply
+choose my configure options as necessary for the task at hand.  If I
+have a debugging situation, then I can rebuild with debug info, since
+I'd have to re-start the GRUB/QEMU session anyway to begin debugging.
+(And I don't use the ridiculously slow QEMU for most stuff anyway.)
 
-	* kern/i386/pit.c (TIMER2_SPEAKER): New define.
-	(TIMER2_GATE): Likewise.
-	(grub_pit_wait): Add enable/disable of the timer2 gate
-	bit of port 0x61. This fixes a possible infinite loop.
+> Having debug symbols in the userland tools could be maybe a bit useful
+> for example in the case of the grub-probe segfault I experienced on my
+> mdraid experiments.
 
+True, in that case it makes sense to include debug info (if a
+distro's other packages include it), since a core dump could be used to
+debug, or if core dumps aren't enabled, then you could simply re-run it
+with 'gdb grub-probe' to try to recreate the problem.  This doesn't
+require the whole QEMU virtual machine situation that debugging the
+GRUB boot loader itself requires.
 
-
---------------010606020906090409000404
-Content-Type: text/x-diff;
- name="grub2-pit-gate.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-pit-gate.patch"
-
-diff --git a/kern/i386/pit.c b/kern/i386/pit.c
-index d0a6eda..a3fab26 100644
---- a/kern/i386/pit.c
-+++ b/kern/i386/pit.c
-@@ -28,13 +28,26 @@
- #define TIMER_ENABLE_LSB	0x20
- #define TIMER_ENABLE_MSB	0x10
- #define TIMER2_LATCH		0x20
-+#define TIMER2_SPEAKER		0x02
-+#define TIMER2_GATE		0x01
- 
- void
- grub_pit_wait (grub_uint16_t tics)
- {
-+  /* Disable timer2 gate and speaker.  */
-+  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
-+
-+  /* Set tics.  */
-   grub_outb (TIMER2_SELECT | TIMER_ENABLE_LSB | TIMER_ENABLE_MSB, TIMER_REG_COMMAND);
-   grub_outb (tics & 0xff, TIMER2_REG_CONTROL);
-   grub_outb (tics >> 8, TIMER2_REG_CONTROL);
- 
-+  /* Enable timer2 gate, keep speaker disabled.  */
-+  grub_outb ((grub_inb (TIMER2_REG_LATCH) & ~ TIMER2_SPEAKER) | TIMER2_GATE, TIMER2_REG_LATCH);
-+
-+  /* Wait.  */
-   while ((grub_inb (TIMER2_REG_LATCH) & TIMER2_LATCH) == 0x00);
-+
-+  /* Disable timer2 gate and speaker.  */
-+  grub_outb (grub_inb (TIMER2_REG_LATCH) & ~ (TIMER2_SPEAKER | TIMER2_GATE), TIMER2_REG_LATCH);
- }
-
---------------010606020906090409000404--
+Regards,
+Colin
 
 
