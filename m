@@ -1,51 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRPFI-0002Hm-Sx
-	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 06:30:57 -0400
+	id 1KRPKi-0003x1-Nd
+	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRPFC-0002Fx-Am
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:30:50 -0400
+	id 1KRPKg-0003vh-I9
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRPF7-0002F0-L7
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:30:47 -0400
-Received: from [199.232.76.173] (port=39187 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRPF6-0002Ej-5o
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:30:44 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:13693)
+	id 1KRPKe-0003uZ-Kp
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:29 -0400
+Received: from [199.232.76.173] (port=58497 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRPKd-0003uD-Pb
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:27 -0400
+Received: from mailout04.t-online.de ([194.25.134.18]:50031)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KRPF6-0000fx-5J
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:30:44 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so467009tia.10
-	for <grub-devel@gnu.org>; Fri, 08 Aug 2008 03:30:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=fZIDsNydCmdHLd4gn8eFFf9Lunf1xleVUBr4xMTiWvg=;
-	b=cb/MLL9bgUtzrT/HoVHnQKB7yfsZ18l4hCdeB/2PaHecFBzJIoWbzJAMvUkK9hnZUe
-	KOilRrwbYtI2thXsCrInzWJzlLFsi2a4/bSSADQK+IUPvCdYWE9sbI6jYltJV24nvaL3
-	ST8c0kGvtF9EPBn9qLWOMUYqwo0mmXCiuPAFM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Qdvi6kVVzY4taO8zGGMC9ctSgpdjtnKD2IAUlfeqdKITA9DS/TCKxP2rHu7zaNBECJ
-	kVy1pRPyJWH9yNM3h229vDoSlaxTM+OPji8eU7N0Ua2gvfKjO94KAs/37FG2oDm2iLaY
-	ccGFrynEkYkAwWyOrJQ7robC6i2JxF1wenq5k=
-Received: by 10.110.109.12 with SMTP id h12mr5513509tic.34.1218191441350;
-	Fri, 08 Aug 2008 03:30:41 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 8 Aug 2008 03:30:41 -0700 (PDT)
-Message-ID: <ca0f59980808080330q504cafcag7d2ecd7dcf2a1f90@mail.gmail.com>
-Date: Fri, 8 Aug 2008 18:30:41 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <675279.90397.qm@web31601.mail.mud.yahoo.com>
+	(envelope-from <Christian.Franke@t-online.de>) id 1KRPKe-0001gj-7u
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:28 -0400
+Received: from fwd27.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1KRPKb-0003hf-04; Fri, 08 Aug 2008 12:36:25 +0200
+Received: from [10.3.2.2]
+	(Zk-+p8ZUwhxU-QAZlFEAosQaQQpQ2uFXF6aKWmJNY0Z1ylM53Xw1Lp7tXcNyrGKg-v@[217.235.232.131])
+	by fwd27.aul.t-online.de
+	with esmtp id 1KRPKM-1eFiYi0; Fri, 8 Aug 2008 12:36:10 +0200
+Message-ID: <489C219A.3000900@t-online.de>
+Date: Fri, 08 Aug 2008 12:36:10 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <675279.90397.qm@web31601.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Windows boot
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <g7h257$r1l$1@ger.gmane.org>
+In-Reply-To: <g7h257$r1l$1@ger.gmane.org>
+Content-Type: multipart/mixed; boundary="------------080203030600070407020808"
+X-ID: Zk-+p8ZUwhxU-QAZlFEAosQaQQpQ2uFXF6aKWmJNY0Z1ylM53Xw1Lp7tXcNyrGKg-v
+X-TOI-MSGID: d3111c60-5164-4244-bccb-de6b1c2ba5db
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: bug: cygwin support breaks cross compiles on cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,62 +46,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Aug 2008 10:30:52 -0000
+X-List-Received-Date: Fri, 08 Aug 2008 10:36:30 -0000
 
-On Fri, Aug 8, 2008 at 2:50 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
+This is a multi-part message in MIME format.
+--------------080203030600070407020808
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Patrick Georgi wrote:
 > Hi,
 >
-> Thanks,let me have a look at the chainloader command in grub2 and in legacy
-> grub.
+> I used cygwin to build grub2/i386-coreboot using an i386-elf cross 
+> compiler. unfortunately the test in configure only looks for the host 
+> platform and enables pe2elf in that case, even though my compiler 
+> emits ELF already.
 >
-> Could you let me know the issue which you faced in the chainloader command.
+> my workaround is to just change that test (there's no OS cyg_win), but 
+> of course that's no permanent solution.
+> Bean proposed on IRC to look if the target compiler emits PE, and 
+> enable pe2elf based on that.
+>
+>
+Thanks for the info.
 
-Hi,
+A simple fix is probably a test for target_os also, please try attached 
+patch (and re-run autoconf).
 
-The problem is in loader/i386/pc/chainloader.c (grub_chainloader_cmd):
+Christian
 
-  /* Obtain the partition table from the root device.  */
-  dev = grub_device_open (0);
-  if (dev)
-    {
-      grub_disk_t disk = dev->disk;
 
-      if (disk)
-	{
-	  grub_partition_t p = disk->partition;
-	
-	  /* In i386-pc, the id is equal to the BIOS drive number.  */
-	  drive = (int) disk->id;
+--------------080203030600070407020808
+Content-Type: text/x-diff;
+ name="grub2-configure.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-configure.patch"
 
-	  if (p)
-	    {
-	      grub_disk_read (disk, p->offset, 446, 64,
-			      (char *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);
-	      part_addr = (void *) (GRUB_MEMORY_MACHINE_PART_TABLE_ADDR
-				    + (p->index << 4));
-	    }
-	}
+diff --git a/configure.ac b/configure.ac
+index 7a5938a..41e08f1 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -206,9 +206,10 @@ AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
+ 
+ # For platforms where ELF is not the default link format.
+ AC_MSG_CHECKING([for command to convert module to ELF format])
+-if test "$host_os" = cygwin; then
+-  TARGET_OBJ2ELF='grub-pe2elf.exe'
+-fi
++case "${host_os}:${target_os}" in
++  cygwin:cygwin) TARGET_OBJ2ELF='grub-pe2elf.exe' ;;
++  *) ;;
++esac
+ AC_SUBST(TARGET_OBJ2ELF)
+ AC_MSG_RESULT([$TARGET_OBJ2ELF])
+ 
 
-      grub_device_close (dev);
-    }
-
-p->offset is the offset of the start of the partition, but actually,
-we need to read the sector that contain the partition table, which is
-the mbr for primary. But replace p->offset with 0 doesn't fix this, as
-grub_disk_read is related to the beginning of partition, not the disk.
-You need to use the low level api:
-
-disk->dev->read (disk, 0, 1, (char *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);
-
-But this fix only apply to primary partition, for logical partition,
-the partition table is not in mbr, and this quick patch doesn't work.
-But I remember someone send a patch to allow for loading of syslinux
-in logical partition, you can search the list if you're interested.
-
-BTW, if this doesn't work, you can try loadbin. It can be used to
-chainload ntldr/bootmgr directly.
-
--- 
-Bean
+--------------080203030600070407020808--
 
 
