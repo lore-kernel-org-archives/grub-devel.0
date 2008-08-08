@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRPKi-0003x1-Nd
-	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:32 -0400
+	id 1KRPs3-0004Eg-0O
+	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 07:10:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRPKg-0003vh-I9
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:30 -0400
+	id 1KRPs0-0004Eb-Q7
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 07:10:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRPKe-0003uZ-Kp
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:29 -0400
-Received: from [199.232.76.173] (port=58497 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRPKd-0003uD-Pb
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:27 -0400
-Received: from mailout04.t-online.de ([194.25.134.18]:50031)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KRPKe-0001gj-7u
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:36:28 -0400
-Received: from fwd27.aul.t-online.de by mailout04.sul.t-online.de with smtp 
-	id 1KRPKb-0003hf-04; Fri, 08 Aug 2008 12:36:25 +0200
-Received: from [10.3.2.2]
-	(Zk-+p8ZUwhxU-QAZlFEAosQaQQpQ2uFXF6aKWmJNY0Z1ylM53Xw1Lp7tXcNyrGKg-v@[217.235.232.131])
-	by fwd27.aul.t-online.de
-	with esmtp id 1KRPKM-1eFiYi0; Fri, 8 Aug 2008 12:36:10 +0200
-Message-ID: <489C219A.3000900@t-online.de>
-Date: Fri, 08 Aug 2008 12:36:10 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	id 1KRPrx-0004E8-21
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 07:10:56 -0400
+Received: from [199.232.76.173] (port=42922 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRPrw-0004E0-Rf
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 07:10:52 -0400
+Received: from aybabtu.com ([69.60.117.155]:44500)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KRPrw-0007Ep-Bi
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 07:10:52 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KRPkM-0007RT-5N
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 13:03:02 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KRPqo-0003iH-Nm
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 13:09:42 +0200
+Date: Fri, 8 Aug 2008 13:09:42 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080808110942.GA14136@thorin>
 References: <g7h257$r1l$1@ger.gmane.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <g7h257$r1l$1@ger.gmane.org>
-Content-Type: multipart/mixed; boundary="------------080203030600070407020808"
-X-ID: Zk-+p8ZUwhxU-QAZlFEAosQaQQpQ2uFXF6aKWmJNY0Z1ylM53Xw1Lp7tXcNyrGKg-v
-X-TOI-MSGID: d3111c60-5164-4244-bccb-de6b1c2ba5db
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: bug: cygwin support breaks cross compiles on cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,61 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Aug 2008 10:36:30 -0000
+X-List-Received-Date: Fri, 08 Aug 2008 11:10:57 -0000
 
-This is a multi-part message in MIME format.
---------------080203030600070407020808
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
-
-Patrick Georgi wrote:
+On Fri, Aug 08, 2008 at 11:03:49AM +0200, Patrick Georgi wrote:
 > Hi,
->
+> 
 > I used cygwin to build grub2/i386-coreboot using an i386-elf cross 
 > compiler. unfortunately the test in configure only looks for the host 
-> platform and enables pe2elf in that case, even though my compiler 
-> emits ELF already.
->
+> platform and enables pe2elf in that case, even though my compiler emits 
+> ELF already.
+> 
 > my workaround is to just change that test (there's no OS cyg_win), but 
 > of course that's no permanent solution.
-> Bean proposed on IRC to look if the target compiler emits PE, and 
-> enable pe2elf based on that.
->
->
-Thanks for the info.
+> Bean proposed on IRC to look if the target compiler emits PE, and enable 
+> pe2elf based on that.
 
-A simple fix is probably a test for target_os also, please try attached 
-patch (and re-run autoconf).
+I have observed that grub-pe2elf is included even in native builds for ELF
+platforms.  Perhaps this is caused by the same bug?
 
-Christian
+-- 
+Robert Millan
 
-
---------------080203030600070407020808
-Content-Type: text/x-diff;
- name="grub2-configure.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-configure.patch"
-
-diff --git a/configure.ac b/configure.ac
-index 7a5938a..41e08f1 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -206,9 +206,10 @@ AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
- 
- # For platforms where ELF is not the default link format.
- AC_MSG_CHECKING([for command to convert module to ELF format])
--if test "$host_os" = cygwin; then
--  TARGET_OBJ2ELF='grub-pe2elf.exe'
--fi
-+case "${host_os}:${target_os}" in
-+  cygwin:cygwin) TARGET_OBJ2ELF='grub-pe2elf.exe' ;;
-+  *) ;;
-+esac
- AC_SUBST(TARGET_OBJ2ELF)
- AC_MSG_RESULT([$TARGET_OBJ2ELF])
- 
-
---------------080203030600070407020808--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
