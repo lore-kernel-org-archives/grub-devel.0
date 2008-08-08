@@ -1,43 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRFEe-0004U9-1n
-	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 19:49:36 -0400
+	id 1KRHG1-0006oh-5V
+	for mharc-grub-devel@gnu.org; Thu, 07 Aug 2008 21:59:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRFEc-0004Sg-EE
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:49:34 -0400
+	id 1KRHFy-0006kj-O9
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:59:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRFEZ-0004Rc-2g
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:49:34 -0400
-Received: from [199.232.76.173] (port=57901 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRFEY-0004RM-MU
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:49:30 -0400
-Received: from aybabtu.com ([69.60.117.155]:33838)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KRFEW-0004UU-TB
-	for grub-devel@gnu.org; Thu, 07 Aug 2008 19:49:30 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KRF6u-0005ak-O8
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 01:41:39 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KRFDA-00011r-Sf
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 01:48:04 +0200
-Date: Fri, 8 Aug 2008 01:48:04 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080807234804.GA3944@thorin>
-References: <20080805235450.GA7453@thorin>
+	id 1KRHFu-0006cE-1Y
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:59:05 -0400
+Received: from [199.232.76.173] (port=43511 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRHFt-0006c6-UQ
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:59:01 -0400
+Received: from web31605.mail.mud.yahoo.com ([68.142.198.151]:34834)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <viswesh_vichu@yahoo.com>) id 1KRHFs-0002zv-Fy
+	for grub-devel@gnu.org; Thu, 07 Aug 2008 21:59:01 -0400
+Received: (qmail 46336 invoked by uid 60001); 8 Aug 2008 01:58:55 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
+	b=6NgvWplcvwAVr9ayCDsrAca092E+WuMSGqADYnyXOfHxbVAFQPmRO7Ngz6PT8Ur9FdBjYybt5O11VWiH9zma6N8UYEv8ADi33RClOj2VIccJE6uA/+hVXhvB0Rfj4I0c3H5tCsLnab9AXfI+a8mvwtxYbrpoA6AZ6SFfxpdwVmM=;
+Received: from [122.167.211.176] by web31605.mail.mud.yahoo.com via HTTP;
+	Thu, 07 Aug 2008 18:58:54 PDT
+X-Mailer: YahooMailRC/1042.48 YahooMailWebService/0.7.218
+Date: Thu, 7 Aug 2008 18:58:54 -0700 (PDT)
+From: Viswesh S <viswesh_vichu@yahoo.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080805235450.GA7453@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] use grub_get_time_ms() instead of grub_get_rtc()
+Content-Type: multipart/alternative; boundary="0-718810247-1218160734=:43725"
+Message-ID: <2444.43725.qm@web31605.mail.mud.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Windows boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,173 +41,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Aug 2008 23:49:34 -0000
+X-List-Received-Date: Fri, 08 Aug 2008 01:59:07 -0000
 
+--0-718810247-1218160734=:43725
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Committed.
+=0A=0A=0A=0A----- Original Message ----=0AFrom: Javier Mart=C3=ADn <lordhab=
+bit@gmail.com>=0ATo: The development of GRUB 2 <grub-devel@gnu.org>=0ASent:=
+ Friday, 8 August, 2008 3:56:35 AM=0ASubject: Re: Windows boot=0A=0AHi agai=
+n,=0A=0A2008/8/7 Viswesh S <viswesh_vichu@yahoo.com>:=0A> Hi,=0A>=0A> I ins=
+talled ubuntu in the same harddisk(hda) as windows.=0A>=0A> After installin=
+g ubuntu, using grub legacy, I was able to log in to windows,=0A> using the=
+ entries, rootnoverify and chainloader +1.=0A>=0A> But when I install grub2=
+ and then modify the grub.cfg with the following,=0A> statements, it is not=
+ working, says ...A disk read error occurred ,Press=0A> Ctrl+Alt+Del .=0A>=
+=0A> This is my grub.cfg=0A>=0A> menuentry "Windows" {=0A>=C2=A0 =C2=A0 set=
+ root=3D(hd0,3)=0A>=C2=A0 =C2=A0 chainloader +1=0A>=0A> }=0A>=0A> My window=
+s file sytem is in NTFS and not vfat=0A>=0A> One more thing to check with i=
+s, the need of ntfs mod present as part of=0A> grub2.So where exactly that =
+is getting used,though I have tried to load the=0A> module ntfs and ntfscom=
+p in grub using insmod in grub menu,...but no=0A> positive results.=0AThe F=
+S only matters if you try to access files on the volume, but=0Achainloader =
+just reads raw sectors from disk, so the FS module does=0Anot matter: you c=
+ould have an SFS partition for the sake of it and it=0Awould work if the su=
+perblock was executable.=0A>=0A> What might be in grub2, which prevents win=
+dows to boot.=0AHmm... you could try booting (hd1) instead of (hd1,1), i.e.=
+ Windows'=0AMBR instead of its boot sector directly. I'll be back in town t=
+omorrow=0Anight and then I'll be able to look at my own GRUB config file, b=
+ut=0AWindows has always been a wild beast to master. For the record, my=0At=
+ests were with Windows XP Home in an Athlon X2 and with Windows XP=0Ax64 on=
+ an Athlon 64. Thus, I don't know if Intel CPUs triple-fault on=0Amy code (=
+improbable, because it runs on QEMU) or if Windows Vista=0A(which has a cha=
+nged boot process) works with it.=0AHi,=0AWindows I am trying to boot is Wi=
+ndows Server 2003, but anyway that doesnt matter, as from legacy grub,I am =
+able to boot.This makes it more interesting, as I feel we are missing some =
+small intricacy in grub2 in this case.=0ALet me also have a look.=0AViswesh=
+=0A=0A>=0A> Viswesh=0A>=0A>=0A> ________________________________=0A> Unlimi=
+ted freedom, unlimited storage. Get it now=0A> ____________________________=
+___________________=0A> Grub-devel mailing list=0A> Grub-devel@gnu.org=0A> =
+http://lists.gnu.org/mailman/listinfo/grub-devel=0A>=0A>=0A=0A=0A__________=
+_____________________________________=0AGrub-devel mailing list=0AGrub-deve=
+l@gnu.org=0Ahttp://lists.gnu.org/mailman/listinfo/grub-devel=0A=0A=0A=0A   =
+   Check out the all-new face of Yahoo! India. Go to http://in.yahoo.com/
+--0-718810247-1218160734=:43725
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Aug 06, 2008 at 01:54:50AM +0200, Robert Millan wrote:
-> 
-> This replaces usage of grub_get_rtc() with grub_get_time_ms() in a few places
-> throurough the code.  Aside from the gained precision, it also permits that
-> functionality to work on Coreboot.
-> 
-> -- 
-> Robert Millan
-> 
->   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->   how) you may access your data; but nobody's threatening your freedom: we
->   still allow you to remove your data and not access it at all."
-
-> 2008-08-06  Robert Millan  <rmh@aybabtu.com>
-> 
-> 	* kern/disk.c: Replace `<grub/machine/time.h>' with `<grub/time.h>'.
-> 	(grub_last_time): Change type to grub_uint64_t.
-> 	(grub_disk_open): Migrate code from to using grub_get_time_ms().
-> 	(grub_disk_close): Likewise.
-> 
-> 	* normal/menu.c: Replace `<grub/machine/time.h>' with `<grub/time.h>'.
-> 	(run_menu): Migrate code from to using grub_get_time_ms().
-> 
-> 	* util/misc.c (grub_get_time_ms): New function.
-> 
-> Index: kern/disk.c
-> ===================================================================
-> --- kern/disk.c	(revision 1780)
-> +++ kern/disk.c	(working copy)
-> @@ -22,13 +22,13 @@
->  #include <grub/types.h>
->  #include <grub/partition.h>
->  #include <grub/misc.h>
-> -#include <grub/machine/time.h>
-> +#include <grub/time.h>
->  #include <grub/file.h>
->  
->  #define	GRUB_CACHE_TIMEOUT	2
->  
->  /* The last time the disk was used.  */
-> -static unsigned long grub_last_time = 0;
-> +static grub_uint64_t grub_last_time = 0;
->  
->  
->  /* Disk cache.  */
-> @@ -215,7 +215,7 @@
->    grub_disk_t disk;
->    grub_disk_dev_t dev;
->    char *raw = (char *) name;
-> -  unsigned long current_time;
-> +  grub_uint64_t current_time;
->  
->    grub_dprintf ("disk", "Opening `%s'...\n", name);
->  
-> @@ -280,10 +280,10 @@
->  
->    /* The cache will be invalidated about 2 seconds after a device was
->       closed.  */
-> -  current_time = grub_get_rtc ();
-> +  current_time = grub_get_time_ms ();
->  
->    if (current_time > (grub_last_time
-> -		      + GRUB_CACHE_TIMEOUT * GRUB_TICKS_PER_SECOND))
-> +		      + GRUB_CACHE_TIMEOUT * 1000))
->      grub_disk_cache_invalidate_all ();
->    
->    grub_last_time = current_time;
-> @@ -315,7 +315,7 @@
->      (disk->dev->close) (disk);
->  
->    /* Reset the timer.  */
-> -  grub_last_time = grub_get_rtc ();
-> +  grub_last_time = grub_get_time_ms ();
->  
->    grub_free (disk->partition);
->    grub_free ((void *) disk->name);
-> Index: normal/menu.c
-> ===================================================================
-> --- normal/menu.c	(revision 1780)
-> +++ normal/menu.c	(working copy)
-> @@ -21,7 +21,7 @@
->  #include <grub/misc.h>
->  #include <grub/loader.h>
->  #include <grub/mm.h>
-> -#include <grub/machine/time.h>
-> +#include <grub/time.h>
->  #include <grub/env.h>
->  #include <grub/script.h>
->  
-> @@ -326,7 +326,7 @@
->  run_menu (grub_menu_t menu, int nested)
->  {
->    int first, offset;
-> -  unsigned long saved_time;
-> +  grub_uint64_t saved_time;
->    int default_entry;
->    int timeout;
->    
-> @@ -351,7 +351,7 @@
->      }
->  
->    /* Initialize the time.  */
-> -  saved_time = grub_get_rtc ();
-> +  saved_time = grub_get_time_ms ();
->  
->   refresh:
->    grub_setcursor (0);
-> @@ -371,10 +371,10 @@
->        
->        if (timeout > 0)
->  	{
-> -	  unsigned long current_time;
-> +	  grub_uint64_t current_time;
->  
-> -	  current_time = grub_get_rtc ();
-> -	  if (current_time - saved_time >= GRUB_TICKS_PER_SECOND)
-> +	  current_time = grub_get_time_ms ();
-> +	  if (current_time - saved_time >= 1000)
->  	    {
->  	      timeout--;
->  	      set_timeout (timeout);
-> Index: util/misc.c
-> ===================================================================
-> --- util/misc.c	(revision 1780)
-> +++ util/misc.c	(working copy)
-> @@ -33,6 +33,7 @@
->  #include <grub/util/misc.h>
->  #include <grub/mm.h>
->  #include <grub/term.h>
-> +#include <grub/time.h>
->  #include <grub/machine/time.h>
->  
->  /* Include malloc.h, only if memalign is available. It is known that
-> @@ -284,6 +285,16 @@
->  	     * GRUB_TICKS_PER_SECOND / 1000000));
->  }
->  
-> +grub_uint64_t
-> +grub_get_time_ms (void)
-> +{
-> +  struct timeval tv;
-> +
-> +  gettimeofday (&tv, 0);
-> +  
-> +  return (tv.tv_sec * 1000 + tv.tv_usec / 1000);
-> +}
-> +
->  void 
->  grub_arch_sync_caches (void *address __attribute__ ((unused)),
->  		       grub_size_t len __attribute__ ((unused)))
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
+ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
+0pt"><DIV><BR></DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, h=
+elvetica, sans-serif"><BR>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ar=
+ial, helvetica, sans-serif">----- Original Message ----<BR>From: Javier Mar=
+t=C3=ADn &lt;lordhabbit@gmail.com&gt;<BR>To: The development of GRUB 2 &lt;=
+grub-devel@gnu.org&gt;<BR>Sent: Friday, 8 August, 2008 3:56:35 AM<BR>Subjec=
+t: Re: Windows boot<BR><BR>Hi again,<BR><BR>2008/8/7 Viswesh S &lt;<A href=
+=3D"mailto:viswesh_vichu@yahoo.com" ymailto=3D"mailto:viswesh_vichu@yahoo.c=
+om">viswesh_vichu@yahoo.com</A>&gt;:<BR>&gt; Hi,<BR>&gt;<BR>&gt; I installe=
+d ubuntu in the same harddisk(hda) as windows.<BR>&gt;<BR>&gt; After instal=
+ling ubuntu, using grub legacy, I was able to log in to windows,<BR>&gt; us=
+ing the entries, rootnoverify and chainloader +1.<BR>&gt;<BR>&gt; But when =
+I install grub2 and then modify the grub.cfg with the following,<BR>&gt; st=
+atements, it is not working, says ...A disk read error occurred ,Press<BR>&=
+gt; Ctrl+Alt+Del .<BR>&gt;<BR>&gt; This is my grub.cfg<BR>&gt;<BR>&gt; menu=
+entry "Windows" {<BR>&gt;&nbsp;
+ &nbsp; set root=3D(hd0,3)<BR>&gt;&nbsp; &nbsp; chainloader +1<BR>&gt;<BR>&=
+gt; }<BR>&gt;<BR>&gt; My windows file sytem is in NTFS and not vfat<BR>&gt;=
+<BR>&gt; One more thing to check with is, the need of ntfs mod present as p=
+art of<BR>&gt; grub2.So where exactly that is getting used,though I have tr=
+ied to load the<BR>&gt; module ntfs and ntfscomp in grub using insmod in gr=
+ub menu,...but no<BR>&gt; positive results.<BR>The FS only matters if you t=
+ry to access files on the volume, but<BR>chainloader just reads raw sectors=
+ from disk, so the FS module does<BR>not matter: you could have an SFS part=
+ition for the sake of it and it<BR>would work if the superblock was executa=
+ble.<BR>&gt;<BR>&gt; What might be in grub2, which prevents windows to boot=
+.<BR>Hmm... you could try booting (hd1) instead of (hd1,1), i.e. Windows'<B=
+R>MBR instead of its boot sector directly. I'll be back in town tomorrow<BR=
+>night and then I'll be able to look at my own GRUB config file,
+ but<BR>Windows has always been a wild beast to master. For the record, my<=
+BR>tests were with Windows XP Home in an Athlon X2 and with Windows XP<BR>x=
+64 on an Athlon 64. Thus, I don't know if Intel CPUs triple-fault on<BR>my =
+code (improbable, because it runs on QEMU) or if Windows Vista<BR>(which ha=
+s a changed boot process) works with it.</DIV>=0A<DIV style=3D"FONT-SIZE: 1=
+0pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV=
+>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
+f">Hi,</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica=
+, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ar=
+ial, helvetica, sans-serif">Windows I am trying to boot is Windows Server 2=
+003, but anyway that doesnt matter, as from legacy grub,I am able to boot.T=
+his makes it more interesting, as I feel we are missing some small intricac=
+y in grub2 in this case.</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY=
+: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10p=
+t; FONT-FAMILY: arial, helvetica, sans-serif">Let me also have a look.</DIV=
+>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
+f">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvet=
+ica, sans-serif">Viswesh</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY=
+: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10p=
+t; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"=
+FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A=
+<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&=
+nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica,=
+ sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ari=
+al, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FO=
+NT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-=
+SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV =
+style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;=
+</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans=
+-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, h=
+elvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FA=
+MILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE:=
+ 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV=
+>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
+f">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvet=
+ica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY:=
+ arial, helvetica, sans-serif"><BR>&gt;<BR>&gt; Viswesh<BR>&gt;<BR>&gt;<BR>=
+&gt; ________________________________<BR>&gt; Unlimited freedom, unlimited =
+storage. Get it now<BR>&gt; _______________________________________________=
+<BR>&gt; Grub-devel mailing list<BR>&gt; <A href=3D"mailto:Grub-devel@gnu.o=
+rg" ymailto=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</A><BR>&gt; <A=
+ href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D_blank>=
+http://lists.gnu.org/mailman/listinfo/grub-devel</A><BR>&gt;<BR>&gt;<BR><BR=
+><BR>_______________________________________________<BR>Grub-devel mailing =
+list<BR><A href=3D"mailto:Grub-devel@gnu.org" ymailto=3D"mailto:Grub-devel@=
+gnu.org">Grub-devel@gnu.org</A><BR><A href=3D"http://lists.gnu.org/mailman/=
+listinfo/grub-devel" target=3D_blank>http://lists.gnu.org/mailman/listinfo/=
+grub-devel</A><BR></DIV></DIV></div><br>=0A=0A=0A      <!--6--><hr size=3D1=
+></hr> Add more friends to your messenger and enjoy! <a href=3D"http://in.r=
+d.yahoo.com/tagline_messenger_6/*http://in.messenger.yahoo.com/invite/"> In=
+vite them now.</a></body></html>
+--0-718810247-1218160734=:43725--
 
 
