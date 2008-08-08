@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KROdx-0002Mi-Dl
-	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 05:52:21 -0400
+	id 1KROtz-0005ah-9z
+	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 06:08:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KROdt-0002KF-49
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 05:52:17 -0400
+	id 1KROtt-0005ZW-QS
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:08:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KROdq-0002Hs-TO
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 05:52:16 -0400
-Received: from [199.232.76.173] (port=58458 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KROdq-0002Hd-OT
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 05:52:14 -0400
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23]:1577)
+	id 1KROtp-0005YB-03
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:08:46 -0400
+Received: from [199.232.76.173] (port=55260 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KROto-0005Xv-Cg
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:08:44 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:64548)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KROdq-0002KZ-G9
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 05:52:14 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m789q965001841
-	for <grub-devel@gnu.org>; Fri, 8 Aug 2008 11:52:12 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke@z-51.de>) id 1KROto-0005Tw-IV
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 06:08:44 -0400
+Received: from [85.180.10.8] (e180010008.adsl.alicedsl.de [85.180.10.8])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KROtm3ioH-0003Nu; Fri, 08 Aug 2008 12:08:43 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <87sktfbzlu.fsf@xs4all.nl>
 References: <87myjoqtg3.fsf@xs4all.nl> <1218183250.4059.6.camel@fz.local>
 	<87wsirc1d1.fsf@xs4all.nl> <1218187595.4059.33.camel@fz.local>
-	<1218188069.4059.37.camel@fz.local>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 08 Aug 2008 11:55:09 +0200
-In-Reply-To: <1218188069.4059.37.camel@fz.local> (Felix Zielcke's message of
-	"Fri, 08 Aug 2008 11:34:29 +0200")
-Message-ID: <87sktfbzlu.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+	<1218188069.4059.37.camel@fz.local>  <87sktfbzlu.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Fri, 08 Aug 2008 12:08:42 +0200
+Message-Id: <1218190122.4001.7.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+6xm5AZslUPsxm66NyESCdg5rIJ4VYv2i69mc
+	AG7V/5HKRMFbak/SFWIURvWkkldmllwZzCvz+YSXZgaSeLfWQd
+	b/5mcDyWhGciFyIav32lqiVz9565PU9
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: ATA update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,23 +46,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Aug 2008 09:52:17 -0000
+X-List-Received-Date: Fri, 08 Aug 2008 10:08:50 -0000
 
-Felix Zielcke <fzielcke@z-51.de> writes:
+Am Freitag, den 08.08.2008, 11:55 +0200 schrieb Marco Gerards:
 
->> I currently always boot directly from my Raid 0
->> GRUB + Vista bootmgr + Vista \Windows\ is on Raid 0 
->> my Linux / and so /boot is on my PATA disk.
->> This works totally fine for booting Vista and Linux.
->
-> Oh and I forgot the Vista bootmgr file is 326 KB big,
-> so even with my (probable big) chunksize of 256 KB this file lies on
-> both disks.
+> 
+> Can't raid.mod be used for this, somehow?
 
-Can't raid.mod be used for this, somehow?
+I had this talk already with Bean on IRC.
 
---
-Marco
+At least the Nvidia nForce chipsets RAIDs have stored their 512 byte
+superblock in (end of disks) - 1024 bytes.
+The last 512 Bytes of both disks just contain zeroes.
+
+dmraid searches all disks for these superblocks it supports.
+So it is possible to implement this.
+Althoguh i don't know if raid.mod should be renamed to mdraid.mod and
+there should be a new dmraid.mod
+
+But that probable confuses people
+The raid.mod needs an overhaul anyway if the super 1.x format should be
+implemented, because the 1.x ones store there superblock at different
+positions of the disks not always at the same position where the current
+default 0.90 stores it.
 
 
 
