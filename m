@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRRZ3-0005wU-Ce
-	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 08:59:29 -0400
+	id 1KRRtD-0005ZR-JF
+	for mharc-grub-devel@gnu.org; Fri, 08 Aug 2008 09:20:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRRZ1-0005ul-Qq
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 08:59:27 -0400
+	id 1KRRtA-0005XK-GL
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 09:20:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRRYz-0005ss-Vb
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 08:59:27 -0400
-Received: from [199.232.76.173] (port=54968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRRYz-0005sl-O2
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 08:59:25 -0400
-Received: from mailout09.t-online.de ([194.25.134.84]:46507)
+	id 1KRRt8-0005VY-J6
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 09:20:15 -0400
+Received: from [199.232.76.173] (port=43071 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRRt8-0005VM-Dg
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 09:20:14 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:54720)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KRRYz-0001A2-Aw
-	for grub-devel@gnu.org; Fri, 08 Aug 2008 08:59:25 -0400
-Received: from fwd29.aul.t-online.de by mailout09.sul.t-online.de with smtp 
-	id 1KRRYx-0002r7-00; Fri, 08 Aug 2008 14:59:23 +0200
-Received: from [10.3.2.2]
-	(GFMGJkZeZhBLa9bUvCq0v6AlITxQQkW76eR-KYSMCIukWWphjEXedyQmmkMxXEKZaQ@[217.235.199.35])
-	by fwd29.aul.t-online.de
-	with esmtp id 1KRRYo-1ZydPc0; Fri, 8 Aug 2008 14:59:14 +0200
-Message-ID: <489C431F.3020809@t-online.de>
-Date: Fri, 08 Aug 2008 14:59:11 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1KRRt7-0006R7-SQ
+	for grub-devel@gnu.org; Fri, 08 Aug 2008 09:20:14 -0400
+Received: from [85.180.3.232] (e180003232.adsl.alicedsl.de [85.180.3.232])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1KRRt63Lhh-0001ch; Fri, 08 Aug 2008 15:20:13 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <g7h257$r1l$1@ger.gmane.org> <20080808110942.GA14136@thorin>
-In-Reply-To: <20080808110942.GA14136@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: GFMGJkZeZhBLa9bUvCq0v6AlITxQQkW76eR-KYSMCIukWWphjEXedyQmmkMxXEKZaQ
-X-TOI-MSGID: c55a5567-f524-48ee-bb8d-fccf38702a14
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: bug: cygwin support breaks cross compiles on cygwin
+In-Reply-To: <1218043880.6890.32.camel@localhost>
+References: <721379.55348.qm@web31608.mail.mud.yahoo.com>
+	<1218043880.6890.32.camel@localhost>
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 08 Aug 2008 15:20:12 +0200
+Message-Id: <1218201612.4022.5.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1/Wv2V+eKy7+NbLZHRWfjycWDQL2fsLa/7slR7
+	fi4UrhoVjL0zFCuEtFOcKlx2Dc0N3WXW5r9DufXaK8YU7Z1FTq
+	Oxk4fAYRb1DQtGJ9bqoLMPiWXqQ4H0u
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] Drivemap module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,34 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Aug 2008 12:59:28 -0000
+X-List-Received-Date: Fri, 08 Aug 2008 13:20:17 -0000
 
-Robert Millan wrote:
-> On Fri, Aug 08, 2008 at 11:03:49AM +0200, Patrick Georgi wrote:
->   
->> Hi,
->>
->> I used cygwin to build grub2/i386-coreboot using an i386-elf cross 
->> compiler. unfortunately the test in configure only looks for the host 
->> platform and enables pe2elf in that case, even though my compiler emits 
->> ELF already.
->>
->> my workaround is to just change that test (there's no OS cyg_win), but 
->> of course that's no permanent solution.
->> Bean proposed on IRC to look if the target compiler emits PE, and enable 
->> pe2elf based on that.
->>     
->
-> I have observed that grub-pe2elf is included even in native builds for ELF
-> platforms.  Perhaps this is caused by the same bug?
->
->   
+Am Mittwoch, den 06.08.2008, 19:31 +0200 schrieb Javier Mart=C3=ADn:
 
+> This will work on Windows, because no matter where it tries to boot from
+> it will find the same disk: both the first and second BIOS disks point
+> to hd1 now.=20
+> ...
+> This is the setup I have
+> extensively tested in QEMU, while the Windows boot has been tested in
+> both QEMU (with ReactOS) and some random computers including mine (with
+> Windows XP Home and Windows XP Pro x64).
+>=20
 
-No, grub-pe2elf is build and installed even if is not necessary for the 
-build process. This should be no problem.
+Even though I don't need your drivemap at all (see one of my replies to
+Marco's ATA topic) I was so kind to try this out with my Vista x64
+SP1 ;)
 
-Christian
+I haven't remembered exactly the 2 menuentrys you wrote in your mail so
+I used a mixture of both :)
+
+drivemap (hd1) (hd0)
+set root=3D(hd0)
+chainloader (hd1,1)+1
+
+This booted fine for me, GRUB loaded from IDE disk and Vista chainloaded
+from my SATA RAID 0.
+
+I really hope that you get this commited, then there's one feature less
+missing from grub-legacy ;)
 
 
 
