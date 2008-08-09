@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRoC4-0000ey-5A
-	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 09:09:16 -0400
+	id 1KRq6S-0003ia-Os
+	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 11:11:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRoC2-0000dM-Bw
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 09:09:14 -0400
+	id 1KRq6Q-0003fX-VC
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 11:11:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRoC0-0000c0-Q4
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 09:09:14 -0400
-Received: from [199.232.76.173] (port=44188 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRoC0-0000bq-K1
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 09:09:12 -0400
-Received: from mailout05.t-online.de ([194.25.134.82]:58259)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KRoC0-0006UW-5V
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 09:09:12 -0400
-Received: from fwd34.aul.t-online.de by mailout05.sul.t-online.de with smtp 
-	id 1KRoBy-00083L-01; Sat, 09 Aug 2008 15:09:10 +0200
-Received: from [10.3.2.2]
-	(EetVUsZfrhMYymtVhEboUJAxRTKzAm54ntcQ5GqE+K02d1A58roqpGjCw5rlmgPg2v@[217.235.224.161])
-	by fwd34.aul.t-online.de
-	with esmtp id 1KRoBm-1ANzDU0; Sat, 9 Aug 2008 15:08:58 +0200
-Message-ID: <489D96E8.1050205@t-online.de>
-Date: Sat, 09 Aug 2008 15:08:56 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	id 1KRq6P-0003c6-8c
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 11:11:34 -0400
+Received: from [199.232.76.173] (port=46264 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRq6P-0003bx-59
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 11:11:33 -0400
+Received: from mammon.gorven.za.net ([78.46.253.195]:33462
+	helo=mail.gorven.za.net) by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1KRq6N-0002GG-J0
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 11:11:32 -0400
+Received: from mail.gorven.za.net (localhost [127.0.0.1])
+	by mail.gorven.za.net (Postfix) with ESMTP id F0C4F33A4BE
+	for <grub-devel@gnu.org>; Sat,  9 Aug 2008 17:11:21 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=6AbXKdcfK0uHM
+	NI4BsqKLYNPTnI=; b=dUrVjq4wrrmK8H/hf3ngWutdS5y4x6Cd0/6NU/PXTyncI
+	mHiyGWJ1m0pe699AfXte9lPSyMSYohbsrne+xLsz1zalqBlstS1MFTWbGM5pNtDr
+	5+SiKIzklxB78v/YIewaAjNAO0zidxw/5jIQGwhUpd2TlX49QxeTkn5PlYLTFg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
+	:date:mime-version:content-type:content-transfer-encoding:
+	message-id; q=dns; s=alpha; b=IMNol7r/+aGsn2g5RDQHNXDXBEQwy2Joh+
+	lQrD4wZTtAdlxwwO0WIe6I25cMid4VvSLnExJUTRmRHw5VbrTHwA7vzF6YkJeC3A
+	sYJs/orBqJSlPSglLgEioQ3KQEAeHo3C82R7NVX7adbqqjbIwVPJUOQDy4YgHlzL
+	Jp3F9ce3o=
+Received: from molech (dsl-241-102-83.telkomadsl.co.za [41.241.102.83])
+	by mail.gorven.za.net (Postfix) with ESMTPSA id 7240B33A4BD
+	for <grub-devel@gnu.org>; Sat,  9 Aug 2008 17:11:21 +0200 (CEST)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <g7h257$r1l$1@ger.gmane.org>
-	<20080808110942.GA14136@thorin>	<489C431F.3020809@t-online.de>
-	<1218202654.4203.7.camel@fz.local>	<489CB710.6020902@t-online.de>
-	<1218273647.4242.15.camel@fz.local>
-In-Reply-To: <1218273647.4242.15.camel@fz.local>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Sat, 9 Aug 2008 17:11:01 +0200
+User-Agent: KMail/1.9.9
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart5096632.uyB5BJWfVi";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-X-ID: EetVUsZfrhMYymtVhEboUJAxRTKzAm54ntcQ5GqE+K02d1A58roqpGjCw5rlmgPg2v
-X-TOI-MSGID: 47c66c6b-5fa7-467b-93f6-0984437575de
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: bug: cygwin support breaks cross compiles on cygwin
+Message-Id: <200808091711.07211.michael@gorven.za.net>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
+Subject: Crypto Patch: Legal Issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,31 +56,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Aug 2008 13:09:14 -0000
+X-List-Received-Date: Sat, 09 Aug 2008 15:11:35 -0000
 
-Felix Zielcke wrote:
-> Am Freitag, den 08.08.2008, 23:13 +0200 schrieb Christian Franke:
->   
->> I agree. I posted a patch which handles both grub.d/10_windows and 
->> grub-pe2elf.
->>
->>     
->
-> Thanks I even saw that mail before this.
-> I even reverted now my rm -f 10_windows change to current Debian trunk,
-> but to commit I wait untill your patch is commited upstream ;)
->
->
->
->   
+--nextPart5096632.uyB5BJWfVi
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Done.
+Hi
 
-The quick fix for the cross-compiler problem is also included. Does not 
-actually check the output format of the target compiler, but should work 
-for now.
+Two months ago[1] I announced on this list that I was working on adding=20
+support for LUKS encrypted partitions to GRUB. I had some queries[2]=20
+regarding other code which I have used, and still haven't had a proper=20
+response to those queries. Could someone please advise me on what needs to =
+be=20
+done to get my patch integrated?? The patch includes the following pieces o=
+f=20
+code.
 
-Christian
+Ciphers and hashes from libgcrypt: Copyright FSF, LGPL 2.1 or later
+Simon's crypto framework: Copyright Simon Peter, GPL 3
+AFsplitter: Copyright Clemens Fruhwirth, GPL 2 or later
+PBKDF2: Copyright FSF, GPL 2 or later
+Code I've written
 
+What needs to be done to convert these to compatible licenses and/or reassi=
+gn=20
+copyright?
+
+Michael
+
+[1] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00127.html
+[2] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00184.html
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID D33AEB31
+
+--nextPart5096632.uyB5BJWfVi
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBInbOLO9SWvWYS/oURAlYAAJ9IxJ4feTDBkntActRrYZOTosESIACbBDpH
+ZdCymeKJ64u9LH7NopS3pO8=
+=fpjf
+-----END PGP SIGNATURE-----
+
+--nextPart5096632.uyB5BJWfVi--
 
 
