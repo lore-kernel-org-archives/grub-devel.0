@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRrMt-00027f-8o
-	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 12:32:39 -0400
+	id 1KRryo-0005KA-Og
+	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 13:11:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRrMr-00024t-Ho
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 12:32:37 -0400
+	id 1KRrym-0005I0-T1
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 13:11:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRrMq-00022X-D7
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 12:32:36 -0400
-Received: from [199.232.76.173] (port=41056 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRrMq-00022B-6j
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 12:32:36 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:18960)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KRrMp-0004vD-HO
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 12:32:36 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so699277tia.10
-	for <grub-devel@gnu.org>; Sat, 09 Aug 2008 09:32:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:mime-version:content-type;
-	bh=sjUm9TVgBVzzg9/5EzqD5fj251dXGojoytqsY7D8qmw=;
-	b=BKLZrIOCUpsiVs6hUijZvaKxZKQyUyA3aZyTZHpTl988q5MtTzaQAcJFR+EaX9aCsu
-	DaV5Vlnwqj2RCJFTCELwpQ1FgV3nYCSvmqM/YeXF56FJCkleYA+nOrK/uwS5IdcDXufs
-	MPM+5u0Mq8MEuxcU/QXZ5ohd4YLa0lecaqD2k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=EPwlsquw/Oa7g8X9mVEn3GOkLHyhmqcIoBdeGNS6VIxVj0hG5+sUl0zFhx++Mlr2ur
-	qlemXaELzv7zFRqtVKwVamWqCf+B61enfiRXLA88i2gQwlvVXmpip1ppeWqPg5i5Ovmr
-	vA/oLJMxFVJiO8oDvNnhQaC6bGgaJdEpXn5IM=
-Received: by 10.110.57.6 with SMTP id f6mr5538502tia.38.1218299553720;
-	Sat, 09 Aug 2008 09:32:33 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 9 Aug 2008 09:32:33 -0700 (PDT)
-Message-ID: <ca0f59980808090932p475d2fcav5522f3528efcd963@mail.gmail.com>
-Date: Sun, 10 Aug 2008 00:32:33 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	id 1KRryl-0005Fx-3f
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 13:11:48 -0400
+Received: from [199.232.76.173] (port=35454 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRryk-0005Fj-PB
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 13:11:46 -0400
+Received: from mammon.gorven.za.net ([78.46.253.195]:53905
+	helo=mail.gorven.za.net) by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1KRryk-0002em-Ax
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 13:11:46 -0400
+Received: from mail.gorven.za.net (localhost [127.0.0.1])
+	by mail.gorven.za.net (Postfix) with ESMTP id 3C25D33A4BE
+	for <grub-devel@gnu.org>; Sat,  9 Aug 2008 19:11:44 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=snb6tMwAKjdEW
+	8gbvqPBtnDngbs=; b=Zjm8JxsBowlQjqih5q7grPQ3Nwqy/bfPAtY1tCy/m4oES
+	+0rMyeadUAQZ+pbsglv8hNQUIYfenNqLgqF7BFTKa92z8l+ajsxX8FuJ+Pgix2Ex
+	ln7bnzbY1yVXB+T1q1ZESYDeTT8/mF6967VmvhA1sXzummiUkgKYm86SqX+KaI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
+	:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=ijGL0rS
+	e/tr5OJgedVnFPpPTzNPjBi999QIVD3/FQ5dCUNmab6k5xXSRq6LY/CBdRkU48Wy
+	BcYE2ts/Ggmh+jNqHwlPK2SWfnjXw6EWyE/egAd4NtLCENPDVuN7BgdmedKPSyUd
+	KLudJK+mxURPuf5lDgbbqhs3L4P0ALLR+et4=
+Received: from molech (dsl-241-102-83.telkomadsl.co.za [41.241.102.83])
+	by mail.gorven.za.net (Postfix) with ESMTPSA id B365033A4BD
+	for <grub-devel@gnu.org>; Sat,  9 Aug 2008 19:11:43 +0200 (CEST)
+From: Michael Gorven <michael@gorven.za.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 9 Aug 2008 19:11:28 +0200
+User-Agent: KMail/1.9.9
+References: <200808091711.07211.michael@gorven.za.net>
+	<87tzdudxeg.fsf@xs4all.nl>
+In-Reply-To: <87tzdudxeg.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_112857_33480783.1218299553700"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] bug fix for raid code
+Content-Type: multipart/signed; boundary="nextPart1249771.qFayv0pkNc";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200808091911.33481.michael@gorven.za.net>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
+Subject: Re: Crypto Patch: Legal Issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,88 +59,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Aug 2008 16:32:37 -0000
+X-List-Received-Date: Sat, 09 Aug 2008 17:11:49 -0000
 
-------=_Part_112857_33480783.1218299553700
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+--nextPart1249771.qFayv0pkNc
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-Hi,
+On Saturday 09 August 2008 17:24:23 Marco Gerards wrote:
+> I was about the review Simon's patch.  What is the best way to
+> proceed.  More than one person works on this and I am confused about
+> how to deal with this.  Would it help if Simons work got in first, or
+> didn't you continue with this, but did you just pick pieces of code
+> from him instead?
 
-This patch fix an issue in raid0. mdadm set the disk size field in
-super block to 0 for raid0, so the size of device (md0) will be 0.
-This patch fix this by calculating the size of (md0) when
-array->disk_size is 0.
+I used his "crypto" module, which manages the available ciphers and hashes.=
+ I=20
+did however make some changes to that, and I also replaced Simon's AES and=
+=20
+RIPEMD implementations with ones from libgcrypt. I gather that there was a=
+=20
+problem with the license of those implementations, and so I think that it m=
+ay=20
+be easier for me to submit Simon's patch along with mine. My "luks" module=
+=20
+also has a lot of code in common with Simon's "devmapper" module (which=20
+handles non-LUKS encrypted partitions), and so I'm planning to incorporate=
+=20
+that functionality in my "luks" module.
 
-Another problem is actually caused by qemu, but as it's the main
-testing platform, I add it here as well. For cdrom drive, the size is
-not accurate. When raid.c scans a cdrom drive, it read beyond the cd
-limit, which cause qemu to halt. This patch add a field size_invalid
-in the disk structure, and raid use this to avoid scanning cdrom
-drives.
+Regards
+Michael
 
-2008-08-09  Bean  <bean123ch@gmail.com>
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID D33AEB31
 
-	* disk/i386/pc/biodisk.c (grub_biosdisk_open): Set size_invalid for
-	cdrom drive.
+--nextPart1249771.qFayv0pkNc
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
 
-	* disk.raid.c (grub_raid_open): Calculte the raid0 disk size if
-	array->disk_size is 0.
-	(grub_raid_scan_device): Skip drive where size_invalid is set.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-	* include/grub/disk.h (grub_disk): New field size_invalid.
+iD8DBQBInc/FO9SWvWYS/oURAiLjAJ0UG/qWxJJQiZuJZeZKdHNY5t1JIgCfSyGy
+vxzxD+NFxCx/YZVJqnyWZk0=
+=ntND
+-----END PGP SIGNATURE-----
 
-	* kern/disk.c (grub_disk_open): Initialize field size_invalid to 0.
-
--- 
-Bean
-
-------=_Part_112857_33480783.1218299553700
-Content-Type: text/x-diff; name=raid.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fjofxslz0
-Content-Disposition: attachment; filename=raid.diff
-
-ZGlmZiAtLWdpdCBhL2Rpc2svaTM4Ni9wYy9iaW9zZGlzay5jIGIvZGlzay9pMzg2L3BjL2Jpb3Nk
-aXNrLmMKaW5kZXggYzhmZDE0Mi4uZmY4ZWVkNCAxMDA2NDQKLS0tIGEvZGlzay9pMzg2L3BjL2Jp
-b3NkaXNrLmMKKysrIGIvZGlzay9pMzg2L3BjL2Jpb3NkaXNrLmMKQEAgLTEyMSw2ICsxMjEsNyBA
-QCBncnViX2Jpb3NkaXNrX29wZW4gKGNvbnN0IGNoYXIgKm5hbWUsIGdydWJfZGlza190IGRpc2sp
-CiAgICAgICBkYXRhLT5mbGFncyA9IEdSVUJfQklPU0RJU0tfRkxBR19MQkEgfCBHUlVCX0JJT1NE
-SVNLX0ZMQUdfQ0RST007CiAgICAgICBkYXRhLT5zZWN0b3JzID0gMzI7CiAgICAgICB0b3RhbF9z
-ZWN0b3JzID0gOTAwMDAwMDsgIC8qIFRPRE86IGdldCB0aGUgY29ycmVjdCBzaXplLiAgKi8KKyAg
-ICAgIGRpc2stPnNpemVfaW52YWxpZCA9IDE7CiAgICAgfQogICBlbHNlIGlmIChkcml2ZSAmIDB4
-ODApCiAgICAgewpkaWZmIC0tZ2l0IGEvZGlzay9yYWlkLmMgYi9kaXNrL3JhaWQuYwppbmRleCA3
-MzFiZjFmLi40NGE1Y2IyIDEwMDY0NAotLS0gYS9kaXNrL3JhaWQuYworKysgYi9kaXNrL3JhaWQu
-YwpAQCAtMTEzLDcgKzExMywxNyBAQCBncnViX3JhaWRfb3BlbiAoY29uc3QgY2hhciAqbmFtZSwg
-Z3J1Yl9kaXNrX3QgZGlzaykKICAgICB7CiAgICAgY2FzZSAwOgogICAgICAgLyogRklYTUU6IFJB
-SUQwIGRpc2tzIGNhbiBoYXZlIGRpZmZlcmVudCBzaXplcyEgKi8KLSAgICAgIGRpc2stPnRvdGFs
-X3NlY3RvcnMgPSBhcnJheS0+dG90YWxfZGV2cyAqIGFycmF5LT5kaXNrX3NpemU7CisgICAgICBp
-ZiAoYXJyYXktPmRpc2tfc2l6ZSkKKyAgICAgICAgZGlzay0+dG90YWxfc2VjdG9ycyA9IGFycmF5
-LT50b3RhbF9kZXZzICogYXJyYXktPmRpc2tfc2l6ZTsKKyAgICAgIGVsc2UKKyAgICAgICAgewor
-ICAgICAgICAgIHVuc2lnbmVkIGk7CisKKyAgICAgICAgICBkaXNrLT50b3RhbF9zZWN0b3JzID0g
-MDsKKyAgICAgICAgICBmb3IgKGkgPSAwOyBpIDwgYXJyYXktPnRvdGFsX2RldnM7IGkrKykKKyAg
-ICAgICAgICAgIGRpc2stPnRvdGFsX3NlY3RvcnMgKz0gYXJyYXktPmRldmljZVtpXS0+dG90YWxf
-c2VjdG9yczsKKyAgICAgICAgfQorCiAgICAgICBicmVhazsKIAogICAgIGNhc2UgMToKQEAgLTM2
-NCw2ICszNzQsMTIgQEAgZ3J1Yl9yYWlkX3NjYW5fZGV2aWNlIChjb25zdCBjaGFyICpuYW1lKQog
-ICBpZiAoIWRpc2spCiAgICAgcmV0dXJuIDA7CiAKKyAgaWYgKGRpc2stPnNpemVfaW52YWxpZCkK
-KyAgICB7CisgICAgICBncnViX2Rpc2tfY2xvc2UgKGRpc2spOworICAgICAgcmV0dXJuIDA7Cisg
-ICAgfQorCiAgIC8qIFRoZSBzZWN0b3Igd2hlcmUgdGhlIFJBSUQgc3VwZXJibG9jayBpcyBzdG9y
-ZWQsIGlmIGF2YWlsYWJsZS4gKi8KICAgc2l6ZSA9IGdydWJfZGlza19nZXRfc2l6ZSAoZGlzayk7
-CiAgIHNlY3RvciA9IEdSVUJfUkFJRF9ORVdfU0laRV9TRUNUT1JTKHNpemUpOwpkaWZmIC0tZ2l0
-IGEvaW5jbHVkZS9ncnViL2Rpc2suaCBiL2luY2x1ZGUvZ3J1Yi9kaXNrLmgKaW5kZXggMDQ5Y2M5
-MS4uNzI0OGJlNiAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL2Rpc2suaAorKysgYi9pbmNsdWRl
-L2dydWIvZGlzay5oCkBAIC05Myw2ICs5Myw5IEBAIHN0cnVjdCBncnViX2Rpc2sKICAgLyogVGhl
-IHVuZGVybHlpbmcgZGlzayBkZXZpY2UuICAqLwogICBncnViX2Rpc2tfZGV2X3QgZGV2OwogCisg
-IC8qIElmIHRvdGFsX3NlY3RvcnMgaXMgaW52YWxpZC4gICovCisgIGludCBzaXplX2ludmFsaWQ7
-CisKICAgLyogVGhlIHRvdGFsIG51bWJlciBvZiBzZWN0b3JzLiAgKi8KICAgZ3J1Yl91aW50NjRf
-dCB0b3RhbF9zZWN0b3JzOwogCmRpZmYgLS1naXQgYS9rZXJuL2Rpc2suYyBiL2tlcm4vZGlzay5j
-CmluZGV4IGVkODI1MDYuLmVlMzU4OTAgMTAwNjQ0Ci0tLSBhL2tlcm4vZGlzay5jCisrKyBiL2tl
-cm4vZGlzay5jCkBAIC0yMjcsNiArMjI3LDcgQEAgZ3J1Yl9kaXNrX29wZW4gKGNvbnN0IGNoYXIg
-Km5hbWUpCiAgIGRpc2stPnJlYWRfaG9vayA9IDA7CiAgIGRpc2stPnBhcnRpdGlvbiA9IDA7CiAg
-IGRpc2stPmRhdGEgPSAwOworICBkaXNrLT5zaXplX2ludmFsaWQgPSAwOwogICBkaXNrLT5uYW1l
-ID0gZ3J1Yl9zdHJkdXAgKG5hbWUpOwogICBpZiAoISBkaXNrLT5uYW1lKQogICAgIGdvdG8gZmFp
-bDsK
-------=_Part_112857_33480783.1218299553700--
+--nextPart1249771.qFayv0pkNc--
 
 
