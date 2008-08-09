@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KRleX-0007rh-Sq
-	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 06:26:29 -0400
+	id 1KRmV5-0004lP-2I
+	for mharc-grub-devel@gnu.org; Sat, 09 Aug 2008 07:20:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KRleW-0007p8-0a
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 06:26:28 -0400
+	id 1KRmV2-0004hZ-KU
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 07:20:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KRleT-0007md-Rp
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 06:26:26 -0400
-Received: from [199.232.76.173] (port=55569 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KRleT-0007mS-G6
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 06:26:25 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:57628)
+	id 1KRmV1-0004fD-8E
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 07:20:44 -0400
+Received: from [199.232.76.173] (port=34718 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KRmV1-0004f5-0L
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 07:20:43 -0400
+Received: from mta21.charter.net ([216.33.127.81]:47870)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KRleS-0006QD-Uo
-	for grub-devel@gnu.org; Sat, 09 Aug 2008 06:26:25 -0400
-Received: from [85.180.8.77] (e180008077.adsl.alicedsl.de [85.180.8.77])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1KRleR0ZS8-0005Wy; Sat, 09 Aug 2008 12:26:23 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KRmV1-0006ko-1V
+	for grub-devel@gnu.org; Sat, 09 Aug 2008 07:20:43 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta21.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080809112034.BICO9229.mta21.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Sat, 9 Aug 2008 07:20:34 -0400
+Received: from [192.168.0.102] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080809112034.UTPK570.aarprv06.charter.net@[192.168.0.102]>
+	for <grub-devel@gnu.org>; Sat, 9 Aug 2008 07:20:34 -0400
+Message-ID: <489D7D7D.7080801@isaac.cedarswampstudios.org>
+Date: Sat, 09 Aug 2008 07:20:29 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
-References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
-Content-Type: text/plain
-Date: Sat, 09 Aug 2008 12:26:23 +0200
-Message-Id: <1218277583.9301.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>	<20080806113530.GA2718@thorin>	<ca0f59980808060809q795e484arb8b1181fcc717ac4@mail.gmail.com>	<20080806195736.GA30755@thorin>	<ca0f59980808070105w56c4fd23uc0345c6bc2b6f8f5@mail.gmail.com>	<20080807102150.GB23424@thorin>	<ca0f59980808070419n4500babfh4fc5a2016b4199d2@mail.gmail.com>	<ca0f59980808071052h2c94ba23qa30057c934dd1545@mail.gmail.com>	<20080807111714.2b1f36e9@gibibit.com>
+	<20080807191230.GB4413@thorin>
+	<ca0f59980808082134r786fe72fqef7a508fa7f5860a@mail.gmail.com>
+In-Reply-To: <ca0f59980808082134r786fe72fqef7a508fa7f5860a@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+pozGEYiCbvi95z+tGwaq6jyPgeXNrw6dwv6P
-	FmEvbW7XkQAPSw2V9ppxrr/dPVtT1BJEJAq32fG5OEHgTw9zAW
-	klw+cT9ujx3NVv2VZS3w6lVn8XWnSX5
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Cc: root <s.marechal@jejik.com>, 494383@bugs.debian.org
-Subject: Re: Bug#494383: grub-pc: Grub2 cannot find LVM volume groups with
-	a dash (-) in the name
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Aug 2008 10:26:28 -0000
+X-List-Received-Date: Sat, 09 Aug 2008 11:20:45 -0000
 
-Hello,
-
-Am Freitag, den 08.08.2008, 22:23 +0200 schrieb root:
-
-> grub-probe: error: Unknown device linux--vg-boot
-> Autodetection of a file system module failed
-> Please specify the module with the option "--modules" explicitly
+Bean wrote:
+> I agree with Colin the datetime representation should be more
+> intuitive, but we should stick to one layout. I use the following
+> format now:
 > 
+> date [[year-]month-day] [hour:minute[:second]]
+> 
+> date is separated by `-' , and time `:', year and second part can be omitted.
 
-I never used LVM before so maybe I did something wrong,
-but I think the lvm2 Debian package has a bug:
+I'm also a fan of ISO 8601, which has similarities to that 
+above format
+http://en.wikipedia.org/wiki/ISO_8601
+(well, we may only want to use a subset of ISO 8601's formats.)
 
-fz-vm:~# pvcreate /dev/sdb
-  Physical volume "/dev/sdb" successfully created
-fz-vm:~# vgcreate linux-vg /dev/sdb
-  Volume group "linux-vg" successfully created
-fz-vm:~# lvcreate -L 1M linux-vg 
-  Rounding up size to full physical extent 4,00 MB
-  Logical volume "lvol0" created
-fz-vm:~# ls /dev/mapper/
-control  linux--vg-lvol0
+It did remind me since it has optional time zone info, that 
+time zones exist :-) ... does GRUB have any idea what the 
+local timezone is, or will it have to require the time-zone 
+part?  What about whether the hardware clock is UTC or 
+local-time?
 
-
-
+-Isaac
 
 
