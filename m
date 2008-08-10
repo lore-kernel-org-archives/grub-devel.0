@@ -1,49 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KS8L0-0004Bz-SP
-	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 06:39:50 -0400
+	id 1KS8oU-0005tH-52
+	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 07:10:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KS8Kx-00047s-PT
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 06:39:47 -0400
+	id 1KS8oR-0005p7-IB
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 07:10:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KS8Kv-00044E-C3
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 06:39:46 -0400
-Received: from [199.232.76.173] (port=44938 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KS8Kv-00043w-3o
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 06:39:45 -0400
-Received: from m5-81.163.com ([202.108.5.81]:40909)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <f22_storm@163.com>) id 1KS8Ku-0001Y8-J4
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 06:39:45 -0400
-Received: from hp2003 (unknown [61.149.150.106])
-	by smtp1 (Coremail) with SMTP id C9GowLCrEvzWup5IQAL+Dg==.1380S2;
-	Sun, 10 Aug 2008 17:54:30 +0800 (CST)
-Message-ID: <2258D5C39FDA4FB49A573546AE4DF3CE@hp2003>
-From: "y.volta" <f22_storm@163.com>
-To: <grub-devel@gnu.org>
-References: <489DB3DC.3D78A2.11538@m12-76.163.com>
-Date: Sun, 10 Aug 2008 17:54:27 +0800
+	id 1KS8oQ-0005m5-7C
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 07:10:14 -0400
+Received: from [199.232.76.173] (port=59040 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KS8oP-0005lS-SE
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 07:10:14 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:45023)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KS8oP-0006af-PG
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 07:10:14 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so776446tia.10
+	for <grub-devel@gnu.org>; Sun, 10 Aug 2008 04:10:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=aOhFIunkKd6xLLW/d9F/4E0j0AihMUFTNQHX2D0nOaM=;
+	b=cjM98pFH8PWQIQsErmSENeInTk12C468s0xfOoW4AoW5RPFzNIHEc0M7OKRR+xq1hO
+	ovRCb51kdmcl0tN6gGeOXYurunt7bIP/oIySY86/fHiy8yy4h8z4gheBBU+dBOgLD52I
+	A7pQdVZ23uf/UUpMGGAFg45IUsHg/Qb2lWPvw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=mfx1p1e0BO8jTMhQjOjoPSkI3klyS6IGf5dsHYCZg3NgCUTfY8qu3hQ7bZJRHv3E1t
+	GDKgH63fNfRuQ8Xb6HTPkQp+ELPWHhrJ/6IuGOGiphq4HEZP7VGL2Snjm6O0jL72OOf0
+	QgpwQ+V1BnjQbNDpfm5/Qh4as1iqy8o2wJu0w=
+Received: by 10.110.57.6 with SMTP id f6mr8082588tia.35.1218366611336;
+	Sun, 10 Aug 2008 04:10:11 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sun, 10 Aug 2008 04:10:11 -0700 (PDT)
+Message-ID: <ca0f59980808100410s1f963ab3kb96300fcd9e88a04@mail.gmail.com>
+Date: Sun, 10 Aug 2008 19:10:11 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080810093257.GA19930@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: base64
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.3790.3959
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.3790.4133
-X-Coremail-Antispam: 1Uf129KBjvdXoWrZF1DKFW5Ww45CF4fGr47twb_yoWkCrcEqF
-	y8JF1UJw17JryUXry7Jr1DJFsxJr4qvryUJr98trsrXr12yr15tr1DXw47Wr1jvrsYqw18
-	tr18XrZrtr9rtjkaLaAFLSUrUUUUUbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnRJUUU
-	cmb7Iv0xC_Jr1lb4IE77IF4wAFF20E14v26r1j6r4UM7C26xCjj4IEI4klw4CSwwAFxVCa
-	YxvI4VCIwcAKzIAtM7CIcVAFz4kK6r1j6r18Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7V
-	C0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lFcxC0VAYjxAxZF0Ew4CE
-	w7xC0wACY4xI67k04243AVC20s07M4IEnf9ElVAFpTB2q-sK649IAas0WaI_GwAC6xAIw2
-	8IcVAK0I8IjxAxMx02cVAKzwCY1Ik26cxK6x8YrwCY0x0Ix7I2Y4AK64vIr41l4x8a6c8a
-	jcxJMI8E67AF67kF1VAFwI0_Jr0_Jryl6VACY4xI67k04243AbIYCTnIWIevJa73UjIFyT
-	uYvj4RR2NKUUUUU
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-X-Greylist: delayed 2712 seconds by postgrey-1.27 at monty-python;
-	Sun, 10 Aug 2008 06:39:42 EDT
-Subject: Decompressing error on latest rev. of svn?
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <20080806195736.GA30755@thorin> <20080807102150.GB23424@thorin>
+	<ca0f59980808070419n4500babfh4fc5a2016b4199d2@mail.gmail.com>
+	<ca0f59980808071052h2c94ba23qa30057c934dd1545@mail.gmail.com>
+	<20080807111714.2b1f36e9@gibibit.com> <20080807191230.GB4413@thorin>
+	<ca0f59980808082134r786fe72fqef7a508fa7f5860a@mail.gmail.com>
+	<489D7D7D.7080801@isaac.cedarswampstudios.org>
+	<ca0f59980808090437j2c00c2d1v2f41402d425f569a@mail.gmail.com>
+	<20080810093257.GA19930@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,30 +65,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Aug 2008 10:39:48 -0000
+X-List-Received-Date: Sun, 10 Aug 2008 11:10:16 -0000
 
-SGksDQoNCiAgICBpIGNoZWNrLW91dCB0aGUgbGF0ZXN0IHJldnNpb24sIGFuZCBjb25maXVyZSBp
-dCB1c2luZyBhbGwgZGVmYXVsdCBzZXR0aW5ncywgYnV0IGkgZmFpbGVkIHRvIGdldCB0aGUgY29y
-ZS5pbWcgdG8gcnVuLg0KYnkgdXNpbmcgdGhlIGJvY2hkYmcsIGkgZ2V0IHRvIGtub3cgdGhlIGRl
-Y29tcHJlc3Mgd2l0aCBzdGguIHdyb25nLCB3aGVuICBpIGp1bXAgdG8gdGhlIGdydWJfbWFpbigp
-LCB0aGUgDQpkZWJ1ZyBzY3JlZW4gc2hvd3MgbWUgIkNQVV9MT09QIDEiLCB0aGUgYXNtIGNvZGUg
-aXM6ICJpbnQgMHhlOCIuIC0gaSB0cmllZCBib3RoIGx6byBhbmQgbHptYSBtb2RlLg0KKGkgbm90
-aWNlZCB0aGF0LCB3aGVuIHVzaW5nIGx6byBtb2RlLCBhZnRlciAiY2FsbCBsem8xeF9kZWNvbXBy
-ZXNzIiwgdGhlIGVheCA9IC04KQ0KICAgaSB0cmllZCB0aGUgcmV2LjE2OTkgaW4gdGhlIHNhbWUg
-YnVpbGQgZXZuLCB0aGluZ3MgYXJlIE9LLg0KDQogICBpcyB0aGVyZSBzb21ldGhpbmcgd3Jvbmcg
-aSd2ZSBtYWRlPyBhbnkgc3VnZ2VzdGlvbj8NCg0KeS52b2x0YQ0KDQotLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVf
-TE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpDUFVfTE9PUCAxDQpD
-UDBVMF8xTDlPMzdPOTJQNCAwNTFpDQpbQyBQIFUgXyBMIE9dTyBQQyB0MXINCmxDLVBDVSBkX2V0
-ZUxjT3RPZVBkICAxaW4NCiBDc1BpVWdfbkxhT2xPIFBoIGExbmQNCmxDZVByLg0KVV9MT09QIDEN
-CkVycm9yOiAoMCkgcHJpbnRfZ3VhcmRfcmVzdWx0czogZ3VhcmRfZm91bmQgPyAoc3RvcCByZWFz
-b24gMCkNCk5leHQgYXQgdD0xOTM3OTI0MDUNCigwKSBbMHgwMDAwOGZiMF0gMDAwODo4ZmIwICh1
-bmsuIGN0eHQpOiBpbnQgMHhlOCAgICAgICAgICAgICAgICAgIDsgY2RlOA0KPGJvY2hzOjIwPg0K
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLQ0KaSBpbmplY3QgNSBsaW5lcyBvbiB0aGUgc3RhcnQuUywgc28g
-dGhlIG9mZnNldCBhZGRyZXNzIG11c3QgYmUgbm90IHRoZSBvZmZpY2lhbCB2ZXJzaW9uLg==
+On Sun, Aug 10, 2008 at 5:32 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sat, Aug 09, 2008 at 07:37:02PM +0800, Bean wrote:
+>>
+>> Hi,
+>>
+>> The efi time service have time zone info, but pc cmos don't, although
+>> we can assume it's 0. But since pc is the platform for most user, I
+>> guess it's not very useful.
+>
+> It wouldn't be hard to make update-grub gather time zone information from the
+> host system and put it in a variable in grub.cfg, or something like that.
 
+Hi,
 
+Oh right, but the handling of timezone is not trivial, especially when
+it across date boundary. Perhaps we just ignore it for now.
+
+-- 
+Bean
 
 
