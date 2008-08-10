@@ -1,51 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSEdZ-0006Yi-Lt
-	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 13:23:25 -0400
+	id 1KSFEB-00022c-Em
+	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 14:01:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSEdY-0006Yd-N0
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 13:23:24 -0400
+	id 1KSFE9-000217-OK
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:01:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSEdV-0006YQ-Bt
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 13:23:24 -0400
-Received: from [199.232.76.173] (port=49089 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSEdV-0006YN-5M
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 13:23:21 -0400
-Received: from aybabtu.com ([69.60.117.155]:47076)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSEdU-0001zf-Ts
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 13:23:21 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSEVg-0002tU-7l
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 19:15:16 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSEcN-0003T0-HC
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 19:22:11 +0200
-Date: Sun, 10 Aug 2008 19:22:11 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KSFE8-0001ys-7v
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:01:13 -0400
+Received: from [199.232.76.173] (port=55813 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSFE8-0001yh-53
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:01:12 -0400
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26]:3269)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KSFE7-0007tE-Np
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:01:11 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7AI16OT033725
+	for <grub-devel@gnu.org>; Sun, 10 Aug 2008 20:01:07 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080810172211.GA13264@thorin>
-References: <ca0f59980808070419n4500babfh4fc5a2016b4199d2@mail.gmail.com>
-	<ca0f59980808071052h2c94ba23qa30057c934dd1545@mail.gmail.com>
-	<20080807111714.2b1f36e9@gibibit.com>
-	<20080807191230.GB4413@thorin>
-	<ca0f59980808082134r786fe72fqef7a508fa7f5860a@mail.gmail.com>
-	<489D7D7D.7080801@isaac.cedarswampstudios.org>
-	<ca0f59980808090437j2c00c2d1v2f41402d425f569a@mail.gmail.com>
-	<20080810093257.GA19930@thorin>
-	<ca0f59980808100410s1f963ab3kb96300fcd9e88a04@mail.gmail.com>
-	<489F0629.7040107@isaac.cedarswampstudios.org>
+References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sun, 10 Aug 2008 20:04:23 +0200
+In-Reply-To: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Wed, 6 Aug 2008 19:02:46 +0800")
+Message-ID: <87zlnkd9w8.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <489F0629.7040107@isaac.cedarswampstudios.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,28 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Aug 2008 17:23:24 -0000
+X-List-Received-Date: Sun, 10 Aug 2008 18:01:13 -0000
 
-On Sun, Aug 10, 2008 at 11:15:53AM -0400, Isaac Dupree wrote:
-> 
-> also, even if one's computer always stays in the same place, 
-> Daylight Savings can change the timezone you're in, while 
-> grub.cfg stays the same.
-> 
-> What is it that we're doing when we "ignore" it 
-> specifically? Assuming local-time and hardware-clock-time 
-> are both UTC? (and therefore if the date specifies a 
-> timezone, which is specified numerically, convert the time 
-> to UTC before doing anything with it)
+Hi,
 
-The hwclock time is always the same as UTC; except for some very weird
-OSes like Microsoft Windows ;-)
+Bean <bean123ch@gmail.com> writes:
 
--- 
-Robert Millan
+> I implement this command for grub4dos some time ago, now it's ported to grub2.
+>
+> Usage:
+>
+>   checktime min hour day_of_month month day_of_week
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personally I would prefer it if it worked a bit more GRUB2/bash like.
+So can you make this variables?
+
+For example:
+
+if ($WEEKDAY = Sunday); then
+  ...
+fi
+
+The same can be done for all week number, day number, year, etc, etc.
+
+The advantage of this is that many users are familiar with such syntax
+and it will give them more control.  Furthermore, this is what I
+intended with the scripting support in the first place.  So can you
+please follow such scheme?
+
+--
+Marco
+
 
 
