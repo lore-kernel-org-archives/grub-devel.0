@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSApL-0006m7-8a
-	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 09:19:19 -0400
+	id 1KSAtG-0001U2-Bk
+	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 09:23:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSApI-0006ig-7O
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:19:16 -0400
+	id 1KSAtE-0001S0-Qb
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:23:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSApG-0006fb-GE
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:19:15 -0400
-Received: from [199.232.76.173] (port=54888 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSApG-0006fP-Cx
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:19:14 -0400
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36]:1359)
+	id 1KSAtD-0001RU-GQ
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:23:20 -0400
+Received: from [199.232.76.173] (port=52910 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSAtD-0001RR-8t
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:23:19 -0400
+Received: from smtp-vbr1.xs4all.nl ([194.109.24.21]:2838)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <s.marechal@jejik.com>) id 1KSApG-0007g8-3D
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:19:14 -0400
+	(envelope-from <s.marechal@jejik.com>) id 1KSAtC-00086H-RN
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 09:23:19 -0400
 Received: from [192.168.1.2] (sander-marechal.xs4all.nl [82.95.221.82])
 	(authenticated bits=0)
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7ADJ1MR022169;
-	Sun, 10 Aug 2008 15:19:04 +0200 (CEST)
+	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7ADNGxX099987
+	for <grub-devel@gnu.org>; Sun, 10 Aug 2008 15:23:17 +0200 (CEST)
 	(envelope-from s.marechal@jejik.com)
-Message-ID: <489EEAC5.4080209@jejik.com>
-Date: Sun, 10 Aug 2008 15:19:01 +0200
+Message-ID: <489EEBC4.3050806@jejik.com>
+Date: Sun, 10 Aug 2008 15:23:16 +0200
 From: Sander Marechal <s.marechal@jejik.com>
 User-Agent: Icedove 1.5.0.14eol (X11/20080724)
 MIME-Version: 1.0
-To: Felix Zielcke <fzielcke@z-51.de>
-References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
-	<1218277583.9301.6.camel@fz.local>
-In-Reply-To: <1218277583.9301.6.camel@fz.local>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <489CA4D4.4080108@jejik.com>
+In-Reply-To: <489CA4D4.4080108@jejik.com>
 X-Enigmail-Version: 0.94.4.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, 494383@bugs.debian.org
-Subject: Re: Bug#494383: grub-pc: Grub2 cannot find LVM volume groups with
- a dash (-) in the name
+Subject: Re: Problem booting grub2: can't find fd1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,34 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Aug 2008 13:19:16 -0000
+X-List-Received-Date: Sun, 10 Aug 2008 13:23:21 -0000
 
-Felix Zielcke wrote:
-> Hello,
+Sander Marechal wrote:
+> When I boot I get dropped into a rescue shell because grub can't find
+> fd1. The output of `ls`:
 > 
-> Am Freitag, den 08.08.2008, 22:23 +0200 schrieb root:
+> (linuxvg-boot) (linuxvg-root) (linuxvg-swap) (hd0) (hd0,1) (hd0,2)
+> (hd0,3) (fd0) (fd1)
 > 
->> grub-probe: error: Unknown device linux--vg-boot
->> Autodetection of a file system module failed
->> Please specify the module with the option "--modules" explicitly
->>
-> 
-> I never used LVM before so maybe I did something wrong,
-> but I think the lvm2 Debian package has a bug:
+> Thing is, my server has no floppy drive.
 
-That's not a bug. See for example this old Ubuntu bug:
-https://bugs.launchpad.net/ubuntu/+source/initramfs-tools/+bug/19631
+Thanks to Felix Zielcke it's now working. He made .debs of the gurb2
+trunk from 2008-08-09. That version still has the same problem, but it
+no longer forces me into the rescue shell. When grub starts, I quickly
+see two errors that fd0 and fd1 cannot be found, but then the grub menu
+starts normally and I can boot my machine.
 
-LVM and /dev/mapper keep names like this:
+I was running the Debian Lenny version of grub2 (that's 24-5) so
+somewhere between these two versions there was a change that ensures
+grub2 keeps going even when it cannot find some devices.
 
-vgname-lvname
-
-When there's a dash in either the vgname or the lvname, it is doubled to
-excape it. So "my-volume-group" and "my-logical-volume" becomes:
-
-my--volume--group-my--logical--volume
-
-I think Grub2 should be able to cope with that.
+Will that change be put into Debian Lenny as well?
 
 -- 
 Sander Marechal
