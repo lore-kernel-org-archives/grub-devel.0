@@ -1,44 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSFsD-000547-BS
-	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 14:42:37 -0400
+	id 1KSLNN-00052e-6u
+	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSFsA-00053z-NJ
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:42:34 -0400
+	id 1KSLNL-00052E-HR
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSFs9-00053O-18
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:42:33 -0400
-Received: from [199.232.76.173] (port=38880 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSFs8-00053H-CG
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:42:32 -0400
-Received: from aybabtu.com ([69.60.117.155]:36763)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSFs7-0005Lb-HZ
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 14:42:31 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSFkG-00039l-Nw
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:34:26 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSFqx-00080O-TN
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:41:19 +0200
-Date: Sun, 10 Aug 2008 20:41:19 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KSLNI-00051p-TD
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:06 -0400
+Received: from [199.232.76.173] (port=60324 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSLNI-00051m-MD
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:04 -0400
+Received: from ik-out-1112.google.com ([66.249.90.183]:21767)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1KSLNI-0005Y9-I7
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:04 -0400
+Received: by ik-out-1112.google.com with SMTP id c21so2218644ika.2
+	for <grub-devel@gnu.org>; Sun, 10 Aug 2008 17:35:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=q99CdT0LY8RC3V6ZC9E+Awodhha46fp6q6/RvkfOSc0=;
+	b=MZJtcqszlPAZ0Uwk1siWRGqSwgPhEAOJ6pDwfZWWL0anXlo3HIocOep3ixBPNZLvqF
+	JrjqYs82U2BZEeGnJqrxCk8RBBF2eu20vrSxcbWjnVUzw3t/sK8ufVW91NqyuF6gwzxP
+	gv2C62x6JhFu/AVyAJaPHhRQ3/LU4XysusQfU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=xxLYRjtEpqm9rjL+bpVB6Hn6+eTOHuHmnc9qe5aNQ6wdsSOvZa20K/OXk/kH3AjKmY
+	FhqSeQ9X3x6O6Lwb9/TsGalK1/UnjiJgtIGurbW1doupLJ3gaMfyxqRgmmngIoqOjO0R
+	hZdtUsKfesRedaGJtJhqKUND9ZLfTUXEYNRpI=
+Received: by 10.210.123.2 with SMTP id v2mr8670795ebc.74.1218414902639;
+	Sun, 10 Aug 2008 17:35:02 -0700 (PDT)
+Received: from ?192.168.1.100? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id y34sm7528792iky.10.2008.08.10.17.34.57
+	(version=SSLv3 cipher=RC4-MD5); Sun, 10 Aug 2008 17:35:00 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080810184119.GA24895@thorin>
-References: <20080803210435.GA24267@thorin> <87sktjhivq.fsf@xs4all.nl>
-	<20080807131542.GA13965@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080807131542.GA13965@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] grub-mkelfimage
+In-Reply-To: <1218019001.4743.15.camel@fz.local>
+References: <ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
+	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
+	<1214937759.9353.64.camel@localhost> <20080701204816.GA31206@thorin>
+	<1214954927.9353.91.camel@localhost> <20080702142245.GA21064@thorin>
+	<1215027160.9353.125.camel@localhost> <20080703140211.GA19341@thorin>
+	<1215104875.8123.23.camel@localhost>  <20080704000829.GE4074@thorin>
+	<1215134432.26019.42.camel@localhost>
+	<1217956995.24045.8.camel@fz.local>
+	<1218019001.4743.15.camel@fz.local>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-Ij08OVtE0Efn3eCMR860"
+Date: Mon, 11 Aug 2008 02:35:09 +0200
+Message-Id: <1218414909.8757.10.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,741 +67,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Aug 2008 18:42:35 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 00:35:07 -0000
 
 
-If there are no objections, I will check this in soon.
+--=-Ij08OVtE0Efn3eCMR860
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The implicit idea is that later we could do the same renames for:
+El mi=C3=A9, 06-08-2008 a las 12:36 +0200, Felix Zielcke escribi=C3=B3:
+> Am Dienstag, den 05.08.2008, 19:23 +0200 schrieb Felix Zielcke:
+> > Am Freitag, den 04.07.2008, 03:20 +0200 schrieb Javier Mart=C3=ADn:
+> >=20
+> > > That was it. I will post no more in this thread. Do whatever you plea=
+se
+> > > with the patch - I'll just request some more people from the GRUB dev
+> > > team to review the thing, instead of the tennis match we've had here
+> > > (and I appreciate all matches, even the ones I lose).
+> >=20
+> > I'd like to bring this topic now up again and yes I know this isn't the
+> > last message about it :)
+> >=20
+>=20
+> Maybe it helps more if I give you a link to the thread start on the
+> archive if you want to read through the whole story again ;) [0]
+> The last mails aboit this was only between Javier and me about which
+> flags should be ignored and which should be marked as supported.
+> Robert was the only one from the "official's" who commented on the code
+> and from his is even the last message about the topic actually [1].
+>=20
+> I really think that it's a good idea.
+> For example currently there exists INCOMPAT_64BIT which only the kernel
+> currently supports but not the e2fsprogs.
+> AFAIK it's probable used for filesystems >=3D max ext3 size, the german
+> Wikipedia ext3 article says 32 TiB the english one 16 TiB
+>=20
+> Anyway if you use such a real big filesystem in the future even
+> for /boot then in the beginning the /boot stuff is probable at the very
+> beginning of it, but with the time you probable want to make use of it.
+> And then maybe update once the kernel which then probable moves to an
+> area which needs 64bit inode support or whatever this 64bit are used
+> for.
+> Then I think it's better to refuse to install grub to it (e.g. by
+> failing grub-probe) then people leaving in the uncertainness that they
+> may not be able anymore to boot this system.
+>=20
+> Ok probable nobody ever uses such a big filesystem for their /boot too,
+> but as Javier already said in the thread: There's maybe an ext5, ext6
+> and so on.
+>=20
+> By the way: I suggest to rename ext2.mod to extN.mod, on IRC there was
+> already a guy who wondered why it says ext2 instead of ext3 which he had
+> and ext4 extents are now supported which will probable never backported
+> to ext2.
+>=20
+> [0] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00008.html
+> [1] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00333.html
+>=20
+>=20
 
-  efi -> grub-mkpeimage
-  pc -> grub-mkrawimage
+Thanks for raising the topic again. If it serves any purpose, I'll say
+that the last patch I sent ("version 5") is still valid against the
+current HEAD (rev. 1798)
 
-or something like that.  So if someone doesn't like this, it's better to
-bring it up now.
+-Habbit
 
-On Thu, Aug 07, 2008 at 03:15:42PM +0200, Robert Millan wrote:
-> On Tue, Aug 05, 2008 at 12:10:49PM +0200, Marco Gerards wrote:
-> > Robert Millan <rmh@aybabtu.com> writes:
-> > 
-> > > The elf version of grub-mkimage is multiplatform, so it makes no sense to
-> > > keep it as arch-specific in the build system IMHO.
-> > >
-> > > This patch renames it to grub-mkelfimage, and arranges the build system &
-> > > headers so that its build parameters are shared between i386-ieee1275 and
-> > > i386-coreboot (and in the future, among powerpc-* platforms).
-> > >
-> > > Aside from making life easier for distributors (less duplicated space), the
-> > > big advantage in doing this is that one can now install grub-coreboot at
-> > > the same time as grub-pc without causing a file conflict.
-> > 
-> > Good idea.  Can you send in a changelog entry?
-> 
-> Here it is.
-> 
-> -- 
-> Robert Millan
-> 
->   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->   how) you may access your data; but nobody's threatening your freedom: we
->   still allow you to remove your data and not access it at all."
-
-> Index: conf/common.rmk
-> ===================================================================
-> --- conf/common.rmk	(revision 1767)
-> +++ conf/common.rmk	(working copy)
-> @@ -1,5 +1,11 @@
->  # -*- makefile -*-
->  
-> +# For grub-mkelfimage.
-> +bin_UTILITIES += grub-mkelfimage
-> +grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> +	util/resolve.c
-> +util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> +
->  # For grub-probe.
->  sbin_UTILITIES += grub-probe
->  util/grub-probe.c_DEPENDENCIES = grub_probe_init.h
-> Index: conf/i386-coreboot.rmk
-> ===================================================================
-> --- conf/i386-coreboot.rmk	(revision 1767)
-> +++ conf/i386-coreboot.rmk	(working copy)
-> @@ -39,18 +39,11 @@
->  	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->  
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -	util/resolve.c
-> -grub_mkimage_LDFLAGS = $(LIBLZO)
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/i386/get_disk_name.c
-> Index: conf/powerpc-ieee1275.rmk
-> ===================================================================
-> --- conf/powerpc-ieee1275.rmk	(revision 1767)
-> +++ conf/powerpc-ieee1275.rmk	(working copy)
-> @@ -28,17 +28,11 @@
->  pkglib_PROGRAMS = kernel.elf
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->   
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -        util/resolve.c 
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/ieee1275/get_disk_name.c
-> Index: conf/i386-ieee1275.rmk
-> ===================================================================
-> --- conf/i386-ieee1275.rmk	(revision 1767)
-> +++ conf/i386-ieee1275.rmk	(working copy)
-> @@ -40,18 +40,11 @@
->  	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->  
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -	util/resolve.c
-> -grub_mkimage_LDFLAGS = $(LIBLZO)
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/i386/get_disk_name.c
-> Index: kern/ieee1275/init.c
-> ===================================================================
-> --- kern/ieee1275/init.c	(revision 1767)
-> +++ kern/ieee1275/init.c	(working copy)
-> @@ -30,6 +30,7 @@
->  #include <grub/time.h>
->  #include <grub/machine/console.h>
->  #include <grub/machine/kernel.h>
-> +#include <grub/cpu/kernel.h>
->  #include <grub/ieee1275/ofdisk.h>
->  #include <grub/ieee1275/ieee1275.h>
->  
-> Index: kern/i386/ieee1275/startup.S
-> ===================================================================
-> --- kern/i386/ieee1275/startup.S	(revision 1767)
-> +++ kern/i386/ieee1275/startup.S	(working copy)
-> @@ -19,9 +19,9 @@
->  #define ASM_FILE	1
->  
->  #include <grub/symbol.h>
-> -#include <grub/machine/kernel.h>
->  #include <grub/machine/memory.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/cpu/kernel.h>
->  #include <multiboot.h>
->  #include <multiboot2.h>
->  
-> @@ -45,7 +45,7 @@
->  	 *  This is a special data area at a fixed offset from the beginning.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_PREFIX
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_PREFIX
->  
->  VARIABLE(grub_prefix)
->  	/* to be filled by grub-mkimage */
-> @@ -54,7 +54,7 @@
->  	 *  Leave some breathing room for the prefix.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_DATA_END
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_DATA_END
->  
->  codestart:
->  	movl %eax, EXT_C(grub_ieee1275_entry_fn)
-> Index: kern/i386/linuxbios/startup.S
-> ===================================================================
-> --- kern/i386/linuxbios/startup.S	(revision 1767)
-> +++ kern/i386/linuxbios/startup.S	(working copy)
-> @@ -19,9 +19,9 @@
->  #define ASM_FILE	1
->  
->  #include <grub/symbol.h>
-> -#include <grub/machine/kernel.h>
->  #include <grub/machine/memory.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/cpu/kernel.h>
->  #include <multiboot.h>
->  #include <multiboot2.h>
->  
-> @@ -44,7 +44,7 @@
->  	 *  This is a special data area at a fixed offset from the beginning.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_PREFIX
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_PREFIX
->  
->  VARIABLE(grub_prefix)
->  	/* to be filled by grub-mkimage */
-> @@ -53,7 +53,7 @@
->  	 *  Leave some breathing room for the prefix.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_DATA_END
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_DATA_END
->  
->  #if 0
->  /*
-> Index: kern/i386/linuxbios/init.c
-> ===================================================================
-> --- kern/i386/linuxbios/init.c	(revision 1767)
-> +++ kern/i386/linuxbios/init.c	(working copy)
-> @@ -33,6 +33,7 @@
->  #include <grub/time.h>
->  #include <grub/symbol.h>
->  #include <grub/cpu/io.h>
-> +#include <grub/cpu/kernel.h>
->  
->  #define GRUB_FLOPPY_REG_DIGITAL_OUTPUT		0x3f2
->  
-> Index: include/grub/powerpc/ieee1275/kernel.h
-> ===================================================================
-> --- include/grub/powerpc/ieee1275/kernel.h	(revision 1767)
-> +++ include/grub/powerpc/ieee1275/kernel.h	(working copy)
-> @@ -21,13 +21,6 @@
->  
->  #include <grub/symbol.h>
->  
-> -#define GRUB_MOD_ALIGN 0x1000
-> -
-> -/* Minimal gap between _end and the start of the modules.  It's a hack
-> -   for PowerMac to prevent "CLAIM failed" error.  The real fix is to
-> -   rewrite grub-mkimage to generate valid ELF files.  */
-> -#define GRUB_MOD_GAP 0x8000
-> -
->  #ifndef ASM_FILE
->  
->  void EXPORT_FUNC (grub_reboot) (void);
-> Index: include/grub/powerpc/kernel.h
-> ===================================================================
-> --- include/grub/powerpc/kernel.h	(revision 0)
-> +++ include/grub/powerpc/kernel.h	(revision 0)
-> @@ -0,0 +1,33 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2005,2006,2007,2008  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_KERNEL_CPU_HEADER
-> +#define GRUB_KERNEL_CPU_HEADER	1
-> +
-> +#define GRUB_MOD_ALIGN 0x1000
-> +
-> +/* Minimal gap between _end and the start of the modules.  It's a hack
-> +   for PowerMac to prevent "CLAIM failed" error.  The real fix is to
-> +   rewrite grub-mkimage to generate valid ELF files.  */
-> +#define GRUB_MOD_GAP 0x8000
-> +
-> +/* prefix not supported on powerpc yet.  */
-> +#define GRUB_KERNEL_CPU_PREFIX	0
-> +#define GRUB_KERNEL_CPU_DATA_END	0
-> +
-> +#endif
-> Index: include/grub/i386/ieee1275/kernel.h
-> ===================================================================
-> --- include/grub/i386/ieee1275/kernel.h	(revision 1767)
-> +++ include/grub/i386/ieee1275/kernel.h	(working copy)
-> @@ -1,4 +1 @@
->  #include <grub/powerpc/ieee1275/kernel.h>
-> -
-> -#define GRUB_KERNEL_MACHINE_PREFIX	0x2
-> -#define GRUB_KERNEL_MACHINE_DATA_END	0x42
-> Index: include/grub/i386/kernel.h
-> ===================================================================
-> --- include/grub/i386/kernel.h	(revision 0)
-> +++ include/grub/i386/kernel.h	(revision 0)
-> @@ -0,0 +1,30 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2005,2006,2007,2008  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_KERNEL_CPU_HEADER
-> +#define GRUB_KERNEL_CPU_HEADER	1
-> +
-> +#define GRUB_MOD_ALIGN 0x1000
-> +
-> +/* Non-zero value is only needed for PowerMacs.  */
-> +#define GRUB_MOD_GAP 0x0
-> +
-> +#define GRUB_KERNEL_CPU_PREFIX	0x2
-> +#define GRUB_KERNEL_CPU_DATA_END	0x42
-> +
-> +#endif
-> Index: include/grub/i386/coreboot/kernel.h
-> ===================================================================
-> --- include/grub/i386/coreboot/kernel.h	(revision 1767)
-> +++ include/grub/i386/coreboot/kernel.h	(working copy)
-> @@ -21,16 +21,8 @@
->  
->  #include <grub/symbol.h>
->  
-> -#define GRUB_MOD_ALIGN 0x1000
-> -
-> -/* Non-zero value is only needed for some IEEE-1275 platforms.  */
-> -#define GRUB_MOD_GAP 0
-> -
->  #ifndef ASM_FILE
->  extern char grub_prefix[];
->  #endif
->  
-> -#define GRUB_KERNEL_MACHINE_PREFIX	0x2
-> -#define GRUB_KERNEL_MACHINE_DATA_END	0x42
-> -
->  #endif /* ! GRUB_KERNEL_MACHINE_HEADER */
-> Index: util/ieee1275/grub-install.in
-> ===================================================================
-> --- util/ieee1275/grub-install.in	(revision 1767)
-> +++ util/ieee1275/grub-install.in	(working copy)
-> @@ -34,7 +34,7 @@
->  platform=@platform@
->  pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
->  
-> -grub_mkimage=${bindir}/`echo grub-mkimage | sed ${transform}`
-> +grub_mkimage=${bindir}/`echo grub-mkelfimage | sed ${transform}`
->  grub_mkdevicemap=${sbindir}/`echo grub-mkdevicemap | sed ${transform}`
->  grub_probe=${sbindir}/`echo grub-probe | sed ${transform}`
->  rootdir=
-> @@ -182,7 +182,7 @@
->  modules="$modules $fs_module $partmap_module $devabstraction_module"
->  
->  # Now perform the installation.
-> -"$grub_mkimage" --output=${grubdir}/grub $modules || exit 1
-> +"$grub_mkimage" --directory=${pkglibdir} --output=${grubdir}/grub $modules || exit 1
->  
->  if test $update_nvram = yes; then
->      set $ofpathname dummy
-> Index: util/elf/grub-mkimage.c
-> ===================================================================
-> --- util/elf/grub-mkimage.c	(revision 1767)
-> +++ util/elf/grub-mkimage.c	(working copy)
-> @@ -30,7 +30,7 @@
->  #include <grub/util/misc.h>
->  #include <grub/util/resolve.h>
->  #include <grub/kernel.h>
-> -#include <grub/machine/kernel.h>
-> +#include <grub/cpu/kernel.h>
->  
->  #define GRUB_IEEE1275_NOTE_NAME "PowerPC"
->  #define GRUB_IEEE1275_NOTE_TYPE 0x1275
-> @@ -297,9 +297,9 @@
->  
->    if (prefix)
->      {
-> -      if (GRUB_KERNEL_MACHINE_PREFIX + strlen (prefix) + 1 > GRUB_KERNEL_MACHINE_DATA_END)
-> +      if (GRUB_KERNEL_CPU_PREFIX + strlen (prefix) + 1 > GRUB_KERNEL_CPU_DATA_END)
->          grub_util_error ("prefix too long");
-> -      grub_util_write_image_at (prefix, strlen (prefix) + 1, first_segment + GRUB_KERNEL_MACHINE_PREFIX, out);
-> +      grub_util_write_image_at (prefix, strlen (prefix) + 1, first_segment + GRUB_KERNEL_CPU_PREFIX, out);
->      }
->  
->    free (phdrs);
-> Index: conf/common.rmk
-> ===================================================================
-> --- conf/common.rmk	(revision 1787)
-> +++ conf/common.rmk	(working copy)
-> @@ -1,5 +1,11 @@
->  # -*- makefile -*-
->  
-> +# For grub-mkelfimage.
-> +bin_UTILITIES += grub-mkelfimage
-> +grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> +	util/resolve.c
-> +util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> +
->  # For grub-probe.
->  sbin_UTILITIES += grub-probe
->  util/grub-probe.c_DEPENDENCIES = grub_probe_init.h
-> Index: conf/powerpc-ieee1275.rmk
-> ===================================================================
-> --- conf/powerpc-ieee1275.rmk	(revision 1787)
-> +++ conf/powerpc-ieee1275.rmk	(working copy)
-> @@ -28,17 +28,11 @@
->  pkglib_PROGRAMS = kernel.elf
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->   
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -        util/resolve.c 
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/ieee1275/get_disk_name.c
-> Index: conf/i386-coreboot.rmk
-> ===================================================================
-> --- conf/i386-coreboot.rmk	(revision 1787)
-> +++ conf/i386-coreboot.rmk	(working copy)
-> @@ -44,18 +44,11 @@
->  	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->  
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -	util/resolve.c
-> -grub_mkimage_LDFLAGS = $(LIBLZO)
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/i386/get_disk_name.c
-> Index: conf/i386-ieee1275.rmk
-> ===================================================================
-> --- conf/i386-ieee1275.rmk	(revision 1787)
-> +++ conf/i386-ieee1275.rmk	(working copy)
-> @@ -41,18 +41,11 @@
->  	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
->  
->  # Utilities.
-> -bin_UTILITIES = grub-mkimage
->  sbin_UTILITIES = grub-mkdevicemap
->  ifeq ($(enable_grub_emu), yes)
->  sbin_UTILITIES += grub-emu
->  endif
->  
-> -# For grub-mkimage.
-> -grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-> -	util/resolve.c
-> -grub_mkimage_LDFLAGS = $(LIBLZO)
-> -util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-> -
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
->  	util/i386/get_disk_name.c
-> Index: kern/ieee1275/init.c
-> ===================================================================
-> --- kern/ieee1275/init.c	(revision 1787)
-> +++ kern/ieee1275/init.c	(working copy)
-> @@ -30,6 +30,7 @@
->  #include <grub/time.h>
->  #include <grub/machine/console.h>
->  #include <grub/machine/kernel.h>
-> +#include <grub/cpu/kernel.h>
->  #include <grub/ieee1275/ofdisk.h>
->  #include <grub/ieee1275/ieee1275.h>
->  
-> Index: kern/i386/ieee1275/startup.S
-> ===================================================================
-> --- kern/i386/ieee1275/startup.S	(revision 1787)
-> +++ kern/i386/ieee1275/startup.S	(working copy)
-> @@ -19,9 +19,9 @@
->  #define ASM_FILE	1
->  
->  #include <grub/symbol.h>
-> -#include <grub/machine/kernel.h>
->  #include <grub/machine/memory.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/cpu/kernel.h>
->  #include <multiboot.h>
->  #include <multiboot2.h>
->  
-> @@ -45,7 +45,7 @@
->  	 *  This is a special data area at a fixed offset from the beginning.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_PREFIX
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_PREFIX
->  
->  VARIABLE(grub_prefix)
->  	/* to be filled by grub-mkimage */
-> @@ -54,7 +54,7 @@
->  	 *  Leave some breathing room for the prefix.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_DATA_END
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_DATA_END
->  
->  codestart:
->  	movl %eax, EXT_C(grub_ieee1275_entry_fn)
-> Index: kern/i386/linuxbios/startup.S
-> ===================================================================
-> --- kern/i386/linuxbios/startup.S	(revision 1787)
-> +++ kern/i386/linuxbios/startup.S	(working copy)
-> @@ -19,9 +19,9 @@
->  #define ASM_FILE	1
->  
->  #include <grub/symbol.h>
-> -#include <grub/machine/kernel.h>
->  #include <grub/machine/memory.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/cpu/kernel.h>
->  #include <multiboot.h>
->  #include <multiboot2.h>
->  
-> @@ -44,7 +44,7 @@
->  	 *  This is a special data area at a fixed offset from the beginning.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_PREFIX
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_PREFIX
->  
->  VARIABLE(grub_prefix)
->  	/* to be filled by grub-mkimage */
-> @@ -53,7 +53,7 @@
->  	 *  Leave some breathing room for the prefix.
->  	 */
->  
-> -	. = EXT_C(start) + GRUB_KERNEL_MACHINE_DATA_END
-> +	. = EXT_C(start) + GRUB_KERNEL_CPU_DATA_END
->  
->  #if 0
->  /*
-> Index: kern/i386/linuxbios/init.c
-> ===================================================================
-> --- kern/i386/linuxbios/init.c	(revision 1787)
-> +++ kern/i386/linuxbios/init.c	(working copy)
-> @@ -33,6 +33,7 @@
->  #include <grub/time.h>
->  #include <grub/symbol.h>
->  #include <grub/cpu/io.h>
-> +#include <grub/cpu/kernel.h>
->  
->  #define GRUB_FLOPPY_REG_DIGITAL_OUTPUT		0x3f2
->  
-> Index: include/grub/powerpc/ieee1275/kernel.h
-> ===================================================================
-> --- include/grub/powerpc/ieee1275/kernel.h	(revision 1787)
-> +++ include/grub/powerpc/ieee1275/kernel.h	(working copy)
-> @@ -21,13 +21,6 @@
->  
->  #include <grub/symbol.h>
->  
-> -#define GRUB_MOD_ALIGN 0x1000
-> -
-> -/* Minimal gap between _end and the start of the modules.  It's a hack
-> -   for PowerMac to prevent "CLAIM failed" error.  The real fix is to
-> -   rewrite grub-mkimage to generate valid ELF files.  */
-> -#define GRUB_MOD_GAP 0x8000
-> -
->  #ifndef ASM_FILE
->  
->  void EXPORT_FUNC (grub_reboot) (void);
-> Index: include/grub/powerpc/kernel.h
-> ===================================================================
-> --- include/grub/powerpc/kernel.h	(revision 0)
-> +++ include/grub/powerpc/kernel.h	(revision 0)
-> @@ -0,0 +1,33 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2005,2006,2007,2008  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_KERNEL_CPU_HEADER
-> +#define GRUB_KERNEL_CPU_HEADER	1
-> +
-> +#define GRUB_MOD_ALIGN 0x1000
-> +
-> +/* Minimal gap between _end and the start of the modules.  It's a hack
-> +   for PowerMac to prevent "CLAIM failed" error.  The real fix is to
-> +   rewrite grub-mkimage to generate valid ELF files.  */
-> +#define GRUB_MOD_GAP 0x8000
-> +
-> +/* prefix not supported on powerpc yet.  */
-> +#define GRUB_KERNEL_CPU_PREFIX	0
-> +#define GRUB_KERNEL_CPU_DATA_END	0
-> +
-> +#endif
-> Index: include/grub/i386/ieee1275/kernel.h
-> ===================================================================
-> --- include/grub/i386/ieee1275/kernel.h	(revision 1787)
-> +++ include/grub/i386/ieee1275/kernel.h	(working copy)
-> @@ -1,4 +1 @@
->  #include <grub/powerpc/ieee1275/kernel.h>
-> -
-> -#define GRUB_KERNEL_MACHINE_PREFIX	0x2
-> -#define GRUB_KERNEL_MACHINE_DATA_END	0x42
-> Index: include/grub/i386/kernel.h
-> ===================================================================
-> --- include/grub/i386/kernel.h	(revision 0)
-> +++ include/grub/i386/kernel.h	(revision 0)
-> @@ -0,0 +1,30 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2005,2006,2007,2008  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_KERNEL_CPU_HEADER
-> +#define GRUB_KERNEL_CPU_HEADER	1
-> +
-> +#define GRUB_MOD_ALIGN 0x1000
-> +
-> +/* Non-zero value is only needed for PowerMacs.  */
-> +#define GRUB_MOD_GAP 0x0
-> +
-> +#define GRUB_KERNEL_CPU_PREFIX	0x2
-> +#define GRUB_KERNEL_CPU_DATA_END	0x42
-> +
-> +#endif
-> Index: include/grub/i386/coreboot/kernel.h
-> ===================================================================
-> --- include/grub/i386/coreboot/kernel.h	(revision 1787)
-> +++ include/grub/i386/coreboot/kernel.h	(working copy)
-> @@ -21,16 +21,8 @@
->  
->  #include <grub/symbol.h>
->  
-> -#define GRUB_MOD_ALIGN 0x1000
-> -
-> -/* Non-zero value is only needed for some IEEE-1275 platforms.  */
-> -#define GRUB_MOD_GAP 0
-> -
->  #ifndef ASM_FILE
->  extern char grub_prefix[];
->  #endif
->  
-> -#define GRUB_KERNEL_MACHINE_PREFIX	0x2
-> -#define GRUB_KERNEL_MACHINE_DATA_END	0x42
-> -
->  #endif /* ! GRUB_KERNEL_MACHINE_HEADER */
-> Index: util/ieee1275/grub-install.in
-> ===================================================================
-> --- util/ieee1275/grub-install.in	(revision 1787)
-> +++ util/ieee1275/grub-install.in	(working copy)
-> @@ -34,7 +34,7 @@
->  platform=@platform@
->  pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
->  
-> -grub_mkimage=${bindir}/`echo grub-mkimage | sed ${transform}`
-> +grub_mkimage=${bindir}/`echo grub-mkelfimage | sed ${transform}`
->  grub_mkdevicemap=${sbindir}/`echo grub-mkdevicemap | sed ${transform}`
->  grub_probe=${sbindir}/`echo grub-probe | sed ${transform}`
->  rootdir=
-> @@ -182,7 +182,7 @@
->  modules="$modules $fs_module $partmap_module $devabstraction_module"
->  
->  # Now perform the installation.
-> -"$grub_mkimage" --output=${grubdir}/grub $modules || exit 1
-> +"$grub_mkimage" --directory=${pkglibdir} --output=${grubdir}/grub $modules || exit 1
->  
->  if test $update_nvram = yes; then
->      set $ofpathname dummy
-> Index: util/elf/grub-mkimage.c
-> ===================================================================
-> --- util/elf/grub-mkimage.c	(revision 1787)
-> +++ util/elf/grub-mkimage.c	(working copy)
-> @@ -30,7 +30,7 @@
->  #include <grub/util/misc.h>
->  #include <grub/util/resolve.h>
->  #include <grub/kernel.h>
-> -#include <grub/machine/kernel.h>
-> +#include <grub/cpu/kernel.h>
->  
->  #define GRUB_IEEE1275_NOTE_NAME "PowerPC"
->  #define GRUB_IEEE1275_NOTE_TYPE 0x1275
-> @@ -297,9 +297,9 @@
->  
->    if (prefix)
->      {
-> -      if (GRUB_KERNEL_MACHINE_PREFIX + strlen (prefix) + 1 > GRUB_KERNEL_MACHINE_DATA_END)
-> +      if (GRUB_KERNEL_CPU_PREFIX + strlen (prefix) + 1 > GRUB_KERNEL_CPU_DATA_END)
->          grub_util_error ("prefix too long");
-> -      grub_util_write_image_at (prefix, strlen (prefix) + 1, first_segment + GRUB_KERNEL_MACHINE_PREFIX, out);
-> +      grub_util_write_image_at (prefix, strlen (prefix) + 1, first_segment + GRUB_KERNEL_CPU_PREFIX, out);
->      }
->  
->    free (phdrs);
-
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
+--=-Ij08OVtE0Efn3eCMR860
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
 
--- 
-Robert Millan
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+iQIVAwUASJ+JPKSl+Fbdeo72AQLztA/9HNlDLByrYFaqtUCAvsE5VFxABQ2ybUoT
+H6uZpdxk3eoVKfUWvNcknDH/bP44HjGVIp0HEekmOWHvAO5e5PwXgZ3Ro/qIKwEl
+Ak2kanYalVmFdhaJtzGGMGbcBMcjHCH7+OcvSdRFktQ2RnCOLGTdGXzvM4dHS8/Z
+xsXV2llsUvq4Ch2IH68JgoH/I5C2vwtYhyzFsE/elAvvl2WPvrFx9QYeMTLvVZyK
+IjfQ8oUCpWdJkKJlLpDKLl2YVWfWN7MKIB2TdGL9RZCL+Bq2R0Z+D59fQ0qfSCET
+QAQefqtBoluFvz1wSk1zdeT4g4vz2HC+0uL94UpAjw2xGx7PoG4PgN1IrdciVO8b
+4H86K/u1Nfm35Dfjrc5Yre9skumXSdbMikgsKtxrEkTPDnnUXlYEBUH8PaJPwFxV
+HAF6kRgHuv6vg1QRyLMp2NksQQycdi4clbGjJYhYQOnWgOpclUHsUde6tj/kpkHl
+f/NECm4prdN9kVXddBMDa/M9RPrCzYkZFAtAcuYNavM+I0fIqd7aphEWc0MiBSDd
+dYF//HV3QLX+lyGBRcrTtww+J4zVZwV5//53dwaBTI9s+qxYR6GmaVzvqrzph+4S
+gUnCkWye9EZe0oNxbRKl3vT4+BrAT6Mn16GPC4n4ykINqAuNajHRy5IgjEa6lN0Y
+i/qGKI5M6CA=
+=R7cV
+-----END PGP SIGNATURE-----
+
+--=-Ij08OVtE0Efn3eCMR860--
+
 
 
