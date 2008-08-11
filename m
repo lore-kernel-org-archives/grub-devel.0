@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSe3K-0008VH-4J
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 16:31:42 -0400
+	id 1KSeX3-0006oo-TX
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 17:02:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSe3H-0008R7-WE
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:31:40 -0400
+	id 1KSeX2-0006m4-Hv
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:02:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSe3F-0008N1-UF
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:31:39 -0400
-Received: from [199.232.76.173] (port=51453 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSe3F-0008Ml-QX
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:31:37 -0400
-Received: from aybabtu.com ([69.60.117.155]:44416)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSe3F-0001Ye-PT
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:31:37 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSdvJ-0007Bm-HJ
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:23:26 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSe24-0001o4-IZ
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:30:24 +0200
-Date: Mon, 11 Aug 2008 22:30:24 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080811203024.GA6883@thorin>
-References: <ca0f59980808100452u505cdc67x9a377929d96f3894@mail.gmail.com>
-	<20080810142913.GB27953@thorin>
-	<ca0f59980808100745i222f8986g1108abf770854374@mail.gmail.com>
-	<ca0f59980808100849i5687027dnb108ec36e267dd0c@mail.gmail.com>
-	<ca0f59980808111145m770f5eafv1eb316944ac1c645@mail.gmail.com>
-	<ca0f59980808111313r39eb54dx4c85071c751840ee@mail.gmail.com>
-	<ca0f59980808111324u1932c3b5y533b77381d331463@mail.gmail.com>
+	id 1KSeX1-0006iR-2R
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:02:23 -0400
+Received: from [199.232.76.173] (port=38138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSeX0-0006hq-IQ
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:02:22 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:19223)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KSeX0-0005lo-1g
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:02:22 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1056608tia.10
+	for <grub-devel@gnu.org>; Mon, 11 Aug 2008 14:02:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type:content-transfer-encoding
+	:content-disposition;
+	bh=Vks28bMl249f7JP/dOybNs7bGpC6ntt0L/ZxGePsIBw=;
+	b=m3B9SQH9zCflODKaBz+G3AaUo5eFknAZ0AudhKSNvPnKrm39XmH5aMXb4scuiQvAZw
+	fE4dsyWI+afs+F/kZhJyWs7HyNLPMgLd/dmiPgMvs9YiWE0w1a7H2RH+w7Qggy+d/Ica
+	d6H7tT5GmwlJYh8xdu7/+bxWwLAsO+s6mRc/o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type
+	:content-transfer-encoding:content-disposition;
+	b=bd/2SIBHvHQSGAtTzwBmzxTkBWNH50331kqfbHIy58cyZEmoBxOBBjZrC0xvtWAfs5
+	cdlNNErUGlKjhG35GLQxBbJaZPaajxczuSMcW6ylm+P5y2fL0OZFkxVLO1DoRYSqAsNb
+	wGX7Tda/PeSjp+Kx+wq4eJVCOelzVH2Rm8b64=
+Received: by 10.110.84.2 with SMTP id h2mr6265334tib.7.1218488539770;
+	Mon, 11 Aug 2008 14:02:19 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Mon, 11 Aug 2008 14:02:19 -0700 (PDT)
+Message-ID: <ca0f59980808111402g55db52b7me1e8c4c01af9297d@mail.gmail.com>
+Date: Tue, 12 Aug 2008 05:02:19 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <ca0f59980808111324u1932c3b5y533b77381d331463@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Split of raid scan code
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Idea: use menu hook to implement the savedefault command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,22 +55,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 20:31:40 -0000
-
-On Tue, Aug 12, 2008 at 04:24:26AM +0800, Bean wrote:
-> -	disk/lvm.c disk/raid.c grub_probe_init.c
-> +	disk/lvm.c disk/raid.c disk/mdraid_linux.c grub_probe_init.c
+X-List-Received-Date: Mon, 11 Aug 2008 21:02:24 -0000
 
 Hi,
 
-I haven't tried, but I think this module split would break grub-install &
-update-grub.  Please check those out before committing!
+Now it's possible to implement savedefault with load_env and save_env,
+but the problem is we need to add it to every menuitem, it's tedious
+process, and new item don't get it automatically.
+
+I'm thinking about using menu hook to solve this. I can think of two
+implementation:
+
+1. Function interface
+
+We can install hooks, which get called just before the menu is invoked.
+
+2. Script interface
+
+We can use certain variable to specific the command to use, for example:
+
+set MENU_PRELOAD=save_env default
+
+The first menu is easier to implement, but the second one is more flexible.
+
+btw, we can also use this to implement the password command. Just
+before the menu is executed, we call the hook. If the password is not
+match, we return false and it quit. But it's a little tricky this
+time, as some item may not be protected. For this, we introduce
+another concept, the attributes of an menu item. For example, we can
+set an lock attribute that indicate that this item should be verified
+for password. The attribute list is passed to the hook function, so
+they can just lookup it's value and decide what to do.
+
+Note that the attribute concept is already used in Colin's GSOC
+project, it uses to specific the icon of a boot item, we just extent
+it to include other attributes.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Bean
 
 
