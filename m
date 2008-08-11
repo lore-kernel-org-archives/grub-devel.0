@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSevz-0005iB-UQ
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 17:28:11 -0400
+	id 1KSey0-0000W2-Rt
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 17:30:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSevy-0005fW-9N
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:28:10 -0400
+	id 1KSexz-0000Tm-4t
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:30:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSevw-0005dV-EW
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:28:09 -0400
-Received: from [199.232.76.173] (port=53083 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSevw-0005dG-93
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:28:08 -0400
-Received: from aybabtu.com ([69.60.117.155]:51796)
+	id 1KSexx-0000R6-A1
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:30:14 -0400
+Received: from [199.232.76.173] (port=35511 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSexx-0000Qo-2W
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:30:13 -0400
+Received: from aybabtu.com ([69.60.117.155]:51797)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSevv-0001EK-GQ
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:28:08 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSexw-0001XW-Jm
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:30:12 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSenw-0007Lr-WB
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:19:53 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSeq0-0007M1-M4
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:22:01 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSeuj-0002JY-Qk
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:26:53 +0200
-Date: Mon, 11 Aug 2008 23:26:53 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KSewn-0002Kw-G3
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:29:01 +0200
+Date: Mon, 11 Aug 2008 23:29:01 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080811212653.GD6883@thorin>
+Message-ID: <20080811212901.GE6883@thorin>
 References: <48a04fce.3c432c0a.185e.ffffe7e9SMTPIN_ADDED@mx.google.com>
 	<4EDC0971DA234DE69A57C17D30812C79@hp2003>
+	<87hc9r8o0i.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4EDC0971DA234DE69A57C17D30812C79@hp2003>
+In-Reply-To: <87hc9r8o0i.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -51,16 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 21:28:10 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 21:30:15 -0000
 
-On Mon, Aug 11, 2008 at 11:41:38PM +0800, y.volta wrote:
-> hi,
+On Mon, Aug 11, 2008 at 07:22:53PM +0200, Marco Gerards wrote:
+> Hi,
 > 
->     i've made a little patch for pkziped ( deflate mode ) file. by using this, we can have both gunzip and pkunzip supported: they have only header different with the same file. ;-)
+> "y.volta" <y.volta@gmail.com> writes:
 > 
->     please note, if your file is too small, pkzip will not compress it but store the orginal data to the output file.
+> >     i've made a little patch for pkziped ( deflate mode ) file. by
+> > using this, we can have both gunzip and pkunzip supported: they have
+> > only header different with the same file. ;-)
+> >
+> >     please note, if your file is too small, pkzip will not compress it
+> > but store the orginal data to the output file.
+> 
+> Isn't this patented?
 
-Can this be a separate module instead?
+According to Wikipedia [1], the usual compression algorithm in ZIPs is the
+deflate, same as gzip.  I believe older variants use the LZW algorithm, but
+the patents [2] for these have expired (at least in the US), and we happen
+to be using it already in our LZMA (and LZO?) code.
+
+[1] http://en.wikipedia.org/wiki/ZIP_(file_format)
+[2] http://en.wikipedia.org/wiki/LZW#Patents
 
 -- 
 Robert Millan
