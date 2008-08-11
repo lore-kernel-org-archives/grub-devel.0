@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSYFp-0003eo-NX
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 10:20:13 -0400
+	id 1KSYPS-0001r5-KT
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 10:30:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSYFo-0003e8-4t
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:20:12 -0400
+	id 1KSYPQ-0001om-Uf
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:30:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSYFm-0003dL-M4
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:20:11 -0400
-Received: from [199.232.76.173] (port=56996 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSYFm-0003dG-C1
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:20:10 -0400
-Received: from aybabtu.com ([69.60.117.155]:56605)
+	id 1KSYPQ-0001nq-Bo
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:30:08 -0400
+Received: from [199.232.76.173] (port=51424 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSYPQ-0001ne-8T
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:30:08 -0400
+Received: from aybabtu.com ([69.60.117.155]:53803)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSYFm-0000tj-2n
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:20:10 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSYPP-0002HP-Qv
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 10:30:08 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSY7r-00068O-1N
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:11:59 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSYHV-0006Fv-HX
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:21:58 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSYEX-0004BA-Fv
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:18:53 +0200
-Date: Mon, 11 Aug 2008 16:18:53 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KSYOH-0004I7-0w
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 16:28:57 +0200
+Date: Mon, 11 Aug 2008 16:28:57 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080811141853.GA15950@thorin>
-References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
-	<87zlnkd9w8.fsf@xs4all.nl>
-	<ca0f59980808110406qf4c2d5fg1ab57da272c3481b@mail.gmail.com>
+Message-ID: <20080811142856.GB15950@thorin>
+References: <1218454936.4035.19.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980808110406qf4c2d5fg1ab57da272c3481b@mail.gmail.com>
+In-Reply-To: <1218454936.4035.19.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] New command checktime
+Subject: Re: [PATCH] just skip over invalid/unsupported RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,15 +50,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 14:20:12 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 14:30:09 -0000
 
-On Mon, Aug 11, 2008 at 07:06:11PM +0800, Bean wrote:
-> --- /dev/null
-> +++ b/commands/datetime.c
-> @@ -0,0 +1,132 @@
-> +/* datetime.c - Module to export datetime variables.  */
+On Mon, Aug 11, 2008 at 01:42:16PM +0200, Felix Zielcke wrote:
+> GRUB shouldn't fail to rescue mode, if an unsupport RAID (in this case
+> 6) is used on disks which GRUB doestn't even need to access.
 
-Shouldn't this be somewhere else?  (other than commands/)
+I think the right solution for this would be to handle the errors in the
+upper layer instead of removing them.
+
+In this case, grub_raid_scan_device() is called from GRUB_MOD_INIT(raid),
+which doesn't handle them, and then when they're handled the only option
+is to abort normal mode.
+
+GRUB_MOD_INIT(raid) could handle them just fine, with something like:
+
+  grub_print_error ();
+  grub_errno = GRUB_ERR_NONE;
+
+if an error was found.
 
 -- 
 Robert Millan
