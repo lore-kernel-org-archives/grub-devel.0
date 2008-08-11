@@ -1,60 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSLNN-00052e-6u
-	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:09 -0400
+	id 1KSNST-0003GR-0W
+	for mharc-grub-devel@gnu.org; Sun, 10 Aug 2008 22:48:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSLNL-00052E-HR
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:07 -0400
+	id 1KSNSR-0003EG-QT
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 22:48:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSLNI-00051p-TD
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:06 -0400
-Received: from [199.232.76.173] (port=60324 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSLNI-00051m-MD
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:04 -0400
-Received: from ik-out-1112.google.com ([66.249.90.183]:21767)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KSLNI-0005Y9-I7
-	for grub-devel@gnu.org; Sun, 10 Aug 2008 20:35:04 -0400
-Received: by ik-out-1112.google.com with SMTP id c21so2218644ika.2
-	for <grub-devel@gnu.org>; Sun, 10 Aug 2008 17:35:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=q99CdT0LY8RC3V6ZC9E+Awodhha46fp6q6/RvkfOSc0=;
-	b=MZJtcqszlPAZ0Uwk1siWRGqSwgPhEAOJ6pDwfZWWL0anXlo3HIocOep3ixBPNZLvqF
-	JrjqYs82U2BZEeGnJqrxCk8RBBF2eu20vrSxcbWjnVUzw3t/sK8ufVW91NqyuF6gwzxP
-	gv2C62x6JhFu/AVyAJaPHhRQ3/LU4XysusQfU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=xxLYRjtEpqm9rjL+bpVB6Hn6+eTOHuHmnc9qe5aNQ6wdsSOvZa20K/OXk/kH3AjKmY
-	FhqSeQ9X3x6O6Lwb9/TsGalK1/UnjiJgtIGurbW1doupLJ3gaMfyxqRgmmngIoqOjO0R
-	hZdtUsKfesRedaGJtJhqKUND9ZLfTUXEYNRpI=
-Received: by 10.210.123.2 with SMTP id v2mr8670795ebc.74.1218414902639;
-	Sun, 10 Aug 2008 17:35:02 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id y34sm7528792iky.10.2008.08.10.17.34.57
-	(version=SSLv3 cipher=RC4-MD5); Sun, 10 Aug 2008 17:35:00 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	id 1KSNSR-0003C3-0D
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 22:48:31 -0400
+Received: from [199.232.76.173] (port=44713 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSNSQ-0003Bo-L4
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 22:48:30 -0400
+Received: from web31606.mail.mud.yahoo.com ([68.142.198.152]:26120)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <viswesh_vichu@yahoo.com>) id 1KSNSQ-0004DI-2q
+	for grub-devel@gnu.org; Sun, 10 Aug 2008 22:48:30 -0400
+Received: (qmail 25330 invoked by uid 60001); 11 Aug 2008 02:48:29 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
+	b=PQbn96k5UTblSqict49IJA59h5+Zo4ZTB4Bxuo8v3yPD0dg64UnuoEntVUv1OGycVswQ7J7ZVQGWrVXNkICw6cFFgkwKDyHYNtRjYJhSwNO0p6qHl4EAUImplNU2mMQjyDwFKpfOtToggsmQ95kAj63t3+ICc3DmJOPD9By5KTg=;
+Received: from [122.167.193.248] by web31606.mail.mud.yahoo.com via HTTP;
+	Sun, 10 Aug 2008 19:48:29 PDT
+X-Mailer: YahooMailRC/1042.48 YahooMailWebService/0.7.218
+Date: Sun, 10 Aug 2008 19:48:29 -0700 (PDT)
+From: Viswesh S <viswesh_vichu@yahoo.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1218019001.4743.15.camel@fz.local>
-References: <ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
-	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
-	<1214937759.9353.64.camel@localhost> <20080701204816.GA31206@thorin>
-	<1214954927.9353.91.camel@localhost> <20080702142245.GA21064@thorin>
-	<1215027160.9353.125.camel@localhost> <20080703140211.GA19341@thorin>
-	<1215104875.8123.23.camel@localhost>  <20080704000829.GE4074@thorin>
-	<1215134432.26019.42.camel@localhost>
-	<1217956995.24045.8.camel@fz.local>
-	<1218019001.4743.15.camel@fz.local>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-Ij08OVtE0Efn3eCMR860"
-Date: Mon, 11 Aug 2008 02:35:09 +0200
-Message-Id: <1218414909.8757.10.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub-probe detects ext4 wronly as ext2
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="0-1624192340-1218422909=:24819"
+Message-ID: <332861.24819.qm@web31606.mail.mud.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Windows boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,100 +41,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 00:35:07 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 02:48:32 -0000
 
-
---=-Ij08OVtE0Efn3eCMR860
+--0-1624192340-1218422909=:24819
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-El mi=C3=A9, 06-08-2008 a las 12:36 +0200, Felix Zielcke escribi=C3=B3:
-> Am Dienstag, den 05.08.2008, 19:23 +0200 schrieb Felix Zielcke:
-> > Am Freitag, den 04.07.2008, 03:20 +0200 schrieb Javier Mart=C3=ADn:
-> >=20
-> > > That was it. I will post no more in this thread. Do whatever you plea=
-se
-> > > with the patch - I'll just request some more people from the GRUB dev
-> > > team to review the thing, instead of the tennis match we've had here
-> > > (and I appreciate all matches, even the ones I lose).
-> >=20
-> > I'd like to bring this topic now up again and yes I know this isn't the
-> > last message about it :)
-> >=20
->=20
-> Maybe it helps more if I give you a link to the thread start on the
-> archive if you want to read through the whole story again ;) [0]
-> The last mails aboit this was only between Javier and me about which
-> flags should be ignored and which should be marked as supported.
-> Robert was the only one from the "official's" who commented on the code
-> and from his is even the last message about the topic actually [1].
->=20
-> I really think that it's a good idea.
-> For example currently there exists INCOMPAT_64BIT which only the kernel
-> currently supports but not the e2fsprogs.
-> AFAIK it's probable used for filesystems >=3D max ext3 size, the german
-> Wikipedia ext3 article says 32 TiB the english one 16 TiB
->=20
-> Anyway if you use such a real big filesystem in the future even
-> for /boot then in the beginning the /boot stuff is probable at the very
-> beginning of it, but with the time you probable want to make use of it.
-> And then maybe update once the kernel which then probable moves to an
-> area which needs 64bit inode support or whatever this 64bit are used
-> for.
-> Then I think it's better to refuse to install grub to it (e.g. by
-> failing grub-probe) then people leaving in the uncertainness that they
-> may not be able anymore to boot this system.
->=20
-> Ok probable nobody ever uses such a big filesystem for their /boot too,
-> but as Javier already said in the thread: There's maybe an ext5, ext6
-> and so on.
->=20
-> By the way: I suggest to rename ext2.mod to extN.mod, on IRC there was
-> already a guy who wondered why it says ext2 instead of ext3 which he had
-> and ext4 extents are now supported which will probable never backported
-> to ext2.
->=20
-> [0] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00008.html
-> [1] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00333.html
->=20
->=20
+=0A=0A=0A=0A----- Original Message ----=0AFrom: Bean <bean123ch@gmail.com>=
+=0ATo: The development of GRUB 2 <grub-devel@gnu.org>=0ASent: Friday, 8 Aug=
+ust, 2008 4:00:41 PM=0ASubject: Re: Windows boot=0A=0AOn Fri, Aug 8, 2008 a=
+t 2:50 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:=0A> Hi,=0A>=0A> Thank=
+s,let me have a look at the chainloader command in grub2 and in legacy=0A> =
+grub.=0A>=0A> Could you let me know the issue which you faced in the chainl=
+oader command.=0A=0AHi,=0A=0AThe problem is in loader/i386/pc/chainloader.c=
+ (grub_chainloader_cmd):=0A=0A=C2=A0 /* Obtain the partition table from the=
+ root device.=C2=A0 */=0A=C2=A0 dev =3D grub_device_open (0);=0A=C2=A0 if (=
+dev)=0A=C2=A0 =C2=A0 {=0A=C2=A0 =C2=A0 =C2=A0 grub_disk_t disk =3D dev->dis=
+k;=0A=0A=C2=A0 =C2=A0 =C2=A0 if (disk)=0A=C2=A0=C2=A0=C2=A0 {=0A=C2=A0=C2=
+=A0=C2=A0 =C2=A0 grub_partition_t p =3D disk->partition;=0A=C2=A0=C2=A0=C2=
+=A0 =0A=C2=A0=C2=A0=C2=A0 =C2=A0 /* In i386-pc, the id is equal to the BIOS=
+ drive number.=C2=A0 */=0A=C2=A0=C2=A0=C2=A0 =C2=A0 drive =3D (int) disk->i=
+d;=0A=0A=C2=A0=C2=A0=C2=A0 =C2=A0 if (p)=0A=C2=A0=C2=A0=C2=A0 =C2=A0 =C2=A0=
+ {=0A=C2=A0=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_disk_read (disk, p->offse=
+t, 446, 64,=0A=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 (char *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);=0A=C2=A0=
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 part_addr =3D (void *) (GRUB_MEMORY_MACHI=
+NE_PART_TABLE_ADDR=0A=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=
+=A0 =C2=A0=C2=A0=C2=A0 =C2=A0 =C2=A0 + (p->index << 4));=0A=C2=A0=C2=A0=C2=
+=A0 =C2=A0 =C2=A0 }=0A=C2=A0=C2=A0=C2=A0 }=0A=0A=C2=A0 =C2=A0 =C2=A0 grub_d=
+evice_close (dev);=0A=C2=A0 =C2=A0 }=0A=0Ap->offset is the offset of the st=
+art of the partition, but actually,=0Awe need to read the sector that conta=
+in the partition table, which is=0Athe mbr for primary. But replace p->offs=
+et with 0 doesn't fix this, as=0Agrub_disk_read is related to the beginning=
+ of partition, not the disk.=0AYou need to use the low level api:=0A=0Adisk=
+->dev->read (disk, 0, 1, (char *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);=0A=
+=0ABut this fix only apply to primary partition, for logical partition,=0At=
+he partition table is not in mbr, and this quick patch doesn't work.=0ABut =
+I remember someone send a patch to allow for loading of syslinux=0Ain logic=
+al partition, you can search the list if you're interested.=0A=0ABTW, if th=
+is doesn't work, you can try loadbin. It can be used to=0Achainload ntldr/b=
+ootmgr directly.=0A=0AHi,=0AI tried the loadbin,according to the instructio=
+ns which you had given in osdir.com=0A" =0Alinux loadbin.bin=0Ainitrd ntldr=
+=0A=0AThis method is not limited to grub2, it can also be used in boot=0Alo=
+aders which support the linux kernel format, such as=0Asyslinux/lilo/grub.=
+=0A=0ATo compile loadbin.bin, use the following commands:=0A=0Agcc -nostdli=
+b -DLOADBIN -Wl,-N -o lnxhdr lnxhdr.S=0Aobjcopy -O binary lnxhdr lnxhdr.bin=
+=0A"=0AAre you sure, this is the procedure ? Dont we need to generate loadb=
+in ?=0ACould you please confirm ?=0ARegards,=0AViswesh=0A=0A-- =0ABean=0A=
+=0A=0A_______________________________________________=0AGrub-devel mailing =
+list=0AGrub-devel@gnu.org=0Ahttp://lists.gnu.org/mailman/listinfo/grub-deve=
+l=0A=0A=0A=0A      Add more friends to your messenger and enjoy! Go to http=
+://in.messenger.yahoo.com/invite/
+--0-1624192340-1218422909=:24819
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for raising the topic again. If it serves any purpose, I'll say
-that the last patch I sent ("version 5") is still valid against the
-current HEAD (rev. 1798)
-
--Habbit
-
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
---=-Ij08OVtE0Efn3eCMR860
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASJ+JPKSl+Fbdeo72AQLztA/9HNlDLByrYFaqtUCAvsE5VFxABQ2ybUoT
-H6uZpdxk3eoVKfUWvNcknDH/bP44HjGVIp0HEekmOWHvAO5e5PwXgZ3Ro/qIKwEl
-Ak2kanYalVmFdhaJtzGGMGbcBMcjHCH7+OcvSdRFktQ2RnCOLGTdGXzvM4dHS8/Z
-xsXV2llsUvq4Ch2IH68JgoH/I5C2vwtYhyzFsE/elAvvl2WPvrFx9QYeMTLvVZyK
-IjfQ8oUCpWdJkKJlLpDKLl2YVWfWN7MKIB2TdGL9RZCL+Bq2R0Z+D59fQ0qfSCET
-QAQefqtBoluFvz1wSk1zdeT4g4vz2HC+0uL94UpAjw2xGx7PoG4PgN1IrdciVO8b
-4H86K/u1Nfm35Dfjrc5Yre9skumXSdbMikgsKtxrEkTPDnnUXlYEBUH8PaJPwFxV
-HAF6kRgHuv6vg1QRyLMp2NksQQycdi4clbGjJYhYQOnWgOpclUHsUde6tj/kpkHl
-f/NECm4prdN9kVXddBMDa/M9RPrCzYkZFAtAcuYNavM+I0fIqd7aphEWc0MiBSDd
-dYF//HV3QLX+lyGBRcrTtww+J4zVZwV5//53dwaBTI9s+qxYR6GmaVzvqrzph+4S
-gUnCkWye9EZe0oNxbRKl3vT4+BrAT6Mn16GPC4n4ykINqAuNajHRy5IgjEa6lN0Y
-i/qGKI5M6CA=
-=R7cV
------END PGP SIGNATURE-----
-
---=-Ij08OVtE0Efn3eCMR860--
-
+<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
+ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
+0pt"><DIV><BR></DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, h=
+elvetica, sans-serif"><BR>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ar=
+ial, helvetica, sans-serif">----- Original Message ----<BR>From: Bean &lt;b=
+ean123ch@gmail.com&gt;<BR>To: The development of GRUB 2 &lt;grub-devel@gnu.=
+org&gt;<BR>Sent: Friday, 8 August, 2008 4:00:41 PM<BR>Subject: Re: Windows =
+boot<BR><BR>On Fri, Aug 8, 2008 at 2:50 PM, Viswesh S &lt;<A href=3D"mailto=
+:viswesh_vichu@yahoo.com" ymailto=3D"mailto:viswesh_vichu@yahoo.com">viswes=
+h_vichu@yahoo.com</A>&gt; wrote:<BR>&gt; Hi,<BR>&gt;<BR>&gt; Thanks,let me =
+have a look at the chainloader command in grub2 and in legacy<BR>&gt; grub.=
+<BR>&gt;<BR>&gt; Could you let me know the issue which you faced in the cha=
+inloader command.<BR><BR>Hi,<BR><BR>The problem is in loader/i386/pc/chainl=
+oader.c (grub_chainloader_cmd):<BR><BR>&nbsp; /* Obtain the partition table=
+ from the root device.&nbsp; */<BR>&nbsp; dev =3D grub_device_open (0);<BR>=
+&nbsp; if (dev)<BR>&nbsp; &nbsp; {<BR>&nbsp; &nbsp; &nbsp; grub_disk_t disk=
+ =3D dev-&gt;disk;<BR><BR>&nbsp;
+ &nbsp; &nbsp; if (disk)<BR>&nbsp;&nbsp;&nbsp; {<BR>&nbsp;&nbsp;&nbsp; &nbs=
+p; grub_partition_t p =3D disk-&gt;partition;<BR>&nbsp;&nbsp;&nbsp; <BR>&nb=
+sp;&nbsp;&nbsp; &nbsp; /* In i386-pc, the id is equal to the BIOS drive num=
+ber.&nbsp; */<BR>&nbsp;&nbsp;&nbsp; &nbsp; drive =3D (int) disk-&gt;id;<BR>=
+<BR>&nbsp;&nbsp;&nbsp; &nbsp; if (p)<BR>&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; {<=
+BR>&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; grub_disk_read (disk, p-&gt;offs=
+et, 446, 64,<BR>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &n=
+bsp; &nbsp; &nbsp; (char *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);<BR>&nbsp;=
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; part_addr =3D (void *) (GRUB_MEMORY_MACHI=
+NE_PART_TABLE_ADDR<BR>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nb=
+sp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; + (p-&gt;index &lt;&lt; 4));<BR>&nbsp;=
+&nbsp;&nbsp; &nbsp; &nbsp; }<BR>&nbsp;&nbsp;&nbsp; }<BR><BR>&nbsp; &nbsp; &=
+nbsp; grub_device_close (dev);<BR>&nbsp; &nbsp; }<BR><BR>p-&gt;offset is
+ the offset of the start of the partition, but actually,<BR>we need to read=
+ the sector that contain the partition table, which is<BR>the mbr for prima=
+ry. But replace p-&gt;offset with 0 doesn't fix this, as<BR>grub_disk_read =
+is related to the beginning of partition, not the disk.<BR>You need to use =
+the low level api:<BR><BR>disk-&gt;dev-&gt;read (disk, 0, 1, (char *) GRUB_=
+MEMORY_MACHINE_PART_TABLE_ADDR);<BR><BR>But this fix only apply to primary =
+partition, for logical partition,<BR>the partition table is not in mbr, and=
+ this quick patch doesn't work.<BR>But I remember someone send a patch to a=
+llow for loading of syslinux<BR>in logical partition, you can search the li=
+st if you're interested.<BR><BR>BTW, if this doesn't work, you can try load=
+bin. It can be used to<BR>chainload ntldr/bootmgr directly.<BR></DIV>=0A<DI=
+V style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbs=
+p;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sa=
+ns-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial,=
+ helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-=
+FAMILY: arial, helvetica, sans-serif">Hi,</DIV>=0A<DIV style=3D"FONT-SIZE: =
+10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">I tried the=
+ loadbin,according to the instructions which you had given in osdir.com</DI=
+V>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-ser=
+if">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helve=
+tica, sans-serif">" </DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ar=
+ial, helvetica, sans-serif"><A class=3DkLink oncontextmenu=3D"return false;=
+" id=3DKonaLink2 onmouseover=3DadlinkMouseOver(event,this,2); style=3D"POSI=
+TION: static; TEXT-DECORATION: underline! important" onclick=3DadlinkMouseC=
+lick(event,this,2); onmouseout=3DadlinkMouseOut(event,this,2); href=3D"http=
+://osdir.com/ml/boot-loaders.grub.devel/2007-12/msg00002.html#" target=3D_t=
+op><FONT style=3D"FONT-WEIGHT: 400; FONT-SIZE: 14px; COLOR: blue! important=
+; FONT-FAMILY: Arial, Helvetica, sans-serif; POSITION: static" color=3Dblue=
+><SPAN class=3DkLink style=3D"FONT-WEIGHT: 400; FONT-SIZE: 14px; COLOR: blu=
+e! important; FONT-FAMILY: Arial, Helvetica, sans-serif; POSITION: relative=
+">linux</SPAN></FONT></A> loadbin.bin<BR>initrd ntldr<BR><BR>This method is=
+ not limited to grub2, it can also be used in boot<BR>loaders which support=
+ the linux kernel format, such as<BR>syslinux/lilo/grub.<BR><BR>To compile =
+loadbin.bin, use the following
+ commands:<BR><BR>gcc -nostdlib -DLOADBIN -Wl,-N -o lnxhdr lnxhdr.S<BR>objc=
+opy -O binary lnxhdr lnxhdr.bin<BR>"</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt;=
+ FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FO=
+NT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">Are you sure, thi=
+s is the procedure ? Dont we need to generate loadbin ?</DIV>=0A<DIV style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV=
+>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
+f">Could you please confirm ?</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-F=
+AMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE=
+: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">Regards,</DIV>=0A<DIV st=
+yle=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">Viswesh<=
+/DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-=
+serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, he=
+lvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAM=
+ILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: =
+10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV=
+>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
+f">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvet=
+ica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY:=
+ arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt=
+; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"F=
+ONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<=
+DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&n=
+bsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, =
+sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: aria=
+l, helvetica, sans-serif"><BR>-- <BR>Bean<BR><BR><BR>______________________=
+_________________________<BR>Grub-devel mailing list<BR><A href=3D"mailto:G=
+rub-devel@gnu.org" ymailto=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org=
+</A><BR><A href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=
+=3D_blank>http://lists.gnu.org/mailman/listinfo/grub-devel</A><BR></DIV></D=
+IV></div><br>=0A=0A=0A      <!--6--><hr size=3D1></hr> Add more friends to =
+your messenger and enjoy! <a href=3D"http://in.rd.yahoo.com/tagline_messeng=
+er_6/*http://in.messenger.yahoo.com/invite/"> Invite them now.</a></body></=
+html>
+--0-1624192340-1218422909=:24819--
 
 
