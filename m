@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSVn1-0004up-Qa
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 07:42:19 -0400
+	id 1KSWCt-0006Ed-Tl
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 08:09:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSVmz-0004qi-MJ
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 07:42:17 -0400
+	id 1KSWCs-0006CT-9x
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 08:09:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSVmx-0004nc-HI
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 07:42:16 -0400
-Received: from [199.232.76.173] (port=57815 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSVmx-0004nQ-BL
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 07:42:15 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:54395)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KSVmw-0008Bz-O5
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 07:42:15 -0400
-Received: from [85.180.26.36] (e180026036.adsl.alicedsl.de [85.180.26.36])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1KSVmv18Ku-0005Q4; Mon, 11 Aug 2008 13:42:13 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-JJeM5unpgcMba8WhYlsV"
-Date: Mon, 11 Aug 2008 13:42:16 +0200
-Message-Id: <1218454936.4035.19.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX19H2o6NdN7z6lyCsRH40ShVRP2Db181gmpeI2P
-	5O/zmDG3yuBsaV5fFCrhS34yRwnwFLzhFK/jEaTemsRQLIW3i8
-	QU3Q7UBrtIj8ot8HXsQ0b/N8duKv1pv
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: [PATCH] just skip over invalid/unsupported RAID
+	id 1KSWCr-0006Aq-Ka
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 08:09:01 -0400
+Received: from [199.232.76.173] (port=48923 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSWCr-0006Ac-81
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 08:09:01 -0400
+Received: from zion.asgardr.info ([82.233.222.74]:46281)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <daniel.dehennin@baby-gnu.org>)
+	id 1KSWCq-0004pW-Ox
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 08:09:01 -0400
+Received: from hati.asgardr.info ([192.168.1.2] helo=hati.baby-gnu.org)
+	by zion.asgardr.info with esmtp (Exim 4.69)
+	(envelope-from <daniel.dehennin@baby-gnu.org>) id 1KSWCo-0008R8-Lq
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 14:08:58 +0200
+From: Daniel Dehennin <daniel.dehennin@baby-gnu.org>
+To: grub-devel@gnu.org
+Organisation: Dark Church of Emacs
+Date: Mon, 11 Aug 2008 14:08:58 +0200
+Message-ID: <87vdy7g3dx.fsf@hati.baby-gnu.org>
+User-Agent: Gnus/5.110011 (No Gnus v0.11) Emacs/23.0.60 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=-=-="
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: grub2 disk error with kvm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,87 +41,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 11:42:18 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 12:09:02 -0000
+
+--=-=-=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+I post a bug report here as asked by nyu on #grub.
+
+=== IRC LOG ===
+[13:32] <nyu> nebuchadnezzar: could you report the grub one first?  the problem
+    is grub_biosdisk_get_diskinfo_standard() fails, but this call wasn't used
+    when probing for drives (and I think it should be)
+=== IRC LOG ===
+
+I have a kvm machine featuring debian lenny (now upgraded to sid).
+It has only one disk configured, with one partition as LVM so I
+install grub2 1.96+20080724-7.
+
+When booting I have the following error:
+
+===
+error: unknown drive hd15
+Entering rescue mode...
+===
+
+This does not come from the configuration, I renamed grub.cfg and the
+same happens.
+
+Nyu ask me to remove the grub_error call line 53:
+grub_error (GRUB_ERR_BAD_DEVICE, "unknown device %s", name);
+
+Then it gives me "error: no such disk".
+
+In rescue mode:
+- I can insmod normal and enter in normal mode to boot my system.
+- ls gives me (lenny-var) (lenny-usr) (lenny-root) (lenny-boot) (hd0) (hd0,1) (hd1) (hd2)...(hd15)
+
+The problem happens only when using the kvm -drive option:
+sudo /usr/bin/kvm -M pc -m 256 -smp 1 -name lenny -monitor stdio \
+    -boot c -drive file=/dev/hati/lenny,if=virtio,index=0,boot=on \
+    -net nic,model=virtio,vlan=0 -net tap,vlan=0,ifname=vnet0 \
+    -serial pty -parallel none -k fr
+
+Replacing this by -hda makes it work:
+
+sudo /usr/bin/kvm -M pc -m 256 -smp 1 -name lenny -monitor stdio \
+    -boot c -hda dev/hati/lenny \
+    -net nic,model=virtio,vlan=0 -net tap,vlan=0,ifname=vnet0 \
+    -serial pty -parallel none -k fr
+
+I provide the grub.cfg as attachement, I can provide lspci, dmesg or
+what ever you need.
+
+Regards.
+-- 
+Daniel Dehennin
+Récupérer ma clef GPG:
+gpg --keyserver pgp.mit.edu --recv-keys 0x6A2540D1
 
 
---=-JJeM5unpgcMba8WhYlsV
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--=-=-=
+Content-Disposition: attachment; filename=grub.cfg
+Content-Description: grub.cfg
 
-I said this already on Bean's RAID topic, but I think I just make now a
-new topic instead of messing him's up.
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by /usr/sbin/update-grub using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
 
-So here's again a patch which changes grub_error into grub_dprintf,
-it's the same reason as with these invalid BSD disklabels/partitions
+### BEGIN /etc/grub.d/00_header ###
+set default=0
+set timeout=5
+insmod lvm
+set root=(lenny-usr)
+search --fs-uuid --set b67ea215-b6ec-40cc-bfe8-56e1284a42c8
+if font /share/grub/ascii.pff ; then
+  set gfxmode=640x480
+  insmod gfxterm
+  insmod vbe
+  terminal gfxterm
+fi
+### END /etc/grub.d/00_header ###
 
-See [0] for a good reason.
-GRUB shouldn't fail to rescue mode, if an unsupport RAID (in this case
-6) is used on disks which GRUB doestn't even need to access.
-Reporter has / and /boot on a raid1 and his raid6 is at the time of the
-report not even mounted.
+### BEGIN /etc/grub.d/05_debian_theme ###
+set menu_color_normal=cyan/blue
+set menu_color_highlight=white/blue
+### END /etc/grub.d/05_debian_theme ###
 
-I wasn't that sure about the last case, I changed.
-I had this too with my raid 1 experiments, as I forgot to
---zero-superblock the second disk.
+### BEGIN /etc/grub.d/10_hurd ###
+### END /etc/grub.d/10_hurd ###
 
-Normaly it sohuld never happen that you have more disks for an array as
-the super block says you have.
+### BEGIN /etc/grub.d/10_linux ###
+insmod lvm
+set root=(lenny-boot)
+search --fs-uuid --set 5b03d02f-e69e-418d-8f03-b0eb4e3185de
+menuentry "Debian GNU/Linux, linux 2.6.25-2-amd64" {
+	linux	/vmlinuz-2.6.25-2-amd64 root=/dev/mapper/lenny-root ro  vga=0x318
+	initrd	/initrd.img-2.6.25-2-amd64
+}
+menuentry "Debian GNU/Linux, linux 2.6.25-2-amd64 (single-user mode)" {
+	linux	/vmlinuz-2.6.25-2-amd64 root=/dev/mapper/lenny-root ro single 
+	initrd	/initrd.img-2.6.25-2-amd64
+}
+### END /etc/grub.d/10_linux ###
 
-[0] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=494501
+### BEGIN /etc/grub.d/30_os-prober ###
+### END /etc/grub.d/30_os-prober ###
 
-2008-08-11  Felix Zielcke  <fzielcke@z-51.de>
+### BEGIN /etc/grub.d/40_custom ###
+# This file is an example on how to add custom entries
+### END /etc/grub.d/40_custom ###
 
-        * disk/raid.c (grub_raid_scan_device): Do not abort on unsupported RAID
-        levels or if something is wrong, use grub_dprintf to issue a warning.
-
-
---=-JJeM5unpgcMba8WhYlsV
-Content-Disposition: attachment; filename=raid_dprintf.diff
-Content-Type: text/x-patch; name=raid_dprintf.diff; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-Index: disk/raid.c
-===================================================================
---- disk/raid.c	(Revision 1799)
-+++ disk/raid.c	(Arbeitskopie)
-@@ -383,7 +383,7 @@
-   /* FIXME: Also support version 1.0. */
-   if (sb.major_version != 0 || sb.minor_version != 90)
-     {
--      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+      grub_dprintf ("raid",
- 		  "Unsupported RAID version: %d.%d",
- 		  sb.major_version, sb.minor_version);
-       return 0;
-@@ -394,7 +394,7 @@
-   /* FIXME: Support all RAID levels.  */
-   if (sb.level != 0 && sb.level != 1 && sb.level != 5)
-     {
--      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+      grub_dprintf ("raid",
- 		  "Unsupported RAID level: %d",
- 		  sb.level);
-       return 0;
-@@ -403,7 +403,7 @@
-   /* FIXME: Support all layouts.  */
-   if (sb.level == 5 && sb.layout != 2)
-     {
--      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+      grub_dprintf ("raid",
- 		  "Unsupported RAID5 layout: %d",
- 		  sb.layout);
-       return 0;
-@@ -434,7 +434,7 @@
- 	     happen normally, but what is the sanest things to do in such
- 	     a case? */
- 	     
--	  grub_error (GRUB_ERR_BAD_NUMBER,
-+	  grub_dprintf ("raid",
- 		      "array->nr_devs > array->total_devs (%d)?!?",
- 		      array->total_devs);
- 
-
---=-JJeM5unpgcMba8WhYlsV--
-
+--=-=-=--
 
 
