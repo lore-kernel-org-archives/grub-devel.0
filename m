@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSf1Y-0006Y5-50
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 17:33:56 -0400
+	id 1KSf26-0007Gs-Lb
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 17:34:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSf1W-0006Ve-Na
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:33:54 -0400
+	id 1KSf24-0007EW-Pz
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:34:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSf1V-0006T6-39
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:33:54 -0400
-Received: from [199.232.76.173] (port=35601 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSf1U-0006T0-S0
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:33:52 -0400
-Received: from aybabtu.com ([69.60.117.155]:52377)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSf1U-0002Nr-HN
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:33:52 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSetX-0007MI-U3
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:25:40 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSf0K-0002MU-Kf
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 23:32:40 +0200
-Date: Mon, 11 Aug 2008 23:32:40 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KSf23-0007CN-0r
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:34:28 -0400
+Received: from [199.232.76.173] (port=35618 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSf22-0007C4-RW
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:34:26 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:60695)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KSf22-0002YB-86
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 17:34:26 -0400
+Received: from [85.180.26.36] (e180026036.adsl.alicedsl.de [85.180.26.36])
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1KSf202WvW-0007MY; Mon, 11 Aug 2008 23:34:24 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080811213240.GF6883@thorin>
-References: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Idea: use menu hook to implement the savedefault command
+In-Reply-To: <20080811212241.GB6883@thorin>
+References: <1218454936.4035.19.camel@fz.local>
+	<20080811142856.GB15950@thorin> <1218473418.6939.23.camel@fz.local>
+	<20080811212241.GB6883@thorin>
+Content-Type: multipart/mixed; boundary="=-SO0jvmIUhRcbP7YAxz6U"
+Date: Mon, 11 Aug 2008 23:34:28 +0200
+Message-Id: <1218490468.31147.6.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1+C3Ij7dtMQTx8niBCWIOqzMtPugVibjxSuX7x
+	WtbGoHkP9IolrHmVOswIMO0hfrcYgj3bd/Uq2iiWrU066lF4hN
+	Jm23qL8KzXOjSwRiKFtbZfR5RwNwDAw
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] just skip over invalid/unsupported RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +45,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Aug 2008 21:33:55 -0000
+X-List-Received-Date: Mon, 11 Aug 2008 21:34:29 -0000
 
-On Tue, Aug 12, 2008 at 05:03:10AM +0800, Bean wrote:
-> Hi,
+
+--=-SO0jvmIUhRcbP7YAxz6U
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+Am Montag, den 11.08.2008, 23:22 +0200 schrieb Robert Millan:
 > 
-> Now it's possible to implement savedefault with load_env and save_env,
-> but the problem is we need to add it to every menuitem, it's tedious
-> process, and new item don't get it automatically.
+> IIRC, the difference is that with the invalid BSD partitions, rising errors
+> is ineffective as there can't be anyone to handle them (since we're inside
+> an iteration).
 
-After discussing this on IRC, I just thought of another alternative.  We
-could add a pair of functions to update-grub_lib, like:
+Ah, yes that's a `little' difference between that and the RAID module.
 
-begin_menuentry ()
-{
-  title=$1
-  echo "menuentry \"$title\" {"
-  echo "do some env-edit magic"
-}
+> That'd be the upper layer.  E.g.
 
-end_menuentry ()
-{
-  echo "}"
-}
+Right
 
-then have each of the /etc/grub.d modules that add menuentries use these
-functions instead of creating the menuentry directly.
 
-As a side-effect benefit, the /etc/grub.d modules become a bit more
-readable.
+> > +  grub_print_error();
+> 
+> Missing space here (before the parenthesis).
 
--- 
-Robert Millan
+Yeah, right.
+I'm still not that used to it. I never did that before on my own code,
+but I think a space there isn't that bad :)
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+2008-08-11  Felix Zielcke  <fzielcke@z-51.de>
+
+        * disk/raid.c (GRUB_MOD_INIT): Use grub_print_error() to show RAID 
+        errors and reset grub_errno. Do not give errors to the upper layer.
+
+
+--=-SO0jvmIUhRcbP7YAxz6U
+Content-Disposition: attachment; filename=raid.diff
+Content-Type: text/x-patch; name=raid.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: disk/raid.c
+===================================================================
+--- disk/raid.c	(Revision 1799)
++++ disk/raid.c	(Arbeitskopie)
+@@ -581,6 +581,8 @@
+ {
+   grub_device_iterate (&grub_raid_scan_device);
+   grub_disk_dev_register (&grub_raid_dev);
++  grub_print_error ();
++  grub_errno = GRUB_ERR_NONE;
+ }
+ 
+ GRUB_MOD_FINI(raid)
+
+--=-SO0jvmIUhRcbP7YAxz6U--
+
 
 
