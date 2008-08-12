@@ -1,36 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSwn9-0002UZ-61
-	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 12:32:15 -0400
+	id 1KSx31-0000bS-6K
+	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSwn7-0002QI-8s
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:32:13 -0400
+	id 1KSx2y-0000Wr-OZ
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSwn5-0002MP-Jc
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:32:12 -0400
-Received: from [199.232.76.173] (port=54992 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSwn5-0002Ls-DK
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:32:11 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:64720)
+	id 1KSx2x-0000Th-9F
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:36 -0400
+Received: from [199.232.76.173] (port=54913 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSx2w-0000TD-RJ
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:34 -0400
+Received: from naboo.kollasch.net ([64.71.161.77]:64322)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KSwn4-00039N-PQ
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:32:11 -0400
-Received: from [85.180.52.249] (e180052249.adsl.alicedsl.de [85.180.52.249])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KSwn33DiT-0008Lc; Tue, 12 Aug 2008 18:32:09 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1218558487.19045.8.camel@fz.local>
-References: <1218558487.19045.8.camel@fz.local>
-Content-Type: multipart/mixed; boundary="=-UTR4Ri6taxlpi4j9GRnG"
-Date: Tue, 12 Aug 2008 18:32:14 +0200
-Message-Id: <1218558734.19045.10.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX19IH1mfYHMDUAFeIh6WhyvLTovo1UJVM8v3zpj
-	+kQbH3LANc8CvPkKEuOfP7Ski0EdJAKKfEu+jUJ2m8iJtWZwif
-	hBf9KsydPBNe+I61hzn/4rKLetsUHXB
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] kern/err.c + disk/raid.c error handling fixes
+	(envelope-from <jakllsch@kollasch.net>) id 1KSx2w-0006J3-FO
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:34 -0400
+Received: from mail.kollasch.net (mail.kollasch.net
+	[IPv6:2002:a867:36dd:1::19])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client CN "mail.kollasch.net",
+	Issuer "CA Cert Signing Authority" (verified OK))
+	by naboo.kollasch.net (Postfix) with ESMTPS id C05BC49C7B
+	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 16:48:32 +0000 (UTC)
+Received: from tazenda.kollasch.net (tazenda.kollasch.net
+	[IPv6:2002:a867:36dd:410:216:3eff:fe1e:883])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	(Authenticated sender: jakllsch@KOLLASCH.NET)
+	by mail.kollasch.net (Postfix) with ESMTP id 352D13A32D
+	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 16:48:30 +0000 (UTC)
+Date: Tue, 12 Aug 2008 16:48:29 +0000
+From: "Jonathan A. Kollasch" <jakllsch@kollasch.net>
+To: grub-devel@gnu.org
+Message-ID: <20080812164829.GD23213@tazenda.kollasch.net>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="M38YqGLZlgb6RLPS"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.17 (2007-11-01)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: multiboot ELF section header table info passing missing in grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,73 +52,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Aug 2008 16:32:13 -0000
+X-List-Received-Date: Tue, 12 Aug 2008 16:48:37 -0000
 
 
---=-UTR4Ri6taxlpi4j9GRnG
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--M38YqGLZlgb6RLPS
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Am Dienstag, den 12.08.2008, 18:28 +0200 schrieb Felix Zielcke:
+hi,
 
-Ok naming the old patch kern_err.diff and the new one raid_err.diff
-isn't a good idea :(
+Robert noted that I should mention this:
 
+The ELF section header table MBI seems to not be implemented in grub2.
+NetBSD/i386 uses this to find symbol names in it's kernel debugger.
 
-2008-08-12  Felix Zielcke <fzielcke@z-51.de>
-  
-        * kern/err.c [GRUB_UTIL]: Include <stdio.h>.
-          [GRUB_UTIL] (grub_print_error): Use fprintf (stderr, ...) instead of   
-          grub_printf.
-        * disk/raid.c (GRUB_MOD_INIT): Use grub_print_error() to show RAID 
-        errors and reset grub_errno. Do not give errors to the upper layer.
+	Jonathan Kollasch
 
+--M38YqGLZlgb6RLPS
+Content-Type: application/pgp-signature
+Content-Disposition: inline
 
---=-UTR4Ri6taxlpi4j9GRnG
-Content-Disposition: attachment; filename=raid_err.diff
-Content-Type: text/x-patch; name=raid_err.diff; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (NetBSD)
 
-Index: disk/raid.c
-===================================================================
---- disk/raid.c	(revision 1800)
-+++ disk/raid.c	(working copy)
-@@ -581,6 +581,8 @@
- {
-   grub_device_iterate (&grub_raid_scan_device);
-   grub_disk_dev_register (&grub_raid_dev);
-+  grub_print_error ();
-+  grub_errno = GRUB_ERR_NONE;
- }
- 
- GRUB_MOD_FINI(raid)
-Index: kern/err.c
-===================================================================
---- kern/err.c	(revision 1800)
-+++ kern/err.c	(working copy)
-@@ -21,6 +21,9 @@
- #include <grub/misc.h>
- #include <stdarg.h>
- 
-+#ifdef GRUB_UTIL
-+#include <stdio.h>
-+#endif
- #define GRUB_MAX_ERRMSG		256
- #define GRUB_ERROR_STACK_SIZE	10
- 
-@@ -121,7 +124,11 @@
-   do
-     {
-       if (grub_errno != GRUB_ERR_NONE)
-+#ifdef GRUB_UTIL
-+	fprintf (stderr, "error: %s\n", grub_errmsg);
-+#else
-         grub_printf ("error: %s\n", grub_errmsg);
-+#endif
-     } 
-   while (grub_error_pop ());
+iEYEARECAAYFAkihvt0ACgkQOjx1ye3hmonCDwCggQDYgN8SETQYJBSrkeHCa6PE
+2mYAnR5VdPpSN+otqHbUP050tkPu9jo+
+=pLk2
+-----END PGP SIGNATURE-----
 
---=-UTR4Ri6taxlpi4j9GRnG--
-
+--M38YqGLZlgb6RLPS--
 
 
