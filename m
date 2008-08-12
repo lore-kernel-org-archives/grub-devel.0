@@ -1,44 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSrR6-0000fb-L5
-	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 06:49:09 -0400
+	id 1KSrUY-0001Kx-2a
+	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 06:52:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSrR1-0000eK-TD
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:49:04 -0400
+	id 1KSrUU-0001KG-83
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:52:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSrQz-0000cx-R9
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:49:02 -0400
-Received: from [199.232.76.173] (port=55330 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSrQy-0000cm-Ej
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:49:01 -0400
-Received: from aybabtu.com ([69.60.117.155]:53741)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KSrQy-00013T-3w
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:49:00 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KSrIy-0001MN-Fk
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:40:45 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KSrPo-00013x-3H
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:47:48 +0200
-Date: Tue, 12 Aug 2008 12:47:48 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080812104748.GB3930@thorin>
-References: <20080812030708.GB16592@spacedout.fries.net>
-	<20080812091037.GC381@thorin>
+	id 1KSrUP-0001Jt-Nb
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:52:35 -0400
+Received: from [199.232.76.173] (port=48164 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSrUP-0001Jg-4a
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:52:33 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:30943)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KSrUO-0001TI-C0
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 06:52:32 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1216150tia.10
+	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 03:52:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=Al1SVlE+P8XcNaq2BBa5nZgT5fFVAe33ic8tva9zG1A=;
+	b=IKMMYi/sbTj43fwvnDW4kyn9gGLoMlIF2Wls8ahsvsZ33tnXPJ+cOiTtySmlDgvc7g
+	vn13GwkCbfc/UsTKqqWWUvc2BXZu7w14PYIHuQkSZarDztQk4y7BAQQ2mLAk0EWKegT6
+	5HnaKI/6snudukqFRBA0d6LzsUuJ6O6n0Lzsg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=MdAfYI4GVrW1UfTSyMr17xHpRgjdEJhlvANO1A0CJS9Q4oycOitslJjoJgtUiZngKA
+	hN/1DXsVmufpP0oeA6pKLVfnhz8guhqZEaeSQTOqH0AMU+8afI4zgMm2euCXNezoyRlX
+	MarCwl5bTkmy990x5aFYjUbj911Y78IEDf2L0=
+Received: by 10.110.31.5 with SMTP id e5mr1584601tie.1.1218538350484;
+	Tue, 12 Aug 2008 03:52:30 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 12 Aug 2008 03:52:30 -0700 (PDT)
+Message-ID: <ca0f59980808120352y1d6fb741i2ed7ea343b820400@mail.gmail.com>
+Date: Tue, 12 Aug 2008 18:52:30 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080812104445.GA3930@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20080812091037.GC381@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Enable grub_cpu_idle for i386 to halt the CPU
+References: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
+	<20080811213240.GF6883@thorin>
+	<ca0f59980808111827m46c952c0t35f87e773de8ad32@mail.gmail.com>
+	<20080812085213.GA381@thorin>
+	<ca0f59980808120238r1d5d398axc69efab1f1eadb62@mail.gmail.com>
+	<20080812101521.GA3022@thorin>
+	<ca0f59980808120338k693e6948o65a8a6ebb1c87f9e@mail.gmail.com>
+	<20080812104445.GA3930@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Idea: use menu hook to implement the savedefault command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,37 +65,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Aug 2008 10:49:06 -0000
+X-List-Received-Date: Tue, 12 Aug 2008 10:52:38 -0000
 
-On Tue, Aug 12, 2008 at 11:10:37AM +0200, Robert Millan wrote:
-> > +void
-> > +grub_cpu_idle ()
-> > +{
-> > +  struct timespec req={0,1};
-> > +  nanosleep (&req, NULL);
-> > +}
-> 
-> grub_cpu_idle is intended to be a (cpu-independant) primitive, not a stub for
-> nanosleep.
+On Tue, Aug 12, 2008 at 6:44 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Aug 12, 2008 at 06:38:08PM +0800, Bean wrote:
+>> >
+>> > My idea was to implement unlock in scripting.  So you could do something like:
+>> >
+>> > menuentry unlock {
+>> >        echo Password:
+>> >        read user_pass
+>> >        if [ $user_pass = foo ] ; then
+>> >                unset menu_lock
+>> >        fi
+>> > }
+>> >
+>> > but Okuji had some objections to this (see the thread I pasted)
+>>
+>> Hi,
+>>
+>> I know that, but isn't "unlock" another menu item which would normally
+>> be locked by menu_lock ? You can hard coded it to ignore the "unlock"
+>> menu, but what if user want to use another name.
+>
+> My patch only implements "locking" in the sense that you can't get access to
+> command-line, or edit menuentries, but you can run all existing entries.
+>
+> If you want to "lock" in the sense of locking a single entry, my intention
+> was that this could be done with scripting as well:
+>
+> menuentry locked {
+>        if [ $menu_lock = 1 ] ; then
+>                echo fail
+>        else
+>                blah
+>        fi
+> }
+>
+> Is that what you mean?
 
-Ah, sorry.  I notice you're writing user code here.
+Hi,
 
-This would be best kept as an inline in the same file that defines
-grub_cpu_idle for real GRUB, something like:
-
-#ifdef GRUB_UTIL
-  use nanosleep
-#else
-  use hlt
-#endif
-
-In include/grub/i386/time.h.
+Oh, I see. I thought you lock the menu as well.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Bean
 
 
