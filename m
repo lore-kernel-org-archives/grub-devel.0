@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KT1aY-0004aD-Jt
-	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 17:39:34 -0400
+	id 1KT1h9-00025I-0g
+	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 17:46:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KT1aW-0004ZR-CX
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:39:32 -0400
+	id 1KT1h6-00022s-MA
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:46:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KT1aU-0004Z3-Sz
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:39:31 -0400
-Received: from [199.232.76.173] (port=56472 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KT1aU-0004Z0-OA
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:39:30 -0400
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36]:1169)
+	id 1KT1h2-000200-Qv
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:46:19 -0400
+Received: from [199.232.76.173] (port=38276 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KT1h2-0001zt-JN
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:46:16 -0400
+Received: from smtp-vbr10.xs4all.nl ([194.109.24.30]:4441)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KT1aT-0000Zy-N1
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:39:30 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1KT1h1-0003Ei-Dz
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 17:46:16 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7CLdPYF087597
-	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 23:39:26 +0200 (CEST)
+	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7CLkBkU044121
+	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 23:46:12 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1218558487.19045.8.camel@fz.local>
-	<1218558734.19045.10.camel@fz.local>
+References: <ca0f59980808060402g475bc8feha5c13c1d5a8d73bb@mail.gmail.com>
+	<87zlnkd9w8.fsf@xs4all.nl>
+	<ca0f59980808110406qf4c2d5fg1ab57da272c3481b@mail.gmail.com>
+	<87zlnj6z28.fsf@xs4all.nl>
+	<ca0f59980808121013w63eb6673i787bce508e498b0a@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 12 Aug 2008 23:42:58 +0200
-In-Reply-To: <1218558734.19045.10.camel@fz.local> (Felix Zielcke's message of
-	"Tue, 12 Aug 2008 18:32:14 +0200")
-Message-ID: <87fxp9di59.fsf@xs4all.nl>
+Date: Tue, 12 Aug 2008 23:49:44 +0200
+In-Reply-To: <ca0f59980808121013w63eb6673i787bce508e498b0a@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Wed, 13 Aug 2008 01:13:59 +0800")
+Message-ID: <877ialdhtz.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] kern/err.c + disk/raid.c error handling fixes
+Subject: Re: [PATCH] New command checktime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,52 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Aug 2008 21:39:32 -0000
+X-List-Received-Date: Tue, 12 Aug 2008 21:46:21 -0000
 
-Felix Zielcke <fzielcke@z-51.de> writes:
+Bean <bean123ch@gmail.com> writes:
 
-> Am Dienstag, den 12.08.2008, 18:28 +0200 schrieb Felix Zielcke:
+> On Tue, Aug 12, 2008 at 5:07 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>>
+>>>       * commands/date.c: New file.
+>>>
+>>>       * commands/datetime.c: Likewise.
+>>
+>> This is not a command.  But I do not really know a good place for this
+>> module...
 >
-> Ok naming the old patch kern_err.diff and the new one raid_err.diff
-> isn't a good idea :(
->
->
-> 2008-08-12  Felix Zielcke <fzielcke@z-51.de>
->   
->         * kern/err.c [GRUB_UTIL]: Include <stdio.h>.
+> How about the /hook directory ?
 
-Please don't do this.  Why do you want this?
+Perhaps?  Do you have suggestions what we can place there, besides
+this?
 
->           [GRUB_UTIL] (grub_print_error): Use fprintf (stderr, ...) instead of   
->           grub_printf.
+Otherwise the patch looks fine to me :-)
 
-Why?
-
-It would be better to make a util/misc.c:grub_print_error instead of this
-
->         * disk/raid.c (GRUB_MOD_INIT): Use grub_print_error() to show RAID 
->         errors and reset grub_errno. Do not give errors to the upper layer.
-
-"...reset grub_errno.  Do not..."
-(double space)
-
-> Index: disk/raid.c
-> ===================================================================
-> --- disk/raid.c	(revision 1800)
-> +++ disk/raid.c	(working copy)
-> @@ -581,6 +581,8 @@
->  {
-
-Please use -up for diff, you can use:
-$ svn diff --diff-cmd diff -x -up
-
->    grub_device_iterate (&grub_raid_scan_device);
->    grub_disk_dev_register (&grub_raid_dev);
-> +  grub_print_error ();
-> +  grub_errno = GRUB_ERR_NONE;
->  }
->  
->  GRUB_MOD_FINI(raid)
+--
+Marco
 
 
 
