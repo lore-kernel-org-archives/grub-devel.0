@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSx31-0000bS-6K
-	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:39 -0400
+	id 1KSx8M-0000iw-MK
+	for mharc-grub-devel@gnu.org; Tue, 12 Aug 2008 12:54:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSx2y-0000Wr-OZ
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:36 -0400
+	id 1KSx8K-0000g5-BR
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:54:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSx2x-0000Th-9F
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:36 -0400
-Received: from [199.232.76.173] (port=54913 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSx2w-0000TD-RJ
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:34 -0400
-Received: from naboo.kollasch.net ([64.71.161.77]:64322)
+	id 1KSx8I-0000dX-Cv
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:54:07 -0400
+Received: from [199.232.76.173] (port=47575 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSx8H-0000dL-Jo
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:54:05 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:63087)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jakllsch@kollasch.net>) id 1KSx2w-0006J3-FO
-	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:48:34 -0400
-Received: from mail.kollasch.net (mail.kollasch.net
-	[IPv6:2002:a867:36dd:1::19])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "mail.kollasch.net",
-	Issuer "CA Cert Signing Authority" (verified OK))
-	by naboo.kollasch.net (Postfix) with ESMTPS id C05BC49C7B
-	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 16:48:32 +0000 (UTC)
-Received: from tazenda.kollasch.net (tazenda.kollasch.net
-	[IPv6:2002:a867:36dd:410:216:3eff:fe1e:883])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	(Authenticated sender: jakllsch@KOLLASCH.NET)
-	by mail.kollasch.net (Postfix) with ESMTP id 352D13A32D
-	for <grub-devel@gnu.org>; Tue, 12 Aug 2008 16:48:30 +0000 (UTC)
-Date: Tue, 12 Aug 2008 16:48:29 +0000
-From: "Jonathan A. Kollasch" <jakllsch@kollasch.net>
-To: grub-devel@gnu.org
-Message-ID: <20080812164829.GD23213@tazenda.kollasch.net>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="M38YqGLZlgb6RLPS"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.17 (2007-11-01)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: multiboot ELF section header table info passing missing in grub2?
+	(envelope-from <fzielcke@z-51.de>) id 1KSx8G-0007We-WB
+	for grub-devel@gnu.org; Tue, 12 Aug 2008 12:54:05 -0400
+Received: from [85.180.52.249] (e180052249.adsl.alicedsl.de [85.180.52.249])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KSx8F2sLM-0007tn; Tue, 12 Aug 2008 18:54:03 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1218555015.1604.6.camel@fz.local>
+References: <1218555015.1604.6.camel@fz.local>
+Content-Type: text/plain
+Date: Tue, 12 Aug 2008 18:54:07 +0200
+Message-Id: <1218560047.19045.15.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18rJp+FxXqOgqq2iXxgJUkPTJYOaSFRm5Cc9N8
+	/+U43/xvFzy8sVsbzeyL89wKdEyUfySwsg3Mq0z/LITVwkNw6h
+	1+fg8wlYr+K9JBpxSkE0pw5nzrKsxqk
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,34 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Aug 2008 16:48:37 -0000
+X-List-Received-Date: Tue, 12 Aug 2008 16:54:09 -0000
 
+Am Dienstag, den 12.08.2008, 17:30 +0200 schrieb Felix Zielcke:
+> Here's now the patch Robert requested.
+> grub_print_error shouldn't use stdout for the utils.
+> 
+> Why?
+> 
+> # grub-install /dev/sda
+> Unknown extra argument `Unsupported'.
+> 
 
---M38YqGLZlgb6RLPS
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Ok this is only clear for Bean, Robert and me :)
+So here's a longer explaination for this.
 
-hi,
+The Unsupported comes from here
 
-Robert noted that I should mention this:
+fz@fz:~/grub/grub2.svn$ grep -r "Unsupported" *
+disk/raid.c:		  "Unsupported RAID version: %d.%d",
+disk/raid.c:		  "Unsupported RAID level: %d",
+disk/raid.c:		  "Unsupported RAID5 layout: %d",
 
-The ELF section header table MBI seems to not be implemented in grub2.
-NetBSD/i386 uses this to find symbol names in it's kernel debugger.
+In my case it's Unsupported RAID level: 6
 
-	Jonathan Kollasch
+The problem is grub_print_error () uses stdout even for grub-probe which
+is used by the grub-install script
+So instead of ext2 or whatever grub-probe would display for
+grub-install, grub-install get's Unsupported.
 
---M38YqGLZlgb6RLPS
-Content-Type: application/pgp-signature
-Content-Disposition: inline
+It isn't right to use stdout for errors in the utils.
+real grub of course doestn't care about stdout or stderr.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (NetBSD)
-
-iEYEARECAAYFAkihvt0ACgkQOjx1ye3hmonCDwCggQDYgN8SETQYJBSrkeHCa6PE
-2mYAnR5VdPpSN+otqHbUP050tkPu9jo+
-=pLk2
------END PGP SIGNATURE-----
-
---M38YqGLZlgb6RLPS--
 
 
