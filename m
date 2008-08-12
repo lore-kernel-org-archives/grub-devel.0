@@ -1,47 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KSjDU-0002LH-QQ
-	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 22:02:32 -0400
+	id 1KSjIk-0007bf-DJ
+	for mharc-grub-devel@gnu.org; Mon, 11 Aug 2008 22:07:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KSjDS-0002KX-VY
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:02:30 -0400
+	id 1KSjIj-0007a9-Ck
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:07:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KSjDR-0002Jn-Df
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:02:30 -0400
-Received: from [199.232.76.173] (port=32987 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KSjDR-0002Jd-9Z
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:02:29 -0400
-Received: from ag-out-0708.google.com ([72.14.246.251]:34087)
+	id 1KSjIh-0007WA-N0
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:07:56 -0400
+Received: from [199.232.76.173] (port=47355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KSjIh-0007Vy-IS
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:07:55 -0400
+Received: from ti-out-0910.google.com ([209.85.142.185]:3483)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <y.volta@gmail.com>) id 1KSjDQ-00034d-V8
-	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:02:29 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so190816agc.10
-	for <grub-devel@gnu.org>; Mon, 11 Aug 2008 19:02:28 -0700 (PDT)
+	(envelope-from <y.volta@gmail.com>) id 1KSjIh-0003vR-BC
+	for grub-devel@gnu.org; Mon, 11 Aug 2008 22:07:55 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1089624tia.10
+	for <grub-devel@gnu.org>; Mon, 11 Aug 2008 19:07:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:from:to:references
 	:in-reply-to:subject:date:mime-version:content-type
 	:content-transfer-encoding:x-priority:x-msmail-priority:x-mailer
-	:x-mimeole; bh=/s16DWeXLU2+a6wU24gXMiOogjq+n4J1IQzZRrtpHGc=;
-	b=nuZMSwQJNEzmdnUk6b9Y3EHm1Vt2yYNnaHA/lFLjtQwQLdqBNeaUbSxgrVbDyUotNx
-	EJoMvGBlzkKDN++zfPBS6/ryEJ/5KJMM2Cu+S3iQZZGMWZVVp0R7YjeyNge1pIwrbwDT
-	ByKRfxtPX5cFmpSwUqr5Pi4AGC8CyZ3KbCaRw=
+	:x-mimeole; bh=pqpnqcEw4R+Qo+f3ErCFnEy32KKRibvnhWAen0r5yfk=;
+	b=OXuFP+cQup/jjOj+AZlbSw88T3s2efaalwvfRRUYafr2Fy5pmi7JpyXsBc+/UReS+q
+	68UMlbgX2A1tcfqnviXB+mLrPd9s5NCcRScVKm9aIUBnUYMWTzvdrcrVVd4zPtZBFnyH
+	8GQ+lSyfe7RJKzeVLPkncT1enEp1GCKG5gJk4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:from:to:references:in-reply-to:subject:date:mime-version
 	:content-type:content-transfer-encoding:x-priority:x-msmail-priority
 	:x-mailer:x-mimeole;
-	b=GkEJpKxctTSXBQC8WGy5WjLa80J1Bzc9koQ/c799KDnU9AQY5YnV+6XoUdUp5mU7a7
-	nZG2L7vgZyLZC6Ruf50sFsAPnNwTkgvJU9txFVzRzu2zCU/k2HCkvsmYFyNp7YL3oC8R
-	AhhTEhkPozyrEeqDC0q8HB8cg/qcxzQTNkWJE=
-Received: by 10.110.53.14 with SMTP id b14mr10374882tia.8.1218506547188;
-	Mon, 11 Aug 2008 19:02:27 -0700 (PDT)
+	b=uQ4jPRAuUpI93PVCmkgCmnvxoC8N6TXf8xtlAGatElQdCdpRb3XrSdF+bRPzrj4xme
+	WyjzXInv62lANQR5EdBrmJNdwdx919CpiAZ9AYEHhBNkuG5oQpE0TV9gScYg98MjaEXX
+	a5/uUW7o0drqC1vZ1ouZmyXEaw4MK8ug4FN5I=
+Received: by 10.110.33.15 with SMTP id g15mr10374129tig.54.1218506873422;
+	Mon, 11 Aug 2008 19:07:53 -0700 (PDT)
 Received: from WINSERVER2008 ( [61.149.156.210])
-	by mx.google.com with ESMTPS id w12sm4678457tib.1.2008.08.11.19.02.25
-	(version=SSLv3 cipher=RC4-MD5); Mon, 11 Aug 2008 19:02:26 -0700 (PDT)
-Message-ID: <3AC91C9ADCBE4EBEA1EED0CCFBBA20E1@WINSERVER2008>
+	by mx.google.com with ESMTPS id 22sm1652954tim.10.2008.08.11.19.07.51
+	(version=SSLv3 cipher=RC4-MD5); Mon, 11 Aug 2008 19:07:52 -0700 (PDT)
+Message-ID: <E00F1A3E59524B7A9AD1F7DED5A09DF8@WINSERVER2008>
 From: "y.volta" <y.volta@gmail.com>
 To: <grub-devel@gnu.org>
 References: <48a0e742.34062c0a.1348.ffffe488SMTPIN_ADDED@mx.google.com>
 In-Reply-To: <48a0e742.34062c0a.1348.ffffe488SMTPIN_ADDED@mx.google.com>
-Date: Tue, 12 Aug 2008 10:02:11 +0800
+Date: Tue, 12 Aug 2008 10:07:21 +0800
 MIME-Version: 1.0
 Content-Type: text/plain; format=flowed; charset="iso-8859-1";
 	reply-type=original
@@ -51,7 +51,7 @@ X-MSMail-Priority: Normal
 X-Mailer: Microsoft Windows Mail 6.0.6001.18000
 X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] add pkzip support for gzio
+Subject: Is romfs supported in Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,17 +64,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Aug 2008 02:02:31 -0000
+X-List-Received-Date: Tue, 12 Aug 2008 02:07:57 -0000
 
-i just conveniently make this kind of archive be supported in grub2 - since
-there is no other addtional work required.
+romfs is useful for me, so is there any existing mod or functions existed in 
+current Grub2?
 
-this is a little patch, so if there are mutli-files in this archive, we will
-failed to decompress it.
+if no, i'd like to add this mod to Grub2 from previous Grub0.97 patch.
 
-As I know, there are many GUI tools(e.g. 7-Zip/Winrar/Winzip) can make the
-deflated zip file, so, this patch should be useful for those GUI users.
+BTW. bean, did you have any plan to translate some grub4dos' functions to 
+grub2 in recentlly?
 
+y.volta
+-------------------------
 
 
 
