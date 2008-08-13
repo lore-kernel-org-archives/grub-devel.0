@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTIfM-0005Hz-01
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 11:53:40 -0400
+	id 1KTIg6-0005g2-7C
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTIfK-0005HD-Co
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:53:38 -0400
+	id 1KTIg3-0005f1-SE
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTIfI-0005GP-ER
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:53:37 -0400
-Received: from [199.232.76.173] (port=36574 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTIfI-0005GF-95
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:53:36 -0400
-Received: from mail1.gleim.com ([209.208.68.245]:43659)
+	id 1KTIg1-0005de-7N
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:23 -0400
+Received: from [199.232.76.173] (port=36593 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTIg0-0005dR-Uj
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:21 -0400
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:3493)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <emallcut@gleim.com>) id 1KTIfH-0005NC-T2
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:53:36 -0400
-Received: by mail1.gleim.com (Postfix, from userid 8)
-	id B78001142B3; Wed, 13 Aug 2008 11:53:33 -0400 (EDT)
-Received: from mail.gleim.com (core.teamgleim.com [209.208.68.231])
-	by mail1.gleim.com (Postfix) with ESMTP id 9CEB01142A2;
-	Wed, 13 Aug 2008 11:53:33 -0400 (EDT)
-Received: from [172.17.128.107] (edwardallcutt.pc.teamgleim.com
-	[172.17.128.107])
-	by mail.gleim.com (Postfix) with ESMTP id 8155A13FCEAF;
-	Wed, 13 Aug 2008 11:53:33 -0400 (EDT)
-Message-ID: <48A30377.2060707@gleim.com>
-Date: Wed, 13 Aug 2008 11:53:27 -0400
-From: Edward Allcutt <emallcut@gleim.com>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+	(envelope-from <mgerards@xs4all.nl>) id 1KTIg0-0005cx-Fu
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:20 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7DFsJND090144
+	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 17:54:19 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
+	<1217891426.15145.38.camel@localhost> <87vdyfem5k.fsf@xs4all.nl>
+	<1217954381.14674.31.camel@localhost>
+	<1218296029.20937.10.camel@localhost> <87k5el9q99.fsf@xs4all.nl>
+	<1218629785.8757.30.camel@localhost> <20080813130022.GB26618@thorin>
+	<1218637704.8757.60.camel@localhost> <20080813151406.GA31203@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 13 Aug 2008 17:57:57 +0200
+In-Reply-To: <20080813151406.GA31203@thorin> (Robert Millan's message of "Wed, 
+	13 Aug 2008 17:14:06 +0200")
+Message-ID: <873al83o1m.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: 494589@bugs.debian.org
-Subject: grub-setup fails with "error message = file not found"
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Drivemap module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,49 +50,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 15:53:39 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 15:54:24 -0000
 
-I initially reported this as Debian bug #494589 [0]
+Robert Millan <rmh@aybabtu.com> writes:
 
-Felix Zielcke asked me to forward this report to this mailing list.
+[...]
 
-Reproduced with latest upstream SVN (rebuilt r1802 today).
+>> > This is a lot of code being added to kernel, and space in kernel is highly
+>> > valuable.
+>> > 
+>> > Would the same functionality work if put inside a module?
+>> For the reasons discussed above in the loader.h snippet, I don't think
+>> so: the only "lighter" solution would be to just put a drivemap_hook
+>> variable that would be called before boot, but as I mentioned before,
+>> this solution can be employed by other modules as well.
+>> 
+>> Besides (and I realize this is not a great defense) it's not _that_ much
+>> code: just a simple linked-list implementation with add and delete
+>> operations, and the iteration of it on loader_boot. I did not check how
+>> many bytes does this patch add by itself, but I can run some simulations
+>> (I totally _had_ to say that ^^) if you want.
+>
+> Having a small kernel is highly desireable for most users.  If the kernel is
+> too big, it won't fit and then either we have to use blocklists (which are
+> unreliable), or we have to abort the install.
+>
+> Please, try to find a way that doesn't increase kernel size significantly.
+>
+> If the kernel interfaces are not extensible enough, you could try to readjust
+> them for your needs.  This approach works well most of the time (although I
+> haven't studied this particular problem in detail).
 
-Failing command:
-grub-setup -vv --directory=/boot/grub --device-map=/boot/grub/device.map 
-'(hd0)' >grub-setup.log 2>&1
+Like discussed before.  Bring up such modifications like hooks up in a
+*separate* thread.  I already said that not everyone reads this
+discussion.  I will not accept a patch that changes the kernel if it
+is part of a bigger patch that not many people read.
 
-grub-setup.log is available at [1]
+Please don't discuss this over with Robert and me, you know that it
+was pointed out that this has to be a patch in a separate thread.
+Furthermore, this is a way to get some feedback from Bean who wants
+something similar, IIRC.
 
-/boot/grub/core.img exists and was created normally by grub-install. I 
-looked at the parameters passed to grub-mkimage and it was using the 
-correct modules (ext2 gpt biosdisk). I've run sync and 
-unmounted/remounted /boot but that doesn't help.
+--
+Marco
 
-grub-fstest seems to have no problem with reading from the filesystem:
-# grub-fstest /dev/sda1 ls /grub/core.img
-core.img
-# grub-fstest /dev/sda1 blocklist /grub/core.img
-655432+55,655487[0-414]
-# grub-fstest /dev/sda1 cmp /grub/core.img /boot/grub/core.img; echo $?
-0
-
-/dev/sda is partitioned using GPT. /boot is a normal ext3 filesystem on 
-/dev/sda1.
-
-I've made the MBR [2] and sda1 (about 38MB) [3] available.
-
-Final note: this exact setup worked just fine when I installed this 
-system in mid-June. I can probably figure out the version of grub2 on 
-the install CD if that would help.
-
-
-[0] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=494589
-[1] http://dev.teamgleim.com/~emallcut/grub2/grub-setup.log
-[2] http://dev.teamgleim.com/~emallcut/grub2/sda.mbr.gz
-[3] http://dev.teamgleim.com/~emallcut/grub2/sda1.gz
-
--- 
-Edward Allcutt
 
 
