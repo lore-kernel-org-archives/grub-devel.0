@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTIg6-0005g2-7C
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:26 -0400
+	id 1KTJU1-0003Ej-T9
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 12:46:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTIg3-0005f1-SE
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:23 -0400
+	id 1KTJU1-0003EY-4E
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:46:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTIg1-0005de-7N
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:23 -0400
-Received: from [199.232.76.173] (port=36593 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTIg0-0005dR-Uj
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:21 -0400
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:3493)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KTIg0-0005cx-Fu
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 11:54:20 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7DFsJND090144
-	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 17:54:19 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KTJTz-0003Dc-6S
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:46:00 -0400
+Received: from [199.232.76.173] (port=55055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTJTy-0003DS-Lg
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:45:58 -0400
+Received: from aybabtu.com ([69.60.117.155]:51119)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTJTy-0005B1-6J
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:45:58 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1KTJLq-0005z0-0i; Wed, 13 Aug 2008 18:37:34 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1KTJSh-0000vm-I1; Wed, 13 Aug 2008 18:44:39 +0200
+Date: Wed, 13 Aug 2008 18:44:39 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
-	<1217891426.15145.38.camel@localhost> <87vdyfem5k.fsf@xs4all.nl>
-	<1217954381.14674.31.camel@localhost>
-	<1218296029.20937.10.camel@localhost> <87k5el9q99.fsf@xs4all.nl>
-	<1218629785.8757.30.camel@localhost> <20080813130022.GB26618@thorin>
-	<1218637704.8757.60.camel@localhost> <20080813151406.GA31203@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 13 Aug 2008 17:57:57 +0200
-In-Reply-To: <20080813151406.GA31203@thorin> (Robert Millan's message of "Wed, 
-	13 Aug 2008 17:14:06 +0200")
-Message-ID: <873al83o1m.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080813164439.GA3252@thorin>
+References: <48A30377.2060707@gleim.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Drivemap module
+Content-Disposition: inline
+In-Reply-To: <48A30377.2060707@gleim.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 494589@bugs.debian.org
+Subject: Re: grub-setup fails with "error message = file not found"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,49 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 15:54:24 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 16:46:01 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Wed, Aug 13, 2008 at 11:53:27AM -0400, Edward Allcutt wrote:
+> [1] http://dev.teamgleim.com/~emallcut/grub2/grub-setup.log
 
-[...]
+> grub-setup: info: will leave the core image on the filesystem
 
->> > This is a lot of code being added to kernel, and space in kernel is highly
->> > valuable.
->> > 
->> > Would the same functionality work if put inside a module?
->> For the reasons discussed above in the loader.h snippet, I don't think
->> so: the only "lighter" solution would be to just put a drivemap_hook
->> variable that would be called before boot, but as I mentioned before,
->> this solution can be employed by other modules as well.
->> 
->> Besides (and I realize this is not a great defense) it's not _that_ much
->> code: just a simple linked-list implementation with add and delete
->> operations, and the iteration of it on loader_boot. I did not check how
->> many bytes does this patch add by itself, but I can run some simulations
->> (I totally _had_ to say that ^^) if you want.
->
-> Having a small kernel is highly desireable for most users.  If the kernel is
-> too big, it won't fit and then either we have to use blocklists (which are
-> unreliable), or we have to abort the install.
->
-> Please, try to find a way that doesn't increase kernel size significantly.
->
-> If the kernel interfaces are not extensible enough, you could try to readjust
-> them for your needs.  This approach works well most of the time (although I
-> haven't studied this particular problem in detail).
+The blocklist approach should still work, but it's not recommended.
 
-Like discussed before.  Bring up such modifications like hooks up in a
-*separate* thread.  I already said that not everyone reads this
-discussion.  I will not accept a patch that changes the kernel if it
-is part of a bigger patch that not many people read.
+I suggest you allow GRUB to embed core.img instead by adding a BIOS boot
+partitition using Parted.  We still need to trace down the problem with
+blocklists, but this will tell us whether the problem is related to this
+or something else.
 
-Please don't discuss this over with Robert and me, you know that it
-was pointed out that this has to be a patch in a separate thread.
-Furthermore, this is a way to get some feedback from Bean who wants
-something similar, IIRC.
+-- 
+Robert Millan
 
---
-Marco
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
