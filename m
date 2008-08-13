@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTKYv-0003Xq-4S
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 13:55:09 -0400
+	id 1KTLEY-0000n8-Bn
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 14:38:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTKYt-0003XK-PC
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:55:07 -0400
+	id 1KTLEW-0000mf-U8
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 14:38:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTKYs-0003X3-C9
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:55:07 -0400
-Received: from [199.232.76.173] (port=53459 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTKYs-0003X0-7x
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:55:06 -0400
-Received: from mail1.gleim.com ([209.208.68.245]:45379)
+	id 1KTLEV-0000mG-Ad
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 14:38:08 -0400
+Received: from [199.232.76.173] (port=55559 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTLEV-0000m8-3G
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 14:38:07 -0400
+Received: from smtp-vbr9.xs4all.nl ([194.109.24.29]:4645)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <emallcut@gleim.com>) id 1KTKYr-0003c9-PQ
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:55:05 -0400
-Received: by mail1.gleim.com (Postfix, from userid 8)
-	id D5EE11142B2; Wed, 13 Aug 2008 13:55:04 -0400 (EDT)
-Received: from mail.gleim.com (core.teamgleim.com [172.17.0.231])
-	by mail1.gleim.com (Postfix) with ESMTP id BB65211429E;
-	Wed, 13 Aug 2008 13:55:04 -0400 (EDT)
-Received: from [172.17.128.107] (edwardallcutt.pc.teamgleim.com
-	[172.17.128.107])
-	by mail.gleim.com (Postfix) with ESMTP id 3F5B713FCEB9;
-	Wed, 13 Aug 2008 13:54:57 -0400 (EDT)
-Message-ID: <48A31FEB.60502@gleim.com>
-Date: Wed, 13 Aug 2008 13:54:51 -0400
-From: Edward Allcutt <emallcut@gleim.com>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	(envelope-from <mgerards@xs4all.nl>) id 1KTLEU-0001Ls-3r
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 14:38:06 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7DIc3up072543
+	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 20:38:03 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48A30377.2060707@gleim.com> <20080813170351.GA4255@thorin>
-In-Reply-To: <20080813170351.GA4255@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: 494589@bugs.debian.org
-Subject: Re: grub-setup fails with "error message = file not found"
+References: <1218555015.1604.6.camel@fz.local> <87ljz1b6gc.fsf@xs4all.nl>
+	<1218648926.9951.12.camel@fz.local>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 13 Aug 2008 20:41:42 +0200
+In-Reply-To: <1218648926.9951.12.camel@fz.local> (Felix Zielcke's message of
+	"Wed, 13 Aug 2008 19:35:26 +0200")
+Message-ID: <87ljz021w9.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,25 +46,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 17:55:07 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 18:38:09 -0000
 
-Robert Millan wrote:
-> On Wed, Aug 13, 2008 at 11:53:27AM -0400, Edward Allcutt wrote:
->> [2] http://dev.teamgleim.com/~emallcut/grub2/sda.mbr.gz
->> [3] http://dev.teamgleim.com/~emallcut/grub2/sda1.gz
-> 
-> Those scattered pieces of disk are not very useful.  My suspicion is that
-> grub-setup has trashed your GPT metadata.  Can you verify that all your
-> partitions are still readable from real GRUB, and that files are accessible
-> as well? (from a rescue disk or so)
-Just booted from a floppy image created by latest upstream. It read the 
-GPT data just fine.
+Felix Zielcke <fzielcke@z-51.de> writes:
 
-I'll see if I can juggle the existing partitions sufficiently to fit a 
-dedicated boot partition.
+> Hello,
+>
+> Am Mittwoch, den 13.08.2008, 11:38 +0200 schrieb Marco Gerards:
+>> > 2008-08-12  Felix Zielcke <fzielcke@z-51.de>
+>> >
+>> >         * kern/err.c [GRUB_UTIL]: Include <stdio.h>.
+>> >           (grub_print_error) [GRUB_UTIL]: Use fprintf (stderr, ...) instead of 
+>> >           grub_printf.
+>> 
+>> If there is another way to do this, I would prefer this.
+>
+> Now with remaking that grub_print_error () patch I began to doubt if
+> that `GRUB fears raid 6 so much that it goes to rescue mode if it just
+> sees one which it doestn't need to access at all' should be changed for
+> lenny.
+> Robert confirmed my doubts on IRC i.e. he said, it's better to discuss
+> the whole thing first.
+>
+> This is my first mail about this:
+> Message-Id: <1218454936.4035.19.camel@fz.local>
+>
+> just using grub_dprintf isn't that great, I'd like to have at least
+> `grub-probe -vv' show the unknown RAID level message.
+>
+> The other patch, which changes grub_print_error () to use stderr and let
+> the raid.mod itself print the error instead of giving it to the upper
+> layer isn't that great either.
+>
+> Real GRUB shows for every RAID 6 disk once `unknown RAID level 6' e.g.
+> in my VMware testcase with 4 disks 4 times.
+>
+> grub-install /dev/sda with raid 6 not even assembled i.e.
+> empty /proc/mdstat shows it 6 times, I think once for each time
+> grub-probe gets called.
+>
+> By the way my last patch isn't even compiling because I forgot to make
+> some other stuff from kern/err.c avaible to it i.e.
+> grub_error_stack_assert is declared as static  but used in
+> grub_print_error ()
+> and there's another problem grub-mkimage includes util/misc.c but not
+> kern/err.c so the other functions and variables needed by it aren't
+> avaible.
+>
+> So please comment this.
 
--- 
-Edward Allcutt
-Network Operations
+So what do you propose? :-)  You lost me midway since you change
+subjects a bit often ;(
+
+--
+Marco
+
 
 
