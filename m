@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTLlm-0006ty-BW
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 15:12:30 -0400
+	id 1KTLnM-0000M0-1Y
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 15:14:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTLlk-0006tI-MZ
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:12:28 -0400
+	id 1KTLnJ-0000K2-UK
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:14:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTLlj-0006s4-Db
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:12:28 -0400
-Received: from [199.232.76.173] (port=57994 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTLli-0006rc-Jp
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:12:26 -0400
-Received: from mail1.gleim.com ([209.208.68.245]:46321)
+	id 1KTLnH-0000Ex-9W
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:14:04 -0400
+Received: from [199.232.76.173] (port=58044 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTLnH-0000Ej-64
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:14:03 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:65303)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <emallcut@gleim.com>) id 1KTLlh-0004nB-SW
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:12:26 -0400
-Received: by mail1.gleim.com (Postfix, from userid 8)
-	id 14BC41142B3; Wed, 13 Aug 2008 15:12:23 -0400 (EDT)
-Received: from mail.gleim.com (core.teamgleim.com [172.17.0.231])
-	by mail1.gleim.com (Postfix) with ESMTP id EE7761142A1;
-	Wed, 13 Aug 2008 15:12:22 -0400 (EDT)
-Received: from [172.17.128.107] (edwardallcutt.pc.teamgleim.com
-	[172.17.128.107])
-	by mail.gleim.com (Postfix) with ESMTP id D10F313FCEEE;
-	Wed, 13 Aug 2008 15:12:22 -0400 (EDT)
-Message-ID: <48A33216.70106@gleim.com>
-Date: Wed, 13 Aug 2008 15:12:22 -0400
-From: Edward Allcutt <emallcut@gleim.com>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1KTLnF-0005Jl-S8
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 15:14:02 -0400
+Received: from [85.180.44.194] (e180044194.adsl.alicedsl.de [85.180.44.194])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KTLnC48fR-00081p; Wed, 13 Aug 2008 21:13:59 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48A30377.2060707@gleim.com>
-	<20080813164439.GA3252@thorin>	<48A3140E.8020606@gleim.com>
-	<20080813172817.GA13237@thorin>
-In-Reply-To: <20080813172817.GA13237@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <87ljz021w9.fsf@xs4all.nl>
+References: <1218555015.1604.6.camel@fz.local> <87ljz1b6gc.fsf@xs4all.nl>
+	<1218648926.9951.12.camel@fz.local>  <87ljz021w9.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Wed, 13 Aug 2008 21:14:04 +0200
+Message-Id: <1218654844.10474.13.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: 494589@bugs.debian.org
-Subject: Re: grub-setup fails with "error message = file not found"
+X-Provags-ID: V01U2FsdGVkX19A08hEyKTxsNlhdCaw1YzEOKgzUfxqBvFa9aP
+	GeUPI15p0qpgvSNM0oBeL6Eb1BjMWtCVWNNNozBRWMbdHN1fKi
+	FHZE2pLD0j1QopH1rj7fnIqwlCpml0q
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,35 +45,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 19:12:29 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 19:14:06 -0000
 
-Robert Millan wrote:
-> On Wed, Aug 13, 2008 at 01:04:14PM -0400, Edward Allcutt wrote:
->> Robert Millan wrote:
->>> I suggest you allow GRUB to embed core.img instead by adding a BIOS boot
->>> partitition using Parted.  We still need to trace down the problem with
->>> blocklists, but this will tell us whether the problem is related to this
->>> or something else.
->> I set the "boot" flag for /dev/sda1 using parted. I hope this is what 
->> you meant. grub-setup still fails with the same error and it still 
->> mentions "will leave the core image on the filesystem".
-> 
-> The "boot" flag on GPT means "EFI system partition" (this is admittedly
-> confusing).  There's a flag for bios boot, but only in recent versions of
-> Parted.  But of course, I wouldn't do that to your existing sda1 unless
-> you want it to be wiped with GRUB code.
-I wish there were another tool supporting GPT. parted is a real pain to 
-use. Still I've got a dedicated "BIOS boot" partition now and grub-setup 
-  seems happy to embed core.img on it without any errors.
+Am Mittwoch, den 13.08.2008, 20:41 +0200 schrieb Marco Gerards:
+> So what do you propose? :-)  You lost me midway since you change
+> subjects a bit often ;(
 
-While my problem is resolved it seems like there's still an annoying bug 
-in either the ext2 driver or whatever else is involved in generating 
-blocklists.
+Oh sorry for that this time I only changed [PATCH] to [RFC]
+but yeah this whole topic isn't in one subject :(
 
-Thanks for the quick responses :)
+But the important things I already said in the [RFC] mail, or in the
+mail with the msgid I said, e.g. the link to our bug report.
 
--- 
-Edward Allcutt
-Network Operations
+I wanted a small and simple fix for this problem which could go into
+Lenny.
+I think more a mix of grub_dprint for real GRUB and showing an error in
+grub-probe IF a device which GRUB needs to access contains an
+unsupported RAID level or unsupported version of superblock.
+By the way that `unsupported version' is pretty useless to check for
+because each version (0.90, 1.0, 1.1 , 1.2) stores it at different
+position. Maybe 0.90 and one 1.x has the same one but then still 2 which
+hasn't.
+
+With Bean's raid_6.diff (i.e. the one before he just sent now) this
+`unknown RAID level 6' message is shown even more then with mine.
+I think 15-20 times maybe even more on a grub-install /dev/sda1
+I haven't tried it on real GRUB.
+
+As Robert already (i think more indirectly) said we shouldn't fix things
+on different codebases.
+So either we just wait for Bean to commit his changes and address the
+problems there or we try to address this problem just with the current
+one and Bean has to adjust his patch then.
+
+Maybe it's better to have that bug report not fixed in lenny, but
+probable that's more a discussion with just Robert.
+
+I haven't tried yet but Bean said he implemented Raid 6 now so the whole
+problem isn't that important then anymore.
+But this won't be for sure in lenny :(
+
 
 
