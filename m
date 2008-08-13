@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTNnm-0006gq-W6
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 17:22:43 -0400
+	id 1KTOFv-0000HC-6q
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTNnl-0006gQ-3P
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:22:41 -0400
+	id 1KTOFt-0000H0-PF
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTNni-0006g0-U6
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:22:40 -0400
-Received: from [199.232.76.173] (port=45365 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTNni-0006fx-Oi
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:22:38 -0400
-Received: from smtp-vbr10.xs4all.nl ([194.109.24.30]:4938)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KTNni-0000R7-B2
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:22:38 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7DLMbi5072573
-	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 23:22:37 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KTOFq-0000GO-0n
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:45 -0400
+Received: from [199.232.76.173] (port=43787 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTOFp-0000GF-Tr
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:41 -0400
+Received: from aybabtu.com ([69.60.117.155]:35367)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTOFp-0008SK-AP
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:41 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KTO7b-0006ip-Pt
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 23:43:12 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KTOEZ-0006df-LN
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 23:50:23 +0200
+Date: Wed, 13 Aug 2008 23:50:23 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1217518526.3641.33.camel@fz-deb.local>
-	<1218662214.4063.0.camel@fz.local>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 13 Aug 2008 23:26:16 +0200
-In-Reply-To: <1218662214.4063.0.camel@fz.local> (Felix Zielcke's message of
-	"Wed, 13 Aug 2008 23:16:54 +0200")
-Message-ID: <87ej4s1u9z.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080813215023.GA23069@thorin>
+References: <1218558487.19045.8.camel@fz.local>
+	<1218558734.19045.10.camel@fz.local> <87fxp9di59.fsf@xs4all.nl>
+	<20080812224041.GB3141@thorin>
+	<1218606980.4008.9.camel@fz.local> <87abfhb60p.fsf@xs4all.nl>
+	<1218659496.25595.7.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] add support for GRUB_GFXMODE variable
+Content-Disposition: inline
+In-Reply-To: <1218659496.25595.7.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] kern/err.c + disk/raid.c error handling fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +54,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 21:22:41 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 21:51:46 -0000
 
-Hi,
+On Wed, Aug 13, 2008 at 10:31:36PM +0200, Felix Zielcke wrote:
+> 
+> Yes this change is no problem, grub-probe now compiles fine
+> But grub-mkimage not:
+> 
+> grub_mkimage-util_misc.o: In function `grub_print_error':
+> /home/fz/grub/grub2.svn/util/misc.c:315: undefined reference to `grub_error_pop'
+> /home/fz/grub/grub2.svn/util/misc.c:312: undefined reference to `grub_errno'
+> /home/fz/grub/grub2.svn/util/misc.c:313: undefined reference to `grub_errmsg'
+> /home/fz/grub/grub2.svn/util/misc.c:315: undefined reference to `grub_error_pop'
+> collect2: ld returned 1 exit status
+> make: *** [grub-mkimage] Error 1
 
-Felix Zielcke <fzielcke@z-51.de> writes:
+This is because util/misc.c adds error handling to grub-mkimage, which
+wasn't there before.
 
-> seems like nobody responded to this one :)
->
-> Am Donnerstag, den 31.07.2008, 17:35 +0200 schrieb Felix Zielcke:
->> Here's a patch to add a GRUB_GFXMODE variable for update-grub
->> to set the gfxmode. 
->> 
->> 
->> 2008-07-31  Felix Zielcke  <fzielcke@z-51.de>
->>         
->> 	* util/update-grub.in (GRUB_GFXMODE): Export variable.
->> 	* util/grub.d/00_header.in: Allow the administrator to change default 
->> 	gfxmode via ${GRUB_GFXMODE}.
+If we can't do this in kern/err.c (although I really think it'd be simpler),
+adding a new util/err.c that can be used by grub-probe but not grub-mkimage
+would solve this.
 
-This is Roberts domain ;-)
+-- 
+Robert Millan
 
---
-Marco
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
