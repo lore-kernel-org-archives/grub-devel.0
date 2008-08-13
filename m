@@ -1,53 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTEeE-0006KI-2a
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 07:36:14 -0400
+	id 1KTEfq-0006mb-CO
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 07:37:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTEeB-0006Jo-NR
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:36:11 -0400
+	id 1KTEfo-0006lm-CP
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:37:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTEe9-0006JS-K6
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:36:10 -0400
-Received: from [199.232.76.173] (port=38217 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTEe9-0006JP-Ba
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:36:09 -0400
-Received: from nf-out-0910.google.com ([64.233.182.187]:1307)
+	id 1KTEfl-0006kc-Hb
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:37:51 -0400
+Received: from [199.232.76.173] (port=38302 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTEfl-0006kK-0c
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:37:49 -0400
+Received: from ik-out-1112.google.com ([66.249.90.177]:32433)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KTEe8-0004rg-Ic
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:36:09 -0400
-Received: by nf-out-0910.google.com with SMTP id c7so1144554nfi.26
-	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 04:36:05 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1KTEfk-0005Xt-E8
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 07:37:49 -0400
+Received: by ik-out-1112.google.com with SMTP id c21so3436767ika.2
+	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 04:37:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:subject:from:to:in-reply-to
 	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=nrUYPglYFoDucEdlQ7HSEvk8a6cwYZurS+dmglMkI94=;
-	b=TRwYFVPDeYH4/lOPiwgOxTnFVUP+bitFp88XB+EK4Cae9jlUQ9guMxhWOkh0vw4g/j
-	OoW1hydheUSjfFwe51lZlVt6JMO7jizLuojhRgLhGGQMpbOgqeieDKfpjyzmezcEY8rI
-	hTBwJM0sCg7aJq1Mu3spU/hsvUeCwqypn9e2g=
+	bh=9i4fR1cLbsMRV3QkQb3wKh9p1ae184mrX42iqBumH8c=;
+	b=T7Cs20ftgW7s1DiST7stZn0rDUu18tR/aVxccJrD9kGnYxg6Igdx2jKzW25V2wwIWZ
+	9p2HppFwAwzcuXMkIp/IjUm6rG5cOZc/Df93JNS0UojtzHkDXl6JNeBWxiV029kNSSXi
+	TALq1KCiOf9V+QlCXRS071VpMyI2ZniL/EKlI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=subject:from:to:in-reply-to:references:content-type:date:message-id
 	:mime-version:x-mailer;
-	b=w0J0GR33OJQbCAf3x/KLIDzbuiTRDB+ABBmJnY7FAwmxJuaRNRlxuub4y0/OWar5LW
-	g7xvvHFkQrYiHz+e8SjVQtkD4G1bnP7ikEkJNwUULT/D0U0GZ3Uv4UFt25YXiUU3omio
-	4EdrJkPSEvhXdqmkef6fxD+NGpQMVMuzavBEA=
-Received: by 10.210.40.10 with SMTP id n10mr11751727ebn.116.1218627365503;
-	Wed, 13 Aug 2008 04:36:05 -0700 (PDT)
+	b=k15Nfg9ALoRo6M5SJ+p/US9sKKlIyhqNAGM6/VIaHIBFawWJwJV8GSrx8Q5anbyXgr
+	NxMOu11k6yLoYSyaEO6eabTt9/MVvImtwQVpdwcgxbG90wMXMMMmoMFrnoUcelFF+wMR
+	/ZlGJzbzRrjfd36v4DxHeykMusqPLtaJyp8Xs=
+Received: by 10.210.51.18 with SMTP id y18mr11734419eby.160.1218627466603;
+	Wed, 13 Aug 2008 04:37:46 -0700 (PDT)
 Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id b36sm158361ika.5.2008.08.13.04.36.03
-	(version=SSLv3 cipher=RC4-MD5); Wed, 13 Aug 2008 04:36:04 -0700 (PDT)
+	by mx.google.com with ESMTPS id y37sm163929iky.8.2008.08.13.04.37.44
+	(version=SSLv3 cipher=RC4-MD5); Wed, 13 Aug 2008 04:37:45 -0700 (PDT)
 From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87od3x8ava.fsf@xs4all.nl>
-References: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
-	<87od3x8ava.fsf@xs4all.nl>
+In-Reply-To: <20080813105002.GA23361@thorin>
+References: <20080721180723.GC7501@pina.cat>
+	<20080805120200.GA15143@pina.cat> <8763qfeh54.fsf@xs4all.nl>
+	<20080806183131.GA5815@pina.cat> <87abfh9q5y.fsf@xs4all.nl>
+	<20080813105002.GA23361@thorin>
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="=-7Q3JL/2aKzPDtzlk+cS8"
-Date: Wed, 13 Aug 2008 13:36:44 +0200
-Message-Id: <1218627404.8757.13.camel@localhost>
+	boundary="=-1e/aY9Bqynnb9Xerud/Y"
+Date: Wed, 13 Aug 2008 13:38:27 +0200
+Message-Id: <1218627507.8757.16.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Idea: use menu hook to implement the savedefault command
+Subject: Re: [PATCH] Home-End keys in menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,78 +62,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 11:36:12 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 11:37:52 -0000
 
 
---=-7Q3JL/2aKzPDtzlk+cS8
+--=-1e/aY9Bqynnb9Xerud/Y
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-El mi=C3=A9, 13-08-2008 a las 12:31 +0200, Marco Gerards escribi=C3=B3:
-> Bean <bean123ch@gmail.com> writes:
->=20
+El mi=C3=A9, 13-08-2008 a las 12:50 +0200, Robert Millan escribi=C3=B3:
+> On Wed, Aug 13, 2008 at 12:15:37PM +0200, Marco Gerards wrote:
 > > Hi,
-> >
-> > Now it's possible to implement savedefault with load_env and save_env,
-> > but the problem is we need to add it to every menuitem, it's tedious
-> > process, and new item don't get it automatically.
-> >
-> > I'm thinking about using menu hook to solve this. I can think of two
-> > implementation:
-> >
-> > 1. Function interface
-> >
-> > We can install hooks, which get called just before the menu is invoked.
-> >
-> > 2. Script interface
-> >
-> > We can use certain variable to specific the command to use, for example=
-:
-> >
-> > set MENU_PRELOAD=3Dsave_env default
+> >=20
+> > Carles Pina i Estany <carles@pina.cat> writes:
+> >=20
+> > [...]
+> >=20
+> > > 2008-08-06  Carles Pina i Estany  <carles@pina.cat>
+> > >
+> > > 	* menu/normal.c (run_menu): Add Home and End keys in grub-menu.
+> >=20
+> >=20
+> > This looks fine to me at first sight.  Do others have problems with
+> > this?  Otherwise it can be committed.
 >=20
-> Wouldn't this be a BOOT_PRELOAD?
+> Why don't we use PgUp / PgDn instead?  That's more intuitive.
 >=20
-> I thought about this before (see archives about scripting), making it
-> possible for the user to add hooks.
->=20
-> In C:
->=20
-> ... menu code ...
-> /* The `menu' hook has one argument.  */
-> grub_hook_invoke ("menu", 1, arglist);
->=20
->=20
-> In scripting:
->=20
-> function menu_hook_handler()
->   save_env;
->=20
-> hook --register --hook=3Dmenu --script menu_hook_handler
->=20
-> Or do you think I am crazy now? ;-)
->=20
-> This will involve some scripting hacking, but might pay off.  Do you
-> think this is too complex for users?
-It might be unnecessarily complex, yes. What about a C#-delegate-like
-approach? e.g.:
+Users with long menu lists may expect PgUp/PgDn to take them exactly
+_one_ page up or down, not the whole list... I personally think that
+Home/End are more intuitive for this particular UI interaction.
 
-function myhook() {
-  save_env
-}
-
-BOOT_PRELOAD +=3D myhook
-
->=20
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
---=-7Q3JL/2aKzPDtzlk+cS8
+--=-1e/aY9Bqynnb9Xerud/Y
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 	digitalmente
@@ -139,22 +99,22 @@ Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.6 (GNU/Linux)
 
-iQIVAwUASKLHTKSl+Fbdeo72AQJsMRAAg2GmyxGgJNYiws5PBOsAgNF+7a6Lhrwa
-FXBVQI/UrSC6YWR4EPZ9acizKRobIeWbDGLdBY4txY8YGxnZJR9dqGNIRA/bPXag
-Ec97YAXCUAlOpDLiWx7NTcKydhX1bK+cTDVymxE0XRfGRymD0Ln8Vyxd7NbzHZu/
-7MIRPG67KPVdnOTKG0sjZEGeV0SftY/FZIbFJI+G7WKSiR8vkuVAbWFIyNN97PSh
-s2KxzwqjNDwLvKH1NB5X7L4khPnMIGFtxNQZEYVF5MtqrgyBcJoIinFKsKq6RYFl
-w7z9ENjeASlrguycqLSywFmysTT8vrMfRyc82/30g0lOvp7CAvjcQWLOpC9EcGm1
-DzCetDTlcI3f6+buoi60tuuPx+2jwA9oahca1oamMGlR0wf9mebs08dUtdRK4MN6
-gz3OdpaLfBe078/bK694dJAudeHZno0d3qkphLX+FiHiIHxY3Fie7XNIRQxcW38l
-OPGgH14dzg5TfC0aMkGxbtxqciUBhpCuFL4JSoxz4PseANYsR6m5ZDBbJexevwSa
-NHFzpiUvj9B+dL5Bttk1u0fzgdzx3m7yTjAOtpsfKbsukWh5aYupNDO8lCRfiVMn
-ZhPWRB1QBJLerD478rlL7PXc7QfdlqxuYMfHQ6/DHNGOs9Hy2eUEsHLm3h8h7s3X
-G4pDNZnzijs=
-=jcYl
+iQIVAwUASKLHsqSl+Fbdeo72AQKPcA/5AfJeM3FKA2lvOtjgDl9d9mjawxdG5qN3
+tyZJkVpa1m5komkLm0pgmCQDczQJhnmST2ZcO7Ohd8vnDWHz4ituTtJafmwTSkbv
+WCYBWX7V6ZKAnbkC5J6GNlOvX0IyiJpZRT3Hl86DrUBstWHLlrjuAbB0AJ0wEiNB
+vxgNSl4HH5F9WblKB1mFQN7jzXYMG+XC4YGO4OXOF7EtbK1o5GAI4A8F843WmYGC
+4w2TKU4Anowilm67HMVnlZGiWnQHGJSUEQEDZiakkxq0sHcjR3lFVKwchLzfg7uT
+jhTRYL+TdJ/IAvUSMawwMl0NL2VOYfyudnkzRVo5IxcMN60A8dp6jck7f6a9vzZq
+XkNXz2pXyazp9dQkMN8MBl1R+yt6CT1KvfOCBfbkEv1pUmtY8aZd7K56Np7zYH4I
+0vj67ojCdW2m117ZDH7VPFQvvfb/4HrGjCYRksG+aQTifcX5sr+2Y03owT+TNCTY
+vktSGmgdfUImVG7tvsNpDtJPV2nmWPgeR9TCDvurR6/RX1ihv58rzSQIqoZZKyUt
+soIKx8F921bhJhxyazYaMi1bV1A04xx0Dj5hqOAoIdmQR50+6cEfFwexQY/IdFog
+RGX2j92EuIN7hIFewRoVRUXIOFsdhXbnMK7r5iPYoyUBH+8rsMdrr2S6qyqv4pXd
+S5x4F/hLUrI=
+=DegL
 -----END PGP SIGNATURE-----
 
---=-7Q3JL/2aKzPDtzlk+cS8--
+--=-1e/aY9Bqynnb9Xerud/Y--
 
 
 
