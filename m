@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTOFv-0000HC-6q
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:47 -0400
+	id 1KTOr2-0001Xk-4o
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 18:30:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTOFt-0000H0-PF
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:45 -0400
+	id 1KTOqz-0001VH-PV
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 18:30:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTOFq-0000GO-0n
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:45 -0400
-Received: from [199.232.76.173] (port=43787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTOFp-0000GF-Tr
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:41 -0400
-Received: from aybabtu.com ([69.60.117.155]:35367)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTOFp-0008SK-AP
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 17:51:41 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KTO7b-0006ip-Pt
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 23:43:12 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KTOEZ-0006df-LN
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 23:50:23 +0200
-Date: Wed, 13 Aug 2008 23:50:23 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080813215023.GA23069@thorin>
-References: <1218558487.19045.8.camel@fz.local>
-	<1218558734.19045.10.camel@fz.local> <87fxp9di59.fsf@xs4all.nl>
-	<20080812224041.GB3141@thorin>
-	<1218606980.4008.9.camel@fz.local> <87abfhb60p.fsf@xs4all.nl>
-	<1218659496.25595.7.camel@fz.local>
+	id 1KTOqy-0001Tk-4j
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 18:30:05 -0400
+Received: from [199.232.76.173] (port=33330 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTOqx-0001TO-D5
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 18:30:03 -0400
+Received: from mtiwmhc12.worldnet.att.net ([204.127.131.116]:53021)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hansolofalcon@worldnet.att.net>) id 1KTOqx-0002Yy-5B
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 18:30:03 -0400
+Received: from who8
+	(h-67-101-132-126.nycmny83.dynamic.covad.net[67.101.132.126])
+	by worldnet.att.net (mtiwmhc12) with SMTP
+	id <2008081322295911200o6jk3e>; Wed, 13 Aug 2008 22:30:00 +0000
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 13 Aug 2008 18:30:10 -0400
+Message-ID: <4227703DAAC14E94B8A7D3C141EC817F@who8>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1218659496.25595.7.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] kern/err.c + disk/raid.c error handling fixes
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6838
+In-Reply-To: <87wsil9r5h.fsf@xs4all.nl>
+Importance: Normal
+Thread-Index: Acj9KsvR0FGxcCnAQRCkF6MYgcQKYQAaDoEA
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.5579
+X-detected-kernel: by monty-python.gnu.org: NetCache Data OnTap 5.x
+Subject: RE: [PATCH] add pkzip support for gzio
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,33 +47,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 21:51:46 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 22:30:06 -0000
 
-On Wed, Aug 13, 2008 at 10:31:36PM +0200, Felix Zielcke wrote:
-> 
-> Yes this change is no problem, grub-probe now compiles fine
-> But grub-mkimage not:
-> 
-> grub_mkimage-util_misc.o: In function `grub_print_error':
-> /home/fz/grub/grub2.svn/util/misc.c:315: undefined reference to `grub_error_pop'
-> /home/fz/grub/grub2.svn/util/misc.c:312: undefined reference to `grub_errno'
-> /home/fz/grub/grub2.svn/util/misc.c:313: undefined reference to `grub_errmsg'
-> /home/fz/grub/grub2.svn/util/misc.c:315: undefined reference to `grub_error_pop'
-> collect2: ld returned 1 exit status
-> make: *** [grub-mkimage] Error 1
+Hello!
+Perhaps.
+But then again perhaps the crew from PKWare might also have been =
+confusing
+the issue. That's what comes from the problem of presenting software via =
+a
+clone who only knows how to present things, not properly explain them.
 
-This is because util/misc.c adds error handling to grub-mkimage, which
-wasn't there before.
+I do know that we should call the module simply zip and support the =
+basic
+methods behind how the zip and unzip programs work on most Linux
+distributions.
+--
+Gregg C Levine hansolofalcon@worldnet.att.net
+"The Force will be with you always." Obi-Wan Kenobi
+=A0=20
 
-If we can't do this in kern/err.c (although I really think it'd be simpler),
-adding a new util/err.c that can be used by grub-probe but not grub-mkimage
-would solve this.
 
--- 
-Robert Millan
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
+[mailto:grub-devel-
+> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Marco =
+Gerards
+> Sent: Wednesday, August 13, 2008 5:54 AM
+> To: The development of GRUB 2
+> Subject: Re: [PATCH] add pkzip support for gzio
+>=20
+> "Gregg Levine" <gregg.drwho8@gmail.com> writes:
+>=20
+> > On Mon, Aug 11, 2008 at 1:22 PM, Marco Gerards <mgerards@xs4all.nl>
+wrote:
+> >> Hi,
+> >>
+> >> "y.volta" <y.volta@gmail.com> writes:
+> >>
+> >>>     i've made a little patch for pkziped ( deflate mode ) file. by
+> >>> using this, we can have both gunzip and pkunzip supported: they =
+have
+> >>> only header different with the same file. ;-)
+> >>>
+> >>>     please note, if your file is too small, pkzip will not =
+compress it
+> >>> but store the orginal data to the output file.
+> >>
+> >> Isn't this patented?
+> >>
+> >> --
+> >> Marco
+> >>
+> > Hello!
+> > Correct.
+> > The name Pkzip is indeed copyrighted, by the firm who created the
+> > original tools.
+>=20
+> You are confusing copyright and patents, they are a different thing
+> :-)
+>=20
+> But if people say it is no longer patented, zip is fine for me.
+>=20
+> --
+> Marco
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
