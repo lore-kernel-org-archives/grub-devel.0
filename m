@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTKAH-0000bA-2i
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:41 -0400
+	id 1KTKNd-000789-7G
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 13:43:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTKAF-0000al-IT
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:39 -0400
+	id 1KTKNa-00077r-VF
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:43:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTKAD-0000aO-Dn
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:38 -0400
-Received: from [199.232.76.173] (port=35114 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTKAD-0000aJ-7P
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:37 -0400
-Received: from aybabtu.com ([69.60.117.155]:43543)
+	id 1KTKNZ-00077f-3P
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:43:26 -0400
+Received: from [199.232.76.173] (port=46371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTKNY-00077c-TS
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:43:24 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:2350)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTKAC-0002bx-EN
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:37 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KTK1x-00067m-NG; Wed, 13 Aug 2008 19:21:06 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KTK8v-0003TR-AU; Wed, 13 Aug 2008 19:28:17 +0200
-Date: Wed, 13 Aug 2008 19:28:17 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KTKNY-0006lp-GH
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:43:24 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KTKN3-0007CB-41
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:42:53 -0400
+Received: from [85.180.44.194] (e180044194.adsl.alicedsl.de [85.180.44.194])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1KTKLT11D1-0001ug; Wed, 13 Aug 2008 19:41:28 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080813172817.GA13237@thorin>
-References: <48A30377.2060707@gleim.com> <20080813164439.GA3252@thorin>
-	<48A3140E.8020606@gleim.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <48A3140E.8020606@gleim.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 494589@bugs.debian.org
-Subject: Re: grub-setup fails with "error message = file not found"
+In-Reply-To: <87ljz1b6gc.fsf@xs4all.nl>
+References: <1218555015.1604.6.camel@fz.local>  <87ljz1b6gc.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Wed, 13 Aug 2008 19:35:26 +0200
+Message-Id: <1218648926.9951.12.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/TsA9xmE+utpn4aPi+IB6Ko4Wji2n0uVZL4WU
+	+FWEL5R7BSFmZSLFBYMInAtR6nrnrrct7++rpeMrXc3qspyFaS
+	1OVK+HvcmkwMBMpheDSxnUnBDclKRHp
+X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,40 +49,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 17:29:39 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 17:43:27 -0000
 
-On Wed, Aug 13, 2008 at 01:04:14PM -0400, Edward Allcutt wrote:
-> Robert Millan wrote:
-> >On Wed, Aug 13, 2008 at 11:53:27AM -0400, Edward Allcutt wrote:
-> >>[1] http://dev.teamgleim.com/~emallcut/grub2/grub-setup.log
+Hello,
+
+Am Mittwoch, den 13.08.2008, 11:38 +0200 schrieb Marco Gerards:
+> > 2008-08-12  Felix Zielcke <fzielcke@z-51.de>
 > >
-> >>grub-setup: info: will leave the core image on the filesystem
-> >
-> >The blocklist approach should still work, but it's not recommended.
-> I was actually unaware that grub2 was using a blocklist. I thought it 
-> always embedded the core image.
+> >         * kern/err.c [GRUB_UTIL]: Include <stdio.h>.
+> >           (grub_print_error) [GRUB_UTIL]: Use fprintf (stderr, ...) instead of 
+> >           grub_printf.
+> 
+> If there is another way to do this, I would prefer this.
 
-It embeds core.img whenever possible, which on GPT depends on whether you
-have a dedicated partition for BIOS boot or not.
+Now with remaking that grub_print_error () patch I began to doubt if
+that `GRUB fears raid 6 so much that it goes to rescue mode if it just
+sees one which it doestn't need to access at all' should be changed for
+lenny.
+Robert confirmed my doubts on IRC i.e. he said, it's better to discuss
+the whole thing first.
 
-> >I suggest you allow GRUB to embed core.img instead by adding a BIOS boot
-> >partitition using Parted.  We still need to trace down the problem with
-> >blocklists, but this will tell us whether the problem is related to this
-> >or something else.
-> I set the "boot" flag for /dev/sda1 using parted. I hope this is what 
-> you meant. grub-setup still fails with the same error and it still 
-> mentions "will leave the core image on the filesystem".
+This is my first mail about this:
+Message-Id: <1218454936.4035.19.camel@fz.local>
 
-The "boot" flag on GPT means "EFI system partition" (this is admittedly
-confusing).  There's a flag for bios boot, but only in recent versions of
-Parted.  But of course, I wouldn't do that to your existing sda1 unless
-you want it to be wiped with GRUB code.
+just using grub_dprintf isn't that great, I'd like to have at least
+`grub-probe -vv' show the unknown RAID level message.
 
--- 
-Robert Millan
+The other patch, which changes grub_print_error () to use stderr and let
+the raid.mod itself print the error instead of giving it to the upper
+layer isn't that great either.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Real GRUB shows for every RAID 6 disk once `unknown RAID level 6' e.g.
+in my VMware testcase with 4 disks 4 times.
+
+grub-install /dev/sda with raid 6 not even assembled i.e.
+empty /proc/mdstat shows it 6 times, I think once for each time
+grub-probe gets called.
+
+By the way my last patch isn't even compiling because I forgot to make
+some other stuff from kern/err.c avaible to it i.e.
+grub_error_stack_assert is declared as static  but used in
+grub_print_error ()
+and there's another problem grub-mkimage includes util/misc.c but not
+kern/err.c so the other functions and variables needed by it aren't
+avaible.
+
+So please comment this.
+
+
 
 
