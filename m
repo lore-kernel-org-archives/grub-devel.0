@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTDa8-0000Z7-DG
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 06:27:56 -0400
+	id 1KTDx5-00021Z-Cj
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 06:51:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTDa4-0000YR-J8
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:27:53 -0400
+	id 1KTDx3-0001yr-03
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:51:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTDa0-0000XU-U1
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:27:51 -0400
-Received: from [199.232.76.173] (port=50618 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTDZy-0000Wb-S4
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:27:47 -0400
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24]:4052)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KTDZy-0007ER-8a
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:27:46 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7DARidt050318
-	for <grub-devel@gnu.org>; Wed, 13 Aug 2008 12:27:45 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KTDwz-0001up-0Q
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:51:36 -0400
+Received: from [199.232.76.173] (port=39876 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTDwy-0001uZ-Dg
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:51:32 -0400
+Received: from aybabtu.com ([69.60.117.155]:47400)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTDwx-0004wR-Vc
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 06:51:32 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KTDoi-00053s-8L
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:43:01 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KTDvW-00065L-Eg
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 12:50:02 +0200
+Date: Wed, 13 Aug 2008 12:50:02 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 13 Aug 2008 12:31:21 +0200
-In-Reply-To: <ca0f59980808111403k6de00ae8gea8634d098449b85@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Tue, 12 Aug 2008 05:03:10 +0800")
-Message-ID: <87od3x8ava.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080813105002.GA23361@thorin>
+References: <20080721180723.GC7501@pina.cat> <20080805120200.GA15143@pina.cat>
+	<8763qfeh54.fsf@xs4all.nl> <20080806183131.GA5815@pina.cat>
+	<87abfh9q5y.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Idea: use menu hook to implement the savedefault command
+Content-Disposition: inline
+In-Reply-To: <87abfh9q5y.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Home-End keys in menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,53 +52,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 10:27:54 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 10:51:37 -0000
 
-Bean <bean123ch@gmail.com> writes:
-
+On Wed, Aug 13, 2008 at 12:15:37PM +0200, Marco Gerards wrote:
 > Hi,
->
-> Now it's possible to implement savedefault with load_env and save_env,
-> but the problem is we need to add it to every menuitem, it's tedious
-> process, and new item don't get it automatically.
->
-> I'm thinking about using menu hook to solve this. I can think of two
-> implementation:
->
-> 1. Function interface
->
-> We can install hooks, which get called just before the menu is invoked.
->
-> 2. Script interface
->
-> We can use certain variable to specific the command to use, for example:
->
-> set MENU_PRELOAD=save_env default
+> 
+> Carles Pina i Estany <carles@pina.cat> writes:
+> 
+> [...]
+> 
+> > 2008-08-06  Carles Pina i Estany  <carles@pina.cat>
+> >
+> > 	* menu/normal.c (run_menu): Add Home and End keys in grub-menu.
+> 
+> 
+> This looks fine to me at first sight.  Do others have problems with
+> this?  Otherwise it can be committed.
 
-Wouldn't this be a BOOT_PRELOAD?
+Why don't we use PgUp / PgDn instead?  That's more intuitive.
 
-I thought about this before (see archives about scripting), making it
-possible for the user to add hooks.
+-- 
+Robert Millan
 
-In C:
-
-... menu code ...
-/* The `menu' hook has one argument.  */
-grub_hook_invoke ("menu", 1, arglist);
-
-
-In scripting:
-
-function menu_hook_handler()
-  save_env;
-
-hook --register --hook=menu --script menu_hook_handler
-
-Or do you think I am crazy now? ;-)
-
-This will involve some scripting hacking, but might pay off.  Do you
-think this is too complex for users?
-
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
