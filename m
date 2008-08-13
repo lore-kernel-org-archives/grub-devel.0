@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTJmX-0006IP-3Q
-	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 13:05:09 -0400
+	id 1KTKAH-0000bA-2i
+	for mharc-grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTJmW-0006Gx-3M
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:05:08 -0400
+	id 1KTKAF-0000al-IT
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTJmT-0006EM-I8
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:05:07 -0400
-Received: from [199.232.76.173] (port=48584 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTJmT-0006Dj-0B
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:05:05 -0400
-Received: from aybabtu.com ([69.60.117.155]:52937)
+	id 1KTKAD-0000aO-Dn
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:38 -0400
+Received: from [199.232.76.173] (port=35114 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTKAD-0000aJ-7P
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:37 -0400
+Received: from aybabtu.com ([69.60.117.155]:43543)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTJmS-0002cE-9A
-	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:05:04 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTKAC-0002bx-EN
+	for grub-devel@gnu.org; Wed, 13 Aug 2008 13:29:37 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KTJeK-00060C-SE; Wed, 13 Aug 2008 18:56:41 +0200
+	id 1KTK1x-00067m-NG; Wed, 13 Aug 2008 19:21:06 +0200
 Received: from rmh by thorin with local (Exim 4.63)
 	(envelope-from <rmh@aybabtu.com>)
-	id 1KTJlI-00018u-14; Wed, 13 Aug 2008 19:03:52 +0200
-Date: Wed, 13 Aug 2008 19:03:52 +0200
+	id 1KTK8v-0003TR-AU; Wed, 13 Aug 2008 19:28:17 +0200
+Date: Wed, 13 Aug 2008 19:28:17 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080813170351.GA4255@thorin>
-References: <48A30377.2060707@gleim.com>
+Message-ID: <20080813172817.GA13237@thorin>
+References: <48A30377.2060707@gleim.com> <20080813164439.GA3252@thorin>
+	<48A3140E.8020606@gleim.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <48A30377.2060707@gleim.com>
+In-Reply-To: <48A3140E.8020606@gleim.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -51,19 +52,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Aug 2008 17:05:08 -0000
+X-List-Received-Date: Wed, 13 Aug 2008 17:29:39 -0000
 
-On Wed, Aug 13, 2008 at 11:53:27AM -0400, Edward Allcutt wrote:
-> [2] http://dev.teamgleim.com/~emallcut/grub2/sda.mbr.gz
-> [3] http://dev.teamgleim.com/~emallcut/grub2/sda1.gz
+On Wed, Aug 13, 2008 at 01:04:14PM -0400, Edward Allcutt wrote:
+> Robert Millan wrote:
+> >On Wed, Aug 13, 2008 at 11:53:27AM -0400, Edward Allcutt wrote:
+> >>[1] http://dev.teamgleim.com/~emallcut/grub2/grub-setup.log
+> >
+> >>grub-setup: info: will leave the core image on the filesystem
+> >
+> >The blocklist approach should still work, but it's not recommended.
+> I was actually unaware that grub2 was using a blocklist. I thought it 
+> always embedded the core image.
 
-Those scattered pieces of disk are not very useful.  My suspicion is that
-grub-setup has trashed your GPT metadata.  Can you verify that all your
-partitions are still readable from real GRUB, and that files are accessible
-as well? (from a rescue disk or so)
+It embeds core.img whenever possible, which on GPT depends on whether you
+have a dedicated partition for BIOS boot or not.
 
-grub-fstest / grub-emu checks are not that reliable, since they might still
-work because of the host OS disk cache.
+> >I suggest you allow GRUB to embed core.img instead by adding a BIOS boot
+> >partitition using Parted.  We still need to trace down the problem with
+> >blocklists, but this will tell us whether the problem is related to this
+> >or something else.
+> I set the "boot" flag for /dev/sda1 using parted. I hope this is what 
+> you meant. grub-setup still fails with the same error and it still 
+> mentions "will leave the core image on the filesystem".
+
+The "boot" flag on GPT means "EFI system partition" (this is admittedly
+confusing).  There's a flag for bios boot, but only in recent versions of
+Parted.  But of course, I wouldn't do that to your existing sda1 unless
+you want it to be wiped with GRUB code.
 
 -- 
 Robert Millan
