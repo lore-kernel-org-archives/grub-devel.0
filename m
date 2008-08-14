@@ -1,46 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTgMd-00026E-R8
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 13:11:55 -0400
+	id 1KTgi5-0003PO-3P
+	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 13:34:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTgMc-00025u-RO
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:11:54 -0400
+	id 1KTgi2-0003PH-9x
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:34:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTgMc-00025c-AS
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:11:54 -0400
-Received: from [199.232.76.173] (port=58919 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTgMc-00025V-4z
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:11:54 -0400
-Received: from smtp-vbr1.xs4all.nl ([194.109.24.21]:3693)
+	id 1KTgi1-0003Ou-I5
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:34:01 -0400
+Received: from [199.232.76.173] (port=54676 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTgi1-0003Or-Eb
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:34:01 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:61710)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KTgMb-00074w-RN
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:11:54 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7EHBqDZ069101
-	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 19:11:52 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke@z-51.de>) id 1KTgi0-0005aU-W8
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:34:01 -0400
+Received: from [85.180.28.246] (e180028246.adsl.alicedsl.de [85.180.28.246])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1KTghz3gIr-0006f8; Thu, 14 Aug 2008 19:34:00 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
-	<1217891426.15145.38.camel@localhost> <87vdyfem5k.fsf@xs4all.nl>
-	<1217954381.14674.31.camel@localhost>
-	<1218296029.20937.10.camel@localhost> <87k5el9q99.fsf@xs4all.nl>
-	<1218629785.8757.30.camel@localhost> <20080813130022.GB26618@thorin>
-	<1218637704.8757.60.camel@localhost> <20080813151406.GA31203@thorin>
-	<873al83o1m.fsf@xs4all.nl> <1218667095.8757.111.camel@localhost>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 14 Aug 2008 19:15:37 +0200
-In-Reply-To: <1218667095.8757.111.camel@localhost> (Javier
-	=?iso-8859-1?Q?Mart=EDn's?= message of
-	"Thu, 14 Aug 2008 00:38:15 +0200")
-Message-ID: <87d4kb4ix2.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Drivemap module
+In-Reply-To: <1218471512.6939.19.camel@fz.local>
+References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
+	<1218277583.9301.6.camel@fz.local>  <489EEAC5.4080209@jejik.com>
+	<1218471512.6939.19.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-5KzSgpDgOhDt1VrI9iUs"
+Date: Thu, 14 Aug 2008 19:34:05 +0200
+Message-Id: <1218735245.8950.10.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1/tR8hHfwPGmdlF2dzsK38nUSJaCtZAtjk0l0H
+	6w7DqubQmiwzDEwyA8sIPS3U9++6v2XCwmctX1FVWkdRj0cm+T
+	l5Z7kp+x7b/BbuCeQKhU9UdvQUrRJIG
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] Grub2 cannot find LVM volume groups with a dash (-) in
+	the name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,74 +46,168 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Aug 2008 17:11:55 -0000
+X-List-Received-Date: Thu, 14 Aug 2008 17:34:02 -0000
 
-Javier Mart=EDn <lordhabbit@gmail.com> writes:
 
-> Ok, making a mixup reply...
+--=-5KzSgpDgOhDt1VrI9iUs
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Please don't.  Unless you do not like it that your mails go unread.
+Am Montag, den 11.08.2008, 18:18 +0200 schrieb Felix Zielcke:
+> 
+> Please comment this, please give me hints how to make it better.
+> I don't like the code myself but it seems like we should handle this
+> double dash problem :(
+> 
 
->> > Having a small kernel is highly desireable for most users.  If the ker=
-nel is
->> > too big, it won't fit and then either we have to use blocklists (which=
- are
->> > unreliable), or we have to abort the install.
->> >
->> > Please, try to find a way that doesn't increase kernel size significan=
-tly.
->> >
->> > If the kernel interfaces are not extensible enough, you could try to r=
-eadjust
->> > them for your needs.  This approach works well most of the time (altho=
-ugh I
->> > haven't studied this particular problem in detail).
->>=20
->> Like discussed before.  Bring up such modifications like hooks up in a
->> *separate* thread.  I already said that not everyone reads this
->> discussion.  I will not accept a patch that changes the kernel if it
->> is part of a bigger patch that not many people read.
->>=20
->> Please don't discuss this over with Robert and me, you know that it
->> was pointed out that this has to be a patch in a separate thread.
->> Furthermore, this is a way to get some feedback from Bean who wants
->> something similar, IIRC.
->
-> I know I will be regretting saying this, but it is _very_ rude to review
-> some five versions of the patch, spotting mostly coding-style errors on
-> each, and then, on version 8, tell me that "you won't accept a patch
-> that contains blah" (with "blah" being essential for the patch to work).
-> Quite the proverbial slap in the face to me.
+Now that a bit time has passed, I think it isn't that ugly.
+But I still don't like it.
+I still haven't yet an idea how to make it better, I don't think it's
+that great to introduce 4 variables just to remove every 2nd dash.
 
-I did NOT say that your patch will not be accepted.  In one of the
-earlier reviews (perhaps even the first) I mentioned that certain
-parts should be reviewed separately.  It is a slap in the face that
-you imply I am a bad person when I repeat that you need to bring up
-some issues *separately*.  I would consider it bad style from me
-towards other developers to change code they might have a strong
-opinion on.
+Unfortunately nobody commented on this new LVM part.
 
-And you can say what you want, but if you are stubborn enough to
-ignore what I say in the reviews, you shouldn't be surprised if I
-didn't change my opinion in the next review and still ask you to
-change something.  In fact, it is rude just to send in a new patch
-while you did not take the review seriously.  There are a lot of
-projects that reject patches on beforehand if you didn't at least
-bother to get familiar with their coding styles.
+Idention was still not that right I think and I moved the `grub_dev =
+xmalloc ()' line above the 2 `j = ..' and `l = ..'.
 
-Furthermore, I reviewed your patch mainly because I care, not because
-I am the foremost expert in BIOS disks.  It's for the best if other
-people can look at specific parts of your patch, especially if it
-changes the kernel.
+Marco, I know that you think this is a bit lazy, but I think mentioning
+the double dash escaping and that it now uses asprintf for the RAID
+cases would be a bit too verbose.
 
-Perhaps you do not notice how many time I spent on reviewing patches
-on this list lately.  Anyways, if it is not appreciated, I will leave
-the reviews to other people.  But I simply will reject all code I do
-not like without actually bothering to explain why.  I rather spend my
-time on coding instead of feeding trolls.
+2008-08-14  Felix Zielcke  <fzielcke@z-51.de>
 
---
-Marco
+        * util/getroot.c: Include <config.h>.
+        (grub_util_get_grub_dev): Rewritten.
+
+
+--=-5KzSgpDgOhDt1VrI9iUs
+Content-Disposition: attachment; filename=getroot.diff
+Content-Type: text/x-patch; name=getroot.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: util/getroot.c
+===================================================================
+--- util/getroot.c	(Revision 1804)
++++ util/getroot.c	(Arbeitskopie)
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <string.h>
+@@ -406,67 +407,56 @@ grub_util_get_grub_dev (const char *os_d
+ 
+   switch (grub_util_get_dev_abstraction (os_dev))
+     {
+-    case GRUB_DEV_ABSTRACTION_LVM:
+-      grub_dev = xmalloc (strlen (os_dev) - 12 + 1);
++      case GRUB_DEV_ABSTRACTION_LVM:
+ 
+-      strcpy (grub_dev, os_dev + 12);
++ 	{
++	  unsigned char i, j, k, l;
+ 
+-      break;
++	  grub_dev = xmalloc (strlen (os_dev) - strlen ("/dev/mapper/") + 1);
+ 
+-    case GRUB_DEV_ABSTRACTION_RAID:
+-      grub_dev = xmalloc (20);
+-
+-      if (os_dev[7] == '_' && os_dev[8] == 'd')
+-	{
+-	  const char *p;
+-
+-	  /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
+-	  int i;
+-
+-	  grub_dev[0] = 'm';
+-	  grub_dev[1] = 'd';
+-	  i = 2;
+-	  
+-	  p = os_dev + 9;
+-	  while (*p >= '0' && *p <= '9')
++	  j = sizeof ("/dev/mapper/") -1;
++	  l = strlen (os_dev) - j + 1;
++	
++	  for (i = 0, k = 0; i < l; i++)
+ 	    {
+-	      grub_dev[i] = *p;
+-	      i++;
+-	      p++;
++	      grub_dev[k] = os_dev[j + i];
++	      k++;
++	      if (os_dev[j + i] == '-' && os_dev[j + i + 1] == '-')
++		i++;
+ 	    }
++	}
+ 
+-	  if (*p == '\0')
+-	    grub_dev[i] = '\0';
+-	  else if (*p == 'p')
+-	    {
+-	      p++;
+-	      grub_dev[i] = ',';
+-	      i++;
+-
+-	      while (*p >= '0' && *p <= '9')
+-		{
+-		  grub_dev[i] = *p;
+-		  i++;
+-		  p++;
+-		}
++	break;
+ 
+-	      grub_dev[i] = '\0';
+-	    }
+-	  else
+-	    grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+-	}
+-      else if (os_dev[7] >= '0' && os_dev[7] <= '9')
+-	{
+-	  memcpy (grub_dev, os_dev + 5, 7);
+-	  grub_dev[7] = '\0';
+-	}
+-      else
+-	grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
++      case GRUB_DEV_ABSTRACTION_RAID:
++
++	if (os_dev[7] == '_' && os_dev[8] == 'd')
++	  {
++	    /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
++
++	    char *p;
++
++	    p = strchr (os_dev, 'p');
++	    if (p)
++	      *p = ',';
++
++	    asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md_d") - 1);
++	  }
++	else if (os_dev[7] >= '0' && os_dev[7] <= '9')
++	  {
++	    asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md") - 1);
++	  }
++	else if (os_dev[7] == '/' && os_dev[8] >= '0' && os_dev[8] <= '9')
++	  {
++	    asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md/") - 1);
++	  }
++	else
++	  grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+ 
+-      break;
++	break;
+ 
+-    default:  /* GRUB_DEV_ABSTRACTION_NONE */
+-      grub_dev = grub_util_biosdisk_get_grub_dev (os_dev);
++      default:  /* GRUB_DEV_ABSTRACTION_NONE */
++	grub_dev = grub_util_biosdisk_get_grub_dev (os_dev);
+     }
+ 
+   return grub_dev;
+
+--=-5KzSgpDgOhDt1VrI9iUs--
 
 
 
