@@ -1,36 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTgpU-00071C-5o
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 13:41:44 -0400
+	id 1KTh2x-0004x8-CY
+	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 13:55:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTgpT-0006zq-3z
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:41:43 -0400
+	id 1KTh2v-0004wv-Dv
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:55:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTgpQ-0006vR-62
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:41:42 -0400
-Received: from [199.232.76.173] (port=37985 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTgpQ-0006vC-0V
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:41:40 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:56429 helo=jenni1.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KTgpP-0007yZ-Fv
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:41:39 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni1.inet.fi (8.5.014)
-	id 488F153400A8C8DD for grub-devel@gnu.org;
-	Thu, 14 Aug 2008 20:41:37 +0300
-Message-ID: <48A46E57.7080401@nic.fi>
-Date: Thu, 14 Aug 2008 20:41:43 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	id 1KTh2t-0004wh-Su
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:55:37 -0400
+Received: from [199.232.76.173] (port=35371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTh2t-0004we-MO
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:55:35 -0400
+Received: from aybabtu.com ([69.60.117.155]:51577)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KTh2t-0003RL-Bu
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 13:55:35 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KTgud-0001HI-CW
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 19:47:04 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KTh1b-0004fT-Gh
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 19:54:15 +0200
+Date: Thu, 14 Aug 2008 19:54:15 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1218684975.8757.139.camel@localhost> <48A4589D.3040902@nic.fi>
-	<bda1cfca0808140938n67e00fa2p844b21aec918f8aa@mail.gmail.com>
-In-Reply-To: <bda1cfca0808140938n67e00fa2p844b21aec918f8aa@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Platform information services
+Message-ID: <20080814175415.GA5614@thorin>
+References: <1218555015.1604.6.camel@fz.local> <87ljz1b6gc.fsf@xs4all.nl>
+	<1218648926.9951.12.camel@fz.local> <87ljz021w9.fsf@xs4all.nl>
+	<1218654844.10474.13.camel@fz.local> <87zlngyszj.fsf@xs4all.nl>
+	<1218699584.4065.26.camel@fz.local> <87r68syqeo.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87r68syqeo.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,67 +53,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Aug 2008 17:41:43 -0000
+X-List-Received-Date: Thu, 14 Aug 2008 17:55:38 -0000
 
-Javier Mart=EDn wrote:
-> 2008/8/14 Vesa J=E4=E4skel=E4inen <chaac@nic.fi>:
->> Javier Mart=EDn wrote:
->>> Hi there everybody,
->>>
->>> I'm opening the RFC because I want to add some kind of infrastructure=
- to
->>> retrieve the address of system/platform structures. I will explain
->>> myself: my use case is in i386-pc and for the drivemap module, in whi=
-ch
->>> a function installs a TSR int13h handler. This requires the function =
-to
->>> have access to two real mode structures, namely the BIOS Data Area,
->>> which is based at 0040:0000h; and the Interrupt Vector Table, which
->>> conventionally starts at 0 but that could have been placed elsewhere =
-by
->>> the use of the LIDT instruction.
->> But it is designed to use linear address space for memory so no need t=
-o
->> worry about it. I do not see any reason why there would be paging or
->> non-linear memory mapping in GRUB 2 (i386-pcbios).
-> Yes, but this is a "kernel" design decision that is specified nowhere
-> to the modules writers. Thus, this could change tomorrow and the
-> scheme would break down.
+On Thu, Aug 14, 2008 at 10:03:27AM +0200, Marco Gerards wrote:
+> >> Well, ok.  So thus we are indeed fixing a problem in Lenny inside
+> >> GRUB?  On IRC someone said this was *not* the case.  I am very
+> >> confused...
+> >
+> > Yeah sorry it is very confusing.
+> > I want (wanted ?) to have that problem _for_ lenny fixed.
+> 
+> And I do not want to compromise the code quality because of a release
+> schedule ;-)
 
-Still I do not that being changed on GRUB 2 (i386-pcbios). And basically
-generic module writers do not need to care, and if it is platform
-specific module then you can adapt to that platform if needed. Think it
-like device driver.
+Would all of you please stop talking about debian and lenny?  This is about
+a bug in GRUB. :-/
 
->> Or did I miss something?
->>
->> So basically I do not see need for such services. As this does not eve=
-n
->> need to be platform independent.
->>
->> If you need to alter IVT you can modify it on the fly. Though you have
->> to remember where to use only LOW mem addresses in there.
-> Not just low mem addresses, I need to compute the real mode far
-> pointer (seg:off). Besides, while the BDA always starts at 0040:0000,
-> the IVT could have been relocated by either the BIOS or GRUB itself,
-> so I need to use SIDT, which is not a privileged instruction itself
-> but requires a privileged drop to r-mode to get the IVT address
-> instead of the pmode IDT.
+The only thing I said, is that it is easier for us (debian) if the bug is
+fixed before Bean's RAID refactoring.  But the problem will still be there
+after that is merged.
 
-Last time I checked seg:off conversion was (seg << 4) | off giving
-access to 1 MiB of memory.
+Anyway, please let's not waste time in this discussion.  It's only a matter
+on which patch goes first.  If Bean wants to checkin his code first, then
+it just means we'll need to adjust the raid.c part a bit, and that's all.
 
-BIOS will not relocate this as it is assumed in later stages to be on
-that address. And I do not see GRUB doing that as it would need to keep
-that table in same place as where BIOS has stored it.
+--
+Robert Millan
 
-If you still prefer to query it on x86, then there is nothing there to
-limit you on doing that. You can always write code to low mem area to
-have a real mode call to query any addresses you wish. But I still do
-not see any reason why you would write heavy wrapper for that kind of
-information especially when those are really platform specific and are
-usually not shared between systems. Every platform should use familiar
-and convenient method do query that kind of information.
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
