@@ -1,54 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTkcK-0005yb-4k
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 17:44:24 -0400
+	id 1KTl7S-0005y1-0q
+	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTkcG-0005wz-SJ
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 17:44:21 -0400
+	id 1KTl7P-0005xs-Kv
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTkcC-0005tz-M7
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 17:44:18 -0400
-Received: from [199.232.76.173] (port=38832 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTkcC-0005to-Gk
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 17:44:16 -0400
-Received: from ug-out-1314.google.com ([66.249.92.169]:40134)
+	id 1KTl7M-0005xL-T1
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:30 -0400
+Received: from [199.232.76.173] (port=47980 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTl7M-0005xE-M1
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:28 -0400
+Received: from nf-out-0910.google.com ([64.233.182.187]:13374)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KTkcC-0005ax-1c
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 17:44:16 -0400
-Received: by ug-out-1314.google.com with SMTP id s2so28958uge.6
-	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 14:44:14 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1KTl7M-0006Me-5v
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:28 -0400
+Received: by nf-out-0910.google.com with SMTP id c7so463671nfi.26
+	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 15:16:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:subject:from:to:in-reply-to
 	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=l8xgVDsoa1SLtTrmfyblrzDnfsU+w9ivV5HdbC4nsHI=;
-	b=n0JiJAfOraifrpGIMBBgrfxe28tHkb0q8BmYHyrLphbKWIxSJTNUoZROvR51MIfG2G
-	iZevBR2+UlrdKO+/diiO0Qd+aNUWMVgcAIDdCjZ9jjIOK/B1zk+uGvzzhgVJO9C4G9Dl
-	bCwdE0YxmUdOBKWNFw4b1Gj/ttHQOtsOsSzyo=
+	bh=iU9gGodVk82VaBpPkjo920dgDMZ/SkRr2z7nqB3BAS4=;
+	b=mqu6h0iAwUkpSFgjSlv2R+pRSB7j8hsgnN4AUIX8RlxLhgFUICyaumtoDWWiFRcQf6
+	kFVC2R5G1cmpkHZU7JjGu6T5VL9LcF27ylwV4VUNoCJY6x3yr007F3E8No0pA7RmTQBa
+	wvrzx3UF4eD99n+abc+LLrJ6lt8sGfQ4iAoCU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=subject:from:to:in-reply-to:references:content-type:date:message-id
 	:mime-version:x-mailer;
-	b=opE7gSH5VmBOjnDBWFps5pIaeKHDYVJNe7stzVox5JbAS1eZ/n5FaoYmObCUXWlJpx
-	WduUHfyoZfMQgHpCvASEM8vFOwWFXvWa8qEF6DZRylXjd19k0cdfH1xhK9X0Sk6kAmd1
-	9bDVVBW+gs7ZPBxvUCkG6BS8VVmMkAxijwq6k=
-Received: by 10.210.44.1 with SMTP id r1mr2004908ebr.11.1218750254869;
-	Thu, 14 Aug 2008 14:44:14 -0700 (PDT)
+	b=hsG7O1lHsKx0mc9gli3n+/F20wCe7hJZ3TZaOb6uKF/3nC5HcHrtbfNhNXJKWGYa5a
+	c9on4HTwA4z9sgeYdon9LQIcOeBiLeaMfOrdAI7J1MU5Ynd5VPKiuwM/ajJ394L4az5R
+	uxwZ7Kf/5bKjVe5bj3pwmqJtbmD7mJIHlQm9o=
+Received: by 10.210.72.19 with SMTP id u19mr2049155eba.71.1218752187452;
+	Thu, 14 Aug 2008 15:16:27 -0700 (PDT)
 Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id y37sm3141199iky.8.2008.08.14.14.44.05
-	(version=SSLv3 cipher=RC4-MD5); Thu, 14 Aug 2008 14:44:13 -0700 (PDT)
+	by mx.google.com with ESMTPS id c24sm839716ika.4.2008.08.14.15.16.25
+	(version=SSLv3 cipher=RC4-MD5); Thu, 14 Aug 2008 15:16:26 -0700 (PDT)
 From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48A46E57.7080401@nic.fi>
-References: <1218684975.8757.139.camel@localhost> <48A4589D.3040902@nic.fi>
-	<bda1cfca0808140938n67e00fa2p844b21aec918f8aa@mail.gmail.com>
-	<48A46E57.7080401@nic.fi>
+In-Reply-To: <87d4kb4ix2.fsf@xs4all.nl>
+References: <1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
+	<1217891426.15145.38.camel@localhost> <87vdyfem5k.fsf@xs4all.nl>
+	<1217954381.14674.31.camel@localhost>
+	<1218296029.20937.10.camel@localhost>
+	<87k5el9q99.fsf@xs4all.nl> <1218629785.8757.30.camel@localhost>
+	<20080813130022.GB26618@thorin> <1218637704.8757.60.camel@localhost>
+	<20080813151406.GA31203@thorin> <873al83o1m.fsf@xs4all.nl>
+	<1218667095.8757.111.camel@localhost>  <87d4kb4ix2.fsf@xs4all.nl>
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="=-4hqn43IXEZezWshE6RJT"
-Date: Thu, 14 Aug 2008 23:45:06 +0200
-Message-Id: <1218750306.19647.33.camel@localhost>
+	boundary="=-r0tDPge5vUsLQMzFj5UC"
+Date: Fri, 15 Aug 2008 00:17:26 +0200
+Message-Id: <1218752246.19647.59.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Platform information services
+Subject: Re: [PATCH] Drivemap module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,99 +66,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Aug 2008 21:44:22 -0000
+X-List-Received-Date: Thu, 14 Aug 2008 22:16:31 -0000
 
 
---=-4hqn43IXEZezWshE6RJT
+--=-r0tDPge5vUsLQMzFj5UC
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-El jue, 14-08-2008 a las 20:41 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen escr=
-ibi=C3=B3:
-> Javier Mart=C3=ADn wrote:
-> > 2008/8/14 Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi>:
-> >> Javier Mart=C3=ADn wrote:
-> >>> Hi there everybody,
-> >>>
-> >>> I'm opening the RFC because I want to add some kind of infrastructure=
- to
-> >>> retrieve the address of system/platform structures. I will explain
-> >>> myself: my use case is in i386-pc and for the drivemap module, in whi=
-ch
-> >>> a function installs a TSR int13h handler. This requires the function =
-to
-> >>> have access to two real mode structures, namely the BIOS Data Area,
-> >>> which is based at 0040:0000h; and the Interrupt Vector Table, which
-> >>> conventionally starts at 0 but that could have been placed elsewhere =
-by
-> >>> the use of the LIDT instruction.
-> >> But it is designed to use linear address space for memory so no need t=
-o
-> >> worry about it. I do not see any reason why there would be paging or
-> >> non-linear memory mapping in GRUB 2 (i386-pcbios).
-> > Yes, but this is a "kernel" design decision that is specified nowhere
-> > to the modules writers. Thus, this could change tomorrow and the
-> > scheme would break down.
+El jue, 14-08-2008 a las 19:15 +0200, Marco Gerards escribi=C3=B3:
+> Javier Mart=C3=ADn <lordhabbit@gmail.com> writes:
 >=20
-> Still I do not that being changed on GRUB 2 (i386-pcbios). And basically
-> generic module writers do not need to care, and if it is platform
-> specific module then you can adapt to that platform if needed. Think it
-> like device driver.
-Device drivers are just the kind of example that I'm basing upon: the
-part related to their hardware they manipulate as directly and
-recklessly as the OS kernel allows them, but WRT other parts of the
-system they rely on a very defined kernel-driver interface (NDIS,
-anyone?) that simply is very nebulous in GRUB.
+> > Ok, making a mixup reply...
+>=20
+> Please don't.  Unless you do not like it that your mails go unread.
+>=20
+> >> > Having a small kernel is highly desireable for most users.  If the k=
+ernel is
+> >> > too big, it won't fit and then either we have to use blocklists (whi=
+ch are
+> >> > unreliable), or we have to abort the install.
+> >> >
+> >> > Please, try to find a way that doesn't increase kernel size signific=
+antly.
+> >> >
+> >> > If the kernel interfaces are not extensible enough, you could try to=
+ readjust
+> >> > them for your needs.  This approach works well most of the time (alt=
+hough I
+> >> > haven't studied this particular problem in detail).
+> >>=20
+> >> Like discussed before.  Bring up such modifications like hooks up in a
+> >> *separate* thread.  I already said that not everyone reads this
+> >> discussion.  I will not accept a patch that changes the kernel if it
+> >> is part of a bigger patch that not many people read.
+> >>=20
+> >> Please don't discuss this over with Robert and me, you know that it
+> >> was pointed out that this has to be a patch in a separate thread.
+> >> Furthermore, this is a way to get some feedback from Bean who wants
+> >> something similar, IIRC.
+> >
+> > I know I will be regretting saying this, but it is _very_ rude to revie=
+w
+> > some five versions of the patch, spotting mostly coding-style errors on
+> > each, and then, on version 8, tell me that "you won't accept a patch
+> > that contains blah" (with "blah" being essential for the patch to work)=
+.
+> > Quite the proverbial slap in the face to me.
+>=20
+> I did NOT say that your patch will not be accepted.  In one of the
+> earlier reviews (perhaps even the first) I mentioned that certain
+> parts should be reviewed separately.  It is a slap in the face that
+> you imply I am a bad person when I repeat that you need to bring up
+> some issues *separately*.  I would consider it bad style from me
+> towards other developers to change code they might have a strong
+> opinion on.
+I don't imply you're a bad person or anything like that, sorry if it
+seemed so.  By the way, I searched the whole thread of "[PATCH] drivemap
+module" (starting in july 4-20) and the only instances in which
+"separate", "separately", "split" or similar words are related to
+phrases like "put the return on a separate line" or "split these
+declarations" - even though I _do_ remember you telling me something
+like what you say.
 
-You say that paging will never be enabled in GRUB2, and it is very
-likely that your assertion holds, but what if we suddenly find some kind
-of benefit to enable it and some other rock to be walked around requires
-that the first MB of memory not be identity mapped? Kaboom for modules
-assuming it is: they were assuming things about the implementation of
-the kernel that do _not_ have to hold as they are nowhere specified
+I have actually taken the time to re-read all three threads related to
+drivemap [0][1][2] and the main opposition (from Vesa) was due to what
+the boot command would do if one of the hooks with abort_on_error set
+failed and the abort_on_error bit itself.  Nothing _fundamental_ about
+the hook system.  The only other objection has surfaced recently (from
+Robert) and is about the size such system would add to kernel - which
+mostly depends on the implementation of the hook system (single variable
+vs. array vs. linked list, for example), not the interface. =20
 >=20
-> >> Or did I miss something?
-> >>
-> >> So basically I do not see need for such services. As this does not eve=
-n
-> >> need to be platform independent.
-> >>
-> >> If you need to alter IVT you can modify it on the fly. Though you have
-> >> to remember where to use only LOW mem addresses in there.
-> > Not just low mem addresses, I need to compute the real mode far
-> > pointer (seg:off). Besides, while the BDA always starts at 0040:0000,
-> > the IVT could have been relocated by either the BIOS or GRUB itself,
-> > so I need to use SIDT, which is not a privileged instruction itself
-> > but requires a privileged drop to r-mode to get the IVT address
-> > instead of the pmode IDT.
+> And you can say what you want, but if you are stubborn enough to
+> ignore what I say in the reviews, you shouldn't be surprised if I
+> didn't change my opinion in the next review and still ask you to
+> change something.  In fact, it is rude just to send in a new patch
+> while you did not take the review seriously.  There are a lot of
+> projects that reject patches on beforehand if you didn't at least
+> bother to get familiar with their coding styles.
+(kneels on the floor japanese-teen-style) That is true and completely my
+fault: I was stubbornly trying to convince you to change a big part of
+the coding style without thinking that conventions are there for a
+reason. I apologize for all the headaches I may have caused.
 >=20
-> Last time I checked seg:off conversion was (seg << 4) | off giving
-> access to 1 MiB of memory.
-I meant that _if_ some kind of mapping was enabled, such conversion
-would be non-trivial and possibly only known to the kernel.
+> Furthermore, I reviewed your patch mainly because I care, not because
+> I am the foremost expert in BIOS disks.  It's for the best if other
+> people can look at specific parts of your patch, especially if it
+> changes the kernel.
+True, but the list is public and we can't be blamed if others are not
+interested in parts of the patch. Besides, even though I've shown that
+the "strong opinions" of Vesa and Robert did not affect any fundamental
+part of the hook system, I _could_ split it from drivemap and put it up
+for discussion on a separate thread.
 >=20
-> BIOS will not relocate this as it is assumed in later stages to be on
-> that address. And I do not see GRUB doing that as it would need to keep
-> that table in same place as where BIOS has stored it.
-All x86-32/64 BIOSes could perfectly relocate the IVT because they feel
-like it, as the LIDT/SIDT operations were introduced with the 80286.
-Most current OSes (Linux, Windows from the NT family, etc.) don't care
-about the IVT just because they have no need of using it ever again,
-start with a cli and jump into pmode as soon as they can.=20
->=20
-> If you still prefer to query it on x86, then there is nothing there to
-> limit you on doing that. You can always write code to low mem area to
-> have a real mode call to query any addresses you wish. But I still do
-> not see any reason why you would write heavy wrapper for that kind of
-> information especially when those are really platform specific and are
-> usually not shared between systems. Every platform should use familiar
-> and convenient method do query that kind of information.
-As I showed in my reply to Robert's message, the wrapper need not be
-"heavy": most likely the opposite, as a "stub" implementation for
-platforms not providing any structures is under 50 bytes, and the
-"wrapper" for other platforms consists mainly of a switch-case.
+> Perhaps you do not notice how many time I spent on reviewing patches
+> on this list lately.  Anyways, if it is not appreciated, I will leave
+> the reviews to other people.  But I simply will reject all code I do
+> not like without actually bothering to explain why.  I rather spend my
+> time on coding instead of feeding trolls.
+It _is_ appreciated: if it weren't for you, this patch would have been
+lost in the blue long ago, just because no-one would bother to look at
+it.  Besides, if you don't feed the trolls (me?), I'll have to go back
+to Wikipedia, where my 42 sockpuppets have already been banned! ^^
+Seriously, though, I don't mean to be trollish at all, nor to bludgeon
+others into submission - that's just politics...
 
 -Habbit
+
+
+[0] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00153.html
+[1] http://lists.gnu.org/archive/html/grub-devel/2008-06/msg00053.html
+[2] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00095.html
+
+>=20
+> --
+> Marco
 >=20
 >=20
 >=20
@@ -162,7 +189,8 @@ platforms not providing any structures is under 50 bytes, and the
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
---=-4hqn43IXEZezWshE6RJT
+
+--=-r0tDPge5vUsLQMzFj5UC
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 	digitalmente
@@ -170,22 +198,22 @@ Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.6 (GNU/Linux)
 
-iQIVAwUASKSnYaSl+Fbdeo72AQK1YA//cG2P1vKTrRZTxPyN4f4R/3XBWc56knn8
-uMyvfOTLB9h08haKx8hiyn38y8W9D2i8JffJPmtIWxKoQvR8QFs/diN+byddctma
-3PMrfzqZhh4kxTZI0Jb39ha3G4ctAj83zgOKsKoI/aMPKrTCTicZz84XV6TfVZjW
-fqcm3JcA4WT/Eao1R/K94EtBZAogdPABrxqyU7tgCQxBhDPv04sZEQPFdMIV1quq
-KvQzBJswwIiQPjp6SFVJvxvnsl62f7ChHlfuKlyN65es7QRTLtx2/cNQHy/a5ofo
-E3s6pGJtsxxveVNwPBJRfP+i9KMoGtVgzX5PsO93UvN/wkXjYIkDgyGw6rIStv5I
-MmKkPbX1Go++hpODOob6MEHy+LZ5XVrFD7Hyht0KEM95CtJ5m0k8Xs3uq/sVBdIc
-f87S2dhH+c4qK3LM8KkAXYs3tm0tt8hLFpSH0z/oSoGVbozFZVaaeEfS4Lmz/8T4
-VEP4SDGLr8EHOLlqNuULAdZvcM2n6Adei3wKhYXfLQom+SNnZrtf9TaVM+RbwQj2
-X6ICuvy0RGakrsZNH1ez57ilGMEIHX/pMB5Ag98yyIDWqK4IrV3TYe3uvqdk1RqT
-5C5jzTkGG34JS5UXQ2ZdhOT8lqhv+bxOK1uvx2Hzvhq0Q9Rvj0BKUYcxdI5HAJ9H
-YE9wL9alOUk=
-=qyki
+iQIVAwUASKSu9aSl+Fbdeo72AQI8Ow/9E48Zg5kgRMxPfiilwecfo3DCJ8co+kOg
+Ppf9Yu82HJJHHQJOzOhmOsrFdR4kvROSauH3wWr4Vv+8qbepu2MPF3e7psr98+6h
+g4jeTxKIJciBLrHE7qaTRMQs+1LFbEj9tXNdNIF+eCtqSM2R3mY5zWx+KukSg12j
+egsN12ICyFXuRi1J2+dthVv938BH4EEnFzg5Roqaic6t3Czmjj6jYSPmcYql5vaN
+/r5wkyrc9QD8QlgzW6HNIukl+fqeXQ2wQtFFUWy4vh0lv8ingknZzWEKWGZm4vOA
+Tbe8lcD4NrNfnsEjrQBVqCaPqGXI/AZN/kHMk6Gut7HsP4uoS4l232+faXIqm+fP
+dmRBz/sBs+UIDRfptO25GiNJmqnLcXOmPGbdt5R0U/nnA7usHcRFEYXqg3aL+qn9
+HwCK26ekPr2q5lmvoUV3lSKCuZ7x6roGcpNWfBBZN7AqiNQaQ0L7rHoexlMeSmH2
+6rgeckqD38ONCEPXDfH0GM3HgKCkD/IYSjAKnjYVm3khrLXpP4fue0WJxLctlfMb
+iAsS+dkpeDNHWgT4rNwRM37l/2VTG/vxDCbKDZkgLV6zMhL7eG4aF9MsKVHRlh7p
+SOT9DXNJr5jVMPcdcJ1dm+xKMkW5kW/uo5sD1fnODPiFT1B6/2SrPDCIc+nycJty
+GmGoAFKJOI0=
+=0aUU
 -----END PGP SIGNATURE-----
 
---=-4hqn43IXEZezWshE6RJT--
+--=-r0tDPge5vUsLQMzFj5UC--
 
 
 
