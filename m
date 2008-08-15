@@ -1,42 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTpyK-0003DP-6C
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:28 -0400
+	id 1KTxBw-0008CM-4f
+	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2008 07:10:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTpyI-0003C9-D3
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:26 -0400
+	id 1KTxBu-0008Bd-BE
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 07:09:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTpyG-0003Bp-J4
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:25 -0400
-Received: from [199.232.76.173] (port=60706 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTpyG-0003Bm-BD
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:24 -0400
-Received: from spacedout.fries.net ([67.64.210.234]:45777)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <david@fries.net>) id 1KTpyF-0007qK-VH
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:24 -0400
-Received: from SpacedOut.fries.net (david@localhost [127.0.0.1])
-	by SpacedOut.fries.net (8.13.8/8.13.8/Debian-3) with ESMTP id
-	m7F3RF7C005824
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 22:27:17 -0500
-Received: (from david@localhost)
-	by SpacedOut.fries.net (8.13.8/8.13.8/Submit) id m7F3RAoJ005823
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 22:27:10 -0500
-Date: Thu, 14 Aug 2008 22:27:07 -0500
-From: David Fries <david@fries.net>
+	id 1KTxBt-0008BI-Ut
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 07:09:58 -0400
+Received: from [199.232.76.173] (port=38844 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTxBt-0008B6-Iy
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 07:09:57 -0400
+Received: from yx-out-1718.google.com ([74.125.44.156]:4813)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lafeuil@gmail.com>) id 1KTxBt-0000qM-7W
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 07:09:57 -0400
+Received: by yx-out-1718.google.com with SMTP id 34so560542yxf.66
+	for <grub-devel@gnu.org>; Fri, 15 Aug 2008 04:09:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=Flg+uAKiim2sTSFJy3OutbH4tD4ZmB+XNmYdHRF7v7w=;
+	b=PvQ4mFBLw5DPFSphgfI/6gPtExp1tlvSbVseJFyeDW3ewQQQmZljQG0EHoxSZ7ihT3
+	11BR7XcnHGPrAU3eUST0Ao66WESmuHi//YT3Q3wjCM2Icp+E4pXH6dEuXCX3C/643xhy
+	8BqFEovl0wJ+3gqYABOPlqlxWa68xu4n9dTzs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=XtHgO66Bmsfo/tGjCUPGhhis4RCcttfqKc8lhO6DlsVtTOwvfGWOz/JsfeL8ncSb8K
+	PNFa2TncdZKikDf29xmOOpdazZMjA7VaWLcN5ko6ISouGcZhY1/yCCDdQ5YtJqQFW21i
+	TbTP4pLF1QdriRIDz3UrvQCk6cmpXFbofSKo8=
+Received: by 10.150.145.20 with SMTP id s20mr3682377ybd.197.1218798596619;
+	Fri, 15 Aug 2008 04:09:56 -0700 (PDT)
+Received: by 10.150.49.20 with HTTP; Fri, 15 Aug 2008 04:09:48 -0700 (PDT)
+Message-ID: <1d4c7fd50808150409u14dd9b4s497cceae482df883@mail.gmail.com>
+Date: Fri, 15 Aug 2008 13:09:48 +0200
+From: "Thomas Champagne" <lafeuil@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20080815032706.GC16592@spacedout.fries.net>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+In-Reply-To: <1d4c7fd50808150356o7d99f8caw782f6f05fe2be47@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-User-Agent: Mutt/1.5.4i
-X-Greylist: Sender is SPF-compliant, not delayed by milter-greylist-3.0
-	(SpacedOut.fries.net [127.0.0.1]);
-	Thu, 14 Aug 2008 22:27:18 -0500 (CDT)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] try2, Enable grub_cpu_idle for i386/pc to halt the CPU
+References: <1d4c7fd50808150356o7d99f8caw782f6f05fe2be47@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Build problems on powerpc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,248 +58,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Aug 2008 03:27:26 -0000
+X-List-Received-Date: Fri, 15 Aug 2008 11:09:58 -0000
 
-Compared to the last patch I've removed util/user-stub.c in favor of
-testing GRUB_UTIL in the header files, do while with while and a fix,
-ChangeLog, and compiled it with both coreboot and elf targets in
-addition to i386/pc.
+Hello
 
+I've builded the current repository on powerpc and I obtain this error :
+$ make
+.....
+gcc -Ikern/powerpc -I./kern/powerpc -I. -Iinclude -I./include -Wall -W
+-Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes
+ -Wundef -Wstrict-prototypes -g -Os -m32 -fno-stack-protector
+-ffreestanding -MD -c -o kernel_elf-kern_powerpc_dl.o
+kern/powerpc/dl.c
+gcc -Ikern/generic -I./kern/generic -I. -Iinclude -I./include -Wall -W
+-Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes
+ -Wundef -Wstrict-prototypes -g -Os -m32 -fno-stack-protector
+-ffreestanding -MD -c -o kernel_elf-kern_generic_millisleep.o
+kern/generic/millisleep.c
+/bin/sh gensymlist.sh include/grub/arg.h include/grub/boot.h
+include/grub/cache.h include/grub/device.h include/grub/disk.h
+include/grub/dl.h include/grub/elf.h include/grub/elfload.h
+include/grub/env.h include/grub/err.h include/grub/file.h
+include/grub/fs.h include/grub/kernel.h include/grub/misc.h
+include/grub/mm.h include/grub/net.h include/grub/parser.h
+include/grub/rescue.h include/grub/symbol.h include/grub/term.h
+include/grub/time.h include/grub/types.h include/grub/powerpc/libgcc.h
+include/grub/loader.h include/grub/partition.h
+include/grub/pc_partition.h include/grub/ieee1275/ieee1275.h
+include/grub/machine/kernel.h config.h > symlist.c || (rm -f
+symlist.c; exit 1)
+gcc -I. -I./. -I. -Iinclude -I./include -Wall -W -Wall -W -Wshadow
+-Wpointer-arith -Wmissing-prototypes                  -Wundef
+-Wstrict-prototypes -g -Os -m32 -fno-stack-protector -ffreestanding
+-MD -c -o kernel_elf-symlist.o symlist.c
+gcc -Ikern/powerpc -I./kern/powerpc -I. -Iinclude -I./include -Wall -W
+-Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes
+ -Wundef -Wstrict-prototypes -g -Os -m32 -fno-stack-protector
+-ffreestanding -MD -c -o kernel_elf-kern_powerpc_cache.o
+kern/powerpc/cache.S
+gcc -o kernel.elf kernel_elf-kern_powerpc_ieee1275_crt0.o
+kernel_elf-kern_ieee1275_cmain.o kernel_elf-kern_ieee1275_ieee1275.o
+kernel_elf-kern_main.o kernel_elf-kern_device.o kernel_elf-kern_disk.o
+kernel_elf-kern_dl.o kernel_elf-kern_err.o kernel_elf-kern_file.o
+kernel_elf-kern_fs.o kernel_elf-kern_misc.o kernel_elf-kern_mm.o
+kernel_elf-kern_loader.o kernel_elf-kern_rescue.o
+kernel_elf-kern_term.o kernel_elf-kern_ieee1275_init.o
+kernel_elf-term_ieee1275_ofconsole.o kernel_elf-kern_ieee1275_openfw.o
+kernel_elf-disk_ieee1275_ofdisk.o kernel_elf-kern_parser.o
+kernel_elf-kern_partition.o kernel_elf-kern_env.o
+kernel_elf-kern_powerpc_dl.o kernel_elf-kern_generic_millisleep.o
+kernel_elf-symlist.o kernel_elf-kern_powerpc_cache.o -m32 -nostdlib
+-static-libgcc -lgcc -Wl,-N,-S,-Ttext,0x10000,-Bstatic
+kernel_elf-kern_disk.o: In function `grub_disk_close':
+/home/lafeuil/grub2/kern/disk.c:318: undefined reference to `grub_get_time_=
+ms'
+kernel_elf-kern_disk.o: In function `grub_disk_open':
+/home/lafeuil/grub2/kern/disk.c:283: undefined reference to `grub_get_time_=
+ms'
+kernel_elf-kern_ieee1275_init.o: In function `grub_machine_init':
+/home/lafeuil/grub2/kern/ieee1275/init.c:259: undefined reference to
+`grub_install_get_time_ms'
+kernel_elf-kern_ieee1275_init.o: In function `grub_machine_set_prefix':
+/home/lafeuil/grub2/kern/ieee1275/init.c:82: undefined reference to
+`grub_prefix'
+/home/lafeuil/grub2/kern/ieee1275/init.c:82: undefined reference to
+`grub_prefix'
+/home/lafeuil/grub2/kern/ieee1275/init.c:82: undefined reference to
+`grub_prefix'
+kernel_elf-kern_generic_millisleep.o: In function `grub_millisleep':
+/home/lafeuil/grub2/kern/generic/millisleep.c:30: undefined reference
+to `grub_get_time_ms'
+/home/lafeuil/grub2/kern/generic/millisleep.c:37: undefined reference
+to `grub_get_time_ms'
+kernel_elf-symlist.o:(.data+0x21c): undefined reference to `grub_get_time_m=
+s'
+collect2: ld a retourn=E9 1 code d'=E9tat d'ex=E9cution
+make: *** [kernel.elf] Erreur 1
 
-Enable grub_cpu_idle for i386/pc to halt the CPU.  Modified the menu
-to call grub_cpu_idle.  This will save power when booting.  Or maybe I
-should say it will keep the CPU from running so hot when the timer is
-counting down.  The static Linux user grub_cpu_idle is in i386/time.h,
-the grub versions are in platform specific time.h files.
+Thanks in advance for your help.
 
-It isn't safe to call halt in protected mode as interrupts are
-disabled.  I assume it is becaus the interrupts handlers aren't setup
-to work in protected mode.  But interrupts are enabled in real mode,
-and the timer is running, so the only two things of interest in the
-menu countdown is time has elapsed or a key is pressed, which both
-produce interrupts and are checked.  I assume any other call to
-grub_cpu_idle will have an interrupt or the timer to wake it up.
-
-
-
-On Wed, Aug 13, 2008 at 11:34:22AM +0200, Marco Gerards wrote:
-> David Fries <david@fries.net> writes:
->
-> > As grub_cpu_idle is exported instead of inline, some of the utility
-> > programs failed to compile because the symbol wasn't defined.  I
-> > created util/user-stub.c for common stub functions instead of adding
-> > it to multiple utility program source files.
->
-> Why didn't you use util/misc.c?
-
-Really, I was just trying to not follow the example of grub_getkey
-which is defined in, grub-editenv.c and returns 0, while
-the other redefinitions in grub-fstest.c, grub-probe.c, and
-i386/pc/grub-setup.c returns -1.  Now it's in the header using
-GRUB_UTIL.
-
-> Please do not add .mk changes in a patch, it is a generated file :-)
-
-What's a generated file doing in the repository if people aren't
-supposed to send in diffs against it?
-
-menu.c do while changed to while.  The entire menu.c needs a code
-style checkup.  The indends are set for two characters, but with mixed
-spaces and tabs that are eight characters it's not easy to edit.
-
--- 
-David Fries <david@fries.net>
-http://fries.net/~david/ (PGP encryption key available)
-
-Index: kern/i386/pc/startup.S
-===================================================================
---- kern/i386/pc/startup.S	(revision 1798)
-+++ kern/i386/pc/startup.S	(working copy)
-@@ -1502,8 +1502,28 @@
- 	popl	%ebx
- 	popl	%ebp
- 	ret
--		
-+
-+
- /*
-+ * void grub_cpu_idle (void)
-+ * Change to real mode to enable interrupts and hlt until the next interrupt.
-+ */
-+FUNCTION(grub_cpu_idle)
-+	pushl	%ebp
-+
-+	call	prot_to_real	/* enter real mode */
-+	.code16
-+
-+	hlt
-+
-+	DATA32	call	real_to_prot
-+	.code32
-+
-+	popl	%ebp
-+	ret
-+
-+
-+/*
-  * grub_getrtsecs()
-  *	if a seconds value can be read, read it and return it (BCD),
-  *      otherwise return 0xFF
-Index: NEWS
-===================================================================
---- NEWS	(revision 1798)
-+++ NEWS	(working copy)
-@@ -1,5 +1,8 @@
- New in 1.97 - :
- 
-+* Enable grub_cpu_idle for i386/pc to halt the CPU and modify the menu code
-+  to make use of it.  This will save power when booting.
-+
- * When booting from PXE, PXE can be used to load files.
- 
- * High resolution timer support.
-Index: include/grub/i386/time.h
-===================================================================
---- include/grub/i386/time.h	(revision 1802)
-+++ include/grub/i386/time.h	(working copy)
-@@ -19,11 +19,21 @@
- #ifndef KERNEL_CPU_TIME_HEADER
- #define KERNEL_CPU_TIME_HEADER	1
- 
--static __inline void
--grub_cpu_idle (void)
-+#ifdef GRUB_UTIL
-+#include <config.h>
-+#include <stdio.h>
-+#include <time.h>
-+
-+static void
-+grub_cpu_idle ()
- {
--  /* FIXME: this can't work until we handle interrupts.  */
--/*  __asm__ __volatile__ ("hlt"); */
-+  struct timespec req={0,1};
-+  nanosleep (&req, NULL);
- }
-+#else
-+/* When all the various subtypes of i386 have interrupts enabled
-+   grub_cpu_idle can be static and call "hlt" directly, until then
-+   it is platform specific. */
-+#endif
- 
- #endif /* ! KERNEL_CPU_TIME_HEADER */
-Index: include/grub/i386/pc/time.h
-===================================================================
---- include/grub/i386/pc/time.h	(revision 1798)
-+++ include/grub/i386/pc/time.h	(working copy)
-@@ -21,9 +21,17 @@
- 
- #include <grub/symbol.h>
- 
-+/* i386/coreboot and i386/pc have the same clock rate */
- #define GRUB_TICKS_PER_SECOND	18
- 
- /* Return the real time in ticks.  */
- grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
- 
-+#ifndef GRUB_UTIL
-+/* Call into assembly to change to real mode and enable interrupts so it
-+   can halt until the next interrupt is received. */
-+void
-+EXPORT_FUNC(grub_cpu_idle) (void);
-+#endif
-+
- #endif /* ! KERNEL_MACHINE_TIME_HEADER */
-Index: include/grub/i386/coreboot/time.h
-===================================================================
---- include/grub/i386/coreboot/time.h	(revision 1798)
-+++ include/grub/i386/coreboot/time.h	(working copy)
-@@ -1 +1,39 @@
--#include <grub/i386/pc/time.h>
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef KERNEL_MACHINE_TIME_HEADER
-+#define KERNEL_MACHINE_TIME_HEADER	1
-+
-+#include <grub/symbol.h>
-+
-+/* i386/coreboot and i386/pc have the same clock rate */
-+#define GRUB_TICKS_PER_SECOND	18
-+
-+/* Return the real time in ticks.  */
-+grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
-+
-+#ifndef GRUB_UTIL
-+static __inline void
-+grub_cpu_idle (void)
-+{
-+  /* FIXME: this can't work until we handle interrupts.  */
-+/*  __asm__ __volatile__ ("hlt"); */
-+}
-+#endif
-+
-+#endif /* ! KERNEL_MACHINE_TIME_HEADER */
-Index: ChangeLog
-===================================================================
---- ChangeLog	(revision 1798)
-+++ ChangeLog	(working copy)
-@@ -1,3 +1,18 @@
-+2008-08-10  David Fries <David@Fries.net>
-+
-+	Enable hlt in grub_cpu_idle for i386/pc.
-+
-+	* NEWS: Update.
-+	* kern/i386/pc/startup.S (grub_cpu_idle): New function location.
-+	* include/grub/i386/time.h (grub_cpu_idle): Moved inside [GRUB_UTIL]
-+	calls nanosleep().
-+	* include/grub/i386/pc/time.h (grub_cpu_idle): New export location.
-+	* include/grub/i386/coreboot/time.h [GRUB_TICKS_PER_SECOND]
-+	(grub_get_rtc, grub_cpu_idle): New macro, export, and function
-+	location.
-+	* normal/menu.c (run_menu): Add calls to grub_get_time_ms(),
-+	grub_checkkey(), and grub_cpu_idle().
-+
- 2008-08-09  Christian Franke  <franke@computer.org>
- 
- 	* Makefile.in: Add `target_os' and `enable_grub_pe2elf'.
-Index: normal/menu.c
-===================================================================
---- normal/menu.c	(revision 1798)
-+++ normal/menu.c	(working copy)
-@@ -24,6 +24,7 @@
- #include <grub/time.h>
- #include <grub/env.h>
- #include <grub/script.h>
-+#include <grub/machine/time.h>
- 
- static grub_uint8_t grub_color_menu_normal;
- static grub_uint8_t grub_color_menu_highlight;
-@@ -381,6 +382,10 @@
- 	      saved_time = current_time;
- 	      print_timeout (timeout, offset, 1);
- 	    }
-+          /* Sleep until a second has passed or a key is pressed. */
-+          while (grub_get_time_ms () - saved_time < 1000
-+              && grub_checkkey () == -1)
-+            grub_cpu_idle ();
- 	}
- 
-       if (timeout == 0)
+Thomas
 
 
