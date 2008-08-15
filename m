@@ -1,59 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KTl7S-0005y1-0q
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:34 -0400
+	id 1KTpyK-0003DP-6C
+	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KTl7P-0005xs-Kv
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:31 -0400
+	id 1KTpyI-0003C9-D3
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KTl7M-0005xL-T1
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:30 -0400
-Received: from [199.232.76.173] (port=47980 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KTl7M-0005xE-M1
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:28 -0400
-Received: from nf-out-0910.google.com ([64.233.182.187]:13374)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KTl7M-0006Me-5v
-	for grub-devel@gnu.org; Thu, 14 Aug 2008 18:16:28 -0400
-Received: by nf-out-0910.google.com with SMTP id c7so463671nfi.26
-	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 15:16:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=iU9gGodVk82VaBpPkjo920dgDMZ/SkRr2z7nqB3BAS4=;
-	b=mqu6h0iAwUkpSFgjSlv2R+pRSB7j8hsgnN4AUIX8RlxLhgFUICyaumtoDWWiFRcQf6
-	kFVC2R5G1cmpkHZU7JjGu6T5VL9LcF27ylwV4VUNoCJY6x3yr007F3E8No0pA7RmTQBa
-	wvrzx3UF4eD99n+abc+LLrJ6lt8sGfQ4iAoCU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=hsG7O1lHsKx0mc9gli3n+/F20wCe7hJZ3TZaOb6uKF/3nC5HcHrtbfNhNXJKWGYa5a
-	c9on4HTwA4z9sgeYdon9LQIcOeBiLeaMfOrdAI7J1MU5Ynd5VPKiuwM/ajJ394L4az5R
-	uxwZ7Kf/5bKjVe5bj3pwmqJtbmD7mJIHlQm9o=
-Received: by 10.210.72.19 with SMTP id u19mr2049155eba.71.1218752187452;
-	Thu, 14 Aug 2008 15:16:27 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id c24sm839716ika.4.2008.08.14.15.16.25
-	(version=SSLv3 cipher=RC4-MD5); Thu, 14 Aug 2008 15:16:26 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87d4kb4ix2.fsf@xs4all.nl>
-References: <1217806150.9634.24.camel@localhost> <87iqug33m9.fsf@xs4all.nl>
-	<1217891426.15145.38.camel@localhost> <87vdyfem5k.fsf@xs4all.nl>
-	<1217954381.14674.31.camel@localhost>
-	<1218296029.20937.10.camel@localhost>
-	<87k5el9q99.fsf@xs4all.nl> <1218629785.8757.30.camel@localhost>
-	<20080813130022.GB26618@thorin> <1218637704.8757.60.camel@localhost>
-	<20080813151406.GA31203@thorin> <873al83o1m.fsf@xs4all.nl>
-	<1218667095.8757.111.camel@localhost>  <87d4kb4ix2.fsf@xs4all.nl>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-r0tDPge5vUsLQMzFj5UC"
-Date: Fri, 15 Aug 2008 00:17:26 +0200
-Message-Id: <1218752246.19647.59.camel@localhost>
+	id 1KTpyG-0003Bp-J4
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:25 -0400
+Received: from [199.232.76.173] (port=60706 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KTpyG-0003Bm-BD
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:24 -0400
+Received: from spacedout.fries.net ([67.64.210.234]:45777)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <david@fries.net>) id 1KTpyF-0007qK-VH
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 23:27:24 -0400
+Received: from SpacedOut.fries.net (david@localhost [127.0.0.1])
+	by SpacedOut.fries.net (8.13.8/8.13.8/Debian-3) with ESMTP id
+	m7F3RF7C005824
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Thu, 14 Aug 2008 22:27:17 -0500
+Received: (from david@localhost)
+	by SpacedOut.fries.net (8.13.8/8.13.8/Submit) id m7F3RAoJ005823
+	for grub-devel@gnu.org; Thu, 14 Aug 2008 22:27:10 -0500
+Date: Thu, 14 Aug 2008 22:27:07 -0500
+From: David Fries <david@fries.net>
+To: grub-devel@gnu.org
+Message-ID: <20080815032706.GC16592@spacedout.fries.net>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Drivemap module
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.4i
+X-Greylist: Sender is SPF-compliant, not delayed by milter-greylist-3.0
+	(SpacedOut.fries.net [127.0.0.1]);
+	Thu, 14 Aug 2008 22:27:18 -0500 (CDT)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] try2, Enable grub_cpu_idle for i386/pc to halt the CPU
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,154 +49,248 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Aug 2008 22:16:31 -0000
+X-List-Received-Date: Fri, 15 Aug 2008 03:27:26 -0000
+
+Compared to the last patch I've removed util/user-stub.c in favor of
+testing GRUB_UTIL in the header files, do while with while and a fix,
+ChangeLog, and compiled it with both coreboot and elf targets in
+addition to i386/pc.
 
 
---=-r0tDPge5vUsLQMzFj5UC
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Enable grub_cpu_idle for i386/pc to halt the CPU.  Modified the menu
+to call grub_cpu_idle.  This will save power when booting.  Or maybe I
+should say it will keep the CPU from running so hot when the timer is
+counting down.  The static Linux user grub_cpu_idle is in i386/time.h,
+the grub versions are in platform specific time.h files.
 
-El jue, 14-08-2008 a las 19:15 +0200, Marco Gerards escribi=C3=B3:
-> Javier Mart=C3=ADn <lordhabbit@gmail.com> writes:
->=20
-> > Ok, making a mixup reply...
->=20
-> Please don't.  Unless you do not like it that your mails go unread.
->=20
-> >> > Having a small kernel is highly desireable for most users.  If the k=
-ernel is
-> >> > too big, it won't fit and then either we have to use blocklists (whi=
-ch are
-> >> > unreliable), or we have to abort the install.
-> >> >
-> >> > Please, try to find a way that doesn't increase kernel size signific=
-antly.
-> >> >
-> >> > If the kernel interfaces are not extensible enough, you could try to=
- readjust
-> >> > them for your needs.  This approach works well most of the time (alt=
-hough I
-> >> > haven't studied this particular problem in detail).
-> >>=20
-> >> Like discussed before.  Bring up such modifications like hooks up in a
-> >> *separate* thread.  I already said that not everyone reads this
-> >> discussion.  I will not accept a patch that changes the kernel if it
-> >> is part of a bigger patch that not many people read.
-> >>=20
-> >> Please don't discuss this over with Robert and me, you know that it
-> >> was pointed out that this has to be a patch in a separate thread.
-> >> Furthermore, this is a way to get some feedback from Bean who wants
-> >> something similar, IIRC.
-> >
-> > I know I will be regretting saying this, but it is _very_ rude to revie=
-w
-> > some five versions of the patch, spotting mostly coding-style errors on
-> > each, and then, on version 8, tell me that "you won't accept a patch
-> > that contains blah" (with "blah" being essential for the patch to work)=
-.
-> > Quite the proverbial slap in the face to me.
->=20
-> I did NOT say that your patch will not be accepted.  In one of the
-> earlier reviews (perhaps even the first) I mentioned that certain
-> parts should be reviewed separately.  It is a slap in the face that
-> you imply I am a bad person when I repeat that you need to bring up
-> some issues *separately*.  I would consider it bad style from me
-> towards other developers to change code they might have a strong
-> opinion on.
-I don't imply you're a bad person or anything like that, sorry if it
-seemed so.  By the way, I searched the whole thread of "[PATCH] drivemap
-module" (starting in july 4-20) and the only instances in which
-"separate", "separately", "split" or similar words are related to
-phrases like "put the return on a separate line" or "split these
-declarations" - even though I _do_ remember you telling me something
-like what you say.
-
-I have actually taken the time to re-read all three threads related to
-drivemap [0][1][2] and the main opposition (from Vesa) was due to what
-the boot command would do if one of the hooks with abort_on_error set
-failed and the abort_on_error bit itself.  Nothing _fundamental_ about
-the hook system.  The only other objection has surfaced recently (from
-Robert) and is about the size such system would add to kernel - which
-mostly depends on the implementation of the hook system (single variable
-vs. array vs. linked list, for example), not the interface. =20
->=20
-> And you can say what you want, but if you are stubborn enough to
-> ignore what I say in the reviews, you shouldn't be surprised if I
-> didn't change my opinion in the next review and still ask you to
-> change something.  In fact, it is rude just to send in a new patch
-> while you did not take the review seriously.  There are a lot of
-> projects that reject patches on beforehand if you didn't at least
-> bother to get familiar with their coding styles.
-(kneels on the floor japanese-teen-style) That is true and completely my
-fault: I was stubbornly trying to convince you to change a big part of
-the coding style without thinking that conventions are there for a
-reason. I apologize for all the headaches I may have caused.
->=20
-> Furthermore, I reviewed your patch mainly because I care, not because
-> I am the foremost expert in BIOS disks.  It's for the best if other
-> people can look at specific parts of your patch, especially if it
-> changes the kernel.
-True, but the list is public and we can't be blamed if others are not
-interested in parts of the patch. Besides, even though I've shown that
-the "strong opinions" of Vesa and Robert did not affect any fundamental
-part of the hook system, I _could_ split it from drivemap and put it up
-for discussion on a separate thread.
->=20
-> Perhaps you do not notice how many time I spent on reviewing patches
-> on this list lately.  Anyways, if it is not appreciated, I will leave
-> the reviews to other people.  But I simply will reject all code I do
-> not like without actually bothering to explain why.  I rather spend my
-> time on coding instead of feeding trolls.
-It _is_ appreciated: if it weren't for you, this patch would have been
-lost in the blue long ago, just because no-one would bother to look at
-it.  Besides, if you don't feed the trolls (me?), I'll have to go back
-to Wikipedia, where my 42 sockpuppets have already been banned! ^^
-Seriously, though, I don't mean to be trollish at all, nor to bludgeon
-others into submission - that's just politics...
-
--Habbit
+It isn't safe to call halt in protected mode as interrupts are
+disabled.  I assume it is becaus the interrupts handlers aren't setup
+to work in protected mode.  But interrupts are enabled in real mode,
+and the timer is running, so the only two things of interest in the
+menu countdown is time has elapsed or a key is pressed, which both
+produce interrupts and are checked.  I assume any other call to
+grub_cpu_idle will have an interrupt or the timer to wake it up.
 
 
-[0] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00153.html
-[1] http://lists.gnu.org/archive/html/grub-devel/2008-06/msg00053.html
-[2] http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00095.html
 
->=20
-> --
-> Marco
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+On Wed, Aug 13, 2008 at 11:34:22AM +0200, Marco Gerards wrote:
+> David Fries <david@fries.net> writes:
+>
+> > As grub_cpu_idle is exported instead of inline, some of the utility
+> > programs failed to compile because the symbol wasn't defined.  I
+> > created util/user-stub.c for common stub functions instead of adding
+> > it to multiple utility program source files.
+>
+> Why didn't you use util/misc.c?
 
+Really, I was just trying to not follow the example of grub_getkey
+which is defined in, grub-editenv.c and returns 0, while
+the other redefinitions in grub-fstest.c, grub-probe.c, and
+i386/pc/grub-setup.c returns -1.  Now it's in the header using
+GRUB_UTIL.
 
---=-r0tDPge5vUsLQMzFj5UC
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+> Please do not add .mk changes in a patch, it is a generated file :-)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+What's a generated file doing in the repository if people aren't
+supposed to send in diffs against it?
 
-iQIVAwUASKSu9aSl+Fbdeo72AQI8Ow/9E48Zg5kgRMxPfiilwecfo3DCJ8co+kOg
-Ppf9Yu82HJJHHQJOzOhmOsrFdR4kvROSauH3wWr4Vv+8qbepu2MPF3e7psr98+6h
-g4jeTxKIJciBLrHE7qaTRMQs+1LFbEj9tXNdNIF+eCtqSM2R3mY5zWx+KukSg12j
-egsN12ICyFXuRi1J2+dthVv938BH4EEnFzg5Roqaic6t3Czmjj6jYSPmcYql5vaN
-/r5wkyrc9QD8QlgzW6HNIukl+fqeXQ2wQtFFUWy4vh0lv8ingknZzWEKWGZm4vOA
-Tbe8lcD4NrNfnsEjrQBVqCaPqGXI/AZN/kHMk6Gut7HsP4uoS4l232+faXIqm+fP
-dmRBz/sBs+UIDRfptO25GiNJmqnLcXOmPGbdt5R0U/nnA7usHcRFEYXqg3aL+qn9
-HwCK26ekPr2q5lmvoUV3lSKCuZ7x6roGcpNWfBBZN7AqiNQaQ0L7rHoexlMeSmH2
-6rgeckqD38ONCEPXDfH0GM3HgKCkD/IYSjAKnjYVm3khrLXpP4fue0WJxLctlfMb
-iAsS+dkpeDNHWgT4rNwRM37l/2VTG/vxDCbKDZkgLV6zMhL7eG4aF9MsKVHRlh7p
-SOT9DXNJr5jVMPcdcJ1dm+xKMkW5kW/uo5sD1fnODPiFT1B6/2SrPDCIc+nycJty
-GmGoAFKJOI0=
-=0aUU
------END PGP SIGNATURE-----
+menu.c do while changed to while.  The entire menu.c needs a code
+style checkup.  The indends are set for two characters, but with mixed
+spaces and tabs that are eight characters it's not easy to edit.
 
---=-r0tDPge5vUsLQMzFj5UC--
+-- 
+David Fries <david@fries.net>
+http://fries.net/~david/ (PGP encryption key available)
 
+Index: kern/i386/pc/startup.S
+===================================================================
+--- kern/i386/pc/startup.S	(revision 1798)
++++ kern/i386/pc/startup.S	(working copy)
+@@ -1502,8 +1502,28 @@
+ 	popl	%ebx
+ 	popl	%ebp
+ 	ret
+-		
++
++
+ /*
++ * void grub_cpu_idle (void)
++ * Change to real mode to enable interrupts and hlt until the next interrupt.
++ */
++FUNCTION(grub_cpu_idle)
++	pushl	%ebp
++
++	call	prot_to_real	/* enter real mode */
++	.code16
++
++	hlt
++
++	DATA32	call	real_to_prot
++	.code32
++
++	popl	%ebp
++	ret
++
++
++/*
+  * grub_getrtsecs()
+  *	if a seconds value can be read, read it and return it (BCD),
+  *      otherwise return 0xFF
+Index: NEWS
+===================================================================
+--- NEWS	(revision 1798)
++++ NEWS	(working copy)
+@@ -1,5 +1,8 @@
+ New in 1.97 - :
+ 
++* Enable grub_cpu_idle for i386/pc to halt the CPU and modify the menu code
++  to make use of it.  This will save power when booting.
++
+ * When booting from PXE, PXE can be used to load files.
+ 
+ * High resolution timer support.
+Index: include/grub/i386/time.h
+===================================================================
+--- include/grub/i386/time.h	(revision 1802)
++++ include/grub/i386/time.h	(working copy)
+@@ -19,11 +19,21 @@
+ #ifndef KERNEL_CPU_TIME_HEADER
+ #define KERNEL_CPU_TIME_HEADER	1
+ 
+-static __inline void
+-grub_cpu_idle (void)
++#ifdef GRUB_UTIL
++#include <config.h>
++#include <stdio.h>
++#include <time.h>
++
++static void
++grub_cpu_idle ()
+ {
+-  /* FIXME: this can't work until we handle interrupts.  */
+-/*  __asm__ __volatile__ ("hlt"); */
++  struct timespec req={0,1};
++  nanosleep (&req, NULL);
+ }
++#else
++/* When all the various subtypes of i386 have interrupts enabled
++   grub_cpu_idle can be static and call "hlt" directly, until then
++   it is platform specific. */
++#endif
+ 
+ #endif /* ! KERNEL_CPU_TIME_HEADER */
+Index: include/grub/i386/pc/time.h
+===================================================================
+--- include/grub/i386/pc/time.h	(revision 1798)
++++ include/grub/i386/pc/time.h	(working copy)
+@@ -21,9 +21,17 @@
+ 
+ #include <grub/symbol.h>
+ 
++/* i386/coreboot and i386/pc have the same clock rate */
+ #define GRUB_TICKS_PER_SECOND	18
+ 
+ /* Return the real time in ticks.  */
+ grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
+ 
++#ifndef GRUB_UTIL
++/* Call into assembly to change to real mode and enable interrupts so it
++   can halt until the next interrupt is received. */
++void
++EXPORT_FUNC(grub_cpu_idle) (void);
++#endif
++
+ #endif /* ! KERNEL_MACHINE_TIME_HEADER */
+Index: include/grub/i386/coreboot/time.h
+===================================================================
+--- include/grub/i386/coreboot/time.h	(revision 1798)
++++ include/grub/i386/coreboot/time.h	(working copy)
+@@ -1 +1,39 @@
+-#include <grub/i386/pc/time.h>
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2008  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef KERNEL_MACHINE_TIME_HEADER
++#define KERNEL_MACHINE_TIME_HEADER	1
++
++#include <grub/symbol.h>
++
++/* i386/coreboot and i386/pc have the same clock rate */
++#define GRUB_TICKS_PER_SECOND	18
++
++/* Return the real time in ticks.  */
++grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
++
++#ifndef GRUB_UTIL
++static __inline void
++grub_cpu_idle (void)
++{
++  /* FIXME: this can't work until we handle interrupts.  */
++/*  __asm__ __volatile__ ("hlt"); */
++}
++#endif
++
++#endif /* ! KERNEL_MACHINE_TIME_HEADER */
+Index: ChangeLog
+===================================================================
+--- ChangeLog	(revision 1798)
++++ ChangeLog	(working copy)
+@@ -1,3 +1,18 @@
++2008-08-10  David Fries <David@Fries.net>
++
++	Enable hlt in grub_cpu_idle for i386/pc.
++
++	* NEWS: Update.
++	* kern/i386/pc/startup.S (grub_cpu_idle): New function location.
++	* include/grub/i386/time.h (grub_cpu_idle): Moved inside [GRUB_UTIL]
++	calls nanosleep().
++	* include/grub/i386/pc/time.h (grub_cpu_idle): New export location.
++	* include/grub/i386/coreboot/time.h [GRUB_TICKS_PER_SECOND]
++	(grub_get_rtc, grub_cpu_idle): New macro, export, and function
++	location.
++	* normal/menu.c (run_menu): Add calls to grub_get_time_ms(),
++	grub_checkkey(), and grub_cpu_idle().
++
+ 2008-08-09  Christian Franke  <franke@computer.org>
+ 
+ 	* Makefile.in: Add `target_os' and `enable_grub_pe2elf'.
+Index: normal/menu.c
+===================================================================
+--- normal/menu.c	(revision 1798)
++++ normal/menu.c	(working copy)
+@@ -24,6 +24,7 @@
+ #include <grub/time.h>
+ #include <grub/env.h>
+ #include <grub/script.h>
++#include <grub/machine/time.h>
+ 
+ static grub_uint8_t grub_color_menu_normal;
+ static grub_uint8_t grub_color_menu_highlight;
+@@ -381,6 +382,10 @@
+ 	      saved_time = current_time;
+ 	      print_timeout (timeout, offset, 1);
+ 	    }
++          /* Sleep until a second has passed or a key is pressed. */
++          while (grub_get_time_ms () - saved_time < 1000
++              && grub_checkkey () == -1)
++            grub_cpu_idle ();
+ 	}
+ 
+       if (timeout == 0)
 
 
