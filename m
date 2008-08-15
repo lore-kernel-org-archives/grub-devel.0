@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KU0VR-0002Iw-0k
-	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2008 10:42:21 -0400
+	id 1KU0ij-0007ay-Dd
+	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2008 10:56:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KU0VO-0002GV-S9
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:42:18 -0400
+	id 1KU0ii-0007at-Gs
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:56:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KU0VN-0002FR-2K
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:42:18 -0400
-Received: from [199.232.76.173] (port=50458 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KU0VM-0002FO-Vr
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:42:17 -0400
-Received: from smtp-vbr6.xs4all.nl ([194.109.24.26]:3788)
+	id 1KU0ih-0007ah-Bw
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:56:04 -0400
+Received: from [199.232.76.173] (port=39416 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KU0ih-0007ae-7P
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:56:03 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:63312)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KU0VM-0003J5-Bh
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:42:16 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7FEgANV010465
-	for <grub-devel@gnu.org>; Fri, 15 Aug 2008 16:42:11 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke@z-51.de>) id 1KU0ig-0006oL-ND
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 10:56:03 -0400
+Received: from [85.180.51.117] (e180051117.adsl.alicedsl.de [85.180.51.117])
+	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
+	id 0MKxQS-1KU0if2mu8-0000jL; Fri, 15 Aug 2008 16:56:01 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <87myjemj4k.fsf@xs4all.nl>
 References: <1218732044.8610.2.camel@fz.local>
-	<1218810370.4406.20.camel@fz.local>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 15 Aug 2008 16:46:03 +0200
-In-Reply-To: <1218810370.4406.20.camel@fz.local> (Felix Zielcke's message of
-	"Fri, 15 Aug 2008 16:26:10 +0200")
-Message-ID: <87myjemj4k.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+	<1218810370.4406.20.camel@fz.local>  <87myjemj4k.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Fri, 15 Aug 2008 16:56:07 +0200
+Message-Id: <1218812167.4705.11.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/57smWJqSBujjJBbLr7tsSgunHSTXB+tDJ4FE
+	jxxOeYlV4FBkig8alm+e33tDieNMVUt3pfuZfJTL4RxBn0/peQ
+	swbJbNW5fbUKIadALYk03dtE0aNwlAI
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: [Fwd: Re: Bug#495049: grub-pc: does not boot because module
 	"normal" is not loaded]
 X-BeenThere: grub-devel@gnu.org
@@ -47,38 +46,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Aug 2008 14:42:19 -0000
+X-List-Received-Date: Fri, 15 Aug 2008 14:56:04 -0000
 
-Felix Zielcke <fzielcke@z-51.de> writes:
+Hello Marco,
 
-> Am Donnerstag, den 14.08.2008, 18:40 +0200 schrieb Felix Zielcke:
->> Hello,
->> 
->> anyone has an idea why grub itself fails to switch from rescue to normal
->> mode, but just `insmod normal; normal' does work?
->> 
->> For me this doestn't make any sense at all.
->> 
->> If you want to see the initial report:
->> http://bugs.debian.org/495049
->
-> Now finally he said that GRUB fails to rescue mode with "unknown device
-> fd0"
-> At least I didn't need to ask for this.
-> Maybe Robert has an idea about this and he sees the Debian bugreport
-> anyway.
-> With cross installing and so this fd0 problem was already topic on here
-> and I even had it myself.
-> But I haven't an idea about this anymore.
-> I thought that this shouldn't happen anymore?
-> And he reported against newest lenny version where this changes were
-> included by Robert and me.
+Am Freitag, den 15.08.2008, 16:46 +0200 schrieb Marco Gerards:
 
-Perhaps he simply clicked on "newest version" without bothering to
-make sure?  I can image such things just happen...
+> Perhaps he simply clicked on "newest version" without bothering to
+> make sure?  I can image such things just happen...
 
---
-Marco
+Right your not a Debian guy ;)
+
+-- Package-specific info:
+[...]
+
+Because of this I can be sure that he used the `reportbug' or maybe the
+`reportbug-ng' program/script 
+I don't know anything about the -ng version except that's it's graphical
+instead of console.
+
+At least for `reportbug' I can say that it luckly get's the version
+number from `dpkg'.
+You don't need to find the version out yourself, or even have to choose
+from a list.
+But the whole things `reportbug' sends to the Debian BTS is shown in
+your favourite editor where you have to add your actual bug report
+before it get's send to bugs.debian.org
+I hope he's just not that intelligent to choose the right severity or
+make a correct bug report.
+Hopefully he wasn't that smart to change the version number `reportbug'
+put in the report.
+
+Maybe he installed an earlier version and used grub-install only on that
+i.e. real GRUB is outdated, but the report was made after the grub-pc
+package was updated to that version.
+
+I really hope that it's just his fault instead of that GRUB still has a
+bug which can lead to this fd0 problem :((
 
 
 
