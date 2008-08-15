@@ -1,26 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KU5se-0004QC-7r
-	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2008 16:26:40 -0400
+	id 1KU7wp-0007dC-M5
+	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2008 18:39:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KU5sc-0004Q0-Jl
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 16:26:38 -0400
+	id 1KU7wn-0007cp-Im
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 18:39:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KU5sZ-0004Pa-Uh
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 16:26:37 -0400
-Received: from [199.232.76.173] (port=41857 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KU5sZ-0004PT-Oo
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 16:26:35 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:59477 helo=jenni1.inet.fi)
+	id 1KU7wm-0007cd-UP
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 18:39:05 -0400
+Received: from [199.232.76.173] (port=59426 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KU7wm-0007ca-S9
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 18:39:04 -0400
+Received: from mta21.charter.net ([216.33.127.81]:36480)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KU5sZ-0004ap-BH
-	for grub-devel@gnu.org; Fri, 15 Aug 2008 16:26:35 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni1.inet.fi (8.5.014)
-	id 488F153400B6C042 for grub-devel@gnu.org;
-	Fri, 15 Aug 2008 23:26:34 +0300
-Message-ID: <48A5E682.3070006@nic.fi>
-Date: Fri, 15 Aug 2008 23:26:42 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KU7wm-0004W1-H7
+	for grub-devel@gnu.org; Fri, 15 Aug 2008 18:39:04 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta21.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080815223857.RJMJ9229.mta21.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Fri, 15 Aug 2008 18:38:57 -0400
+Received: from [192.168.0.102] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080815223857.DRVW570.aarprv06.charter.net@[192.168.0.102]>
+	for <grub-devel@gnu.org>; Fri, 15 Aug 2008 18:38:57 -0400
+Message-ID: <48A6057C.6010704@isaac.cedarswampstudios.org>
+Date: Fri, 15 Aug 2008 18:38:52 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <1218684975.8757.139.camel@localhost>
@@ -28,13 +33,12 @@ References: <1218684975.8757.139.camel@localhost>
 	<1218749362.19647.20.camel@localhost>	<48A5AF50.2040906@nic.fi>
 	<1218819798.2510.13.camel@localhost>	<48A5B96D.7040209@nic.fi>
 	<1218823154.2510.23.camel@localhost>	<48A5CC71.3020508@nic.fi>
-	<1218827894.2510.51.camel@localhost>	<48A5DD13.5050903@nic.fi>
-	<1218831181.2510.56.camel@localhost>
-In-Reply-To: <1218831181.2510.56.camel@localhost>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+	<1218827894.2510.51.camel@localhost>
+In-Reply-To: <1218827894.2510.51.camel@localhost>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
 Subject: Re: [RFC] Platform information services
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,45 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Aug 2008 20:26:38 -0000
+X-List-Received-Date: Fri, 15 Aug 2008 22:39:05 -0000
 
-Javier Mart=EDn wrote:
->>> An use case would be in the proposed drivemap module, in the function
->>> installing an interrupt handler in the real-mode IVT: instead of the
->>> current code with magic addresses,
->>>
->>> /* Real mode IVT slot (seg:off far pointer) for interrupt 0x13.  */
->>> grub_uint32_t *ivtslot =3D (grub_uint32_t*)0x0000004c;
->>>
->>> The module could be like this:
->>>
->>> /* Real mode IVT slot (seg:off far pointer) for interrupt 0x13.  */
->>> grub_uint32_t *ivtslot =3D 19 +
->>> (grub_uint32_t*)grub_machine_get_fwstruct(GRUB_I386_PC_IVT);
->> The better way that complies with all your error cases provided:
->>
->> grub_ivt_entry_t *entry;
->> entry =3D grub_get_ivt_entry(0x13);
->> *entry =3D new_value;
-> This was another of the solutions I was considering in this thread (the
-> "many-functions approach"), I just found the single-function solution
-> more elegant in the case of "large numbers" (>10) of structures becomin=
-g
-> visible through this method, but your snippet looks fine and "safer".
+my view of the "interface breakage" problem in this project:
 
-It is only visible within platform where it is used, so that is not a
-problem. "Large number" of structures are still needed for that platform
-(and if they are not needed, then there is no need for the function) and
-that need cannot be discarded in anyway. Unless you want to use magic
-numbers to define offsets...
+Either the property of the kernel you're relying on is going 
+to change, or it isn't; it doesn't/shouldn't have stable 
+APIs, and it will change only if there's a reason for it to 
+change.  So I think the best we can do is to document what 
+code relies on what properties of the kernel.  Wherever's 
+appropriate and will likely be noticed and kept up-to-date. 
+for example:
 
-So I would dismiss the idea and continue to use other methods.
+if you rely on a property of the kernel, you should document 
+it somewhere in the kernel, and document everyone 
+(hopefully) who relies on that property; or the users could 
+have some symbol in the source that you can search for.  It 
+doesn't have to be a function that takes up any actual 
+kernel disk-space.
 
->> of course grub_ivt_entry_t could be renamed to be something like
->> grub_realmode_addr_t.
-> grub_realmode_farptr_t would suit better IMO.
-
-Please be free to use that.
+a bit at a distance,
+-Isaac
 
 
 
