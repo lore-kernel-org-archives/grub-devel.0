@@ -1,47 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUN16-0006Fd-7D
-	for mharc-grub-devel@gnu.org; Sat, 16 Aug 2008 10:44:32 -0400
+	id 1KUN2x-0006pr-5Q
+	for mharc-grub-devel@gnu.org; Sat, 16 Aug 2008 10:46:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUN14-0006EV-L5
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:44:30 -0400
+	id 1KUN2v-0006ph-7T
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:46:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUN13-0006Db-UH
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:44:30 -0400
-Received: from [199.232.76.173] (port=40542 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUN13-0006DR-K4
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:44:29 -0400
-Received: from spacedout.fries.net ([67.64.210.234]:41559)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <david@fries.net>) id 1KUN12-00059J-WC
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:44:29 -0400
-Received: from SpacedOut.fries.net (david@localhost [127.0.0.1])
-	by SpacedOut.fries.net (8.13.8/8.13.8/Debian-3) with ESMTP id
-	m7GEiPrP017007
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Sat, 16 Aug 2008 09:44:25 -0500
-Received: (from david@localhost)
-	by SpacedOut.fries.net (8.13.8/8.13.8/Submit) id m7GEiM4S017006
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 09:44:22 -0500
-Date: Sat, 16 Aug 2008 09:44:22 -0500
-From: David Fries <david@fries.net>
+	id 1KUN2t-0006p6-Fb
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:46:24 -0400
+Received: from [199.232.76.173] (port=40608 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUN2t-0006p3-AM
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:46:23 -0400
+Received: from smtp-vbr15.xs4all.nl ([194.109.24.35]:1211)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KUN2s-00063F-OR
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 10:46:23 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7GEkIdp081858
+	for <grub-devel@gnu.org>; Sat, 16 Aug 2008 16:46:19 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080816144422.GE16592@spacedout.fries.net>
-References: <20080812030708.GB16592@spacedout.fries.net>
-	<20080812091037.GC381@thorin>
-	<20080816031109.GD16592@spacedout.fries.net>
-	<20080816123317.GE6334@thorin>
-Mime-Version: 1.0
+References: <20080811152238.GA23380@thorin> <48A05D25.6040209@nic.fi>
+	<20080811212418.GC6883@thorin> <20080811220723.GA22204@thorin>
+	<20080812132515.GA13942@thorin> <20080812162915.GA8518@thorin>
+	<20080812223815.GA3141@thorin> <20080812234430.GA12880@thorin>
+	<87skt8245g.fsf@xs4all.nl> <20080813195109.GA22009@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sat, 16 Aug 2008 16:50:17 +0200
+In-Reply-To: <20080813195109.GA22009@thorin> (Robert Millan's message of "Wed, 
+	13 Aug 2008 21:51:09 +0200")
+Message-ID: <87r68p10ba.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080816123317.GE6334@thorin>
-User-Agent: Mutt/1.5.4i
-X-Greylist: Sender is SPF-compliant, not delayed by milter-greylist-3.0
-	(SpacedOut.fries.net [127.0.0.1]);
-	Sat, 16 Aug 2008 09:44:25 -0500 (CDT)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Enable grub_cpu_idle for i386 to halt the CPU
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] decouple mmap parsing and implement Multiboot mmap in
+	the loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,45 +50,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Aug 2008 14:44:30 -0000
+X-List-Received-Date: Sat, 16 Aug 2008 14:46:25 -0000
 
-On Sat, Aug 16, 2008 at 02:33:17PM +0200, Robert Millan wrote:
-> On Fri, Aug 15, 2008 at 10:11:09PM -0500, David Fries wrote:
-> > [...].  Until I have an
-> > application for it, I'll have to let someone else implement support
-> > for grub_cpu_idle.
-> 
-> We have 4 ports on i386.  A proper implementation of grub_cpu_idle
-> should work fine on all of them.  When I say "proper" I mean that
-> 'hlt' instruction should be usable without doing strange gimmicks.
+Robert Millan <rmh@aybabtu.com> writes:
 
-<sarcasm>
-Gasp, grub_biosdisk_rw calls grub_biosdisk_rw_int13_extensions which
-for i386/pc call prot_to_real and back.  There's like 40 other calls
-doing this strange gimmick of going to real mode for various things.
-</sarcasm>
+> On Wed, Aug 13, 2008 at 07:52:59PM +0200, Marco Gerards wrote:
+>> >  #include <grub/types.h>
+>> >  #include <grub/symbol.h>
+>> > +#include <grub/multiboot.h>	/* For struct grub_mmap_entry, which is also
+>> > +				   needed by Multiboot.  */
+>> 
+>> Isn't it better to split the header file?  This seems like a hack.
+>
+> The definition is part of the Multiboot spec, so it really needs to be present
+> in multiboot.h.
+>
+> We could also define it separately as grub_mmap_entry in multiboot.h and keep
+> the grub_machine_mmap_entry definition in pc/init.h.  Then other arches could
+> have their own grub_machine_mmap_entry variant which _does_ differ from
+> grub_mmap_entry (like coreboot).
+>
+> What do you think?
 
-> Your patch simply works around the fact that 'hlt' is broken on 32-bit by
-> going back to i8086 mode in order to use it.
+This sounds fine to me.
+   
+>> > Index: loader/i386/pc/multiboot.c
+>> > ===================================================================
+>> > --- loader/i386/pc/multiboot.c	(revision 1802)
+>> > +++ loader/i386/pc/multiboot.c	(working copy)
+>> > @@ -78,14 +78,60 @@
+>> >        grub_free ((void *) mbi->cmdline);
+>> >        grub_free (mbi);
+>> >      }
+>> > -
+>> > -
+>> > +  
+>> 
+>> Hm? :-)
+>
+> Some minor janitor work ;-)
 
-Pavel Roskin didn't like an earlier patch of mine to add a whole 10
-assembly instructions to the core.mod.  This is the first time I've
-dealt with the uglieness of BIOS, but I don't see why anyone would
-trade a straight forward 6 instruction grub_cpu_idle to make use of
-the BIOS facilities, for reimplementing an interrupt stack and drivers
-to acknowledge those interrupts, when grub heavily depends on BIOS to
-be there and working.
+:-)
 
-I believe that's what one calls platform specific.  i386/pc provides
-the support required for hlt to work, coreboot doesn't, it's coreboot
-that would need interrupts setup, a different platform, a different
-solution, and very much independent.
+--
+Marco
 
-Maybe I should mention that hlt is already being used in real mode.
-Protected mode interrupts would cause that to break.
-
--- 
-David Fries <david@fries.net>
-http://fries.net/~david/ (PGP encryption key available)
 
 
