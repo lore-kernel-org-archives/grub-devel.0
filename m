@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KULNa-0003Qm-JK
-	for mharc-grub-devel@gnu.org; Sat, 16 Aug 2008 08:59:38 -0400
+	id 1KULkW-0004kZ-Tn
+	for mharc-grub-devel@gnu.org; Sat, 16 Aug 2008 09:23:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KULNY-0003QG-1v
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 08:59:36 -0400
+	id 1KULkV-0004kM-WC
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 09:23:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KULNW-0003PC-BC
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 08:59:35 -0400
-Received: from [199.232.76.173] (port=44631 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KULNW-0003P9-68
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 08:59:34 -0400
-Received: from aybabtu.com ([69.60.117.155]:41611)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KULNV-00057M-G1
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 08:59:33 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KULF6-0000AF-2z
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 14:50:52 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KULMJ-00022y-63
-	for grub-devel@gnu.org; Sat, 16 Aug 2008 14:58:19 +0200
-Date: Sat, 16 Aug 2008 14:58:19 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KULkU-0004kA-B8
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 09:23:18 -0400
+Received: from [199.232.76.173] (port=58966 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KULkU-0004k7-5s
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 09:23:18 -0400
+Received: from gateway04.websitewelcome.com ([67.18.21.5]:55221)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KULkT-0003Qd-Av
+	for grub-devel@gnu.org; Sat, 16 Aug 2008 09:23:18 -0400
+Received: (qmail 12698 invoked from network); 16 Aug 2008 13:31:41 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway04.websitewelcome.com with SMTP; 16 Aug 2008 13:31:41 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:39064
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KULkM-0001VU-GT; Sat, 16 Aug 2008 08:23:10 -0500
+Date: Sat, 16 Aug 2008 06:22:57 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080816125819.GI6334@thorin>
-References: <1218888325.4051.17.camel@fz.local> <48A6C8DC.3050303@nic.fi>
-	<1218890593.5316.6.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1218890593.5316.6.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC] Is it okay to just use GNU extensions or should
-	an	alternative be provided too?
+Message-ID: <20080816062257.21c4514c@gibibit.com>
+In-Reply-To: <20080815032706.GC16592@spacedout.fries.net>
+References: <20080815032706.GC16592@spacedout.fries.net>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: david@fries.net
+Subject: Re: [PATCH] try2, Enable grub_cpu_idle for i386/pc to halt the CPU
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,48 +53,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Aug 2008 12:59:36 -0000
+X-List-Received-Date: Sat, 16 Aug 2008 13:23:20 -0000
 
-On Sat, Aug 16, 2008 at 02:43:13PM +0200, Felix Zielcke wrote:
-> Am Samstag, den 16.08.2008, 15:32 +0300 schrieb Vesa Jääskeläinen:
-> > 
-> > Please use what ever we have on grub source code already. Then it work
-> > fine also in standalone grub.
+On Thu, 14 Aug 2008 22:27:07 -0500
+David Fries <david@fries.net> wrote:
+
+> On Wed, Aug 13, 2008 at 11:34:22AM +0200, Marco Gerards wrote:
+> > Please do not add .mk changes in a patch, it is a generated file :-)
 > 
-> Maybe this time my mail was a bit too short? :)
-> especially, I ask for asprintf in util/misc.c so just GRUB_UTIL.
-> 
-> But Marco and I thought it would be good to make a general discussion
-> about GNU extentions.
-> GCC is needed anyway because of the nested function but what about glibc
-> or other stuff?
+> What's a generated file doing in the repository if people aren't
+> supposed to send in diffs against it?
 
-For code that is to be shared with real GRUB, we should only use GRUB's own
-functions, so there's no concern there.
+I've brought up this issue a couple of times.  I think this particular
+generated file is the worst because it is modified very often, unlike,
+for instance, the 'configure' script which is more rarely modified.
+Therefore since the *.rmk files are often modified (and thus the *.mk
+files also), we have to deal with this a lot.
 
-For util/ code, IMO we should be careful not to break other systems.  GCC is
-widely available, so it's not such a big concern, but not so for Glibc.
+I guess it may seem like a minor issue to many, but all those minor
+issues add up to occasional headaches.  My solution is to base my
+personal bzr branches (I use the Bazaar distributed VCS for my work,
+so I can have my own branches locally) off of a cleaned up version of
+svn trunk where the *.mk files are deleted.
 
-In general, I think we should avoid the complication of implementing two
-versions of our code (one with GNU-isms and one without) by only implementing
-the portable one.
+Anyway, if you want to read what Okuji and others have said about
+removing the conf/*.mk files in the past, check out this in the
+archives:
+<http://thread.gmane.org/gmane.comp.boot-loaders.grub.devel/7312/focus=7324>
 
-As for asprintf, I think unless/untill someone reports that it is missing on
-a system where GRUB is usable (i.e. where we have loaders for their kernel),
-we shouldn't worry about it.
-
-> But yeah maybe there's even in the kernel a use for asprintf,
-> so maybe a good idea to make a grub_asprintf?
-
-Probably not (because of space reasons), unless we find it terribly needed.
-
-But it's also possible to have it in real GRUB without having it in kernel.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Colin
 
 
