@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUnT0-0007YG-0R
-	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 14:59:06 -0400
+	id 1KUnfK-0004Hc-4V
+	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 15:11:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUnSy-0007XN-My
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 14:59:04 -0400
+	id 1KUnfI-0004FV-Bm
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 15:11:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUnSw-0007VW-CJ
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 14:59:03 -0400
-Received: from [199.232.76.173] (port=41074 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUnSw-0007VQ-7r
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 14:59:02 -0400
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33]:4904)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KUnSv-00054h-OD
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 14:59:01 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7HIwxTU070484
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 20:59:00 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB <grub-devel@gnu.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 17 Aug 2008 21:03:07 +0200
-Message-ID: <87y72vzcpg.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	id 1KUnfF-0004Cy-Rc
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 15:11:47 -0400
+Received: from [199.232.76.173] (port=52583 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUnfF-0004Cf-GP
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 15:11:45 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:53628
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1KUnfE-0000AZ-LN
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 15:11:45 -0400
+Received: from pinux (unknown [77.210.154.57])
+	by mail.pina.cat (Postfix) with ESMTP id 29E352894B24E
+	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 21:11:37 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id 95422448D; Sun, 17 Aug 2008 21:11:29 +0200 (CEST)
+Date: Sun, 17 Aug 2008 21:11:29 +0200
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080817191129.GA4789@pina.cat>
+References: <20080817130119.GA22343@pina.cat> <877iaf20jx.fsf@xs4all.nl>
+	<20080817142916.GB28198@pina.cat> <20080817153719.GC9696@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: USB Support
+Content-Disposition: inline
+In-Reply-To: <20080817153719.GC9696@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Replace magic numbers by constants
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,35 +44,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Aug 2008 18:59:05 -0000
+X-List-Received-Date: Sun, 17 Aug 2008 19:11:48 -0000
 
-Hi,
 
-Lately I have been working on USB support for GRUB 2.  It's not
-completely ready yet.  The code was only tested on QEMu and supports
-UHCI, OHCI, USB Mass Storage and HID.  Most likely it will not
-immediately work on real hardware.  But please test and report if you
-want to be sure ;-)
+Hello,
 
-You can download a tarball of GRUB 2 with USB included or a patch
-here:
+On Aug/17/2008, Robert Millan wrote:
+> On Sun, Aug 17, 2008 at 04:29:16PM +0200, Carles Pina i Estany wrote:
+> > 2008-08-17  Carles Pina i Estany  <carles@pina.cat>
+> > 
+> >         * menu/normal.c (run_menu): Change magic numbers by constants
+> > 	(16 by GRUB_TERM_UP and 14 by GRUB_TERM_DOWN)
+> 
+> When reading the subject I thought it was the other way around.  Would
+> something like:
+> 
+>   "replace hardcoded numbers with macros"
+> 
+> or
+> 
+>   "macroify numbers"
 
-http://mgerards.net/grub/
+Ok:
 
-You can read more about this here:
+--------
+2008-08-17  Carles Pina i Estany  <carles@pina.cat>
 
-http://grub.enbug.org/USBSupport
+        * menu/normal.c (run_menu): Replace hardcoded numbers with macros
+	(16 for GRUB_TERM_UP and 14 for GRUB_TERM_DOWN)
+--------
 
-Stuff I will yet have to do:
+> etc, make it more clear?
 
-- Implement EHCI support
-- Cleanup
-- Improve error handling
-- Test on real hardware :-)
-- Make it possible to add and remove devices on the fly
+An English note: In my previous mail I've confused "change ... by" 
+with "change ... for" :-)
 
---
-Marco
+Thanks,
 
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
