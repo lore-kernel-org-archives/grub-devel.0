@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUlfv-0002mK-90
-	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 13:04:19 -0400
+	id 1KUmWa-00049E-Pb
+	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 13:58:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUlfu-0002mE-2h
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:04:18 -0400
+	id 1KUmWY-00047U-LK
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:58:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUlft-0002ly-Mk
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:04:17 -0400
-Received: from [199.232.76.173] (port=47539 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUlft-0002lt-GR
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:04:17 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:56625)
+	id 1KUmWY-000470-9d
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:58:42 -0400
+Received: from [199.232.76.173] (port=59703 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUmWX-00046n-PS
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:58:41 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:1711)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KUlfs-0008U4-QU
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:04:17 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so711892tia.10
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 10:04:15 -0700 (PDT)
+	(envelope-from <deepak.vankadaru@gmail.com>) id 1KUmWW-0005pt-Od
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 13:58:41 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so717775tia.10
+	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 10:58:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=adETM1Y6l43MEwkYh5S35wWyd4AAf+vNNj1CKqR8t3k=;
-	b=OrEskrY8PhERjA0vEIrGJ6g5eGqxBIbREjKMzt9wqVkRboH0Zb11vt5ewwnRJ9v/Nb
-	aVYWTuf1FnErbbzBo3PQXh9wEYkIutOXjowodwU0uFrOC3XO0ph4TUVrfJCVEhqNeXJA
-	As8HC7nguQdTROyrlcQubtagBiL97hitUwuDw=
+	:subject:mime-version:content-type;
+	bh=zfA2aMNF+89YYBAbG4OnYuyR83JG7xpPIHUubDRgKyg=;
+	b=QkjfA/j+s/DG1E3t7YyIqd351QfMb8oHLpRSljHxCe0YI8cM1lAv01QY5qDqt3wG4k
+	OqLjbfqP6RVSSXyrnebDYgdJ+YjT/8N9NtJFMfTH65X5cxVjr3auHC8xzS2G6FbZq0CW
+	dPgs4jVgsuVD7TI8+YiQmF7R1DBcMyg2sRJ8c=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=haY8UtTkHBckHyvJ8ocjZdSK2QHyYERYdIGJdCjSiZQgiQ8RzdFOJd9TIQwmEqj6ee
-	WySMf2B6Oe2XaRVzxQhyOsALIsQ7petvGjdNyzyW63XTPN7HwCaCZ1SbaCJKppT8lHVR
-	RulFOB0kXKMO3vaKaB6Xjpn0jHZjGSL/DSBsM=
-Received: by 10.110.20.17 with SMTP id 17mr4672026tit.12.1218992654940;
-	Sun, 17 Aug 2008 10:04:14 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 17 Aug 2008 10:04:14 -0700 (PDT)
-Message-ID: <ca0f59980808171004j4fc9e8afq452cda4ddb270239@mail.gmail.com>
-Date: Mon, 18 Aug 2008 01:04:14 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1218992324.4080.43.camel@fz.local>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=Op75j6gMdVSOd0uDUmBV4NgNn3xMHvJvdbZNcOkPU9w8W3HPWHbQ8Ajo6EzKpwmOAq
+	6My45GjOzZdi9Vxt9+7qCiev2pRMdJwShnsDELDWJVVAb7KE13hVzpmSnAyNEn9iKJ9U
+	jZ0XRxCUOr5AH49QXs9Z4WYJUYrTCqbzOVqMc=
+Received: by 10.110.92.8 with SMTP id p8mr4709480tib.9.1218995918105;
+	Sun, 17 Aug 2008 10:58:38 -0700 (PDT)
+Received: by 10.110.26.19 with HTTP; Sun, 17 Aug 2008 10:58:38 -0700 (PDT)
+Message-ID: <affa79920808171058s2eee060cub12928ea33b50d82@mail.gmail.com>
+Date: Sun, 17 Aug 2008 23:28:38 +0530
+From: "Deepak Vankadaru" <deepak.vankadaru@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1218654844.10474.13.camel@fz.local> <87r68syqeo.fsf@xs4all.nl>
-	<20080814175415.GA5614@thorin> <1218899178.4036.3.camel@fz.local>
-	<20080817150708.GC9153@thorin> <1218986647.4080.19.camel@fz.local>
-	<20080817153419.GB9696@thorin> <1218988023.4080.31.camel@fz.local>
-	<20080817163733.GB10862@thorin> <1218992324.4080.43.camel@fz.local>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_33310_13620362.1218995918088"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC] change grub_print_error to use stderr for the utils
+Subject: precision formatting in grub_printf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,66 +52,312 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Aug 2008 17:04:18 -0000
+X-List-Received-Date: Sun, 17 Aug 2008 17:58:43 -0000
 
-On Mon, Aug 18, 2008 at 12:58 AM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Sonntag, den 17.08.2008, 18:37 +0200 schrieb Robert Millan:
->>
->> If I understood correctly, nvidia's is a _software_ RAID solution which is
->> implemented in Linux, in BIOS and in Windows (via non-native drivers), and
->> is marketed as if it were hardware RAID.
->
-> Bah normally I even say myself to this `fake hardware RAID'.
-> But yes, this is neither a real hardware RAID controller nor like real
-> software RAID like mdraid on Linux.
->
->> Anyway, this doesn't answer the question on where is this "out of disk"
->> error issued, and why.
->
-> This is just from grub-probe -vv / where / is even on my IDE disk.
->
-> /home/fz/grub/grub2-1.96+20080816/kern/disk.c:368: Reading `hd1,2'...
-> /home/fz/grub/grub2-1.96+20080816/kern/disk.c:375: Read out of range:
-> sector 0x100f9b45 (out of disk).
-> /home/fz/grub/grub2-1.96+20080816/kern/disk.c:312: Closing `hd1,2'.
-> /home/fz/grub/grub2-1.96+20080816/partmap/pc.c:143: partition 2: flag
-> 0x0, type 0x0, start 0x0, len 0x0
-> /home/fz/grub/grub2-1.96+20080816/partmap/pc.c:143: partition 3: flag
-> 0x0, type 0x0, start 0x0, len 0x0
-> /home/fz/grub/grub2-1.96+20080816/kern/disk.c:312: Closing `hd1'.
-> error: out of disk
->
->> > Oh I should have said in my case.
->> > The BIOS presents GRUB only one (hd0) for the combined 2 disks.
->>
->> Ah, I see.  Sounds like a very nasty situation.  We'll probably need special
->> logic at install time to sort this out?  At least, just to skip raid.mod
->> inclussion and use UUIDs for the rest.
->
-> Yes not very easy.
->
->> Anyway, how is this related to the "out of disk" error?
->
-> The partiton table is for both disks.
-> It says there are 160 GB, but grub-probe sees only 2 80 GB one.
->
->> > error: out of disk
->> > Installation finished. No error reported.
->>
->> This "No error reported" seems to assume non-critical errors aren't
->> possible.  How about we remove that part of the message?
->
-> Yes, would be at least better and I don't have yet a different idea.
+------=_Part_33310_13620362.1218995918088
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Hi,
+Hi
 
-Actually, "out of disk" error is normal. raid needs to scan all
-devices, some of them is virtual, like (host), it will cause problem
-when trying to read from them.
+I have implemented precision formatting support in grub_printf. Following is
+the diff (of kern/misc.c)
 
-In my raid patch, I just ignore error code GRUB_ERR_OUT_OF_RANGE.
+Thanks
+Deepak
 
--- 
-Bean
+###############start of diff
+*** kern/misc.c    2008-08-18 04:46:36.000000000 +0530
+--- /home/deepakv/orig/grub2-1.96+20080724/kern/misc.c    2008-06-16
+06:12:48.000000000 +0530
+***************
+*** 565,572 ****
+        *p++ = (d > 9) ? d + 'a' - 10 : d + '0';
+      }
+    while (n /= base);
+-   if ( p == str)
+-     *p++ = '0';
+    *p = 0;
+
+    grub_reverse (str);
+--- 565,570 ----
+***************
+*** 682,693 ****
+      write_char (*s++);
+      }
+
+-   void write_str_limit (const char *s, int count)
+-     {
+-       while (*s && count--)
+-     write_char (*s++);
+-     }
+-
+    void write_fill (const char ch, int n)
+      {
+        int i;
+--- 680,685 ----
+***************
+*** 704,711 ****
+        char tmp[32];
+        char *p;
+        unsigned int format1 = 0;
+!       unsigned int format2 = 1;
+!       grub_bool_t format2_default = TRUE;
+        char zerofill = ' ';
+        int rightfill = 0;
+        int n;
+--- 696,702 ----
+        char tmp[32];
+        char *p;
+        unsigned int format1 = 0;
+!       unsigned int format2 = 3;
+        char zerofill = ' ';
+        int rightfill = 0;
+        int n;
+***************
+*** 723,737 ****
+        while (*p && grub_isdigit (*p))
+          p++;
+
+!       if (p > fmt || *p == '.')
+          {
+            char s[p - fmt + 1];
+            grub_strncpy (s, fmt, p - fmt);
+            s[p - fmt] = 0;
+            if (s[0] == '0')
+          zerofill = '0';
+!           if (p - fmt)
+!             format1 = grub_strtoul (s, 0, 10);
+            fmt = p;
+            if (*p && *p == '.')
+          {
+--- 714,727 ----
+        while (*p && grub_isdigit (*p))
+          p++;
+
+!       if (p > fmt)
+          {
+            char s[p - fmt + 1];
+            grub_strncpy (s, fmt, p - fmt);
+            s[p - fmt] = 0;
+            if (s[0] == '0')
+          zerofill = '0';
+!           format1 = grub_strtoul (s, 0, 10);
+            fmt = p;
+            if (*p && *p == '.')
+          {
+***************
+*** 747,755 ****
+                format2 = grub_strtoul (fstr, 0, 10);
+                fmt = p;
+              }
+-           else
+-             format2 = 0;
+-           format2_default = FALSE;
+          }
+          }
+
+--- 737,742 ----
+***************
+*** 790,806 ****
+              n = va_arg (args, int);
+            grub_itoa (tmp, c, n);
+          }
+!           if ( format2 == 0 && grub_strcmp (tmp, "0") == 0)
+!         break;
+!           if ( grub_strlen (tmp) > format2)
+!             format2 = grub_strlen (tmp);
+!           if (! rightfill && format2 < format1)
+!         write_fill (zerofill, format1 - format2);
+!           if ( grub_strlen (tmp) < format2)
+!         write_fill ('0', format2 - grub_strlen (tmp));
+            write_str (tmp);
+!           if (rightfill && format2 < format1)
+!         write_fill (zerofill, format1 - format2);
+            break;
+
+          case 'c':
+--- 777,787 ----
+              n = va_arg (args, int);
+            grub_itoa (tmp, c, n);
+          }
+!           if (! rightfill && grub_strlen (tmp) < format1)
+!         write_fill (zerofill, format1 - grub_strlen (tmp));
+            write_str (tmp);
+!           if (rightfill && grub_strlen (tmp) < format1)
+!         write_fill (zerofill, format1 - grub_strlen (tmp));
+            break;
+
+          case 'c':
+***************
+*** 862,895 ****
+            p = va_arg (args, char *);
+            if (p)
+          {
+!           if ( format2_default )
+!             {
+!               if (!rightfill && grub_strlen (p) < format1)
+!                 write_fill (' ', format1 - grub_strlen (p));
+
+!               write_str (p);
+
+!               if (rightfill && grub_strlen (p) < format1)
+!                 write_fill (' ', format1 - grub_strlen (p));
+!             }
+!             else
+!             {
+!               if (!rightfill && format2 < format1)
+!                 write_fill (' ', format1 - format2);
+!
+!               if ( grub_strlen (p) < format2)
+!                 {
+!                   if ( format2 <= format1)
+!                     write_fill (' ', format2 - grub_strlen (p));
+!                   else
+!                     write_fill (' ', format1 - grub_strlen (p));
+!                 }
+!
+!               write_str_limit (p, format2);
+!
+!               if (rightfill && format2 < format1)
+!                 write_fill (' ', format1 - format2);
+!             }
+          }
+            else
+          write_str ("(null)");
+--- 843,855 ----
+            p = va_arg (args, char *);
+            if (p)
+          {
+!           if (!rightfill && grub_strlen (p) < format1)
+!             write_fill (zerofill, format1 - grub_strlen (p));
+
+!           write_str (p);
+
+!           if (rightfill && grub_strlen (p) < format1)
+!             write_fill (zerofill, format1 - grub_strlen (p));
+          }
+            else
+          write_str ("(null)");
+
+###############end of diff
+
+######start of test case
+int main()
+{
+    typedef int (*printf_ptr)(char const *str, ...);
+    printf_ptr p;
+    if(getenv("GRUB_PRINTF"))
+    {
+        printf("using grub_printf\n");
+        p = grub_printf;
+    }
+    else
+    {
+        printf("using printf\n");
+        p = printf;
+    }
+    p("##%4.2d##\n",1);
+    p("##%4.2d##\n",12);
+    p("##%4.2d##\n",123);
+    p("##%4.2d##\n",1234);
+    p("##%4.2d##\n",12345);
+    p("##%3.3d##\n",12);
+    p("##%3.3d##\n",123);
+    p("##%3.3d##\n",1234);
+    p("##%2.4d##\n",12345);
+    p("##%2.4d##\n",1234);
+    p("##%2.4d##\n",123);
+    p("##%2.4d##\n",12);
+    p("##%2.4d##\n",1);
+    p("##%.0d##\n",0);
+    p("##%.0d##\n",1);
+    p("##%4.2s##\n","1");
+    p("##%4.2s##\n","12");
+    p("##%4.2s##\n","123");
+    p("##%4.2s##\n","1234");
+    p("##%4.2s##\n","12345");
+    p("##%3.3s##\n","12");
+    p("##%3.3s##\n","123");
+    p("##%3.3s##\n","1234");
+    p("##%2.4s##\n","12345");
+    p("##%2.4s##\n","1234");
+    p("##%2.4s##\n","123");
+    p("##%2.4s##\n","12");
+    p("##%2.4s##\n","1");
+    return 0;
+}
+
+------=_Part_33310_13620362.1218995918088
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div dir="ltr">Hi<br><br>I have implemented precision formatting support in grub_printf. Following is the diff (of kern/misc.c)<br><br>Thanks<br>Deepak<br><br>###############start of diff<br>*** kern/misc.c&nbsp;&nbsp;&nbsp; 2008-08-18 04:46:36.000000000 +0530<br>
+
+--- /home/deepakv/orig/grub2-1.96+20080724/kern/misc.c&nbsp;&nbsp;&nbsp; 2008-06-16 06:12:48.000000000 +0530<br>***************<br>*** 565,572 ****<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *p++ = (d &gt; 9) ? d + &#39;a&#39; - 10 : d + &#39;0&#39;;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; while (n /= base);<br>
+
+-&nbsp;&nbsp; if ( p == str)<br>-&nbsp;&nbsp;&nbsp;&nbsp; *p++ = &#39;0&#39;;<br>&nbsp;&nbsp;&nbsp; *p = 0;<br>&nbsp; <br>&nbsp;&nbsp;&nbsp; grub_reverse (str);<br>--- 565,570 ----<br>***************<br>*** 682,693 ****<br>&nbsp; &nbsp;&nbsp;&nbsp; write_char (*s++);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp; <br>-&nbsp;&nbsp; void write_str_limit (const char *s, int count)<br>
+
+-&nbsp;&nbsp;&nbsp;&nbsp; {<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; while (*s &amp;&amp; count--)<br>- &nbsp;&nbsp;&nbsp; write_char (*s++);<br>-&nbsp;&nbsp;&nbsp;&nbsp; }<br>- <br>&nbsp;&nbsp;&nbsp; void write_fill (const char ch, int n)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int i;<br>--- 680,685 ----<br>***************<br>*** 704,711 ****<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char tmp[32];<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char *p;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; unsigned int format1 = 0;<br>! &nbsp;&nbsp;&nbsp; &nbsp; unsigned int format2 = 1;<br>! &nbsp;&nbsp;&nbsp; &nbsp; grub_bool_t format2_default = TRUE;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char zerofill = &#39; &#39;;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; int rightfill = 0;<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; int n;<br>--- 696,702 ----<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char tmp[32];<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char *p;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; unsigned int format1 = 0;<br>! &nbsp;&nbsp;&nbsp; &nbsp; unsigned int format2 = 3;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; char zerofill = &#39; &#39;;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; int rightfill = 0;<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; int n;<br>***************<br>*** 723,737 ****<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; while (*p &amp;&amp; grub_isdigit (*p))<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; p++;<br>&nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp; if (p &gt; fmt || *p == &#39;.&#39;)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; char s[p - fmt + 1];<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_strncpy (s, fmt, p - fmt);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s[p - fmt] = 0;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (s[0] == &#39;0&#39;)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; zerofill = &#39;0&#39;;<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (p - fmt)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; format1 = grub_strtoul (s, 0, 10);<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fmt = p;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (*p &amp;&amp; *p == &#39;.&#39;)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>--- 714,727 ----<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; while (*p &amp;&amp; grub_isdigit (*p))<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; p++;<br>&nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp; if (p &gt; fmt)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; char s[p - fmt + 1];<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_strncpy (s, fmt, p - fmt);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s[p - fmt] = 0;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (s[0] == &#39;0&#39;)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; zerofill = &#39;0&#39;;<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; format1 = grub_strtoul (s, 0, 10);<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fmt = p;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (*p &amp;&amp; *p == &#39;.&#39;)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>***************<br>*** 747,755 ****<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; format2 = grub_strtoul (fstr, 0, 10);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fmt = p;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+
+- &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; else<br>- &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; format2 = 0;<br>- &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; format2_default = FALSE;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>&nbsp; <br>--- 737,742 ----<br>***************<br>*** 790,806 ****<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; n = va_arg (args, int);<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; grub_itoa (tmp, c, n);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( format2 == 0 &amp;&amp; grub_strcmp (tmp, &quot;0&quot;) == 0)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; break;<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( grub_strlen (tmp) &gt; format2)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; format2 = grub_strlen (tmp);<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (! rightfill &amp;&amp; format2 &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - format2);<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( grub_strlen (tmp) &lt; format2)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (&#39;0&#39;, format2 - grub_strlen (tmp));<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_str (tmp);<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (rightfill &amp;&amp; format2 &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - format2);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case &#39;c&#39;:<br>--- 777,787 ----<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; n = va_arg (args, int);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; grub_itoa (tmp, c, n);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (! rightfill &amp;&amp; grub_strlen (tmp) &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - grub_strlen (tmp));<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_str (tmp);<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (rightfill &amp;&amp; grub_strlen (tmp) &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - grub_strlen (tmp));<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case &#39;c&#39;:<br>
+
+***************<br>*** 862,895 ****<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; p = va_arg (args, char *);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (p)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; if ( format2_default )<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (!rightfill &amp;&amp; grub_strlen (p) &lt; format1)<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format1 - grub_strlen (p));<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_str (p);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (rightfill &amp;&amp; grub_strlen (p) &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format1 - grub_strlen (p));<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; else<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (!rightfill &amp;&amp; format2 &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format1 - format2);<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( grub_strlen (p) &lt; format2)<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( format2 &lt;= format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format2 - grub_strlen (p));<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format1 - grub_strlen (p));<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>! <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_str_limit (p, format2);<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (rightfill &amp;&amp; format2 &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_fill (&#39; &#39;, format1 - format2);<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_str (&quot;(null)&quot;);<br>--- 843,855 ----<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; p = va_arg (args, char *);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (p)<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; if (!rightfill &amp;&amp; grub_strlen (p) &lt; format1)<br>
+
+! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - grub_strlen (p));<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; write_str (p);<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; if (rightfill &amp;&amp; grub_strlen (p) &lt; format1)<br>! &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_fill (zerofill, format1 - grub_strlen (p));<br>
+
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else<br>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; write_str (&quot;(null)&quot;);<br><br>###############end of diff<br><br>######start of test case<br>int main()<br>{<br>&nbsp;&nbsp;&nbsp; typedef int (*printf_ptr)(char const *str, ...);<br>
+
+&nbsp;&nbsp;&nbsp; printf_ptr p;<br>&nbsp;&nbsp;&nbsp; if(getenv(&quot;GRUB_PRINTF&quot;))<br>&nbsp;&nbsp;&nbsp; {<br>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; printf(&quot;using grub_printf\n&quot;);<br>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; p = grub_printf;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; else<br>&nbsp;&nbsp;&nbsp; {<br>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; printf(&quot;using printf\n&quot;);<br>
+
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; p = printf;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2d##\n&quot;,1);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2d##\n&quot;,12);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2d##\n&quot;,123);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2d##\n&quot;,1234);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2d##\n&quot;,12345);<br>
+
+&nbsp;&nbsp;&nbsp; p(&quot;##%3.3d##\n&quot;,12);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%3.3d##\n&quot;,123);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%3.3d##\n&quot;,1234);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4d##\n&quot;,12345);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4d##\n&quot;,1234);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4d##\n&quot;,123);<br>
+
+&nbsp;&nbsp;&nbsp; p(&quot;##%2.4d##\n&quot;,12);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4d##\n&quot;,1);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%.0d##\n&quot;,0);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%.0d##\n&quot;,1);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2s##\n&quot;,&quot;1&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2s##\n&quot;,&quot;12&quot;);<br>
+
+&nbsp;&nbsp;&nbsp; p(&quot;##%4.2s##\n&quot;,&quot;123&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2s##\n&quot;,&quot;1234&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%4.2s##\n&quot;,&quot;12345&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%3.3s##\n&quot;,&quot;12&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%3.3s##\n&quot;,&quot;123&quot;);<br>
+
+&nbsp;&nbsp;&nbsp; p(&quot;##%3.3s##\n&quot;,&quot;1234&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4s##\n&quot;,&quot;12345&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4s##\n&quot;,&quot;1234&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4s##\n&quot;,&quot;123&quot;);<br>&nbsp;&nbsp;&nbsp; p(&quot;##%2.4s##\n&quot;,&quot;12&quot;);<br>
+
+&nbsp;&nbsp;&nbsp; p(&quot;##%2.4s##\n&quot;,&quot;1&quot;);<br>&nbsp;&nbsp;&nbsp; return 0;<br>}<br></div>
+
+------=_Part_33310_13620362.1218995918088--
 
 
