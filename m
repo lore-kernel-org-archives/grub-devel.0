@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUkFR-0000A2-Em
-	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 11:32:53 -0400
+	id 1KUkI6-0001be-Rg
+	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 11:35:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUkFP-00005e-9A
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:32:51 -0400
+	id 1KUkI5-0001bE-K2
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:35:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUkFN-0008Td-K2
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:32:50 -0400
-Received: from [199.232.76.173] (port=55905 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUkFN-0008TV-Bc
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:32:49 -0400
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:1708)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KUkFM-0000eW-RS
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:32:49 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7HFWiTE090603
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 17:32:45 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KUkI3-0001b2-C5
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:35:36 -0400
+Received: from [199.232.76.173] (port=42675 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUkI3-0001az-81
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:35:35 -0400
+Received: from aybabtu.com ([69.60.117.155]:58782)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KUkI2-0001M5-N2
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 11:35:34 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KUk9W-0007Up-9V
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 17:26:46 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KUkGp-0002jN-2V
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 17:34:19 +0200
+Date: Sun, 17 Aug 2008 17:34:19 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48a80c3d.2c012c0a.0a0b.1ed7SMTPIN_ADDED@mx.google.com>
-	<2093CDE06674414C9544AAF40891DAA5@hp2003>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 17 Aug 2008 17:36:51 +0200
-In-Reply-To: <2093CDE06674414C9544AAF40891DAA5@hp2003> (y. volta's message of
-	"Sun, 17 Aug 2008 21:17:39 +0800")
-Message-ID: <873al31wmk.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080817153419.GB9696@thorin>
+References: <1218648926.9951.12.camel@fz.local> <87ljz021w9.fsf@xs4all.nl>
+	<1218654844.10474.13.camel@fz.local> <87zlngyszj.fsf@xs4all.nl>
+	<1218699584.4065.26.camel@fz.local> <87r68syqeo.fsf@xs4all.nl>
+	<20080814175415.GA5614@thorin> <1218899178.4036.3.camel@fz.local>
+	<20080817150708.GC9153@thorin> <1218986647.4080.19.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] romfs support for Grub2
+Content-Disposition: inline
+In-Reply-To: <1218986647.4080.19.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,28 +54,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Aug 2008 15:32:51 -0000
+X-List-Received-Date: Sun, 17 Aug 2008 15:35:38 -0000
 
-"y.volta" <y.volta@gmail.com> writes:
+On Sun, Aug 17, 2008 at 05:24:07PM +0200, Felix Zielcke wrote:
+> Am Sonntag, den 17.08.2008, 17:07 +0200 schrieb Robert Millan:
+> > > fz:~# update-grub
+> > >         error: out of disk
+> > >         error: out of disk
+> > >         Updating /boot/grub/grub.cfg ...
+> > 
+> > This just means someone is reporting this error and shouldn't.  It's a bug.
+> > 
+> Hi Robert,
+> 
+> Marco already said on IRC before I even send the mail that the error
+> shouldn't be displayed if a dmraid is detected on it.
+> Maybe too complicated and the error shouldn't be shown at all.
 
-> thanks bean, for your suggestion. I'm not famliar with GNU coding, so, would 
-> you please show me some links to learn? especially the indent style.
-> and, this patch is just a work-able one, so, i'd like to improve it.
->
-> for the legancy romfs patch, you can get it from savannah:
-> http://savannah.gnu.org/bugs/?864
+Hiding errors is a very bad practice.  And hiding them because the output
+is ugly or because something is reporting false positives is even worse
+IMHO.
 
-Please make sure you write all code yourself.  If you have questions
-about this, please contact me directly off-list (I will not read my
-email the next few days, though...)
+This "out of disk" sounds like a false positive indeed.  It's a bug,
+somewhere.  Something is handling errors in a place where this particular
+error shouldn't be reported.  Maybe it should handle them somewhere else,
+or maybe they should be handled selectively.
 
-> btw. it is better if some one can introduce the framework of grub2, this would
-> reduce the difficulty of study the grub2. ;-)
+> The error won't be shown on real GRUB anyway.
 
-You can have a look at the wiki and ask questions :-)
+Why not?
 
---
-Marco
+> Maybe just grub-install and update-grub should be a little changed to
+> supress repeating the errors that much, i.e. not on every grub-probe
+> run?
 
+That's difficult to archieve due to current design, but sounds to me as
+a minor problem in comparison with what we had before.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
