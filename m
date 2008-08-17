@@ -1,51 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUiH5-0006vq-ND
-	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 09:26:27 -0400
+	id 1KUiNQ-00037e-6a
+	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 09:33:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUiH4-0006vT-Ay
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:26:26 -0400
+	id 1KUiNO-00037T-WF
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:32:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUiH2-0006v0-RV
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:26:26 -0400
-Received: from [199.232.76.173] (port=48623 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUiH2-0006ux-Mm
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:26:24 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:30577)
+	id 1KUiNN-00037H-S3
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:32:58 -0400
+Received: from [199.232.76.173] (port=34101 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUiNN-00037E-OK
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:32:57 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:57282)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KUiH2-0006YD-85
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:26:24 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so692010tia.10
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 06:26:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=SvVLBmWCz16aUzuPFE+c2BjGhkkbkXKk/eL8hq1nf7o=;
-	b=XQulig3kG83m2PwaZS5Q+2URZJKoBg+ClPbLvmV5KUtWkH6SCDtsqcqgsjdOPZvOf9
-	Mf6zzKz8GRERCAj2lVPfiqr7Ml9H+JyBsgQ7608fgsVr/oc3HA4SdoYYoNVCaKtYkELa
-	OGQygESdUEF8/zjfs4GFCJTPySL2NCelxiF1A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=U6ZHhnt+6RynLfQhg/CrTz5VXi6q3z0Gni2TueMcfrBKqBFVbzgo2Axsjyt7e1UUlF
-	+fSgaLUgjlVyASU+0rPPgko21hbxxAuGgBnqO/s02L1S0sYAEJ8F4pk+WWDcakoS5yqS
-	WVapN7rJV5xnI1piFqjZKsV/LyJfuFs7LSYtA=
-Received: by 10.110.103.5 with SMTP id a5mr4517331tic.2.1218979582439;
-	Sun, 17 Aug 2008 06:26:22 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 17 Aug 2008 06:26:22 -0700 (PDT)
-Message-ID: <ca0f59980808170626k38c6523ft33592859cb9fbfd6@mail.gmail.com>
-Date: Sun, 17 Aug 2008 21:26:22 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	(envelope-from <fzielcke@z-51.de>) id 1KUiNN-0008TY-6f
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 09:32:57 -0400
+Received: from [85.180.60.24] (e180060024.adsl.alicedsl.de [85.180.60.24])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1KUiNB0L0r-0001aF; Sun, 17 Aug 2008 15:32:45 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <2093CDE06674414C9544AAF40891DAA5@hp2003>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 References: <48a80c3d.2c012c0a.0a0b.1ed7SMTPIN_ADDED@mx.google.com>
 	<2093CDE06674414C9544AAF40891DAA5@hp2003>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Content-Type: text/plain
+Date: Sun, 17 Aug 2008 15:32:50 +0200
+Message-Id: <1218979970.4080.10.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/Ee/4tx2rjpKNfWtuG4C5Xz+pp2BrjJnBlyQx
+	b+9HxdA+4fVOSjaIlox0KhHmotK/VaGNf+w1ix78ddvamWdcDr
+	IPbTmjmP60zYeW5gAqfqN4dEofBpFTZ
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: [PATCH] romfs support for Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,27 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Aug 2008 13:26:26 -0000
+X-List-Received-Date: Sun, 17 Aug 2008 13:32:59 -0000
 
-On Sun, Aug 17, 2008 at 9:17 PM, y.volta <y.volta@gmail.com> wrote:
->
-> thanks bean, for your suggestion. I'm not famliar with GNU coding, so, would
+Hello,
+
+Am Sonntag, den 17.08.2008, 21:17 +0800 schrieb y.volta:
+> thanks bean, for your suggestion. I'm not famliar with GNU coding, so, would 
 > you please show me some links to learn? especially the indent style.
-> and, this patch is just a work-able one, so, i'd like to improve it.
->
-> for the legancy romfs patch, you can get it from savannah:
-> http://savannah.gnu.org/bugs/?864
->
-> btw. it is better if some one can introduce the framework of grub2, this would
-> reduce the difficulty of study the grub2. ;-)
 
-Hi,
+I'm not Bean but I can tell you what I was told as I started to
+constribute to GRUB
 
-Here are some information about coding style:
+If you send a patch it's always better to make a changelog entry too for
+it.
+
+Use the GNU Coding Standards as the manual and existing ChangeLog and
+source code as examples :)
+
+First link arethe general GNU Coding Standards, which GRUB has to obey
+as a GNU project, so that means you have to obey it too
+
+Second one is a page on the Wiki which is more abotu the GRUB specific
+things.
+
+http://www.gnu.org/prep/standards/html_node/index.html
 
 http://grub.enbug.org/CodingStyle
 
--- 
-Bean
 
 
