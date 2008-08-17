@@ -1,52 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUlXz-0006pQ-LK
-	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 12:56:07 -0400
+	id 1KUlaV-0007No-4O
+	for mharc-grub-devel@gnu.org; Sun, 17 Aug 2008 12:58:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUlXx-0006pC-HV
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:56:05 -0400
+	id 1KUlaT-0007MU-TQ
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:58:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUlXu-0006ou-UC
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:56:04 -0400
-Received: from [199.232.76.173] (port=48582 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUlXu-0006or-Qy
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:56:02 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:60767)
+	id 1KUlaS-0007M1-I8
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:58:41 -0400
+Received: from [199.232.76.173] (port=52811 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KUlaS-0007Ly-EG
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:58:40 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:62405)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KUlXu-0006HN-Bt
-	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:56:02 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so711182tia.10
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 09:55:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=pZcaSXeDBfPAkCnKCNRLX7nvvAgbYsChHoPhniXwOCY=;
-	b=t2DvZtkZJoYq7Lj2x1rd7OhO1fTh0+jm2aYkS+gQIF+XSNGqqADq2Oi7W7VwU8TqbM
-	KiJynTtdogXnHi9D/7HeFtvO/2s1ds0zRiG39FT4Lu4ZPauoBMvGchYt7yKC40lxRccq
-	itqGrqq4JyAH+hqJqjqCRSbmn5ITT4K61EOSI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=aaeRk1p2yN07w5v3k/ZEVKvWNTLSf7LRAnUyEPXEIFC1HuyA7C5LgggvnrP3eP8AMn
-	0T8C82kWR0nx2T3zqyvZVj8EzX5DMlgN9zl07CqNgOnIEha9P642njtpaJFtfW51jFBW
-	+PkogrPtzPJiQ5eozuYiRskoxT6k73ve9N0BM=
-Received: by 10.110.57.6 with SMTP id f6mr4666745tia.35.1218992159441;
-	Sun, 17 Aug 2008 09:55:59 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 17 Aug 2008 09:55:59 -0700 (PDT)
-Message-ID: <ca0f59980808170955n19b11c79m61cd3ff54829f4de@mail.gmail.com>
-Date: Mon, 18 Aug 2008 00:55:59 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48A80BF9.3090000@nic.fi>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-References: <23656916.573861217512511895.JavaMail.chaac@nic.fi>
-	<48A80BF9.3090000@nic.fi>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Move assembly code out of the kernel
+	(envelope-from <fzielcke@z-51.de>) id 1KUlaR-0006xD-QO
+	for grub-devel@gnu.org; Sun, 17 Aug 2008 12:58:40 -0400
+Received: from [85.180.60.24] (e180060024.adsl.alicedsl.de [85.180.60.24])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KUlaQ2VM1-0008OH; Sun, 17 Aug 2008 18:58:38 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080817163733.GB10862@thorin>
+References: <1218654844.10474.13.camel@fz.local> <87zlngyszj.fsf@xs4all.nl>
+	<1218699584.4065.26.camel@fz.local> <87r68syqeo.fsf@xs4all.nl>
+	<20080814175415.GA5614@thorin> <1218899178.4036.3.camel@fz.local>
+	<20080817150708.GC9153@thorin> <1218986647.4080.19.camel@fz.local>
+	<20080817153419.GB9696@thorin> <1218988023.4080.31.camel@fz.local>
+	<20080817163733.GB10862@thorin>
+Content-Type: text/plain
+Date: Sun, 17 Aug 2008 18:58:44 +0200
+Message-Id: <1218992324.4080.43.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18Zi0mgyueSivisoBLMenV/DHxPPzmgdLijbZV
+	x7ownjhwvHb7aJEYN0antFD/qOiWuYNRUhlmH9XrMRsid6GP+r
+	KkW9Z5YlkzTpmA5P/yWA7UKAI+dIqol
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [RFC] change grub_print_error to use stderr for the utils
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,34 +49,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Aug 2008 16:56:05 -0000
+X-List-Received-Date: Sun, 17 Aug 2008 16:58:42 -0000
 
-On Sun, Aug 17, 2008 at 7:31 PM, Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wro=
-te:
-> chaac@nic.fi wrote:
->> I have made generic function that does basically the same thing for bios
->> service 0x10 (video). In that modification you prepare registers
->> structure that will be configured during real mode switching. I am yet
->> to commit it for review, but I think it would be more generic way to do
->> this. When I come back from my holiday I will commit the code for review=
-.
->>
->> So please wait a bit before committing this :)
+Am Sonntag, den 17.08.2008, 18:37 +0200 schrieb Robert Millan:
+> 
+> If I understood correctly, nvidia's is a _software_ RAID solution which is
+> implemented in Linux, in BIOS and in Windows (via non-native drivers), and
+> is marketed as if it were hardware RAID.
 
-Hi,
+Bah normally I even say myself to this `fake hardware RAID'.
+But yes, this is neither a real hardware RAID controller nor like real
+software RAID like mdraid on Linux.
 
-I'm thinking perhaps we can make it more generic and support multiple
-INT in one function. One way to do this is not use INT, but retrieve
-the address from IVT and do a far call. On return, pop the flag on
-stack. This would also make it easily to support far call, In that
-case, we just don't pop the flag.
+> Anyway, this doesn't answer the question on where is this "out of disk"
+> error issued, and why.
 
-I also notice that you do the protected/real mode switch in
-grub_bioscall_int10h, why not use the prot_to_real and real_to_prot ?
-If you need to keep the value of %eax, you can store it in a structure
-and pass it using other register like %ecx.
+This is just from grub-probe -vv / where / is even on my IDE disk.
 
---=20
-Bean
+/home/fz/grub/grub2-1.96+20080816/kern/disk.c:368: Reading `hd1,2'...
+/home/fz/grub/grub2-1.96+20080816/kern/disk.c:375: Read out of range:
+sector 0x100f9b45 (out of disk).
+/home/fz/grub/grub2-1.96+20080816/kern/disk.c:312: Closing `hd1,2'.
+/home/fz/grub/grub2-1.96+20080816/partmap/pc.c:143: partition 2: flag
+0x0, type 0x0, start 0x0, len 0x0
+/home/fz/grub/grub2-1.96+20080816/partmap/pc.c:143: partition 3: flag
+0x0, type 0x0, start 0x0, len 0x0
+/home/fz/grub/grub2-1.96+20080816/kern/disk.c:312: Closing `hd1'.
+error: out of disk
+
+> > Oh I should have said in my case.
+> > The BIOS presents GRUB only one (hd0) for the combined 2 disks.
+> 
+> Ah, I see.  Sounds like a very nasty situation.  We'll probably need special
+> logic at install time to sort this out?  At least, just to skip raid.mod
+> inclussion and use UUIDs for the rest.
+
+Yes not very easy.
+
+> Anyway, how is this related to the "out of disk" error?
+
+The partiton table is for both disks.
+It says there are 160 GB, but grub-probe sees only 2 80 GB one.
+
+> > error: out of disk
+> > Installation finished. No error reported.
+> 
+> This "No error reported" seems to assume non-critical errors aren't
+> possible.  How about we remove that part of the message?
+
+Yes, would be at least better and I don't have yet a different idea.
+
 
 
