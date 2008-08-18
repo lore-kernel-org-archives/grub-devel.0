@@ -1,57 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KUxfN-0005Om-Oq
-	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 01:52:33 -0400
+	id 1KV0Yu-0002KC-Uc
+	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KUxfL-0005Oa-JF
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 01:52:31 -0400
+	id 1KV0Ys-0002Iv-Tk
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KUxfJ-0005OJ-9O
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 01:52:31 -0400
-Received: from [199.232.76.173] (port=46990 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KUxfJ-0005OB-3i
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 01:52:29 -0400
-Received: from ti-out-0910.google.com ([209.85.142.188]:42493)
+	id 1KV0Yr-0002IC-PK
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:02 -0400
+Received: from [199.232.76.173] (port=36172 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KV0Yr-0002I5-9Y
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:01 -0400
+Received: from zoltar.telenet-ops.be ([195.130.132.57]:59235)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <y.volta@gmail.com>) id 1KUxfI-0007CX-Sr
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 01:52:29 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so831653tia.10
-	for <grub-devel@gnu.org>; Sun, 17 Aug 2008 22:52:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:from:to:references
-	:in-reply-to:subject:date:mime-version:content-type
-	:content-transfer-encoding:x-priority:x-msmail-priority:x-mailer
-	:x-mimeole; bh=GAVOlCEOzkWxxntW4bSJfQ63rPqmjWoRV0uLSZ8c3U8=;
-	b=H9SzYAicybC+1GD0jgXCmvHGe4xhwR/f62E1fxGcWmXdGxXxtm477O108stYhmh736
-	JtiC98WzvLsbxBKsJTF47fR3B4WCQP2NRmr3qQ/BTk9kz2u/jxh3JRnMhJY9QcMKJrNt
-	EgYv4Q+iaPho+htH0KBLZR0kaA5aWfUJ3a6S0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:from:to:references:in-reply-to:subject:date:mime-version
-	:content-type:content-transfer-encoding:x-priority:x-msmail-priority
-	:x-mailer:x-mimeole;
-	b=uAOuVrLRfGYmgfG7ZQ+7EZ0I+K5iJF02zQLlfDbrRlp+e1tnenqzMLXpp1O9hjfOUM
-	i9uqEZ+O0k2kHz6z0PJWsEmKc5eGBJptQ2rbn29HjVVqsy94OkHWuDw4sVLtF6PIB92P
-	o73pxsGsGVLZifk8oup9oHhz0J/7PSVMQYbtA=
-Received: by 10.110.15.19 with SMTP id 19mr5282097tio.59.1219038746804;
-	Sun, 17 Aug 2008 22:52:26 -0700 (PDT)
-Received: from WINSERVER2008 ( [221.219.27.117])
-	by mx.google.com with ESMTPS id b4sm7118662tic.14.2008.08.17.22.52.24
-	(version=SSLv3 cipher=RC4-MD5); Sun, 17 Aug 2008 22:52:25 -0700 (PDT)
-Message-ID: <EEA0EFE4174B493DBCFE29E1E32C3B5D@WINSERVER2008>
-From: "y.volta" <y.volta@gmail.com>
-To: <grub-devel@gnu.org>
-References: <48a90783.0a0c360a.5d62.ffffbddfSMTPIN_ADDED@mx.google.com>
-In-Reply-To: <48a90783.0a0c360a.5d62.ffffbddfSMTPIN_ADDED@mx.google.com>
-Date: Mon, 18 Aug 2008 13:52:11 +0800
+	(envelope-from <guy.forssman@telenet.be>) id 1KV0Yr-0005ZL-J9
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:01 -0400
+Received: from nocme1bl6.telenet-ops.be (nocme1bl6.telenet-ops.be
+	[195.130.136.40])
+	by zoltar.telenet-ops.be (Postfix) with ESMTP id 64C0140EA
+	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 10:57:59 +0200 (CEST)
+Received: from nocme1bl6.telenet-ops.be (localhost.localdomain [127.0.0.1])
+	by nocme1bl6.telenet-ops.be (Postfix) with ESMTP id 608F647E6F
+	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 10:57:59 +0200 (CEST)
+From: "Guy Forssman" <guy.forssman@telenet.be>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Importance: Normal
+Sensitivity: Normal
+Message-ID: <W49770318989831219049879@nocme1bl6.telenet-ops.be>
+X-Originating-IP: [193.191.219.80]
+X-Forwarded-For: [10.120.17.55]
+Date: Mon, 18 Aug 2008 08:57:59 +0000
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="iso-8859-1";
-	reply-type=original
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Windows Mail 6.0.6001.18000
-X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: USB Support 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re:  [PATCH] cleanup in EFI Linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,45 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Aug 2008 05:52:31 -0000
+X-List-Received-Date: Mon, 18 Aug 2008 08:58:03 -0000
 
-Hi,
+Hi Robert,
 
-    Great work!
+I don't have real apple gear, but I can boot already EFI on a GPT partition on my PC laptop....
+If you would like me tot test, please tell me how to proceed
 
-    BTW. Did you know there is an existing Grub2 USB project from coreboot?
+Guy Forssman
+>----- Oorspronkelijk bericht -----
+>Van: Robert Millan [mailto:rmh@aybabtu.com]
+>Verzonden: zondag, augustus 17, 2008 10:42 PM
+>Aan: grub-devel@gnu.org
+>Onderwerp: Re: [PATCH] cleanup in EFI Linux loader
+>
+>On Sun, Aug 17, 2008 at 10:35:38PM +0200, Robert Millan wrote:
+>> -  grub_printf ("   [Linux-EFI, setup=0x%x, size=0x%x]\n",
+>> +  grub_printf ("   [Linux, setup=0x%x, size=0x%x]\n",
+>
+>I looked at the other Linux loaders, and to be consistent this would have to
+>be "Linux-bzImage" instead.  I propose using that then.
+>
+>-- 
+>Robert Millan
+>
+>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+>  how) you may access your data; but nobody's threatening your freedom: we
+>  still allow you to remove your data and not access it at all."
+>
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-y.volta
-
-
-
-> 
-> Lately I have been working on USB support for GRUB 2.  It's not
-> completely ready yet.  The code was only tested on QEMu and supports
-> UHCI, OHCI, USB Mass Storage and HID.  Most likely it will not
-> immediately work on real hardware.  But please test and report if you
-> want to be sure ;-)
-> 
-> You can download a tarball of GRUB 2 with USB included or a patch
-> here:
-> 
-> http://mgerards.net/grub/
-> 
-> You can read more about this here:
-> 
-> http://grub.enbug.org/USBSupport
-> 
-> Stuff I will yet have to do:
-> 
-> - Implement EHCI support
-> - Cleanup
-> - Improve error handling
-> - Test on real hardware :-)
-> - Make it possible to add and remove devices on the fly
-> 
-> --
-> Marco
-> 
 
 
 
