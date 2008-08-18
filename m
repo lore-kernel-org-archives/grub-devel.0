@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KV0Yu-0002KC-Uc
-	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:04 -0400
+	id 1KV1s4-0002X5-Sd
+	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 06:21:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KV0Ys-0002Iv-Tk
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:02 -0400
+	id 1KV1s0-0002WM-Qn
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 06:21:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KV0Yr-0002IC-PK
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:02 -0400
-Received: from [199.232.76.173] (port=36172 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KV0Yr-0002I5-9Y
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:01 -0400
-Received: from zoltar.telenet-ops.be ([195.130.132.57]:59235)
+	id 1KV1rw-0002VU-No
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 06:21:51 -0400
+Received: from [199.232.76.173] (port=50398 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KV1rv-0002VA-TQ
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 06:21:48 -0400
+Received: from ironport2-out.pppoe.ca ([206.248.154.182]:14160
+	helo=ironport2-out.teksavvy.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <guy.forssman@telenet.be>) id 1KV0Yr-0005ZL-J9
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 04:58:01 -0400
-Received: from nocme1bl6.telenet-ops.be (nocme1bl6.telenet-ops.be
-	[195.130.136.40])
-	by zoltar.telenet-ops.be (Postfix) with ESMTP id 64C0140EA
-	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 10:57:59 +0200 (CEST)
-Received: from nocme1bl6.telenet-ops.be (localhost.localdomain [127.0.0.1])
-	by nocme1bl6.telenet-ops.be (Postfix) with ESMTP id 608F647E6F
-	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 10:57:59 +0200 (CEST)
-From: "Guy Forssman" <guy.forssman@telenet.be>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-Importance: Normal
-Sensitivity: Normal
-Message-ID: <W49770318989831219049879@nocme1bl6.telenet-ops.be>
-X-Originating-IP: [193.191.219.80]
-X-Forwarded-For: [10.120.17.55]
-Date: Mon, 18 Aug 2008 08:57:59 +0000
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+	(envelope-from <ian_bruce@fastmail.fm>) id 1KV1rv-00070u-2u
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 06:21:47 -0400
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AqkHAG/qqEhMCrld/2dsb2JhbACLHoVoonuBWIEV
+X-IronPort-AV: E=Sophos;i="4.32,228,1217822400"; d="scan'208";a="25605267"
+Received: from 76-10-185-93.dsl.teksavvy.com (HELO localhost) ([76.10.185.93])
+	by ironport2-out.teksavvy.com with ESMTP; 18 Aug 2008 06:21:44 -0400
+Date: Mon, 18 Aug 2008 03:28:08 -0700
+From: ian_bruce@fastmail.fm
+To: grub-devel@gnu.org
+Message-Id: <20080818032808.fab28c69.ian_bruce@fastmail.fm>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re:  [PATCH] cleanup in EFI Linux loader
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: don't scan floppy disks for LVM or RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,42 +42,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Aug 2008 08:58:03 -0000
+X-List-Received-Date: Mon, 18 Aug 2008 10:21:54 -0000
 
-Hi Robert,
+Bean wrote:
 
-I don't have real apple gear, but I can boot already EFI on a GPT partition on my PC laptop....
-If you would like me tot test, please tell me how to proceed
+> Just like raid, lvm needs to scan all device. I think this is caused
+> when it try to open (fd0), and fails. The grub_errno is not cleared,
+> it's carried out and cause the rescue shell. I think we can improve
+> the test of (fd0) so that it won't appear in machine that don' t have
+> floppy, or reset grub_errno in lvm scan code when error occurs.
 
-Guy Forssman
->----- Oorspronkelijk bericht -----
->Van: Robert Millan [mailto:rmh@aybabtu.com]
->Verzonden: zondag, augustus 17, 2008 10:42 PM
->Aan: grub-devel@gnu.org
->Onderwerp: Re: [PATCH] cleanup in EFI Linux loader
->
->On Sun, Aug 17, 2008 at 10:35:38PM +0200, Robert Millan wrote:
->> -  grub_printf ("   [Linux-EFI, setup=0x%x, size=0x%x]\n",
->> +  grub_printf ("   [Linux, setup=0x%x, size=0x%x]\n",
->
->I looked at the other Linux loaders, and to be consistent this would have to
->be "Linux-bzImage" instead.  I propose using that then.
->
->-- 
->Robert Millan
->
->  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->  how) you may access your data; but nobody's threatening your freedom: we
->  still allow you to remove your data and not access it at all."
->
->
->_______________________________________________
->Grub-devel mailing list
->Grub-devel@gnu.org
->http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
 
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=495049
+
+
+--- grub2/disk/lvm.c.orig	2008-08-16 03:00:30.000000000 -0700
++++ grub2/disk/lvm.c	2008-08-16 06:07:43.000000000 -0700
+@@ -221,10 +221,15 @@
+   struct grub_lvm_vg *vg;
+   struct grub_lvm_pv *pv;
+   
++  if (name[0]=='f' && name[1]=='d')
++    return 0;
++
+   disk = grub_disk_open (name);
+   if (!disk)
+     return 0;
+ 
++  grub_dprintf ("lvm", "Scanning (%s) for LVM devices\n", name);
++
+   /* Search for label. */
+   for (i = 0; i < GRUB_LVM_LABEL_SCAN_SECTORS; i++)
+     {
+--- grub2/disk/raid.c.orig	2008-08-16 03:00:30.000000000 -0700
++++ grub2/disk/raid.c	2008-08-16 06:07:46.000000000 -0700
+@@ -358,12 +358,15 @@
+   struct grub_raid_super_09 sb;
+   struct grub_raid_array *p, *array = NULL;
+ 
+-  grub_dprintf ("raid", "Scanning for RAID devices\n");
++  if (name[0]=='f' && name[1]=='d')
++    return 0;
+ 
+   disk = grub_disk_open (name);
+   if (!disk)
+     return 0;
+ 
++  grub_dprintf ("raid", "Scanning (%s) for RAID devices\n", name);
++
+   /* The sector where the RAID superblock is stored, if available. */
+   size = grub_disk_get_size (disk);
+   sector = GRUB_RAID_NEW_SIZE_SECTORS(size);
 
 
 
