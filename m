@@ -1,53 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KVCRj-0001eF-S4
-	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 17:39:27 -0400
+	id 1KVDXt-000699-2h
+	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 18:49:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KVCRh-0001df-LD
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 17:39:25 -0400
+	id 1KVDXr-00068r-MS
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 18:49:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KVCRg-0001dI-6y
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 17:39:25 -0400
-Received: from [199.232.76.173] (port=52320 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KVCRg-0001dF-0R
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 17:39:24 -0400
-Received: from mammon.gorven.za.net ([78.46.253.195]:49202
-	helo=mail.gorven.za.net) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <michael@gorven.za.net>) id 1KVCRf-0002pf-Di
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 17:39:23 -0400
-Received: from mail.gorven.za.net (localhost [127.0.0.1])
-	by mail.gorven.za.net (Postfix) with ESMTP id 30AA233A4E3
-	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 23:39:20 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
-	:subject:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; s=alpha; bh=AOwGcLXPCL2FN
-	vt84E74+rpnshI=; b=sxOO8RYitFfFWARl1GSCcjQFC2bWHYvdX891QeYo8URh7
-	O+zuDkmE+zISlX+A0t5mp/a8ZRDAyiqL5TnYBm6PwA1ScUd38Sv6uIJRzfsQpId5
-	Ekd91OX1xPjPRa9QMsATHkayYK7YPX1GTlQU4BqBTx40bgpAk8UShC55zJsi8M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
-	:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; q=dns; s=alpha; b=GJbQ/Z7
-	4zMCI9qq80MQ1Jh5wq+ZdoTNXoc9PT2fPc/8S7/1VT20A0k4O32p8jPovb6gHWz+
-	axLu+J1sZ5dd14Ugf4ftWoDMtD+TYLwj79ZfD+mmQTRgXPM5ZigOm6Lc6/xr7x9x
-	z0jiqOiNSXp8KcvutO7XiTOeXbhFRTjC/aCk=
-Received: from molech (dsl-241-99-149.telkomadsl.co.za [41.241.99.149])
-	by mail.gorven.za.net (Postfix) with ESMTPSA id 698D733A4E2
-	for <grub-devel@gnu.org>; Mon, 18 Aug 2008 23:39:19 +0200 (CEST)
-From: Michael Gorven <michael@gorven.za.net>
+	id 1KVDXq-00068W-7G
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 18:49:51 -0400
+Received: from [199.232.76.173] (port=35585 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KVDXq-00068P-4j
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 18:49:50 -0400
+Received: from aybabtu.com ([69.60.117.155]:34993)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KVDXp-0000Sv-TD
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 18:49:50 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KVDPA-0006ib-Gy
+	for grub-devel@gnu.org; Tue, 19 Aug 2008 00:40:52 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KVDWZ-0002r8-Jn
+	for grub-devel@gnu.org; Tue, 19 Aug 2008 00:48:31 +0200
+Date: Tue, 19 Aug 2008 00:48:31 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 18 Aug 2008 23:39:05 +0200
-User-Agent: KMail/1.9.9
-References: <200808091711.07211.michael@gorven.za.net>
-	<200808091911.33481.michael@gorven.za.net>
-	<20080818232354.63535872.dn.tlp@gmx.net>
-In-Reply-To: <20080818232354.63535872.dn.tlp@gmx.net>
+Message-ID: <20080818224831.GB10855@thorin>
+References: <20080817203538.GA27181@thorin> <20080817204201.GA1940@thorin>
+	<48A9A176.4000400@coresystems.de>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart5984390.H5Rzq55d9N";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200808182339.13470.michael@gorven.za.net>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
-Subject: Re: Crypto Patch: Legal Issues
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <48A9A176.4000400@coresystems.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] cleanup in EFI Linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,45 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Aug 2008 21:39:26 -0000
+X-List-Received-Date: Mon, 18 Aug 2008 22:49:51 -0000
 
---nextPart5984390.H5Rzq55d9N
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+On Mon, Aug 18, 2008 at 06:21:10PM +0200, Stefan Reinauer wrote:
+> Robert Millan wrote:
+> > On Sun, Aug 17, 2008 at 10:35:38PM +0200, Robert Millan wrote:
+> >   
+> >> -  grub_printf ("   [Linux-EFI, setup=0x%x, size=0x%x]\n",
+> >> +  grub_printf ("   [Linux, setup=0x%x, size=0x%x]\n",
+> >>     
+> >
+> > I looked at the other Linux loaders, and to be consistent this would have to
+> > be "Linux-bzImage" instead.  I propose using that then
+> What about printing the Linux version number there?
 
-On Monday 18 August 2008 23:23:54 Simon Peter wrote:
-> In the meantime, I've assigned copyright of my work (excluding the AES
-> and RIPEMD implementations) to the FSF. The documents are probably
-> already waiting in my mailbox at home. I'll get the signing done once
-> I'm back home at the end of this month.
+Not bad.  If we do this, I suppose we'll also want to do the same for the
+other Linux loaders.
 
-I assume that I shall need to do this as well. What is the procedure for th=
-is?=20
-I couldn't find anything on the GRUB wiki, and can't find any forms on the=
-=20
-=46SF website.
+What does everyone think?
 
-Michael
+-- 
+Robert Millan
 
-=2D-=20
-http://michael.gorven.za.net
-PGP Key ID 6612FE85
-S/MIME Key ID D33AEB31
-
---nextPart5984390.H5Rzq55d9N
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBIqewBO9SWvWYS/oURAnOeAKCcU5o5pY4yjibtoUZ3XUIOLBdfjQCdHcKX
-+d/6utLV+pD1AwyM087N02A=
-=Y6c+
------END PGP SIGNATURE-----
-
---nextPart5984390.H5Rzq55d9N--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
