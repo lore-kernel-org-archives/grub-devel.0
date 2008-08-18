@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KV63g-0008Ip-GC
-	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 10:50:12 -0400
+	id 1KV6IZ-0001PR-Np
+	for mharc-grub-devel@gnu.org; Mon, 18 Aug 2008 11:05:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KV63e-0008HO-88
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 10:50:10 -0400
+	id 1KV6IX-0001PF-Sx
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 11:05:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KV63c-0008G8-8y
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 10:50:09 -0400
-Received: from [199.232.76.173] (port=43559 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KV63c-0008Fy-5p
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 10:50:08 -0400
-Received: from aybabtu.com ([69.60.117.155]:37360)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KV63b-00053h-IJ
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 10:50:07 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KV5uw-0002dp-CK
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 16:41:10 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KV62F-0007gW-J1
-	for grub-devel@gnu.org; Mon, 18 Aug 2008 16:48:43 +0200
-Date: Mon, 18 Aug 2008 16:48:43 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KV6IX-0001Oh-8j
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 11:05:33 -0400
+Received: from [199.232.76.173] (port=33586 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KV6IW-0001Oe-U7
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 11:05:32 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:58548)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KV6IW-0000fv-7l
+	for grub-devel@gnu.org; Mon, 18 Aug 2008 11:05:32 -0400
+Received: from [85.180.25.71] (e180025071.adsl.alicedsl.de [85.180.25.71])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KV6IJ1gB1-0005Kh; Mon, 18 Aug 2008 17:05:19 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080818144843.GA29502@thorin>
-References: <20080724161840.GA24143@thorin>
-	<20080724141331.5d8256b5@gibibit.com>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="azLHFNyN32YCQGCU"
-Content-Disposition: inline
-In-Reply-To: <20080724141331.5d8256b5@gibibit.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: gfxterm distinction between fg color and cursor color
+In-Reply-To: <1218748505.10393.13.camel@fz.local>
+References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
+	<1218277583.9301.6.camel@fz.local> <489EEAC5.4080209@jejik.com>
+	<1218471512.6939.19.camel@fz.local> <1218735245.8950.10.camel@fz.local>
+	<20080814180353.GC5614@thorin> <1218742324.10393.8.camel@fz.local>
+	<20080814203856.GA23307@thorin>  <1218748505.10393.13.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-PrPs1GiFoR3NCsR8N5uc"
+Date: Mon, 18 Aug 2008 17:05:26 +0200
+Message-Id: <1219071926.4569.57.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX19dG1zfOAnjvEw1KeXT3+oPwJUeA7RfBAt9G1a
+	/q0ei3li2Uok2pjLbuWbuomJx9gGoF2zB9MW5dHh0IbO2oy2zE
+	s7tjnmRZm7xL97dtVt46HFKpW8409sO
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] Grub2 cannot find LVM volume groups with a dash (-) in
+	the name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,93 +48,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Aug 2008 14:50:10 -0000
+X-List-Received-Date: Mon, 18 Aug 2008 15:05:34 -0000
 
 
---azLHFNyN32YCQGCU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--=-PrPs1GiFoR3NCsR8N5uc
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Jul 24, 2008 at 02:13:31PM -0700, Colin D Bennett wrote:
-> On Thu, 24 Jul 2008 18:18:40 +0200
-> Robert Millan <rmh@aybabtu.com> wrote:
-> 
-> > Why does gfxterm make a distinction between foreground color and
-> > cursor color?  Do we really want this?
-> > 
-> > Currently, the variable-based hooks for changing colors have no
-> > effect in cursor color because of this.
-> > 
-> > How about supressing separate handling of cursor color, and simply
-> > use the foreground color to draw it?
-> > 
-> > Or maybe it'd be better to have setcolor() set cursor color
-> > implicitly?
-> 
-> I think it would probably be fine to simply use the foreground color as
-> the cursor color.
+Am Donnerstag, den 14.08.2008, 23:15 +0200 schrieb Felix Zielcke:
+> So I made now the getroot.diff new without indenting the whole switch
+> block by 2 spaces.
 
-Well, it took me a while but I finally got a minute to do this.  Here's the
-patch.
+Thanks to Marco and Emacs, I know now that the `case' on `switch' is a
+special case :)
+GCS isn't talking about this and I just assumed on seeing it that it's
+wrong without bothering to look at other code :)
 
--- 
-Robert Millan
+Thanks to Robert for the idea to make one of the variables a macro.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+So the difference between this and last are:
 
---azLHFNyN32YCQGCU
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="cursor_color.diff"
+I used Emacs instead of vi :D
+j and k are swapped
+new k is now #define
+l is const
 
-2008-08-18  Robert Millan  <rmh@aybabtu.com>
+Changelog (in attached file) is still the same
 
-	* term/gfxterm.c (DEFAULT_CURSOR_COLOR): Remove.
-	(struct grub_virtual_screen): Remove `cursor_color'.
-	(grub_virtual_screen_setup): Remove `virtual_screen.cursor_color'
-	initialization.
-	(write_cursor): Use `virtual_screen.fg_color' to draw cursor.
+--=-PrPs1GiFoR3NCsR8N5uc
+Content-Disposition: attachment; filename=getroot.diff
+Content-Type: text/x-patch; name=getroot.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Index: term/gfxterm.c
+2008-08-14  Felix Zielcke  <fzielcke@z-51.de>
+
+	* util/getroot.c: Include <config.h>.
+	(grub_util_get_grub_dev): Rewritten to use asprintf for mdraid devices,
+	added support for /dev/md/N devices and handles LVM double dash
+	escaping.
+
+Index: util/getroot.c
 ===================================================================
---- term/gfxterm.c	(revision 1820)
-+++ term/gfxterm.c	(working copy)
-@@ -42,7 +42,6 @@
- #define DEFAULT_STANDARD_COLOR  0x07
- #define DEFAULT_NORMAL_COLOR    0x07
- #define DEFAULT_HIGHLIGHT_COLOR 0x70
--#define DEFAULT_CURSOR_COLOR	0x07
+--- util/getroot.c	(Revision 1807)
++++ util/getroot.c	(Arbeitskopie)
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
  
- struct grub_dirty_region
- {
-@@ -100,7 +99,6 @@ struct grub_virtual_screen
-   /* Color settings.  */
-   grub_video_color_t fg_color;
-   grub_video_color_t bg_color;
--  grub_video_color_t cursor_color;
++#include <config.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <string.h>
+@@ -407,58 +408,47 @@ grub_util_get_grub_dev (const char *os_d
+   switch (grub_util_get_dev_abstraction (os_dev))
+     {
+     case GRUB_DEV_ABSTRACTION_LVM:
+-      grub_dev = xmalloc (strlen (os_dev) - 12 + 1);
  
-   /* Text buffer for virtual screen.  Contains (columns * rows) number
-      of entries.  */
-@@ -219,8 +217,6 @@ grub_virtual_screen_setup (unsigned int 
-   
-   set_term_color (virtual_screen.term_color);
+-      strcpy (grub_dev, os_dev + 12);
++      {
++	unsigned char i, j, k, l;
  
--  virtual_screen.cursor_color = grub_video_map_color (DEFAULT_CURSOR_COLOR);
+-      break;
++	grub_dev = xmalloc (strlen (os_dev) - strlen ("/dev/mapper/") + 1);
++
++	j = sizeof ("/dev/mapper/") -1;
++	l = strlen (os_dev) - j + 1;
++	  
++	for (i = 0, k = 0; i < l; i++)
++	  {
++	    grub_dev[k] = os_dev[j + i];
++	    k++;
++	    if (os_dev[j + i] == '-' && os_dev[j + i + 1] == '-')
++	      i++;
++	  }
++      }
++
++    break;
+ 
+     case GRUB_DEV_ABSTRACTION_RAID:
+-      grub_dev = xmalloc (20);
+ 
+       if (os_dev[7] == '_' && os_dev[8] == 'd')
+ 	{
+-	  const char *p;
 -
-   grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
+ 	  /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
+-	  int i;
+-
+-	  grub_dev[0] = 'm';
+-	  grub_dev[1] = 'd';
+-	  i = 2;
+-	  
+-	  p = os_dev + 9;
+-	  while (*p >= '0' && *p <= '9')
+-	    {
+-	      grub_dev[i] = *p;
+-	      i++;
+-	      p++;
+-	    }
  
-   return grub_errno;
-@@ -709,7 +705,7 @@ write_cursor (void)
-   width = virtual_screen.char_width;
-   height = 2;
+-	  if (*p == '\0')
+-	    grub_dev[i] = '\0';
+-	  else if (*p == 'p')
+-	    {
+-	      p++;
+-	      grub_dev[i] = ',';
+-	      i++;
++	  char *p;
  
--  color = virtual_screen.cursor_color;
-+  color = virtual_screen.fg_color;
+-	      while (*p >= '0' && *p <= '9')
+-		{
+-		  grub_dev[i] = *p;
+-		  i++;
+-		  p++;
+-		}
++	  p = strchr (os_dev, 'p');
++	  if (p)
++	    *p = ',';
  
-   /* Render cursor to text layer.  */
-   grub_video_set_active_render_target (text_layer);
+-	      grub_dev[i] = '\0';
+-	    }
+-	  else
+-	    grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
++	  asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md_d") - 1);
+ 	}
+       else if (os_dev[7] >= '0' && os_dev[7] <= '9')
+ 	{
+-	  memcpy (grub_dev, os_dev + 5, 7);
+-	  grub_dev[7] = '\0';
++	  asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md") - 1);
++	}
++      else if (os_dev[7] == '/' && os_dev[8] >= '0' && os_dev[8] <= '9')
++	{
++	  asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md/") - 1);
+ 	}
+       else
+ 	grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
 
---azLHFNyN32YCQGCU--
+--=-PrPs1GiFoR3NCsR8N5uc--
+
 
 
