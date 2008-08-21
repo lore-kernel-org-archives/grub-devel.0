@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KW9UF-00070J-Pu
-	for mharc-grub-devel@gnu.org; Thu, 21 Aug 2008 08:41:59 -0400
+	id 1KWA15-00061D-CD
+	for mharc-grub-devel@gnu.org; Thu, 21 Aug 2008 09:15:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KW9UE-00070A-LM
-	for grub-devel@gnu.org; Thu, 21 Aug 2008 08:41:58 -0400
+	id 1KWA13-00060F-8B
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 09:15:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KW9UB-0006ze-A7
-	for grub-devel@gnu.org; Thu, 21 Aug 2008 08:41:58 -0400
-Received: from [199.232.76.173] (port=34548 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KW9UB-0006zb-4J
-	for grub-devel@gnu.org; Thu, 21 Aug 2008 08:41:55 -0400
-Received: from arnold.marlboro.edu ([206.192.68.78]:51175)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1KW9UA-0003ys-NE
-	for grub-devel@gnu.org; Thu, 21 Aug 2008 08:41:54 -0400
-Received: from [192.168.0.102] (71-10-234-12.dhcp.oxfr.ma.charter.com
-	[71.10.234.12])
-	by arnold.marlboro.edu (Postfix) with ESMTP id 0EC6A179536
-	for <grub-devel@gnu.org>; Thu, 21 Aug 2008 08:41:44 -0400 (EDT)
-Message-ID: <48AD6287.4090208@isaac.cedarswampstudios.org>
-Date: Thu, 21 Aug 2008 08:41:43 -0400
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
-MIME-Version: 1.0
+	id 1KWA10-0005ye-0L
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 09:15:52 -0400
+Received: from [199.232.76.173] (port=54099 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KWA0y-0005yQ-Oi
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 09:15:48 -0400
+Received: from aybabtu.com ([69.60.117.155]:49756)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KWA0y-0003hx-HB
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 09:15:48 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KW9s2-0004Xi-Ai
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 15:06:34 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KW9za-00045Y-Cv
+	for grub-devel@gnu.org; Thu, 21 Aug 2008 15:14:22 +0200
+Date: Thu, 21 Aug 2008 15:14:22 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48AC105D.20604@isaac.cedarswampstudios.org>
-	<ca0f59980808200619v237d3e53m800a1534c301f0a5@mail.gmail.com>
-In-Reply-To: <ca0f59980808200619v237d3e53m800a1534c301f0a5@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-MailScanner-Watermark: 1219927304.32161@BUMOYNe1sMjutBHg/X8L1A
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-MailScanner-ID: 0EC6A179536.BE604
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-0.717,
-	required 6, autolearn=disabled, BAYES_00 -2.60, RCVD_IN_PBL 0.91,
-	RCVD_IN_SORBS_DUL 0.88, RDNS_DYNAMIC 0.10)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: EFI report w/ linux 2.6.26.2
+Message-ID: <20080821131422.GA15592@thorin>
+References: <1219266086.4903.37.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1219266086.4903.37.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] fix for a memleak in grub_ntfs_mount
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,23 +50,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Aug 2008 12:41:59 -0000
+X-List-Received-Date: Thu, 21 Aug 2008 13:15:53 -0000
 
-Bean wrote:
-> Hi,
+On Wed, Aug 20, 2008 at 11:01:26PM +0200, Felix Zielcke wrote:
+> 2008-08-20  Felix Zielcke  <fzielcke@z-51.de>
 > 
-> Please take a look at the wiki page and see if you can make graphic
-> work by following the instructions:
+> 	* fs/ntfs.c (grub_ntfs_mount): Fix a memory leak. 
 > 
-> http://grub.enbug.org/TestingOnMacbook
+> Index: fs/ntfs.c
+> ===================================================================
+> --- fs/ntfs.c	(Revision 1822)
+> +++ fs/ntfs.c	(Arbeitskopie)
+> @@ -850,6 +850,7 @@ fail:
+>      {
+>        free_file (&data->mmft);
+>        free_file (&data->cmft);
+> +      grub_free (data);
+>      }
+>    return 0;
+>  }
 
-sorry I feel a little busy right now, and I'd have to figure 
-out how to kick those agp modules out of the initrd too.
+Looks fine to me.
 
-By the way, why doesn't AGP work in EFI mode? (Does Linux 
-currently not know how to initialize it without getting BIOS 
-help? Or something else?)
+-- 
+Robert Millan
 
--Isaac
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
