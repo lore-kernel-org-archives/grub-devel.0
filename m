@@ -1,36 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KWYSo-0004CI-6D
-	for mharc-grub-devel@gnu.org; Fri, 22 Aug 2008 11:22:10 -0400
+	id 1KWedD-0003YF-Bk
+	for mharc-grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KWYSl-00048c-IB
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 11:22:07 -0400
+	id 1KWedB-0003Wl-RQ
+	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KWYSi-00043a-OI
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 11:22:06 -0400
-Received: from [199.232.76.173] (port=48313 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KWYSi-00043Q-H5
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 11:22:04 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:58259
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KWYSi-0002JE-6m
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 11:22:04 -0400
-Received: from pinux (86.81.221.87.dynamic.jazztel.es [87.221.81.86])
-	by mail.pina.cat (Postfix) with ESMTP id D489E288FBA13
-	for <grub-devel@gnu.org>; Fri, 22 Aug 2008 17:22:02 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 427D618351; Fri, 22 Aug 2008 17:22:01 +0200 (CEST)
-Date: Fri, 22 Aug 2008 17:22:01 +0200
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1KWedA-0003VD-9C
+	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:17 -0400
+Received: from [199.232.76.173] (port=51799 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KWedA-0003V5-1X
+	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:16 -0400
+Received: from zero.voxel.net ([69.9.191.6]:36719)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mike@flyn.org>) id 1KWedA-000468-7u
+	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:16 -0400
+Received: from [192.168.0.102] (nc-76-6-122-239.dhcp.embarqhsd.net
+	[76.6.122.239])
+	by zero.voxel.net (Postfix) with ESMTP id 1F483175BD52
+	for <grub-devel@gnu.org>; Fri, 22 Aug 2008 17:56:55 -0400 (EDT)
+Mime-Version: 1.0 (Apple Message framework v753.1)
+Content-Transfer-Encoding: 7bit
+Message-Id: <D66EB55D-9B5F-443D-BFBC-55A159876879@flyn.org>
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080822152201.GA6647@pina.cat>
-References: <20080821195144.GA17536@pina.cat> <20080822125635.GB20330@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080822125635.GB20330@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+From: "W. Michael Petullo" <mike@flyn.org>
+Date: Fri, 22 Aug 2008 17:56:52 -0400
+X-Mailer: Apple Mail (2.753.1)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [Wishlist] Better warning if grub.cfg not found
+Subject: Modifying GRUB to read DMI data
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,55 +40,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Aug 2008 15:22:07 -0000
+X-List-Received-Date: Fri, 22 Aug 2008 21:57:18 -0000
 
+I am interested in modifying GRUB to read DMI data from my BIOS  
+(i.e., the data dmidecode reads). The SMBIOS specification seems to  
+state that the Plug-n-Play function interface is deprecated while the  
+table-based interface requires a processor running in 32- or 64-bit  
+protected mode. Does anyone know where I could find information on a  
+non-deprecated method to read DMI data while in real mode?
 
-Hello,
-
-On Aug/22/2008, Robert Millan wrote:
-> On Thu, Aug 21, 2008 at 09:51:44PM +0200, Carles Pina i Estany wrote:
-> > 
-> > Hello,
-> > 
-> > Doing some tests with Grub2 and qemu I've made a mistake that Grub (I
-> > think) could warn me better.
-> > 
-> > The mistake is that I didn't have a grub.cfg file (well, I had but in
-> > the wrong place). 
-> > 
-> > The Grub2 feedback for a standard user it's just flickering (I think
-> > that Grub2 paints the menu) and after that shows the command line.
-> > 
-> > I would expect a warning, before the command line or in the command line
-> > screen informing user that grub.cfg has not been found in the expected
-> > place.
-> 
-> Agreed.  Can you fix this?  Also, it shouldn't bother to draw the menu
-> if it isn't going to use it for anything.
-
-I will take a look. I'm not familiar with this Grub code part and on
-next week I will be some days away. But it's not an urgent issue.
-
-> > I'm doing the Grub2 imagine file using grub-mkrescue.
-> > 
-> > Should already grub-mkrescue warn if grub.cfg is not there? (at least if
-> > using overlay option). I could take a look if grub-mkrescue should do
-> > it.
-> 
-> AFAICT, this problem is in GRUB itself, and shouldn't affect what
-> grub-mkrescue does.
-
-I think that it's a Grub issue and not grub-mkrescue issue.
-
-One this is done (fixing Grub) we could fix the utilities. If
-grub-mkrescue knows that Grub will not have a grub.cfg, it's nice to
-warn the user (could save time). Of course, then, what happends if
-grub.cfg exists but it's not valid? Should grub-mkrescue parse it?
-
-Anyway, I will take a look to fix Grub before other things.
-
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
+Mike
 
 
