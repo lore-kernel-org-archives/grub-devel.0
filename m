@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KWedD-0003YF-Bk
-	for mharc-grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:19 -0400
+	id 1KWqAu-0004I6-Ky
+	for mharc-grub-devel@gnu.org; Sat, 23 Aug 2008 06:16:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KWedB-0003Wl-RQ
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:17 -0400
+	id 1KWqAs-0004Gm-W9
+	for grub-devel@gnu.org; Sat, 23 Aug 2008 06:16:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KWedA-0003VD-9C
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:17 -0400
-Received: from [199.232.76.173] (port=51799 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KWedA-0003V5-1X
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:16 -0400
-Received: from zero.voxel.net ([69.9.191.6]:36719)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mike@flyn.org>) id 1KWedA-000468-7u
-	for grub-devel@gnu.org; Fri, 22 Aug 2008 17:57:16 -0400
-Received: from [192.168.0.102] (nc-76-6-122-239.dhcp.embarqhsd.net
-	[76.6.122.239])
-	by zero.voxel.net (Postfix) with ESMTP id 1F483175BD52
-	for <grub-devel@gnu.org>; Fri, 22 Aug 2008 17:56:55 -0400 (EDT)
-Mime-Version: 1.0 (Apple Message framework v753.1)
-Content-Transfer-Encoding: 7bit
-Message-Id: <D66EB55D-9B5F-443D-BFBC-55A159876879@flyn.org>
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: "W. Michael Petullo" <mike@flyn.org>
-Date: Fri, 22 Aug 2008 17:56:52 -0400
-X-Mailer: Apple Mail (2.753.1)
+	id 1KWqAr-0004Ga-EW
+	for grub-devel@gnu.org; Sat, 23 Aug 2008 06:16:49 -0400
+Received: from [199.232.76.173] (port=54512 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KWqAr-0004GX-6T
+	for grub-devel@gnu.org; Sat, 23 Aug 2008 06:16:49 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:41289
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1KWqAq-0008PD-Qk
+	for grub-devel@gnu.org; Sat, 23 Aug 2008 06:16:49 -0400
+Received: from pinux (unknown [77.210.133.134])
+	by mail.pina.cat (Postfix) with ESMTP id 29459288F30C3
+	for <grub-devel@gnu.org>; Sat, 23 Aug 2008 12:16:47 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id C12761B03D; Sat, 23 Aug 2008 12:16:42 +0200 (CEST)
+Date: Sat, 23 Aug 2008 12:16:42 +0200
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20080823101642.GA21564@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Modifying GRUB to read DMI data
+Subject: GRUB_CONSOLE_KEY_NPAGE/PPAGE codes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,15 +41,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Aug 2008 21:57:18 -0000
+X-List-Received-Date: Sat, 23 Aug 2008 10:16:51 -0000
 
-I am interested in modifying GRUB to read DMI data from my BIOS  
-(i.e., the data dmidecode reads). The SMBIOS specification seems to  
-state that the Plug-n-Play function interface is deprecated while the  
-table-based interface requires a processor running in 32- or 64-bit  
-protected mode. Does anyone know where I could find information on a  
-non-deprecated method to read DMI data while in real mode?
 
-Mike
+Hello,
+
+I started to play with GRUB_TERM_PPAGE/NPAGE in normal/menu.c and I've
+had a problem: they was working in opposite way than I've expected.
+
+Tracing the problem deeper than swapping GRUB_TERM_PPAGE constant by
+GRUB_TERM_NPAGE, I have found that this values comes from
+GRUB_CONSOLE_KEY_NPAGE.
+
+Let's define: NPAGE (next page) = PGDN (PG DOWN). PPAGE (previous page)
+= PGUP (PG UP).  Is this assumption correct?
+
+There is quite much places in Grub2 code that defines:
+#define GRUB_CONSOLE_KEY_NPAGE          0x4900
+#define GRUB_CONSOLE_KEY_PPAGE          0x5100
+
+Googling for these codes, I've found that they are usually defined in
+opposite way:
+#define 	KEY_PGUP   0x4900
+#define 	KEY_PGDN   0x5100
+
+All other codes matches.
+
+If this is correct, a bit later I will prepare a patch to swap 0x4900
+and 0x5100 where it's needed.
+
+Am I missing something?
+
+Thanks,
+
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
