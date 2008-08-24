@@ -1,51 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXHPo-0008LU-8Y
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:04 -0400
+	id 1KXHT9-0001EX-RF
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 11:25:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXHPm-0008Kr-0C
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:02 -0400
+	id 1KXHT8-0001EF-FW
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:25:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXHPk-0008KW-Iy
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:01 -0400
-Received: from [199.232.76.173] (port=44887 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXHPk-0008KT-CJ
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:00 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:29420)
+	id 1KXHT6-0001Do-Vp
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:25:30 -0400
+Received: from [199.232.76.173] (port=44947 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXHT6-0001Dh-Sd
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:25:28 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:57493)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KXHPj-0007Su-On
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:00 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so687002tia.10
-	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 08:21:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=ipKdRoOXI01f7lm0VQbgrHaZJJbXbsBQ/sLiayLh2bc=;
-	b=K4hhigJmCHGVT2SfFLxWawq5iJefUm2w+rQTQ/GOaU8tKe376YbFjSz80u8G9vO6gw
-	y01e0KiW+OJjkNIcxcuIs48k56QqsXJP3aPvj94uZsjbPD580iVTxr+cr35E7eZ/4Y/L
-	tHqyGK0+TBTukjbukrbyHAN69kvRnhA4HjZ1w=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=W2+b1/fWEMR4u+KeVWC+O36d4/DVo7oprvp/SMQLgIL1ckVLqHSX+T7ldKjEHFKY8q
-	+3h5sXp0V5Rj2z9Q405VmcgixO3z5jPKAOD5Y2D6CEa/eix+Q9LbWmLxJnZoBAYGl3ZH
-	cHunuimuJG6vKlFSUE2/GJNhDj37hu+gBYXDI=
-Received: by 10.110.109.12 with SMTP id h12mr3801795tic.34.1219590717072;
-	Sun, 24 Aug 2008 08:11:57 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 24 Aug 2008 08:11:57 -0700 (PDT)
-Message-ID: <ca0f59980808240811w1fe2a926t601c2d97487561fc@mail.gmail.com>
-Date: Sun, 24 Aug 2008 23:11:57 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1219582113.4801.8.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	(envelope-from <fzielcke@z-51.de>) id 1KXHT6-0007we-BT
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:25:28 -0400
+Received: from [85.180.57.8] (e180057008.adsl.alicedsl.de [85.180.57.8])
+	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
+	id 0MKxQS-1KXHT41zC7-0000Vc; Sun, 24 Aug 2008 17:25:26 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980808240811w1fe2a926t601c2d97487561fc@mail.gmail.com>
 References: <ca0f59980808230711t2fdabb4ev448f2851c7e77222@mail.gmail.com>
 	<48B156D5.4020203@t-online.de> <1219582113.4801.8.camel@fz.local>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+	<ca0f59980808240811w1fe2a926t601c2d97487561fc@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 24 Aug 2008 17:25:25 +0200
+Message-Id: <1219591525.4801.10.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/a8LseygIwvSlfm72OZmNqLoTiD0kQtX4s7ND
+	QQoJiOub7RA5Y7yanabvS7jxkvTHxZ9U4Mj0/Lf/ozcCIC+qr4
+	51y1LE9U8tuQa4nLzXXMG9nqEUiXSjl
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: [PATCH] Mingw support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,25 +46,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 15:22:02 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 15:25:30 -0000
 
-On Sun, Aug 24, 2008 at 8:48 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Sonntag, den 24.08.2008, 14:40 +0200 schrieb Christian Franke:
->
->> I would suggest to add AC_CHECK_FUNC(asprintf) to configure.
->> asprintf() is a GNU extension and not part of C99 or POSIX.
->>
-> See my [RFC] GNU extention topic.
-> There's already in configure.ac a check for #define _GNU_SOURCE which is
-> needed for asprintf to be defined.
-> Thugh I don't know much of cygwin/mingw stuff.
+Am Sonntag, den 24.08.2008, 23:11 +0800 schrieb Bean:
+Hi Bean,
 
-Hi,
+> Hi,
+> 
+> I just check, _GNU_SOURCE is defined for mingw, but asprintf is still
+> missing. I guess mingw implementation is not so completed.
 
-I just check, _GNU_SOURCE is defined for mingw, but asprintf is still
-missing. I guess mingw implementation is not so completed.
+Oh sorry I forgot to tell you that you may need to add a `#include
+config.h'
+For my util/getroot.c patch where I use asprintf I had to do it else it
+wasn't defined.
 
--- 
-Bean
 
 
