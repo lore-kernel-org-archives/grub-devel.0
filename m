@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXI4l-0004RF-5O
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 12:04:23 -0400
+	id 1KXI86-0006Zo-F1
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 12:07:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXI4j-0004Pi-3x
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:04:21 -0400
+	id 1KXI85-0006Yn-DR
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:07:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXI4h-0004Nr-Jg
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:04:20 -0400
-Received: from [199.232.76.173] (port=55204 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXI4h-0004Ne-8W
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:04:19 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:37124 helo=jenni2.inet.fi)
+	id 1KXI84-0006Y1-Og
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:07:49 -0400
+Received: from [199.232.76.173] (port=58288 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXI84-0006Xx-MD
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:07:48 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:49995 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KXI4g-00063Y-H1
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:04:18 -0400
+	(envelope-from <chaac@nic.fi>) id 1KXI84-0006wY-4F
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 12:07:48 -0400
 Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
-	id 489066C50114B3DA for grub-devel@gnu.org;
-	Sun, 24 Aug 2008 19:04:14 +0300
-Message-ID: <48B1868A.8050608@nic.fi>
-Date: Sun, 24 Aug 2008 19:04:26 +0300
+	id 489066C50114B9E2 for grub-devel@gnu.org;
+	Sun, 24 Aug 2008 19:07:47 +0300
+Message-ID: <48B18760.8050609@nic.fi>
+Date: Sun, 24 Aug 2008 19:08:00 +0300
 From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
 User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980808230711t2fdabb4ev448f2851c7e77222@mail.gmail.com>	<48B156D5.4020203@t-online.de>
-	<ca0f59980808240712p4decc5e7s22f94e48edf37c7b@mail.gmail.com>
-In-Reply-To: <ca0f59980808240712p4decc5e7s22f94e48edf37c7b@mail.gmail.com>
+References: <20080823101642.GA21564@pina.cat> <48AFE7D1.3020107@nic.fi>
+	<20080824123304.GA4984@pina.cat>
+In-Reply-To: <20080824123304.GA4984@pina.cat>
 X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Mingw support for grub2
+Subject: Re: GRUB_CONSOLE_KEY_NPAGE/PPAGE codes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,13 +43,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 16:04:21 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 16:07:49 -0000
 
-Bean wrote:
-> Yes, it works, although mingw can't use device names like /dev/sda,
-> but it can use windows special name //./PHYSICALDRIVE0.
+Carles Pina i Estany wrote:
+> In the ChangeLog from Grub (not Grub2) I can read:
+> --------
+> 1999-03-13  Gordon Matzigkeit  <gord@trick.fig.org>
+> 
+> [...]
+> 
+>         * shared_src/shared.h (KEY_DELETE): Rename to KEY_DC, for
+>         compatibility with curses.
+>         (KEY_INSERT): Rename to KEY_IC.
+>         (KEY_PGDN): Rename to KEY_NPAGE.
+>         (KEY_PGUP): Rename to KEY_PPAGE.
+> --------
+> 
+> These names are still valid in libncurses5.
 
-That should be with back slashes ('\'). Or is there some hack somewhere
-to support that?
+wtf?!
+
+What idiocy is this ?? Making it really hard for normal people to
+understand what those means. I would go for understandability and not to
+be "compatible" with curses internally... curses terminal driver can use
+what ever it wants.
 
 
