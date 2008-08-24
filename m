@@ -1,36 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXC2Y-0008Jc-Dx
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 05:37:42 -0400
+	id 1KXCTj-0001Ry-Sa
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXC2R-0008Ia-6c
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 05:37:35 -0400
+	id 1KXCTh-0001QO-MS
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXC2M-0008H9-7E
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 05:37:33 -0400
-Received: from [199.232.76.173] (port=36136 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXC2I-0008Gw-R8
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 05:37:29 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:36690 helo=jenni1.inet.fi)
+	id 1KXCTg-0001PS-OD
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:45 -0400
+Received: from [199.232.76.173] (port=58448 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXCTg-0001PA-JH
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:44 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:55792)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KXC2I-0005Pk-Hs
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 05:37:26 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni1.inet.fi (8.5.014)
-	id 488F1534011CC88D for grub-devel@gnu.org;
-	Sun, 24 Aug 2008 12:37:24 +0300
-Message-ID: <48B12BE0.9080303@nic.fi>
-Date: Sun, 24 Aug 2008 12:37:36 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <23656916.573861217512511895.JavaMail.chaac@nic.fi>	<48A80BF9.3090000@nic.fi>
-	<ca0f59980808170955n19b11c79m61cd3ff54829f4de@mail.gmail.com>
-In-Reply-To: <ca0f59980808170955n19b11c79m61cd3ff54829f4de@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Move assembly code out of the kernel
+	(envelope-from <fzielcke@z-51.de>) id 1KXCTf-00010m-SY
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:44 -0400
+Received: from [85.180.57.8] (e180057008.adsl.alicedsl.de [85.180.57.8])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1KXCTQ2PzE-0001ql; Sun, 24 Aug 2008 12:05:28 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: "Jean-Luc Coulon (f5ibh)" <jean-luc.coulon@wanadoo.fr>
+In-Reply-To: <1219341901.4090.69.camel@fz.local>
+References: <1219336815.5591.0@tangerine>
+	<1219338223.4090.50.camel@fz.local> <1219338766.5591.1@tangerine>
+	<1219339864.4090.58.camel@fz.local> <1219341901.4090.69.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-AMDx0FfX6jZBMtzKuglU"
+Date: Sun, 24 Aug 2008 12:05:28 +0200
+Message-Id: <1219572328.4133.14.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1+6ycZimFudJmU0FGtY94MDRI+wdKJBUJSgyPY
+	VbJJBw2Dl5WEb2IPKhgab8uC4NJ3CH0mvooz5VMggvZtBgERdD
+	hX4YAR5XQ/G2fJFRJASptkhBOpRumWe
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [Fwd: Bug#495949: grub-common: grub-probe segfaults]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,52 +46,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 09:37:37 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 10:05:46 -0000
 
-Bean wrote:
-> On Sun, Aug 17, 2008 at 7:31 PM, Vesa J=E4=E4skel=E4inen <chaac@nic.fi>=
- wrote:
->> chaac@nic.fi wrote:
->>> I have made generic function that does basically the same thing for b=
-ios
->>> service 0x10 (video). In that modification you prepare registers
->>> structure that will be configured during real mode switching. I am ye=
-t
->>> to commit it for review, but I think it would be more generic way to =
-do
->>> this. When I come back from my holiday I will commit the code for rev=
-iew.
->>>
->>> So please wait a bit before committing this :)
+
+--=-AMDx0FfX6jZBMtzKuglU
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Thanks very much for your reply
+Jean-Luc please make sure you're subscribed to grub-devel and then
+please reply there.
+If you want you can CC bugs.debian.org but it isn't needed.
+Both Robert and me are actively on grub-devel too.
+We're just not alone there and I don't feel myself able to trace this
+down alone.
+
+It has probable to do with your crypted LVM, but this should never ever
+cause memory corruption
+
+-------- Weitergeleitete Nachricht --------
+> Von: Jean-Luc Coulon (f5ibh) <jean-luc.coulon@wanadoo.fr>
+> Antwort an: Jean-Luc Coulon (f5ibh) <jean-luc.coulon@wanadoo.fr>, 495949@=
+bugs.debian.org
+> An: 495949@bugs.debian.org
+> Kopie: grub-devel@gnu.org
+> Betreff: Bug#495949: grub-common: grub-probe segfaults
+> Datum: Sun, 24 Aug 2008 10:40:45 +0200
 >=20
-> Hi,
+> Hi Felix
 >=20
-> I'm thinking perhaps we can make it more generic and support multiple
-> INT in one function. One way to do this is not use INT, but retrieve
-> the address from IVT and do a far call. On return, pop the flag on
-> stack. This would also make it easily to support far call, In that
-> case, we just don't pop the flag.
+> Le 21.08.2008 17:29:57, Felix Zielcke a =C3=A9crit :
+> >
+> >>=20
+> >> There is no disk *removed*. BUT the device name of the disks
+> >allocated=20
+> >> by the system to the disks is not consistant from one boot to the=20
+> >> other.
+> >Well I mean something like that in `mdadm -Q --detail /dev/md0'=20
+> > output:
+> >
+>=20
+> Today, the disks where affected an other way:
+> - sda and sdb for the raid1 and sdc for the other disk
+> This way, the latest available version of grub-common (20080724) works.
+>=20
+> Attached the output of mdadm -Q -D for each of the arrays.
+>=20
+> Regards
+>=20
+> Jean-Luc
+> _______________________________________________
+> Pkg-grub-devel mailing list
+> Pkg-grub-devel@lists.alioth.debian.org
+> http://lists.alioth.debian.org/mailman/listinfo/pkg-grub-devel
 
-Hmm. I have faint memory that this has been done previously somewhere
-:)... need to think this a bit more.
+--=-AMDx0FfX6jZBMtzKuglU
+Content-Disposition: attachment; filename=md0
+Content-Type: text/plain; name=md0; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> I also notice that you do the protected/real mode switch in
-> grub_bioscall_int10h, why not use the prot_to_real and real_to_prot ?
-> If you need to keep the value of %eax, you can store it in a structure
-> and pass it using other register like %ecx.
+/dev/md0:
+        Version : 00.90
+  Creation Time : Sun Feb 17 17:50:51 2008
+     Raid Level : raid1
+     Array Size : 232832 (227.41 MiB 238.42 MB)
+  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
+   Raid Devices : 2
+  Total Devices : 2
+Preferred Minor : 0
+    Persistence : Superblock is persistent
 
-I wanted it to be easily manageable so I can alter everything in order
-to get it working at the first :)
+    Update Time : Sun Aug 24 10:22:47 2008
+          State : clean
+ Active Devices : 2
+Working Devices : 2
+ Failed Devices : 0
+  Spare Devices : 0
 
-But basically the points were:
-- I needed to put registers to the stack and thus need to differentiate
-esp and ebp.
-- When returning I need to store those registers to structure provided
-by caller.
-- There was no need to "corrupt" stack area with return address, and I
-needed stack for different purpose
+           UUID : 19628d78:d50fb284:cc328929:8db8e0da
+         Events : 0.199
 
-Thanks,
-Vesa J=E4=E4skel=E4inen
+    Number   Major   Minor   RaidDevice State
+       0       8        1        0      active sync   /dev/sda1
+       1       8       17        1      active sync   /dev/sdb1
+
+
+--=-AMDx0FfX6jZBMtzKuglU
+Content-Disposition: attachment; filename=md1
+Content-Type: text/plain; name=md1; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+/dev/md0:
+        Version : 00.90
+  Creation Time : Sun Feb 17 17:50:51 2008
+     Raid Level : raid1
+     Array Size : 232832 (227.41 MiB 238.42 MB)
+  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
+   Raid Devices : 2
+  Total Devices : 2
+Preferred Minor : 0
+    Persistence : Superblock is persistent
+
+    Update Time : Sun Aug 24 10:22:53 2008
+          State : clean
+ Active Devices : 2
+Working Devices : 2
+ Failed Devices : 0
+  Spare Devices : 0
+
+           UUID : 19628d78:d50fb284:cc328929:8db8e0da
+         Events : 0.198
+
+    Number   Major   Minor   RaidDevice State
+       0       8        1        0      active sync   /dev/sda1
+       1       8       17        1      active sync   /dev/sdb1
+
+
+--=-AMDx0FfX6jZBMtzKuglU
+Content-Disposition: attachment; filename=md2
+Content-Type: text/plain; name=md2; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+/dev/md0:
+        Version : 00.90
+  Creation Time : Sun Feb 17 17:50:51 2008
+     Raid Level : raid1
+     Array Size : 232832 (227.41 MiB 238.42 MB)
+  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
+   Raid Devices : 2
+  Total Devices : 2
+Preferred Minor : 0
+    Persistence : Superblock is persistent
+
+    Update Time : Sun Aug 24 10:22:54 2008
+          State : clean
+ Active Devices : 2
+Working Devices : 2
+ Failed Devices : 0
+  Spare Devices : 0
+
+           UUID : 19628d78:d50fb284:cc328929:8db8e0da
+         Events : 0.198
+
+    Number   Major   Minor   RaidDevice State
+       0       8        1        0      active sync   /dev/sda1
+       1       8       17        1      active sync   /dev/sdb1
+
+
+--=-AMDx0FfX6jZBMtzKuglU--
+
 
 
