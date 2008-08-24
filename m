@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXKPu-0006C0-Vo
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 14:34:23 -0400
+	id 1KXNSD-0000NP-FZ
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXKPs-0006A3-L3
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 14:34:20 -0400
+	id 1KXNSA-0000MZ-VQ
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXKPr-00069b-7h
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 14:34:20 -0400
-Received: from [199.232.76.173] (port=38519 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXKPr-00069O-4C
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 14:34:19 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:52721
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KXKPq-00082L-Q8
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 14:34:19 -0400
-Received: from pinux (unknown [77.210.88.177])
-	by mail.pina.cat (Postfix) with ESMTP id 5A16528906543
-	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 20:34:17 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id B9569117E7; Sun, 24 Aug 2008 20:34:10 +0200 (CEST)
-Date: Sun, 24 Aug 2008 20:34:10 +0200
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20080824183410.GA5773@pina.cat>
-References: <20080824130216.GA5808@pina.cat>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080824130216.GA5808@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+	id 1KXNS9-0000MB-Dt
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:54 -0400
+Received: from [199.232.76.173] (port=35806 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXNS9-0000M8-Bf
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:53 -0400
+Received: from zero.voxel.net ([69.9.191.6]:38959)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mike@flyn.org>) id 1KXNS9-00028B-2P
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:53 -0400
+Received: from [192.168.0.102] (nc-76-6-122-239.dhcp.embarqhsd.net
+	[76.6.122.239])
+	by zero.voxel.net (Postfix) with ESMTP id 9568D175BC53
+	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 17:48:52 -0400 (EDT)
+Mime-Version: 1.0 (Apple Message framework v753.1)
+In-Reply-To: <bda1cfca0808240332r1a035d48y3a733151033f5cf2@mail.gmail.com>
+References: <D66EB55D-9B5F-443D-BFBC-55A159876879@flyn.org>
+	<20080823120218.GB29813@thorin>
+	<2B1377C7-7692-419B-885D-A6F96A7CB40A@flyn.org>
+	<bda1cfca0808240332r1a035d48y3a733151033f5cf2@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; delsp=yes; format=flowed
+Message-Id: <C9856E4F-DC01-4064-B923-B5B060A5942F@flyn.org>
+Content-Transfer-Encoding: quoted-printable
+From: "W. Michael Petullo" <mike@flyn.org>
+Date: Sun, 24 Aug 2008 17:48:49 -0400
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.753.1)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Correcting GRUB_CONSOLE_KEY_NPAGE/PPAGE (summary)
+Subject: Re: Modifying GRUB to read DMI data
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,51 +45,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 18:34:21 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 21:48:55 -0000
 
 
-Hello,
+On Aug 24, 2008, at 6:32 AM, Javier Mart=EDn wrote:
 
-On Aug/24/2008, Carles Pina i Estany wrote:
+> 2008/8/24 W. Michael Petullo <mike@flyn.org>:
+>>>> I am interested in modifying GRUB to read DMI data from my BIOS
+>>>> (i.e., the data dmidecode reads). The SMBIOS specification seems to
+>>>> state that the Plug-n-Play function interface is deprecated =20
+>>>> while the
+>>>> table-based interface requires a processor running in 32- or 64-bit
+>>>> protected mode. Does anyone know where I could find information =20
+>>>> on a
+>>>> non-deprecated method to read DMI data while in real mode?
+>>>
+>>> But you just said this can be done by parsing tables in i386 32-=20
+>>> bit mode,
+>>> why not just do that?
+>>>
+>>> Btw, which information do you need to obtain from there?
 
-> ChangeLog:
-> --------
-> 2008-08-24  Carles Pina i Estany  <carles@pina.cat>
-> 
-> 	* include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
-> 	Changed to 0x5100.
-> 	(GRUB_TERM_PPAGE): Changed to 0x4900.
-> 
-> 	* include/grub/sparc64/ieee1275/console.h: Likewise.
-> 
-> 	* include/grub/i386/pc/console.h: Likewise.
-> 
-> 	* include/grub/efi/console.h: Likewise.
-> --------
-> 
-> (this new values are the same used in Grub and also the same that one
-> can find googling for PGUP and PGDN key codes).
-> 
-> If everything is correct, could someone please commit it?
+>> I was under the impression that the DMI tables could be stored =20
+>> above 1MB,
+>> and that these memory locations were not easily accessible when in =20=
 
-summarizing all discussions about this topic (there is three different
-issues):
+>> real
+>> mode.
+>>
+>> I have now found that, at least in my hardware's case, the DMI =20
+>> tables are
+>> below 1MB and easily read. Is this the case for all hardware?
+>>
+>> I have a client that has a piece of hardware that provides an =20
+>> electronic key
+>> via DMI when a physical key is inserted into the device. I am =20
+>> writing a
+>> command that will read that key and store it in GRUB's environment =20=
 
-a) This patch fix the incorrect values of GRUB_TERM_PPAGE/NPAGE. In my
-opinion, can be committed (so, feel free to commit if you think so).
+>> for
+>> Michael Gorven's LUKS module to pick up.
 
-b) The name of PPAGE/NPAGE/IC/... are ncurses based and not very
-intuitive. Discussing if we should change these names in the same
-thread.
+> The environment of a GRUB module is 32-bit pmode - you can "directly"
+> access DMI: why do you need real mode?
 
-c) If it's save merging all places where these macros appears (including
-a new file with the values). Discussing in the same thread.
+I don't need real mode. But, I thought GRUB ran in real mode and =20
+protected mode was not enabled until the kernel enabled it. So, it =20
+looks like this is much more straightforward that I had thought.
 
-I would go patching or not patching these issues one by one or we will
-discuss it forever :-)
+Mike
 
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
 
 
