@@ -1,39 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXCTj-0001Ry-Sa
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:47 -0400
+	id 1KXCtq-0005k0-9C
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 06:32:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXCTh-0001QO-MS
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:45 -0400
+	id 1KXCtl-0005hl-Qv
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:32:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXCTg-0001PS-OD
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:45 -0400
-Received: from [199.232.76.173] (port=58448 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXCTg-0001PA-JH
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:44 -0400
-Received: from moutng.kundenserver.de ([212.227.126.183]:55792)
+	id 1KXCtj-0005g8-Jz
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:32:41 -0400
+Received: from [199.232.76.173] (port=57848 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXCtj-0005fp-89
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:32:39 -0400
+Received: from rv-out-0708.google.com ([209.85.198.250]:25219)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KXCTf-00010m-SY
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:05:44 -0400
-Received: from [85.180.57.8] (e180057008.adsl.alicedsl.de [85.180.57.8])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1KXCTQ2PzE-0001ql; Sun, 24 Aug 2008 12:05:28 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: "Jean-Luc Coulon (f5ibh)" <jean-luc.coulon@wanadoo.fr>
-In-Reply-To: <1219341901.4090.69.camel@fz.local>
-References: <1219336815.5591.0@tangerine>
-	<1219338223.4090.50.camel@fz.local> <1219338766.5591.1@tangerine>
-	<1219339864.4090.58.camel@fz.local> <1219341901.4090.69.camel@fz.local>
-Content-Type: multipart/mixed; boundary="=-AMDx0FfX6jZBMtzKuglU"
-Date: Sun, 24 Aug 2008 12:05:28 +0200
-Message-Id: <1219572328.4133.14.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1+6ycZimFudJmU0FGtY94MDRI+wdKJBUJSgyPY
-	VbJJBw2Dl5WEb2IPKhgab8uC4NJ3CH0mvooz5VMggvZtBgERdD
-	hX4YAR5XQ/G2fJFRJASptkhBOpRumWe
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [Fwd: Bug#495949: grub-common: grub-probe segfaults]
+	(envelope-from <lordhabbit@gmail.com>) id 1KXCti-0005P4-DO
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 06:32:38 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so1163711rvb.6
+	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 03:32:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=hBc8rnvzZSQ/Jhb45kYPbm1EVUulvM+2OdSatzSMd6I=;
+	b=QBxWjcs/klNOez2TLel9mtPVgC1syKsVpuaGJRrAHfeLH9DM8IJYqzhSZPxpqe4SfD
+	4SdT+7oiZNItKKNM4FKtZPwwewXAGR4c71BOhzyby5LuR4WCMUL/VENvq6Sy3+46SsH5
+	j/GOoxarE2BvXMUacnLEl4SPUrw6eglGbKVAM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=gC9qXZdf1tuMgVFfwcn+lVetCnmZiwLKBp/UdeqU7Gq41kg/eqgO0j3JVitikvzd7m
+	9uz5cMQyGhrJ27+GSDTaefMmzMhu8V9rGJGQt1ViJTERbvM3YqiDnSQU96DZxMtU4kkT
+	hqG1iPnO/OCl6YBu+8L4lHJEVWIbTh00bTEYs=
+Received: by 10.141.53.4 with SMTP id f4mr1525542rvk.82.1219573956867;
+	Sun, 24 Aug 2008 03:32:36 -0700 (PDT)
+Received: by 10.140.140.19 with HTTP; Sun, 24 Aug 2008 03:32:36 -0700 (PDT)
+Message-ID: <bda1cfca0808240332r1a035d48y3a733151033f5cf2@mail.gmail.com>
+Date: Sun, 24 Aug 2008 12:32:36 +0200
+From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <2B1377C7-7692-419B-885D-A6F96A7CB40A@flyn.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <D66EB55D-9B5F-443D-BFBC-55A159876879@flyn.org>
+	<20080823120218.GB29813@thorin>
+	<2B1377C7-7692-419B-885D-A6F96A7CB40A@flyn.org>
+X-detected-kernel: by monty-python.gnu.org: Error: [-] ERROR:
+	/var/run/p0f.sock: Connection refused
+Subject: Re: Modifying GRUB to read DMI data
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,154 +61,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 10:05:46 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 10:32:43 -0000
 
-
---=-AMDx0FfX6jZBMtzKuglU
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Thanks very much for your reply
-Jean-Luc please make sure you're subscribed to grub-devel and then
-please reply there.
-If you want you can CC bugs.debian.org but it isn't needed.
-Both Robert and me are actively on grub-devel too.
-We're just not alone there and I don't feel myself able to trace this
-down alone.
-
-It has probable to do with your crypted LVM, but this should never ever
-cause memory corruption
-
--------- Weitergeleitete Nachricht --------
-> Von: Jean-Luc Coulon (f5ibh) <jean-luc.coulon@wanadoo.fr>
-> Antwort an: Jean-Luc Coulon (f5ibh) <jean-luc.coulon@wanadoo.fr>, 495949@=
-bugs.debian.org
-> An: 495949@bugs.debian.org
-> Kopie: grub-devel@gnu.org
-> Betreff: Bug#495949: grub-common: grub-probe segfaults
-> Datum: Sun, 24 Aug 2008 10:40:45 +0200
->=20
-> Hi Felix
->=20
-> Le 21.08.2008 17:29:57, Felix Zielcke a =C3=A9crit :
-> >
-> >>=20
-> >> There is no disk *removed*. BUT the device name of the disks
-> >allocated=20
-> >> by the system to the disks is not consistant from one boot to the=20
-> >> other.
-> >Well I mean something like that in `mdadm -Q --detail /dev/md0'=20
-> > output:
-> >
->=20
-> Today, the disks where affected an other way:
-> - sda and sdb for the raid1 and sdc for the other disk
-> This way, the latest available version of grub-common (20080724) works.
->=20
-> Attached the output of mdadm -Q -D for each of the arrays.
->=20
-> Regards
->=20
-> Jean-Luc
+2008/8/24 W. Michael Petullo <mike@flyn.org>:
+>>> I am interested in modifying GRUB to read DMI data from my BIOS
+>>> (i.e., the data dmidecode reads). The SMBIOS specification seems to
+>>> state that the Plug-n-Play function interface is deprecated while the
+>>> table-based interface requires a processor running in 32- or 64-bit
+>>> protected mode. Does anyone know where I could find information on a
+>>> non-deprecated method to read DMI data while in real mode?
+>>
+>> But you just said this can be done by parsing tables in i386 32-bit mode,
+>> why not just do that?
+>>
+>> Btw, which information do you need to obtain from there?
+>
+> I was under the impression that the DMI tables could be stored above 1MB,
+> and that these memory locations were not easily accessible when in real
+> mode.
+>
+> I have now found that, at least in my hardware's case, the DMI tables are
+> below 1MB and easily read. Is this the case for all hardware?
+>
+> I have a client that has a piece of hardware that provides an electronic key
+> via DMI when a physical key is inserted into the device. I am writing a
+> command that will read that key and store it in GRUB's environment for
+> Michael Gorven's LUKS module to pick up.
+>
+> Mike
+>
+>
 > _______________________________________________
-> Pkg-grub-devel mailing list
-> Pkg-grub-devel@lists.alioth.debian.org
-> http://lists.alioth.debian.org/mailman/listinfo/pkg-grub-devel
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
---=-AMDx0FfX6jZBMtzKuglU
-Content-Disposition: attachment; filename=md0
-Content-Type: text/plain; name=md0; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+The environment of a GRUB module is 32-bit pmode - you can "directly"
+access DMI: why do you need real mode?
 
-/dev/md0:
-        Version : 00.90
-  Creation Time : Sun Feb 17 17:50:51 2008
-     Raid Level : raid1
-     Array Size : 232832 (227.41 MiB 238.42 MB)
-  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
-   Raid Devices : 2
-  Total Devices : 2
-Preferred Minor : 0
-    Persistence : Superblock is persistent
-
-    Update Time : Sun Aug 24 10:22:47 2008
-          State : clean
- Active Devices : 2
-Working Devices : 2
- Failed Devices : 0
-  Spare Devices : 0
-
-           UUID : 19628d78:d50fb284:cc328929:8db8e0da
-         Events : 0.199
-
-    Number   Major   Minor   RaidDevice State
-       0       8        1        0      active sync   /dev/sda1
-       1       8       17        1      active sync   /dev/sdb1
-
-
---=-AMDx0FfX6jZBMtzKuglU
-Content-Disposition: attachment; filename=md1
-Content-Type: text/plain; name=md1; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-/dev/md0:
-        Version : 00.90
-  Creation Time : Sun Feb 17 17:50:51 2008
-     Raid Level : raid1
-     Array Size : 232832 (227.41 MiB 238.42 MB)
-  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
-   Raid Devices : 2
-  Total Devices : 2
-Preferred Minor : 0
-    Persistence : Superblock is persistent
-
-    Update Time : Sun Aug 24 10:22:53 2008
-          State : clean
- Active Devices : 2
-Working Devices : 2
- Failed Devices : 0
-  Spare Devices : 0
-
-           UUID : 19628d78:d50fb284:cc328929:8db8e0da
-         Events : 0.198
-
-    Number   Major   Minor   RaidDevice State
-       0       8        1        0      active sync   /dev/sda1
-       1       8       17        1      active sync   /dev/sdb1
-
-
---=-AMDx0FfX6jZBMtzKuglU
-Content-Disposition: attachment; filename=md2
-Content-Type: text/plain; name=md2; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-/dev/md0:
-        Version : 00.90
-  Creation Time : Sun Feb 17 17:50:51 2008
-     Raid Level : raid1
-     Array Size : 232832 (227.41 MiB 238.42 MB)
-  Used Dev Size : 232832 (227.41 MiB 238.42 MB)
-   Raid Devices : 2
-  Total Devices : 2
-Preferred Minor : 0
-    Persistence : Superblock is persistent
-
-    Update Time : Sun Aug 24 10:22:54 2008
-          State : clean
- Active Devices : 2
-Working Devices : 2
- Failed Devices : 0
-  Spare Devices : 0
-
-           UUID : 19628d78:d50fb284:cc328929:8db8e0da
-         Events : 0.198
-
-    Number   Major   Minor   RaidDevice State
-       0       8        1        0      active sync   /dev/sda1
-       1       8       17        1      active sync   /dev/sdb1
-
-
---=-AMDx0FfX6jZBMtzKuglU--
-
+-Habbit
 
 
