@@ -1,36 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXGbW-0003m1-Ee
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 10:30:06 -0400
+	id 1KXHPo-0008LU-8Y
+	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXGbT-0003l1-S6
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 10:30:04 -0400
+	id 1KXHPm-0008Kr-0C
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXGbQ-0003kV-42
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 10:30:03 -0400
-Received: from [199.232.76.173] (port=34880 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXGbP-0003kR-TE
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 10:29:59 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:54641
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KXGbP-00061W-Dc
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 10:29:59 -0400
-Received: from pinux (unknown [77.210.117.142])
-	by mail.pina.cat (Postfix) with ESMTP id 379E928906543
-	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 16:29:58 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 260D0167EE; Sun, 24 Aug 2008 16:29:44 +0200 (CEST)
-Date: Sun, 24 Aug 2008 16:29:44 +0200
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20080824142944.GA9470@pina.cat>
-References: <20080824130216.GA5808@pina.cat>
+	id 1KXHPk-0008KW-Iy
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:01 -0400
+Received: from [199.232.76.173] (port=44887 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXHPk-0008KT-CJ
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:00 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189]:29420)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KXHPj-0007Su-On
+	for grub-devel@gnu.org; Sun, 24 Aug 2008 11:22:00 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so687002tia.10
+	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 08:21:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=ipKdRoOXI01f7lm0VQbgrHaZJJbXbsBQ/sLiayLh2bc=;
+	b=K4hhigJmCHGVT2SfFLxWawq5iJefUm2w+rQTQ/GOaU8tKe376YbFjSz80u8G9vO6gw
+	y01e0KiW+OJjkNIcxcuIs48k56QqsXJP3aPvj94uZsjbPD580iVTxr+cr35E7eZ/4Y/L
+	tHqyGK0+TBTukjbukrbyHAN69kvRnhA4HjZ1w=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=W2+b1/fWEMR4u+KeVWC+O36d4/DVo7oprvp/SMQLgIL1ckVLqHSX+T7ldKjEHFKY8q
+	+3h5sXp0V5Rj2z9Q405VmcgixO3z5jPKAOD5Y2D6CEa/eix+Q9LbWmLxJnZoBAYGl3ZH
+	cHunuimuJG6vKlFSUE2/GJNhDj37hu+gBYXDI=
+Received: by 10.110.109.12 with SMTP id h12mr3801795tic.34.1219590717072;
+	Sun, 24 Aug 2008 08:11:57 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sun, 24 Aug 2008 08:11:57 -0700 (PDT)
+Message-ID: <ca0f59980808240811w1fe2a926t601c2d97487561fc@mail.gmail.com>
+Date: Sun, 24 Aug 2008 23:11:57 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1219582113.4801.8.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20080824130216.GA5808@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Correcting GRUB_CONSOLE_KEY_NPAGE/PPAGE
+References: <ca0f59980808230711t2fdabb4ev448f2851c7e77222@mail.gmail.com>
+	<48B156D5.4020203@t-online.de> <1219582113.4801.8.camel@fz.local>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Mingw support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,52 +59,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 14:30:04 -0000
+X-List-Received-Date: Sun, 24 Aug 2008 15:22:02 -0000
 
+On Sun, Aug 24, 2008 at 8:48 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+> Am Sonntag, den 24.08.2008, 14:40 +0200 schrieb Christian Franke:
+>
+>> I would suggest to add AC_CHECK_FUNC(asprintf) to configure.
+>> asprintf() is a GNU extension and not part of C99 or POSIX.
+>>
+> See my [RFC] GNU extention topic.
+> There's already in configure.ac a check for #define _GNU_SOURCE which is
+> needed for asprintf to be defined.
+> Thugh I don't know much of cygwin/mingw stuff.
 
 Hi,
 
-I was just thinking now...
-
-On Aug/24/2008, Carles Pina i Estany wrote:
-
-> 	* include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
-> 	Changed to 0x5100.
-> 	(GRUB_TERM_PPAGE): Changed to 0x4900.
-> 
-> 	* include/grub/sparc64/ieee1275/console.h: Likewise.
-> 
-> 	* include/grub/i386/pc/console.h: Likewise.
-> 
-> 	* include/grub/efi/console.h: Likewise.
-
-I was just thinking... is there any reason that we have the same macros
-in 4 different files?
-
-Why not having just a grub/console_scancodes.h: 
-
-#ifndef GRUB_CONSOLE_SCAN_CODES
-
-#define GRUB_CONSOLE_KEY_LEFT           0x4B00
-#define GRUB_CONSOLE_KEY_RIGHT          0x4D00
-#define GRUB_CONSOLE_KEY_UP             0x4800
-#define GRUB_CONSOLE_KEY_DOWN           0x5000
-#define GRUB_CONSOLE_KEY_IC             0x5200
-#define GRUB_CONSOLE_KEY_DC             0x5300
-#define GRUB_CONSOLE_KEY_BACKSPACE      0x0008
-#define GRUB_CONSOLE_KEY_HOME           0x4700
-#define GRUB_CONSOLE_KEY_END            0x4F00
-#define GRUB_CONSOLE_KEY_NPAGE          0x5100
-#define GRUB_CONSOLE_KEY_PPAGE          0x4900
-
-#endif
-
-and include this file from the other 4 files?
-
-Thanks,
+I just check, _GNU_SOURCE is defined for mingw, but asprintf is still
+missing. I guess mingw implementation is not so completed.
 
 -- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
+Bean
 
 
