@@ -1,38 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KXNSD-0000NP-FZ
-	for mharc-grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:57 -0400
+	id 1KXnY5-0003Cr-Sx
+	for mharc-grub-devel@gnu.org; Mon, 25 Aug 2008 21:40:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KXNSA-0000MZ-VQ
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:55 -0400
+	id 1KXnY3-0003Cg-R3
+	for grub-devel@gnu.org; Mon, 25 Aug 2008 21:40:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KXNS9-0000MB-Dt
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:54 -0400
-Received: from [199.232.76.173] (port=35806 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KXNS9-0000M8-Bf
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:53 -0400
-Received: from zero.voxel.net ([69.9.191.6]:38959)
+	id 1KXnY1-0003Bu-5i
+	for grub-devel@gnu.org; Mon, 25 Aug 2008 21:40:43 -0400
+Received: from [199.232.76.173] (port=54735 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KXnY1-0003Br-2X
+	for grub-devel@gnu.org; Mon, 25 Aug 2008 21:40:41 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:4192)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mike@flyn.org>) id 1KXNS9-00028B-2P
-	for grub-devel@gnu.org; Sun, 24 Aug 2008 17:48:53 -0400
-Received: from [192.168.0.102] (nc-76-6-122-239.dhcp.embarqhsd.net
-	[76.6.122.239])
-	by zero.voxel.net (Postfix) with ESMTP id 9568D175BC53
-	for <grub-devel@gnu.org>; Sun, 24 Aug 2008 17:48:52 -0400 (EDT)
-Mime-Version: 1.0 (Apple Message framework v753.1)
-In-Reply-To: <bda1cfca0808240332r1a035d48y3a733151033f5cf2@mail.gmail.com>
-References: <D66EB55D-9B5F-443D-BFBC-55A159876879@flyn.org>
-	<20080823120218.GB29813@thorin>
-	<2B1377C7-7692-419B-885D-A6F96A7CB40A@flyn.org>
-	<bda1cfca0808240332r1a035d48y3a733151033f5cf2@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; delsp=yes; format=flowed
-Message-Id: <C9856E4F-DC01-4064-B923-B5B060A5942F@flyn.org>
-Content-Transfer-Encoding: quoted-printable
-From: "W. Michael Petullo" <mike@flyn.org>
-Date: Sun, 24 Aug 2008 17:48:49 -0400
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.753.1)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Modifying GRUB to read DMI data
+	(envelope-from <y.volta@gmail.com>) id 1KXnY0-00039z-Ae
+	for grub-devel@gnu.org; Mon, 25 Aug 2008 21:40:40 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1100318tia.10
+	for <grub-devel@gnu.org>; Mon, 25 Aug 2008 18:40:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:from:to:references
+	:in-reply-to:subject:date:mime-version:content-type
+	:content-transfer-encoding:x-priority:x-msmail-priority:x-mailer
+	:x-mimeole; bh=fQIOib8XZk1Fj1hcRNixun73WjPWmQSTxWFTkIM6JBI=;
+	b=BzGFAM/VP+fYKeyeeYdfgId9aypOKwRqJIXZlmkSzdHFiW0lj09obi9noOO5wsNixS
+	nvv3dbaX5fKpYWpYdKeD7EbbhbbwPehGOtbfxSzjdjwetsbRe2q4/h8S5OyGuXB6a8YF
+	NSnCKV5Ei2rHv0jnY/EFIDJc51ms4UUif+DXw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:from:to:references:in-reply-to:subject:date:mime-version
+	:content-type:content-transfer-encoding:x-priority:x-msmail-priority
+	:x-mailer:x-mimeole;
+	b=eo/qgjr1LoR2L0/iEDh4f/GncV5rDhQmrZ6F4/j8hZemO8K5PIUCJYQnPe7JWqj8Ma
+	pkIBdWbZaM7r84omPL1Ns26n/uB/GGPYfqsfa8Ogy44nGfqu9SPz17Vkk9jDFtsABLBC
+	Cem23gfW/gLzN6wPmgBq3aOHVIi7wCP/DauI4=
+Received: by 10.110.46.3 with SMTP id t3mr5819674tit.33.1219714834512;
+	Mon, 25 Aug 2008 18:40:34 -0700 (PDT)
+Received: from WINSERVER2008 ( [221.218.24.154])
+	by mx.google.com with ESMTPS id i9sm2431361tid.15.2008.08.25.18.40.32
+	(version=SSLv3 cipher=RC4-MD5); Mon, 25 Aug 2008 18:40:33 -0700 (PDT)
+Message-ID: <0C6CFB21791D4EA9A8AD265C00D4DE9D@WINSERVER2008>
+From: "y.volta" <y.volta@gmail.com>
+To: <grub-devel@gnu.org>
+References: <48b2d81f.231e640a.2ccd.1c08SMTPIN_ADDED@mx.google.com>
+In-Reply-To: <48b2d81f.231e640a.2ccd.1c08SMTPIN_ADDED@mx.google.com>
+Date: Tue, 26 Aug 2008 09:40:05 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Windows Mail 6.0.6001.18000
+X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [Question]  multi-CDROM Devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,55 +64,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Aug 2008 21:48:55 -0000
+X-List-Received-Date: Tue, 26 Aug 2008 01:40:44 -0000
+
+Hi,
+
+    i tried the latest grub2 on my virtual machine with two CD-ROMs.
+but, i can access only one of them. I read the biosdisk.c, here is 
+a "static int cd_drive = 0;"
+
+    so i think, we can modify it to support more than one CD-ROM, itn't it?
 
 
-On Aug 24, 2008, at 6:32 AM, Javier Mart=EDn wrote:
 
-> 2008/8/24 W. Michael Petullo <mike@flyn.org>:
->>>> I am interested in modifying GRUB to read DMI data from my BIOS
->>>> (i.e., the data dmidecode reads). The SMBIOS specification seems to
->>>> state that the Plug-n-Play function interface is deprecated =20
->>>> while the
->>>> table-based interface requires a processor running in 32- or 64-bit
->>>> protected mode. Does anyone know where I could find information =20
->>>> on a
->>>> non-deprecated method to read DMI data while in real mode?
->>>
->>> But you just said this can be done by parsing tables in i386 32-=20
->>> bit mode,
->>> why not just do that?
->>>
->>> Btw, which information do you need to obtain from there?
-
->> I was under the impression that the DMI tables could be stored =20
->> above 1MB,
->> and that these memory locations were not easily accessible when in =20=
-
->> real
->> mode.
->>
->> I have now found that, at least in my hardware's case, the DMI =20
->> tables are
->> below 1MB and easily read. Is this the case for all hardware?
->>
->> I have a client that has a piece of hardware that provides an =20
->> electronic key
->> via DMI when a physical key is inserted into the device. I am =20
->> writing a
->> command that will read that key and store it in GRUB's environment =20=
-
->> for
->> Michael Gorven's LUKS module to pick up.
-
-> The environment of a GRUB module is 32-bit pmode - you can "directly"
-> access DMI: why do you need real mode?
-
-I don't need real mode. But, I thought GRUB ran in real mode and =20
-protected mode was not enabled until the kernel enabled it. So, it =20
-looks like this is much more straightforward that I had thought.
-
-Mike
+Y.Volta
 
 
 
