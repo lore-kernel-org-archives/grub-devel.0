@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KYHW2-0005kK-Db
-	for mharc-grub-devel@gnu.org; Wed, 27 Aug 2008 05:40:38 -0400
+	id 1KYLXf-00025b-E7
+	for mharc-grub-devel@gnu.org; Wed, 27 Aug 2008 09:58:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KYHW0-0005id-AM
-	for grub-devel@gnu.org; Wed, 27 Aug 2008 05:40:36 -0400
+	id 1KYLXd-00025F-Od
+	for grub-devel@gnu.org; Wed, 27 Aug 2008 09:58:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KYHVy-0005h4-4R
-	for grub-devel@gnu.org; Wed, 27 Aug 2008 05:40:35 -0400
-Received: from [199.232.76.173] (port=42849 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KYHVx-0005ge-Hq
-	for grub-devel@gnu.org; Wed, 27 Aug 2008 05:40:33 -0400
-Received: from moutng.kundenserver.de ([212.227.126.183]:64873)
+	id 1KYLXb-00024p-P1
+	for grub-devel@gnu.org; Wed, 27 Aug 2008 09:58:33 -0400
+Received: from [199.232.76.173] (port=51481 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KYLXb-00024m-Hf
+	for grub-devel@gnu.org; Wed, 27 Aug 2008 09:58:31 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:61897)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KYHVw-00032Y-8j
-	for grub-devel@gnu.org; Wed, 27 Aug 2008 05:40:32 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KYLXa-0004xF-S4
+	for grub-devel@gnu.org; Wed, 27 Aug 2008 09:58:31 -0400
 Received: from [85.180.32.252] (e180032252.adsl.alicedsl.de [85.180.32.252])
 	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KYHVk3eqz-00085s; Wed, 27 Aug 2008 11:40:21 +0200
+	id 0ML21M-1KYLXZ2HWX-00083r; Wed, 27 Aug 2008 15:58:29 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1219341901.4090.69.camel@fz.local>
-References: <1219336815.5591.0@tangerine>
-	<1219338223.4090.50.camel@fz.local> <1219338766.5591.1@tangerine>
-	<1219339864.4090.58.camel@fz.local> <1219341901.4090.69.camel@fz.local>
-Content-Type: text/plain
-Date: Wed, 27 Aug 2008 11:40:19 +0200
-Message-Id: <1219830019.4370.12.camel@fz.local>
+In-Reply-To: <bda1cfca0808110714p55b3065cicb8aefcd3cad635e@mail.gmail.com>
+References: <20080703140211.GA19341@thorin> <20080704000829.GE4074@thorin>
+	<1215135163.26019.44.camel@localhost> <20080704142125.GC2663@thorin>
+	<1215182702.26019.130.camel@localhost> <20080704185723.GB32625@thorin>
+	<1215204095.26019.142.camel@localhost> <20080705120757.GA1647@thorin>
+	<1215282973.26019.183.camel@localhost> <20080719142707.GA23778@thorin>
+	<bda1cfca0808110714p55b3065cicb8aefcd3cad635e@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 27 Aug 2008 15:58:28 +0200
+Message-Id: <1219845508.4370.34.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18coUMXFkXhFIegapkhbzFrppDoqEIZVTmzgku
-	/xoc+pho3yWsoTgHIPgshZds4VIoAZ8NTfLbopX7oqywED61yO
-	/XZxdRNNov7PIj/td8zoMPszX58FFQj
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX18tKwal0jmxjCaT0YwH1ws9b3NCEc9DG1FQqSc
+	B7MJUZGQ+QPo3H4Wf3bztpmxEd4x1zTIqXaxvG5uwgBy2MtaRF
+	ap5HG3G/0gh85yH2fqsdJMoUFHy87YY
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [Fwd: Bug#495949: grub-common: grub-probe segfaults]
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,34 +49,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Aug 2008 09:40:36 -0000
+X-List-Received-Date: Wed, 27 Aug 2008 13:58:34 -0000
 
-Am Donnerstag, den 21.08.2008, 20:05 +0200 schrieb Felix Zielcke:
-> The report is on http://bugs.debian.org/495949
-> 
+Hello list,
 
-Anyone on this list has an idea about this?
-I'm not a guy who sees a mistake by just looking at the sourcecode.
+Am Montag, den 11.08.2008, 16:14 +0200 schrieb Javier Mart=C3=ADn:
+> Hi there,
+>=20
+> After reading Felix's reply I've once again found your post and
+> implemented your request, so here is a new version of the patch
+> ("version 6"). Sorry for missing your message in the first instance...
+> u_u
 
-Just having a LUKS crypto device and a logical volume on there doestn't
-cause it.
+Any comments about it?
+I'd really like to have it included but I still think I'm a bit the
+wrong person to decide if it can be commited now or not ;)
 
-grub-probe just says unknown mapping for vg-lvol0
-
-So probable I need to reassemble the setup from Jean-Luc
-
-Jean-Luc when and now did you create your whole LVM/CRYPT/RAID thing?
-The output of cryptsetup status could be helpful too.
-
-I only played now a bit with `mdadm' and LVM for grub but never with
-`cryptsetup'
-
-By the way I noticed that on LUKS there's a /dev/dm-0 as you have it
-used for the LVM but there's a /dev/mapper/name too though that
-shouldn't make a difference.
-I used the dm-0 one.
-
--- 
+--=20
 Felix Zielcke
 
 
