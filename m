@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KYeZE-0006M4-21
-	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2008 06:17:28 -0400
+	id 1KYfSa-0000e1-Sy
+	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2008 07:14:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KYeZ5-0006IN-Kd
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 06:17:20 -0400
+	id 1KYfSX-0000Ze-Ld
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 07:14:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KYeZ1-0006GI-5V
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 06:17:17 -0400
-Received: from [199.232.76.173] (port=56899 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KYeYz-0006Fh-DT
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 06:17:13 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:62070)
+	id 1KYfSS-0000SA-61
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 07:14:36 -0400
+Received: from [199.232.76.173] (port=45284 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KYfSR-0000Ry-Ui
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 07:14:32 -0400
+Received: from mail.newtec.eu ([62.58.98.194]:1369)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KYeYy-0006O9-7N
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 06:17:12 -0400
-Received: from [85.180.50.80] (e180050080.adsl.alicedsl.de [85.180.50.80])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KYeYm0thu-00083p; Thu, 28 Aug 2008 12:17:00 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87prnuw7tl.fsf@xs4all.nl>
-References: <87prnuw7tl.fsf@xs4all.nl>
-Content-Type: text/plain
-Date: Thu, 28 Aug 2008 12:16:59 +0200
-Message-Id: <1219918619.4598.43.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18fvqOBJB7P5gPIit4ntfICAAQu2JAaSoHssUO
-	SGUvnh7S2HH8v1haMEj8QYjHVVEUWqcyftq05E5w8hXDnPH0/n
-	sqZbxTiC4uAOrV1/sInu0l8epBEItsc
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [RFC] USB Support
+	(envelope-from <hans.lambermont@newtec.eu>) id 1KYfSR-00044Q-HM
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 07:14:31 -0400
+Received: from (newtec5 [192.168.1.209]) by scmgateway.newtec.be with smtp
+	id 52f4_7c5006fa_74f2_11dd_b118_00188b32e08b;
+	Thu, 28 Aug 2008 13:14:30 +0200
+Received: from betur.newtec.eu ([192.168.210.209])
+	by mail.newtec.eu with ESMTP; Thu, 28 Aug 2008 13:14:09 +0200
+Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
+	id 530d_6f701380_74f2_11dd_bb55_00188b32e08b;
+	Thu, 28 Aug 2008 13:14:09 +0200
+Received: from gagh (gagh.ehv.newtec.eu [192.168.210.148])
+	by betur.newtec.eu with ESMTP; Thu, 28 Aug 2008 13:14:04 +0200
+Received: by gagh (Postfix, from userid 1001)
+	id 2AF907EA0F; Thu, 28 Aug 2008 13:14:05 +0200 (CEST)
+Date: Thu, 28 Aug 2008 13:14:05 +0200
+To: grub-devel@gnu.org
+Message-ID: <20080828111405.GD8224@gagh.ehv.newtec.eu>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+From: hans.lambermont@newtec.eu (Hans Lambermont)
+X-NAI-Spam-Score: 0
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Jan Derk Gerlings <jan.derk.gerlings@newtec.eu>
+Subject: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,273 +51,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Aug 2008 10:17:21 -0000
+X-List-Received-Date: Thu, 28 Aug 2008 11:14:38 -0000
 
-Am Mittwoch, den 27.08.2008, 21:56 +0200 schrieb Marco Gerards:
-> Hi,
+Hi all,
 
-Hello Marco,
+My colleague Jan Derk Gerlings found a bug in the way grub 1.96, svn
+version 20080813 (and earlier) reads the circular lvm2 metadata buffer.
 
-not that big as you might have expected, but maybe not that bad start.
-I try to get more used to this :)
+If the lvm2 metadata is too large to fit in the buffer given an offset,
+then it is continued at the start of the buffer. In this case the
+current grub-setup will exit with a segmentation fault and on boot grub
+will not find the root drive.
 
+The origin of this bug is traced to the way grub handles lvm2 metadata.
+Lvm2 has defined (and uses) the on-disk metadata as a circular list.
+Each change to the metadate (lvm lvchange, lvm create, lvm remove, etc.)
+forces lvm to write the complete metadata to the circular buffer. It
+will be placed after the last instance of the metadata with a new
+sequence number.
 
-> - Broken OHCI support, it works in QEMu but I haven't tested on real
->   hardware.  Please do not review ohci.c, it won't be committed but I
->   included it now in case someone wants to test it anyways :-)
+When the end of the buffer is reached, lvm will continue (wrap-around
+to) at the start of the buffer. Grub treats the buffer as linear, so
+when wrap-around occurs grub fails because it does not continue at the
+start of the buffer. This results in the grub-setup segmentation error,
+and the inability to boot.
 
-;)
+On request we can send two (literal) copies of the circular buffer (it's
+too big for the mailing list 100kibi limit).
+In md0_ok.txt the latest sequence number of the metadata is 280. It ends
+before it reaches the end of the buffer. Grub-install works and the
+machine boots.
+In md0_err the latest sequence number of the metadata is 282. It wraps
+around at the end of the buffer, continuing at the start of the buffer.
+The end of the metadata comes before the start. Grub-install fails and
+so does the boot.
 
-Index: conf/i386-pc.rmk
-===================================================================
---- conf/i386-pc.rmk	(revision 1830)
-+++ conf/i386-pc.rmk	(working copy)
+At grub-1.96_svn20080813/disk/lvm.c line 303 and further down the notion
+of circular metadata is not taken into account.
 
-@@ -140,14 +140,21 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/ufs.c fs/xfs.c fs/afs.c					\
- 	\
- 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
--	util/biosdisk.c util/getroot.c					\
-+	util/biosdisk.c util/getroot.c 					\
+Shall we attempt to fix this and send a patch ?
 
-Janitor work? :)
-
-@@ -165,7 +172,8 @@ pkglib_MODULES = biosdisk.mod _chain.mod
- 	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
- 	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod serial.mod	\
- 	ata.mod vga.mod memdisk.mod jpeg.mod png.mod pci.mod lspci.mod \
--	aout.mod _bsd.mod bsd.mod pxe.mod pxecmd.mod datetime.mod date.mod \
-+	aout.mod _bsd.mod bsd.mod usb.mod uhci.mod ohci.mod usbtest.mod usbms.mod \
-+	pxe.mod pxecmd.mod datetime.mod date.mod \
- 	datehook.mod
-
-I think datehook.mod feels more comfortable if it would be along with
-datetime.mod and date.mod
-
-Index: disk/usbms.c
-===================================================================
---- disk/usbms.c	(revision 0)
-+++ disk/usbms.c	(revision 0)
-
-+  int usb_iterate (grub_usb_device_t usbdev)
-+    {
-+      grub_usb_err_t err;
-+      struct grub_usb_desc_device *descdev = &usbdev->descdev;
-+      int i;
-+
-+      if (descdev->class != 0 || descdev->subclass || descdev->protocol != 0)
-+	return 0;
-
-Please be consistent, != 0 isn't needed anyway.
-
-+  grub_usb_iterate (usb_iterate);
-+}
-+
-+
-
-Weird `' character which seems not to make sense.
-
-+
-+static int
-+grub_usbms_iterate (int (*hook) (const char *name, int luns))
-
-
-
-+  /* XXX: Magic and check this code.  */
-+  if (status.status == 2)
-
-A structure named status with a field status looks a bit funny,
-but I don't have a suggestion for you :(
-
-
-+static struct grub_scsi_dev grub_usbms_dev =
-+  {
-+    .name = "usb",
-
-Shouldn't this be "usbms" ?
-
-+    .iterate = grub_usbms_iterate,
-+    .open = grub_usbms_open,
-+    .close = grub_usbms_close,
-+    .read = grub_usbms_read,
-+    .write = grub_usbms_write
-+  }; 
-
-+grub_usb_err_t
-+grub_usb_root_hub (grub_usb_controller_t controller);
-+
-+
-Again weird `'
-+/* XXX: All handled by libusb for now.  */
-+struct grub_usb_controller_dev
-
-+struct grub_usb_controller
-+{
-+  /* The underlying USB Host Controller device.  */
-+  grub_usb_controller_dev_t dev;
-+
-+  /* Data used by the USB Host Controller Driver.  */
-+  void *data;
-+};
-+
-
-Again.
-
-+
-+struct grub_usb_interface
-+{
-+  struct grub_usb_desc_if *descif;
-+
-+  struct grub_usb_desc_endp *descendp;
-+};
-
-
-+};
-+
-+
-
-Again.
-
-+
-+typedef enum
-+  {
-+typedef struct grub_usb_transfer *grub_usb_transfer_t;
-+
-+
-
-Again.
-
-+#define GRUB_USB_REQTYPE_IN		(1 << 7)
-+#define GRUB_USB_REQTYPE_OUT		(0 << 7)
-
-Index: bus/usb/uhci.c
-===================================================================
---- bus/usb/uhci.c	(revision 0)
-+++ bus/usb/uhci.c	(revision 0)
-
-
-+ fail:
-+  if (u)
-+    {
-+      grub_free ((void *) u->qh);
-+      grub_free (u->framelist);
-+    }
-+  grub_free (u);
-
-util/misc.c: grub_free () doestn't check *ptr before calling free ()
-But better util/misc.c get's changed then your code and bus/usb/uhci
-isn't compiled for grub-emu anyway :)
-
-+static int
-+grub_uhci_hubports (grub_usb_controller_t dev __attribute__((unused)))
-+{
-+  /* The root hub has exactly two ports.  */
-+  return 2;
-+}
-+
-+
-
-Again weird `' character.
-
-+static struct grub_usb_controller_dev usb_controller =
-+{
-+  .name = "uhci",
-+  .iterate = grub_uhci_iterate,
-+  .transfer = grub_uhci_transfer,
-+  .hubports = grub_uhci_hubports,
-+  .portstatus = grub_uhci_portstatus,
-+  .detect_dev = grub_uhci_detect_dev
-+};
-
-Index: bus/usb/usbhub.c
-===================================================================
---- bus/usb/usbhub.c	(revision 0)
-+++ bus/usb/usbhub.c	(revision 0)
-
-+  return dev;
-+}
-+
-+
-
-Again.
-
-+static grub_err_t
-+grub_usb_add_hub (grub_usb_device_t dev)
-+{
-
-Index: bus/usb/usb.c
-===================================================================
---- bus/usb/usb.c	(revision 0)
-+++ bus/usb/usb.c	(revision 0)
-
-+  return 0;
-+}
-+#endif
-+
-+
-
-And again weird `'
-
-+grub_usb_err_t
-+grub_usb_clear_halt (grub_usb_device_t dev, int endpoint)
-+{
-
-Index: commands/usbtest.c
-===================================================================
---- commands/usbtest.c	(revision 0)
-+++ commands/usbtest.c	(revision 0)
-
-+static const char *usb_classes[] =
-+  {
-+    "",
-+    "Audio",
-+    "Communication Interface",
-+    "HID",
-+    "",
-
-Does this empty string makes sense?
-
-+    "Physical",
-+    "Image",
-+    "Printer",
-+    "Mass Storage",
-+    "Hub",
-+    "Data Interface",
-+    "Smart Card",
-+    "Content Security",
-+    "Video"
-+  };
-
-
-Index: util/usb.c
-===================================================================
---- util/usb.c	(revision 0)
-+++ util/usb.c	(revision 0)
-
-+#include <config.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <usb.h>
-+#include <grub/usb.h>
-+#include <grub/dl.h>
-+
-+
-
-Again weird `'
-
-+grub_err_t
-+grub_libusb_fini (void)
-+{
-+  return 0;
-+}
-+
-+
-
-Again.
-
-
+regards,
+   Hans Lambermont, Jan Derk Gerlings
 -- 
-Felix Zielcke
-
+Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
+http://newtec.eu/    t:+31408519234    m:+31629064887
 
 
