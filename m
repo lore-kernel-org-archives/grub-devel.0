@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KYl0A-0004tE-Pl
-	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2008 13:09:42 -0400
+	id 1KYlwk-0006CI-Bl
+	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2008 14:10:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KYl09-0004t7-EJ
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 13:09:41 -0400
+	id 1KYlwi-0006Bz-SS
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 14:10:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KYl08-0004sk-LX
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 13:09:40 -0400
-Received: from [199.232.76.173] (port=55924 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KYl08-0004sh-DX
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 13:09:40 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:65152)
+	id 1KYlwi-0006B2-99
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 14:10:12 -0400
+Received: from [199.232.76.173] (port=36652 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KYlwh-0006Ao-RV
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 14:10:11 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:54320)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KYl07-0003RS-IF
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 13:09:40 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KYlwh-0005dt-0B
+	for grub-devel@gnu.org; Thu, 28 Aug 2008 14:10:11 -0400
 Received: from [85.180.50.80] (e180050080.adsl.alicedsl.de [85.180.50.80])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1KYl062Fm5-00062k; Thu, 28 Aug 2008 19:09:38 +0200
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KYlwf2WMW-0005Jy; Thu, 28 Aug 2008 20:10:10 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-PeHaRm9++vs/233RGi/v"
-Date: Thu, 28 Aug 2008 19:09:37 +0200
-Message-Id: <1219943377.4598.56.camel@fz.local>
+In-Reply-To: <1219943377.4598.56.camel@fz.local>
+References: <1219943377.4598.56.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-qiBffJQLvd6LBf+cLsAs"
+Date: Thu, 28 Aug 2008 20:10:08 +0200
+Message-Id: <1219947008.4598.59.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1+YPGqwZAcWuZcone4Z+2c2dl+aj0BRAC1HCSx
-	iQy40vTT+8LyekibAjBW/66eU/jVQa9Q0xqvg33hOl+os250Cz
-	i5W6k+opE0lyHm3Uuth182Ov9FWMBuA
+X-Provags-ID: V01U2FsdGVkX1+jzrLXvmMvh1KSyNDfK+YfB4r8/HV9B5oKlKf
+	4BwwUXfWTHDLmB2U4YaFp2PawobJWJ5AdAU4DE2g1qPz8LKT0U
+	6sPPRhDM7R5TXrmbFh40fs3IcQh92ml
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: [PATCH] new static const char[] modname
+Subject: Re: [PATCH] new static const char[] modname
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,49 +43,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Aug 2008 17:09:41 -0000
+X-List-Received-Date: Thu, 28 Aug 2008 18:10:13 -0000
 
 
---=-PeHaRm9++vs/233RGi/v
+--=-qiBffJQLvd6LBf+cLsAs
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Javier brought up [0], with his drivemap patch, the idea to use static
-const char[] modname = "module name"
+Seems like it isn't that bad to review your own patches _before_ sending
+them and actually to compile them ..
 
-Here's now a patch for a few files I found where this seems to be
-useful.
-I don't think it's useful to add the variable for files which ends up in
-a file.mod but where it's not used at all.
-If you think different I am willing to do it for the whole codebase,
-this is work but easy and I have time so this seems to be something for
-me :)
-
-ChangeLog was as always the bigger problem ;)
-From the previous entrys I wasn't that sure if it's now to spartan or
-how I actually should do it.
-
-[0] http://lists.gnu.org/archive/html/grub-devel/2008-08/msg00380.html
 
 -- 
 Felix Zielcke
 
---=-PeHaRm9++vs/233RGi/v
+--=-qiBffJQLvd6LBf+cLsAs
 Content-Disposition: attachment; filename=modname.diff
 Content-Type: text/x-patch; name=modname.diff; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-
-2008-08-28  Felix Zielcke  <fzielcke@z-51.de>
-
-	* disk/lvm.c (modname): Add new static variable.
-	* disk/scsi.c (modname): Likewise.
-	* disk/ata.c (modname): Likewise.
-	* disk/i386/pc/biosdisk.c (modname): Likewise.
-	* disk/host.c (modname): Likewise.
-	* disk/raid.c (modname): Likewise.
-	* disk/efi/efidisk.c (modname): Likewise.
-	* disk/memdisk.c (modname): Likewise.
-
 
 Index: disk/lvm.c
 ===================================================================
@@ -93,7 +70,7 @@ Index: disk/lvm.c
  #include <grub/misc.h>
  #include <grub/lvm.h>
  
-+static const char[] modname = "lvm";
++static const char modname[] = "lvm";
 +
  static struct grub_lvm_vg *vg_list;
  static int lv_count;
@@ -185,7 +162,7 @@ Index: disk/ata.c
  /* XXX: For now this only works on i386.  */
  #include <grub/cpu/io.h>
  
-+static const char modname = modname;
++static const char modname[] = "ata";
 +
  typedef enum
    {
@@ -314,7 +291,7 @@ Index: disk/raid.c
  #include <grub/misc.h>
  #include <grub/raid.h>
  
-+static const char[] modname = modname;
++static const char modname[] = "raid";
 +
  /* Linked list of RAID arrays. */
  static struct grub_raid_array *array_list;
@@ -372,7 +349,7 @@ Index: disk/efi/efidisk.c
  #include <grub/efi/efi.h>
  #include <grub/efi/disk.h>
  
-+static const char[] modname = modname;
++static const char[] modname = "efidisk";
 +
  struct grub_efidisk_data
  {
@@ -473,7 +450,7 @@ Index: disk/memdisk.c
  #include <grub/types.h>
  #include <grub/machine/kernel.h>
  
-+static const char[] modname = "memdisk";
++static const char modname[] = "memdisk";
 +
  static char *memdisk_addr;
  static grub_off_t memdisk_size = 0;
@@ -517,8 +494,20 @@ Index: disk/memdisk.c
  	  grub_memmove (memdisk_addr, memdisk_orig_addr, memdisk_size);
  
  	  grub_disk_dev_register (&grub_memdisk_dev);
+Index: util/biosdisk.c
+===================================================================
+--- util/biosdisk.c	(Revision 1831)
++++ util/biosdisk.c	(Arbeitskopie)
+@@ -127,6 +127,7 @@ find_grub_drive (const char *name)
+ static int
+ find_free_slot ()
+ {
++int i;
+   for (i = 0; i < sizeof (map) / sizeof (map[0]); i++)
+     if (! map[i].drive)
+       return i;
 
---=-PeHaRm9++vs/233RGi/v--
+--=-qiBffJQLvd6LBf+cLsAs--
 
 
 
