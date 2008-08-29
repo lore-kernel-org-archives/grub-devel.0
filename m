@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZ6RX-0004El-2Y
-	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 12:03:23 -0400
+	id 1KZ9Jh-00054Z-Pq
+	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 15:07:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZ6RV-0004CI-Ba
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 12:03:21 -0400
+	id 1KZ9Je-00053x-Uo
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 15:07:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZ6RU-0004Ag-OK
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 12:03:20 -0400
-Received: from [199.232.76.173] (port=37548 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ6RU-0004AQ-75
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 12:03:20 -0400
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:2612)
+	id 1KZ9Jc-00051d-Ey
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 15:07:26 -0400
+Received: from [199.232.76.173] (port=49145 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ9Jc-00051P-3f
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 15:07:24 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:43698)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KZ6RT-0003sq-FM
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 12:03:19 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7TG3Fue058859;
-	Fri, 29 Aug 2008 18:03:18 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
-	<1219922711.4598.49.camel@fz.local>
-	<20080829090019.GA6721@gagh.ehv.newtec.eu>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 29 Aug 2008 18:08:52 +0200
-In-Reply-To: <20080829090019.GA6721@gagh.ehv.newtec.eu> (Hans Lambermont's
-	message of "Fri, 29 Aug 2008 11:00:19 +0200")
-Message-ID: <87wshzhkh7.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1KZ9Jb-0004ou-8y
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 15:07:23 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so576686tia.10
+	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 12:07:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=uKxSw+WCtsDfgpS7Gl425lnkr8mofLv3V41c/N0Xj5s=;
+	b=qTRpZl5ijKG4yATRAvXemW5Kij/EafV9Z511TnLKbQRMsNfoOwwObOvwttyz9iRzy9
+	0gyeQWh0Nnbn9au4aY95OFCd/EMEcyzfRekSXaoLlJrtmb2Te/oQ85Mn1s5lIbqlsKyU
+	/vVey5nC4ShA/3/gfnbMtF4PiUprOn45bw4R0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=jchZY2XZESBZZCLIS4i7oCzUNvj1zqg7DCw9WS1sUjNMKY0ad4q+4iQVt3EINWGyCp
+	QnrJ1aSQANhvDbVKZ/UTW8+xIXSC3KUdb5iz3q+zBMsZYM56J/41QdiXkIg/mfuR6ktV
+	TL1gEZg9Vm0L8JvyZu/Fa37NrX3g3dM2mPWdA=
+Received: by 10.110.50.19 with SMTP id x19mr3596472tix.36.1220036841621;
+	Fri, 29 Aug 2008 12:07:21 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Fri, 29 Aug 2008 12:07:21 -0700 (PDT)
+Message-ID: <ca0f59980808291207t2e6b5d0ax4fe71a04f5fdb6bc@mail.gmail.com>
+Date: Sat, 30 Aug 2008 03:07:21 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: Felix Zielcke <fzielcke@z-51.de>,
-	Jan Derk Gerlings <jan.derk.gerlings@newtec.eu>
-Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_32630_6664174.1220036841600"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] Case insensitive filename for NTFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,118 +52,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Aug 2008 16:03:21 -0000
+X-List-Received-Date: Fri, 29 Aug 2008 19:07:27 -0000
 
-Hi Hans,
+------=_Part_32630_6664174.1220036841600
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-hans.lambermont@newtec.eu (Hans Lambermont) writes:
+Hi,
 
-> Felix Zielcke wrote on 20080828:
->
->> Am Donnerstag, den 28.08.2008, 13:14 +0200 schrieb Hans Lambermont:
->>> My colleague Jan Derk Gerlings found a bug in the way grub 1.96, svn
->>> version 20080813 (and earlier) reads the circular lvm2 metadata
->>> buffer.
->> 
->> Great, on Debian BTS we have 2 bugs [0] related to LVM and I wasn't
->> able yet to trace them down, but that could be the reason for them.
->> 
->>> Shall we attempt to fix this and send a patch ?
->> 
->> Yes please do :)
->
-> Please find the patch attached, this was tested with circular metadata
-> and the segfault in grub-setup is gone and the system boots fine.
+This patch allow case insensitive filename in Win32 and DOS namespace.
+Names in POSIX namespace would still be case sensitive. It also remove
+names in the DOS namespace, as they will reappear in Win32 namespace.
 
-Great!  It is really nice to have this fixed :-)
+2008-08-29  Bean  <bean123ch@gmail.com>
 
->> Because GRUB is a GNU project, you have to obey the GNU Coding Standards [1]
->
-> Ok, I hope I got it right. If not please let me know.
+	* fs/fshelp.c (grub_fshelp_find_file): Handle case insensitive names.
 
-Okay.
+	* fs/ntfs.c (list_file): Ignore names in DOS namespace, set the case
+	insensitive bit for names in Win32 and Win32 & DOS namespace.
 
-> diff -uwr grub-1.96_svn20080813-org/ChangeLog grub-1.96_svn20080813-new/ChangeLog
-> --- grub-1.96_svn20080813-org/ChangeLog	2008-08-13 17:24:36.000000000 +0200
-> +++ grub-1.96_svn20080813-new/ChangeLog	2008-08-29 10:33:03.000000000 +0200
-> @@ -1,3 +1,8 @@
-> +2008-08-28 Hans Lambermont <hans.lambermont@newtec.eu> (tiny change)
-> +	   Jan Derk Gerlings <jan.derk.gerlings@newtec.eu> (tiny change)
-> +
-> +	* disk/lvm.c: Add capability to read circular metadata
+	* include/grub/fshelp.h (GRUB_FSHELP_CASE_INSENSITIVE): New macro.
 
-Please describe changes in the changelog entry, not the effect.
-
-For example:
-
-	* disk/lvm.c (grub_lvm_scan_device): Allocate buffer space for the
-	worst case scenario.
-	(grub_lvm_scan_device): ...
-
-Where ... has to be filled in, I have no idea what this code actually
-does or what you changed ;-)
-
-The tiny change syntax does not seem familiar to me, AFAIK it is not
-from the GCS.  Can you please change that?  Furthermore, if you both
-worked on there two parts of the patch, please send in separate
-patches.  It will make my life a lot easier... :-)
-
-If only one person worked on this, for example Jan Derk, which Hans
-only forwards this patch, please only list Jan Derk as the
-contributor.
-
->  2008-08-12  Robert Millan  <rmh@aybabtu.com>
->  
->  	* loader/i386/pc/multiboot.c (grub_multiboot_load_elf32): Move part
-> diff -uwr grub-1.96_svn20080813-org/disk/lvm.c grub-1.96_svn20080813-new/disk/lvm.c
-> --- grub-1.96_svn20080813-org/disk/lvm.c	2008-08-28 14:32:53.000000000 +0200
-> +++ grub-1.96_svn20080813-new/disk/lvm.c	2008-08-28 18:31:19.000000000 +0200
-> @@ -281,7 +281,8 @@
->        goto fail;
->      }
->  
-> -  metadatabuf = grub_malloc (mda_size);
-> +  /* alloc for circular worst-case scenario */
-
-Nitpick: Please start a sentence with a capital letter and end with a
-`.'.  So this will become:
-
-  /* Assume circular buffer in a worst case scenario.  */
+	* include/grub/types (LONG_MAX): Likewise.
 
 
-> +  metadatabuf = grub_malloc (2*mda_size);
+-- 
+Bean
 
-Please use spaces around operators:
+------=_Part_32630_6664174.1220036841600
+Content-Type: text/x-diff; name=ntfs.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fkh6bqqn0
+Content-Disposition: attachment; filename=ntfs.diff
 
-2 * md_size
-
->    if (! metadatabuf)
->      goto fail;
->  
-> @@ -300,6 +301,12 @@
->      }
->  
->    rlocn = mdah->raw_locns;
-> +  if (rlocn->offset + rlocn->size > mdah->size)
-
-Here rlcon->offset seems to be little endian (64 bits), so please use
-grub_le_to_cpu64.  Same for rlocn->size, please check the size of this
-member before you use a macro (I couldn't find it immediately...).
-
-> +    {
-> +      /* metadata is circular */
-
-Same as above.
-
-> +      grub_memcpy(metadatabuf + mda_size, metadatabuf + mdah->start,
-> +		  ((rlocn->offset + rlocn->size) - mdah->size));
-> +    }
-
-Please check and correct the endianess.  you use a lot of
-parenthesises.  Actually, I think none are requires.
-
-Thanks,
-Marco
-
+ZGlmZiAtLWdpdCBhL2ZzL2ZzaGVscC5jIGIvZnMvZnNoZWxwLmMKaW5kZXggZGYzM2ZhMS4uZjQ4
+YjA4OSAxMDA2NDQKLS0tIGEvZnMvZnNoZWxwLmMKKysrIGIvZnMvZnNoZWxwLmMKQEAgLTgwLDcg
+KzgwLDEzIEBAIGdydWJfZnNoZWxwX2ZpbmRfZmlsZSAoY29uc3QgY2hhciAqcGF0aCwgZ3J1Yl9m
+c2hlbHBfbm9kZV90IHJvb3Rub2RlLAogCQkJCSAgICBlbnVtIGdydWJfZnNoZWxwX2ZpbGV0eXBl
+IGZpbGV0eXBlLAogCQkJCSAgICBncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSkKIAl7Ci0JICBpZiAo
+dHlwZSA9PSBHUlVCX0ZTSEVMUF9VTktOT1dOIHx8IGdydWJfc3RyY21wIChuYW1lLCBmaWxlbmFt
+ZSkpCisgICAgICAgICAgaW50IGNhc2VfaW5zZW5zaXRpdmUgPSAoZmlsZXR5cGUgJiBHUlVCX0ZT
+SEVMUF9DQVNFX0lOU0VOU0lUSVZFKTsKKworICAgICAgICAgIGZpbGV0eXBlICY9IH5HUlVCX0ZT
+SEVMUF9DQVNFX0lOU0VOU0lUSVZFOworCSAgaWYgKGZpbGV0eXBlID09IEdSVUJfRlNIRUxQX1VO
+S05PV04gfHwKKyAgICAgICAgICAgICAgKGdydWJfc3RyY21wIChuYW1lLCBmaWxlbmFtZSkgJiYK
+KyAgICAgICAgICAgICAgICghIGNhc2VfaW5zZW5zaXRpdmUgfHwKKyAgICAgICAgICAgICAgICBn
+cnViX3N0cm5jYXNlY21wIChuYW1lLCBmaWxlbmFtZSwgTE9OR19NQVgpKSkpCiAJICAgIHsKIAkg
+ICAgICBncnViX2ZyZWUgKG5vZGUpOwogCSAgICAgIHJldHVybiAwOwpkaWZmIC0tZ2l0IGEvZnMv
+bnRmcy5jIGIvZnMvbnRmcy5jCmluZGV4IDMxNzRhYjEuLmE1OTBhZGUgMTAwNjQ0Ci0tLSBhL2Zz
+L250ZnMuYworKysgYi9mcy9udGZzLmMKQEAgLTU3NSwxMyArNTc1LDIwIEBAIGxpc3RfZmlsZSAo
+c3RydWN0IGdydWJfbnRmc19maWxlICpkaXJvLCBjaGFyICpwb3MsCiAKICAgd2hpbGUgKDEpCiAg
+ICAgewotICAgICAgY2hhciAqdXN0cjsKKyAgICAgIGNoYXIgKnVzdHIsIG5hbWVzcGFjZTsKKwog
+ICAgICAgaWYgKHBvc1sweENdICYgMikJCS8qIGVuZCBzaWduYXR1cmUgKi8KIAlicmVhazsKIAot
+ICAgICAgbnAgPSBwb3MgKyAweDUyOwotICAgICAgbnMgPSAodW5zaWduZWQgY2hhcikgKihucCAt
+IDIpOwotICAgICAgaWYgKG5zKQorICAgICAgbnAgPSBwb3MgKyAweDUwOworICAgICAgbnMgPSAo
+dW5zaWduZWQgY2hhcikgKihucCsrKTsKKyAgICAgIG5hbWVzcGFjZSA9ICoobnArKyk7CisKKyAg
+ICAgIC8qCisgICAgICAgKiAgSWdub3JlIGZpbGVzIGluIERPUyBuYW1lc3BhY2UsIGFzIHRoZXkg
+d2lsbCByZWFwcGVhciBhcyBXaW4zMgorICAgICAgICogIG5hbWVzLgorICAgICAgICovCisgICAg
+ICBpZiAoKG5zKSAmJiAobmFtZXNwYWNlICE9IDIpKQogCXsKIAkgIGVudW0gZ3J1Yl9mc2hlbHBf
+ZmlsZXR5cGUgdHlwZTsKIAkgIHN0cnVjdCBncnViX250ZnNfZmlsZSAqZmRpcm87CkBAIC02MTAs
+NiArNjE3LDkgQEAgbGlzdF9maWxlIChzdHJ1Y3QgZ3J1Yl9udGZzX2ZpbGUgKmRpcm8sIGNoYXIg
+KnBvcywKIAkgICpncnViX3V0ZjE2X3RvX3V0ZjggKChncnViX3VpbnQ4X3QgKikgdXN0ciwgKGdy
+dWJfdWludDE2X3QgKikgbnAsCiAJCQkgICAgICAgbnMpID0gJ1wwJzsKIAorICAgICAgICAgIGlm
+IChuYW1lc3BhY2UpCisgICAgICAgICAgICB0eXBlIHw9IEdSVUJfRlNIRUxQX0NBU0VfSU5TRU5T
+SVRJVkU7CisKIAkgIGlmIChob29rICh1c3RyLCB0eXBlLCBmZGlybykpCiAJICAgIHsKIAkgICAg
+ICBncnViX2ZyZWUgKHVzdHIpOwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2ZzaGVscC5oIGIv
+aW5jbHVkZS9ncnViL2ZzaGVscC5oCmluZGV4IDY5OGM3YWEuLjcwOTJjYWMgMTAwNjQ0Ci0tLSBh
+L2luY2x1ZGUvZ3J1Yi9mc2hlbHAuaAorKysgYi9pbmNsdWRlL2dydWIvZnNoZWxwLmgKQEAgLTI2
+LDYgKzI2LDggQEAKIAogdHlwZWRlZiBzdHJ1Y3QgZ3J1Yl9mc2hlbHBfbm9kZSAqZ3J1Yl9mc2hl
+bHBfbm9kZV90OwogCisjZGVmaW5lIEdSVUJfRlNIRUxQX0NBU0VfSU5TRU5TSVRJVkUJMHgxMDAK
+KwogZW51bSBncnViX2ZzaGVscF9maWxldHlwZQogICB7CiAgICAgR1JVQl9GU0hFTFBfVU5LTk9X
+TiwKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi90eXBlcy5oIGIvaW5jbHVkZS9ncnViL3R5cGVz
+LmgKaW5kZXggZDIwNDQyOS4uNmYyNTZjMSAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL3R5cGVz
+LmgKKysrIGIvaW5jbHVkZS9ncnViL3R5cGVzLmgKQEAgLTk0LDggKzk0LDEwIEBAIHR5cGVkZWYg
+Z3J1Yl9pbnQzMl90CWdydWJfc3NpemVfdDsKIAogI2lmIEdSVUJfQ1BVX1NJWkVPRl9WT0lEX1Ag
+PT0gOAogIyBkZWZpbmUgVUxPTkdfTUFYIDE4NDQ2NzQ0MDczNzA5NTUxNjE1VUwKKyMgZGVmaW5l
+IExPTkdfTUFYIDkyMjMzNzIwMzY4NTQ3NzU4MDdVTAogI2Vsc2UKICMgZGVmaW5lIFVMT05HX01B
+WCA0Mjk0OTY3Mjk1VUwKKyMgZGVmaW5lIExPTkdfTUFYIDIxNDc0ODM2NDdVTAogI2VuZGlmCiAK
+IC8qIFRoZSB0eXBlIGZvciByZXByZXNlbnRpbmcgYSBmaWxlIG9mZnNldC4gICovCg==
+------=_Part_32630_6664174.1220036841600--
 
 
