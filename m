@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZ59r-0002nk-FC
-	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 10:41:03 -0400
+	id 1KZ5Of-0002Qz-8k
+	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 10:56:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZ59n-0002lY-M2
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:40:59 -0400
+	id 1KZ5Od-0002O2-Mi
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:56:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZ59m-0002kh-IW
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:40:58 -0400
-Received: from [199.232.76.173] (port=47868 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ59m-0002ka-5t
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:40:58 -0400
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22]:2689)
+	id 1KZ5Oc-0002MF-PC
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:56:19 -0400
+Received: from [199.232.76.173] (port=55947 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ5Oc-0002Lu-KZ
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:56:18 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:54643 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KZ59m-0007On-3q
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:40:58 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7TEeuB8080146
-	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 16:40:56 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87d4jsgfpz.fsf@xs4all.nl> <87ljygkl3a.wl%neal@walfield.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 29 Aug 2008 16:46:32 +0200
-In-Reply-To: <87ljygkl3a.wl%neal@walfield.org> (Neal H. Walfield's message of
-	"Fri, 29 Aug 2008 15:27:21 +0200")
-Message-ID: <87d4jrj2uv.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1KZ5Oc-00059X-9O
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 10:56:18 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
+	id 489066C5015E85C8 for grub-devel@gnu.org;
+	Fri, 29 Aug 2008 17:56:14 +0300
+Message-ID: <48B80E15.1070103@nic.fi>
+Date: Fri, 29 Aug 2008 17:56:21 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Handlers
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48B75500.9080706@mandel.name>
+In-Reply-To: <48B75500.9080706@mandel.name>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [patch] background_image: image centering and scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,107 +42,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Aug 2008 14:41:01 -0000
+X-List-Received-Date: Fri, 29 Aug 2008 14:56:20 -0000
 
-"Neal H. Walfield" <neal@walfield.org> writes:
+Olaf Mandel wrote:
+> Hello,
+>=20
+> on (some) computers with LCD monitors, the image is not automatically
+> scaled to full screen if the video mode is set to a lower resolution. S=
+o
+> the user has to set the gfxmode variable to the correct value in this
+> case. But then the background image provided by their distribution need=
+s
+> to be rescaled by the user to fit the new screen resolution of grub.
+>=20
+> It would be much preferable (IMO) to have grub2 rescale an existing
+> image automatically on loading. This seems to be the cleaner, more
+> sustainable solution: no extra files in the file system, works nicely
+> even if the user changes the screen resolution manually, ...
+>=20
+> This patch adds two new functions to video/bitmap.c:
+> grub_video_bitmap_scale() and grub_video_bitmap_scale_keepaspect(). The=
+y
+> are called from term/gfxterm.c after reading in the bitmap in
+> grub_gfxterm_background_image_cmd(). At the moment, the scaling
+> algorithm used is very simple, no interpolation is used. But this shoul=
+d
+> be a good starting point to expand into smooth scaling later.
+>=20
+> Additionally, this patch adds the ability to place the bitmap at any
+> position of the screen, not only in the top/left corner. This is done b=
+y
+> extending redraw_screen_rect() to also clear the areas to the left and
+> top of the image.
+>=20
+> These changes can be controlled at by editing term/gfxterm.c: the three
+> preprocessor variables BITMAP_CENTERED, BITMAP_SCALED and
+> BITMAP_KEEPASPECTRATIO default to 1, but setting them to 0 restores the
+> old behavior.
+>=20
+> This patch fixes one minor bug in grub_gfxterm_background_image_cmd():
+> the stored height of the bitmap was its width. This caused the screen t=
+o
+> not be cleared correctly in some cases.
+>=20
+> TODO:
+> * Use a better scaling algorithm (linear or bi-linear interpolation).
+> * Change the scaling algorithm to work in-place. At the moment, a new
+> memory location is acquired, and the old one is freed after copying
+> (change malloc -> realloc).
 
-> I know know why you call this a handler; it seems to me that it is
-> just a semi-generic list package.  Am I missing something?
+Hi Olaf,
 
-Perhaps.  I can better explain how this can be used and give a small
-example.  GRUB has several types of handlers.  I hope a handler is the
-right word, please correct me if it's not.  Examples of handlers are
-filesystems, terminals, partitioning schemes, commands, etc.  A
-handler usually consists of a struct with function pointers and a
-pointer to the next handler of its kind.
+Thanks for your effort, but there is already code that does this,
+altought not committed yet. Colin D Bennett has worked under GSoC 2008
+program to create graphical menu code which includes better scaler and
+another enhancements also relating to graphical terminal. So
+unfortunately your code cannot be used as is.
 
-Let's focus on filesystems.  To implement the filesystem handler, we
-defined 3 basic functions.  You need to be able to register and
-unregister filesystems.  It should be possible to iterate over all
-filesystems.  grub_file_open, for example, iterates over all
-filesystems to see if it detects a certain filesystem layout on some
-disk.
+You can have a sneak peak of the feature at address:
+http://grub.gibibit.com/
 
-What we currently did is rewriting grub_*_register, grub_*_unregister
-and grub_*_iterate.  It's boring to rewrite such functions all the
-time and this results in duplicated code.
+However, please wait that we have had enough time to integrate that
+completely before continuing to enhance it. (Should you do that)
 
-So it is not a list in the classical sense, it does not contain data.
+Next time, try to discuss it first before implementing ;)
 
-> You can find a slighly more flexible and generic implementation here:
->
->   http://cvs.savannah.gnu.org/viewvc/hurd-l4/viengoos/list.h?root=hurd&view=markup
->
-> I've been using that for a while and am quite satisfied with it.
->
-> Perhaps you'll find it useful.
+I will however look at if there are some ideas that you have provided
+what is still missing from new graphical menu implementation that should
+be there.
 
-It certainly looks good, thanks for the suggestion.  However, I do not
-think we have the same goals.  For example, I focus on size and do not
-need many features.
-
-> Two comments:
->
-> At Fri, 29 Aug 2008 14:36:56 +0200,
-> Marco Gerards wrote:
->> +void
->> +grub_handler_unregister (grub_handler_t *head, grub_handler_t handler)
->> +{
->> +  grub_handler_t *p, q;
->> +
->> +  for (p = head, q = *p; q; p = &(q->next), q = q->next)
->                     ^^^^^^                     ^^^^^^^^^^^
->
-> This is a bit inconsistent.
->
->   for (p = head, q = *head; q; p = &(q->next), q = q->next)
->
-> or
->
->   for (p = head, q = *p; q; p = &(q->next), q = *p)
->
->
-> Or, more succinctly:
->
->   for (p = head; (q = *p); p = &(q->next))
-
-You are right, I simply blindly copied this from existing code.  I can
-make this more consistent.
-
->> +int
->> +grub_handler_iterate (grub_handler_t head,
->> +		      int (*hook) (const grub_handler_t handler))
->> +{
->> +  grub_handler_t p;
->> +
->> +  for (p = head; p; p = p->next)
->> +    if (hook (p))
->> +      break;
->> +
->> +  return 0;
->> +}
->
-> A suggestion: when HOOK returns a non-zero value, return that from the
-> function:
->
->      for (p = head; p; p = p->next)
->        {
->          int ret = hook (p);
->          if (ret)
->            return ret;
->        }
->      return 0;
-
-Well spotted!  Normally we use:
-
-if (hook (p))
-  return 1;
-
-This is what happens when you blindly copy existing code, it might not
-meet the behavior you expect :-/
-
---
-Marco
-
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
