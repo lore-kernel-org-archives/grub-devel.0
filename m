@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KYt44-0004YK-31
-	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2008 21:46:16 -0400
+	id 1KYzqj-0005L7-FV
+	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 05:00:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KYt42-0004Xm-PI
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 21:46:14 -0400
+	id 1KYzqh-0005I8-7w
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 05:00:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KYt40-0004Ws-NR
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 21:46:14 -0400
-Received: from [199.232.76.173] (port=39987 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KYt40-0004Wk-FB
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 21:46:12 -0400
-Received: from mandel.name ([85.214.43.148]:38230)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <olaf@mandel.name>) id 1KYt3z-0003EX-AG
-	for grub-devel@gnu.org; Thu, 28 Aug 2008 21:46:12 -0400
-Received: from gucky.stanford.edu ([171.64.56.203])
-	by mandel.name with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.63)
-	(envelope-from <olaf@mandel.name>) id 1KYt3r-0005eL-Vq
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 03:46:04 +0200
-Message-ID: <48B75500.9080706@mandel.name>
-Date: Thu, 28 Aug 2008 18:46:40 -0700
-From: Olaf Mandel <olaf@mandel.name>
-User-Agent: IceDove 1.5.0.14eol (X11/20080724)
+	id 1KYzqe-0005EK-6d
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 05:00:54 -0400
+Received: from [199.232.76.173] (port=54800 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KYzqd-0005Dr-Nv
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 05:00:51 -0400
+Received: from mail.newtec.eu ([62.58.98.194]:1216)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hans.lambermont@newtec.eu>) id 1KYzqc-0005ut-VQ
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 05:00:51 -0400
+Received: from (NEWTEC_CY.NEWTEC_CORP.NEWTEC_ROOT.newtec.be [192.168.1.209])
+	by scmgateway.newtec.be with smtp
+	id 5a6f_f99682fe_75a8_11dd_adb0_00188b32e08b;
+	Fri, 29 Aug 2008 11:00:49 +0200
+Received: from betur.newtec.eu ([192.168.210.209])
+	by mail.newtec.eu with ESMTP; Fri, 29 Aug 2008 11:00:26 +0200
+Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
+	id 5a28_ec09c240_75a8_11dd_9b2a_00188b32e08b;
+	Fri, 29 Aug 2008 11:00:26 +0200
+Received: from gagh (gagh.ehv.newtec.eu [192.168.210.148])
+	by betur.newtec.eu with ESMTP; Fri, 29 Aug 2008 11:00:22 +0200
+Received: by gagh (Postfix, from userid 1001)
+	id D46EA7EA0F; Fri, 29 Aug 2008 11:00:19 +0200 (CEST)
+Date: Fri, 29 Aug 2008 11:00:19 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080829090019.GA6721@gagh.ehv.newtec.eu>
+References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
+	<1219922711.4598.49.camel@fz.local>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-X-Enigmail-Version: 0.94.2.0
-OpenPGP: id=33398848
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig55E9F31FCE63F6B07F8DB3F6"
-X-SA-Exim-Connect-IP: 171.64.56.203
-X-SA-Exim-Rcpt-To: grub-devel@gnu.org
-X-SA-Exim-Mail-From: olaf@mandel.name
-X-SA-Exim-Scanned: No (on mandel.name); SAEximRunCond expanded to false
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: [patch] background_image: image centering and scaling
+Content-Type: multipart/mixed; boundary="BOKacYhQ+x31HxR3"
+Content-Disposition: inline
+In-Reply-To: <1219922711.4598.49.camel@fz.local>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+From: hans.lambermont@newtec.eu (Hans Lambermont)
+X-NAI-Spam-Score: 0
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Felix Zielcke <fzielcke@z-51.de>,
+	Jan Derk Gerlings <jan.derk.gerlings@newtec.eu>
+Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,396 +56,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Aug 2008 01:46:15 -0000
+X-List-Received-Date: Fri, 29 Aug 2008 09:00:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig55E9F31FCE63F6B07F8DB3F6
-Content-Type: multipart/mixed;
- boundary="------------090403030706080300000500"
 
-This is a multi-part message in MIME format.
---------------090403030706080300000500
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: quoted-printable
+--BOKacYhQ+x31HxR3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hello,
+Felix Zielcke wrote on 20080828:
 
-on (some) computers with LCD monitors, the image is not automatically
-scaled to full screen if the video mode is set to a lower resolution. So
-the user has to set the gfxmode variable to the correct value in this
-case. But then the background image provided by their distribution needs
-to be rescaled by the user to fit the new screen resolution of grub.
+> Am Donnerstag, den 28.08.2008, 13:14 +0200 schrieb Hans Lambermont:
+>> My colleague Jan Derk Gerlings found a bug in the way grub 1.96, svn
+>> version 20080813 (and earlier) reads the circular lvm2 metadata
+>> buffer.
+> 
+> Great, on Debian BTS we have 2 bugs [0] related to LVM and I wasn't
+> able yet to trace them down, but that could be the reason for them.
+> 
+>> Shall we attempt to fix this and send a patch ?
+> 
+> Yes please do :)
 
-It would be much preferable (IMO) to have grub2 rescale an existing
-image automatically on loading. This seems to be the cleaner, more
-sustainable solution: no extra files in the file system, works nicely
-even if the user changes the screen resolution manually, ...
+Please find the patch attached, this was tested with circular metadata
+and the segfault in grub-setup is gone and the system boots fine.
 
-This patch adds two new functions to video/bitmap.c:
-grub_video_bitmap_scale() and grub_video_bitmap_scale_keepaspect(). They
-are called from term/gfxterm.c after reading in the bitmap in
-grub_gfxterm_background_image_cmd(). At the moment, the scaling
-algorithm used is very simple, no interpolation is used. But this should
-be a good starting point to expand into smooth scaling later.
+> Because GRUB is a GNU project, you have to obey the GNU Coding Standards [1]
 
-Additionally, this patch adds the ability to place the bitmap at any
-position of the screen, not only in the top/left corner. This is done by
-extending redraw_screen_rect() to also clear the areas to the left and
-top of the image.
+Ok, I hope I got it right. If not please let me know.
 
-These changes can be controlled at by editing term/gfxterm.c: the three
-preprocessor variables BITMAP_CENTERED, BITMAP_SCALED and
-BITMAP_KEEPASPECTRATIO default to 1, but setting them to 0 restores the
-old behavior.
+regards,
+   Hans Lambermont
+-- 
+Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
+http://newtec.eu/    t:+31408519234    m:+31629064887
 
-This patch fixes one minor bug in grub_gfxterm_background_image_cmd():
-the stored height of the bitmap was its width. This caused the screen to
-not be cleared correctly in some cases.
+--BOKacYhQ+x31HxR3
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="circular-metadata.patch"
 
-TODO:
-* Use a better scaling algorithm (linear or bi-linear interpolation).
-* Change the scaling algorithm to work in-place. At the moment, a new
-memory location is acquired, and the old one is freed after copying
-(change malloc -> realloc).
-
-Best regards,
-Olaf Mandel
---=20
-Olaf Mandel   <olaf@mandel.name>   <http://www.olaf.mandel.name/>
-PGP key:      1024D/33398848 2002-09-19
-Fingerprint:  0E33 BEA6 1A71 9C5E 62BD  FC0E 99A7 D2C6 3339 8848
-
---------------090403030706080300000500
-Content-Type: text/x-patch;
- name="centering+scaling.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline;
- filename="centering+scaling.diff"
-
-Index: video/bitmap.c
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- video/bitmap.c	(revision 1832)
-+++ video/bitmap.c	(working copy)
-@@ -245,6 +245,82 @@
-   return bitmap->data;
- }
-=20
-+grub_err_t
-+grub_video_bitmap_scale (struct grub_video_bitmap **out,
-+                         struct grub_video_bitmap *in,
-+                         unsigned int width, unsigned int height)
-+{
-+  grub_err_t res;
-+  unsigned int x, y;
-+  unsigned int w, h;
+diff -uwr grub-1.96_svn20080813-org/ChangeLog grub-1.96_svn20080813-new/ChangeLog
+--- grub-1.96_svn20080813-org/ChangeLog	2008-08-13 17:24:36.000000000 +0200
++++ grub-1.96_svn20080813-new/ChangeLog	2008-08-29 10:33:03.000000000 +0200
+@@ -1,3 +1,8 @@
++2008-08-28 Hans Lambermont <hans.lambermont@newtec.eu> (tiny change)
++	   Jan Derk Gerlings <jan.derk.gerlings@newtec.eu> (tiny change)
 +
-+  if (!in)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid argument.");
-+  w =3D in->mode_info.width;
-+  h =3D in->mode_info.height;
++	* disk/lvm.c: Add capability to read circular metadata
 +
-+  res =3D grub_video_bitmap_create (out, width, height,
-+                                  in->mode_info.blit_format);
-+  if (res !=3D GRUB_ERR_NONE)
-+    return res;
-+
-+  /* This is a very simple scaling, just copying the pixel value of the
-+   * pixel to the top / left of the correct position.  */
-+  for (y =3D 0; y < height; ++y)
-+  {
-+    unsigned int offsy =3D y * (*out)->mode_info.pitch;
-+    unsigned int oldy;
-+    unsigned int oldoffsy;
-+
-+    oldy =3D y * h / height;
-+    oldoffsy =3D oldy * in->mode_info.pitch;
-+
-+    for (x =3D 0; x < width; ++x)
+ 2008-08-12  Robert Millan  <rmh@aybabtu.com>
+ 
+ 	* loader/i386/pc/multiboot.c (grub_multiboot_load_elf32): Move part
+diff -uwr grub-1.96_svn20080813-org/disk/lvm.c grub-1.96_svn20080813-new/disk/lvm.c
+--- grub-1.96_svn20080813-org/disk/lvm.c	2008-08-28 14:32:53.000000000 +0200
++++ grub-1.96_svn20080813-new/disk/lvm.c	2008-08-28 18:31:19.000000000 +0200
+@@ -281,7 +281,8 @@
+       goto fail;
+     }
+ 
+-  metadatabuf = grub_malloc (mda_size);
++  /* alloc for circular worst-case scenario */
++  metadatabuf = grub_malloc (2*mda_size);
+   if (! metadatabuf)
+     goto fail;
+ 
+@@ -300,6 +301,12 @@
+     }
+ 
+   rlocn = mdah->raw_locns;
++  if (rlocn->offset + rlocn->size > mdah->size)
 +    {
-+      unsigned int offsx =3D x * in->mode_info.bytes_per_pixel;
-+      unsigned int oldx;
-+      unsigned int oldoffsx;
-+
-+      oldx =3D x * w / width;
-+      oldoffsx =3D oldx * in->mode_info.bytes_per_pixel;
-+
-+      grub_memcpy ((char *)(*out)->data + offsy + offsx,
-+                   (char *)in->data + oldoffsy + oldoffsx,
-+                   in->mode_info.bytes_per_pixel);
++      /* metadata is circular */
++      grub_memcpy(metadatabuf + mda_size, metadatabuf + mdah->start,
++		  ((rlocn->offset + rlocn->size) - mdah->size));
 +    }
-+  }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+grub_err_t
-+grub_video_bitmap_scale_keepaspect (struct grub_video_bitmap **out,
-+                                    struct grub_video_bitmap *in,
-+                                    unsigned int maxwidth,
-+                                    unsigned int maxheight)
-+{
-+  unsigned int w;
-+  unsigned int h;
-+  unsigned int width =3D maxwidth;
-+  unsigned int height =3D maxheight;
-+
-+  if (!in)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid argument.");
-+  w =3D in->mode_info.width;
-+  h =3D in->mode_info.height;
-+
-+  /* Is the new region wider than the old bitmap? Use products instead o=
-f
-+   * fractions.  */
-+  if ( w * maxheight < maxwidth * h)
-+    width =3D w * maxheight / h;
-+
-+  /* Is the new region higher than the old bitmap?  */
-+  if ( w * maxheight > maxwidth * h)
-+    height =3D h * maxwidth / w;
-+
-+  return grub_video_bitmap_scale (out, in, width, height);
-+}
-+
- /* Initialize bitmap module.  */
- GRUB_MOD_INIT(video_bitmap)
- {
-Index: include/grub/bitmap.h
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- include/grub/bitmap.h	(revision 1832)
-+++ include/grub/bitmap.h	(working copy)
-@@ -67,4 +67,12 @@
-=20
- void *grub_video_bitmap_get_data (struct grub_video_bitmap *bitmap);
-=20
-+grub_err_t grub_video_bitmap_scale (struct grub_video_bitmap **out,
-+                                    struct grub_video_bitmap *in,
-+                                    unsigned int width, unsigned int hei=
-ght);
-+
-+grub_err_t grub_video_bitmap_scale_keepaspect (struct grub_video_bitmap =
-**out,
-+                                               struct grub_video_bitmap =
-*in,
-+                                               unsigned int maxwidth,
-+                                               unsigned int maxheight);
- #endif /* ! GRUB_BITMAP_HEADER */
-Index: ChangeLog
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- ChangeLog	(revision 1832)
-+++ ChangeLog	(working copy)
-@@ -1,3 +1,13 @@
-+2008-08-28  Olaf Mandel  <olaf@mandel.name>
-+
-+	* term/gfxterm.c: Correctly store height of background image, add
-+	support for centering images on viewport (opposed to having them in
-+	the upper-left corner). Use new scaling feature below.
-+
-+	* video/bitmap.c: Add ability to scale pictures to arbitrary
-+	dimensions (very simple scaling at the moment, linear or bilinear
-+	scaling would be better).
-+
- 2008-08-28  Robert Millan  <rmh@aybabtu.com>
-=20
- 	* util/biosdisk.c (find_grub_drive): Declare missing `i' variable.
-Index: term/gfxterm.c
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- term/gfxterm.c	(revision 1832)
-+++ term/gfxterm.c	(working copy)
-@@ -43,6 +43,10 @@
- #define DEFAULT_NORMAL_COLOR    0x07
- #define DEFAULT_HIGHLIGHT_COLOR 0x70
-=20
-+#define BITMAP_CENTERED         1
-+#define BITMAP_SCALED           1
-+#define BITMAP_KEEPASPECTRATIO  1
-+
- struct grub_dirty_region
- {
-   int top_left_x;
-@@ -112,6 +116,8 @@
-=20
- static struct grub_video_render_target *text_layer;
-=20
-+static int bitmap_x;
-+static int bitmap_y;
- static unsigned int bitmap_width;
- static unsigned int bitmap_height;
- static struct grub_video_bitmap *bitmap;
-@@ -513,43 +519,95 @@
-     {
-       /* Render bitmap as background.  */
-       grub_video_blit_bitmap (bitmap, GRUB_VIDEO_BLIT_REPLACE, x, y,=20
--                              x, y,=20
-+                              x - bitmap_x, y - bitmap_y,
-                               width, height);
-      =20
-       /* If bitmap is smaller than requested blit area, use background=20
-          color.  */
-       color =3D virtual_screen.bg_color;
-=20
-+      /* Fill top side of the bitmap (including corners) if needed.  */
-+      if ((int)y < bitmap_y)
-+        {
-+          int h =3D height;
-+         =20
-+          if (y + h > bitmap_y)
-+            {
-+              h =3D bitmap_y - y;
-+            }
-+         =20
-+          /* Render background layer.  */
-+          grub_video_fill_rect (color, x, y, width, h);       =20
-+        }
-+
-+      /* Fill left side of the bitmap if needed.  */
-+      if ((x < bitmap_x) && (y < bitmap_y + bitmap_height)
-+          && (y + height > bitmap_y))
-+        {
-+          int w =3D width;
-+          int h =3D height;
-+          unsigned int ty =3D y;
-+
-+          if (x + w > bitmap_x)
-+            {
-+              w =3D bitmap_x - x;
-+            }
-+
-+          if (ty < bitmap_y)
-+            {
-+              h -=3D bitmap_y - ty;
-+              ty =3D bitmap_y;
-+            }
-+         =20
-+          if (ty + h > bitmap_y + bitmap_height)
-+            {
-+              h =3D bitmap_y + bitmap_height - ty;
-+            }
-+         =20
-+          /* Render background layer.  */
-+          grub_video_fill_rect (color, x, ty, w, h);       =20
-+        }
-+=20
-       /* Fill right side of the bitmap if needed.  */
--      if ((x + width >=3D bitmap_width) && (y < bitmap_height))
-+      if ((x + width > bitmap_x + bitmap_width)
-+          && (y < bitmap_y + bitmap_height) && (y + height > bitmap_y))
-         {
--          int w =3D (x + width) - bitmap_width;
-+          int w =3D width;
-           int h =3D height;
-           unsigned int tx =3D x;
-+          unsigned int ty =3D y;
-=20
--          if (y + height >=3D bitmap_height)
-+          if (tx < bitmap_x + bitmap_width)
-             {
--              h =3D bitmap_height - y;
-+              w -=3D bitmap_x + bitmap_width - tx;
-+              tx =3D bitmap_x + bitmap_width;
-             }
-          =20
--          if (bitmap_width > tx)
-+          if (ty < bitmap_y)
-             {
--              tx =3D bitmap_width;
-+              h -=3D bitmap_y - ty;
-+              ty =3D bitmap_y;
-             }
-          =20
-+          if (ty + h > bitmap_y + bitmap_height)
-+            {
-+              h =3D bitmap_y + bitmap_height - ty;
-+            }
-+
-           /* Render background layer.  */
--          grub_video_fill_rect (color, tx, y, w, h);       =20
-+          grub_video_fill_rect (color, tx, ty, w, h);       =20
-         }
-      =20
--      /* Fill bottom side of the bitmap if needed.  */
--      if (y + height >=3D bitmap_height)
-+      /* Fill bottom side of the bitmap (including corners) if needed.  =
-*/
-+      if (y + height > bitmap_y + bitmap_height)
-         {
--          int h =3D (y + height) - bitmap_height;
-+          int h =3D height;
-           unsigned int ty =3D y;
-          =20
--          if (bitmap_height > ty)
-+          if (ty < bitmap_y + bitmap_height)
-             {
--              ty =3D bitmap_height;
-+              h -=3D bitmap_y + bitmap_height - ty;
-+              ty =3D bitmap_y + bitmap_height;
-             }
-          =20
-           /* Render background layer.  */
-@@ -1041,10 +1099,36 @@
-     /* If bitmap was loaded correctly, display it.  */
-     if (bitmap)
-       {
-+        /* Scale the bitmap if desired. There is the option of preservin=
-g
-+         * the aspect ratio of the bitmap.  */
-+#if BITMAP_SCALED
-+        struct grub_video_bitmap *scaled_bitmap =3D 0;
-+#  if BITMAP_KEEPASPECTRATIO
-+        grub_video_bitmap_scale_keepaspect (&scaled_bitmap, bitmap,
-+                                            mode_info.width, mode_info.h=
-eight);
-+#  else
-+        grub_video_bitmap_scale (&scaled_bitmap, bitmap,
-+                                 mode_info.width, mode_info.height);
-+#  endif
-+        if (grub_errno !=3D GRUB_ERR_NONE)
-+          return grub_errno;
-+        grub_video_bitmap_destroy (bitmap);
-+        bitmap =3D scaled_bitmap;
-+#endif
-+
-         /* Determine bitmap dimensions.  */
-         bitmap_width =3D grub_video_bitmap_get_width (bitmap);
--        bitmap_height =3D grub_video_bitmap_get_width (bitmap);
-+        bitmap_height =3D grub_video_bitmap_get_height (bitmap);
-        =20
-+        /* Either center bitmap or put it in upper left corner.  */
-+#if BITMAP_CENTERED
-+        bitmap_x =3D ((int)mode_info.width-(int)bitmap_width)/2;
-+        bitmap_y =3D ((int)mode_info.height-(int)bitmap_height)/2;
-+#else
-+        bitmap_x =3D 0;
-+        bitmap_y =3D 0;
-+#endif
-+
-         /* Mark whole screen as dirty.  */
-         dirty_region_reset ();
-         dirty_region_add (0, 0, mode_info.width, mode_info.height);
+   p = q = metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+ 
+   while (*q != ' ' && q < metadatabuf + mda_size)
 
---------------090403030706080300000500--
-
---------------enig55E9F31FCE63F6B07F8DB3F6
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAki3VQQACgkQmafSxjM5iEgVUwCg/dCdx8wght+RGp0o3XFzJmJ9
-hVwAoPUR+28w/ttmVryGXomROrHwbT1g
-=TC5Y
------END PGP SIGNATURE-----
-
---------------enig55E9F31FCE63F6B07F8DB3F6--
+--BOKacYhQ+x31HxR3--
 
 
