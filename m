@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZ5XE-0006Yg-0k
-	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 11:05:12 -0400
+	id 1KZ5jD-0008Kf-3Z
+	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 11:17:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZ5XD-0006YQ-Cs
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:05:11 -0400
+	id 1KZ5jA-0008Go-FQ
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:17:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZ5XA-0006Wk-4R
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:05:10 -0400
-Received: from [199.232.76.173] (port=44712 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ5X9-0006WS-Vi
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:05:08 -0400
-Received: from smtp-vbr10.xs4all.nl ([194.109.24.30]:1031)
+	id 1KZ5j7-0008Ct-I0
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:17:31 -0400
+Received: from [199.232.76.173] (port=45249 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ5j7-0008CV-AJ
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:17:29 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:52236)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KZ5X9-0008PH-TN
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:05:08 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7TF54rw025377
-	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 17:05:05 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <fzielcke@z-51.de>) id 1KZ5j5-0004aa-Lx
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:17:28 -0400
+Received: from [85.180.44.204] (e180044204.adsl.alicedsl.de [85.180.44.204])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KZ5ii3Zjm-0005CQ; Fri, 29 Aug 2008 17:17:05 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87d4jsgfpz.fsf@xs4all.nl> <48B80E7E.1070300@nic.fi>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 29 Aug 2008 17:10:41 +0200
-In-Reply-To: <48B80E7E.1070300@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Fri,
-	29 Aug 2008 17:58:06 +0300")
-Message-ID: <878wufj1qm.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+In-Reply-To: <48B80E15.1070103@nic.fi>
+References: <48B75500.9080706@mandel.name>  <48B80E15.1070103@nic.fi>
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 29 Aug 2008 17:17:04 +0200
+Message-Id: <1220023024.4519.16.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Handlers
+X-Provags-ID: V01U2FsdGVkX1+U2/bKP/uqEWGh8M1Wtl4lMCkOnYDqx8oxOdS
+	FTn7GAzcwHN6hivb5YncqgNpUAAVKKyVbi8UA42AN/HmqgtikS
+	9r1h3pNnRiLeu4eIytzklEWMcSJTpsI
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [patch] background_image: image centering and scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,35 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Aug 2008 15:05:11 -0000
+X-List-Received-Date: Fri, 29 Aug 2008 15:17:32 -0000
 
-Hi,
+Am Freitag, den 29.08.2008, 17:56 +0300 schrieb Vesa J=C3=A4=C3=A4skel=C3=
+=A4inen:
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+> Next time, try to discuss it first before implementing ;)
 
-> Marco Gerards wrote:
->> This patch adds handler support to GRUB 2.  This makes it easier to
->> add new handlers to GRUB without duplicating code over and over.  Bean
->> wanted this for some of his ideas :-)
->>=20
->> Okuji (and others), can you please review this patch?  It is an
->> intrusive (but yet small!) change of which I hope most people agree
->> with.  I just don't want to commit this without proper review.
->
-> Just from previous experience with macros... it dam hard to debug with
-> them when you are using debugger. SO... if you can avoid that please do
-> it that way. Can you try to think alternative version without using macro=
-s?
+Actually this is more my fault, because I hadn't Colin's GsoC project in
+mind. Shame on me :(
 
-If I knew a better way, I would have used it.  I think the
-alternatives will all end up in either code duplication or a loss of
-type safety that now is at least present through warnings.  But please
-understand that you only have to use the macros, not change them :-)
+He send a different patch to Debian BTS, related to this and then he
+just came up with the idea that GRUB should resize the picture itself.
+So I just told him to forward this and I even saw now that Robert did it
+too :)
 
-Suggestions are welcome.
+http://bugs.debian.org/495754
 
---
-Marco
+--=20
+Felix Zielcke
 
 
 
