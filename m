@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZ5nj-0002Mk-0r
-	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 11:22:15 -0400
+	id 1KZ5wv-00057z-6f
+	for mharc-grub-devel@gnu.org; Fri, 29 Aug 2008 11:31:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZ5nh-0002MB-Mb
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:22:13 -0400
+	id 1KZ5ws-00057D-Ud
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:31:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZ5ne-0002Kt-2u
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:22:13 -0400
-Received: from [199.232.76.173] (port=47122 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ5nd-0002Km-Pn
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:22:09 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:61012)
+	id 1KZ5wr-00056S-A3
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:31:42 -0400
+Received: from [199.232.76.173] (port=46500 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZ5wr-00056H-70
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:31:41 -0400
+Received: from smtp-vbr13.xs4all.nl ([194.109.24.33]:1853)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KZ5nd-0006Hh-Ct
-	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:22:10 -0400
-Received: from [85.180.44.204] (e180044204.adsl.alicedsl.de [85.180.44.204])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KZ5na48tL-0002LC; Fri, 29 Aug 2008 17:22:07 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <mgerards@xs4all.nl>) id 1KZ5wq-0001Hp-1z
+	for grub-devel@gnu.org; Fri, 29 Aug 2008 11:31:40 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m7TFVbIS054334
+	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 17:31:38 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48B80F04.2030702@nic.fi>
 References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
 	<1219922711.4598.49.camel@fz.local>
 	<20080829090019.GA6721@gagh.ehv.newtec.eu>
-	<1220002314.7292.53.camel@fz.local>  <48B80F04.2030702@nic.fi>
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 29 Aug 2008 17:22:06 +0200
-Message-Id: <1220023326.4519.22.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+	<1220002314.7292.53.camel@fz.local> <48B80F04.2030702@nic.fi>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 29 Aug 2008 17:37:14 +0200
+In-Reply-To: <48B80F04.2030702@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Fri,
+	29 Aug 2008 18:00:20 +0300")
+Message-ID: <874p53j0id.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX18ZKpiRQ6lM6Xv5i8DgAOVJ+GOQh5scm9cmjGZ
-	Dl3AynnWuBlRoReADiMY9awPAFHTfLFdNgH7RiiAbihzZxU7/t
-	VshSVxl08iHswqkgp+0zPs4vBXDBcNN
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,32 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Aug 2008 15:22:14 -0000
+X-List-Received-Date: Fri, 29 Aug 2008 15:31:43 -0000
 
-Hello,
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-Am Freitag, den 29.08.2008, 18:00 +0300 schrieb Vesa J=C3=A4=C3=A4skel=C3=
-=A4inen:
 > Felix Zielcke wrote:
-> > The Changelog entry should be seperate, i.e. not a diff against the
-> > actual ChangeLog file but you can have it above inside your patch
-> > For example here my last small patch send to the list
->=20
+>> The Changelog entry should be seperate, i.e. not a diff against the
+>> actual ChangeLog file but you can have it above inside your patch
+>> For example here my last small patch send to the list
+>
 > That is perfectly fine there :)
->=20
+>
 > Thou, you can also copy it within your email too. But everyone can spot
 > it from patch too. Most important aspect is that it has to be there...
 
-Right ;)
+The problem is often when multiple files are patched, the ChangeLog
+entry won't be the first in the list.  Furthermore this makes a patch
+harder to apply.
 
-I think that in general it's just better to not make an actual diff
-against it, but I failed to tell him.
-So it's anyway my fault again :)
-
-Hm but now that I think about it, the `ChangeLog' file will probable be
-mostly first on the diffs'
-After a few days it just can't be applies cleanly but for the ChangeLog
-entry you anyway need to copy and modify it first before commiting :)
+--
+Marco
 
 
 
