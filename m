@@ -1,43 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZIjL-0001gL-8l
-	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:35 -0400
+	id 1KZJ3V-0006v6-4S
+	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 01:31:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZIjJ-0001fG-6r
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:33 -0400
+	id 1KZJ3S-0006uM-RH
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:31:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZIjG-0001eA-Pv
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:32 -0400
-Received: from [199.232.76.173] (port=46701 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZIjG-0001e0-JX
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:30 -0400
-Received: from mandel.name ([85.214.43.148]:41866)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <olaf@mandel.name>) id 1KZIjG-0003s8-9I
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:30 -0400
-Received: from gucky.stanford.edu ([171.64.56.203])
-	by mandel.name with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.63)
-	(envelope-from <olaf@mandel.name>) id 1KZIjD-0005mi-5g
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 07:10:27 +0200
-Message-ID: <48B8D666.5040502@mandel.name>
-Date: Fri, 29 Aug 2008 22:11:02 -0700
-From: Olaf Mandel <olaf@mandel.name>
-User-Agent: IceDove 1.5.0.14eol (X11/20080724)
+	id 1KZJ3R-0006uA-5A
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:31:22 -0400
+Received: from [199.232.76.173] (port=38367 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZJ3R-0006u7-05
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:31:21 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:56149)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KZJ3Q-0008P1-Jb
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:31:20 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so647293tia.10
+	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 22:31:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=MmaBqnOrNiSY7TkSVE8Yk9p9QBcNc3b24atsqY5dxpE=;
+	b=o7roLO6uW+NW0K+aQYrGBDy1LEK6FF9LOXB+woPedFKcPMBJmxIAlTcA6CH7s9uCK5
+	9j4bL2h6QzhUWUjqyqIrCcnW2yJmB1mzkEhy+Uq8Q+dGBy96PjE5zm8NoqG8qeDsrqUH
+	FlopErnXdlW6/kXZxCT4Fz7LeLN2uF966DS/c=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=BkXUklMZTz7NSr2OHeShFNmgjGuK6opF2oZQlgzLTRiKea5ea3cKbFCSIaQXR7lv4I
+	o3GH3/IRzV95YKqyi7zeLU59i3ZW8vJA+8fDiQuecOFeVJNQaWCTUbp3MMOBnwZiunCr
+	HhknmJU+wdeDnMZVsaeMOL82WYf42mwQApDRQ=
+Received: by 10.110.92.8 with SMTP id p8mr4256716tib.25.1220074278676;
+	Fri, 29 Aug 2008 22:31:18 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Fri, 29 Aug 2008 22:31:18 -0700 (PDT)
+Message-ID: <ca0f59980808292231u444ff6f4mef231fcaac1afe06@mail.gmail.com>
+Date: Sat, 30 Aug 2008 13:31:18 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980808292130le8cf6b2r96c4a4cd16ae4953@mail.gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48B75500.9080706@mandel.name> <48B80E15.1070103@nic.fi>
-In-Reply-To: <48B80E15.1070103@nic.fi>
-X-Enigmail-Version: 0.94.2.0
-OpenPGP: id=33398848
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigFF7AE011018C1D720CE1E2D6"
-X-SA-Exim-Connect-IP: 171.64.56.203
-X-SA-Exim-Rcpt-To: grub-devel@gnu.org
-X-SA-Exim-Mail-From: olaf@mandel.name
-X-SA-Exim-Scanned: No (on mandel.name); SAEximRunCond expanded to false
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [patch] background_image: image centering and scaling
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <577426.34688.qm@web31601.mail.mud.yahoo.com>
+	<ca0f59980808292130le8cf6b2r96c4a4cd16ae4953@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Windows,grub and grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,53 +59,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Aug 2008 05:10:33 -0000
+X-List-Received-Date: Sat, 30 Aug 2008 05:31:23 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigFF7AE011018C1D720CE1E2D6
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+> Hi,
+>
+> I thinks it's caused by partition entry pointer %esi which isn't
+> correct in grub2, please see if this patch fixes the problem.
+>
+> --
+> Bean
+>
 
-Vesa J=E4=E4skel=E4inen schrieb:
--Snipp-
-> I will however look at if there are some ideas that you have provided
-> what is still missing from new graphical menu implementation that shoul=
-d
-> be there.
--Snipp-
+Hi,
 
-Hello,
+BTW, you should use the following command:
 
-thanks. I must admit to not looking at the source code for the project.
-Will scaling also be used for "simple" background_image commands? If yes
-and if the scaling does preserve the aspect ratio of the image, then the
-background picture is not necessarily in the upper left corner of the
-screen (an assumption in the code in grub2 trunk).
+set root=(hd0,1)
+chainloader +1
 
-I hope some version of the gfxmenu project finds its way into the trunk
-of the grub2 repository soon.  :-)
+It's not the same as chainloader (hd0,1)+1, as chainloader command
+would use the value of root to decide the boot partition index.
 
-Best regards,
-Olaf
---=20
-Olaf Mandel   <olaf@mandel.name>   <http://www.olaf.mandel.name/>
-PGP key:      1024D/33398848 2002-09-19
-Fingerprint:  0E33 BEA6 1A71 9C5E 62BD  FC0E 99A7 D2C6 3339 8848
-
-
---------------enigFF7AE011018C1D720CE1E2D6
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAki41moACgkQmafSxjM5iEgf9ACdHMOVCZ04mzsd7FxKS/hKethv
-0mIAnRf0ZDL3/d3Qzpesld3p0ROrOJHY
-=xzpP
------END PGP SIGNATURE-----
-
---------------enigFF7AE011018C1D720CE1E2D6--
+-- 
+Bean
 
 
