@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZI6L-0007CZ-5a
-	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 00:30:17 -0400
+	id 1KZIjL-0001gL-8l
+	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZI6J-0007At-Ij
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 00:30:15 -0400
+	id 1KZIjJ-0001fG-6r
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZI6H-00078W-Re
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 00:30:15 -0400
-Received: from [199.232.76.173] (port=55580 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZI6H-00078T-NA
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 00:30:13 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:47678)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KZI6H-0000q4-2p
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 00:30:13 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so636785tia.10
-	for <grub-devel@gnu.org>; Fri, 29 Aug 2008 21:30:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=rg/TXMDdhkwCpwuj6wcoXsIpUWhlpT2gAqVDvSrsTck=;
-	b=v5c00RFBe4vFquxXEESZwO4TCpvL9VjxRIsO9JH/4zMaE6BMR4Am3sYBDfopNr56C0
-	Y+jnn8DVhykaCcJsRsq6sEoFHTJuK8hty5oMY1Ddmi5a/YuH75KAlrmXve5zkWKJyKyP
-	QXvKu/sE6ZGAa2v/sYINOrlBcH6GxcpjtA7Nc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=xPgHovjeww3r5vyAy9KcBKxabhHTMt/NrqDPO+Q7fUPo4+l8nxczeFhzGmpij/qicb
-	gMz7b51FPh/M6nG5Qr/ATNJsUQ1qqd3EaAdMIVX1fNqMt8eb9CIfhIg5DHMjtWX5cRy8
-	cW6uzetWZ0TRe0lJ+uVGjDxROR6zAbllOCYAk=
-Received: by 10.110.37.17 with SMTP id k17mr4198624tik.13.1220070611224;
-	Fri, 29 Aug 2008 21:30:11 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Fri, 29 Aug 2008 21:30:11 -0700 (PDT)
-Message-ID: <ca0f59980808292130le8cf6b2r96c4a4cd16ae4953@mail.gmail.com>
-Date: Sat, 30 Aug 2008 12:30:11 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <577426.34688.qm@web31601.mail.mud.yahoo.com>
+	id 1KZIjG-0001eA-Pv
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:32 -0400
+Received: from [199.232.76.173] (port=46701 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZIjG-0001e0-JX
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:30 -0400
+Received: from mandel.name ([85.214.43.148]:41866)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <olaf@mandel.name>) id 1KZIjG-0003s8-9I
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 01:10:30 -0400
+Received: from gucky.stanford.edu ([171.64.56.203])
+	by mandel.name with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.63)
+	(envelope-from <olaf@mandel.name>) id 1KZIjD-0005mi-5g
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 07:10:27 +0200
+Message-ID: <48B8D666.5040502@mandel.name>
+Date: Fri, 29 Aug 2008 22:11:02 -0700
+From: Olaf Mandel <olaf@mandel.name>
+User-Agent: IceDove 1.5.0.14eol (X11/20080724)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_35001_10933056.1220070611213"
-References: <577426.34688.qm@web31601.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Windows,grub and grub2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48B75500.9080706@mandel.name> <48B80E15.1070103@nic.fi>
+In-Reply-To: <48B80E15.1070103@nic.fi>
+X-Enigmail-Version: 0.94.2.0
+OpenPGP: id=33398848
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigFF7AE011018C1D720CE1E2D6"
+X-SA-Exim-Connect-IP: 171.64.56.203
+X-SA-Exim-Rcpt-To: grub-devel@gnu.org
+X-SA-Exim-Mail-From: olaf@mandel.name
+X-SA-Exim-Scanned: No (on mandel.name); SAEximRunCond expanded to false
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [patch] background_image: image centering and scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,118 +50,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Aug 2008 04:30:15 -0000
+X-List-Received-Date: Sat, 30 Aug 2008 05:10:33 -0000
 
-------=_Part_35001_10933056.1220070611213
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFF7AE011018C1D720CE1E2D6
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Aug 30, 2008 at 4:29 AM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
-> Hi,
->
-> I am back with my Windows boot up question using grub and grub2.Sorry for
-> making the question a bit long.
->
-> Some experiments and results which I did.
->
-> Scenario: One hard disk,different partitions.
->
-> Case 1:
->
-> Partition 1 -> Windows Server 2003
-> Partition 2 -> Swap
-> Partition 3 -> Linux
->
-> Boot loader : Grub2.
->
-> Windows boots up successfully from grub2 using chainloading (hd0,1) +1
->
-> Case 2:
->
-> Installed server 2008 in the free space in between Server 2003 and swap.
->
-> Partition 1 : Windows server 2003
-> Partition 2: Windows server 2008
-> Partition 3 :Swap
-> Partition 4:Linux
->
-> Grub2 doesnt boot up windows with the command chainloader (hd0,1) +1, with
-> error
->
-> A disk read error occurred
-> Ctrl+Alt +del to restart.
->
-> But Grub legacy boots up with no issues , with the same command, prefixed
-> with rootnoverify hd0
->
-> Case 3:
->
-> Partition 1 :Boot
-> Partition 2:Windows
-> Partition 3: Linux
->
-> Same behaviour : Grub2 doesnt boot Windows with chainloader command (hd0,2)
-> +1
->
-> Same error as before.
->
-> Not surprisingly grub boots with the same command.
->
-> I had a look at the boot sector code of Windows, which gets copied, by
-> dumping the partition using dd.
->
-> For me, it looked the same.
->
-> Also another hunch is that,as the error ( A disk read error occurred ),,
-> happened in Windows boot sector, find the areas in boot sector code of
-> Windows where it calls this error and goes into an infinite loop.
->
-> So in the different cases, I could see that it is something to do with the
-> INT 13 call, with functions 41 and 42.
->
-> Can anyone let me know the differences here, with respect to grub2 and grub.
->
-> Also,on more thing is the way chainloader command is written in grub and
-> grub2.I was finding it difficult to decode the assembly parts in both and
-> find out the differences.
->
-> Can anyone pour some advice and directions on these.
+Vesa J=E4=E4skel=E4inen schrieb:
+-Snipp-
+> I will however look at if there are some ideas that you have provided
+> what is still missing from new graphical menu implementation that shoul=
+d
+> be there.
+-Snipp-
 
-Hi,
+Hello,
 
-I thinks it's caused by partition entry pointer %esi which isn't
-correct in grub2, please see if this patch fixes the problem.
+thanks. I must admit to not looking at the source code for the project.
+Will scaling also be used for "simple" background_image commands? If yes
+and if the scaling does preserve the aspect ratio of the image, then the
+background picture is not necessarily in the upper left corner of the
+screen (an assumption in the code in grub2 trunk).
 
--- 
-Bean
+I hope some version of the gfxmenu project finds its way into the trunk
+of the grub2 repository soon.  :-)
 
-------=_Part_35001_10933056.1220070611213
-Content-Type: text/x-diff; name=chain.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fkhqd2m90
-Content-Disposition: attachment; filename=chain.diff
+Best regards,
+Olaf
+--=20
+Olaf Mandel   <olaf@mandel.name>   <http://www.olaf.mandel.name/>
+PGP key:      1024D/33398848 2002-09-19
+Fingerprint:  0E33 BEA6 1A71 9C5E 62BD  FC0E 99A7 D2C6 3339 8848
 
-ZGlmZiAtLWdpdCBhL2xvYWRlci9pMzg2L3BjL2NoYWlubG9hZGVyLmMgYi9sb2FkZXIvaTM4Ni9w
-Yy9jaGFpbmxvYWRlci5jCmluZGV4IDgyNWRiYjMuLmFiM2IyMDMgMTAwNjQ0Ci0tLSBhL2xvYWRl
-ci9pMzg2L3BjL2NoYWlubG9hZGVyLmMKKysrIGIvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIu
-YwpAQCAtMTAxLDEyICsxMDEsMjQgQEAgZ3J1Yl9jaGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIg
-KmZpbGVuYW1lLCBncnViX2NoYWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MpCiAJICAvKiBJbiBpMzg2
-LXBjLCB0aGUgaWQgaXMgZXF1YWwgdG8gdGhlIEJJT1MgZHJpdmUgbnVtYmVyLiAgKi8KIAkgIGRy
-aXZlID0gKGludCkgZGlzay0+aWQ7CiAKLQkgIGlmIChwKQorCSAgaWYgKChwKSAmJiAocC0+aW5k
-ZXggPCA0KSkKIAkgICAgewotCSAgICAgIGdydWJfZGlza19yZWFkIChkaXNrLCBwLT5vZmZzZXQs
-IDQ0NiwgNjQsCi0JCQkgICAgICAoY2hhciAqKSBHUlVCX01FTU9SWV9NQUNISU5FX1BBUlRfVEFC
-TEVfQUREUik7CisgICAgICAgICAgICAgIGludCBpOworCisJICAgICAgZGlzay0+ZGV2LT5yZWFk
-IChkaXNrLCAwLCAxLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChjaGFyICopIEdS
-VUJfTUVNT1JZX01BQ0hJTkVfU0NSQVRDSF9BRERSKTsKKworICAgICAgICAgICAgICBncnViX21l
-bWNweSAoKGNoYXIgKikgR1JVQl9NRU1PUllfTUFDSElORV9QQVJUX1RBQkxFX0FERFIsCisgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAoY2hhciAqKSBHUlVCX01FTU9SWV9NQUNISU5FX1NDUkFU
-Q0hfQUREUiArIDB4MWJlLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgNjQpOworCiAJICAg
-ICAgcGFydF9hZGRyID0gKHZvaWQgKikgKEdSVUJfTUVNT1JZX01BQ0hJTkVfUEFSVF9UQUJMRV9B
-RERSCiAJCQkJICAgICsgKHAtPmluZGV4IDw8IDQpKTsKKworICAgICAgICAgICAgICBmb3IgKGkg
-PSAwOyBpIDwgNDsgaSsrKQorICAgICAgICAgICAgICAgICooKGNoYXIgKikgR1JVQl9NRU1PUllf
-TUFDSElORV9QQVJUX1RBQkxFX0FERFIgKyBpICogMTYpID0gMDsKKworICAgICAgICAgICAgICAq
-KChjaGFyICopIHBhcnRfYWRkcikgPSAweDgwOwogCSAgICB9CiAJfQogCg==
-------=_Part_35001_10933056.1220070611213--
+
+--------------enigFF7AE011018C1D720CE1E2D6
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAki41moACgkQmafSxjM5iEgf9ACdHMOVCZ04mzsd7FxKS/hKethv
+0mIAnRf0ZDL3/d3Qzpesld3p0ROrOJHY
+=xzpP
+-----END PGP SIGNATURE-----
+
+--------------enigFF7AE011018C1D720CE1E2D6--
 
 
