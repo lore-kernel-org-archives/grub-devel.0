@@ -1,35 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZLuJ-0007j7-DJ
-	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 04:34:07 -0400
+	id 1KZMlX-0004bC-VH
+	for mharc-grub-devel@gnu.org; Sat, 30 Aug 2008 05:29:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZLuG-0007iI-7j
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 04:34:04 -0400
+	id 1KZMlT-0004Zv-70
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 05:29:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZLuC-0007gA-Cg
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 04:34:03 -0400
-Received: from [199.232.76.173] (port=37200 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZLuB-0007fo-SJ
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 04:33:59 -0400
-Received: from web39808.mail.mud.yahoo.com ([209.191.106.69]:30886)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <mj.blue@yahoo.com>) id 1KZLuA-0000d3-Ve
-	for grub-devel@gnu.org; Sat, 30 Aug 2008 04:33:59 -0400
-Received: (qmail 95869 invoked by uid 60001); 30 Aug 2008 07:33:50 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=4tu4xjKnRhOn9NW5zzGd5P+XpWnKekH1B152ujbkvdnE2qUGd2zRWEhUHkUElNqwDzoFzNX0HeUgJCPG3si7M9gtZ6dgpSRyTFOSJuKcrY0kk25hCauqcaD/I/uQDBTDiwvsX6SrIwCYmMfKxqGwFq0sdbVNEXP2JRPAIqDoUK0=;
-X-YMail-OSG: MBmaEhsVM1lpeK6Oej8mPCVyXfsUJm7Kg67Iyzm.Gml2e7L3Gosk6iWaUNpnGnxbJcEKYKw4hvl6OkDDDLUGAGq_QbI6HOD7cVuL0E1Dvg--
-Received: from [81.28.34.226] by web39808.mail.mud.yahoo.com via HTTP;
-	Sat, 30 Aug 2008 00:33:50 PDT
-X-Mailer: YahooMailRC/1042.48 YahooMailWebService/0.7.218.2
-Date: Sat, 30 Aug 2008 00:33:50 -0700 (PDT)
-From: Maryam <mj.blue@yahoo.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-557865169-1220081630=:95796"
-Message-ID: <616058.95796.qm@web39808.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: How to install grub2 on a sdb?
+	id 1KZMlR-0004YX-6y
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 05:29:02 -0400
+Received: from [199.232.76.173] (port=49055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZMlQ-0004YI-WD
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 05:29:01 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:50707)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KZMlQ-00036T-5q
+	for grub-devel@gnu.org; Sat, 30 Aug 2008 05:29:00 -0400
+Received: from [85.180.38.25] (e180038025.adsl.alicedsl.de [85.180.38.25])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KZMlP1Syr-0003Qi; Sat, 30 Aug 2008 11:28:59 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1220051014.7979.6.camel@dv>
+References: <1219403324.4450.37.camel@fz.local>
+	<20080822125823.GC20330@thorin>  <1219410801.4450.56.camel@fz.local>
+	<1220050444.11557.11.camel@fz.local>  <1220051014.7979.6.camel@dv>
+Content-Type: text/plain
+Date: Sat, 30 Aug 2008 11:28:58 +0200
+Message-Id: <1220088538.10913.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1939xw4gdq4dJ82/4CPxARrOrol9J02LjxF7Yf
+	nVXacHhoUt+Tt3j5tdUFb8Qw9uWxo/DR4sZ9F2S1pz2BWLmFFK
+	1wJiusmAcJKEVAK1XmL8RfHApwymEIx
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [RFC] DISTLIST and gendistlist.sh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,33 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Aug 2008 08:34:04 -0000
+X-List-Received-Date: Sat, 30 Aug 2008 09:29:05 -0000
 
---0-557865169-1220081630=:95796
-Content-Type: text/plain; charset=us-ascii
+Am Freitag, den 29.08.2008, 19:03 -0400 schrieb Pavel Roskin:
 
-Hi!
-my  system has 2 hard, sda & sdb., sdb is my second hard, i
-replace grub2 with grub-0.97 in fedora 8, and build ISO with new grub,
-i install fedora on a first hard(sda), it is successful, but when i
-install it on a sdb grub2 don't  load, beacuse it just install on a sdb
-please tell me how to install grub2 in a first hard while my iso on a second hard?
-when install fedora with grub-0.97 on a sdb it will load, beacuse it is installed on a sda
+> Maybe we could take an approach based on the version control system?
+> The distributed files are those under version control plus generated
+> distributed files (if any) minus maintainer-only files.  The file lists
+> for inclusion and exclusion would be short and would rarely need to be
+> updated.
 
+Oh good suggestion, I didn't see that `svn' even has an `ls' command
+which lists all files which are under it's control and not ignored.
 
-      
---0-557865169-1220081630=:95796
-Content-Type: text/html; charset=us-ascii
+$ ./gendistlist.sh | sort > DISTLIST
+$ svn ls -R | sort > DISTLIST2
+$ diff -u DISTLIST DISTLIST2|less
 
-<html><head><style type="text/css"><!-- DIV {margin:0px;} --></style></head><body><div style="font-family:times new roman, new york, times, serif;font-size:12pt">Hi!<br>
-my&nbsp; system has 2 hard, sda &amp; sdb., sdb is my second hard, i
-replace grub2 with grub-0.97 in fedora 8, and build ISO with new grub,
-i install fedora on a first hard(sda), it is successful, but when i
-install it on a sdb grub2 don't&nbsp; load, beacuse it just install on a sdb<br clear="all">
-please tell me how to install grub2 in a first hard while my iso on a second hard?<br>
-when install fedora with grub-0.97 on a sdb it will load, beacuse it is installed on a sda</div><br>
+The only difference between these 2 files are, that `svn ls' adds the
+directorys too
+for example:
 
-      </body></html>
---0-557865169-1220081630=:95796--
++boot/
++boot/i386/
++boot/i386/pc/
+ boot/i386/pc/boot.S
+ boot/i386/pc/cdboot.S
+
+This shouldn't hurt, but with some sed playing probable we could get rid
+of it, I'm just not that sed expert :)
+
+This seems to be the best then nobody needs to remember to
+update ./gendistlist.sh and current DISTLIST seems again already a bit
+out of date ;)
+
+-- 
+Felix Zielcke
+
 
 
