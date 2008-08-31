@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZqFr-0005oS-Bd
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 12:58:23 -0400
+	id 1KZqeR-0000k7-QL
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZqFo-0005nc-Ec
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:58:20 -0400
+	id 1KZqeP-0000i9-KN
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZqFn-0005nP-Ac
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:58:19 -0400
-Received: from [199.232.76.173] (port=58280 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZqFn-0005nM-5j
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:58:19 -0400
-Received: from aybabtu.com ([69.60.117.155]:51479)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KZqFn-0007y5-1Z
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:58:19 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KZq5o-00071B-Lu
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 18:48:01 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KZqEJ-0008P9-GM
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 18:56:47 +0200
-Date: Sun, 31 Aug 2008 18:56:47 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KZqeO-0000hZ-65
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:45 -0400
+Received: from [199.232.76.173] (port=47138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZqeN-0000hV-Sc
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:43 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:52937)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KZqeN-00028z-OD
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:44 -0400
+Received: from [85.180.1.203] (e180001203.adsl.alicedsl.de [85.180.1.203])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KZqeM0tvX-0005IA; Sun, 31 Aug 2008 19:23:42 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080831165647.GA32241@thorin>
-References: <1220127336.21696.30.camel@fz.local> <20080831134746.GD2688@thorin>
-	<1220192824.4354.11.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1220192824.4354.11.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+In-Reply-To: <20080831165647.GA32241@thorin>
+References: <1220127336.21696.30.camel@fz.local>
+	<20080831134746.GD2688@thorin> <1220192824.4354.11.camel@fz.local>
+	<20080831165647.GA32241@thorin>
+Content-Type: multipart/mixed; boundary="=-NvYY7ozhxfKCQTjFdHYw"
+Date: Sun, 31 Aug 2008 19:23:41 +0200
+Message-Id: <1220203421.4354.34.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1/DPyG7rK5gWYlGNDZXu6ZYssPh+Jey82oqduN
+	08r/BbmEsyH3xc39MNg4MkWnAa18mtczNaLvvju0V0DYdJT5Pc
+	I6vsvp+5lX3WFiGmIDgE8LE3MUCtWZV
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,40 +45,152 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 16:58:21 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 17:23:46 -0000
 
 
-Some more things I overlooked..
+--=-NvYY7ozhxfKCQTjFdHYw
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sun, Aug 31, 2008 at 04:27:04PM +0200, Felix Zielcke wrote:
-> +struct grub_iso9660_date
-> +{
-> +  grub_uint8_t year[4];
-> +  grub_uint8_t month[2];
-> +  grub_uint8_t day[2];
-> +  grub_uint8_t hour[2];
-> +  grub_uint8_t minute[2];
-> +  grub_uint8_t second[2];
-> +  grub_uint8_t hundredth[2];
-> +  grub_uint8_t offset;
-> +}__attribute__ ((packed));
-    ^
+Am Sonntag, den 31.08.2008, 18:56 +0200 schrieb Robert Millan:
+> Some more things I overlooked..
 
-Please add a space here
+> > +}__attribute__ ((packed));
+>     ^
+> 
+> Please add a space here
 
-> @@ -812,8 +826,59 @@ grub_iso9660_label (grub_device_t device
->    return grub_errno;
->  }
->  
-> -
+Right.
 
-Please don't remove the ^Ls.
+> > @@ -812,8 +826,59 @@ grub_iso9660_label (grub_device_t device
+> >    return grub_errno;
+> >  }
+> >  
+> > -
+> 
+> Please don't remove the ^Ls.
+
+It was moved to down, but I forgot an empty line so diff choose to - and + it.
+Fixed now in the attached one it's only once shown now without - or + :)
+
+Bean hopefully comments on this too because he did the iso9660 module.
+I leaved now the errno to BAD_NUMBER.
  
 -- 
-Robert Millan
+Felix Zielcke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=-NvYY7ozhxfKCQTjFdHYw
+Content-Disposition: attachment; filename=iso9660_uuid.patch.4
+Content-Type: text/plain; name=iso9660_uuid.patch.4; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2008-08-31  Felix Zielcke  <fzielcke@z-51.de>
+
+	* fs/iso9660.c (grub_iso9660_date): New structure.
+	(grub_iso9660_primary_voldesc): Add `grub_iso9660_date' member.
+	(grub_iso9660_uuid): New function.
+
+Index: fs/iso9660.c
+===================================================================
+--- fs/iso9660.c	(Revision 1840)
++++ fs/iso9660.c	(Arbeitskopie)
+@@ -67,6 +67,18 @@ struct grub_iso9660_dir
+   grub_uint8_t namelen;
+ } __attribute__ ((packed));
+ 
++struct grub_iso9660_date
++{
++  grub_uint8_t year[4];
++  grub_uint8_t month[2];
++  grub_uint8_t day[2];
++  grub_uint8_t hour[2];
++  grub_uint8_t minute[2];
++  grub_uint8_t second[2];
++  grub_uint8_t hundredth[2];
++  grub_uint8_t offset;
++} __attribute__ ((packed));
++
+ /* The primary volume descriptor.  Only little endian is used.  */
+ struct grub_iso9660_primary_voldesc
+ {
+@@ -81,6 +93,8 @@ struct grub_iso9660_primary_voldesc
+   grub_uint32_t path_table;
+   grub_uint8_t unused5[12];
+   struct grub_iso9660_dir rootdir;
++  grub_uint8_t unused6[641];
++  struct grub_iso9660_date created;
+ } __attribute__ ((packed));
+ 
+ /* A single entry in the path table.  */
+@@ -812,6 +826,58 @@ grub_iso9660_label (grub_device_t device
+   return grub_errno;
+ }
+ 
++
++static grub_err_t
++grub_iso9660_uuid (grub_device_t device, char **uuid)
++{
++  struct grub_iso9660_data *data;
++  grub_disk_t disk = device->disk;
++
++#ifndef GRUB_UTIL
++  grub_dl_ref (my_mod);
++#endif
++
++  data = grub_iso9660_mount (disk);
++  if (data)
++    {
++      if (! data->voldesc.created.year[0] && ! data->voldesc.created.year[1]
++	  && ! data->voldesc.created.year[2] && ! data->voldesc.created.year[3]
++	  && ! data->voldesc.created.month[0] && ! data->voldesc.created.month[1]
++	  && ! data->voldesc.created.day[0] && ! data->voldesc.created.day[1]
++	  && ! data->voldesc.created.hour[0] && ! data->voldesc.created.hour[1]
++	  && ! data->voldesc.created.minute[0] && ! data->voldesc.created.minute[1]
++	  && ! data->voldesc.created.second[0] && ! data->voldesc.created.second[1]
++	  && ! data->voldesc.created.hundredth[0] && ! data->voldesc.created.hundredth[1])
++	{
++	  grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in filesystem to generate UUID.");
++	  *uuid = NULL;
++	}
++      else 
++	{
++	  *uuid = grub_malloc (sizeof ("YYYY-MM-DD-HH-mm-ss-hh") + sizeof ('\0'));
++	  grub_sprintf (*uuid, "%c%c%c%c-%c%c-%c%c-%c%c-%c%c-%c%c-%c%c",
++			data->voldesc.created.year[0], data->voldesc.created.year[1], 
++			data->voldesc.created.year[2], data->voldesc.created.year[3],
++			data->voldesc.created.month[0], data->voldesc.created.month[1],
++			data->voldesc.created.day[0], data->voldesc.created.day[1],
++			data->voldesc.created.hour[0], data->voldesc.created.hour[1],
++			data->voldesc.created.minute[0], data->voldesc.created.minute[1],
++			data->voldesc.created.second[0], data->voldesc.created.second[1],
++			data->voldesc.created.hundredth[0], data->voldesc.created.hundredth[1]);
++	}
++    }
++  else
++    *uuid = NULL;
++
++#ifndef GRUB_UTIL
++	grub_dl_unref (my_mod);
++#endif
++
++  grub_free (data);
++
++  return grub_errno;
++}
++
+ 
+ 
+ static struct grub_fs grub_iso9660_fs =
+@@ -822,6 +888,7 @@ static struct grub_fs grub_iso9660_fs =
+     .read = grub_iso9660_read,
+     .close = grub_iso9660_close,
+     .label = grub_iso9660_label,
++    .uuid = grub_iso9660_uuid,
+     .next = 0
+   };
+ 
+
+--=-NvYY7ozhxfKCQTjFdHYw--
+
 
 
