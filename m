@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZiP7-00052h-Tv
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 04:35:25 -0400
+	id 1KZiQg-0006dY-Ad
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZiP5-00050a-Cu
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:35:23 -0400
+	id 1KZiQf-0006dT-2Y
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZiP4-0004zv-K9
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:35:22 -0400
-Received: from [199.232.76.173] (port=58922 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZiP4-0004zn-7s
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:35:22 -0400
-Received: from gateway16.websitewelcome.com ([70.85.130.5]:49691)
+	id 1KZiQe-0006dH-Kw
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
+Received: from [199.232.76.173] (port=58966 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZiQe-0006dE-IO
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
+Received: from gateway05.websitewelcome.com ([67.18.125.8]:36351)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KZiP3-0007ni-Gr
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:35:22 -0400
-Received: (qmail 4102 invoked from network); 31 Aug 2008 06:56:56 -0000
+	(envelope-from <colin@gibibit.com>) id 1KZiQe-0008NG-4W
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
+Received: (qmail 19659 invoked from network); 31 Aug 2008 07:01:59 -0000
 Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway16.websitewelcome.com with SMTP; 31 Aug 2008 06:56:56 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:57277
+	by gateway05.websitewelcome.com with SMTP; 31 Aug 2008 07:01:59 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:35315
 	helo=gamma.lan)
 	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KZgjk-0005A8-4C
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 01:48:36 -0500
-Date: Sat, 30 Aug 2008 23:48:35 -0700
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KZglL-0005Ep-F7
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 01:50:15 -0500
+Date: Sat, 30 Aug 2008 23:50:15 -0700
 From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-Message-ID: <20080830234835.391327e7@gamma.lan>
+Message-ID: <20080830235015.1095d788@gamma.lan>
 X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/EPxKf2HGG/=7Q8XFPF+dmH7";
+Content-Type: multipart/signed; boundary="Sig_/KzKhl66wJr_LuWODeJiZ7Ny";
 	protocol="application/pgp-signature"; micalg=PGP-SHA1
 X-AntiAbuse: This header was added to track abuse,
 	please include it with any abuse report
@@ -37,7 +37,7 @@ X-AntiAbuse: Original Domain - gnu.org
 X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
 X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] GSoC #03 Menu viewer interface
+Subject: [PATCH] GSoC #04 Multiple fallback entries
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,426 +50,331 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 08:35:24 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 08:37:01 -0000
 
---Sig_/EPxKf2HGG/=7Q8XFPF+dmH7
-Content-Type: multipart/mixed; boundary="MP_/8RoDBEWjFXOU6e0p4IQefNv"
+--Sig_/KzKhl66wJr_LuWODeJiZ7Ny
+Content-Type: multipart/mixed; boundary="MP_/BF1bxgCNFh7EkTdMYx.0jmU"
 
---MP_/8RoDBEWjFXOU6e0p4IQefNv
+--MP_/BF1bxgCNFh7EkTdMYx.0jmU
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-This patch introduces a "menu viewer" handler interface.  This will
-allow the graphical menu to be used interchangeably with the terminal
-based menu that normal.mod provides.
+This patch adds support for multiple fallback entries.  The entry
+numbers in the 'fallback' environment variable should be
+space-separated.
 
 Regards,
 Colin
 
---MP_/8RoDBEWjFXOU6e0p4IQefNv
-Content-Type: text/plain; name=03_ChangeLog.txt
+--MP_/BF1bxgCNFh7EkTdMYx.0jmU
+Content-Type: text/plain; name=04_ChangeLog.txt
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=03_ChangeLog.txt
+Content-Disposition: attachment; filename=04_ChangeLog.txt
 
 2008-08-30  Colin D Bennett <colin@gibibit.com>
 
-	Introduced menu_viewer interface.
+	Allow multiple fallback entries.
 
-	* include/grub/menu.h: Added.
-	* include/grub/menu_viewer.h: Added.
-	* kern/menu_viewer.c: Added.
+	* include/grub/normal.h (grub_menu_execute_callback_t): New type.
+	(grub_menu_execute_with_fallback): New prototype.
+	(grub_menu_get_timeout): New prototype.
+	(grub_menu_set_timeout): New prototype.
 
-	* include/grub/normal.h (grub_menu_entry): Removed (moved to
-	include/grub/menu.h).
-	(grub_menu): Likewise.
-	(grub_normal_terminal_menu_viewer): New variable.
-	(grub_menu_run): Removed.
-	(grub_menu_execute_entry): New prototype.
+	* normal/menu.c (get_timeout): Renamed to grub_menu_get_timeout.
+	(grub_menu_get_timeout): Renamed from get_timeout, and made global.
+	(set_timeout): Renamed to grub_menu_set_timeout.
+	(grub_menu_set_timeout): Renamed from set_timeout, and made global.
+	(get_and_remove_first_entry_number): New function.
+	(run_menu): Call grub_menu_get_timeout and grub_menu_set_timeout
+	instead of the old function names.
+	(grub_menu_execute_with_fallback): New function.
+	(notify_booting): New function.
+	(notify_fallback): New function.
+	(notify_execution_failure): New function.
+	(execution_callback): New struct definition.
+	(show_menu): Use grub_menu_execute_with_fallback instead of directly
+	handling the fallback here.
 
-	* normal/main.c (grub_normal_execute): Use the menu viewer interface
-	to display the menu.
-	(GRUB_MODE_INIT): Register the normal.mod 'terminal' menu viewer.
-
-	* normal/menu.c (run_menu_entry): Renamed to grub_menu_execute_entry.
-	(grub_menu_execute_entry): Renamed from run_menu_entry, and made it
-	global instead of static.
-	(grub_menu_run): Renamed to show_menu, and made it static..
-	(show_menu): Renamed from grub_menu_run.
-	(grub_normal_terminal_menu_viewer): Handler struct definition for the
-	menu viewer interface.
-	* conf/i386-pc.rmk: Add menu_viewer .c and .h files to kernel.
-
---MP_/8RoDBEWjFXOU6e0p4IQefNv
-Content-Type: text/x-patch; name=03_menu-viewer.patch
+--MP_/BF1bxgCNFh7EkTdMYx.0jmU
+Content-Type: text/x-patch; name=04_multiple-fallback.patch
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=03_menu-viewer.patch
-
-=3D=3D=3D modified file 'conf/i386-pc.rmk'
---- conf/i386-pc.rmk	2008-08-23 13:51:19 +0000
-+++ conf/i386-pc.rmk	2008-08-31 05:19:44 +0000
-@@ -49,11 +49,13 @@
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
- 	kern/env.c \
-+	kern/menu_viewer.c \
- 	term/i386/pc/console.c \
- 	symlist.c
- kernel_img_HEADERS =3D arg.h boot.h cache.h device.h disk.h dl.h elf.h elf=
-load.h \
- 	env.h err.h file.h fs.h kernel.h loader.h misc.h mm.h net.h parser.h \
- 	partition.h pc_partition.h rescue.h symbol.h term.h time.h types.h \
-+	menu_viewer.h \
- 	machine/biosdisk.h machine/boot.h machine/console.h machine/init.h \
- 	machine/memory.h machine/loader.h machine/vga.h machine/vbe.h \
- 	machine/kernel.h machine/pxe.h
-
-=3D=3D=3D added file 'include/grub/menu.h'
---- include/grub/menu.h	1970-01-01 00:00:00 +0000
-+++ include/grub/menu.h	2008-08-31 05:19:44 +0000
-@@ -0,0 +1,51 @@
-+/* menu.h - Menu and menu entry model declarations. */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2002,2003,2005,2006,2007,2008  Free Software Foundation,=
- Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_MENU_HEADER
-+#define GRUB_MENU_HEADER 1
-+
-+/* The menu entry.  */
-+struct grub_menu_entry
-+{
-+  /* The title name.  */
-+  const char *title;
-+
-+  /* The commands associated with this menu entry.  */
-+  struct grub_script *commands;
-+
-+  /* The sourcecode of the menu entry, used by the editor.  */
-+  const char *sourcecode;
-+
-+  /* The next element.  */
-+  struct grub_menu_entry *next;
-+};
-+typedef struct grub_menu_entry *grub_menu_entry_t;
-+
-+/* The menu.  */
-+struct grub_menu
-+{
-+  /* The size of a menu.  */
-+  int size;
-+
-+  /* The list of menu entries.  */
-+  grub_menu_entry_t entry_list;
-+};
-+typedef struct grub_menu *grub_menu_t;
-+
-+#endif /* GRUB_MENU_HEADER */
-
-=3D=3D=3D added file 'include/grub/menu_viewer.h'
---- include/grub/menu_viewer.h	1970-01-01 00:00:00 +0000
-+++ include/grub/menu_viewer.h	2008-08-31 05:19:44 +0000
-@@ -0,0 +1,43 @@
-+/* menu_viewer.h - Interface to menu viewer implementations. */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2002,2003,2005,2007,2008  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_MENU_VIEWER_HEADER
-+#define GRUB_MENU_VIEWER_HEADER 1
-+
-+#include <grub/err.h>
-+#include <grub/symbol.h>
-+#include <grub/types.h>
-+#include <grub/menu.h>
-+
-+struct grub_menu_viewer
-+{
-+  /* The menu viewer name.  */
-+  const char *name;
-+
-+  grub_err_t (*show_menu) (grub_menu_t menu, int nested);
-+
-+  struct grub_menu_viewer *next;
-+};
-+typedef struct grub_menu_viewer *grub_menu_viewer_t;
-+
-+void EXPORT_FUNC(grub_menu_viewer_register) (grub_menu_viewer_t viewer);
-+
-+grub_err_t EXPORT_FUNC(grub_menu_viewer_show_menu) (grub_menu_t menu, int =
-nested);
-+
-+#endif /* GRUB_MENU_VIEWER_HEADER */
+Content-Disposition: attachment; filename=04_multiple-fallback.patch
 
 =3D=3D=3D modified file 'include/grub/normal.h'
---- include/grub/normal.h	2008-08-30 18:59:20 +0000
-+++ include/grub/normal.h	2008-08-31 05:19:44 +0000
-@@ -25,6 +25,7 @@
- #include <grub/err.h>
- #include <grub/arg.h>
- #include <grub/env.h>
-+#include <grub/menu.h>
+--- include/grub/normal.h	2008-08-31 00:41:28 +0000
++++ include/grub/normal.h	2008-08-31 05:37:12 +0000
+@@ -98,10 +98,24 @@
 =20
- /* The maximum size of a command-line.  */
- #define GRUB_MAX_CMDLINE	1600
-@@ -84,34 +85,6 @@
- };
- typedef struct grub_command *grub_command_t;
+ extern struct grub_menu_viewer grub_normal_terminal_menu_viewer;
 =20
--/* The menu entry.  */
--struct grub_menu_entry
--{
--  /* The title name.  */
--  const char *title;
--
--    /* The commands associated with this menu entry.  */
--  struct grub_script *commands;
--
--  /* The sourcecode of the menu entry, used by the editor.  */
--  const char *sourcecode;
--
--  /* The next element.  */
--  struct grub_menu_entry *next;
--};
--typedef struct grub_menu_entry *grub_menu_entry_t;
--
--/* The menu.  */
--struct grub_menu
--{
--  /* The size of a menu.  */
--  int size;
--
--  /* The list of menu entries.  */
--  grub_menu_entry_t entry_list;
--};
--typedef struct grub_menu *grub_menu_t;
--
- /* This is used to store the names of filesystem modules for auto-loading.=
-  */
- struct grub_fs_module_list
- {
-@@ -123,10 +96,12 @@
- /* To exit from the normal mode.  */
- extern grub_jmp_buf grub_exit_env;
-=20
-+extern struct grub_menu_viewer grub_normal_terminal_menu_viewer;
++typedef struct grub_menu_execute_callback
++{
++  void (*notify_booting) (void *userdata, grub_menu_entry_t entry);
++  void (*notify_fallback) (void *userdata, grub_menu_entry_t entry);
++  void (*notify_failure) (void *userdata);
++}=20
++*grub_menu_execute_callback_t;
 +
  void grub_enter_normal_mode (const char *config);
  void grub_normal_execute (const char *config, int nested);
--void grub_menu_run (grub_menu_t menu, int nested);
++void grub_menu_execute_with_fallback (grub_menu_t menu,
++                                      grub_menu_entry_t entry,
++                                      grub_menu_execute_callback_t callbac=
+k,
++                                      void *callback_data);
  void grub_menu_entry_run (grub_menu_entry_t entry);
-+void grub_menu_execute_entry(grub_menu_entry_t entry);
+ void grub_menu_execute_entry(grub_menu_entry_t entry);
++int grub_menu_get_timeout (void);
++void grub_menu_set_timeout (int timeout);
  void grub_cmdline_run (int nested);
  int grub_cmdline_get (const char *prompt, char cmdline[], unsigned max_len,
  		      int echo_char, int readline);
 
-=3D=3D=3D added file 'kern/menu_viewer.c'
---- kern/menu_viewer.c	1970-01-01 00:00:00 +0000
-+++ kern/menu_viewer.c	2008-08-31 05:19:44 +0000
-@@ -0,0 +1,63 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2002,2003,2005,2007  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/mm.h>
-+#include <grub/misc.h>
-+#include <grub/env.h>
-+#include <grub/menu_viewer.h>
-+#include <grub/menu.h>
-+
-+/* The list of menu viewers.  */
-+static grub_menu_viewer_t menu_viewer_list;
-+
-+void
-+grub_menu_viewer_register (grub_menu_viewer_t viewer)
-+{
-+  viewer->next =3D menu_viewer_list;
-+  menu_viewer_list =3D viewer;
-+}
-+
-+static grub_menu_viewer_t get_current_menu_viewer (void)
-+{
-+  const char *selected_name =3D grub_env_get ("menuviewer");
-+
-+  /* If none selected, pick the last registered one. */
-+  if (selected_name =3D=3D 0)
-+    return menu_viewer_list;
-+
-+  grub_menu_viewer_t cur;
-+  for (cur =3D menu_viewer_list; cur; cur =3D cur->next)
-+    {
-+      if (grub_strcmp (cur->name, selected_name) =3D=3D 0)
-+        return cur;
-+    }
-+
-+  /* Fall back to the first entry (or null).  */
-+  return menu_viewer_list;
-+}
-+
-+grub_err_t
-+grub_menu_viewer_show_menu (grub_menu_t menu, int nested)
-+{
-+  grub_menu_viewer_t cur =3D get_current_menu_viewer ();
-+  if (!cur)=20
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "No menu viewer available.");
-+
-+  return cur->show_menu (menu, nested);
-+}
-+
-
-=3D=3D=3D modified file 'normal/main.c'
---- normal/main.c	2008-07-29 14:07:47 +0000
-+++ normal/main.c	2008-08-31 05:19:44 +0000
-@@ -28,6 +28,7 @@
- #include <grub/env.h>
- #include <grub/parser.h>
- #include <grub/script.h>
-+#include <grub/menu_viewer.h>
-=20
- grub_jmp_buf grub_exit_env;
-=20
-@@ -476,7 +477,7 @@
-=20
-   if (menu && menu->size)
-     {
--      grub_menu_run (menu, nested);
-+      grub_menu_viewer_show_menu (menu, nested);
-       if (nested)
- 	free_menu (menu);
-     }
-@@ -519,6 +520,8 @@
-   if (mod)
-     grub_dl_ref (mod);
-=20
-+  grub_menu_viewer_register (&grub_normal_terminal_menu_viewer);
-+
-   grub_set_history (GRUB_DEFAULT_HISTORY_SIZE);
-=20
-   /* Register a command "normal" for the rescue mode.  */
-
 =3D=3D=3D modified file 'normal/menu.c'
---- normal/menu.c	2008-08-20 09:07:56 +0000
-+++ normal/menu.c	2008-08-31 05:19:44 +0000
-@@ -24,6 +24,7 @@
- #include <grub/time.h>
- #include <grub/env.h>
- #include <grub/script.h>
-+#include <grub/menu_viewer.h>
+--- normal/menu.c	2008-08-31 00:41:28 +0000
++++ normal/menu.c	2008-08-31 05:37:12 +0000
+@@ -242,8 +242,8 @@
 =20
- static grub_uint8_t grub_color_menu_normal;
- static grub_uint8_t grub_color_menu_highlight;
-@@ -497,8 +498,8 @@
+ /* Return the current timeout. If the variable "timeout" is not set or
+    invalid, return -1.  */
+-static int
+-get_timeout (void)
++int
++grub_menu_get_timeout (void)
+ {
+   char *val;
+   int timeout;
+@@ -270,8 +270,8 @@
  }
 =20
- /* Run a menu entry.  */
+ /* Set current timeout in the variable "timeout".  */
 -static void
--run_menu_entry (grub_menu_entry_t entry)
+-set_timeout (int timeout)
 +void
-+grub_menu_execute_entry(grub_menu_entry_t entry)
++grub_menu_set_timeout (int timeout)
  {
-   grub_script_execute (entry->commands);
-  =20
-@@ -507,8 +508,8 @@
+   /* Ignore TIMEOUT if it is zero, because it will be unset really soon.  =
+*/
+   if (timeout > 0)
+@@ -309,6 +309,43 @@
+   return entry;
+ }
+=20
++/* Get the first entry number from the variable NAME, which is a=20
++   space-separated list of nonnegative integers.  The entry number which
++   is returned is stripped from the value of NAME.  */
++static int
++get_and_remove_first_entry_number (const char *name)
++{
++  char *val;
++  char *tail;
++  int entry;
++ =20
++  val =3D grub_env_get (name);
++  if (! val)
++    return -1;
++ =20
++  grub_error_push ();
++ =20
++  entry =3D (int) grub_strtoul (val, &tail, 0);
++
++  if (grub_errno =3D=3D GRUB_ERR_NONE)
++    {
++      /* Skip whitespace to find the next digit.  */
++      while (*tail && grub_isspace (*tail))
++	tail++;
++      grub_env_set (name, tail);
++    }
++  else
++    {
++      grub_env_unset (name);
++      grub_errno =3D GRUB_ERR_NONE;
++      entry =3D -1;
++    }
++
++  grub_error_pop ();
++ =20
++  return entry;
++}
++
+ static void
+ print_timeout (int timeout, int offset, int second_stage)
+ {
+@@ -341,7 +378,7 @@
+     default_entry =3D 0;
+=20
+   /* If timeout is 0, drawing is pointless (and ugly).  */
+-  if (get_timeout () =3D=3D 0)
++  if (grub_menu_get_timeout () =3D=3D 0)
+     return default_entry;
+=20
+   offset =3D default_entry;
+@@ -360,7 +397,7 @@
+   print_entries (menu, first, offset);
+   grub_refresh ();
+=20
+-  timeout =3D get_timeout ();
++  timeout =3D grub_menu_get_timeout ();
+=20
+   if (timeout > 0)
+     print_timeout (timeout, offset, 0);
+@@ -368,7 +405,7 @@
+   while (1)
+     {
+       int c;
+-      timeout =3D get_timeout ();
++      timeout =3D grub_menu_get_timeout ();
+      =20
+       if (timeout > 0)
+ 	{
+@@ -378,7 +415,7 @@
+ 	  if (current_time - saved_time >=3D 1000)
+ 	    {
+ 	      timeout--;
+-	      set_timeout (timeout);
++	      grub_menu_set_timeout (timeout);
+ 	      saved_time =3D current_time;
+ 	      print_timeout (timeout, offset, 1);
+ 	    }
+@@ -508,6 +545,72 @@
      grub_command_execute ("boot", 0);
  }
 =20
--void
--grub_menu_run (grub_menu_t menu, int nested)
-+static grub_err_t
-+show_menu (grub_menu_t menu, int nested)
- {
-   while (1)
-     {
-@@ -529,7 +530,7 @@
-=20
-       grub_printf ("  Booting \'%s\'\n\n", e->title);
-  =20
--      run_menu_entry (e);
-+      grub_menu_execute_entry (e);
-=20
-       /* Deal with a fallback entry.  */
-       /* FIXME: Multiple fallback entries like GRUB Legacy.  */
-@@ -542,7 +543,7 @@
- 	  e =3D get_entry (menu, fallback_entry);
- 	  grub_env_unset ("fallback");
- 	  grub_printf ("\n  Falling back to \'%s\'\n\n", e->title);
--	  run_menu_entry (e);
-+	  grub_menu_execute_entry (e);
- 	}
-=20
-       if (grub_errno !=3D GRUB_ERR_NONE)
-@@ -553,4 +554,12 @@
- 	  grub_wait_after_message ();
- 	}
-     }
-+
-+  return GRUB_ERR_NONE;
- }
-+
-+struct grub_menu_viewer grub_normal_terminal_menu_viewer =3D
++/* Execute ENTRY from the menu MENU, falling back to entries specified
++   in the environment variable "fallback" if it fails.  CALLBACK is a=20
++   pointer to a struct of function pointers which are used to allow the
++   caller provide feedback to the user.  */
++void
++grub_menu_execute_with_fallback (grub_menu_t menu,
++				 grub_menu_entry_t entry,
++				 grub_menu_execute_callback_t callback,
++				 void *callback_data)
 +{
-+  .name =3D "terminal",
-+  .show_menu =3D show_menu
++  int fallback_entry;
++
++  callback->notify_booting (callback_data, entry);
++
++  grub_menu_execute_entry (entry);
++
++  /* Deal with fallback entries.  */
++  while ((fallback_entry =3D get_and_remove_first_entry_number ("fallback"=
+))
++	 >=3D 0)
++    {
++      grub_print_error ();
++      grub_errno =3D GRUB_ERR_NONE;
++
++      entry =3D get_entry (menu, fallback_entry);
++      callback->notify_fallback (callback_data, entry);
++      grub_menu_execute_entry (entry);
++    }
++
++  if (grub_errno !=3D GRUB_ERR_NONE)
++    callback->notify_failure (callback_data);
++}
++
++static void
++notify_booting (void *userdata __attribute__((unused)),
++		grub_menu_entry_t entry)
++{
++  grub_printf ("  Booting \'%s\'\n\n", entry->title);
++}
++
++static void
++notify_fallback (void *userdata __attribute__((unused)),
++		 grub_menu_entry_t entry)
++{
++  grub_printf ("\n  Falling back to \'%s\'\n\n", entry->title);
++  grub_millisleep (2000);
++}
++
++static void
++notify_execution_failure (void *userdata __attribute__((unused)))
++{
++  if (grub_errno !=3D GRUB_ERR_NONE)
++    {
++      grub_print_error ();
++      grub_errno =3D GRUB_ERR_NONE;
++
++      grub_wait_after_message ();
++    }
++}
++
++static struct grub_menu_execute_callback execution_callback =3D=20
++{
++  .notify_booting =3D notify_booting,
++  .notify_fallback =3D notify_fallback,
++  .notify_failure =3D notify_execution_failure
 +};
++
+ static grub_err_t
+ show_menu (grub_menu_t menu, int nested)
+ {
+@@ -515,8 +618,7 @@
+     {
+       int boot_entry;
+       grub_menu_entry_t e;
+-      int fallback_entry;
+-     =20
++
+       boot_entry =3D run_menu (menu, nested);
+       if (boot_entry < 0)
+ 	break;
+@@ -524,35 +626,11 @@
+       e =3D get_entry (menu, boot_entry);
+       if (! e)
+ 	continue; /* Menu is empty.  */
+-=09
++
+       grub_cls ();
+       grub_setcursor (1);
+=20
+-      grub_printf ("  Booting \'%s\'\n\n", e->title);
+- =20
+-      grub_menu_execute_entry (e);
+-
+-      /* Deal with a fallback entry.  */
+-      /* FIXME: Multiple fallback entries like GRUB Legacy.  */
+-      fallback_entry =3D get_entry_number ("fallback");
+-      if (fallback_entry >=3D 0)
+-	{
+-	  grub_print_error ();
+-	  grub_errno =3D GRUB_ERR_NONE;
+-	 =20
+-	  e =3D get_entry (menu, fallback_entry);
+-	  grub_env_unset ("fallback");
+-	  grub_printf ("\n  Falling back to \'%s\'\n\n", e->title);
+-	  grub_menu_execute_entry (e);
+-	}
+-
+-      if (grub_errno !=3D GRUB_ERR_NONE)
+-	{
+-	  grub_print_error ();
+-	  grub_errno =3D GRUB_ERR_NONE;
+-
+-	  grub_wait_after_message ();
+-	}
++      grub_menu_execute_with_fallback (menu, e, &execution_callback, 0);
+     }
+=20
+   return GRUB_ERR_NONE;
 
 
---MP_/8RoDBEWjFXOU6e0p4IQefNv--
+--MP_/BF1bxgCNFh7EkTdMYx.0jmU--
 
---Sig_/EPxKf2HGG/=7Q8XFPF+dmH7
+--Sig_/KzKhl66wJr_LuWODeJiZ7Ny
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.9 (GNU/Linux)
 
-iEYEARECAAYFAki6PsYACgkQokx8fzcGbYeLbQCfROITVVrZDZqfFZJQBg/5vDxd
-WFgAoICFIboRijhVca30pNFiKtAB5Syg
-=w+mM
+iEYEARECAAYFAki6PykACgkQokx8fzcGbYd3VQCeOXXWit1ksqRXaBS2pFYzfQDj
+OL0AnRb/9KMPuW7exK9TLlBQNKmWOpkH
+=3LNL
 -----END PGP SIGNATURE-----
 
---Sig_/EPxKf2HGG/=7Q8XFPF+dmH7--
+--Sig_/KzKhl66wJr_LuWODeJiZ7Ny--
 
 
