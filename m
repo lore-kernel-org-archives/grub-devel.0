@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZqeR-0000k7-QL
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:47 -0400
+	id 1KZrKV-0005Jo-H3
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZqeP-0000i9-KN
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:45 -0400
+	id 1KZrKU-0005Jj-EU
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZqeO-0000hZ-65
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:45 -0400
-Received: from [199.232.76.173] (port=47138 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZqeN-0000hV-Sc
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:43 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:52937)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KZqeN-00028z-OD
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 13:23:44 -0400
-Received: from [85.180.1.203] (e180001203.adsl.alicedsl.de [85.180.1.203])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1KZqeM0tvX-0005IA; Sun, 31 Aug 2008 19:23:42 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KZrKS-0005JX-Nc
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:13 -0400
+Received: from [199.232.76.173] (port=59028 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZrKS-0005JU-Io
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:12 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:31618)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KZrKS-0002vG-62
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:12 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 31 Aug 2008 14:07:11 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id C7E7C618F22
+	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 14:07:10 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080831165647.GA32241@thorin>
-References: <1220127336.21696.30.camel@fz.local>
-	<20080831134746.GD2688@thorin> <1220192824.4354.11.camel@fz.local>
-	<20080831165647.GA32241@thorin>
-Content-Type: multipart/mixed; boundary="=-NvYY7ozhxfKCQTjFdHYw"
-Date: Sun, 31 Aug 2008 19:23:41 +0200
-Message-Id: <1220203421.4354.34.camel@fz.local>
+In-Reply-To: <20080831164947.GA23030@thorin>
+References: <20080831164947.GA23030@thorin>
+Content-Type: text/plain
+Date: Sun, 31 Aug 2008 14:07:08 -0400
+Message-Id: <1220206028.13973.3.camel@dv>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1/DPyG7rK5gWYlGNDZXu6ZYssPh+Jey82oqduN
-	08r/BbmEsyH3xc39MNg4MkWnAa18mtczNaLvvju0V0DYdJT5Pc
-	I6vsvp+5lX3WFiGmIDgE8LE3MUCtWZV
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: renaming util/biosdisk.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,152 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 17:23:46 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 18:07:14 -0000
 
-
---=-NvYY7ozhxfKCQTjFdHYw
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Sonntag, den 31.08.2008, 18:56 +0200 schrieb Robert Millan:
-> Some more things I overlooked..
-
-> > +}__attribute__ ((packed));
->     ^
+On Sun, 2008-08-31 at 18:49 +0200, Robert Millan wrote:
+> Hi,
 > 
-> Please add a space here
+> I think we discussed before about util/biosdisk.c being a confusing name,
+> but I can't find that thread.  Did we agree on renaming it to something
+> else?  If so, what to?
 
-Right.
+My preference:
+util/hostdisk.c
 
-> > @@ -812,8 +826,59 @@ grub_iso9660_label (grub_device_t device
-> >    return grub_errno;
-> >  }
-> >  
-> > -
-> 
-> Please don't remove the ^Ls.
+Runners-up:
+util/osdisk.c
+util/sysdisk.c
+util/disk.c
 
-It was moved to down, but I forgot an empty line so diff choose to - and + it.
-Fixed now in the attached one it's only once shown now without - or + :)
-
-Bean hopefully comments on this too because he did the iso9660 module.
-I leaved now the errno to BAD_NUMBER.
- 
 -- 
-Felix Zielcke
-
---=-NvYY7ozhxfKCQTjFdHYw
-Content-Disposition: attachment; filename=iso9660_uuid.patch.4
-Content-Type: text/plain; name=iso9660_uuid.patch.4; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-2008-08-31  Felix Zielcke  <fzielcke@z-51.de>
-
-	* fs/iso9660.c (grub_iso9660_date): New structure.
-	(grub_iso9660_primary_voldesc): Add `grub_iso9660_date' member.
-	(grub_iso9660_uuid): New function.
-
-Index: fs/iso9660.c
-===================================================================
---- fs/iso9660.c	(Revision 1840)
-+++ fs/iso9660.c	(Arbeitskopie)
-@@ -67,6 +67,18 @@ struct grub_iso9660_dir
-   grub_uint8_t namelen;
- } __attribute__ ((packed));
- 
-+struct grub_iso9660_date
-+{
-+  grub_uint8_t year[4];
-+  grub_uint8_t month[2];
-+  grub_uint8_t day[2];
-+  grub_uint8_t hour[2];
-+  grub_uint8_t minute[2];
-+  grub_uint8_t second[2];
-+  grub_uint8_t hundredth[2];
-+  grub_uint8_t offset;
-+} __attribute__ ((packed));
-+
- /* The primary volume descriptor.  Only little endian is used.  */
- struct grub_iso9660_primary_voldesc
- {
-@@ -81,6 +93,8 @@ struct grub_iso9660_primary_voldesc
-   grub_uint32_t path_table;
-   grub_uint8_t unused5[12];
-   struct grub_iso9660_dir rootdir;
-+  grub_uint8_t unused6[641];
-+  struct grub_iso9660_date created;
- } __attribute__ ((packed));
- 
- /* A single entry in the path table.  */
-@@ -812,6 +826,58 @@ grub_iso9660_label (grub_device_t device
-   return grub_errno;
- }
- 
-+
-+static grub_err_t
-+grub_iso9660_uuid (grub_device_t device, char **uuid)
-+{
-+  struct grub_iso9660_data *data;
-+  grub_disk_t disk = device->disk;
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_ref (my_mod);
-+#endif
-+
-+  data = grub_iso9660_mount (disk);
-+  if (data)
-+    {
-+      if (! data->voldesc.created.year[0] && ! data->voldesc.created.year[1]
-+	  && ! data->voldesc.created.year[2] && ! data->voldesc.created.year[3]
-+	  && ! data->voldesc.created.month[0] && ! data->voldesc.created.month[1]
-+	  && ! data->voldesc.created.day[0] && ! data->voldesc.created.day[1]
-+	  && ! data->voldesc.created.hour[0] && ! data->voldesc.created.hour[1]
-+	  && ! data->voldesc.created.minute[0] && ! data->voldesc.created.minute[1]
-+	  && ! data->voldesc.created.second[0] && ! data->voldesc.created.second[1]
-+	  && ! data->voldesc.created.hundredth[0] && ! data->voldesc.created.hundredth[1])
-+	{
-+	  grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in filesystem to generate UUID.");
-+	  *uuid = NULL;
-+	}
-+      else 
-+	{
-+	  *uuid = grub_malloc (sizeof ("YYYY-MM-DD-HH-mm-ss-hh") + sizeof ('\0'));
-+	  grub_sprintf (*uuid, "%c%c%c%c-%c%c-%c%c-%c%c-%c%c-%c%c-%c%c",
-+			data->voldesc.created.year[0], data->voldesc.created.year[1], 
-+			data->voldesc.created.year[2], data->voldesc.created.year[3],
-+			data->voldesc.created.month[0], data->voldesc.created.month[1],
-+			data->voldesc.created.day[0], data->voldesc.created.day[1],
-+			data->voldesc.created.hour[0], data->voldesc.created.hour[1],
-+			data->voldesc.created.minute[0], data->voldesc.created.minute[1],
-+			data->voldesc.created.second[0], data->voldesc.created.second[1],
-+			data->voldesc.created.hundredth[0], data->voldesc.created.hundredth[1]);
-+	}
-+    }
-+  else
-+    *uuid = NULL;
-+
-+#ifndef GRUB_UTIL
-+	grub_dl_unref (my_mod);
-+#endif
-+
-+  grub_free (data);
-+
-+  return grub_errno;
-+}
-+
- 
- 
- static struct grub_fs grub_iso9660_fs =
-@@ -822,6 +888,7 @@ static struct grub_fs grub_iso9660_fs =
-     .read = grub_iso9660_read,
-     .close = grub_iso9660_close,
-     .label = grub_iso9660_label,
-+    .uuid = grub_iso9660_uuid,
-     .next = 0
-   };
- 
-
---=-NvYY7ozhxfKCQTjFdHYw--
-
+Regards,
+Pavel Roskin
 
 
