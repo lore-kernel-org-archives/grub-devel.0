@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZnPR-0006zJ-SZ
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:05 -0400
+	id 1KZntW-00036d-BL
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZnPP-0006yU-NL
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:03 -0400
+	id 1KZntU-00036R-Th
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZnPM-0006yG-Br
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:03 -0400
-Received: from [199.232.76.173] (port=48165 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZnPM-0006yD-5M
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:00 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:40756)
+	id 1KZntT-000361-2E
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:08 -0400
+Received: from [199.232.76.173] (port=44934 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZntS-00035y-Ti
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:06 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:58496)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KZnPL-0003sT-Ly
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:55:59 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so872672tia.10
-	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=8OzQrmQK/JmLsRle5ybn3UCo0lI/vSAkcvqV201LqCM=;
-	b=KWxhcboh4XOdNkslu+EHrCTWyxFf7DdM4cREfugXT87yWjm9iaO5Ochtj8mfJtEXmq
-	dXFUsm3GT8eQlu4xMZIc7E0h0n/GN8CPnuZYsr60j6xBqJg1RqoZhXbkprwgZn1NxTsH
-	MW5bkErLa8qRN/P+cDw40MmoxM+chnIeCQyKU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=n2tyGEtlB3KJwYqrtBUBSmbg8D1hzdtMKarWJKeRoSOm7E/P/wQ/eq4Wo+kmp3qBYs
-	5L/KcKEUUy3XQH0I2ymm1PtnuwVp3Sf9i3ExI/G5emSgX86o9P1K9o0xjv5V5Jva4fDI
-	4vLlxVAPgkDcsbsNwH6qr6ai7C+cUDX4NrW54=
-Received: by 10.110.53.14 with SMTP id b14mr6171981tia.8.1220190957606;
-	Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
-Message-ID: <ca0f59980808310655v298b62d1q209a6fd132bd6943@mail.gmail.com>
-Date: Sun, 31 Aug 2008 21:55:57 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080831133000.GB2688@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
-	<20080830124058.GI16775@thorin>
-	<ca0f59980808300815r4756e449n2a1e6fec6d974a84@mail.gmail.com>
-	<20080831133000.GB2688@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Idea: Move kernel to upper memory
+	(envelope-from <fzielcke@z-51.de>) id 1KZntS-00072a-FW
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:06 -0400
+Received: from [85.180.1.203] (e180001203.adsl.alicedsl.de [85.180.1.203])
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1KZntR02Z4-0006F8; Sun, 31 Aug 2008 16:27:05 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080831134746.GD2688@thorin>
+References: <1220127336.21696.30.camel@fz.local> <20080831134746.GD2688@thorin>
+Content-Type: multipart/mixed; boundary="=-4g7a2YiB+//f/h7gPR36"
+Date: Sun, 31 Aug 2008 16:27:04 +0200
+Message-Id: <1220192824.4354.11.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1+axl4FaO1h6DlFgWCknaCjfLrRFT7GDP0/GQn
+	XT6l21QCkkvEDSgDLga+hxBS+xBPc/XKq+i/kMwb7rUdl97JLi
+	fQMXXdJDXYlgdCrkSpmJwyx/E8xi7UF
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,23 +43,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 13:56:04 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 14:27:09 -0000
 
-On Sun, Aug 31, 2008 at 9:30 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Aug 30, 2008 at 11:15:35PM +0800, Bean wrote:
->>
->> gcc hello.c -o hello -lgrub2
->
-> Ah, what I meant about linking was to make it easy to link external code into
-> GRUB modules.  Standalone executables sound more overkill to me.
 
-Hi,
+--=-4g7a2YiB+//f/h7gPR36
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Yep, I know. My point is, if we provide a properly wrapper, external
-tool can be built as grub module as well as standalone executable.
-This make it easier to debug the code (similar to grub-emu).
+Hello list,
+
+Am Sonntag, den 31.08.2008, 15:47 +0200 schrieb Robert Millan:
+
+> Nice work :-)
+
+By the way the TAB key on emacs is really nice you even don't need to
+care about moving the cursor to the beginning of the line :)
+
+> > The specs say that it's allowed to contain only zeros but I think this
+> > shouldn't be a big problem.
+> 
+> I think this could indeed be a problem if it leads to collisions.  If "all
+> zeroes" is detected, one could rise an error in uuid() function to prevent the
+> caller from taking the value into consideration.
+
+I have now used grub_error (GRUB_ERR_BAD_NUMBER)
+
+But maybe it would be better to make a new type for this, though I don't
+have yet an idea how to call it.
+Suggestions please :)
+
+
+> Since the string contains human-readable information, may I suggest separating
+> it with dashes to make it easier to comprehend?
+
+Good idea, I should have done that first that would make it even for me a bit easier.
+I did it now even more human-readable for the `sizeof ()' 
 
 -- 
-Bean
+Felix Zielcke
+
+--=-4g7a2YiB+//f/h7gPR36
+Content-Disposition: attachment; filename=iso9660_uuid.patch.3
+Content-Type: text/plain; name=iso9660_uuid.patch.3; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2008-08-31  Felix Zielcke  <fzielcke@z-51.de>
+
+	* fs/iso9660.c (grub_iso9660_date): New structure.
+	(grub_iso9660_primary_voldesc): Add `grub_iso9660_date' member.
+	(grub_iso9660_uuid): New function.
+
+
+Index: fs/iso9660.c
+===================================================================
+--- fs/iso9660.c	(Revision 1839)
++++ fs/iso9660.c	(Arbeitskopie)
+@@ -67,6 +67,18 @@ struct grub_iso9660_dir
+   grub_uint8_t namelen;
+ } __attribute__ ((packed));
+ 
++struct grub_iso9660_date
++{
++  grub_uint8_t year[4];
++  grub_uint8_t month[2];
++  grub_uint8_t day[2];
++  grub_uint8_t hour[2];
++  grub_uint8_t minute[2];
++  grub_uint8_t second[2];
++  grub_uint8_t hundredth[2];
++  grub_uint8_t offset;
++}__attribute__ ((packed));
++
+ /* The primary volume descriptor.  Only little endian is used.  */
+ struct grub_iso9660_primary_voldesc
+ {
+@@ -81,6 +93,8 @@ struct grub_iso9660_primary_voldesc
+   grub_uint32_t path_table;
+   grub_uint8_t unused5[12];
+   struct grub_iso9660_dir rootdir;
++  grub_uint8_t unused6[641];
++  struct grub_iso9660_date created;
+ } __attribute__ ((packed));
+ 
+ /* A single entry in the path table.  */
+@@ -812,8 +826,59 @@ grub_iso9660_label (grub_device_t device
+   return grub_errno;
+ }
+ 
+-
+ 
++static grub_err_t
++grub_iso9660_uuid (grub_device_t device, char **uuid)
++{
++  struct grub_iso9660_data *data;
++  grub_disk_t disk = device->disk;
++
++#ifndef GRUB_UTIL
++  grub_dl_ref (my_mod);
++#endif
++
++  data = grub_iso9660_mount (disk);
++  if (data)
++    {
++      if (! data->voldesc.created.year[0] && ! data->voldesc.created.year[1]
++	  && ! data->voldesc.created.year[2] && ! data->voldesc.created.year[3]
++	  && ! data->voldesc.created.month[0] && ! data->voldesc.created.month[1]
++	  && ! data->voldesc.created.day[0] && ! data->voldesc.created.day[1]
++	  && ! data->voldesc.created.hour[0] && ! data->voldesc.created.hour[1]
++	  && ! data->voldesc.created.minute[0] && ! data->voldesc.created.minute[1]
++	  && ! data->voldesc.created.second[0] && ! data->voldesc.created.second[1]
++	  && ! data->voldesc.created.hundredth[0] && ! data->voldesc.created.hundredth[1])
++	{
++	  grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in filesystem to generate UUID.");
++	  *uuid = NULL;
++	}
++      else 
++	{
++	  *uuid = grub_malloc (sizeof ("YYYY-MM-DD-HH-mm-ss-hh") + sizeof ('\0'));
++	  grub_sprintf (*uuid, "%c%c%c%c-%c%c-%c%c-%c%c-%c%c-%c%c-%c%c",
++			data->voldesc.created.year[0], data->voldesc.created.year[1], 
++			data->voldesc.created.year[2], data->voldesc.created.year[3],
++			data->voldesc.created.month[0], data->voldesc.created.month[1],
++			data->voldesc.created.day[0], data->voldesc.created.day[1],
++			data->voldesc.created.hour[0], data->voldesc.created.hour[1],
++			data->voldesc.created.minute[0], data->voldesc.created.minute[1],
++			data->voldesc.created.second[0], data->voldesc.created.second[1],
++			data->voldesc.created.hundredth[0], data->voldesc.created.hundredth[1]);
++	}
++    }
++  else
++    *uuid = NULL;
++
++#ifndef GRUB_UTIL
++	grub_dl_unref (my_mod);
++#endif
++
++  grub_free (data);
++
++  return grub_errno;
++}
++
++
+ static struct grub_fs grub_iso9660_fs =
+   {
+     .name = "iso9660",
+@@ -822,6 +887,7 @@ static struct grub_fs grub_iso9660_fs =
+     .read = grub_iso9660_read,
+     .close = grub_iso9660_close,
+     .label = grub_iso9660_label,
++    .uuid = grub_iso9660_uuid,
+     .next = 0
+   };
+ 
+
+--=-4g7a2YiB+//f/h7gPR36--
+
 
 
