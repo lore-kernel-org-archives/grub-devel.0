@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZrKV-0005Jo-H3
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:15 -0400
+	id 1KZrpR-00036j-7R
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 14:39:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZrKU-0005Jj-EU
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:14 -0400
+	id 1KZrpP-000363-8l
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:39:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZrKS-0005JX-Nc
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:13 -0400
-Received: from [199.232.76.173] (port=59028 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZrKS-0005JU-Io
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:12 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:31618)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KZrKS-0002vG-62
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:07:12 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 31 Aug 2008 14:07:11 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id C7E7C618F22
-	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 14:07:10 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KZrpN-00035f-Hr
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:39:10 -0400
+Received: from [199.232.76.173] (port=59370 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZrpN-00035c-AM
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:39:09 -0400
+Received: from aybabtu.com ([69.60.117.155]:40106)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KZrpN-0008EO-0S
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 14:39:09 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KZrfO-0007QX-JW
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 20:28:51 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KZrnx-0002JE-M6
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 20:37:41 +0200
+Date: Sun, 31 Aug 2008 20:37:41 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080831164947.GA23030@thorin>
-References: <20080831164947.GA23030@thorin>
-Content-Type: text/plain
-Date: Sun, 31 Aug 2008 14:07:08 -0400
-Message-Id: <1220206028.13973.3.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
+Message-ID: <20080831183741.GA8807@thorin>
+References: <20080831164947.GA23030@thorin> <1220206028.13973.3.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220206028.13973.3.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: renaming util/biosdisk.c
@@ -45,25 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 18:07:14 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 18:39:11 -0000
 
-On Sun, 2008-08-31 at 18:49 +0200, Robert Millan wrote:
-> Hi,
+On Sun, Aug 31, 2008 at 02:07:08PM -0400, Pavel Roskin wrote:
+> On Sun, 2008-08-31 at 18:49 +0200, Robert Millan wrote:
+> > Hi,
+> > 
+> > I think we discussed before about util/biosdisk.c being a confusing name,
+> > but I can't find that thread.  Did we agree on renaming it to something
+> > else?  If so, what to?
 > 
-> I think we discussed before about util/biosdisk.c being a confusing name,
-> but I can't find that thread.  Did we agree on renaming it to something
-> else?  If so, what to?
+> My preference:
+> util/hostdisk.c
 
-My preference:
-util/hostdisk.c
-
-Runners-up:
-util/osdisk.c
-util/sysdisk.c
-util/disk.c
+I like hostdisk too, as it's consistent with hostfs.  Any objections to the
+proposed rename?
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
