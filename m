@@ -1,59 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZoT6-000752-61
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:56 -0400
+	id 1KZpEf-0002QO-F8
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 11:53:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZoT4-00074x-4l
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:54 -0400
+	id 1KZpEc-0002PK-53
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:53:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZoT0-00074Z-IS
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:53 -0400
-Received: from [199.232.76.173] (port=54444 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZoT0-00074W-C1
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:50 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:40610)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <lordhabbit@gmail.com>)
-	id 1KZoT0-0003yn-1r
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:50 -0400
-Received: from ey-out-1920.google.com ([74.125.78.146])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KZoSy-0004Eg-Re
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:49 -0400
-Received: by ey-out-1920.google.com with SMTP id 4so555644eyg.24
-	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 08:03:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=S4rIIMJhL1AKnu9EXoSL4tW/gr9LaqezFv3Q2RF83zA=;
-	b=ZTZibpfafcQAD3uFTO4ziBi4LR5i8wckVReu/bL4lE72DimMzFClgT4tjJM4av34eZ
-	N5ZbjQwBAYR2FGQYCK2ydytaELbYCPdD0VPIPmvXifJ7xgibFRSADDsxFdbCUSUAl7QJ
-	j+9fBw1Sn8eSu+WFrM5d9xgKIgldLTHIOO+70=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=u6HH89DZYKfR1iYcaHX+/Y0REzLHRvQwhJbKETV0OoPg1rDM1aggfiEXPLSPXn5Ykx
-	dUqf/hRCzplEy6+FQoT+uaMIA1Wu1sB+NLI9Nl30jkV3LiuIALjuq4Jyzla79kxGmID0
-	pe46ofSS32Mc5dZMhvABmCTruWIB7Fbe7cspU=
-Received: by 10.210.128.5 with SMTP id a5mr5004346ebd.38.1220195026645;
-	Sun, 31 Aug 2008 08:03:46 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id 23sm5800584eya.7.2008.08.31.08.03.44
-	(version=SSLv3 cipher=RC4-MD5); Sun, 31 Aug 2008 08:03:45 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	id 1KZpEa-0002Oj-L0
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:53:01 -0400
+Received: from [199.232.76.173] (port=37873 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZpEa-0002Oa-9I
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:53:00 -0400
+Received: from gateway10.websitewelcome.com ([67.18.124.14]:54296)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KZpEa-0005e4-0C
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:53:00 -0400
+Received: (qmail 5839 invoked from network); 31 Aug 2008 15:54:50 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway10.websitewelcome.com with SMTP; 31 Aug 2008 15:54:50 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:52154
+	helo=gamma.lan)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KZp85-0003xU-2c; Sun, 31 Aug 2008 10:46:17 -0500
+Date: Sun, 31 Aug 2008 08:46:13 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220192824.4354.11.camel@fz.local>
-References: <1220127336.21696.30.camel@fz.local>
-	<20080831134746.GD2688@thorin>  <1220192824.4354.11.camel@fz.local>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-MXWDt2W0uv/uUWJGjUed"
-Date: Sun, 31 Aug 2008 17:06:10 +0200
-Message-Id: <1220195170.2622.33.camel@localhost>
+Message-ID: <20080831084613.51ea00d8@gamma.lan>
+In-Reply-To: <48B8D666.5040502@mandel.name>
+References: <48B75500.9080706@mandel.name> <48B80E15.1070103@nic.fi>
+	<48B8D666.5040502@mandel.name>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
+Content-Type: multipart/signed; boundary="Sig_/kBDv_qKfTMY.RboYLo1963f";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: olaf@mandel.name
+Subject: Re: [patch] background_image: image centering and scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,86 +54,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 15:03:54 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 15:53:02 -0000
 
-
---=-MXWDt2W0uv/uUWJGjUed
-Content-Type: text/plain; charset=utf-8
+--Sig_/kBDv_qKfTMY.RboYLo1963f
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-El dom, 31-08-2008 a las 16:27 +0200, Felix Zielcke escribi=C3=B3:
-> > > The specs say that it's allowed to contain only zeros but I think thi=
-s
-> > > shouldn't be a big problem.
-> >=20
-> > I think this could indeed be a problem if it leads to collisions.  If "=
-all
-> > zeroes" is detected, one could rise an error in uuid() function to prev=
-ent the
-> > caller from taking the value into consideration.
+On Fri, 29 Aug 2008 22:11:02 -0700
+Olaf Mandel <olaf@mandel.name> wrote:
+
+> Vesa J=C3=A4=C3=A4skel=C3=A4inen schrieb:
+> -Snipp-
+> > I will however look at if there are some ideas that you have
+> > provided what is still missing from new graphical menu
+> > implementation that should be there.
+> -Snipp-
 >=20
-> I have now used grub_error (GRUB_ERR_BAD_NUMBER)
+> Hello,
 >=20
-> But maybe it would be better to make a new type for this, though I don't
-> have yet an idea how to call it.
-> Suggestions please :)
-What about:
- * BAD_FS looks the most contextual here, but if the ISO9660 standard
-allows filesystems to "lack" the creation date, then they are certainly
-not "bad", though for the purposes of the uuid function they are -
-slightly confusing.
- * BAD_ARGUMENT as in "the FS you requested to id is not a valid
-argument to this function", but this err code is usually applied for the
-failure of argument precondition checks (non-empty device names, etc.)
- * INVALID_COMMAND as in "this command cannot be applied to that FS"
- * Or even NOT_IMPLEMENTED_YET as in "we still haven't figured how to id
-this FS", but this seems to imply that we will eventually do.
+> thanks. I must admit to not looking at the source code for the
+> project. Will scaling also be used for "simple" background_image
+> commands? If yes and if the scaling does preserve the aspect ratio of
+> the image, then the background picture is not necessarily in the
+> upper left corner of the screen (an assumption in the code in grub2
+> trunk).
+>=20
+> I hope some version of the gfxmenu project finds its way into the
+> trunk of the grub2 repository soon.  :-)
+>=20
+> Best regards,
+> Olaf
 
-By the way, reviewing BAD_ARGUMENT has reminded me that maybe the
-function should check whether "uuid" is valid. If not, you don't need to
-abort the operation, just the  malloc and consequent sprintf. If
-implemented like this in all other FSs, this would be a fast way to
-check whether or not a particular FS can have an UUID extracted without
-actually having to get the id itself:
 
-       /* ... */
-         grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in
-filesystem to generate UUID.");
-         if (uuid)
-           *uuid =3D NULL;
-       }
-     else
-       {
-         if (uuid)
-           {
-             *uuid =3D /* ... */
+Hi Olaf,
 
--Habbit
+Thanks for your work!  It would be great if you wanted to enhance my
+code by adding a preserve-aspect-ratio mode; currently my
+background_image command scales to fit the screen without regard for
+the image's original aspect ratio.  Currently the '--mode' / '-m'
+option to 'background_image' accepts the following values:
 
---=-MXWDt2W0uv/uUWJGjUed
+stretch
+  Stretch the image to fit without regard for the original aspect ratio.
+
+normal
+  Do not scale the image; origin anchored to upper-left corner.
+
+I think if you added a "fit" option which would fit the image
+preserving aspect, that would be nice.  Also, you could either
+add a "center" option which would center the background image without
+altering its size.  I think the "normal" option will not be very
+desirable when scaling and centering are both available, since I can't
+imagine why you'd want an image stuck in the corner instead of centered
+or scaled in some way.
+
+If you want to see the code for this, take a look at the message I sent
+to the grub-devel list today entitled "[PATCH] GSoC #09 Bitmap scaling".
+This patch may require some of the prior patches as well, however
+(possibly #06 and/or #07).
+
+Regards,
+Colin
+
+--Sig_/kBDv_qKfTMY.RboYLo1963f
 Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+Version: GnuPG v2.0.9 (GNU/Linux)
 
-iQIVAwUASLqzYaSl+Fbdeo72AQLn2Q/+NjZC14NN8LJxtI161W8tE/BD49CdU51A
-MK07g3t7rnhJdQgXrOzeMt6tZvSPxDBvNvt0RrqH7xpJFJx0KDBD7YVHldk5SI+m
-jHEFzlpQEJpE2VzU/aCIvK9jAXMfxHAXEaHHo5ivqQlbSQ0UdS1ZoPLsnithj8EB
-29zKerYTg9wuzTIjujOo+ZYRd0k1pCfu6vsghdSYJhHmfdNEJvMdRcGLtnUX2IiV
-NqVtP8VTFY8PZJNe9m4/K/I8G1omAnN0XT7MTdNYHaC2nAR+Y4zaZS6Tu0rc+ACB
-B1YhDH/jrDReSm+k2MauM3QqzeCoqYc6bugBXmTeFdilwzZ+OBwmgsBF/jFxO2l3
-y47UNYw8AmdTNnpASkQEOo26upZgtrxcqQYKBUtRJ3pHuTEOOv0Er6ye/CapfyeV
-QfXuI2oFHeP0OTYvgtR9GVephY7ZWTcLNFYhSgv3NLY+bz4ddkPyuvJlxbBRoVjJ
-0w8WJyTnz5hFN8xefHKBuk/v8ngV74qsAggr5Fy6ESp6gg60GpFSXP+TD7zkt0ho
-w3ZP5umVorO185OZrMwxGadmmhWhNx4jLV1ygs55YMKWgE8qQQRbzDBz4hxnsrQE
-bs36UYGCBfJhIVbqN3nIg1H+9nkuWleDeVRebCPqQoxAztTgXuGGnaa6k6nukyeE
-CJbrmi66ULo=
-=oBb3
+iEYEARECAAYFAki6vMgACgkQokx8fzcGbYd0dQCfUxrVH6UtbMfKY0xmX/Ol1o9d
+R8QAoIPdgtm5PNqcXURNU61qtKEYHVuk
+=HQN9
 -----END PGP SIGNATURE-----
 
---=-MXWDt2W0uv/uUWJGjUed--
-
+--Sig_/kBDv_qKfTMY.RboYLo1963f--
 
 
