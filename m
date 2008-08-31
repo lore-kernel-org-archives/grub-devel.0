@@ -1,43 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZnKk-0003ZG-55
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 09:51:14 -0400
+	id 1KZnPR-0006zJ-SZ
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZnKi-0003Yv-U0
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:51:12 -0400
+	id 1KZnPP-0006yU-NL
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZnKi-0003Yd-Cy
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:51:12 -0400
-Received: from [199.232.76.173] (port=53641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZnKi-0003YZ-7o
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:51:12 -0400
-Received: from aybabtu.com ([69.60.117.155]:38183)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KZnKh-00020I-Ru
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:51:12 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KZnAl-0006TX-44
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 15:40:55 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KZnJJ-0000ux-J0
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 15:49:45 +0200
-Date: Sun, 31 Aug 2008 15:49:45 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080831134945.GE2688@thorin>
-References: <20080830234341.662e6132@gamma.lan>
+	id 1KZnPM-0006yG-Br
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:03 -0400
+Received: from [199.232.76.173] (port=48165 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZnPM-0006yD-5M
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:56:00 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:40756)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KZnPL-0003sT-Ly
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:55:59 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so872672tia.10
+	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=8OzQrmQK/JmLsRle5ybn3UCo0lI/vSAkcvqV201LqCM=;
+	b=KWxhcboh4XOdNkslu+EHrCTWyxFf7DdM4cREfugXT87yWjm9iaO5Ochtj8mfJtEXmq
+	dXFUsm3GT8eQlu4xMZIc7E0h0n/GN8CPnuZYsr60j6xBqJg1RqoZhXbkprwgZn1NxTsH
+	MW5bkErLa8qRN/P+cDw40MmoxM+chnIeCQyKU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=n2tyGEtlB3KJwYqrtBUBSmbg8D1hzdtMKarWJKeRoSOm7E/P/wQ/eq4Wo+kmp3qBYs
+	5L/KcKEUUy3XQH0I2ymm1PtnuwVp3Sf9i3ExI/G5emSgX86o9P1K9o0xjv5V5Jva4fDI
+	4vLlxVAPgkDcsbsNwH6qr6ai7C+cUDX4NrW54=
+Received: by 10.110.53.14 with SMTP id b14mr6171981tia.8.1220190957606;
+	Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Sun, 31 Aug 2008 06:55:57 -0700 (PDT)
+Message-ID: <ca0f59980808310655v298b62d1q209a6fd132bd6943@mail.gmail.com>
+Date: Sun, 31 Aug 2008 21:55:57 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080831133000.GB2688@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20080830234341.662e6132@gamma.lan>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] GSoC #01 grub-mkrescue i386-pc multiple overlays
+References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
+	<20080830124058.GI16775@thorin>
+	<ca0f59980808300815r4756e449n2a1e6fec6d974a84@mail.gmail.com>
+	<20080831133000.GB2688@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Idea: Move kernel to upper memory
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,46 +61,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 13:51:13 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 13:56:04 -0000
 
-On Sat, Aug 30, 2008 at 11:43:41PM -0700, Colin D Bennett wrote:
-> === modified file 'util/i386/pc/grub-mkrescue.in'
-> --- util/i386/pc/grub-mkrescue.in	2008-07-12 14:40:50 +0000
-> +++ util/i386/pc/grub-mkrescue.in	2008-08-30 18:33:46 +0000
-> @@ -71,7 +71,7 @@
->      --modules=*)
->  	modules=`echo "$option" | sed 's/--modules=//'` ;;
->      --overlay=*)
-> -	overlay=`echo "$option" | sed 's/--overlay=//'` ;;
-> +	overlay=${overlay}${overlay:+ }`echo "$option" | sed 's/--overlay=//'` ;;
->      --pkglibdir=*)
->  	input_dir=`echo "$option" | sed 's/--pkglibdir=//'` ;;
->      --grub-mkimage=*)
-> @@ -124,9 +124,10 @@
->    echo "insmod $i"
->  done > ${aux_dir}/boot/grub/grub.cfg
->  
-> -if test "x$overlay" = x ; then : ; else
-> -  cp -dpR ${overlay}/* ${aux_dir}/
-> -fi
-> +for d in ${overlay}; do
-> +  echo "Overlaying $d"
-> +  cp -dpR "${d}"/* "${aux_dir}"/
-> +done
->  
->  if [ "x${image_type}" = xfloppy -o "x${emulation}" = xfloppy ] ; then
->    # build memdisk
+On Sun, Aug 31, 2008 at 9:30 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sat, Aug 30, 2008 at 11:15:35PM +0800, Bean wrote:
+>>
+>> gcc hello.c -o hello -lgrub2
+>
+> Ah, what I meant about linking was to make it easy to link external code into
+> GRUB modules.  Standalone executables sound more overkill to me.
 
 Hi,
 
-I'd suggest mentioning in --help that --overlay can be specified multiple
-times.
+Yep, I know. My point is, if we provide a properly wrapper, external
+tool can be built as grub module as well as standalone executable.
+This make it easier to debug the code (similar to grub-emu).
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Bean
 
 
