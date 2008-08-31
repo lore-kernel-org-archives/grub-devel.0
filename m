@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZiQg-0006dY-Ad
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:02 -0400
+	id 1KZiTL-0008QN-2Q
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 04:39:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZiQf-0006dT-2Y
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:01 -0400
+	id 1KZiTI-0008PD-DR
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:39:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZiQe-0006dH-Kw
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
-Received: from [199.232.76.173] (port=58966 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZiQe-0006dE-IO
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
-Received: from gateway05.websitewelcome.com ([67.18.125.8]:36351)
+	id 1KZiTF-0008Ni-1x
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:39:42 -0400
+Received: from [199.232.76.173] (port=59057 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZiTE-0008Ne-Tj
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:39:40 -0400
+Received: from gateway07.websitewelcome.com ([69.56.142.25]:60041)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KZiQe-0008NG-4W
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:37:00 -0400
-Received: (qmail 19659 invoked from network); 31 Aug 2008 07:01:59 -0000
+	(envelope-from <colin@gibibit.com>) id 1KZiTE-0000n3-1v
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 04:39:40 -0400
+Received: (qmail 26251 invoked from network); 31 Aug 2008 07:03:58 -0000
 Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway05.websitewelcome.com with SMTP; 31 Aug 2008 07:01:59 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:35315
+	by gateway07.websitewelcome.com with SMTP; 31 Aug 2008 07:03:58 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:35316
 	helo=gamma.lan)
 	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KZglL-0005Ep-F7
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 01:50:15 -0500
-Date: Sat, 30 Aug 2008 23:50:15 -0700
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KZgnu-0005NQ-Rt
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 01:52:55 -0500
+Date: Sat, 30 Aug 2008 23:52:54 -0700
 From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-Message-ID: <20080830235015.1095d788@gamma.lan>
+Message-ID: <20080830235254.7cc5ad80@gamma.lan>
 X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/KzKhl66wJr_LuWODeJiZ7Ny";
+Content-Type: multipart/signed; boundary="Sig_/2Mn5IOUHwp+rMpSqDydkXlv";
 	protocol="application/pgp-signature"; micalg=PGP-SHA1
 X-AntiAbuse: This header was added to track abuse,
 	please include it with any abuse report
@@ -37,7 +37,7 @@ X-AntiAbuse: Original Domain - gnu.org
 X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
 X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] GSoC #04 Multiple fallback entries
+Subject: [PATCH] GSoC #05 Menu entry class attribute
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,331 +50,266 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 08:37:01 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 08:39:45 -0000
 
---Sig_/KzKhl66wJr_LuWODeJiZ7Ny
-Content-Type: multipart/mixed; boundary="MP_/BF1bxgCNFh7EkTdMYx.0jmU"
+--Sig_/2Mn5IOUHwp+rMpSqDydkXlv
+Content-Type: multipart/mixed; boundary="MP_/9.4tdz9xFoN6MaZHtg8_Mwr"
 
---MP_/BF1bxgCNFh7EkTdMYx.0jmU
+--MP_/9.4tdz9xFoN6MaZHtg8_Mwr
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-This patch adds support for multiple fallback entries.  The entry
-numbers in the 'fallback' environment variable should be
-space-separated.
+This patch adds support for a 'class' attribute on menu entries.  It is
+somewhat of a kludge, however since currently you just append
+"|class=3Dthis,that" to the menu entry title to specify the classes.
+
+Classes are used to provide a simple and flexible way for the best
+available icon to be used in a graphical menu, but there are other
+possible uses for them as well.  The idea originates from the CSS
+(cascading style sheets) and HTML 'class' concept.
 
 Regards,
 Colin
 
---MP_/BF1bxgCNFh7EkTdMYx.0jmU
-Content-Type: text/plain; name=04_ChangeLog.txt
+--MP_/9.4tdz9xFoN6MaZHtg8_Mwr
+Content-Type: text/plain; name=05_ChangeLog.txt
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=04_ChangeLog.txt
+Content-Disposition: attachment; filename=05_ChangeLog.txt
 
 2008-08-30  Colin D Bennett <colin@gibibit.com>
 
-	Allow multiple fallback entries.
+	Support classes for menu entries by adding '|classes=3Dx,y' to the
+	title.
 
-	* include/grub/normal.h (grub_menu_execute_callback_t): New type.
-	(grub_menu_execute_with_fallback): New prototype.
-	(grub_menu_get_timeout): New prototype.
-	(grub_menu_set_timeout): New prototype.
+	* include/grub/menu.h (grub_menu_entry_class): New struct type.
+	(grub_menu_entry): Added 'classes' field.
+	* normal/main.c (free_menu_entry_classes): New function.
+	(entry_class_attr_tag): New string constant.
+	(ENTRY_ATTR_SEPARATOR_CHAR): New macro.
+	(get_classes_from_entry_title): New function.
+	(grub_normal_menu_addentry): Parse '|classes=3Dx,y' from entry titles.
 
-	* normal/menu.c (get_timeout): Renamed to grub_menu_get_timeout.
-	(grub_menu_get_timeout): Renamed from get_timeout, and made global.
-	(set_timeout): Renamed to grub_menu_set_timeout.
-	(grub_menu_set_timeout): Renamed from set_timeout, and made global.
-	(get_and_remove_first_entry_number): New function.
-	(run_menu): Call grub_menu_get_timeout and grub_menu_set_timeout
-	instead of the old function names.
-	(grub_menu_execute_with_fallback): New function.
-	(notify_booting): New function.
-	(notify_fallback): New function.
-	(notify_execution_failure): New function.
-	(execution_callback): New struct definition.
-	(show_menu): Use grub_menu_execute_with_fallback instead of directly
-	handling the fallback here.
-
---MP_/BF1bxgCNFh7EkTdMYx.0jmU
-Content-Type: text/x-patch; name=04_multiple-fallback.patch
+--MP_/9.4tdz9xFoN6MaZHtg8_Mwr
+Content-Type: text/x-patch; name=05_menu-entry-class.patch
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=04_multiple-fallback.patch
+Content-Disposition: attachment; filename=05_menu-entry-class.patch
 
-=3D=3D=3D modified file 'include/grub/normal.h'
---- include/grub/normal.h	2008-08-31 00:41:28 +0000
-+++ include/grub/normal.h	2008-08-31 05:37:12 +0000
-@@ -98,10 +98,24 @@
+=3D=3D=3D modified file 'include/grub/menu.h'
+--- include/grub/menu.h	2008-08-30 19:20:13 +0000
++++ include/grub/menu.h	2008-08-31 05:47:00 +0000
+@@ -20,12 +20,24 @@
+ #ifndef GRUB_MENU_HEADER
+ #define GRUB_MENU_HEADER 1
 =20
- extern struct grub_menu_viewer grub_normal_terminal_menu_viewer;
-=20
-+typedef struct grub_menu_execute_callback
++struct grub_menu_entry_class
 +{
-+  void (*notify_booting) (void *userdata, grub_menu_entry_t entry);
-+  void (*notify_fallback) (void *userdata, grub_menu_entry_t entry);
-+  void (*notify_failure) (void *userdata);
-+}=20
-+*grub_menu_execute_callback_t;
-+
- void grub_enter_normal_mode (const char *config);
- void grub_normal_execute (const char *config, int nested);
-+void grub_menu_execute_with_fallback (grub_menu_t menu,
-+                                      grub_menu_entry_t entry,
-+                                      grub_menu_execute_callback_t callbac=
-k,
-+                                      void *callback_data);
- void grub_menu_entry_run (grub_menu_entry_t entry);
- void grub_menu_execute_entry(grub_menu_entry_t entry);
-+int grub_menu_get_timeout (void);
-+void grub_menu_set_timeout (int timeout);
- void grub_cmdline_run (int nested);
- int grub_cmdline_get (const char *prompt, char cmdline[], unsigned max_len,
- 		      int echo_char, int readline);
-
-=3D=3D=3D modified file 'normal/menu.c'
---- normal/menu.c	2008-08-31 00:41:28 +0000
-+++ normal/menu.c	2008-08-31 05:37:12 +0000
-@@ -242,8 +242,8 @@
-=20
- /* Return the current timeout. If the variable "timeout" is not set or
-    invalid, return -1.  */
--static int
--get_timeout (void)
-+int
-+grub_menu_get_timeout (void)
- {
-   char *val;
-   int timeout;
-@@ -270,8 +270,8 @@
- }
-=20
- /* Set current timeout in the variable "timeout".  */
--static void
--set_timeout (int timeout)
-+void
-+grub_menu_set_timeout (int timeout)
- {
-   /* Ignore TIMEOUT if it is zero, because it will be unset really soon.  =
-*/
-   if (timeout > 0)
-@@ -309,6 +309,43 @@
-   return entry;
- }
-=20
-+/* Get the first entry number from the variable NAME, which is a=20
-+   space-separated list of nonnegative integers.  The entry number which
-+   is returned is stripped from the value of NAME.  */
-+static int
-+get_and_remove_first_entry_number (const char *name)
-+{
-+  char *val;
-+  char *tail;
-+  int entry;
-+ =20
-+  val =3D grub_env_get (name);
-+  if (! val)
-+    return -1;
-+ =20
-+  grub_error_push ();
-+ =20
-+  entry =3D (int) grub_strtoul (val, &tail, 0);
-+
-+  if (grub_errno =3D=3D GRUB_ERR_NONE)
-+    {
-+      /* Skip whitespace to find the next digit.  */
-+      while (*tail && grub_isspace (*tail))
-+	tail++;
-+      grub_env_set (name, tail);
-+    }
-+  else
-+    {
-+      grub_env_unset (name);
-+      grub_errno =3D GRUB_ERR_NONE;
-+      entry =3D -1;
-+    }
-+
-+  grub_error_pop ();
-+ =20
-+  return entry;
-+}
-+
- static void
- print_timeout (int timeout, int offset, int second_stage)
- {
-@@ -341,7 +378,7 @@
-     default_entry =3D 0;
-=20
-   /* If timeout is 0, drawing is pointless (and ugly).  */
--  if (get_timeout () =3D=3D 0)
-+  if (grub_menu_get_timeout () =3D=3D 0)
-     return default_entry;
-=20
-   offset =3D default_entry;
-@@ -360,7 +397,7 @@
-   print_entries (menu, first, offset);
-   grub_refresh ();
-=20
--  timeout =3D get_timeout ();
-+  timeout =3D grub_menu_get_timeout ();
-=20
-   if (timeout > 0)
-     print_timeout (timeout, offset, 0);
-@@ -368,7 +405,7 @@
-   while (1)
-     {
-       int c;
--      timeout =3D get_timeout ();
-+      timeout =3D grub_menu_get_timeout ();
-      =20
-       if (timeout > 0)
- 	{
-@@ -378,7 +415,7 @@
- 	  if (current_time - saved_time >=3D 1000)
- 	    {
- 	      timeout--;
--	      set_timeout (timeout);
-+	      grub_menu_set_timeout (timeout);
- 	      saved_time =3D current_time;
- 	      print_timeout (timeout, offset, 1);
- 	    }
-@@ -508,6 +545,72 @@
-     grub_command_execute ("boot", 0);
- }
-=20
-+/* Execute ENTRY from the menu MENU, falling back to entries specified
-+   in the environment variable "fallback" if it fails.  CALLBACK is a=20
-+   pointer to a struct of function pointers which are used to allow the
-+   caller provide feedback to the user.  */
-+void
-+grub_menu_execute_with_fallback (grub_menu_t menu,
-+				 grub_menu_entry_t entry,
-+				 grub_menu_execute_callback_t callback,
-+				 void *callback_data)
-+{
-+  int fallback_entry;
-+
-+  callback->notify_booting (callback_data, entry);
-+
-+  grub_menu_execute_entry (entry);
-+
-+  /* Deal with fallback entries.  */
-+  while ((fallback_entry =3D get_and_remove_first_entry_number ("fallback"=
-))
-+	 >=3D 0)
-+    {
-+      grub_print_error ();
-+      grub_errno =3D GRUB_ERR_NONE;
-+
-+      entry =3D get_entry (menu, fallback_entry);
-+      callback->notify_fallback (callback_data, entry);
-+      grub_menu_execute_entry (entry);
-+    }
-+
-+  if (grub_errno !=3D GRUB_ERR_NONE)
-+    callback->notify_failure (callback_data);
-+}
-+
-+static void
-+notify_booting (void *userdata __attribute__((unused)),
-+		grub_menu_entry_t entry)
-+{
-+  grub_printf ("  Booting \'%s\'\n\n", entry->title);
-+}
-+
-+static void
-+notify_fallback (void *userdata __attribute__((unused)),
-+		 grub_menu_entry_t entry)
-+{
-+  grub_printf ("\n  Falling back to \'%s\'\n\n", entry->title);
-+  grub_millisleep (2000);
-+}
-+
-+static void
-+notify_execution_failure (void *userdata __attribute__((unused)))
-+{
-+  if (grub_errno !=3D GRUB_ERR_NONE)
-+    {
-+      grub_print_error ();
-+      grub_errno =3D GRUB_ERR_NONE;
-+
-+      grub_wait_after_message ();
-+    }
-+}
-+
-+static struct grub_menu_execute_callback execution_callback =3D=20
-+{
-+  .notify_booting =3D notify_booting,
-+  .notify_fallback =3D notify_fallback,
-+  .notify_failure =3D notify_execution_failure
++  char *name;
++  struct grub_menu_entry_class *next;
 +};
 +
- static grub_err_t
- show_menu (grub_menu_t menu, int nested)
+ /* The menu entry.  */
+ struct grub_menu_entry
  {
-@@ -515,8 +618,7 @@
-     {
-       int boot_entry;
-       grub_menu_entry_t e;
--      int fallback_entry;
--     =20
-+
-       boot_entry =3D run_menu (menu, nested);
-       if (boot_entry < 0)
- 	break;
-@@ -524,35 +626,11 @@
-       e =3D get_entry (menu, boot_entry);
-       if (! e)
- 	continue; /* Menu is empty.  */
--=09
-+
-       grub_cls ();
-       grub_setcursor (1);
+   /* The title name.  */
+   const char *title;
 =20
--      grub_printf ("  Booting \'%s\'\n\n", e->title);
-- =20
--      grub_menu_execute_entry (e);
--
--      /* Deal with a fallback entry.  */
--      /* FIXME: Multiple fallback entries like GRUB Legacy.  */
--      fallback_entry =3D get_entry_number ("fallback");
--      if (fallback_entry >=3D 0)
--	{
--	  grub_print_error ();
--	  grub_errno =3D GRUB_ERR_NONE;
--	 =20
--	  e =3D get_entry (menu, fallback_entry);
--	  grub_env_unset ("fallback");
--	  grub_printf ("\n  Falling back to \'%s\'\n\n", e->title);
--	  grub_menu_execute_entry (e);
--	}
--
--      if (grub_errno !=3D GRUB_ERR_NONE)
--	{
--	  grub_print_error ();
--	  grub_errno =3D GRUB_ERR_NONE;
--
--	  grub_wait_after_message ();
--	}
-+      grub_menu_execute_with_fallback (menu, e, &execution_callback, 0);
++  /* The classes associated with the menu entry:
++     used to choose an icon or other style attributes.
++     This is a dummy head node for the linked list, so for an entry E,
++     E.classes->next is the first class if it is not NULL.  */
++  struct grub_menu_entry_class *classes;
++
+   /* The commands associated with this menu entry.  */
+   struct grub_script *commands;
+=20
+
+=3D=3D=3D modified file 'normal/main.c'
+--- normal/main.c	2008-08-30 19:20:13 +0000
++++ normal/main.c	2008-08-31 05:47:00 +0000
+@@ -148,14 +148,132 @@
+   grub_env_unset_data_slot ("menu");
+ }
+=20
++static void
++free_menu_entry_classes (struct grub_menu_entry_class *head)
++{
++  /* Free all the classes.  */
++  while (head)
++    {
++      struct grub_menu_entry_class *next;
++
++      grub_free (head->name);
++      next =3D head->next;
++      grub_free (head);
++      head =3D next;
++    }
++}
++
++/* The tag that can be added to a menu entry's title to specify a class
++   for the UI to use in selecting an icon or other visual attributes.  */
++static const char entry_class_attr_tag[] =3D "|class=3D";
++
++#define ENTRY_ATTR_SEPARATOR_CHAR ','
++
++/* Parse and strip a possible "class" attribute in the title.
++   This code is not designed to support other attributes than "class"
++   in the title since, we are planning to use a better method of
++   specifying this information in the future.  The parameter TITLE is
++   modified by storing a '\0' at the appropriate location to strip the
++   class information, if it exists.  The class list is stored into *HEAD. =
+ */
++static struct grub_menu_entry_class *
++get_classes_from_entry_title (char *title)
++{
++  struct grub_menu_entry_class *head;
++  char *attr_start;
++
++  head =3D grub_malloc (sizeof (struct grub_menu_entry_class));
++  if (! head)
++    return 0;
++  head->name =3D 0;
++  head->next =3D 0;
++
++  attr_start =3D grub_strstr (title, entry_class_attr_tag);
++  if (attr_start)
++    {
++      struct grub_menu_entry_class *tail;
++      const char *p;
++
++      /* Trim the properties off of the title.  */
++      *attr_start =3D '\0';
++
++      /* Move the pointer to the beginning of the first class name.  */
++      attr_start +=3D grub_strlen (entry_class_attr_tag);
++
++      tail =3D head;
++      p =3D attr_start;
++      while (p && *p)
++        {
++          const char *q;
++          const char *end;
++          const char *next_start;
++
++          /* Skip any leading whitespace.  */
++          while (*p && grub_isspace (*p))
++            p++;
++
++          /* Find the comma terminating this one ...  */
++          q =3D grub_strchr (p, ENTRY_ATTR_SEPARATOR_CHAR);
++          /* ... or if it's the last one, find the '\0' terminator.  */
++          if (q)
++            {
++              end =3D q - 1;
++              next_start =3D q + 1;
++            }
++          else
++            {
++              /* For the last class, extend it to the end.  */
++              end =3D p + grub_strlen (p);
++              next_start =3D 0;
++            }
++
++          /* Trim any trailing whitespace.  */
++          while (end > p && grub_isspace (*end))
++            end--;
++
++          grub_size_t len =3D end - p + 1;
++          /* Copy the class name into a new string.  */
++          char *class_name =3D grub_malloc (len + 1);
++          if (! class_name)
++            {
++              free_menu_entry_classes (head);
++              return 0;
++            }
++          grub_memcpy (class_name, p, len);
++          class_name[len] =3D '\0';
++
++          /* Create a new class and add it at the tail of the list.  */
++          struct grub_menu_entry_class *new_class;
++          new_class =3D grub_malloc (sizeof (struct grub_menu_entry_class)=
+);
++          if (! new_class)
++            {
++              grub_free (class_name);
++              free_menu_entry_classes (head);
++              return 0;
++            }
++          /* Fill in the new class node.  */
++          new_class->name =3D class_name;
++          new_class->next =3D 0;
++          /* Link the tail to it, and make it the new tail.  */
++          tail->next =3D new_class;
++          tail =3D new_class;
++
++          /* Advance the character pointer.  */
++          p =3D next_start;
++        }
++    }
++
++  return head;
++}
++
+ grub_err_t
+ grub_normal_menu_addentry (const char *title, struct grub_script *script,
+ 			   const char *sourcecode)
+ {
+-  const char *menutitle;
++  char *menutitle;
+   const char *menusourcecode;
+   grub_menu_t menu;
+   grub_menu_entry_t *last;
++  struct grub_menu_entry_class *classes;
+=20
+   menu =3D grub_env_get_data_slot("menu");
+   if (! menu)
+@@ -174,6 +292,14 @@
+       return grub_errno;
      }
 =20
-   return GRUB_ERR_NONE;
++  classes =3D get_classes_from_entry_title (menutitle);
++  if (! classes)
++    {
++      grub_free ((void *) menutitle);
++      grub_free ((void *) menusourcecode);
++      return grub_errno;
++    }
++
+   /* Add the menu entry at the end of the list.  */
+   while (*last)
+     last =3D &(*last)->next;
+@@ -181,6 +307,7 @@
+   *last =3D grub_malloc (sizeof (**last));
+   if (! *last)
+     {
++      free_menu_entry_classes (classes);
+       grub_free ((void *) menutitle);
+       grub_free ((void *) menusourcecode);
+       return grub_errno;
+@@ -188,6 +315,7 @@
+=20
+   (*last)->commands =3D script;
+   (*last)->title =3D menutitle;
++  (*last)->classes =3D classes;
+   (*last)->next =3D 0;
+   (*last)->sourcecode =3D menusourcecode;
+=20
 
 
---MP_/BF1bxgCNFh7EkTdMYx.0jmU--
+--MP_/9.4tdz9xFoN6MaZHtg8_Mwr--
 
---Sig_/KzKhl66wJr_LuWODeJiZ7Ny
+--Sig_/2Mn5IOUHwp+rMpSqDydkXlv
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.9 (GNU/Linux)
 
-iEYEARECAAYFAki6PykACgkQokx8fzcGbYd3VQCeOXXWit1ksqRXaBS2pFYzfQDj
-OL0AnRb/9KMPuW7exK9TLlBQNKmWOpkH
-=3LNL
+iEYEARECAAYFAki6P8kACgkQokx8fzcGbYfuaACgkJG1b+i5toIKkatSkc/dac43
+nFUAoI2C5uUBlaabYtUSFFllvHQmKc8u
+=cTtB
 -----END PGP SIGNATURE-----
 
---Sig_/KzKhl66wJr_LuWODeJiZ7Ny--
+--Sig_/2Mn5IOUHwp+rMpSqDydkXlv--
 
 
