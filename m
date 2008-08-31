@@ -1,35 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZntW-00036d-BL
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:10 -0400
+	id 1KZoT6-000752-61
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZntU-00036R-Th
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:08 -0400
+	id 1KZoT4-00074x-4l
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZntT-000361-2E
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:08 -0400
-Received: from [199.232.76.173] (port=44934 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZntS-00035y-Ti
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:06 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:58496)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KZntS-00072a-FW
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 10:27:06 -0400
-Received: from [85.180.1.203] (e180001203.adsl.alicedsl.de [85.180.1.203])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1KZntR02Z4-0006F8; Sun, 31 Aug 2008 16:27:05 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KZoT0-00074Z-IS
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:53 -0400
+Received: from [199.232.76.173] (port=54444 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZoT0-00074W-C1
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:50 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:40610)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <lordhabbit@gmail.com>)
+	id 1KZoT0-0003yn-1r
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:50 -0400
+Received: from ey-out-1920.google.com ([74.125.78.146])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1KZoSy-0004Eg-Re
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 11:03:49 -0400
+Received: by ey-out-1920.google.com with SMTP id 4so555644eyg.24
+	for <grub-devel@gnu.org>; Sun, 31 Aug 2008 08:03:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=S4rIIMJhL1AKnu9EXoSL4tW/gr9LaqezFv3Q2RF83zA=;
+	b=ZTZibpfafcQAD3uFTO4ziBi4LR5i8wckVReu/bL4lE72DimMzFClgT4tjJM4av34eZ
+	N5ZbjQwBAYR2FGQYCK2ydytaELbYCPdD0VPIPmvXifJ7xgibFRSADDsxFdbCUSUAl7QJ
+	j+9fBw1Sn8eSu+WFrM5d9xgKIgldLTHIOO+70=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=u6HH89DZYKfR1iYcaHX+/Y0REzLHRvQwhJbKETV0OoPg1rDM1aggfiEXPLSPXn5Ykx
+	dUqf/hRCzplEy6+FQoT+uaMIA1Wu1sB+NLI9Nl30jkV3LiuIALjuq4Jyzla79kxGmID0
+	pe46ofSS32Mc5dZMhvABmCTruWIB7Fbe7cspU=
+Received: by 10.210.128.5 with SMTP id a5mr5004346ebd.38.1220195026645;
+	Sun, 31 Aug 2008 08:03:46 -0700 (PDT)
+Received: from ?192.168.1.100? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id 23sm5800584eya.7.2008.08.31.08.03.44
+	(version=SSLv3 cipher=RC4-MD5); Sun, 31 Aug 2008 08:03:45 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080831134746.GD2688@thorin>
-References: <1220127336.21696.30.camel@fz.local> <20080831134746.GD2688@thorin>
-Content-Type: multipart/mixed; boundary="=-4g7a2YiB+//f/h7gPR36"
-Date: Sun, 31 Aug 2008 16:27:04 +0200
-Message-Id: <1220192824.4354.11.camel@fz.local>
+In-Reply-To: <1220192824.4354.11.camel@fz.local>
+References: <1220127336.21696.30.camel@fz.local>
+	<20080831134746.GD2688@thorin>  <1220192824.4354.11.camel@fz.local>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-MXWDt2W0uv/uUWJGjUed"
+Date: Sun, 31 Aug 2008 17:06:10 +0200
+Message-Id: <1220195170.2622.33.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1+axl4FaO1h6DlFgWCknaCjfLrRFT7GDP0/GQn
-	XT6l21QCkkvEDSgDLga+hxBS+xBPc/XKq+i/kMwb7rUdl97JLi
-	fQMXXdJDXYlgdCrkSpmJwyx/E8xi7UF
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,160 +66,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 14:27:09 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 15:03:54 -0000
 
 
---=-4g7a2YiB+//f/h7gPR36
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--=-MXWDt2W0uv/uUWJGjUed
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello list,
+El dom, 31-08-2008 a las 16:27 +0200, Felix Zielcke escribi=C3=B3:
+> > > The specs say that it's allowed to contain only zeros but I think thi=
+s
+> > > shouldn't be a big problem.
+> >=20
+> > I think this could indeed be a problem if it leads to collisions.  If "=
+all
+> > zeroes" is detected, one could rise an error in uuid() function to prev=
+ent the
+> > caller from taking the value into consideration.
+>=20
+> I have now used grub_error (GRUB_ERR_BAD_NUMBER)
+>=20
+> But maybe it would be better to make a new type for this, though I don't
+> have yet an idea how to call it.
+> Suggestions please :)
+What about:
+ * BAD_FS looks the most contextual here, but if the ISO9660 standard
+allows filesystems to "lack" the creation date, then they are certainly
+not "bad", though for the purposes of the uuid function they are -
+slightly confusing.
+ * BAD_ARGUMENT as in "the FS you requested to id is not a valid
+argument to this function", but this err code is usually applied for the
+failure of argument precondition checks (non-empty device names, etc.)
+ * INVALID_COMMAND as in "this command cannot be applied to that FS"
+ * Or even NOT_IMPLEMENTED_YET as in "we still haven't figured how to id
+this FS", but this seems to imply that we will eventually do.
 
-Am Sonntag, den 31.08.2008, 15:47 +0200 schrieb Robert Millan:
+By the way, reviewing BAD_ARGUMENT has reminded me that maybe the
+function should check whether "uuid" is valid. If not, you don't need to
+abort the operation, just the  malloc and consequent sprintf. If
+implemented like this in all other FSs, this would be a fast way to
+check whether or not a particular FS can have an UUID extracted without
+actually having to get the id itself:
 
-> Nice work :-)
+       /* ... */
+         grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in
+filesystem to generate UUID.");
+         if (uuid)
+           *uuid =3D NULL;
+       }
+     else
+       {
+         if (uuid)
+           {
+             *uuid =3D /* ... */
 
-By the way the TAB key on emacs is really nice you even don't need to
-care about moving the cursor to the beginning of the line :)
+-Habbit
 
-> > The specs say that it's allowed to contain only zeros but I think this
-> > shouldn't be a big problem.
-> 
-> I think this could indeed be a problem if it leads to collisions.  If "all
-> zeroes" is detected, one could rise an error in uuid() function to prevent the
-> caller from taking the value into consideration.
+--=-MXWDt2W0uv/uUWJGjUed
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
 
-I have now used grub_error (GRUB_ERR_BAD_NUMBER)
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-But maybe it would be better to make a new type for this, though I don't
-have yet an idea how to call it.
-Suggestions please :)
+iQIVAwUASLqzYaSl+Fbdeo72AQLn2Q/+NjZC14NN8LJxtI161W8tE/BD49CdU51A
+MK07g3t7rnhJdQgXrOzeMt6tZvSPxDBvNvt0RrqH7xpJFJx0KDBD7YVHldk5SI+m
+jHEFzlpQEJpE2VzU/aCIvK9jAXMfxHAXEaHHo5ivqQlbSQ0UdS1ZoPLsnithj8EB
+29zKerYTg9wuzTIjujOo+ZYRd0k1pCfu6vsghdSYJhHmfdNEJvMdRcGLtnUX2IiV
+NqVtP8VTFY8PZJNe9m4/K/I8G1omAnN0XT7MTdNYHaC2nAR+Y4zaZS6Tu0rc+ACB
+B1YhDH/jrDReSm+k2MauM3QqzeCoqYc6bugBXmTeFdilwzZ+OBwmgsBF/jFxO2l3
+y47UNYw8AmdTNnpASkQEOo26upZgtrxcqQYKBUtRJ3pHuTEOOv0Er6ye/CapfyeV
+QfXuI2oFHeP0OTYvgtR9GVephY7ZWTcLNFYhSgv3NLY+bz4ddkPyuvJlxbBRoVjJ
+0w8WJyTnz5hFN8xefHKBuk/v8ngV74qsAggr5Fy6ESp6gg60GpFSXP+TD7zkt0ho
+w3ZP5umVorO185OZrMwxGadmmhWhNx4jLV1ygs55YMKWgE8qQQRbzDBz4hxnsrQE
+bs36UYGCBfJhIVbqN3nIg1H+9nkuWleDeVRebCPqQoxAztTgXuGGnaa6k6nukyeE
+CJbrmi66ULo=
+=oBb3
+-----END PGP SIGNATURE-----
 
-
-> Since the string contains human-readable information, may I suggest separating
-> it with dashes to make it easier to comprehend?
-
-Good idea, I should have done that first that would make it even for me a bit easier.
-I did it now even more human-readable for the `sizeof ()' 
-
--- 
-Felix Zielcke
-
---=-4g7a2YiB+//f/h7gPR36
-Content-Disposition: attachment; filename=iso9660_uuid.patch.3
-Content-Type: text/plain; name=iso9660_uuid.patch.3; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-2008-08-31  Felix Zielcke  <fzielcke@z-51.de>
-
-	* fs/iso9660.c (grub_iso9660_date): New structure.
-	(grub_iso9660_primary_voldesc): Add `grub_iso9660_date' member.
-	(grub_iso9660_uuid): New function.
-
-
-Index: fs/iso9660.c
-===================================================================
---- fs/iso9660.c	(Revision 1839)
-+++ fs/iso9660.c	(Arbeitskopie)
-@@ -67,6 +67,18 @@ struct grub_iso9660_dir
-   grub_uint8_t namelen;
- } __attribute__ ((packed));
- 
-+struct grub_iso9660_date
-+{
-+  grub_uint8_t year[4];
-+  grub_uint8_t month[2];
-+  grub_uint8_t day[2];
-+  grub_uint8_t hour[2];
-+  grub_uint8_t minute[2];
-+  grub_uint8_t second[2];
-+  grub_uint8_t hundredth[2];
-+  grub_uint8_t offset;
-+}__attribute__ ((packed));
-+
- /* The primary volume descriptor.  Only little endian is used.  */
- struct grub_iso9660_primary_voldesc
- {
-@@ -81,6 +93,8 @@ struct grub_iso9660_primary_voldesc
-   grub_uint32_t path_table;
-   grub_uint8_t unused5[12];
-   struct grub_iso9660_dir rootdir;
-+  grub_uint8_t unused6[641];
-+  struct grub_iso9660_date created;
- } __attribute__ ((packed));
- 
- /* A single entry in the path table.  */
-@@ -812,8 +826,59 @@ grub_iso9660_label (grub_device_t device
-   return grub_errno;
- }
- 
--
- 
-+static grub_err_t
-+grub_iso9660_uuid (grub_device_t device, char **uuid)
-+{
-+  struct grub_iso9660_data *data;
-+  grub_disk_t disk = device->disk;
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_ref (my_mod);
-+#endif
-+
-+  data = grub_iso9660_mount (disk);
-+  if (data)
-+    {
-+      if (! data->voldesc.created.year[0] && ! data->voldesc.created.year[1]
-+	  && ! data->voldesc.created.year[2] && ! data->voldesc.created.year[3]
-+	  && ! data->voldesc.created.month[0] && ! data->voldesc.created.month[1]
-+	  && ! data->voldesc.created.day[0] && ! data->voldesc.created.day[1]
-+	  && ! data->voldesc.created.hour[0] && ! data->voldesc.created.hour[1]
-+	  && ! data->voldesc.created.minute[0] && ! data->voldesc.created.minute[1]
-+	  && ! data->voldesc.created.second[0] && ! data->voldesc.created.second[1]
-+	  && ! data->voldesc.created.hundredth[0] && ! data->voldesc.created.hundredth[1])
-+	{
-+	  grub_error (GRUB_ERR_BAD_NUMBER, "No creation date in filesystem to generate UUID.");
-+	  *uuid = NULL;
-+	}
-+      else 
-+	{
-+	  *uuid = grub_malloc (sizeof ("YYYY-MM-DD-HH-mm-ss-hh") + sizeof ('\0'));
-+	  grub_sprintf (*uuid, "%c%c%c%c-%c%c-%c%c-%c%c-%c%c-%c%c-%c%c",
-+			data->voldesc.created.year[0], data->voldesc.created.year[1], 
-+			data->voldesc.created.year[2], data->voldesc.created.year[3],
-+			data->voldesc.created.month[0], data->voldesc.created.month[1],
-+			data->voldesc.created.day[0], data->voldesc.created.day[1],
-+			data->voldesc.created.hour[0], data->voldesc.created.hour[1],
-+			data->voldesc.created.minute[0], data->voldesc.created.minute[1],
-+			data->voldesc.created.second[0], data->voldesc.created.second[1],
-+			data->voldesc.created.hundredth[0], data->voldesc.created.hundredth[1]);
-+	}
-+    }
-+  else
-+    *uuid = NULL;
-+
-+#ifndef GRUB_UTIL
-+	grub_dl_unref (my_mod);
-+#endif
-+
-+  grub_free (data);
-+
-+  return grub_errno;
-+}
-+
-+
- static struct grub_fs grub_iso9660_fs =
-   {
-     .name = "iso9660",
-@@ -822,6 +887,7 @@ static struct grub_fs grub_iso9660_fs =
-     .read = grub_iso9660_read,
-     .close = grub_iso9660_close,
-     .label = grub_iso9660_label,
-+    .uuid = grub_iso9660_uuid,
-     .next = 0
-   };
- 
-
---=-4g7a2YiB+//f/h7gPR36--
+--=-MXWDt2W0uv/uUWJGjUed--
 
 
 
