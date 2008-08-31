@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZnDH-00006I-Gb
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 09:43:31 -0400
+	id 1KZnIs-0002xk-SB
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 09:49:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZnDF-00006A-Gw
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:43:29 -0400
+	id 1KZnIr-0002xf-8m
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:49:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZnDE-00005y-3A
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:43:29 -0400
-Received: from [199.232.76.173] (port=48852 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZnDD-00005v-Tg
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:43:27 -0400
-Received: from gateway13.websitewelcome.com ([67.18.94.12]:56670)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KZnDD-0007iR-Gv
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:43:27 -0400
-Received: (qmail 32714 invoked from network); 31 Aug 2008 13:51:05 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway13.websitewelcome.com with SMTP; 31 Aug 2008 13:51:05 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:54281
-	helo=gamma.lan)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KZnDA-0002vd-QW
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 08:43:25 -0500
-Date: Sun, 31 Aug 2008 06:43:23 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080831064323.1531de53@gamma.lan>
-In-Reply-To: <48BA64B0.7070605@nic.fi>
-References: <20080830235952.4c686b44@gamma.lan>
-	<48BA64B0.7070605@nic.fi>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] GSoC #08 vbeinfo enhancements
+	id 1KZnIp-0002xT-VH
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:49:16 -0400
+Received: from [199.232.76.173] (port=38683 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZnIp-0002xQ-Rh
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:49:15 -0400
+Received: from aybabtu.com ([69.60.117.155]:38182)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KZnIp-0001L5-C5
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 09:49:15 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KZn8s-0006T8-HG
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 15:38:58 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KZnHO-0000tL-VP
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 15:47:46 +0200
+Date: Sun, 31 Aug 2008 15:47:46 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080831134746.GD2688@thorin>
+References: <1220127336.21696.30.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220127336.21696.30.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,20 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 13:43:30 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 13:49:17 -0000
 
-On Sun, 31 Aug 2008 12:30:24 +0300
-Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
+On Sat, Aug 30, 2008 at 10:15:36PM +0200, Felix Zielcke wrote:
+> Here's a patch which implements UUID support for the iso9660 filesystem,
+> by using the creation date in the `superblock'.
 
-> Colin D Bennett wrote:
-> > This patch adds more information to the vbeinfo output, including
-> > the video adapter VBE version, total video memory, and the color
-> > layout of each video mode.
->=20
-> Thanks for the patch. In it went with a slight modification.
->=20
-> I think we need to get rid of those magic values there thou...
+Nice work :-)
 
-Which magic values?
+> The specs say that it's allowed to contain only zeros but I think this
+> shouldn't be a big problem.
+
+I think this could indeed be a problem if it leads to collisions.  If "all
+zeroes" is detected, one could rise an error in uuid() function to prevent the
+caller from taking the value into consideration.
+
+> +      *uuid = grub_malloc (sizeof (struct grub_iso9660_date) + sizeof ('\0'));
+> +      grub_sprintf (*uuid, "%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%02u",
+> +		    data->voldesc.created.year[0], data->voldesc.created.year[1], 
+> +		    data->voldesc.created.year[2], data->voldesc.created.year[3],
+> +		    data->voldesc.created.month[0], data->voldesc.created.month[1],
+> +		    data->voldesc.created.day[0], data->voldesc.created.day[1],
+> +		    data->voldesc.created.hour[0], data->voldesc.created.hour[1],
+> +		    data->voldesc.created.minute[0], data->voldesc.created.minute[1],
+> +		    data->voldesc.created.second[0], data->voldesc.created.second[2],
+> +		    data->voldesc.created.hundredth[0], data->voldesc.created.hundredth[1],
+> +		    data->voldesc.created.offset);
+
+Since the string contains human-readable information, may I suggest separating
+it with dashes to make it easier to comprehend?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
