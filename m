@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KZpYu-0006wO-NG
-	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 12:14:00 -0400
+	id 1KZpgF-0003nf-8C
+	for mharc-grub-devel@gnu.org; Sun, 31 Aug 2008 12:21:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KZpYu-0006wG-0c
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:14:00 -0400
+	id 1KZpgD-0003mV-0w
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:21:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KZpYs-0006vy-Ls
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:13:59 -0400
-Received: from [199.232.76.173] (port=46752 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KZpYs-0006vv-GV
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:13:58 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:56660)
+	id 1KZpgB-0003ko-Ki
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:21:32 -0400
+Received: from [199.232.76.173] (port=56884 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KZpgB-0003kW-D9
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:21:31 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:56782 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KZpYs-0004y9-C7
-	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:13:58 -0400
-Received: from [85.180.1.203] (e180001203.adsl.alicedsl.de [85.180.1.203])
-	by mrelayeu.kundenserver.de (node=mrelayeu1) with ESMTP (Nemesis)
-	id 0MKwpI-1KZpYr0XRN-00074p; Sun, 31 Aug 2008 18:13:57 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <chaac@nic.fi>) id 1KZpgB-0007tt-8v
+	for grub-devel@gnu.org; Sun, 31 Aug 2008 12:21:31 -0400
+Received: from [127.0.0.1] (88.193.32.97) by kirsi2.inet.fi (8.5.014)
+	id 488DC54E018589D2 for grub-devel@gnu.org;
+	Sun, 31 Aug 2008 19:21:30 +0300
+Message-ID: <48BAC517.4060002@nic.fi>
+Date: Sun, 31 Aug 2008 19:21:43 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080831085914.341797ab@gamma.lan>
-References: <87prnuw7tl.fsf@xs4all.nl> <1219918619.4598.43.camel@fz.local>
-	<20080831085914.341797ab@gamma.lan>
-Content-Type: text/plain
-Date: Sun, 31 Aug 2008 18:13:56 +0200
-Message-Id: <1220199236.4354.30.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <20080831000157.0c548199@gamma.lan>
+In-Reply-To: <20080831000157.0c548199@gamma.lan>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18xozvUK3jBmXjGmD8qWy0YcEX+L7bpHRrUWwF
-	tVmmhUE6zgRZkZm4BAI37brukOCNImSgAm8BIGrKWgUvlr/LhH
-	9PdmiE7T877383ZBUWz+i9dLe3MUyQU
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [RFC] USB Support
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] GSoC #09 Bitmap scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,34 +42,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Aug 2008 16:14:00 -0000
+X-List-Received-Date: Sun, 31 Aug 2008 16:21:33 -0000
 
-Am Sonntag, den 31.08.2008, 08:59 -0700 schrieb Colin D Bennett:
-
-Hello Colin,
-
-> > 
-> > Weird `' character which seems not to make sense.
+Colin D Bennett wrote:
+> This patch adds image scaling support.  Nearest neighbor and bilinear
+> interpolation algorithms are supported.
 > 
-> Actually that is a form feed character, which the GNU coding standard
-> recommends to be used to break up source code at logical places:
+> The gfxterm background_image command scales the background image to fit
+> the screen.  This can be controlled with the new --mode/-m option.
 
-Yep Marco already told me on IRC that this was with intent :)
+Copyrights years for new files seems wrong
 
->   Please use formfeed characters (control-L) to divide the program into
->   pages at logical places (but not within a function). It does not
->   matter just how long the pages are, since they do not have to fit on a
->   printed page. The formfeeds should appear alone on lines by
->   themselves. 
-> (http://www.gnu.org/prep/standards/html_node/Formatting.html#Formatting)
+It is really necessary that all generic graphical menu code like bitmap
+scaler works always. Not just for some optimized formats as otherwise it
+would render graphical menu unusable in some cases. It can be not so
+pretty on low end systems, but it should at least work. That is the
+reason there is map/unmap functions in video api.
 
-Thanks for the copy&paste and even the link to it.
-I still find it weird and I even wasn't able yet to produce them in
-Emacs.
-Control-L is the wrong key combination for it ;)
+So there has to be first generic implementation and then you can use
+optimized one if there exist one.
 
--- 
-Felix Zielcke
+Basically I have not bothered to go formats below 1 byte. But obviously
+as there is now 1 bit format that needs to be supported too.
 
+Perhaps there should be set/getpixel for bitmap or so. I do not want
+those to appear in video drivers thou at least as external.
 
 
