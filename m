@@ -1,45 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ka9Lf-0002x0-3O
-	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:39 -0400
+	id 1Ka9bc-0007Br-0r
+	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 09:38:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ka9Ld-0002wg-5Y
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:37 -0400
+	id 1Ka9bY-00074e-On
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:38:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ka9LZ-0002vu-Qg
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:36 -0400
-Received: from [199.232.76.173] (port=38279 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ka9LZ-0002vr-MB
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:33 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:41148)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Ka9LZ-000167-AK
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:33 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1130202tia.10
-	for <grub-devel@gnu.org>; Mon, 01 Sep 2008 06:21:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:mime-version:content-type;
-	bh=MIJ39rOSkwlrUyzOs5DSAQcGhjxyvv9jhue7EJMfmS0=;
-	b=UfQcjutw8k5GV6l4GVAgjsk00vJSAjxzJAlubP2vzhDKOla0TMYaKiQoZJohbOsMHO
-	xpJab7wiz9qZEFgH+mgye4DFg73Spo5f0NfRnPrdzNoVC/9AUAeJ92b0gnXGQ4BcRD1k
-	sPNacOAyeqEdMTMsFK3KmsdLJbK1sgotymiCw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=MaGFXWyKtfrOB+gJezqrwjhzcZAhIZWRR7u7mlLWXRoDJPtLpktffYMdFoA4D3zT5D
-	71gzb8VbOUxLt8CvE5wiSbxEvGTd8DGj9agn8SDtexpNiPpdH4zYZkP1PW5hCK9nkclU
-	cqJRog9dTht+49Sqj6xbaHBqFho8g4M3DDPCk=
-Received: by 10.110.21.4 with SMTP id 4mr3452960tiu.18.1220275290191;
-	Mon, 01 Sep 2008 06:21:30 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Mon, 1 Sep 2008 06:21:30 -0700 (PDT)
-Message-ID: <ca0f59980809010621m3bb6b624la210f917312098f5@mail.gmail.com>
-Date: Mon, 1 Sep 2008 21:21:30 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	id 1Ka9bT-0006sv-IN
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:38:03 -0400
+Received: from [199.232.76.173] (port=42692 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ka9bT-0006sl-Fy
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:37:59 -0400
+Received: from web31607.mail.mud.yahoo.com ([68.142.198.153]:46589)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <viswesh_vichu@yahoo.com>) id 1Ka9bS-0004HT-CD
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:37:59 -0400
+Received: (qmail 62402 invoked by uid 60001); 1 Sep 2008 13:37:55 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
+	b=3TFW6P3tAIfawCnYaycg+WiZGnE6nrnYDh83zJ6XG9dC05HTHoCBo2yzOmbUwpAEqKzMhmDjRXxXqOGztjsZ/kO2ZC9JsXBVaEwbfxlnVlDaY/XDE53nYi7pq92qUSPlPqNHhV98fx5KDcDbM0HLfHP5BZE+WPgcq27iJE4EEP0=;
+X-YMail-OSG: tAKc7DEVM1kUdSYyzFKpKVjNovZz5VTT6NiyUnRZnzdhVBY3DCwgxmkqLGlWi84VrVdawPQXyOiIBNkem7OVODV8v3EuzKBYFagX8GdJyVhTRpxi9tONWZOaOm15ifIJ8YhXqamGa_JbuuvOU8f6ltA-
+Received: from [202.62.94.130] by web31607.mail.mud.yahoo.com via HTTP;
+	Mon, 01 Sep 2008 06:37:54 PDT
+X-Mailer: YahooMailRC/1096.28 YahooMailWebService/0.7.218.2
+Date: Mon, 1 Sep 2008 06:37:54 -0700 (PDT)
+From: Viswesh S <viswesh_vichu@yahoo.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_104332_13657246.1220275290158"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] bug fix for ata.c and scsi.c
+Content-Type: multipart/alternative; boundary="0-1419139517-1220276274=:61651"
+Message-ID: <35394.61651.qm@web31607.mail.mud.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Windows,grub and grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,63 +42,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Sep 2008 13:21:37 -0000
+X-List-Received-Date: Mon, 01 Sep 2008 13:38:06 -0000
 
-------=_Part_104332_13657246.1220275290158
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+--0-1419139517-1220276274=:61651
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+=C2=A0=0A----- Original Message ----=0AFrom: Bean <bean123ch@gmail.com>=0AT=
+o: The development of GRUB 2 <grub-devel@gnu.org>=0ASent: Monday, 1 Septemb=
+er, 2008 6:32:28 PM=0ASubject: Re: Windows,grub and grub2=0A=0AOn Mon, Sep =
+1, 2008 at 6:48 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:=0A>=0A>=0A=
+=0AHi,=0A=0AI doubt that this is caused by int 13, as grub2 doesn't change =
+it.=0ABesides, the boot sector is read properly in grub2, so int 13 should=
+=0Abe working.=0A=0AI have thought of another possible reason for this. In =
+grub2, %dh is=0A0, perhaps it should be set to the partition number. Please=
+ test if=0Athe new patch works.=0A=0A-- =0ABean=0A=0AHi,=0A=C2=A0=0AThe ind=
+ex in this case is 0,Hence will it really affect it ?=0A=C2=A0=0AThanks,=0A=
+Viswesh=0A=0A=0A      Add more friends to your messenger and enjoy! Go to h=
+ttp://in.messenger.yahoo.com/invite/
+--0-1419139517-1220276274=:61651
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-2008-09-01  Bean  <bean123ch@gmail.com>
-
-	* disk/ata.c (grub_apapi_open): Initialize devfnd, no need to set
-	scsi->name and scsi->luns, as they will be set in grub_scsi_open.
-
-	* disk/scsi.c (grub_scsi_open): Don't call p->close (scsi) here when
-	error occurs, as grub_disk_open will call grub_disk_close, which will
-	call p->close (scsi).
-
--- 
-Bean
-
-------=_Part_104332_13657246.1220275290158
-Content-Type: text/x-diff; name=ata.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fkl4ao690
-Content-Disposition: attachment; filename=ata.diff
-
-ZGlmZiAtLWdpdCBhL2Rpc2svYXRhLmMgYi9kaXNrL2F0YS5jCmluZGV4IGFiNGExZGEuLjIxNGEy
-Y2EgMTAwNjQ0Ci0tLSBhL2Rpc2svYXRhLmMKKysrIGIvZGlzay9hdGEuYwpAQCAtODkxLDcgKzg5
-MSw3IEBAIHN0YXRpYyBncnViX2Vycl90CiBncnViX2F0YXBpX29wZW4gKGNvbnN0IGNoYXIgKm5h
-bWUsIHN0cnVjdCBncnViX3Njc2kgKnNjc2kpCiB7CiAgIHN0cnVjdCBncnViX2F0YV9kZXZpY2Ug
-KmRldjsKLSAgc3RydWN0IGdydWJfYXRhX2RldmljZSAqZGV2Zm5kOworICBzdHJ1Y3QgZ3J1Yl9h
-dGFfZGV2aWNlICpkZXZmbmQgPSAwOwogCiAgIGZvciAoZGV2ID0gZ3J1Yl9hdGFfZGV2aWNlczsg
-ZGV2OyBkZXYgPSBkZXYtPm5leHQpCiAgICAgewpAQCAtOTExLDggKzkxMSw2IEBAIGdydWJfYXRh
-cGlfb3BlbiAoY29uc3QgY2hhciAqbmFtZSwgc3RydWN0IGdydWJfc2NzaSAqc2NzaSkKICAgICBy
-ZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfVU5LTk9XTl9ERVZJQ0UsICJObyBzdWNoIEFUQVBJ
-IGRldmljZSIpOwogCiAgIHNjc2ktPmRhdGEgPSBkZXZmbmQ7Ci0gIHNjc2ktPm5hbWUgPSBncnVi
-X3N0cmR1cCAobmFtZSk7Ci0gIHNjc2ktPmx1bnMgPSAxOwogCiAgIHJldHVybiBHUlVCX0VSUl9O
-T05FOwogfQpkaWZmIC0tZ2l0IGEvZGlzay9zY3NpLmMgYi9kaXNrL3Njc2kuYwppbmRleCAwMWVm
-MDRlLi5lODIyNzMyIDEwMDY0NAotLS0gYS9kaXNrL3Njc2kuYworKysgYi9kaXNrL3Njc2kuYwpA
-QCAtMjU1LDcgKzI1NSw2IEBAIGdydWJfc2NzaV9vcGVuIChjb25zdCBjaGFyICpuYW1lLCBncnVi
-X2Rpc2tfdCBkaXNrKQogCSAgc2NzaS0+bmFtZSA9IGdydWJfc3RyZHVwIChuYW1lKTsKIAkgIGlm
-ICghIHNjc2ktPm5hbWUpCiAJICAgIHsKLQkgICAgICBwLT5jbG9zZSAoc2NzaSk7CiAJICAgICAg
-cmV0dXJuIGdydWJfZXJybm87CiAJICAgIH0KIApAQCAtMjY1LDcgKzI2NCw2IEBAIGdydWJfc2Nz
-aV9vcGVuIChjb25zdCBjaGFyICpuYW1lLCBncnViX2Rpc2tfdCBkaXNrKQogCSAgaWYgKGVycikK
-IAkgICAgewogCSAgICAgIGdydWJfZHByaW50ZiAoInNjc2kiLCAiaW5xdWlyeSBmYWlsZWRcbiIp
-OwotCSAgICAgIHAtPmNsb3NlIChzY3NpKTsKIAkgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKIAkg
-ICAgfQogCkBAIC0yNzcsNyArMjc1LDYgQEAgZ3J1Yl9zY3NpX29wZW4gKGNvbnN0IGNoYXIgKm5h
-bWUsIGdydWJfZGlza190IGRpc2spCiAJICBpZiAoc2NzaS0+ZGV2dHlwZSAhPSBncnViX3Njc2lf
-ZGV2dHlwZV9kaXJlY3QKIAkgICAgICAmJiBzY3NpLT5kZXZ0eXBlICE9IGdydWJfc2NzaV9kZXZ0
-eXBlX2Nkcm9tKQogCSAgICB7Ci0JICAgICAgcC0+Y2xvc2UgKHNjc2kpOwogCSAgICAgIHJldHVy
-biBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX0RFVklDRSwKIAkJCQkgInVua25vd24gU0NT
-SSBkZXZpY2UiKTsKIAkgICAgfQpAQCAtMjkxLDcgKzI4OCw2IEBAIGdydWJfc2NzaV9vcGVuIChj
-b25zdCBjaGFyICpuYW1lLCBncnViX2Rpc2tfdCBkaXNrKQogCSAgaWYgKGVycikKIAkgICAgewog
-CSAgICAgIGdydWJfZHByaW50ZiAoInNjc2kiLCAiUkVBRCBDQVBBQ0lUWSBmYWlsZWRcbiIpOwot
-CSAgICAgIHAtPmNsb3NlIChzY3NpKTsKIAkgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKIAkgICAg
-fQogCg==
-------=_Part_104332_13657246.1220275290158--
+<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
+ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
+0pt"><P>&nbsp;</P>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, hel=
+vetica, sans-serif">=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, h=
+elvetica, sans-serif">----- Original Message ----<BR>From: Bean &lt;bean123=
+ch@gmail.com&gt;<BR>To: The development of GRUB 2 &lt;grub-devel@gnu.org&gt=
+;<BR>Sent: Monday, 1 September, 2008 6:32:28 PM<BR>Subject: Re: Windows,gru=
+b and grub2<BR><BR>On Mon, Sep 1, 2008 at 6:48 PM, Viswesh S &lt;<A href=3D=
+"mailto:viswesh_vichu@yahoo.com" ymailto=3D"mailto:viswesh_vichu@yahoo.com"=
+>viswesh_vichu@yahoo.com</A>&gt; wrote:<BR>&gt;<BR>&gt;<BR><BR>Hi,<BR><BR>I=
+ doubt that this is caused by int 13, as grub2 doesn't change it.<BR>Beside=
+s, the boot sector is read properly in grub2, so int 13 should<BR>be workin=
+g.<BR><BR>I have thought of another possible reason for this. In grub2, %dh=
+ is<BR>0, perhaps it should be set to the partition number. Please test if<=
+BR>the new patch works.<BR><BR>-- <BR>Bean<BR></DIV>=0A<DIV style=3D"FONT-S=
+IZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">=0A<P>Hi,</P>=0A<P>&n=
+bsp;</P>=0A<P>The index in this case is 0,Hence will it really affect it ?<=
+/P>=0A<P>&nbsp;</P>=0A<P>Thanks,</P>=0A<P>Viswesh</P>=0A<DIV><BR></DIV></DI=
+V>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-ser=
+if">&nbsp;</DIV></DIV></div><br>=0A=0A=0A      <!--10--><hr size=3D1></hr> =
+From Chandigarh to Chennai - find friends all over India. <a href=3D"http:/=
+/in.rd.yahoo.com/tagline_groups_10/*http://in.promos.yahoo.com/groups/cityg=
+roups/"> Click here.</a></body></html>
+--0-1419139517-1220276274=:61651--
 
 
