@@ -1,34 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KaBJJ-0004Io-14
-	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 11:27:21 -0400
+	id 1KaBRf-00019a-Ns
+	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 11:35:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KaBJH-0004Hb-Ih
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:27:19 -0400
+	id 1KaBRd-000185-IC
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:35:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KaBJD-0004FB-Px
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:27:19 -0400
-Received: from [199.232.76.173] (port=60711 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KaBJD-0004F2-Ic
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:27:15 -0400
-Received: from web31601.mail.mud.yahoo.com ([68.142.198.147]:45192)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <viswesh_vichu@yahoo.com>) id 1KaBJD-0000tM-NU
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:27:16 -0400
-Received: (qmail 231 invoked by uid 60001); 1 Sep 2008 15:27:14 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=3/MjE4Oj+p1UOzslekKXB5q+aHzpqdKj/589S9hbEfuw+UWy5Tf6cz63lrXs3jV9hEk8lptd2IoMNZLl2PK4BLl8Zga23USFviCqTdvVhMKlshfW6NBG0DkyFrYLKZTWLYqcqT/pcGQtkt8n30gc0HBkW70t2Enx13gms7TfQts=;
-X-YMail-OSG: 5wAm9l4VM1kyJNEaK4N0x8o.xaljwAaMHyuABYj5WacebhZxqcN1oAsP940ijkY6EXuuVeo.u9E8f7gBojrrf9bC3zJOjBx1QYV8bJpc5DHBnuBBitXEIA5I04blvaoRT475vqVyMqC_jK_9FHX455o-
-Received: from [202.62.94.130] by web31601.mail.mud.yahoo.com via HTTP;
-	Mon, 01 Sep 2008 08:27:13 PDT
-X-Mailer: YahooMailRC/1096.28 YahooMailWebService/0.7.218.2
-Date: Mon, 1 Sep 2008 08:27:13 -0700 (PDT)
-From: Viswesh S <viswesh_vichu@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1KaBRa-00016V-R9
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:35:55 -0400
+Received: from [199.232.76.173] (port=34141 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaBRa-00016D-6e
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:35:54 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189]:57237)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KaBRa-0002QY-DE
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 11:35:54 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1156064tia.10
+	for <grub-devel@gnu.org>; Mon, 01 Sep 2008 08:35:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=AD3KGimxqkPhCA4FoGYwI6PyPFparjim1LJA0udpGa4=;
+	b=ZFFtEuwzZ58H8CPqAbhnBTgDx1tesbmHClSUB3Uh9FgFfe3d3nvuJMTjWaZG7O1zzT
+	wtbsGR7W0puAOu05JdVzOrzbBLh37i4dFmnUofxz4sYi6UsPT1USzpZ77i7dAu5PfKLJ
+	jzTOUY63noPdvCuGSJus8Nj1xcGRFlLHfslq8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=rKL7qowlvFAtdyQmUgT5cPt6pTY5A1imZlXCOZhibSjw2HxJRhxLOiKoUj3y0uLuJK
+	tcH8rTznNAg3smlAFuq8uloO38BW3QWxz09q1kpy6FjbM1Tb0YUlPRZl4EqOQc4Xhrxk
+	Jdw3zA/HTAOZANSuhE5qmpMl51ao2dl2vsiUs=
+Received: by 10.110.103.5 with SMTP id a5mr7987528tic.2.1220283348287;
+	Mon, 01 Sep 2008 08:35:48 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Mon, 1 Sep 2008 08:35:48 -0700 (PDT)
+Message-ID: <ca0f59980809010835o49167dc1leaba47e4fda78133@mail.gmail.com>
+Date: Mon, 1 Sep 2008 23:35:48 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <91692.220.qm@web31601.mail.mud.yahoo.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-1717820100-1220282833=:220"
-Message-ID: <91692.220.qm@web31601.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <91692.220.qm@web31601.mail.mud.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: Windows,grub and grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,87 +58,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Sep 2008 15:27:19 -0000
+X-List-Received-Date: Mon, 01 Sep 2008 15:35:58 -0000
 
---0-1717820100-1220282833=:220
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Sep 1, 2008 at 11:27 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
+>
+>
+> ----- Original Message ----
+> From: Bean <bean123ch@gmail.com>
+> To: The development of GRUB 2 <grub-devel@gnu.org>
+> Sent: Monday, 1 September, 2008 8:05:29 PM
+> Subject: Re: Windows,grub and grub2
+>
+>
+> Hi,
+>
+> Perhaps you can dump the biosdisk information as well
+>
+> #include <grub/machine/biosdisk.h>
+>
+> ...
+>
+> struct grub_biosdisk_data *data = (struct grub_biosdisk_data *)
+> dev->disk->data
+>
+> then print its members (drive, cylinders, heads, sectors, flags).
+> Also, please try copy the boot sector to a file and chainload it.
+>
+>
+> --
+> Bean
+>
+> Hi,
+>
+> I have dumped the biosdisk information also
+>
+> data->drive=0x80
+> data->cylinders=0x3ff
+> data->heads=0xff
+> data->sectors=0x3f
+> data->flag=0x1
+>
+> Chainloading from a file doesnt help either
+>
+> dd if=/dev/hda1 of=chainload.txt bs=512 count=1
+>
+> In the grub2 command:
+>
+> set root=(hd0,1)
+> chainloader (hd0,4)/boot/chainload.txt
 
-=0A=0A=0A=0A----- Original Message ----=0AFrom: Bean <bean123ch@gmail.com>=
-=0ATo: The development of GRUB 2 <grub-devel@gnu.org>=0ASent: Monday, 1 Sep=
-tember, 2008 8:05:29 PM=0ASubject: Re: Windows,grub and grub2=0A=0A=0AHi,=
-=0A=0APerhaps you can dump the biosdisk information as well=0A=0A#include <=
-grub/machine/biosdisk.h>=0A=0A...=0A=0Astruct grub_biosdisk_data *data =3D =
-(struct grub_biosdisk_data *) dev->disk->data=0A=0Athen print its members (=
-drive, cylinders, heads, sectors, flags).=0AAlso, please try copy the boot =
-sector to a file and chainload it.=0A=0A=0A-- =0ABean=0A=0AHi,=0A=0AI have =
-dumped the biosdisk information also=0A=0Adata->drive=3D0x80=0Adata->cylind=
-ers=3D0x3ff=0Adata->heads=3D0xff=0Adata->sectors=3D0x3f=0Adata->flag=3D0x1=
-=0A=0AChainloading from a file doesnt help either=0A=0Add if=3D/dev/hda1 of=
-=3Dchainload.txt bs=3D512 count=3D1=0A=0AIn the grub2 command:=0A=0Aset roo=
-t=3D(hd0,1)=0Achainloader (hd0,4)/boot/chainload.txt=0A=0ANo effect :( same=
- error=0A=0AViswesh=0A=0A=0A=0A____________________________________________=
-___=0AGrub-devel mailing list=0AGrub-devel@gnu.org=0Ahttp://lists.gnu.org/m=
-ailman/listinfo/grub-devel=0A=0A=0A=0A      Unlimited freedom, unlimited st=
-orage. Get it now, on http://help.yahoo.com/l/in/yahoo/mail/yahoomail/tools=
-/tools-08.html/
---0-1717820100-1220282833=:220
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
-ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
-0pt"><DIV><BR></DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, h=
-elvetica, sans-serif"><BR>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: ar=
-ial, helvetica, sans-serif">----- Original Message ----<BR>From: Bean &lt;b=
-ean123ch@gmail.com&gt;<BR>To: The development of GRUB 2 &lt;grub-devel@gnu.=
-org&gt;<BR>Sent: Monday, 1 September, 2008 8:05:29 PM<BR>Subject: Re: Windo=
-ws,grub and grub2<BR><BR><BR>Hi,<BR><BR>Perhaps you can dump the biosdisk i=
-nformation as well<BR><BR>#include &lt;grub/machine/biosdisk.h&gt;<BR><BR>.=
-..<BR><BR>struct grub_biosdisk_data *data =3D (struct grub_biosdisk_data *)=
- dev-&gt;disk-&gt;data<BR><BR>then print its members (drive, cylinders, hea=
-ds, sectors, flags).<BR>Also, please try copy the boot sector to a file and=
- chainload it.<BR><BR><BR>-- <BR>Bean<BR><BR>Hi,</DIV>=0A<DIV style=3D"FONT=
--SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV=
- style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">I hav=
-e dumped the biosdisk information also</DIV>=0A<DIV style=3D"FONT-SIZE: 10p=
-t; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"=
-FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">data-&gt;drive=
-=3D0x80</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetic=
-a, sans-serif">data-&gt;cylinders=3D0x3ff</DIV>=0A<DIV style=3D"FONT-SIZE: =
-10pt; FONT-FAMILY: arial, helvetica, sans-serif">data-&gt;heads=3D0xff</DIV=
->=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-seri=
-f">data-&gt;sectors=3D0x3f</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMI=
-LY: arial, helvetica, sans-serif">data-&gt;flag=3D0x1</DIV>=0A<DIV style=3D=
-"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=
-=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif=
-">Chainloading from a file doesnt help either</DIV>=0A<DIV style=3D"FONT-SI=
-ZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV st=
-yle=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">dd if=3D=
-/dev/hda1 of=3Dchainload.txt bs=3D512 count=3D1</DIV>=0A<DIV style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV =
-style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">In the=
- grub2 command:</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, =
-helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-F=
-AMILY: arial, helvetica, sans-serif">set root=3D(hd0,1)</DIV>=0A<DIV style=
-=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif">chainloader=
- (hd0,4)/boot/chainload.txt</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAM=
-ILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: =
-10pt; FONT-FAMILY: arial, helvetica, sans-serif">No effect :( same error</D=
-IV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-se=
-rif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helv=
-etica, sans-serif">Viswesh</DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMI=
-LY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=3D"FONT-SIZE: 1=
-0pt; FONT-FAMILY: arial, helvetica, sans-serif">&nbsp;</DIV>=0A<DIV style=
-=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, helvetica, sans-serif"><BR>_______=
-________________________________________<BR>Grub-devel mailing list<BR><A h=
-ref=3D"mailto:Grub-devel@gnu.org" ymailto=3D"mailto:Grub-devel@gnu.org">Gru=
-b-devel@gnu.org</A><BR><A href=3D"http://lists.gnu.org/mailman/listinfo/gru=
-b-devel" target=3D_blank>http://lists.gnu.org/mailman/listinfo/grub-devel</=
-A><BR></DIV></DIV></div><br>=0A=0A=0A=0A      <!--2--><hr size=3D1></hr> Un=
-limited freedom, unlimited storage. <a href=3D"http://in.rd.yahoo.com/tagli=
-ne_mail_2/*http://help.yahoo.com/l/in/yahoo/mail/yahoomail/tools/tools-08.h=
-tml/">Get it now</a></body></html>
---0-1717820100-1220282833=:220--
+Perhaps you can upload the boot sector file ? I can dissemble it to
+see where the error is printed.
+
+-- 
+Bean
 
 
