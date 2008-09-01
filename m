@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KaD8j-0003sD-V1
-	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 13:24:34 -0400
+	id 1KaDeT-0003Ub-Jm
+	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 13:57:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KaD8g-0003qC-Dl
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:24:30 -0400
+	id 1KaDeQ-0003Tv-7c
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:57:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KaD8e-0003p5-JK
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:24:29 -0400
-Received: from [199.232.76.173] (port=37105 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KaD8e-0003or-99
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:24:28 -0400
-Received: from gateway05.websitewelcome.com ([67.18.125.8]:55321)
+	id 1KaDeO-0003Tf-Jx
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:57:17 -0400
+Received: from [199.232.76.173] (port=50462 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaDeO-0003Tc-EL
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:57:16 -0400
+Received: from gateway03.websitewelcome.com ([69.93.205.21]:53512)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KaD8c-00051a-JA
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:24:27 -0400
-Received: (qmail 27834 invoked from network); 1 Sep 2008 17:36:05 -0000
+	(envelope-from <colin@gibibit.com>) id 1KaDeN-0006un-Ac
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 13:57:16 -0400
+Received: (qmail 6257 invoked from network); 1 Sep 2008 18:09:59 -0000
 Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway05.websitewelcome.com with SMTP; 1 Sep 2008 17:36:05 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:58890
+	by gateway03.websitewelcome.com with SMTP; 1 Sep 2008 18:09:59 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:46249
 	helo=gamma.lan)
 	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KaD8S-0003th-R5
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 12:24:17 -0500
-Date: Mon, 1 Sep 2008 10:24:13 -0700
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KaDeJ-0007H4-V9
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 12:57:12 -0500
+Date: Mon, 1 Sep 2008 10:57:08 -0700
 From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080901102413.4719946b@gamma.lan>
+Message-ID: <20080901105708.3c194cf7@gamma.lan>
 X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/Qkknjr50BpdPPVnYwpqDG6a";
+Content-Type: multipart/signed; boundary="Sig_/yQOVlAzEt9bE++K17+M/8h0";
 	protocol="application/pgp-signature"; micalg=PGP-SHA1
 X-AntiAbuse: This header was added to track abuse,
 	please include it with any abuse report
@@ -37,7 +37,7 @@ X-AntiAbuse: Original Domain - gnu.org
 X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
 X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] GSoC #10 font tools
+Subject: [PATCH] GSoC #12 videotest enhancements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,2511 +50,1295 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Sep 2008 17:24:30 -0000
+X-List-Received-Date: Mon, 01 Sep 2008 17:57:18 -0000
 
---Sig_/Qkknjr50BpdPPVnYwpqDG6a
-Content-Type: multipart/mixed; boundary="MP_/e20.QTiG69Wd3+O3WFdOY/m"
+--Sig_/yQOVlAzEt9bE++K17+M/8h0
+Content-Type: multipart/mixed; boundary="MP_/HjZSaJx4=4wgzUjM9oXY3JL"
 
---MP_/e20.QTiG69Wd3+O3WFdOY/m
+--MP_/HjZSaJx4=4wgzUjM9oXY3JL
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-This patch provides the font converter and viewer tools.  The converter
-can convert BDF fonts to PFF2 format, and the viewer can view either
-BDF or PFF2 fonts.
+This patch adds a number of different tests to the 'videotest' command,
+including a benchmark test that tabulates the performance results for
+various video modes and graphics operations.
 
-The tools are written in Java.  A simple shell script, 'build.sh', is
-provided which builds the JAR file containing the compiled Java code.
-See util/fonttool/README.txt for complete instructions and information
-on running the tools.
+The tests are accessed by specifying the name as an argument, such as:
+
+  videotest bench
+
+Also, most tests support a time value (-t/--time to specify the time
+to run the test in seconds), and double buffering can be requested by
+specifying -d/--dbuf.
+
+The grub_rect_t type is included in video.h because it is used not only
+in the videotest module, but is also used extensively in the gfxmenu
+code (an upcoming patch).
 
 Regards,
 Colin
 
---MP_/e20.QTiG69Wd3+O3WFdOY/m
-Content-Type: text/x-patch; name=11_font-tools.patch
+--MP_/HjZSaJx4=4wgzUjM9oXY3JL
+Content-Type: text/x-patch; name=12_videotest.patch
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=11_font-tools.patch
+Content-Disposition: attachment; filename=12_videotest.patch
 
-2008-09-01  Colin D Bennett <colin@gibibit.com>
+2008-08-30  Colin D Bennett <colin@gibibit.com>
 
-	Added BDF->PFF2 font conversion and BDF/PFF2 viewing tool.
+	Enhance the 'videotest' command with a number of different tests.
 
-	* util/fonttool: New directory.
-	* util/fonttool/README.txt: New file.
-	* util/fonttool/build.sh: New file.
-	* util/fonttool/build.xml: New file.
-	* util/fonttool/fonttool.iml: New file.
-	* util/fonttool/fonttool.ipr: New file.
-	* util/fonttool/makepf2.sh: New file.
-	* util/fonttool/src: New directory.
-	* util/fonttool/src/org: New directory.
-	* util/fonttool/src/org/gnu: New directory.
-	* util/fonttool/src/org/gnu/grub: New directory.
-	* util/fonttool/src/org/gnu/grub/fonttool: New directory.
-	* util/fonttool/src/org/gnu/grub/fonttool/BDFFont.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/BDFLoader.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/CharDefs.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/CharMatrix.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/CharStorageInfo.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/CharView.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/Converter.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/FileFormatException.java: New fi=
-le.
-	* util/fonttool/src/org/gnu/grub/fonttool/Font.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/Glyph.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/PFF2Sections.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/PFF2Writer.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/Viewer.java: New file.
-	* util/fonttool/src/org/gnu/grub/fonttool/ViewerFrame.java: New file.
-	* util/fonttool/test: New directory.
-	* util/fonttool/test/org: New directory.
-	* util/fonttool/test/org/gnu: New directory.
-	* util/fonttool/test/org/gnu/grub: New directory.
-	* util/fonttool/test/org/gnu/grub/fonttool: New directory.
-	* util/fonttool/test/org/gnu/grub/fonttool/TestGlyph.java: New file.
+	* commands/videotest.c (grub_cmd_videotest): Support running different
+	tests and handling command line arguments for several flags.
+	(ARGINDEX_TEST_TIME): Added.
+	(ARGINDEX_DOUBLE_BUF): Likewise.
+	(arg_options): Likewise.
+	(DEFAULT_TEST_TIME): Likewise.
+	(videotest_options): Likewise.
+	(basic_video_test): Likewise.
+	(bitmap_demo): Likewise.
+	(benchmark_config): Likewise.
+	(MODE_TYPE_RGB): Likewise.
+	(benchmark_configs): Likewise.
+	(NUM_BENCHMARK_CONFIGS): Likewise.
+	(benchmark_result): Likewise.
+	(BENCHMARK_RESULT_FPS_SCALE): Likewise.
+	(move_rectangle_one_step): Likewise.
+	(do_benchmark): Likewise.
+	(benchmark_test): Likewise.
+	(clock_test): Likewise.
+	(doublebuf_test): Likewise.
+	(text_test): Likewise.
+	(scale_test): Likewise.
+	(list_tests): Likewise.
+
+	* include/grub/video.h (grub_video_rect_t: Added.
 
 
-=3D=3D=3D added directory 'util/fonttool'
-=3D=3D=3D added file 'util/fonttool/README.txt'
---- util/fonttool/README.txt	1970-01-01 00:00:00 +0000
-+++ util/fonttool/README.txt	2008-09-01 17:13:43 +0000
-@@ -0,0 +1,48 @@
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+GRUB Font Tool
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=3D=3D=3D modified file 'commands/videotest.c'
+--- commands/videotest.c	2008-08-31 03:50:37 +0000
++++ commands/videotest.c	2008-09-01 17:33:56 +0000
+@@ -17,6 +17,7 @@
+  */
+=20
+ #include <grub/machine/memory.h>
++#include <grub/time.h>
+ #include <grub/video.h>
+ #include <grub/types.h>
+ #include <grub/dl.h>
+@@ -26,15 +27,39 @@
+ #include <grub/mm.h>
+ #include <grub/font.h>
+ #include <grub/term.h>
+-
+-static grub_err_t
+-grub_cmd_videotest (struct grub_arg_list *state __attribute__ ((unused)),
+-                    int argc __attribute__ ((unused)),
+-                    char **args __attribute__ ((unused)))
+-{
++#include <grub/bitmap.h>
++#include <grub/bitmap_scale.h>
++#include <grub/machine/vbe.h>   /* to test grub_vbe_bios_set_display_start=
+ */
 +
-+Building
-+=3D=3D=3D=3D=3D=3D=3D=3D
++/* Option array indices.  */
++#define ARGINDEX_TEST_TIME 0
++#define ARGINDEX_DOUBLE_BUF 1
 +
-+You can build the sources using the ``build.sh`` shell script, with::
++static const struct grub_arg_option arg_options[] =3D {
++  {"time", 't', 0, "Time to run each test, in seconds.", 0, ARG_TYPE_INT},
++  {"dbuf", 'd', 0, "Use double buffered graphics.", 0, ARG_TYPE_NONE},
++  {0, 0, 0, 0, 0, 0}
++};
 +
-+  sh build.sh
++#define DEFAULT_TEST_TIME 5
 +
-+or, you can use the Apache Ant tool to build the sources.  The main benefit
-+using Ant is its incremental compilation when files are modified.  Simply =
-run::
-+
-+  ant
-+
-+Using either method, the file 'build/fonttool.jar' is generated, and the J=
-ava
-+'.class' files are stored in 'build/src/'.
-+
-+
-+Running
-+=3D=3D=3D=3D=3D=3D=3D
-+
-+The font tool currently contains two programs:  a viewer and a converter.
++/* Command options -- populated base on command line arguments.  */
++struct videotest_options
++{
++  int test_time;
++  int double_buffering;
++};
 +
 +
-+Running the viewer
-+------------------
++static void
++basic_video_test (struct videotest_options *vt_opts)
++{
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_INDEX_COLOR;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
+   if (grub_video_setup (1024, 768,
+                         GRUB_VIDEO_MODE_TYPE_INDEX_COLOR) !=3D GRUB_ERR_NO=
+NE)
+-    return grub_errno;
++    return;
+=20
+   grub_getkey ();
+=20
+@@ -68,9 +93,12 @@
+=20
+   font =3D grub_font_get ("Helvetica Bold 14");
+   if (! font)
+-    return grub_error (GRUB_ERR_BAD_FONT, "No font loaded.");
++    {
++      grub_error (GRUB_ERR_BAD_FONT, "No font loaded.");
++      return;
++    }
+=20
+-  glyph =3D grub_font_get_glyph (font, '*'); =20
++  glyph =3D grub_font_get_glyph (font, '*');
+   grub_video_blit_glyph (glyph, color, 200 ,0);
+=20
+   grub_video_set_viewport (x + 150, y + 150,
+@@ -106,30 +134,1075 @@
+                                      0, 0, width, height);
+     }
+=20
++  grub_video_swap_buffers ();
++  grub_getkey ();
 +
-+Run:
++  /* Test VBE set display start address.  */
++  /* This should scroll the screen, first vertically,
++   * then horizontally.  The horizontal scrolling seems to
++   * only have a resolution of about 16 pixels on my VIA Mini-ITX.  */
++  int vbestatus;
++  int vbeok =3D 0;
++  int vbeerr =3D 0;
++  for (i =3D 0; i < 50; i++)
++    {
++      vbestatus =3D grub_vbe_bios_set_display_start (0, i);
++      if (vbestatus =3D=3D GRUB_VBE_STATUS_OK)
++        vbeok++;
++      else
++        vbeerr++;
++    }
 +
-+  java -cp build/fonttool.jar org.gnu.grub.fonttool.Viewer myfont.pf2
++  grub_getkey ();
 +
-+The font viewer can view either PFF2 or BDF format font files.
++  for (i =3D 0; i < 50; i++)
++    {
++      vbestatus =3D grub_vbe_bios_set_display_start (i, 50);
++      if (vbestatus =3D=3D GRUB_VBE_STATUS_OK)
++        vbeok++;
++      else
++        vbeerr++;
++    }
++
+   grub_getkey ();
+=20
+   grub_video_delete_render_target (text_layer);
+-
+-  grub_video_restore ();
+-
+-  for (i =3D 0; i < 16; i++)
+-    grub_printf("color %d: %08x\n", i, palette[i]);
+-
+-  grub_errno =3D GRUB_ERR_NONE;
++  grub_video_restore ();
++
++  grub_printf ("VBE set_display_start status: %d\n", vbestatus);
++  grub_printf ("ok: %d\n", vbeok);
++  grub_printf ("errors: %d\n", vbeerr);
++
++  grub_errno =3D GRUB_ERR_NONE;
++}
++=0C
 +
 +
-+Running the converter
-+---------------------
++/**
++ * Simple opaque image blit test.
++ * Returns the error status in grub_errno.
++ */
++static void
++bitmap_demo (struct videotest_options *vt_opts)
++{
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (1024, 768, mode_type) !=3D GRUB_ERR_NONE)
++    return;
 +
-+You can either run the converter directly, as ::
++  grub_video_rect_t view;
++  grub_video_get_viewport ((unsigned *) &view.x, (unsigned *) &view.y,
++                           (unsigned *) &view.width,
++                           (unsigned *) &view.height);
 +
-+  java -cp build/fonttool.jar org.gnu.grub.fonttool.Converter \
-+    --in=3Da.bdf --out=3Db.pf2
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
++  const int bm1width =3D 500, bm1height =3D 400;
++  struct grub_video_bitmap *bitmap1;
 +
-+or you can use the 'makepf2.sh' script to do a batch conversion of multiple
-+font files.  This script converts all the BDF fonts specified on the comma=
-nd
-+line into PFF2 (.pf2) fonts, storing them in the current directory.
++  if (grub_video_bitmap_create (&bitmap1, bm1width, bm1height,
++                                GRUB_VIDEO_BLIT_FORMAT_RGB_888)
++      !=3D GRUB_ERR_NONE)
++    return;
 +
-
-=3D=3D=3D added file 'util/fonttool/build.sh'
---- util/fonttool/build.sh	1970-01-01 00:00:00 +0000
-+++ util/fonttool/build.sh	2008-09-01 17:11:00 +0000
-@@ -0,0 +1,27 @@
-+#!/bin/sh
-+# Build script for font tool.
++  int offset =3D 0;
++  int x;
++  int y;
++  grub_uint8_t *data =3D grub_video_bitmap_get_data (bitmap1);
++  for (y =3D 0; y < bm1height; y++)
++    {
++      for (x =3D 0; x < bm1width; x++)
++        {
++          data[offset++] =3D x ^ y;       /* red */
++          data[offset++] =3D (x * 3) ^ (y * 3);   /* green */
++          data[offset++] =3D (x * 2) ^ (y * 2);   /* blue */
++        }
++    }
 +
-+die() {
-+  echo "Error: $1"
-+  exit 1
++  /* Blit the entire bitmap in the center of the screen.  */
++  grub_video_blit_bitmap (bitmap1,
++                          GRUB_VIDEO_BLIT_REPLACE,
++                          view.x + (view.width - bm1width) / 2,
++                          view.y + (view.height - bm1height) / 2,
++                          0, 0, bm1width, bm1height);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  /* Blit more copies of the bitmap.  */
++  /* Upper left.  */
++  grub_video_blit_bitmap (bitmap1, GRUB_VIDEO_BLIT_REPLACE,
++                          view.x, view.y, 0, 0, bm1width, bm1height);
++  /* Upper right.  */
++  grub_video_blit_bitmap (bitmap1,
++                          GRUB_VIDEO_BLIT_REPLACE,
++                          view.x + view.width - bm1width,
++                          view.y, 0, 0, bm1width, bm1height);
++  /* Lower left.  */
++  grub_video_blit_bitmap (bitmap1,
++                          GRUB_VIDEO_BLIT_REPLACE,
++                          view.x,
++                          view.y + view.height - bm1height,
++                          0, 0, bm1width, bm1height);
++  /* Lower right.  */
++  grub_video_blit_bitmap (bitmap1,
++                          GRUB_VIDEO_BLIT_REPLACE,
++                          view.x + view.width - bm1width,
++                          view.y + view.height - bm1height,
++                          0, 0, bm1width, bm1height);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  int clearbg =3D 0;              /* Boolean flag: whether to fill backgro=
+und.  */
++  grub_video_color_t bgcolor =3D grub_video_map_rgb (16, 16, 96);
++
++  /* Animate the image sliding in. End when a key is pressed.  */
++  int vscale =3D 1000;
++  int velocityx =3D -5000;
++  int velocityy =3D -8000;
++  int positionx =3D 100;
++  int positiony =3D 300;
++
++  grub_uint32_t frame_count =3D 0;
++  grub_uint32_t start_time =3D grub_get_time_ms ();
++
++  while (grub_checkkey () =3D=3D -1)
++    {
++      /* If the time limit option is set, then check if it's exceeded.  */
++      if (vt_opts->test_time !=3D 0
++          && grub_get_time_ms () >=3D start_time + vt_opts->test_time * 10=
+00)
++        break;
++
++      int newx =3D positionx + velocityx / vscale;
++      int newy =3D positiony + velocityy / vscale;
++
++      /* Check collision w/ left */
++      if (newx < view.x && velocityx < 0)
++        {
++          velocityx =3D -velocityx;
++          newx =3D positionx + velocityx / vscale;
++        }
++      /* Check collision w/ right */
++      if (newx + bm1width > view.x + view.width && velocityx > 0)
++        {
++          velocityx =3D -velocityx;
++          newx =3D positionx + velocityx / vscale;
++        }
++      /* Check collision w/ top */
++      if (newy < 0 && velocityy < 0)
++        {
++          velocityy =3D -velocityy;
++          newy =3D positiony + velocityy / vscale;
++        }
++      /* Check collision w/ bottom */
++      if (newy + bm1height > view.y + view.height && velocityy > 0)
++        {
++          velocityy =3D -velocityy;
++          newy =3D positiony + velocityy / vscale;
++        }
++
++      positionx =3D newx;
++      positiony =3D newy;
++
++      if (clearbg)
++        grub_video_fill_rect (bgcolor, view.x, view.y, view.width,
++                              view.height);
++
++      grub_video_blit_bitmap (bitmap1,
++                              GRUB_VIDEO_BLIT_REPLACE,
++                              view.x + positionx,
++                              view.y + positiony, 0, 0, bm1width, bm1heigh=
+t);
++      grub_video_swap_buffers ();
++      frame_count++;
++
++      /* Acceleration due to  gravity...
++       * note that the y coordinate is increasing downward.  */
++      velocityy +=3D vscale / 7;
++    }
++
++  /* Calculate average frame rate.  */
++  grub_uint32_t duration =3D grub_get_time_ms () - start_time;
++  grub_uint32_t fps_x10 =3D 10 * 1000 * frame_count / duration;
++
++  /* Eat the keystroke.  */
++  if (grub_checkkey () !=3D -1)
++    grub_getkey ();
++
++  grub_video_bitmap_destroy (bitmap1);
++  grub_video_restore ();
++
++  grub_printf ("Average frame rate: %d.%d fps\n", fps_x10 / 10, fps_x10 % =
+10);
++
++  grub_errno =3D GRUB_ERR_NONE;
++}
++=0C
++
++
++/* Configuration settings for a benchmark run.  */
++struct benchmark_config
++{
++  int width;
++  int height;
++  unsigned int mode_type;
++  int use_rgba_bitmaps;
++};
++
++/* Macro to make the benchmark_configs[] declaration more concise.  */
++#define MODE_TYPE_RGB(bpp) (GRUB_VIDEO_MODE_TYPE_RGB \
++                            | ((bpp) << GRUB_VIDEO_MODE_TYPE_DEPTH_POS))
++
++/* The video configurations to use for the benchmark.  */
++static struct benchmark_config benchmark_configs[] =3D {
++  {320, 200, MODE_TYPE_RGB (0), 0},
++  {640, 480, MODE_TYPE_RGB (0), 0},
++  {1024, 768, MODE_TYPE_RGB (0), 0},
++  {1024, 768, MODE_TYPE_RGB (0), 1},
++};
++
++#define NUM_BENCHMARK_CONFIGS (sizeof(benchmark_configs) \
++                               / sizeof(benchmark_configs[0]))
++
++struct benchmark_result
++{
++  /* If set to 1, the test was able to run successfully;
++   * 0 means there was an error.  */
++  int test_passed;
++
++  /* Bits per pixel for the video mode used.  */
++  int bpp;
++
++  /* All fps are in fps * 10 to achieve one decimal place.  */
++  /* Set to 0 to indicate the test could not be run.  */
++  grub_int32_t fill_fps;
++  grub_int32_t blit_fps;
++  grub_int32_t blend_fps;
++};
++
++#define BENCHMARK_RESULT_FPS_SCALE 10
++
++static void
++move_rectangle_one_step (int *x, int *y,
++                         int width, int height,
++                         int *vx, int *vy, const grub_video_rect_t * bound=
+s)
++{
++  int newx =3D *x + *vx;
++  int newy =3D *y + *vy;
++
++  /* Check collision w/ left */
++  if (newx < bounds->x && *vx < 0)
++    {
++      *vx =3D -*vx;
++      newx =3D *x + *vx;
++    }
++  /* Check collision w/ right */
++  if (newx + width > bounds->x + bounds->width && *vx > 0)
++    {
++      *vx =3D -*vx;
++      newx =3D *x + *vx;
++    }
++  /* Check collision w/ top */
++  if (newy < 0 && *vy < 0)
++    {
++      *vy =3D -*vy;
++      newy =3D *y + *vy;
++    }
++  /* Check collision w/ bottom */
++  if (newy + height > bounds->y + bounds->height && *vy > 0)
++    {
++      *vy =3D -*vy;
++      newy =3D *y + *vy;
++    }
++
++  *x =3D newx;
++  *y =3D newy;
 +}
 +
-+O=3Dbuild
-+SRC=3Dsrc
++/**
++ * Run the benchmark test for a particular video mode, which is specified
++ * by ``*config``.  The results of the test are stored in ``*result``.
++ */
++static void
++do_benchmark (const struct benchmark_config *config,
++              struct benchmark_result *result,
++              struct videotest_options *vt_opts)
++{
++  struct grub_video_mode_info modeinfo;
 +
-+if [ -e "${O}" ]; then
-+  echo "Cleaning output directory ${O}..."
-+  rm -rf "${O}" || die "Can't delete output directory ${O}"
-+fi
++  result->test_passed =3D 0;
++  result->fill_fps =3D 0;
++  result->blit_fps =3D 0;
++  result->blend_fps =3D 0;
++  result->bpp =3D 0;
 +
-+mkdir -p "${O}" || die "Can't create output directory ${O}"
++  int mode_type =3D config->mode_type;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (config->width, config->height,
++                        mode_type) !=3D GRUB_ERR_NONE)
++    return;
 +
-+echo "Compiling Java sources..."
-+mkdir -p "${O}/src" || die "Can't create output src directory ${O}/src"
-+javac -source 1.5 -target 1.5 -g -deprecation -encoding UTF-8 \
-+  -d "${O}/src" \
-+  $(find "${SRC}" -name '*.java') || die "Java compiler failed"
++  if (grub_video_get_info (&modeinfo) =3D=3D GRUB_ERR_NONE)
++    result->bpp =3D modeinfo.bpp;
 +
-+echo "Building JAR file..."
-+jar cf "${O}/fonttool.jar" -C "${O}/src" . || die "Could not create JAR fi=
-le"
++  /* Full screen bitmap blit test.  */
 +
-
-=3D=3D=3D added file 'util/fonttool/build.xml'
---- util/fonttool/build.xml	1970-01-01 00:00:00 +0000
-+++ util/fonttool/build.xml	2008-09-01 16:28:19 +0000
-@@ -0,0 +1,23 @@
-+<project name=3D"fonttool" default=3D"jar" basedir=3D".">
-+    <description>GRUB 2 font tool.</description>
++  grub_video_rect_t view;
++  grub_video_get_viewport ((unsigned *) &view.x, (unsigned *) &view.y,
++                           (unsigned *) &view.width,
++                           (unsigned *) &view.height);
 +
-+    <target name=3D"clean">
-+        <delete dir=3D"build"/>
-+    </target>
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
 +
-+    <target name=3D"compile">
-+        <mkdir dir=3D"build/src"/>
-+        <javac srcdir=3D"src" destdir=3D"build/src" source=3D"1.5" target=
-=3D"1.5"
-+               optimize=3D"yes" debug=3D"yes" encoding=3D"UTF-8"/>
-+    </target>
 +
-+    <target name=3D"jar" depends=3D"compile">
-+        <jar jarfile=3D"build/fonttool.jar" compress=3D"yes">
-+            <fileset dir=3D"build/src"/>
-+            <fileset dir=3D"src">
-+                <include name=3D"*.txt"/>
-+                <include name=3D"*.png"/>
-+            </fileset>
-+        </jar>
-+    </target>
-+</project>
-
-=3D=3D=3D added file 'util/fonttool/fonttool.iml'
---- util/fonttool/fonttool.iml	1970-01-01 00:00:00 +0000
-+++ util/fonttool/fonttool.iml	2008-09-01 16:28:19 +0000
-@@ -0,0 +1,24 @@
-+<?xml version=3D"1.0" encoding=3D"UTF-8"?>
-+<module version=3D"4" relativePaths=3D"true" type=3D"JAVA_MODULE">
-+  <component name=3D"ModuleRootManager" />
-+  <component name=3D"NewModuleRootManager" inherit-compiler-output=3D"true=
-">
-+    <exclude-output />
-+    <content url=3D"file://$MODULE_DIR$">
-+      <sourceFolder url=3D"file://$MODULE_DIR$/src" isTestSource=3D"false"=
- />
-+      <sourceFolder url=3D"file://$MODULE_DIR$/test" isTestSource=3D"true"=
- />
-+    </content>
-+    <orderEntry type=3D"inheritedJdk" />
-+    <orderEntry type=3D"sourceFolder" forTests=3D"false" />
-+    <orderEntry type=3D"module-library">
-+      <library>
-+        <CLASSES>
-+          <root url=3D"jar://$APPLICATION_HOME_DIR$/lib/junit-4.4.jar!/" />
-+        </CLASSES>
-+        <JAVADOC />
-+        <SOURCES />
-+      </library>
-+    </orderEntry>
-+    <orderEntryProperties />
-+  </component>
-+</module>
++  /* For measuring timing.  */
++  grub_uint32_t frame_count;
++  grub_uint64_t start_time;
++  grub_uint64_t desired_stop_time;
++  grub_uint32_t duration;
 +
-
-=3D=3D=3D added file 'util/fonttool/fonttool.ipr'
---- util/fonttool/fonttool.ipr	1970-01-01 00:00:00 +0000
-+++ util/fonttool/fonttool.ipr	2008-09-01 16:28:19 +0000
-@@ -0,0 +1,306 @@
-+<?xml version=3D"1.0" encoding=3D"UTF-8"?>
-+<project version=3D"4" relativePaths=3D"false">
-+  <component name=3D"AntConfiguration">
-+    <defaultAnt bundledAnt=3D"true" />
-+  </component>
-+  <component name=3D"BuildJarProjectSettings">
-+    <option name=3D"BUILD_JARS_ON_MAKE" value=3D"false" />
-+  </component>
-+  <component name=3D"CodeStyleProjectProfileManger">
-+    <option name=3D"PROJECT_PROFILE" />
-+    <option name=3D"USE_PROJECT_LEVEL_SETTINGS" value=3D"false" />
-+  </component>
-+  <component name=3D"CodeStyleSettingsManager">
-+    <option name=3D"PER_PROJECT_SETTINGS">
-+      <value>
-+        <option name=3D"ALIGN_MULTILINE_PARAMETERS_IN_CALLS" value=3D"true=
-" />
-+        <option name=3D"ALIGN_MULTILINE_BINARY_OPERATION" value=3D"true" />
-+        <option name=3D"ALIGN_MULTILINE_ASSIGNMENT" value=3D"true" />
-+        <option name=3D"ALIGN_MULTILINE_TERNARY_OPERATION" value=3D"true" =
-/>
-+        <option name=3D"ALIGN_MULTILINE_THROWS_LIST" value=3D"true" />
-+        <option name=3D"ALIGN_MULTILINE_EXTENDS_LIST" value=3D"true" />
-+        <option name=3D"ALIGN_MULTILINE_PARENTHESIZED_EXPRESSION" value=3D=
-"true" />
-+        <option name=3D"ALIGN_MULTILINE_ARRAY_INITIALIZER_EXPRESSION" valu=
-e=3D"true" />
-+        <option name=3D"IMPORT_LAYOUT_TABLE">
-+          <value>
-+            <package name=3D"java" withSubpackages=3D"true" />
-+            <package name=3D"javax" withSubpackages=3D"true" />
-+            <package name=3D"" withSubpackages=3D"true" />
-+          </value>
-+        </option>
-+        <option name=3D"RIGHT_MARGIN" value=3D"80" />
-+      </value>
-+    </option>
-+    <option name=3D"USE_PER_PROJECT_SETTINGS" value=3D"true" />
-+  </component>
-+  <component name=3D"CompilerConfiguration">
-+    <option name=3D"DEFAULT_COMPILER" value=3D"Javac" />
-+    <option name=3D"DEPLOY_AFTER_MAKE" value=3D"0" />
-+    <resourceExtensions>
-+      <entry name=3D".+\.(properties|xml|html|dtd|tld)" />
-+      <entry name=3D".+\.(gif|png|jpeg|jpg)" />
-+    </resourceExtensions>
-+    <wildcardResourcePatterns>
-+      <entry name=3D"?*.properties" />
-+      <entry name=3D"?*.xml" />
-+      <entry name=3D"?*.gif" />
-+      <entry name=3D"?*.png" />
-+      <entry name=3D"?*.jpeg" />
-+      <entry name=3D"?*.jpg" />
-+      <entry name=3D"?*.html" />
-+      <entry name=3D"?*.dtd" />
-+      <entry name=3D"?*.tld" />
-+      <entry name=3D".bzr" />
-+    </wildcardResourcePatterns>
-+  </component>
-+  <component name=3D"DataSourceManagerImpl" />
-+  <component name=3D"DependenciesAnalyzeManager">
-+    <option name=3D"myForwardDirection" value=3D"false" />
-+  </component>
-+  <component name=3D"DependencyValidationManager" />
-+  <component name=3D"EclipseCompilerSettings">
-+    <option name=3D"DEBUGGING_INFO" value=3D"true" />
-+    <option name=3D"GENERATE_NO_WARNINGS" value=3D"true" />
-+    <option name=3D"DEPRECATION" value=3D"false" />
-+    <option name=3D"ADDITIONAL_OPTIONS_STRING" value=3D"" />
-+    <option name=3D"MAXIMUM_HEAP_SIZE" value=3D"128" />
-+  </component>
-+  <component name=3D"EclipseEmbeddedCompilerSettings">
-+    <option name=3D"DEBUGGING_INFO" value=3D"true" />
-+    <option name=3D"GENERATE_NO_WARNINGS" value=3D"true" />
-+    <option name=3D"DEPRECATION" value=3D"false" />
-+    <option name=3D"ADDITIONAL_OPTIONS_STRING" value=3D"" />
-+    <option name=3D"MAXIMUM_HEAP_SIZE" value=3D"128" />
-+  </component>
-+  <component name=3D"EntryPointsManager">
-+    <entry_points />
-+  </component>
-+  <component name=3D"ExportToHTMLSettings">
-+    <option name=3D"PRINT_LINE_NUMBERS" value=3D"false" />
-+    <option name=3D"OPEN_IN_BROWSER" value=3D"false" />
-+    <option name=3D"OUTPUT_DIRECTORY" />
-+  </component>
-+  <component name=3D"GUI Designer component loader factory" />
-+  <component name=3D"IdProvider" IDEtalkID=3D"FEF368E009900571CCFB90CB4A0C=
-EBC9" />
-+  <component name=3D"InspectionProjectProfileManager">
-+    <option name=3D"PROJECT_PROFILE" value=3D"Project Default" />
-+    <option name=3D"USE_PROJECT_LEVEL_SETTINGS" value=3D"false" />
-+    <scopes />
-+    <profiles>
-+      <profile version=3D"1.0" is_locked=3D"false">
-+        <option name=3D"myName" value=3D"Project Default" />
-+        <option name=3D"myLocal" value=3D"false" />
-+        <used_levels>
-+          <error>
-+            <option name=3D"myName" value=3D"ERROR" />
-+            <option name=3D"myVal" value=3D"400" />
-+          </error>
-+          <warning>
-+            <option name=3D"myName" value=3D"WARNING" />
-+            <option name=3D"myVal" value=3D"300" />
-+          </warning>
-+          <information>
-+            <option name=3D"myName" value=3D"INFO" />
-+            <option name=3D"myVal" value=3D"200" />
-+          </information>
-+          <server>
-+            <option name=3D"myName" value=3D"SERVER PROBLEM" />
-+            <option name=3D"myVal" value=3D"100" />
-+          </server>
-+        </used_levels>
-+      </profile>
-+    </profiles>
-+  </component>
-+  <component name=3D"JavacSettings">
-+    <option name=3D"DEBUGGING_INFO" value=3D"true" />
-+    <option name=3D"GENERATE_NO_WARNINGS" value=3D"false" />
-+    <option name=3D"DEPRECATION" value=3D"true" />
-+    <option name=3D"ADDITIONAL_OPTIONS_STRING" value=3D"" />
-+    <option name=3D"MAXIMUM_HEAP_SIZE" value=3D"128" />
-+  </component>
-+  <component name=3D"JavadocGenerationManager">
-+    <option name=3D"OUTPUT_DIRECTORY" />
-+    <option name=3D"OPTION_SCOPE" value=3D"protected" />
-+    <option name=3D"OPTION_HIERARCHY" value=3D"true" />
-+    <option name=3D"OPTION_NAVIGATOR" value=3D"true" />
-+    <option name=3D"OPTION_INDEX" value=3D"true" />
-+    <option name=3D"OPTION_SEPARATE_INDEX" value=3D"true" />
-+    <option name=3D"OPTION_DOCUMENT_TAG_USE" value=3D"false" />
-+    <option name=3D"OPTION_DOCUMENT_TAG_AUTHOR" value=3D"false" />
-+    <option name=3D"OPTION_DOCUMENT_TAG_VERSION" value=3D"false" />
-+    <option name=3D"OPTION_DOCUMENT_TAG_DEPRECATED" value=3D"true" />
-+    <option name=3D"OPTION_DEPRECATED_LIST" value=3D"true" />
-+    <option name=3D"OTHER_OPTIONS" value=3D"" />
-+    <option name=3D"HEAP_SIZE" />
-+    <option name=3D"LOCALE" />
-+    <option name=3D"OPEN_IN_BROWSER" value=3D"true" />
-+  </component>
-+  <component name=3D"JikesSettings">
-+    <option name=3D"JIKES_PATH" value=3D"" />
-+    <option name=3D"DEBUGGING_INFO" value=3D"true" />
-+    <option name=3D"DEPRECATION" value=3D"true" />
-+    <option name=3D"GENERATE_NO_WARNINGS" value=3D"false" />
-+    <option name=3D"IS_EMACS_ERRORS_MODE" value=3D"true" />
-+    <option name=3D"ADDITIONAL_OPTIONS_STRING" value=3D"" />
-+  </component>
-+  <component name=3D"LogConsolePreferences">
-+    <option name=3D"FILTER_ERRORS" value=3D"false" />
-+    <option name=3D"FILTER_WARNINGS" value=3D"false" />
-+    <option name=3D"FILTER_INFO" value=3D"true" />
-+    <option name=3D"CUSTOM_FILTER" />
-+  </component>
-+  <component name=3D"Palette2">
-+    <group name=3D"Swing">
-+      <item class=3D"com.intellij.uiDesigner.HSpacer" tooltip-text=3D"Hori=
-zontal Spacer" icon=3D"/com/intellij/uiDesigner/icons/hspacer.png" removabl=
-e=3D"false" auto-create-binding=3D"false" can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"1" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"1" />
-+      </item>
-+      <item class=3D"com.intellij.uiDesigner.VSpacer" tooltip-text=3D"Vert=
-ical Spacer" icon=3D"/com/intellij/uiDesigner/icons/vspacer.png" removable=
-=3D"false" auto-create-binding=3D"false" can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"1" anchor=
-=3D"0" fill=3D"2" />
-+      </item>
-+      <item class=3D"javax.swing.JPanel" icon=3D"/com/intellij/uiDesigner/=
-icons/panel.png" removable=3D"false" auto-create-binding=3D"false" can-atta=
-ch-label=3D"false">
-+        <default-constraints vsize-policy=3D"3" hsize-policy=3D"3" anchor=
-=3D"0" fill=3D"3" />
-+      </item>
-+      <item class=3D"javax.swing.JScrollPane" icon=3D"/com/intellij/uiDesi=
-gner/icons/scrollPane.png" removable=3D"false" auto-create-binding=3D"false=
-" can-attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"7" hsize-policy=3D"7" anchor=
-=3D"0" fill=3D"3" />
-+      </item>
-+      <item class=3D"javax.swing.JButton" icon=3D"/com/intellij/uiDesigner=
-/icons/button.png" removable=3D"false" auto-create-binding=3D"true" can-att=
-ach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"3" anchor=
-=3D"0" fill=3D"1" />
-+        <initial-values>
-+          <property name=3D"text" value=3D"Button" />
-+        </initial-values>
-+      </item>
-+      <item class=3D"javax.swing.JRadioButton" icon=3D"/com/intellij/uiDes=
-igner/icons/radioButton.png" removable=3D"false" auto-create-binding=3D"tru=
-e" can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"3" anchor=
-=3D"8" fill=3D"0" />
-+        <initial-values>
-+          <property name=3D"text" value=3D"RadioButton" />
-+        </initial-values>
-+      </item>
-+      <item class=3D"javax.swing.JCheckBox" icon=3D"/com/intellij/uiDesign=
-er/icons/checkBox.png" removable=3D"false" auto-create-binding=3D"true" can=
--attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"3" anchor=
-=3D"8" fill=3D"0" />
-+        <initial-values>
-+          <property name=3D"text" value=3D"CheckBox" />
-+        </initial-values>
-+      </item>
-+      <item class=3D"javax.swing.JLabel" icon=3D"/com/intellij/uiDesigner/=
-icons/label.png" removable=3D"false" auto-create-binding=3D"false" can-atta=
-ch-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"0" anchor=
-=3D"8" fill=3D"0" />
-+        <initial-values>
-+          <property name=3D"text" value=3D"Label" />
-+        </initial-values>
-+      </item>
-+      <item class=3D"javax.swing.JTextField" icon=3D"/com/intellij/uiDesig=
-ner/icons/textField.png" removable=3D"false" auto-create-binding=3D"true" c=
-an-attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"8" fill=3D"1">
-+          <preferred-size width=3D"150" height=3D"-1" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JPasswordField" icon=3D"/com/intellij/uiD=
-esigner/icons/passwordField.png" removable=3D"false" auto-create-binding=3D=
-"true" can-attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"8" fill=3D"1">
-+          <preferred-size width=3D"150" height=3D"-1" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JFormattedTextField" icon=3D"/com/intelli=
-j/uiDesigner/icons/formattedTextField.png" removable=3D"false" auto-create-=
-binding=3D"true" can-attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"8" fill=3D"1">
-+          <preferred-size width=3D"150" height=3D"-1" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JTextArea" icon=3D"/com/intellij/uiDesign=
-er/icons/textArea.png" removable=3D"false" auto-create-binding=3D"true" can=
--attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JTextPane" icon=3D"/com/intellij/uiDesign=
-er/icons/textPane.png" removable=3D"false" auto-create-binding=3D"true" can=
--attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JEditorPane" icon=3D"/com/intellij/uiDesi=
-gner/icons/editorPane.png" removable=3D"false" auto-create-binding=3D"true"=
- can-attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JComboBox" icon=3D"/com/intellij/uiDesign=
-er/icons/comboBox.png" removable=3D"false" auto-create-binding=3D"true" can=
--attach-label=3D"true">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"2" anchor=
-=3D"8" fill=3D"1" />
-+      </item>
-+      <item class=3D"javax.swing.JTable" icon=3D"/com/intellij/uiDesigner/=
-icons/table.png" removable=3D"false" auto-create-binding=3D"true" can-attac=
-h-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JList" icon=3D"/com/intellij/uiDesigner/i=
-cons/list.png" removable=3D"false" auto-create-binding=3D"true" can-attach-=
-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"2" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JTree" icon=3D"/com/intellij/uiDesigner/i=
-cons/tree.png" removable=3D"false" auto-create-binding=3D"true" can-attach-=
-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"150" height=3D"50" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JTabbedPane" icon=3D"/com/intellij/uiDesi=
-gner/icons/tabbedPane.png" removable=3D"false" auto-create-binding=3D"true"=
- can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"3" hsize-policy=3D"3" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"200" height=3D"200" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JSplitPane" icon=3D"/com/intellij/uiDesig=
-ner/icons/splitPane.png" removable=3D"false" auto-create-binding=3D"false" =
-can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"3" hsize-policy=3D"3" anchor=
-=3D"0" fill=3D"3">
-+          <preferred-size width=3D"200" height=3D"200" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JSpinner" icon=3D"/com/intellij/uiDesigne=
-r/icons/spinner.png" removable=3D"false" auto-create-binding=3D"true" can-a=
-ttach-label=3D"true">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"8" fill=3D"1" />
-+      </item>
-+      <item class=3D"javax.swing.JSlider" icon=3D"/com/intellij/uiDesigner=
-/icons/slider.png" removable=3D"false" auto-create-binding=3D"true" can-att=
-ach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"8" fill=3D"1" />
-+      </item>
-+      <item class=3D"javax.swing.JSeparator" icon=3D"/com/intellij/uiDesig=
-ner/icons/separator.png" removable=3D"false" auto-create-binding=3D"false" =
-can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"3" />
-+      </item>
-+      <item class=3D"javax.swing.JProgressBar" icon=3D"/com/intellij/uiDes=
-igner/icons/progressbar.png" removable=3D"false" auto-create-binding=3D"tru=
-e" can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"1" />
-+      </item>
-+      <item class=3D"javax.swing.JToolBar" icon=3D"/com/intellij/uiDesigne=
-r/icons/toolbar.png" removable=3D"false" auto-create-binding=3D"false" can-=
-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"6" anchor=
-=3D"0" fill=3D"1">
-+          <preferred-size width=3D"-1" height=3D"20" />
-+        </default-constraints>
-+      </item>
-+      <item class=3D"javax.swing.JToolBar$Separator" icon=3D"/com/intellij=
-/uiDesigner/icons/toolbarSeparator.png" removable=3D"false" auto-create-bin=
-ding=3D"false" can-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"0" hsize-policy=3D"0" anchor=
-=3D"0" fill=3D"1" />
-+      </item>
-+      <item class=3D"javax.swing.JScrollBar" icon=3D"/com/intellij/uiDesig=
-ner/icons/scrollbar.png" removable=3D"false" auto-create-binding=3D"true" c=
-an-attach-label=3D"false">
-+        <default-constraints vsize-policy=3D"6" hsize-policy=3D"0" anchor=
-=3D"0" fill=3D"2" />
-+      </item>
-+    </group>
-+  </component>
-+  <component name=3D"ProjectModuleManager">
-+    <modules>
-+      <module fileurl=3D"file://$PROJECT_DIR$/fonttool.iml" filepath=3D"$P=
-ROJECT_DIR$/fonttool.iml" />
-+    </modules>
-+  </component>
-+  <component name=3D"ProjectRootManager" version=3D"2" assert-keyword=3D"t=
-rue" jdk-15=3D"true" project-jdk-name=3D"1.6" project-jdk-type=3D"JavaSDK">
-+    <output url=3D"file://$PROJECT_DIR$/build/classes" />
-+  </component>
-+  <component name=3D"ProjectRunConfigurationManager" />
-+  <component name=3D"RmicSettings">
-+    <option name=3D"IS_EANABLED" value=3D"false" />
-+    <option name=3D"DEBUGGING_INFO" value=3D"true" />
-+    <option name=3D"GENERATE_NO_WARNINGS" value=3D"false" />
-+    <option name=3D"GENERATE_IIOP_STUBS" value=3D"false" />
-+    <option name=3D"ADDITIONAL_OPTIONS_STRING" value=3D"" />
-+  </component>
-+  <component name=3D"StarteamVcsAdapter" />
-+  <component name=3D"VssVcs" />
-+  <component name=3D"com.intellij.jsf.UserDefinedFacesConfigs">
-+    <option name=3D"USER_DEFINED_CONFIGS">
-+      <value>
-+        <list size=3D"0" />
-+      </value>
-+    </option>
-+  </component>
-+  <component name=3D"libraryTable" />
-+  <component name=3D"uidesigner-configuration">
-+    <option name=3D"INSTRUMENT_CLASSES" value=3D"true" />
-+    <option name=3D"COPY_FORMS_RUNTIME_TO_OUTPUT" value=3D"true" />
-+    <option name=3D"DEFAULT_LAYOUT_MANAGER" value=3D"GridLayoutManager" />
-+  </component>
-+  <UsedPathMacros />
-+</project>
 +
-
-=3D=3D=3D added file 'util/fonttool/makepf2.sh'
---- util/fonttool/makepf2.sh	1970-01-01 00:00:00 +0000
-+++ util/fonttool/makepf2.sh	2008-09-01 16:28:19 +0000
-@@ -0,0 +1,17 @@
-+#!/bin/sh
++  /*** FILL TEST ***/
 +
-+# This script will generate GRUB 2 PFF2 font files out of BDF.
-+# You need the GRUB font utilities "Converter" program for this.
++  /* Alternates between 0 and 1 to change the color.  */
++  int color_flag =3D 0;
++  grub_video_color_t fillcolors[2];
++  fillcolors[0] =3D grub_video_map_rgb (0, 0, 255);
++  fillcolors[1] =3D grub_video_map_rgb (255, 255, 0);
 +
-+DIR=3D$( dirname $0 )
++  frame_count =3D 0;
++  start_time =3D grub_get_time_ms ();
++  desired_stop_time =3D start_time + vt_opts->test_time * 1000;
 +
-+for font in "$@"
-+do
-+  out=3D`basename "${font}" | cut -d'.' -f1`
-+  out=3D"${out}.pf2"
-+  echo "Converting ${font} -> ${out} ..."
-+  java -cp "${DIR}/build/fonttool.jar" \
-+    org.gnu.grub.fonttool.Converter \
-+    --in=3D"${font}" \
-+    --out=3D"${out}"
-+done
-
-=3D=3D=3D added directory 'util/fonttool/src'
-=3D=3D=3D added directory 'util/fonttool/src/org'
-=3D=3D=3D added directory 'util/fonttool/src/org/gnu'
-=3D=3D=3D added directory 'util/fonttool/src/org/gnu/grub'
-=3D=3D=3D added directory 'util/fonttool/src/org/gnu/grub/fonttool'
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/BDFFont.java'
---- util/fonttool/src/org/gnu/grub/fonttool/BDFFont.java	1970-01-01 00:00:0=
-0 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/BDFFont.java	2008-09-01 16:28:1=
-9 +0000
-@@ -0,0 +1,24 @@
-+package org.gnu.grub.fonttool;
++  while (grub_get_time_ms () < desired_stop_time && grub_checkkey () =3D=
+=3D -1)
++    {
++      grub_video_fill_rect (fillcolors[color_flag],
++                            view.x, view.y, view.width, view.height);
++      grub_video_swap_buffers ();
++      color_flag ^=3D 1;
++      frame_count++;
++    }
++  if (grub_checkkey () !=3D -1)
++    grub_getkey ();             /* Eat the keypress, if there was one.  */
 +
-+import java.awt.image.BufferedImage;
-+import java.util.HashMap;
-+import java.util.Map;
-+
-+public class BDFFont {
-+    private Map<Character, BufferedImage> glyphs =3D new HashMap<Character=
-, BufferedImage>();
-+    private int height =3D 0;
-+
-+    void putGlyph(char ch, BufferedImage glyph) {
-+        glyphs.put(ch, glyph);
-+        if (glyph.getHeight() > height)
-+            height =3D glyph.getHeight();
++  /* Calculate average frame rate.  */
++  duration =3D grub_get_time_ms () - start_time;
++  if (duration =3D=3D 0)
++    {
++      result->fill_fps =3D 0;
++    }
++  else
++    {
++      result->fill_fps =3D
++        (BENCHMARK_RESULT_FPS_SCALE * 1000
++         * frame_count / duration);
 +    }
 +
-+    public BufferedImage getGlyph(char c) {
-+        return glyphs.get(c);
++
++  /*** BLIT TEST ***/
++
++  /* Generate two bitmaps, the same size as the screen.  */
++  const int bitmapwidth =3D view.width, bitmapheight =3D view.height;
++  struct grub_video_bitmap *bitmap1;
++  struct grub_video_bitmap *bitmap2;
++  enum grub_video_blit_format bitmap_format =3D config->use_rgba_bitmaps
++    ? GRUB_VIDEO_BLIT_FORMAT_RGBA_8888 : GRUB_VIDEO_BLIT_FORMAT_RGB_888;
++
++  if (grub_video_bitmap_create (&bitmap1, bitmapwidth, bitmapheight,
++                                bitmap_format) !=3D GRUB_ERR_NONE)
++    return;
++
++  if (grub_video_bitmap_create (&bitmap2, bitmapwidth, bitmapheight,
++                                bitmap_format) !=3D GRUB_ERR_NONE)
++    {
++      grub_video_bitmap_destroy (bitmap1);
++      return;
 +    }
 +
-+    public int getHeight() {
-+        return height;
++  int offset;
++  int x;
++  int y;
++  grub_uint8_t *data;
++
++  offset =3D 0;
++  data =3D grub_video_bitmap_get_data (bitmap1);
++  for (y =3D 0; y < bitmapheight; y++)
++    {
++      for (x =3D 0; x < bitmapwidth; x++)
++        {
++          data[offset++] =3D x ^ y;       /* red */
++          data[offset++] =3D (x * 3) ^ (y * 3);   /* green */
++          data[offset++] =3D (x * 2) ^ (y * 2);   /* blue */
++          if (config->use_rgba_bitmaps)
++            data[offset++] =3D 255;
++        }
 +    }
++
++  offset =3D 0;
++  data =3D grub_video_bitmap_get_data (bitmap2);
++  for (y =3D 0; y < bitmapheight; y++)
++    {
++      for (x =3D 0; x < bitmapwidth; x++)
++        {
++          data[offset++] =3D x + y;       /* red */
++          data[offset++] =3D x * x + y * y;       /* green */
++          data[offset++] =3D x * x / 4 + y * y / 4;       /* blue */
++          if (config->use_rgba_bitmaps)
++            data[offset++] =3D 255;
++        }
++    }
++
++
++  /* Now do the blit test, alternating between the two bitmaps.  */
++  frame_count =3D 0;
++  start_time =3D grub_get_time_ms ();
++  desired_stop_time =3D start_time + vt_opts->test_time * 1000;
++
++  int cur =3D 0;                  /* Which bitmap to draw this frame.  */
++  while (grub_get_time_ms () < desired_stop_time && grub_checkkey () =3D=
+=3D -1)
++    {
++      struct grub_video_bitmap *current_bitmap =3D cur =3D=3D 0 ? bitmap1 =
+: bitmap2;
++      grub_video_blit_bitmap (current_bitmap,
++                              GRUB_VIDEO_BLIT_REPLACE,
++                              view.x, view.y, 0, 0, bitmapwidth,
++                              bitmapheight);
++      grub_video_swap_buffers ();
++      frame_count++;
++      cur ^=3D 1;
++    }
++  if (grub_checkkey () !=3D -1)
++    grub_getkey ();             /* Eat the keypress, if there was once.  */
++
++  /* Calculate average frame rate.  */
++  duration =3D grub_get_time_ms () - start_time;
++  if (duration =3D=3D 0)
++    {
++      result->blit_fps =3D 0;
++    }
++  else
++    {
++      result->blit_fps =3D
++        (BENCHMARK_RESULT_FPS_SCALE * 1000
++         * frame_count / duration);
++    }
++
++  grub_video_bitmap_destroy (bitmap2);
++  grub_video_bitmap_destroy (bitmap1);
++
++
++
++  /*** BLEND TEST ***/
++
++  /* Generate two bitmaps, with alpha translucency.  */
++  const int bbw =3D view.width * 2 / 3;
++  const int bbh =3D view.height * 2 / 3;
++
++  if (grub_video_bitmap_create (&bitmap1, bbw, bbh,
++                                GRUB_VIDEO_BLIT_FORMAT_RGBA_8888) !=3D
++      GRUB_ERR_NONE)
++    return;
++
++  if (grub_video_bitmap_create (&bitmap2, bbw, bbh,
++                                GRUB_VIDEO_BLIT_FORMAT_RGBA_8888) !=3D
++      GRUB_ERR_NONE)
++    {
++      grub_video_bitmap_destroy (bitmap1);
++      return;
++    }
++
++  offset =3D 0;
++  data =3D grub_video_bitmap_get_data (bitmap1);
++  for (y =3D 0; y < bbh; y++)
++    {
++      for (x =3D 0; x < bbw; x++)
++        {
++          /* Calculate a to be increasing away from the center.  */
++          int dx =3D 256 * (x - bbw / 2) / (bbw / 2);
++          int dy =3D 256 * (y - bbh / 2) / (bbh / 2);
++          int a =3D dx * dx + dy * dy;
++          /* range for a =3D 0 .. 2*(256^2) =3D 2*2^16 =3D 2^17 */
++          a >>=3D 17 - 8;         /* Make range 0..256.  */
++          if (a > 255)
++            a =3D 255;
++
++          data[offset++] =3D x ^ y;       /* red */
++          data[offset++] =3D (x * 3) ^ (y * 3);   /* green */
++          data[offset++] =3D (x * 2) ^ (y * 2);   /* blue */
++          data[offset++] =3D 255 - a;
++        }
++    }
++
++  offset =3D 0;
++  data =3D grub_video_bitmap_get_data (bitmap2);
++  for (y =3D 0; y < bbh; y++)
++    {
++      for (x =3D 0; x < bbw; x++)
++        {
++          data[offset++] =3D x + y;       /* red */
++          data[offset++] =3D x * x + y * y;       /* green */
++          data[offset++] =3D x * x / 4 + y * y / 4;       /* blue */
++          data[offset++] =3D 255;
++        }
++    }
++
++  frame_count =3D 0;
++  start_time =3D grub_get_time_ms ();
++  desired_stop_time =3D start_time + vt_opts->test_time * 1000;
++
++
++  grub_video_color_t bgcolor =3D grub_video_map_rgb (80, 80, 80);
++
++  /* Bitmap locations.  */
++  int b1x =3D 0;
++  int b1y =3D 0;
++  int b2x =3D view.width - bbw;
++  int b2y =3D 0;
++  /* Bitmap velocities.  */
++  int b1vx =3D 8;
++  int b1vy =3D 12;
++  int b2vx =3D -10;
++  int b2vy =3D 9;
++
++  while (grub_get_time_ms () < desired_stop_time && grub_checkkey () =3D=
+=3D -1)
++    {
++      move_rectangle_one_step (&b1x, &b1y, bbw, bbh, &b1vx, &b1vy, &view);
++      move_rectangle_one_step (&b2x, &b2y, bbw, bbh, &b2vx, &b2vy, &view);
++      grub_video_fill_rect (bgcolor, view.x, view.y, view.width, view.heig=
+ht);
++      grub_video_blit_bitmap (bitmap2,
++                              GRUB_VIDEO_BLIT_BLEND,
++                              b2x, b2y, 0, 0, bbw, bbh);
++      grub_video_blit_bitmap (bitmap1,
++                              GRUB_VIDEO_BLIT_BLEND,
++                              b1x, b1y, 0, 0, bbw, bbh);
++      grub_video_swap_buffers ();
++      frame_count++;
++      cur ^=3D 1;
++    }
++  if (grub_checkkey () !=3D -1)
++    grub_getkey ();             /* Eat the keypress, if there was once.  */
++
++  /* Calculate average frame rate.  */
++  duration =3D grub_get_time_ms () - start_time;
++  if (duration =3D=3D 0)
++    {
++      result->blend_fps =3D 0;
++    }
++  else
++    {
++      result->blend_fps =3D
++        (BENCHMARK_RESULT_FPS_SCALE * 1000
++         * frame_count / duration);
++    }
++
++  grub_video_bitmap_destroy (bitmap2);
++  grub_video_bitmap_destroy (bitmap1);
++
++  grub_video_restore ();
++  result->test_passed =3D 1;
 +}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/BDFLoader.jav=
-a'
---- util/fonttool/src/org/gnu/grub/fonttool/BDFLoader.java	1970-01-01 00:00=
-:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/BDFLoader.java	2008-09-01 16:28=
-:19 +0000
-@@ -0,0 +1,254 @@
-+package org.gnu.grub.fonttool;
 +
-+import java.io.*;
-+import java.util.StringTokenizer;
-+import java.util.regex.Matcher;
-+import java.util.regex.Pattern;
++/**
++ * Run a benchmark test in a series of video modes.
++ * The results are reported in tabular form.  This will be helpful to
++ * determine how effective various optimizations are.
++ */
++static void
++benchmark_test (struct videotest_options *vt_opts)
++{
++  unsigned int i;
++  struct benchmark_result results[NUM_BENCHMARK_CONFIGS];
 +
-+public class BDFLoader {
-+    private final BufferedReader in;
-+    private final Font font;
-+    private int maxCharWidth;
-+    private int maxCharHeight;
++  /* Set option default values.  */
++  if (vt_opts->test_time =3D=3D 0)
++    vt_opts->test_time =3D DEFAULT_TEST_TIME;
 +
-+    BDFLoader(BufferedReader in) {
-+        this.in =3D in;
-+        this.font =3D new Font();
-+        this.maxCharWidth =3D 0;
-+        this.maxCharHeight =3D 0;
++  /* Run benchmarks.  */
++  for (i =3D 0; i < NUM_BENCHMARK_CONFIGS; i++)
++    {
++      grub_error_push ();
++      do_benchmark (&benchmark_configs[i], &results[i], vt_opts);
 +    }
 +
-+    public static boolean isBDFFile(String filename) {
-+        DataInputStream in =3D null;
-+        try {
-+            in =3D new DataInputStream(new FileInputStream(filename));
-+            final String signature =3D "STARTFONT ";
-+            byte[] b =3D new byte[signature.length()];
-+            in.readFully(b);
-+            in.close();
++  grub_print_error ();
 +
-+            String s =3D new String(b, "US-ASCII");
-+            return signature.equals(s);
-+        } catch (IOException e) {
-+            if (in !=3D null) {
-+                try {
-+                    in.close();
-+                } catch (IOException e1) {
-+                    // Ignore.
-+                }
-+            }
-+            return false;
++  /* Display results.  */
++  grub_printf ("Benchmark results (in frames/s):\n");
++  grub_printf ("(W=3DWidth, H=3DHeight, B=3DBits per pixel,\n"
++               " T=3DMode Type, A=3DBitmap Alpha)\n");
++  grub_printf ("   W    H  B T A    FILL    BLIT   BLEND\n");
++  for (i =3D 0; i < NUM_BENCHMARK_CONFIGS; i++)
++    {
++      struct benchmark_config *c =3D &benchmark_configs[i];
++      struct benchmark_result *r =3D &results[i];
++
++      if (r->test_passed)
++        {
++          grub_printf ("%4dx%4d %2d %d %d: %4d.%d  %4d.%d  %4d.%d\n",
++                       c->width, c->height, r->bpp,
++                       c->mode_type & 0x0F,
++                       c->use_rgba_bitmaps,
++                       r->fill_fps / BENCHMARK_RESULT_FPS_SCALE,
++                       r->fill_fps % BENCHMARK_RESULT_FPS_SCALE,
++                       r->blit_fps / BENCHMARK_RESULT_FPS_SCALE,
++                       r->blit_fps % BENCHMARK_RESULT_FPS_SCALE,
++                       r->blend_fps / BENCHMARK_RESULT_FPS_SCALE,
++                       r->blend_fps % BENCHMARK_RESULT_FPS_SCALE);
++        }
++      else
++        {
++          grub_printf ("%4dx%4d %2d %d  Not supported.\n",
++                       c->width, c->height,
++                       ((c->mode_type & GRUB_VIDEO_MODE_TYPE_DEPTH_MASK)
++                        >> GRUB_VIDEO_MODE_TYPE_DEPTH_POS),
++                       c->mode_type & 0x0F);
 +        }
 +    }
 +
-+    public static Font loadFontResource(String resourceName) throws IOExce=
-ption {
-+        InputStream in =3D BDFLoader.class.getClassLoader().getResourceAsS=
-tream(resourceName);
-+        if (in =3D=3D null)
-+            throw new FileNotFoundException("Font resource " + resourceNam=
-e + " not found");
-+        return loadFontFromStream(in);
-+    }
-+
-+    public static Font loadFontFile(String filename) throws IOException {
-+        InputStream in =3D new FileInputStream(filename);
-+        return loadFontFromStream(in);
-+    }
-+
-+    private static Font loadFontFromStream(InputStream inStream) throws IO=
-Exception {
-+        BufferedReader in;
-+        try {
-+            in =3D new BufferedReader(new InputStreamReader(inStream, "ISO=
--8859-1"));
-+        } catch (UnsupportedEncodingException e) {
-+            throw new RuntimeException("Encoding not supported: " + e.getM=
-essage(), e);
-+        }
-+        return new BDFLoader(in).loadFont();
-+    }
-+
-+    private Font loadFont() throws IOException {
-+        loadFontInfo();
-+        while (loadChar()) {
-+            /* Loop. */
-+        }
-+
-+        font.setMaxCharWidth(maxCharWidth);
-+        font.setMaxCharHeight(maxCharHeight);
-+        return font;
-+    }
-+
-+    private void loadFontInfo() throws IOException {
-+        final Pattern stringSettingPattern =3D Pattern.compile("^(\\w+)\\s=
-+\"([^\"]+)\"$");
-+        String line;
-+        // Load the global font information that appears before CHARS.
-+        final int UNSET =3D Integer.MIN_VALUE;
-+        font.setAscent(UNSET);
-+        font.setDescent(UNSET);
-+        font.setFamily("Unknown");
-+        font.setBold(false);
-+        font.setItalic(false);
-+        font.setPointSize(Font.UNKNOWN_POINT_SIZE);
-+        do {
-+            line =3D in.readLine();
-+            if (line =3D=3D null)
-+                throw new IOException("BDF format error: end of file while=
- " +
-+                                      "reading global font information");
-+
-+            StringTokenizer st =3D new StringTokenizer(line);
-+            if (st.hasMoreTokens()) {
-+                String name =3D st.nextToken();
-+                if (name.equals("FONT_ASCENT")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: " +
-+                                              "no tokens after " + name);
-+                    font.setAscent(Integer.parseInt(st.nextToken()));
-+                } else if (name.equals("FONT_DESCENT")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: " +
-+                                              "no tokens after " + name);
-+                    font.setDescent(Integer.parseInt(st.nextToken()));
-+                } else if (name.equals("POINT_SIZE")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: " +
-+                                              "no tokens after " + name);
-+                    // Divide by 10, since it is stored X10.
-+                    font.setPointSize(Integer.parseInt(st.nextToken()) / 1=
-0);
-+                } else if (name.equals("FAMILY_NAME")) {
-+                    Matcher matcher =3D stringSettingPattern.matcher(line);
-+                    if (!matcher.matches())
-+                        throw new IOException("BDF format error: " +
-+                                              "line doesn't match string "=
- +
-+                                              "setting pattern: " + line);
-+                    font.setFamily(matcher.group(2));
-+                } else if (name.equals("WEIGHT_NAME")) {
-+                    Matcher matcher =3D stringSettingPattern.matcher(line);
-+                    if (!matcher.matches())
-+                        throw new IOException("BDF format error: " +
-+                                              "line doesn't match string "=
- +
-+                                              "setting pattern: " + line);
-+                    String weightName =3D matcher.group(2);
-+                    font.setBold("bold".equalsIgnoreCase(weightName));
-+                } else if (name.equals("SLANT")) {
-+                    Matcher matcher =3D stringSettingPattern.matcher(line);
-+                    if (!matcher.matches())
-+                        throw new IOException("BDF format error: " +
-+                                              "line doesn't match string "=
- +
-+                                              "setting pattern: " + line);
-+                    String slantType =3D matcher.group(2);
-+                    font.setItalic(!"R".equalsIgnoreCase(slantType));
-+                } else if (name.equals("CHARS")) {
-+                    // This is the end of the global font information and
-+                    // the beginning of the character definitions.
-+                    break;
-+                } else {
-+                    // Skip other fields.
-+                }
-+            }
-+        } while (true);
-+
-+        if (font.getAscent() =3D=3D UNSET)
-+            throw new IOException("BDF format error: no FONT_ASCENT proper=
-ty");
-+        if (font.getDescent() =3D=3D UNSET)
-+            throw new IOException("BDF format error: no FONT_DESCENT prope=
-rty");
-+    }
-+
-+    private boolean loadChar() throws IOException {
-+        String line;
-+        // Find start of character
-+        do {
-+            line =3D in.readLine();
-+            if (line =3D=3D null)
-+                return false;
-+            StringTokenizer st =3D new StringTokenizer(line);
-+            if (st.hasMoreTokens() && st.nextToken().equals("STARTCHAR")) {
-+                if (!st.hasMoreTokens())
-+                    throw new IOException("BDF format error: no character =
-name after STARTCHAR");
-+                break;
-+            }
-+        } while (true);
-+
-+        // Find properties
-+        final int UNSET =3D Integer.MIN_VALUE;
-+        int codePoint =3D UNSET;
-+        int bbx =3D UNSET;
-+        int bby =3D UNSET;
-+        int bbox =3D UNSET;
-+        int bboy =3D UNSET;
-+        int dwidth =3D UNSET;
-+        do {
-+            line =3D in.readLine();
-+            if (line =3D=3D null)
-+                return false;
-+            StringTokenizer st =3D new StringTokenizer(line);
-+            if (st.hasMoreTokens()) {
-+                String field =3D st.nextToken();
-+                if (field.equals("ENCODING")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: no encodi=
-ng # after ENCODING");
-+                    String codePointStr =3D st.nextToken();
-+                    codePoint =3D Integer.parseInt(codePointStr);
-+                } else if (field.equals("BBX")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: no tokens=
- after BBX");
-+                    bbx =3D Integer.parseInt(st.nextToken());
-+                    bby =3D Integer.parseInt(st.nextToken());
-+                    bbox =3D Integer.parseInt(st.nextToken());
-+                    bboy =3D Integer.parseInt(st.nextToken());
-+                } else if (field.equals("DWIDTH")) {
-+                    if (!st.hasMoreTokens())
-+                        throw new IOException("BDF format error: no tokens=
- after DWIDTH");
-+                    dwidth =3D Integer.parseInt(st.nextToken());
-+                    int dwidthY =3D Integer.parseInt(st.nextToken());
-+                    // The DWIDTH Y value should be zero for any normal fo=
-nt.
-+                    if (dwidthY !=3D 0) {
-+                        throw new IOException("BDF format error: dwidth Y =
-value" +
-+                                              "is nonzero (" + dwidthY + "=
-) " +
-+                                              "for char " + codePoint + ".=
-");
-+                    }
-+                } else if (field.equals("BITMAP")) {
-+                    break; // now read the bitmap
-+                }
-+            }
-+        } while (true);
-+
-+        if (codePoint =3D=3D UNSET)
-+            throw new IOException("BDF format error: " +
-+                                  "no code point set");
-+        if (bbx =3D=3D UNSET || bby =3D=3D UNSET)
-+            throw new IOException("BDF format error: " +
-+                                  "bbx/bby missing: " + bbx + ", " + bby +
-+                                  " for char " + codePoint);
-+
-+        if (bbox =3D=3D UNSET || bboy =3D=3D UNSET)
-+            throw new IOException("BDF format error: " +
-+                                  "bbox/bboy missing: " + bbox + ", " + bb=
-oy +
-+                                  " for char " + codePoint);
-+
-+        if (dwidth =3D=3D UNSET)
-+            throw new IOException("BDF format error: " +
-+                                  "dwidth missing for char " + codePoint);
-+
-+        final int glyphWidth =3D bbx;
-+        final int glyphHeight =3D bby;
-+        if (glyphWidth > maxCharWidth)
-+            maxCharWidth =3D glyphWidth;
-+        if (glyphHeight > maxCharHeight)
-+            maxCharHeight =3D glyphHeight;
-+
-+        // Read the bitmap
-+        Glyph glyph =3D new Glyph(codePoint, glyphWidth, glyphHeight, bbox=
-, bboy, dwidth);
-+        for (int y =3D 0; y < glyphHeight; y++) {
-+            line =3D in.readLine();
-+            if (line =3D=3D null)
-+                return false;
-+            for (int b =3D 0; b < line.length(); b++) {
-+                int v =3D Integer.parseInt(Character.toString(line.charAt(=
-b)), 16);
-+                for (int x =3D b * 4, i =3D 0; i < 4 && x < glyphWidth; x+=
-+, i++) {
-+                    boolean set =3D (v & 0x8) !=3D 0;
-+                    v <<=3D 1;
-+                    glyph.setPixel(x, y, set);
-+                }
-+            }
-+        }
-+
-+        font.putGlyph(codePoint, glyph);
-+        return true;
-+    }
++  grub_errno =3D GRUB_ERR_NONE;
 +}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/CharDefs.java'
---- util/fonttool/src/org/gnu/grub/fonttool/CharDefs.java	1970-01-01 00:00:=
-00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/CharDefs.java	2008-09-01 16:28:=
-19 +0000
-@@ -0,0 +1,135 @@
-+package org.gnu.grub.fonttool;
++=0C
 +
-+import java.io.ByteArrayOutputStream;
-+import java.io.DataOutputStream;
-+import java.io.IOException;
-+import java.util.Arrays;
-+import java.util.HashMap;
-+import java.util.TreeMap;
++/**
++ * Test time functions.
++ */
++static void
++clock_test (struct videotest_options *vt_opts)
++{
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (640, 480, mode_type) !=3D GRUB_ERR_NONE)
++    return;
 +
-+class CharDefs {
-+    private boolean debug =3D "1".equals(System.getProperty("fonttool.debu=
-g"));
-+    private TreeMap<Integer, Glyph> glyphs;
-+    private ByteArrayOutputStream charDefsData;
-+    private int maxCharWidth;
-+    private int maxCharHeight;
-+    private HashMap<Integer, CharStorageInfo> charIndex;
++  grub_video_rect_t view;
++  grub_video_get_viewport ((unsigned *) &view.x, (unsigned *) &view.y,
++                           (unsigned *) &view.width,
++                           (unsigned *) &view.height);
 +
-+    public CharDefs(Font font) {
-+        this.glyphs =3D font.getGlyphs();
-+        this.charIndex =3D null;
-+        this.charDefsData =3D null;
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
 +
-+        calculateMaxSizes();
-+    }
++  /* Draw a progress bar that animates in sync with time.  */
 +
-+    private void calculateMaxSizes() {
-+        maxCharWidth =3D 0;
-+        maxCharHeight =3D 0;
-+        for (Glyph glyph : glyphs.values()) {
-+            final int w =3D glyph.getWidth();
-+            final int h =3D glyph.getHeight();
-+            if (w > maxCharWidth)
-+                maxCharWidth =3D w;
-+            if (h > maxCharHeight)
-+                maxCharHeight =3D h;
-+        }
-+    }
++  grub_video_rect_t bar_frame;
++  bar_frame.width =3D view.width - 2 * view.width / 10;
++  bar_frame.height =3D view.height / 20;
++  bar_frame.x =3D view.x + view.width / 10;
++  bar_frame.y =3D view.y + view.height - bar_frame.height - view.height / =
+10;
 +
-+    void buildDefinitions() {
-+        charIndex =3D new HashMap<Integer, CharStorageInfo>();
-+        HashMap<CharDef, Long> charDefIndex =3D new HashMap<CharDef, Long>=
-();
-+        charDefsData =3D new ByteArrayOutputStream();
-+        DataOutputStream charDefs =3D new DataOutputStream(charDefsData);
-+        try {
-+            // Loop through all the glyphs, writing the glyph data to the
-+            // in-memory byte stream, collapsing duplicate glyphs, and
-+            // constructing index information.
-+            for (Glyph glyph : glyphs.values()) {
-+                CharDef charDef =3D new CharDef(glyph.getWidth(),
-+                                              glyph.getHeight(),
-+                                              glyph.getBitmap());
++  grub_video_color_t bgcolor =3D grub_video_map_rgb (50, 50, 50);
++  grub_video_color_t framecolor =3D grub_video_map_rgb (255, 255, 255);
++  grub_video_color_t barbgcolor =3D grub_video_map_rgb (0, 0, 128);
++  grub_video_color_t barcolor =3D grub_video_map_rgb (100, 100, 255);
 +
-+                if (charDefIndex.containsKey(charDef)) {
-+                    // Use already-written glyph.
-+                    if (debug)
-+                        System.out.printf("Duplicate glyph for character U=
-+%04X%n",
-+                                          glyph.getCodePoint());
-+                    final int charOffset =3D charDefIndex.get(charDef).int=
-Value();
-+                    final CharStorageInfo info =3D
-+                            new CharStorageInfo(glyph.getCodePoint(), char=
-Offset);
-+                    charIndex.put(glyph.getCodePoint(), info);
-+                } else {
-+                    // Write glyph data.
-+                    final int charOffset =3D charDefs.size();
-+                    final CharStorageInfo info =3D
-+                            new CharStorageInfo(glyph.getCodePoint(), char=
-Offset);
-+                    charIndex.put(glyph.getCodePoint(), info);
++  grub_uint32_t frame_count;
++  grub_uint64_t start_time;
++  grub_uint64_t barstart;
++  grub_uint32_t barlength =3D 1000;
 +
-+                    charDefIndex.put(charDef, (long) charOffset);
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
 +
-+                    charDefs.writeShort(glyph.getWidth());
-+                    charDefs.writeShort(glyph.getHeight());
-+                    charDefs.writeShort(glyph.getBbox());
-+                    charDefs.writeShort(glyph.getBboy());
-+                    charDefs.writeShort(glyph.getDeviceWidth());
-+                    charDefs.write(glyph.getBitmap());
-+                }
-+            }
-+        } catch (IOException e) {
-+            throw new RuntimeException("Error writing to in-memory byte st=
-ream", e);
-+        }
-+    }
++  frame_count =3D 0;
++  start_time =3D grub_get_time_ms ();
++  barstart =3D grub_get_time_ms ();
 +
-+    public int getMaxCharWidth() {
-+        return maxCharWidth;
-+    }
-+
-+    public int getMaxCharHeight() {
-+        return maxCharHeight;
-+    }
-+
-+    public HashMap<Integer, CharStorageInfo> getCharIndex() {
-+        if (charIndex =3D=3D null) throw new IllegalStateException();
-+        return charIndex;
-+    }
-+
-+    public byte[] getDefinitionData() {
-+        if (charDefsData =3D=3D null) throw new IllegalStateException();
-+        return charDefsData.toByteArray();
-+    }
-+
-+
-+    private static class CharDef {
-+        private final int width;
-+        private final int height;
-+        private final byte[] data;
-+
-+        public CharDef(int width, int height, byte[] data) {
-+            this.width =3D width;
-+            this.height =3D height;
-+            this.data =3D data;
++  while (grub_checkkey () =3D=3D -1)
++    {
++      grub_uint64_t now;
++      grub_uint32_t bartime;
++      now =3D grub_get_time_ms ();
++      /* If the time limit option is set, then check if it's exceeded.  */
++      if (vt_opts->test_time !=3D 0
++          && now >=3D start_time + vt_opts->test_time * 1000)
++        break;
++      bartime =3D now - barstart;
++      if (bartime > barlength)
++        {
++          barstart =3D grub_get_time_ms ();       /* Start over.  */
++          bartime =3D barlength;
 +        }
 +
-+        public boolean equals(Object o) {
-+            if (this =3D=3D o) return true;
-+            if (o =3D=3D null || getClass() !=3D o.getClass()) return fals=
-e;
++      /* Clear screen.  */
++      grub_video_fill_rect (bgcolor, view.x, view.y, view.width, view.heig=
+ht);
 +
-+            CharDef charDef =3D (CharDef) o;
++      /* Border.  */
++      grub_video_fill_rect (framecolor,
++                            bar_frame.x - 1, bar_frame.y - 1,
++                            bar_frame.width + 2, bar_frame.height + 2);
 +
-+            if (height !=3D charDef.height) return false;
-+            if (width !=3D charDef.width) return false;
-+            if (!Arrays.equals(data, charDef.data)) return false;
-+
-+            return true;
-+        }
-+
-+        public int hashCode() {
-+            int result;
-+            result =3D width;
-+            result =3D 31 * result + height;
-+            result =3D 31 * result + Arrays.hashCode(data);
-+            return result;
-+        }
++      /* Bar background.  */
++      int barwidth =3D bar_frame.width * bartime / barlength;
++      grub_video_fill_rect (barbgcolor, bar_frame.x + barwidth,
++                            bar_frame.y, bar_frame.width - barwidth,
++                            bar_frame.height);
++      /* Bar foreground.  */
++      grub_video_fill_rect (barcolor, bar_frame.x, bar_frame.y,
++                            barwidth, bar_frame.height);
++      grub_video_swap_buffers ();
++      frame_count++;
 +    }
++
++  grub_uint32_t duration =3D grub_get_time_ms () - start_time;
++  grub_uint32_t fps_x10 =3D 10 * 1000 * frame_count / duration;
++
++  if (grub_checkkey () !=3D -1)
++    grub_getkey ();             /* Eat the keypress, if there was one.  */
++  grub_video_restore ();
++  grub_printf ("Average frame rate: %d.%d fps\n", fps_x10 / 10, fps_x10 % =
+10);
 +}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/CharMatrix.ja=
-va'
---- util/fonttool/src/org/gnu/grub/fonttool/CharMatrix.java	1970-01-01 00:0=
-0:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/CharMatrix.java	2008-09-01 16:2=
-8:19 +0000
-@@ -0,0 +1,139 @@
-+package org.gnu.grub.fonttool;
++=0C
 +
-+import java.awt.*;
-+import java.awt.event.MouseAdapter;
-+import java.awt.event.MouseEvent;
-+import java.awt.event.MouseMotionAdapter;
-+import java.util.HashMap;
-+import java.util.Map;
-+import javax.swing.*;
++/**
++ * Test double buffering.
++ */
++static void
++doublebuf_test (struct videotest_options *vt_opts)
++{
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (640, 480, mode_type) !=3D GRUB_ERR_NONE)
++    return;
 +
-+public class CharMatrix extends JComponent {
-+    private Font charFont;
-+    private int zoom =3D 1;
-+    private int startingChar;
-+    private Map<Rectangle, Integer> glyphLocations =3D new HashMap<Rectang=
-le, Integer>();
-+    private GlyphSelectionListener glyphSelectionListener;
-+    private Point mouseLocation;
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
 +
-+    public interface GlyphSelectionListener {
-+        void glyphSelected(int codePoint);
++  grub_video_color_t red =3D grub_video_map_rgb (255, 50, 50);
++  grub_video_color_t yellow =3D grub_video_map_rgb (255, 255, 0);
++  grub_video_color_t green =3D grub_video_map_rgb (20, 255, 20);
++  grub_video_color_t blue =3D grub_video_map_rgb (50, 50, 255);
++  grub_video_color_t black =3D grub_video_map_rgb (0, 0, 0);
++  grub_video_color_t bgcolor =3D grub_video_map_rgb (255, 255, 255);
++
++  grub_video_fill_rect (bgcolor, 0, 0, 640, 480);
++  grub_video_fill_rect (red, 100, 100, 200, 200);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  grub_video_fill_rect (bgcolor, 0, 0, 640, 480);
++  grub_video_fill_rect (yellow, 120, 120, 200, 200);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  grub_video_fill_rect (bgcolor, 0, 0, 640, 480);
++  grub_video_fill_rect (green, 140, 140, 200, 200);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  grub_video_fill_rect (bgcolor, 0, 0, 640, 480);
++  grub_video_fill_rect (blue, 160, 160, 200, 200);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  grub_video_fill_rect (bgcolor, 0, 0, 640, 480);
++  grub_video_fill_rect (black, 180, 180, 200, 200);
++  grub_video_swap_buffers ();
++  grub_getkey ();
++
++  grub_video_restore ();
++}
++=0C
++
++/**
++ * Test text rendering.
++ */
++static void
++text_test (struct videotest_options *vt_opts)
++{
++  grub_video_color_t color;
++  const char *s;
++  int view_x;
++  int view_y;
++  int view_width;
++  int view_height;
++  int xpos;
++  int ypos;
++  int i;
++  grub_font_t font1;
++  grub_font_t font2;
++  grub_font_t font3;
++
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (1024, 768, mode_type) !=3D GRUB_ERR_NONE)
++    return;
++
++  grub_video_get_viewport ((unsigned int *) &view_x,
++                           (unsigned int *) &view_y,
++                           (unsigned int *) &view_width,
++                           (unsigned int *) &view_height);
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
++
++  if (!(font1 =3D grub_font_get ("New Century Schoolbook 24"))
++      || !(font2 =3D grub_font_get ("Helvetica Bold 14"))
++      || !(font3 =3D grub_font_get ("Helvetica 10")))
++    {
++      grub_video_restore ();
++      grub_error (GRUB_ERR_BAD_FONT, "No font loaded.");
++      return;
 +    }
 +
-+    public CharMatrix() {
-+        addMouseListener(new MouseAdapter() {
-+            public void mousePressed(MouseEvent e) {
-+                int codePoint =3D getCodePointForGlyphAt(e.getPoint());
-+                if (codePoint !=3D -1) {
-+                    if (glyphSelectionListener !=3D null)
-+                        glyphSelectionListener.glyphSelected(codePoint);
-+                }
-+            }
++  color =3D grub_video_map_rgb (0, 0, 0);
++  grub_video_fill_rect (color, 0, 0, view_width, view_height);
 +
-+            public void mouseExited(MouseEvent e) {
-+                mouseLocation =3D null;
-+                repaint();
-+            }
-+        });
++  color =3D grub_video_map_rgb (255, 0, 0);
++  grub_video_fill_rect (color, 0, 0, 100, 100);
 +
-+        addMouseMotionListener(new MouseMotionAdapter() {
-+            public void mouseMoved(MouseEvent e) {
-+                mouseLocation =3D e.getPoint();
-+                repaint();
-+            }
-+        });
++  color =3D grub_video_map_rgb (0, 255, 255);
++  grub_video_fill_rect (color, 100, 100, 100, 100);
++
++  color =3D grub_video_map_rgb (255, 255, 255);
++
++  xpos =3D 10;
++  ypos =3D 30;
++  s =3D "Hello, World!";
++  for (i =3D 0; i < 40; i++)
++    {
++      if (xpos + grub_font_get_string_width (font1, s) >=3D view_width)
++        {
++          /* The string will wrap; go to the beginning of the next line.  =
+*/
++          xpos =3D 10;
++          ypos +=3D (grub_font_get_descent (font1)
++                   + grub_font_get_ascent (font1));
++        }
++      grub_video_draw_string ("Hello, World!",
++                              font1, grub_video_map_rgb (255, 255, 0),
++                              view_x + xpos, view_y + ypos);
++
++      xpos +=3D grub_font_get_string_width (font1, s);
 +    }
 +
-+    public void setGlyphSelectionListener(GlyphSelectionListener listener)=
++  xpos =3D 300;
++  ypos =3D 450;
++  grub_video_draw_string (grub_font_get_name (font1),
++                          font1, grub_video_map_rgb (255, 255, 255),
++                          view_x + xpos, view_y + ypos);
++  ypos +=3D grub_font_get_descent (font1) + grub_font_get_ascent (font2) +=
+ 2;
++  grub_video_draw_string (grub_font_get_name (font2),
++                          font2, grub_video_map_rgb (255, 255, 255),
++                          view_x + xpos, view_y + ypos);
++  ypos +=3D grub_font_get_descent (font2) + grub_font_get_ascent (font3) +=
+ 2;
++  grub_video_draw_string (grub_font_get_name (font3),
++                          font3, grub_video_map_rgb (255, 255, 255),
++                          view_x + xpos, view_y + ypos);
++
++  grub_video_swap_buffers ();
++  grub_getkey ();
++  grub_video_restore ();
++  grub_errno =3D GRUB_ERR_NONE;
++}
++=0C
++
++/**
++ * Test bitmap scaling.
++ */
++static void
++scale_test (struct videotest_options *vt_opts)
++{
++  int mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
++  if (vt_opts->double_buffering)
++    mode_type |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
++  if (grub_video_setup (1024, 768, mode_type) !=3D GRUB_ERR_NONE)
++    return;
++
++  grub_errno =3D GRUB_ERR_NONE;
++  grub_video_rect_t view;
++  grub_video_get_viewport ((unsigned *) &view.x, (unsigned *) &view.y,
++                           (unsigned *) &view.width,
++                           (unsigned *) &view.height);
++
++  grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
++
++  grub_font_t font;
++  if (!(font =3D grub_font_get ("Helvetica 10")))
++    {
++      grub_video_restore ();
++      grub_error (GRUB_ERR_BAD_FONT, "No font loaded.");
++      return;
++    }
++
++  grub_video_color_t color;
++
++  int text_y =3D 0;
++  int text_height =3D 25;
++
++  color =3D grub_video_map_rgb (44, 44, 200);
++  grub_video_fill_rect (color, view.x, view.y, view.width, view.height);
++  color =3D grub_video_map_rgb (255, 255, 255);
++
++  grub_video_draw_string ("Loading image",
++                          font, color, 10, text_y +=3D text_height);
++
++  enum grub_video_bitmap_scale_method scale_method =3D
++    GRUB_VIDEO_BITMAP_SCALE_METHOD_BEST;
++  const char *bitmap_name =3D "/boot/grub/themes/winter/without-leaves.png=
+";
++  struct grub_video_bitmap *bitmap;
++  grub_video_bitmap_load (&bitmap, bitmap_name);
++  if (grub_errno !=3D GRUB_ERR_NONE)
++    {
++      grub_video_draw_string ("Error loading bitmap",
++                              font, color, 10, text_y +=3D text_height);
++    }
++  else
++    {
++      grub_video_draw_string ("Original image",
++                              font, color, 10, text_y +=3D text_height);
++      grub_video_blit_bitmap (bitmap, GRUB_VIDEO_BLIT_BLEND,
++                              400, text_y - 10,
++                              0, 0, grub_video_bitmap_get_width (bitmap),
++                              grub_video_bitmap_get_height (bitmap));
++
++      struct grub_video_bitmap *bitmap2;
++      if (grub_video_bitmap_create_scaled (&bitmap2, 40, 40,
++                                              bitmap,
++                                              scale_method)
++          !=3D GRUB_ERR_NONE)
++        {
++          grub_video_draw_string ("Error scaling down bitmap",
++                                  font, color, 10, text_y +=3D text_height=
+);
++        }
++      else
++        {
++          grub_video_draw_string ("Scaled down version",
++                                  font, color, 10, text_y +=3D text_height=
+);
++          grub_video_blit_bitmap (bitmap2, GRUB_VIDEO_BLIT_BLEND,
++                                  400, text_y + 100,
++                                  0, 0, grub_video_bitmap_get_width (bitma=
+p2),
++                                  grub_video_bitmap_get_height (bitmap2));
++          grub_video_bitmap_destroy (bitmap2);
++        }
++
++      struct grub_video_bitmap *bitmap3;
++      if (grub_video_bitmap_create_scaled (&bitmap3, 500, 300, bitmap,
++                                           scale_method)
++          !=3D GRUB_ERR_NONE)
++        {
++          grub_video_draw_string ("Error scaling up bitmap",
++                                  font, color, 10, text_y +=3D text_height=
+);
++        }
++      else
++        {
++          grub_video_draw_string ("Scaled up version",
++                                  font, color, 10, text_y +=3D text_height=
+);
++          grub_video_blit_bitmap (bitmap3, GRUB_VIDEO_BLIT_BLEND,
++                                  400, text_y + 50,
++                                  0, 0, grub_video_bitmap_get_width (bitma=
+p3),
++                                  grub_video_bitmap_get_height (bitmap3));
++          grub_video_bitmap_destroy (bitmap3);
++        }
++    }
++
++  grub_video_swap_buffers ();
++  grub_getkey ();
++  grub_video_bitmap_destroy (bitmap);
++  grub_video_restore ();
++}
++=0C
++
++/** Print a list of the available tests.  */
++static void list_tests (void);
++
++/**
++ * Video test command.  Takes an argument specifying the test to run.
++ */
++static grub_err_t
++grub_cmd_videotest (struct grub_arg_list *state, int argc, char **args)
++{
++  int i;
++  struct videotest_options vt_opts;
++  /* Pointer to the test function.  */
++  void (*test_func) (struct videotest_options *) =3D NULL;
++
++  vt_opts.test_time =3D
++    state[ARGINDEX_TEST_TIME].set
++    ? grub_strtoul (state[ARGINDEX_TEST_TIME].arg, 0, 0) : 0;
++  vt_opts.double_buffering =3D state[ARGINDEX_DOUBLE_BUF].set;
++
++  /* Parse command line arguments to determine the test to run.  */
++  for (i =3D 0; i < argc; i++)
++    {
++      char *arg =3D args[i];
++      if (grub_strcmp (arg, "list") =3D=3D 0)
++        {
++          list_tests ();
++          return GRUB_ERR_NONE;
++        }
++      else if (grub_strcmp (arg, "basic") =3D=3D 0)
++        {
++          test_func =3D basic_video_test;
++        }
++      else if (grub_strcmp (arg, "bench") =3D=3D 0)
++        {
++          test_func =3D benchmark_test;
++        }
++      else if (grub_strcmp (arg, "bitmaps") =3D=3D 0)
++        {
++          test_func =3D bitmap_demo;
++        }
++      else if (grub_strcmp (arg, "clock") =3D=3D 0)
++        {
++          test_func =3D clock_test;
++        }
++      else if (grub_strcmp (arg, "doublebuf") =3D=3D 0)
++        {
++          test_func =3D doublebuf_test;
++        }
++      else if (grub_strcmp (arg, "text") =3D=3D 0)
++        {
++          test_func =3D text_test;
++        }
++      else if (grub_strcmp (arg, "scale") =3D=3D 0)
++        {
++          test_func =3D scale_test;
++        }
++      else
++        {
++          grub_printf ("Error: Unknown test `%s'\n", arg);
++          grub_errno =3D GRUB_ERR_BAD_ARGUMENT;
++          return grub_errno;
++        }
++    }
++
++  if (test_func =3D=3D NULL)
++    {
++      grub_printf ("Usage: videotest TESTNAME    Run a test.\n");
++      grub_printf ("       videotest list        List available tests.\n");
++      grub_printf ("\n");
++      list_tests ();
++    }
++  else
++    {
++      test_func (&vt_opts);
++    }
++
+   return grub_errno;
+ }
+=20
+-GRUB_MOD_INIT(videotest)
++static void
++list_tests (void)
++{
++  grub_printf ("Available tests\n");
++  grub_printf ("=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D\n");
++  grub_printf ("basic       Basic video test with filled rectangles,\n");
++  grub_printf ("            offscreen rendering targets, some text.\n");
++  grub_printf ("bench       Run a performance benchmark.\n");
++  grub_printf ("bitmaps     Test generating and blitting bitmaps.\n");
++  grub_printf ("clock       Test time functions w/ animated progress bar.\=
+n");
++  grub_printf ("doublebuf   Test double buffering.\n");
++  grub_printf ("text        Test text rendering.\n");
++  grub_printf ("scale       Test image scaling.\n");
++  grub_printf ("\n");
++}
++
++
++GRUB_MOD_INIT (videotest)
  {
-+        this.glyphSelectionListener =3D listener;
-+    }
-+
-+    public Font getCharFont() {
-+        return charFont;
-+    }
-+
-+    public void setCharFont(Font font) {
-+        this.charFont =3D font;
-+        repaint();
-+    }
-+
-+    public int getZoom() {
-+        return zoom;
-+    }
-+
-+    public void setZoom(int zoom) {
-+        this.zoom =3D zoom;
-+        repaint();
-+    }
-+
-+    public int getStartingChar() {
-+        return startingChar;
-+    }
-+
-+    public void setStartingChar(int startingChar) {
-+        this.startingChar =3D startingChar;
-+        repaint();
-+    }
-+
-+    public int getCodePointForGlyphAt(Point p) {
-+        for (Rectangle rectangle : glyphLocations.keySet()) {
-+            if (rectangle.contains(p))
-+                return glyphLocations.get(rectangle);
-+        }
-+        return -1;
-+    }
-+
-+    protected void paintComponent(Graphics g) {
-+        glyphLocations.clear();
-+
-+        if (charFont =3D=3D null)
-+            return;
-+
-+        int w =3D getWidth();
-+        int h =3D getHeight();
-+        int maxCharWidth =3D charFont.getMaxCharWidth();
-+        int maxCharHeight =3D charFont.getMaxCharHeight();
-+        int space =3D 2;
-+        int charsPerRow =3D w / (maxCharWidth + space);
-+        int rows =3D h / (maxCharHeight + space);
-+
-+        Rectangle highlightBounds =3D null;
-+        int codePoint =3D startingChar;
-+        int y =3D 3 + charFont.getAscent();   // Point y to the baseline.
-+        for (int row =3D 0; row < rows; row++) {
-+            int x =3D 3;
-+            for (int col =3D 0; col < charsPerRow; col++) {
-+                Glyph glyph =3D charFont.getGlyph(codePoint);
-+
-+                if (glyph !=3D null) {
-+                    Rectangle charBounds =3D
-+                            CharView.drawGlyph(g, charFont, glyph, x, y, z=
-oom, getForeground());
-+                    // Expand the bounding box for a bigger clickable area.
-+                    final int boundsPad =3D 1;
-+                    charBounds.x -=3D boundsPad;
-+                    charBounds.y -=3D boundsPad;
-+                    charBounds.width +=3D 2 * boundsPad;
-+                    charBounds.height +=3D 2 * boundsPad;
-+                    glyphLocations.put(charBounds, codePoint);
-+                    if (mouseLocation !=3D null && charBounds.contains(mou=
-seLocation)) {
-+                        highlightBounds =3D charBounds;
-+                    }
-+                }
-+                x +=3D maxCharWidth + space;
-+                codePoint++;
-+            }
-+
-+            y +=3D maxCharHeight + space;
-+        }
-+
-+        if (highlightBounds !=3D null) {
-+            g.setColor(Color.blue);
-+            Graphics2D g2 =3D (Graphics2D) g;
-+            g2.setStroke(new BasicStroke(3f, BasicStroke.CAP_SQUARE, Basic=
-Stroke.JOIN_MITER, 2f));
-+            g2.draw(new Rectangle(highlightBounds.x - 2, highlightBounds.y=
- - 2,
-+                                  highlightBounds.width + 3, highlightBoun=
-ds.height + 3));
-+            g2.setStroke(new BasicStroke(1f));
-+        }
-+
-+    }
-+}
+   grub_register_command ("videotest",
+                          grub_cmd_videotest,
+                          GRUB_COMMAND_FLAG_BOTH,
+-                         "videotest",
+-                         "Test video subsystem",
+-                         0);
++                         "videotest TEST",
++                         "Run the specified video subsystem test.",
++                         arg_options);
+ }
+=20
+-GRUB_MOD_FINI(videotest)
++GRUB_MOD_FINI (videotest)
+ {
+   grub_unregister_command ("videotest");
+ }
 
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/CharStorageIn=
-fo.java'
---- util/fonttool/src/org/gnu/grub/fonttool/CharStorageInfo.java	1970-01-01=
- 00:00:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/CharStorageInfo.java	2008-09-01=
- 16:28:19 +0000
-@@ -0,0 +1,19 @@
-+package org.gnu.grub.fonttool;
-+
-+class CharStorageInfo {
-+    private final int codePoint;
-+    private final int fileOffset;
-+
-+    public CharStorageInfo(int codePoint, int fileOffset) {
-+        this.codePoint =3D codePoint;
-+        this.fileOffset =3D fileOffset;
-+    }
-+
-+    public int getCodePoint() {
-+        return codePoint;
-+    }
-+
-+    public int getFileOffset() {
-+        return fileOffset;
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/CharView.java'
---- util/fonttool/src/org/gnu/grub/fonttool/CharView.java	1970-01-01 00:00:=
-00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/CharView.java	2008-09-01 16:28:=
-19 +0000
-@@ -0,0 +1,101 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.awt.*;
-+import java.util.Formatter;
-+import javax.swing.*;
-+
-+public class CharView extends JComponent {
-+    private Font charFont =3D null;
-+    private Glyph glyph =3D null;
-+    private int zoom =3D 1;
-+
-+    public Font getCharFont() {
-+        return charFont;
-+    }
-+
-+    public void setCharFont(Font charFont) {
-+        this.charFont =3D charFont;
-+    }
-+
-+    public Glyph getGlyph() {
-+        return glyph;
-+    }
-+
-+    public void setGlyph(Glyph glyph) {
-+        this.glyph =3D glyph;
-+        repaint();
-+    }
-+
-+    public void setZoom(int zoom) {
-+        this.zoom =3D zoom;
-+    }
-+
-+    public Dimension getPreferredSize() {
-+        if (glyph =3D=3D null)
-+            return new Dimension(1, 1);
-+        return new Dimension(glyph.getWidth() * zoom, glyph.getHeight() * =
-zoom);
-+    }
-+
-+    protected void paintComponent(Graphics g) {
-+        if (glyph =3D=3D null) {
-+            // Draw a gray 'X' indicating no character selected.
-+            g.setColor(Color.gray);
-+            g.drawLine(0, 0, getWidth() - 1, getHeight() - 1);
-+            g.drawLine(getWidth(), 0, 0, getHeight() - 1);
-+            return;
-+        }
-+
-+        final int x0 =3D (getWidth() - glyph.getWidth() * zoom) / 2;
-+        final int y0 =3D getHeight() / 2;
-+        drawGlyph(g, charFont, glyph, x0, y0, zoom, getForeground());
-+
-+        g.setFont(new java.awt.Font("SansSerif", java.awt.Font.PLAIN, 12));
-+        FontMetrics fm =3D g.getFontMetrics();
-+        Formatter f =3D new Formatter();
-+        f.format("U+%04X", glyph.getCodePoint());
-+        String str =3D f.toString();
-+        g.drawString(str,
-+                     (getWidth() - fm.stringWidth(str)) / 2,
-+                     getHeight() - fm.getHeight());
-+    }
-+
-+    /**
-+     * Draw the specified glyph with its baseline at y0 and the horizontal
-+     * start at x0.
-+     */
-+    static Rectangle drawGlyph(Graphics g, Font font, Glyph glyph, int sta=
-rtX, int baselineY, int zoom, Color fg) {
-+        // Adjust (x0, y0) so that it puts the bitmap at the right locatio=
-n.
-+        final int offsetX =3D zoom * glyph.getBbox();
-+        final int offsetY =3D zoom * glyph.getBboy();
-+        final int bitmapLeft =3D startX + offsetX;
-+        final int bitmapBottom =3D baselineY - offsetY;
-+        final int bitmapTop =3D bitmapBottom - zoom * glyph.getHeight();
-+
-+        // Draw a gray box around the glyph bounds.
-+        g.setColor(Color.lightGray);
-+        g.drawRect(bitmapLeft - 1, bitmapTop - 1,
-+                   glyph.getWidth() * zoom + 1, zoom * glyph.getHeight() +=
- 1);
-+
-+        // Draw the baseline
-+        g.setColor(new Color(110, 110, 255));
-+        g.drawLine(startX, baselineY, startX + zoom * glyph.getDeviceWidth=
-(), baselineY);
-+
-+        // Draw the glyph.
-+        g.setColor(fg);
-+        byte[] bitmap =3D glyph.getBitmap();
-+        int bitIndex =3D 0;
-+        for (int y =3D 0; y < glyph.getHeight(); y++) {
-+            for (int x =3D 0; x < glyph.getWidth(); x++, bitIndex++) {
-+                int byteIndex =3D bitIndex / 8;
-+                int bitShift =3D bitIndex % 8;
-+                byte b =3D bitmap[byteIndex];
-+                boolean bitValue =3D (b & (0x80 >>> bitShift)) !=3D 0;
-+                if (bitValue) {
-+                    g.fillRect(bitmapLeft + x * zoom, bitmapTop + y * zoom=
-, zoom, zoom);
-+                }
-+            }
-+        }
-+
-+        return new Rectangle(bitmapLeft, bitmapTop, zoom * glyph.getWidth(=
-), zoom * glyph.getHeight());
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/Converter.jav=
-a'
---- util/fonttool/src/org/gnu/grub/fonttool/Converter.java	1970-01-01 00:00=
-:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/Converter.java	2008-09-01 16:28=
-:19 +0000
-@@ -0,0 +1,78 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.io.IOException;
-+
-+/**
-+ * Program to convert BDF fonts into PFF2 fonts for use with GRUB.
-+ */
-+public class Converter {
-+    public static void main(String[] args) {
-+        if (args.length < 1) {
-+            printUsageAndExit();
-+        }
-+
-+        String in =3D null;
-+        String out =3D null;
-+
-+        try {
-+            for (String arg : args) {
-+                if (arg.startsWith("--")) {
-+                    String option;
-+                    String value;
-+                    int equalsPos =3D arg.indexOf('=3D');
-+                    if (equalsPos < 0) {
-+                        option =3D arg.substring(2);
-+                        value =3D null;
-+                    } else {
-+                        option =3D arg.substring(2, equalsPos);
-+                        value =3D arg.substring(equalsPos + 1);
-+                    }
-+
-+                    if ("in".equals(option)) {
-+                        if (value =3D=3D null)
-+                            throw new CommandLineException(option + " opti=
-on requires a value.");
-+                        in =3D value;
-+                    } else if ("out".equals(option)) {
-+                        if (value =3D=3D null)
-+                            throw new CommandLineException(option + " opti=
-on requires a value.");
-+                        out =3D value;
-+                    }
-+                } else {
-+                    throw new CommandLineException("Non-option argument `"=
- + arg + "'.");
-+                }
-+            }
-+            if (in =3D=3D null || out =3D=3D null) {
-+                throw new CommandLineException("Both --in=3DX and --out=3D=
-Y must be specified.");
-+            }
-+        } catch (CommandLineException e) {
-+            System.err.println("Error: " + e.getMessage());
-+            System.exit(1);
-+        }
-+
-+        try {
-+            // Read BDF.
-+            Font font =3D BDFLoader.loadFontFile(in);
-+
-+            // Write PFF2.
-+            new PFF2Writer(out).writeFont(font);
-+        } catch (IOException e) {
-+            System.err.println("I/O error converting font: " + e);
-+            e.printStackTrace();
-+            System.exit(1);
-+        }
-+    }
-+
-+    private static class CommandLineException extends Exception {
-+        public CommandLineException(String message) {
-+            super(message);
-+        }
-+    }
-+
-+    private static void printUsageAndExit() {
-+        System.err.println("GNU GRUB Font Conversion Tool");
-+        System.err.println();
-+        System.err.println("Usage: Converter --in=3DIN.bdf --out=3DOUT.pf2=
-");
-+        System.err.println();
-+        System.exit(1);
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/FileFormatExc=
-eption.java'
---- util/fonttool/src/org/gnu/grub/fonttool/FileFormatException.java	1970-0=
-1-01 00:00:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/FileFormatException.java	2008-0=
-9-01 16:28:19 +0000
-@@ -0,0 +1,9 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.io.IOException;
-+
-+public class FileFormatException extends IOException {
-+    public FileFormatException(String msg) {
-+        super(msg);
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/Font.java'
---- util/fonttool/src/org/gnu/grub/fonttool/Font.java	1970-01-01 00:00:00 +=
-0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/Font.java	2008-09-01 16:28:19 +=
-0000
-@@ -0,0 +1,106 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.util.TreeMap;
-+
-+public class Font {
-+    public static final int UNKNOWN_POINT_SIZE =3D -1;
-+
-+    private TreeMap<Integer, Glyph> glyphs;
-+    private String family;
-+    private boolean bold;
-+    private boolean italic;
-+    private int pointSize;
-+    private int maxCharWidth;
-+    private int maxCharHeight;
-+    private int ascent;
-+    private int descent;
-+
-+    public Font() {
-+        glyphs =3D new TreeMap<Integer, Glyph>();
-+    }
-+
-+    public String getFamily() {
-+        return family;
-+    }
-+
-+    public void setFamily(String family) {
-+        this.family =3D family;
-+    }
-+
-+    public boolean isBold() {
-+        return bold;
-+    }
-+
-+    public void setBold(boolean bold) {
-+        this.bold =3D bold;
-+    }
-+
-+    public boolean isItalic() {
-+        return italic;
-+    }
-+
-+    public void setItalic(boolean italic) {
-+        this.italic =3D italic;
-+    }
-+
-+    public int getPointSize() {
-+        return pointSize;
-+    }
-+
-+    public void setPointSize(int pointSize) {
-+        this.pointSize =3D pointSize;
-+    }
-+
-+    public int getMaxCharWidth() {
-+        return maxCharWidth;
-+    }
-+
-+    public void setMaxCharWidth(int maxCharWidth) {
-+        this.maxCharWidth =3D maxCharWidth;
-+    }
-+
-+    public int getMaxCharHeight() {
-+        return maxCharHeight;
-+    }
-+
-+    public void setMaxCharHeight(int maxCharHeight) {
-+        this.maxCharHeight =3D maxCharHeight;
-+    }
-+
-+    public int getAscent() {
-+        return ascent;
-+    }
-+
-+    public void setAscent(int ascent) {
-+        this.ascent =3D ascent;
-+    }
-+
-+    public int getDescent() {
-+        return descent;
-+    }
-+
-+    public void setDescent(int descent) {
-+        this.descent =3D descent;
-+    }
-+
-+    public void putGlyph(int codePoint, Glyph glyph) {
-+        glyphs.put(codePoint, glyph);
-+    }
-+
-+    public TreeMap<Integer, Glyph> getGlyphs() {
-+        return glyphs;
-+    }
-+
-+    public Glyph getGlyph(int codePoint) {
-+        return glyphs.get(codePoint);
-+    }
-+
-+    public String getStandardName() {
-+        StringBuilder name =3D new StringBuilder(getFamily());
-+        if (isBold()) name.append(" Bold");
-+        if (isItalic()) name.append(" Italic");
-+        name.append(' ');
-+        name.append(getPointSize());
-+        return name.toString();
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/Glyph.java'
---- util/fonttool/src/org/gnu/grub/fonttool/Glyph.java	1970-01-01 00:00:00 =
-+0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/Glyph.java	2008-09-01 16:28:19 =
-+0000
-@@ -0,0 +1,83 @@
-+package org.gnu.grub.fonttool;
-+
-+public class Glyph {
-+    private final int codePoint;
-+    private final int width;
-+    private final int height;
-+
-+    // These define the amounts to shift the character bitmap by
-+    // before drawing it.  See
-+    //    http://www.adobe.com/devnet/font/pdfs/5005.BDF_Spec.pdf
-+    // and
-+    //    http://www.linuxbabble.com/documentation/x/bdf/
-+    // for explanatory figures.
-+    private final int bbox;
-+    private final int bboy;
-+
-+    // Number of pixels to advance horizontally from this character's orig=
-in
-+    // to the origin of the next character.
-+    private final int deviceWidth;
-+
-+    // Row-major order, no padding.  Rows can break within a byte.
-+    // MSb is first (leftmost/uppermost) pixel.
-+    private final byte[] bitmap;
-+
-+    public Glyph(int codePoint, int width, int height, int bbox, int bboy,=
- int deviceWidth) {
-+        this(codePoint, width, height, bbox, bboy, deviceWidth,
-+             new byte[(width * height + 7) / 8]);
-+    }
-+
-+    public Glyph(int codePoint, int width, int height,
-+                 int bbox, int bboy, int deviceWidth,
-+                 byte[] bitmap) {
-+        this.codePoint =3D codePoint;
-+        this.width =3D width;
-+        this.height =3D height;
-+        this.bboy =3D bboy;
-+        this.bbox =3D bbox;
-+        this.deviceWidth =3D deviceWidth;
-+        this.bitmap =3D bitmap;
-+    }
-+
-+    public void setPixel(int x, int y, boolean value) {
-+        if (x < 0 || y < 0 || x >=3D width || y >=3D height)
-+            throw new IllegalArgumentException(
-+                    "Invalid pixel location (" + x + ", " + y + ") for "
-+                    + width + "x" + height + " glyph");
-+
-+        int bitIndex =3D y * width + x;
-+        int byteIndex =3D bitIndex / 8;
-+        int bitPos =3D bitIndex % 8;
-+        int v =3D value ? 0x80 >>> bitPos : 0;
-+        int mask =3D ~(0x80 >>> bitPos);
-+        bitmap[byteIndex] =3D (byte) ((bitmap[byteIndex] & mask) | v);
-+    }
-+
-+    public int getCodePoint() {
-+        return codePoint;
-+    }
-+
-+    public int getWidth() {
-+        return width;
-+    }
-+
-+    public int getHeight() {
-+        return height;
-+    }
-+
-+    public int getBbox() {
-+        return bbox;
-+    }
-+
-+    public int getBboy() {
-+        return bboy;
-+    }
-+
-+    public int getDeviceWidth() {
-+        return deviceWidth;
-+    }
-+
-+    public byte[] getBitmap() {
-+        return bitmap;
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.ja=
-va'
---- util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java	1970-01-01 00:0=
-0:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java	2008-09-01 16:2=
-8:19 +0000
-@@ -0,0 +1,203 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.io.EOFException;
-+import java.io.FileNotFoundException;
-+import java.io.IOException;
-+import java.io.RandomAccessFile;
-+import java.nio.charset.Charset;
-+
-+/**
-+ * Load a PFF2 font completely into memory as an instance of Font.
-+ */
-+public class PFF2Loader {
-+    private static final int debug
-+            =3D Integer.parseInt(System.getProperty("fonttool.debug", "0")=
-);
-+
-+    private RandomAccessFile f;
-+    private Font font;
-+
-+    private PFF2Loader(String filename) throws FileNotFoundException {
-+        f =3D new RandomAccessFile(filename, "r");
-+        font =3D new Font();
-+    }
-+
-+    public static boolean isPFF2File(String filename) {
-+        RandomAccessFile f =3D null;
-+        boolean isFont =3D false;
-+        try {
-+            f =3D new RandomAccessFile(filename, "r");
-+            byte[] sectionNameBytes =3D new byte[4];
-+            f.readFully(sectionNameBytes);
-+            String sectionName =3D new String(sectionNameBytes, "US-ASCII"=
-);
-+            if (sectionName.equals(PFF2Sections.FILE)) {
-+                final String expectedType =3D "PFF2";
-+                int len =3D f.readInt();
-+                if (len =3D=3D expectedType.length()) {
-+                    byte[] typeBytes =3D new byte[len];
-+                    f.readFully(typeBytes);
-+                    String type =3D new String(typeBytes, "US-ASCII");
-+                    if (type.equals(expectedType)) {
-+                        isFont =3D true;
-+                    }
-+                }
-+            }
-+            f.close();
-+        } catch (IOException e) {
-+            if (f !=3D null) {
-+                try {
-+                    f.close();
-+                } catch (IOException e1) {
-+                    // Ignore.
-+                }
-+            }
-+        }
-+
-+        return isFont;
-+    }
-+
-+    public static Font loadFontFile(String filename) throws IOException {
-+        PFF2Loader loader =3D new PFF2Loader(filename);
-+        loader.loadFont();
-+        return loader.getFont();
-+    }
-+
-+    private void loadFont() throws IOException {
-+        String s;
-+        s =3D openSection();
-+        if (!PFF2Sections.FILE.equals(s))
-+            throw new FileFormatException(
-+                    "First PFF2 section must be FILE but is `" + s + "'.");
-+
-+        s =3D readCompleteSectionAsString();
-+        if (!"PFF2".equals(s))
-+            throw new FileFormatException("Unsupported file type `" + s + =
-"'.");
-+
-+        font.setFamily("Unnamed");
-+        font.setPointSize(Font.UNKNOWN_POINT_SIZE);
-+        try {
-+            if (debug >=3D 1) System.out.println("Loading font information=
-...");
-+            boolean doneLoadingInfo =3D false;
-+            while (!doneLoadingInfo) {
-+                s =3D openSection();
-+                int sectionLength =3D f.readInt();
-+                if (debug >=3D 2)
-+                    System.out.println("Section: " + s + " length: " + sec=
-tionLength);
-+                if (s.equals(PFF2Sections.MAX_CHAR_WIDTH)) {
-+                    int maxCharWidth =3D readSectionContentsAsUShort(secti=
-onLength);
-+                    font.setMaxCharWidth(maxCharWidth);
-+                } else if (s.equals(PFF2Sections.MAX_CHAR_HEIGHT)) {
-+                    int maxCharHeight =3D readSectionContentsAsUShort(sect=
-ionLength);
-+                    font.setMaxCharHeight(maxCharHeight);
-+                } else if (s.equals(PFF2Sections.FONT_POINT_SIZE)) {
-+                    int pointSize =3D readSectionContentsAsUShort(sectionL=
-ength);
-+                    font.setPointSize(pointSize);
-+                } else if (s.equals(PFF2Sections.FONT_ASCENT)) {
-+                    int ascent =3D readSectionContentsAsUShort(sectionLeng=
-th);
-+                    font.setAscent(ascent);
-+                } else if (s.equals(PFF2Sections.FONT_DESCENT)) {
-+                    int descent =3D readSectionContentsAsUShort(sectionLen=
-gth);
-+                    font.setDescent(descent);
-+                } else if (s.equals(PFF2Sections.FONT_NAME)) {
-+                    String fontName =3D readSectionContentsAsString(sectio=
-nLength);
-+                    if (debug >=3D 1)
-+                        System.out.println("Loaded font: " + fontName);
-+                } else if (s.equals(PFF2Sections.FONT_FAMILY)) {
-+                    font.setFamily(readSectionContentsAsString(sectionLeng=
-th));
-+                } else if (s.equals(PFF2Sections.FONT_WEIGHT)) {
-+                    String weightString =3D readSectionContentsAsString(se=
-ctionLength);
-+                    font.setBold(weightString.equalsIgnoreCase("bold"));
-+                } else if (s.equals(PFF2Sections.FONT_SLANT)) {
-+                    String slantString =3D readSectionContentsAsString(sec=
-tionLength);
-+                    font.setItalic(slantString.equalsIgnoreCase("italic"));
-+                } else if (s.equals(PFF2Sections.CHAR_INDEX)) {
-+                    loadCharsFromIndex(sectionLength);
-+                } else if (s.equals(PFF2Sections.REMAINDER_IS_DATA)) {
-+                    doneLoadingInfo =3D true;
-+                } else {
-+                    // If the section is not handled, then we just skip it.
-+                    if (f.skipBytes(sectionLength) !=3D sectionLength) {
-+                        System.err.println("Warning: Could not skip "
-+                                           + sectionLength
-+                                           + " bytes for section `" + s + =
-"'.");
-+                    }
-+                }
-+            }
-+        } catch (EOFException eofException) {
-+            // End of file; done reading font.
-+        }
-+        f.close();
-+    }
-+
-+    private void loadCharsFromIndex(int sectionLength) throws IOException {
-+        long indexSectionEnd =3D f.getFilePointer() + sectionLength;
-+        try {
-+            while (f.getFilePointer() < indexSectionEnd) {
-+                int codePoint =3D f.readInt();
-+                int storageFlags =3D f.readUnsignedByte();
-+                int offset =3D f.readInt();
-+
-+                if ((storageFlags & 0x07) =3D=3D 0) {
-+                    Glyph g =3D loadUncompressedGlyph(codePoint, offset);
-+                    font.putGlyph(codePoint, g);
-+                }
-+            }
-+        } catch (EOFException eofException) {
-+            // End of file; simple return.
-+        }
-+    }
-+
-+    private Glyph loadUncompressedGlyph(int codePoint, int fileOffset) thr=
-ows IOException {
-+        if (debug >=3D 3)
-+            System.out.printf("Loading uncompressed glyph U+%04X at %d%n",=
- codePoint, fileOffset);
-+
-+        long savedPos =3D f.getFilePointer();
-+
-+        f.seek(fileOffset);
-+        int width =3D f.readUnsignedShort();
-+        int height =3D f.readUnsignedShort();
-+        int offsetX =3D f.readShort();
-+        int offsetY =3D f.readShort();
-+        int deviceWidth =3D f.readShort();
-+        if (debug >=3D 3) System.out.println("  Size=3D" + width + "x" + h=
-eight
-+                                           + " offset=3D(" + offsetX + ", =
-" + offsetY
-+                                           + ") dWidth=3D" + deviceWidth);
-+        byte[] bitmap =3D new byte[(width * height + 7) / 8];
-+        f.readFully(bitmap);
-+
-+        f.seek(savedPos);
-+        return new Glyph(codePoint, width, height,
-+                         offsetX, offsetY, deviceWidth, bitmap);
-+    }
-+
-+    private int readSectionContentsAsUShort(int sectionLength) throws IOEx=
-ception {
-+        if (sectionLength !=3D 2)
-+            throw new FileFormatException(
-+                    "For uint16 section, expected 2 bytes but length is "
-+                    + sectionLength + ".");
-+        return f.readUnsignedShort();
-+    }
-+
-+    private String openSection() throws IOException {
-+        byte[] b =3D new byte[4];
-+        f.readFully(b);
-+        return new String(b, Charset.forName("US-ASCII"));
-+    }
-+
-+    private String readCompleteSectionAsString() throws IOException {
-+        int n =3D f.readInt();
-+        return readSectionContentsAsString(n);
-+    }
-+
-+    private String readSectionContentsAsString(int n) throws IOException {
-+        StringBuilder buf =3D new StringBuilder();
-+        while (n-- !=3D 0) {
-+            char c =3D (char) (f.readByte() & 0xFF);
-+            buf.append(c);
-+        }
-+        return buf.toString();
-+    }
-+
-+    public Font getFont() {
-+        return font;
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/PFF2Sections.=
-java'
---- util/fonttool/src/org/gnu/grub/fonttool/PFF2Sections.java	1970-01-01 00=
-:00:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/PFF2Sections.java	2008-09-01 16=
-:28:19 +0000
-@@ -0,0 +1,19 @@
-+package org.gnu.grub.fonttool;
-+
-+/**
-+ * Section name constants for the PFF2 file format.
-+ */
-+public class PFF2Sections {
-+    static final String FILE =3D "FILE";
-+    static final String FONT_NAME =3D "NAME";
-+    static final String FONT_FAMILY =3D "FAMI";
-+    static final String FONT_WEIGHT =3D "WEIG";
-+    static final String FONT_SLANT =3D "SLAN";
-+    static final String FONT_POINT_SIZE =3D "PTSZ";
-+    static final String MAX_CHAR_WIDTH =3D "MAXW";
-+    static final String MAX_CHAR_HEIGHT =3D "MAXH";
-+    static final String FONT_ASCENT =3D "ASCE";
-+    static final String FONT_DESCENT =3D "DESC";
-+    static final String CHAR_INDEX =3D "CHIX";
-+    static final String REMAINDER_IS_DATA =3D "DATA";
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/PFF2Writer.ja=
-va'
---- util/fonttool/src/org/gnu/grub/fonttool/PFF2Writer.java	1970-01-01 00:0=
-0:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/PFF2Writer.java	2008-09-01 16:2=
-8:19 +0000
-@@ -0,0 +1,133 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.io.FileNotFoundException;
-+import java.io.IOException;
-+import java.io.RandomAccessFile;
-+
-+// TODO Add DEFLATE compressed blocks of characters.
-+public class PFF2Writer {
-+    private RandomAccessFile f;
-+    private String currentSection;
-+    private long currentSectionStart;
-+
-+    public PFF2Writer(String filename) throws FileNotFoundException {
-+        this.f =3D new RandomAccessFile(filename, "rw");
-+        this.currentSection =3D null;
-+        this.currentSectionStart =3D -1;
-+    }
-+
-+    public void writeFont(Font font) throws IOException {
-+        // Write file type ID header.
-+        writeSection(PFF2Sections.FILE, "PFF2");
-+
-+        writeSection(PFF2Sections.FONT_NAME, font.getStandardName());
-+        writeSection(PFF2Sections.FONT_FAMILY, font.getFamily());
-+        writeSection(PFF2Sections.FONT_WEIGHT, font.isBold() ? "bold" : "n=
-ormal");
-+        writeSection(PFF2Sections.FONT_SLANT, font.isItalic() ? "italic" :=
- "normal");
-+        if (font.getPointSize() !=3D Font.UNKNOWN_POINT_SIZE)
-+            writeShortSection(PFF2Sections.FONT_POINT_SIZE, font.getPointS=
-ize());
-+
-+        // Construct character definitions.
-+        CharDefs charDefs =3D new CharDefs(font);
-+        charDefs.buildDefinitions();
-+
-+        // Write max character width and height metrics.
-+        writeShortSection(PFF2Sections.MAX_CHAR_WIDTH, charDefs.getMaxChar=
-Width());
-+        writeShortSection(PFF2Sections.MAX_CHAR_HEIGHT, charDefs.getMaxCha=
-rHeight());
-+        writeShortSection(PFF2Sections.FONT_ASCENT, font.getAscent());
-+        writeShortSection(PFF2Sections.FONT_DESCENT, font.getDescent());
-+
-+        // Write character index with pointers to the character definition=
-s.
-+        beginSection(PFF2Sections.CHAR_INDEX);
-+
-+        // Determine the size of the index, so we can properly refer to the
-+        // character definition offset in the index.  The actual number of
-+        // bytes written is compared to the calculated value to ensure we
-+        // are correct.
-+        final int indexStart =3D (int) f.getFilePointer();
-+        final int calculatedIndexLength =3D
-+                font.getGlyphs().size() * (4 + 1 + 4);
-+        final int charDefStart =3D indexStart + calculatedIndexLength + 8;
-+
-+        for (CharStorageInfo storageInfo : charDefs.getCharIndex().values(=
-)) {
-+            f.writeInt(storageInfo.getCodePoint());
-+            f.writeByte(0);   // Storage flags: bits 1..0 =3D 00b : uncomp=
-ressed.
-+            f.writeInt(charDefStart + storageInfo.getFileOffset());
-+        }
-+
-+        final int indexEnd =3D (int) f.getFilePointer();
-+        if (indexEnd - indexStart !=3D calculatedIndexLength) {
-+            throw new RuntimeException("Incorrect index length calculated,=
- calc=3D"
-+                                       + calculatedIndexLength
-+                                       + " actual=3D" + (indexEnd - indexS=
-tart));
-+        }
-+        endSection(PFF2Sections.CHAR_INDEX);
-+
-+        f.writeBytes(PFF2Sections.REMAINDER_IS_DATA);
-+        f.writeInt(-1);     // Data takes up the rest of the file.
-+        f.write(charDefs.getDefinitionData());
-+
-+        f.close();
-+    }
-+
-+    private void beginSection(String sectionName) throws IOException {
-+        verifyOkToBeginSection(sectionName);
-+
-+        f.writeBytes(sectionName);
-+        f.writeInt(-1);     // Placeholder for the section length.
-+        currentSection =3D sectionName;
-+        currentSectionStart =3D f.getFilePointer();
-+    }
-+
-+    private void endSection(String sectionName) throws IOException {
-+        verifyOkToEndSection(sectionName);
-+
-+        long sectionEnd =3D f.getFilePointer();
-+        long sectionLength =3D sectionEnd - currentSectionStart;
-+        f.seek(currentSectionStart - 4);
-+        f.writeInt((int) sectionLength);
-+        f.seek(sectionEnd);
-+        currentSection =3D null;
-+        currentSectionStart =3D -1;
-+    }
-+
-+    private void verifyOkToBeginSection(String sectionName) {
-+        if (sectionName.length() !=3D 4)
-+            throw new IllegalArgumentException(
-+                    "Section names must be 4 characters: `" + sectionName =
-+ "'.");
-+        if (currentSection !=3D null)
-+            throw new IllegalStateException(
-+                    "Attempt to start `" + sectionName
-+                    + "' section before ending the previous section `"
-+                    + currentSection + "'.");
-+    }
-+
-+    private void verifyOkToEndSection(String sectionName) {
-+        if (sectionName.length() !=3D 4)
-+            throw new IllegalStateException("Invalid section name '" + sec=
-tionName
-+                                            + "'; must be 4 characters.");
-+        if (currentSection =3D=3D null)
-+            throw new IllegalStateException(
-+                    "Attempt to end section `" + sectionName
-+                    + "' when no section active.");
-+        if (!sectionName.equals(currentSection))
-+            throw new IllegalStateException(
-+                    "Attempt to end `" + sectionName
-+                    + "' section during active section `"
-+                    + currentSection + "'.");
-+    }
-+
-+    private void writeSection(String sectionName, String contents) throws =
-IOException {
-+        verifyOkToBeginSection(sectionName);
-+        f.writeBytes(sectionName);
-+        f.writeInt(contents.length());
-+        f.writeBytes(contents);
-+    }
-+
-+    private void writeShortSection(String sectionName, int value) throws I=
-OException {
-+        verifyOkToBeginSection(sectionName);
-+        f.writeBytes(sectionName);
-+        f.writeInt(2);
-+        f.writeShort(value);
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/Viewer.java'
---- util/fonttool/src/org/gnu/grub/fonttool/Viewer.java	1970-01-01 00:00:00=
- +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/Viewer.java	2008-09-01 16:28:19=
- +0000
-@@ -0,0 +1,135 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.io.File;
-+import java.io.IOException;
-+import javax.swing.*;
-+
-+/**
-+ * Program to view fonts.
-+ * <p/>
-+ * Supports PFF2 and BDF format font files.
-+ */
-+public class Viewer {
-+    public static void main(String[] args) {
-+        if (args.length < 1) {
-+            printUsageAndExit();
-+        }
-+
-+        boolean verbose =3D false;
-+        String format =3D null;
-+        String filename =3D null;
-+
-+        try {
-+            for (String arg : args) {
-+                if (arg.startsWith("--")) {
-+                    String option;
-+                    String value;
-+                    int equalsPos =3D arg.indexOf('=3D');
-+                    if (equalsPos < 0) {
-+                        option =3D arg.substring(2);
-+                        value =3D null;
-+                    } else {
-+                        option =3D arg.substring(2, equalsPos);
-+                        value =3D arg.substring(equalsPos + 1);
-+                    }
-+
-+                    if ("format".equals(option)) {
-+                        if (value =3D=3D null)
-+                            throw new CommandLineException(option + " opti=
-on requires a value.");
-+                        format =3D value;
-+                    } else if ("verbose".equals(option)) {
-+                        verbose =3D true;
-+                    }
-+                } else {
-+                    if (filename =3D=3D null) {
-+                        filename =3D arg;
-+                    } else {
-+                        throw new CommandLineException(
-+                                "Extra argument after filename: `" + arg +=
- "'.");
-+                    }
-+                }
-+            }
-+            if (filename =3D=3D null) {
-+                throw new CommandLineException("A filename must be specifi=
-ed.");
-+            }
-+            if (!(format =3D=3D null || "bdf".equals(format) || "pff2".equ=
-als(format))) {
-+                throw new CommandLineException("Invalid format: must be `b=
-df' or `pff2'.");
-+            }
-+        } catch (CommandLineException e) {
-+            System.err.println("Error: " + e.getMessage());
-+            System.exit(1);
-+        }
-+
-+        if (!new File(filename).exists()) {
-+            System.err.println("Error: File `" + filename + "' not found."=
-);
-+            System.exit(1);
-+        }
-+
-+        if (format =3D=3D null) {
-+            // Autodetect the format.
-+            if (PFF2Loader.isPFF2File(filename))
-+                format =3D "pff2";
-+            else if (BDFLoader.isBDFFile(filename))
-+                format =3D "bdf";
-+            else {
-+                System.err.println("Error: Unable to detect font file form=
-at " +
-+                                   "for `" + filename + "'.");
-+                System.exit(1);
-+            }
-+            if (verbose)
-+                System.out.println("Detected file format `" + format + "'.=
-");
-+        }
-+
-+        Font font =3D null;
-+        try {
-+            if ("bdf".equals(format)) {
-+                if (verbose)
-+                    System.out.println("Loading BDF font.");
-+                font =3D BDFLoader.loadFontFile(filename);
-+            } else if ("pff2".equals(format)) {
-+                if (verbose)
-+                    System.out.println("Loading PFF2 font.");
-+                font =3D PFF2Loader.loadFontFile(filename);
-+            } else {
-+                System.err.println("Error: Bad format `" + format + "'");
-+                System.exit(1);
-+            }
-+        } catch (IOException e) {
-+            System.err.println("I/O error loading font: " + e);
-+            e.printStackTrace();
-+            System.exit(1);
-+        }
-+
-+        if (font =3D=3D null) {
-+            System.err.println("Error: Font not loaded.");
-+            System.exit(1);
-+        }
-+
-+        if (verbose) {
-+            System.out.println("Loaded font: '" + font.getStandardName() +=
- "'");
-+        }
-+
-+        ViewerFrame f =3D new ViewerFrame(font);
-+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-+        f.setLocationRelativeTo(null);   // Center the frame on screen.
-+        f.setVisible(true);
-+    }
-+
-+    private static class CommandLineException extends Exception {
-+        public CommandLineException(String message) {
-+            super(message);
-+        }
-+    }
-+
-+    private static void printUsageAndExit() {
-+        System.err.println("GNU GRUB Font Viewer");
-+        System.err.println();
-+        System.err.println("Usage: Viewer [--format=3DFORMAT] FILE");
-+        System.err.println("    --format=3Dbdf   The font is in BDF format=
-.");
-+        System.err.println("    --format=3Dpff2  The font is in PFF2 forma=
-t.");
-+        System.err.println("  If no --format option is given, the type wil=
-l be");
-+        System.err.println("  automatically detected.");
-+        System.err.println();
-+        System.exit(1);
-+    }
-+}
-
-=3D=3D=3D added file 'util/fonttool/src/org/gnu/grub/fonttool/ViewerFrame.j=
-ava'
---- util/fonttool/src/org/gnu/grub/fonttool/ViewerFrame.java	1970-01-01 00:=
-00:00 +0000
-+++ util/fonttool/src/org/gnu/grub/fonttool/ViewerFrame.java	2008-09-01 16:=
-28:19 +0000
-@@ -0,0 +1,61 @@
-+package org.gnu.grub.fonttool;
-+
-+import java.awt.*;
-+import javax.swing.*;
-+import javax.swing.border.BevelBorder;
-+import javax.swing.event.ChangeEvent;
-+import javax.swing.event.ChangeListener;
-+
-+public class ViewerFrame extends JFrame {
-+    private final Font font;
-+
-+    private JLabel startingCodePointLabel;
-+    private JSlider startingCodePointSlider;
-+    private CharMatrix charMatrix;
-+    private CharView charView;
-+    private JLabel statusBar;
-+
-+    public ViewerFrame(Font font) {
-+        this.font =3D font;
-+
-+        createComponents();
-+        buildUI();
-+        setSize(800, 600);
-+    }
-+
-+    private void createComponents() {
-+        startingCodePointLabel =3D new JLabel("Starting Code Point");
-+        startingCodePointSlider =3D new JSlider(JSlider.HORIZONTAL, 0, 655=
-35, 0);
-+        startingCodePointSlider.addChangeListener(new ChangeListener() {
-+            public void stateChanged(ChangeEvent e) {
-+                charMatrix.setStartingChar(startingCodePointSlider.getValu=
-e());
-+            }
-+        });
-+        charMatrix =3D new CharMatrix();
-+        charMatrix.setCharFont(font);
-+        charMatrix.setGlyphSelectionListener(new CharMatrix.GlyphSelection=
-Listener() {
-+            public void glyphSelected(int codePoint) {
-+                charView.setGlyph(font.getGlyph(codePoint));
-+            }
-+        });
-+        charView =3D new CharView();
-+        charView.setZoom(3);
-+        charView.setBorder(new BevelBorder(BevelBorder.RAISED));
-+        statusBar =3D new JLabel();
-+    }
-+
-+    private void buildUI() {
-+        JComponent topPanel =3D Box.createVerticalBox();
-+        topPanel.add(startingCodePointLabel);
-+        topPanel.add(startingCodePointSlider);
-+
-+        JComponent charPanel =3D new JPanel(new GridLayout(2, 1));
-+        charPanel.add(charMatrix);
-+        charPanel.add(charView);
-+
-+        setLayout(new BorderLayout());
-+        add(topPanel, BorderLayout.NORTH);
-+        add(charPanel, BorderLayout.CENTER);
-+        add(statusBar, BorderLayout.SOUTH);
-+    }
-+}
-
-=3D=3D=3D added directory 'util/fonttool/test'
-=3D=3D=3D added directory 'util/fonttool/test/org'
-=3D=3D=3D added directory 'util/fonttool/test/org/gnu'
-=3D=3D=3D added directory 'util/fonttool/test/org/gnu/grub'
-=3D=3D=3D added directory 'util/fonttool/test/org/gnu/grub/fonttool'
-=3D=3D=3D added file 'util/fonttool/test/org/gnu/grub/fonttool/TestGlyph.ja=
-va'
---- util/fonttool/test/org/gnu/grub/fonttool/TestGlyph.java	1970-01-01 00:0=
-0:00 +0000
-+++ util/fonttool/test/org/gnu/grub/fonttool/TestGlyph.java	2008-09-01 16:2=
-8:19 +0000
-@@ -0,0 +1,110 @@
-+package org.gnu.grub.fonttool;
-+
-+import org.junit.Assert;
-+import org.junit.Test;
-+
-+public class TestGlyph {
-+    @Test
-+    public void testConstructor3x5() {
-+        Glyph g =3D new Glyph(65, 3, 5, 0, 0, 0);
-+
-+        // Should be empty upon construction.
-+        assertBitmapEquals("..." +
-+                           "..." +
-+                           "..." +
-+                           "..." +
-+                           "...",
-+                           g.getBitmap());
-+
-+        // Should have ceil(3 * 5 / 8) =3D ceil(15 / 8) =3D ceil(1 + 7/8) =
-=3D 2 bytes.
-+        Assert.assertEquals("Wrong bitmap array size.",
-+                            2, g.getBitmap().length);
-+    }
-+
-+    @Test
-+    public void testConstructor5x5() {
-+        Glyph g =3D new Glyph(65, 5, 5, 0, 0, 0);
-+
-+        // Should be empty upon construction.
-+        assertBitmapEquals("....." +
-+                           "....." +
-+                           "....." +
-+                           "....." +
-+                           ".....",
-+                           g.getBitmap());
-+
-+        // Should have ceil(5 * 5 / 8) =3D ceil(25 / 8) =3D ceil(3 + 1/8) =
-=3D 4 bytes.
-+        Assert.assertEquals("Wrong bitmap array size.",
-+                            4, g.getBitmap().length);
-+    }
-+
-+    @Test
-+    public void testSetPixel() {
-+        Glyph g =3D new Glyph(65, 3, 5, 0, 0, 0);
-+
-+        g.setPixel(0, 0, true);
-+        Assert.assertEquals(0x80, g.getBitmap()[0] & 0xFF);
-+        Assert.assertEquals(0x00, g.getBitmap()[1] & 0xFF);
-+        assertBitmapEquals("X.." +
-+                           "..." +
-+                           "..." +
-+                           "..." +
-+                           "...",
-+                           g.getBitmap());
-+
-+        g.setPixel(2, 1, true);
-+        Assert.assertEquals(0x84, g.getBitmap()[0] & 0xFF);
-+        Assert.assertEquals(0x00, g.getBitmap()[1] & 0xFF);
-+        assertBitmapEquals("X.." +
-+                           "..X" +
-+                           "..." +
-+                           "..." +
-+                           "...",
-+                           g.getBitmap());
-+    }
-+
-+    static void assertBitmapEquals(String expectedBitmap, byte[] actualBit=
-map) {
-+        Assert.assertNotNull("expected bitmap null", expectedBitmap);
-+        Assert.assertNotNull("actual bitmap null", actualBitmap);
-+        StringBuilder errors =3D new StringBuilder();
-+
-+        int bit =3D 7;
-+        int byteIndex =3D -1;
-+        for (int bitIndex =3D 0; bitIndex < expectedBitmap.length(); bitIn=
-dex++) {
-+            char c =3D expectedBitmap.charAt(bitIndex);
-+            boolean expectedBit;
-+            if (c =3D=3D '.') {
-+                expectedBit =3D false;
-+            } else if (c =3D=3D 'X') {
-+                expectedBit =3D true;
-+            } else {
-+                throw new IllegalArgumentException("Bad character '" + c +=
- "' in expected bitmap string");
-+            }
-+
-+            byteIndex =3D bitIndex / 8;
-+            byte b =3D actualBitmap[byteIndex];
-+            boolean actualBit =3D (b & (1 << bit)) !=3D 0;
-+            if (actualBit !=3D expectedBit) {
-+                errors.append("[").append(bitIndex)
-+                        .append("] wrong (it is ")
-+                        .append(actualBit ? "1" : "0").append("). ");
-+            }
-+
-+            if (bit =3D=3D 0) {
-+                bit =3D 7;
-+            } else {
-+                bit--;
-+            }
-+        }
-+
-+        if (byteIndex !=3D expectedBitmap.length() / 8) {
-+            errors.append("Last byte index wrong, was ")
-+                    .append(byteIndex).append(" but expected ")
-+                    .append(expectedBitmap.length() - 1);
-+        }
-+
-+        if (errors.length() !=3D 0) {
-+            Assert.fail("Bitmap wrong: " + errors);
-+        }
-+    }
-+}
+=3D=3D=3D modified file 'include/grub/video.h'
+--- include/grub/video.h	2008-09-01 16:09:34 +0000
++++ include/grub/video.h	2008-09-01 17:33:56 +0000
+@@ -151,6 +151,16 @@
+   grub_uint8_t a; /* Reserved bits value (0-255).  */
+ };
+=20
++/* A 2D rectangle type.  */
++struct grub_video_rect
++{
++  int x;
++  int y;
++  int width;
++  int height;
++};
++typedef struct grub_video_rect grub_video_rect_t;
++
+ struct grub_video_adapter
+ {
+   /* The video adapter name.  */
 
 
---MP_/e20.QTiG69Wd3+O3WFdOY/m--
+--MP_/HjZSaJx4=4wgzUjM9oXY3JL--
 
---Sig_/Qkknjr50BpdPPVnYwpqDG6a
+--Sig_/yQOVlAzEt9bE++K17+M/8h0
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.9 (GNU/Linux)
 
-iEYEARECAAYFAki8JUAACgkQokx8fzcGbYf7ywCeKgJv7nboRMQr1JV6APOrqdUP
-rbUAnjRK5zPFWQSlqgGOSm9hRUw06ZcN
-=7SHo
+iEYEARECAAYFAki8LPgACgkQokx8fzcGbYd/8QCfb2JGyuCuM4m9DUt3wc/HTPUW
+lhwAoJg9gP+qqzC8aseOBSHJ4KWwXwDB
+=eCg7
 -----END PGP SIGNATURE-----
 
---Sig_/Qkknjr50BpdPPVnYwpqDG6a--
+--Sig_/yQOVlAzEt9bE++K17+M/8h0--
 
 
