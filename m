@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ka93H-0004Kt-09
-	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 09:02:39 -0400
+	id 1Ka9Lf-0002x0-3O
+	for mharc-grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ka93E-0004J1-Me
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:02:36 -0400
+	id 1Ka9Ld-0002wg-5Y
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ka93A-0004Ga-Lf
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:02:35 -0400
-Received: from [199.232.76.173] (port=56340 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ka93A-0004GP-8K
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:02:32 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:47052)
+	id 1Ka9LZ-0002vu-Qg
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:36 -0400
+Received: from [199.232.76.173] (port=38279 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ka9LZ-0002vr-MB
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:33 -0400
+Received: from ti-out-0910.google.com ([209.85.142.187]:41148)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Ka939-0006IB-IT
-	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:02:32 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1126011tia.10
-	for <grub-devel@gnu.org>; Mon, 01 Sep 2008 06:02:28 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Ka9LZ-000167-AK
+	for grub-devel@gnu.org; Mon, 01 Sep 2008 09:21:33 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1130202tia.10
+	for <grub-devel@gnu.org>; Mon, 01 Sep 2008 06:21:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=NGHI7taQXK0izXSuLGgaP4Pa0gaZWDro8s0ddnPAPAU=;
-	b=Uax9MebHhY22y3ssc7Dv6MlND/j0mBnfyc+uDr2D/LM5inzBSH4OJDpW1cJSJZunbK
-	0nxHoXHClbNT16AeZ6UqEu1Nld2/3KhzILrsG2nlYrgPwyn0/RI7kyd2uV/xx7ocj2lW
-	DrINLcU58JPtpt2ggbfQGDOxIqAOmHs+0BiL4=
+	:subject:mime-version:content-type;
+	bh=MIJ39rOSkwlrUyzOs5DSAQcGhjxyvv9jhue7EJMfmS0=;
+	b=UfQcjutw8k5GV6l4GVAgjsk00vJSAjxzJAlubP2vzhDKOla0TMYaKiQoZJohbOsMHO
+	xpJab7wiz9qZEFgH+mgye4DFg73Spo5f0NfRnPrdzNoVC/9AUAeJ92b0gnXGQ4BcRD1k
+	sPNacOAyeqEdMTMsFK3KmsdLJbK1sgotymiCw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=DE/RqxIY72DSPSxe1/wQPOnaEXS2xT7DlgXNTQ5k2+o0T+FH3tXqL0EjQQhrkuctqm
-	cCWNm/xTMDkukH1K6d+03euZmCJc0AELNqQIc9hbuvdrmPumH/XahveoSdQ6FCtUvWUW
-	mtUa1EdqyTY0xHlAtdT+BzyKFdvB4np8BcNZ0=
-Received: by 10.110.93.12 with SMTP id q12mr7778511tib.16.1220274148461;
-	Mon, 01 Sep 2008 06:02:28 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Mon, 1 Sep 2008 06:02:28 -0700 (PDT)
-Message-ID: <ca0f59980809010602u5d424d5em5ed6b876fc9644bb@mail.gmail.com>
-Date: Mon, 1 Sep 2008 21:02:28 +0800
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=MaGFXWyKtfrOB+gJezqrwjhzcZAhIZWRR7u7mlLWXRoDJPtLpktffYMdFoA4D3zT5D
+	71gzb8VbOUxLt8CvE5wiSbxEvGTd8DGj9agn8SDtexpNiPpdH4zYZkP1PW5hCK9nkclU
+	cqJRog9dTht+49Sqj6xbaHBqFho8g4M3DDPCk=
+Received: by 10.110.21.4 with SMTP id 4mr3452960tiu.18.1220275290191;
+	Mon, 01 Sep 2008 06:21:30 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Mon, 1 Sep 2008 06:21:30 -0700 (PDT)
+Message-ID: <ca0f59980809010621m3bb6b624la210f917312098f5@mail.gmail.com>
+Date: Mon, 1 Sep 2008 21:21:30 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <460235.273.qm@web31601.mail.mud.yahoo.com>
 MIME-Version: 1.0
 Content-Type: multipart/mixed; 
-	boundary="----=_Part_103837_15205463.1220274148460"
-References: <460235.273.qm@web31601.mail.mud.yahoo.com>
+	boundary="----=_Part_104332_13657246.1220275290158"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Windows,grub and grub2
+Subject: [PATCH] bug fix for ata.c and scsi.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,104 +52,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Sep 2008 13:02:36 -0000
+X-List-Received-Date: Mon, 01 Sep 2008 13:21:37 -0000
 
-------=_Part_103837_15205463.1220274148460
+------=_Part_104332_13657246.1220275290158
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-On Mon, Sep 1, 2008 at 6:48 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
->
->
-> ----- Original Message ----
-> From: Bean <bean123ch@gmail.com>
-> To: The development of GRUB 2 <grub-devel@gnu.org>
-> Sent: Monday, 1 September, 2008 3:46:32 PM
-> Subject: Re: Windows,grub and grub2
->
-> On Mon, Sep 1, 2008 at 5:08 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
->>
->>
->
-> Hi,
->
-> Do you mean the result is still the same after you apply my patch ? I
-> check the source code of grub legacy, the handling should be exactly
-> the same. Are you using the official branch grub 0.96, or some package
-> with modification ?
->
-> You can also check memory at 0x7be, this should be the partition table
-> in mbr, %esi would point to the boot partition.
->
-> --
-> Bean
->
-> Hi,
->
-> The result is still the same after the patch.
->
-> I am using the official grub2 released package 1.96.
->
-> In that the chainloader patch wasnt there.Hence applied that according to
-> your inputs as in the mail.
->
-> I checked the memory at 0x7be, which is the same as 0x1be in the mbr.
->
-> The first partition was already active also.
->
-> Also as I mentioned,what about the code for the int 13 extension and and
-> their functionalities for 2,41,42.
->
-> Is there any change there.
->
-> Otherwise I am not really sure, why grub is able to boot,but grub2 not.
-
 Hi,
 
-I doubt that this is caused by int 13, as grub2 doesn't change it.
-Besides, the boot sector is read properly in grub2, so int 13 should
-be working.
+2008-09-01  Bean  <bean123ch@gmail.com>
 
-I have thought of another possible reason for this. In grub2, %dh is
-0, perhaps it should be set to the partition number. Please test if
-the new patch works.
+	* disk/ata.c (grub_apapi_open): Initialize devfnd, no need to set
+	scsi->name and scsi->luns, as they will be set in grub_scsi_open.
+
+	* disk/scsi.c (grub_scsi_open): Don't call p->close (scsi) here when
+	error occurs, as grub_disk_open will call grub_disk_close, which will
+	call p->close (scsi).
 
 -- 
 Bean
 
-------=_Part_103837_15205463.1220274148460
-Content-Type: text/x-diff; name=chain2.diff
+------=_Part_104332_13657246.1220275290158
+Content-Type: text/x-diff; name=ata.diff
 Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fkl3lnya0
-Content-Disposition: attachment; filename=chain2.diff
+X-Attachment-Id: f_fkl4ao690
+Content-Disposition: attachment; filename=ata.diff
 
-ZGlmZiAtLWdpdCBhL2xvYWRlci9pMzg2L3BjL2NoYWlubG9hZGVyLmMgYi9sb2FkZXIvaTM4Ni9w
-Yy9jaGFpbmxvYWRlci5jCmluZGV4IDgyNWRiYjMuLjVkY2MwOGEgMTAwNjQ0Ci0tLSBhL2xvYWRl
-ci9pMzg2L3BjL2NoYWlubG9hZGVyLmMKKysrIGIvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIu
-YwpAQCAtMTAxLDEyICsxMDEsMjUgQEAgZ3J1Yl9jaGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIg
-KmZpbGVuYW1lLCBncnViX2NoYWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MpCiAJICAvKiBJbiBpMzg2
-LXBjLCB0aGUgaWQgaXMgZXF1YWwgdG8gdGhlIEJJT1MgZHJpdmUgbnVtYmVyLiAgKi8KIAkgIGRy
-aXZlID0gKGludCkgZGlzay0+aWQ7CiAKLQkgIGlmIChwKQorCSAgaWYgKChwKSAmJiAocC0+aW5k
-ZXggPCA0KSkKIAkgICAgewotCSAgICAgIGdydWJfZGlza19yZWFkIChkaXNrLCBwLT5vZmZzZXQs
-IDQ0NiwgNjQsCi0JCQkgICAgICAoY2hhciAqKSBHUlVCX01FTU9SWV9NQUNISU5FX1BBUlRfVEFC
-TEVfQUREUik7CisgICAgICAgICAgICAgIGludCBpOworCisJICAgICAgZGlzay0+ZGV2LT5yZWFk
-IChkaXNrLCAwLCAxLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChjaGFyICopIEdS
-VUJfTUVNT1JZX01BQ0hJTkVfU0NSQVRDSF9BRERSKTsKKworICAgICAgICAgICAgICBncnViX21l
-bWNweSAoKGNoYXIgKikgR1JVQl9NRU1PUllfTUFDSElORV9QQVJUX1RBQkxFX0FERFIsCisgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAoY2hhciAqKSBHUlVCX01FTU9SWV9NQUNISU5FX1NDUkFU
-Q0hfQUREUiArIDB4MWJlLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgNjQpOworCiAJICAg
-ICAgcGFydF9hZGRyID0gKHZvaWQgKikgKEdSVUJfTUVNT1JZX01BQ0hJTkVfUEFSVF9UQUJMRV9B
-RERSCiAJCQkJICAgICsgKHAtPmluZGV4IDw8IDQpKTsKKworICAgICAgICAgICAgICBmb3IgKGkg
-PSAwOyBpIDwgNDsgaSsrKQorICAgICAgICAgICAgICAgICooKGNoYXIgKikgR1JVQl9NRU1PUllf
-TUFDSElORV9QQVJUX1RBQkxFX0FERFIgKyBpICogMTYpID0gMDsKKworICAgICAgICAgICAgICAq
-KCh1bnNpZ25lZCBjaGFyICopIHBhcnRfYWRkcikgPSAweDgwOworICAgICAgICAgICAgICBkcml2
-ZSB8PSAocC0+aW5kZXggPDwgOCk7CiAJICAgIH0KIAl9CiAKQEAgLTExOSw2ICsxMzIsOCBAQCBn
-cnViX2NoYWlubG9hZGVyX2NtZCAoY29uc3QgY2hhciAqZmlsZW5hbWUsIGdydWJfY2hhaW5sb2Fk
-ZXJfZmxhZ3NfdCBmbGFncykKICAgYm9vdF9kcml2ZSA9IGRyaXZlOwogICBib290X3BhcnRfYWRk
-ciA9IHBhcnRfYWRkcjsKICAgCisgIGdydWJfcHJpbnRmICgiZWR4ID0gJXgsICVlc2kgPSAlcFxu
-IiwgZHJpdmUsIHBhcnRfYWRkcik7CisKICAgZ3J1Yl9sb2FkZXJfc2V0IChncnViX2NoYWlubG9h
-ZGVyX2Jvb3QsIGdydWJfY2hhaW5sb2FkZXJfdW5sb2FkLCAxKTsKICAgcmV0dXJuOwogICAK
-------=_Part_103837_15205463.1220274148460--
+ZGlmZiAtLWdpdCBhL2Rpc2svYXRhLmMgYi9kaXNrL2F0YS5jCmluZGV4IGFiNGExZGEuLjIxNGEy
+Y2EgMTAwNjQ0Ci0tLSBhL2Rpc2svYXRhLmMKKysrIGIvZGlzay9hdGEuYwpAQCAtODkxLDcgKzg5
+MSw3IEBAIHN0YXRpYyBncnViX2Vycl90CiBncnViX2F0YXBpX29wZW4gKGNvbnN0IGNoYXIgKm5h
+bWUsIHN0cnVjdCBncnViX3Njc2kgKnNjc2kpCiB7CiAgIHN0cnVjdCBncnViX2F0YV9kZXZpY2Ug
+KmRldjsKLSAgc3RydWN0IGdydWJfYXRhX2RldmljZSAqZGV2Zm5kOworICBzdHJ1Y3QgZ3J1Yl9h
+dGFfZGV2aWNlICpkZXZmbmQgPSAwOwogCiAgIGZvciAoZGV2ID0gZ3J1Yl9hdGFfZGV2aWNlczsg
+ZGV2OyBkZXYgPSBkZXYtPm5leHQpCiAgICAgewpAQCAtOTExLDggKzkxMSw2IEBAIGdydWJfYXRh
+cGlfb3BlbiAoY29uc3QgY2hhciAqbmFtZSwgc3RydWN0IGdydWJfc2NzaSAqc2NzaSkKICAgICBy
+ZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfVU5LTk9XTl9ERVZJQ0UsICJObyBzdWNoIEFUQVBJ
+IGRldmljZSIpOwogCiAgIHNjc2ktPmRhdGEgPSBkZXZmbmQ7Ci0gIHNjc2ktPm5hbWUgPSBncnVi
+X3N0cmR1cCAobmFtZSk7Ci0gIHNjc2ktPmx1bnMgPSAxOwogCiAgIHJldHVybiBHUlVCX0VSUl9O
+T05FOwogfQpkaWZmIC0tZ2l0IGEvZGlzay9zY3NpLmMgYi9kaXNrL3Njc2kuYwppbmRleCAwMWVm
+MDRlLi5lODIyNzMyIDEwMDY0NAotLS0gYS9kaXNrL3Njc2kuYworKysgYi9kaXNrL3Njc2kuYwpA
+QCAtMjU1LDcgKzI1NSw2IEBAIGdydWJfc2NzaV9vcGVuIChjb25zdCBjaGFyICpuYW1lLCBncnVi
+X2Rpc2tfdCBkaXNrKQogCSAgc2NzaS0+bmFtZSA9IGdydWJfc3RyZHVwIChuYW1lKTsKIAkgIGlm
+ICghIHNjc2ktPm5hbWUpCiAJICAgIHsKLQkgICAgICBwLT5jbG9zZSAoc2NzaSk7CiAJICAgICAg
+cmV0dXJuIGdydWJfZXJybm87CiAJICAgIH0KIApAQCAtMjY1LDcgKzI2NCw2IEBAIGdydWJfc2Nz
+aV9vcGVuIChjb25zdCBjaGFyICpuYW1lLCBncnViX2Rpc2tfdCBkaXNrKQogCSAgaWYgKGVycikK
+IAkgICAgewogCSAgICAgIGdydWJfZHByaW50ZiAoInNjc2kiLCAiaW5xdWlyeSBmYWlsZWRcbiIp
+OwotCSAgICAgIHAtPmNsb3NlIChzY3NpKTsKIAkgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKIAkg
+ICAgfQogCkBAIC0yNzcsNyArMjc1LDYgQEAgZ3J1Yl9zY3NpX29wZW4gKGNvbnN0IGNoYXIgKm5h
+bWUsIGdydWJfZGlza190IGRpc2spCiAJICBpZiAoc2NzaS0+ZGV2dHlwZSAhPSBncnViX3Njc2lf
+ZGV2dHlwZV9kaXJlY3QKIAkgICAgICAmJiBzY3NpLT5kZXZ0eXBlICE9IGdydWJfc2NzaV9kZXZ0
+eXBlX2Nkcm9tKQogCSAgICB7Ci0JICAgICAgcC0+Y2xvc2UgKHNjc2kpOwogCSAgICAgIHJldHVy
+biBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX0RFVklDRSwKIAkJCQkgInVua25vd24gU0NT
+SSBkZXZpY2UiKTsKIAkgICAgfQpAQCAtMjkxLDcgKzI4OCw2IEBAIGdydWJfc2NzaV9vcGVuIChj
+b25zdCBjaGFyICpuYW1lLCBncnViX2Rpc2tfdCBkaXNrKQogCSAgaWYgKGVycikKIAkgICAgewog
+CSAgICAgIGdydWJfZHByaW50ZiAoInNjc2kiLCAiUkVBRCBDQVBBQ0lUWSBmYWlsZWRcbiIpOwot
+CSAgICAgIHAtPmNsb3NlIChzY3NpKTsKIAkgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKIAkgICAg
+fQogCg==
+------=_Part_104332_13657246.1220275290158--
 
 
