@@ -1,52 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KaXEv-0002P8-It
-	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 10:52:17 -0400
+	id 1KaXLu-0005TD-9d
+	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 10:59:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KaXEu-0002OV-7c
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:52:16 -0400
+	id 1KaXLs-0005SX-I5
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:59:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KaXEr-0002Ne-GG
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:52:15 -0400
-Received: from [199.232.76.173] (port=46360 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KaXEr-0002NY-66
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:52:13 -0400
-Received: from ug-out-1314.google.com ([66.249.92.168]:19331)
+	id 1KaXLq-0005Rw-RP
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:59:28 -0400
+Received: from [199.232.76.173] (port=59114 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaXLq-0005Rt-OT
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:59:26 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:39694 helo=jenni1.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KaXEq-0001ri-TK
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:52:13 -0400
-Received: by ug-out-1314.google.com with SMTP id m2so2248684uge.17
-	for <grub-devel@gnu.org>; Tue, 02 Sep 2008 07:52:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=nchL/ifytnztQZIhXn9iPSheHkGpXPI9o0fsbV4prJw=;
-	b=Zevo/o2yLpzmgUIVx1Ce5mLyZuPh6XeC0nnVLUG4exydBcZDkYUBCourksFtmq8ani
-	rIu33ZxILo7xpCat9nruchxZJ8BHzYXCsdHijhhO8igkNeAdT5u3YERJRhp91Q4vUiWP
-	nW7RSlG3RW4EfhN3D45txbzlLN+joKf1o793M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=mFXiBefDO1e5UY2Qf6KFhghdSqx5EiN9OdNGk5/N1jLBuSzw0UYD8MgqZ8Dh2PJeIj
-	lECQm+ligz/bFDvijSl5L9FhqlscLQfXeQwiG6cFeCVkPgV1TYwF2PTiIyGQyI4WuJKz
-	kmGkr6SZ4qYaanUoZpUrVJ6NAy+aHc7e8ERjw=
-Received: by 10.67.23.5 with SMTP id a5mr811032ugj.47.1220367130746;
-	Tue, 02 Sep 2008 07:52:10 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id 6sm4509301ugc.5.2008.09.02.07.52.09
-	(version=SSLv3 cipher=RC4-MD5); Tue, 02 Sep 2008 07:52:10 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	(envelope-from <chaac@nic.fi>) id 1KaXLq-0003i5-HB
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 10:59:26 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni1.inet.fi (8.5.014)
+	id 488F15340197D613 for grub-devel@gnu.org;
+	Tue, 2 Sep 2008 17:59:24 +0300
+Message-ID: <48BD54CD.3000907@nic.fi>
+Date: Tue, 02 Sep 2008 17:59:25 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48BD4C52.6040308@gmail.com>
-References: <48BD4C52.6040308@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-ZoMFWD582Usji/KbXIcQ"
-Date: Tue, 02 Sep 2008 16:54:59 +0200
-Message-Id: <1220367299.23879.15.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Sendkey patch
+References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>	<1218277583.9301.6.camel@fz.local>
+	<489EEAC5.4080209@jejik.com>	<1218471512.6939.19.camel@fz.local>
+	<1218735245.8950.10.camel@fz.local>	<20080814180353.GC5614@thorin>
+	<1218742324.10393.8.camel@fz.local>	<20080814203856.GA23307@thorin>
+	<1218748505.10393.13.camel@fz.local>	<1219071926.4569.57.camel@fz.local>
+	<20080901221405.GA11511@thorin>	<1220309171.4115.31.camel@fz.local>
+	<1220344081.4101.2.camel@fz.local>
+In-Reply-To: <1220344081.4101.2.camel@fz.local>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Grub2 cannot find LVM volume groups with a dash (-) in
+ the name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,71 +49,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Sep 2008 14:52:16 -0000
+X-List-Received-Date: Tue, 02 Sep 2008 14:59:28 -0000
 
+Felix Zielcke wrote:
+> Am Dienstag, den 02.09.2008, 00:46 +0200 schrieb Felix Zielcke:
+> 
+>> I'm too lazy now to make a new patch and go sleeping now.
+>> [...]
+>>
+>> I hope that Marco could have a quick look over it especially the
+>> changelog part :)
+> 
+> Final patch attached.
+> In changelog I had again past and present mixed and I just use now the
+> `normal' types instead of grub_uintN_t, seems like that's more used on
+> util/
+> So if there are no objections I'd like to commit this :)
 
---=-ZoMFWD582Usji/KbXIcQ
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+> +	unsigned short i, j;
+> +	const unsigned char k = sizeof ("/dev/mapper/") - 1;
+> +	const unsigned short l = strlen (os_dev) - k + 1;
 
-El mar, 02-09-2008 a las 16:23 +0200, phcoder escribi=C3=B3:
-> For implementing this functionality I needed my function to be executed
-> right before booting. To do it I added a simple interface for adding
-> "preboot" functions:
-> struct grub_preboot_t *grub_loader_add_preboot (grub_err_t
-> (*preboot_func) (int));
-> As parameter this function recieves a callback (integer parameter to
-> callback is noreturn variable). This function returns a handle with
-> which the preboot function may be removed using
-> void grub_loader_remove_preboot (struct grub_preboot_t *p);
-> Implementation uses linked lists and tries to implement it in as few
-> commands as possible since this code is a part of core image. This
-> interface can later be reused for adding different hooks to bios ("map",
-> "memdisk",...). Now the questions are:
-> Whether such interface is OK for grub2?
-An interface like this is implemented in another patch in "discussion",
-my drivemap patch (see the August list archives). As yours, it is
-linked-list based and very similar in the prototypes. I haven't checked
-if your code has any kind of errors/corner cases, but it seems terser
-than mine even though it's a bit more difficult to understand because
-you use double pointers to avoid my handling of the head case. I don't
-understand the purpose of doubly-linking the list though...
+sizeof returns type of size_t so it would be good that char k uses that.
+I am a bit surprised that this didn't generate compiler warning? And
+there is no reason to define integers as constants unless you really
+want to make sure they don't change :)
 
-> Whether we need also interface for adding "postboot" commands? (in case
-> boot_function returns)
-I don't think it would offer a lot of functionality because most loaders
-don't return on failure, they just get stuck or their payload
-triple-faults and reboots. The same question applies for the failure of
-one of the preboot routines. Sure, things like an INT13 handler are easy
-to remove and restore the old machine state, but I really think the best
-option here would be panic and offer to reboot.
+I assume we have grub_size_t or comparable there.
 
--Habbit
+> +	const unsigned short l = strlen (os_dev) - k + 1;
+>  
+> -      break;
+> +	grub_dev = xmalloc (strlen (os_dev) - k + 1);
 
---=-ZoMFWD582Usji/KbXIcQ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+if you already calculate something to variable it would be nice to
+re-use that calculation again.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+> +	for (i = 0, j = 0; i < l; i++, j++)
+> +	  {
+> +	    grub_dev[j] = os_dev[k + i];
+> +	    if (os_dev[k + i] == '-' && os_dev[k + i + 1] == '-')
+> +	      i++;
+> +	  }
 
-iQIVAwUASL1TwqSl+Fbdeo72AQLAqw/7Bxw3DTFnSJkX1uqTHEuvTLw2qW9tKXHZ
-TE4ptPf5wl72CvB62honInVwoDP8U8Z97sJ5qmI4oOBwvQmBUB/TTOrl6rCFSow5
-fgHOVOmgno70JrSiEjqgQ0sxsQhbJD7VFLKXVobVXoUW+RNakQKRCmNEh+TY7lpN
-ANzedS9hrBlnCQxM9aozIJzJXdnwg0dhTEboufnG7So/q1ropzRPDABHUHQ7+AwZ
-tbFCDBT+fQmU/6Fr0sqxed6bKuSmv37/4TrpHz26pMjCK4Gpwj3kNU60di2HebOA
-I7EuGUQHCDOeFjQsaiaiMUBLMbdVpW0ls532gEkKzFoDGJY93ob0qYyvJIsZDzlb
-atfs38HB30hDqnZ4p72FbQJZsLYS3il5l22mOE2PLlc72/Aegep+Z7wuB3MXLno5
-ndihQbUjfM0uzlC2wEm1C+gQQGKqAmEc2grbmtNEJ+miyopD3VjUTKuS/Bd0NpQc
-DKFbaf/l7xjpCKYpk1iiKsB6mTHoZJFioWCLlCF04WbGwCjc+I8p23zJB+mwWtq5
-E5ZMdlpdL8t+I3LBmjS7beZBvv3Eu4TYXoVyS9QnDRH6GJ4KCH0JkNj5lMlRJ0FD
-rBn11a6R5La0ztAG01Swu9HRTZw8+yIvKDzrInQEl28DbnzxaIx3/Y9aD/SNzJJu
-lMLPz9TMsrI=
-=vDXr
------END PGP SIGNATURE-----
+Can't you index i: k <= i < strlen(os_dev)? Would make this a bit more
+readable. Or as you could just increment k in every loop and use that to
+index. Your 0 <= j < l should limit char array.
 
---=-ZoMFWD582Usji/KbXIcQ--
+You could use a bit more descriptive names like l->len, k->start/offset.
+For indexes we quite often use i,j,k.
 
+> +	  p = strchr (os_dev, 'p');
+> +	  if (p)
+> +	    *p = ',';
+
+It is usually a bad idea to modify source string.
 
 
