@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KaVgV-0001tv-Ve
-	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:40 -0400
+	id 1KaW5t-0005v5-G3
+	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 09:38:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KaVgU-0001sd-5O
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:38 -0400
+	id 1KaW5s-0005uJ-4D
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:38:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KaVgS-0001rU-0X
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:37 -0400
-Received: from [199.232.76.173] (port=36070 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KaVgR-0001rR-RF
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:35 -0400
-Received: from moutng.kundenserver.de ([212.227.126.183]:59822)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KaVgR-0002nq-Lr
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:36 -0400
-Received: from [85.180.13.152] (e180013152.adsl.alicedsl.de [85.180.13.152])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1KaVgQ1k4K-0006OI; Tue, 02 Sep 2008 15:12:34 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KaW5p-0005tG-KI
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:38:51 -0400
+Received: from [199.232.76.173] (port=49017 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaW5p-0005t5-D7
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:38:49 -0400
+Received: from aybabtu.com ([69.60.117.155]:43000)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KaW5o-0002Ae-S6
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:38:49 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KaVvb-0006Qw-JR
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:28:15 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KaW4K-00087S-H8
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:37:16 +0200
+Date: Tue, 2 Sep 2008 15:37:16 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220268256.4181.14.camel@fz.local>
-References: <1219943377.4598.56.camel@fz.local>
-	<20080830120153.GG16775@thorin> <1220099792.21696.9.camel@fz.local>
-	<20080830124245.GJ16775@thorin>  <1220268256.4181.14.camel@fz.local>
-Content-Type: text/plain
-Date: Tue, 02 Sep 2008 15:12:33 +0200
-Message-Id: <1220361153.6359.9.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/l8meLvphW4d7s+d3BfipBcGbUIBOImtpbXA/
-	TQIhX3fjoTkn3YobQ1kNJFTJ1S5BC7V9c+xjkcXmYbTV1OQ7w4
-	WgfH0FJgA4wLal2LIHboBClb1Yu9wKU
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] new static const char[] channel (was: modname)
+Message-ID: <20080902133716.GA31165@thorin>
+References: <489EEAC5.4080209@jejik.com> <1218471512.6939.19.camel@fz.local>
+	<1218735245.8950.10.camel@fz.local> <20080814180353.GC5614@thorin>
+	<1218742324.10393.8.camel@fz.local> <20080814203856.GA23307@thorin>
+	<1218748505.10393.13.camel@fz.local>
+	<1219071926.4569.57.camel@fz.local> <20080901221405.GA11511@thorin>
+	<1220309171.4115.31.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220309171.4115.31.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Grub2 cannot find LVM volume groups with a dash (-) in
+	the name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,37 +56,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Sep 2008 13:12:38 -0000
+X-List-Received-Date: Tue, 02 Sep 2008 13:38:52 -0000
 
-Am Montag, den 01.09.2008, 13:24 +0200 schrieb Felix Zielcke:
+On Tue, Sep 02, 2008 at 12:46:11AM +0200, Felix Zielcke wrote:
+> 
+> I'm now not that sure if that #define k would be okay, seems like Vesa
+> isn't liking macros.
 
-
-> -rw-r--r-- 1 root root 25171 31. Aug 19:39 core.img
-
-> -rw-r--r-- 1 root root 25153  1. Sep 13:19 core.img
-
-Uhm this was a comparison of apple and oranges and it seems even without
-my patch
-As Robert did the upload to debian experimental I had choosen to update
-my grub2 with that one, but he's not that bleeding edge like me (whole
-system Debian sid + experimental)
-
-current upstream SVN without my patch
--rw-r--r-- 1 root root 25153  2. Sep 15:02 /boot/grub/core.img
-and with it
--rw-r--r-- 1 root root 25220  2. Sep 15:10 /boot/grub/core.img
-
-So it seems it's getting 67 bytes bigger in my case :(
-
-$ gcc -v
-Using built-in specs.
-Target: x86_64-linux-gnu
-Configured with: ../src/configure -v --with-pkgversion='Debian 4.3.1-9' --with-bugurl=file:///usr/share/doc/gcc-4.3/README.Bugs --enable-languages=c,c++,fortran,objc,obj-c++ --prefix=/usr --enable-shared --with-system-zlib --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --enable-nls --with-gxx-include-dir=/usr/include/c++/4.3 --program-suffix=-4.3 --enable-clocale=gnu --enable-libstdcxx-debug --enable-objc-gc --enable-mpfr --enable-cld --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu
-Thread model: posix
-gcc version 4.3.1 (Debian 4.3.1-9) 
+If you use macros, please give them meaningful names.  But a macro just for
+sizeof("foo") isn't much of an improvemtn, since the resulting code is the
+same, and it just makes it less readable.
 
 -- 
-Felix Zielcke
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
