@@ -1,42 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KaU8G-0008Nb-Un
-	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 07:33:12 -0400
+	id 1KaVgV-0001tv-Ve
+	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KaU8F-0008N7-Mx
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 07:33:11 -0400
+	id 1KaVgU-0001sd-5O
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KaU8D-0008MI-Jx
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 07:33:10 -0400
-Received: from [199.232.76.173] (port=51867 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KaU8D-0008MF-HM
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 07:33:09 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:60232)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KaU8C-0008U2-NT
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 07:33:09 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 02 Sep 2008 07:33:08 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id DC6614F1869
-	for <grub-devel@gnu.org>; Tue,  2 Sep 2008 07:33:07 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KaVgS-0001rU-0X
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:37 -0400
+Received: from [199.232.76.173] (port=36070 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaVgR-0001rR-RF
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:35 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:59822)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KaVgR-0002nq-Lr
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 09:12:36 -0400
+Received: from [85.180.13.152] (e180013152.adsl.alicedsl.de [85.180.13.152])
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1KaVgQ1k4K-0006OI; Tue, 02 Sep 2008 15:12:34 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220354463.6359.3.camel@fz.local>
-References: <1219403324.4450.37.camel@fz.local>
-	<20080822125823.GC20330@thorin>  <1219410801.4450.56.camel@fz.local>
-	<1220050444.11557.11.camel@fz.local>  <1220051014.7979.6.camel@dv>
-	<1220088538.10913.9.camel@fz.local>  <1220148681.7450.14.camel@dv>
-	<1220353928.4101.26.camel@fz.local> <1220354463.6359.3.camel@fz.local>
+In-Reply-To: <1220268256.4181.14.camel@fz.local>
+References: <1219943377.4598.56.camel@fz.local>
+	<20080830120153.GG16775@thorin> <1220099792.21696.9.camel@fz.local>
+	<20080830124245.GJ16775@thorin>  <1220268256.4181.14.camel@fz.local>
 Content-Type: text/plain
-Date: Tue, 02 Sep 2008 07:33:06 -0400
-Message-Id: <1220355186.5555.12.camel@dv>
+Date: Tue, 02 Sep 2008 15:12:33 +0200
+Message-Id: <1220361153.6359.9.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC] DISTLIST and gendistlist.sh
+X-Provags-ID: V01U2FsdGVkX1/l8meLvphW4d7s+d3BfipBcGbUIBOImtpbXA/
+	TQIhX3fjoTkn3YobQ1kNJFTJ1S5BC7V9c+xjkcXmYbTV1OQ7w4
+	WgfH0FJgA4wLal2LIHboBClb1Yu9wKU
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] new static const char[] channel (was: modname)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Sep 2008 11:33:11 -0000
+X-List-Received-Date: Tue, 02 Sep 2008 13:12:38 -0000
 
-On Tue, 2008-09-02 at 13:21 +0200, Felix Zielcke wrote:
-> Am Dienstag, den 02.09.2008, 13:12 +0200 schrieb Felix Zielcke:
-> > Attached is now a patch which adds ./gendistlist.sh call to autogen.sh
-> > and uses SVN in case it is avaible to generate it.
-> > 
-> Ok it's better to look at the patches before sending them.
-> 
-> +if test -d .svn ; then
-> +  svn ls -R | sed '/\/$/d' 
-> +fi
+Am Montag, den 01.09.2008, 13:24 +0200 schrieb Felix Zielcke:
 
-I would avoid conditionals in the release process by all means.  It's
-better than "make dist" fails rather than generates different tarballs
-dependent on where it's run.
+
+> -rw-r--r-- 1 root root 25171 31. Aug 19:39 core.img
+
+> -rw-r--r-- 1 root root 25153  1. Sep 13:19 core.img
+
+Uhm this was a comparison of apple and oranges and it seems even without
+my patch
+As Robert did the upload to debian experimental I had choosen to update
+my grub2 with that one, but he's not that bleeding edge like me (whole
+system Debian sid + experimental)
+
+current upstream SVN without my patch
+-rw-r--r-- 1 root root 25153  2. Sep 15:02 /boot/grub/core.img
+and with it
+-rw-r--r-- 1 root root 25220  2. Sep 15:10 /boot/grub/core.img
+
+So it seems it's getting 67 bytes bigger in my case :(
+
+$ gcc -v
+Using built-in specs.
+Target: x86_64-linux-gnu
+Configured with: ../src/configure -v --with-pkgversion='Debian 4.3.1-9' --with-bugurl=file:///usr/share/doc/gcc-4.3/README.Bugs --enable-languages=c,c++,fortran,objc,obj-c++ --prefix=/usr --enable-shared --with-system-zlib --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --enable-nls --with-gxx-include-dir=/usr/include/c++/4.3 --program-suffix=-4.3 --enable-clocale=gnu --enable-libstdcxx-debug --enable-objc-gc --enable-mpfr --enable-cld --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu
+Thread model: posix
+gcc version 4.3.1 (Debian 4.3.1-9) 
 
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+
 
 
