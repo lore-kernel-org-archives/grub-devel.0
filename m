@@ -1,48 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kacmw-0007Bu-I2
-	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 16:47:46 -0400
+	id 1KaeGn-00085C-0f
+	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 18:22:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kacmv-0007Bp-1i
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 16:47:45 -0400
+	id 1KaeGk-00084p-O7
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 18:22:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kacmt-0007Bd-Hs
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 16:47:44 -0400
-Received: from [199.232.76.173] (port=46810 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kacmt-0007Ba-Bi
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 16:47:43 -0400
-Received: from gateway09.websitewelcome.com ([64.5.52.12]:58631)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1Kacms-0004Uj-RM
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 16:47:43 -0400
-Received: (qmail 29789 invoked from network); 2 Sep 2008 20:55:28 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway09.websitewelcome.com with SMTP; 2 Sep 2008 20:55:28 -0000
-Received: from spk.venturedesignservices.com ([65.61.115.34]:12487
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1Kacmi-00018t-DL
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:47:32 -0500
-Date: Tue, 2 Sep 2008 13:47:32 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080902134732.1f1a0f04@gibibit.com>
-In-Reply-To: <48BD977A.5090305@nic.fi>
-References: <1220373834.6359.42.camel@fz.local>
-	<1220375405.6359.45.camel@fz.local> <20080902192740.GD9070@thorin>
-	<48BD977A.5090305@nic.fi>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC] make output of compiling a bit less verbose to make
- warnings more visible
+	id 1KaeGj-00084c-Ae
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 18:22:37 -0400
+Received: from [199.232.76.173] (port=57607 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaeGj-00084Z-5G
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 18:22:37 -0400
+Received: from fg-out-1718.google.com ([72.14.220.157]:38609)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1KaeGi-0003BW-Td
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 18:22:37 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so1695701fgb.30
+	for <grub-devel@gnu.org>; Tue, 02 Sep 2008 15:22:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=sRIiZ3DkJHVRZNyaal2jHh4TJvZqoh34zzZTppKrOyk=;
+	b=MkxHpakb4ZDOTiE8GbEyIdOF8fAL4FHlSVgoMOKh7k4C5y0mj1/aHwpmj8xMh8kBtR
+	UH/c71wkNVQsPE5h6ASJNoW1A1tHhUs26BoPnpicFfHAB/r4y/5mWxmRUPoVLZwPHd6d
+	QI5b0PbwvwhnYrfmU4TgLmd9DjlV7CMVdIZzw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=sqwnh28FSeVmIUwg94Ulj6Rwmf8RAlggqYC8gV5pfw01cCjYjUYN82aPX24b9iK0e9
+	sQJBcpJzdoUf1xXWmoTwIslnG6aizwwVfngqOJ59DIGbh1jrOJkXHPqn7nkpsd+uptcM
+	rYcLJF12i99sBpoTGgA4+YQHs6xY3/fi+4Tw0=
+Received: by 10.86.98.10 with SMTP id v10mr6051281fgb.39.1220394148940;
+	Tue, 02 Sep 2008 15:22:28 -0700 (PDT)
+Received: from ?192.168.1.15? ( [83.76.170.177])
+	by mx.google.com with ESMTPS id d6sm7663221fga.2.2008.09.02.15.22.15
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 02 Sep 2008 15:22:19 -0700 (PDT)
+Message-ID: <48BDBC96.3010602@gmail.com>
+Date: Wed, 03 Sep 2008 00:22:14 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>
+	<48BD62BE.7090507@gmail.com>	<1220373059.23879.25.camel@localhost>
+	<48BD8847.9030502@gmail.com> <1220386216.23879.55.camel@localhost>
+In-Reply-To: <1220386216.23879.55.camel@localhost>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/mixed; boundary="------------080702000704070406070609"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Sendkey patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,87 +62,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Sep 2008 20:47:45 -0000
+X-List-Received-Date: Tue, 02 Sep 2008 22:22:39 -0000
 
-On Tue, 02 Sep 2008 22:43:54 +0300
-Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
-
-> Robert Millan wrote:
-> > On Tue, Sep 02, 2008 at 07:10:05PM +0200, Felix Zielcke wrote:
-> >> Am Dienstag, den 02.09.2008, 18:43 +0200 schrieb Felix Zielcke:
-> >>> Hello,
-> >>>
-> >>> I think it would be good if the output from compiling wouldn't be
-> >>> that verbose.
-> >> Urm thanks again to Vesa who remembered that Colin brought that
-> >> topic originally up here.
-> >>
-> >> http://lists.gnu.org/archive/html/grub-devel/2008-06/msg00248.html
-> >>
-> >> I really would love to have this somehow commited :)
-> >=20
-> > I don't remember that discussion well;  ISTR I complained.  Maybe
-> > that stopped it?  Anyway, as long as it's user-selectable it's not
-> > a problem for me.  Maybe I even end up using it ;-)
->=20
-> I think the strength was that you could provide V=3D99 (or something
-> like that to give previous behavior ("debug feature").
-
-In my 'pretty make' patch, setting V=3D1 (verbose on) restores original
-full command output.
-
-> So basically that is completed.
->=20
-> Only thing perhaps would need attention is to show that now we compile
-> for HOST CC and now for TARGET CC or so.
-
-Also, it was suggested that new variables (like CC, STRIP, etc.) be
-introduced an instead of overriding the existing variables, which my
-patch currently does as follows (this is 90% of the patch
-functionality):
-
-### Pretty output control ###
-# Set up compiler and linker commands that either is quiet (does not
-print # the command line being executed) or verbose (print the command
-line).=20
-_CC :=3D $(CC)
-_TARGET_CC :=3D $(TARGET_CC)
-_STRIP :=3D $(STRIP)
-_GENMODSRC :=3D sh $(srcdir)/genmodsrc.sh
-ifeq ($(V),1)
- override V_PREFIX :=3D
- override CC =3D $(_CC)
- override TARGET_CC =3D $(_CC)
- override STRIP =3D $(_STRIP)
- override GENMODSRC =3D $(_GENMODSRC)
- override INFO_GENCMDLIST =3D
- override INFO_GENFSLIST =3D
- override INFO_GENPARTMAPLIST =3D
- override INFO_GEN_FINAL_COMMAND_LIST =3D
- override INFO_GEN_FINAL_FS_LIST =3D
- override INFO_GEN_FINAL_PARTMAP_LIST =3D
-else
- override V_PREFIX :=3D @
- override CC =3D @echo "COMPILE         $<"; $(_CC)
- override TARGET_CC =3D @echo "COMPILE(TARGET) $<"; $(_TARGET_CC)
- override STRIP =3D @echo "STRIP           $@"; $(_STRIP)
- override GENMODSRC =3D @echo "GENMODSRC       $@"; $(_GENMODSRC)
- override INFO_GENCMDLIST =3D @echo "GENCMDLIST      $@"
- override INFO_GENFSLIST =3D @echo "GENFSLIST       $@"
- override INFO_GENPARTMAPLIST =3D @echo "GENPARTMAPLIST  $@"
- override INFO_GEN_FINAL_COMMAND_LIST =3D @echo "GENCMDLIST[final]  $@"
- override INFO_GEN_FINAL_FS_LIST =3D @echo "GENFSLIST[final]   $@"
- override INFO_GEN_FINAL_PARTMAP_LIST =3D @echo "GENPARTMAPLIST[final]
-$@" endif
+This is a multi-part message in MIME format.
+--------------080702000704070406070609
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
-I have held off on doing this with all new variables, because it would
-mean changing *every* reference to the toolchain variables.  I found
-that by simply overriding them, it was really nonintrusive, in
-general.  However, there were developers that objected to the
-overriding.
+Javier Martín wrote:
+> El mar, 02-09-2008 a las 20:39 +0200, phcoder escribió:
+>> +void
+>> +grub_loader_remove_preboot (void *p)
+>> +{
+>> +  if (!p)
+>> +    return;
+>> +  *(PREBOOT_HND(p)->prev_pointer)=PREBOOT_HND(p)->next;
+> This line will "crash" if p is the head of the list (with prev_pointer
+> being 0). I quote crash because a crash is what happens under an OS:
+> under GRUB you just overwrite address 0x0 which in i386-pc is the start
+> of the real mode IVT.
+Thank you for pointing at this mistake. Corrected. I should really go to
+bed now.
+> 
+>> +  if (PREBOOT_HND(p)->next)
+>> +    PREBOOT_HND(p)->next->prev_pointer=PREBOOT_HND(p)->prev_pointer;
+>> +    grub_free (p);
+>> +}
+> All these macro plays are nonsense and a hindrance to readability just
+> because you did not want to add a local variable and do the cast once.
+> 
+> Here is my "version" of your patch, without the double indirection and
+> the strange plays. The overhead is 103 bytes without the error line
+> against 63 of yours, but I really think that the symmetric and
+> understandable handling of previous and next is worth 40 bytes.
+> 
+Well let's summ up what we have:
+-my version in 63 bytes but difficult to read (could some comments help
+with it?)
+-your version much easier to read but in 103 bytes
+Neither of versions is right or wrong. It's a question of priorities. I
+had some experiences that past some point it's difficult to decrease
+size past some point. Core image has to be embed in first cylinder.
+There we have 62 sectors=31744 bytes. And now our core image (my version
+with error reporting) with ata,pc  and reiserfs is 29654 bytes. This
+leaves us 2090 bytes. This combination is not something completely out
+of the ordinary. So I suggest to give the priority to the size of the
+kernel over readability (perhaps adding some comments to my version).
+> PS:
+>> +void *EXPORT_FUNC(grub_loader_add_preboot) (grub_err_t ...
+> I think that (only) in function declarations it's better to write "void*
+> f()" than "void *f()" because otherwise the * can be easily overlooked.
+> However, this is my word and does not come from the GCS.
+> 
+I've just made the same that I see in include/grub/mm.h . But for me it
+doesn't really matter
+Vladimir Serbinenko
 
-Regards,
-Colin
+
+--------------080702000704070406070609
+Content-Type: text/x-diff;
+ name="preboot.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="preboot.patch"
+
+Index: kern/loader.c
+===================================================================
+--- kern/loader.c	(revision 1845)
++++ kern/loader.c	(working copy)
+@@ -22,12 +22,54 @@
+ #include <grub/err.h>
+ #include <grub/kernel.h>
+ 
++#define PREBOOT_HND(x) (((struct grub_preboot_t *)x))
++
++struct grub_preboot_t
++{
++  grub_err_t (*preboot_func) (int);  
++  struct grub_preboot_t *next;
++  struct grub_preboot_t **prev_pointer;
++};
++
+ static grub_err_t (*grub_loader_boot_func) (void);
+ static grub_err_t (*grub_loader_unload_func) (void);
+ static int grub_loader_noreturn;
+ 
+ static int grub_loader_loaded;
+ 
++static struct grub_preboot_t *grub_loader_preboots=0;
++
++void *
++grub_loader_add_preboot (grub_err_t (*preboot_func) (int))
++{
++  struct grub_preboot_t *cur;
++  if (!preboot_func)
++    return 0;
++  cur=(struct grub_preboot_t *)grub_malloc (sizeof (struct grub_preboot_t));
++  if (!cur)
++    {
++      grub_error (GRUB_ERR_OUT_OF_MEMORY, "hook not added");
++      return 0;
++    }
++  cur->next=grub_loader_preboots;
++  cur->prev_pointer=&grub_loader_preboots;
++  cur->next->prev_pointer=&(cur->next);
++  cur->preboot_func=preboot_func;
++  grub_loader_preboots=cur;
++  return cur;
++}
++
++void
++grub_loader_remove_preboot (void *p)
++{
++  if (!p)
++    return;
++  *(PREBOOT_HND(p)->prev_pointer)=PREBOOT_HND(p)->next;
++  if (PREBOOT_HND(p)->next)
++    PREBOOT_HND(p)->next->prev_pointer=PREBOOT_HND(p)->prev_pointer;
++    grub_free (p);
++}
++
+ int
+ grub_loader_is_loaded (void)
+ {
+@@ -64,12 +106,18 @@
+ grub_err_t
+ grub_loader_boot (void)
+ {
++  struct grub_preboot_t *iter=grub_loader_preboots;
+   if (! grub_loader_loaded)
+     return grub_error (GRUB_ERR_NO_KERNEL, "no loaded kernel");
+ 
+   if (grub_loader_noreturn)
+     grub_machine_fini ();
+-  
++  while (iter)
++    {
++      if (iter->preboot_func)
++	iter->preboot_func (grub_loader_noreturn);
++      iter=iter->next;
++    }
+   return (grub_loader_boot_func) ();
+ }
+ 
+Index: include/grub/loader.h
+===================================================================
+--- include/grub/loader.h	(revision 1845)
++++ include/grub/loader.h	(working copy)
+@@ -25,6 +25,7 @@
+ #include <grub/err.h>
+ #include <grub/types.h>
+ 
++
+ /* Check if a loader is loaded.  */
+ int EXPORT_FUNC(grub_loader_is_loaded) (void);
+ 
+@@ -37,6 +38,12 @@
+ /* Unset current loader, if any.  */
+ void EXPORT_FUNC(grub_loader_unset) (void);
+ 
++/*Add a preboot function*/
++void *EXPORT_FUNC(grub_loader_add_preboot) (grub_err_t (*preboot_func) (int noreturn));
++
++/*Remove given preboot function*/
++void EXPORT_FUNC(grub_loader_remove_preboot) (void *hnd);
++
+ /* Call the boot hook in current loader. This may or may not return,
+    depending on the setting by grub_loader_set.  */
+ grub_err_t EXPORT_FUNC(grub_loader_boot) (void);
+
+--------------080702000704070406070609--
 
 
