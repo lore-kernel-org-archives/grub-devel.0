@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KabZN-0005he-F1
-	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 15:29:41 -0400
+	id 1Kabmr-0003Bt-DE
+	for mharc-grub-devel@gnu.org; Tue, 02 Sep 2008 15:43:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KabZL-0005gn-Vv
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:29:40 -0400
+	id 1Kabmq-0003BZ-IR
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:43:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KabZJ-0005eq-9P
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:29:39 -0400
-Received: from [199.232.76.173] (port=39996 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KabZI-0005en-V1
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:29:37 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:55002 helo=kirsi2.inet.fi)
+	id 1Kabmp-0003Ar-Ki
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:43:35 -0400
+Received: from [199.232.76.173] (port=53109 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kabmp-0003Al-CI
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:43:35 -0400
+Received: from mailout04.t-online.de ([194.25.134.18]:46598)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KabZI-0004gA-Qb
-	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:29:37 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.inet.fi (8.5.014)
-	id 488DC54E01A480F1 for grub-devel@gnu.org;
-	Tue, 2 Sep 2008 22:29:33 +0300
-Message-ID: <48BD941E.6050906@nic.fi>
-Date: Tue, 02 Sep 2008 22:29:34 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+	(envelope-from <Christian.Franke@t-online.de>) id 1Kabmo-0003QG-Up
+	for grub-devel@gnu.org; Tue, 02 Sep 2008 15:43:35 -0400
+Received: from fwd27.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1Kabmm-0003bG-03; Tue, 02 Sep 2008 21:43:32 +0200
+Received: from [10.3.2.2]
+	(rSOdA-ZQohvFh4PwccNxYC-8QRcA+UxFxaoCjOKeqqrudY3WV4jKQExEv+zofbEQLS@[217.235.224.72])
+	by fwd27.aul.t-online.de
+	with esmtp id 1Kabmb-0tkFiS0; Tue, 2 Sep 2008 21:43:21 +0200
+Message-ID: <48BD975B.6060507@t-online.de>
+Date: Tue, 02 Sep 2008 21:43:23 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>	<48BD62BE.7090507@gmail.com>	<48BD67AD.8040209@nic.fi>
-	<48BD8D7E.8040501@gmail.com>
-In-Reply-To: <48BD8D7E.8040501@gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
+References: <20080830122626.GA5899@thorin>	<20080830114118.3zltziz18g0ss8ws-cebfxv@webmail.spamcop.net>	<20080831133355.GC2688@thorin>
+	<1220312369.21219.18.camel@dv>	<20080902134045.GB31165@thorin>
+	<87abeqlkjd.fsf@xs4all.nl>	<48BD9004.1030901@t-online.de>
+	<20080902192425.GC9070@thorin>
+In-Reply-To: <20080902192425.GC9070@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ID: rSOdA-ZQohvFh4PwccNxYC-8QRcA+UxFxaoCjOKeqqrudY3WV4jKQExEv+zofbEQLS
+X-TOI-MSGID: 5797bdbb-2713-4ddb-a434-ad9c59bb05ea
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Sendkey patch
+Subject: Re: [PATCH] fix disk->id abuse
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,31 +50,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Sep 2008 19:29:40 -0000
+X-List-Received-Date: Tue, 02 Sep 2008 19:43:36 -0000
 
-phcoder wrote:
-> Well the interface is as we described: the module gives a callback
-> function which will be called before launching boot function. This
-> interface is enough for both (and probaly many other) needs. The only
-> problem is that callback functions can conflict with each other and with
-> boot function. E.g. if callback sets an INT13h hook and then boot
-> function reads harddrive then it could get wrong data. In my opinion the
-> ese callback and boot functions shouldn't use device access at all. This
-> is especially true because theese functions are after grub_machine_fini.
-
-That is more like a textual description of the issues not an interface
-description. It has to be more concrete than that. And mechanism should
-support hook installation. And I do not see reason why that same thing
-cannot support also this send key stuff.
-
->> This way it would be also easier to incorporate patches as there is
->> already skeleton that can be used easily.
+Robert Millan wrote:
+> On Tue, Sep 02, 2008 at 09:12:04PM +0200, Christian Franke wrote:
+>   
+>> If disk->id is supposed to be a GUID ('Grub Unique Identifier' in this 
+>> case :-), then a pointer to the private data structure for the disk 
+>> should work. This id is unique until disk close.
 >>
-> There could several templates for using such feature because it's quite
-> universal
+>> For drivers without disk->data, simply use the address of e.g. the open 
+>> function itself.
+>>     
+>
+> This is fine for single-disk drivers, but for multi-disk ones we need it to
+> be unique among different disks provided by the same driver.
+>
+>   
 
-I am not really delighted about that... Just one or two connection
-points and that should be able to handle those cases. If not then we
-have something wrong somewhere...
+I apparently made the false assumption, that multi-disk drivers always 
+have disk->data as a real pointer.
+
+
+> Although, of course, I don't see why can't we just make it use a pointer to
+> itself:
+>
+>   disk->id = (unsigned long) &disk->id;
+>
+> but then what's the point of storing that in a variable anyway.  We might as
+> well just remove this variable and whoever uses it can use a pointer to the
+> structure instead?
+>
+> This works on the assumption that disk structures are never reallocated, but
+> I suppose that's a sane thing to assume...
+>
+>   
+
+Sounds good.
+
+Probably add an inline function to improve readability:
+
+typedef unsigned long grub_disk_id_t;
+
+inline grub_disk_id_t disk_id (const grub_disk_t * disk)
+{
+  return (grub_id_t)(disk);
+}
+
+...
+data = grub_disk_cache_fetch (disk->dev->id, disk_id(disk), start_sector);
+
+
+Christian
+
 
 
