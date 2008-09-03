@@ -1,56 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KawSs-00037G-As
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 13:48:22 -0400
+	id 1KawTo-0003Tp-Tv
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 13:49:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KawSp-000358-UC
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:48:20 -0400
+	id 1KawTm-0003Tg-5v
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:49:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KawSo-000342-Vz
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:48:19 -0400
-Received: from [199.232.76.173] (port=40266 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KawSo-00033n-Nw
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:48:18 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:65495)
+	id 1KawTh-0003TE-B3
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:49:17 -0400
+Received: from [199.232.76.173] (port=43771 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KawTh-0003TB-85
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:49:13 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:56868 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1KawSo-00030o-9F
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:48:18 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so233158fgb.30
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 10:48:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=R1kRDNNd/RAWs+InMFXwofvzRIUQUXsMbHDEPTnVuaQ=;
-	b=eFTZjHHi9bcy/gSzuZJ/5fAYhwjKivLtSAnX8x0AQr8L61i2Gxd9oEShqIn+lbyGnz
-	DA6Ri0ERJSYwVtXmY9Lhlyfy7Z7jtgNj/etEn1sqK3weSsVLRgg/I5MzUPyOWwPYfpj5
-	C/HblkUOHGJRT0XIhFN38slvzOseAl8x8B1ok=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=WjZtzqjP4rNHblWmDKHWTWmbzAMNjGzFT/k5zCK36QESQkqOy60ES/IZrYAOsCa4NB
-	/u02Vb2LU5Ej7sQG9XA1vL6bB1+eCpx5Y6hK+ZJALeeyVBc2cNa7KUL0Voxduv6/2t/Q
-	Vmmp97HwZenV+jxRaPYPBwmRyHx+YV7gOsLeE=
-Received: by 10.86.81.9 with SMTP id e9mr4362486fgb.17.1220464097416;
-	Wed, 03 Sep 2008 10:48:17 -0700 (PDT)
-Received: from ?192.168.1.15? ( [83.77.145.184])
-	by mx.google.com with ESMTPS id d4sm10172279fga.5.2008.09.03.10.48.15
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 03 Sep 2008 10:48:16 -0700 (PDT)
-Message-ID: <48BECDDD.5040502@gmail.com>
-Date: Wed, 03 Sep 2008 19:48:13 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
+	(envelope-from <chaac@nic.fi>) id 1KawTg-00038M-M1
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:49:13 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
+	id 489066C5019D87F8 for grub-devel@gnu.org;
+	Wed, 3 Sep 2008 20:49:11 +0300
+Message-ID: <48BECE1A.1070406@nic.fi>
+Date: Wed, 03 Sep 2008 20:49:14 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>	<48BD62BE.7090507@gmail.com>	<1220373059.23879.25.camel@localhost>	<48BD8847.9030502@gmail.com>	<1220386216.23879.55.camel@localhost>	<48BDBC96.3010602@gmail.com>
-	<1220398682.23879.70.camel@localhost> <48BEC43A.1000309@nic.fi>
-In-Reply-To: <48BEC43A.1000309@nic.fi>
-X-Enigmail-Version: 0.95.0
+References: <48BE5DE9.4090302@gmail.com>	<20080903103654.GC29762@thorin>	<48BE838E.9090204@gmail.com>	<48BEC078.7030006@nic.fi>
+	<48BEC6AD.5040305@gmail.com>
+In-Reply-To: <48BEC6AD.5040305@gmail.com>
+X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Sendkey patch
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Boot parameters and geometrical stability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,68 +43,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 17:48:20 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 17:49:18 -0000
 
-Hello. In this case we can transfer the whole functionality located in
-kern/loader.c to a dedicated module boot.mod. This module will also
-register "boot" command. In this way the encapsulation won't be broken
-and kernel will become even smaller.
-Vladimir 'phcoder' Serbinenko
-Vesa Jääskeläinen wrote:
-> Hi,
-> 
-> How about following (may not be syntaxically correct):
-> 
-> In kernel:
-> 
-> /* Variable holding pointer to preboot hook function.  */
-> preboot_hook:
-> 	.long	0
-> 
-> ...
-> 	/* Check if there is preboot hook installed.  */
-> 	movl	preboot_hook, %eax
-> 	testl	%eax, %eax
-> 	jne	1f
-> 	call	%eax
-> 1:
-> 	/* Continue boot.  */
-> 
-> 
-> Then in module code:
-> 
-> void grub_preboot_hook_handler(void)
-> {
-> 	/* Process list of registered preboot hooks.  */
-> }
-> 
-> void grub_preboot_register_hook(...);
-> void grub_preboot_unregister_hook(...);
-> 
-> GRUB_MOD_INIT(preboot)
-> {
-> 	preboot_hook = grub_preboot_hook_handler;
-> }
-> 
-> GRUB_MOD_FINI(preboot)
-> {
-> 	preboot_hook = 0;
-> }
-> 
-> If preboot.mod gets loaded then it goes and registers preboot handler to
-> kernel to do its tricks. Other modules then would use preboot.mod to
-> register their own handlers.
-> 
-> This would have minimal impact for kernel.
-> 
-> Thanks,
-> Vesa Jääskeläinen
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+phcoder wrote:
+> But consider a scenario when attacker can't overwrite the existing
+> harddrive but can plug new one. Then the attacker can prepare a
+> harddrive having a partition with the same UUID as our boot partition.
+> Then he plugs it and depnding on factors like order of interfaces,
+> devices, phase of the moon, ... GRUB can load attacker's modules. While
+> it's ok to use UUID on personal desktop system when attacker can't plug
+> his devices it shouldn't be the default.
 
+That is a valid point.
+
+Would you prefer to use hardware path to device or what you had in mind
+then? Because this is something that we can left for expert people. Most
+common problem is that user plugs in new drive to system and
+bios/hardware order gets changed or something like that, and that
+renders system unbootable. UUID is perfect solution for that case.
+
+Possibilites are there, but basically they are limited to something like:
+
+(ata0) (pci-X-Y-Z:ata0) (usb-X-Y:scsi0) (pci-X-Y-Z:scsi0)
+
+I do not know if those all would be valid, but I hope you get the idea.
+
+Alternative would be that you integrate some module to core that
+validates your system that there is no extra devices or such.
+
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
