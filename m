@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KamBf-0007zF-UR
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:56 -0400
+	id 1KamL0-0004VY-Ge
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KamBe-0007yA-0l
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:54 -0400
+	id 1KamKy-0004VO-8p
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KamBc-0007xu-G1
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:53 -0400
-Received: from [199.232.76.173] (port=41278 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KamBc-0007xr-C9
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:52 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55226)
+	id 1KamKs-0004VC-Pw
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:30 -0400
+Received: from [199.232.76.173] (port=59028 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KamKs-0004V9-L7
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:26 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:55986)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KamBb-0001yf-T5
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:52 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177])
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KamKr-0003Lm-W0
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:26 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KamBa-0007CX-Np
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:49:51 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KamKq-0007rs-QR
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:25 -0400
 Received: from [85.180.19.197] (e180019197.adsl.alicedsl.de [85.180.19.197])
 	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KamBT0VMi-0008B4; Wed, 03 Sep 2008 08:49:43 +0200
+	id 0ML21M-1KamKp1cH0-0008GE; Wed, 03 Sep 2008 08:59:23 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87wshzhkh7.fsf@xs4all.nl>
-References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
-	<1219922711.4598.49.camel@fz.local>
-	<20080829090019.GA6721@gagh.ehv.newtec.eu> <87wshzhkh7.fsf@xs4all.nl>
-Content-Type: text/plain
-Date: Wed, 03 Sep 2008 08:49:42 +0200
-Message-Id: <1220424582.4164.3.camel@fz.local>
+In-Reply-To: <20080902134732.1f1a0f04@gibibit.com>
+References: <1220373834.6359.42.camel@fz.local>
+	<1220375405.6359.45.camel@fz.local> <20080902192740.GD9070@thorin>
+	<48BD977A.5090305@nic.fi>  <20080902134732.1f1a0f04@gibibit.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 03 Sep 2008 08:59:22 +0200
+Message-Id: <1220425162.4164.12.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18QTcy+fITEzx5xm99D2VBCHyvmENOMQubtN3g
-	cLhz3stqEAFZxpHq/lQNk1BMnGsd1kwdE2SIWjCjUSyfwEk70s
-	s6/Y/Zp5Q1LnHc4mbL6+DO8IBlWeGIN
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX18DotbI98XCekg27gR+qwf6okRg6FWPgF2M8+M
+	McM9jg12nfXyWDuKqcNojtL6DQ2wNGDQZEob+2BOTzlyllSxgm
+	tkocSM/hD7v3Sov4g06VpQ1bYd7O1TV
 X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
+Subject: Re: [RFC] make output of compiling a bit less verbose to make
+	warnings more visible
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +52,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 06:49:54 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 06:59:32 -0000
 
-Am Freitag, den 29.08.2008, 18:08 +0200 schrieb Marco Gerards:
-> Hi Hans,
-> 
-> hans.lambermont@newtec.eu (Hans Lambermont) writes:
-> > Please find the patch attached, this was tested with circular metadata
-> > and the segfault in grub-setup is gone and the system boots fine.
-> 
-> Great!  It is really nice to have this fixed :-)
+Am Dienstag, den 02.09.2008, 13:47 -0700 schrieb Colin D Bennett:
+> On Tue, 02 Sep 2008 22:43:54 +0300
+> Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
+>=20
+> > Robert Millan wrote:
+> > > I don't remember that discussion well;  ISTR I complained.  Maybe
+> > > that stopped it?  Anyway, as long as it's user-selectable it's not
+> > > a problem for me.  Maybe I even end up using it ;-)
 
-Just for your information. (I don't want to hurry.)
-Reporter of Debian bug #462835 just confirmed that it fixes his problem.
-I hope that the other one replys soon now too.
+This only needs to be the default then you Robert will end up using
+it ;)
 
+> I have held off on doing this with all new variables, because it would
+> mean changing *every* reference to the toolchain variables.  I found
+> that by simply overriding them, it was really nonintrusive, in
+> general.  However, there were developers that objected to the
+> overriding.
+>=20
 
--- 
+Honourly I'm exactly your opion.
+The linux primary kernel Makefile clearly says how it works, I haven't
+bothered to check the other files how exactly they implemented it. I
+doubt that it would help me.
+
+For grub2 these overrides seems to be the best solution as long as
+nobody is willing/able to rewrite the whole build system.
+
+There exists even a thing called `GNU automake' which converts
+Makefile.am files to Makefile.in
+I never used it though, so I don't really know if it would be easier
+with it then in that ruby stuff currently used.
+
+I'd really love to have this, but if these overrides are not acceptable
+then I doubt we will have it ever.
+I would need ages to find out how to do it with that ruby stuff or even
+how to rewrite the whole build system :(
+I myself wrote only some small little Makefiles not Makefile.am not
+Makefile.in but a final small Makefile.
+
+--=20
 Felix Zielcke
 
 
