@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kawpo-0006r5-Je
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 14:12:04 -0400
+	id 1KaxDh-0000uN-Hs
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 14:36:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kawpl-0006qN-Ke
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:12:01 -0400
+	id 1KaxDg-0000rR-3j
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:36:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kawpk-0006q9-JB
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:12:00 -0400
-Received: from [199.232.76.173] (port=59717 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kawpk-0006q4-9o
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:12:00 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:12719)
+	id 1KaxDe-0000na-Bu
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:36:43 -0400
+Received: from [199.232.76.173] (port=40466 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaxDe-0000nP-6p
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:36:42 -0400
+Received: from fg-out-1718.google.com ([72.14.220.159]:18638)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Kawpk-0007Tw-2g
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:12:00 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so239403fgb.30
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 11:11:59 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1KaxDd-0003Bb-Re
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 14:36:42 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so245553fgb.30
+	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 11:36:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=TraawZD/dWlqdZLv/NS3HU94T0lov9g6VZ/z1jYLc6Y=;
-	b=qgE4Kw+wUFo9yauOjGND4o33wP+Iur/3AgYJFKJ3CMek+/A1kTpZraP7MiKRLyujco
-	Mj4djyrJM6xyLA/IXgL0sRZNr1wgWEdZIMMYjo2QJ/YPrP/CJFjR9iipfIhHEklFY6Jb
-	BCuU0Hioqc5bBFvinO3YDf64zcs/GJ4MTyRQc=
+	bh=dIUbmmwz1WOz189PjUGrhypVx4X4IM+gX0nw9ERaT6k=;
+	b=i7mUHZMYyiI7ICy7CidoJaAhDaFHXr3fYNys8K3IVesSQiVaZ39+5dY5tLK3Koe9mW
+	y6e5E/dNRbe6NQlfLMGvMQ6uqnN4vyv5TXNOhlKZHV9fgyzDFUpCKKtnOfYPXmxtxUqI
+	r7yxlEtVvq3BpOSuTOit2NFsh19ZUlEW87cEY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type
 	:content-transfer-encoding;
-	b=G9pkJrnXVqwHR3JN6ajIM972bnssPNsOCPtfvQDLDbpkLs9/TPlM71MC4OX5d5lilc
-	cB3goFMIPTZncqA7WUeXdElPQs6vKcYV4g+Z2D2vZN0ExM0l/+yJ1EAYmmciqSOIopkB
-	WLeIx7RK9fZTRWpnHRK877fap41lCPBDbyP/g=
-Received: by 10.86.94.11 with SMTP id r11mr6916898fgb.0.1220465519184;
-	Wed, 03 Sep 2008 11:11:59 -0700 (PDT)
+	b=QG2E5cjbe45K5eXXS4E7yztH/WNYh2HRvqYEXTIH44oiZ+lhIFfdLSCTcDTmNcFugQ
+	6pVXUC89HMMA30mPtoDQTQAbZ1YB8BA6ia8zW4cB2waOgBeIHDpk72gKudyPWrBKelr6
+	AxuEZVSQQkn5dJhleQrKVr89erBWDNlhLVgq0=
+Received: by 10.86.95.20 with SMTP id s20mr6912239fgb.65.1220467000024;
+	Wed, 03 Sep 2008 11:36:40 -0700 (PDT)
 Received: from ?192.168.1.15? ( [83.77.145.184])
-	by mx.google.com with ESMTPS id e20sm8729921fga.1.2008.09.03.11.11.56
+	by mx.google.com with ESMTPS id l12sm10246682fgb.6.2008.09.03.11.36.37
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 03 Sep 2008 11:11:57 -0700 (PDT)
-Message-ID: <48BED36B.2060005@gmail.com>
-Date: Wed, 03 Sep 2008 20:11:55 +0200
+	Wed, 03 Sep 2008 11:36:39 -0700 (PDT)
+Message-ID: <48BED931.2010208@gmail.com>
+Date: Wed, 03 Sep 2008 20:36:33 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>	<48BD62BE.7090507@gmail.com>	<1220373059.23879.25.camel@localhost>	<48BD8847.9030502@gmail.com>	<1220386216.23879.55.camel@localhost>	<48BDBC96.3010602@gmail.com>	<1220398682.23879.70.camel@localhost>	<48BEC43A.1000309@nic.fi>
-	<48BECDDD.5040502@gmail.com> <48BECF2A.4080703@nic.fi>
-In-Reply-To: <48BECF2A.4080703@nic.fi>
+References: <48BE5DE9.4090302@gmail.com>	<20080903103654.GC29762@thorin>	<48BE838E.9090204@gmail.com>	<48BEC078.7030006@nic.fi>	<48BEC6AD.5040305@gmail.com>
+	<48BECE1A.1070406@nic.fi>
+In-Reply-To: <48BECE1A.1070406@nic.fi>
 X-Enigmail-Version: 0.95.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 8bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Sendkey patch
+Subject: Re: [RFC] Boot parameters and geometrical stability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,22 +63,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 18:12:02 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 18:36:44 -0000
 
 Vesa J‰‰skel‰inen wrote:
-> phcoder wrote:
->> Hello. In this case we can transfer the whole functionality located in
->> kern/loader.c to a dedicated module boot.mod. This module will also
->> register "boot" command. In this way the encapsulation won't be broken
->> and kernel will become even smaller.
+> That is a valid point.
 > 
-> Remember that realmode code needs to reside below < 1 MiB. That is the
-> reason realmode code is embedded in kernel. In there you only see jumps
-> to RM and back to PM.
+> Would you prefer to use hardware path to device or what you had in mind
+> then? Because this is something that we can left for expert people. Most
+> common problem is that user plugs in new drive to system and
+> bios/hardware order gets changed or something like that, and that
+> renders system unbootable. UUID is perfect solution for that case.
 > 
-kern/loader.c is always executed in PM. It just chooses which
-kernel-specific function to call next. RM helpers are found in
-kern/i386/loader.S and kern/i386/pc/startup.S (for chainloader).
+Yes it is, but in my opinion price is too high (shame ubuntu uses this
+solution). It's somewhat similar to some solutions found in windows when
+  for user convenience they open a big gate for the hackers (e.g. all
+users by default are administrators in winxp)
+> Possibilites are there, but basically they are limited to something like:
+> 
+> (ata0) (pci-X-Y-Z:ata0) (usb-X-Y:scsi0) (pci-X-Y-Z:scsi0)
+> 
+> I do not know if those all would be valid, but I hope you get the idea.
+
+Yes. This is a solution found in grub legacy and I think it's a good one.
+> 
+> Alternative would be that you integrate some module to core that
+> validates your system that there is no extra devices or such.
+
+It's bigger since you require module and has no advantages over using
+hardware names. But what we can do is to check if 2 partitions share the
+same UUID and if it's the case prompt for password. The problem is that
+if the same device is visible twice then it will result in a false
+positive. Another solution would be to checksum modules we load. But in
+this case after partial update or configuration modification a run
+checksum-updater is necessary or at least user will have to enter his
+password on the next boot.
+> 
+> Thanks,
+> Vesa J‰‰skel‰inen
 
 Vladimir 'phcoder' Serbinenko
 
