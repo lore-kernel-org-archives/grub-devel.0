@@ -1,57 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KavzK-00036c-MG
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 13:17:50 -0400
+	id 1Kaw21-0003qn-37
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 13:20:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KavzI-00036V-L5
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:17:48 -0400
+	id 1Kaw20-0003qU-13
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:20:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KavzG-00036J-A8
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:17:47 -0400
-Received: from [199.232.76.173] (port=42138 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KavzG-00036G-40
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:17:46 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:63925)
+	id 1Kaw1w-0003pv-JS
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:20:35 -0400
+Received: from [199.232.76.173] (port=57773 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kaw1w-0003pq-Fi
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:20:32 -0400
+Received: from ey-out-1920.google.com ([74.125.78.144]:13802)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1KavzE-0005gh-SX
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:17:46 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so226457fgb.30
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 10:17:38 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1Kaw1v-0006G1-QA
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 13:20:32 -0400
+Received: by ey-out-1920.google.com with SMTP id 4so1188301eyg.24
+	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 10:20:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=RwA8plCroqhByoM3ihSFGbifPNYfufXvn+RUUTbE7Yk=;
-	b=SvHEzGEYmvlQQWayX1nwSXdn96Pj2LMecHc+bD71HGWcphCQXXPJ6v2VPWIFIwMIcX
-	PLlv0LMJvmAaXjkiGDnIuGZhNYItAWYF/6+fP0DYGrfH0B19uSHiwpu8AsXV7RtRw7+H
-	cZ7nFJM6ZOWptFAUXRLMo9zs4xTICx8KRfUSI=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=pM6F1ybKa257us2LDJhzIOXQ13P5G09/545q5KoJrr0=;
+	b=UllMdeQnomJJYp3jTIVIr5c0x81yt2cP32BC6UL15X3Ca8uUgF1ixWr/ZwlTn1Ueh0
+	eTNNp/4d7R1y8Z2pjxTjwkg+tnvk2FwWlNwtjfFuHaoVm37tWggzNUTXtmQJ8U5D6ck8
+	GZn6Y+9HsLCcbS8mv8crcmZKN3o6lB+VoMkxk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=qUadjDN1TnnYC0kpx1FxQanjb6hNWDX53baG13+Er+oSbweZ5xE3abbg3JkYkxBbG7
-	ZZIQbPKSiqB+QFHDYp3x5OcgL23cR5UMzMsjJP6IIJUdlA6VTI+2HSgCfScqXwaK24xt
-	PG8ZMUOtVHQnujkloCH67nl6HOvu6y/TkzPdE=
-Received: by 10.86.92.7 with SMTP id p7mr6879360fgb.8.1220462258358;
-	Wed, 03 Sep 2008 10:17:38 -0700 (PDT)
-Received: from ?192.168.1.15? ( [83.77.145.184])
-	by mx.google.com with ESMTPS id 3sm8674453fge.3.2008.09.03.10.17.35
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 03 Sep 2008 10:17:36 -0700 (PDT)
-Message-ID: <48BEC6AD.5040305@gmail.com>
-Date: Wed, 03 Sep 2008 19:17:33 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
-MIME-Version: 1.0
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=tGbMrPcl7XOcPEYPg0tFLF4MIP/Pl0WwUhejbKxpu4HtmM2ixhB6m+NvsnxUrxGBaT
+	wBh8+KaNJ6BRYiQbFN28qLAwB6ZQIG0bCzM17zEDc737dNjTpFyqn241A4VR82yAHRw6
+	zMMym9SFCzsolQALyveHziLfj+MublkTtJpXI=
+Received: by 10.210.22.8 with SMTP id 8mr2423332ebv.167.1220462429926;
+	Wed, 03 Sep 2008 10:20:29 -0700 (PDT)
+Received: from ?192.168.1.100? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id 5sm12389281eyf.8.2008.09.03.10.20.28
+	(version=SSLv3 cipher=RC4-MD5); Wed, 03 Sep 2008 10:20:29 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BE5DE9.4090302@gmail.com>
-	<20080903103654.GC29762@thorin>	<48BE838E.9090204@gmail.com>
-	<48BEC078.7030006@nic.fi>
-In-Reply-To: <48BEC078.7030006@nic.fi>
-X-Enigmail-Version: 0.95.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <48BEC43A.1000309@nic.fi>
+References: <48BD4C52.6040308@gmail.com>
+	<1220367299.23879.15.camel@localhost> <48BD62BE.7090507@gmail.com>
+	<1220373059.23879.25.camel@localhost> <48BD8847.9030502@gmail.com>
+	<1220386216.23879.55.camel@localhost> <48BDBC96.3010602@gmail.com>
+	<1220398682.23879.70.camel@localhost>  <48BEC43A.1000309@nic.fi>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-oLCWfaf/3nfbhdSSxjQ/"
+Date: Wed, 03 Sep 2008 19:23:32 +0200
+Message-Id: <1220462612.23879.103.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Boot parameters and geometrical stability
+Subject: Re: Sendkey patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,27 +63,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 17:17:49 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 17:20:36 -0000
 
-Vesa Jääskeläinen wrote:
-> phcoder wrote:
->> I was thinking about the scenario when ide drives are trusted but not
->> USB or removable devices. Cryptographic checksums wouldn't bring much
->> because if attacker can modify harddrive he can also modify GRUB to skip
->>  checksum check.
-> 
-> Then you password protect it :) Once that is supported.
-> 
-> But really, if attacker has access to your HDD then there is not a
-> really reason why we should do defense against that one as they can
-> overwrite us at will.
-But consider a scenario when attacker can't overwrite the existing
-harddrive but can plug new one. Then the attacker can prepare a
-harddrive having a partition with the same UUID as our boot partition.
-Then he plugs it and depnding on factors like order of interfaces,
-devices, phase of the moon, ... GRUB can load attacker's modules. While
-it's ok to use UUID on personal desktop system when attacker can't plug
-his devices it shouldn't be the default.
-Vladimir 'phcoder' Serbinenko
+
+--=-oLCWfaf/3nfbhdSSxjQ/
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+El mi=C3=A9, 03-09-2008 a las 20:07 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen=
+ escribi=C3=B3:
+> Hi,
+>=20
+> How about following (may not be syntaxically correct):
+>=20
+> In kernel:
+>=20
+> /* Variable holding pointer to preboot hook function.  */
+> preboot_hook:
+> 	.long	0
+>=20
+> ...
+> 	/* Check if there is preboot hook installed.  */
+> 	movl	preboot_hook, %eax
+> 	testl	%eax, %eax
+> 	jne	1f
+> 	call	%eax
+> 1:
+> 	/* Continue boot.  */
+>=20
+>=20
+> Then in module code:
+>=20
+> void grub_preboot_hook_handler(void)
+> {
+> 	/* Process list of registered preboot hooks.  */
+> }
+>=20
+> void grub_preboot_register_hook(...);
+> void grub_preboot_unregister_hook(...);
+>=20
+> GRUB_MOD_INIT(preboot)
+> {
+> 	preboot_hook =3D grub_preboot_hook_handler;
+> }
+>=20
+> GRUB_MOD_FINI(preboot)
+> {
+> 	preboot_hook =3D 0;
+> }
+>=20
+> If preboot.mod gets loaded then it goes and registers preboot handler to
+> kernel to do its tricks. Other modules then would use preboot.mod to
+> register their own handlers.
+This is certainly a good solution, and would probably add less than 10
+bytes to the kernel. I only have to add two things:
+ * This is not as elegant as it could be, as it forces us to expose
+preboot_hook in the kernel, thus breaking encapsulation a bit. But it is
+a price that I'm more than willing to pay.
+ * I doubt: is the current DL system in GRUB able to hand dependencies
+directly? In other words, is our "insmod" more like modprobe or Linux
+insmod? This affects the handling of "insmod drivemap" or "insmod
+sendkey" if preboot.mod is not loaded beforehand.
+
+-Habbit
+
+--=-oLCWfaf/3nfbhdSSxjQ/
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUASL7IFKSl+Fbdeo72AQKPeRAApSja9hLsQYoFx7vKXPLziez2C/sKy1O/
+uJQz9vrnkI9ZSrXCj8OkP8+a/MYLsVusPjDEGkizDBNUYssd2fxXShg5CMfPcC9H
+Fi1x+g+NfGoUKBZY+LoPiiUXubFga8pjBFV9m4xtguW0j1zAELg/ToF9u/xbHVMj
+s2VXqGCd7uSzupNySxNOvI3rix2vFnK92xLzv/b7gJgB7r38a+8ZgvrxZE/GGDU2
+JEwcmOdxA2ak9r76mKiB/2Zz0Od5Thpp9m/X9r6vFesT+22+2Iwm6fln1ye/zeMF
+xu46Ubn+aERjNpcZTraBykcckqeyY6wO1rjWYnW4mLAyCQQ7U6UnLb7OznLulGDV
+rMOR3TQwyCwRHfL2H0C0UCTcUhK5VSmZFwALEVOIDCeCEYKqd1iL8wy8uL9vuW2y
+FqYQlVSDFdmxKH3Smpj+/qVJEUu8F/3Y4Hs02kSr6gkgYkcYOmm0WPnqjufOnNSy
+VGGE5HNO4RZBBofY/ee9eZG1WJ8EGxFsZOHBKXf8HH3c09hN/LSST/4udSwbAuhO
+tIzRYYyzdRKmw+zuc5QnN77EpfwayyXZw6H++07P8FCxzBNUhdBDYd6E+q3dxJ3Y
+9z1uBJd2lPGOWjufFJQy71hkzuz7or2NZFzT6A+lwNicGTS2RE/tCdm529r1k/u+
+lzoZ+qJqQLE=
+=yRB1
+-----END PGP SIGNATURE-----
+
+--=-oLCWfaf/3nfbhdSSxjQ/--
+
 
 
