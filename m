@@ -1,55 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KarW1-0001Fs-U6
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 08:31:17 -0400
+	id 1KasOk-0006Jf-Qc
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 09:27:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KarW0-0001DC-GN
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 08:31:16 -0400
+	id 1KasOj-0006JM-7u
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 09:27:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KarVz-0001Bj-Cy
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 08:31:15 -0400
-Received: from [199.232.76.173] (port=36522 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KarVz-0001BV-7e
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 08:31:15 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:50063)
+	id 1KasOh-0006IX-Jq
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 09:27:48 -0400
+Received: from [199.232.76.173] (port=57954 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KasOg-0006IR-Tx
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 09:27:46 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:51367)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1KarVz-00041b-IH
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 08:31:15 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so157344fgb.30
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 05:31:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=Erl4airxD7s8+YwiLnhqPl9EUw/0o4uOFHDNEOvvHP0=;
-	b=oLeTQHbgTGnEBj7yfuxv8vWt/dXFCpLixcptdN162xwtCH78JYEQBB+GMNP1DTA2RX
-	K6UJ4Ks4/6vhg/IfLHm9UMyBKb3KpBfgXXo7lMYvXrhdgFDyUxPDMtJrfCEo7Ukw+Rzg
-	itnoRLajlKGFsxuZO5gxHxRot/ECXZ7CA8z+w=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=yAz6/KuBAsruPVWi/uS9mYvPuc/518ab+EYkYLRlt0mObgr5Afy2lfXhLp/xAizN4u
-	G2IPBekwT/P7Ok0HcGIoClg2gMC5NZM+uXg9RX6HecyoQzPa44adwjFNUBdcntPw0Y2Z
-	YE42Pf4SYekTpxo5oddtTDldjTE0+U4VvLcVk=
-Received: by 10.86.79.19 with SMTP id c19mr6630350fgb.5.1220445074182;
-	Wed, 03 Sep 2008 05:31:14 -0700 (PDT)
-Received: from ?192.168.1.15? ( [83.76.170.177])
-	by mx.google.com with ESMTPS id 4sm9764761fgg.4.2008.09.03.05.31.12
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 03 Sep 2008 05:31:12 -0700 (PDT)
-Message-ID: <48BE838E.9090204@gmail.com>
-Date: Wed, 03 Sep 2008 14:31:10 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1KasOg-0005Ec-W6
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 09:27:47 -0400
+Received: from [85.180.19.197] (e180019197.adsl.alicedsl.de [85.180.19.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KasOf1NFe-0007Dz; Wed, 03 Sep 2008 15:27:45 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BE5DE9.4090302@gmail.com> <20080903103654.GC29762@thorin>
-In-Reply-To: <20080903103654.GC29762@thorin>
-X-Enigmail-Version: 0.95.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Boot parameters and geometrical stability
+Content-Type: multipart/mixed; boundary="=-1NVDW3j+lBGX6ASEalLd"
+Date: Wed, 03 Sep 2008 15:27:44 +0200
+Message-Id: <1220448464.4164.53.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1+Oqh05ES9M048JCIciyTfSGX7zRbyouo1sVuv
+	/1MjCpMX5y8mvG1+TnLBJYrcyQEqOE8CljxW5rHyRqwIO3fAUb
+	qGGCVz6Eu+i3ezidR+aIunZqKfkiuiV
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: [PATCH] update configure.ac to autoconf 2.61
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,36 +41,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 12:31:16 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 13:27:49 -0000
 
-Robert Millan wrote:
-> On Wed, Sep 03, 2008 at 11:50:33AM +0200, phcoder wrote:
->> Hello, all.
->> Now when core image can be booted by multiple sources perhaps it would
->> be a good idea to recieve some boot arguments in case boot method (e.g.
->> multiboot) supports it. Probably the best way is to recieve pairs
->> <name,value> which can be easily imported to environment.
-> 
-> I assume you talk about GRUB loading itself;  what kind of information would
-> you pass from one GRUB to the other?
-Boot device, configuration file, parameters for scripts. But much more
-useful this is for network boot. In this case GRUB can recieve server
-info in boot parameters so when this info changes there is no need to
-regenerate grub images.
-> 
->> but this comprises a
->> security risk in case an attacker can plug a device (cdrom, floppy,
->> USB-memory,..) containing a partition with the same UUID. What do you
->> think about it
-> 
-> I think people who want this level of security (i.e. local media is not
-> trusted) should use crypto checksums to verify they're loading what they
-> expected, with or without UUIDs.
-> 
-I was thinking about the scenario when ide drives are trusted but not
-USB or removable devices. Cryptographic checksums wouldn't bring much
-because if attacker can modify harddrive he can also modify GRUB to skip
- checksum check.
-Vladimir 'phcoder' Serbinenko
+
+--=-1NVDW3j+lBGX6ASEalLd
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+Attached patch is generated via `autoupdate --force' from autoconf 2.61
+a svn-diff after ./autogen.sh doestn't show anything more, because
+the ./configure script in SVN is already generated with autoconf 2.61.
+
+autoconf 2.61 is dated 17.11.2006 on ftp.gnu.org
+
+Debian etch + lenny have autoconf 2.61
+etch has been released 8th April 2007
+Ubuntu has it since feisty which has been released 19th April 2007
+
+I haven't checked the others but I think this is recent enough for the
+configure.ac (remember it's generated by ./autogen.sh anyway)
+
+Yes I really want to get rid of old stuff and if you even only need to
+call `autoupdate --force' ;)
+
+Debian experimental has autoconf 2.62 which I normally use, there is
+some other stuff deprecated and so changed by `autoupdate' but I'll
+leave that for the future.
+
+-- 
+Felix Zielcke
+
+--=-1NVDW3j+lBGX6ASEalLd
+Content-Disposition: attachment; filename=configure.ac.diff
+Content-Type: text/x-patch; name=configure.ac.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2008-09-03  Felix Zielcke  <fzielcke@z-51.de>
+
+	* configure.ac (AC_INIT): Quote version number.
+	(AC_PREREQ): Bumped to 2.61.
+	(AC_TRY_COMPILE): Replace deprecated macro with ..
+	(AC_COMPILE_IFELSE): ... this.
+
+Index: configure.ac
+===================================================================
+--- configure.ac	(Revision 1845)
++++ configure.ac	(Arbeitskopie)
+@@ -31,8 +31,8 @@ dnl (such as TARGET_CC, TARGET_CFLAGS, e
+ dnl type.
+ 
+ 
+-AC_INIT(GRUB, 1.96, [bug-grub@gnu.org])
+-AC_PREREQ(2.53)
++AC_INIT([GRUB],[1.96],[bug-grub@gnu.org])
++AC_PREREQ(2.61)
+ AC_CONFIG_SRCDIR([include/grub/dl.h])
+ AC_CONFIG_HEADER([config.h])
+ 
+@@ -266,7 +266,7 @@ if test "x$TARGET_CFLAGS" = x; then
+   # optimization flags.
+   AC_CACHE_CHECK([whether optimization for size works], grub_cv_cc_Os, [
+     CFLAGS=-Os
+-    AC_TRY_COMPILE(, , grub_cv_cc_Os=yes, grub_cv_cc_Os=no)
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],[grub_cv_cc_Os=yes],[grub_cv_cc_Os=no])
+   ])
+   if test "x$grub_cv_cc_Os" = xyes; then
+     TARGET_CFLAGS="$TARGET_CFLAGS -Os"
+@@ -278,7 +278,7 @@ if test "x$TARGET_CFLAGS" = x; then
+   if test "x$target_cpu" = xi386; then
+     AC_CACHE_CHECK([whether -falign-loops works], [grub_cv_cc_falign_loop], [
+       CFLAGS="-falign-loops=1"
+-      AC_TRY_COMPILE(, , [grub_cv_cc_falign_loop=yes], [grub_cv_cc_falign_loop=no])
++      AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],[grub_cv_cc_falign_loop=yes],[grub_cv_cc_falign_loop=no])
+     ])
+ 
+     if test "x$grub_cv_cc_falign_loop" = xyes; then
+
+--=-1NVDW3j+lBGX6ASEalLd--
+
 
 
