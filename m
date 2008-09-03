@@ -1,54 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kapjm-00070y-Nt
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:22 -0400
+	id 1KapkD-0007Ex-L0
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kapjh-0006zu-S7
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:18 -0400
+	id 1KapkB-0007Dk-NX
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kapje-0006yr-PY
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:16 -0400
-Received: from [199.232.76.173] (port=39107 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapje-0006yd-4g
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:14 -0400
-Received: from extu-mxob-2.symantec.com ([216.10.194.135]:55017)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <Bayapuneni_Chaitanya@symantec.com>)
-	id 1Kapjd-0008TO-LP
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:14 -0400
-Received: from tus1opsmtapin01.ges.symantec.com
-	(tus1opsmtapin01.ges.symantec.com [192.168.214.43])
-	by extu-mxob-2.symantec.com (8.14.1/8.14.1) with ESMTP id
-	m83AaubK026301
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Wed, 3 Sep 2008 03:36:56 -0700
-Received: from reserved-155-64-230-20.ges.symantec.com ([155.64.230.20]
-	helo=TUS1XCHECNPIN03.enterprise.veritas.com)
-	by tus1opsmtapin01.ges.symantec.com with esmtp (Exim 4.67)
-	(envelope-from <Bayapuneni_Chaitanya@symantec.com>)
-	id 1KapjM-000892-02
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:36:56 -0700
-Received: from PUNAXCHECNPIN01.enterprise.veritas.com ([10.217.161.21]) by
-	TUS1XCHECNPIN03.enterprise.veritas.com with Microsoft
-	SMTPSVC(6.0.3790.1830); Wed, 3 Sep 2008 03:36:56 -0700
-Received: from [10.212.96.224] ([10.212.96.224]) by
-	PUNAXCHECNPIN01.enterprise.veritas.com with Microsoft
-	SMTPSVC(6.0.3790.1433); Wed, 3 Sep 2008 16:06:49 +0530
-Message-ID: <48BE6ACD.7090607@symantec.com>
-Date: Wed, 03 Sep 2008 16:15:33 +0530
-From: BVK Chaitanya <bayapuneni_chaitanya@symantec.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.14 (X11/20080509)
-MIME-Version: 1.0
+	id 1Kapk7-0007BQ-7G
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:46 -0400
+Received: from [199.232.76.173] (port=39132 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapk6-0007BC-Iz
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:42 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:62098)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Kapk6-00009t-Hf
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:42 -0400
+Received: from [85.180.19.197] (e180019197.adsl.alicedsl.de [85.180.19.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1Kapjt2ngp-0005FX; Wed, 03 Sep 2008 12:37:30 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
-	<20080830124058.GI16775@thorin>
-In-Reply-To: <20080830124058.GI16775@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <ca0f59980809030137p7922dafbj6faf687f2ed06d8c@mail.gmail.com>
+References: <1220373834.6359.42.camel@fz.local>
+	<1220375405.6359.45.camel@fz.local> <20080902192740.GD9070@thorin>
+	<48BD977A.5090305@nic.fi> <20080902134732.1f1a0f04@gibibit.com>
+	<1220425162.4164.12.camel@fz.local>
+	<ca0f59980809030137p7922dafbj6faf687f2ed06d8c@mail.gmail.com>
+Content-Type: text/plain
+Date: Wed, 03 Sep 2008 12:37:28 +0200
+Message-Id: <1220438248.4164.41.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-OriginalArrivalTime: 03 Sep 2008 10:36:49.0412 (UTC)
-	FILETIME=[F8AAD440:01C90DB0]
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: Idea: Move kernel to upper memory
+X-Provags-ID: V01U2FsdGVkX18L8NVTY0dGoOpj8LgO7tsXc1zkNDKeIOMJ9aA
+	rhNzyRGVUsYOiXQKzkrau4prn2rqxF0QhIV5UojyH7UT2uS9dH
+	Zth1fl4PjPuQRhdwJpzlsCYb3NnhF0V
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [RFC] make output of compiling a bit less verbose to make
+	warnings more visible
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,39 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 10:37:18 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 10:37:48 -0000
 
-Hi,
+Am Mittwoch, den 03.09.2008, 16:37 +0800 schrieb Bean:
 
+> However, I don't like that it uses ruby to generate makefiles. Ruby is
+> not a standard component, so there is a chance that user don't install
+> it. I guess perl would be better.
 
-What is the conclusion of this thread?  is this idea still explored?
+I had somehow already the impression that this ruby based build system
+isn't really well maintained ;)
+I looked now even a bit over the automake[0] documentation.
 
+For me personally it just looks easier to get into that, because it is
+just made for Makefile's instead of some perl/python/ruby script which
+generates them.
 
-Robert Millan wrote:
-> 
-> The first concern that comes to mind is how would GRUB coexist with the
-> payload area which precisely starts at 0x100000.  But I expect we'd face
-> many unexpected issues.
-> 
+If automake isn't enough maybe we could use a combination of it with a
+small perl script or so?
+Though I don't know any perl/python/ruby at all.
 
-Does this mean, GRUB needs to fit within 1MB limit when all its modules 
-are loaded?  More clearly, are there any limits on where (and how many) 
-grub modules can be dynamically loaded currently?
+I'm willing to really look into this automake stuff if there are no
+strong objections against it, in the hope that in the end the build
+system is clean, easily understandable and can be well maintained :)
 
-Since payload(s) needs to be present at their precise positions only 
-after the boot command, we can always deterministically /schedule/ 
-memmove operation to be executed as part of boot command.
+Though this will probable take a little while so I still think Colin's
+way would be a good short term solution and for long term we remake the
+whole build process with that idea integrated from the beginning.
 
-Since boot command is the last command executed by GRUB (correct me if 
-not), we can overwrite any GRUB code/data at that point.  This also 
-needs boot command to exist in low memory.
+[0] http://www.gnu.org/software/automake/manual/automake.html
 
-The main advantage i see here is that it removes any arbitrary limits on 
-number of modules or their placement, if at all limits exists.
+-- 
+Felix Zielcke
 
-
-thanks,
---
-bvk-chaitanya
 
 
