@@ -1,42 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KamL0-0004VY-Ge
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:34 -0400
+	id 1KamRa-0007bT-0e
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KamKy-0004VO-8p
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:32 -0400
+	id 1KamRX-0007bE-Dq
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KamKs-0004VC-Pw
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:30 -0400
-Received: from [199.232.76.173] (port=59028 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KamKs-0004V9-L7
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:26 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55986)
+	id 1KamRU-0007aM-Mw
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:18 -0400
+Received: from [199.232.76.173] (port=55371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KamRU-0007aJ-HR
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:16 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:56552)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KamKr-0003Lm-W0
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:26 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186])
+	(Exim 4.60) (envelope-from <hans.lambermont@newtec.eu>)
+	id 1KamRU-00047x-1h
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:16 -0400
+Received: from mail.newtec.eu ([62.58.98.194])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KamKq-0007rs-QR
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 02:59:25 -0400
-Received: from [85.180.19.197] (e180019197.adsl.alicedsl.de [85.180.19.197])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1KamKp1cH0-0008GE; Wed, 03 Sep 2008 08:59:23 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <hans.lambermont@newtec.eu>) id 1KamRP-0001W2-2S
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:11 -0400
+Received: from (newtec5 [192.168.1.209]) by scmgateway.newtec.be with smtp
+	id 452d_c66c4d8c_7986_11dd_8acd_00188b32e08b;
+	Wed, 03 Sep 2008 09:06:10 +0200
+Received: from betur.newtec.eu ([192.168.210.209])
+	by mail.newtec.eu with ESMTP; Wed, 03 Sep 2008 09:05:41 +0200
+Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
+	id 44fe_b86861d0_7986_11dd_b8f6_00188b32e08b;
+	Wed, 03 Sep 2008 09:05:41 +0200
+Received: from gagh (gagh.ehv.newtec.eu [192.168.210.148])
+	by betur.newtec.eu with ESMTP; Wed, 03 Sep 2008 09:05:26 +0200
+Received: by gagh (Postfix, from userid 1001)
+	id EC5577E96D; Wed,  3 Sep 2008 09:05:24 +0200 (CEST)
+Date: Wed, 3 Sep 2008 09:05:24 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080902134732.1f1a0f04@gibibit.com>
+Message-ID: <20080903070524.GB7219@gagh.ehv.newtec.eu>
 References: <1220373834.6359.42.camel@fz.local>
-	<1220375405.6359.45.camel@fz.local> <20080902192740.GD9070@thorin>
-	<48BD977A.5090305@nic.fi>  <20080902134732.1f1a0f04@gibibit.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 03 Sep 2008 08:59:22 +0200
-Message-Id: <1220425162.4164.12.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX18DotbI98XCekg27gR+qwf6okRg6FWPgF2M8+M
-	McM9jg12nfXyWDuKqcNojtL6DQ2wNGDQZEob+2BOTzlyllSxgm
-	tkocSM/hD7v3Sov4g06VpQ1bYd7O1TV
-X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220373834.6359.42.camel@fz.local>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+From: hans.lambermont@newtec.eu (Hans Lambermont)
+X-NAI-Spam-Score: 0
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [RFC] make output of compiling a bit less verbose to make
 	warnings more visible
@@ -52,49 +58,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 06:59:32 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 07:06:20 -0000
 
-Am Dienstag, den 02.09.2008, 13:47 -0700 schrieb Colin D Bennett:
-> On Tue, 02 Sep 2008 22:43:54 +0300
-> Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
->=20
-> > Robert Millan wrote:
-> > > I don't remember that discussion well;  ISTR I complained.  Maybe
-> > > that stopped it?  Anyway, as long as it's user-selectable it's not
-> > > a problem for me.  Maybe I even end up using it ;-)
+Felix Zielcke wrote on 20080902:
 
-This only needs to be the default then you Robert will end up using
-it ;)
+> I think it would be good if the output from compiling wouldn't be that
+> verbose.
 
-> I have held off on doing this with all new variables, because it would
-> mean changing *every* reference to the toolchain variables.  I found
-> that by simply overriding them, it was really nonintrusive, in
-> general.  However, there were developers that objected to the
-> overriding.
->=20
+* shameless plug mode on *
 
-Honourly I'm exactly your opion.
-The linux primary kernel Makefile clearly says how it works, I haven't
-bothered to check the other files how exactly they implemented it. I
-doubt that it would help me.
+Maybe my hmake wrapper for gnu make does what you want : A make and
+cc/c++ output (color)filter written in perl. Especially useful if your
+warning level is so high that the compiler starts to complain about your
+system header files.  See http://lambermont.dyndns.org/hmake
 
-For grub2 these overrides seems to be the best solution as long as
-nobody is willing/able to rewrite the whole build system.
+* shameless plug mode off *
 
-There exists even a thing called `GNU automake' which converts
-Makefile.am files to Makefile.in
-I never used it though, so I don't really know if it would be easier
-with it then in that ruby stuff currently used.
-
-I'd really love to have this, but if these overrides are not acceptable
-then I doubt we will have it ever.
-I would need ages to find out how to do it with that ruby stuff or even
-how to rewrite the whole build system :(
-I myself wrote only some small little Makefiles not Makefile.am not
-Makefile.in but a final small Makefile.
-
---=20
-Felix Zielcke
-
+regards,
+    Hans Lambermont
+-- 
+Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
+http://newtec.eu/    t:+31408519234    m:+31629064887
 
 
