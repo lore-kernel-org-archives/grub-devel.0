@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KapkH-0007GF-TF
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:54 -0400
+	id 1Kapkq-0007Xw-Qb
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:38:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KapkE-0007F1-5L
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:50 -0400
+	id 1Kapkn-0007W4-Im
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:38:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kapk9-0007Cq-MR
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:49 -0400
-Received: from [199.232.76.173] (port=39134 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapk9-0007Ca-4P
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:45 -0400
-Received: from mail-in-17.arcor-online.net ([151.189.21.57]:58380)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bitbucket@arcor.de>) id 1Kapk9-0000C1-7i
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:45 -0400
-Received: from mail-in-11-z2.arcor-online.net (mail-in-11-z2.arcor-online.net
-	[151.189.8.28])
-	by mail-in-17.arcor-online.net (Postfix) with ESMTP id 0B6732BCF42
-	for <grub-devel@gnu.org>; Wed,  3 Sep 2008 12:37:42 +0200 (CEST)
-Received: from mail-in-01.arcor-online.net (mail-in-01.arcor-online.net
-	[151.189.21.41])
-	by mail-in-11-z2.arcor-online.net (Postfix) with ESMTP id D18643465AA
-	for <grub-devel@gnu.org>; Wed,  3 Sep 2008 12:37:41 +0200 (CEST)
-Received: from cerberus.olympus (dslb-088-074-226-172.pools.arcor-ip.net
-	[88.74.226.172]) (Authenticated sender: blubberdiblub@arcor.de)
-	by mail-in-01.arcor-online.net (Postfix) with ESMTP id A0B59105D5B
-	for <grub-devel@gnu.org>; Wed,  3 Sep 2008 12:37:41 +0200 (CEST)
-Received: from cerberus.olympus ([192.168.1.3] ident=foobar)
-	by cerberus.olympus with esmtp (Exim 4.69)
-	(envelope-from <bitbucket@arcor.de>) id 1Kapk4-0005Yj-Pf
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 12:37:40 +0200
-From: bitbucket@arcor.de
+	id 1Kapkm-0007Ut-Qx
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:38:25 -0400
+Received: from [199.232.76.173] (port=39150 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapkl-0007UX-Nz
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:38:23 -0400
+Received: from aybabtu.com ([69.60.117.155]:43048)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kapkl-0000IN-Qn
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:38:24 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KapaW-00021l-GD
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 12:27:48 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KapjK-0007sd-4v
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 12:36:54 +0200
+Date: Wed, 3 Sep 2008 12:36:54 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 3 Sep 2008 12:37:40 +0200
-User-Agent: KMail/1.9.9
-References: <48BD4C52.6040308@gmail.com> <48BDD573.5010809@gmail.com>
-	<1220403254.23879.81.camel@localhost>
-In-Reply-To: <1220403254.23879.81.camel@localhost>
+Message-ID: <20080903103654.GC29762@thorin>
+References: <48BE5DE9.4090302@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200809031237.40465.bitbucket@arcor.de>
-X-Virus-Scanned: ClamAV 0.93.3/8145/Wed Sep 3 08:00:57 2008 on
-	mail-in-01.arcor-online.net
-X-Virus-Status: Clean
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: Sendkey patch
+In-Reply-To: <48BE5DE9.4090302@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] Boot parameters and geometrical stability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +50,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 10:37:51 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 10:38:26 -0000
 
-On Wednesday 03 September 2008, Javier Mart=C3=ADn wrote:
-> El mi=C3=A9, 03-09-2008 a las 02:08 +0200, phcoder escribi=C3=B3:
-> > Hello, again.
-> >
-> > Javier Mart=C3=ADn wrote:
-> > > We have 63 sectors =3D 32256 bytes (sectors range from 0 to 63 and the
-> > > first is used by the MBR).
-> >
-> > I've just rechecked on my system. My first partition begins at sector
-> > number 63. This is the value I've seen at most systems. So last usable
-> > sector is 62. Sector 0 is MBR. So we have 62 sectors
->
-> Oops, true! How strange. So there was no sector 63 in the CHS model and
-> that is why the first sector of cyl 1 (the start of the first partition)
-> is LBA 63... Does anyone know the historical reasons for this?
+On Wed, Sep 03, 2008 at 11:50:33AM +0200, phcoder wrote:
+> Hello, all.
+> Now when core image can be booted by multiple sources perhaps it would
+> be a good idea to recieve some boot arguments in case boot method (e.g.
+> multiboot) supports it. Probably the best way is to recieve pairs
+> <name,value> which can be easily imported to environment.
 
-Well, the point is, in CHS addressing sector numbering starts with 1, not 0=
-,=20
-and since there are only 6 bits available for the sector number (the other =
-2=20
-being used for cylinder number bits #8 and #9), the maximum number of secto=
-rs=20
-per track in CHS in 63.
+I assume you talk about GRUB loading itself;  what kind of information would
+you pass from one GRUB to the other?
 
-Regards,
-Niels
+> Another
+> possibility of improving boot process is to detect the prefix even if
+> partition map changed it can be done e.g. with UUID
+
+We use UUIDs already, but only when drives can't be referred to unambigously,
+check how grub-install does it.
+
+> but this comprises a
+> security risk in case an attacker can plug a device (cdrom, floppy,
+> USB-memory,..) containing a partition with the same UUID. What do you
+> think about it
+
+I think people who want this level of security (i.e. local media is not
+trusted) should use crypto checksums to verify they're loading what they
+expected, with or without UUIDs.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
