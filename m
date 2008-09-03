@@ -1,51 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KamRa-0007bT-0e
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:22 -0400
+	id 1KamSV-0008Bc-G2
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KamRX-0007bE-Dq
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:19 -0400
+	id 1KamSU-0008AD-7y
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KamRU-0007aM-Mw
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:18 -0400
-Received: from [199.232.76.173] (port=55371 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KamRU-0007aJ-HR
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:16 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:56552)
+	id 1KamSS-00087v-IS
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:17 -0400
+Received: from [199.232.76.173] (port=55389 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KamSS-00087o-Di
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:16 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:56635)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hans.lambermont@newtec.eu>)
-	id 1KamRU-00047x-1h
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:16 -0400
-Received: from mail.newtec.eu ([62.58.98.194])
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KamSR-0004E5-Uz
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:16 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hans.lambermont@newtec.eu>) id 1KamRP-0001W2-2S
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:06:11 -0400
-Received: from (newtec5 [192.168.1.209]) by scmgateway.newtec.be with smtp
-	id 452d_c66c4d8c_7986_11dd_8acd_00188b32e08b;
-	Wed, 03 Sep 2008 09:06:10 +0200
-Received: from betur.newtec.eu ([192.168.210.209])
-	by mail.newtec.eu with ESMTP; Wed, 03 Sep 2008 09:05:41 +0200
-Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
-	id 44fe_b86861d0_7986_11dd_b8f6_00188b32e08b;
-	Wed, 03 Sep 2008 09:05:41 +0200
-Received: from gagh (gagh.ehv.newtec.eu [192.168.210.148])
-	by betur.newtec.eu with ESMTP; Wed, 03 Sep 2008 09:05:26 +0200
-Received: by gagh (Postfix, from userid 1001)
-	id EC5577E96D; Wed,  3 Sep 2008 09:05:24 +0200 (CEST)
-Date: Wed, 3 Sep 2008 09:05:24 +0200
+	(envelope-from <fzielcke@z-51.de>) id 1KamSQ-0001aZ-SH
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:07:15 -0400
+Received: from [85.180.19.197] (e180019197.adsl.alicedsl.de [85.180.19.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KamSP3wBq-0007E8; Wed, 03 Sep 2008 09:07:14 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080903070524.GB7219@gagh.ehv.newtec.eu>
-References: <1220373834.6359.42.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1220373834.6359.42.camel@fz.local>
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
-From: hans.lambermont@newtec.eu (Hans Lambermont)
-X-NAI-Spam-Score: 0
-X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+In-Reply-To: <1220398682.23879.70.camel@localhost>
+References: <48BD4C52.6040308@gmail.com>
+	<1220367299.23879.15.camel@localhost> <48BD62BE.7090507@gmail.com>
+	<1220373059.23879.25.camel@localhost> <48BD8847.9030502@gmail.com>
+	<1220386216.23879.55.camel@localhost>  <48BDBC96.3010602@gmail.com>
+	<1220398682.23879.70.camel@localhost>
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 03 Sep 2008 09:07:13 +0200
+Message-Id: <1220425633.4164.19.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX18ukG4YPxdJl3+P4q3rh+TlXqAmpGFR16OazcH
+	HwEl5a73sq6Hk+QLZrHk6of/HTzW+2pq/k+TZdAGbrJdLrp9w6
+	gUSKO8oipP66S09zEc+D2ZMWemuuz+S
+X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [RFC] make output of compiling a bit less verbose to make
-	warnings more visible
+Subject: Re: Sendkey patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,26 +53,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 07:06:20 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 07:07:18 -0000
 
-Felix Zielcke wrote on 20080902:
+Am Mittwoch, den 03.09.2008, 01:38 +0200 schrieb Javier Mart=C3=ADn:
+> But ata and reiserfs
+> are quite the bloaters... The reiserfs case is particularly strange: in
+> the linux kernel, the reiserfs module is 50% bigger than ext3.ko; while
+> in GRUB, reiserfs.mod (without journaling) is twice the size of ext2.mod
+> (which includes full support for ext2, partial journal support in ext3
+> and extents in ext4).
 
-> I think it would be good if the output from compiling wouldn't be that
-> verbose.
+ata.mod needs work anyway to be ready to end up in core.img
+fs/ext2.c doestn't support the journaling at all.
+The code was reverted, just not 100% complete.
+The structures are still defined but not used, just use your favourite
+editor and search for `journal'.
+But comparing the size difference between ext2.ko and reiserfs.ko (or
+however exactly it's called, I used it ages ago last)
+with the size difference of grub2's ext2.mod and reiserfs.mod is
+probable like apples and oranges.
+Kernel has full support for everything, wheres grub2 only needs small
+read support.
 
-* shameless plug mode on *
+> Thus, while you are right in prioritizing kernel size; why not optimize
+> reiserfs a bit instead of killing our (and future maintainers') eyes and
+> brains to shave less than 40 bytes from kernel? I suppose the story
+> would be similar with ata, because it is a new module that is yet in
+> development.
 
-Maybe my hmake wrapper for gnu make does what you want : A make and
-cc/c++ output (color)filter written in perl. Especially useful if your
-warning level is so high that the compiler starts to complain about your
-system header files.  See http://lambermont.dyndns.org/hmake
+If you can reduce the size of the modules, without making the code ugly
+then feel free to do so, but please keep things consistently to the
+current commited code.
+If you want to introduce new ideas/concepts then I suggest you do a
+[RFC] topic on the list to discuss it first.
 
-* shameless plug mode off *
+--=20
+Felix Zielcke
 
-regards,
-    Hans Lambermont
--- 
-Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
-http://newtec.eu/    t:+31408519234    m:+31629064887
 
 
