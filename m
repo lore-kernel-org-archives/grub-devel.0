@@ -1,43 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kapfl-0004dF-4t
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:33:13 -0400
+	id 1Kapjm-00070y-Nt
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kapfj-0004cj-6P
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:33:11 -0400
+	id 1Kapjh-0006zu-S7
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kapfi-0004c8-9P
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:33:10 -0400
-Received: from [199.232.76.173] (port=47085 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapfh-0004c1-5v
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:33:09 -0400
-Received: from aybabtu.com ([69.60.117.155]:40534)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kapfh-0007dy-3F
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:33:09 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KapVR-00020r-7U
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 12:22:33 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KapeF-0007pg-Ho
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 12:31:39 +0200
-Date: Wed, 3 Sep 2008 12:31:39 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080903103139.GB29762@thorin>
-References: <48BE5C14.3000105@gmail.com>
+	id 1Kapje-0006yr-PY
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:16 -0400
+Received: from [199.232.76.173] (port=39107 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kapje-0006yd-4g
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:14 -0400
+Received: from extu-mxob-2.symantec.com ([216.10.194.135]:55017)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <Bayapuneni_Chaitanya@symantec.com>)
+	id 1Kapjd-0008TO-LP
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 06:37:14 -0400
+Received: from tus1opsmtapin01.ges.symantec.com
+	(tus1opsmtapin01.ges.symantec.com [192.168.214.43])
+	by extu-mxob-2.symantec.com (8.14.1/8.14.1) with ESMTP id
+	m83AaubK026301
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Wed, 3 Sep 2008 03:36:56 -0700
+Received: from reserved-155-64-230-20.ges.symantec.com ([155.64.230.20]
+	helo=TUS1XCHECNPIN03.enterprise.veritas.com)
+	by tus1opsmtapin01.ges.symantec.com with esmtp (Exim 4.67)
+	(envelope-from <Bayapuneni_Chaitanya@symantec.com>)
+	id 1KapjM-000892-02
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 03:36:56 -0700
+Received: from PUNAXCHECNPIN01.enterprise.veritas.com ([10.217.161.21]) by
+	TUS1XCHECNPIN03.enterprise.veritas.com with Microsoft
+	SMTPSVC(6.0.3790.1830); Wed, 3 Sep 2008 03:36:56 -0700
+Received: from [10.212.96.224] ([10.212.96.224]) by
+	PUNAXCHECNPIN01.enterprise.veritas.com with Microsoft
+	SMTPSVC(6.0.3790.1433); Wed, 3 Sep 2008 16:06:49 +0530
+Message-ID: <48BE6ACD.7090607@symantec.com>
+Date: Wed, 03 Sep 2008 16:15:33 +0530
+From: BVK Chaitanya <bayapuneni_chaitanya@symantec.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.14 (X11/20080509)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <48BE5C14.3000105@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC]swapfso and "ioctl" function for filesystems
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
+	<20080830124058.GI16775@thorin>
+In-Reply-To: <20080830124058.GI16775@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-OriginalArrivalTime: 03 Sep 2008 10:36:49.0412 (UTC)
+	FILETIME=[F8AAD440:01C90DB0]
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Re: Idea: Move kernel to upper memory
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,28 +61,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 10:33:11 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 10:37:18 -0000
 
-On Wed, Sep 03, 2008 at 11:42:44AM +0200, phcoder wrote:
-> Hello, all.
-> For some FS sometimes additional functions are needed. It could be some
-> type of control (e.g. in ZFS manage zpools) or preparation for OS
-> booting (e.g. in FAT put IO.SYS and MSDOS.SYS at the begining of the
-> root directory). While theese functions are quite specific to FS
-> sometimes are important to implement.
+Hi,
 
-What would be the purpose of that?  Please describe a use case.
 
-> [...]. So I intend to implement a call "swapfso" (FSO=File System
-> Object) at least for fat and ext2.
+What is the conclusion of this thread?  is this idea still explored?
 
-Do you mean a filesystem write that swaps two file references?
 
--- 
-Robert Millan
+Robert Millan wrote:
+> 
+> The first concern that comes to mind is how would GRUB coexist with the
+> payload area which precisely starts at 0x100000.  But I expect we'd face
+> many unexpected issues.
+> 
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Does this mean, GRUB needs to fit within 1MB limit when all its modules 
+are loaded?  More clearly, are there any limits on where (and how many) 
+grub modules can be dynamically loaded currently?
+
+Since payload(s) needs to be present at their precise positions only 
+after the boot command, we can always deterministically /schedule/ 
+memmove operation to be executed as part of boot command.
+
+Since boot command is the last command executed by GRUB (correct me if 
+not), we can overwrite any GRUB code/data at that point.  This also 
+needs boot command to exist in low memory.
+
+The main advantage i see here is that it removes any arbitrary limits on 
+number of modules or their placement, if at all limits exists.
+
+
+thanks,
+--
+bvk-chaitanya
 
 
