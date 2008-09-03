@@ -1,55 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kans3-0006R1-Gn
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 04:37:47 -0400
+	id 1KaoON-0007HP-D8
+	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 05:11:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kans1-0006QF-C6
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 04:37:45 -0400
+	id 1KaoOJ-0007FG-Rm
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 05:11:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kanry-0006P5-HK
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 04:37:44 -0400
-Received: from [199.232.76.173] (port=59119 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kanry-0006P0-4h
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 04:37:42 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:37561)
+	id 1KaoOI-0007E5-Os
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 05:11:06 -0400
+Received: from [199.232.76.173] (port=49863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KaoOI-0007Dw-Hg
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 05:11:06 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:2156)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Kanrx-0000z0-Ni
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 04:37:42 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1643420tia.10
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 01:37:39 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1KaoOH-000081-HK
+	for grub-devel@gnu.org; Wed, 03 Sep 2008 05:11:05 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so106290fgb.30
+	for <grub-devel@gnu.org>; Wed, 03 Sep 2008 02:11:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=H08CYqwwGYeBVZmqBBMiyPcZoVmWQpzRUtqt3xfpwiw=;
-	b=SHXwAV5eDhwq+iiWkLhs7rN28wxNdnNcbVMlg8T/6IIX3kbVYx9ch1WD29isokjGU5
-	phJI4VGeLONdxxHp+vyfiRnMjQg4cva3hVoP5aFJnzd0OPlwQwJKj2T8NP/VwImJMyX3
-	6Bk7PNPV+tDMSaGEjZhylDRst+PXqTQY91A8Q=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type:content-transfer-encoding;
+	bh=VHTrI75zetUoSlAAUJyc5Hjr7vHk3Fxg+kRW9cWAnno=;
+	b=uUM+H1VQLuoUAH/ZHnRDefS73woOeXmJdiZj/KTviCBPv/Xp4jLYbu69QVyvFBxspF
+	c/CILRLg1HuvaP3+M4N1bYLLST4Yp3w4hOgr/sKJMzaUfe3rRofhT5DpmnB94cwAJXn4
+	OZMxa5gLF0jM6BFm0XpbUIxXSGJFRVgRFrbjc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=HBfQGzAjarJqwlJweT5uMX8ZnGQhGRkQP8xx0oRM876PDKxsD7yQ/zizL4DJREbNYR
-	T7BS8OrTQDh2d6BYIpWgCqy7n6eb7uMHJkXzbAUis/OTu+B8sVBszvhfO6LGeSH5dldu
-	kQaqTqvS+IryGEgQKoVXdm62i8EbVyeCcxLiw=
-Received: by 10.110.49.6 with SMTP id w6mr10952907tiw.6.1220431059539;
-	Wed, 03 Sep 2008 01:37:39 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Wed, 3 Sep 2008 01:37:39 -0700 (PDT)
-Message-ID: <ca0f59980809030137p7922dafbj6faf687f2ed06d8c@mail.gmail.com>
-Date: Wed, 3 Sep 2008 16:37:39 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1220425162.4164.12.camel@fz.local>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	b=FzLkYQNAyBWSgnRJxAWt/VW7wlq60LH4iOlmF/yD0ExTo8T3+XporQWssvSVfQhF+V
+	3Iz5jZXXvPJZVFjaHhnz7GRN9W4payRF5256nlpwRJQobHJ/6vzIgitGbKL5hYPBSO20
+	mAXH1ZmBjWiZWOCxHM/u0Pr5+6QWBxp8XhhG4=
+Received: by 10.86.77.5 with SMTP id z5mr6475138fga.10.1220433062010;
+	Wed, 03 Sep 2008 02:11:02 -0700 (PDT)
+Received: from ?192.168.1.15? ( [83.76.170.177])
+	by mx.google.com with ESMTPS id l12sm9474851fgb.6.2008.09.03.02.10.59
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 03 Sep 2008 02:11:00 -0700 (PDT)
+Message-ID: <48BE54A2.1070008@gmail.com>
+Date: Wed, 03 Sep 2008 11:10:58 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1220373834.6359.42.camel@fz.local>
-	<1220375405.6359.45.camel@fz.local> <20080902192740.GD9070@thorin>
-	<48BD977A.5090305@nic.fi> <20080902134732.1f1a0f04@gibibit.com>
-	<1220425162.4164.12.camel@fz.local>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>
+	<48BD62BE.7090507@gmail.com>	<1220373059.23879.25.camel@localhost>
+	<48BD8847.9030502@gmail.com>	<1220386216.23879.55.camel@localhost>
+	<48BDBC96.3010602@gmail.com>	<1220398682.23879.70.camel@localhost>
+	<48BDD573.5010809@gmail.com> <1220403254.23879.81.camel@localhost>
+In-Reply-To: <1220403254.23879.81.camel@localhost>
+X-Enigmail-Version: 0.95.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC] make output of compiling a bit less verbose to make
-	warnings more visible
+Subject: Re: Sendkey patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,34 +66,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 08:37:45 -0000
+X-List-Received-Date: Wed, 03 Sep 2008 09:11:08 -0000
 
-On Wed, Sep 3, 2008 at 2:59 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> There exists even a thing called `GNU automake' which converts
-> Makefile.am files to Makefile.in
-> I never used it though, so I don't really know if it would be easier
-> with it then in that ruby stuff currently used.
->
-> I'd really love to have this, but if these overrides are not acceptable
-> then I doubt we will have it ever.
-> I would need ages to find out how to do it with that ruby stuff or even
-> how to rewrite the whole build system :(
-> I myself wrote only some small little Makefiles not Makefile.am not
-> Makefile.in but a final small Makefile.
+Javier Martín wrote:
+> El mié, 03-09-2008 a las 02:08 +0200, phcoder escribió:
+>> Hello, again.
+>> Javier Martín wrote:
+>>> We have 63 sectors = 32256 bytes (sectors range from 0 to 63 and the
+>>> first is used by the MBR).
+>>>
+>> I've just rechecked on my system. My first partition begins at sector
+>> number 63. This is the value I've seen at most systems. So last usable
+>> sector is 62. Sector 0 is MBR. So we have 62 sectors
+> Oops, true! How strange. So there was no sector 63 in the CHS model and
+> that is why the first sector of cyl 1 (the start of the first partition)
+> is LBA 63... Does anyone know the historical reasons for this?
+> 
+int 0x13:0x08 can't return more than 63 sectors per track.
+http://en.wikipedia.org/wiki/Int_13h#INT_13h_AH.3D08h:_Read_Drive_Parameters
+>> I'll have a look at it but not sure to find anything since I'm not
+>> familiar with either ata or reiserfs internal structure.
+> I was not suggesting that it was you or me who did it; it was a general
+> "call" for GRUB devs... (ahem xD)
+> 
+I understand. I was saying that I'll just have a look at least to know
+what I'm talking about. But even if we manage to decrease the size of
+reiserfs module there are still other FS which could result in big
+modules e.g. ZFS.
+>>> Thus, while you are right in prioritizing kernel size; why not optimize
+>>> reiserfs a bit instead of killing our (and future maintainers') eyes and
+>>> brains to shave less than 40 bytes from kernel? I suppose the story
+>>> would be similar with ata, because it is a new module that is yet in
+>>> development.
+>> Well the point is that if we don't do it now and then one day we'll have
+>> to squeeze the core it will be very difficult to find places like this.
+> Yes, but my point is that 40 bytes is so small a difference
 
-Hi,
+40 bytes are small but 40 bytes per small interface is a big difference
 
-I think automake can't do the job. The grub2 build process is
-complicated. For example, it needs to go through all the object files
-to generate the module dependence trunk, and append it to *.o to form
-the final *.mod. I believe it's very tricky to write a automake script
-to handle this.
+> that it can
+> offset by simply rewriting error strings in kernel and other smallish
+> non-intrusive changes and thus we should prioritize future
+> maintainability. However, eventually this is not our decision to make:
+> the Overlords here (mainly Marco, but also Robert, Vesa and Bean) are
+> the ones who should, likely only once the interface is established,
+> decide how to conjugate the Prime Directive of "keep kernel small" with
+> code complexity in this particular case.
+> 
+You have the point. But if we don't discuss this matter the choice made
+by maintainers can be random.
+> -Habbit
 
-However, I don't like that it uses ruby to generate makefiles. Ruby is
-not a standard component, so there is a chance that user don't install
-it. I guess perl would be better.
-
--- 
-Bean
+Vladimir 'phcoder' Serbinenko
 
 
