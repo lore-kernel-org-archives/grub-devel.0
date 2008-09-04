@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbKnn-0006Sn-BI
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:47:35 -0400
+	id 1KbKww-0003dV-Vf
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:57:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbKnl-0006QW-L9
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:47:33 -0400
+	id 1KbKwt-0003cV-Tl
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:56:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbKnk-0006Oj-Hw
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:47:32 -0400
-Received: from [199.232.76.173] (port=52183 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKnk-0006OU-B4
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:47:32 -0400
-Received: from aybabtu.com ([69.60.117.155]:40720)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbKnj-0006AU-FB
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:47:31 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbKdL-0008G4-Eb
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:36:48 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KbKmF-0002dJ-Gy
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:45:59 +0200
-Date: Thu, 4 Sep 2008 21:45:59 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KbKws-0003c9-HI
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:56:59 -0400
+Received: from [199.232.76.173] (port=35750 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKws-0003c6-Cd
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:56:58 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:59908)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KbKwr-0007WL-LX
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:56:58 -0400
+Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KbKwq3kKq-0007Da; Thu, 04 Sep 2008 21:56:57 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080904194559.GG9133@thorin>
-References: <1220530928.4167.49.camel@fz.local> <1220536611.16992.1.camel@dv>
-	<48C01D0C.1000300@nic.fi> <1220550619.18782.33.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1220550619.18782.33.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC] rename update-grub to update-grubcfg
+In-Reply-To: <1220371160.6359.37.camel@fz.local>
+References: <20080808202337.3440.57502.reportbug@sylvester.jejik.com.jejik.com>
+	<1218277583.9301.6.camel@fz.local> <489EEAC5.4080209@jejik.com>
+	<1218471512.6939.19.camel@fz.local> <1218735245.8950.10.camel@fz.local>
+	<20080814180353.GC5614@thorin> <1218742324.10393.8.camel@fz.local>
+	<20080814203856.GA23307@thorin> <1218748505.10393.13.camel@fz.local>
+	<1219071926.4569.57.camel@fz.local> <20080901221405.GA11511@thorin>
+	<1220309171.4115.31.camel@fz.local> <1220344081.4101.2.camel@fz.local>
+	<48BD54CD.3000907@nic.fi>  <1220371160.6359.37.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 04 Sep 2008 21:56:55 +0200
+Message-Id: <1220558215.18782.49.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX19mIPcT/y0EgSDtLSzm0q/Qunf4ZHNlU1dovwu
+	yRltR+Z619px62ml6FHFf6szNlVWldmSjU/6P3tbDj5riJobYx
+	ZPPesXz3X3lwE+VjlcRMCBySBAFNliS
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] Grub2 cannot find LVM volume groups with a dash (-) in
+	the name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,58 +52,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 19:47:34 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 19:57:00 -0000
 
-On Thu, Sep 04, 2008 at 07:50:19PM +0200, Felix Zielcke wrote:
-> 
-> I have now read over the old thread, I was just too lazy first and it
-> was half a year old anyway.
-> Okuji suggested grub-update-config too.
-> 
-> Personally as a user I would still prefer update-grub* and even
-> install-grub
-> Because you are update'ing grub's config and installing grub
-> grub-mkdevicemap and grub-probe make sense that way
-> make device map for grub
-> probe for a grub device
-> 
-> Though yes for consistency everything grub-* would be better.
-> It's just like Robert already said on the old thread, Debian people know
-> it as update-grub from grub-legacy.
-> 
-> So there should be some update-grub wrapper/stub for a while, with a
-> hint that it's deprecated now.
+Commited in the hope that Marco isn't angry with me ;)
 
-Since we're going for a change, why not fix the CLI while at it?
+and I noticed I used still past once and there was a reason for len =3D +1
+and if < len not <=3D len
 
-It'd be much more flexible and consistent if the command was meant to
-*generate* a grub.cfg rather than update the canonical /boot/grub/grub.cfg.
+Am Dienstag, den 02.09.2008, 17:59 +0200 schrieb Felix Zielcke:
+> Am Dienstag, den 02.09.2008, 17:59 +0300 schrieb Vesa J=C3=A4=C3=A4skel=
+=C3=A4inen:=20
+> > Felix Zielcke wrote:
+> >=20
+> > sizeof returns type of size_t so it would be good that char k uses that=
+.
+> > I am a bit surprised that this didn't generate compiler warning?
+>=20
+> Well somewhere hidden in a mail from me, I think I already wrote that I
+> already got the idea to make these warnings more visible :)
+> I didn't look yet further into it, maybe even a [RFC] topic should be
+> made for this.
+> I'm thinking about how linux kernel compiling works.
+>=20
+> Actually I haven't checked that code ;)
+>=20
+> > And there is no reason to define integers as constants unless you reall=
+y
+> > want to make sure they don't change :)
+>=20
+> This is just a thing left from my previous coding experience.
+> As I started to code I personally just prefer that, but yeah gcc is so
+> nice and optimizes (almost) everything for us and this code is so little
+> anyway :)
+>=20
+> > > +	  p =3D strchr (os_dev, 'p');
+> > > +	  if (p)
+> > > +	    *p =3D ',';
+> >=20
+> > It is usually a bad idea to modify source string.
+>=20
+> Urm right this is util/ no need to save a few bytes :)
+>=20
+> Thanks for your suggestions Vesa.
+> It really looks now better compared to the first code I sent about this
+> problem and it only uses now 3 variables :)
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+--=20
+Felix Zielcke
 
-This way, one could implement update-grub as, say:
-
-  #!/bin/bash
-  grub-mkconfig > /boot/grub/grub.cfg
-
-  (oversimplified, but you get the point)
-
-or be able to do other kind of magic, like:
-
-  #!/bin/bash
-  grub-mkconfig > /boot/grub/grub.cfg.autogen
-
-and then let user choose if they want their grub.cfg to be a symlink to
-grub.cfg.autogen or a standalone, user-editted file (this is a common user
-request).
-
-Then we could provide an update-grub implementation, or leave it to
-distributors like Debian to do it for the sake of backwards
-compatibility.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
