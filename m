@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kb240-00040H-7C
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2008 19:47:04 -0400
+	id 1Kb9h3-0002UO-5A
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kb23y-0003zE-Kp
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 19:47:02 -0400
+	id 1Kb9h1-0002Si-QN
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kb23y-0003ym-7C
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 19:47:02 -0400
-Received: from [199.232.76.173] (port=52654 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kb23y-0003yg-4H
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 19:47:02 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:9680)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Kb23x-00055c-Oo
-	for grub-devel@gnu.org; Wed, 03 Sep 2008 19:47:01 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 03 Sep 2008 19:47:43 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 2EFA54F1869
-	for <grub-devel@gnu.org>; Wed,  3 Sep 2008 19:47:01 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1Kb9h0-0002Qn-9n
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:51 -0400
+Received: from [199.232.76.173] (port=43194 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kb9h0-0002Qg-1t
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:50 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:50123)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1Kb9gz-0005uT-KD
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:49 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Kb9gy-0001Mj-GK
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 03:55:48 -0400
+Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1Kb9gw38Rz-0001ey; Thu, 04 Sep 2008 09:55:47 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220453469.4164.61.camel@fz.local>
+In-Reply-To: <1220485620.5868.11.camel@dv>
 References: <1220448464.4164.53.camel@fz.local>
-	<1220453469.4164.61.camel@fz.local>
+	<1220453469.4164.61.camel@fz.local>  <1220485620.5868.11.camel@dv>
 Content-Type: text/plain
-Date: Wed, 03 Sep 2008 19:47:00 -0400
-Message-Id: <1220485620.5868.11.camel@dv>
+Date: Thu, 04 Sep 2008 09:55:46 +0200
+Message-Id: <1220514946.4167.12.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-Provags-ID: V01U2FsdGVkX1+ln2BB7yJeB0Fzglh1MoPWWA9v1b1Y/dnAGS4
+	I/aM+tOosMKRuTxxMY+RGgDVbEly0xBFXdy4v8K7/hltwyML/d
+	hk2AqaXh8x/bHKUGw/G2ixXLce/qqSn
+X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] update configure.ac to autoconf 2.61
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,38 +50,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2008 23:47:02 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 07:55:52 -0000
 
-On Wed, 2008-09-03 at 16:51 +0200, Felix Zielcke wrote:
-> Am Mittwoch, den 03.09.2008, 15:27 +0200 schrieb Felix Zielcke:
-> > Yes I really want to get rid of old stuff and if you even only need to
-> > call `autoupdate --force' ;)
-> > 
-> 
-> Oh and config.guess and config.sub have
-> timestamp='2007-07-22'
-> 
-> whereas the versions from automake 1.9 and 1.10 have
-> timestamp='2008-01-23
+Am Mittwoch, den 03.09.2008, 19:47 -0400 schrieb Pavel Roskin:
 
-You can get the current config.* files from CVS:
-cvs -d :pserver:anonymous@cvs.savannah.gnu.org:/sources/config co config
+> You can get the current config.* files from CVS:
+> cvs -d :pserver:anonymous@cvs.savannah.gnu.org:/sources/config co config
 
-They are maintained in a very conservative matter, so it may be better
-to use the CVS versions.  Actually, it's possible that they are the same
-as those you have.
+> They are maintained in a very conservative matter, so it may be better
+> to use the CVS versions.  Actually, it's possible that they are the same
+> as those you have.
+They use now git as you can even see in the patch from my mail but I was
+too lazy to check because I thought that automake-1.10 would have a
+recent version.
+But it seems not :)
 
-> On a Debian system you find them in /usr/share/automake-<version>/
-> 
-> Any objection that I update these 2 files too?
-> Attached is a patch for these 2 files.
-> 
-> Not really necessary but well a bit outdated ;)
+> Fine with me.
 
-Fine with me.
+Commited these 2 files.
+Hurray a bit less outdated stuff now :)
 
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+
 
 
