@@ -1,38 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbIh6-0000nX-2N
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:32:32 -0400
+	id 1KbImJ-00061s-SI
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbIh4-0000lF-43
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:32:30 -0400
+	id 1KbImH-00061G-Fv
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbIh2-0000iU-A1
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:32:29 -0400
-Received: from [199.232.76.173] (port=42608 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbIh1-0000iL-UB
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:32:28 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:53560)
+	id 1KbImF-00060k-2Q
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:52 -0400
+Received: from [199.232.76.173] (port=48495 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbImE-00060h-TS
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:50 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:5588)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KbIh1-0005VY-Dy
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:32:27 -0400
-Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1KbIgz3dBc-0001hc; Thu, 04 Sep 2008 19:32:26 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220546981.16992.35.camel@dv>
-References: <1220448464.4164.53.camel@fz.local> <1220485402.5868.8.camel@dv>
-	<1220514312.4167.9.camel@fz.local>  <1220546981.16992.35.camel@dv>
-Content-Type: text/plain
-Date: Thu, 04 Sep 2008 19:32:25 +0200
-Message-Id: <1220549545.18782.17.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19QOtW9e7oSZLUgo2FsM2uA1c7ZX74oJI4E40j
-	FPqvNGcmxoo+eNbOcZKpuESWoQxea9dWKamxUFr0o8PCiAewed
-	GoabD0ZE9pAtTa8498WY61VUN65sqCD
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] update configure.ac to autoconf 2.61
+	(envelope-from <bean123ch@gmail.com>) id 1KbImD-0006UB-PF
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:50 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so20162tia.10
+	for <grub-devel@gnu.org>; Thu, 04 Sep 2008 10:37:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=g2y6Uwm491rYWUiDOfNOLdNOp+cw7xR59kB/5wfJgy4=;
+	b=XxjTFsqSccgKLVTkhMx0At1RKzwefq8GDmp+RmMt2CCuGqO3Bnya9ELsBs3sGeXBMg
+	qRa6icn0AqShrNM672sdXFwyVkoIb7ikWGej7hHyNzcf7C7LOw45vQqx9AvgRgVQK6F9
+	TUle6tfrATVKtrZ/J5PjY/mNordl7v6uilP+Y=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:references;
+	b=S5/+0zSz71mt7LB6IvrswWJkjuqCZKQq8bJKojg3dQmpcVbkkbWfYDY/3H4bnQsl+Q
+	eCwZyEnLsBBIpTzB95i/LpY4YFLu05Mu1x31avGfrCl3q20cxhe4q+seUmwR28BswNRQ
+	FAhhGCT9Nd46mzllrkj+6WdBqKRly6MfldjF8=
+Received: by 10.110.46.3 with SMTP id t3mr13448783tit.33.1220549866278;
+	Thu, 04 Sep 2008 10:37:46 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Thu, 4 Sep 2008 10:37:46 -0700 (PDT)
+Message-ID: <ca0f59980809041037s31c7dd04s4f4fb67e520f550d@mail.gmail.com>
+Date: Fri, 5 Sep 2008 01:37:46 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <577899.36414.qm@web31604.mail.mud.yahoo.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_88541_13425728.1220549866280"
+References: <577899.36414.qm@web31604.mail.mud.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Windows,grub and grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,42 +55,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 17:32:30 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 17:37:54 -0000
 
-Am Donnerstag, den 04.09.2008, 12:49 -0400 schrieb Pavel Roskin:
+------=_Part_88541_13425728.1220549866280
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-> I'm fine with the shorter patch, but I'd like you to wait a couple of
-> days in case there are any objections.
+On Tue, Sep 2, 2008 at 1:01 AM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
+>
+>
+> ----- Original Message ----
+> From: Bean <bean123ch@gmail.com>
+> To: The development of GRUB 2 <grub-devel@gnu.org>
+> Sent: Monday, 1 September, 2008 9:05:48 PM
+> Subject: Re: Windows,grub and grub2
+>
+> On Mon, Sep 1, 2008 at 11:27 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
+>>
+>>
+>
+> Hi,
+>
+> Perhaps you can upload the boot sector file ? I can dissemble it to
+> see where the error is printed.
+>
+> --
+> Bean
+> Hi,
+>
+>
+> I was just trying out a way to disassemble it, as objdump didnt give it to
+> me.I think I am not giving the right option,I suppose for binary.Let me know
+> how to disassemble the binary.
+>
+>
+>
+> I have attached the boot record.
 
-Vesa said already on IRC to me that it's fine for me to but he suggests
-waiting vor Okuji or Marco which I wanted to do anyway (at least with
-the 2.61 requirement)
+Hi,
 
-Now 2.59 shouldn't be any problem at all but yeah just in case :)
+I'm sorry for the delay, I'm a little busy in the last few days.
 
-> By the way, config.h.in is a generated file, so changes to it don't need
-> to be published.  The same applies to configure and *.mk files.
+I have disassemble the boot sector, there are three places where the
+error could occur, please chain load the file in the attachment and
+write down the screen output:
 
-Yep Autoheader generates it, I just wanted to show the difference with
-the newer `AC_USE_SYSTEM_EXTENSIONS' in case someone is interested :)
-I saw it now even in the docs it's only supported with autoconf >= 2.60
-
-and because I just don't know enough if it would be safe for us to just
-start using it I downgraded autoconf to 2.61 for `autupdate'.
-
-It would be better if we use for the SVN ./configure only one autoconf
-version.
-
-I just noticed that with current SVN and a ./autogen.sh with autoconf
-2.62 creates the config.h.in in my 2.62 patch, which is the only
-difference.
-So this means that AC_GNU_SOURCE will be in the future just an alias to
-it.
-A little thing we maybe shouldn't forget totally :)
-But for now this is really too early to change configure.ac to it.
+chainloader /ntfsnew
+boot
 
 -- 
-Felix Zielcke
+Bean
 
+------=_Part_88541_13425728.1220549866280
+Content-Type: application/zip; name=ntfsnew.zip
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fkpnq4ur1
+Content-Disposition: attachment; filename=ntfsnew.zip
+
+UEsDBBQAAAAIAJYLJTlb9Ux4tgEAAAACAAAHAAAAbnRmc25ld3sdNMEvxC1YAQgYmDgYIOAHA4M9
+w38ghoAGIHz99iELhMcDJu/J+YHpb0DMCMQvyqoltldLbAGJvfjA8MvwQN+FPQw1vzMOsMvLZWQy
+nO4Q42NIa7RjZgBZVyqxxXH3qtCzwi+OMhTxNP4OXVXK9v0gI0Mp88sVDHLNbyQypBi2eHQBtXQ+
+E5MHKpvHML/5iMS8CPmie9Zs3AylNxbzMxzU42dgkYsyvL2TQUHzYNp/NkEGZjF+hr5D/9nEGF4I
+MWgeLH+/70XNi8MML8MYUvLzUhnSEuTY0hYKMqQxs8kwyKVlgBybFsAWnMHIkCHAsMUJZKGYfOcz
+oIW6DGmR0VFpkWmR8kViyGbziTGU7maXT0s8vM+x9uXf/6lFRflFDHPY5MT4Ejqf7mutfRHM0FvD
+9N/0OKstw4tAhu4whhehDPsW175wZehn7fzn6tpgw1B6d9/S2hdaDIny8vLscw8zuHgGezoFBAc4
+RbhEOEc4RjgHBwe7BLsGu7l7BjAoMPByMQDdKr+Fbzc7w581HAdKWM4KvP5+eCcLw8FDLB0XVPht
+uIqYdH6yGJwVePT2MAPxIHQVAFBLAQIUABQAAAAIAJYLJTlb9Ux4tgEAAAACAAAHAAAAAAAAAAAA
+ICAAAAAAAABudGZzbmV3UEsFBgAAAAABAAEANQAAANsBAAAAAA==
+------=_Part_88541_13425728.1220549866280--
 
 
