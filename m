@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbIyS-0003ua-3H
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:28 -0400
+	id 1KbJS7-0005gJ-V2
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 14:21:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbIyP-0003rF-5D
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:25 -0400
+	id 1KbJS5-0005gA-NV
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 14:21:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbIyM-0003nl-GX
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:23 -0400
-Received: from [199.232.76.173] (port=44250 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbIyM-0003nS-7o
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:22 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:60926)
+	id 1KbJS3-0005fy-8X
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 14:21:04 -0400
+Received: from [199.232.76.173] (port=40162 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbJS3-0005fv-27
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 14:21:03 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:61693)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KbIyL-0000Z8-K6
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:22 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KbJS2-0006l4-K0
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 14:21:03 -0400
 Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1KbIyK33ns-0006Fr; Thu, 04 Sep 2008 19:50:20 +0200
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KbJS11dq9-00077W; Thu, 04 Sep 2008 20:21:01 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48C01D0C.1000300@nic.fi>
-References: <1220530928.4167.49.camel@fz.local>
-	<1220536611.16992.1.camel@dv>  <48C01D0C.1000300@nic.fi>
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 04 Sep 2008 19:50:19 +0200
-Message-Id: <1220550619.18782.33.camel@fz.local>
+In-Reply-To: <1220355051.5555.9.camel@dv>
+References: <1219403324.4450.37.camel@fz.local>
+	<20080822125823.GC20330@thorin>  <1219410801.4450.56.camel@fz.local>
+	<1220050444.11557.11.camel@fz.local>  <1220051014.7979.6.camel@dv>
+	<1220088538.10913.9.camel@fz.local>  <1220148681.7450.14.camel@dv>
+	<1220353928.4101.26.camel@fz.local>  <1220355051.5555.9.camel@dv>
+Content-Type: text/plain
+Date: Thu, 04 Sep 2008 20:21:00 +0200
+Message-Id: <1220552460.18782.43.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/0MwnB5kD6Sy7uYN9Yo+3/g8dkU4Rif5QiT65
-	XcQYMlUQYSadOR//EHx1QM/0b77IXfYuGatyuwJtp+ijYMWp2F
-	KL4rjG3M3/4P0EuaDLAd5e5zp0UfcwG
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19M49ma63lmwkCIi1iHB3baw8NOCPXmtcZYx4g
+	TO2L0jyQziKby3U+fhbBYMd8hYlsh1VKA9yrqdyakpKEbfE7F/
+	5OarOC2NqcQquiJVd8ocaoCXEpsGkZ+
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [RFC] rename update-grub to update-grubcfg
+Subject: Re: [RFC] DISTLIST and gendistlist.sh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,41 +48,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 17:50:25 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 18:21:06 -0000
 
-Am Donnerstag, den 04.09.2008, 20:38 +0300 schrieb Vesa J=C3=A4=C3=A4skel=
-=C3=A4inen:
-> > If you are going to rename it, please use a name starting with "grub",
-> > not with "update".  Debian is free to provide a wrapper starting with
-> > "update".
->=20
-> How about grub-update-config ?
+Am Dienstag, den 02.09.2008, 07:30 -0400 schrieb Pavel Roskin:
 
-I have now read over the old thread, I was just too lazy first and it
-was half a year old anyway.
-Okuji suggested grub-update-config too.
+> If I was releasing GRUB, I would avoid using DISTLIST even temporarily.
+> I would use a separate script for making releases that would:
+> 
+> 1) call "svn export" to create a clean tree
+> 2) create generated files
+> 3) remove non-distributable files (e.g. gendistlist.sh)
+> 4) package the tree
 
-Personally as a user I would still prefer update-grub* and even
-install-grub
-Because you are update'ing grub's config and installing grub
-grub-mkdevicemap and grub-probe make sense that way
-make device map for grub
-probe for a grub device
+If I compile my own Debian package I use `svn export' for upstream SVN
+and `svn export' for our debian trunk and then just compile it. (Debian
+package calls always ./autogen.sh)
 
-Though yes for consistency everything grub-* would be better.
-It's just like Robert already said on the old thread, Debian people know
-it as update-grub from grub-legacy.
+> I think the best approach would be to allow everyone with a svn
+> directory create the release tarball.  This way, many people will be
+> able to test the release process.  The requirement to having Subversion
+> is not really a big deal, and it saves the need to keep DISTLIST in the
+> repository.
 
-So there should be some update-grub wrapper/stub for a while, with a
-hint that it's deprecated now.
+Now that I read a bit about `automake' in the past, it seems the current
+approach is more the GNU way.
 
-For Debian it doestn't matter much how it gets changed, the problem is
-more the change itself ;)
-And I share Robert's opinion, that we (as in: the 2 active GRUB Debian
-Maintainers) shouldn't diverge much from upstream (i.e. you ;) like it
-was done on grub-legacy.
+I think also that the SVN approach would be the better one.
+Shouldn't be too hard to replace that `make
+dist'/DISTLIST/gendistlist.sh stuff with a small script which uses SVN
+for this.
 
---=20
+
+
+-- 
 Felix Zielcke
 
 
