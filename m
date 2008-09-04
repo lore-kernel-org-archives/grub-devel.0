@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbKOF-0007VL-5X
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:21:11 -0400
+	id 1KbKPW-0000Aq-GW
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbKOC-0007UG-Kz
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:21:08 -0400
+	id 1KbKPU-00006Z-Hr
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbKOB-0007TR-5b
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:21:08 -0400
-Received: from [199.232.76.173] (port=45192 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKOA-0007TN-VA
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:21:06 -0400
-Received: from aybabtu.com ([69.60.117.155]:53048)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbKOA-0001aB-Cm
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:21:06 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbKDl-00087U-Sf
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:10:22 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KbKMe-0002Oj-95
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:19:32 +0200
-Date: Thu, 4 Sep 2008 21:19:32 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KbKPS-0008Uj-Jh
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:27 -0400
+Received: from [199.232.76.173] (port=45235 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKPR-0008UM-SE
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:26 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:51392)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KbKPR-0001nm-5m
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:25 -0400
+Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KbKPQ0EHe-0002li; Thu, 04 Sep 2008 21:22:24 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080904191932.GA9133@thorin>
-References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
-	<20080830124058.GI16775@thorin> <48BE6ACD.7090607@symantec.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <48BE6ACD.7090607@symantec.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Idea: Move kernel to upper memory
+In-Reply-To: <1220520596.4167.24.camel@fz.local>
+References: <1220520596.4167.24.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-2cUI3eYo/BRrqr6OJQlV"
+Date: Thu, 04 Sep 2008 21:22:23 +0200
+Message-Id: <1220556143.18782.46.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX18Ge+3maR2DYqg6tOo7hZ6Hq8bMom3LKqseGcS
+	Xyq3J74Xh6gysoSFWfDqVwZO6UQf7YXiKF7IKdSgGxcjGnjPl9
+	SZNSx85+3QRMZQ/BjB8ZUzF/pfPqnfH
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: floating point exception in disk/raid.c:206
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,42 +43,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 19:21:09 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 19:22:28 -0000
 
-On Wed, Sep 03, 2008 at 04:15:33PM +0530, BVK Chaitanya wrote:
-> Hi,
-> 
-> 
-> What is the conclusion of this thread?  is this idea still explored?
-> 
-> 
-> Robert Millan wrote:
-> >
-> >The first concern that comes to mind is how would GRUB coexist with the
-> >payload area which precisely starts at 0x100000.  But I expect we'd face
-> >many unexpected issues.
-> >
-> 
-> Does this mean, GRUB needs to fit within 1MB limit when all its modules 
-> are loaded?  More clearly, are there any limits on where (and how many) 
-> grub modules can be dynamically loaded currently?
-> 
-> Since payload(s) needs to be present at their precise positions only 
-> after the boot command, we can always deterministically /schedule/ 
-> memmove operation to be executed as part of boot command.
-> 
-> Since boot command is the last command executed by GRUB (correct me if 
-> not), we can overwrite any GRUB code/data at that point.  This also 
-> needs boot command to exist in low memory.
 
-This is already done.  See grub_multiboot_{forward,backward}_relocator
-variables and how they're used in the multiboot loader.
+--=-2cUI3eYo/BRrqr6OJQlV
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+Am Donnerstag, den 04.09.2008, 11:29 +0200 schrieb Felix Zielcke:
+
+> The easiest fix would be probable to just set chunk_size to for example
+> 64.
+> Attached patch does it, but maybe you have a better/other idea?
+
+Thanks to Bean on IRC.
+I think this is now the right place to do it, at end of insert_array in
+case of a new one.
 
 -- 
-Robert Millan
+Felix Zielcke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=-2cUI3eYo/BRrqr6OJQlV
+Content-Disposition: attachment; filename=fpe.raid.diff.2
+Content-Type: text/plain; name=fpe.raid.diff.2; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2008-09-04  Felix Zielcke  <fzielcke@z-51.de>
+
+        * disk/raid.c (insert_array): Set `array->chunk_size' to 64 for
+	RAID level 1.
+
+Index: disk/raid.c
+===================================================================
+--- disk/raid.c	(Revision 1850)
++++ disk/raid.c	(Arbeitskopie)
+@@ -575,6 +575,11 @@ insert_array (grub_disk_t disk, struct g
+       /* Add our new array to the list.  */
+       array->next = array_list;
+       array_list = array;
++
++      /* RAID 1 doestn't use a chunksize but code assumes one so set
++	 one. */
++      if (array->level == 1)
++	array->chunk_size = 64;
+     }
+ 
+   /* Add the device to the array. */
+
+--=-2cUI3eYo/BRrqr6OJQlV--
+
 
 
