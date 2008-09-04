@@ -1,48 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbImJ-00061s-SI
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:56 -0400
+	id 1KbImn-0006Ct-6p
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:38:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbImH-00061G-Fv
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:53 -0400
+	id 1KbIml-0006C9-Di
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:38:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbImF-00060k-2Q
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:52 -0400
-Received: from [199.232.76.173] (port=48495 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbImE-00060h-TS
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:50 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:5588)
+	id 1KbImh-0006A2-JX
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:38:22 -0400
+Received: from [199.232.76.173] (port=48512 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbImh-00069m-An
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:38:19 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:50011 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KbImD-0006UB-PF
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:37:50 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so20162tia.10
-	for <grub-devel@gnu.org>; Thu, 04 Sep 2008 10:37:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=g2y6Uwm491rYWUiDOfNOLdNOp+cw7xR59kB/5wfJgy4=;
-	b=XxjTFsqSccgKLVTkhMx0At1RKzwefq8GDmp+RmMt2CCuGqO3Bnya9ELsBs3sGeXBMg
-	qRa6icn0AqShrNM672sdXFwyVkoIb7ikWGej7hHyNzcf7C7LOw45vQqx9AvgRgVQK6F9
-	TUle6tfrATVKtrZ/J5PjY/mNordl7v6uilP+Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=S5/+0zSz71mt7LB6IvrswWJkjuqCZKQq8bJKojg3dQmpcVbkkbWfYDY/3H4bnQsl+Q
-	eCwZyEnLsBBIpTzB95i/LpY4YFLu05Mu1x31avGfrCl3q20cxhe4q+seUmwR28BswNRQ
-	FAhhGCT9Nd46mzllrkj+6WdBqKRly6MfldjF8=
-Received: by 10.110.46.3 with SMTP id t3mr13448783tit.33.1220549866278;
-	Thu, 04 Sep 2008 10:37:46 -0700 (PDT)
-Received: by 10.110.57.17 with HTTP; Thu, 4 Sep 2008 10:37:46 -0700 (PDT)
-Message-ID: <ca0f59980809041037s31c7dd04s4f4fb67e520f550d@mail.gmail.com>
-Date: Fri, 5 Sep 2008 01:37:46 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <577899.36414.qm@web31604.mail.mud.yahoo.com>
+	(envelope-from <chaac@nic.fi>) id 1KbImf-0006YL-LO
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:38:18 -0400
+Received: from [127.0.0.1] (88.193.32.97) by kirsi2.inet.fi (8.5.014)
+	id 488DC54E01C16DED for grub-devel@gnu.org;
+	Thu, 4 Sep 2008 20:38:14 +0300
+Message-ID: <48C01D0C.1000300@nic.fi>
+Date: Thu, 04 Sep 2008 20:38:20 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_88541_13425728.1220549866280"
-References: <577899.36414.qm@web31604.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Windows,grub and grub2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1220530928.4167.49.camel@fz.local> <1220536611.16992.1.camel@dv>
+In-Reply-To: <1220536611.16992.1.camel@dv>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [RFC] rename update-grub to update-grubcfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,74 +42,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 17:37:54 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 17:38:23 -0000
 
-------=_Part_88541_13425728.1220549866280
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-On Tue, Sep 2, 2008 at 1:01 AM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
->
->
-> ----- Original Message ----
-> From: Bean <bean123ch@gmail.com>
-> To: The development of GRUB 2 <grub-devel@gnu.org>
-> Sent: Monday, 1 September, 2008 9:05:48 PM
-> Subject: Re: Windows,grub and grub2
->
-> On Mon, Sep 1, 2008 at 11:27 PM, Viswesh S <viswesh_vichu@yahoo.com> wrote:
+Pavel Roskin wrote:
+> On Thu, 2008-09-04 at 14:22 +0200, Felix Zielcke wrote:
+>> There was already the topic to rename update-grub to grub-update[0]
 >>
+>> On Debian such things are always called update-something not
+>> something-update[1]
 >>
->
-> Hi,
->
-> Perhaps you can upload the boot sector file ? I can dissemble it to
-> see where the error is printed.
->
-> --
-> Bean
-> Hi,
->
->
-> I was just trying out a way to disassemble it, as objdump didnt give it to
-> me.I think I am not giving the right option,I suppose for binary.Let me know
-> how to disassemble the binary.
->
->
->
-> I have attached the boot record.
+>> I just told again in a Debian Bugreport to use grub-install to update
+>> grub in real.
+>>
+>> So I suggest to rename update-grub to something like update-grubcfg or
+>> update-grub-cfg in the hope this makes it more clear for people that
+>> this is mainly for /boot/grub/grub.cfg and not for updating everything
+>> else for grub too.
+> 
+> If you are going to rename it, please use a name starting with "grub",
+> not with "update".  Debian is free to provide a wrapper starting with
+> "update".
 
-Hi,
-
-I'm sorry for the delay, I'm a little busy in the last few days.
-
-I have disassemble the boot sector, there are three places where the
-error could occur, please chain load the file in the attachment and
-write down the screen output:
-
-chainloader /ntfsnew
-boot
-
--- 
-Bean
-
-------=_Part_88541_13425728.1220549866280
-Content-Type: application/zip; name=ntfsnew.zip
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fkpnq4ur1
-Content-Disposition: attachment; filename=ntfsnew.zip
-
-UEsDBBQAAAAIAJYLJTlb9Ux4tgEAAAACAAAHAAAAbnRmc25ld3sdNMEvxC1YAQgYmDgYIOAHA4M9
-w38ghoAGIHz99iELhMcDJu/J+YHpb0DMCMQvyqoltldLbAGJvfjA8MvwQN+FPQw1vzMOsMvLZWQy
-nO4Q42NIa7RjZgBZVyqxxXH3qtCzwi+OMhTxNP4OXVXK9v0gI0Mp88sVDHLNbyQypBi2eHQBtXQ+
-E5MHKpvHML/5iMS8CPmie9Zs3AylNxbzMxzU42dgkYsyvL2TQUHzYNp/NkEGZjF+hr5D/9nEGF4I
-MWgeLH+/70XNi8MML8MYUvLzUhnSEuTY0hYKMqQxs8kwyKVlgBybFsAWnMHIkCHAsMUJZKGYfOcz
-oIW6DGmR0VFpkWmR8kViyGbziTGU7maXT0s8vM+x9uXf/6lFRflFDHPY5MT4Ejqf7mutfRHM0FvD
-9N/0OKstw4tAhu4whhehDPsW175wZehn7fzn6tpgw1B6d9/S2hdaDIny8vLscw8zuHgGezoFBAc4
-RbhEOEc4RjgHBwe7BLsGu7l7BjAoMPByMQDdKr+Fbzc7w581HAdKWM4KvP5+eCcLw8FDLB0XVPht
-uIqYdH6yGJwVePT2MAPxIHQVAFBLAQIUABQAAAAIAJYLJTlb9Ux4tgEAAAACAAAHAAAAAAAAAAAA
-ICAAAAAAAABudGZzbmV3UEsFBgAAAAABAAEANQAAANsBAAAAAA==
-------=_Part_88541_13425728.1220549866280--
+How about grub-update-config ?
 
 
