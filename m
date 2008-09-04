@@ -1,36 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbKPW-0000Aq-GW
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:30 -0400
+	id 1KbKSW-0004RF-9M
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 15:25:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbKPU-00006Z-Hr
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:28 -0400
+	id 1KbKSU-0004OA-Op
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:25:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbKPS-0008Uj-Jh
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:27 -0400
-Received: from [199.232.76.173] (port=45235 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKPR-0008UM-SE
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:26 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:51392)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KbKPR-0001nm-5m
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:22:25 -0400
-Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
-	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
-	id 0ML2xA-1KbKPQ0EHe-0002li; Thu, 04 Sep 2008 21:22:24 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KbKST-0004Ly-PF
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:25:34 -0400
+Received: from [199.232.76.173] (port=51158 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbKST-0004Lo-L8
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:25:33 -0400
+Received: from aybabtu.com ([69.60.117.155]:36071)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbKST-0002Vk-AG
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 15:25:33 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbKI5-00087x-NM
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:14:50 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KbKR0-0002SZ-MH
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 21:24:02 +0200
+Date: Thu, 4 Sep 2008 21:24:02 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220520596.4167.24.camel@fz.local>
-References: <1220520596.4167.24.camel@fz.local>
-Content-Type: multipart/mixed; boundary="=-2cUI3eYo/BRrqr6OJQlV"
-Date: Thu, 04 Sep 2008 21:22:23 +0200
-Message-Id: <1220556143.18782.46.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX18Ge+3maR2DYqg6tOo7hZ6Hq8bMom3LKqseGcS
-	Xyq3J74Xh6gysoSFWfDqVwZO6UQf7YXiKF7IKdSgGxcjGnjPl9
-	SZNSx85+3QRMZQ/BjB8ZUzF/pfPqnfH
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: floating point exception in disk/raid.c:206
+Message-ID: <20080904192402.GB9133@thorin>
+References: <62F4EE6C50AF480CB6A355CDE1B0A632@WINSERVER2008>
+	<ca0f59980809030125n46c3ba6ao40169d1150b27163@mail.gmail.com>
+	<20080903102532.GA29762@thorin> <48BEBEF1.5090601@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48BEBEF1.5090601@nic.fi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Can LUA e coming with future Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,54 +53,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 19:22:28 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 19:25:34 -0000
 
+On Wed, Sep 03, 2008 at 07:44:33PM +0300, Vesa Jääskeläinen wrote:
+> 
+> Do anyone have skills to decipher Lua's license is it compatible with
+> GPLv3 ?
 
---=-2cUI3eYo/BRrqr6OJQlV
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Donnerstag, den 04.09.2008, 11:29 +0200 schrieb Felix Zielcke:
-
-> The easiest fix would be probable to just set chunk_size to for example
-> 64.
-> Attached patch does it, but maybe you have a better/other idea?
-
-Thanks to Bean on IRC.
-I think this is now the right place to do it, at end of insert_array in
-case of a new one.
+Yes.  It's a standard MIT/X11 style license.
 
 -- 
-Felix Zielcke
+Robert Millan
 
---=-2cUI3eYo/BRrqr6OJQlV
-Content-Disposition: attachment; filename=fpe.raid.diff.2
-Content-Type: text/plain; name=fpe.raid.diff.2; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-2008-09-04  Felix Zielcke  <fzielcke@z-51.de>
-
-        * disk/raid.c (insert_array): Set `array->chunk_size' to 64 for
-	RAID level 1.
-
-Index: disk/raid.c
-===================================================================
---- disk/raid.c	(Revision 1850)
-+++ disk/raid.c	(Arbeitskopie)
-@@ -575,6 +575,11 @@ insert_array (grub_disk_t disk, struct g
-       /* Add our new array to the list.  */
-       array->next = array_list;
-       array_list = array;
-+
-+      /* RAID 1 doestn't use a chunksize but code assumes one so set
-+	 one. */
-+      if (array->level == 1)
-+	array->chunk_size = 64;
-     }
- 
-   /* Add the device to the array. */
-
---=-2cUI3eYo/BRrqr6OJQlV--
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
