@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbIod-0006lv-1E
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:40:19 -0400
+	id 1KbIyS-0003ua-3H
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbIob-0006lU-Cb
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:40:17 -0400
+	id 1KbIyP-0003rF-5D
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbIoZ-0006kR-AX
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:40:16 -0400
-Received: from [199.232.76.173] (port=37367 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbIoY-0006jv-AD
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:40:14 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:51270)
+	id 1KbIyM-0003nl-GX
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:23 -0400
+Received: from [199.232.76.173] (port=44250 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbIyM-0003nS-7o
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:22 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:60926)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KbIoX-0006ps-4w
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:40:14 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KbIyL-0000Z8-K6
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 13:50:22 -0400
 Received: from [85.180.61.73] (e180061073.adsl.alicedsl.de [85.180.61.73])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KbIoV2XEv-0006Yt; Thu, 04 Sep 2008 19:40:11 +0200
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1KbIyK33ns-0006Fr; Thu, 04 Sep 2008 19:50:20 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220546685.16992.31.camel@dv>
-References: <1220527014.4167.28.camel@fz.local> <1220546685.16992.31.camel@dv>
-Content-Type: text/plain
-Date: Thu, 04 Sep 2008 19:40:10 +0200
-Message-Id: <1220550010.18782.24.camel@fz.local>
+In-Reply-To: <48C01D0C.1000300@nic.fi>
+References: <1220530928.4167.49.camel@fz.local>
+	<1220536611.16992.1.camel@dv>  <48C01D0C.1000300@nic.fi>
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 04 Sep 2008 19:50:19 +0200
+Message-Id: <1220550619.18782.33.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+F8/FBA/uPbJl5wrZBjNbRUkvteZHd0NKZjBg
-	rKsRfOm4z9oc98AomjTTSkVn1FlwYur1uKBQj1C5k0nXCH7jzt
-	hvwJoVXZATGkbELqjf+Gj/TDf1t21VQ
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1/0MwnB5kD6Sy7uYN9Yo+3/g8dkU4Rif5QiT65
+	XcQYMlUQYSadOR//EHx1QM/0b77IXfYuGatyuwJtp+ijYMWp2F
+	KL4rjG3M3/4P0EuaDLAd5e5zp0UfcwG
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [RFC] I suggest to add -Wall to autoconf and autoheader calls
+Subject: Re: [RFC] rename update-grub to update-grubcfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,31 +45,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Sep 2008 17:40:17 -0000
+X-List-Received-Date: Thu, 04 Sep 2008 17:50:25 -0000
 
-Am Donnerstag, den 04.09.2008, 12:44 -0400 schrieb Pavel Roskin:
-> Fine, but only if we decide to fix the existing warnings.  I'm not sure
-> it's worth the trouble.  Just because a macro is considered obsolete,
-> it's not necessarily broken.  End users won't run Autoconf, so they
-> won't have problems if a newer Autoconf removes an obsolete macro.
+Am Donnerstag, den 04.09.2008, 20:38 +0300 schrieb Vesa J=C3=A4=C3=A4skel=
+=C3=A4inen:
+> > If you are going to rename it, please use a name starting with "grub",
+> > not with "update".  Debian is free to provide a wrapper starting with
+> > "update".
+>=20
+> How about grub-update-config ?
 
-All obsolete things should be mostly fixed by running `autoupdate'
-For fixing the other kind of warnings I'll need to find out more about
-that autoconf stuff.
+I have now read over the old thread, I was just too lazy first and it
+was half a year old anyway.
+Okuji suggested grub-update-config too.
 
-With -Wall hopefully someone notices that he just introduced a warning
-with his change and trys to fix this before commiting.
+Personally as a user I would still prefer update-grub* and even
+install-grub
+Because you are update'ing grub's config and installing grub
+grub-mkdevicemap and grub-probe make sense that way
+make device map for grub
+probe for a grub device
 
-> Compiler warnings are more likely to indicate a problem with the
-> compiled code than autoconf warnings.  They can also indicate problems
-> with different compilers, and users will use different compilers.
+Though yes for consistency everything grub-* would be better.
+It's just like Robert already said on the old thread, Debian people know
+it as update-grub from grub-legacy.
 
-This would be just more consistent.
-But yes for the compiler and so for the code itself this is more
-important.
+So there should be some update-grub wrapper/stub for a while, with a
+hint that it's deprecated now.
 
+For Debian it doestn't matter much how it gets changed, the problem is
+more the change itself ;)
+And I share Robert's opinion, that we (as in: the 2 active GRUB Debian
+Maintainers) shouldn't diverge much from upstream (i.e. you ;) like it
+was done on grub-legacy.
 
--- 
+--=20
 Felix Zielcke
 
 
