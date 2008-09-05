@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbPLJ-0006kO-So
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 20:38:29 -0400
+	id 1KbPWG-0000Ag-5X
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbPLI-0006ji-5L
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:38:28 -0400
+	id 1KbPWD-0000A5-MP
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbPLD-0006g3-M2
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:38:26 -0400
-Received: from [199.232.76.173] (port=38833 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbPLD-0006g0-GS
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:38:23 -0400
-Received: from ag-out-0708.google.com ([72.14.246.241]:5246)
+	id 1KbPWC-00009Z-I1
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:45 -0400
+Received: from [199.232.76.173] (port=49541 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbPWC-00009U-En
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:44 -0400
+Received: from ag-out-0708.google.com ([72.14.246.246]:60788)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <y.volta@gmail.com>) id 1KbPLD-0002vz-8P
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:38:23 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so332672agc.10
-	for <grub-devel@gnu.org>; Thu, 04 Sep 2008 17:38:21 -0700 (PDT)
+	(envelope-from <y.volta@gmail.com>) id 1KbPWB-0004J3-VL
+	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:44 -0400
+Received: by ag-out-0708.google.com with SMTP id 31so337333agc.10
+	for <grub-devel@gnu.org>; Thu, 04 Sep 2008 17:49:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:from:to:references
 	:subject:date:mime-version:content-type:content-transfer-encoding
 	:x-priority:x-msmail-priority:x-mailer:x-mimeole;
-	bh=bWlLrbrBw5NJ9jUwx+x8mOq8Zc+YlbO6qVv16zSyZOI=;
-	b=ROkHNGD1pz8WhBbDnSqboQt4B47OTJF1EkSX6DcOdWqgsjqJw9UIXamb4c3z/FQLS6
-	TC017zgBwcQhwJHjOUvnyu26swY/wWFIe6CBjdbt19Uz+/zTo/sIUob3V6SFaoMKFf0D
-	jK6O8p83a3bkNCsiRZsmQtaMtPNzzPyLakrVc=
+	bh=wb32WfePML/RK2fUcdjl5rT+oUCqO8/ONoxr3xxNh2U=;
+	b=uqHJdmIAu3s79knvP1ibDwHyB/4kXId1l23NQ8iQTOv91EOUTpDTpZkxgwYONJuHGF
+	5vG8QJtk0ZjHdZ5rPS/U+gJ6eUgqN3AuT+9Stf4tEWM2UllExixsMea0DFH+Y3eIXzMK
+	wY5oQ36J9Qy5GO+XehDqCcOrVP8RyumTQfNfM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:from:to:references:subject:date:mime-version
 	:content-type:content-transfer-encoding:x-priority:x-msmail-priority
 	:x-mailer:x-mimeole;
-	b=jE3wcbxlJhjxwN10usKCN11GfbBgfHpkqSaQHOc7TsE34UfJyqNSvyBDLc4EEVR/rB
-	RWVeENSmH8PJpiYaCEcQA0/YKghrjRlTB9IdqA4qxUREfZxv9K+hTdNtUUi+1pLDP83o
-	VMRVU8SDKCWvAcyaPLYxGoIOQnHK9zB0Euh9Y=
-Received: by 10.110.92.8 with SMTP id p8mr13976354tib.25.1220575101031;
-	Thu, 04 Sep 2008 17:38:21 -0700 (PDT)
+	b=sZiTR1hx++0vIjLfh20ggcebGvvsqNLiCtDQqzuND8rASncKU9luJSVV7Cljv+N04B
+	yqA033HUM7b4a2ChHFJSwoGMfYeJP+LpesIETaB1wqFsBRhjN/+3GCYGWay6xAxpTgoX
+	ncZlAwgHxAbDPcooAEzJJ5quSoW2Yn149L4p4=
+Received: by 10.110.109.19 with SMTP id h19mr13953691tic.58.1220575782417;
+	Thu, 04 Sep 2008 17:49:42 -0700 (PDT)
 Received: from hp2003 ( [221.219.28.182])
-	by mx.google.com with ESMTPS id w12sm3082651tib.1.2008.09.04.17.38.18
-	(version=SSLv3 cipher=RC4-MD5); Thu, 04 Sep 2008 17:38:19 -0700 (PDT)
-Message-ID: <9DAD89137AA240D3A12E8BB492E0B587@hp2003>
+	by mx.google.com with ESMTPS id 22sm3094632tim.10.2008.09.04.17.49.40
+	(version=SSLv3 cipher=RC4-MD5); Thu, 04 Sep 2008 17:49:41 -0700 (PDT)
+Message-ID: <11784B4CB4984648A5946D88D5108127@hp2003>
 From: "y.volta" <y.volta@gmail.com>
 To: <grub-devel@gnu.org>
 References: <48C052F5.80B3EF.08497@m12-68.163.com>
-Date: Fri, 5 Sep 2008 08:38:22 +0800
+Date: Fri, 5 Sep 2008 08:49:44 +0800
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset="iso-8859-1"
@@ -50,7 +50,7 @@ X-MSMail-Priority: Normal
 X-Mailer: Microsoft Outlook Express 6.00.3790.3959
 X-MimeOLE: Produced By Microsoft MimeOLE V6.00.3790.4325
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: When the 'Fancy Menu' branch will be availble on the main thread?
+Subject: Re: Can LUA e coming with future Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,24 +63,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Sep 2008 00:38:28 -0000
+X-List-Received-Date: Fri, 05 Sep 2008 00:49:45 -0000
 
-aGksIGFsbDoNCg0KICAgIENvbGxpbiBoYXMgc3VibWl0IHRoZSAnRmFuY3kgTWVudScsIHdoZW4g
-aXQgd2lsbCBiZSBhdmFpbGFibGUgb24gdGhlIG1haW4gc3ZuIHRocmVhZD8gDQoNCkFuZCBpIHdh
-bnQgdG8gbWFrZSBzdXJlOiANCg0KLSB0aGUgZmFuY3kgbWVudSB3aWxsIHN1cHBvcnQgdHdvIGJ5
-dGVzIGxhbmd1YWdlPw0KDQotIHRoZSB2YmUgZW5naW5lIHN1cHBvcnQgbm9uIGxpbmVhciBmcmFt
-ZSBidWZmZXIgbW9kZXM/IA0KDQogICAgICAgIGkgcmVhZCB0aGUgdmJlLmMgbGluZSA0NDU6IA0K
-DQogICAgICAgIC8qIFdlIHN1cHBvcnQgb25seSBsaW5lYXIgZnJhbWUgYnVmZmVyIG1vZGVzLiAg
-Ki8sIA0KDQogICAgICAgIGlmIHNvLCB0aGUgZ3JhcGhpYyBtZW51IHdpbGwgbm90IGJlIGF2YWls
-YWJsZSBmb3Igc29tZSBoYXJkd2FyZSBvciBzY3JlZW4gcmVzb2x1dGlvbi4NCg0KLSBncnViIHZp
-ZGVvIHVzZXMgZG91YmxlIGJ1ZmZlcmluZywgaWYgdGhpcyBpcyBhdmFpbGFibGUuIGlmIG5vdCwg
-dGhlIGJsaXRpbmcgd2lsbCBiZSB2ZXJ5IHNsb3cuIHNvLCAgaG93IGFib3V0IHVzaW5nIGNsaXAt
-Ym94IHRvIGltcHJvdmUgaXQ/IGJhY2t1cCBhcmVhIC0+IGRyYXcgY29udGVudHMgLT4gcmVjb3Zl
-ciBhcmVhIC0+IGRyYXcgbmV3IGNvbnRlbnRzLiAoIGJ5IHVzaW5nIHRoaXMsIHRoZXJlIGlzIG5v
-IG5lZWQgdG8gc3dpdGNoIGEgd2hvbGUgc2NyZWVuLiBeX14gKQ0KDQotIGNhbiB0aGUgVkJFIGVu
-Z2luZSBzdXBwb3J0IDE2IGJpdHMgKDU6Njo1KSBtb2RlPw0KDQoNCmkndmUgbm90IGZhbWlsaWFy
-IHdpdGggZ3J1YjIncyB2aWRlbyBzeXN0ZW0sIHNvLCBwbGVhc2UgaGVscCBtZSBvdXQuIFRoYW5r
-cyENCg0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0NCnkudm9sdGENCg==
+THVhIGhhcyBiZWVuIHdpZGVseSB1c2VkLiBmb3IgZXhhbXBsZSwgdGhlIFdhcmNyYWZ0LCB0aGUg
+J0F1dG9QbGF5IE1lbnUgU3R1ZGlvJywgJ0Fkb2JlIFBob3Rvc2hvcCBMaWdodHJvb20nOyBTYW1i
+YTQsIERhbW4gU21hbGwgTGludXgsIFNjaVRFIC4uLg0KDQpoZXJlIGFyZSB0d28gbGlzdDogIA0K
+DQpodHRwOi8vbHVhLXVzZXJzLm9yZy93aWtpL0x1YVVzZXMsIA0KaHR0cDovL2VuLndpa2lwZWRp
+YS5vcmcvd2lraS9MdWFfJTI4cHJvZ3JhbW1pbmdfbGFuZ3VhZ2UlMjkjQXBwbGljYXRpb25zDQoN
+CnNvLCBpIHRoaW5rLCB3ZSBjYW4gdXNlIEx1YSBpbiBHcnViMiBmcmVlbHkuIGp1c3QgYXMgbWVu
+dGlvbmVkIGFib3ZlLCB3ZSBjYW4gdXNlIGx1YSBhcyBhbiBvcHRpb25hbCBtb2R1bGUgaW4gR3J1
+YjIsIGFueSBkaXN0cmlidXRpb25zIGNhbiBzZWxlY3QgdXNpbmcgaXQgb3Igbm90LiAtIGJ1dCwg
+aSB0aGluaywgdGhlIEx1YSBzY3JpcHRpbmcgd2lsbCBleHRlbmQgdGhlIEdydWIyJ3MgZnVuY3Rp
+bmFsaXR5IGluIG1hbnkgY2FzZXMuICANCg0Kc28sIGkgcGxlYXNlIENvbGxpbiBwcm92aWRlIHRo
+ZSBMdWEgcGF0Y2gsIGlmIHlvdSBoYWQgdGltZS4gdGhhbmsgeW91IQ0KDQoNCi0tLS0tLS0tLS0t
+LS0tLS0tDQp5LnZvbHRhDQoNCiA=
 
 
 
