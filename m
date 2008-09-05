@@ -1,56 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbPWG-0000Ag-5X
-	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:48 -0400
+	id 1KbY4s-0005ma-T0
+	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbPWD-0000A5-MP
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:45 -0400
+	id 1KbY4q-0005m9-Mk
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbPWC-00009Z-I1
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:45 -0400
-Received: from [199.232.76.173] (port=49541 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbPWC-00009U-En
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:44 -0400
-Received: from ag-out-0708.google.com ([72.14.246.246]:60788)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <y.volta@gmail.com>) id 1KbPWB-0004J3-VL
-	for grub-devel@gnu.org; Thu, 04 Sep 2008 20:49:44 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so337333agc.10
-	for <grub-devel@gnu.org>; Thu, 04 Sep 2008 17:49:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:from:to:references
-	:subject:date:mime-version:content-type:content-transfer-encoding
-	:x-priority:x-msmail-priority:x-mailer:x-mimeole;
-	bh=wb32WfePML/RK2fUcdjl5rT+oUCqO8/ONoxr3xxNh2U=;
-	b=uqHJdmIAu3s79knvP1ibDwHyB/4kXId1l23NQ8iQTOv91EOUTpDTpZkxgwYONJuHGF
-	5vG8QJtk0ZjHdZ5rPS/U+gJ6eUgqN3AuT+9Stf4tEWM2UllExixsMea0DFH+Y3eIXzMK
-	wY5oQ36J9Qy5GO+XehDqCcOrVP8RyumTQfNfM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:from:to:references:subject:date:mime-version
-	:content-type:content-transfer-encoding:x-priority:x-msmail-priority
-	:x-mailer:x-mimeole;
-	b=sZiTR1hx++0vIjLfh20ggcebGvvsqNLiCtDQqzuND8rASncKU9luJSVV7Cljv+N04B
-	yqA033HUM7b4a2ChHFJSwoGMfYeJP+LpesIETaB1wqFsBRhjN/+3GCYGWay6xAxpTgoX
-	ncZlAwgHxAbDPcooAEzJJ5quSoW2Yn149L4p4=
-Received: by 10.110.109.19 with SMTP id h19mr13953691tic.58.1220575782417;
-	Thu, 04 Sep 2008 17:49:42 -0700 (PDT)
-Received: from hp2003 ( [221.219.28.182])
-	by mx.google.com with ESMTPS id 22sm3094632tim.10.2008.09.04.17.49.40
-	(version=SSLv3 cipher=RC4-MD5); Thu, 04 Sep 2008 17:49:41 -0700 (PDT)
-Message-ID: <11784B4CB4984648A5946D88D5108127@hp2003>
-From: "y.volta" <y.volta@gmail.com>
-To: <grub-devel@gnu.org>
-References: <48C052F5.80B3EF.08497@m12-68.163.com>
-Date: Fri, 5 Sep 2008 08:49:44 +0800
+	id 1KbY4o-0005lv-Cr
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:03 -0400
+Received: from [199.232.76.173] (port=41055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbY4n-0005ln-9m
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:01 -0400
+Received: from aybabtu.com ([69.60.117.155]:60250)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbY4n-0001at-9S
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:01 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbXuF-0001xL-Fi
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:47:08 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KbY34-0001OZ-8b
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:56:14 +0200
+Date: Fri, 5 Sep 2008 11:56:14 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080905095614.GA5220@thorin>
+References: <48BE5C14.3000105@gmail.com> <20080903103139.GB29762@thorin>
+	<48BE824F.2040007@gmail.com> <20080904192617.GC9133@thorin>
+	<48C052B8.1000007@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: base64
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.3790.3959
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.3790.4325
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Can LUA e coming with future Grub2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <48C052B8.1000007@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC]swapfso and "ioctl" function for filesystems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,20 +52,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Sep 2008 00:49:45 -0000
+X-List-Received-Date: Fri, 05 Sep 2008 09:58:05 -0000
 
-THVhIGhhcyBiZWVuIHdpZGVseSB1c2VkLiBmb3IgZXhhbXBsZSwgdGhlIFdhcmNyYWZ0LCB0aGUg
-J0F1dG9QbGF5IE1lbnUgU3R1ZGlvJywgJ0Fkb2JlIFBob3Rvc2hvcCBMaWdodHJvb20nOyBTYW1i
-YTQsIERhbW4gU21hbGwgTGludXgsIFNjaVRFIC4uLg0KDQpoZXJlIGFyZSB0d28gbGlzdDogIA0K
-DQpodHRwOi8vbHVhLXVzZXJzLm9yZy93aWtpL0x1YVVzZXMsIA0KaHR0cDovL2VuLndpa2lwZWRp
-YS5vcmcvd2lraS9MdWFfJTI4cHJvZ3JhbW1pbmdfbGFuZ3VhZ2UlMjkjQXBwbGljYXRpb25zDQoN
-CnNvLCBpIHRoaW5rLCB3ZSBjYW4gdXNlIEx1YSBpbiBHcnViMiBmcmVlbHkuIGp1c3QgYXMgbWVu
-dGlvbmVkIGFib3ZlLCB3ZSBjYW4gdXNlIGx1YSBhcyBhbiBvcHRpb25hbCBtb2R1bGUgaW4gR3J1
-YjIsIGFueSBkaXN0cmlidXRpb25zIGNhbiBzZWxlY3QgdXNpbmcgaXQgb3Igbm90LiAtIGJ1dCwg
-aSB0aGluaywgdGhlIEx1YSBzY3JpcHRpbmcgd2lsbCBleHRlbmQgdGhlIEdydWIyJ3MgZnVuY3Rp
-bmFsaXR5IGluIG1hbnkgY2FzZXMuICANCg0Kc28sIGkgcGxlYXNlIENvbGxpbiBwcm92aWRlIHRo
-ZSBMdWEgcGF0Y2gsIGlmIHlvdSBoYWQgdGltZS4gdGhhbmsgeW91IQ0KDQoNCi0tLS0tLS0tLS0t
-LS0tLS0tDQp5LnZvbHRhDQoNCiA=
+On Thu, Sep 04, 2008 at 11:27:20PM +0200, phcoder wrote:
+> > 
+> > Could this be made more transparent?  For example, with a variable.
+> > 
+> Here perhaps it could be. But in other usage cases like putting the dos
+> boot files into the right place or doing swapfso it couldn't.
 
+We intentionally don't support filesystem writing.  This was discussed before,
+I think.
+
+> > Also, I'm worried that this occupies core image size for non-critical
+> > functionality.
+> > 
+> If filesystem module doesn't use this feature it just adds a zero
+> pointer to grub_fs structure.
+
+Yes, but what if it does?
+
+> may be implemented in an extra module
+> (like ntfscomp) or there could be 2 modules for the same filesystem:
+> basic and advanced one.
+
+2 modules for the same filesystem can lead to trouble;  I don't think GRUB
+can handle this situation properly (for example, if you need ext2.mod to
+access $prefix, how to you replace it with the new module, which needs to be
+loaded precisely from $prefix?).
+
+An extra module would be saner, IMO.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
