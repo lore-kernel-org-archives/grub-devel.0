@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KbY4s-0005ma-T0
-	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:06 -0400
+	id 1KbY6w-00068i-Bi
+	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 06:00:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbY4q-0005m9-Mk
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:04 -0400
+	id 1KbY6r-00068S-RD
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 06:00:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbY4o-0005lv-Cr
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:03 -0400
-Received: from [199.232.76.173] (port=41055 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbY4n-0005ln-9m
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:01 -0400
-Received: from aybabtu.com ([69.60.117.155]:60250)
+	id 1KbY6r-00068G-8H
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 06:00:09 -0400
+Received: from [199.232.76.173] (port=51155 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbY6q-00068D-QZ
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 06:00:09 -0400
+Received: from aybabtu.com ([69.60.117.155]:50800)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbY4n-0001at-9S
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 05:58:01 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbY6q-00021W-QT
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 06:00:09 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbXuF-0001xL-Fi
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:47:08 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KbXwM-0001xV-Iq
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:21 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KbY34-0001OZ-8b
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:56:14 +0200
-Date: Fri, 5 Sep 2008 11:56:14 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KbY53-0001Po-Nu
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:58:17 +0200
+Date: Fri, 5 Sep 2008 11:58:17 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080905095614.GA5220@thorin>
-References: <48BE5C14.3000105@gmail.com> <20080903103139.GB29762@thorin>
-	<48BE824F.2040007@gmail.com> <20080904192617.GC9133@thorin>
-	<48C052B8.1000007@gmail.com>
+Message-ID: <20080905095817.GB5220@thorin>
+References: <48BE5DE9.4090302@gmail.com> <20080903103654.GC29762@thorin>
+	<48BE838E.9090204@gmail.com> <48BEC078.7030006@nic.fi>
+	<48BEC6AD.5040305@gmail.com> <48BECE1A.1070406@nic.fi>
+	<20080904193714.GE9133@thorin> <48C055D0.5010402@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <48C052B8.1000007@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48C055D0.5010402@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [RFC]swapfso and "ioctl" function for filesystems
+Subject: Re: [RFC] Boot parameters and geometrical stability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,36 +54,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Sep 2008 09:58:05 -0000
+X-List-Received-Date: Fri, 05 Sep 2008 10:00:11 -0000
 
-On Thu, Sep 04, 2008 at 11:27:20PM +0200, phcoder wrote:
+On Thu, Sep 04, 2008 at 11:40:32PM +0200, phcoder wrote:
+> Robert Millan wrote:
+> > On Wed, Sep 03, 2008 at 08:49:14PM +0300, Vesa Jääskeläinen wrote:
+> >> Possibilites are there, but basically they are limited to something like:
+> >>
+> >> (ata0) (pci-X-Y-Z:ata0) (usb-X-Y:scsi0) (pci-X-Y-Z:scsi0)
 > > 
-> > Could this be made more transparent?  For example, with a variable.
+> > I think this is overkill, and doesn't really address the root of the problem.
 > > 
-> Here perhaps it could be. But in other usage cases like putting the dos
-> boot files into the right place or doing swapfso it couldn't.
+> > The real security problem here is whether the executable code you're loading is
+> > trusted, NOT where you load the code from.
+> If the code is loaded from the same place as we do then we can trust it
+> (if attacker could modify the code, he could also modify us)
 
-We intentionally don't support filesystem writing.  This was discussed before,
-I think.
-
-> > Also, I'm worried that this occupies core image size for non-critical
-> > functionality.
-> > 
-> If filesystem module doesn't use this feature it just adds a zero
-> pointer to grub_fs structure.
-
-Yes, but what if it does?
-
-> may be implemented in an extra module
-> (like ntfscomp) or there could be 2 modules for the same filesystem:
-> basic and advanced one.
-
-2 modules for the same filesystem can lead to trouble;  I don't think GRUB
-can handle this situation properly (for example, if you need ext2.mod to
-access $prefix, how to you replace it with the new module, which needs to be
-loaded precisely from $prefix?).
-
-An extra module would be saner, IMO.
+Right.  I was assuming you mean when code is loaded from different places.
+Having untrusted code perform the verification of other untrusted code is
+useless, of course.
 
 -- 
 Robert Millan
