@@ -1,37 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kbbkf-0001zm-4f
-	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 09:53:29 -0400
+	id 1KbdYn-0007DF-VG
+	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kbbkc-0001zR-9b
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 09:53:26 -0400
+	id 1KbdYn-0007D6-3J
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kbbka-0001yf-I1
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 09:53:25 -0400
-Received: from [199.232.76.173] (port=49512 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kbbka-0001yc-Af
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 09:53:24 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:59143 helo=kirsi1.inet.fi)
+	id 1KbdYl-0007CO-Lo
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:20 -0400
+Received: from [199.232.76.173] (port=40145 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbdYl-0007CL-FV
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:19 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:10363)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Kbbka-0002dI-My
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 09:53:25 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi1.inet.fi (8.5.014)
-	id 48B55E9A007973C5 for grub-devel@gnu.org;
-	Fri, 5 Sep 2008 16:53:22 +0300
-Message-ID: <48C139D9.90904@nic.fi>
-Date: Fri, 05 Sep 2008 16:53:29 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+	(envelope-from <bean123ch@gmail.com>) id 1KbdYk-0003hy-IN
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 11:49:19 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so301526tia.10
+	for <grub-devel@gnu.org>; Fri, 05 Sep 2008 08:49:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=bMc0snsVOo5vPtQReRkd+MIW7Mu25nA0/byBfvTP1Es=;
+	b=BaKMg/bLHBZi/89FnHPp3puuI7efh2dWPLVisGrylsk6qXdeEr9kyBs3/HwDvHsXxq
+	Jq5G7TxNQ+8Gso+TuyACmhcNfn4jO1XLvg14bOUpIV04cZce/cn1Ao42OdC31vFL4Zpk
+	FwNo29wUT0uMMvJbN+IzGOG4sa8tuftGvnVYw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=xyT4vsE2AaLzcHuBdDQzZVCDy+G5w1mA/U1NJ2OnIOfPQg4sakDwSkrrsylkHDugtI
+	87JPVopq3LqjiPHRxKRUokr71E8RJdyrO8Enzt7qGTTDm0I2VVTscxqaLxdL63roB1Rh
+	g64NL0HFSuNhIl8U/1Wer2pAupvdJkj/mLsW4=
+Received: by 10.110.15.19 with SMTP id 19mr15151364tio.42.1220629756688;
+	Fri, 05 Sep 2008 08:49:16 -0700 (PDT)
+Received: by 10.110.57.17 with HTTP; Fri, 5 Sep 2008 08:49:16 -0700 (PDT)
+Message-ID: <ca0f59980809050849h40f39097kaffac7ccfde8b586@mail.gmail.com>
+Date: Fri, 5 Sep 2008 23:49:16 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080830124713.GL16775@thorin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48C052F5.80B3EF.08497@m12-68.163.com>
-	<9DAD89137AA240D3A12E8BB492E0B587@hp2003>
-In-Reply-To: <9DAD89137AA240D3A12E8BB492E0B587@hp2003>
-X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: When the 'Fancy Menu' branch will be availble on the main
-	thread?
+Content-Disposition: inline
+References: <ca0f59980808291207t2e6b5d0ax4fe71a04f5fdb6bc@mail.gmail.com>
+	<20080830124713.GL16775@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Case insensitive filename for NTFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,49 +59,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Sep 2008 13:53:26 -0000
+X-List-Received-Date: Fri, 05 Sep 2008 15:49:21 -0000
 
-y.volta wrote:
-> hi, all:
-> 
->     Collin has submit the 'Fancy Menu', when it will be available on the main svn thread? 
+On Sat, Aug 30, 2008 at 8:47 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sat, Aug 30, 2008 at 03:07:21AM +0800, Bean wrote:
+>> Hi,
+>>
+>> This patch allow case insensitive filename in Win32 and DOS namespace.
+>> Names in POSIX namespace would still be case sensitive. It also remove
+>> names in the DOS namespace, as they will reappear in Win32 namespace.
+>
+> Nice work :-)
+>
+>> --- a/fs/fshelp.c
+>> +++ b/fs/fshelp.c
+>> @@ -80,7 +80,13 @@ grub_fshelp_find_file (const char *path, grub_fshelp_node_t rootnode,
+>>                                   enum grub_fshelp_filetype filetype,
+>>                                   grub_fshelp_node_t node)
+>>       {
+>> -       if (type == GRUB_FSHELP_UNKNOWN || grub_strcmp (name, filename))
+>> +          int case_insensitive = (filetype & GRUB_FSHELP_CASE_INSENSITIVE);
+>> +
+>> +          filetype &= ~GRUB_FSHELP_CASE_INSENSITIVE;
+>> +       if (filetype == GRUB_FSHELP_UNKNOWN ||
+>> +              (grub_strcmp (name, filename) &&
+>> +               (! case_insensitive ||
+>> +                grub_strncasecmp (name, filename, LONG_MAX))))
+>
+> Since `case_insensitive' is only used once, maybe we could skip this
+> variable?
 
-When it gets reviewed and merged. I have been slowly adapting some of
-the patches to my local devel tree so they can get committed. However I
-need to make sure they are architectually correct and that takes time.
-If changes are more radical then we wait that we have improved patches.
+Committed.
 
-> And i want to make sure: 
-> 
-> - the fancy menu will support two bytes language?
-
-Unicode support is built in. Other than English script (eg. character
-positioning) is not supported however. It should be good enough for most
-of the languages on world (eg. Japanese, European, US), but is not
-working properly on more challenging ones like Hebrew and Islam
-
-> 
-> - the vbe engine support non linear frame buffer modes? 
-> 
->         i read the vbe.c line 445: 
-> 
->         /* We support only linear frame buffer modes.  */, 
-> 
->         if so, the graphic menu will not be available for some hardware or screen resolution.
-
-I have no plans to write support for banked modes.
-
-> - grub video uses double buffering, if this is available. if not, the bliting will be very slow. so,  how about using clip-box to improve it? backup area -> draw contents -> recover area -> draw new contents. ( by using this, there is no need to switch a whole screen. ^_^ )
-
-There is similar feature in gfxterm. We will first get this merged and
-then we worry about performance.
-
-> - can the VBE engine support 16 bits (5:6:5) mode?
-
-Yes. Thou, there are no accelerated functions for it, so it will be slow.
-
-> i've not familiar with grub2's video system, so, please help me out. Thanks!
-
-http://grub.enbug.org/VideoSubsystem
+-- 
+Bean
 
 
