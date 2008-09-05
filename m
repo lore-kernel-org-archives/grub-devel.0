@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kbefa-0003TR-Ss
-	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 13:00:26 -0400
+	id 1Kbeim-0004jZ-9g
+	for mharc-grub-devel@gnu.org; Fri, 05 Sep 2008 13:03:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KbefZ-0003SX-2I
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:00:25 -0400
+	id 1Kbeik-0004j5-Au
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:03:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KbefY-0003Rp-69
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:00:24 -0400
-Received: from [199.232.76.173] (port=37111 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KbefX-0003Rd-Uc
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:00:24 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:51881
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KbefV-0005W7-MO
-	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:00:22 -0400
-Received: from pinux (5.60.221.87.dynamic.jazztel.es [87.221.60.5])
-	by mail.pina.cat (Postfix) with ESMTP id A866D2890653C
-	for <grub-devel@gnu.org>; Fri,  5 Sep 2008 19:00:20 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 86EC214664; Fri,  5 Sep 2008 19:00:19 +0200 (CEST)
-Date: Fri, 5 Sep 2008 19:00:19 +0200
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1Kbeif-0004ht-QZ
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:03:42 -0400
+Received: from [199.232.76.173] (port=37247 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kbeif-0004hq-KR
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:03:37 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:54438)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Kbeie-0006LA-23
+	for grub-devel@gnu.org; Fri, 05 Sep 2008 13:03:37 -0400
+Received: from [85.180.0.166] (e180000166.adsl.alicedsl.de [85.180.0.166])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1Kbei20oH0-0006e4; Fri, 05 Sep 2008 19:02:58 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080905170019.GD5625@pina.cat>
-References: <20080824130216.GA5808@pina.cat> <20080824142944.GA9470@pina.cat>
-	<20080830115005.GE16775@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080830115005.GE16775@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Correcting GRUB_CONSOLE_KEY_NPAGE/PPAGE
+In-Reply-To: <1220208938.14424.8.camel@fz.local>
+References: <1220127336.21696.30.camel@fz.local>
+	<20080831134746.GD2688@thorin> <1220192824.4354.11.camel@fz.local>
+	<20080831165647.GA32241@thorin> <1220203421.4354.34.camel@fz.local>
+	<20080831184044.GB8807@thorin>  <1220208938.14424.8.camel@fz.local>
+Content-Type: text/plain
+Date: Fri, 05 Sep 2008 19:02:57 +0200
+Message-Id: <1220634177.4197.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19sK4JqLGMTpkLDWomvaF7y97XPEnAR+vD5tBM
+	1qPmwTemKGBCj4n/Ye09WMZFTR+i/zlfnqTzjo28bVbcvA4ujl
+	kmlnvrMqMTr3I3dcVRwe9eGU3BSclIG
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,53 +47,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Sep 2008 17:00:25 -0000
+X-List-Received-Date: Fri, 05 Sep 2008 17:03:42 -0000
+
+Am Sonntag, den 31.08.2008, 20:55 +0200 schrieb Felix Zielcke:
+
+> Args, I'm blind :(
+> I copied the function from fs/ntfs.c and there it says `grub_malloc 16 + sizeof (\0)'
+> With "" it's useless so .5 attached so it doestn't get lost :)
+
+Bean did only the joliet support and he already said it looks okay.
+But Marco I'd like to have your comment because you initially coded the
+iso9660 support :)
 
 
-Hi,
-
-On Aug/30/2008, Robert Millan wrote:
-> On Sun, Aug 24, 2008 at 04:29:44PM +0200, Carles Pina i Estany wrote:
-> > 
-> > Hi,
-> > 
-> > I was just thinking now...
-> > 
-> > On Aug/24/2008, Carles Pina i Estany wrote:
-> > 
-> > > 	* include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
-> > > 	Changed to 0x5100.
-> > > 	(GRUB_TERM_PPAGE): Changed to 0x4900.
-> > > 
-> > > 	* include/grub/sparc64/ieee1275/console.h: Likewise.
-> > > 
-> > > 	* include/grub/i386/pc/console.h: Likewise.
-> > > 
-> > > 	* include/grub/efi/console.h: Likewise.
-> > 
-> > I was just thinking... is there any reason that we have the same macros
-> > in 4 different files?
-> 
-> This would need to be checked carefully, but a quick peek at
-> GRUB_CONSOLE_KEY_LEFT:
-> 
-> ./kern/i386/pc/startup.S:       .word   GRUB_CONSOLE_KEY_LEFT, GRUB_TERM_LEFT
-> ./include/grub/i386/pc/console.h:#define GRUB_CONSOLE_KEY_LEFT          0x4B00
-> ./include/grub/efi/console.h:#define GRUB_CONSOLE_KEY_LEFT              0x4B00
-> ./include/grub/powerpc/ieee1275/console.h:#define GRUB_CONSOLE_KEY_LEFT         0x4B00
-> ./include/grub/sparc64/ieee1275/console.h:#define GRUB_CONSOLE_KEY_LEFT         0x4B00
-> 
-> seems to indicate these macros are part of the BIOS console interface,
-> and therefore only used on i386-pc.
-> 
-> If you can confirm this, I'd recommend just removing them from the other
-> console.h files.
-
-I will also check it and confirm (or not confirm). I will do it on next
-days.
-
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
 
 
