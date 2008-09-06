@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kbvn2-00015X-MW
-	for mharc-grub-devel@gnu.org; Sat, 06 Sep 2008 07:17:16 -0400
+	id 1KbvrG-0002c9-HG
+	for mharc-grub-devel@gnu.org; Sat, 06 Sep 2008 07:21:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kbvn0-00014r-6Q
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:17:14 -0400
+	id 1KbvrE-0002c4-Vu
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:21:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kbvmx-00014X-RV
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:17:12 -0400
-Received: from [199.232.76.173] (port=43677 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kbvmx-00014U-M1
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:17:11 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:65484)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Kbvmx-0004Gw-5B
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:17:11 -0400
-Received: from [85.180.56.14] (e180056014.adsl.alicedsl.de [85.180.56.14])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1Kbvmu0G7c-0006R1; Sat, 06 Sep 2008 13:17:10 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KbvrC-0002Zd-NY
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:21:35 -0400
+Received: from [199.232.76.173] (port=54221 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KbvrC-0002ZR-L5
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:21:34 -0400
+Received: from aybabtu.com ([69.60.117.155]:53113)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KbvrC-0004rU-7n
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 07:21:34 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kbvge-0005gm-1e
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 13:10:40 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Kbvpj-0003ye-1G
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 13:20:03 +0200
+Date: Sat, 6 Sep 2008 13:20:03 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080906111137.GB14833@thorin>
-References: <1220127336.21696.30.camel@fz.local>
-	<20080831134746.GD2688@thorin> <1220192824.4354.11.camel@fz.local>
-	<20080831165647.GA32241@thorin> <1220203421.4354.34.camel@fz.local>
-	<20080831184044.GB8807@thorin> <1220208938.14424.8.camel@fz.local>
-	<1220634177.4197.1.camel@fz.local>  <20080906111137.GB14833@thorin>
-Content-Type: text/plain
-Date: Sat, 06 Sep 2008 13:17:06 +0200
-Message-Id: <1220699826.4205.0.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19oUFKo7VIikc/UesjnpkjTRBUH1t/eDnp/kP8
-	qXfNMx+NdRRKY0JkdiH+c+pPh0DO45//eIqRmL2w+Ni+EfKtsW
-	AXzELbop/a5wcH1LhBgpI1cpiOan9Ki
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] iso9660 UUID support by using the creation date/time
+Message-ID: <20080906112003.GA14991@thorin>
+References: <48C16C17.2000803@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <48C16C17.2000803@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] general-usage real-mode loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,18 +50,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Sep 2008 11:17:14 -0000
+X-List-Received-Date: Sat, 06 Sep 2008 11:21:37 -0000
 
-Am Samstag, den 06.09.2008, 13:11 +0200 schrieb Robert Millan:
-> On Fri, Sep 05, 2008 at 07:02:57PM +0200, Felix Zielcke wrote:
-> > Bean did only the joliet support and he already said it looks okay.
-> > But Marco I'd like to have your comment because you initially coded the
-> > iso9660 support :)
+On Fri, Sep 05, 2008 at 07:27:51PM +0200, phcoder wrote:
+> Hello. A long time ago I written a C+asm code which loads any given code
+> at any real-mode location, then puts machine in correct state and then
+> launches the kernel. I can modify this code to suit GRUB2. Then loading
+> realmode kernel would work like this:
+> 1) copy helper asm to last kb of lower memory
+> 2) jump to the helper
+> 3) helper copies from upper memory the kernel
+> 4) turn A10 bug back on if necessary
+> 5) go to RM
+> 6) prepare registers
+> 7) jump to the kernel
 > 
-> The patch is completely non-intrusive, and nobody had objections or other
-> comments for a while.  I think it's fine if you check it in.
+> This protocol is very flexible and as such could be used by all loaders
+> which load kernel in realmode or even in PM (skip step 5, do steps 6-7
+> in 32-bit mode) except for changing page tables. Such a helper can be
+> easily implemented as module and so help us removing asm-parts of
+> loaders from the kernel. If I recieve greenlight for it, I implement it.
 
-Thanks Robert commited :)
+Maybe I'm confusing this with something else, but isn't this what both Bean
+and Vesa implemented separately, and are currently discussing in another
+thread?
 
+(the goal there was to move BIOS wrappers out of kern/i386/pc/startup.S)
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
