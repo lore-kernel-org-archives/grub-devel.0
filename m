@@ -1,33 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KcNnp-00051O-Vo
-	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2008 13:11:58 -0400
+	id 1KcNrT-0006Xq-NK
+	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KcNnn-00050w-PZ
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:11:55 -0400
+	id 1KcNrS-0006Wq-K1
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KcNnm-00050Z-Ce
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:11:55 -0400
-Received: from [199.232.76.173] (port=34561 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KcNnm-00050V-6z
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:11:54 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:35368 helo=kirsi1.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KcNnk-0007ec-4t
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:11:52 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi1.inet.fi (8.5.014)
-	id 48B55E9A008CD487 for grub-devel@gnu.org;
-	Sun, 7 Sep 2008 20:11:51 +0300
-Message-ID: <48C40B62.7040408@nic.fi>
-Date: Sun, 07 Sep 2008 20:12:02 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	id 1KcNrS-0006WJ-4T
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:42 -0400
+Received: from [199.232.76.173] (port=49139 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KcNrR-0006W2-UQ
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:41 -0400
+Received: from aybabtu.com ([69.60.117.155]:46065)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KcNrR-0008AY-Lu
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:41 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KcNgf-0005or-JH
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 19:04:35 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KcNpl-0004av-8C
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 19:13:57 +0200
+Date: Sun, 7 Sep 2008 19:13:57 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Release Plan update...
+Message-ID: <20080907171357.GA17596@thorin>
+References: <20080803192839.GA12627@thorin> <20080803193027.GA12766@thorin>
+	<1217825941.10989.26.camel@dv> <4897FA04.1060001@nic.fi>
+	<1217954986.2722.4.camel@dv> <20080805200715.GA1113@thorin>
+	<1217970509.2908.3.camel@dv> <20080905105403.GA26724@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20080905105403.GA26724@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Move cpuid.mod to conf/i386.rmk (Re: RFC: conf/i386.rmk)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,46 +53,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Sep 2008 17:11:55 -0000
+X-List-Received-Date: Sun, 07 Sep 2008 17:15:42 -0000
 
-Hi All,
+On Fri, Sep 05, 2008 at 12:54:03PM +0200, Robert Millan wrote:
+> 
+> Okay then.  Since it appears this kind of changes are delicate, I propose
+> doing them granularly.
+> 
+> Here's my first patch, that moves cpuid.mod and sets the base for moving more
+> stuff later (I've tested the resulting cpuid.mod is built correctly).
 
-As our release plan is rotting a bit, I zapped current plan on Wiki and
-here is my proposal for plan targetting 2.0 gold release.
+Committed.  I'll use this base to move similar stuff, and try to make the
+i386-*.rmk files smaller this way.
 
-=3D=3D 1.97 =3D=3D
+-- 
+Robert Millan
 
-  Estimate Date:: 2008-??-?? (ASAP)
-
-  Release Focus:: General release. Improving usability and stability.
-
-=3D=3D 1.98 =3D=3D
-
-  Estimate Date:: 2009-??-?? (2009 new years release :) ?)
-
-  Release Focus:: Integrating USB and Graphical Menu to baseline.
-Improving usability and stability.
-
-=3D=3D 1.99 =3D=3D
-
-  Estimate Date:: 2009-??-?? (mid 2009?)
-
-  Release Focus:: Feature catchup from GRUB Legacy. Serious
-stabilization and documentation.
-
-  Note:: We would like to claim that GRUB 2 is ''beta'' at this stage.
-''beta'' means that GRUB 2 has the same usability as GRUB Legacy.
-
-=3D=3D 2.00 =3D=3D
-
-  Estimate Date:: 2009-??-?? (2010 new years release :) ?)
-
-  Release Focus:: Serious stabilization and finalize documentation.
-
-  Note:: GRUB 2 is now ''gold''. Official major release intended to
-replace GRUB Legacy in mainstream use.
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
