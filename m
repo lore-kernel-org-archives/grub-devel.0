@@ -1,58 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kc7sm-0005gV-Lm
-	for mharc-grub-devel@gnu.org; Sat, 06 Sep 2008 20:12:00 -0400
+	id 1Kc85W-00043n-8E
+	for mharc-grub-devel@gnu.org; Sat, 06 Sep 2008 20:25:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kc7sl-0005gQ-TU
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:11:59 -0400
+	id 1Kc85V-00043F-9V
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:25:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kc7sl-0005gE-DC
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:11:59 -0400
-Received: from [199.232.76.173] (port=59952 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kc7sl-0005gB-BC
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:11:59 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:50014)
+	id 1Kc85U-000432-KO
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:25:08 -0400
+Received: from [199.232.76.173] (port=51694 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kc85U-00042w-HJ
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:25:08 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:46767)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Kc7sk-0004Dc-Qc
-	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:11:59 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so1100870fgb.30
-	for <grub-devel@gnu.org>; Sat, 06 Sep 2008 17:11:57 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Kc85U-0005lS-1y
+	for grub-devel@gnu.org; Sat, 06 Sep 2008 20:25:08 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so1102460fgb.30
+	for <grub-devel@gnu.org>; Sat, 06 Sep 2008 17:25:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=Tyh3wDfXDeO5RNES+mKMER7O2DFeHlkvjQBdYBZLVB8=;
-	b=jcen9BY4w9ld//7Ix8MINTMhhcxRBfWAz3ToRVCUGeilyvSuKgYDWIWOOK+LmDy1i1
-	GPP+ZvXMptEmKlb2OYoU5ZgAIwJwmDOR+3O5ftNdeBBP7pi4cocsBvXgBeeuLDSv+ViN
-	yW5wiDHMd+vJex3H1ZVka2PlzkSIcoq+hScE4=
+	bh=yYbv7GFtIjC5j0w+abBgtWuRVO5NoE2mh/HQ5rhVEOU=;
+	b=IuUsZfQNRCv1xps8A44JOrrlHThEHCEnsPrTfHSnNLNcbn8O6Vs4lECqPO0EWk7Uwk
+	1BdYMFETjS8bWjQRAqOhF7SP/1eV3Ryqt/7NPpQCeE0GiBijeSqhn+budL23zFXhqmRC
+	007HSdMh5OEYDPHs4QvnE7hAzx8LFbcldmS0I=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type
 	:content-transfer-encoding;
-	b=dqwVhzodjWgJ28UDkYE9j6Cf36P4uxtzcSgFsuH7aJOfmih7kaW0uN5WNHkXhpHJL+
-	uP74QKigveM9nRFFDL8O2Fw2byOknUUmYrECMUT3kemR4wL9c2Yh6w+cyJEOiJ3ixYB9
-	kR+1gAgXdSAE+bk8/slWSfGXJymVXcjlT1NzE=
-Received: by 10.86.79.19 with SMTP id c19mr10034575fgb.5.1220746317353;
-	Sat, 06 Sep 2008 17:11:57 -0700 (PDT)
+	b=WROetZvl+x5NHYsEz7NyDMSbkk6TGQ8A/O+CiTOki2UuNLL/omZlZpjosl1pDLyh+Q
+	RpeAyloYnK3vBEkp8VumMVx4VBUAP2R8x5vusmBcjOrdiEal2iqaRbniPNfhgwCAmBwZ
+	yGeLVuqFRPIgOjZRAd8jXwyiReO+VXIETw3Ow=
+Received: by 10.86.96.18 with SMTP id t18mr10053093fgb.1.1220747107363;
+	Sat, 06 Sep 2008 17:25:07 -0700 (PDT)
 Received: from ?192.168.1.15? ( [85.1.148.39])
-	by mx.google.com with ESMTPS id e20sm2722477fga.1.2008.09.06.17.11.55
+	by mx.google.com with ESMTPS id 3sm2715228fge.3.2008.09.06.17.25.05
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 06 Sep 2008 17:11:56 -0700 (PDT)
-Message-ID: <48C31C49.5050207@gmail.com>
-Date: Sun, 07 Sep 2008 02:11:53 +0200
+	Sat, 06 Sep 2008 17:25:06 -0700 (PDT)
+Message-ID: <48C31F5F.6060808@gmail.com>
+Date: Sun, 07 Sep 2008 02:25:03 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.16 (X11/20080724)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48BE5C14.3000105@gmail.com>
-	<20080903103139.GB29762@thorin>	<48BE824F.2040007@gmail.com>
-	<20080904192617.GC9133@thorin>	<48C052B8.1000007@gmail.com>
-	<20080905095614.GA5220@thorin>
-In-Reply-To: <20080905095614.GA5220@thorin>
+References: <48C16C17.2000803@gmail.com> <20080906112003.GA14991@thorin>
+In-Reply-To: <20080906112003.GA14991@thorin>
 X-Enigmail-Version: 0.95.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [RFC]swapfso and "ioctl" function for filesystems
+Subject: Re: [RFC] general-usage real-mode loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,52 +62,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Sep 2008 00:12:00 -0000
+X-List-Received-Date: Sun, 07 Sep 2008 00:25:09 -0000
 
-Robert Millan wrote:
-> On Thu, Sep 04, 2008 at 11:27:20PM +0200, phcoder wrote:
->>> Could this be made more transparent?  For example, with a variable.
->>>
->> Here perhaps it could be. But in other usage cases like putting the dos
->> boot files into the right place or doing swapfso it couldn't.
-> 
-> We intentionally don't support filesystem writing.  This was discussed before,
-> I think.
-> 
-Well I see no reason why not to allow such feature to be made by
-external modules. Another usage case is ext3cow snapshots. Even if the
-snapshot can be chosen by a variable to list the snapshots you need a
-function.
->>> Also, I'm worried that this occupies core image size for non-critical
->>> functionality.
->>>
->> If filesystem module doesn't use this feature it just adds a zero
->> pointer to grub_fs structure.
-> 
-> Yes, but what if it does?
-> 
-then for registering the functions it needs 4+(4+d)*n bytes. Where n is
-the number of functions and d the size of identifier. As such we can
-choose: a 4-byte enum, a string or a GUID-like system with 8,12 (my
-preferance) or 16-byte long identifier. Also if module is split into 2
-(essential and not-essential) then the registering of functions can be
-handled by not-essential module
->> may be implemented in an extra module
->> (like ntfscomp) or there could be 2 modules for the same filesystem:
->> basic and advanced one.
-> 
-> 2 modules for the same filesystem can lead to trouble;  I don't think GRUB
-> can handle this situation properly (for example, if you need ext2.mod to
-> access $prefix, how to you replace it with the new module, which needs to be
-> loaded precisely from $prefix?).
-I checked module loading code: it loads the module completely to the
-memory and only then launches it. So basically it's not a problem
-> 
-> An extra module would be saner, IMO.
-> 
-
-I also think so
-
+I checked the archive found the thread "Idea: Move kernel to upper
+memory". But what is discussed there is much more general about general
+memory layout. Here I wanted to speak about just one function.
 Vladimir 'phcoder' Serbinenko
+Robert Millan wrote:
+> On Fri, Sep 05, 2008 at 07:27:51PM +0200, phcoder wrote:
+>> Hello. A long time ago I written a C+asm code which loads any given code
+>> at any real-mode location, then puts machine in correct state and then
+>> launches the kernel. I can modify this code to suit GRUB2. Then loading
+>> realmode kernel would work like this:
+>> 1) copy helper asm to last kb of lower memory
+>> 2) jump to the helper
+>> 3) helper copies from upper memory the kernel
+>> 4) turn A10 bug back on if necessary
+>> 5) go to RM
+>> 6) prepare registers
+>> 7) jump to the kernel
+>>
+>> This protocol is very flexible and as such could be used by all loaders
+>> which load kernel in realmode or even in PM (skip step 5, do steps 6-7
+>> in 32-bit mode) except for changing page tables. Such a helper can be
+>> easily implemented as module and so help us removing asm-parts of
+>> loaders from the kernel. If I recieve greenlight for it, I implement it.
+> 
+> Maybe I'm confusing this with something else, but isn't this what both Bean
+> and Vesa implemented separately, and are currently discussing in another
+> thread?
+> 
+> (the goal there was to move BIOS wrappers out of kern/i386/pc/startup.S)
+> 
+
 
 
