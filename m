@@ -1,46 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KcMdD-0001rE-VY
-	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2008 11:56:56 -0400
+	id 1KcMf9-0002Ta-Go
+	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2008 11:58:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KcMdB-0001pP-3x
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:56:53 -0400
+	id 1KcMf8-0002TK-Co
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:58:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KcMd9-0001oQ-Qh
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:56:52 -0400
-Received: from [199.232.76.173] (port=34141 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KcMd9-0001oN-Lr
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:56:51 -0400
-Received: from aybabtu.com ([69.60.117.155]:34589)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KcMd9-0005uY-Gq
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:56:51 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KcMSS-0005em-DD
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 17:45:48 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KcMbe-0001dj-0i
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 17:55:18 +0200
-Date: Sun, 7 Sep 2008 17:55:18 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080907155517.GA6040@thorin>
-References: <48C16C17.2000803@gmail.com> <20080906112003.GA14991@thorin>
-	<48C31F5F.6060808@gmail.com> <48C381EF.3070703@nic.fi>
-	<48C3B666.1060605@gmail.com> <48C3BD32.5050109@nic.fi>
-	<48C3C7A1.3080200@gmail.com>
+	id 1KcMf6-0002Sk-Vm
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:58:54 -0400
+Received: from [199.232.76.173] (port=45212 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KcMf6-0002Sd-Ik
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:58:52 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:40343 helo=jenni2.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KcMf6-00069a-8r
+	for grub-devel@gnu.org; Sun, 07 Sep 2008 11:58:52 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
+	id 489066C501CB873E for grub-devel@gnu.org;
+	Sun, 7 Sep 2008 18:58:51 +0300
+Message-ID: <48C3FA47.7070807@nic.fi>
+Date: Sun, 07 Sep 2008 18:59:03 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <48C3C7A1.3080200@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC] general-usage real-mode loader
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080830235655.56f41dc5@gamma.lan>
+In-Reply-To: <20080830235655.56f41dc5@gamma.lan>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] GSoC #06 VBE optimization for BGR/BGRA color modes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,43 +42,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Sep 2008 15:56:53 -0000
+X-List-Received-Date: Sun, 07 Sep 2008 15:58:54 -0000
 
-On Sun, Sep 07, 2008 at 02:22:57PM +0200, phcoder wrote:
-> 4) DOS/Win9x and freedos. Especially the second one. They use extended
-> chainloader functionality found in grub4dos. With rmkern loading freedos
-> kernel should be really easy.
+Colin D Bennett wrote:
+> This patch adds optimized routines for video modes using BGR/BGRA color
+> format.  Most PC video cards use BGR (24-bit) or BGRA (32-bit) color
+> modes, so this is an extremely important change and provides a massive
+> performance benefit.
+>=20
+> I also renamed the R8G8B8A8 and R8B8B8 modes to RGBA8888 and RGB888,
+> etc., since it began to be highly unreadable when B8G8R8A8 was added
+> into the mix.  It seems that having the color components (letters)
+> grouped together in the name makes it much easier for me to determine
+> the mode name at a glance.
 
-Since FreeDOS is free software, we could fix it to use Multiboot instead.
+Thanks for the patch. I have committed similar version to SVN.
 
-> 5) Loading winnt (ntldr) and winvista (bootmgr)
+I made some changes there so apologies if it broke something in between.
+I was only able to test it on qemu and it was ok there, but that is far
+=66rom complete test. So please test it on real hardware with different
+cards and if problems are found report them back.
 
-Ah, and there's a free replacement for NTLDR as well, see:
-
-  http://www.reactos.org/wiki/index.php/FreeLoader
-
-> 6) Many other different proprietary and free OS. I don't know enough
-> about them to say that this or that one can benefit from it but suppose
-> many OS can be booted easier and more reliable with this functionality.
-> 7) rmkern command. Experienced users, hobbysts and OS-developpers can
-> enter manually the state in which they want their kernel to be loaded.
-> May be handy also for reverse engineering
-
-I think people (specially OS developers) should contemplate obsoleting the
-i8086 someday...
-
-Some of the examples you give are things we should indeed support (most
-specially the chainloader), but I'm not sure if it's worthy to spend so
-much effort in extending them.  IMHO we should push for a sane standard
-like Multiboot instead.
-
-But I can't tell you what to do with your time, of course...
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
