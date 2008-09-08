@@ -1,41 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kci3A-0003AJ-6Q
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:08 -0400
+	id 1KciBs-0005JU-FJ
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 10:58:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kci37-00037r-RX
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:05 -0400
+	id 1KciBr-0005Ir-9Y
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:58:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kci36-00036U-Tc
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:05 -0400
-Received: from [199.232.76.173] (port=56474 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kci36-00036E-M8
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:04 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:53464)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Kci36-0007EN-Hw
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:04 -0400
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 08 Sep 2008 10:52:46 -0400
-Received: from static-72-92-88-10.phlapa.fios.verizon.net
-	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 08 Sep 2008
-	10:49:02 -0400
-Message-ID: <20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
-Date: Mon, 08 Sep 2008 10:49:02 -0400
-From: Pavel Roskin <proski@gnu.org>
+	id 1KciBp-0005Hc-Qd
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:58:06 -0400
+Received: from [199.232.76.173] (port=37180 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KciBp-0005HH-8X
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:58:05 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:55907 helo=jenni1.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KciBi-0000rm-Q1
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:58:00 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni1.inet.fi (8.5.014)
+	id 488F153401E4A6DB for grub-devel@gnu.org;
+	Mon, 8 Sep 2008 17:57:51 +0300
+Message-ID: <48C53D7D.6010604@nic.fi>
+Date: Mon, 08 Sep 2008 17:58:05 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20080908134723.GA22051@thorin>
-In-Reply-To: <20080908134723.GA22051@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+	<20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+In-Reply-To: <20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Move normal, serial & pci to i386.rmk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,25 +43,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 14:49:06 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 14:58:07 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+Pavel Roskin wrote:
+> I believe we could declare SPARC broken, but keep PowerPC working.  The
+> PowerPC code can be cross-compiled and tested in qemu.  I can send my
+> testing scripts if you want.
 
->
-> This patch moves normal, serial and pci to conf/i386.rmk.
-
-Why i386?  That code is not i386 specific.  Cannot we call it common2  
-or something like that?
-
-I believe we could declare SPARC broken, but keep PowerPC working.   
-The PowerPC code can be cross-compiled and tested in qemu.  I can send  
-my testing scripts if you want.
-
-Then we could make PowerPC use the new common file.  As for SPARC, it  
-would eventually be fixed based on the PowerPC code.
-
--- 
-Regards,
-Pavel Roskin
+Can you put that on Wiki?
 
 
