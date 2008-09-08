@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kcooo-0006Nu-Bt
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:46 -0400
+	id 1KcpIr-00029a-Df
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 18:33:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kcoon-0006Nf-0g
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:45 -0400
+	id 1KcpIp-000293-8F
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:33:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kcool-0006NQ-Nk
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:44 -0400
-Received: from [199.232.76.173] (port=45489 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kcool-0006NN-Gs
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:43 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:49927)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Kcool-0003uR-7U
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:43 -0400
-Received: from [85.180.29.9] (e180029009.adsl.alicedsl.de [85.180.29.9])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1KcooZ2aOq-0005US; Tue, 09 Sep 2008 00:02:31 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KcpIn-00028A-Hu
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:33:46 -0400
+Received: from [199.232.76.173] (port=44832 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KcpIn-00027p-CQ
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:33:45 -0400
+Received: from aybabtu.com ([69.60.117.155]:60129)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KcpIn-0000uH-GA
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:33:45 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kcp7y-0002QT-S2
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 00:22:35 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KcpHH-00052S-8Y
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 00:32:11 +0200
+Date: Tue, 9 Sep 2008 00:32:11 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220552460.18782.43.camel@fz.local>
-References: <1219403324.4450.37.camel@fz.local>
-	<20080822125823.GC20330@thorin>  <1219410801.4450.56.camel@fz.local>
-	<1220050444.11557.11.camel@fz.local>  <1220051014.7979.6.camel@dv>
-	<1220088538.10913.9.camel@fz.local>  <1220148681.7450.14.camel@dv>
-	<1220353928.4101.26.camel@fz.local>  <1220355051.5555.9.camel@dv>
+Message-ID: <20080908223211.GA19076@thorin>
+References: <20080822125823.GC20330@thorin> <1219410801.4450.56.camel@fz.local>
+	<1220050444.11557.11.camel@fz.local> <1220051014.7979.6.camel@dv>
+	<1220088538.10913.9.camel@fz.local> <1220148681.7450.14.camel@dv>
+	<1220353928.4101.26.camel@fz.local> <1220355051.5555.9.camel@dv>
 	<1220552460.18782.43.camel@fz.local>
-Content-Type: text/plain
-Date: Tue, 09 Sep 2008 00:02:30 +0200
-Message-Id: <1220911350.4142.4.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/vw+PRS1UebNZ3Mr20ki7N3A90zLrtKrx+aDk
-	lwjqcA+wy2oxRZ+UwGkA0zw+AUnxvsYHnjFQWAp0Xm1GYNUqYT
-	zOhHMsX4bDL+vyWASRVNsJeqXw5uWRu
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+	<1220911350.4142.4.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220911350.4142.4.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [RFC] DISTLIST and gendistlist.sh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,21 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 22:02:45 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 22:33:47 -0000
 
-Am Donnerstag, den 04.09.2008, 20:21 +0200 schrieb Felix Zielcke:
+On Tue, Sep 09, 2008 at 12:02:30AM +0200, Felix Zielcke wrote:
+> There seems to be now a increased git interest floating around ;)
 
-> I think also that the SVN approach would be the better one.
-> Shouldn't be too hard to replace that `make
-> dist'/DISTLIST/gendistlist.sh stuff with a small script which uses SVN
-> for this.
+Gah, no that was just me porting a program to Multiboot, which happened to
+be hosted on git ;-)
 
-I played now a bit with `git-svn' and noticed that `git show
-HEAD^{tree}' is only showing the directories.
-There seems to be now a increased git interest floating around ;)
+> So I think just ditching the old method completely and just depending on
+> SVN wouldn't be that great for the long term future.
 
-So I think just ditching the old method completely and just depending on
-SVN wouldn't be that great for the long term future.
+I don't mind either way myself.  But it'd be cool if we can settle on
+something so we can start auto-generating DISTLIST via autogen.sh ;-)
 
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
