@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KchTz-00041F-AE
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 10:12:47 -0400
+	id 1Kci3A-0003AJ-6Q
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KchTy-00040k-1t
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:12:46 -0400
+	id 1Kci37-00037r-RX
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KchTu-0003yT-IM
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:12:45 -0400
-Received: from [199.232.76.173] (port=35585 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KchTu-0003yI-8U
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:12:42 -0400
-Received: from aybabtu.com ([69.60.117.155]:35241)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KchTt-0000jA-GA
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:12:42 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KchJ5-0000Yj-Sq
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:01:32 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KchSM-000609-Kl
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:11:06 +0200
-Date: Mon, 8 Sep 2008 16:11:06 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080908141106.GA22963@thorin>
+	id 1Kci36-00036U-Tc
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:05 -0400
+Received: from [199.232.76.173] (port=56474 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kci36-00036E-M8
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:04 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:53464)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Kci36-0007EN-Hw
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 10:49:04 -0400
+Received: from unknown (HELO epsilon2) ([192.168.1.60])
+	by c60.cesmail.net with ESMTP; 08 Sep 2008 10:52:46 -0400
+Received: from static-72-92-88-10.phlapa.fios.verizon.net
+	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 08 Sep 2008
+	10:49:02 -0400
+Message-ID: <20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+Date: Mon, 08 Sep 2008 10:49:02 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080908134723.GA22051@thorin>
+In-Reply-To: <20080908134723.GA22051@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: [RFC] halt --no-apm
+Subject: Re: [PATCH] Move normal, serial & pci to i386.rmk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,28 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 14:12:46 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 14:49:06 -0000
 
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-Hi,
+>
+> This patch moves normal, serial and pci to conf/i386.rmk.
 
-I'm confused as to what "halt --no-apm" could be useful for.  The code in
-startup.S seems to check for APM before using it.  Is there any reason why
-users would want an infin loop even when power-off is possible?
+Why i386?  That code is not i386 specific.  Cannot we call it common2  
+or something like that?
 
-Unfortunately it makes grub_halt() and all the code surrounding it less
-portable, and for example it prevents unification of grub-emu declarations
-in *.rmk.
+I believe we could declare SPARC broken, but keep PowerPC working.   
+The PowerPC code can be cross-compiled and tested in qemu.  I can send  
+my testing scripts if you want.
 
-If we really want to support "halt" as a command to bring GRUB to infin
-loop, why not make this generic and support the same on all implementations
-of grub_halt() ?
+Then we could make PowerPC use the new common file.  As for SPARC, it  
+would eventually be fixed based on the PowerPC code.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
