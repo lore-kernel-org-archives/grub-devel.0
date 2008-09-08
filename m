@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KciOJ-0002xb-IP
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 11:10:59 -0400
+	id 1KciSM-0004WY-BT
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 11:15:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KciOH-0002x6-VP
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:10:58 -0400
+	id 1KciSJ-0004UR-OL
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:15:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KciOG-0002wO-JU
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:10:57 -0400
-Received: from [199.232.76.173] (port=52830 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KciOG-0002wI-8B
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:10:56 -0400
-Received: from aybabtu.com ([69.60.117.155]:57910)
+	id 1KciSH-0004U0-Rq
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:15:06 -0400
+Received: from [199.232.76.173] (port=42867 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KciSH-0004Tx-NL
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:15:05 -0400
+Received: from aybabtu.com ([69.60.117.155]:53842)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KciOF-0004AZ-Sr
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:10:56 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KciSH-0005Av-AO
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:15:05 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KciDS-0000jU-1Y
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:59:46 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KciHQ-0000jq-BS
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 17:03:52 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KciMi-0006Xn-Tm
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 17:09:20 +0200
-Date: Mon, 8 Sep 2008 17:09:20 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KciQh-0006Zl-7f
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 17:13:27 +0200
+Date: Mon, 8 Sep 2008 17:13:27 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080908150920.GA24943@thorin>
-References: <20080908134723.GA22051@thorin>
-	<20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+Message-ID: <20080908151327.GB24943@thorin>
+References: <48C40B62.7040408@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48C40B62.7040408@nic.fi>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Move normal, serial & pci to i386.rmk
+Subject: Re: Release Plan update...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +51,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 15:10:58 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 15:15:08 -0000
 
-On Mon, Sep 08, 2008 at 10:49:02AM -0400, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
+On Sun, Sep 07, 2008 at 08:12:02PM +0300, Vesa Jääskeläinen wrote:
+> Hi All,
 > 
-> >
-> >This patch moves normal, serial and pci to conf/i386.rmk.
+> As our release plan is rotting a bit, I zapped current plan on Wiki and
+> here is my proposal for plan targetting 2.0 gold release.
 > 
-> Why i386?  That code is not i386 specific.
+> == 1.97 ==
+> 
+>   Estimate Date:: 2008-??-?? (ASAP)
+> 
+>   Release Focus:: General release. Improving usability and stability.
+> 
+> == 1.98 ==
+> 
+>   Estimate Date:: 2009-??-?? (2009 new years release :) ?)
+> 
+>   Release Focus:: Integrating USB and Graphical Menu to baseline.
+> Improving usability and stability.
 
-It is.  Notice it's being moved from conf/i386-*.rmk, not common.rmk.
+Where do we put the "handlers" patch, and the "move code off startup.S" one?
 
-normal:  Includes normal/i386/setjmp.S
+My opinion is that whereever we put them, we should avoid delaying them
+because of the release.  Distributors have their own release cycles, which
+aren't synced with GRUB's, so release dates are not so important yet IMO.
 
-serial, pci:  Relies on grub_{in,out}{b,w,l} functions, which are only
-  implemented for i386 so far.  Of course, if someone writes the powerpc
-  stubs, then they could be moved to common.rmk, but they're i386-specific
-  now.
+>   Note:: We would like to claim that GRUB 2 is ''beta'' at this stage.
+> ''beta'' means that GRUB 2 has the same usability as GRUB Legacy.
 
-> I believe we could declare SPARC broken, but keep PowerPC working.
-
-Agreed.  I suggest we remove the conf/sparc* files, which are burdensome
-(since people unaware that SPARC is broken might try to keep them uptodate)
-and don't really provide any hard-to-find knowledge, and keep the
-kern/*/sparc/* bits which might be useful if/when someone tries to reinstate
-the port.
+I think we surpassed GRUB Legacy in usability already ;-)
 
 -- 
 Robert Millan
