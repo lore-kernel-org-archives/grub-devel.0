@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KcNrT-0006Xq-NK
-	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:43 -0400
+	id 1KcgyD-0004MI-Kn
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 09:39:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KcNrS-0006Wq-K1
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:42 -0400
+	id 1KcgyB-0004Lh-KW
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 09:39:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KcNrS-0006WJ-4T
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:42 -0400
-Received: from [199.232.76.173] (port=49139 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KcNrR-0006W2-UQ
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:41 -0400
-Received: from aybabtu.com ([69.60.117.155]:46065)
+	id 1KcgyA-0004LO-45
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 09:39:54 -0400
+Received: from [199.232.76.173] (port=51369 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kcgy9-0004LL-U7
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 09:39:53 -0400
+Received: from aybabtu.com ([69.60.117.155]:54813)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KcNrR-0008AY-Lu
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 13:15:41 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kcgy9-0002Tw-Cv
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 09:39:53 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KcNgf-0005or-JH
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 19:04:35 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KcgnJ-0000Wn-0f
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 15:28:41 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KcNpl-0004av-8C
-	for grub-devel@gnu.org; Sun, 07 Sep 2008 19:13:57 +0200
-Date: Sun, 7 Sep 2008 19:13:57 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KcgwZ-0005fl-7l
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 15:38:15 +0200
+Date: Mon, 8 Sep 2008 15:38:15 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080907171357.GA17596@thorin>
-References: <20080803192839.GA12627@thorin> <20080803193027.GA12766@thorin>
-	<1217825941.10989.26.camel@dv> <4897FA04.1060001@nic.fi>
-	<1217954986.2722.4.camel@dv> <20080805200715.GA1113@thorin>
-	<1217970509.2908.3.camel@dv> <20080905105403.GA26724@thorin>
+Message-ID: <20080908133815.GA21754@thorin>
+References: <48BED2B2.1060000@gmail.com> <20080904194015.GF9133@thorin>
+	<48C05923.3060001@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20080905105403.GA26724@thorin>
+In-Reply-To: <48C05923.3060001@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Move cpuid.mod to conf/i386.rmk (Re: RFC: conf/i386.rmk)
+Subject: Re: Multiple partition maps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,18 +51,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Sep 2008 17:15:42 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 13:39:55 -0000
 
-On Fri, Sep 05, 2008 at 12:54:03PM +0200, Robert Millan wrote:
-> 
-> Okay then.  Since it appears this kind of changes are delicate, I propose
-> doing them granularly.
-> 
-> Here's my first patch, that moves cpuid.mod and sets the base for moving more
-> stuff later (I've tested the resulting cpuid.mod is built correctly).
+On Thu, Sep 04, 2008 at 11:54:43PM +0200, phcoder wrote:
+> BTW GPT module checks the protective MBR. In some cases when legay OS
+> modified the MBR it's no longer "protective MBR". And in theese cases
+> GRUB will refuse to boot. Isn't the magic number check enough?
 
-Committed.  I'll use this base to move similar stuff, and try to make the
-i386-*.rmk files smaller this way.
+If there's at least one protective GPT partition (0xee), I think this should
+be considered enough to accept the partmap as GPT.
 
 -- 
 Robert Millan
