@@ -1,61 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KcnoT-0008HZ-Oj
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 16:58:21 -0400
+	id 1Kcooo-0006Nu-Bt
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KcnoT-0008HT-3m
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:58:21 -0400
+	id 1Kcoon-0006Nf-0g
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KcnoQ-0008Gq-Sm
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:58:20 -0400
-Received: from [199.232.76.173] (port=45178 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KcnoQ-0008Gn-NH
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:58:18 -0400
-Received: from gv-out-0910.google.com ([216.239.58.188]:63500)
+	id 1Kcool-0006NQ-Nk
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:44 -0400
+Received: from [199.232.76.173] (port=45489 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kcool-0006NN-Gs
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:43 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:49927)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KcnoQ-0001L4-B6
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 16:58:18 -0400
-Received: by gv-out-0910.google.com with SMTP id i36so313421gve.17
-	for <grub-devel@gnu.org>; Mon, 08 Sep 2008 13:58:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=GyaubxBSm/2FFL0aEwuj9j6Rod92YQm9o4jq1ck49Zg=;
-	b=FUFJtikkOaVZRZOAabwlyIq7Cekpz6L2NsDCyZCBwvsI4e0BRxNgqo3FgXc0Img3bX
-	uEYHBn0v1KtdeLsZyrRcVeCSxQCnorH0sI/ZOl87q+eFPfpVGW/B46amM3+89Kye+HNW
-	oGwtVeqB1nnb9lkrvbEzxmTInmWIBddjGkKyY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=I7Cp6fkqXg1pNZHBwDDkNuUugvzdNNslYqrTAhqwNMZ2nVG4igzYj7+7Y0sMlrAO79
-	1DpPXNh6m193hV0PeMObke7VZrwMtSNSXOWOlB4+uCS/tgfN31klsAB0pWlbMYmVjuQ0
-	V2yqdSFACWmJvu/xKgDMqaAUFP4NQoA5NQqzA=
-Received: by 10.210.26.10 with SMTP id 10mr19397712ebz.15.1220907497273;
-	Mon, 08 Sep 2008 13:58:17 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id 20sm5347121eyc.9.2008.09.08.13.58.15
-	(version=SSLv3 cipher=RC4-MD5); Mon, 08 Sep 2008 13:58:16 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1Kcool-0003uR-7U
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 18:02:43 -0400
+Received: from [85.180.29.9] (e180029009.adsl.alicedsl.de [85.180.29.9])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KcooZ2aOq-0005US; Tue, 09 Sep 2008 00:02:31 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48C58A35.3040409@nic.fi>
-References: <48BD4C52.6040308@gmail.com>
-	<1220367299.23879.15.camel@localhost>	<48BD62BE.7090507@gmail.com>
-	<1220373059.23879.25.camel@localhost>	<48BD8847.9030502@gmail.com>
-	<1220386216.23879.55.camel@localhost>	<48BDBC96.3010602@gmail.com>
-	<1220398682.23879.70.camel@localhost>	<48BEC43A.1000309@nic.fi>
-	<48BECDDD.5040502@gmail.com>	<48BECF2A.4080703@nic.fi>
-	<1220566576.8537.5.camel@localhost> <48C15AAF.1090007@gmail.com>
-	<48C58175.1010102@nic.fi> <1220904693.13372.1.camel@localhost>
-	<48C58A35.3040409@nic.fi>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-5ySUelP+YPikZiaKx3fH"
-Date: Mon, 08 Sep 2008 22:59:02 +0200
-Message-Id: <1220907542.13372.5.camel@localhost>
+In-Reply-To: <1220552460.18782.43.camel@fz.local>
+References: <1219403324.4450.37.camel@fz.local>
+	<20080822125823.GC20330@thorin>  <1219410801.4450.56.camel@fz.local>
+	<1220050444.11557.11.camel@fz.local>  <1220051014.7979.6.camel@dv>
+	<1220088538.10913.9.camel@fz.local>  <1220148681.7450.14.camel@dv>
+	<1220353928.4101.26.camel@fz.local>  <1220355051.5555.9.camel@dv>
+	<1220552460.18782.43.camel@fz.local>
+Content-Type: text/plain
+Date: Tue, 09 Sep 2008 00:02:30 +0200
+Message-Id: <1220911350.4142.4.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Move kern/loader.c to boot.mod and add preboot_support
-	(was Re: Sendkey patch)
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/vw+PRS1UebNZ3Mr20ki7N3A90zLrtKrx+aDk
+	lwjqcA+wy2oxRZ+UwGkA0zw+AUnxvsYHnjFQWAp0Xm1GYNUqYT
+	zOhHMsX4bDL+vyWASRVNsJeqXw5uWRu
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [RFC] DISTLIST and gendistlist.sh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -68,57 +49,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 20:58:21 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 22:02:45 -0000
 
+Am Donnerstag, den 04.09.2008, 20:21 +0200 schrieb Felix Zielcke:
 
---=-5ySUelP+YPikZiaKx3fH
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+> I think also that the SVN approach would be the better one.
+> Shouldn't be too hard to replace that `make
+> dist'/DISTLIST/gendistlist.sh stuff with a small script which uses SVN
+> for this.
 
-El lun, 08-09-2008 a las 23:25 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen escr=
-ibi=C3=B3:
-> Javier Mart=C3=ADn wrote:
-> > El lun, 08-09-2008 a las 22:48 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen =
-escribi=C3=B3:
-> >> phcoder wrote:
-> >>> Hello. As I said in another email there is no need for it. I send a
-> >>> patch for it.
-> >> Doesn't this break our rescue mode ?
-> > How would it? As with other commands, there would be two versions of it=
-,
-> > one for rescue and one for normal. Besides, what is the point in having
-> > the "boot" command in kernel -and thus always available- if you can't
-> > load a kernel to boot?
->=20
-> You may want to chainload something?
-Isn't "chainloader" also a command external to the kernel? I recall
-seeing _chain.mod (rescue) and chain.mod (normal). So, as long as those
-don't go with core.img, you won't chainload a thing.
+I played now a bit with `git-svn' and noticed that `git show
+HEAD^{tree}' is only showing the directories.
+There seems to be now a increased git interest floating around ;)
 
---=-5ySUelP+YPikZiaKx3fH
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASMWSFqSl+Fbdeo72AQKXnRAAr469QWIuJedMIIm5/0Io1eFUhP7fEXHr
-7A1Dwnmkgenvfb6vKnEYhgpR/NYBula3DxuNt7u1qLJPeh6avuIheUwhicf3WHU/
-iYxLciUqbD/Mt9qo3AVJLKxPkLt7BQTwBoztCvau+i+bM0cSqbMtiDX7RWvy8vjo
-C8IiB25D7cf2g5j5VKB71vAMtFjXot9lOuvv7R3Th9hFMHwxY/QKNc8iRmuma/nr
-7IOUU4qkvCibhltBM5dOEt5WMkiR8XTLyaiZ8POfZ8GbePghjsz7sPEBPR+zmeqX
-ggA9q6tieEl6ILvlz9/Cz26axhBWrzylsxOVz47vPKeLw1/oFGoBLUOQ3BFULLJi
-oVDwCpQgqRrCPbcFP7FQy+E6fi3GX41a47qNGJyLGonNiUINvvG4hk5zS1tzePY/
-SSYhSBIyD5hoHnIjS8E3iDFgA2ymDkbOkYURYwg3k3Wrl0NnT8nebTImEZuu6mz+
-DQI0HOn6gD1effna60U6/cc+rE1jP9bVyO3Nltd95/8zpxHsKNkeI/O76xNHV58D
-pXoRJdtw0+fJlkinQo5eioz/TrBrsZ/TzqmOECm7UMGUHmU8ojMcGUm7rDNQHrln
-pdb/97tO6wEQ2zRgv+lihp+CHbeLU6w6th+Dw3XYB7/W6i3kLiZPY9qNlo/DMDQs
-hEbWICgALJw=
-=kwf9
------END PGP SIGNATURE-----
-
---=-5ySUelP+YPikZiaKx3fH--
+So I think just ditching the old method completely and just depending on
+SVN wouldn't be that great for the long term future.
 
 
 
