@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KciX0-0008NJ-Nr
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 11:19:58 -0400
+	id 1KcicT-0006ki-Ug
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2008 11:25:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KciWz-0008Mb-Pp
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:19:57 -0400
+	id 1KcicR-0006jj-KD
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:25:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KciWy-0008L7-5X
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:19:57 -0400
-Received: from [199.232.76.173] (port=46433 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KciWx-0008Ku-Vf
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:19:56 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:40612 helo=jenni2.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KciWx-0006B9-FH
-	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:19:55 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
-	id 489066C501D9ECC8 for grub-devel@gnu.org;
-	Mon, 8 Sep 2008 18:19:55 +0300
-Message-ID: <48C542A9.5040106@nic.fi>
-Date: Mon, 08 Sep 2008 18:20:09 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	id 1KcicQ-0006jL-KL
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:25:35 -0400
+Received: from [199.232.76.173] (port=57602 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KcicQ-0006jG-Bl
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:25:34 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:48541)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KcicQ-0007He-2W
+	for grub-devel@gnu.org; Mon, 08 Sep 2008 11:25:34 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 08 Sep 2008 11:29:17 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id C941D4F1869
+	for <grub-devel@gnu.org>; Mon,  8 Sep 2008 11:25:32 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48C40B62.7040408@nic.fi> <20080908151327.GB24943@thorin>
-In-Reply-To: <20080908151327.GB24943@thorin>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Release Plan update...
+In-Reply-To: <20080908150920.GA24943@thorin>
+References: <20080908134723.GA22051@thorin>
+	<20080908104902.o5gbh1bm2o8cssgs-cebfxv@webmail.spamcop.net>
+	<20080908150920.GA24943@thorin>
+Content-Type: text/plain
+Date: Mon, 08 Sep 2008 11:25:31 -0400
+Message-Id: <1220887531.17498.1.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Move normal, serial & pci to i386.rmk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,43 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2008 15:19:58 -0000
+X-List-Received-Date: Mon, 08 Sep 2008 15:25:35 -0000
 
-Robert Millan wrote:
-> On Sun, Sep 07, 2008 at 08:12:02PM +0300, Vesa J=C3=A4=C3=A4skel=C3=A4i=
-nen wrote:
->> Hi All,
->>
->> As our release plan is rotting a bit, I zapped current plan on Wiki an=
-d
->> here is my proposal for plan targetting 2.0 gold release.
->>
->> =3D=3D 1.97 =3D=3D
->>
->>   Estimate Date:: 2008-??-?? (ASAP)
->>
->>   Release Focus:: General release. Improving usability and stability.
->>
->> =3D=3D 1.98 =3D=3D
->>
->>   Estimate Date:: 2009-??-?? (2009 new years release :) ?)
->>
->>   Release Focus:: Integrating USB and Graphical Menu to baseline.
->> Improving usability and stability.
->=20
-> Where do we put the "handlers" patch, and the "move code off startup.S"=
- one?
+On Mon, 2008-09-08 at 17:09 +0200, Robert Millan wrote:
+> On Mon, Sep 08, 2008 at 10:49:02AM -0400, Pavel Roskin wrote:
+> > Quoting Robert Millan <rmh@aybabtu.com>:
+> > 
+> > >
+> > >This patch moves normal, serial and pci to conf/i386.rmk.
+> > 
+> > Why i386?  That code is not i386 specific.
+> 
+> It is.  Notice it's being moved from conf/i386-*.rmk, not common.rmk.
 
-Anywhere where when they are ready. They aren't really "important" for
-functionality. They are just improvements.
+OK then.  The description was scarier than the actual patch.
 
->>   Note:: We would like to claim that GRUB 2 is ''beta'' at this stage.
->> ''beta'' means that GRUB 2 has the same usability as GRUB Legacy.
->=20
-> I think we surpassed GRUB Legacy in usability already ;-)
+> Agreed.  I suggest we remove the conf/sparc* files, which are burdensome
+> (since people unaware that SPARC is broken might try to keep them uptodate)
+> and don't really provide any hard-to-find knowledge, and keep the
+> kern/*/sparc/* bits which might be useful if/when someone tries to reinstate
+> the port.
 
-We are still missing network and password support at least :) (Thou that
-was copy paste from previous milestones ;))
+Fine with me.
 
+-- 
+Regards,
+Pavel Roskin
 
 
