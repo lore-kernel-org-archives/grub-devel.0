@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kd4jC-0000lx-MB
-	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 11:02:02 -0400
+	id 1Kd4kP-0001dP-5G
+	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 11:03:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kd4jA-0000lJ-5b
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:02:00 -0400
+	id 1Kd4kM-0001ar-Gq
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:03:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kd4j8-0000jn-1F
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:01:59 -0400
-Received: from [199.232.76.173] (port=47845 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd4j7-0000jh-P9
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:01:57 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:60507)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Kd4j7-0002lY-99
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:01:57 -0400
-Received: from [85.180.49.137] (e180049137.adsl.alicedsl.de [85.180.49.137])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1Kd4j50Hll-0001kT; Tue, 09 Sep 2008 17:01:55 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1Kd4kK-0001ZC-Kn
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:03:14 -0400
+Received: from [199.232.76.173] (port=47453 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd4kK-0001Yn-95
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:03:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:56258)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kd4kJ-00034d-TG
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:03:12 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kd4ZR-0004sB-A4
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 16:51:57 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Kd4ii-0001x2-OD
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 17:01:32 +0200
+Date: Tue, 9 Sep 2008 17:01:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <BAY118-W277957CCBF280E7AE3637ADB540@phx.gbl>
-References: <BAY118-W185261A2D7559216397150DB540@phx.gbl>
-	<200809090031.00315.Chris.Knadle@coredump.us>
-	<BAY118-W277957CCBF280E7AE3637ADB540@phx.gbl>
-Content-Type: text/plain
-Date: Tue, 09 Sep 2008 17:01:53 +0200
-Message-Id: <1220972513.4222.21.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19rZFxr4L4GncyJnjnNNPAFH/6xN7psW7sfrp3
-	G5LebkDy9gYqCUknDqFbdoAORalFro7hXd/HtSFyNumBv7Sjbi
-	X292NvFI0RJqnEf/piFJ1+EEbVDhJZ9
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: RE: grub and root=label=
+Message-ID: <20080909150132.GA7406@thorin>
+References: <48BED2B2.1060000@gmail.com> <20080904194015.GF9133@thorin>
+	<48C05923.3060001@gmail.com> <20080908133815.GA21754@thorin>
+	<48C56E79.9080502@gmail.com> <20080908183119.GC31031@thorin>
+	<48C5C78F.8010502@gmail.com> <20080909123759.GA3079@thorin>
+	<48C6772A.4030804@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <48C6772A.4030804@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Re: Multiple partition maps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,24 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Sep 2008 15:02:00 -0000
+X-List-Received-Date: Tue, 09 Sep 2008 15:03:14 -0000
 
-Am Dienstag, den 09.09.2008, 09:55 -0500 schrieb Greg White:
+On Tue, Sep 09, 2008 at 03:16:26PM +0200, phcoder wrote:
+> I don't think that this is enough since with bootcamp you can have a MBR
+>  without a protective entry.
 
+Then it looks like an MSDOS partition map to me.  Is this a normal use case,
+or something weird?
 
-> Yes I am compiling my own kernel.  I am compiling everything I need
-> into the kernel.  The policy (written by the previous admin) is to
-> compile everything in as the kernel runs faster and is more secure.
-> There is no =m in the .config only =y or =n.
+Also, what do others (e.g. Linux) do?
 
-I don't know how much speed difference there is but security is true if
-you disable support for loading modules.
-On my own dedicated server I always did it like that though.
+-- 
+Robert Millan
 
-But the initrd/initramfs support is totally independent of this.
-It should be possible to have a very little initrd which just handles
-the LABEL= parameter and nothing more.
-
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
