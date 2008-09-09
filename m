@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kd2WO-0005a2-9s
-	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:40 -0400
+	id 1Kd2tR-0001qo-Q1
+	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 09:04:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kd2WN-0005ZH-Fz
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:39 -0400
+	id 1Kd2tQ-0001qf-Me
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 09:04:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kd2WL-0005XT-TA
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:39 -0400
-Received: from [199.232.76.173] (port=42858 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd2WL-0005XL-DD
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:37 -0400
-Received: from aybabtu.com ([69.60.117.155]:50128)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kd2WK-0001yA-G0
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:37 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kd2LR-0004YZ-DG
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:29:21 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Kd2Um-0000qk-Se
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:39:00 +0200
-Date: Tue, 9 Sep 2008 14:39:00 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1Kd2tP-0001qQ-Tx
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 09:04:28 -0400
+Received: from [199.232.76.173] (port=48213 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd2tP-0001qN-N7
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 09:04:27 -0400
+Received: from mail.newtec.eu ([62.58.98.194]:1606)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hans.lambermont@newtec.eu>) id 1Kd2tP-0007Nm-5r
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 09:04:27 -0400
+Received: from (newtec.be [192.168.1.209]) by scmgateway.newtec.be with smtp
+	id 273c_d46e5a68_7e6f_11dd_9c6e_00188b32e08b;
+	Tue, 09 Sep 2008 15:04:26 +0200
+Received: from betur.newtec.eu ([192.168.210.209])
+	by mail.newtec.eu with ESMTP; Tue, 09 Sep 2008 15:04:17 +0200
+Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
+	id 267f_ced0ae6c_7e6f_11dd_8287_00188b32e08b;
+	Tue, 09 Sep 2008 15:04:16 +0200
+Received: from gagh (gagh.ehv.newtec.eu [192.168.210.147])
+	by betur.newtec.eu with ESMTP; Tue, 09 Sep 2008 15:03:55 +0200
+Received: by gagh (Postfix, from userid 1001)
+	id 7C0F87EA47; Tue,  9 Sep 2008 15:03:51 +0200 (CEST)
+Date: Tue, 9 Sep 2008 15:03:51 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080909123900.GB3079@thorin>
-References: <48C5C870.5050709@gmail.com>
+Message-ID: <20080909130351.GB6969@gagh.ehv.newtec.eu>
+References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
+	<1219922711.4598.49.camel@fz.local>
+	<20080829090019.GA6721@gagh.ehv.newtec.eu>
+	<87wshzhkh7.fsf@xs4all.nl> <1220476513.21922.7.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="YZ5djTAD1cGYuMQK"
 Content-Disposition: inline
-In-Reply-To: <48C5C870.5050709@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <1220476513.21922.7.camel@fz.local>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+From: hans.lambermont@newtec.eu (Hans Lambermont)
+X-NAI-Spam-Score: 0
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [BUG] Build system broken with i386.rmk
+Cc: Jan Derk Gerlings <jan.derk.gerlings@newtec.eu>
+Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,24 +56,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Sep 2008 12:40:39 -0000
+X-List-Received-Date: Tue, 09 Sep 2008 13:04:28 -0000
 
-On Tue, Sep 09, 2008 at 02:50:56AM +0200, phcoder wrote:
-> Hello. I had conflicts in .mk files after "svn up" so I removed all the
-> .mk. common.mk and i386-pc.mk were regenerated correctly but not i386.mk
-> $ make
-> conf/i386-pc.mk:3394: conf/i386.mk: No such file or directory
-> make: *** No rule to make target `conf/i386.mk'.  Stop.
-> Can someone familiar with build system fix this?
 
-Can you be more specific about what's wrong in svn?  I believe ./autogen.sh
-should fix your local tree.
+--YZ5djTAD1cGYuMQK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+Felix Zielcke wrote on 20080903:
+
+> could you please address Marco's issues and send a new patch so the
+> topic is brought up again?
+
+Please find attached a new patch. I hope I managed to fix all remarks
+that were made ;-) If not then please let me know.
+
+This is intended for the Changelog :
+
+2008-09-09  Hans Lambermont  <hans.lambermont@newtec.eu>
+
+       * disk/lvm.c (grub_lvm_scan_device): Allocate buffer space for the
+       circular metadata worst case scenario. If the metadata is circular
+       then copy the wrap in place.
+       * include/grub/lvm.h: Add GRUB_LVM_MDA_HEADER_SIZE, from the LVM2
+       project lib/format_text/layout.h
+       Circular metadata bug found and patch debugged by
+       Jan Derk Gerlings  <jan.derk.gerlings@newtec.eu>
+
+The 'svn diff --diff-cmd diff -x -up' style patch is attached.
+
+regards,
+   Hans Lambermont
 -- 
-Robert Millan
+Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
+http://newtec.eu/    t:+31408519234    m:+31629064887
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--YZ5djTAD1cGYuMQK
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="grublvm.patch"
+
+Index: disk/lvm.c
+===================================================================
+--- disk/lvm.c	(revision 1858)
++++ disk/lvm.c	(working copy)
+@@ -281,7 +281,8 @@ grub_lvm_scan_device (const char *name)
+       goto fail;
+     }
+ 
+-  metadatabuf = grub_malloc (mda_size);
++  /* Allocate buffer space for the circular worst-case scenario. */
++  metadatabuf = grub_malloc (2 * mda_size);
+   if (! metadatabuf)
+     goto fail;
+ 
+@@ -300,6 +301,16 @@ grub_lvm_scan_device (const char *name)
+     }
+ 
+   rlocn = mdah->raw_locns;
++  if (grub_le_to_cpu64 (rlocn->offset) + grub_le_to_cpu64 (rlocn->size) >
++      grub_le_to_cpu64 (mdah->size))
++    {
++      /* Metadata is circular. Copy the wrap in place. */
++      grub_memcpy (metadatabuf + mda_size,
++                   metadatabuf + GRUB_LVM_MDA_HEADER_SIZE,
++                   grub_le_to_cpu64 (rlocn->offset) +
++                   grub_le_to_cpu64 (rlocn->size) -
++                   grub_le_to_cpu64 (mdah->size));
++    }
+   p = q = metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+ 
+   while (*q != ' ' && q < metadatabuf + mda_size)
+Index: include/grub/lvm.h
+===================================================================
+--- include/grub/lvm.h	(revision 1858)
++++ include/grub/lvm.h	(working copy)
+@@ -103,6 +103,7 @@ struct grub_lvm_pv_header {
+ 
+ #define GRUB_LVM_FMTT_MAGIC "\040\114\126\115\062\040\170\133\065\101\045\162\060\116\052\076"
+ #define GRUB_LVM_FMTT_VERSION 1
++#define GRUB_LVM_MDA_HEADER_SIZE 512
+ 
+ /* On disk */
+ struct grub_lvm_raw_locn {
+
+--YZ5djTAD1cGYuMQK--
 
 
