@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kd2VW-0004zw-Q4
-	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 08:39:46 -0400
+	id 1Kd2WO-0005a2-9s
+	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kd2VU-0004xi-Oy
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:39:44 -0400
+	id 1Kd2WN-0005ZH-Fz
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kd2VQ-0004wF-Jf
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:39:43 -0400
-Received: from [199.232.76.173] (port=42782 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd2VQ-0004w5-Cy
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:39:40 -0400
-Received: from aybabtu.com ([69.60.117.155]:50127)
+	id 1Kd2WL-0005XT-TA
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:39 -0400
+Received: from [199.232.76.173] (port=42858 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd2WL-0005XL-DD
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:37 -0400
+Received: from aybabtu.com ([69.60.117.155]:50128)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kd2VP-0001gs-VL
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:39:40 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kd2WK-0001yA-G0
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 08:40:37 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kd2KS-0004YR-Dz
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:28:20 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kd2LR-0004YZ-DG
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:29:21 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Kd2Tn-0000qD-LK
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:37:59 +0200
-Date: Tue, 9 Sep 2008 14:37:59 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Kd2Um-0000qk-Se
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 14:39:00 +0200
+Date: Tue, 9 Sep 2008 14:39:00 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080909123759.GA3079@thorin>
-References: <48BED2B2.1060000@gmail.com> <20080904194015.GF9133@thorin>
-	<48C05923.3060001@gmail.com> <20080908133815.GA21754@thorin>
-	<48C56E79.9080502@gmail.com> <20080908183119.GC31031@thorin>
-	<48C5C78F.8010502@gmail.com>
+Message-ID: <20080909123900.GB3079@thorin>
+References: <48C5C870.5050709@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <48C5C78F.8010502@gmail.com>
+In-Reply-To: <48C5C870.5050709@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Re: Multiple partition maps
+Subject: Re: [BUG] Build system broken with i386.rmk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,44 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Sep 2008 12:39:45 -0000
+X-List-Received-Date: Tue, 09 Sep 2008 12:40:39 -0000
 
-On Tue, Sep 09, 2008 at 02:47:11AM +0200, phcoder wrote:
-> Robert Millan wrote:
-> > On Mon, Sep 08, 2008 at 08:27:05PM +0200, phcoder wrote:
-> >> Robert Millan wrote:
-> >>> On Thu, Sep 04, 2008 at 11:54:43PM +0200, phcoder wrote:
-> >>>> BTW GPT module checks the protective MBR. In some cases when legay OS
-> >>>> modified the MBR it's no longer "protective MBR". And in theese cases
-> >>>> GRUB will refuse to boot. Isn't the magic number check enough?
-> >>> If there's at least one protective GPT partition (0xee), I think this should
-> >>> be considered enough to accept the partmap as GPT.
-> >>>
-> >> In GPT module if first partition is not of type 0xee then it's
-> >> considered that no GPT is present. Is think that this check is
-> >> error-prone (with e.g. bootcamp) and unnecessary
-> > 
-> > Agreed.  Can you fix this?
-> > 
-> 
-> I send a patch for it. However I couldn't test it because of the bug in
-> the make system. About the bug I'll post in appropriate thread. In that
-> patch the pc module explicitely checks for the absence of GPT table. IMO
-> it's ugly. Another alternative would be to assign priorities to the
-> partition tables. I also tried this way and send patch for it. Again I
-> couldn't test it.
+On Tue, Sep 09, 2008 at 02:50:56AM +0200, phcoder wrote:
+> Hello. I had conflicts in .mk files after "svn up" so I removed all the
+> .mk. common.mk and i386-pc.mk were regenerated correctly but not i386.mk
+> $ make
+> conf/i386-pc.mk:3394: conf/i386.mk: No such file or directory
+> make: *** No rule to make target `conf/i386.mk'.  Stop.
+> Can someone familiar with build system fix this?
 
-This patch looks overly complicated.  Fixing the discussed problem ought
-to be much simpler...
-
-> -  /* Make sure the MBR is a protective MBR and not a normal MBR.  */
-> -  if (mbr.entries[0].type != GRUB_PC_PARTITION_TYPE_GPT_DISK)
-> -    return grub_error (GRUB_ERR_BAD_PART_TABLE, "no GPT partition map found");
-
-... here, it'd be just a matter of replacing this hardcoded '0' with an
-iterator.
-
-And maybe something similar for partmap/pc.c.
+Can you be more specific about what's wrong in svn?  I believe ./autogen.sh
+should fix your local tree.
 
 -- 
 Robert Millan
