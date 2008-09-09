@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kd4vB-0001f0-Lz
-	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 11:14:25 -0400
+	id 1Kd5fn-0001HT-BD
+	for mharc-grub-devel@gnu.org; Tue, 09 Sep 2008 12:02:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kd4vA-0001eh-9m
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:14:24 -0400
+	id 1Kd5fk-0001Gh-Oi
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 12:02:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kd4v8-0001dt-SG
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:14:24 -0400
-Received: from [199.232.76.173] (port=41156 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd4v8-0001dq-Ol
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:14:22 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:56892)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Kd4v8-0005PY-Gy
-	for grub-devel@gnu.org; Tue, 09 Sep 2008 11:14:22 -0400
-Received: from [85.180.49.137] (e180049137.adsl.alicedsl.de [85.180.49.137])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1Kd4v70uEf-0006SV; Tue, 09 Sep 2008 17:14:21 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1Kd5fh-0001Fe-TU
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 12:02:31 -0400
+Received: from [199.232.76.173] (port=33087 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kd5fh-0001FS-EA
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 12:02:29 -0400
+Received: from aybabtu.com ([69.60.117.155]:60060)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kd5fh-0005HF-AL
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 12:02:29 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kd5Uo-00058O-Ha
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 17:51:14 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Kd5eB-0006Ku-90
+	for grub-devel@gnu.org; Tue, 09 Sep 2008 18:00:55 +0200
+Date: Tue, 9 Sep 2008 18:00:55 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1220972995.13372.8.camel@localhost>
+Message-ID: <20080909160055.GA24300@thorin>
 References: <BAY118-W185261A2D7559216397150DB540@phx.gbl>
 	<200809090031.00315.Chris.Knadle@coredump.us>
 	<BAY118-W277957CCBF280E7AE3637ADB540@phx.gbl>
 	<1220972513.4222.21.camel@fz.local>
 	<1220972995.13372.8.camel@localhost>
-Content-Type: text/plain; charset=utf-8
-Date: Tue, 09 Sep 2008 17:14:20 +0200
-Message-Id: <1220973260.4222.25.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/vwPGwb672oIrewvt/fk9rRwzNjXIhZ1HR9zJ
-	gQK2TLz4fLJ+CM/sYqH7nT1wIvNWKiALjavN1gqidjbt4ZYuFx
-	Aav5+OKvPswJWpKl++zCDfEUON0Znw8
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: RE: grub and root=label=
+	<1220973260.4222.25.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1220973260.4222.25.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub and root=label=
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,22 +55,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Sep 2008 15:14:24 -0000
+X-List-Received-Date: Tue, 09 Sep 2008 16:02:33 -0000
 
-Am Dienstag, den 09.09.2008, 17:09 +0200 schrieb Javier Mart=C3=ADn:
 
-> In order to load modules you have to be root, so don't you think that if
-> someone gets to the point he would be able to load modules in your
-> server the battle is already lost?
+Unless you're talking about GRUB modules, I think this is a bit off-topic.
 
-It's a easy way to get a bit more security.
-A kernel module can do a bit more then a normal root user process and
-more important it can hide things better.
-These rootkits could just do something like `rm -rf /' but they mainly
-do hiding processes so that this machine can get used for their stuff
-too.
-Ok they can reboot the machine and load there own kernel, but that's too
-obvious.
+May I suggest you continue the discussion off the list?  It's quite hard to
+keep track of this list already because of the number of mails.
 
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
