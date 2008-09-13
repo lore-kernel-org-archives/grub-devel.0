@@ -1,34 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ke9s3-0003Ns-AQ
-	for mharc-grub-devel@gnu.org; Fri, 12 Sep 2008 10:43:39 -0400
+	id 1KeN9e-0006fO-OK
+	for mharc-grub-devel@gnu.org; Sat, 13 Sep 2008 00:54:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ke9s1-0003NA-C1
-	for grub-devel@gnu.org; Fri, 12 Sep 2008 10:43:37 -0400
+	id 1KeN9c-0006eu-S3
+	for grub-devel@gnu.org; Sat, 13 Sep 2008 00:54:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ke9rz-0003MX-TO
-	for grub-devel@gnu.org; Fri, 12 Sep 2008 10:43:36 -0400
-Received: from [199.232.76.173] (port=40057 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ke9rz-0003MS-Je
-	for grub-devel@gnu.org; Fri, 12 Sep 2008 10:43:35 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:45957 helo=jenni1.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Ke9rz-0003eG-Fe
-	for grub-devel@gnu.org; Fri, 12 Sep 2008 10:43:35 -0400
-Received: from [127.0.0.1] (84.248.105.254) by jenni1.inet.fi (8.5.014)
-	id 488F153402237A59 for grub-devel@gnu.org;
-	Fri, 12 Sep 2008 17:43:31 +0300
-Message-ID: <48CA801B.6080607@nic.fi>
-Date: Fri, 12 Sep 2008 17:43:39 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1KeN9b-0006eM-1K
+	for grub-devel@gnu.org; Sat, 13 Sep 2008 00:54:40 -0400
+Received: from [199.232.76.173] (port=33394 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KeN9a-0006eI-SP
+	for grub-devel@gnu.org; Sat, 13 Sep 2008 00:54:38 -0400
+Received: from main.gmane.org ([80.91.229.2]:48630 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1KeN9a-0000cz-De
+	for grub-devel@gnu.org; Sat, 13 Sep 2008 00:54:38 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1KeN92-0006ub-LO
+	for grub-devel@gnu.org; Sat, 13 Sep 2008 04:54:34 +0000
+Received: from 144.137.222.235 ([144.137.222.235])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 13 Sep 2008 04:54:04 +0000
+Received: from arthur.marsh by 144.137.222.235 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 13 Sep 2008 04:54:04 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Sat, 13 Sep 2008 14:22:47 +0930
+Message-ID: <vhtrp5-h3m.ln1@CPE-124-182-251-164.sa.bigpond.net.au>
 References: <78f747be0809102016y7a5a1208t632760e4ee8f0b5f@mail.gmail.com>
-In-Reply-To: <78f747be0809102016y7a5a1208t632760e4ee8f0b5f@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+	<48CA801B.6080607@nic.fi>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: 144.137.222.235
+User-Agent: Mozilla-Thunderbird 2.0.0.16 (X11/20080724)
+In-Reply-To: <48CA801B.6080607@nic.fi>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
 Subject: Re: setting the system clock before launching operating system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,14 +55,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Sep 2008 14:43:37 -0000
+X-List-Received-Date: Sat, 13 Sep 2008 04:54:41 -0000
 
-Geoff Karl wrote:
-> I would like to be able to set the clock to a particular time
-> automatically before launching an operating system.
+Vesa Jääskeläinen wrote, on 2008-09-13 00:13:
+> Geoff Karl wrote:
+>> I would like to be able to set the clock to a particular time
+>> automatically before launching an operating system.
+>>
+>> Anyone have any ideas if this can be done during the boot loader process?
 > 
-> Anyone have any ideas if this can be done during the boot loader process?
+> Yes it can be done. But why?
 
-Yes it can be done. But why?
+Some machines (e.g. a Compaq Armada 1750) don't have the option to set 
+the time via BIOS or set-up boot floppy.
+
+When the time had been lost, I'd have start-up problems with fsck 
+checking when the file system had last been checked.
+
+Being able to set the time in grub or a program directly launchable from 
+grub would help avoid these problems.
+
+Arthur.
+
 
 
