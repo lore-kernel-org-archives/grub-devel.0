@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KfgSB-0005ck-Cm
-	for mharc-grub-devel@gnu.org; Tue, 16 Sep 2008 15:43:15 -0400
+	id 1KfxXz-0006Wu-O4
+	for mharc-grub-devel@gnu.org; Wed, 17 Sep 2008 09:58:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KfgS9-0005be-V5
-	for grub-devel@gnu.org; Tue, 16 Sep 2008 15:43:13 -0400
+	id 1KfxXx-0006WS-U1
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 09:58:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KfgS7-0005a0-VA
-	for grub-devel@gnu.org; Tue, 16 Sep 2008 15:43:13 -0400
-Received: from [199.232.76.173] (port=47578 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KfgS7-0005Zu-O0
-	for grub-devel@gnu.org; Tue, 16 Sep 2008 15:43:11 -0400
-Received: from mailout01.t-online.de ([194.25.134.80]:45910)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KfgS6-0004Wg-OJ
-	for grub-devel@gnu.org; Tue, 16 Sep 2008 15:43:11 -0400
-Received: from fwd03.aul.t-online.de by mailout01.t-online.de with smtp 
-	id 1KfgS0-0001ha-02; Tue, 16 Sep 2008 21:43:04 +0200
-Received: from [10.3.2.2]
-	(V8vLRsZSYh6Yegw0q28BfKf51BZPVLRTWk8GC33xHOWPgBg0uZGfmSuiIWZpEXkwD2@[217.235.235.17])
-	by fwd03.aul.t-online.de
-	with esmtp id 1KfgRp-1y0lRQ0; Tue, 16 Sep 2008 21:42:53 +0200
-Message-ID: <48D00C3A.9000804@t-online.de>
-Date: Tue, 16 Sep 2008 21:42:50 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+	id 1KfxXw-0006W4-I9
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 09:58:21 -0400
+Received: from [199.232.76.173] (port=56153 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KfxXw-0006Vr-2J
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 09:58:20 -0400
+Received: from aybabtu.com ([69.60.117.155]:42396)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KfxXv-0001XM-Ja
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 09:58:19 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KfxM8-0006yt-0F
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 15:46:08 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KfxWC-00060T-Gb
+	for grub-devel@gnu.org; Wed, 17 Sep 2008 15:56:32 +0200
+Date: Wed, 17 Sep 2008 15:56:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080917135632.GA23010@thorin>
+References: <1220530928.4167.49.camel@fz.local> <1220536611.16992.1.camel@dv>
+	<48C01D0C.1000300@nic.fi> <1220550619.18782.33.camel@fz.local>
+	<20080904194559.GG9133@thorin>
+	<1221501383.4278.2.camel@fz.local> <48CEA5EB.4000304@nic.fi>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------080606090305070102010505"
-X-ID: V8vLRsZSYh6Yegw0q28BfKf51BZPVLRTWk8GC33xHOWPgBg0uZGfmSuiIWZpEXkwD2
-X-TOI-MSGID: f168fa22-fc92-4b05-a39b-c1974f9c4220
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Add __enable_execute_stack() if required
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48CEA5EB.4000304@nic.fi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] rename update-grub to update-grubcfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,134 +54,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Sep 2008 19:43:14 -0000
+X-List-Received-Date: Wed, 17 Sep 2008 13:58:22 -0000
 
-This is a multi-part message in MIME format.
---------------080606090305070102010505
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+On Mon, Sep 15, 2008 at 09:14:03PM +0300, Vesa Jääskeläinen wrote:
+> Felix Zielcke wrote:
+> > Am Donnerstag, den 04.09.2008, 21:45 +0200 schrieb Robert Millan:
+> >> Since we're going for a change, why not fix the CLI while at it?
+> >>
+> >> It'd be much more flexible and consistent if the command was meant to
+> >> *generate* a grub.cfg rather than update the canonical /boot/grub/grub.cfg.
+> >>
+> > 
+> > Attached is now a patch which renames it to grub-mkconf and prints it to
+> > stdout instead of grub.cfg file.
+> > I kept the Found kernel/initrd etc. stuff to stderr, but maybe this
+> > should be removed ?
+> 
+> mkconf?
+> 
+> Could it be a bit more verbose ;)... if we are to go path of
+> grub-mkconfig (or even grub-make-config).
 
-Some gcc versions generate a call to __enable_execute_stack() in 
-trampolines for nested functions. This is the case for new Cygwin gcc-4.3.2.
+I like my bikeshed with "config" in it, too. ;-)
 
-Other GRUB2 target platforms may be affected - the following files in 
-'gcc-4.3.2/gcc/config' source directory contains implementations of this 
-function for libgcc:
+> Thou I prefer myself
+> grub-update-config being more descriptive on what it does.
 
-alpha/osf.h
-darwin.h
-netbsd.h
-openbsd.h
-sol2.h
-sparc/freebsd.h
+With the proposed behaviour, it wouldn't be "updating" anything.  That depends
+on how it is used (one could just want to generate grub.cfg a single time, or
+so).
 
-This patch adds a dummy version of this function if necessary.
+> grub-update-config --out <file> could be easily used to override where
+> to save the generate configuration file.
 
-Christian
+Why not '-o' for consistency with grub-mk*image ?
 
-2008-09-16  Christian Franke  <franke@computer.org>
+-- 
+Robert Millan
 
-	* aclocal.m4 (grub_CHECK_ENABLE_EXECUTE_STACK): New function.
-	* configure.ac: Call grub_CHECK_ENABLE_EXECUTE_STACK.
-	* include/grub/misc.h [NEED_ENABLE_EXECUTE_STACK]:
-	Export __enable_execute_stack() to modules.
-	* kern/misc.c [NEED_ENABLE_EXECUTE_STACK] (__enable_execute_stack):
-	New function.
-
-
-
---------------080606090305070102010505
-Content-Type: text/x-diff;
- name="grub2-enable-execute-stack.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-enable-execute-stack.patch"
-
-diff --git a/aclocal.m4 b/aclocal.m4
-index ee6c4db..7be8d3b 100644
---- a/aclocal.m4
-+++ b/aclocal.m4
-@@ -379,6 +379,33 @@ dnl So use regparm 2 until a better test is found.
- 	[Catch gcc bug])
- fi
- ])
-+
-+dnl Check if the C compiler generates calls to `__enable_execute_stack()'.
-+AC_DEFUN(grub_CHECK_ENABLE_EXECUTE_STACK,[
-+AC_MSG_CHECKING([whether `$CC' generates calls to `__enable_execute_stack()'])
-+AC_LANG_CONFTEST([[
-+void f (int (*p) (void));
-+void g (int i)
-+{
-+  int nestedfunc (void) { return i; }
-+  f (nestedfunc);
-+}
-+]])
-+if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -S conftest.c]) && test -s conftest.s; then
-+  true
-+else
-+  AC_MSG_ERROR([${CC-cc} failed to produce assembly code])
-+fi
-+if grep __enable_execute_stack conftest.s >/dev/null 2>&1; then
-+  AC_DEFINE([NEED_ENABLE_EXECUTE_STACK], 1,
-+	    [Define to 1 if GCC generates calls to __enable_execute_stack()])
-+  AC_MSG_RESULT([yes])
-+else
-+  AC_MSG_RESULT([no])
-+fi
-+rm -f conftest*
-+])
-+
- 
- dnl Check if the C compiler supports `-fstack-protector'.
- AC_DEFUN(grub_CHECK_STACK_PROTECTOR,[
-diff --git a/configure.ac b/configure.ac
-index c367454..2b0d146 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -305,6 +305,9 @@ fi
- # Compiler features.
- #
- 
-+# Need __enable_execute_stack() for nested function trampolines?
-+grub_CHECK_ENABLE_EXECUTE_STACK
-+
- # Smashing stack protector.
- grub_CHECK_STACK_PROTECTOR
- # Need that, because some distributions ship compilers that include
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 3d89a60..15c18f5 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -82,6 +82,10 @@ grub_ssize_t EXPORT_FUNC(grub_utf8_to_ucs4) (grub_uint32_t *dest,
- grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
- 					  grub_uint32_t d, grub_uint32_t *r);
- 
-+#ifdef NEED_ENABLE_EXECUTE_STACK
-+void EXPORT_FUNC(__enable_execute_stack) (void *addr);
-+#endif
-+
- /* Inline functions.  */
- 
- static inline unsigned int
-diff --git a/kern/misc.c b/kern/misc.c
-index bec6ebd..635eb72 100644
---- a/kern/misc.c
-+++ b/kern/misc.c
-@@ -1036,3 +1036,12 @@ grub_abort (void)
- }
- /* GCC emits references to abort().  */
- void abort (void) __attribute__ ((alias ("grub_abort")));
-+
-+#ifdef NEED_ENABLE_EXECUTE_STACK
-+/* Some gcc versions generate a call to this function
-+   in trampolines for nested functions.  */
-+__enable_execute_stack (void *addr __attribute__ ((unused)))
-+{
-+}
-+#endif
-+
-
---------------080606090305070102010505--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
