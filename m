@@ -1,35 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiAbW-0008Uk-UU
-	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2008 12:19:10 -0400
+	id 1KiEZu-0002oo-8t
+	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2008 16:33:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiAbU-0008TD-Bw
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 12:19:08 -0400
+	id 1KiEZr-0002oJ-Qq
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 16:33:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiAbS-0008SN-JF
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 12:19:07 -0400
-Received: from [199.232.76.173] (port=56745 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiAbS-0008SF-9x
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 12:19:06 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:59661 helo=jenni1.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KiAbR-000202-Rn
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 12:19:06 -0400
-Received: from [127.0.0.1] (84.248.105.254) by jenni1.inet.fi (8.5.014)
-	id 488F153402B169BA for grub-devel@gnu.org;
-	Tue, 23 Sep 2008 19:19:01 +0300
-Message-ID: <48D916F7.10001@nic.fi>
-Date: Tue, 23 Sep 2008 19:19:03 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-MIME-Version: 1.0
+	id 1KiEZq-0002o1-7D
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 16:33:43 -0400
+Received: from [199.232.76.173] (port=51789 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiEZq-0002ny-3g
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 16:33:42 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:8883)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KiEZq-0003Wc-5N
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 16:33:42 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 23 Sep 2008 16:33:41 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id E8CEB618FDE;
+	Tue, 23 Sep 2008 16:33:40 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200809232051.22749.bakshi12@gmail.com>
-In-Reply-To: <200809232051.22749.bakshi12@gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <A86190B3654A4CF4B5318C9A53244713@hp2003>
+References: <A86190B3654A4CF4B5318C9A53244713@hp2003>
+Content-Type: text/plain
+Date: Tue, 23 Sep 2008 16:33:38 -0400
+Message-Id: <1222202018.11624.6.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 summer code theme in debian?
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Felix Zielcke <fzielcke@z-51.de>
+Subject: Re: Compiling error since rev 1850
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,17 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Sep 2008 16:19:08 -0000
+X-List-Received-Date: Tue, 23 Sep 2008 20:33:44 -0000
 
-J.Bakshi wrote:
-> In my debian lenny, the grub2 has very simple look. I know it can be tweak to 
-> get ubuntu style graphical grub2 interface. After searchine google I have 
-> found the Grub2 summer code project 2008 and I have downloaded the theme 
-> folder. But I can't understand how to include the theme file in grub.cfg.
-> Please let me know how to use those theme with grub.cfg.
+On Tue, 2008-09-23 at 08:06 +0800, y.volta wrote:
+> On my build system ( Slackware 10, gcc: 3.3.4, autoconf: 2.61 ), ./configure will show
+> 
+> 
+> "checking build system type... configure: error: cannot guess build type; you must specify one"
 
-Integration of the Summer of Code 2008 codes are still work-in-progress.
-So at this time this is not possible. You have to wait a bit in order
-integration to be completed.
+Revision 1850 updated config.guess and config.sub with the latest
+versions.  Please check whether "sh config.guess" works, what it outputs
+and what config.sub does it.  That is, if "sh config.guess" outputs
+i686-unknown-linux, please try "sh config.sub i686-unknown-linux"
+
+> when i specify the target with " ../grub2/configure --target=i686-pc-elf" it shows the last message again.
+
+The error message is about the build type, i.e. the machine you are
+building for.  "target" describes the machine that GRUB will boot.
+
+> So, what's wrong with me when using the lastest svn version?
+
+There is nothing wrong with you.  Testing the latest version is useful
+for the project.
+
+-- 
+Regards,
+Pavel Roskin
 
 
