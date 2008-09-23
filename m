@@ -1,42 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ki3iu-0006wb-Ii
-	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2008 04:58:20 -0400
+	id 1Ki4U1-0001BO-LE
+	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2008 05:47:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ki3is-0006vq-9Y
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 04:58:18 -0400
+	id 1Ki4Ty-0001B2-JK
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 05:46:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ki3iq-0006ux-IC
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 04:58:17 -0400
-Received: from [199.232.76.173] (port=36097 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ki3iq-0006ur-70
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 04:58:16 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:57913)
+	id 1Ki4Tw-0001Aq-5F
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 05:46:58 -0400
+Received: from [199.232.76.173] (port=34822 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ki4Tv-0001An-Ri
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 05:46:55 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:12896)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Ki3io-0002Cj-49
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 04:58:15 -0400
-Received: from [85.180.37.238] (e180037238.adsl.alicedsl.de [85.180.37.238])
-	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
-	id 0ML25U-1Ki3ib3dPG-0006Ii; Tue, 23 Sep 2008 10:58:02 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080923082929.GA7205@gagh.ehv.newtec.eu>
-References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
-	<1219922711.4598.49.camel@fz.local>
-	<20080829090019.GA6721@gagh.ehv.newtec.eu> <87wshzhkh7.fsf@xs4all.nl>
-	<1220476513.21922.7.camel@fz.local>
-	<20080909130351.GB6969@gagh.ehv.newtec.eu>
-	<20080923082929.GA7205@gagh.ehv.newtec.eu>
-Content-Type: text/plain
-Date: Tue, 23 Sep 2008 10:58:01 +0200
-Message-Id: <1222160281.4118.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18YxiAL1BQeMlgGJttS3jnBzJHENtORj5yHXuc
-	P5x5hkLY6YqxedbcZSQkWIMZO5jPy7J/SEnClBTZiYiIvM4GZ+
-	IYQsdXdya1+lFTeuL6GMhoJ8DTF5bl+
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6? (barebone, rare!)
-Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
+	(envelope-from <y.volta@gmail.com>) id 1Ki4Tv-0002wI-7b
+	for grub-devel@gnu.org; Tue, 23 Sep 2008 05:46:55 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1432342tia.10
+	for <grub-devel@gnu.org>; Tue, 23 Sep 2008 02:46:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:from:to:subject
+	:date:mime-version:content-type:x-priority:x-msmail-priority
+	:x-mailer:x-mimeole;
+	bh=IHzCRn4MAuJld+DIOuRQ2hbu0+CYtq3g8tcofoINTds=;
+	b=v8l4xmEh0GnmogsmreAnuciXm9Hs72++e1GtY/Xk/Ve2BS38xy6vozDz4cuas1Qw9r
+	hf/8aEKgEnpMHCOGbI4F7XOcJec0GLxqbMr4Ued/ZJ2cuAsL+xsl+bj/mbdRecmxPcJl
+	R/J/kZeIkbp1b1Xh78AQ8u3u+tlpyv8wiwnJw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:from:to:subject:date:mime-version:content-type
+	:x-priority:x-msmail-priority:x-mailer:x-mimeole;
+	b=HDHX6eiOhwxcGOix6OKBwym60O8YxOw2ji7gwWZKVgEIlgq/YvkI55UHGVHCiJyGGd
+	OlkhwbssTWebX9RMAm9bdw+zXpvXxbozdFihc9NidCeX1W+7izwxTY0bkkyqUCigEvAc
+	0Y0/15w52iAaD57YiKYNs9EorbX7+XkzNkmsM=
+Received: by 10.110.14.3 with SMTP id 3mr3649732tin.56.1222163213099;
+	Tue, 23 Sep 2008 02:46:53 -0700 (PDT)
+Received: from WINSERVER2008 ( [221.219.26.46])
+	by mx.google.com with ESMTPS id 22sm445006tim.16.2008.09.23.02.46.50
+	(version=SSLv3 cipher=RC4-MD5); Tue, 23 Sep 2008 02:46:51 -0700 (PDT)
+Message-ID: <466EF8CFA5904F6F93D061C84247065D@WINSERVER2008>
+From: "y.volta" <y.volta@gmail.com>
+To: <grub-devel@gnu.org>
+Date: Tue, 23 Sep 2008 17:46:40 +0800
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0044_01C91DA4.55DA4620"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Windows Mail 6.0.6001.18000
+X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Compiling error since rev 1850
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,17 +60,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Sep 2008 08:58:18 -0000
+X-List-Received-Date: Tue, 23 Sep 2008 09:46:59 -0000
 
-Am Dienstag, den 23.09.2008, 10:29 +0200 schrieb Hans Lambermont:
-> The new patch was sent to the list 2 weeks ago.
-> (See http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00210.html )
-> 
-> Is there anything else that is needed ?
+这是 MIME 格式的多方邮件。
+
+------=_NextPart_000_0044_01C91DA4.55DA4620
+Content-Type: text/plain;
+	charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
 
 
-For me personally it looks fine, but it would be good if Marco has a
-look over it and unfornatunately he doestn't have much free time now.
+    sorry, this is something wrong with the EOL style. if we use the =
+proper EOL, i mean the 'LF', this issue will be solved.
+
+svn export --native-eol LF grub2 grub2_dev
+
+----------
+y.volta
+
+------=_NextPart_000_0044_01C91DA4.55DA4620
+Content-Type: text/html;
+	charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=3DContent-Type content=3D"text/html; charset=3Dgb2312">
+<META content=3D"MSHTML 6.00.6001.18000" name=3DGENERATOR>
+<STYLE></STYLE>
+</HEAD>
+<BODY bgColor=3D#ffffff>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT size=3D2>&nbsp;&nbsp;&nbsp; sorry, this is something wrong =
+with the EOL=20
+style. if we use the proper EOL, i mean the 'LF', this issue will be=20
+solved.</FONT></DIV>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT size=3D2>svn export --native-eol LF grub2 =
+grub2_dev</FONT></DIV>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT size=3D2>----------</FONT></DIV>
+<DIV><FONT size=3D2>y.volta</FONT></DIV>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV></BODY></HTML>
+
+------=_NextPart_000_0044_01C91DA4.55DA4620--
 
 
 
