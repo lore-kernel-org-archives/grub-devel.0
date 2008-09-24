@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiRY7-0003Y3-To
-	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 06:24:47 -0400
+	id 1KiRYy-0003tS-7n
+	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 06:25:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiRY4-0003WT-C5
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:24:44 -0400
+	id 1KiRYw-0003ry-9n
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:25:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiRY1-0003V9-Sd
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:24:43 -0400
-Received: from [199.232.76.173] (port=59269 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiRY1-0003V2-La
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:24:41 -0400
-Received: from aybabtu.com ([69.60.117.155]:57605)
+	id 1KiRYu-0003qg-Iq
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:25:37 -0400
+Received: from [199.232.76.173] (port=59287 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiRYu-0003qV-Cq
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:25:36 -0400
+Received: from aybabtu.com ([69.60.117.155]:54684)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KiRY1-0005TU-CV
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:24:41 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KiRYu-0005mv-1R
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 06:25:36 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KiRLc-00034H-VK
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:11:53 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KiRMU-00034Q-Bt
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:12:48 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KiRWD-00029z-O0
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:22:49 +0200
-Date: Wed, 24 Sep 2008 12:22:49 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KiRWy-0002AR-3I
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:36 +0200
+Date: Wed, 24 Sep 2008 12:23:36 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080924102249.GH6973@thorin>
-References: <20080824130216.GA5808@pina.cat>
+Message-ID: <20080924102336.GI6973@thorin>
+References: <20080824130216.GA5808@pina.cat> <20080824142944.GA9470@pina.cat>
+	<48B187B4.4000302@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20080824130216.GA5808@pina.cat>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48B187B4.4000302@nic.fi>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -50,35 +52,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Sep 2008 10:24:44 -0000
+X-List-Received-Date: Wed, 24 Sep 2008 10:25:38 -0000
 
-On Sun, Aug 24, 2008 at 03:02:16PM +0200, Carles Pina i Estany wrote:
+On Sun, Aug 24, 2008 at 07:09:24PM +0300, Vesa Jääskeläinen wrote:
 > 
-> Hello,
-> 
-> I send a patch that corrects the GRUB_CONSOLE_KEY_NPAGE/PPAGE constants.
-> 
-> ChangeLog:
-> --------
-> 2008-08-24  Carles Pina i Estany  <carles@pina.cat>
-> 
-> 	* include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
-> 	Changed to 0x5100.
-> 	(GRUB_TERM_PPAGE): Changed to 0x4900.
-> 
-> 	* include/grub/sparc64/ieee1275/console.h: Likewise.
-> 
-> 	* include/grub/i386/pc/console.h: Likewise.
-> 
-> 	* include/grub/efi/console.h: Likewise.
-> --------
-> 
-> (this new values are the same used in Grub and also the same that one
-> can find googling for PGUP and PGDN key codes).
-> 
-> If everything is correct, could someone please commit it?
+> Sounds fine. Why do we have same thing with TERM and CONSOLE?
 
-Committed (with some adjustments).
+TERM is for GRUB's internal, arch-independant, key codes.  CONSOLE is for
+key codes as provided by i386-pc BIOS.
 
 -- 
 Robert Millan
