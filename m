@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiWtv-0006s1-AJ
-	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:39 -0400
+	id 1KiX9b-00035x-UP
+	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiWtu-0006rg-LI
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:38 -0400
+	id 1KiX9a-00035T-RM
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiWtr-0006qQ-0H
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:38 -0400
-Received: from [199.232.76.173] (port=54523 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiWtq-0006qI-NP
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:34 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:47775
+	id 1KiX9a-00035B-A8
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:50 -0400
+Received: from [199.232.76.173] (port=36123 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiX9a-000351-3b
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:50 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:55082
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KiWtq-0002ba-1V
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:34 -0400
+	(envelope-from <carles@pina.cat>) id 1KiX9Z-0006VF-Ug
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:23:50 -0400
 Received: from pinux (21.61.221.87.dynamic.jazztel.es [87.221.61.21])
-	by mail.pina.cat (Postfix) with ESMTP id 83F0828906548
-	for <grub-devel@gnu.org>; Wed, 24 Sep 2008 18:07:25 +0200 (CEST)
+	by mail.pina.cat (Postfix) with ESMTP id 93D9B28906548
+	for <grub-devel@gnu.org>; Wed, 24 Sep 2008 18:23:48 +0200 (CEST)
 Received: by pinux (Postfix, from userid 1000)
-	id 5177192A60; Wed, 24 Sep 2008 18:07:24 +0200 (CEST)
-Date: Wed, 24 Sep 2008 18:07:24 +0200
+	id 9ED8692A7B; Wed, 24 Sep 2008 18:23:47 +0200 (CEST)
+Date: Wed, 24 Sep 2008 18:23:47 +0200
 From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080924160724.GA10087@pina.cat>
-References: <20080920203745.GA27562@pina.cat> <20080924103424.GK6973@thorin>
+To: grub-devel@gnu.org
+Message-ID: <20080924162347.GA20309@pina.cat>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="HlL+5n6rz5pIUxbD"
+Content-Type: multipart/mixed; boundary="uAKRQypu60I7Lcqm"
 Content-Disposition: inline
-In-Reply-To: <20080924103424.GK6973@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Menu control for NPAGE and PPAGE
+Subject: [PATCH] Unusued variables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,164 +41,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Sep 2008 16:07:38 -0000
+X-List-Received-Date: Wed, 24 Sep 2008 16:23:51 -0000
 
 
---HlL+5n6rz5pIUxbD
+--uAKRQypu60I7Lcqm
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
 Hello,
 
-On Sep/24/2008, Robert Millan wrote:
-> On Sat, Sep 20, 2008 at 10:37:45PM +0200, Carles Pina i Estany wrote:
-> > 
-> > Hello,
-> > 
-> > (This patch includes the changes for GRUB_TERM_NPAGE/PPAGE macros, that
-> > I sent in a previous mail)
-> > 
-> > ChangeLog:
-> > --------
-> > 2008-09-20  Carles Pina i Estany  <carles@pina.cat>
-> > 	* normal/menu.c (run_menu): Add Previous and Next Page keys in
-> > 	grub-menu.
-> > 
-> >         * include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
-> >         Changed to 0x5100.
-> >         (GRUB_TERM_PPAGE): Changed to 0x4900.
-> > 
-> >         * include/grub/sparc64/ieee1275/console.h: Likewise.
-> > 
-> >         * include/grub/i386/pc/console.h: Likewise.
-> > 
-> >         * include/grub/efi/console.h: Likewise.
-> > --------
-> 
-> The scancode part is merged already, please update/resync.
+This is not my "scope" (I mean, not my code) (so sorry if this was on
+purpose or a warning in my gcc for some reason, etc.):
 
-done
+Taking a look to the warnings that my gcc generates compiling Grub2 I
+have seen:
+-------
+commands/i386/pc/pxecmd.c:49: warning: unused parameter 'argc'
+commands/i386/pc/pxecmd.c:49: warning: unused parameter 'args'
+disk/dmraid_nvidia.c:96: warning: unused variable 'uuid'
+-------
 
-New ChangeLog entry:
-2008-09-24  Carles Pina i Estany  <carles@pina.cat>
-	* normal/menu.c (run_menu): Add Previous and Next Page keys in
-	grub-menu.
+Attached patch fixes it.
 
-> > +	      else
-> > +		{
-> > +		  first = first - GRUB_TERM_NUM_ENTRIES;
-> > +
-> > +		  if (first < 0)
-> > +		    {
-> > +		      offset = offset + first;
-> 
-> I'd suggest using '+=' and '-=' on these to make it more readable and
-> avoid redundancy.
+-------
+2008-09-24 Carles Pina i Estany <carles@pina.cat>
 
-done!
+	* disk/dmraid_nvidia.c (grub_dmraid_nv_detect): Fix `unused parameter'
+	warning.
+	* commands/i386/pc/pxecmd.c (dmraid_nvidia): Likewise.
+-------
 
-(I'm not a bit fan of it when there is three operators like in:
-offset += GRUB_TERM_NUM_ENTRIES - 1;, but yes, it's shorter :-) )
-
-> > +	    case GRUB_TERM_NPAGE:
-> > +	      if (offset==0)
-> > +		{
-> > +		  offset = offset + GRUB_TERM_NUM_ENTRIES -1 ;
-> > +		  if (first+offset>menu->size)
-> > +		    {
-> > +		      offset=menu->size-first-1;
-> > +		    }
-> > +		}
-> 
-> Please add spaces around '==', '>', '+', '-', etc.
-
-done!
-
-> > +		      if (offset > menu->size - 1 || offset > GRUB_TERM_NUM_ENTRIES - 1)
-> 
-> Does this generate a compiler warning?
-
-no. At least not in my gcc:
-carles@pinux:~$ gcc --version
-gcc (Debian 4.3.1-2) 4.3.1
-....
-
-New patch is attached. I also improved some other thing.
-
-Feedback is welcomed :-)
+Regards,
 
 -- 
 Carles Pina i Estany		GPG id: 0x17756391
 	http://pinux.info
 
---HlL+5n6rz5pIUxbD
+--uAKRQypu60I7Lcqm
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ppage_npage_control04.patch"
+Content-Disposition: attachment; filename="unused.patch"
 
-Index: normal/menu.c
+Index: disk/dmraid_nvidia.c
 ===================================================================
---- normal/menu.c	(revision 1872)
-+++ normal/menu.c	(working copy)
-@@ -457,6 +457,57 @@
- 		    }
- 		}
- 	      break;
-+	    
-+	    case GRUB_TERM_PPAGE:
-+	      if (first == 0)
-+		{
-+		  offset = 0;
-+		}
-+	      else
-+		{
-+		  first -= GRUB_TERM_NUM_ENTRIES;
-+
-+		  if (first < 0)
-+		    {
-+		      offset += first;
-+		      first = 0;
-+		    }
-+		}
-+	      print_entries (menu, first, offset);
-+	      break;
-+
-+	    case GRUB_TERM_NPAGE:
-+	      if (offset == 0)
-+		{
-+		  offset += GRUB_TERM_NUM_ENTRIES - 1;
-+		  if (first+offset > menu->size)
-+		    {
-+		      offset = menu -> size-first - 1;
-+		    }
-+		}
-+	      else
-+		{
-+		  first += GRUB_TERM_NUM_ENTRIES;
-+			
-+		  if (first + offset >= menu->size)
-+		    {
-+		      first -= GRUB_TERM_NUM_ENTRIES;
-+		      offset += GRUB_TERM_NUM_ENTRIES;
-+		      
-+		      if (offset > menu->size - 1 ||
-+		                     offset > GRUB_TERM_NUM_ENTRIES - 1)
-+			{
-+			  offset = menu->size - first - 1;
-+			}
-+		      if (offset > GRUB_TERM_NUM_ENTRIES)
-+		        {
-+			  first += offset - GRUB_TERM_NUM_ENTRIES + 1;
-+			  offset = GRUB_TERM_NUM_ENTRIES - 1;
-+			}
-+		    }
-+		}
-+	      print_entries (menu, first, offset);
-+	      break;
- 	      
- 	    case '\n':
- 	    case '\r':
+--- disk/dmraid_nvidia.c	(revision 1872)
++++ disk/dmraid_nvidia.c	(working copy)
+@@ -93,7 +93,6 @@
+ {
+   grub_disk_addr_t sector;
+   struct grub_nv_super sb;
+-  grub_uint32_t *uuid;
+ 
+   if (disk->partition)
+     return grub_error (GRUB_ERR_OUT_OF_RANGE, "skip partition");
+Index: commands/i386/pc/pxecmd.c
+===================================================================
+--- commands/i386/pc/pxecmd.c	(revision 1872)
++++ commands/i386/pc/pxecmd.c	(working copy)
+@@ -46,7 +46,8 @@
+ }
+ 
+ static grub_err_t
+-grub_cmd_pxe (struct grub_arg_list *state, int argc, char **args)
++grub_cmd_pxe (struct grub_arg_list *state, int argc __attribute__ ((unused)),
++	      char **args __attribute__ ((unused)))
+ {
+   if (! grub_pxe_pxenv)
+     return grub_error (GRUB_ERR_FILE_NOT_FOUND, "no pxe environment");
 
---HlL+5n6rz5pIUxbD--
+--uAKRQypu60I7Lcqm--
 
 
