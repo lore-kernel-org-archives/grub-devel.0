@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiXPV-0001Ny-Dx
-	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 12:40:17 -0400
+	id 1KiXZv-0003Jm-Nw
+	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 12:51:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiXPR-0001JA-Kv
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:40:13 -0400
+	id 1KiXZu-0003JP-08
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:51:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiXPO-0001Gs-T6
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:40:12 -0400
-Received: from [199.232.76.173] (port=58209 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiXPO-0001GT-J4
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:40:10 -0400
-Received: from aybabtu.com ([69.60.117.155]:51872)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KiXPO-0001z9-7o
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:40:10 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KiXCy-000475-94
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 18:27:20 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KiXNg-0000xy-Ok
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 18:38:24 +0200
-Date: Wed, 24 Sep 2008 18:38:24 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KiXZs-0003Ik-Bz
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:51:01 -0400
+Received: from [199.232.76.173] (port=41816 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiXZs-0003Id-4C
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:51:00 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35830
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1KiXZr-0004do-IV
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:51:00 -0400
+Received: from pinux (21.61.221.87.dynamic.jazztel.es [87.221.61.21])
+	by mail.pina.cat (Postfix) with ESMTP id C8BF928906548
+	for <grub-devel@gnu.org>; Wed, 24 Sep 2008 18:50:57 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id B850A92A79; Wed, 24 Sep 2008 18:50:56 +0200 (CEST)
+Date: Wed, 24 Sep 2008 18:50:56 +0200
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080924163824.GC31610@thorin>
-References: <20080924162347.GA20309@pina.cat>
+Message-ID: <20080924165056.GA24548@pina.cat>
+References: <20080920203745.GA27562@pina.cat> <20080924103424.GK6973@thorin>
+	<20080924160724.GA10087@pina.cat> <20080924163322.GA31610@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="ikeVEW9yuYc//A+q"
 Content-Disposition: inline
-In-Reply-To: <20080924162347.GA20309@pina.cat>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Unusued variables
+In-Reply-To: <20080924163322.GA31610@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Menu control for NPAGE and PPAGE
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,30 +44,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Sep 2008 16:40:14 -0000
+X-List-Received-Date: Wed, 24 Sep 2008 16:51:02 -0000
 
-On Wed, Sep 24, 2008 at 06:23:47PM +0200, Carles Pina i Estany wrote:
+
+--ikeVEW9yuYc//A+q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+
+Hello,
+
+On Sep/24/2008, Robert Millan wrote:
+> On Wed, Sep 24, 2008 at 06:07:24PM +0200, Carles Pina i Estany wrote:
+> > 
+> > New patch is attached. I also improved some other thing.
+> > 
+> > Feedback is welcomed :-)
 > 
-> Hello,
-> 
-> This is not my "scope" (I mean, not my code) (so sorry if this was on
-> purpose or a warning in my gcc for some reason, etc.):
+> There seems to be an off-by-one problem.  Try with the attached grub.cfg.
 
-Such janitor work is very welcome!  Feel free to cleanup things anytime ;-)
+should be fine now, sorry.
 
-> 2008-09-24 Carles Pina i Estany <carles@pina.cat>
-> 
-> 	* disk/dmraid_nvidia.c (grub_dmraid_nv_detect): Fix `unused parameter'
-> 	warning.
-> 	* commands/i386/pc/pxecmd.c (dmraid_nvidia): Likewise.
+There is two things that I don't like in this world:
+a) program menus and menus movements
+b) testing my code
 
-Committed, thanks.
+:-)
+
+(of course I tested but not this case)
+
+Regards,
 
 -- 
-Robert Millan
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--ikeVEW9yuYc//A+q
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="ppage_npage_control06.patch"
+
+Index: normal/menu.c
+===================================================================
+--- normal/menu.c	(revision 1872)
++++ normal/menu.c	(working copy)
+@@ -457,6 +457,57 @@
+ 		    }
+ 		}
+ 	      break;
++	    
++	    case GRUB_TERM_PPAGE:
++	      if (first == 0)
++		{
++		  offset = 0;
++		}
++	      else
++		{
++		  first -= GRUB_TERM_NUM_ENTRIES;
++
++		  if (first < 0)
++		    {
++		      offset += first;
++		      first = 0;
++		    }
++		}
++	      print_entries (menu, first, offset);
++	      break;
++
++	    case GRUB_TERM_NPAGE:
++	      if (offset == 0)
++		{
++		  offset += GRUB_TERM_NUM_ENTRIES - 1;
++		  if (first + offset >= menu->size)
++		    {
++		      offset = menu->size - first - 1;
++		    }
++		}
++	      else
++		{
++		  first += GRUB_TERM_NUM_ENTRIES;
++			
++		  if (first + offset >= menu->size)
++		    {
++		      first -= GRUB_TERM_NUM_ENTRIES;
++		      offset += GRUB_TERM_NUM_ENTRIES;
++		      
++		      if (offset > menu->size - 1 ||
++		                     offset > GRUB_TERM_NUM_ENTRIES - 1)
++			{
++			  offset = menu->size - first - 1;
++			}
++		      if (offset > GRUB_TERM_NUM_ENTRIES)
++		        {
++			  first += offset - GRUB_TERM_NUM_ENTRIES + 1;
++			  offset = GRUB_TERM_NUM_ENTRIES - 1;
++			}
++		    }
++		}
++	      print_entries (menu, first, offset);
++	      break;
+ 	      
+ 	    case '\n':
+ 	    case '\r':
+
+--ikeVEW9yuYc//A+q--
 
 
