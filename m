@@ -1,45 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiWQd-0001ts-An
-	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 11:37:23 -0400
+	id 1KiWtv-0006s1-AJ
+	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiWQb-0001rI-9P
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 11:37:21 -0400
+	id 1KiWtu-0006rg-LI
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiWQZ-0001ok-Gc
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 11:37:20 -0400
-Received: from [199.232.76.173] (port=35661 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiWQZ-0001o6-7D
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 11:37:19 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:64583)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KiWQX-0006cV-Lz
-	for grub-devel@gnu.org; Wed, 24 Sep 2008 11:37:18 -0400
-Received: from [85.180.15.117] (e180015117.adsl.alicedsl.de [85.180.15.117])
-	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
-	id 0MKxQS-1KiWQT0ugu-0000lT; Wed, 24 Sep 2008 17:37:13 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KiWtr-0006qQ-0H
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:38 -0400
+Received: from [199.232.76.173] (port=54523 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiWtq-0006qI-NP
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:34 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:47775
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1KiWtq-0002ba-1V
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 12:07:34 -0400
+Received: from pinux (21.61.221.87.dynamic.jazztel.es [87.221.61.21])
+	by mail.pina.cat (Postfix) with ESMTP id 83F0828906548
+	for <grub-devel@gnu.org>; Wed, 24 Sep 2008 18:07:25 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id 5177192A60; Wed, 24 Sep 2008 18:07:24 +0200 (CEST)
+Date: Wed, 24 Sep 2008 18:07:24 +0200
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1221414487.4662.5.camel@fz.local>
-References: <20080822125823.GC20330@thorin> <1219410801.4450.56.camel@fz.local>
-	<1220050444.11557.11.camel@fz.local>
-	<1220051014.7979.6.camel@dv> <1220088538.10913.9.camel@fz.local>
-	<1220148681.7450.14.camel@dv> <1220353928.4101.26.camel@fz.local>
-	<1220355051.5555.9.camel@dv> <1220552460.18782.43.camel@fz.local>
-	<1220911350.4142.4.camel@fz.local>  <20080908223211.GA19076@thorin>
-	<1220947788.4222.3.camel@fz.local>  <1221080802.9695.9.camel@dv>
-	<1221414487.4662.5.camel@fz.local>
-Content-Type: text/plain
-Date: Wed, 24 Sep 2008 17:37:12 +0200
-Message-Id: <1222270632.4106.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19dYvvvZPQnkVrUtg/vGXFmI1yc51mBwllviHW
-	hy5RYu4F2fOcT1TlxeZ0rcDcpQQqX/1fVxas3EuaI1kBjOBdwd
-	er7T7z/wx3rqRUmEa07Lb9hDOUv2czD
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6? (barebone, rare!)
-Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [RFC] DISTLIST and gendistlist.sh
+Message-ID: <20080924160724.GA10087@pina.cat>
+References: <20080920203745.GA27562@pina.cat> <20080924103424.GK6973@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="HlL+5n6rz5pIUxbD"
+Content-Disposition: inline
+In-Reply-To: <20080924103424.GK6973@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Menu control for NPAGE and PPAGE
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,21 +43,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Sep 2008 15:37:21 -0000
+X-List-Received-Date: Wed, 24 Sep 2008 16:07:38 -0000
 
-Am Sonntag, den 14.09.2008, 19:48 +0200 schrieb Felix Zielcke:
-> Am Mittwoch, den 10.09.2008, 17:06 -0400 schrieb Pavel Roskin:
+
+--HlL+5n6rz5pIUxbD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+
+Hello,
+
+On Sep/24/2008, Robert Millan wrote:
+> On Sat, Sep 20, 2008 at 10:37:45PM +0200, Carles Pina i Estany wrote:
+> > 
+> > Hello,
+> > 
+> > (This patch includes the changes for GRUB_TERM_NPAGE/PPAGE macros, that
+> > I sent in a previous mail)
+> > 
+> > ChangeLog:
+> > --------
+> > 2008-09-20  Carles Pina i Estany  <carles@pina.cat>
+> > 	* normal/menu.c (run_menu): Add Previous and Next Page keys in
+> > 	grub-menu.
+> > 
+> >         * include/grub/powerpc/ieee1275/console.h (GRUB_TERM_NPAGE):
+> >         Changed to 0x5100.
+> >         (GRUB_TERM_PPAGE): Changed to 0x4900.
+> > 
+> >         * include/grub/sparc64/ieee1275/console.h: Likewise.
+> > 
+> >         * include/grub/i386/pc/console.h: Likewise.
+> > 
+> >         * include/grub/efi/console.h: Likewise.
+> > --------
 > 
-> > I'm fine with this, but it would be great to hear from Okuji, since he
-> > is making the releases.
+> The scancode part is merged already, please update/resync.
+
+done
+
+New ChangeLog entry:
+2008-09-24  Carles Pina i Estany  <carles@pina.cat>
+	* normal/menu.c (run_menu): Add Previous and Next Page keys in
+	grub-menu.
+
+> > +	      else
+> > +		{
+> > +		  first = first - GRUB_TERM_NUM_ENTRIES;
+> > +
+> > +		  if (first < 0)
+> > +		    {
+> > +		      offset = offset + first;
 > 
-> Yes, again something both maintainers should look at. But if I
-> understood Marco correctly then he actually wants to make the 1.97
-> release.
-> Okuji seems to be hard to reach currently.
+> I'd suggest using '+=' and '-=' on these to make it more readable and
+> avoid redundancy.
 
-CC'ing now both Okuji and Marco in the hope that they respond if my
-patch for this is okay or not.
+done!
 
+(I'm not a bit fan of it when there is three operators like in:
+offset += GRUB_TERM_NUM_ENTRIES - 1;, but yes, it's shorter :-) )
+
+> > +	    case GRUB_TERM_NPAGE:
+> > +	      if (offset==0)
+> > +		{
+> > +		  offset = offset + GRUB_TERM_NUM_ENTRIES -1 ;
+> > +		  if (first+offset>menu->size)
+> > +		    {
+> > +		      offset=menu->size-first-1;
+> > +		    }
+> > +		}
+> 
+> Please add spaces around '==', '>', '+', '-', etc.
+
+done!
+
+> > +		      if (offset > menu->size - 1 || offset > GRUB_TERM_NUM_ENTRIES - 1)
+> 
+> Does this generate a compiler warning?
+
+no. At least not in my gcc:
+carles@pinux:~$ gcc --version
+gcc (Debian 4.3.1-2) 4.3.1
+....
+
+New patch is attached. I also improved some other thing.
+
+Feedback is welcomed :-)
+
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
+
+--HlL+5n6rz5pIUxbD
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="ppage_npage_control04.patch"
+
+Index: normal/menu.c
+===================================================================
+--- normal/menu.c	(revision 1872)
++++ normal/menu.c	(working copy)
+@@ -457,6 +457,57 @@
+ 		    }
+ 		}
+ 	      break;
++	    
++	    case GRUB_TERM_PPAGE:
++	      if (first == 0)
++		{
++		  offset = 0;
++		}
++	      else
++		{
++		  first -= GRUB_TERM_NUM_ENTRIES;
++
++		  if (first < 0)
++		    {
++		      offset += first;
++		      first = 0;
++		    }
++		}
++	      print_entries (menu, first, offset);
++	      break;
++
++	    case GRUB_TERM_NPAGE:
++	      if (offset == 0)
++		{
++		  offset += GRUB_TERM_NUM_ENTRIES - 1;
++		  if (first+offset > menu->size)
++		    {
++		      offset = menu -> size-first - 1;
++		    }
++		}
++	      else
++		{
++		  first += GRUB_TERM_NUM_ENTRIES;
++			
++		  if (first + offset >= menu->size)
++		    {
++		      first -= GRUB_TERM_NUM_ENTRIES;
++		      offset += GRUB_TERM_NUM_ENTRIES;
++		      
++		      if (offset > menu->size - 1 ||
++		                     offset > GRUB_TERM_NUM_ENTRIES - 1)
++			{
++			  offset = menu->size - first - 1;
++			}
++		      if (offset > GRUB_TERM_NUM_ENTRIES)
++		        {
++			  first += offset - GRUB_TERM_NUM_ENTRIES + 1;
++			  offset = GRUB_TERM_NUM_ENTRIES - 1;
++			}
++		    }
++		}
++	      print_entries (menu, first, offset);
++	      break;
+ 	      
+ 	    case '\n':
+ 	    case '\r':
+
+--HlL+5n6rz5pIUxbD--
 
 
