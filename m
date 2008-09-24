@@ -1,51 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KiKL0-0004s6-34
-	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2008 22:42:46 -0400
+	id 1KiQxh-0003XO-DB
+	for mharc-grub-devel@gnu.org; Wed, 24 Sep 2008 05:47:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KiKKy-0004s1-7d
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 22:42:44 -0400
+	id 1KiQxf-0003W1-7W
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 05:47:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KiKKw-0004rp-9L
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 22:42:43 -0400
-Received: from [199.232.76.173] (port=42137 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KiKKw-0004rm-6z
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 22:42:42 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:36006)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KiKKv-0002SW-PS
-	for grub-devel@gnu.org; Tue, 23 Sep 2008 22:42:42 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1605607tia.10
-	for <grub-devel@gnu.org>; Tue, 23 Sep 2008 19:42:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=REOVaIOFh60RO+4LnV6MBhxVM//BgqzfbEgpnBXlVLQ=;
-	b=Xk37mnxuBKVebOObwE31B8zycgDb9TuFtPUbV2Qznca4knWQ75GN4JFRhB3BrDdD+9
-	xbe+My0NmSVHjrDbvkcmYmHLdIt/tSFuF5F0MULmg+8tyipK8ruZ1xfLBLOgtbbjYlyM
-	cIqLVl/RbDqOml/YKLk1WaTiBjlu62O/ARz7g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=MJI0gzgripVx8dywLOJlasVHYxCaGEmjPLURsmbn379Y3hvQiIlf+uHq49aTNxgSpC
-	UtMJrgz8Xuln+cIMe77Bh6YTSbAoGlyntkuVvQc5OLxGmO+35SSsT8GfQ7YfFiUJe3bC
-	PYme38MNg3zd2X/2xAZir08IdtjIVmkw62Ymk=
-Received: by 10.110.109.12 with SMTP id h12mr8388227tic.34.1222224160231;
-	Tue, 23 Sep 2008 19:42:40 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 23 Sep 2008 19:42:40 -0700 (PDT)
-Message-ID: <ca0f59980809231942x5c897a5fqb6da3d89351d4bf4@mail.gmail.com>
-Date: Wed, 24 Sep 2008 10:42:40 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48D916F7.10001@nic.fi>
+	id 1KiQxd-0003U6-Ie
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 05:47:06 -0400
+Received: from [199.232.76.173] (port=57103 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KiQxc-0003Tp-LR
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 05:47:05 -0400
+Received: from aybabtu.com ([69.60.117.155]:45512)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KiQxc-0006pf-4L
+	for grub-devel@gnu.org; Wed, 24 Sep 2008 05:47:04 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1KiQlD-00031F-Gh; Wed, 24 Sep 2008 11:34:15 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1KiQvt-0001oy-My; Wed, 24 Sep 2008 11:45:17 +0200
+Date: Wed, 24 Sep 2008 11:45:17 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080924094517.GA6973@thorin>
+References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
+	<1219922711.4598.49.camel@fz.local>
+	<20080829090019.GA6721@gagh.ehv.newtec.eu>
+	<87wshzhkh7.fsf@xs4all.nl> <1220476513.21922.7.camel@fz.local>
+	<20080909130351.GB6969@gagh.ehv.newtec.eu>
+	<20080923082929.GA7205@gagh.ehv.newtec.eu>
+	<1222160281.4118.1.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <200809232051.22749.bakshi12@gmail.com> <48D916F7.10001@nic.fi>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub2 summer code theme in debian?
+In-Reply-To: <1222160281.4118.1.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,31 +57,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Sep 2008 02:42:44 -0000
+X-List-Received-Date: Wed, 24 Sep 2008 09:47:07 -0000
 
-On Wed, Sep 24, 2008 at 12:19 AM, Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wr=
-ote:
-> J.Bakshi wrote:
->> In my debian lenny, the grub2 has very simple look. I know it can be twe=
-ak to
->> get ubuntu style graphical grub2 interface. After searchine google I hav=
-e
->> found the Grub2 summer code project 2008 and I have downloaded the theme
->> folder. But I can't understand how to include the theme file in grub.cfg=
-.
->> Please let me know how to use those theme with grub.cfg.
->
-> Integration of the Summer of Code 2008 codes are still work-in-progress.
-> So at this time this is not possible. You have to wait a bit in order
-> integration to be completed.
+On Tue, Sep 23, 2008 at 10:58:01AM +0200, Felix Zielcke wrote:
+> Am Dienstag, den 23.09.2008, 10:29 +0200 schrieb Hans Lambermont:
+> > The new patch was sent to the list 2 weeks ago.
+> > (See http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00210.html )
+> > 
+> > Is there anything else that is needed ?
+> 
+> 
+> For me personally it looks fine, but it would be good if Marco has a
+> look over it and unfornatunately he doestn't have much free time now.
 
-Hi Vesa,
+So let's put him in CC.
 
-The integration process seems to be halted, I wonder if there is
-something wrong. IMO, we can commit the patch if there is no serious
-breakage, we can fix minor issues later.
+-- 
+Robert Millan
 
---=20
-Bean
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
