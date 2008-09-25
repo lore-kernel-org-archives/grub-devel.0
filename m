@@ -1,58 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kisa5-0000Dc-0b
-	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:37 -0400
+	id 1Kisb0-0000YZ-A9
+	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2008 11:17:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kisa3-0000Cj-H8
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:35 -0400
+	id 1Kisay-0000WX-BX
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:17:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KisZz-0000CS-3M
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:34 -0400
-Received: from [199.232.76.173] (port=40533 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KisZz-0000CL-0e
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:31 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:27190)
+	id 1Kisaw-0000VC-NF
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:17:31 -0400
+Received: from [199.232.76.173] (port=40579 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kisaw-0000V2-Jq
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:17:30 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:61185)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1KisZy-0005gI-PN
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:31 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so282075tia.10
-	for <grub-devel@gnu.org>; Thu, 25 Sep 2008 08:16:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:reply-to:to:subject:date
-	:user-agent:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:message-id;
-	bh=+3gi8a7MY5DW6SVY5xFEX60U6EgBr5EQVBHaB1O8yqI=;
-	b=V4j2B16+mrnOkpduVKrM0T1ecK053GTcndrDTylyRU7rMNF5YYbkpGqbx26Bo8Fsgx
-	KXAZKARHVkEbq1Tmm5IUguDMqSBmNdtPZEN4nAxMmfJu4rEoDnRnyI1h9bMS//EzLbRd
-	G5EcN7sd5JdHRv9HOfBcQoxuR7bAWl/1D0kDM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:reply-to:to:subject:date:user-agent:references:in-reply-to
-	:mime-version:content-type:content-transfer-encoding
-	:content-disposition:message-id;
-	b=WRRkyyQpFi9aQosWPOOL3TVeZJNio3d3xXvJ62vP0H/t7iwW2VWF5ugeJv7otFdZbb
-	sIXk0nchwGWKrlDpJ+MIJTZwdTvtnIBZDu9oS1GUNbhSuBrKPTRvEYhAMw41LiQ/OrCf
-	rALF45W9YbyqP5tDU4k1sWqF9QyJsIvfoDThk=
-Received: by 10.110.2.2 with SMTP id 2mr11782930tib.31.1222355788233;
-	Thu, 25 Sep 2008 08:16:28 -0700 (PDT)
-Received: from debian ( [202.78.233.234])
-	by mx.google.com with ESMTPS id 2sm138648tif.0.2008.09.25.08.16.26
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 25 Sep 2008 08:16:27 -0700 (PDT)
-From: "J.Bakshi" <bakshi12@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1Kisaw-0005mw-9Q
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:17:30 -0400
+Received: from [85.180.15.102] (e180015102.adsl.alicedsl.de [85.180.15.102])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KisaZ1Zxa-0007v0; Thu, 25 Sep 2008 17:17:07 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 25 Sep 2008 20:49:27 +0530
-User-Agent: KMail/1.9.9
-References: <200809232051.22749.bakshi12@gmail.com>
-	<200809242049.51271.bakshi12@gmail.com>
-	<1222270041.4106.3.camel@fz.local>
-In-Reply-To: <1222270041.4106.3.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200809252049.27373.bakshi12@gmail.com>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub2 summer code theme in debian?
+Content-Type: multipart/mixed; boundary="=-yg/jDhVNs1/5jh5Ih9uh"
+Date: Thu, 25 Sep 2008 17:17:06 +0200
+Message-Id: <1222355826.4395.7.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX19crM8Wr6cfBnRiDwxQqmg64VDA25f3NIHgwKL
+	4+sT9rWmcNmo6QBidPqdfsJO2v0XMcHS8NpP6mHP4iXan7vN99
+	WhL33m4dQSzBm/Gp7f7e5B7oHjm826X
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] treat multiple slashes like one for JFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,35 +42,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Sep 2008 15:16:35 -0000
-
-On Wednesday 24 Sep 2008 8:57:21 pm Felix Zielcke wrote:
-> Am Mittwoch, den 24.09.2008, 20:49 +0530 schrieb J.Bakshi:
-> > On Wednesday 24 Sep 2008 8:17:56 pm Marco Gerards wrote:
-> > > Patch things yourself.
-> >
-> > Thanks for your respons.
-> > Whare I can get this patch and how to apply the patch ?
-> > Kindly let me know.
->
-> http://grub.gibibit.com/
->
-> That's Colin's page about his GRUB GSoC work and there you find his
-> Bazaar Repositorys.
-> I personally don't use it but it seems like you need the `gfxmenu'
-> branch
->
-
-thanks a lot for your kind help
+X-List-Received-Date: Thu, 25 Sep 2008 15:17:32 -0000
 
 
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+--=-yg/jDhVNs1/5jh5Ih9uh
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+Here's a patch to handle things like //boot/// for JFS which doestn't do
+it currently but Linux does it.
+
+This was already brought up 2004 but I wonder why this isn't included
+http://lists.gnu.org/archive/html/grub-devel/2004-08/msg00043.html
+
+Probable this can be right now commited but as always I just want to be
+on the safe side.
+
+--=-yg/jDhVNs1/5jh5Ih9uh
+Content-Disposition: attachment; filename=jfs.diff
+Content-Type: text/x-patch; name=jfs.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2008-09-25  Felix Zielcke  <fzielcke@z-51.de>
+
+	fs/jfs.c (grub_jfs_find_file): Treat multiple slashes like one.
+
+Index: fs/jfs.c
+===================================================================
+--- fs/jfs.c	(revision 1877)
++++ fs/jfs.c	(working copy)
+@@ -614,8 +614,8 @@ grub_jfs_find_file (struct grub_jfs_data
+   if (grub_jfs_read_inode (data, GRUB_JFS_AGGR_INODE, &data->currinode))
+     return grub_errno;
+ 
+-  /* Skip the first slash.  */
+-  if (name[0] == '/')
++  /* Skip the first slashes.  */
++  while (*name == '/')
+     {
+       name++;
+       if (!*name)
+@@ -626,10 +626,12 @@ grub_jfs_find_file (struct grub_jfs_data
+   next = grub_strchr (name, '/');
+   if (next)
+     {
+-      next[0] = '\0';
+-      next++;
++      while (*next == '/')
++	{
++	  next[0] = '\0';
++	  next++;
++	}
+     }
+-  
+   diro = grub_jfs_opendir (data, &data->currinode);
+   if (!diro)
+     return grub_errno;
+
+--=-yg/jDhVNs1/5jh5Ih9uh--
 
 
 
