@@ -1,43 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kirfk-0000Aq-Id
-	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2008 10:18:24 -0400
+	id 1Kisa5-0000Dc-0b
+	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kirfj-0000AW-50
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 10:18:23 -0400
+	id 1Kisa3-0000Cj-H8
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kirfh-00009X-6G
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 10:18:22 -0400
-Received: from [199.232.76.173] (port=35063 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kirfh-00009N-31
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 10:18:21 -0400
-Received: from aybabtu.com ([69.60.117.155]:35960)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kirfg-0002ie-MO
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 10:18:20 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KirSr-0007MO-Vu
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 16:05:07 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Kirdf-0001zn-O9
-	for grub-devel@gnu.org; Thu, 25 Sep 2008 16:16:15 +0200
-Date: Thu, 25 Sep 2008 16:16:15 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080925141615.GA3719@thorin>
-References: <20080907165908.GA8373@thorin>
+	id 1KisZz-0000CS-3M
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:34 -0400
+Received: from [199.232.76.173] (port=40533 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KisZz-0000CL-0e
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:31 -0400
+Received: from ti-out-0910.google.com ([209.85.142.185]:27190)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bakshi12@gmail.com>) id 1KisZy-0005gI-PN
+	for grub-devel@gnu.org; Thu, 25 Sep 2008 11:16:31 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so282075tia.10
+	for <grub-devel@gnu.org>; Thu, 25 Sep 2008 08:16:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:from:reply-to:to:subject:date
+	:user-agent:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:message-id;
+	bh=+3gi8a7MY5DW6SVY5xFEX60U6EgBr5EQVBHaB1O8yqI=;
+	b=V4j2B16+mrnOkpduVKrM0T1ecK053GTcndrDTylyRU7rMNF5YYbkpGqbx26Bo8Fsgx
+	KXAZKARHVkEbq1Tmm5IUguDMqSBmNdtPZEN4nAxMmfJu4rEoDnRnyI1h9bMS//EzLbRd
+	G5EcN7sd5JdHRv9HOfBcQoxuR7bAWl/1D0kDM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=from:reply-to:to:subject:date:user-agent:references:in-reply-to
+	:mime-version:content-type:content-transfer-encoding
+	:content-disposition:message-id;
+	b=WRRkyyQpFi9aQosWPOOL3TVeZJNio3d3xXvJ62vP0H/t7iwW2VWF5ugeJv7otFdZbb
+	sIXk0nchwGWKrlDpJ+MIJTZwdTvtnIBZDu9oS1GUNbhSuBrKPTRvEYhAMw41LiQ/OrCf
+	rALF45W9YbyqP5tDU4k1sWqF9QyJsIvfoDThk=
+Received: by 10.110.2.2 with SMTP id 2mr11782930tib.31.1222355788233;
+	Thu, 25 Sep 2008 08:16:28 -0700 (PDT)
+Received: from debian ( [202.78.233.234])
+	by mx.google.com with ESMTPS id 2sm138648tif.0.2008.09.25.08.16.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 25 Sep 2008 08:16:27 -0700 (PDT)
+From: "J.Bakshi" <bakshi12@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 25 Sep 2008 20:49:27 +0530
+User-Agent: KMail/1.9.9
+References: <200809232051.22749.bakshi12@gmail.com>
+	<200809242049.51271.bakshi12@gmail.com>
+	<1222270041.4106.3.camel@fz.local>
+In-Reply-To: <1222270041.4106.3.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20080907165908.GA8373@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] revert r1302
+Message-Id: <200809252049.27373.bakshi12@gmail.com>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub2 summer code theme in debian?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,339 +65,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Sep 2008 14:18:23 -0000
+X-List-Received-Date: Thu, 25 Sep 2008 15:16:35 -0000
+
+On Wednesday 24 Sep 2008 8:57:21 pm Felix Zielcke wrote:
+> Am Mittwoch, den 24.09.2008, 20:49 +0530 schrieb J.Bakshi:
+> > On Wednesday 24 Sep 2008 8:17:56 pm Marco Gerards wrote:
+> > > Patch things yourself.
+> >
+> > Thanks for your respons.
+> > Whare I can get this patch and how to apply the patch ?
+> > Kindly let me know.
+>
+> http://grub.gibibit.com/
+>
+> That's Colin's page about his GRUB GSoC work and there you find his
+> Bazaar Repositorys.
+> I personally don't use it but it seems like you need the `gfxmenu'
+> branch
+>
+
+thanks a lot for your kind help
 
 
-Committed.
-
-On Sun, Sep 07, 2008 at 06:59:08PM +0200, Robert Millan wrote:
-> 
-> Hi,
-> 
-> r1302 was a change I introduced to make device.map work on non-i386.  However,
-> with time it appears that it wasn't really a good idea.  The powerpc version
-> is fragile (see #465365 for an example of breakage), and nobody's really into
-> maintaining the powerpc-ieee1275 port nowadays.
-> 
-> Then, at some point we started favouring UUIDs over hardcoded drive names in
-> device.map.  As a result, even if your device.map names like hd0 are
-> meaningless on ieee1275, this won't matter because grub.cfg uses UUIDs to
-> access everything (and GRUB itself finds grub.cfg by asking the OFW).
-> 
-> So I propose reverting it (along with the changes that propagated to other
-> files).  See attached patch.
-> 
-> -- 
-> Robert Millan
-> 
->   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->   how) you may access your data; but nobody's threatening your freedom: we
->   still allow you to remove your data and not access it at all."
-
-> 2008-09-07  Robert Millan  <rmh@aybabtu.com>
-> 
-> 	* conf/i386-pc.rmk (grub_mkdevicemap_SOURCES): Remove
-> 	`util/i386/get_disk_name.c'.
-> 	* conf/i386-efi.rmk: Likewise.
-> 	* conf/x86_64-efi.rmk: Likewise.
-> 	* conf/i386-coreboot.rmk: Likewise.
-> 	* conf/i386-ieee1275.rmk: Likewise.
-> 	* conf/powerpc-ieee1275.rmk (grub_mkdevicemap_SOURCES): Remove
-> 	`util/ieee1275/get_disk_name.c'.
-> 	* include/grub/util/misc.h (grub_util_get_disk_name): Remove.
-> 	* util/ieee1275/get_disk_name.c: Remove file.
-> 	* util/i386/get_disk_name.c: Remove file.
-> 	* util/grub-mkdevicemap.c (make_device_map): Back to hardcoding
-> 	"hd%d" for device.map entries, rather than using
-> 	grub_util_get_disk_name().
-> 
-> Index: conf/i386-pc.rmk
-> ===================================================================
-> --- conf/i386-pc.rmk	(revision 1857)
-> +++ conf/i386-pc.rmk	(working copy)
-> @@ -108,8 +108,7 @@ grub_setup_SOURCES = util/i386/pc/grub-s
->  	grub_setup_init.c
->  
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/i386/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu.
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: conf/i386-efi.rmk
-> ===================================================================
-> --- conf/i386-efi.rmk	(revision 1857)
-> +++ conf/i386-efi.rmk	(working copy)
-> @@ -28,8 +28,7 @@ util/i386/efi/grub-mkimage.c_DEPENDENCIE
->  #	kern/fs.c kern/env.c fs/fshelp.c
->  
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/i386/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu.
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: conf/x86_64-efi.rmk
-> ===================================================================
-> --- conf/x86_64-efi.rmk	(revision 1857)
-> +++ conf/x86_64-efi.rmk	(working copy)
-> @@ -30,8 +30,7 @@ grub_mkimage_SOURCES = util/i386/efi/gru
->  #	kern/fs.c kern/env.c fs/fshelp.c
->  
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/i386/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu.
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: conf/i386-coreboot.rmk
-> ===================================================================
-> --- conf/i386-coreboot.rmk	(revision 1857)
-> +++ conf/i386-coreboot.rmk	(working copy)
-> @@ -51,8 +51,7 @@ sbin_UTILITIES += grub-emu
->  endif
->  
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/i386/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu.
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: conf/powerpc-ieee1275.rmk
-> ===================================================================
-> --- conf/powerpc-ieee1275.rmk	(revision 1856)
-> +++ conf/powerpc-ieee1275.rmk	(working copy)
-> @@ -34,8 +34,7 @@ sbin_UTILITIES += grub-emu
->  endif
->   
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/ieee1275/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: conf/i386-ieee1275.rmk
-> ===================================================================
-> --- conf/i386-ieee1275.rmk	(revision 1857)
-> +++ conf/i386-ieee1275.rmk	(working copy)
-> @@ -48,8 +48,7 @@ sbin_UTILITIES += grub-emu
->  endif
->  
->  # For grub-mkdevicemap.
-> -grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
-> -	util/i386/get_disk_name.c
-> +grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c
->  
->  # For grub-emu.
->  util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
-> Index: include/grub/util/misc.h
-> ===================================================================
-> --- include/grub/util/misc.h	(revision 1856)
-> +++ include/grub/util/misc.h	(working copy)
-> @@ -56,7 +56,6 @@ void grub_util_load_image (const char *p
->  void grub_util_write_image (const char *img, size_t size, FILE *out);
->  void grub_util_write_image_at (const void *img, size_t size, off_t offset,
->  			       FILE *out);
-> -char *grub_util_get_disk_name (int disk, char *name);
->  
->  #ifndef  HAVE_ASPRINTF
->  
-> Index: util/ieee1275/get_disk_name.c
-> ===================================================================
-> --- util/ieee1275/get_disk_name.c	(revision 1856)
-> +++ util/ieee1275/get_disk_name.c	(working copy)
-> @@ -1,61 +0,0 @@
-> -/* get_disk_name.c */
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2007 Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#include <config.h>
-> -#include <stdio.h>
-> -#include <grub/util/misc.h>
-> -
-> -char *
-> -grub_util_get_disk_name (int disk __attribute__ ((unused)), char *name)
-> -{
-> -  int p[2];
-> -
-> -  char *line = NULL;
-> -  size_t zero = 0;
-> -  int len;
-> -
-> -  pipe (p);
-> -
-> -  switch (fork ())
-> -    {
-> -    case -1:
-> -      perror ("fork");
-> -      exit (1);
-> -    case 0:
-> -      close (1);
-> -      dup (p[1]);
-> -      close (p[0]);
-> -      close (p[1]);
-> -      execlp ("ofpathname", "ofpathname", "-a", name, NULL);
-> -      perror ("execlp");
-> -    default:
-> -      close (0);
-> -      dup (p[0]);
-> -      close (p[0]);
-> -      close (p[1]);
-> -    }
-> -
-> -  len = getline (&line, &zero, stdin);
-> -  if (len < 2)
-> -    grub_util_error ("ofpathname didn't print a meaningful alias name");
-> -
-> -  line[len - 1] = '\0';
-> -  
-> -  return line;
-> -}
-> Index: util/i386/get_disk_name.c
-> ===================================================================
-> --- util/i386/get_disk_name.c	(revision 1856)
-> +++ util/i386/get_disk_name.c	(working copy)
-> @@ -1,31 +0,0 @@
-> -/* get_disk_name.c */
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2007 Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#include <grub/util/misc.h>
-> -
-> -char *
-> -grub_util_get_disk_name (int disk, char *name  __attribute__ ((unused)))
-> -{
-> -  char *p;
-> -
-> -  p = xmalloc (16);
-> -  sprintf (p, "hd%d", disk);
-> -  
-> -  return p;
-> -}
-> Index: util/grub-mkdevicemap.c
-> ===================================================================
-> --- util/grub-mkdevicemap.c	(revision 1856)
-> +++ util/grub-mkdevicemap.c	(working copy)
-> @@ -450,11 +450,8 @@ make_device_map (const char *device_map,
->  	  
->  	  if (realpath (discn, name))
->  	    {
-> -	      char *p;
->  	      strcat (name, "/disc");
-> -	      p = grub_util_get_disk_name (num_hd, name);
-> -	      fprintf (fp, "(%s)\t%s\n", p, name);
-> -	      free (p);
-> +	      fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->  	    }
->  	  
->  	  num_hd++;
-> @@ -472,10 +469,7 @@ make_device_map (const char *device_map,
->        get_ide_disk_name (name, i);
->        if (check_device (name))
->  	{
-> -	  char *p;
-> -	  p = grub_util_get_disk_name (num_hd, name);
-> -	  fprintf (fp, "(%s)\t%s\n", p, name);
-> -	  free (p);
-> +	  fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->  	  num_hd++;
->  	}
->      }
-> @@ -505,10 +499,7 @@ make_device_map (const char *device_map,
->        get_ataraid_disk_name (name, i);
->        if (check_device (name))
->  	{
-> -	  char *p;
-> -	  p = grub_util_get_disk_name (num_hd, name);
-> -	  fprintf (fp, "(%s)\t%s\n", p, name);
-> -	  free (p);
-> +	  fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->            num_hd++;
->          }
->      }
-> @@ -538,10 +529,7 @@ make_device_map (const char *device_map,
->        get_scsi_disk_name (name, i);
->        if (check_device (name))
->  	{
-> -	  char *p;
-> -	  p = grub_util_get_disk_name (num_hd, name);
-> -	  fprintf (fp, "(%s)\t%s\n", p, name);
-> -	  free (p);
-> +	  fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->  	  num_hd++;
->  	}
->      }
-> @@ -564,10 +552,7 @@ make_device_map (const char *device_map,
->  	    get_dac960_disk_name (name, controller, drive);
->  	    if (check_device (name))
->  	      {
-> -		char *p;
-> -		p = grub_util_get_disk_name (num_hd, name);
-> -		fprintf (fp, "(%s)\t%s\n", p, name);
-> -		free (p);
-> +		fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->  		num_hd++;
->  	      }
->  	  }
-> @@ -633,10 +618,7 @@ make_device_map (const char *device_map,
->  	get_i2o_disk_name (name, unit);
->  	if (check_device (name))
->  	  {
-> -	    char *p;
-> -	    p = grub_util_get_disk_name (num_hd, name);
-> -	    fprintf (fp, "(%s)\t%s\n", p, name);
-> -	    free (p);
-> +	    fprintf (fp, "(hd%d)\t%s\n", num_hd, name);
->  	    num_hd++;
->  	  }
->        }
-
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
