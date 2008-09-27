@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kjdk0-0004oz-5g
-	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2008 13:38:00 -0400
+	id 1Kji4O-000293-6d
+	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2008 18:15:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kjdjy-0004op-7N
-	for grub-devel@gnu.org; Sat, 27 Sep 2008 13:37:58 -0400
+	id 1Kji4M-00028x-Pa
+	for grub-devel@gnu.org; Sat, 27 Sep 2008 18:15:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kjdjw-0004od-NL
-	for grub-devel@gnu.org; Sat, 27 Sep 2008 13:37:56 -0400
-Received: from [199.232.76.173] (port=59167 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kjdjw-0004oa-Hl
-	for grub-devel@gnu.org; Sat, 27 Sep 2008 13:37:56 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:34561
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1Kjdjv-0007AQ-Vq
-	for grub-devel@gnu.org; Sat, 27 Sep 2008 13:37:56 -0400
-Received: from pinux (unknown [192.168.0.78])
-	by mail.pina.cat (Postfix) with ESMTP id 502BD288FBA37
-	for <grub-devel@gnu.org>; Sat, 27 Sep 2008 19:37:53 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id EF7D3491D; Sat, 27 Sep 2008 19:37:52 +0200 (CEST)
-Date: Sat, 27 Sep 2008 19:37:52 +0200
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080927173752.GA23044@pina.cat>
-References: <20080823144313.GA24757@pina.cat> <20080830114315.GC16775@thorin>
-	<20080905165932.GC5625@pina.cat>
+	id 1Kji4L-00028j-0J
+	for grub-devel@gnu.org; Sat, 27 Sep 2008 18:15:18 -0400
+Received: from [199.232.76.173] (port=60583 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kji4K-00028g-QO
+	for grub-devel@gnu.org; Sat, 27 Sep 2008 18:15:16 -0400
+Received: from mailout01.t-online.de ([194.25.134.80]:56109)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1Kji4K-0005Ik-MJ
+	for grub-devel@gnu.org; Sat, 27 Sep 2008 18:15:16 -0400
+Received: from fwd10.aul.t-online.de by mailout01.t-online.de with smtp 
+	id 1Kji4I-0004IP-00; Sun, 28 Sep 2008 00:15:14 +0200
+Received: from [10.3.2.2]
+	(Gl9Zo6ZAZhdrqXYbuFe8VGa4zVogxTPVOzOorB+KO2HLlnr-U5nfFFrIXY7bLoSZMk@[217.235.228.3])
+	by fwd10.aul.t-online.de
+	with esmtp id 1Kji4G-0aFQie0; Sun, 28 Sep 2008 00:15:12 +0200
+Message-ID: <48DEB06D.9080004@t-online.de>
+Date: Sun, 28 Sep 2008 00:15:09 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="tKW2IUtsqtDRztdT"
-Content-Disposition: inline
-In-Reply-To: <20080905165932.GC5625@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <E1Khct0-000813-8O@cvs.savannah.gnu.org>
+In-Reply-To: <E1Khct0-000813-8O@cvs.savannah.gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: Gl9Zo6ZAZhdrqXYbuFe8VGa4zVogxTPVOzOorB+KO2HLlnr-U5nfFFrIXY7bLoSZMk
+X-TOI-MSGID: cf0eeaef-2864-47e7-b15d-8e6277aba973
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Warning if grub.cfg not found
+Subject: Re: [1870] 2008-09-22  Bean -- Missing function call?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,76 +47,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Sep 2008 17:37:58 -0000
+X-List-Received-Date: Sat, 27 Sep 2008 22:15:19 -0000
+
+Bean wrote:
+> Revision: 1870
+>           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=1870
+> Author:   bean
+> Date:     2008-09-22 04:18:57 +0000 (Mon, 22 Sep 2008)
+>
+> Log Message:
+> -----------
+> 2008-09-22  Bean  <bean123ch@gmail.com>
+>
+> 	* fs/ntfs.c (grub_ntfs_iterate_dir): Fix a rare case where $BITMAP is
+> 	resident and in attribute list.
+>
+> 	* include/grub/ntfs.h (BMP_LEN): Removed.
+>
+> [...}
+> -	  if (read_data (at, cur_pos, bmp, 0, u32at (cur_pos, 0x28), 0, 0))
+> +          bitmap_len = ((is_resident) ? u32at (cur_pos, 0x10) :
+> +                        (cur_pos, 0x28));
+> +
+>   
 
 
---tKW2IUtsqtDRztdT
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Compiler warning "left-hand operand of comma expression has no effect" 
+suggests that a function/macro call is missing:
+
+           bitmap_len = ((is_resident) ? u32at (cur_pos, 0x10) :
+-                        (cur_pos, 0x28));
++                        u32at (cur_pos, 0x28));
 
 
 
-Hello,
+Christian
 
-I "recover" an old thread...
-
-Long time ago I was thinking in a better warning when Grub2 couldn't
-open grub.cfg file.
-
-I send attached a new patch for it (previous one was a bit incorrect,
-this one is shorter cleaner, showing the warning in a better place).
-
-Question: What should Grub do when Grub cannot open find fs.lst and
-command.lst?  I'm reading the code and in both cases it's doing nothing
-(no warning, etc.).
-
-In my understanding, if grub.cfg is missing probably it's a user error
-and we should warn the user. If user doesn't want a grub.cfg (??) user
-can have an empty grub.cfg.
-
-I also send the ChangeLog, just in case it's correct and we don't want
-anything else for fs.lst and command.lst:
-
--------
-2008-09-27  Carles Pina i Estany  <carles@pina.cat>
-	* normal/main.c (read_config_file): Warn the user when Grub
-	cannot open grub.cfg file.
--------
-	  
-Thanks,
-
-PS: if you want to test the patch, don't waste your time and remember
-that grub-mkrescue is generating a grub.cfg file with the modules! (I
-lost quite much time with it :-) )
-
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
-
---tKW2IUtsqtDRztdT
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="warning_grub.cfg.patch"
-
-Index: normal/main.c
-===================================================================
---- normal/main.c	(revision 1877)
-+++ normal/main.c	(working copy)
-@@ -230,7 +230,13 @@
-   /* Try to open the config file.  */
-   file = grub_file_open (config);
-   if (! file)
--    return 0;
-+    {
-+      grub_printf("Cannot open %s file\n",config);
-+      grub_print_error ();
-+      grub_printf("Falling back to the Grub console\n");
-+      grub_wait_after_message ();
-+      return 0;
-+    }
- 
-   grub_env_set_data_slot ("menu", newmenu);
- 
-
---tKW2IUtsqtDRztdT--
 
 
