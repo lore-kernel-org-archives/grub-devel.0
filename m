@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KjxTu-0002LV-Kk
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:42 -0400
+	id 1KjxZq-0004ov-Kf
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 10:48:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KjxTt-0002KG-3O
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:41 -0400
+	id 1KjxZp-0004oa-Hj
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:48:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KjxTr-0002JI-9u
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:40 -0400
-Received: from [199.232.76.173] (port=42884 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KjxTr-0002JE-6M
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:39 -0400
-Received: from fk-out-0910.google.com ([209.85.128.187]:31083)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1KjxTq-00013w-M6
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:39 -0400
-Received: by fk-out-0910.google.com with SMTP id 18so1684299fkq.10
-	for <grub-devel@gnu.org>; Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:mime-version:content-type;
-	bh=ZHNF74blrJ7t1t74lcGGiTGwHpLliCBmYgZLipIIdkw=;
-	b=QA1DNKLEE72ICoeWed3uyobbZ3BVMxfXtiB8lINLryVMo4IZoIHkztecUomfPQv6e5
-	chtw8/Hlncf9oti5F6vatHunrg3sB3ErtqS7RyocP08IiStfjlrHbtUQ/GJK+g1ghqSb
-	FGxTl9lr/IAVUp3/BkF9c8caGxZI5RJKI3Ix4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=kq8mrRjv5wB3UAuM0ZEES9VCW8oGlYN1ERh2Cy8/TeP6vH9BdIYSsZ/6/hH9ZD8ZFn
-	jz0kgIr47/3GXyzwkF78yIc/B4NOj5Xaw0/s0qV4qrYYm9KJCMCFwXkviNC1/HNI5FDM
-	V98jkNXziAoEPZaB3TIutovtR5dKKW5M5mdOM=
-Received: by 10.181.22.8 with SMTP id z8mr1772356bki.78.1222612956371;
-	Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
-Received: by 10.180.237.14 with HTTP; Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
-Message-ID: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
-Date: Mon, 29 Sep 2008 00:42:36 +1000
-From: "peter cros" <pxwpxw8@gmail.com>
-To: grub-devel@gnu.org
+	id 1KjxZm-0004o1-RE
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:48:49 -0400
+Received: from [199.232.76.173] (port=47539 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KjxZm-0004nu-Ma
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:48:46 -0400
+Received: from aybabtu.com ([69.60.117.155]:40298)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KjxZm-0004jd-Ex
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:48:46 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KjxMw-0007m2-7d
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:35:31 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KjxXs-0006qR-Aw
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:46:48 +0200
+Date: Sun, 28 Sep 2008 16:46:48 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080928144648.GB26133@thorin>
+References: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_24641_907616.1222612956360"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Bug-fix elf.c powerpc ieee1275
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Bug-fix elf.c powerpc ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,60 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2008 14:42:41 -0000
+X-List-Received-Date: Sun, 28 Sep 2008 14:48:49 -0000
 
-------=_Part_24641_907616.1222612956360
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Mon, Sep 29, 2008 at 12:42:36AM +1000, peter cros wrote:
+> Hi,
+> 
+> There is a bug in /kern/elf.c/ (target powerpc, platform ieee1275),
+> causing load linux to fail on my powerpc64 g5 and ibook g4 32bit.
+> 
+> Here is a diff of the fix I found necessary for rev 1878 (bug has existed in
+> previous versions).
+> 
+> It was a one liner -
+> 
+> diff -pu grubsvn/kern grubtry/kern/elf.c
+> ---------------------------------------------
+> --- grubsvn/kern/elf.c    2008-09-28 17:27:56.000000000 +1000
+> +++ grubtry/kern/elf.c    2008-09-28 23:16:38.000000000 +1000
+> @@ -234,7 +234,7 @@ grub_elf32_load (grub_elf_t _elf, grub_e
+> 
+>      if (load_hook && load_hook (phdr, &load_addr))
+>        return 1;
+> -    load_addr = phdr->p_paddr;
+> +/** pxwdebug - not required -  load_addr = phdr->p_paddr; **/
 
 Hi,
 
-There is a bug in /kern/elf.c/ (target powerpc, platform ieee1275),
-causing load linux to fail on my powerpc64 g5 and ibook g4 32bit.
+Thanks for pointing this out.  Unless someone understands your change,
+we'd need you to explain why this line isn't necessary, and why it was
+causing trouble.
 
-Here is a diff of the fix I found necessary for rev 1878 (bug has existed in
-previous versions).
+-- 
+Robert Millan
 
-It was a one liner -
-
-diff -pu grubsvn/kern grubtry/kern/elf.c
----------------------------------------------
---- grubsvn/kern/elf.c    2008-09-28 17:27:56.000000000 +1000
-+++ grubtry/kern/elf.c    2008-09-28 23:16:38.000000000 +1000
-@@ -234,7 +234,7 @@ grub_elf32_load (grub_elf_t _elf, grub_e
-
-     if (load_hook && load_hook (phdr, &load_addr))
-       return 1;
--    load_addr = phdr->p_paddr;
-+/** pxwdebug - not required -  load_addr = phdr->p_paddr; **/
-
-     if (load_addr < load_base)
-       load_base = load_addr;
-@@ -413,8 +413,7 @@ grub_elf64_load (grub_elf_t _elf, grub_e
-
-     if (load_hook && load_hook (phdr, &load_addr))
-       return 1;
--    load_addr = phdr->p_paddr;
--
-+/**pxwdebug - not required -     load_addr = phdr->p_paddr; **/
-     if (load_addr < load_base)
-       load_base = load_addr;
----------------------------------------------
-pcros.
-
-------=_Part_24641_907616.1222612956360
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<div dir="ltr">Hi, <br><br>There is a bug in /kern/elf.c/ (target powerpc, platform ieee1275),<br>causing load linux to fail on my powerpc64 g5 and ibook g4 32bit.<br><br>Here is a diff of the fix I found necessary for rev 1878 (bug has existed in previous versions).<br>
-<br>It was a one liner -<br><br>diff -pu grubsvn/kern grubtry/kern/elf.c <br>---------------------------------------------<br>--- grubsvn/kern/elf.c&nbsp;&nbsp;&nbsp; 2008-09-28 17:27:56.000000000 +1000<br>+++ grubtry/kern/elf.c&nbsp;&nbsp;&nbsp; 2008-09-28 23:16:38.000000000 +1000<br>
-@@ -234,7 +234,7 @@ grub_elf32_load (grub_elf_t _elf, grub_e<br>&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_hook &amp;&amp; load_hook (phdr, &amp;load_addr))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>-&nbsp;&nbsp;&nbsp; load_addr = phdr-&gt;p_paddr;<br>+/** pxwdebug - not required -&nbsp; load_addr = phdr-&gt;p_paddr; **/<br>
-&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_addr &lt; load_base)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; load_base = load_addr;<br>@@ -413,8 +413,7 @@ grub_elf64_load (grub_elf_t _elf, grub_e<br>&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_hook &amp;&amp; load_hook (phdr, &amp;load_addr))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>
--&nbsp;&nbsp;&nbsp; load_addr = phdr-&gt;p_paddr;<br>-<br>+/**pxwdebug - not required -&nbsp;&nbsp;&nbsp; &nbsp;load_addr = phdr-&gt;p_paddr; **/<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_addr &lt; load_base)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; load_base = load_addr;<br>---------------------------------------------<br>
-pcros.<br><br></div>
-
-------=_Part_24641_907616.1222612956360--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
