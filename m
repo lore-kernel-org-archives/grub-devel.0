@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kk2b4-0007c0-Df
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 16:10:26 -0400
+	id 1Kk40v-0003Sc-BA
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 17:41:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kk2b2-0007bh-AC
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:10:24 -0400
+	id 1Kk40t-0003Rz-Kd
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 17:41:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kk2b0-0007bJ-QC
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:10:23 -0400
-Received: from [199.232.76.173] (port=44229 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kk2b0-0007bG-LG
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:10:22 -0400
-Received: from aybabtu.com ([69.60.117.155]:57782)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Kk2az-0006ie-6R
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 16:10:21 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kk2O4-0003VQ-E7
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 21:57:01 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Kk2Yw-0005Rb-CU
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 22:08:14 +0200
-Date: Sun, 28 Sep 2008 22:08:14 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080928200814.GA20816@thorin>
+	id 1Kk40s-0003R5-0d
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 17:41:11 -0400
+Received: from [199.232.76.173] (port=56406 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kk40r-0003R2-Rj
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 17:41:09 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:39676
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1Kk40r-0004kG-AU
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 17:41:09 -0400
+Received: from pinux (60.61.221.87.dynamic.jazztel.es [87.221.61.60])
+	by mail.pina.cat (Postfix) with ESMTP id 88832288FBA1E
+	for <grub-devel@gnu.org>; Sun, 28 Sep 2008 23:41:03 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id 22F937C6C; Sun, 28 Sep 2008 23:41:02 +0200 (CEST)
+Date: Sun, 28 Sep 2008 23:41:02 +0200
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080928214102.GA5259@pina.cat>
+References: <20080823144313.GA24757@pina.cat> <20080830114315.GC16775@thorin>
+	<20080905165932.GC5625@pina.cat> <20080927173752.GA23044@pina.cat>
+	<20080928132626.GA23805@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: strange iso9660 bug
+In-Reply-To: <20080928132626.GA23805@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Warning if grub.cfg not found
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,33 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2008 20:10:24 -0000
+X-List-Received-Date: Sun, 28 Sep 2008 21:41:12 -0000
 
 
-Hi,
+Hello,
 
-I was having a look at this iso9660 image:
+On Sep/28/2008, Robert Millan wrote:
+> On Sat, Sep 27, 2008 at 07:37:52PM +0200, Carles Pina i Estany wrote:
+> > --- normal/main.c	(revision 1877)
+> > +++ normal/main.c	(working copy)
+> > @@ -230,7 +230,13 @@
+> >    /* Try to open the config file.  */
+> >    file = grub_file_open (config);
+> >    if (! file)
+> > -    return 0;
+> > +    {
+> 
+> This seems to include the possibility that file cannot be read simply because
+> it's not there.  Perhaps user intended so, and this shouldn't be reported as
+> an error.
 
-  http://syllable.info/Syllable-0.6.4-LiveCD-1.1.iso.bz2
+Do you mean that we could change:
++      grub_print_error ();
 
-and GRUB seems to behave strangely with it.  When its contents are listed by
-Linux, GRUB Legacy or isoinfo, you get a long list (the "real" data), but
-when they're listed by GRUB 2, you get a short list with only 3 files:
+by "grub_print_warning"?
 
-  - autorun.inf
-  - some *.ico file
-  - readme.txt
+Or the whole point (warn the user if file is not there) is incorrect?
 
-which are obviously aimed at MS-Windows users.
+If user doesn't want a grub.cfg, he/she could "touch grub.cfg" and
+that's all, no?
 
-I wonder if someone more knowledgeable than me about iso9660 has a clue on
-what's going on.
+If some user is miss-configuring Grub2 (pointing to an invalid device,
+partition, etc.) he will prefer to read "cannot find grub.cfg" than just
+see a shell (it's quite confusing, or it was for me when it happened :-)
+)
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
