@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kjx87-0007zD-6z
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 10:20:11 -0400
+	id 1KjxTu-0002LV-Kk
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kjx85-0007yQ-2k
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:20:09 -0400
+	id 1KjxTt-0002KG-3O
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kjx83-0007y6-84
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:20:08 -0400
-Received: from [199.232.76.173] (port=53117 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kjx83-0007y3-5K
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:20:07 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:57854)
+	id 1KjxTr-0002JI-9u
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:40 -0400
+Received: from [199.232.76.173] (port=42884 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KjxTr-0002JE-6M
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:39 -0400
+Received: from fk-out-0910.google.com ([209.85.128.187]:31083)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Kjx82-0001u8-EB
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:20:07 -0400
-Received: from [85.180.4.148] (e180004148.adsl.alicedsl.de [85.180.4.148])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1Kjx7n0kXy-0007fz; Sun, 28 Sep 2008 16:19:51 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080928133239.GB23805@thorin>
-References: <1222355826.4395.7.camel@fz.local> <20080928133239.GB23805@thorin>
-Content-Type: text/plain
-Date: Sun, 28 Sep 2008 16:19:50 +0200
-Message-Id: <1222611590.4086.0.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18qKlGyTL14Jx79+qG3vlxV1i33+Hk5Ne5tmMY
-	+dpvwUMp/AnzzQbtk6NBk8H3EOkv3HkQe3Rc/k0A5soAGwdK/F
-	bOqVKZdn5i+8R5Q5HyBjaTlMguFvUwd
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] treat multiple slashes like one for JFS
+	(envelope-from <pxwpxw8@gmail.com>) id 1KjxTq-00013w-M6
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 10:42:39 -0400
+Received: by fk-out-0910.google.com with SMTP id 18so1684299fkq.10
+	for <grub-devel@gnu.org>; Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=ZHNF74blrJ7t1t74lcGGiTGwHpLliCBmYgZLipIIdkw=;
+	b=QA1DNKLEE72ICoeWed3uyobbZ3BVMxfXtiB8lINLryVMo4IZoIHkztecUomfPQv6e5
+	chtw8/Hlncf9oti5F6vatHunrg3sB3ErtqS7RyocP08IiStfjlrHbtUQ/GJK+g1ghqSb
+	FGxTl9lr/IAVUp3/BkF9c8caGxZI5RJKI3Ix4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=kq8mrRjv5wB3UAuM0ZEES9VCW8oGlYN1ERh2Cy8/TeP6vH9BdIYSsZ/6/hH9ZD8ZFn
+	jz0kgIr47/3GXyzwkF78yIc/B4NOj5Xaw0/s0qV4qrYYm9KJCMCFwXkviNC1/HNI5FDM
+	V98jkNXziAoEPZaB3TIutovtR5dKKW5M5mdOM=
+Received: by 10.181.22.8 with SMTP id z8mr1772356bki.78.1222612956371;
+	Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
+Received: by 10.180.237.14 with HTTP; Sun, 28 Sep 2008 07:42:36 -0700 (PDT)
+Message-ID: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
+Date: Mon, 29 Sep 2008 00:42:36 +1000
+From: "peter cros" <pxwpxw8@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_24641_907616.1222612956360"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Bug-fix elf.c powerpc ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,33 +52,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2008 14:20:09 -0000
+X-List-Received-Date: Sun, 28 Sep 2008 14:42:41 -0000
 
-Am Sonntag, den 28.09.2008, 15:32 +0200 schrieb Robert Millan:
-> On Thu, Sep 25, 2008 at 05:17:06PM +0200, Felix Zielcke wrote:
-> > Here's a patch to handle things like //boot/// for JFS which doestn't do
-> > it currently but Linux does it.
-> > 
-> > This was already brought up 2004 but I wonder why this isn't included
-> > http://lists.gnu.org/archive/html/grub-devel/2004-08/msg00043.html
-> > 
-> > Probable this can be right now commited but as always I just want to be
-> > on the safe side.
-> 
-> Assuming you tested it works, I don't see anything wrong in the code.
+------=_Part_24641_907616.1222612956360
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Yep I tested it first :)
+Hi,
 
-> > +      while (*next == '/')
-> > +	{
-> > +	  next[0] = '\0';
-> > +	  next++;
-> > +	}
-> 
-> This seems to incorporate a one-liner of code from Tomas Ebenlendr, I'd
-> recommend to mention that in the changelog.
+There is a bug in /kern/elf.c/ (target powerpc, platform ieee1275),
+causing load linux to fail on my powerpc64 g5 and ibook g4 32bit.
 
-Ok commited with a hint that it's based on code from Tomas Ebenlendr.
+Here is a diff of the fix I found necessary for rev 1878 (bug has existed in
+previous versions).
 
+It was a one liner -
+
+diff -pu grubsvn/kern grubtry/kern/elf.c
+---------------------------------------------
+--- grubsvn/kern/elf.c    2008-09-28 17:27:56.000000000 +1000
++++ grubtry/kern/elf.c    2008-09-28 23:16:38.000000000 +1000
+@@ -234,7 +234,7 @@ grub_elf32_load (grub_elf_t _elf, grub_e
+
+     if (load_hook && load_hook (phdr, &load_addr))
+       return 1;
+-    load_addr = phdr->p_paddr;
++/** pxwdebug - not required -  load_addr = phdr->p_paddr; **/
+
+     if (load_addr < load_base)
+       load_base = load_addr;
+@@ -413,8 +413,7 @@ grub_elf64_load (grub_elf_t _elf, grub_e
+
+     if (load_hook && load_hook (phdr, &load_addr))
+       return 1;
+-    load_addr = phdr->p_paddr;
+-
++/**pxwdebug - not required -     load_addr = phdr->p_paddr; **/
+     if (load_addr < load_base)
+       load_base = load_addr;
+---------------------------------------------
+pcros.
+
+------=_Part_24641_907616.1222612956360
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div dir="ltr">Hi, <br><br>There is a bug in /kern/elf.c/ (target powerpc, platform ieee1275),<br>causing load linux to fail on my powerpc64 g5 and ibook g4 32bit.<br><br>Here is a diff of the fix I found necessary for rev 1878 (bug has existed in previous versions).<br>
+<br>It was a one liner -<br><br>diff -pu grubsvn/kern grubtry/kern/elf.c <br>---------------------------------------------<br>--- grubsvn/kern/elf.c&nbsp;&nbsp;&nbsp; 2008-09-28 17:27:56.000000000 +1000<br>+++ grubtry/kern/elf.c&nbsp;&nbsp;&nbsp; 2008-09-28 23:16:38.000000000 +1000<br>
+@@ -234,7 +234,7 @@ grub_elf32_load (grub_elf_t _elf, grub_e<br>&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_hook &amp;&amp; load_hook (phdr, &amp;load_addr))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>-&nbsp;&nbsp;&nbsp; load_addr = phdr-&gt;p_paddr;<br>+/** pxwdebug - not required -&nbsp; load_addr = phdr-&gt;p_paddr; **/<br>
+&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_addr &lt; load_base)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; load_base = load_addr;<br>@@ -413,8 +413,7 @@ grub_elf64_load (grub_elf_t _elf, grub_e<br>&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_hook &amp;&amp; load_hook (phdr, &amp;load_addr))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>
+-&nbsp;&nbsp;&nbsp; load_addr = phdr-&gt;p_paddr;<br>-<br>+/**pxwdebug - not required -&nbsp;&nbsp;&nbsp; &nbsp;load_addr = phdr-&gt;p_paddr; **/<br>&nbsp;&nbsp;&nbsp;&nbsp; if (load_addr &lt; load_base)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; load_base = load_addr;<br>---------------------------------------------<br>
+pcros.<br><br></div>
+
+------=_Part_24641_907616.1222612956360--
 
 
