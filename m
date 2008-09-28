@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KjwKB-0000ic-5o
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 09:28:35 -0400
+	id 1KjwQE-0003g5-Ay
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2008 09:34:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KjwK9-0000hO-NZ
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:28:33 -0400
+	id 1KjwQB-0003fH-Vx
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:34:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KjwK9-0000gW-0P
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:28:33 -0400
-Received: from [199.232.76.173] (port=39706 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KjwK8-0000gM-Sj
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:28:32 -0400
-Received: from aybabtu.com ([69.60.117.155]:40755)
+	id 1KjwQB-0003eW-8C
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:34:47 -0400
+Received: from [199.232.76.173] (port=44669 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KjwQB-0003eF-2k
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:34:47 -0400
+Received: from aybabtu.com ([69.60.117.155]:49804)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KjwK6-00079L-Mq
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:28:31 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KjwQA-0000Ki-Lu
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 09:34:46 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kjw7G-0007SQ-6J
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 15:15:16 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KjwDK-0007ZI-1p
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 15:21:32 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KjwI6-0006Cp-NI
-	for grub-devel@gnu.org; Sun, 28 Sep 2008 15:26:26 +0200
-Date: Sun, 28 Sep 2008 15:26:26 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KjwO7-0006GN-Rm
+	for grub-devel@gnu.org; Sun, 28 Sep 2008 15:32:39 +0200
+Date: Sun, 28 Sep 2008 15:32:39 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080928132626.GA23805@thorin>
-References: <20080823144313.GA24757@pina.cat> <20080830114315.GC16775@thorin>
-	<20080905165932.GC5625@pina.cat> <20080927173752.GA23044@pina.cat>
+Message-ID: <20080928133239.GB23805@thorin>
+References: <1222355826.4395.7.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20080927173752.GA23044@pina.cat>
+In-Reply-To: <1222355826.4395.7.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Warning if grub.cfg not found
+Subject: Re: [PATCH] treat multiple slashes like one for JFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,21 +50,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2008 13:28:34 -0000
+X-List-Received-Date: Sun, 28 Sep 2008 13:34:48 -0000
 
-On Sat, Sep 27, 2008 at 07:37:52PM +0200, Carles Pina i Estany wrote:
-> --- normal/main.c	(revision 1877)
-> +++ normal/main.c	(working copy)
-> @@ -230,7 +230,13 @@
->    /* Try to open the config file.  */
->    file = grub_file_open (config);
->    if (! file)
-> -    return 0;
-> +    {
+On Thu, Sep 25, 2008 at 05:17:06PM +0200, Felix Zielcke wrote:
+> Here's a patch to handle things like //boot/// for JFS which doestn't do
+> it currently but Linux does it.
+> 
+> This was already brought up 2004 but I wonder why this isn't included
+> http://lists.gnu.org/archive/html/grub-devel/2004-08/msg00043.html
+> 
+> Probable this can be right now commited but as always I just want to be
+> on the safe side.
 
-This seems to include the possibility that file cannot be read simply because
-it's not there.  Perhaps user intended so, and this shouldn't be reported as
-an error.
+Assuming you tested it works, I don't see anything wrong in the code.
+
+> +      while (*next == '/')
+> +	{
+> +	  next[0] = '\0';
+> +	  next++;
+> +	}
+
+This seems to incorporate a one-liner of code from Tomas Ebenlendr, I'd
+recommend to mention that in the changelog.
 
 -- 
 Robert Millan
