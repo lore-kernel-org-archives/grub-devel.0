@@ -1,35 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KkNSh-0006ag-1J
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2008 14:27:11 -0400
+	id 1KkNn3-0000KI-FE
+	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2008 14:48:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KkNSe-0006ZH-5H
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:27:08 -0400
+	id 1KkNn1-0000J9-Ow
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:48:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KkNSa-0006Xj-JF
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:27:06 -0400
-Received: from [199.232.76.173] (port=54771 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KkNSZ-0006Xb-Sp
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:27:03 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:42333 helo=jenni1.inet.fi)
+	id 1KkNmz-0000Hh-UX
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:48:11 -0400
+Received: from [199.232.76.173] (port=35695 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KkNmz-0000HS-IS
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:48:09 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:39505 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KkNSY-0000rK-Rl
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:27:03 -0400
-Received: from [127.0.0.1] (84.248.105.254) by jenni1.inet.fi (8.5.014)
-	id 48DA2BD70042D328 for grub-devel@gnu.org;
-	Mon, 29 Sep 2008 21:26:58 +0300
-Message-ID: <48E11DF2.3050804@nic.fi>
-Date: Mon, 29 Sep 2008 21:26:58 +0300
+	(envelope-from <chaac@nic.fi>) id 1KkNmz-0006oM-2r
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 14:48:09 -0400
+Received: from [127.0.0.1] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48DA2F0A0042D645 for grub-devel@gnu.org;
+	Mon, 29 Sep 2008 21:48:08 +0300
+Message-ID: <48E122E7.5060004@nic.fi>
+Date: Mon, 29 Sep 2008 21:48:07 +0300
 From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
 User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080928215812.GC5259@pina.cat>
-In-Reply-To: <20080928215812.GC5259@pina.cat>
+References: <20080926081627.GA8732@pina.cat>
+	<20080926083411.GA8845@pina.cat>	<1222427611.4210.1.camel@fz.local>
+	<20080926121909.GB9530@pina.cat>	<20080928133907.GC23805@thorin>
+	<20080928214954.GB5259@pina.cat> <20080929145911.GB12979@thorin>
+In-Reply-To: <20080929145911.GB12979@thorin>
 X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: Quoted-Printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Different keyborad layouts
+Subject: Re: localization of Grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,62 +45,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2008 18:27:08 -0000
+X-List-Received-Date: Mon, 29 Sep 2008 18:48:12 -0000
 
-Carles Pina i Estany wrote:
-> Hello,
+Robert Millan wrote:
+> On Sun, Sep 28, 2008 at 11:49:54PM +0200, Carles Pina i Estany wrote:
+>>>   - gettextise the util tools, so they can be translated as normal
+>>>   programs.
+>> ok! (I guess/hope that will be more "burocratic" work than new work)
 >=20
-> I was thinking how we could have different keyboard layouts and after
-> have some ideas I sent some emails to Robert about this topic (who had =
-some
-> better ideas :-) )
+> It _is_ technical work I think, but less fun than the other part :-/
 >=20
-> Let me to explain here some plan/design. I would like to research on it
-> after some weeks, but if we need some discussion we could have it befor=
-e
-> :-)
+>> I don't expect to have time until 22th October (aprox.). I have more
+>> interest in the second part (it's "newer") than first part, but first
+>> part has a practical and fast effects with (I think) less investment.
 >=20
-> (this is the result of some mails with Robert, so I'm copying/pasting a=
-nd
-> changing some things, if I'm wrong Robert correct me!)
->=20
-> Plan:
-> - in term/i386/pc/at_keyboard.c we could have something like this:
->=20
->   static char english_map[] =3D { x, x, x };
->   char *map =3D english_map;
+> The second part also builds on the first, to some extent.  I.e. if you =
+want
+> to test gettext support in GRUB itself, you need some strings to transl=
+ate,
+> and these are provided by the .mo files which are only built if the bui=
+ld
+> system supports that, etc.
 
-Explain this a bit more...
+Before you guy's go too deep in detail I would like to remind special
+requirements for graphical user interface related to localization.
 
-Remember that in some keyboard you need to press combos in order to
-generate some character. Like in Finnish keyboard you press alt-gr + e
-in order to generate euro sign (or alt-gr + 5). Also there are
-multi-keypress sequences like in order to make '^' this sign you have to
-press ctrl + '^' button and when released then press space. If you
-happen to press in example 'a' after ctrl + '^' key you get '=E2'. And I
-do not think this is the only keyboard with this feature. Also there is
-those dec input sequences like alt+number sequence. In example alt
-(pressed) + '6', '5' you get 'A'.
+You can't just printf stuff to screen in there. There has to be some
+changes in logic how information is presented to user. Currently there
+is lot of printf's in the code to display information and that is not
+going to be too pretty for graphical menu as we need to display some
+kind of console on event when there is something to be displayed.
 
-> - have a new module with different layouts and variable hook
->=20
-> - when user (or grub.cfg) change some variable (KEY_LAYOUT?), this modu=
-le would
-> redefine the term/i386/pc/at_keybord.c char *map to KEY_LAYOUT_map (es_=
-map,
-> de_map, etc.)
+Also try to think how different languages differentiate for displaying
+certain types of information. Here is some simple example. (Bear in mind
+if there are grammatical errors or typos or so :))
 
-I do not like the idea of using variable for this as it will most likely
-require loading of keymap definition form disk. So I would prefer somethi=
-ng:
+(eng) "See Figure 2 in page 14 for more details.' -> (fin) "Sivulla 14
+olevassa kuvassa 2 on enemm=E4n tietoa asiasta.'
 
-insmod keymap
-keymap /boot/grub/keyboard/fi
+Please notice difference in order of arguments in the languages.
 
-Also remember that you most likely want to play with scancodes when
-transcoding keysequences. I would propose that you convert those
-sequences to unicode so it would be easier to process. And if key is not
-possible to code as unicode then some kinda of keyevent with flag that
-this is eg. key up or something like that.
+Also there are some weird scripts that change order of characters. In
+example for some right-to-left scripts seem to have this feature. On
+example that I think belongs to this group is hebrew where they normally
+write from right-to-left, but for English (or foreign) texts are still
+visually correct.
+
+In example:
+"<native>This is native 1</native><english>2and this is
+English3</english><native>4, so weird.</native>"
+
+Would be something like:
+".rdiew os ,42and this is English31 evitan si sihT"
+
+So this subject really has more details than meets the eye in first sight=
+ :)
 
 
