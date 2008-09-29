@@ -1,56 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KkQZr-0002ma-7H
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2008 17:46:47 -0400
+	id 1KkRb9-0006h8-DN
+	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2008 18:52:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KkQZp-0002kP-A7
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 17:46:45 -0400
+	id 1KkRb5-0006cE-CQ
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 18:52:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KkQZn-0002k6-HO
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 17:46:44 -0400
-Received: from [199.232.76.173] (port=57141 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KkQZn-0002k3-C1
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 17:46:43 -0400
-Received: from fg-out-1718.google.com ([72.14.220.154]:58408)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KkQZn-0005Sk-1K
-	for grub-devel@gnu.org; Mon, 29 Sep 2008 17:46:43 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so1764341fgb.30
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2008 14:46:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=evLUJfEuGuIbw/7BmENICrBMB3yCwK7jErRJc38zqVg=;
-	b=g5Qm4W6lkXEhiGNy2EsBOJNU2dYgEEzBO88GW0z+sYekte0gSL0Hl5q1UqslOP4/ag
-	uFzmPmxwFeFklz3H+Tg9/seJa2stZq+TNMh82ATFt5/b2/2MRF5hiR74lIlIJEiA/DOK
-	HHvNe7peB6Hr4FFwWIXdbP+9uTzjFbCHd0F5k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=Q6Z9UnrPDB9wqODSWvMGdpby6A7YrcMjxQ6tCz+FZZwLQEManFEpzZkJqvStO+gK87
-	/QV38MQzEVaSoxq4kAHQ0smdytxVTsxber7eohLt43Cxw+0OMqi+lUj1qmCdFpnzEktj
-	QpS7350L06aarimj6xp1YdJeDufpGnmwhIhgU=
-Received: by 10.86.52.6 with SMTP id z6mr4863432fgz.18.1222724794408;
-	Mon, 29 Sep 2008 14:46:34 -0700 (PDT)
-Received: from ?192.168.1.100? (213.37.137.93.dyn.user.ono.com [213.37.137.93])
-	by mx.google.com with ESMTPS id 4sm1650978fgg.4.2008.09.29.14.46.33
-	(version=SSLv3 cipher=RC4-MD5); Mon, 29 Sep 2008 14:46:33 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	id 1KkRb3-0006ZD-0z
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 18:52:06 -0400
+Received: from [199.232.76.173] (port=44954 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KkRb2-0006Yi-Mp
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 18:52:04 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:32975
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1KkRb1-0006uA-Sk
+	for grub-devel@gnu.org; Mon, 29 Sep 2008 18:52:04 -0400
+Received: from pinux (60.61.221.87.dynamic.jazztel.es [87.221.61.60])
+	by mail.pina.cat (Postfix) with ESMTP id 9B5DF288F30C6
+	for <grub-devel@gnu.org>; Tue, 30 Sep 2008 00:51:58 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id 1F75631C; Tue, 30 Sep 2008 00:51:52 +0200 (CEST)
+Date: Tue, 30 Sep 2008 00:51:52 +0200
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48E122E7.5060004@nic.fi>
-References: <20080926081627.GA8732@pina.cat>
-	<20080926083411.GA8845@pina.cat>	<1222427611.4210.1.camel@fz.local>
-	<20080926121909.GB9530@pina.cat>	<20080928133907.GC23805@thorin>
-	<20080928214954.GB5259@pina.cat> <20080929145911.GB12979@thorin>
-	<48E122E7.5060004@nic.fi>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-bGAsY0JTOb45CwkiBm1S"
-Date: Mon, 29 Sep 2008 23:47:33 +0200
-Message-Id: <1222724853.25662.2.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: localization of Grub
+Message-ID: <20080929225152.GA13509@pina.cat>
+References: <20080928215812.GC5259@pina.cat> <48E11DF2.3050804@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <48E11DF2.3050804@nic.fi>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Different keyborad layouts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,102 +44,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2008 21:46:45 -0000
+X-List-Received-Date: Mon, 29 Sep 2008 22:52:08 -0000
 
 
---=-bGAsY0JTOb45CwkiBm1S
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-El lun, 29-09-2008 a las 21:48 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen escr=
-ibi=C3=B3:
-> Robert Millan wrote:
-> > On Sun, Sep 28, 2008 at 11:49:54PM +0200, Carles Pina i Estany wrote:
-> >>>   - gettextise the util tools, so they can be translated as normal
-> >>>   programs.
-> >> ok! (I guess/hope that will be more "burocratic" work than new work)
+On Sep/29/2008, Vesa J=E4=E4skel=E4inen wrote:
+> Carles Pina i Estany wrote:
+> > Hello,
 > >=20
-> > It _is_ technical work I think, but less fun than the other part :-/
+> > I was thinking how we could have different keyboard layouts and after
+> > have some ideas I sent some emails to Robert about this topic (who ha=
+d some
+> > better ideas :-) )
 > >=20
-> >> I don't expect to have time until 22th October (aprox.). I have more
-> >> interest in the second part (it's "newer") than first part, but first
-> >> part has a practical and fast effects with (I think) less investment.
+> > Let me to explain here some plan/design. I would like to research on =
+it
+> > after some weeks, but if we need some discussion we could have it bef=
+ore
+> > :-)
 > >=20
-> > The second part also builds on the first, to some extent.  I.e. if you =
-want
-> > to test gettext support in GRUB itself, you need some strings to transl=
-ate,
-> > and these are provided by the .mo files which are only built if the bui=
-ld
-> > system supports that, etc.
+> > (this is the result of some mails with Robert, so I'm copying/pasting=
+ and
+> > changing some things, if I'm wrong Robert correct me!)
+> >=20
+> > Plan:
+> > - in term/i386/pc/at_keyboard.c we could have something like this:
+> >=20
+> >   static char english_map[] =3D { x, x, x };
+> >   char *map =3D english_map;
 >=20
-> Before you guy's go too deep in detail I would like to remind special
-> requirements for graphical user interface related to localization.
+> Explain this a bit more...
 >=20
-> You can't just printf stuff to screen in there. There has to be some
-> changes in logic how information is presented to user. Currently there
-> is lot of printf's in the code to display information and that is not
-> going to be too pretty for graphical menu as we need to display some
-> kind of console on event when there is something to be displayed.
->=20
-> Also try to think how different languages differentiate for displaying
-> certain types of information. Here is some simple example. (Bear in mind
-> if there are grammatical errors or typos or so :))
->=20
-> (eng) "See Figure 2 in page 14 for more details.' -> (fin) "Sivulla 14
-> olevassa kuvassa 2 on enemm=C3=A4n tietoa asiasta.'
->=20
-> Please notice difference in order of arguments in the languages.
->=20
-> Also there are some weird scripts that change order of characters. In
-> example for some right-to-left scripts seem to have this feature. On
-> example that I think belongs to this group is hebrew where they normally
-> write from right-to-left, but for English (or foreign) texts are still
-> visually correct.
->=20
-> In example:
-> "<native>This is native 1</native><english>2and this is
-> English3</english><native>4, so weird.</native>"
->=20
-> Would be something like:
-> ".rdiew os ,42and this is English31 evitan si sihT"
->=20
-> So this subject really has more details than meets the eye in first sight=
- :)
->=20
-Well, no one proposed a full implementation of the Unicode bi-di
-algorithm, and I think such a complex feat goes way beyond the
-development power behind GRUB right now. However, gettext does allow for
-the changes in the argument order you are worried about. Thus, there
-should be no problem translating the interface to LTR languages for the
-time being.
+> Remember that in some keyboard you need to press combos in order to
+> generate some character. Like in Finnish keyboard you press alt-gr + e
+> in order to generate euro sign (or alt-gr + 5). Also there are
+> multi-keypress sequences like in order to make '^' this sign you have t=
+o
+> press ctrl + '^' button and when released then press space. If you
+> happen to press in example 'a' after ctrl + '^' key you get '=E2'. And =
+I
+> do not think this is the only keyboard with this feature. Also there is
+> those dec input sequences like alt+number sequence. In example alt
+> (pressed) + '6', '5' you get 'A'.
 
--Habbit
+Spanish one is similar (well, vowells are easier to pronunce ;-) )
 
---=-bGAsY0JTOb45CwkiBm1S
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+> > - have a new module with different layouts and variable hook
+> >=20
+> > - when user (or grub.cfg) change some variable (KEY_LAYOUT?), this mo=
+dule would
+> > redefine the term/i386/pc/at_keybord.c char *map to KEY_LAYOUT_map (e=
+s_map,
+> > de_map, etc.)
+>=20
+> I do not like the idea of using variable for this as it will most likel=
+y
+> require loading of keymap definition form disk. So I would prefer somet=
+hing:
+>=20
+> insmod keymap
+> keymap /boot/grub/keyboard/fi
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+from below problems (difficult to handle with the static char *map (that
+we currenty have) plus this idea from you, my understanding is that we
+should go having something like
+/usr/share/keymaps/i386/qwerty/fi.kmap.gz (change your layout and
+architecture, etc.)
 
-iQIVAwUASOFM9KSl+Fbdeo72AQKeMw//d6GgvBc9dMuKlAzEOvLN/kZg5PIWeAp8
-vP/ESbr9uKnS8FDAKsEQs4IYrM2ZjVgWhCY7rJyM5CrbNAvRbyZYkF5cWS+8Vr4D
-GiJxCQ57wpmN4jWJxKBpFjR2d+dep1cGE7fXE3wsZsK6xli+Zl3ua+vnVv5H1HoU
-FeMGcnDOVyKqhCR/ooRXzUcdbwQC+HTVluyddqh9Mk3N0eZMev1loNExS8HpgiLS
-XOWfNCebJ7au3MJhbMEc7zBrQVUzvmxZWrGnYW4YeD3GpVBAkUIKhrdRjbb5nGnZ
-4kAFEHZaCtOj9JN5qqP7vwYWQT0yoecZZ8NGMReN58z1PW+eDRevBtiCZ8/gqIjh
-2dbtMUnJm8ugXjJwhm+nexr5j1VzHASM3+/xts2L/Nb15IlWIlVpxfyBxpUrst+Q
-4SXviMNQje2q2SvS9we1s4IQvzjxBkwCi/vmgNqyjALEwHZIHjvWu9fKJu4b+U+h
-pgx8PxAbYtcUZXKDDWDlpBB7zebU7D9art0KZP8qKmkxSop2z/QbiC1cK3YfkSLo
-ljiyMg+bmDI7S5eduN+caXC4kjdQcfL5KPi0oDDYUZsSCya/g7heP8KMiUIun1Wa
-UBQhonArKnAeKw2dyYZZMDzUoh06VuIABW5bITCSaMYFs1syPj0MJ8GXgimPoJyi
-O40BcogEFgw=
-=9LSP
------END PGP SIGNATURE-----
+So, the layout is not an easy char *map but it's a definition inside a
+file. Maybe same one that Linux console?
 
---=-bGAsY0JTOb45CwkiBm1S--
+> Also remember that you most likely want to play with scancodes when
+> transcoding keysequences. I would propose that you convert those
+> sequences to unicode so it would be easier to process. And if key is no=
+t
+> possible to code as unicode then some kinda of keyevent with flag that
+> this is eg. key up or something like that.
 
+I take note.
+
+All this "a bit more complicated case" if we want full layout in Grub.
+Actually, what I miss in Grub is some characters like / ( ) =3D " ' < > :
+; . & (I don't write texts in Grub :)   )
+
+I mean, we could:
+a) do nothing (worst option?)
+
+b) parcial implementation (still using the char *map with different
+basic layouts)
+
+c) full implementation, like Linux console
+
+Do you have some strong opinion about what to do? I guess that c) is
+better, do we need it?
+
+Anyway, next days I will study how the Linux keymaps are working and are
+handled.
+
+--=20
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
