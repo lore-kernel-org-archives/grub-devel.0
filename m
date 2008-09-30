@@ -1,53 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KkaNt-0005Px-77
-	for mharc-grub-devel@gnu.org; Tue, 30 Sep 2008 04:15:05 -0400
+	id 1KkeRg-0001D2-Ci
+	for mharc-grub-devel@gnu.org; Tue, 30 Sep 2008 08:35:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KkaNq-0005Pr-H4
-	for grub-devel@gnu.org; Tue, 30 Sep 2008 04:15:02 -0400
+	id 1KkeRe-0001BG-F4
+	for grub-devel@gnu.org; Tue, 30 Sep 2008 08:35:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KkaNo-0005PI-KX
-	for grub-devel@gnu.org; Tue, 30 Sep 2008 04:15:01 -0400
-Received: from [199.232.76.173] (port=60221 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KkaNo-0005PF-EE
-	for grub-devel@gnu.org; Tue, 30 Sep 2008 04:15:00 -0400
-Received: from rv-out-0708.google.com ([209.85.198.242]:55482)
+	id 1KkeRc-00019n-Ks
+	for grub-devel@gnu.org; Tue, 30 Sep 2008 08:35:13 -0400
+Received: from [199.232.76.173] (port=44371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KkeRc-00019a-9C
+	for grub-devel@gnu.org; Tue, 30 Sep 2008 08:35:12 -0400
+Received: from mail.newtec.eu ([62.58.98.194]:1539)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KkaNo-0000RG-H5
-	for grub-devel@gnu.org; Tue, 30 Sep 2008 04:15:00 -0400
-Received: by rv-out-0708.google.com with SMTP id k29so2896025rvb.6
-	for <grub-devel@gnu.org>; Tue, 30 Sep 2008 01:14:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=lK2rVw9IFUEK9CUbL+CcE+v68Z/dly3NcWSjYXd8fA8=;
-	b=ejvLNUeozqIInq5vTsv8PUS4PVJgwJPKXwcB12er9hPYGCzdha7dqYiKMC/oo6hrVY
-	QAfFXNJ1Tm+ppF4dwkpn4onvIAiNapMdVV1B5jhVkjByziBba5+t5efxWw9NWFXkNzw9
-	E9P+FRePlj+YFqBGfEsCS6zA7z3SQUrTtG80o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=V76ixjRCHowfgbdMZ1B6tFnNtrC/KdWvb70L3gHOKxhzVjjKUfU5o2yvBNv9Gdu/qx
-	4M/hp2Lo9n4RI3RMEkz/YhrRbq6dqYeCntmxox/I/uv9AfaOZ14uG1UuG1cboYRKGrOB
-	+D4WwVeDf8Rm09kO6uMz42Q5Dhv5TsMmmUops=
-Received: by 10.114.196.1 with SMTP id t1mr7187584waf.80.1222762498787;
-	Tue, 30 Sep 2008 01:14:58 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 30 Sep 2008 01:14:58 -0700 (PDT)
-Message-ID: <ca0f59980809300114u71ba41f6pd2b9bd1e8d153b5d@mail.gmail.com>
-Date: Tue, 30 Sep 2008 16:14:58 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48f46e890809300026mc0b8febn9d1d349216c3f48a@mail.gmail.com>
+	(envelope-from <hans.lambermont@newtec.eu>) id 1KkeRb-0007zs-LX
+	for grub-devel@gnu.org; Tue, 30 Sep 2008 08:35:12 -0400
+Received: from (NEWTEC_CY.NEWTEC_CORP.NEWTEC_ROOT.newtec.be [192.168.1.209])
+	by scmgateway.newtec.be with smtp
+	id 7e89_37110b2a_8eec_11dd_8b1c_00188b32e08b;
+	Tue, 30 Sep 2008 14:35:10 +0200
+Received: from betur.newtec.eu ([192.168.210.209])
+	by mail.newtec.eu with ESMTP; Tue, 30 Sep 2008 14:34:51 +0200
+Received: from (unknown [192.168.210.209]) by scmgateway.newtec.be with smtp
+	id 7e56_2d7ba05c_8eec_11dd_ba4e_00188b32e08b;
+	Tue, 30 Sep 2008 14:34:51 +0200
+Received: from gagh (gagh.ehv.newtec.eu [192.168.210.140])
+	by betur.newtec.eu with ESMTP; Tue, 30 Sep 2008 14:34:41 +0200
+Received: by gagh (Postfix, from userid 1001)
+	id A64217EACE; Tue, 30 Sep 2008 14:34:36 +0200 (CEST)
+Date: Tue, 30 Sep 2008 14:34:36 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080930123436.GA8865@gagh.ehv.newtec.eu>
+References: <20080828111405.GD8224@gagh.ehv.newtec.eu>
+	<1219922711.4598.49.camel@fz.local>
+	<20080829090019.GA6721@gagh.ehv.newtec.eu>
+	<87wshzhkh7.fsf@xs4all.nl> <1220476513.21922.7.camel@fz.local>
+	<20080909130351.GB6969@gagh.ehv.newtec.eu>
+	<20080923082929.GA7205@gagh.ehv.newtec.eu>
+	<1222160281.4118.1.camel@fz.local> <20080924094517.GA6973@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
-	<20080928144648.GB26133@thorin>
-	<48f46e890809300026mc0b8febn9d1d349216c3f48a@mail.gmail.com>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Bug-fix elf.c powerpc ieee1275
+In-Reply-To: <20080924094517.GA6973@thorin>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+From: hans.lambermont@newtec.eu (Hans Lambermont)
+X-NAI-Spam-Score: 0
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub 1.96 svn 20080813 and circular lvm2 metadata
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,76 +59,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Sep 2008 08:15:02 -0000
+X-List-Received-Date: Tue, 30 Sep 2008 12:35:14 -0000
 
-On Tue, Sep 30, 2008 at 3:26 PM, peter cros <pxwpxw8@gmail.com> wrote:
-> The change was between svn version 1421 and 1509 which had bugfixes,
-> in grub_elf32_load, and  grub_elf64_load.
+Robert Millan wrote on 20080924:
 
-Hi,
+> On Tue, Sep 23, 2008 at 10:58:01AM +0200, Felix Zielcke wrote:
+>> Am Dienstag, den 23.09.2008, 10:29 +0200 schrieb Hans Lambermont:
+>>> The new patch was sent to the list 2 weeks ago.
+>>> (See http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00210.html )
+>>> Is there anything else that is needed ?
+>> For me personally it looks fine, but it would be good if Marco has a
+>> look over it and unfornatunately he doestn't have much free time now.
+> So let's put him in CC.
 
-The patch is for bsd loader, but it seems it uses the wrong method to
-change load address. This is the right patch:
+My email address I put in the changelog proposal will stop working soon, so
+here's a new one that'll last longer :
 
-2008-09-30  Bean  <bean123ch@gmail.com>
+This is intended for the Changelog :
 
-	* kern/elf.c (grub_elf32_load): Revert to previous code.
-	(grub_elf64_load): Likewise.
+2008-09-09  Hans Lambermont  <hans@lambermont.dyndns.org>
 
-	* loader/i386/bsd.c (grub_bsd_elf32_hook): Change return address.
+       * disk/lvm.c (grub_lvm_scan_device): Allocate buffer space for the
+       circular metadata worst case scenario. If the metadata is circular
+       then copy the wrap in place.
+       * include/grub/lvm.h: Add GRUB_LVM_MDA_HEADER_SIZE, from the LVM2
+       project lib/format_text/layout.h
+       Circular metadata bug found and patch debugged by
+       Jan Derk Gerlings  <jan.derk.gerlings@newtec.eu>
 
-diff --git a/kern/elf.c b/kern/elf.c
-index 2b1e223..8ddf9e5 100644
---- a/kern/elf.c
-+++ b/kern/elf.c
-@@ -232,9 +232,9 @@ grub_elf32_load (grub_elf_t _elf,
-grub_elf32_load_hook_t _load_hook,
-     if (phdr->p_type != PT_LOAD)
-       return 0;
+The address of Jan Derk will stop working too, I'll send an new one as
+soon as I have it.
 
-+    load_addr = phdr->p_paddr;
-     if (load_hook && load_hook (phdr, &load_addr))
-       return 1;
--    load_addr = phdr->p_paddr;
-
-     if (load_addr < load_base)
-       load_base = load_addr;
-@@ -411,9 +411,9 @@ grub_elf64_load (grub_elf_t _elf,
-grub_elf64_load_hook_t _load_hook,
-     if (phdr->p_type != PT_LOAD)
-       return 0;
-
-+    load_addr = phdr->p_paddr;
-     if (load_hook && load_hook (phdr, &load_addr))
-       return 1;
--    load_addr = phdr->p_paddr;
-
-     if (load_addr < load_base)
-       load_base = load_addr;
-diff --git a/loader/i386/bsd.c b/loader/i386/bsd.c
-index 4966afa..25d0f59 100644
---- a/loader/i386/bsd.c
-+++ b/loader/i386/bsd.c
-@@ -454,7 +454,7 @@ grub_bsd_load_aout (grub_file_t file)
- }
-
- static grub_err_t
--grub_bsd_elf32_hook (Elf32_Phdr * phdr, UNUSED grub_addr_t * addr)
-+grub_bsd_elf32_hook (Elf32_Phdr * phdr, grub_addr_t * addr)
- {
-   Elf32_Addr paddr;
-
-@@ -472,6 +472,8 @@ grub_bsd_elf32_hook (Elf32_Phdr * phdr, UNUSED
-grub_addr_t * addr)
-   if (paddr + phdr->p_memsz > kern_end)
-     kern_end = paddr + phdr->p_memsz;
-
-+  *addr = paddr;
-+
-   return GRUB_ERR_NONE;
- }
-
+regards,
+   Hans Lambermont
 -- 
-Bean
+Hans Lambermont, M.Sc.  -  Newtec  -  OS-Platform&VAS
+http://newtec.eu/    t:+31408519234    m:+31629064887
 
 
