@@ -1,48 +1,62 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Km9Bv-0004it-45
-	for mharc-grub-devel@gnu.org; Sat, 04 Oct 2008 11:37:11 -0400
+	id 1Km9QZ-0003mV-Pz
+	for mharc-grub-devel@gnu.org; Sat, 04 Oct 2008 11:52:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Km9Bt-0004iC-KN
-	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:37:09 -0400
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Km9Br-0004gs-T4
-	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:37:08 -0400
-Received: from [199.232.76.173] (port=39025 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Km9Br-0004gn-ON
-	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:37:07 -0400
-Received: from fk-out-0910.google.com ([209.85.128.184]:24377)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cbraid@gmail.com>) id 1Km8V0-0007gj-Jr
-	for grub-devel@gnu.org; Sat, 04 Oct 2008 10:52:51 -0400
-Received: by fk-out-0910.google.com with SMTP id 18so1520465fkq.10
-	for <grub-devel@gnu.org>; Sat, 04 Oct 2008 07:52:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:sender
-	:to:subject:mime-version:content-type:x-google-sender-auth;
-	bh=XrPacpfZ8bKGHmGSWJqXZmuYqihPBN6McQOLvtCh1js=;
-	b=ZYNEV/rPVY/o4hrGoagGOTjCnH/Ks7OSM0YbxEPQxjOMe3/wTf5IqKNrg7n7Ckb6U2
-	cQcR2gnZjpBBWJQY2MQn3KfuHUXDVgx3Td3SloVYNaPJRRkX8eT6XoqiY7k1uPMXdbvg
-	77+CtL9ikflhLFqFh8V6VVfpUnE5w/Eo1YXSU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:sender:to:subject:mime-version:content-type
-	:x-google-sender-auth;
-	b=PvN5sZ3KrqEPsvaD2/75wfcUpq4qSKH74I9/xWtAq6q441672fjiIcijUqT7y8zcOU
-	yevd+Yx7hZ0jUnRxaeq0IXH3akONYtMKQfz24j6EkU28EZaRXdbeJRWlK3LTvWKxx3Uu
-	z69HDtedatIBieDmhE6QgoscaUznNYhEkMqac=
-Received: by 10.180.239.7 with SMTP id m7mr1800303bkh.87.1223131967518;
-	Sat, 04 Oct 2008 07:52:47 -0700 (PDT)
-Received: by 10.181.15.13 with HTTP; Sat, 4 Oct 2008 07:52:47 -0700 (PDT)
-Message-ID: <a03a0f1a0810040752k5f779bferb95015a2f6e4c4b3@mail.gmail.com>
-Date: Sun, 5 Oct 2008 00:52:47 +1000
-From: "Cameron Braid" <cameron@braid.com.au>
-Sender: cbraid@gmail.com
-To: grub-devel@gnu.org
+	id 1Km9QY-0003lL-12
+	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:52:18 -0400
+Received: from [199.232.76.173] (port=35515 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Km9QX-0003kw-1m
+	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:52:17 -0400
+Received: from smtp.aircanopy.net ([66.160.208.25]:45849)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <unununium@aircanopy.net>) id 1Km9QW-00039F-9h
+	for grub-devel@gnu.org; Sat, 04 Oct 2008 11:52:16 -0400
+X-ASG-Debug-ID: 1223135533-7fdd00350000-Td4drV
+X-Barracuda-URL: http://66.160.208.25:8000/cgi-bin/mark.cgi
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172])
+	by smtp.aircanopy.net (Spam Firewall) with ESMTP id 0A06D802E21
+	for <grub-devel@gnu.org>; Sat,  4 Oct 2008 10:52:13 -0500 (CDT)
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172]) by
+	smtp.aircanopy.net with ESMTP id ubH7hCTk8sGaOGaT for
+	<grub-devel@gnu.org>; Sat, 04 Oct 2008 10:52:13 -0500 (CDT)
+Received: from localhost (localhost [127.0.0.1])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id EE0BB1D9F7
+	for <grub-devel@gnu.org>; Sat,  4 Oct 2008 10:52:13 -0500 (CDT)
+X-Virus-Scanned: amavisd-new at 
+X-Spam-Score: -2.914
+Received: from aczmr1.aircanopy.net ([127.0.0.1])
+	by localhost (aczmr1.aircanopy.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id ZeomcMGYO7lf for <grub-devel@gnu.org>;
+	Sat,  4 Oct 2008 10:52:13 -0500 (CDT)
+Received: from aczmb1.aircanopy.net (aczmb1.aircanopy.net [66.160.208.170])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id 668351D9CF
+	for <grub-devel@gnu.org>; Sat,  4 Oct 2008 10:52:13 -0500 (CDT)
+Date: Sat, 4 Oct 2008 10:52:13 -0500 (CDT)
+From: Andy Goth <unununium@aircanopy.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <1191751462.32701223135533223.JavaMail.root@aczmb1>
+In-Reply-To: <a03a0f1a0810040752k5f779bferb95015a2f6e4c4b3@mail.gmail.com>
+X-ASG-Orig-Subj: Re: grub2 /boot on lvm on ubuntu - incorrect magic number
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_33371_17062011.1223131967504"
-X-Google-Sender-Auth: 341cb79c2b93dbb3
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub2 /boot on lvm on ubuntu - incorrect magic number
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [66.160.219.98]
+X-Mailer: Zimbra 5.0.8_GA_2462.SLES10_64 (ZimbraWebClient - FF2.0
+	(Linux)/5.0.8_GA_2462.SLES10_64)
+X-Barracuda-Connect: aczmr1.aircanopy.net[66.160.208.172]
+X-Barracuda-Start-Time: 1223135534
+X-Barracuda-Virus-Scanned: by Aircanopy Spam Firewall at aircanopy.net
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
+	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=9.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.1.7224
+	Rule breakdown below
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: grub2 /boot on lvm on ubuntu - incorrect magic number
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,75 +69,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Oct 2008 15:37:10 -0000
+X-List-Received-Date: Sat, 04 Oct 2008 15:52:18 -0000
 
-------=_Part_33371_17062011.1223131967504
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+"Cameron Braid" <cameron@braid.com.au> wrote:
+> I found that grub-install exists after the "grub-probe" command is
+> unable to resolve a filesystem for this device. So, I ran the same
+> probe command with the verbosity increased. see attached
+> grub-probe.txt
 
-I have the following setup
+The attachment seems to be missing.
 
-* ubuntu hardy on amd64
-* grub2 from subversion trunk r1885
-* root partition is a lvm device (/dev/mapper/Ubuntu-hardy64)
-* /boot is a folder on the root filesystem
-* /dev/sdd is one of the hard drives in the physical volume
-* the /boot/grub/device.map contains an entry for all of my hard drives
-
-when running grub-install I get the following error :
-
-beast:grub2$ sudo grub-install /dev/sdd
-error: Unknown metadata header
-error: Unknown metadata header
-grub-probe: error: no mapping exists for `Ubuntu-hardy64'
-Auto-detection of a filesystem module failed.
-Please specify the module with the option `--modules' explicitly.
-
-I found that grub-install exists after the "grub-probe" command is unable to
-resolve a filesystem for this device.  So, I ran the same probe command with
-the verbosity increased. see attached grub-probe.txt
-
-This didn't really show up anything, so I modified lvm.c to tell me if it
-was the version or the magic number that was wrong.  It was the magic
-number.
-
-I am not a C programmer, but fezie on #grub was able to help me print out
-what my actual magic number is :
-
-grub_util_info("magic =
-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX",mdah->magic[0],mdah->magic[1],mdah->magic[2],mdah->magic[3],mdah->magic[4],mdah->magic[5],mdah->magic[6],mdah->magic[7],mdah->magic[8],mdah->magic[9],mdah->magic[10],mdah->magic[11],mdah->magic[12],mdah->magic[13],mdah->magic[14],mdah->magic[15]);
-
-which produces : 61-20-7B-0A-69-64-20-3D-20-22-32-43-39-54-54-4C
-
-which obviously doesn't match GRUB_LVM_FMTT_VERSION (in hex :
-20-4C-56-4D-32-20-78-5B-35-41-25-72-30-4E-2A-3E - fezie ran the same code on
-his debian amd64 box)
-
-So, my magic number is wrong.
-
-Is this an issue with ubuntu's LVM, or an issue with my LVM device ?
-
-Is there a tool to fix this, or can grub2 work around it ?
-
-Cheers,
-
-Cameron
-
-------=_Part_33371_17062011.1223131967504
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<div dir="ltr">I have the following setup<br><br>* ubuntu hardy on amd64<br>* grub2 from subversion trunk r1885<br>* root partition is a lvm device (/dev/mapper/Ubuntu-hardy64)<br>* /boot is a folder on the root filesystem<br>
-* /dev/sdd is one of the hard drives in the physical volume<br>* the /boot/grub/device.map contains an entry for all of my hard drives<br><br>when running grub-install I get the following error :<br><br>beast:grub2$ sudo grub-install /dev/sdd<br>
-error: Unknown metadata header<br>error: Unknown metadata header<br>grub-probe: error: no mapping exists for `Ubuntu-hardy64&#39;<br>Auto-detection of a filesystem module failed.<br>Please specify the module with the option `--modules&#39; explicitly.<br>
-<br>I found that grub-install exists after the &quot;grub-probe&quot; command is unable to resolve a filesystem for this device.&nbsp; So, I ran the same probe command with the verbosity increased. see attached grub-probe.txt <br>
-<br>This didn&#39;t really show up anything, so I modified lvm.c to tell me if it was the version or the magic number that was wrong.&nbsp; It was the magic number.<br><br>I am not a C programmer, but fezie on #grub was able to help me print out what my actual magic number is :<br>
-<br>grub_util_info(&quot;magic = %hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX-%hhX&quot;,mdah-&gt;magic[0],mdah-&gt;magic[1],mdah-&gt;magic[2],mdah-&gt;magic[3],mdah-&gt;magic[4],mdah-&gt;magic[5],mdah-&gt;magic[6],mdah-&gt;magic[7],mdah-&gt;magic[8],mdah-&gt;magic[9],mdah-&gt;magic[10],mdah-&gt;magic[11],mdah-&gt;magic[12],mdah-&gt;magic[13],mdah-&gt;magic[14],mdah-&gt;magic[15]);<br>
-<br>which produces : 61-20-7B-0A-69-64-20-3D-20-22-32-43-39-54-54-4C<br><br>which obviously doesn&#39;t match GRUB_LVM_FMTT_VERSION (in hex : 20-4C-56-4D-32-20-78-5B-35-41-25-72-30-4E-2A-3E - fezie ran the same code on his debian amd64 box)<br>
-<br>So, my magic number is wrong.<br><br>Is this an issue with ubuntu&#39;s LVM, or an issue with my LVM device ?<br><br>Is there a tool to fix this, or can grub2 work around it ?<br><br>Cheers,<br><br>Cameron<br></div>
-
-------=_Part_33371_17062011.1223131967504--
+-- 
+Andy Goth | http://andy.junkdrome.org/
+unununium@{aircanopy.net,openverse.com}
 
 
