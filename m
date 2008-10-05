@@ -1,45 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KmWIW-0003Yg-B1
-	for mharc-grub-devel@gnu.org; Sun, 05 Oct 2008 12:17:32 -0400
+	id 1KmZ6z-0008K9-Iq
+	for mharc-grub-devel@gnu.org; Sun, 05 Oct 2008 15:17:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KmWIU-0003Wf-2s
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 12:17:30 -0400
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KmWIT-0003WM-BI
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 12:17:29 -0400
-Received: from [199.232.76.173] (port=40552 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KmWIT-0003WJ-7Y
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 12:17:29 -0400
-Received: from gateway02.websitewelcome.com ([74.52.222.226]:43298)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KmWIT-0004a2-2I
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 12:17:29 -0400
-Received: (qmail 11747 invoked from network); 5 Oct 2008 16:33:42 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway02.websitewelcome.com with SMTP; 5 Oct 2008 16:33:42 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:54969
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KmWIP-00049k-B3
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 11:17:25 -0500
-Date: Sun, 5 Oct 2008 09:16:59 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20081005091659.78e70113@gibibit.com>
-In-Reply-To: <48E88038.6090201@nic.fi>
-References: <20080830235833.3b29b3c2@gamma.lan>
-	<20081004214328.57e8f709@gibibit.com> <48E88038.6090201@nic.fi>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/Q.El0upi1lh16uOfEZn/Mvs";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	id 1KmZ6x-0008I7-4v
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:17:47 -0400
+Received: from [199.232.76.173] (port=44466 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KmZ6v-0008Hb-Md
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:17:45 -0400
+Received: from smtp.aircanopy.net ([66.160.208.25]:43492)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <unununium@aircanopy.net>) id 1KmZ6v-0002kI-Cx
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:17:45 -0400
+X-ASG-Debug-ID: 1223234262-2c0b00190000-Td4drV
+X-Barracuda-URL: http://66.160.208.25:8000/cgi-bin/mark.cgi
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172])
+	by smtp.aircanopy.net (Spam Firewall) with ESMTP id A01A88774BA
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:17:42 -0500 (CDT)
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172]) by
+	smtp.aircanopy.net with ESMTP id 9VL1jbM87gXidNEf for
+	<grub-devel@gnu.org>; Sun, 05 Oct 2008 14:17:42 -0500 (CDT)
+Received: from localhost (localhost [127.0.0.1])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id 8C5301D9FA
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:17:42 -0500 (CDT)
+X-Virus-Scanned: amavisd-new at 
+X-Spam-Score: -1.609
+Received: from aczmr1.aircanopy.net ([127.0.0.1])
+	by localhost (aczmr1.aircanopy.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id uQoiZ22mPvaT for <grub-devel@gnu.org>;
+	Sun,  5 Oct 2008 14:17:42 -0500 (CDT)
+Received: from aczmb1.aircanopy.net (aczmb1.aircanopy.net [66.160.208.170])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id 3405E18258
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:17:42 -0500 (CDT)
+Date: Sun, 5 Oct 2008 14:17:42 -0500 (CDT)
+From: Andy Goth <unununium@aircanopy.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <1454803125.39941223234262084.JavaMail.root@aczmb1>
+In-Reply-To: <1745824252.39921223234235570.JavaMail.root@aczmb1>
+X-ASG-Orig-Subj: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [66.160.219.98]
+X-Mailer: Zimbra 5.0.8_GA_2462.SLES10_64 (ZimbraWebClient - FF2.0
+	(Linux)/5.0.8_GA_2462.SLES10_64)
+X-Barracuda-Connect: aczmr1.aircanopy.net[66.160.208.172]
+X-Barracuda-Start-Time: 1223234262
+X-Barracuda-Virus-Scanned: by Aircanopy Spam Firewall at aircanopy.net
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
+	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=9.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.1.7322
+	Rule breakdown below
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
 Subject: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,98 +69,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Oct 2008 16:17:30 -0000
+X-List-Received-Date: Sun, 05 Oct 2008 19:17:47 -0000
 
---Sig_/Q.El0upi1lh16uOfEZn/Mvs
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+"Colin D Bennett" <colin@gibibit.com> wrote:
+> However, in double buffered mode the last rendered frame might 
+> not be in the back buffer after calling swap_buffers, depending 
+> on the double buffering strategy selected at runtime:
+> 
+> 1. page flipping is in use
+> 2. back buffer is in main memory
 
-On Sun, 05 Oct 2008 11:52:08 +0300
-Vesa J____skel__inen <chaac@nic.fi> wrote:
+With a little bookkeeping you can avoid having to redraw the whole screen.  Here are some strategies:
 
-> Colin D Bennett wrote:
-> > Clean patch against trunk SVN revision 1885.
-> >=20
-> > Regards,
-> > Colin
->=20
-> Thanks for the re-base.
->=20
-> In your opinion how should rendering of double buffered screen be
-> different from single buffered?
->=20
-> Eg. who is responsible to handle those differences?
->=20
-> Thanks,
-> Vesa J__skel_inen
+(double buffering with page flipping and drawing to main memory)
 
-Generally, the client code should (IMO) do the following, which will
-work for both a double-buffered and a non-double-buffered video mode:
-(by 'client', I mean the code that is using the video API)
+Draw to a buffer in main memory.  Maintain a list of changed regions.  This is your list of dirty rectangles.  After completing a frame, blit the dirty rectangles to the page that's about to get flipped into view.  Age all dirty rectangles by one frame, and remove all dirty rectangles that were previously aged.  If the dirty rectangle list gets too long, just blit the whole screen.  Clever algorithms can combine dirty rectangles to save memory.
 
-  // Render the graphical elements to the back buffer.
-  grub_video_fill_rect (...);
-  grub_video_draw_string (...);
-  grub_video_blit_bitmap (...);
-  // Make the back buffer contents visible.
-  grub_video_swap_buffers ();    // NOP in single buffered mode
+(double buffering with page flipping without drawing to main memory)
 
-For double buffered mode, this properly renders the graphics using
-double buffering.  For non double buffered mode, the "back buffer" and
-the "front buffer" are one and the same, and the 'swap_buffers'
-operation does nothing.
+Draw to the back buffer, and maintain a dirty rectangle list.  Immediately after vertical retrace start, flip pages, and blit the dirty rectangles to the new back buffer from the (now being displayed) old back buffer.  Empty the dirty rectangle list.
 
-I think the main difference between rendering to a single buffered
-versus a double buffered screen is the fact that when rendering using
-single buffering, the client code can update only the changed parts of
-the screen, but for double buffering it must update the whole screen.
+(double buffering without page flipping)
 
-In single buffered mode, you can incrementally modify the video memory
-contents based on the last rendered frame.  However, in double buffered
-mode the last rendered frame might not be in the back buffer after
-calling swap_buffers, depending on the double buffering strategy
-selected at runtime:
+Draw to a buffer in main memory, and maintain a dirty rectangle list.  During vertical retrace, blit the dirty rectangles to VRAM.  Empty the dirty rectangle list.
 
-1. when page flipping is in use, the back buffer will contain the
-   contents of the screen before the *prior* call to swap_buffers.
+(single buffering with minimal shearing)
 
-2. when the back buffer is in main memory (the blit strategy), the back
-   buffer will actually retain its contents after swap_buffers, since
-   the buffers cannot actually be swapped (thus perhaps the
-   'swap_buffers' name is not the most accurate description of the
-   essence of this function, but it gets the general message across).
+Draw to VRAM.  Wait for the start of vertical retrace before drawing.  Hopefully all drawing can complete before the monitor gets repainted.
 
-In the gfxmenu code, I decided that, at least to start with, to always
-render complete frames on the screen.  In this way, the code functions
-properly whether or not double buffering is in use, and it is kept
-simple.  This worked well for the menu screen, and has good performance
-in my tests even on my 1 GHz VIA C3 machine.  I figure that it's more
-important to get it working properly, and then optimize the
-performance later where it might be needed.
+(single buffering)
 
-The main current performance problem lies in the way that the gfxterm
-works when embedded in the double buffered gfxmenu screen. It is causing
-a full screen redraw every time a character or a string is changed on
-the terminal. I've thought about this a lot in the past and I don't
-have a simple answer, though I have a lot of ideas (switch to single
-buffering temporarily (--), pre-render a bitmap of the rest of
-the screen (-), coalesce updates to the gfxterm (++), ...).
+Draw to VRAM.
 
-Regards,
-Colin
+Disclaimer: I don't actually know what you're trying to do (plain text, drop shadows, animation, 3D graphics... no clue), so the stuff I suggest might be overkill.  Nevertheless, I hope it is helpful.
 
---Sig_/Q.El0upi1lh16uOfEZn/Mvs
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkjo6H8ACgkQokx8fzcGbYcVhgCfXXQ+QW4wUdud5FAWTQsZtFy8
-9BYAoJNpvhv5zaHk1W/DMmjdjmpOb6yO
-=VkUY
------END PGP SIGNATURE-----
-
---Sig_/Q.El0upi1lh16uOfEZn/Mvs--
+-- 
+Andy Goth | http://andy.junkdrome.org/
+unununium@{aircanopy.net,openverse.com}
 
 
