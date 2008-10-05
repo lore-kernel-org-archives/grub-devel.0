@@ -1,45 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KmZaA-0004ab-85
-	for mharc-grub-devel@gnu.org; Sun, 05 Oct 2008 15:47:58 -0400
+	id 1KmZjJ-0008NU-TI
+	for mharc-grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KmZa9-0004ZM-06
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:47:57 -0400
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KmZa8-0004YK-7K
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:47:56 -0400
-Received: from [199.232.76.173] (port=58305 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KmZa7-0004YC-Pq
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:47:55 -0400
-Received: from gateway01.websitewelcome.com ([69.41.242.19]:34126)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KmZa7-0000Cm-6t
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:47:55 -0400
-Received: (qmail 22151 invoked from network); 5 Oct 2008 20:05:16 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway01.websitewelcome.com with SMTP; 5 Oct 2008 20:05:16 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:52374
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KmZa1-0001FP-7a
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 14:47:49 -0500
-Date: Sun, 5 Oct 2008 12:47:23 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20081005124723.56912905@gibibit.com>
-In-Reply-To: <1454803125.39941223234262084.JavaMail.root@aczmb1>
-References: <1745824252.39921223234235570.JavaMail.root@aczmb1>
-	<1454803125.39941223234262084.JavaMail.root@aczmb1>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/sVsrw+k=nZorAg+u1vdIrFl";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	id 1KmZjH-0008NF-VR
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:24 -0400
+Received: from [199.232.76.173] (port=32910 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KmZjH-0008Mz-Hw
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:23 -0400
+Received: from smtp.aircanopy.net ([66.160.208.25]:44525)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <unununium@aircanopy.net>) id 1KmZjG-0004Jn-UC
+	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:23 -0400
+X-ASG-Debug-ID: 1223236640-31b002870000-Td4drV
+X-Barracuda-URL: http://66.160.208.25:8000/cgi-bin/mark.cgi
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172])
+	by smtp.aircanopy.net (Spam Firewall) with ESMTP id 21F4E8775BC
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:21 -0500 (CDT)
+Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172]) by
+	smtp.aircanopy.net with ESMTP id AdVs78E3nZFII18G for
+	<grub-devel@gnu.org>; Sun, 05 Oct 2008 14:57:20 -0500 (CDT)
+Received: from localhost (localhost [127.0.0.1])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id 8B1F51D9FA
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
+X-Virus-Scanned: amavisd-new at 
+X-Spam-Score: -2.339
+Received: from aczmr1.aircanopy.net ([127.0.0.1])
+	by localhost (aczmr1.aircanopy.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 6QxC7ESuuVZT for <grub-devel@gnu.org>;
+	Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
+Received: from aczmb1.aircanopy.net (aczmb1.aircanopy.net [66.160.208.170])
+	by aczmr1.aircanopy.net (Postfix) with ESMTP id 1CD3318258
+	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
+Date: Sun, 5 Oct 2008 14:57:20 -0500 (CDT)
+From: Andy Goth <unununium@aircanopy.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <777113540.40311223236640078.JavaMail.root@aczmb1>
+In-Reply-To: <20081005124723.56912905@gibibit.com>
+X-ASG-Orig-Subj: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [66.160.219.98]
+X-Mailer: Zimbra 5.0.8_GA_2462.SLES10_64 (ZimbraWebClient - FF2.0
+	(Linux)/5.0.8_GA_2462.SLES10_64)
+X-Barracuda-Connect: aczmr1.aircanopy.net[66.160.208.172]
+X-Barracuda-Start-Time: 1223236641
+X-Barracuda-Virus-Scanned: by Aircanopy Spam Firewall at aircanopy.net
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
+	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=9.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.1.7323
+	Rule breakdown below
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
 Subject: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,86 +69,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Oct 2008 19:47:57 -0000
+X-List-Received-Date: Sun, 05 Oct 2008 19:57:24 -0000
 
---Sig_/sVsrw+k=nZorAg+u1vdIrFl
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+"Colin D Bennett" <colin@gibibit.com> wrote:
+> First make it work, then make it rock.
 
-On Sun, 5 Oct 2008 14:17:42 -0500 (CDT)
-Andy Goth <unununium@aircanopy.net> wrote:
+I certainly do appreciate that, but...
 
-> "Colin D Bennett" <colin@gibibit.com> wrote:
-> > However, in double buffered mode the last rendered frame might=20
-> > not be in the back buffer after calling swap_buffers, depending=20
-> > on the double buffering strategy selected at runtime:
-> >=20
-> > 1. page flipping is in use
-> > 2. back buffer is in main memory
->=20
-> With a little bookkeeping you can avoid having to redraw the whole
-> screen.  Here are some strategies:
->=20
-> (double buffering with page flipping and drawing to main memory)
->=20
-> Draw to a buffer in main memory.  Maintain a list of changed
-> regions.  This is your list of dirty rectangles.  After completing a
-> frame, blit the dirty rectangles to the page that's about to get
-> flipped into view.  Age all dirty rectangles by one frame, and remove
-> all dirty rectangles that were previously aged.  If the dirty
-> rectangle list gets too long, just blit the whole screen.  Clever
-> algorithms can combine dirty rectangles to save memory.
->=20
-> (double buffering with page flipping without drawing to main memory)
->=20
-> Draw to the back buffer, and maintain a dirty rectangle list.
-> Immediately after vertical retrace start, flip pages, and blit the
-> dirty rectangles to the new back buffer from the (now being
-> displayed) old back buffer.  Empty the dirty rectangle list.
->=20
-> (double buffering without page flipping)
->=20
-> Draw to a buffer in main memory, and maintain a dirty rectangle
-> list.  During vertical retrace, blit the dirty rectangles to VRAM.
-> Empty the dirty rectangle list.
->=20
-> (single buffering with minimal shearing)
->=20
-> Draw to VRAM.  Wait for the start of vertical retrace before
-> drawing.  Hopefully all drawing can complete before the monitor gets
-> repainted.
->=20
-> (single buffering)
->=20
-> Draw to VRAM.
->=20
-> Disclaimer: I don't actually know what you're trying to do (plain
-> text, drop shadows, animation, 3D graphics... no clue), so the stuff
-> I suggest might be overkill.  Nevertheless, I hope it is helpful.
+> my plan is to avoid complicated dirty-region repaint strategies 
+> at first.
 
-Thanks for the ideas.  Also, I know it is possible to write code that
-is optimal for each case, my plan is to avoid complicated dirty-region
-repaint strategies at first.  ("First make it work, then make it
-rock.")  After everything is working, then we can profile and do
-performance optimization.  After everything is functioning and
-performance bottlenecks are identified, then we can perhaps use some
-techniques like you suggest.
+Requiring full-screen repaints is an architectural design that might need rework to undo later.  Or might not, depending on how you implement it.  The interim approach you choose now should be informed by foresight.
 
-Thanks,
-Colin
+Full-screen repaint approach that will require rework later:
 
---Sig_/sVsrw+k=nZorAg+u1vdIrFl
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+- One function draws everything in sequence.  It gets called every frame.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+Full-screen repaint approach that will be easy to integrate into a partial update scheme:
 
-iEYEARECAAYFAkjpGdAACgkQokx8fzcGbYdmvACgldYKypvL4yTOY1yfoe+mPJwX
-bc0An3QWMtQ9wtRwq3KMZ+1c1kUnm4lm
-=Pxac
------END PGP SIGNATURE-----
+- A separate function exists for drawing each logical unit of the screen.
+- Every frame, one function calls all the separate functions in sequence.
 
---Sig_/sVsrw+k=nZorAg+u1vdIrFl--
+Or something like that.
+
+-- 
+Andy Goth | http://andy.junkdrome.org/
+unununium@{aircanopy.net,openverse.com}
 
 
