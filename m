@@ -1,61 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KmZjJ-0008NU-TI
-	for mharc-grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:25 -0400
+	id 1KmvM2-0003hk-5c
+	for mharc-grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KmZjH-0008NF-VR
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:24 -0400
-Received: from [199.232.76.173] (port=32910 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KmZjH-0008Mz-Hw
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:23 -0400
-Received: from smtp.aircanopy.net ([66.160.208.25]:44525)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <unununium@aircanopy.net>) id 1KmZjG-0004Jn-UC
-	for grub-devel@gnu.org; Sun, 05 Oct 2008 15:57:23 -0400
-X-ASG-Debug-ID: 1223236640-31b002870000-Td4drV
-X-Barracuda-URL: http://66.160.208.25:8000/cgi-bin/mark.cgi
-Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172])
-	by smtp.aircanopy.net (Spam Firewall) with ESMTP id 21F4E8775BC
-	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:21 -0500 (CDT)
-Received: from aczmr1.aircanopy.net (aczmr1.aircanopy.net [66.160.208.172]) by
-	smtp.aircanopy.net with ESMTP id AdVs78E3nZFII18G for
-	<grub-devel@gnu.org>; Sun, 05 Oct 2008 14:57:20 -0500 (CDT)
-Received: from localhost (localhost [127.0.0.1])
-	by aczmr1.aircanopy.net (Postfix) with ESMTP id 8B1F51D9FA
-	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
-X-Virus-Scanned: amavisd-new at 
-X-Spam-Score: -2.339
-Received: from aczmr1.aircanopy.net ([127.0.0.1])
-	by localhost (aczmr1.aircanopy.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 6QxC7ESuuVZT for <grub-devel@gnu.org>;
-	Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
-Received: from aczmb1.aircanopy.net (aczmb1.aircanopy.net [66.160.208.170])
-	by aczmr1.aircanopy.net (Postfix) with ESMTP id 1CD3318258
-	for <grub-devel@gnu.org>; Sun,  5 Oct 2008 14:57:20 -0500 (CDT)
-Date: Sun, 5 Oct 2008 14:57:20 -0500 (CDT)
-From: Andy Goth <unununium@aircanopy.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <777113540.40311223236640078.JavaMail.root@aczmb1>
-In-Reply-To: <20081005124723.56912905@gibibit.com>
-X-ASG-Orig-Subj: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
+	id 1KmvM0-0003gK-H3
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:48 -0400
+Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
+	id 1KmvLz-0003g8-TQ
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:48 -0400
+Received: from [199.232.76.173] (port=47479 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KmvLz-0003g5-QC
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:47 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:55386 helo=jenni2.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KmvLz-00047U-3j
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:47 -0400
+Received: from [127.0.0.1] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48DA2F0A00A82D57 for grub-devel@gnu.org;
+	Mon, 6 Oct 2008 22:02:46 +0300
+Message-ID: <48EA60D6.7060708@nic.fi>
+Date: Mon, 06 Oct 2008 22:02:46 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: [66.160.219.98]
-X-Mailer: Zimbra 5.0.8_GA_2462.SLES10_64 (ZimbraWebClient - FF2.0
-	(Linux)/5.0.8_GA_2462.SLES10_64)
-X-Barracuda-Connect: aczmr1.aircanopy.net[66.160.208.172]
-X-Barracuda-Start-Time: 1223236641
-X-Barracuda-Virus-Scanned: by Aircanopy Spam Firewall at aircanopy.net
-X-Barracuda-Spam-Score: 0.00
-X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
-	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=9.0 tests=
-X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.1.7323
-	Rule breakdown below
-	pts rule name              description
-	---- ----------------------
-	--------------------------------------------------
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <777113540.40311223236640078.JavaMail.root@aczmb1>
+In-Reply-To: <777113540.40311223236640078.JavaMail.root@aczmb1>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -69,31 +42,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Oct 2008 19:57:24 -0000
+X-List-Received-Date: Mon, 06 Oct 2008 19:02:48 -0000
 
-"Colin D Bennett" <colin@gibibit.com> wrote:
-> First make it work, then make it rock.
+Andy Goth wrote:
+> "Colin D Bennett" <colin@gibibit.com> wrote:
+>> First make it work, then make it rock.
+>=20
+> I certainly do appreciate that, but...
+>=20
+>> my plan is to avoid complicated dirty-region repaint strategies=20
+>> at first.
+>=20
+> Requiring full-screen repaints is an architectural design that might ne=
+ed rework to undo later.  Or might not, depending on how you implement it=
+.  The interim approach you choose now should be informed by foresight.
+>=20
+> Full-screen repaint approach that will require rework later:
+>=20
+> - One function draws everything in sequence.  It gets called every fram=
+e.
+>=20
+> Full-screen repaint approach that will be easy to integrate into a part=
+ial update scheme:
+>=20
+> - A separate function exists for drawing each logical unit of the scree=
+n.
+> - Every frame, one function calls all the separate functions in sequenc=
+e.
+>=20
+> Or something like that.
 
-I certainly do appreciate that, but...
+Hi,
 
-> my plan is to avoid complicated dirty-region repaint strategies 
-> at first.
+I would like to thank Andy for his comments on the topic. I do share the
+same concern about designing double buffering to work properly without
+making hasty implementation first. We can use non-buffered solution as a
+first stage "hasty implementation" and design good enough solution to
+handle double buffering well.
 
-Requiring full-screen repaints is an architectural design that might need rework to undo later.  Or might not, depending on how you implement it.  The interim approach you choose now should be informed by foresight.
+Dirty rectangles for every buffer (two in double buffer case) might be
+the best approach here. I think there is some kind of dirty rectangle
+implementation on gfxterm so that could be used as a base for this work.
+After that it could be improved to increase performance but the main
+point being that there has to be proper framework to make it work properl=
+y.
 
-Full-screen repaint approach that will require rework later:
+Usually the slowest step is to transfer image data from main memory to
+video memory (and usually the slowest is to read from video memory to
+main memory and then save it back to video memory). If we can optimize
+memory copies between video and main memories we are on good track to
+solve speed problem.
 
-- One function draws everything in sequence.  It gets called every frame.
-
-Full-screen repaint approach that will be easy to integrate into a partial update scheme:
-
-- A separate function exists for drawing each logical unit of the screen.
-- Every frame, one function calls all the separate functions in sequence.
-
-Or something like that.
-
--- 
-Andy Goth | http://andy.junkdrome.org/
-unununium@{aircanopy.net,openverse.com}
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
