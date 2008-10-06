@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KmvM2-0003hk-5c
-	for mharc-grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:50 -0400
+	id 1KmvRT-00078n-4G
+	for mharc-grub-devel@gnu.org; Mon, 06 Oct 2008 15:08:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KmvM0-0003gK-H3
-	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:48 -0400
+	id 1KmvRR-00078W-DP
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:08:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KmvLz-0003g8-TQ
-	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:48 -0400
-Received: from [199.232.76.173] (port=47479 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KmvLz-0003g5-QC
-	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:47 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:55386 helo=jenni2.inet.fi)
+	id 1KmvRQ-000783-RR
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:08:25 -0400
+Received: from [199.232.76.173] (port=43335 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KmvRQ-00077t-Np
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:08:24 -0400
+Received: from lax-green-bigip-5.dreamhost.com ([208.113.200.5]:39454
+	helo=blingymail-a1.g.dreamhost.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KmvLz-00047U-3j
-	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:02:47 -0400
-Received: from [127.0.0.1] (84.248.105.254) by jenni2.inet.fi (8.5.014)
-	id 48DA2F0A00A82D57 for grub-devel@gnu.org;
-	Mon, 6 Oct 2008 22:02:46 +0300
-Message-ID: <48EA60D6.7060708@nic.fi>
-Date: Mon, 06 Oct 2008 22:02:46 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
+	(envelope-from <jidanni@jidanni.org>) id 1KmvRQ-0005QS-Eh
+	for grub-devel@gnu.org; Mon, 06 Oct 2008 15:08:24 -0400
+Received: from jidanni1.jidanni.org (122-127-37-131.dynamic.hinet.net
+	[122.127.37.131]) (using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by blingymail-a1.g.dreamhost.com (Postfix) with ESMTP id 7E7F55CFA0
+	for <grub-devel@gnu.org>; Mon,  6 Oct 2008 12:08:21 -0700 (PDT)
+To: grub-devel@gnu.org
+From: jidanni@jidanni.org
+Date: Tue, 07 Oct 2008 03:08:16 +0800
+Message-ID: <87zllho82n.fsf@jidanni.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <777113540.40311223236640078.JavaMail.root@aczmb1>
-In-Reply-To: <777113540.40311223236640078.JavaMail.root@aczmb1>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] GSoC #07 VBE double buffering (vs r1885)
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: say how to get out of grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,58 +40,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Oct 2008 19:02:48 -0000
+X-List-Received-Date: Mon, 06 Oct 2008 19:08:25 -0000
 
-Andy Goth wrote:
-> "Colin D Bennett" <colin@gibibit.com> wrote:
->> First make it work, then make it rock.
->=20
-> I certainly do appreciate that, but...
->=20
->> my plan is to avoid complicated dirty-region repaint strategies=20
->> at first.
->=20
-> Requiring full-screen repaints is an architectural design that might ne=
-ed rework to undo later.  Or might not, depending on how you implement it=
-.  The interim approach you choose now should be informed by foresight.
->=20
-> Full-screen repaint approach that will require rework later:
->=20
-> - One function draws everything in sequence.  It gets called every fram=
-e.
->=20
-> Full-screen repaint approach that will be easy to integrate into a part=
-ial update scheme:
->=20
-> - A separate function exists for drawing each logical unit of the scree=
-n.
-> - Every frame, one function calls all the separate functions in sequenc=
-e.
->=20
-> Or something like that.
+On the grub-emu man page please mention the only way to get back out
+of grub-emu is to use its "reboot" command, adding that it will return
+you to the shell and not really reboot.
 
-Hi,
-
-I would like to thank Andy for his comments on the topic. I do share the
-same concern about designing double buffering to work properly without
-making hasty implementation first. We can use non-buffered solution as a
-first stage "hasty implementation" and design good enough solution to
-handle double buffering well.
-
-Dirty rectangles for every buffer (two in double buffer case) might be
-the best approach here. I think there is some kind of dirty rectangle
-implementation on gfxterm so that could be used as a base for this work.
-After that it could be improved to increase performance but the main
-point being that there has to be proper framework to make it work properl=
-y.
-
-Usually the slowest step is to transfer image data from main memory to
-video memory (and usually the slowest is to read from video memory to
-main memory and then save it back to video memory). If we can optimize
-memory copies between video and main memories we are on good track to
-solve speed problem.
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+By the way, is the bug address on the man pages updated to
+grub-devel@gnu.org? Not on Debian's grub2 stuff.
 
 
