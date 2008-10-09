@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Knqsz-0005Nn-BT
-	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2008 04:28:41 -0400
+	id 1KnsDN-00015N-Lh
+	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2008 05:53:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Knqsv-0005KK-Sg
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 04:28:37 -0400
+	id 1KnsDM-000141-7e
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 05:53:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Knqsu-0005J3-Cn
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 04:28:37 -0400
-Received: from [199.232.76.173] (port=59641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Knqsu-0005Iu-93
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 04:28:36 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:52585)
+	id 1KnsDJ-00012g-FL
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 05:53:46 -0400
+Received: from [199.232.76.173] (port=42990 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KnsDI-00012Z-U7
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 05:53:45 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:53191)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Knqst-0005Nu-S2
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 04:28:36 -0400
-Received: from [85.180.40.81] (e180040081.adsl.alicedsl.de [85.180.40.81])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1Knqsi1C41-0001ti; Thu, 09 Oct 2008 10:28:24 +0200
+	(envelope-from <fzielcke@z-51.de>) id 1KnsDH-0003RQ-Qv
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 05:53:44 -0400
+Received: from [85.180.55.81] (e180055081.adsl.alicedsl.de [85.180.55.81])
+	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
+	id 0MKxQS-1KnsDF40Rc-0000Pj; Thu, 09 Oct 2008 11:53:42 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <48EDBCEA.6020507@wpkg.org>
-References: <48EDBCEA.6020507@wpkg.org>
+In-Reply-To: <200810072124.47987.okuji@enbug.org>
+References: <20080801144818.GA17609@thorin> <20080801153934.GA20000@thorin>
+	<CA8D6422F1E0436399F3A76CD929DE91@fz>
+	<200810072124.47987.okuji@enbug.org>
 Content-Type: text/plain
-Date: Thu, 09 Oct 2008 10:28:23 +0200
-Message-Id: <1223540903.4139.0.camel@fz.local>
+Date: Thu, 09 Oct 2008 11:53:40 +0200
+Message-Id: <1223546020.4143.1.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX182ALAB886GqO8kcA+qxRT1eu/EXOdvqAosVLm
-	Qd4W8Bv2rszGfCCpgm8dCxqfWaovQ0ob6osGWsR3Q9kmtV2fsE
-	9pTXcJ6/8PjRJ6PiUNMR2O0TPjC6OWM
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: what RAID levels does GRUB2 support?
+X-Provags-ID: V01U2FsdGVkX19viSdlqBps5MEoxPp0NM1RonFtUzE+eD2HdSg
+	mno/YMXmD7+mCdnlwm7Q9zJOrwmfqHUc7eDWWeysKYWH8ohyKn
+	3SR5pLU5OqMhN4khCS1By9XXU3uTiqi
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6? (barebone, rare!)
+Subject: Re: rename grub to grub-legacy ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +46,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Oct 2008 08:28:38 -0000
+X-List-Received-Date: Thu, 09 Oct 2008 09:53:48 -0000
 
-Am Donnerstag, den 09.10.2008, 10:12 +0200 schrieb Tomasz Chmielewski:
-> According to http://grub.enbug.org/LVMandRAID, "GRUB has support for LVM 
-> and RAID since version 1.95" and "Installing GRUB while /boot is on RAID 
-> and/or LVM should be straightforward".
+Am Dienstag, den 07.10.2008, 21:24 +0200 schrieb Yoshinori K. Okuji:
 > 
-> However, it doesn't specify what RAID levels are supported.
-> 
-> RAID-1 is certainly supported. What about other RAID levels, like 
-> RAID-5, RAID-0 or RAID-10?
-> 
-> Will GRUB2 boot a Linux system from such RAID levels without a separate 
-> /boot partition?
-the SVN version supports everything from the Linux Software RAID
-RAID 0,1,10,4,5,6 and multipath which is just mapped to RAID 1 in
-grub2's code
+> I have no objection. Sorry for a slow response.
+
+So if I understand it right then
+`svn mv svn+ssh://svn.sv.gnu.org/grub/trunk/grub svn+ssh://svn.sv.gnu.org/grub/trunk/grub-legacy'
+should do it, inclusive saving the history?
+I just better ask before trying it out :)
 
 
 
