@@ -1,43 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Knxub-0004kS-Ai
-	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2008 11:58:49 -0400
+	id 1Ko07U-0002Qo-4r
+	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2008 14:20:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KnxuZ-0004hn-Rb
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 11:58:47 -0400
+	id 1Ko07P-0002MK-J0
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 14:20:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KnxuY-0004fW-2H
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 11:58:47 -0400
-Received: from [199.232.76.173] (port=41824 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KnxuX-0004eh-Cv
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 11:58:45 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:52432)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KnxuV-0007Uu-8f
-	for grub-devel@gnu.org; Thu, 09 Oct 2008 11:58:44 -0400
-Received: from fz (e180061180.adsl.alicedsl.de [85.180.61.180])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1KnxuU0mS5-0005Is; Thu, 09 Oct 2008 17:58:42 +0200
-From: "Felix Zielcke" <fzielcke@z-51.de>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-References: <20080801144818.GA17609@thorin>
-	<20080801153934.GA20000@thorin>	<CA8D6422F1E0436399F3A76CD929DE91@fz>	<200810072124.47987.okuji@enbug.org>	<1223546020.4143.1.camel@fz.local>
-	<1223566611.28088.30.camel@dv>
-In-Reply-To: <1223566611.28088.30.camel@dv>
-Date: Thu, 9 Oct 2008 17:58:38 +0200
-Message-ID: <001801c92a27$e5a61dd0$b0f25970$@de>
+	id 1Ko07L-0002Ik-7K
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 14:20:08 -0400
+Received: from [199.232.76.173] (port=50965 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ko07L-0002Ih-46
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 14:20:07 -0400
+Received: from mail-in-05.arcor-online.net ([151.189.21.45]:37430)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bitbucket@arcor.de>) id 1Ko07K-000505-SZ
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 14:20:07 -0400
+Received: from mail-in-20-z2.arcor-online.net (mail-in-20-z2.arcor-online.net
+	[151.189.8.85])
+	by mail-in-05.arcor-online.net (Postfix) with ESMTP id 209921839A3
+	for <grub-devel@gnu.org>; Thu,  9 Oct 2008 20:20:01 +0200 (CEST)
+Received: from mail-in-11.arcor-online.net (mail-in-11.arcor-online.net
+	[151.189.21.51])
+	by mail-in-20-z2.arcor-online.net (Postfix) with ESMTP id 0B577107AA6
+	for <grub-devel@gnu.org>; Thu,  9 Oct 2008 20:20:01 +0200 (CEST)
+Received: from cerberus.olympus (dslb-088-074-247-134.pools.arcor-ip.net
+	[88.74.247.134]) (Authenticated sender: blubberdiblub@arcor.de)
+	by mail-in-11.arcor-online.net (Postfix) with ESMTP id 7CA682C160F
+	for <grub-devel@gnu.org>; Thu,  9 Oct 2008 20:20:00 +0200 (CEST)
+Received: from cerberus.olympus ([192.168.1.3] ident=foobar)
+	by cerberus.olympus with esmtp (Exim 4.69)
+	(envelope-from <bitbucket@arcor.de>) id 1Ko07D-0001T1-R7
+	for grub-devel@gnu.org; Thu, 09 Oct 2008 20:19:59 +0200
+From: Niels =?iso-8859-1?q?B=F6hm?= <bitbucket@arcor.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 9 Oct 2008 20:19:59 +0200
+User-Agent: KMail/1.9.9
+References: <20081007095652.GD7127@fencepost.gnu.org>
+	<87skr6935b.fsf_-_@jidanni.org>
+In-Reply-To: <87skr6935b.fsf_-_@jidanni.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
-	charset="utf-8"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: AckqJPEp3KOGetwiSn6laRSipCAytwAAfLog
-Content-Language: de
-X-Provags-ID: V01U2FsdGVkX18BKDol9JVg/RncuiCX6iA6PMOTTGe3pW1W6UE
-	Xc3wyCkFtjnw2+Vc4h018uq1X3UaVWd52PB1PJ0Pj4etv6Rj9F
-	5krVNNnyJ8gQa9wp0sOQehlFJkvAvXt
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: RE: rename grub to grub-legacy ?
+Content-Disposition: inline
+Message-Id: <200810092019.59531.bitbucket@arcor.de>
+X-Virus-Scanned: ClamAV 0.93.3/8399/Thu Oct 9 14:27:14 2008 on
+	mail-in-11.arcor-online.net
+X-Virus-Status: Clean
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: forgot passwd, cannot login, [rd]init=/bin/sh don't work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,37 +61,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Oct 2008 15:58:48 -0000
+X-List-Received-Date: Thu, 09 Oct 2008 18:20:12 -0000
 
-> -----Original Message-----
-> From: grub-devel-bounces+fzielcke=3Dz-51.de@gnu.org =
-[mailto:grub-devel-
-> bounces+fzielcke=3Dz-51.de@gnu.org] On Behalf Of Pavel Roskin
-> Sent: Thursday, October 09, 2008 5:37 PM
-> To: The development of GRUB 2
-> Subject: Re: rename grub to grub-legacy ?
->=20
-> I believe Okuji wanted to use a different naming scheme, that would =
-put
-> "grub2" or "grub-legacy" above trunk.  You may want to check it to
-> avoid
-> moving things twice.
+On Wednesday 08 October 2008, jidanni@jidanni.org wrote:
+>
+> So in grub2 I chose "e" to edit, and changed the lines to
+>  linux	/boot/vmlinuz-2.6.26-1-686 root=3DUUID=3D... rdinit=3D/bin/sh
+>  initrd	/boot/initrd.img-2.6.26-1-686
+> hit ESC then RET, and alas it was like I didn't type anything at
+> all but just hit RET, booting proceeded as usual, and /proc/cmdline
+> shows that my changes to that command line were thrown away.
 
-Right, there was already a topic about the SVN structure I totally =
-forgot about:
+That's normal behaviour, if you press ESC all your changes are gone.
 
-http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00248.html
+The solution is not to press ESC, but Ctrl-x instead. There's also a hint=20
+about that in the online help below the editor frame.
 
-> All the above notwithstanding, I'm still skeptical about the whole
-> moving idea based on my experience with other projects.  Repositories
-> are for developers and should be used in the way that minimizes
-> troubles
-> for developers rather than reduces the entry barrier for newbies.
 
-I think grub-legacy is dead from developer POV or am I wrong?
-
-But you're right if we change things then we should do this only once,
-so I'm now not that sure what to do now.
-
+Niels B=F6hm
 
 
