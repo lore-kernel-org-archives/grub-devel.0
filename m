@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Koq9A-0000kk-VX
-	for mharc-grub-devel@gnu.org; Sat, 11 Oct 2008 21:53:29 -0400
+	id 1KpBJP-0001Wx-Ru
+	for mharc-grub-devel@gnu.org; Sun, 12 Oct 2008 20:29:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Koq99-0000kU-CK
-	for grub-devel@gnu.org; Sat, 11 Oct 2008 21:53:27 -0400
+	id 1KpBJO-0001Ws-LC
+	for grub-devel@gnu.org; Sun, 12 Oct 2008 20:29:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Koq94-0000is-Ga
-	for grub-devel@gnu.org; Sat, 11 Oct 2008 21:53:26 -0400
-Received: from [199.232.76.173] (port=42395 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Koq94-0000in-BN
-	for grub-devel@gnu.org; Sat, 11 Oct 2008 21:53:22 -0400
-Received: from mtiwmhc11.worldnet.att.net ([204.127.131.115]:62133)
+	id 1KpBJM-0001WF-0o
+	for grub-devel@gnu.org; Sun, 12 Oct 2008 20:29:25 -0400
+Received: from [199.232.76.173] (port=42097 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KpBJL-0001W4-Ou
+	for grub-devel@gnu.org; Sun, 12 Oct 2008 20:29:23 -0400
+Received: from wf-out-1314.google.com ([209.85.200.173]:3040)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hansolofalcon@worldnet.att.net>) id 1Koq94-0000Iq-43
-	for grub-devel@gnu.org; Sat, 11 Oct 2008 21:53:22 -0400
-Received: from who8
-	(h-67-101-132-149.nycmny83.dynamic.covad.net[67.101.132.149])
-	by worldnet.att.net (mtiwmhc11) with SMTP
-	id <20081012015320111004v0n0e>; Sun, 12 Oct 2008 01:53:20 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Sat, 11 Oct 2008 21:53:28 -0400
-Message-ID: <119DD4F0656646489BE762079BABF700@who8>
+	(envelope-from <jdshewey@gmail.com>) id 1KpBJL-0001CX-UC
+	for grub-devel@gnu.org; Sun, 12 Oct 2008 20:29:24 -0400
+Received: by wf-out-1314.google.com with SMTP id 28so1663089wfc.24
+	for <grub-devel@gnu.org>; Sun, 12 Oct 2008 17:29:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=QQKcUUIHr4iXB+pbk4bsTJgSUBb0fS+dWMfyz8rACqA=;
+	b=A5oQwP/LYghc15PoFwbyHecFMM8BerZqSEfwTQjhK1mutb1jhfyy9rRSdtg58f0F+5
+	rQ5zzQJX6skGfllS2X/WdyQopcp7CrGK5wOiAFpOsspfaKt9YDWcPoajSdrJJ3dwEzek
+	yLTkxVsGAbZHt36U8Q8v1gzdZR70WEI4bsM6Y=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=ZKx/Lw5fRlhIIze4pWfK+SESRARldrYSqAFVXReexKjTHhtBwpGZhtYwYcCxlKqcm6
+	mlSpSjcpr2jKgeqf+nmYYNJgLqj0id+vwfKn4rQMQGpZKuo8hXVEW7x4LTH4Qaaj2Xng
+	h2JizfUPe0c1i2BaiHPtjN93iKC+2NGo9DPvg=
+Received: by 10.142.107.5 with SMTP id f5mr2246217wfc.210.1223857761852;
+	Sun, 12 Oct 2008 17:29:21 -0700 (PDT)
+Received: by 10.142.232.18 with HTTP; Sun, 12 Oct 2008 17:29:21 -0700 (PDT)
+Message-ID: <da3a2a260810121729w426ab386r1f6c4d1f320cee1f@mail.gmail.com>
+Date: Sun, 12 Oct 2008 20:29:21 -0400
+From: "James Shewey" <jdshewey@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6838
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.5579
-In-Reply-To: <001801c92a27$e5a61dd0$b0f25970$@de>
-Importance: Normal
-Thread-Index: AckqJPEp3KOGetwiSn6laRSipCAytwAAfLogAHltwSA=
-X-detected-operating-system: by monty-python.gnu.org: NetCache Data OnTap 5.x
-Subject: RE: rename grub to grub-legacy ?
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_98916_18098217.1223857761843"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Problem in configure
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,67 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Oct 2008 01:53:27 -0000
+X-List-Received-Date: Mon, 13 Oct 2008 00:29:26 -0000
 
-Hello!
-Indeed. You are quite correct concerning GRUB as it is described.
+------=_Part_98916_18098217.1223857761843
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-However given the fluid state of GRUB2 I am reluctant to try it out =
-unless I
-can convince my hardware to play along.
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you always." Obi-Wan Kenobi
-=A0=20
+I believe that line 6938, which reads:
 
+if test "x$grub_cv_prog_target_cc" = xno; then
 
-> -----Original Message-----
-> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
-[mailto:grub-devel-
-> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Felix =
-Zielcke
-> Sent: Thursday, October 09, 2008 11:59 AM
-> To: 'The development of GRUB 2'
-> Subject: RE: rename grub to grub-legacy ?
->=20
-> > -----Original Message-----
-> > From: grub-devel-bounces+fzielcke=3Dz-51.de@gnu.org =
-[mailto:grub-devel-
-> > bounces+fzielcke=3Dz-51.de@gnu.org] On Behalf Of Pavel Roskin
-> > Sent: Thursday, October 09, 2008 5:37 PM
-> > To: The development of GRUB 2
-> > Subject: Re: rename grub to grub-legacy ?
-> >
-> > I believe Okuji wanted to use a different naming scheme, that would =
-put
-> > "grub2" or "grub-legacy" above trunk.  You may want to check it to
-> > avoid
-> > moving things twice.
->=20
-> Right, there was already a topic about the SVN structure I totally =
-forgot
-about:
->=20
-> http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00248.html
->=20
-> > All the above notwithstanding, I'm still skeptical about the whole
-> > moving idea based on my experience with other projects.  =
-Repositories
-> > are for developers and should be used in the way that minimizes
-> > troubles
-> > for developers rather than reduces the entry barrier for newbies.
->=20
-> I think grub-legacy is dead from developer POV or am I wrong?
->=20
-> But you're right if we change things then we should do this only once,
-> so I'm now not that sure what to do now.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+May contain an error. Perhaps this should read
 
+if test "$grub_cv_prog_target_cc" = xno; then
+
+or
+
+if test "$grub_cv_prog_target_cc" = no; then
+
+?
+
+-James
+
+------=_Part_98916_18098217.1223857761843
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div dir="ltr">I believe that line 6938, which reads:<br><br>if test &quot;x$grub_cv_prog_target_cc&quot; = xno; then<br><br>May contain an error. Perhaps this should read<br><br>if test &quot;$grub_cv_prog_target_cc&quot; = xno; then<br>
+<br>or<br><br>if test &quot;$grub_cv_prog_target_cc&quot; = no; then<br><br>?<br><br>-James<br>
+<br><br><br></div>
+
+------=_Part_98916_18098217.1223857761843--
 
 
