@@ -1,52 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KqoPQ-00021z-Ia
-	for mharc-grub-devel@gnu.org; Fri, 17 Oct 2008 08:26:24 -0400
+	id 1Kr2kC-0007bn-IS
+	for mharc-grub-devel@gnu.org; Fri, 17 Oct 2008 23:44:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KqoPP-00021n-EO
-	for grub-devel@gnu.org; Fri, 17 Oct 2008 08:26:23 -0400
+	id 1Kr2k9-0007b8-QZ
+	for grub-devel@gnu.org; Fri, 17 Oct 2008 23:44:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KqoPO-00021O-AA
-	for grub-devel@gnu.org; Fri, 17 Oct 2008 08:26:22 -0400
-Received: from [199.232.76.173] (port=54332 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KqoPO-00021L-4l
-	for grub-devel@gnu.org; Fri, 17 Oct 2008 08:26:22 -0400
-Received: from mail-gx0-f10.google.com ([209.85.217.10]:57750)
+	id 1Kr2k8-0007am-V5
+	for grub-devel@gnu.org; Fri, 17 Oct 2008 23:44:45 -0400
+Received: from [199.232.76.173] (port=51499 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kr2k8-0007ah-M8
+	for grub-devel@gnu.org; Fri, 17 Oct 2008 23:44:44 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:42521)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jdshewey@gmail.com>) id 1KqoPN-0003tQ-Ht
-	for grub-devel@gnu.org; Fri, 17 Oct 2008 08:26:22 -0400
-Received: by gxk3 with SMTP id 3so968378gxk.18
-	for <grub-devel@gnu.org>; Fri, 17 Oct 2008 05:26:19 -0700 (PDT)
+	(envelope-from <cbraid@gmail.com>) id 1Kr2k8-0007Re-Dw
+	for grub-devel@gnu.org; Fri, 17 Oct 2008 23:44:44 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so667635fgb.30
+	for <grub-devel@gnu.org>; Fri, 17 Oct 2008 20:44:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:mime-version:content-class
-	:from:subject:date:importance:x-priority:to
-	:content-transfer-encoding:content-type:message-id;
-	bh=TzFrd6BOZZ5iVHewxncFBFLrPeJM2hnnwETxtzzdyDs=;
-	b=MSCvOpR9bDhz3/vOPAp3kWhJLgS2uEQQkmeHyNQwWBNCJUDc12MjlJ6dsk2QawtfDV
-	wJAs0SyO2w4OXyp5ZXXAgxfvQKpXuCMEwmgfDBaTjA1Ir+wlmryNH8pLK/nPVUN6H+5h
-	L6fKRNRFcUkxD0/z9ZxbQs6mg4BDYA9mS39ns=
+	h=domainkey-signature:received:received:message-id:date:from:sender
+	:to:subject:in-reply-to:mime-version:content-type:references
+	:x-google-sender-auth;
+	bh=M8cq0XfCI2iCUbYryaeX5bhp7n39U3LA3sHHGUMbTfw=;
+	b=hw6gwDjMeP6OZz07LtrnyHvudLxXdPPhcfNwhdLghqy4K0XYOv8cuTXKtv5ukamAin
+	BbaqDSqul6DMnILtVSUZ18HLeCMCVkzjRsMXT5/1drUz3VLOtV1GDhBy1E5ZvIFtKxIO
+	WpGgWAP7K4no+afD3g/fQVOQNnltBtpZC0xpo=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:content-class:from:subject:date:importance:x-priority
-	:to:content-transfer-encoding:content-type:message-id;
-	b=ON1yaJDBPIQ6nhIBN/jQhWRbg16qg6YZEWqV+MPXQxOyaRP57TQyASugZRLJ0rvSRw
-	jOBevI7r1v578ZNmGCH2Fwwf8irbQh5UdvcUz7oeHFkQ0HF2vz/FSE1ZnSX7Uig4hJ26
-	5RFEo1yAWGzXn/x1njC7eyg80m0nXeLEwVsbA=
-Received: by 10.100.164.12 with SMTP id m12mr5047611ane.144.1224246379468;
-	Fri, 17 Oct 2008 05:26:19 -0700 (PDT)
-Received: from Inbox (174-146-80-11.area3.spcsdns.net [174.146.80.11])
-	by mx.google.com with ESMTPS id 4sm6087600yxj.7.2008.10.17.05.26.15
-	(version=SSLv3 cipher=RC4-MD5); Fri, 17 Oct 2008 05:26:17 -0700 (PDT)
+	h=message-id:date:from:sender:to:subject:in-reply-to:mime-version
+	:content-type:references:x-google-sender-auth;
+	b=w7le3GMnW3PLfr2EnC3jjT83CT0u+PTgUpkG2uA2vD11ngfhipA11OJuNLVofENO8z
+	Q/Bsafv0pExyG8zbw8p2QkSRiXj0uC4zldt1j+OgPpxfkXbxmAuwmVurdJfuJjumESdD
+	R9Mf6HzMARjeqv3al2aG9Yljy2IhMoRkZftPc=
+Received: by 10.181.146.11 with SMTP id y11mr1841737bkn.60.1224301481463;
+	Fri, 17 Oct 2008 20:44:41 -0700 (PDT)
+Received: by 10.181.15.13 with HTTP; Fri, 17 Oct 2008 20:44:41 -0700 (PDT)
+Message-ID: <a03a0f1a0810172044o787b3ffy4e53db4ff8c84c9@mail.gmail.com>
+Date: Sat, 18 Oct 2008 13:44:41 +1000
+From: "Cameron Braid" <cameron@braid.com.au>
+Sender: cbraid@gmail.com
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <48f88469.4403be0a.4f8a.ffffe15a@mx.google.com>
 MIME-Version: 1.0
-content-class: 
-From: James Shewey <jdshewey@gmail.com>
-Date: Fri, 17 Oct 2008 08:26:27 -0400
-Importance: normal
-X-Priority: 3
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="iso-8859-1"
-Message-ID: <48f88469.4403be0a.4f8a.ffffe15a@mx.google.com>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_10416_30409371.1224301481431"
+References: <48f88469.4403be0a.4f8a.ffffe15a@mx.google.com>
+X-Google-Sender-Auth: e572e68f252bbba1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: RE: forgot passwd, cannot login, [rd]init=/bin/sh don't work
+Subject: Re: forgot passwd, cannot login, [rd]init=/bin/sh don't work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,54 +58,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Oct 2008 12:26:23 -0000
+X-List-Received-Date: Sat, 18 Oct 2008 03:44:46 -0000
 
-Grub does not manage ubuntu or debian's (or any other distribution's) repos=
-itories and has no control  over how often these distros recompile and upda=
-te these packages. Only their own codebase which is stored in their svn cod=
-ebase. Debian'snewest package is a little out of date, and ubuntu's newest =
- package is _really_ out of date. This means that your patch may have alrea=
-dy installed your patch in the grub2 codebase and by installing fro your di=
-stributon's repository, you wouldn't even know. This means that you can  ei=
-ther  a) file a bug report with your distrbution and wait for the package t=
-o propigate (which cold take up to 6 mos for ubuntu for the jaunty jackalop=
-e 9.04 release and even longer for debian, depending. You could speed this =
-up by running the alpha version of your distro, but this is not recommended=
-.) or b) break down and install from grub2 svn. Installing from svn is not =
-very hard. The commands are:
+------=_Part_10416_30409371.1224301481431
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-svn co http://url
-Cd grub2
-./configure
-make
-sudo make install
+On Fri, Oct 17, 2008 at 10:26 PM, James Shewey <jdshewey@gmail.com> wrote:
 
-You would need to look up the url for the grub svn though. Also be aware th=
-at grub2 will not compile on a 64 bit system yet.
+> Grub does not manage ubuntu or debian's (or any other distribution's)
+> repositories and has no control  over how often these distros recompile and
+> update these packages. Only their own codebase which is stored in their svn
+> codebase. Debian'snewest package is a little out of date, and ubuntu's
+> newest  package is _really_ out of date. This means that your patch may have
+> already installed your patch in the grub2 codebase and by installing fro
+> your distributon's repository, you wouldn't even know. This means that you
+> can  either  a) file a bug report with your distrbution and wait for the
+> package to propigate (which cold take up to 6 mos for ubuntu for the jaunty
+> jackalope 9.04 release and even longer for debian, depending. You could
+> speed this up by running the alpha version of your distro, but this is not
+> recommended.) or b) break down and install from grub2 svn. Installing from
+> svn is not very hard. The commands are:
+>
+> svn co http://url
+> Cd grub2
+> ./configure
+> make
+> sudo make install
+>
+> You would need to look up the url for the grub svn though. Also be aware
+> that grub2 will not compile on a 64 bit system yet.
+>
 
-James
+cameronbraid@beast:grub2$ svn info
+Path: .
+URL: svn://svn.sv.gnu.org/grub/trunk/grub2
+Repository Root: svn://svn.sv.gnu.org/grub
+Repository UUID: d0de0278-0dc1-4c01-8a07-af38b3205e46
+Revision: 1886
+Node Kind: directory
+Schedule: normal
+Last Changed Author: robertmh
+Last Changed Rev: 1886
+Last Changed Date: 2008-10-05 20:51:23 +1000 (Sun, 05 Oct 2008)
 
------Original Message-----
-From: jidanni@jidanni.org
-Sent: Wednesday, October 15, 2008 2:41 PM
-To: grub-devel@gnu.org
-Subject: Re: forgot passwd, cannot login, [rd]init=3D/bin/sh don't work
+cameronbraid@beast:grub2$ uname -a
+Linux beast 2.6.24-19-generic #1 SMP Wed Aug 20 17:53:40 UTC 2008
+*x86_64*GNU/Linux
 
-Can somebody please integrate my patches? For the parent article and
-the "grub-install message should mention --recheck" article.
+Compiles fine for me
 
-I am a mere "apt-get install" user. I fear if I learn your whole
-source code system, and finally make an official patch, it too will
-fall on deaf ears.
-
-As I expect I will only have one patch per three years, please
-integrate it for me. Thanks.
+Cameron
 
 
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
 
+
+>
+> James
+>
+> -----Original Message-----
+> From: jidanni@jidanni.org
+> Sent: Wednesday, October 15, 2008 2:41 PM
+> To: grub-devel@gnu.org
+> Subject: Re: forgot passwd, cannot login, [rd]init=/bin/sh don't work
+>
+> Can somebody please integrate my patches? For the parent article and
+> the "grub-install message should mention --recheck" article.
+>
+> I am a mere "apt-get install" user. I fear if I learn your whole
+> source code system, and finally make an official patch, it too will
+> fall on deaf ears.
+>
+> As I expect I will only have one patch per three years, please
+> integrate it for me. Thanks.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+------=_Part_10416_30409371.1224301481431
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div dir="ltr"><br><br><div class="gmail_quote">On Fri, Oct 17, 2008 at 10:26 PM, James Shewey <span dir="ltr">&lt;<a href="mailto:jdshewey@gmail.com">jdshewey@gmail.com</a>&gt;</span> wrote:<br><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Grub does not manage ubuntu or debian&#39;s (or any other distribution&#39;s) repositories and has no control &nbsp;over how often these distros recompile and update these packages. Only their own codebase which is stored in their svn codebase. Debian&#39;snewest package is a little out of date, and ubuntu&#39;s newest &nbsp;package is _really_ out of date. This means that your patch may have already installed your patch in the grub2 codebase and by installing fro your distributon&#39;s repository, you wouldn&#39;t even know. This means that you can &nbsp;either &nbsp;a) file a bug report with your distrbution and wait for the package to propigate (which cold take up to 6 mos for ubuntu for the jaunty jackalope 9.04 release and even longer for debian, depending. You could speed this up by running the alpha version of your distro, but this is not recommended.) or b) break down and install from grub2 svn. Installing from svn is not very hard. The commands are:<br>
+
+<br>
+svn co <a href="http://url" target="_blank">http://url</a><br>
+Cd grub2<br>
+./configure<br>
+make<br>
+sudo make install<br>
+<br>
+You would need to look up the url for the grub svn though. Also be aware that grub2 will not compile on a 64 bit system yet.<br>
+<font color="#888888"></font></blockquote><div><br>cameronbraid@beast:grub2$ svn info<br>Path: .<br>URL: svn://<a href="http://svn.sv.gnu.org/grub/trunk/grub2">svn.sv.gnu.org/grub/trunk/grub2</a><br>Repository Root: svn://<a href="http://svn.sv.gnu.org/grub">svn.sv.gnu.org/grub</a><br>
+Repository UUID: d0de0278-0dc1-4c01-8a07-af38b3205e46<br>Revision: 1886<br>Node Kind: directory<br>Schedule: normal<br>Last Changed Author: robertmh<br>Last Changed Rev: 1886<br>Last Changed Date: 2008-10-05 20:51:23 +1000 (Sun, 05 Oct 2008)<br>
+<br>cameronbraid@beast:grub2$ uname -a<br>Linux beast 2.6.24-19-generic #1 SMP Wed Aug 20 17:53:40 UTC 2008 <b>x86_64</b> GNU/Linux<br><br>Compiles fine for me<br><br>Cameron<br><br><br>&nbsp;</div><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<font color="#888888"><br>
+James<br>
+</font><div><div></div><div class="Wj3C7c"><br>
+-----Original Message-----<br>
+From: <a href="mailto:jidanni@jidanni.org">jidanni@jidanni.org</a><br>
+Sent: Wednesday, October 15, 2008 2:41 PM<br>
+To: <a href="mailto:grub-devel@gnu.org">grub-devel@gnu.org</a><br>
+Subject: Re: forgot passwd, cannot login, [rd]init=/bin/sh don&#39;t work<br>
+<br>
+Can somebody please integrate my patches? For the parent article and<br>
+the &quot;grub-install message should mention --recheck&quot; article.<br>
+<br>
+I am a mere &quot;apt-get install&quot; user. I fear if I learn your whole<br>
+source code system, and finally make an official patch, it too will<br>
+fall on deaf ears.<br>
+<br>
+As I expect I will only have one patch per three years, please<br>
+integrate it for me. Thanks.<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br></div>
+
+------=_Part_10416_30409371.1224301481431--
 
 
