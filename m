@@ -1,50 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KrxIo-0004bJ-1g
-	for mharc-grub-devel@gnu.org; Mon, 20 Oct 2008 12:08:18 -0400
+	id 1Ks0Gz-00043x-AX
+	for mharc-grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KrxIm-0004al-RF
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 12:08:16 -0400
+	id 1Ks0Gw-00041p-Js
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KrxIl-0004aT-PW
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 12:08:16 -0400
-Received: from [199.232.76.173] (port=44590 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KrxIl-0004aO-Ll
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 12:08:15 -0400
-Received: from qb-out-1314.google.com ([72.14.204.175]:30297)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <k.007don@gmail.com>) id 1KrxIl-0002ip-NN
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 12:08:15 -0400
-Received: by qb-out-1314.google.com with SMTP id f16so1745312qba.30
-	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 09:08:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=A0M8e0IssY8dIeTQekcgUEqiNujwGQzzlvHr5GHeD3w=;
-	b=fWuqvEEu+hR5SjwtsCzxDYw7Oz50bLWNV8p4Fo6ENAFIBIHmuHhyuWwu7pb3FDZBCx
-	loAoALwa72TJaA1CkDU9BLnaZLRrCq6V+FLAmHoDt8fSu2v9GhR8HL0cdvudTM2H+iWv
-	vtosrs1FVTi0bmDb1ikrIBMsbFRXrSOOXodpw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=ug1zMQoqEy/eCtDTz5ydVyS4ZtS0TlyXAdKpRmtxXyYMYTxbgrzN8SU0B13qBj3Nh5
-	yu51g2ZGzJyGZ5GW3ZnwOLGrMlO882ulZw/BRZ60MzYe8wrwrmZemlogBIMvhsVsqbTA
-	3GnHe1VC7GvDRe2Z7dWiJG+mmsqX7kc1hDGp8=
-Received: by 10.141.114.15 with SMTP id r15mr4940060rvm.164.1224518893313;
-	Mon, 20 Oct 2008 09:08:13 -0700 (PDT)
-Received: by 10.140.148.21 with HTTP; Mon, 20 Oct 2008 09:08:13 -0700 (PDT)
-Message-ID: <8753f9c00810200908v4fbea230xced4a6e759bc3ca6@mail.gmail.com>
-Date: Mon, 20 Oct 2008 21:38:13 +0530
-From: "Donn Khanna" <k.007don@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1224513722.3603.13.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_70144_28542667.1224518893318"
-References: <8753f9c00810200723g17a956ddk8256fdf633ad7872@mail.gmail.com>
-	<1224513387.3603.11.camel@fz.local>
-	<1224513722.3603.13.camel@fz.local>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Fwd: Boot Problem in Grub 1.96 ?
+	id 1Ks0Gt-0003zn-QP
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:34 -0400
+Received: from [199.232.76.173] (port=50796 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ks0Gt-0003zb-92
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:31 -0400
+Received: from igw3.br.ibm.com ([32.104.18.26]:34542)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1Ks0Gq-0006Fu-6L
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:30 -0400
+Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
+	by igw3.br.ibm.com (Postfix) with ESMTP id 1324E39026B
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 17:17:44 -0200 (BRDT)
+Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
+	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	m9KJI8Nh2338918
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 16:18:09 -0300
+Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	m9KJIMTE025880
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 17:18:22 -0200
+Received: from [9.18.253.165] (dyn536858.br.ibm.com [9.18.253.165])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	m9KJIKWW025717; Mon, 20 Oct 2008 17:18:21 -0200
+From: Manoel <mrabran@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="=-wsU3vnYL/1xvqQJY4rub"
+Date: Mon, 20 Oct 2008 17:18:21 -0200
+Message-Id: <1224530301.17376.47.camel@manoel-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (tstamp-)
+Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
+	Hollis Blanchard <hollisb@us.ibm.com>
+Subject: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,72 +52,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Oct 2008 16:08:17 -0000
+X-List-Received-Date: Mon, 20 Oct 2008 19:18:35 -0000
 
-------=_Part_70144_28542667.1224518893318
-Content-Type: text/plain; charset=ISO-8859-1
+
+--=-wsU3vnYL/1xvqQJY4rub
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+I'm working in a project to use grub2 to boot some ppc machines(p6 , p5
+and so on) and we had some difficulties with a grub modules problem.
+Grub fails to load modules.
+
+When debugging I noted that grub try to find the headerinfo modules
+struc (which is identified by the magic number 0x676d696d) in the
+address 0x2d000 (_end + gap aligned in 4k blocks).
+but this address does not contains the headerinfo.
+
+So i altered the source code such as the memory is searched to find the
+magic number. It is then found at address 0x38f4c and then grub find
+some modules (but fails after) has showed in attachment grub2.txt.
+
+that address calculation led me to believe that I can tell where the
+struct will be on memory based in its place in the binary.
+
+I also noted that basemod ( indicates where the modules sections begin)
+used by grub_mkelfimage is the same calculated by grub (_end + GAP). but
+it seems to not store it on the necessary address.
+
+using hexedit I could see that in the address 0xCC98 (in the file
+generated by grub_mkelfimage) is stored the struct header info.
+
+so in resume.
+
+address where grub tries to find the header 0x2d000.
+address where it is actually stored  0x38f4c.
+address where it is in the generated file 0xCC98.
+
+So my doubts are:
+How this address calculation works?
+How can I know where the struct will be in memory based in its address
+in the binary?
+It really works or only in some old OpenFirmare version?
+
+
+I followed the wiki tutorial in the process. =20
+
+That is the exit of the command: "readelf -l" (binary + modules):
+
+Elf file type is EXEC (Executable file)
+Entry point 0x10000
+There are 4 program headers, starting at offset 52
+
+Program Headers:
+ Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+ LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
+ GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+ LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
+ NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
+
+
+the exit of "readelf -a" is showed in attachment readelf.txt
+=20
+=EF=BB=BFIf you could help me, I will appreciate it. Thanks in advance!
+Best regards.
+Abranches, Manoel R.
+
+--=-wsU3vnYL/1xvqQJY4rub
+Content-Disposition: attachment; filename=grub2.txt
+Content-Type: text/plain; name=grub2.txt; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-How to install os-prober in fedora 9.
-I have downloaded the package: os-prober_1.28_i386.deb
+cursor-on, unknown wordWelcome to GRUB!
 
-On Mon, Oct 20, 2008 at 8:12 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+search= 0x38f4c
+end =0x24098
+gap =0x8000
+align=0x1000
+base_mod=0x2d000
+modinfo = 0x2d000
+modinfo->magic = 0x3063ffff
+modinfo = 0x38f4c
+modinfo->magic = 0x676d696d
+../kern/dl.c:527: module at 0x38f64, size 0xbc0
+../kern/dl.c:556: relocating to 0x2b8f0
+../kern/dl.c:513: flushing 0x14 bytes at 0x2b350
+../kern/dl.c:513: flushing 0x69 bytes at 0x2b3a0
+../kern/dl.c:513: flushing 0x460 bytes at 0x2b440
+../kern/dl.c:570: module name: acorn
+../kern/dl.c:571: init function: 0x2b440
+../kern/dl.c:527: module at 0x39b30, size 0xefc
+../kern/dl.c:556: relocating to 0x2b240
+../kern/dl.c:513: flushing 0x97 bytes at 0x2aa30
+../kern/dl.c:513: flushing 0x6ec bytes at 0x2ab00
+../kern/dl.c:570: module name: fshelp
+../kern/dl.c:571: init function: 0x0
+../kern/dl.c:527: module at 0x3aa38, size 0x1aa4
+../kern/dl.c:556: relocating to 0x2a8b0
+../kern/dl.c:513: flushing 0x4 bytes at 0x29af0
+../kern/dl.c:513: flushing 0x20 bytes at 0x29b30
+../kern/dl.c:513: flushing 0x89 bytes at 0x29b80
+../kern/dl.c:513: flushing 0xbf4 bytes at 0x29c40
+../kern/dl.c:570: module name: affs
+../kern/dl.c:571: init function: 0x29c40
+../kern/dl.c:527: module at 0x3c4e8, size 0x1be8
+../kern/dl.c:556: relocating to 0x29a20
+../kern/dl.c:513: flushing 0x4 bytes at 0x287f0
+../kern/dl.c:513: flushing 0x20 bytes at 0x28830
+../kern/dl.c:513: flushing 0x28 bytes at 0x28880
+../kern/dl.c:513: flushing 0x4 bytes at 0x288e0
+../kern/dl.c:513: flushing 0x108c bytes at 0x28920
+../kern/dl.c:570: module name: afs
+../kern/dl.c:571: init function: 0x28920
+../kern/dl.c:527: module at 0x3e0dc, size 0xc9c
+../kern/dl.c:556: relocating to 0x28720
+../kern/dl.c:513: flushing 0x4 bytes at 0x28190
+../kern/dl.c:513: flushing 0x14 bytes at 0x281d0
+../kern/dl.c:513: flushing 0x68 bytes at 0x28220
+../kern/dl.c:513: flushing 0x410 bytes at 0x282c0
+../kern/dl.c:570: module name: amiga
+../kern/dl.c:571: init function: 0x282c0
+../kern/dl.c:527: module at 0x3ed84, size 0xe28
+../kern/dl.c:556: relocating to 0x280a0
+../kern/dl.c:513: flushing 0x4 bytes at 0x27a30
+../kern/dl.c:513: flushing 0x14 bytes at 0x27a70
+../kern/dl.c:513: flushing 0xfc bytes at 0x27ac0
+../kern/dl.c:513: flushing 0x458 bytes at 0x27bf0
+../kern/dl.c:570: module name: apple
+../kern/dl.c:571: init function: 0x27bf0
+../kern/dl.c:527: module at 0x3fbb8, size 0xeca4
+../kern/dl.c:556: relocating to 0x27940
+DEFAULT CATCH!, exception-handler=fff00300 
+at   %SRR0: 0000000000013f88   %SRR1: 0000000000003002 
+Open Firmware exception handler entered from non-OF code
 
-> Am Montag, den 20.10.2008, 16:36 +0200 schrieb Felix Zielcke:
-> > Am Montag, den 20.10.2008, 19:53 +0530 schrieb Donn Khanna:
-> > > I have Now Successfully installed grub version 1.96 and there's also
-> > > the menu like in 0.97 to boot. I got this menu after running
-> > > update-grub command. Now I updated the grub.cfg (similar to grub.conf
-> > > in v 0.97) as per rules in the official documentation website:
-> >
-> > You should use the SVN version which is much more recent and bugfree
-> > then the 1.96 release version from february
-> > To generate grub.cfg you can use `grub-mkconfig -o /boot/grub/grub.cfg'
-> > with SVN version or if you want to keep 1.96 release then with
-> > `update-grub' script.
->
-> Oh and you can install `os-prober' so windows gets added to grub.cfg
-> too.
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Client's Fix Pt Regs:
+ 00 0000000000000010 00000000018dff50 0000000000000000 0000000065765b1b
+ 04 000000000001a944 0000000000000000 0000000000003002 0000000000000010
+ 08 00000000018dfe08 000000000001a944 000000000000000a 0000000065765b1b
+ 0c 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+ 10 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+ 14 0000000000c00000 0000000000000008 0000000000000000 0000000000000000
+ 18 0000000000000000 000000000001af4c 000000000001a944 000000000003fbb8
+ 1c 0000000000000007 000000000004881c 0000000000027940 000000000003fbb8
+Special Regs:
+    %IV: 00000300     %CR: 24000048    %XER: 00000000  %DSISR: 08000000 
+  %SRR0: 0000000000013f88   %SRR1: 0000000000003002 
+    %LR: 000000000001291c    %CTR: 0000000000017930 
+   %DAR: 0000000065765b1b 
+Virtual PID = 0 
+PFW: Unable to send error log!
+ ofdbg
+0 > 
 
-------=_Part_70144_28542667.1224518893318
-Content-Type: text/html; charset=ISO-8859-1
+
+--=-wsU3vnYL/1xvqQJY4rub
+Content-Disposition: attachment; filename=readelf.txt
+Content-Type: text/plain; name=readelf.txt; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-<div dir="ltr">How to install os-prober in fedora 9.<br>I have downloaded the package: os-prober_1.28_i386.deb<br><br><div class="gmail_quote">On Mon, Oct 20, 2008 at 8:12 PM, Felix Zielcke <span dir="ltr">&lt;<a href="mailto:fzielcke@z-51.de">fzielcke@z-51.de</a>&gt;</span> wrote:<br>
-<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Am Montag, den 20.10.2008, 16:36 +0200 schrieb Felix Zielcke:<br>
-<div class="Ih2E3d">&gt; Am Montag, den 20.10.2008, 19:53 +0530 schrieb Donn Khanna:<br>
-&gt; &gt; I have Now Successfully installed grub version 1.96 and there&#39;s also<br>
-&gt; &gt; the menu like in 0.97 to boot. I got this menu after running<br>
-&gt; &gt; update-grub command. Now I updated the grub.cfg (similar to grub.conf<br>
-&gt; &gt; in v 0.97) as per rules in the official documentation website:<br>
-&gt;<br>
-&gt; You should use the SVN version which is much more recent and bugfree<br>
-&gt; then the 1.96 release version from february<br>
-&gt; To generate grub.cfg you can use `grub-mkconfig -o /boot/grub/grub.cfg&#39;<br>
-&gt; with SVN version or if you want to keep 1.96 release then with<br>
-&gt; `update-grub&#39; script.<br>
-<br>
-</div>Oh and you can install `os-prober&#39; so windows gets added to grub.cfg<br>
-too.<br>
-<div><div></div><div class="Wj3C7c"><br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br></div>
+ELF Header:
+  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, big endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           PowerPC
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          0 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         4
+  Size of section headers:           40 (bytes)
+  Number of section headers:         0
+  Section header string table index: 0 <corrupt: out of range>
 
-------=_Part_70144_28542667.1224518893318--
+There are no sections in this file.
+
+There are no sections in this file.
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
+  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
+  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
+
+There is no dynamic section in this file.
+
+There are no relocations in this file.
+
+There are no unwind sections in this file.
+
+No version information found in this file.
+
+--=-wsU3vnYL/1xvqQJY4rub--
+
 
 
