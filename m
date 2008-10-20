@@ -1,45 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ks0Gz-00043x-AX
-	for mharc-grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:37 -0400
+	id 1Ks0Ud-0002BB-CM
+	for mharc-grub-devel@gnu.org; Mon, 20 Oct 2008 15:32:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ks0Gw-00041p-Js
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:34 -0400
+	id 1Ks0Ub-0002AZ-IL
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:32:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ks0Gt-0003zn-QP
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:34 -0400
-Received: from [199.232.76.173] (port=50796 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ks0Gt-0003zb-92
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:31 -0400
-Received: from igw3.br.ibm.com ([32.104.18.26]:34542)
+	id 1Ks0UZ-00029s-6i
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:32:41 -0400
+Received: from [199.232.76.173] (port=49862 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ks0UZ-00029m-0s
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:32:39 -0400
+Received: from e1.ny.us.ibm.com ([32.97.182.141]:54076)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1Ks0Gq-0006Fu-6L
-	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:18:30 -0400
-Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
-	by igw3.br.ibm.com (Postfix) with ESMTP id 1324E39026B
-	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 17:17:44 -0200 (BRDT)
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	m9KJI8Nh2338918
-	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 16:18:09 -0300
-Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	m9KJIMTE025880
-	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 17:18:22 -0200
-Received: from [9.18.253.165] (dyn536858.br.ibm.com [9.18.253.165])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	m9KJIKWW025717; Mon, 20 Oct 2008 17:18:21 -0200
-From: Manoel <mrabran@linux.vnet.ibm.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="=-wsU3vnYL/1xvqQJY4rub"
-Date: Mon, 20 Oct 2008 17:18:21 -0200
-Message-Id: <1224530301.17376.47.camel@manoel-laptop>
+	(envelope-from <hollisb@us.ibm.com>) id 1Ks0UY-0001mO-ED
+	for grub-devel@gnu.org; Mon, 20 Oct 2008 15:32:38 -0400
+Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
+	by e1.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id m9KJWaPq007943
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 15:32:36 -0400
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by d01relay04.pok.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	m9KJWals058854
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 15:32:36 -0400
+Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	m9KJWax4002270
+	for <grub-devel@gnu.org>; Mon, 20 Oct 2008 15:32:36 -0400
+Received: from [9.53.41.42] (slate.austin.ibm.com [9.53.41.42])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	m9KJWaCc002217; Mon, 20 Oct 2008 15:32:36 -0400
+From: Hollis Blanchard <hollisb@us.ibm.com>
+To: Manoel <mrabran@linux.vnet.ibm.com>
+In-Reply-To: <1224530301.17376.47.camel@manoel-laptop>
+References: <1224530301.17376.47.camel@manoel-laptop>
+Content-Type: text/plain; charset=utf-8
+Organization: IBM Linux Technology Center
+Date: Mon, 20 Oct 2008 14:32:34 -0500
+Message-Id: <1224531154.15647.48.camel@localhost.localdomain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (tstamp-)
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Hollis Blanchard <hollisb@us.ibm.com>
-Subject: PPC64
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by e1.ny.us.ibm.com id
+	m9KJWaPq007943
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Cc: grub-devel@gnu.org,
+	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
+Subject: Re: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,119 +58,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Oct 2008 19:18:35 -0000
+X-List-Received-Date: Mon, 20 Oct 2008 19:32:41 -0000
 
+On Mon, 2008-10-20 at 17:18 -0200, Manoel wrote:
+>=20
+> I'm working in a project to use grub2 to boot some ppc machines(p6 , p5
+> and so on) and we had some difficulties with a grub modules problem.
+> Grub fails to load modules.
+>=20
+> When debugging I noted that grub try to find the headerinfo modules
+> struc (which is identified by the magic number 0x676d696d) in the
+> address 0x2d000 (_end + gap aligned in 4k blocks).
+> but this address does not contains the headerinfo.
+>=20
+> So i altered the source code such as the memory is searched to find the
+> magic number. It is then found at address 0x38f4c and then grub find
+> some modules (but fails after) has showed in attachment grub2.txt.
 
---=-wsU3vnYL/1xvqQJY4rub
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-
-
-I'm working in a project to use grub2 to boot some ppc machines(p6 , p5
-and so on) and we had some difficulties with a grub modules problem.
-Grub fails to load modules.
-
-When debugging I noted that grub try to find the headerinfo modules
-struc (which is identified by the magic number 0x676d696d) in the
-address 0x2d000 (_end + gap aligned in 4k blocks).
-but this address does not contains the headerinfo.
-
-So i altered the source code such as the memory is searched to find the
-magic number. It is then found at address 0x38f4c and then grub find
-some modules (but fails after) has showed in attachment grub2.txt.
-
-that address calculation led me to believe that I can tell where the
-struct will be on memory based in its place in the binary.
-
-I also noted that basemod ( indicates where the modules sections begin)
-used by grub_mkelfimage is the same calculated by grub (_end + GAP). but
-it seems to not store it on the necessary address.
-
-using hexedit I could see that in the address 0xCC98 (in the file
-generated by grub_mkelfimage) is stored the struct header info.
-
-so in resume.
-
-address where grub tries to find the header 0x2d000.
-address where it is actually stored  0x38f4c.
-address where it is in the generated file 0xCC98.
-
-So my doubts are:
-How this address calculation works?
-How can I know where the struct will be in memory based in its address
-in the binary?
-It really works or only in some old OpenFirmare version?
-
-
-I followed the wiki tutorial in the process. =20
-
-That is the exit of the command: "readelf -l" (binary + modules):
-
-Elf file type is EXEC (Executable file)
-Entry point 0x10000
-There are 4 program headers, starting at offset 52
-
-Program Headers:
- Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
- LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
- GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
- LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
- NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
-
-
-the exit of "readelf -a" is showed in attachment readelf.txt
-=20
-=EF=BB=BFIf you could help me, I will appreciate it. Thanks in advance!
-Best regards.
-Abranches, Manoel R.
-
---=-wsU3vnYL/1xvqQJY4rub
-Content-Disposition: attachment; filename=grub2.txt
-Content-Type: text/plain; name=grub2.txt; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-cursor-on, unknown wordWelcome to GRUB!
-
-search= 0x38f4c
-end =0x24098
-gap =0x8000
-align=0x1000
-base_mod=0x2d000
-modinfo = 0x2d000
-modinfo->magic = 0x3063ffff
-modinfo = 0x38f4c
-modinfo->magic = 0x676d696d
-../kern/dl.c:527: module at 0x38f64, size 0xbc0
-../kern/dl.c:556: relocating to 0x2b8f0
-../kern/dl.c:513: flushing 0x14 bytes at 0x2b350
-../kern/dl.c:513: flushing 0x69 bytes at 0x2b3a0
-../kern/dl.c:513: flushing 0x460 bytes at 0x2b440
-../kern/dl.c:570: module name: acorn
-../kern/dl.c:571: init function: 0x2b440
-../kern/dl.c:527: module at 0x39b30, size 0xefc
-../kern/dl.c:556: relocating to 0x2b240
-../kern/dl.c:513: flushing 0x97 bytes at 0x2aa30
-../kern/dl.c:513: flushing 0x6ec bytes at 0x2ab00
-../kern/dl.c:570: module name: fshelp
-../kern/dl.c:571: init function: 0x0
-../kern/dl.c:527: module at 0x3aa38, size 0x1aa4
-../kern/dl.c:556: relocating to 0x2a8b0
-../kern/dl.c:513: flushing 0x4 bytes at 0x29af0
-../kern/dl.c:513: flushing 0x20 bytes at 0x29b30
-../kern/dl.c:513: flushing 0x89 bytes at 0x29b80
-../kern/dl.c:513: flushing 0xbf4 bytes at 0x29c40
-../kern/dl.c:570: module name: affs
-../kern/dl.c:571: init function: 0x29c40
-../kern/dl.c:527: module at 0x3c4e8, size 0x1be8
-../kern/dl.c:556: relocating to 0x29a20
-../kern/dl.c:513: flushing 0x4 bytes at 0x287f0
-../kern/dl.c:513: flushing 0x20 bytes at 0x28830
-../kern/dl.c:513: flushing 0x28 bytes at 0x28880
-../kern/dl.c:513: flushing 0x4 bytes at 0x288e0
-../kern/dl.c:513: flushing 0x108c bytes at 0x28920
-../kern/dl.c:570: module name: afs
-../kern/dl.c:571: init function: 0x28920
+...
 ../kern/dl.c:527: module at 0x3e0dc, size 0xc9c
 ../kern/dl.c:556: relocating to 0x28720
 ../kern/dl.c:513: flushing 0x4 bytes at 0x28190
@@ -183,76 +94,68 @@ modinfo->magic = 0x676d696d
 ../kern/dl.c:571: init function: 0x27bf0
 ../kern/dl.c:527: module at 0x3fbb8, size 0xeca4
 ../kern/dl.c:556: relocating to 0x27940
-DEFAULT CATCH!, exception-handler=fff00300 
-at   %SRR0: 0000000000013f88   %SRR1: 0000000000003002 
-Open Firmware exception handler entered from non-OF code
 
-Client's Fix Pt Regs:
- 00 0000000000000010 00000000018dff50 0000000000000000 0000000065765b1b
- 04 000000000001a944 0000000000000000 0000000000003002 0000000000000010
- 08 00000000018dfe08 000000000001a944 000000000000000a 0000000065765b1b
- 0c 0000000000000000 0000000000000000 0000000000000000 0000000000000000
- 10 0000000000000000 0000000000000000 0000000000000000 0000000000000000
- 14 0000000000c00000 0000000000000008 0000000000000000 0000000000000000
- 18 0000000000000000 000000000001af4c 000000000001a944 000000000003fbb8
- 1c 0000000000000007 000000000004881c 0000000000027940 000000000003fbb8
-Special Regs:
-    %IV: 00000300     %CR: 24000048    %XER: 00000000  %DSISR: 08000000 
-  %SRR0: 0000000000013f88   %SRR1: 0000000000003002 
-    %LR: 000000000001291c    %CTR: 0000000000017930 
-   %DAR: 0000000065765b1b 
-Virtual PID = 0 
-PFW: Unable to send error log!
- ofdbg
-0 > 
+Notice how much larger that last module is than the ones before it.
+That's a bit suspicious... do you have any modules that size?
+
+> that address calculation led me to believe that I can tell where the
+> struct will be on memory based in its place in the binary.
+>=20
+> I also noted that basemod ( indicates where the modules sections begin)
+> used by grub_mkelfimage is the same calculated by grub (_end + GAP). bu=
+t
+> it seems to not store it on the necessary address.
+>=20
+> using hexedit I could see that in the address 0xCC98 (in the file
+> generated by grub_mkelfimage) is stored the struct header info.
+
+Well, hmm. Given the readelf output below, file offset 0xcc98 should be
+loaded right at 0x2d000. Since you can see the magic number there
+(correct?), I can't explain why the ELF loaded places it at 0x38f4c.
+
+Can you report what memory firmware is using on this system? IIRC you
+can decode it from the "available" properties in the memory nodes.
+
+> so in resume.
+>=20
+> address where grub tries to find the header 0x2d000.
+> address where it is actually stored  0x38f4c.
+> address where it is in the generated file 0xCC98.
+>=20
+> So my doubts are:
+> How this address calculation works?
+> How can I know where the struct will be in memory based in its address
+> in the binary?
+> It really works or only in some old OpenFirmare version?
+>=20
+>=20
+> I followed the wiki tutorial in the process. =20
+>=20
+> That is the exit of the command: "readelf -l" (binary + modules):
+>=20
+> Elf file type is EXEC (Executable file)
+> Entry point 0x10000
+> There are 4 program headers, starting at offset 52
+>=20
+> Program Headers:
+>  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Alig=
+n
+>  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
+>  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+>  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
+>  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
+>=20
+>=20
+> the exit of "readelf -a" is showed in attachment readelf.txt
+>=20
+> =EF=BB=BFIf you could help me, I will appreciate it. Thanks in advance!
+> Best regards.
+> Abranches, Manoel R.
 
 
---=-wsU3vnYL/1xvqQJY4rub
-Content-Disposition: attachment; filename=readelf.txt
-Content-Type: text/plain; name=readelf.txt; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-ELF Header:
-  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 
-  Class:                             ELF32
-  Data:                              2's complement, big endian
-  Version:                           1 (current)
-  OS/ABI:                            UNIX - System V
-  ABI Version:                       0
-  Type:                              EXEC (Executable file)
-  Machine:                           PowerPC
-  Version:                           0x1
-  Entry point address:               0x10000
-  Start of program headers:          52 (bytes into file)
-  Start of section headers:          0 (bytes into file)
-  Flags:                             0x0
-  Size of this header:               52 (bytes)
-  Size of program headers:           32 (bytes)
-  Number of program headers:         4
-  Size of section headers:           40 (bytes)
-  Number of section headers:         0
-  Section header string table index: 0 <corrupt: out of range>
-
-There are no sections in this file.
-
-There are no sections in this file.
-
-Program Headers:
-  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
-  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
-  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
-  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
-
-There is no dynamic section in this file.
-
-There are no relocations in this file.
-
-There are no unwind sections in this file.
-
-No version information found in this file.
-
---=-wsU3vnYL/1xvqQJY4rub--
+--=20
+Hollis Blanchard
+IBM Linux Technology Center
 
 
 
