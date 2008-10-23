@@ -1,51 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kt1q5-0008RW-2n
-	for mharc-grub-devel@gnu.org; Thu, 23 Oct 2008 11:11:05 -0400
+	id 1Kt3Q6-0003MX-D4
+	for mharc-grub-devel@gnu.org; Thu, 23 Oct 2008 12:52:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kt1q2-0008PJ-9k
-	for grub-devel@gnu.org; Thu, 23 Oct 2008 11:11:02 -0400
+	id 1Kt3Q4-0003Lh-Pp
+	for grub-devel@gnu.org; Thu, 23 Oct 2008 12:52:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kt1pz-0008NF-FN
-	for grub-devel@gnu.org; Thu, 23 Oct 2008 11:11:01 -0400
-Received: from [199.232.76.173] (port=38110 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kt1pz-0008Mx-6O
-	for grub-devel@gnu.org; Thu, 23 Oct 2008 11:10:59 -0400
-Received: from e35.co.us.ibm.com ([32.97.110.153]:49659)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <hollisb@us.ibm.com>)
-	id 1Kt1pq-0001nR-MT; Thu, 23 Oct 2008 11:10:51 -0400
-Received: from d03relay02.boulder.ibm.com (d03relay02.boulder.ibm.com
-	[9.17.195.227])
-	by e35.co.us.ibm.com (8.13.8/8.13.8) with ESMTP id m9NF8JIV027318;
-	Thu, 23 Oct 2008 11:08:19 -0400
-Received: from d03av04.boulder.ibm.com (d03av04.boulder.ibm.com [9.17.195.170])
-	by d03relay02.boulder.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	m9NF6tGm141818; Thu, 23 Oct 2008 09:06:59 -0600
-Received: from d03av04.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av04.boulder.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	m9NF6rXf019120; Thu, 23 Oct 2008 09:06:53 -0600
-Received: from [9.53.41.42] (slate.austin.ibm.com [9.53.41.42])
-	by d03av04.boulder.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	m9NF6pho018723; Thu, 23 Oct 2008 09:06:52 -0600
-From: Hollis Blanchard <hollisb@us.ibm.com>
-To: Pavel Roskin <proski@gnu.org>
-In-Reply-To: <20081023012558.mlk1yefps0ws4k4c-cebfxv@webmail.spamcop.net>
+	id 1Kt3Q2-0003K7-SN
+	for grub-devel@gnu.org; Thu, 23 Oct 2008 12:52:20 -0400
+Received: from [199.232.76.173] (port=35253 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kt3Q2-0003Jy-DD
+	for grub-devel@gnu.org; Thu, 23 Oct 2008 12:52:18 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:41982)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Kt3Q2-0000fS-1v
+	for grub-devel@gnu.org; Thu, 23 Oct 2008 12:52:18 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 23 Oct 2008 12:52:13 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 7B7D7618FDE;
+	Thu, 23 Oct 2008 12:52:13 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>,
+	Hollis Blanchard <hollisb@us.ibm.com>
+In-Reply-To: <1224774409.16720.22.camel@localhost.localdomain>
 References: <1224622323.31194.81.camel@localhost.localdomain>
 	<1224626697.3267.19.camel@dv>
 	<1224628806.31194.99.camel@localhost.localdomain>
 	<20081023012558.mlk1yefps0ws4k4c-cebfxv@webmail.spamcop.net>
+	<1224774409.16720.22.camel@localhost.localdomain>
 Content-Type: text/plain
-Organization: IBM Linux Technology Center
-Date: Thu, 23 Oct 2008 10:06:49 -0500
-Message-Id: <1224774409.16720.22.camel@localhost.localdomain>
+Date: Thu, 23 Oct 2008 12:52:11 -0400
+Message-Id: <1224780731.17766.23.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Manoel <mrabran@linux.vnet.ibm.com>
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Manoel <mrabran@linux.vnet.ibm.com>,
+	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
 Subject: Re: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,72 +52,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Oct 2008 15:11:02 -0000
+X-List-Received-Date: Thu, 23 Oct 2008 16:52:21 -0000
 
-On Thu, 2008-10-23 at 01:25 -0400, Pavel Roskin wrote:
-> Quoting Hollis Blanchard <hollisb@us.ibm.com>:
-> > On IBM POWER servers, there is no HFS partition at all. Instead, there
-> > is a "raw" partition onto which you dd an ELF file. Firmware loads the
-> > whole thing into memory and jumps at offset 0. Traditionally, yaboot is
-> > installed there, and when it runs it does a shoddy job of trying to walk
-> > the (DOS) partition table, searching for /etc/yaboot.conf.
-> >
-> > Once GRUB replaces yaboot/ybin we can happily wave both of these
-> > anachronisms goodbye. Firmware on both systems is fully capable of
-> > loading ELF files from a filesystem, and since it's on a filesystem
-> > there is no need to embed anything or search anywhere: all files
-> > (grub.cfg and the modules) should be placed adjacent to the executable.
+On Thu, 2008-10-23 at 10:06 -0500, Hollis Blanchard wrote:
+> On Thu, 2008-10-23 at 01:25 -0400, Pavel Roskin wrote:
+> > Actually, I would prefer all files that don't have to be on HFS or on  
+> > the raw partition to be on the native partition, so that they can be  
+> > easily accessed.  That includes grub.cfg.
 > 
-> Actually, I would prefer all files that don't have to be on HFS or on  
-> the raw partition to be on the native partition, so that they can be  
-> easily accessed.  That includes grub.cfg.
+> FWIW, I ran for years with an HFS partition "natively" mounted
+> on /boot/grub, and I never experienced any instability. Do you have
+> reason (other than hearsay) to mistrust the Linux HFS driver?
 
-FWIW, I ran for years with an HFS partition "natively" mounted
-on /boot/grub, and I never experienced any instability. Do you have
-reason (other than hearsay) to mistrust the Linux HFS driver?
+HFS support is marked experimental in Linux 2.6.27, unlike HFSPLUS.  I'm
+not sure about the quality of fsck.hfs.  However, it's not that I
+distrust any drivers or utilities.  The HFS driver may be missing from
+the kernel.  It doesn't even have to be a Linux kernel.
 
-> > As for embedding the path in the executable itself, that's a nice idea
-> > until you copy the executable to another system or move your hard disk
-> > to another system where devices have different Open Firmware paths and
-> > aliases. Another big pain point is building bootable CDs, since these
-> > also unfortunately cannot make assumptions about the Open Firmware
-> > devices available.
+> > Anyway, I think it's too much to ask from users to change the existing  
+> > partitioning or mount points.  GRUB can be more compatible with both  
+> > its i386 implementation and with yaboot by keeping modules in  
+> > /boot/grub on ext2 or another native filesystem and placing the  
+> > minimal core to the machine specific boot partition (whether it's HFS  
+> > or raw or something else).
 > 
-> We can use UUIDs now.  That should alleviate most issues.
+> Actually I don't remember if I had to change the partitioning scheme at
+> all: isn't GRUB + modules small enough to fit into the typical "ybin
+> boot partition"?
 
-Agreed.
+It would fit.  But it's better to keep modules and grub.cfg on a
+filesystem that is easier to access.
 
-> > Just put all the files in the same directory on a real filesystem and be
-> > happy. I know I am. :)
+> I don't think asking the user to add an entry to /etc/fstab is an
+> onerous restriction. After all, they are trying to replace their
+> distribution's bootloader in the first place, so they almost certainly
+> have some familiarity with the boot process. Once distributions use
+> GRUB2 of course, no user intervention would be required.
 > 
-> I'm afraid I'm missing something.
-> 
-> Anyway, I think it's too much to ask from users to change the existing  
-> partitioning or mount points.  GRUB can be more compatible with both  
-> its i386 implementation and with yaboot by keeping modules in  
-> /boot/grub on ext2 or another native filesystem and placing the  
-> minimal core to the machine specific boot partition (whether it's HFS  
-> or raw or something else).
+> My basic point is that requiring grub-install and this mystical "hidden
+> partition in the mist" is just silly. It's completely unnecessary on
+> systems with filesystem support in firmware, and it's silly to
+> artificially limit those systems by imposing historical x86 restrictions
+> onto them.
 
-Actually I don't remember if I had to change the partitioning scheme at
-all: isn't GRUB + modules small enough to fit into the typical "ybin
-boot partition"?
-
-I don't think asking the user to add an entry to /etc/fstab is an
-onerous restriction. After all, they are trying to replace their
-distribution's bootloader in the first place, so they almost certainly
-have some familiarity with the boot process. Once distributions use
-GRUB2 of course, no user intervention would be required.
-
-My basic point is that requiring grub-install and this mystical "hidden
-partition in the mist" is just silly. It's completely unnecessary on
-systems with filesystem support in firmware, and it's silly to
-artificially limit those systems by imposing historical x86 restrictions
-onto them.
+I can imagine that there are some real issues why the HFS boot partition
+is not mounted.  HFS may lack some security mechanisms that other
+filesystems have.  It may not have a good fsck.  Anyway, whatever the
+reasons, I don't think switching from yaboot to GRUB would change those
+reasons.  For GRUB to be a compelling replacement, it would be
+beneficial if it could fit the existing systems.
 
 -- 
-Hollis Blanchard
-IBM Linux Technology Center
-
+Regards,
+Pavel Roskin
 
 
