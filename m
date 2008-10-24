@@ -1,52 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KtQUF-0000QC-Sr
-	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 13:30:11 -0400
+	id 1KtUb7-0001PU-KP
+	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 17:53:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KtQUD-0000MG-Nk
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 13:30:09 -0400
+	id 1KtUb6-0001Os-3S
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 17:53:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KtQUB-0000J0-Un
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 13:30:09 -0400
-Received: from [199.232.76.173] (port=58442 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KtQUB-0000Id-R0
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 13:30:07 -0400
-Received: from mu-out-0910.google.com ([209.85.134.191]:36326)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jjscampos@gmail.com>) id 1KtQUA-000850-RJ
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 13:30:07 -0400
-Received: by mu-out-0910.google.com with SMTP id i2so683415mue.6
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:30:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:subject:date
-	:message-id:mime-version:content-type:x-mailer:thread-index
-	:content-language;
-	bh=2QVTkrKQfl3jqaW63BAtZFpz4FRY/7ewmpq/85AX1aQ=;
-	b=JqVFROyZE1A9K5A6PmbDdI0JPG+v5Hr2adaI7HAYtbsccZD7wu1AjiCth2tC037ydi
-	D2356VL0qMc148cX2UObfm+TZqL74A9Ahp0sn1dEDBAnQHCS3tegTVlcJ9wwsOEzSLGg
-	hg6QxFIUora20Anl/RiJ9N5I+YrF1OURXz94U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:subject:date:message-id:mime-version:content-type:x-mailer
-	:thread-index:content-language;
-	b=Mhj+EPBcDduU95foA5peVLtKxucvI38vFD7MwMoEJyEhyyAyFBpVtKBMaGJ4a6pBgw
-	LsMGit0KkrMVjMfDAHFkSnnU+r22U62nQYNmrRF51whgPJrRgcow0b+ExXcB9MQ+AZAF
-	wCp8FDdx9WKzOsgFrsNlsl3MXg9QPIFS1NWm4=
-Received: by 10.181.146.14 with SMTP id y14mr992006bkn.16.1224869404818;
-	Fri, 24 Oct 2008 10:30:04 -0700 (PDT)
-Received: from posto1e113 (fw-priv.eseig.wan.ipp.pt [193.136.56.222])
-	by mx.google.com with ESMTPS id 12sm971563fgg.0.2008.10.24.10.30.01
-	(version=SSLv3 cipher=RC4-MD5); Fri, 24 Oct 2008 10:30:02 -0700 (PDT)
-From: =?iso-8859-1?Q?Jos=E9_Campos?= <jjscampos@gmail.com>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Fri, 24 Oct 2008 18:36:25 +0100
-Message-ID: <000001c935ff$0b612be0$222383a0$@com>
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0001_01C93607.6D2593E0"
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: Ack1/wlZJxvrFtUBS62M9cGTXCaTBw==
-Content-Language: pt
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Can't Load image with background_image
+	id 1KtUb3-0001Me-Nv
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 17:53:31 -0400
+Received: from [199.232.76.173] (port=35624 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KtUb3-0001MR-H7
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 17:53:29 -0400
+Received: from igw2.br.ibm.com ([32.104.18.25]:46095)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1KtUb2-0003Eq-8f
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 17:53:29 -0400
+Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
+	by igw2.br.ibm.com (Postfix) with ESMTP id D7C1D17F4B2
+	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 19:52:13 -0200 (BRDT)
+Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
+	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	m9OLqvcB4149412
+	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 18:52:57 -0300
+Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	m9OLrDiJ028302
+	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 19:53:13 -0200
+Received: from [9.18.199.59] ([9.18.199.59])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	m9OLrDkv028269; Fri, 24 Oct 2008 19:53:13 -0200
+From: Manoel <mrabran@linux.vnet.ibm.com>
+To: Hollis Blanchard <hollisb@us.ibm.com>
+In-Reply-To: <1224788935.16720.38.camel@localhost.localdomain>
+References: <1224622323.31194.81.camel@localhost.localdomain>
+	<1224784802.9254.56.camel@manoel-laptop>
+	<1224788935.16720.38.camel@localhost.localdomain>
+Content-Type: text/plain
+Date: Fri, 24 Oct 2008 19:53:21 -0200
+Message-Id: <1224885201.7358.53.camel@manoel-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
+Subject: Re: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,230 +58,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Oct 2008 17:30:10 -0000
-
-Esta é uma mensagem com várias partes no formato MIME.
-
-------=_NextPart_000_0001_01C93607.6D2593E0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-                Hello, all
-
-=20
-
-                I already can load a pff font file.
-
-=20
-
-                But can not load any image (png or tga). Even if I press =
-=91c=92
-on grub boot start and enter the lines my self, I receive the following =
-:
-
-                                Error: No video mode activated
-
-                When I try: background_image /grub/ESEIG.png
-
-=20
-
-                Follow all the command inserted on grub Minimal =
-BASH-like
-line editor:
-
-      font /grub/unifont.pff
-
-      set gfxmode=3D640x400
-
-insmod gfxterm
-
-insmod vbe
-
-insmod png
-
-terminal gfxterm
-
-=20
-
-                background_image /grub/ESEIG.png  =E7 error where
-
-=20
-
-=20
-
-                Many thanks. Nice weekend to all.
-
-=20
-
-                Jos=E9 Campos
+X-List-Received-Date: Fri, 24 Oct 2008 21:53:32 -0000
 
 
-------=_NextPart_000_0001_01C93607.6D2593E0
-Content-Type: text/html;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Changing the load-base worked in the P5 machine but when I tested in the
+P6 machine I got the following message:
+	Relocation overflow
+In function  grub_arch_dl_relocate_symbols.
+It means that I'm lacking memory?
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
-xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
-xmlns=3D"http://www.w3.org/TR/REC-html40">
 
-<head>
-<meta http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Diso-8859-1">
-<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:Wingdings;
-	panose-1:5 0 0 0 0 0 0 0 0 0;}
-@font-face
-	{font-family:Wingdings;
-	panose-1:5 0 0 0 0 0 0 0 0 0;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:Consolas;
-	panose-1:2 11 6 9 2 2 4 3 2 4;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-p.MsoPlainText, li.MsoPlainText, div.MsoPlainText
-	{mso-style-priority:99;
-	mso-style-link:"Texto simples Car=E1cter";
-	margin:0cm;
-	margin-bottom:.0001pt;
-	font-size:10.5pt;
-	font-family:Consolas;}
-span.EstiloCorreioElectrnico17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-span.TextosimplesCarcter
-	{mso-style-name:"Texto simples Car=E1cter";
-	mso-style-priority:99;
-	mso-style-link:"Texto simples";
-	font-family:Consolas;}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-@page Section1
-	{size:612.0pt 792.0pt;
-	margin:70.85pt 3.0cm 70.85pt 3.0cm;}
-div.Section1
-	{page:Section1;}
--->
-</style>
-<!--[if gte mso 9]><xml>
- <o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
- <o:shapelayout v:ext=3D"edit">
-  <o:idmap v:ext=3D"edit" data=3D"1" />
- </o:shapelayout></xml><![endif]-->
-</head>
+On Thu, 2008-10-23 at 14:08 -0500, Hollis Blanchard wrote:
+> On Thu, 2008-10-23 at 16:00 -0200, Manoel wrote:
+> > 
+> > I talked with some folks at #pppc64 on freenode an they suggest that
+> > the
+> > OF is loading things in the wrong place could a problem with my
+> > load-base:
+> > 
+> >         real-base                c00000              c00000 
+> >         virt-base                ffffffff            ffffffff 
+> >         real-size                1000000             1000000 
+> >         virt-size                ffffffff            ffffffff 
+> >         load-base                4000                4000
+> > 
+> > they suggested to change load-base from 4000 to 200000 but I hava yet
+> > to try it.  They also said that the note section can override
+> > load-base (and maybe we have some problem there?)
+> 
+> It's possible. See below.
+> 
+> > I'm now reading PARP documentation to learn more about OF behavior. I
+> > thought these machine were CHRP but they are actually PARP (is that
+> > right?). Son only today I was able to get the correct documentation.
+> 
+> PAPR was based on the older CHRP specification.
+> 
+> > > Look at the segment list again:
+> > > > Program Headers:
+> > > >  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+> > > >  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
+> > > >  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+> > > >  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
+> > > >  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
+> > > 
+> > NOTE 0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R 0x4
+> > this line look somehow wrong. NOTE will be loaded at the address 0?
+> > and will occupy no memory? that is the same as don't having NOTE at
+> > all right?
+> 
+> NOTE is interpreted by the loader (firmware), but not actually loaded
+> into memory. This is a binary structure that can be used to set some of
+> the environment variables you mention above.
+> 
+> The NOTE segment (segment, not section) is created by
+> util/elf/grub-mkimage.c . You can see that load-base is set to 0x4000 in
+> that code. Since your text starts at 0x10000, that means your binary can
+> be at most 0xc000 bytes (48KB) large before it overlaps the text area.
+> That isn't necessarily a problem; firmware is probably using memmove()
+> (which handles overlapping areas) to load the segments into place.
+> 
+> It's probably worth trying a different load-base to see if that could be
+> the problem here.
+> 
+-- 
+Best Regards,
 
-<body lang=3DPT link=3Dblue vlink=3Dpurple>
-
-<div class=3DSection1>
-
-<p class=3DMsoNormal>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =
-Hello, all<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 <span =
-lang=3DEN-US>I already can load a pff
-font file.<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 But can not =
-load any image
-(png or tga). Even if I press &#8216;c&#8217; on grub boot start and =
-enter the
-lines my self, I receive the following :<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Error: No
-video mode activated<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 When I try:
-background_image /grub/ESEIG.png<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Follow all =
-the command
-inserted on grub Minimal BASH-like line editor:<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText><span lang=3DEN-US>=A0=A0=A0=A0=A0 font =
-/grub/unifont.pff<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText><span lang=3DEN-US>=A0 =A0=A0=A0 set =
-gfxmode=3D640x400<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText style=3D'text-indent:35.4pt'><span =
-lang=3DEN-US>insmod
-gfxterm<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText style=3D'text-indent:35.4pt'><span =
-lang=3DEN-US>insmod vbe<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText style=3D'text-indent:35.4pt'><span =
-lang=3DEN-US>insmod png<o:p></o:p></span></p>
-
-<p class=3DMsoPlainText style=3D'text-indent:35.4pt'>terminal =
-gfxterm<o:p></o:p></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =
-background_image /grub/ESEIG.png=A0
-</span><span lang=3DEN-US =
-style=3D'font-family:Wingdings'>=E7</span><span lang=3DEN-US>
-error where<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Many thanks. =
-Nice weekend
-to all.<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Jos=E9 =
-Campos<o:p></o:p></span></p>
-
-</div>
-
-</body>
-
-</html>
-
-------=_NextPart_000_0001_01C93607.6D2593E0--
+Manoel Abranches <mrabran@linux.vnet.ibm.com>
+IBM Linux Technology Center Brazil
 
 
 
