@@ -1,52 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KtO1p-0000wJ-HK
-	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 10:52:41 -0400
+	id 1KtPHR-0000tw-1D
+	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 12:12:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KtO1n-0000vs-Nr
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 10:52:39 -0400
+	id 1KtPHP-0000tg-Vl
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 12:12:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KtO1m-0000vL-6i
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 10:52:39 -0400
-Received: from [199.232.76.173] (port=49875 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KtO1m-0000vI-02
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 10:52:38 -0400
-Received: from e5.ny.us.ibm.com ([32.97.182.145]:34320)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <hollisb@us.ibm.com>) id 1KtO1l-0005EJ-Pl
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 10:52:38 -0400
-Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
-	by e5.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id m9OEqY9U007276
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:52:34 -0400
-Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
-	by d01relay02.pok.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	m9OEpcRT093464
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:51:38 -0400
-Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	m9OEpcOi026119
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:51:38 -0400
-Received: from [9.53.41.42] (slate.austin.ibm.com [9.53.41.42])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	m9OEpb6Y026076; Fri, 24 Oct 2008 10:51:37 -0400
-From: Hollis Blanchard <hollisb@us.ibm.com>
-To: Manoel <mrabran@linux.vnet.ibm.com>
-In-Reply-To: <1224850215.7358.12.camel@manoel-laptop>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-	<1224850215.7358.12.camel@manoel-laptop>
-Content-Type: text/plain
-Organization: IBM Linux Technology Center
-Date: Fri, 24 Oct 2008 09:51:35 -0500
-Message-Id: <1224859895.9634.3.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
-Subject: Re: PPC64
+	id 1KtPHL-0000sb-S7
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 12:12:51 -0400
+Received: from [199.232.76.173] (port=36493 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KtPHL-0000sP-Ml
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 12:12:47 -0400
+Received: from fg-out-1718.google.com ([72.14.220.157]:58180)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jjscampos@gmail.com>) id 1KtPHL-00019B-LT
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 12:12:48 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so1044675fgb.30
+	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 09:12:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:from:to:references
+	:in-reply-to:subject:date:message-id:mime-version:content-type
+	:content-transfer-encoding:x-mailer:thread-index:content-language;
+	bh=2se+f9GV/Wpogys8tZKdrbTOTQVhJ/eWCEWyURBrJG8=;
+	b=GvDmxFlQIUxZqTHcnjG6z+dqshKuxCuw7cVpFm4z8ha+WYLbwFm4X1emYsX9l7hQaJ
+	BIQITsfnwNWTBZgRVlAtGewn8hvQSc8wLfOMQ/BYXVBT/JaZrLnlDBCJG/rVxYk9KoRg
+	Ay3/yDhlOi85dKE9+d9GHALJwMUWPzB9Uefuc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=from:to:references:in-reply-to:subject:date:message-id:mime-version
+	:content-type:content-transfer-encoding:x-mailer:thread-index
+	:content-language;
+	b=n1GRst/p8yEd8vYlvg09s8Bd85gm+FbY9Y3QsiaCWZchLoDlXKiQX6ymQSnaAa3UL/
+	CujE+BZe7UHatALj2m14tBAN0UNE4hWRs5Ovmt9SGkwVxBqrhLkysKjGlVNL9LlRMhQi
+	+nkLT09F61/s6VL8Va77+aioBfY+89HxIUWRA=
+Received: by 10.181.197.2 with SMTP id z2mr909762bkp.65.1224864763943;
+	Fri, 24 Oct 2008 09:12:43 -0700 (PDT)
+Received: from posto1e113 (fw-priv.eseig.wan.ipp.pt [193.136.56.222])
+	by mx.google.com with ESMTPS id 4sm955805fge.8.2008.10.24.09.12.41
+	(version=SSLv3 cipher=RC4-MD5); Fri, 24 Oct 2008 09:12:42 -0700 (PDT)
+From: =?utf-8?Q?Jos=C3=A9_Campos?= <jjscampos@gmail.com>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+References: <002a01c9343a$241456b0$6c3d0410$@com>
+	<1224675356.4106.4.camel@fz.local>
+In-Reply-To: <1224675356.4106.4.camel@fz.local>
+Date: Fri, 24 Oct 2008 17:19:05 +0100
+Message-ID: <002401c935f4$3dd8cac0$b98a6040$@com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: Ack0Om99MzlsKe1RTmKk5sDY6B864gBuBsQw
+Content-Language: pt
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: RE: grub2 background_image difficulty
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,89 +64,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Oct 2008 14:52:40 -0000
+X-List-Received-Date: Fri, 24 Oct 2008 16:12:52 -0000
 
-Traditionally, firmware has refused to load an ELF file without a NOTE
-segment. I feel like I heard that actually changed recently (maybe in
-the p5 timeframe), but I never investigated further. You could easily
-test by running grub-mkimage without the -n switch.
+Hello, thanks I already done trunk the svn version by using: svn co =
+http://svn...
 
--- 
-Hollis Blanchard
-IBM Linux Technology Center
+Now I have one more question.
+About the font o load on your sample grub.cfg. Where or how do I get the =
+ascii.pff font file?
 
-On Fri, 2008-10-24 at 10:10 -0200, Manoel wrote:
-> I changed the load-base to 0x200000 in the note segment that mkelfimage
-> creates. After that grub2 found the modules info header in the correct
-> position (as stated in the program header) and was able to load all
-> modules correctly.
-> Maybe the Open Firmware detected the overlapping and tried to load the
-> segment in another place, and for some reason the data write was
-> corrupted.
-> Sounds like a OF's bug and I'll report it as you suggested. To me the
-> correct behavior would be load things in place and correctly even with
-> overlapping memory.
-> 
-> And about the note section, what is the point in create it with
-> hardcoded variables? I don't see a reason to have this note segment
-> unless the user want to use different variables values than the
-> configured in OF. 
-> 
-> 
-> Thanks for the help so far, it was very useful.
-> On Thu, 2008-10-23 at 14:08 -0500, Hollis Blanchard wrote:
-> > On Thu, 2008-10-23 at 16:00 -0200, Manoel wrote:
-> > > 
-> > > I talked with some folks at #pppc64 on freenode an they suggest that
-> > > the
-> > > OF is loading things in the wrong place could a problem with my
-> > > load-base:
-> > > 
-> > >         real-base                c00000              c00000 
-> > >         virt-base                ffffffff            ffffffff 
-> > >         real-size                1000000             1000000 
-> > >         virt-size                ffffffff            ffffffff 
-> > >         load-base                4000                4000
-> > > 
-> > > they suggested to change load-base from 4000 to 200000 but I hava yet
-> > > to try it.  They also said that the note section can override
-> > > load-base (and maybe we have some problem there?)
-> > 
-> > It's possible. See below.
-> > 
-> > > I'm now reading PARP documentation to learn more about OF behavior. I
-> > > thought these machine were CHRP but they are actually PARP (is that
-> > > right?). Son only today I was able to get the correct documentation.
-> > 
-> > PAPR was based on the older CHRP specification.
-> > 
-> > > > Look at the segment list again:
-> > > > > Program Headers:
-> > > > >  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-> > > > >  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
-> > > > >  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
-> > > > >  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
-> > > > >  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
-> > > > 
-> > > NOTE 0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R 0x4
-> > > this line look somehow wrong. NOTE will be loaded at the address 0?
-> > > and will occupy no memory? that is the same as don't having NOTE at
-> > > all right?
-> > 
-> > NOTE is interpreted by the loader (firmware), but not actually loaded
-> > into memory. This is a binary structure that can be used to set some of
-> > the environment variables you mention above.
-> > 
-> > The NOTE segment (segment, not section) is created by
-> > util/elf/grub-mkimage.c . You can see that load-base is set to 0x4000 in
-> > that code. Since your text starts at 0x10000, that means your binary can
-> > be at most 0xc000 bytes (48KB) large before it overlaps the text area.
-> > That isn't necessarily a problem; firmware is probably using memmove()
-> > (which handles overlapping areas) to load the segments into place.
-> > 
-> > It's probably worth trying a different load-base to see if that could be
-> > the problem here.
-> > 
+Thanks for your help.
+
+Jos=C3=A9 Campos
+
+
+-----Mensagem original-----
+De: grub-devel-bounces+jjscampos=3Dgmail.com@gnu.org =
+[mailto:grub-devel-bounces+jjscampos=3Dgmail.com@gnu.org] Em nome de =
+Felix Zielcke
+Enviada: quarta-feira, 22 de Outubro de 2008 12:36
+Para: The development of GRUB 2
+Assunto: Re: grub2 background_image difficulty
+
+Am Mittwoch, den 22.10.2008, 12:34 +0100 schrieb Jos=C3=A9 Campos:
+
+> set root=3D(hd0,3)
+> if background_image /grub/images/ESEIG.png ; then
+>    set menu_color_normal=3Dwhite/black
+>    set menu_color_highlight=3Dwhite/green
+> else
+>    set menu_color_normal=3Dred/black
+>    set menu_color_highlight=3Dred/green
+> fi
+>=20
+> terminal gfxterm
+
+
+
+Oh and I think the problem is that you set `terminal gfxterm' after the
+image is loaded and not before.
+The update-grub script (or grub-mkconfig now in trunk SVN) normally
+generates it that way.
+For example here a snippet from my debian config:
+
+### BEGIN /etc/grub.d/00_header ###
+set default=3D0
+set timeout=3D5
+set root=3D(hd0,2)
+search --fs-uuid --set 1867fa8e-a3f0-422d-912e-7d07556d633c
+if font /usr/share/grub/ascii.pff ; then
+  set gfxmode=3D640x480
+  insmod gfxterm
+  insmod vbe
+  terminal gfxterm
+fi
+### END /etc/grub.d/00_header ###
+
+### BEGIN /etc/grub.d/05_debian_theme ###
+set root=3D(hd0,2)
+search --fs-uuid --set 1867fa8e-a3f0-422d-912e-7d07556d633c
+insmod png
+if background_image /boot/grub/debian-blueish-wallpaper-640x480.png ; =
+then
+  set color_normal=3Dblack/black
+  set color_highlight=3Dmagenta/black
+else
+  set menu_color_normal=3Dcyan/blue
+  set menu_color_highlight=3Dwhite/blue
+fi
+### END /etc/grub.d/05_debian_theme ###
+
+
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
