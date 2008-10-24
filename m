@@ -1,51 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KtLUk-0003PF-KD
-	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 08:10:22 -0400
+	id 1KtMJd-0007yw-65
+	for mharc-grub-devel@gnu.org; Fri, 24 Oct 2008 09:02:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KtLUi-0003Oh-W8
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 08:10:21 -0400
+	id 1KtMJb-0007yP-89
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 09:02:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KtLUi-0003OC-2D
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 08:10:20 -0400
-Received: from [199.232.76.173] (port=55968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KtLUh-0003O6-Tq
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 08:10:19 -0400
-Received: from igw2.br.ibm.com ([32.104.18.25]:57968)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1KtLUh-0002OT-Dj
-	for grub-devel@gnu.org; Fri, 24 Oct 2008 08:10:19 -0400
-Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
-	by igw2.br.ibm.com (Postfix) with ESMTP id C817117F5CA
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:09:16 -0200 (BRDT)
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	m9OC9wnT1220846
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 09:09:58 -0300
-Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	m9OCACYH004047
-	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 10:10:13 -0200
-Received: from [9.18.200.108] ([9.18.200.108])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	m9OCA7G8003872; Fri, 24 Oct 2008 10:10:08 -0200
-From: Manoel <mrabran@linux.vnet.ibm.com>
-To: Hollis Blanchard <hollisb@us.ibm.com>
-In-Reply-To: <1224788935.16720.38.camel@localhost.localdomain>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-Content-Type: text/plain
-Date: Fri, 24 Oct 2008 10:10:15 -0200
-Message-Id: <1224850215.7358.12.camel@manoel-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
-Subject: Re: PPC64
+	id 1KtMJZ-0007yD-AM
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 09:02:53 -0400
+Received: from [199.232.76.173] (port=39302 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KtMJY-0007yA-QD
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 09:02:52 -0400
+Received: from ug-out-1314.google.com ([66.249.92.175]:1375)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jjscampos@gmail.com>) id 1KtMJY-0002rQ-FW
+	for grub-devel@gnu.org; Fri, 24 Oct 2008 09:02:52 -0400
+Received: by ug-out-1314.google.com with SMTP id z36so201598uge.17
+	for <grub-devel@gnu.org>; Fri, 24 Oct 2008 06:02:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:from:to:references
+	:in-reply-to:subject:date:message-id:mime-version:content-type
+	:content-transfer-encoding:x-mailer:thread-index:content-language;
+	bh=RDYYWjHttooH4b7fBw1/ILMz54duDChcT7bHKeRhOto=;
+	b=cb1gLw7lVp7S+R1KCQmGwB95xGgkLAruAggh4uiBiGgu6xma0DzYloINJaSpn8PX2X
+	XjCY+1Zf8M763deEQ4mtxYnADwxW8ldzyovNPtgWZy+ruJp7pnTuRharnTxQEnadJb60
+	1YyRcHGL5PXzDxsVzH6psbyzQBCRQRCO0YSiI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=from:to:references:in-reply-to:subject:date:message-id:mime-version
+	:content-type:content-transfer-encoding:x-mailer:thread-index
+	:content-language;
+	b=WYCxW7yjodRa74wgi9wgUHmdZiQtwx2iG7db4ZY5BuWnHXiCizRApX0Te/ZzA36ec+
+	+opx+2vST1bLIUMs8M/S5quzMctX64yCe5x7bJC/O3HsBOs3O9NFPH/g+pJPYb8pmho1
+	POAXHu05OEmYYX5AHY+itI0F19fspgAMOapf0=
+Received: by 10.86.89.1 with SMTP id m1mr286582fgb.16.1224853370725;
+	Fri, 24 Oct 2008 06:02:50 -0700 (PDT)
+Received: from posto1e113 (fw-priv.eseig.wan.ipp.pt [193.136.56.222])
+	by mx.google.com with ESMTPS id l12sm564916fgb.6.2008.10.24.06.02.48
+	(version=SSLv3 cipher=RC4-MD5); Fri, 24 Oct 2008 06:02:49 -0700 (PDT)
+From: =?utf-8?Q?Jos=C3=A9_Campos?= <jjscampos@gmail.com>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+References: <002a01c9343a$241456b0$6c3d0410$@com>
+	<1224675082.4106.0.camel@fz.local>
+In-Reply-To: <1224675082.4106.0.camel@fz.local>
+Date: Fri, 24 Oct 2008 14:09:11 +0100
+Message-ID: <001f01c935d9$b7095fb0$251c1f10$@com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: Ack0OdxESCxDhcQ0TYeJBT/l9FYKLwBn39dQ
+Content-Language: pt
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: svn timed out
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,84 +64,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Oct 2008 12:10:21 -0000
+X-List-Received-Date: Fri, 24 Oct 2008 13:02:55 -0000
 
-I changed the load-base to 0x200000 in the note segment that mkelfimage
-creates. After that grub2 found the modules info header in the correct
-position (as stated in the program header) and was able to load all
-modules correctly.
-Maybe the Open Firmware detected the overlapping and tried to load the
-segment in another place, and for some reason the data write was
-corrupted.
-Sounds like a OF's bug and I'll report it as you suggested. To me the
-correct behavior would be load things in place and correctly even with
-overlapping memory.
+Hello,
 
-And about the note section, what is the point in create it with
-hardcoded variables? I don't see a reason to have this note segment
-unless the user want to use different variables values than the
-configured in OF. 
- 
+When i try to trunk svn version off grub2 I receive the following =
+message like bellow:
 
-Thanks for the help so far, it was very useful.
-On Thu, 2008-10-23 at 14:08 -0500, Hollis Blanchard wrote:
-> On Thu, 2008-10-23 at 16:00 -0200, Manoel wrote:
-> > 
-> > I talked with some folks at #pppc64 on freenode an they suggest that
-> > the
-> > OF is loading things in the wrong place could a problem with my
-> > load-base:
-> > 
-> >         real-base                c00000              c00000 
-> >         virt-base                ffffffff            ffffffff 
-> >         real-size                1000000             1000000 
-> >         virt-size                ffffffff            ffffffff 
-> >         load-base                4000                4000
-> > 
-> > they suggested to change load-base from 4000 to 200000 but I hava yet
-> > to try it.  They also said that the note section can override
-> > load-base (and maybe we have some problem there?)
-> 
-> It's possible. See below.
-> 
-> > I'm now reading PARP documentation to learn more about OF behavior. I
-> > thought these machine were CHRP but they are actually PARP (is that
-> > right?). Son only today I was able to get the correct documentation.
-> 
-> PAPR was based on the older CHRP specification.
-> 
-> > > Look at the segment list again:
-> > > > Program Headers:
-> > > >  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-> > > >  LOAD           0x0000b4 0x00010000 0x00010000 0x0cbe4 0x14098 RWE 0x10
-> > > >  GNU_STACK      0x00cc98 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
-> > > >  LOAD           0x00cc98 0x0002d000 0x0002d000 0x5c1c8 0x5c1c8 RWE 0x4
-> > > >  NOTE           0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R   0x4
-> > > 
-> > NOTE 0x068e60 0x00000000 0x00000000 0x0002c 0x00000 R 0x4
-> > this line look somehow wrong. NOTE will be loaded at the address 0?
-> > and will occupy no memory? that is the same as don't having NOTE at
-> > all right?
-> 
-> NOTE is interpreted by the loader (firmware), but not actually loaded
-> into memory. This is a binary structure that can be used to set some of
-> the environment variables you mention above.
-> 
-> The NOTE segment (segment, not section) is created by
-> util/elf/grub-mkimage.c . You can see that load-base is set to 0x4000 in
-> that code. Since your text starts at 0x10000, that means your binary can
-> be at most 0xc000 bytes (48KB) large before it overlaps the text area.
-> That isn't necessarily a problem; firmware is probably using memmove()
-> (which handles overlapping areas) to load the segments into place.
-> 
-> It's probably worth trying a different load-base to see if that could be
-> the problem here.
-> 
--- 
-Best Regards,
+####
 
-Manoel Abranches <mrabran@linux.vnet.ibm.com>
-IBM Linux Technology Center Brasil
+[root@Apolo ~]# svn co svn://svn.savannah.gnu.org/grub/trunk/grub2
+svn: Can't connect to host 'svn.savannah.gnu.org': Connection timed out
+
+####
+
+Can you help me.
+
+Thanks
+
+-----Mensagem original-----
+De: grub-devel-bounces+jjscampos=3Dgmail.com@gnu.org =
+[mailto:grub-devel-bounces+jjscampos=3Dgmail.com@gnu.org] Em nome de =
+Felix Zielcke
+Enviada: quarta-feira, 22 de Outubro de 2008 12:31
+Para: The development of GRUB 2
+Assunto: Re: grub2 background_image difficulty
+
+Am Mittwoch, den 22.10.2008, 12:34 +0100 schrieb Jos=C3=A9 Campos:
+> I have both windows and linux(fedora core8) installed on.
+>=20
+>=20
+> I have also installed grub2(v1.96, source compiled by me) as the boot
+> loader.
+
+Hello,
+
+Don't use the 1.96 release from february but trunk SVN version.
+There were many bugfixes since then and I think even in the png module
+something was fixed in the last months.
+
+--=20
+Felix Zielcke
+
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
