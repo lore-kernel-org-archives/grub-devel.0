@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KtlwQ-0007Ng-MD
-	for mharc-grub-devel@gnu.org; Sat, 25 Oct 2008 12:24:42 -0400
+	id 1KtmYE-0000if-Er
+	for mharc-grub-devel@gnu.org; Sat, 25 Oct 2008 13:03:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KtlwO-0007LJ-MD
-	for grub-devel@gnu.org; Sat, 25 Oct 2008 12:24:40 -0400
+	id 1KtmYC-0000hz-UH
+	for grub-devel@gnu.org; Sat, 25 Oct 2008 13:03:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KtlwN-0007KO-UN
-	for grub-devel@gnu.org; Sat, 25 Oct 2008 12:24:40 -0400
-Received: from [199.232.76.173] (port=41898 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KtlwN-0007KJ-Q5
-	for grub-devel@gnu.org; Sat, 25 Oct 2008 12:24:39 -0400
-Received: from 166-70-186-42.ip.xmission.com ([166.70.186.42]:52566
-	helo=onyx.sharktooth.org) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <joe@joe-lewis.com>) id 1KtlwN-00005W-Jo
-	for grub-devel@gnu.org; Sat, 25 Oct 2008 12:24:39 -0400
-Received: from ut51-217.dsl.relia.net ([72.250.217.51] helo=[192.168.1.183])
-	by onyx.sharktooth.org with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.63 (FreeBSD)) (envelope-from <joe@joe-lewis.com>)
-	id 1Ktl5f-000NwI-JQ
-	for grub-devel@gnu.org; Sat, 25 Oct 2008 09:30:12 -0600
-Message-ID: <49033FA8.5010106@joe-lewis.com>
-Date: Sat, 25 Oct 2008 09:47:52 -0600
-From: Joe Lewis <joe@joe-lewis.com>
-User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
+	id 1KtmYC-0000hk-EI
+	for grub-devel@gnu.org; Sat, 25 Oct 2008 13:03:44 -0400
+Received: from [199.232.76.173] (port=55069 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KtmYC-0000he-6X
+	for grub-devel@gnu.org; Sat, 25 Oct 2008 13:03:44 -0400
+Received: from hs-out-0708.google.com ([64.233.178.246]:36690)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <capt.gen@bberry.biz>) id 1KtmYB-0005Q4-J0
+	for grub-devel@gnu.org; Sat, 25 Oct 2008 13:03:43 -0400
+Received: by hs-out-0708.google.com with SMTP id 55so466307hsc.10
+	for <grub-devel@gnu.org>; Sat, 25 Oct 2008 10:03:42 -0700 (PDT)
+Received: by 10.151.112.17 with SMTP id p17mr8354996ybm.29.1224954222049;
+	Sat, 25 Oct 2008 10:03:42 -0700 (PDT)
+Received: by 10.150.191.2 with HTTP; Sat, 25 Oct 2008 10:03:42 -0700 (PDT)
+Message-ID: <c56587950810251003i19a24850pd3411dfebbb72ac5@mail.gmail.com>
+Date: Sat, 25 Oct 2008 18:03:42 +0100
+From: "Matt Sturgeon" <mttza1@gmail.com>
+Sender: capt.gen@bberry.biz
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <33A9D2741DB24A5A90897DF26C83C3F9@who8>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-SA-Exim-Connect-IP: 72.250.217.51
-X-SA-Exim-Mail-From: joe@joe-lewis.com
-X-SA-Exim-Version: 4.2
-X-SA-Exim-Scanned: Yes (on onyx.sharktooth.org)
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-X-Greylist: delayed 2177 seconds by postgrey-1.27 at monty-python;
-	Sat, 25 Oct 2008 12:24:38 EDT
-Subject: Question about static compiling
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_14164_3004248.1224954222039"
+References: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
+	<33A9D2741DB24A5A90897DF26C83C3F9@who8>
+X-Google-Sender-Auth: 1991de8637604287
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: GRUB 2 release?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,35 +45,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Oct 2008 16:24:41 -0000
+X-List-Received-Date: Sat, 25 Oct 2008 17:03:45 -0000
 
-Hello, folks;
+------=_Part_14164_3004248.1224954222039
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I joined this list as I have been unable to find a solution that I agree 
-with on a simple question.  This should be short, and an answer should 
-help others to find solutions through searching.  My simple question is 
-- how do I compile a static form of grub2?
+How is GRUB 2 installed at the moment?
 
-The background - I am trying to create my own LFS system on a dual 
-quad-core Xeon (x86_64), and the LFS turns out to be a pure-64 bit 
-environment.  I am unable to compile grub, as it requires a 32 bit libc, 
-and everything I find about grub shows I will have to use a statically 
-compiled version.  My research (mailing list, google, etc) only revealed 
-setting the enviroment variable for the CFLAGS with a -static, but that 
-STILL resulted in the binaries holding a reference to /lib/ld-linux.so, 
-which doesn't exist in a true 64 bit environment - it is 
-/lib/ld-linux-x86_64.so .  And, since it is a 64 bit environment, the 
-"static" binaries complain about a corrupt shared object if one just 
-slaps a symlink in there (I've tried everything I can think of).
+could you tell me in basic and detail if you know both.
 
-I finally hit a wall, and I do not know where to look next.  Has anyone 
-built grub2 on another platform for use in an LFS pure-64 bit 
-environment?  Has anyone successfully compiled grub2 in a 64 bit 
-environment (I doubt this, but it doesn't hurt to ask) ?  I'd be willing 
-to act as a guinea pig if anyone has some patches to test with, etc.  I 
-had the svn version of 1886.
+2008/10/25 Gregg C Levine <hansolofalcon@worldnet.att.net>
 
-Many thanks for taking the time to read this,
-Joe
+> Hello!
+> That's the beauty of open source. If you, yourself, want to create just
+> such
+> an installer, and even a live-CD wrapped around your favorite distribution,
+> then go ahead. Simply announce it here after you've worked out the bugs;
+> and
+> when you do see those bugs before you are ready for a release, just
+> describe
+> them here.
+>
+> As far as I know an actual release isn't in the works yet for what's
+> currently stored in SVN, everyone else is still working on such things as
+> networking.
+> --
+> Gregg C Levine hansolofalcon@worldnet.att.net
+> "The Force will be with you always." Obi-Wan Kenobi
+>
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=worldnet.att.net@gnu.org
+> [mailto:grub-devel-bounces+hansolofalcon<grub-devel-bounces%2Bhansolofalcon>
+> =worldnet.att.net@gnu.org] On Behalf
+> Of Matt Sturgeon
+> Sent: Saturday, October 25, 2008 10:34 AM
+> To: grub-devel@gnu.org
+> Subject: GRUB 2 release?
+>
+> when will GRUB 2 be released as stable edition, and will there be an
+> installer?
+> a good idea for an installer would be a live-CD with a text based installer
+> - ubuntu's alternate installer has a good example of a text-based installer
+> (You select an option from isolinux.cfg - the boot menu - then it loads a
+> text-based installer, without even using a kernel).
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+------=_Part_14164_3004248.1224954222039
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+How is GRUB 2 installed at the moment?<br><br>could you tell me in basic and detail if you know both.<br><br><div class="gmail_quote">2008/10/25 Gregg C Levine <span dir="ltr">&lt;<a href="mailto:hansolofalcon@worldnet.att.net">hansolofalcon@worldnet.att.net</a>&gt;</span><br>
+<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Hello!<br>
+That&#39;s the beauty of open source. If you, yourself, want to create just such<br>
+an installer, and even a live-CD wrapped around your favorite distribution,<br>
+then go ahead. Simply announce it here after you&#39;ve worked out the bugs; and<br>
+when you do see those bugs before you are ready for a release, just describe<br>
+them here.<br>
+<br>
+As far as I know an actual release isn&#39;t in the works yet for what&#39;s<br>
+currently stored in SVN, everyone else is still working on such things as<br>
+networking.<br>
+--<br>
+Gregg C Levine <a href="mailto:hansolofalcon@worldnet.att.net">hansolofalcon@worldnet.att.net</a><br>
+&quot;The Force will be with you always.&quot; Obi-Wan Kenobi<br>
+<div><div></div><div class="Wj3C7c">&nbsp;<br>
+-----Original Message-----<br>
+From: grub-devel-bounces+hansolofalcon=<a href="http://worldnet.att.net" target="_blank">worldnet.att.net</a>@<a href="http://gnu.org" target="_blank">gnu.org</a><br>
+[mailto:<a href="mailto:grub-devel-bounces%2Bhansolofalcon">grub-devel-bounces+hansolofalcon</a>=<a href="http://worldnet.att.net" target="_blank">worldnet.att.net</a>@<a href="http://gnu.org" target="_blank">gnu.org</a>] On Behalf<br>
+
+Of Matt Sturgeon<br>
+Sent: Saturday, October 25, 2008 10:34 AM<br>
+To: <a href="mailto:grub-devel@gnu.org">grub-devel@gnu.org</a><br>
+Subject: GRUB 2 release?<br>
+<br>
+when will GRUB 2 be released as stable edition, and will there be an<br>
+installer?<br>
+a good idea for an installer would be a live-CD with a text based installer<br>
+- ubuntu&#39;s alternate installer has a good example of a text-based installer<br>
+(You select an option from isolinux.cfg - the boot menu - then it loads a<br>
+text-based installer, without even using a kernel).<br>
+<br>
+<br>
+<br>
+</div></div>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br>
+
+------=_Part_14164_3004248.1224954222039--
 
 
