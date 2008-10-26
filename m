@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ku8On-00086k-9o
-	for mharc-grub-devel@gnu.org; Sun, 26 Oct 2008 12:23:29 -0400
+	id 1Ku8T7-0001lI-Ke
+	for mharc-grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ku8Ok-00086E-BM
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:23:26 -0400
+	id 1Ku8T7-0001ka-1U
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ku8Oj-000861-Gz
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:23:25 -0400
-Received: from [199.232.76.173] (port=43814 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ku8Oj-00085y-B5
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:23:25 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:58056)
+	id 1Ku8T2-0001e4-LI
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:56 -0400
+Received: from [199.232.76.173] (port=34382 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ku8T2-0001dr-E3
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:52 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:57938)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Ku8Oj-0000gE-1f
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:23:25 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1Ku8T2-00020S-2B
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:52 -0400
 Received: from [85.180.20.91] (e180020091.adsl.alicedsl.de [85.180.20.91])
-	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
-	id 0ML2xA-1Ku8OW1gXi-0006oS; Sun, 26 Oct 2008 17:23:12 +0100
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1Ku8T10V4Z-0007L9; Sun, 26 Oct 2008 17:27:51 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <c56587950810251003i19a24850pd3411dfebbb72ac5@mail.gmail.com>
+In-Reply-To: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
 References: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
-	<33A9D2741DB24A5A90897DF26C83C3F9@who8>
-	<c56587950810251003i19a24850pd3411dfebbb72ac5@mail.gmail.com>
 Content-Type: text/plain
-Date: Sun, 26 Oct 2008 17:23:11 +0100
-Message-Id: <1225038191.4216.5.camel@fz.local>
+Date: Sun, 26 Oct 2008 17:27:50 +0100
+Message-Id: <1225038470.4216.10.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19ZG8m8qb7y6d8w4H9oTGlv/Ua9Y8FgjGAODMw
-	vUP0OR5/MlZk069pDPVBuCF8MQzKb4csjKqDDP5mfnzDVzvUF2
-	jZg1tQa/dsY1RIqqRJ2WvYT90iaBbRi
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6? (barebone, rare!)
+X-Provags-ID: V01U2FsdGVkX19AQOFsWBfaVLtG9st0cK8Ztn4usrckcYXPqC8
+	PuqBEoniK+nVYh7pZVPbzIOFAOmIRmtDq4DnkEU2Gt63SjK4Ya
+	eOFaT8VdM4nLbuUVkEJCXPSBpjfQjI8
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: GRUB 2 release?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,20 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Oct 2008 16:23:26 -0000
+X-List-Received-Date: Sun, 26 Oct 2008 16:27:57 -0000
 
-Am Samstag, den 25.10.2008, 18:03 +0100 schrieb Matt Sturgeon:
-> How is GRUB 2 installed at the moment?
-> 
-> could you tell me in basic and detail if you know both.
-> 
+Am Samstag, den 25.10.2008, 15:33 +0100 schrieb Matt Sturgeon:
+> when will GRUB 2 be released as stable edition, and will there be an
+> installer?
 
-svn co svn://svn.sv.gnu.org/grub/trunk/grub2
-cd grub2
-./configure && make && make install
-`grub-install /dev/sda' if you want grub2 to have in MBR of disk sda.
-and then `grub-mkconfig -o /boot/grub/grub.cfg' to have a generated
-grub.cfg.
+grub-legacy wasn't ever released as stable.
+Though it always depends how you define `stable'.
+In my opion grub2 is more bugfree then grub-legacy, it just doestn't
+have yet every feature from it. For example `map' command and
+savedefault/fallback thing, but instead it has RAID/LVM support for
+example.
+
+There was some talk about a new release 1.97 but unfortunately both
+maintainers are busy with other things so there won't be that soon a new
+release, which could be made from my point of view.
+
 -- 
 Felix Zielcke
 
