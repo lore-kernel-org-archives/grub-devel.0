@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ku8T7-0001lI-Ke
-	for mharc-grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:57 -0400
+	id 1KuEMy-0005oA-D8
+	for mharc-grub-devel@gnu.org; Sun, 26 Oct 2008 18:46:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ku8T7-0001ka-1U
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:57 -0400
+	id 1KuEMw-0005nq-Gv
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 18:45:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ku8T2-0001e4-LI
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:56 -0400
-Received: from [199.232.76.173] (port=34382 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ku8T2-0001dr-E3
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:52 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:57938)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Ku8T2-00020S-2B
-	for grub-devel@gnu.org; Sun, 26 Oct 2008 12:27:52 -0400
-Received: from [85.180.20.91] (e180020091.adsl.alicedsl.de [85.180.20.91])
-	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
-	id 0MKwtQ-1Ku8T10V4Z-0007L9; Sun, 26 Oct 2008 17:27:51 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KuEMt-0005nX-Qi
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 18:45:57 -0400
+Received: from [199.232.76.173] (port=34900 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KuEMt-0005nU-KP
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 18:45:55 -0400
+Received: from 166-70-186-42.ip.xmission.com ([166.70.186.42]:51262
+	helo=onyx.sharktooth.org) by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <joe@joe-lewis.com>) id 1KuEMt-0003JU-J1
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 18:45:55 -0400
+Received: from ut51-217.dsl.relia.net ([72.250.217.51] helo=[192.168.1.183])
+	by onyx.sharktooth.org with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.63 (FreeBSD)) (envelope-from <joe@joe-lewis.com>)
+	id 1KuE5C-0004KY-CQ
+	for grub-devel@gnu.org; Sun, 26 Oct 2008 15:27:39 -0700
+Message-ID: <4904F303.3060704@joe-lewis.com>
+Date: Sun, 26 Oct 2008 16:45:23 -0600
+From: Joe Lewis <joe@joe-lewis.com>
+User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
-References: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
-Content-Type: text/plain
-Date: Sun, 26 Oct 2008 17:27:50 +0100
-Message-Id: <1225038470.4216.10.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <49033FA8.5010106@joe-lewis.com>
+	<1224954862.8384.1.camel@manoel-laptop>
+In-Reply-To: <1224954862.8384.1.camel@manoel-laptop>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19AQOFsWBfaVLtG9st0cK8Ztn4usrckcYXPqC8
-	PuqBEoniK+nVYh7pZVPbzIOFAOmIRmtDq4DnkEU2Gt63SjK4Ya
-	eOFaT8VdM4nLbuUVkEJCXPSBpjfQjI8
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: GRUB 2 release?
+X-SA-Exim-Connect-IP: 72.250.217.51
+X-SA-Exim-Mail-From: joe@joe-lewis.com
+X-SA-Exim-Version: 4.2
+X-SA-Exim-Scanned: Yes (on onyx.sharktooth.org)
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Question about static compiling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,25 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Oct 2008 16:27:57 -0000
+X-List-Received-Date: Sun, 26 Oct 2008 22:45:58 -0000
 
-Am Samstag, den 25.10.2008, 15:33 +0100 schrieb Matt Sturgeon:
-> when will GRUB 2 be released as stable edition, and will there be an
-> installer?
+Manoel wrote:
+> Even if are using a 64-bit system you can still have 32-bit libraries.
+> I'm not sure about it bur I think the configure script will take care of
+> all flags for you.\
+>   
 
-grub-legacy wasn't ever released as stable.
-Though it always depends how you define `stable'.
-In my opion grub2 is more bugfree then grub-legacy, it just doestn't
-have yet every feature from it. For example `map' command and
-savedefault/fallback thing, but instead it has RAID/LVM support for
-example.
+It actually doesn't have the 32 bit.  In fact, configure errors out 
+because it cannot find the 32 bit libc, which doesn't exist on an LFS 
+64-bit system that was compiled purely for 64 bit.  So the configure 
+script cannot handle those flags.
 
-There was some talk about a new release 1.97 but unfortunately both
-maintainers are busy with other things so there won't be that soon a new
-release, which could be made from my point of view.
+What I have resorted to is attempting to compile it on a fedora core 8 
+platform.  Unfortunately, this isn't creating static libraries - it 
+still requires some 32-bit shared objects, which means I cannot run it 
+on the 64 bit to install it there.
 
--- 
-Felix Zielcke
+Am I going to have to run another distribution's rescue prompt and 
+manually install it from there?
+
+Joe
 
 
 
