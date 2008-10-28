@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KuVkt-0005j6-EZ
-	for mharc-grub-devel@gnu.org; Mon, 27 Oct 2008 13:19:51 -0400
+	id 1KusV7-0008Uj-8a
+	for mharc-grub-devel@gnu.org; Tue, 28 Oct 2008 13:37:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KuVkr-0005gZ-JQ
-	for grub-devel@gnu.org; Mon, 27 Oct 2008 13:19:49 -0400
+	id 1KusV6-0008T1-0E
+	for grub-devel@gnu.org; Tue, 28 Oct 2008 13:37:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KuVkn-0005bS-Vh
-	for grub-devel@gnu.org; Mon, 27 Oct 2008 13:19:49 -0400
-Received: from [199.232.76.173] (port=53230 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KuVkn-0005bC-ND
-	for grub-devel@gnu.org; Mon, 27 Oct 2008 13:19:45 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:4143)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KuVkn-0002LK-Ca
-	for grub-devel@gnu.org; Mon, 27 Oct 2008 13:19:45 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 27 Oct 2008 13:19:44 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 62E42618FDE;
-	Mon, 27 Oct 2008 13:19:44 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1224885201.7358.53.camel@manoel-laptop>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-	<1224885201.7358.53.camel@manoel-laptop>
-Content-Type: text/plain
-Date: Mon, 27 Oct 2008 13:19:42 -0400
-Message-Id: <1225127982.4991.7.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Hollis Blanchard <hollisb@us.ibm.com>
-Subject: Re: PPC64
+	id 1KusV4-0008Qu-4G
+	for grub-devel@gnu.org; Tue, 28 Oct 2008 13:37:03 -0400
+Received: from [199.232.76.173] (port=58444 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KusV3-0008Qb-TA
+	for grub-devel@gnu.org; Tue, 28 Oct 2008 13:37:01 -0400
+Received: from mail-gx0-f11.google.com ([209.85.217.11]:59110)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <capt.gen@bberry.biz>) id 1KusV3-0003An-6W
+	for grub-devel@gnu.org; Tue, 28 Oct 2008 13:37:01 -0400
+Received: by gxk4 with SMTP id 4so4833437gxk.18
+	for <grub-devel@gnu.org>; Tue, 28 Oct 2008 10:36:55 -0700 (PDT)
+Received: by 10.150.177.20 with SMTP id z20mr14701177ybe.98.1225215414743;
+	Tue, 28 Oct 2008 10:36:54 -0700 (PDT)
+Received: by 10.150.191.2 with HTTP; Tue, 28 Oct 2008 10:36:54 -0700 (PDT)
+Message-ID: <c56587950810281036k146a6229i9f92f9a02c305c55@mail.gmail.com>
+Date: Tue, 28 Oct 2008 17:36:54 +0000
+From: "Matt Sturgeon" <mttza1@gmail.com>
+Sender: capt.gen@bberry.biz
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_40631_1514535.1225215414696"
+X-Google-Sender-Auth: 6f5ba78ef16f53bd
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Fancy menu theme
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,23 +42,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Oct 2008 17:19:49 -0000
+X-List-Received-Date: Tue, 28 Oct 2008 17:37:04 -0000
 
-On Fri, 2008-10-24 at 19:53 -0200, Manoel wrote:
-> Changing the load-base worked in the P5 machine but when I tested in the
-> P6 machine I got the following message:
-> 	Relocation overflow
-> In function  grub_arch_dl_relocate_symbols.
-> It means that I'm lacking memory?
+------=_Part_40631_1514535.1225215414696
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-No.  Look at the code.  For R_PPC_REL24, delta is shifted by 6 bits left
-and right and should stay the same.  It's a 32-bit signed integer.  The
-overflow would happen for positive numbers that exceed (0x7fffffff>>6)
-or 0x01ffffff.  A similar limit exists for negative numbers.  I suggest
-that you add some print statements to find out what's happening.
+Hi, I was looking at xfce themes and i notist that xfce has another feature,
+missing from GRUB 2:
 
--- 
-Regards,
-Pavel Roskin
+GRUB 2 uses the following system:
+
+[image: Box_slice_names.png]and[image: Box_slice_example_terminal.png]
+
+where as xfce uses this system:
+
+[image: Pixmaps of a xfwm4 window]
+
+they are exactly the same, except that xfce gives you the feature of a
+background for a title, and two edges for it.
+so if the fancy menu project by Collin Bennett could include a title option
+for the menu, and then incorporate a bg field for it, then GRUB 2 will be
+able to look similar to the OS of the theme creator (for example if they
+distributed GRUB with there OS) more easily.
+
+it would also be good to include a close-window button on the terminal
+window, to make closing it easier.
+
+------=_Part_40631_1514535.1225215414696
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+Hi, I was looking at xfce themes and i notist that xfce has another feature, missing from GRUB 2:<br><br>GRUB 2 uses the following system:<br><br><img alt="Box_slice_names.png" src="http://grub.gibibit.com/Box_slice_names.png">and<img alt="Box_slice_example_terminal.png" src="http://grub.gibibit.com/Box_slice_example_terminal.png" height="299" width="391"><br>
+
+<br>where as xfce uses this system:<br><br><img alt="Pixmaps of a xfwm4 window" src="http://www.xfce.org/xfwm4-theme-howto/xfwm4-window-pixmaps.gif" style="width: 499px; height: 182px;"><br><br>they are exactly the same, except that xfce gives you the feature of a background for a title, and two edges for it.<br>
+
+so if the fancy menu project by Collin Bennett could include a title
+option for the menu, and then incorporate a bg field for it, then GRUB
+2 will be able to look similar to the OS of the theme creator (for
+example if they distributed GRUB with there OS) more easily.<br>
+<br>it would also be good to include a close-window button on the terminal window, to make closing it easier.
+
+------=_Part_40631_1514535.1225215414696--
 
 
