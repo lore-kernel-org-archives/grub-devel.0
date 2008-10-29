@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kuvbl-0007xK-MK
-	for mharc-grub-devel@gnu.org; Tue, 28 Oct 2008 16:56:09 -0400
+	id 1Kv8YJ-0003QR-JM
+	for mharc-grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kuvbj-0007w8-2I
-	for grub-devel@gnu.org; Tue, 28 Oct 2008 16:56:07 -0400
+	id 1Kv8YH-0003Pf-0Q
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kuvbf-0007sg-BH
-	for grub-devel@gnu.org; Tue, 28 Oct 2008 16:56:05 -0400
-Received: from [199.232.76.173] (port=44444 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kuvbe-0007sF-OT
-	for grub-devel@gnu.org; Tue, 28 Oct 2008 16:56:02 -0400
-Received: from gateway13.websitewelcome.com ([67.18.137.85]:55462)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1Kuvbe-000777-AV
-	for grub-devel@gnu.org; Tue, 28 Oct 2008 16:56:02 -0400
-Received: (qmail 20984 invoked from network); 28 Oct 2008 21:06:40 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway13.websitewelcome.com with SMTP; 28 Oct 2008 21:06:40 -0000
-Received: from [146.187.184.228] (port=36988 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>)
-	id 1KuvbW-0001C4-Au; Tue, 28 Oct 2008 15:55:54 -0500
-Date: Tue, 28 Oct 2008 13:54:33 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081028135433.2927f595@gibibit.com>
-In-Reply-To: <c56587950810281036k146a6229i9f92f9a02c305c55@mail.gmail.com>
-References: <c56587950810281036k146a6229i9f92f9a02c305c55@mail.gmail.com>
-X-Mailer: Claws Mail 3.6.1 (GTK+ 2.14.4; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/so+ZSRCQwAt_yS6e9JRa++J";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: mttza1@gmail.com
-Subject: Re: Fancy menu theme
+	id 1Kv8YE-0003Om-Uq
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:24 -0400
+Received: from [199.232.76.173] (port=56042 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kv8YE-0003Og-O5
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:22 -0400
+Received: from nf-out-0910.google.com ([64.233.182.185]:21807)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jjscampos@gmail.com>) id 1Kv8YE-0002Or-36
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:22 -0400
+Received: by nf-out-0910.google.com with SMTP id c7so1392933nfi.26
+	for <grub-devel@gnu.org>; Wed, 29 Oct 2008 03:45:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:from:to:subject:date
+	:message-id:mime-version:content-type:x-mailer:thread-index
+	:content-language;
+	bh=E45O+iUcZZ3g/hg+cgMspgDTAl86vTDX+nLw1jSi3GA=;
+	b=vCVX3v98hev63/AiTXJgcpFd+cTjDuBxwISLmlyuRKhpBiQoFU+E3BWSrEMhg+w233
+	SGDPAEmnw3G5TtXZio17Ir2jPfa/GjCLjXsUtxDw7HpIk/QGpwYETpMrONsIloRzcdv5
+	MTQc3IgoYfXkf9rm/wTxySawyHfvqoEeI+g/8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=from:to:subject:date:message-id:mime-version:content-type:x-mailer
+	:thread-index:content-language;
+	b=Hz1ch5/Sg7ylgsMMxlPwLPhT8HdVGtKbhHhNRg3n9zGgeEiCQarHUAHgbhYxPIcgo/
+	zx4TtEtzQdAWNHn0QRhokpROo1iZgh71YFVXMWo//1vM60DWK1aHltVCiLvwianNJIu3
+	UWB1djNsjS9yZQhW38oA0EtwqIjPqWMpekbM8=
+Received: by 10.86.96.18 with SMTP id t18mr5465930fgb.56.1225277116185;
+	Wed, 29 Oct 2008 03:45:16 -0700 (PDT)
+Received: from posto1e113 (fw-priv.eseig.wan.ipp.pt [193.136.56.222])
+	by mx.google.com with ESMTPS id d6sm3596406fga.2.2008.10.29.03.45.14
+	(version=SSLv3 cipher=RC4-MD5); Wed, 29 Oct 2008 03:45:15 -0700 (PDT)
+From: =?iso-8859-1?Q?Jos=E9_Campos?= <jjscampos@gmail.com>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 29 Oct 2008 10:51:43 -0000
+Message-ID: <001801c939b4$563b4070$02b1c150$@com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0019_01C939B4.563B4070"
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: Ack5tFG5jqyhu8/4RF2JuzHkj5iCpA==
+Content-Language: pt
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Hide de Rectangle
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,79 +59,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Oct 2008 20:56:07 -0000
+X-List-Received-Date: Wed, 29 Oct 2008 10:45:25 -0000
 
---Sig_/so+ZSRCQwAt_yS6e9JRa++J
-Content-Type: text/plain; charset=US-ASCII
+Esta é uma mensagem com várias partes no formato MIME.
+
+------=_NextPart_000_0019_01C939B4.563B4070
+Content-Type: text/plain;
+	charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 28 Oct 2008 17:36:54 +0000
-"Matt Sturgeon" <mttza1@gmail.com> wrote:
+                Is there any way to hide the rectangle and bottom  text
+shown at boot. This is in front of the defined background_image.
 
-> Hi, I was looking at xfce themes and i notist that xfce has another
-> feature, missing from GRUB 2:
->=20
-> GRUB 2 uses the following system:
->=20
-> [image: Box_slice_names.png]and[image: Box_slice_example_terminal.png]
->=20
-> where as xfce uses this system:
->=20
-> [image: Pixmaps of a xfwm4 window]
->=20
-> they are exactly the same, except that xfce gives you the feature of a
-> background for a title, and two edges for it.
-> so if the fancy menu project by Collin Bennett could include a title
-> option for the menu, and then incorporate a bg field for it, then
-> GRUB 2 will be able to look similar to the OS of the theme creator
-> (for example if they distributed GRUB with there OS) more easily.
+=20
 
-Yes, there are several ways that the theme support can be made more
-flexible.  Particularly, we could allow the themed boxes (which are
-used for windows, selection highlights, etc.) to be composed of a set
-of any number of pixmaps, where each pixmap has a placement and size
-policy.  The current configuration looks like this:
+                Can I use the password command just like in the grub =
+legacy?
 
-- 4x corners : placed in the 4 corners of the box. Not scaled.
-- 4x sides : placed along the top, bottom, left, and right of the box.
-             Scaled to the correct length to fit the side based on the
-             box's runtime size.
-- center : pixmap scaled to fit the area not used by the sides/corners
+=20
 
-A more flexible arrangement with arbitrary pixmap placement could allow
-the addition of other pixmaps, such as
+                Many thanks
 
-- title : title bar placed below the "north" side but above the
-          "center". Centered. Not scaled.
+=20
+
+                Jos=E9 Campos
 
 
-The actual format used to specify the pixmap placement and size
-policies would have to be decided, and a more advanced layout algorithm
-would have to be implemented.  The one I have currently implemented is
-obviously quite simple.
+------=_NextPart_000_0019_01C939B4.563B4070
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40">
 
-> it would also be good to include a close-window button on the terminal
-> window, to make closing it easier.
+<head>
+<meta http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Diso-8859-1">
+<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.EstiloCorreioElectrnico17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page Section1
+	{size:612.0pt 792.0pt;
+	margin:70.85pt 3.0cm 70.85pt 3.0cm;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext=3D"edit">
+  <o:idmap v:ext=3D"edit" data=3D"1" />
+ </o:shapelayout></xml><![endif]-->
+</head>
 
-Well, that would make sense if/when mouse support is added down the
-road.  (It may not be too difficult, and I hope to tackle it some time.)
+<body lang=3DPT link=3Dblue vlink=3Dpurple>
 
-Regards,
-Colin
+<div class=3DSection1>
 
---Sig_/so+ZSRCQwAt_yS6e9JRa++J
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+<p class=3DMsoNormal>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 <span =
+lang=3DEN-US>Is there any way to hide
+the rectangle and bottom =A0text shown at boot. This is in front of the =
+defined
+background_image.<o:p></o:p></span></p>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
 
-iEYEARECAAYFAkkHfA0ACgkQokx8fzcGbYeI4QCfRRRBNLYxjzklWoX93S+Pe3Og
-L3IAn3Zrz5MJVSPOCHrHr27JirTHy32F
-=sOyL
------END PGP SIGNATURE-----
+<p class=3DMsoNormal><span =
+lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Can I use the =
+password
+command just like in the grub legacy?<o:p></o:p></span></p>
 
---Sig_/so+ZSRCQwAt_yS6e9JRa++J--
+<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
+
+<p class=3DMsoNormal><span =
+lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Many =
+thanks<o:p></o:p></span></p>
+
+<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
+
+<p class=3DMsoNormal><span =
+lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Jos=E9 =
+Campos<o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>
+
+------=_NextPart_000_0019_01C939B4.563B4070--
+
 
 
