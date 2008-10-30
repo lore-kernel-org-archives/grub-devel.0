@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kv8YJ-0003QR-JM
-	for mharc-grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:27 -0400
+	id 1KvO6K-0003tC-HN
+	for mharc-grub-devel@gnu.org; Wed, 29 Oct 2008 23:21:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kv8YH-0003Pf-0Q
-	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:25 -0400
+	id 1KvO6I-0003qe-BA
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 23:21:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Kv8YE-0003Om-Uq
-	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:24 -0400
-Received: from [199.232.76.173] (port=56042 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Kv8YE-0003Og-O5
-	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:22 -0400
-Received: from nf-out-0910.google.com ([64.233.182.185]:21807)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jjscampos@gmail.com>) id 1Kv8YE-0002Or-36
-	for grub-devel@gnu.org; Wed, 29 Oct 2008 06:45:22 -0400
-Received: by nf-out-0910.google.com with SMTP id c7so1392933nfi.26
-	for <grub-devel@gnu.org>; Wed, 29 Oct 2008 03:45:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:subject:date
-	:message-id:mime-version:content-type:x-mailer:thread-index
-	:content-language;
-	bh=E45O+iUcZZ3g/hg+cgMspgDTAl86vTDX+nLw1jSi3GA=;
-	b=vCVX3v98hev63/AiTXJgcpFd+cTjDuBxwISLmlyuRKhpBiQoFU+E3BWSrEMhg+w233
-	SGDPAEmnw3G5TtXZio17Ir2jPfa/GjCLjXsUtxDw7HpIk/QGpwYETpMrONsIloRzcdv5
-	MTQc3IgoYfXkf9rm/wTxySawyHfvqoEeI+g/8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:subject:date:message-id:mime-version:content-type:x-mailer
-	:thread-index:content-language;
-	b=Hz1ch5/Sg7ylgsMMxlPwLPhT8HdVGtKbhHhNRg3n9zGgeEiCQarHUAHgbhYxPIcgo/
-	zx4TtEtzQdAWNHn0QRhokpROo1iZgh71YFVXMWo//1vM60DWK1aHltVCiLvwianNJIu3
-	UWB1djNsjS9yZQhW38oA0EtwqIjPqWMpekbM8=
-Received: by 10.86.96.18 with SMTP id t18mr5465930fgb.56.1225277116185;
-	Wed, 29 Oct 2008 03:45:16 -0700 (PDT)
-Received: from posto1e113 (fw-priv.eseig.wan.ipp.pt [193.136.56.222])
-	by mx.google.com with ESMTPS id d6sm3596406fga.2.2008.10.29.03.45.14
-	(version=SSLv3 cipher=RC4-MD5); Wed, 29 Oct 2008 03:45:15 -0700 (PDT)
-From: =?iso-8859-1?Q?Jos=E9_Campos?= <jjscampos@gmail.com>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Wed, 29 Oct 2008 10:51:43 -0000
-Message-ID: <001801c939b4$563b4070$02b1c150$@com>
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0019_01C939B4.563B4070"
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: Ack5tFG5jqyhu8/4RF2JuzHkj5iCpA==
-Content-Language: pt
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Hide de Rectangle
+	id 1KvO6G-0003qQ-G6
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 23:21:32 -0400
+Received: from [199.232.76.173] (port=56584 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KvO6G-0003qN-B0
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 23:21:32 -0400
+Received: from gateway02.websitewelcome.com ([69.56.159.20]:38394)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KvO6G-000563-1d
+	for grub-devel@gnu.org; Wed, 29 Oct 2008 23:21:32 -0400
+Received: (qmail 4461 invoked from network); 30 Oct 2008 03:38:52 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway02.websitewelcome.com with SMTP; 30 Oct 2008 03:38:52 -0000
+Received: from c-67-185-177-95.hsd1.wa.comcast.net ([67.185.177.95]:58247
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KvO67-00054q-FW; Wed, 29 Oct 2008 22:21:23 -0500
+Date: Wed, 29 Oct 2008 20:20:00 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20081029202000.66f38131@gibibit.com>
+In-Reply-To: <48F5FF64.6010500@nic.fi>
+References: <20080831000157.0c548199@gamma.lan> <48BAC517.4060002@nic.fi>
+	<48BD5F00.9090902@nic.fi> <48E67DB3.8030408@nic.fi>
+	<20081013100010.22d1dc54@gibibit.com> <48F39322.8060508@nic.fi>
+	<20081013130005.2adac4b2@gibibit.com> <48F3B98E.4060109@nic.fi>
+	<20081014224251.78ee2aa0@gibibit.com> <48F5FF64.6010500@nic.fi>
+X-Mailer: Claws Mail 3.6.1 (GTK+ 2.14.4; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/X5H1Qh94TFn9Q.6sSnMyDTq";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH] GSoC #09 Bitmap scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,124 +57,153 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Oct 2008 10:45:25 -0000
+X-List-Received-Date: Thu, 30 Oct 2008 03:21:35 -0000
 
-Esta é uma mensagem com várias partes no formato MIME.
-
-------=_NextPart_000_0019_01C939B4.563B4070
-Content-Type: text/plain;
-	charset="iso-8859-1"
+--Sig_/X5H1Qh94TFn9Q.6sSnMyDTq
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-                Is there any way to hide the rectangle and bottom  text
-shown at boot. This is in front of the defined background_image.
+On Wed, 15 Oct 2008 17:34:12 +0300
+Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
 
-=20
+> Colin D Bennett wrote:
+> > On Tue, 14 Oct 2008 00:11:42 +0300
+> > Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
+> >> As we have same handle all the time for bitmap we can just
+> >> continue to use it as is. If we would make new instance of it,
+> >> would either need to delete previous one and replace its usage
+> >> with new one. Of course use case here affects.
+> >=20
+> > Ok.  That's fine.  I'm still a little confused about the purpose of
+> > lock/unlock, however.  Is it basically a way of catching mistakes in
+> > the code where we accidentally try to modify bitmap data when we
+> > don't want to?  I guess what I'm asking is, do lock/unlock do
+> > anything more than set a flag that is checked, as in: (pseudocode)
+> >=20
+> >=20
+> > void *get_ptr(bitmap b)
+> > {
+> >   if (b.optimized) return error();
+> >   return b.ptr;=20
+> > }
+> > void optimize(bitmap b)
+> > {
+> >   if (b.locked) error();
+> >   /* optimize b... */
+> > }
+> > void lock(bitmap b)
+> > {
+> >   if (b.locked) error();
+> >   b.locked =3D 1;=20
+> > }
+> > void unlock(bitmap b) { b.locked =3D 0; }
+>=20
+> No, more like:
+>=20
+> void *lock(bitmap b)
+> {
+>   if (b.locked) return NULL;
+>   if (b.optimized) return NULL;
+>=20
+>   b.locked =3D 1;
+>=20
+>   return b.dataptr;
+> }
+>=20
+> void unlock(bitmap b)
+> {
+>   b.locked =3D 0;
+> }
+>=20
+> grub_err_t optimize(bitmap b, rendertarget r)
+> {
+>   if (b.locked) return error;
+>   if (b.optimized) return error;
+>=20
+>   // do magic
+>   b.optimized =3D 1;
+>=20
+>   return success;
+> }
+>=20
+> Now one would use it like:
+>=20
+> ptr =3D lock();
+> if (ptr)
+> {
+>   // modify it.
+>   ptr[0] =3D blue;
+>   ptr[1] =3D green;
+>   ptr[2] =3D red;
+>   if (has_alpha)
+>     ptr[3] =3D alpha;
+>=20
+>   unlock();
+> }
 
-                Can I use the password command just like in the grub =
-legacy?
+Any more thoughts on this?  I can try to implement the bitmap
+optimization when I have a chance, but I wondered if you had any more
+insights into how you think it should work before I got to the effort
+of implementing it.  Perhaps if we were to modify some of the "user"
+code to use bitmap optimization, we could see how the proposed API
+works out, and whether there are any things we could do better to make
+it easier for the users of the bitmap API, since there are many users
+and only one bitmap API that has to do the dirty work.  It would be
+nice if the API made simple, common tasks are made easy for users.
 
-=20
+Do you think we should return a uint8_t* from the lock() function?  The
+other option is to return a basic structure to the caller that provides
+the necessary information to manipulate the data in the 'unoptimized'
+format (perhaps we could call it the 'intermediate representation' or
+common format to avoid the cumbersome 'unoptimized' term).
 
-                Many thanks
+User code that uses the "accessible" or "portable" standard bitmap
+format for manipulation does not need most of the stuff in the bitmap's
+mode_info struct, so it might simplify the task of user code if we had
+a structure with just the data relevant to manipulation of these
+accessible bitmaps.
 
-=20
+For instance:
 
-                Jos=E9 Campos
+struct common_bitmap    // An RGB/RGBA bitmap in the standard format.
+{
+  uint8_t *data;    // Pixel data in BGR[A] order
+  int width;        // Width in pixels
+  int height;       // Height in pixels (number of rows in DATA)
+  int stride;       // Number of bytes per row in DATA
+  bool has_alpha;   // Alpha channel? 0 =3D> BGR, 1 =3D> BGRA
+};
 
+Then user code could do something like this:
 
-------=_NextPart_000_0019_01C939B4.563B4070
-Content-Type: text/html;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+struct bitmap *
+prepare_frob_bitmap (render_target target)
+{
+  struct bitmap *bitmap;
+  struct common_bitmap work;
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
-xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
-xmlns=3D"http://www.w3.org/TR/REC-html40">
+  create_bitmap (&bitmap, 640, 480, NO_ALPHA);
+  bitmap_lock (bitmap, &work);
+  do_something_to_bitmap (&work);
+  bitmap_unlock (bitmap);
+  bitmap_optimize (bitmap, target);
+}
 
-<head>
-<meta http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Diso-8859-1">
-<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EstiloCorreioElectrnico17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-@page Section1
-	{size:612.0pt 792.0pt;
-	margin:70.85pt 3.0cm 70.85pt 3.0cm;}
-div.Section1
-	{page:Section1;}
--->
-</style>
-<!--[if gte mso 9]><xml>
- <o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
- <o:shapelayout v:ext=3D"edit">
-  <o:idmap v:ext=3D"edit" data=3D"1" />
- </o:shapelayout></xml><![endif]-->
-</head>
+Regards,
+Colin
 
-<body lang=3DPT link=3Dblue vlink=3Dpurple>
+--Sig_/X5H1Qh94TFn9Q.6sSnMyDTq
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
-<div class=3DSection1>
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
-<p class=3DMsoNormal>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 <span =
-lang=3DEN-US>Is there any way to hide
-the rectangle and bottom =A0text shown at boot. This is in front of the =
-defined
-background_image.<o:p></o:p></span></p>
+iEYEARECAAYFAkkJJ+YACgkQokx8fzcGbYfbZwCdG5AVhiwI4acXgCVPGA9gryJQ
+C+YAmwZKsoxO2g5aNElE2h41YInbDYQ0
+=nZz1
+-----END PGP SIGNATURE-----
 
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Can I use the =
-password
-command just like in the grub legacy?<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Many =
-thanks<o:p></o:p></span></p>
-
-<p class=3DMsoNormal><span lang=3DEN-US><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNormal><span =
-lang=3DEN-US>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Jos=E9 =
-Campos<o:p></o:p></span></p>
-
-</div>
-
-</body>
-
-</html>
-
-------=_NextPart_000_0019_01C939B4.563B4070--
-
+--Sig_/X5H1Qh94TFn9Q.6sSnMyDTq--
 
 
