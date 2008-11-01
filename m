@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KwG2X-0005vv-1X
-	for mharc-grub-devel@gnu.org; Sat, 01 Nov 2008 08:57:17 -0400
+	id 1KwG90-0000Hz-5N
+	for mharc-grub-devel@gnu.org; Sat, 01 Nov 2008 09:03:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KwG2V-0005v7-Da
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 08:57:15 -0400
+	id 1KwG8z-0000Hu-NJ
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 09:03:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KwG2T-0005u6-UG
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 08:57:14 -0400
-Received: from [199.232.76.173] (port=47806 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KwG2T-0005ts-Fb
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 08:57:13 -0400
-Received: from aybabtu.com ([69.60.117.155]:34294)
+	id 1KwG8z-0000Ha-6c
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 09:03:57 -0400
+Received: from [199.232.76.173] (port=37809 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KwG8z-0000HW-1j
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 09:03:57 -0400
+Received: from aybabtu.com ([69.60.117.155]:44871)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KwG2T-0000q7-0U
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 08:57:13 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KwG8y-0001yG-HU
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 09:03:56 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KwG25-0006zE-TY
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 13:56:50 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KwG8k-0006zX-IS
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 14:03:43 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KwG1m-0006KD-5Y
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 13:56:30 +0100
-Date: Sat, 1 Nov 2008 13:56:30 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1KwG8Q-0006NJ-0n
+	for grub-devel@gnu.org; Sat, 01 Nov 2008 14:03:22 +0100
+Date: Sat, 1 Nov 2008 14:03:22 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081101125630.GF14721@thorin>
-References: <20081014141520.GD7080@hohwie.com>
+Message-ID: <20081101130322.GG14721@thorin>
+References: <c56587950810250733q20de024h9f42eabcae92210b@mail.gmail.com>
+	<1225038470.4216.10.camel@fz.local>
+	<200810271551.11396.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20081014141520.GD7080@hohwie.com>
+In-Reply-To: <200810271551.11396.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub2 netboot & memtest
+Subject: Re: GRUB 2 release?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,30 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Nov 2008 12:57:15 -0000
+X-List-Received-Date: Sat, 01 Nov 2008 13:03:57 -0000
 
-On Tue, Oct 14, 2008 at 04:15:20PM +0200, Joerg Hohwieler wrote:
-> Hi,
+On Mon, Oct 27, 2008 at 04:51:10PM +0200, Yoshinori K. Okuji wrote:
 > 
-> I'm trying to use grub2 (current svn) netboot to boot memtest86+-2.01.
-> 
-> Netboot already works and the b/w menu shows up.
-> 
-> here's my grub.cfg:
-> 
-> .. snip ..
-> set timeout=100
-> set default=0
-> 
-> menuentry "memtest86+-2.01" {
->    linux /memtest86+-2.01
-> }
-> .. snip ..
-> 
-> When I execute this command, grub2 complains:
-> error: too small lower memory (0x99100 > 0x89000)
+> (Note that being a maintainer needs to follow and advocate the philosophy of 
+> GNU, as a representative of the GNU project. So, if you have any important 
+> role in another project (e.g. Debian), I don't recommend being a maintainer. 
+> Otherwise, you will face on conflicts from time to time.)
 
-Can you reproduce this with qemu?  (using the same memtest image)
+Debian works differently;  everyone holds their own position, and that is why
+we spend all day flaming ;-)
+
+(mine happens to be quite close to that of the GNU project, but I don't think
+I'd make a good co-maintainer;  I lack spare time :-( )
 
 -- 
 Robert Millan
