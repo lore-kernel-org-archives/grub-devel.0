@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Kwanh-0000Zw-28
-	for mharc-grub-devel@gnu.org; Sun, 02 Nov 2008 06:07:21 -0500
+	id 1KwgQO-0006GH-Vh
+	for mharc-grub-devel@gnu.org; Sun, 02 Nov 2008 12:07:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Kwand-0000Wg-PV
-	for grub-devel@gnu.org; Sun, 02 Nov 2008 06:07:17 -0500
+	id 1KwgQM-0006Fz-V2
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 12:07:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KwanY-0000St-GH
-	for grub-devel@gnu.org; Sun, 02 Nov 2008 06:07:16 -0500
-Received: from [199.232.76.173] (port=42259 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KwanY-0000Sg-86
-	for grub-devel@gnu.org; Sun, 02 Nov 2008 06:07:12 -0500
-Received: from aybabtu.com ([69.60.117.155]:48469)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KwanX-0006M5-PH
-	for grub-devel@gnu.org; Sun, 02 Nov 2008 06:07:11 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1Kwamz-00082y-0f; Sun, 02 Nov 2008 12:06:37 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Kwamv-0007Xz-SR; Sun, 02 Nov 2008 12:06:33 +0100
-Date: Sun, 2 Nov 2008 12:06:33 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081102110633.GA28968@thorin>
-References: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
-	<20080928144648.GB26133@thorin>
-	<48f46e890809300026mc0b8febn9d1d349216c3f48a@mail.gmail.com>
-	<ca0f59980809300114u71ba41f6pd2b9bd1e8d153b5d@mail.gmail.com>
-	<48f46e890811020222l33004d66sf31597b3a2aee568@mail.gmail.com>
+	id 1KwgQL-0006Ev-Ic
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 12:07:38 -0500
+Received: from [199.232.76.173] (port=59868 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KwgQL-0006Es-Eb
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 12:07:37 -0500
+Received: from flatline.sindominio.net ([82.144.4.26]:44430)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1KwgQL-0003s5-BF
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 12:07:37 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 2F662A188503
+	for <grub-devel@gnu.org>; Sun,  2 Nov 2008 18:07:33 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id GNkPk2XsmvXY for <grub-devel@gnu.org>;
+	Sun,  2 Nov 2008 18:07:33 +0100 (CET)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id E2BBCA066F86
+	for <grub-devel@gnu.org>; Sun,  2 Nov 2008 18:07:32 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id DF5B13AF312; Sun,  2 Nov 2008 18:07:30 +0100 (CET)
+Date: Sun, 2 Nov 2008 18:07:30 +0100
+From: Jordi Mallach <jordi@gnu.org>
+To: grub-devel@gnu.org
+Message-ID: <20081102170730.GA20848@nubol.oskuro.net>
+References: <87y711o7z5.fsf@jidanni.org> <20081101124610.GB14721@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <48f46e890811020222l33004d66sf31597b3a2aee568@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Bean <bean123ch@gmail.com>
-Subject: Re: Bug-fix elf.c powerpc ieee1275
+In-Reply-To: <20081101124610.GB14721@thorin>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.26-1-686 i686)
+User-Agent: Mutt/1.5.18 (2008-05-17)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: too many commands, "help" output rolls of screen
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,22 +55,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Nov 2008 11:07:18 -0000
+X-List-Received-Date: Sun, 02 Nov 2008 17:07:39 -0000
 
-On Sun, Nov 02, 2008 at 09:22:18PM +1100, peter cros wrote:
-> Thanks for the explanation, but the bug has been a show stopper for
-> powerpc GNU-linux users trying to evaluate grub-ieee1275 since 1509,
-> and is still there in rev 1891.
-> 
-> Please can someone apply the reversion now?
+On Sat, Nov 01, 2008 at 01:46:10PM +0100, Robert Millan wrote:
+> > output will roll off the standard sized console. Please remove some
+> > commands so there aren't so many that they roll off the screen.
+> 'set pager=3D1' solves this.  Btw, should we make it the default?
 
-Bean, will you commit your patch soon?
+totally, this is very annoying by default. :)
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
