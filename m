@@ -1,43 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KwLlh-0006Wn-5c
-	for mharc-grub-devel@gnu.org; Sat, 01 Nov 2008 15:04:17 -0400
+	id 1Kwa6D-0003AB-BH
+	for mharc-grub-devel@gnu.org; Sun, 02 Nov 2008 05:22:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KwLlf-0006Wh-0l
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 15:04:15 -0400
+	id 1Kwa6A-00038x-Ve
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 05:22:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KwLle-0006WU-0U
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 15:04:14 -0400
-Received: from [199.232.76.173] (port=56141 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KwLld-0006WR-T2
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 15:04:13 -0400
-Received: from aybabtu.com ([69.60.117.155]:46450)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KwLld-0007pA-8W
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 15:04:13 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KwLkz-0007oE-0l
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 20:03:34 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KwLjY-0001H3-5W
-	for grub-devel@gnu.org; Sat, 01 Nov 2008 20:02:04 +0100
-Date: Sat, 1 Nov 2008 20:02:04 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20081101190204.GB4639@thorin>
-References: <20081101123229.GA14438@thorin>
+	id 1Kwa69-00038C-Ac
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 05:22:22 -0500
+Received: from [199.232.76.173] (port=37667 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Kwa68-00037t-Uf
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 05:22:21 -0500
+Received: from fk-out-0910.google.com ([209.85.128.190]:7381)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <pxwpxw8@gmail.com>) id 1Kwa68-0000px-Kx
+	for grub-devel@gnu.org; Sun, 02 Nov 2008 05:22:20 -0500
+Received: by fk-out-0910.google.com with SMTP id 18so2288603fkq.10
+	for <grub-devel@gnu.org>; Sun, 02 Nov 2008 02:22:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=uRh3TCaS1DQFUfQdHyTKpKbH1h2sfNnX+XRVbXy/JMo=;
+	b=pw6GEvyFENLvL/2vMXRtHBjibvQxesDvfpRTVm0veVTu5qfTsWmJSWWocSMVc4V0SP
+	pFrur/EBVOMYACf5sVo+YyLAgM5ozs1S6NN+Grb73gH8I/x9CzctLJ58dMPAe4uG93av
+	5y4yiibSW8CJZ64ot53Uk7vMGQhbBARE0SF8U=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=NoDsGyEe62fBFf/ubnX4WKVUv9RA2GuKzy7KS2at14HvWU5cCzpmSpsbaMI/mqM4CB
+	ApbUHRhLpRsAPEXQdo70XpMtBz1vZbVvZivMpAXDzMK3F+UEvDNRpidZs/yL2qrVYKOV
+	nK5sR1b+iDBlZaiV3j7GsUQPF9vsg+orgaCF8=
+Received: by 10.181.229.12 with SMTP id g12mr1422266bkr.176.1225621338651;
+	Sun, 02 Nov 2008 02:22:18 -0800 (PST)
+Received: by 10.181.28.4 with HTTP; Sun, 2 Nov 2008 02:22:18 -0800 (PST)
+Message-ID: <48f46e890811020222l33004d66sf31597b3a2aee568@mail.gmail.com>
+Date: Sun, 2 Nov 2008 21:22:18 +1100
+From: "peter cros" <pxwpxw8@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980809300114u71ba41f6pd2b9bd1e8d153b5d@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="2fHTh5uZTiUOsy+g"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20081101123229.GA14438@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] framework for building modules externally
+References: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
+	<20080928144648.GB26133@thorin>
+	<48f46e890809300026mc0b8febn9d1d349216c3f48a@mail.gmail.com>
+	<ca0f59980809300114u71ba41f6pd2b9bd1e8d153b5d@mail.gmail.com>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Bug-fix elf.c powerpc ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,161 +61,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Nov 2008 19:04:15 -0000
+X-List-Received-Date: Sun, 02 Nov 2008 10:22:23 -0000
 
+Thanks for the explanation, but the bug has been a show stopper for
+powerpc GNU-linux users trying to evaluate grub-ieee1275 since 1509,
+and is still there in rev 1891.
 
---2fHTh5uZTiUOsy+g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Please can someone apply the reversion now?
 
-On Sat, Nov 01, 2008 at 01:32:29PM +0100, Robert Millan wrote:
-> 
+On Tue, Sep 30, 2008 at 7:14 PM, Bean <bean123ch@gmail.com> wrote:
+> On Tue, Sep 30, 2008 at 3:26 PM, peter cros <pxwpxw8@gmail.com> wrote:
+>> The change was between svn version 1421 and 1509 which had bugfixes,
+>> in grub_elf32_load, and  grub_elf64_load.
+>
 > Hi,
-> 
-> Attached patch makes it possible to build modules externally, by:
-> 
->   - Installing headers in system include dir.
-> 
->   - Exporting two ABI tags (a build-time macro and a run-time variable)
->     for run-time comparison.
-> 
->   - Exporting a makefile with COMMON_*FLAGS variables.
+>
+> The patch is for bsd loader, but it seems it uses the wrong method to
+> change load address. This is the right patch:
+>
+> 2008-09-30  Bean  <bean123ch@gmail.com>
+>
+>        * kern/elf.c (grub_elf32_load): Revert to previous code.
+>        (grub_elf64_load): Likewise.
 
-Looks like I missed some important details.  The headers and some macros are
-not enough, as we need to reproduce part of the build system to build a module
-externally.  This new patch provides the following:
+Yes confirmed that is the right patch for me running ubuntu linux on
+an Apple G4 powerpc and G5 powerpc64, configuration using platform
+=ieee1275, target=powerpc.
 
-  In pkgdata:	genmodsrc.sh genmk.rb
-  In pkglib:	config.h grub_script.tab.h build_env.mk
-  In includedir:	header files
+>
+>        * loader/i386/bsd.c (grub_bsd_elf32_hook): Change return address.
 
-How to use:
+I can't comment on i386/bsd, I had not considered how other
+platforms/targets  might use different calls to
+(grub_elf32_load)(grub_elf64_load).
 
-cat > Makefile.in << EOF
-srcdir = /usr/share/grub
-builddir = /usr/lib/grub/i386-pc
-include $(builddir)/build_env.mk
+>
+> diff --git a/kern/elf.c b/kern/elf.c
+> index 2b1e223..8ddf9e5 100644
+> --- a/kern/elf.c
+> +++ b/kern/elf.c
+> @@ -232,9 +232,9 @@ grub_elf32_load (grub_elf_t _elf,
+> grub_elf32_load_hook_t _load_hook,
+>     if (phdr->p_type != PT_LOAD)
+>       return 0;
+>
+> +    load_addr = phdr->p_paddr;
+>     if (load_hook && load_hook (phdr, &load_addr))
+>       return 1;
+> -    load_addr = phdr->p_paddr;
+>
+>     if (load_addr < load_base)
+>       load_base = load_addr;
+> @@ -411,9 +411,9 @@ grub_elf64_load (grub_elf_t _elf,
+> grub_elf64_load_hook_t _load_hook,
+>     if (phdr->p_type != PT_LOAD)
+>       return 0;
+>
+> +    load_addr = phdr->p_paddr;
+>     if (load_hook && load_hook (phdr, &load_addr))
+>       return 1;
+> -    load_addr = phdr->p_paddr;
+>
+>     if (load_addr < load_base)
+>       load_base = load_addr;
+> diff --git a/loader/i386/bsd.c b/loader/i386/bsd.c
+> index 4966afa..25d0f59 100644
+> --- a/loader/i386/bsd.c
+> +++ b/loader/i386/bsd.c
+> @@ -454,7 +454,7 @@ grub_bsd_load_aout (grub_file_t file)
+>  }
+>
+>  static grub_err_t
+> -grub_bsd_elf32_hook (Elf32_Phdr * phdr, UNUSED grub_addr_t * addr)
+> +grub_bsd_elf32_hook (Elf32_Phdr * phdr, grub_addr_t * addr)
+>  {
+>   Elf32_Addr paddr;
+>
+> @@ -472,6 +472,8 @@ grub_bsd_elf32_hook (Elf32_Phdr * phdr, UNUSED
+> grub_addr_t * addr)
+>   if (paddr + phdr->p_memsz > kern_end)
+>     kern_end = paddr + phdr->p_memsz;
+>
+> +  *addr = paddr;
+> +
+>   return GRUB_ERR_NONE;
+>  }
+>
+> --
+> Bean
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-pkglib_MODULES += mymod.mod
-mymod_mod_SOURCES = mymod.c
-mymod_mod_CFLAGS = $(COMMON_CFLAGS)
-mymod_mod_LDFLAGS = $(COMMON_LDFLAGS)
-EOF
-ruby /usr/share/grub/genmk.rb < Makefile.in > Makefile
-make
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---2fHTh5uZTiUOsy+g
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="external_modules.diff"
-
-2008-11-01  Robert Millan  <rmh@aybabtu.com>
-
-	* Makefile.in (PKGLIB): Add $(pkglib_BUILDDIR).
-	(PKGDATA): Add $(pkgdata_SRCDIR).
-	(pkglib_BUILDDIR): New variable.
-	(pkgdata_SRCDIR): New variable.
-	(build_env.mk): New target.
-	(include_DATA): New variable.
-	(install-local): Install $(include_DATA) files in $(includedir).
-
-	* include/grub/misc.h (GRUB_ABI): New macro (initialize as 0).
-	(grub_abi): New variable prototype.
-	* kern/main.c (grub_abi): New variable (initialize as GRUB_ABI).
-
-Index: Makefile.in
-===================================================================
---- Makefile.in	(revision 1891)
-+++ Makefile.in	(working copy)
-@@ -105,8 +105,8 @@
- MKFILES = $(patsubst %.rmk,%.mk,$(RMKFILES))
- 
- PKGLIB = $(pkglib_IMAGES) $(pkglib_MODULES) $(pkglib_PROGRAMS) \
--	$(pkglib_DATA) $(lib_DATA)
--PKGDATA = $(pkgdata_DATA)
-+	$(pkglib_DATA) $(lib_DATA) $(pkglib_BUILDDIR)
-+PKGDATA = $(pkgdata_DATA) $(pkgdata_SRCDIR)
- PROGRAMS = $(bin_UTILITIES) $(sbin_UTILITIES)
- SCRIPTS = $(bin_SCRIPTS) $(sbin_SCRIPTS) $(grub-mkconfig_SCRIPTS)
- 
-@@ -163,6 +163,22 @@
- 	ruby $(srcdir)/util/unifont2pff.rb 0x0-0x7f $(UNICODE_ARROWS) $(UNICODE_LINES) $(UNIFONT_HEX) > $@
- endif
- 
-+# Used for building modules externally
-+pkglib_BUILDDIR += build_env.mk
-+build_env.mk: Makefile
-+	(\
-+	echo "TARGET_CC=$(TARGET_CC)" ; \
-+	echo "TARGET_CFLAGS=$(TARGET_CFLAGS)" ; \
-+	echo "TARGET_CPPFLAGS=$(TARGET_CPPFLAGS) -I$(pkglibdir)" ; \
-+	echo "STRIP=$(STRIP)" ; \
-+	echo "COMMON_ASFLAGS=$(COMMON_ASFLAGS)" ; \
-+	echo "COMMON_CFLAGS=$(COMMON_CFLAGS)" ; \
-+	echo "COMMON_LDFLAGS=$(COMMON_LDFLAGS)"\
-+	) > $@
-+pkglib_BUILDDIR += config.h grub_script.tab.h
-+pkgdata_SRCDIR += genmodsrc.sh genmk.rb
-+include_DATA += $(shell find include -name \*.h) include/grub/cpu
-+
- all-local: $(PROGRAMS) $(PKGLIB) $(PKGDATA) $(SCRIPTS) $(MKFILES)
- 
- install: install-local
-@@ -175,6 +191,19 @@
- 	  dest="`echo $$file | sed 's,.*/,,'`"; \
- 	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(pkglibdir)/$$dest; \
- 	done
-+	$(mkinstalldirs) $(DESTDIR)$(includedir)
-+	@list='$(include_DATA)'; \
-+	for file in $$list; do \
-+	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
-+	  dest="`echo $$file | sed 's,include/,,'`"; \
-+	  destdir="`echo $$dest | sed 's,\(^\|/\)[^/]*$$,,g'`"; \
-+	  $(mkinstalldirs) $(DESTDIR)$(includedir)/$$destdir; \
-+	  if test -f "$$dir$$file"; then \
-+	    $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(includedir)/$$dest; \
-+	  elif test -L "$$dir$$file"; then \
-+	    cp -d $$dir$$file $(DESTDIR)$(includedir)/$$dest; \
-+	  fi; \
-+	done
- 	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)
- 	@list='$(PKGDATA)'; \
- 	for file in $$list; do \
-Index: kern/main.c
-===================================================================
---- kern/main.c	(revision 1891)
-+++ kern/main.c	(working copy)
-@@ -28,6 +28,8 @@
- #include <grub/env.h>
- #include <grub/mm.h>
- 
-+grub_uint32_t grub_abi = GRUB_ABI;
-+
- void
- grub_module_iterate (int (*hook) (struct grub_module_header *header))
- {
-Index: include/grub/misc.h
-===================================================================
---- include/grub/misc.h	(revision 1891)
-+++ include/grub/misc.h	(working copy)
-@@ -25,6 +25,10 @@
- #include <grub/symbol.h>
- #include <grub/err.h>
- 
-+/* Increase this number every time GRUB ABI is changed.  */
-+#define GRUB_ABI	0
-+extern grub_uint32_t EXPORT_VAR(grub_abi);
-+
- #define ALIGN_UP(addr, align) (((grub_uint64_t)addr + align - 1) & ~(align - 1))
- 
- #define grub_dprintf(condition, fmt, args...) grub_real_dprintf(__FILE__, __LINE__, condition, fmt, ## args);
-
---2fHTh5uZTiUOsy+g--
+peter cros
 
 
