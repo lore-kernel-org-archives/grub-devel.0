@@ -1,45 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KwxsQ-000745-Fh
-	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2008 06:45:46 -0500
+	id 1KwzB3-0004cX-0i
+	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2008 08:09:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KwxsO-00073D-9w
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 06:45:44 -0500
+	id 1KwzB1-0004cK-NH
+	for grub-devel@gnu.org; Mon, 03 Nov 2008 08:09:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KwxsM-00071L-02
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 06:45:43 -0500
-Received: from [199.232.76.173] (port=49995 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KwxsL-000714-RM
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 06:45:41 -0500
-Received: from aybabtu.com ([69.60.117.155]:36567)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KwxsL-0002gz-BH
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 06:45:41 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Kwxrm-0003bQ-Ju
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 12:45:06 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Kwxrp-0004M4-LW
-	for grub-devel@gnu.org; Mon, 03 Nov 2008 12:45:09 +0100
-Date: Mon, 3 Nov 2008 12:45:09 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081103114509.GA16670@thorin>
-References: <87y711o7z5.fsf@jidanni.org> <20081101124610.GB14721@thorin>
-	<20081102170730.GA20848@nubol.oskuro.net>
-	<c56587950811030101l128b46d3l66438ba81493487e@mail.gmail.com>
+	id 1KwzB0-0004c8-7E
+	for grub-devel@gnu.org; Mon, 03 Nov 2008 08:09:03 -0500
+Received: from [199.232.76.173] (port=34890 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KwzB0-0004c5-4Q
+	for grub-devel@gnu.org; Mon, 03 Nov 2008 08:09:02 -0500
+Received: from ti-out-0910.google.com ([209.85.142.190]:35779)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KwzAz-0005Lw-Je
+	for grub-devel@gnu.org; Mon, 03 Nov 2008 08:09:01 -0500
+Received: by ti-out-0910.google.com with SMTP id u5so1339546tia.10
+	for <grub-devel@gnu.org>; Mon, 03 Nov 2008 05:08:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=dfaUwepKAyq+wDIt6K+s6lW6f7ZtvQU/Xe9CSg/FE4I=;
+	b=dyHH/fnA9ahBiEYMoUwG78qV3nqLaZs8sq/LG2ePxOFcsCqbOEMqEiQC5goo2IvzJa
+	1/6H5dywKW92fE5w9KrtKDPkaCbJnbCjEzN388b+h3xyUBsSe/i5TTPGUwRkHcOSkv2k
+	CvOeFdlL7J5kYTk+QmEjbZxbHQ/ak3Pyj8/Uw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=VCiFtBdC/fu5rhIjGRZLCUhpFajqWVqjnTU07dzDcNgTqr5Ao0rI7IzMMfhf+se1Tt
+	xMpt4oQUiR1v4AyHYq0n3N1DbfPTXEDdO4wQqe1myyIGLCEMVmAZ/PtN/821iGvhzACV
+	0Tk1200DW4YCgNjBcgEm2TMoMl9WTPRfLsfos=
+Received: by 10.110.62.4 with SMTP id k4mr69624tia.34.1225717738481;
+	Mon, 03 Nov 2008 05:08:58 -0800 (PST)
+Received: by 10.110.16.5 with HTTP; Mon, 3 Nov 2008 05:08:58 -0800 (PST)
+Message-ID: <ca0f59980811030508m559c22d1rcb4552f2531e4a44@mail.gmail.com>
+Date: Mon, 3 Nov 2008 21:08:58 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20081102110633.GA28968@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <c56587950811030101l128b46d3l66438ba81493487e@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: too many commands, "help" output rolls of screen
+References: <48f46e890809280742r5d30324ei4f5ce3f0b4de11b3@mail.gmail.com>
+	<20080928144648.GB26133@thorin>
+	<48f46e890809300026mc0b8febn9d1d349216c3f48a@mail.gmail.com>
+	<ca0f59980809300114u71ba41f6pd2b9bd1e8d153b5d@mail.gmail.com>
+	<48f46e890811020222l33004d66sf31597b3a2aee568@mail.gmail.com>
+	<20081102110633.GA28968@thorin>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Bug-fix elf.c powerpc ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,19 +63,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Nov 2008 11:45:44 -0000
+X-List-Received-Date: Mon, 03 Nov 2008 13:09:03 -0000
 
-On Mon, Nov 03, 2008 at 09:01:28AM +0000, Matt Sturgeon wrote:
-> y don't we just ad a scroll bar, like on the menu?
+On Sun, Nov 2, 2008 at 7:06 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sun, Nov 02, 2008 at 09:22:18PM +1100, peter cros wrote:
+>> Thanks for the explanation, but the bug has been a show stopper for
+>> powerpc GNU-linux users trying to evaluate grub-ieee1275 since 1509,
+>> and is still there in rev 1891.
+>>
+>> Please can someone apply the reversion now?
+>
+> Bean, will you commit your patch soon?
 
-This would require buffering first, which we don't have (but it could be a
-nice feature.  anyone wants to hack it?).
+Hi,
+
+Oh, I have forgotten about this one, commit it now.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Bean
 
 
