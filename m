@@ -1,51 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxOPR-0005Ly-S3
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:37 -0500
+	id 1KxOXS-0000Mt-Nu
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 11:13:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxOPQ-0005Lo-0J
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:36 -0500
+	id 1KxOXR-0000Mm-Ba
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:13:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxOPN-0005LP-8c
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:34 -0500
-Received: from [199.232.76.173] (port=49666 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxOPN-0005LM-60
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:33 -0500
-Received: from igw2.br.ibm.com ([32.104.18.25]:38181)
+	id 1KxOXP-0000Ma-RL
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:13:52 -0500
+Received: from [199.232.76.173] (port=52894 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxOXP-0000MX-Le
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:13:51 -0500
+Received: from e5.ny.us.ibm.com ([32.97.182.145]:42126)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1KxOPM-00071T-TH
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:33 -0500
-Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
-	by igw2.br.ibm.com (Postfix) with ESMTP id A951017F741
-	for <grub-devel@gnu.org>; Tue,  4 Nov 2008 14:04:00 -0200 (BRDT)
-Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.18.232.47])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	mA4G56QU4333568
-	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 13:05:06 -0300
-Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
-	by d24av02.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	mA4G5QRV006468
-	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 14:05:26 -0200
-Received: from [9.18.253.73] (dyn536766.br.ibm.com [9.18.253.73])
-	by d24av02.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	mA4G5QRu006464; Tue, 4 Nov 2008 14:05:26 -0200
-From: Manoel <mrabran@linux.vnet.ibm.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1225127982.4991.7.camel@dv>
+	(envelope-from <hollisb@us.ibm.com>) id 1KxOXP-0008T1-My
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:13:51 -0500
+Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
+	by e5.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id mA4GDiM3023833
+	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 11:13:44 -0500
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by d01relay02.pok.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	mA4GCKlb063708
+	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 11:12:20 -0500
+Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	mA4GCJYP027727
+	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 11:12:20 -0500
+Received: from [9.53.41.42] (slate.austin.ibm.com [9.53.41.42])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	mA4GCJ5s027639; Tue, 4 Nov 2008 11:12:19 -0500
+From: Hollis Blanchard <hollisb@us.ibm.com>
+To: Manoel <mrabran@linux.vnet.ibm.com>
+In-Reply-To: <1225814725.6767.20.camel@manoel-laptop>
 References: <1224622323.31194.81.camel@localhost.localdomain>
 	<1224784802.9254.56.camel@manoel-laptop>
 	<1224788935.16720.38.camel@localhost.localdomain>
 	<1224885201.7358.53.camel@manoel-laptop> <1225127982.4991.7.camel@dv>
+	<1225814725.6767.20.camel@manoel-laptop>
 Content-Type: text/plain
-Date: Tue, 04 Nov 2008 14:05:25 -0200
-Message-Id: <1225814725.6767.20.camel@manoel-laptop>
+Organization: IBM Linux Technology Center
+Date: Tue, 04 Nov 2008 10:12:18 -0600
+Message-Id: <1225815138.15410.19.camel@localhost.localdomain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.24.1 
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Hollis Blanchard <hollisb@us.ibm.com>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
 Subject: Re: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,31 +60,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 16:05:36 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 16:13:54 -0000
 
-I was able to solve this thanks to  Hollis and Segher.
-
-What was need was a flag to gcc ( -mlong-call) so that gcc puts indirect
-branches instead of direct branches when needed to prevent the 32mb
-limitation (as stated at gcc manpages).
-
-My doubt is where is the best place to put this flag so that it will be
-passed to all gcc calls by default?
-
-On Mon, 2008-10-27 at 13:19 -0400, Pavel Roskin wrote:
-> On Fri, 2008-10-24 at 19:53 -0200, Manoel wrote:
-> > Changing the load-base worked in the P5 machine but when I tested in the
-> > P6 machine I got the following message:
-> > 	Relocation overflow
-> > In function  grub_arch_dl_relocate_symbols.
-> > It means that I'm lacking memory?
+On Tue, 2008-11-04 at 14:05 -0200, Manoel wrote:
+> I was able to solve this thanks to  Hollis and Segher.
 > 
-> No.  Look at the code.  For R_PPC_REL24, delta is shifted by 6 bits left
-> and right and should stay the same.  It's a 32-bit signed integer.  The
-> overflow would happen for positive numbers that exceed (0x7fffffff>>6)
-> or 0x01ffffff.  A similar limit exists for negative numbers.  I suggest
-> that you add some print statements to find out what's happening.
+> What was need was a flag to gcc ( -mlong-call) so that gcc puts indirect
+> branches instead of direct branches when needed to prevent the 32mb
+> limitation (as stated at gcc manpages).
 > 
+> My doubt is where is the best place to put this flag so that it will be
+> passed to all gcc calls by default?
+
+You don't want it on all gcc calls; you only want it when building the
+modules.
+
+-- 
+Hollis Blanchard
+IBM Linux Technology Center
 
 
 
