@@ -1,37 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxODC-0000hr-3K
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 10:52:58 -0500
+	id 1KxOPR-0005Ly-S3
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxODA-0000hf-8f
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:52:56 -0500
+	id 1KxOPQ-0005Lo-0J
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxOD9-0000hB-SG
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:52:55 -0500
-Received: from [199.232.76.173] (port=41395 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxOD9-0000h5-Ij
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:52:55 -0500
-Received: from ns39764.ovh.net ([91.121.25.85]:38317 helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1KxOD9-0004PU-Cb
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:52:55 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 4F6F23E0F7
-	for <grub-devel@gnu.org>; Tue,  4 Nov 2008 16:52:53 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1KxOPN-0005LP-8c
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:34 -0500
+Received: from [199.232.76.173] (port=49666 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxOPN-0005LM-60
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:33 -0500
+Received: from igw2.br.ibm.com ([32.104.18.25]:38181)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1KxOPM-00071T-TH
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 11:05:33 -0500
+Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
+	by igw2.br.ibm.com (Postfix) with ESMTP id A951017F741
+	for <grub-devel@gnu.org>; Tue,  4 Nov 2008 14:04:00 -0200 (BRDT)
+Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.18.232.47])
+	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	mA4G56QU4333568
+	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 13:05:06 -0300
+Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
+	by d24av02.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	mA4G5QRV006468
+	for <grub-devel@gnu.org>; Tue, 4 Nov 2008 14:05:26 -0200
+Received: from [9.18.253.73] (dyn536766.br.ibm.com [9.18.253.73])
+	by d24av02.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	mA4G5QRu006464; Tue, 4 Nov 2008 14:05:26 -0200
+From: Manoel <mrabran@linux.vnet.ibm.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 4 Nov 2008 16:52:20 +0100
-User-Agent: KMail/1.9.9
-References: <20081102181132.GA24737@thorin>
-In-Reply-To: <20081102181132.GA24737@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+In-Reply-To: <1225127982.4991.7.camel@dv>
+References: <1224622323.31194.81.camel@localhost.localdomain>
+	<1224784802.9254.56.camel@manoel-laptop>
+	<1224788935.16720.38.camel@localhost.localdomain>
+	<1224885201.7358.53.camel@manoel-laptop> <1225127982.4991.7.camel@dv>
+Content-Type: text/plain
+Date: Tue, 04 Nov 2008 14:05:25 -0200
+Message-Id: <1225814725.6767.20.camel@manoel-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200811041652.21150.okuji@enbug.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] terminal split
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
+	Hollis Blanchard <hollisb@us.ibm.com>
+Subject: Re: PPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,32 +59,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 15:52:56 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 16:05:36 -0000
 
-On Sunday 02 November 2008 19:11:32 Robert Millan wrote:
-> Hi,
->
-> This patch splits terminal handling in input and output.  While at it, it
-> resolves/removes some of the kludges we had to work around this limitation.
->
-> For example, gfxterm/vga no longer need to assume the input is bios
-> console, at_keyboard can be used in combination with any output terminal,
-> etc.
->
-> It will also be possible to turn vga_text.c into a standalone output term,
-> but this needs more work since it is currently sharing much code with the
-> bios console in console.c.
+I was able to solve this thanks to  Hollis and Segher.
 
-No ChangeLog?
+What was need was a flag to gcc ( -mlong-call) so that gcc puts indirect
+branches instead of direct branches when needed to prevent the 32mb
+limitation (as stated at gcc manpages).
 
-The idea is good. I agree with your patch, basically. I can review it more 
-seriously, once you write up ChangeLog entries.
+My doubt is where is the best place to put this flag so that it will be
+passed to all gcc calls by default?
 
-BTW, I would like to obtain the capability of handling pipes, so that we can, 
-say, "help | more". I guess you have the same idea in your mind. This should 
-be trivial, once the input and output are separate, right?
+On Mon, 2008-10-27 at 13:19 -0400, Pavel Roskin wrote:
+> On Fri, 2008-10-24 at 19:53 -0200, Manoel wrote:
+> > Changing the load-base worked in the P5 machine but when I tested in the
+> > P6 machine I got the following message:
+> > 	Relocation overflow
+> > In function  grub_arch_dl_relocate_symbols.
+> > It means that I'm lacking memory?
+> 
+> No.  Look at the code.  For R_PPC_REL24, delta is shifted by 6 bits left
+> and right and should stay the same.  It's a 32-bit signed integer.  The
+> overflow would happen for positive numbers that exceed (0x7fffffff>>6)
+> or 0x01ffffff.  A similar limit exists for negative numbers.  I suggest
+> that you add some print statements to find out what's happening.
+> 
 
-Regards,
-Okuji
 
 
