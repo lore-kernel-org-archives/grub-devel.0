@@ -1,46 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxRlH-0006ng-Bx
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:23 -0500
+	id 1KxRwG-0005PE-LT
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxRlD-0006jD-V2
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:20 -0500
+	id 1KxRwF-0005O9-1z
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxRl9-0006b3-Ag
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:19 -0500
-Received: from [199.232.76.173] (port=52814 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxRl9-0006as-6v
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:15 -0500
-Received: from aybabtu.com ([69.60.117.155]:51341)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KxRl9-0004SB-0s
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:15 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KxRkX-0000Ft-Ri
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 20:39:38 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KxRk7-0006xL-R8
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 20:39:11 +0100
-Date: Tue, 4 Nov 2008 20:39:11 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KxRwD-0005Mh-Bq
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:42 -0500
+Received: from [199.232.76.173] (port=42283 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxRwD-0005MZ-6m
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:41 -0500
+Received: from gateway11.websitewelcome.com ([69.56.148.9]:50080)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KxRwD-00067E-3E
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:41 -0500
+Received: (qmail 1042 invoked from network); 4 Nov 2008 20:05:14 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway11.websitewelcome.com with SMTP; 4 Nov 2008 20:05:14 -0000
+Received: from c-67-185-177-95.hsd1.wa.comcast.net ([67.185.177.95]:48038
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KxRw1-00083N-I4; Tue, 04 Nov 2008 13:51:29 -0600
+Date: Tue, 4 Nov 2008 11:49:58 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081104193911.GA26419@thorin>
-References: <20081101123229.GA14438@thorin> <20081101190204.GB4639@thorin>
-	<49109AB8.4010509@nic.fi> <20081104190751.GA25519@thorin>
-	<49109EE7.6050406@nic.fi>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <49109EE7.6050406@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] framework for building modules externally
+Message-ID: <20081104114958.7a70ac45@gibibit.com>
+In-Reply-To: <20081104191256.GB25519@thorin>
+References: <20081102181132.GA24737@thorin> <49109A22.6040501@nic.fi>
+	<20081104191256.GB25519@thorin>
+X-Mailer: Claws Mail 3.6.1 (GTK+ 2.14.4; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/ey3AbMhHdRwSNOwJOilMJBL";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: rmh@aybabtu.com
+Subject: Re: [PATCH] terminal split
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,52 +54,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 19:40:20 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 19:51:43 -0000
 
-On Tue, Nov 04, 2008 at 09:13:43PM +0200, Vesa Jääskeläinen wrote:
-> 
-> Did you have some plan how to automate this ABI versioning :) ? If it is
-> not automated I can almost guarantee that we get it wrong at one point
-> of time :)
+--Sig_/ey3AbMhHdRwSNOwJOilMJBL
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-It's not a big problem, at least not for my intended use of this feature.
-Debian packages can use strong versioned dependencies to prevent
-breakage.  Also, I wouldn't mind reviewing the ChangeLog for "missed" ABI
-bumps before I upload a package.
+On Tue, 4 Nov 2008 20:12:56 +0100
+Robert Millan <rmh@aybabtu.com> wrote:
 
-And it surely would have been bumped several times between official releases.
+> On Tue, Nov 04, 2008 at 08:53:22PM +0200, Vesa J=C3=A4=C3=A4skel=C3=A4ine=
+n wrote:
+> >=20
+> > I think multipath would be nice feature. Eg. you can have
+> > serial/other remote connected and then have local terminal at same
+> > time.
+>=20
+> In fact we need that if we ever want to support reading from AT
+> keyboards and USB keyboards at the same time (we don't know which one
+> is there, so whenever using hardware access for one of them, we need
+> to try both).
 
-> >> Versioning of the modules would be a good idea indeed to make sure
-> >> mismatched modules are not tried together.
-> > 
-> > This should never happen if user always runs grub-install (which he should
-> > do anyway unless he's looking for trouble).  My idea for external modules is
-> > that a separate package can put them in $pkglibdir and then grub-install will
-> > automaticaly include them the next time it's called.
-> 
-> How do you treat differences in ABI ?
-> 
-> Dis-allow loading of module with different value of ABI ? Or were you
-> planning that module itself adapts to different versions of GRUB 2 ABI's?
+Good point.  Don't forget that machines may have multiple USB keyboards
+attached, as well.  I have used multi-keyboard, multi-mouse machines
+before in a pair programming environment. (This does not necessarily
+promote good pair programming practices, however.)
 
-The module itself could:
+Regards,
+Colin
 
-GRUB_MOD_INIT(foo)
-{
-  if (grub_abi != GRUB_ABI)
-    {
-      grub_printf ("abi mismatch!\n");
-      return;
-    }
+--Sig_/ey3AbMhHdRwSNOwJOilMJBL
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
-  /* register our commands/terminals/disks/whatever */
-}
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
--- 
-Robert Millan
+iEYEARECAAYFAkkQp2kACgkQokx8fzcGbYcCXQCePSDLQs59Nl7/zTCGO7FuC0yT
+IdIAoIw9n/2AIUQ6mRM2xAGh2p0t5exF
+=iYYz
+-----END PGP SIGNATURE-----
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--Sig_/ey3AbMhHdRwSNOwJOilMJBL--
 
 
