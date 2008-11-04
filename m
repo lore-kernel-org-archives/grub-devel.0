@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxRPe-00068I-Gg
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 14:18:02 -0500
+	id 1KxRlH-0006ng-Bx
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxRPd-00067T-2m
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:18:01 -0500
+	id 1KxRlD-0006jD-V2
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxRPc-00066E-2p
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:18:00 -0500
-Received: from [199.232.76.173] (port=51164 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxRPb-00065i-MH
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:17:59 -0500
-Received: from aybabtu.com ([69.60.117.155]:44033)
+	id 1KxRl9-0006b3-Ag
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:19 -0500
+Received: from [199.232.76.173] (port=52814 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxRl9-0006as-6v
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:15 -0500
+Received: from aybabtu.com ([69.60.117.155]:51341)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KxRPc-0000L2-0b
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:18:00 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KxRl9-0004SB-0s
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:40:15 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KxROS-00007u-JX; Tue, 04 Nov 2008 20:16:49 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KxRkX-0000Ft-Ri
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 20:39:38 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KxROM-0006kS-4g; Tue, 04 Nov 2008 20:16:42 +0100
-Date: Tue, 4 Nov 2008 20:16:42 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1KxRk7-0006xL-R8
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 20:39:11 +0100
+Date: Tue, 4 Nov 2008 20:39:11 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081104191642.GC25519@thorin>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-	<1224885201.7358.53.camel@manoel-laptop>
-	<1225127982.4991.7.camel@dv>
-	<1225814725.6767.20.camel@manoel-laptop>
-	<1225815138.15410.19.camel@localhost.localdomain>
-	<1225822685.6767.28.camel@manoel-laptop>
+Message-ID: <20081104193911.GA26419@thorin>
+References: <20081101123229.GA14438@thorin> <20081101190204.GB4639@thorin>
+	<49109AB8.4010509@nic.fi> <20081104190751.GA25519@thorin>
+	<49109EE7.6050406@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1225822685.6767.28.camel@manoel-laptop>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <49109EE7.6050406@nic.fi>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -44,9 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Hollis Blanchard <hollisb@us.ibm.com>
-Subject: Re: PPC64 mlongcall gcc flag
+Subject: Re: [PATCH] framework for building modules externally
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,20 +53,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 19:18:01 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 19:40:20 -0000
 
-On Tue, Nov 04, 2008 at 04:18:05PM -0200, Manoel wrote:
-> I did this patch to add a  gcc flag to the modules compilation. Is that
-> the correct place to put this flag?
+On Tue, Nov 04, 2008 at 09:13:43PM +0200, Vesa Jääskeläinen wrote:
 > 
-> Also I would like to know what the command "cursor-on" and "cursor-off"
-> do in OLPC firmware (they dont exist in PowerPC firmware). 
-> How can I attain the same funcionality in PowerPC machine? Or is it
-> unnecessary in PowerPC firmware?
+> Did you have some plan how to automate this ABI versioning :) ? If it is
+> not automated I can almost guarantee that we get it wrong at one point
+> of time :)
 
-They enable and disable display cursor, respectively.  If you find how your
-particular flavour of OFW does this, you could add a bit of code to
-grub_ofconsole_setcursor() and have that work there too.
+It's not a big problem, at least not for my intended use of this feature.
+Debian packages can use strong versioned dependencies to prevent
+breakage.  Also, I wouldn't mind reviewing the ChangeLog for "missed" ABI
+bumps before I upload a package.
+
+And it surely would have been bumped several times between official releases.
+
+> >> Versioning of the modules would be a good idea indeed to make sure
+> >> mismatched modules are not tried together.
+> > 
+> > This should never happen if user always runs grub-install (which he should
+> > do anyway unless he's looking for trouble).  My idea for external modules is
+> > that a separate package can put them in $pkglibdir and then grub-install will
+> > automaticaly include them the next time it's called.
+> 
+> How do you treat differences in ABI ?
+> 
+> Dis-allow loading of module with different value of ABI ? Or were you
+> planning that module itself adapts to different versions of GRUB 2 ABI's?
+
+The module itself could:
+
+GRUB_MOD_INIT(foo)
+{
+  if (grub_abi != GRUB_ABI)
+    {
+      grub_printf ("abi mismatch!\n");
+      return;
+    }
+
+  /* register our commands/terminals/disks/whatever */
+}
 
 -- 
 Robert Millan
