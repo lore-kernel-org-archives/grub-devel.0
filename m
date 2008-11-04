@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxRwG-0005PE-LT
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:44 -0500
+	id 1KxSNM-000259-T0
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 15:19:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxRwF-0005O9-1z
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:43 -0500
+	id 1KxSNL-00023T-0Q
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 15:19:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxRwD-0005Mh-Bq
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:42 -0500
-Received: from [199.232.76.173] (port=42283 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxRwD-0005MZ-6m
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:41 -0500
-Received: from gateway11.websitewelcome.com ([69.56.148.9]:50080)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KxRwD-00067E-3E
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 14:51:41 -0500
-Received: (qmail 1042 invoked from network); 4 Nov 2008 20:05:14 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway11.websitewelcome.com with SMTP; 4 Nov 2008 20:05:14 -0000
-Received: from c-67-185-177-95.hsd1.wa.comcast.net ([67.185.177.95]:48038
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>)
-	id 1KxRw1-00083N-I4; Tue, 04 Nov 2008 13:51:29 -0600
-Date: Tue, 4 Nov 2008 11:49:58 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1KxSNJ-00021k-E5
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 15:19:42 -0500
+Received: from [199.232.76.173] (port=58042 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxSNJ-00021W-7O
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 15:19:41 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:47853 helo=kirsi1.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KxSNJ-0002cz-Hr
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 15:19:41 -0500
+Received: from [127.0.0.1] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
+	id 48FC5AC900CE71ED for grub-devel@gnu.org;
+	Tue, 4 Nov 2008 22:19:40 +0200
+Message-ID: <4910AE5A.8050004@nic.fi>
+Date: Tue, 04 Nov 2008 22:19:38 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081104114958.7a70ac45@gibibit.com>
-In-Reply-To: <20081104191256.GB25519@thorin>
-References: <20081102181132.GA24737@thorin> <49109A22.6040501@nic.fi>
-	<20081104191256.GB25519@thorin>
-X-Mailer: Claws Mail 3.6.1 (GTK+ 2.14.4; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/ey3AbMhHdRwSNOwJOilMJBL";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
+References: <20080901092753.3918cf73@gamma.lan>	<20081004214640.5ab21f53@gibibit.com>
+	<48E87FB9.8070603@nic.fi>	<20081030121106.4efffecc@gibibit.com>	<20081030205736.7e080a5e@gibibit.com>	<c56587950810311131w29365e5cp7c6bc7c27c38edc2@mail.gmail.com>
+	<20081031125032.13ab8b06@gibibit.com>
+In-Reply-To: <20081031125032.13ab8b06@gibibit.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: rmh@aybabtu.com
-Subject: Re: [PATCH] terminal split
+Subject: Re: [PATCH] GSoC #10 new font engine (UTF-8 support+bugfix)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,47 +44,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 19:51:43 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 20:19:43 -0000
 
---Sig_/ey3AbMhHdRwSNOwJOilMJBL
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Colin D Bennett wrote:
+> On Fri, 31 Oct 2008 18:31:31 +0000
+> "Matt Sturgeon" <mttza1@gmail.com> wrote:
+> 
+>> will all these fonts be included in the next release of GRUB 2?
+> 
+> Probably not; the licenses may not be compatible with GPLv3.  These
+> fonts are ones that came with X.Org on my system, and I just exported
+> them to BDF files with 'xmbdfed' and then converted the BDF files to
+> PF2 files with the GRUB font converter.
+> 
+> Some of the fonts I used during my development of the graphical menu
+> system are from the "Artwiz" bitmap font collection, which is a set of
+> several fonts, but most all quite small in size (really no selection of
+> font size within a font).
+> 
+> I haven't spent a lot of time seeking out good free fonts that we could
+> include in GRUB.  I use the fabulous Liberation TrueType fonts on my
+> desktop, but these are outline fonts, not bitmap fonts.  I tried
+> creating a bitmap font from some decent TrueType outline fonts using
+> xmbdfed, but the results were quite ugly, so I gave up on that.
 
-On Tue, 4 Nov 2008 20:12:56 +0100
-Robert Millan <rmh@aybabtu.com> wrote:
+Font issue is actually a bit problematic. At least there has to be some
+font somewhere that we can give to users so they can actually use
+graphical terminal :)
 
-> On Tue, Nov 04, 2008 at 08:53:22PM +0200, Vesa J=C3=A4=C3=A4skel=C3=A4ine=
-n wrote:
-> >=20
-> > I think multipath would be nice feature. Eg. you can have
-> > serial/other remote connected and then have local terminal at same
-> > time.
->=20
-> In fact we need that if we ever want to support reading from AT
-> keyboards and USB keyboards at the same time (we don't know which one
-> is there, so whenever using hardware access for one of them, we need
-> to try both).
-
-Good point.  Don't forget that machines may have multiple USB keyboards
-attached, as well.  I have used multi-keyboard, multi-mouse machines
-before in a pair programming environment. (This does not necessarily
-promote good pair programming practices, however.)
-
-Regards,
-Colin
-
---Sig_/ey3AbMhHdRwSNOwJOilMJBL
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkkQp2kACgkQokx8fzcGbYcCXQCePSDLQs59Nl7/zTCGO7FuC0yT
-IdIAoIw9n/2AIUQ6mRM2xAGh2p0t5exF
-=iYYz
------END PGP SIGNATURE-----
-
---Sig_/ey3AbMhHdRwSNOwJOilMJBL--
+Are there any free fonts that we can use ?
 
 
