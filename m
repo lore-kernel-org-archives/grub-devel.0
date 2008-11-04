@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxO7Z-0006fd-8l
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 10:47:09 -0500
+	id 1KxO8c-00070I-Kn
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 10:48:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxO7X-0006eT-2u
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:47:07 -0500
+	id 1KxO8a-0006zt-QL
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:48:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxO7V-0006d2-JH
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:47:06 -0500
-Received: from [199.232.76.173] (port=40935 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxO7V-0006cz-F3
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:47:05 -0500
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33]:4039)
+	id 1KxO8Z-0006zT-0c
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:48:12 -0500
+Received: from [199.232.76.173] (port=41239 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxO8Y-0006zQ-SD
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:48:10 -0500
+Received: from ns39764.ovh.net ([91.121.25.85]:38631 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KxO7T-0002xq-RA
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:47:05 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id mA4FjHYA038101;
-	Tue, 4 Nov 2008 16:45:21 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: Robert Millan <rmh@aybabtu.com>
-References: <275075.22310.qm@web31604.mail.mud.yahoo.com>
-	<1225812099.3975.3.camel@fz.local> <20081104153713.GA8894@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 04 Nov 2008 16:46:27 +0100
-In-Reply-To: <20081104153713.GA8894@thorin> (Robert Millan's message of "Tue, 
-	4 Nov 2008 16:37:13 +0100")
-Message-ID: <87k5bja3zg.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <okuji@enbug.org>) id 1KxO8Y-0003Bb-MT
+	for grub-devel@gnu.org; Tue, 04 Nov 2008 10:48:10 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 670A43E0F7;
+	Tue,  4 Nov 2008 16:48:07 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Tue, 4 Nov 2008 16:47:32 +0100
+User-Agent: KMail/1.9.9
+References: <87y711o7z5.fsf@jidanni.org>
+	<20081102170730.GA20848@nubol.oskuro.net>
+	<20081102184142.GA25637@thorin>
+In-Reply-To: <20081102184142.GA25637@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: USB support
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200811041647.33464.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Robert Millan <rmh@aybabtu.com>
+Subject: Re: pager=1 as default? (Re: too many commands,
+	"help" output rolls of screen)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,35 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 15:47:07 -0000
+X-List-Received-Date: Tue, 04 Nov 2008 15:48:13 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
-
-> On Tue, Nov 04, 2008 at 04:21:39PM +0100, Felix Zielcke wrote:
->> Am Dienstag, den 04.11.2008, 06:17 -0800 schrieb Viswesh S:
->> > Hi,
->> > 
->> > Is the USB support for grub2 completed or still in progress ?
->> > 
->> > Is it possible to know,if incomplete, till what level we have reached ?
->> 
->> Hello,
->> 
->> Only UHCI controllers are supported, OHCI not.
+On Sunday 02 November 2008 19:41:42 Robert Millan wrote:
+> On Sun, Nov 02, 2008 at 06:07:30PM +0100, Jordi Mallach wrote:
+> > On Sat, Nov 01, 2008 at 01:46:10PM +0100, Robert Millan wrote:
+> > > > output will roll off the standard sized console. Please remove some
+> > > > commands so there aren't so many that they roll off the screen.
+> > >
+> > > 'set pager=1' solves this.  Btw, should we make it the default?
+> >
+> > totally, this is very annoying by default. :)
 >
-> OHCI is supported, although not as mature as UHCI (it's listed in the wiki).
->
-> One of the blockers for USB support was the terminal split.  Now that I
-> implemented it (see my last patch about this), I think integration can
-> proceed.
+> Since this was intentional, I'd like to know what others (specially the
+> maintainers) think about this before proposing that it is changed...
 
-Also, feedback and testing is welcomed.  I will commit the core USB
-code when I found the time to review my USB code and fix the
-endianesses in all code.
+The pager must not be enabled by default. This was decided in GRUB Legacy (by 
+me), and I believe that this decision is still right.
 
---
-Marco
+The reason is that GRUB must not require any human intervention by default. 
+Otherwise, if a command emits a lot of text for some reason, you have no 
+control with a remote system. In reality, interactive usages of a boot loader 
+are quite rare. So the default should be optimized for batch operations.
 
+If you don't like this default, you only have to write "set pager=1" in 
+grub.cfg.
 
+Regards,
+Okuji
 
 
