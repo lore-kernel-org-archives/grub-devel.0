@@ -1,47 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KxVdS-0002lQ-Ht
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2008 18:48:34 -0500
+	id 1KxcKp-0006aa-ML
+	for mharc-grub-devel@gnu.org; Wed, 05 Nov 2008 01:57:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KxVdR-0002kn-0y
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 18:48:33 -0500
+	id 1KxcKn-0006a4-1D
+	for grub-devel@gnu.org; Wed, 05 Nov 2008 01:57:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KxVdQ-0002kB-7Q
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 18:48:32 -0500
-Received: from [199.232.76.173] (port=33693 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KxVdQ-0002k0-1m
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 18:48:32 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:28522)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KxVdP-0004qO-R8
-	for grub-devel@gnu.org; Tue, 04 Nov 2008 18:48:32 -0500
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 04 Nov 2008 18:48:28 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 0839834C6D;
-	Tue,  4 Nov 2008 18:50:31 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>,
-	Manoel <mrabran@linux.vnet.ibm.com>
-In-Reply-To: <1225822685.6767.28.camel@manoel-laptop>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-	<1224885201.7358.53.camel@manoel-laptop> <1225127982.4991.7.camel@dv>
-	<1225814725.6767.20.camel@manoel-laptop>
-	<1225815138.15410.19.camel@localhost.localdomain>
-	<1225822685.6767.28.camel@manoel-laptop>
-Content-Type: text/plain
-Date: Tue, 04 Nov 2008 18:48:26 -0500
-Message-Id: <1225842506.2997.21.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+	id 1KxcKl-0006Zs-Mn
+	for grub-devel@gnu.org; Wed, 05 Nov 2008 01:57:44 -0500
+Received: from [199.232.76.173] (port=54673 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KxcKl-0006Zp-JM
+	for grub-devel@gnu.org; Wed, 05 Nov 2008 01:57:43 -0500
+Received: from mailout04.t-online.de ([194.25.134.18]:40572)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KxcKl-0002U7-53
+	for grub-devel@gnu.org; Wed, 05 Nov 2008 01:57:43 -0500
+Received: from fwd02.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1KxcKi-0001X7-00; Wed, 05 Nov 2008 07:57:40 +0100
+Received: from [10.3.2.2]
+	(VmpxPqZBZhShwqtiDfvT8kaDES4MaMnv46L3jU3vvdD6PWLiTvKkd6966pCQQhAZhY@[217.235.239.193])
+	by fwd02.aul.t-online.de
+	with esmtp id 1KxcKg-1E064m0; Wed, 5 Nov 2008 07:57:38 +0100
+Message-ID: <491143E2.4040705@t-online.de>
+Date: Wed, 05 Nov 2008 07:57:38 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20081101123229.GA14438@thorin>
+	<20081101190204.GB4639@thorin>	<49109AB8.4010509@nic.fi>
+	<20081104190751.GA25519@thorin>	<49109EE7.6050406@nic.fi>
+	<20081104193911.GA26419@thorin>
+In-Reply-To: <20081104193911.GA26419@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
-	Hollis Blanchard <hollisb@us.ibm.com>
-Subject: Re: PPC64 mlongcall gcc flag
+X-ID: VmpxPqZBZhShwqtiDfvT8kaDES4MaMnv46L3jU3vvdD6PWLiTvKkd6966pCQQhAZhY
+X-TOI-MSGID: 69dd7390-c83f-443b-a0da-ebbd10768fef
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] framework for building modules externally
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,56 +50,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2008 23:48:33 -0000
+X-List-Received-Date: Wed, 05 Nov 2008 06:57:45 -0000
 
-On Tue, 2008-11-04 at 16:18 -0200, Manoel wrote:
-> I did this patch to add a  gcc flag to the modules compilation. Is that
-> the correct place to put this flag?
+Robert Millan wrote:
+>> ...
+>> How do you treat differences in ABI ?
+>>
+>> Dis-allow loading of module with different value of ABI ? Or were you
+>> planning that module itself adapts to different versions of GRUB 2 ABI's?
+>>     
+>
+> The module itself could:
+>
+> GRUB_MOD_INIT(foo)
+> {
+>   if (grub_abi != GRUB_ABI)
+>     {
+>       grub_printf ("abi mismatch!\n");
+>       return;
+>     }
+>
+>   /* register our commands/terminals/disks/whatever */
+> }
+>
+>   
 
-It's a wrong place.  It breaks compilation of i386:
+Alternative: Export a symbol describing the ABI version in kernel 
+("grub_abi_3_14"). Access this symbol in each module (this can be hidden 
+in GRUB_MOD_INIT).
 
-cc1: error: unrecognized command line option "-mlongcall"
-
-This option should added in configure for PowerPC targets only.  There
-is already code for adding flags to TARGET_CFLAGS for i386, so that
-would be the natural place to do it for PowerPC as well:
-
-Index: configure.ac
-===================================================================
---- configure.ac	(revision 1893)
-+++ configure.ac	(working copy)
-@@ -291,6 +291,11 @@
-       TARGET_CFLAGS="$TARGET_CFLAGS -malign-jumps=1 -malign-loops=1 -malign-functions=1"
-     fi
-   fi
-+
-+  # Force long calls on PowerPC.
-+  if test "x$target_cpu" = xpowerpc; then
-+    TARGET_CFLAGS="$TARGET_CFLAGS -mlongcall"
-+  fi
- fi
- 
- if test "x$target_m32" = x1; then
-
-Don't forget to run autogen.sh to regenerate configure from configure.ac
-if you want to test it.
-
-However, it would be nice to have a better explanation why "-mlongcall"
-is needed.  If it's only needed for modules and has significant
-overhead, we may want to introduce MODULE_CFLAGS, which would only be
-used for modules.
-
-By the way, I tried cross-compiling for PowerPC with and without
-"-mlongcall" with gcc 4.2.4.  With "-mlongcall", the size of all modules
-combined is 426424 bytes.  Without "-mlongcall", the size of all modules
-combined is 354464 bytes.  That's a significant difference for a
-bootloader and should be avoided if possible.
-
-Maybe there is a way to keep the modules and the core in the first 32
-megabytes?
+Then loading a module with wrong ABI version fails due to undefined symbol.
 
 -- 
-Regards,
-Pavel Roskin
+Christian Franke
+
 
 
