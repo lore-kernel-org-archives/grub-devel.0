@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ky6Ej-0007kg-It
-	for mharc-grub-devel@gnu.org; Thu, 06 Nov 2008 09:53:29 -0500
+	id 1Ky6GB-0008B5-E8
+	for mharc-grub-devel@gnu.org; Thu, 06 Nov 2008 09:54:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ky6Eh-0007k8-R8
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:53:28 -0500
+	id 1Ky6G9-0008AK-8y
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:54:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ky6Eg-0007ju-5q
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:53:27 -0500
-Received: from [199.232.76.173] (port=54596 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ky6Eg-0007jr-2m
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:53:26 -0500
-Received: from aybabtu.com ([69.60.117.155]:60133)
+	id 1Ky6G7-00089C-79
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:54:56 -0500
+Received: from [199.232.76.173] (port=54656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ky6G6-00088x-VT
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:54:55 -0500
+Received: from aybabtu.com ([69.60.117.155]:60135)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ky6Ef-0003zX-VG
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:53:26 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ky6G6-0004iI-Ny
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 09:54:54 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Ky6Dp-0006he-NQ
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 15:52:34 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1Ky6FO-0006hm-FY
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 15:54:10 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ky6E8-0006N3-QN
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 15:52:52 +0100
-Date: Thu, 6 Nov 2008 15:52:52 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ky6Fj-0006Np-Uu
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 15:54:31 +0100
+Date: Thu, 6 Nov 2008 15:54:31 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081106145252.GA24460@thorin>
+Message-ID: <20081106145431.GB24460@thorin>
 References: <20081101123229.GA14438@thorin> <20081101190204.GB4639@thorin>
 	<49109AB8.4010509@nic.fi> <20081104190751.GA25519@thorin>
 	<49109EE7.6050406@nic.fi> <20081104193911.GA26419@thorin>
@@ -41,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: __FILE__ (Re: [PATCH] framework for building modules externally)
+Subject: Re: [PATCH] framework for building modules externally
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,16 +54,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Nov 2008 14:53:28 -0000
+X-List-Received-Date: Thu, 06 Nov 2008 14:54:57 -0000
 
 On Wed, Nov 05, 2008 at 10:41:20PM +0100, Christian Franke wrote:
 > 
-> PS: The current use of __FILE__ may also add extra unexpected size: For 
-> packaging, configure is often run outside of $srcdir with a absolute 
-> path name. This may result in long __FILE__ strings, like
-> /home/maintainer/packaging/grub/tmp/grub-1.96+20081105-1/src/grub-1.96/kern/disk.c
+> Then, a module author has the option to check the ABI version by 
+> importing this symbol
+> (possibly by simply adding '-u grub_abi_VERSION' to ld command)
 
-This has annoyed me for a while.  Do you know a proper fix?
+How would the whole picture look like?  Sounds like it'd mean less complexity
+in external modules at the expense of more complexity in the build system.
 
 -- 
 Robert Millan
