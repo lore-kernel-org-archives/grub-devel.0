@@ -1,54 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ky6bt-0008VJ-Pa
-	for mharc-grub-devel@gnu.org; Thu, 06 Nov 2008 10:17:25 -0500
+	id 1Ky6nL-0000td-FP
+	for mharc-grub-devel@gnu.org; Thu, 06 Nov 2008 10:29:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ky6br-0008S6-97
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:17:23 -0500
+	id 1Ky6nJ-0000sM-78
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:29:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ky6bp-0008Qj-97
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:17:22 -0500
-Received: from [199.232.76.173] (port=37833 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ky6bp-0008Qc-2S
-	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:17:21 -0500
-Received: from aybabtu.com ([69.60.117.155]:47399)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
-	id 1Ky6Xm-0005cy-B3; Thu, 06 Nov 2008 10:13:10 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1Ky6X3-0006ih-EO; Thu, 06 Nov 2008 16:12:26 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Ky6XO-0006WW-QQ; Thu, 06 Nov 2008 16:12:46 +0100
-Date: Thu, 6 Nov 2008 16:12:46 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1Ky6nH-0000rW-M3
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:29:12 -0500
+Received: from [199.232.76.173] (port=38870 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ky6nH-0000rS-Id
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:29:11 -0500
+Received: from mga01.intel.com ([192.55.52.88]:42480)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <donald.d.dugger@intel.com>) id 1Ky6nH-0006oj-BT
+	for grub-devel@gnu.org; Thu, 06 Nov 2008 10:29:11 -0500
+Received: from fmsmga002.fm.intel.com ([10.253.24.26])
+	by fmsmga101.fm.intel.com with ESMTP; 06 Nov 2008 07:23:03 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.33,558,1220252400"; d="scan'208";a="400732437"
+Received: from unknown (HELO azsmsx001.amr.corp.intel.com) ([10.2.167.98])
+	by fmsmga002.fm.intel.com with ESMTP; 06 Nov 2008 07:25:14 -0800
+Received: from orsmsx604.amr.corp.intel.com (10.22.226.87) by
+	azsmsx001.amr.corp.intel.com (10.2.167.98) with Microsoft SMTP Server
+	(TLS) id 8.1.311.2; Thu, 6 Nov 2008 08:29:05 -0700
+Received: from orsmsx501.amr.corp.intel.com ([10.22.226.209]) by
+	orsmsx604.amr.corp.intel.com ([10.250.113.17]) with mapi;
+	Thu, 6 Nov 2008 07:29:04 -0800
+From: "Dugger, Donald D" <donald.d.dugger@intel.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081106151246.GD24460@thorin>
-References: <1224622323.31194.81.camel@localhost.localdomain>
-	<1224784802.9254.56.camel@manoel-laptop>
-	<1224788935.16720.38.camel@localhost.localdomain>
-	<1224885201.7358.53.camel@manoel-laptop>
-	<1225127982.4991.7.camel@dv>
-	<1225814725.6767.20.camel@manoel-laptop>
-	<1225815138.15410.19.camel@localhost.localdomain>
-	<1225822685.6767.28.camel@manoel-laptop>
-	<1225842506.2997.21.camel@dv>
-	<1225905915.26835.71.camel@localhost.localdomain>
+Date: Thu, 6 Nov 2008 07:28:57 -0800
+Thread-Topic: [PATCH] PCI serial card support
+Thread-Index: AclAIMx0jPQ6gpxvTXuWgm9TpC90KAAAYgaQ
+Message-ID: <B27EBC40D200ED48A3F4CC2EBEABAE0B2331C08F@orsmsx501.amr.corp.intel.com>
+References: <200811040038.mA40c2ew022770@los-vmm.sc.intel.com>
+	<20081104153950.GB8894@thorin>
+	<B27EBC40D200ED48A3F4CC2EBEABAE0B23048085@orsmsx501.amr.corp.intel.com>
+	<20081105095850.GB12677@thorin>
+	<B27EBC40D200ED48A3F4CC2EBEABAE0B231B721E@orsmsx501.amr.corp.intel.com>
+	<20081106150212.GC24460@thorin>
+In-Reply-To: <20081106150212.GC24460@thorin>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: en-US
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1225905915.26835.71.camel@localhost.localdomain>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Manoel <mrabran@linux.vnet.ibm.com>, Pavel Roskin <proski@gnu.org>,
-	Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
-Subject: Re: PPC64 mlongcall gcc flag
+Subject: RE: [PATCH] PCI serial card support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +62,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Nov 2008 15:17:23 -0000
+X-List-Received-Date: Thu, 06 Nov 2008 15:29:13 -0000
 
-On Wed, Nov 05, 2008 at 11:25:15AM -0600, Hollis Blanchard wrote:
-> 
-> Module memory is allocated by grub_malloc(), but as you can see at
-> http://svn.savannah.gnu.org/viewvc/trunk/grub2/kern/ieee1275/init.c?revision=1806&root=grub&view=markup the GRUB heap capped at 4MB (I don't mean size, I mean the end of the heap).
+Bummer, I forgot about v2 vs. v3.  This means we have
+a significant problem.  I can create a table to do the
+base baud mapping without too much difficulty, there
+are only about 153 non-standard devices to worry about,
+it wouldn't be that hard to create a table for these
+devices.
 
-It's not really capped at 4 MB.  It will cap it only when an heuristic tells it
-there's still enough room for heap:
+Automatically trying to identify the appropriate I/O
+address for all the PCI cards out there is a much more
+diffcult task that I don't want to try and do from
+scratch.  The problem is that there are no standards
+for which PCI BAR registers are used for which ports
+on the serial cards.  The Linux driver has over 600
+lines of customized code for over 100 different devices
+to do this task.  Trying to duplicate that code from
+scratch is rather unfeasible.
 
-    /* Avoid claiming anything above HEAP_MAX_ADDR, if possible. */
-    if ((addr < HEAP_MAX_ADDR) &&                                /* if it's too late, don't bother */
-        (addr + len > HEAP_MAX_ADDR) &&                                     /* if it wasn't available anyway, don't bother */
-        (total + (HEAP_MAX_ADDR - addr) > HEAP_MIN_SIZE))                   /* only limit ourselves when we can afford to */
+We're back to having the user manually specify the
+I/O addres, then we can heuristically identify the
+base baud with the ability to mnaually specify the
+base baud if necessary.
 
-Argueably, this is not my best piece of code...  today I'd have implemented a
-payload relocator (like the one used by loader/i386/pc/multiboot.c) just so we
-can happily use everything in /memory/available as heap.
+--
+Don Dugger
+"Censeo Toto nos in Kansa esse decisse." - D. Gale
+Donald.D.Dugger@intel.com
+Ph: (303)443-3786
 
-And I'd even advice doing the same for powerpc (sharing code with i386 if
-possible).
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+>-----Original Message-----
+>From: grub-devel-bounces+donald.d.dugger=3Dintel.com@gnu.org
+>[mailto:grub-devel-bounces+donald.d.dugger=3Dintel.com@gnu.org]
+>On Behalf Of Robert Millan
+>Sent: Thursday, November 06, 2008 8:02 AM
+>To: The development of GRUB 2
+>Subject: Re: [PATCH] PCI serial card support
+>
+>On Wed, Nov 05, 2008 at 07:37:50AM -0800, Dugger, Donald D wrote:
+>>
+>> Hmmm, this is getting a litte more complex than I had hoped
+>but so be
+>> it.  The problem is that to do this you need more than just a PCI ID
+>> to base_baud map, now you have to be able to enumerate
+>serial devices,
+>> both multi-port and multi-function, so you can match different
+>> terminal ports to their resources.  The code to do this is
+>moderately
+>> complex but, fortunately, the code already exists in the
+>Linux driver,
+>> I can just copy that code.
+>
+>On one hand, the code might be GPLv2 only, and on the other
+>GRUB maintainers require copyright assignments.  So I'm afraid
+>this is likely not possible.
+>
+>> Also, I'd like to modify the `serial' command so that typing that
+>> command with no arguments lists out the serial ports
+>availale, I think
+>> that would be a usefull capability.
+>
+>I'm thinking that it's somewhat odd that selection of serial
+>port is done through the "serial" command instead of though
+>the generic "terminal" one (I think this interface was
+>inherited from GRUB Legacy).
+>
+>How would everyone feel about changing that?  So typing
+>"terminal" could list serial0, serial1, etc.
+>
+>> I don't know anything about Express cards, if they sit on
+>the PCI bus
+>> with normal BDF's then there is no problem, if they
+>interface through
+>> some other means then supporting them will get interesting.
+>
+>Since this is for a legacy interface, I doubt there will be
+>vendors manufacturing PCI Express cards for it.  USB is much
+>more suitable for compatibility.
+>
+>--
+>Robert Millan
+>
+>  The DRM opt-in fallacy: "Your data belongs to us. We will
+>decide when (and
+>  how) you may access your data; but nobody's threatening your
+>freedom: we
+>  still allow you to remove your data and not access it at all."
+>
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
