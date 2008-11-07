@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KyVeL-0001WB-JF
-	for mharc-grub-devel@gnu.org; Fri, 07 Nov 2008 13:01:37 -0500
+	id 1KyW4M-0000Ov-Hb
+	for mharc-grub-devel@gnu.org; Fri, 07 Nov 2008 13:28:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KyVeI-0001VU-VX
-	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:01:35 -0500
+	id 1KyW4K-0000OL-VG
+	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:28:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KyVeG-0001Uv-Uc
-	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:01:34 -0500
-Received: from [199.232.76.173] (port=45173 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KyVeG-0001Us-PM
-	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:01:32 -0500
-Received: from fed1rmmtao107.cox.net ([68.230.241.39]:56362)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <joey+lists@kidfixit.com>) id 1KyVeG-0002s5-AQ
-	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:01:32 -0500
-Received: from fed1rmimpo03.cox.net ([70.169.32.75]) by fed1rmmtao107.cox.net
-	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
-	<20081107180131.HFHN29505.fed1rmmtao107.cox.net@fed1rmimpo03.cox.net>
-	for <grub-devel@gnu.org>; Fri, 7 Nov 2008 13:01:31 -0500
-Received: from mail.phx1.kidfixit.com ([70.190.5.138])
-	by fed1rmimpo03.cox.net with bizsmtp
-	id cJ1W1a00P2ygX9y04J1WGi; Fri, 07 Nov 2008 13:01:31 -0500
-X-Authority-Analysis: v=1.0 c=1 a=BQr3jVhZtDXCl4pcItAA:9
-	a=i-kqo8ZNc0EjBLbGg-vJTjJMW7wA:4 a=BI31Azdvs5oA:10
-X-CM-Score: 0.00
-Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 772EE80704BA
-	for <grub-devel@gnu.org>; Fri,  7 Nov 2008 18:01:30 +0000 (UTC)
-Message-ID: <cone.1226080890.188194.4079.1000@toolshiner.phx1.kidfixit.com>
-X-Mailer: http://www.courier-mta.org/cone/
-From: Joey Korkames <joey+lists@kidfixit.com>
-To: grub-devel@gnu.org
-Date: Fri, 07 Nov 2008 11:01:30 -0700
+	id 1KyW4I-0000NT-Gc
+	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:28:27 -0500
+Received: from [199.232.76.173] (port=44138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KyW4I-0000NP-DP
+	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:28:26 -0500
+Received: from gateway16.websitewelcome.com ([69.56.206.4]:58026)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KyW4H-0008Mx-W3
+	for grub-devel@gnu.org; Fri, 07 Nov 2008 13:28:26 -0500
+Received: (qmail 30218 invoked from network); 7 Nov 2008 18:40:41 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway16.websitewelcome.com with SMTP; 7 Nov 2008 18:40:41 -0000
+Received: from spk.venturedesignservices.com ([65.61.115.34]:3948
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KyW4B-0005aC-8G; Fri, 07 Nov 2008 12:28:19 -0600
+Date: Fri, 7 Nov 2008 10:26:37 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20081107102637.4bfc29c9@gibibit.com>
+In-Reply-To: <cone.1226080890.188194.4079.1000@toolshiner.phx1.kidfixit.com>
+References: <cone.1226080890.188194.4079.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: Claws Mail 3.6.1 (GTK+ 2.14.4; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="US-ASCII"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: perceived bug: no serial/vga simuldisplay
+Content-Type: multipart/signed; boundary="Sig_/exg/LV=j/HiQwa936yJ+qc/";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: joey+lists@kidfixit.com
+Subject: Re: perceived bug: no serial/vga simuldisplay
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,49 +53,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Nov 2008 18:01:35 -0000
+X-List-Received-Date: Fri, 07 Nov 2008 18:28:29 -0000
 
+--Sig_/exg/LV=j/HiQwa936yJ+qc/
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-When migrating my Grub1 pxegrub setup to grub2 for testing, some of the new 
-quirks in the serial system have bothered me...
+On Fri, 07 Nov 2008 11:01:30 -0700
+Joey Korkames <joey+lists@kidfixit.com> wrote:
 
-Unlike Grub Legacy, where I can specifiy 
-the serial console, and have the menu simul-displayed on both vga and serial 
-(if port actually exists); Grub2 can't simul-display.
+> When migrating my Grub1 pxegrub setup to grub2 for testing, some of
+> the new quirks in the serial system have bothered me...
+>=20
+> Unlike Grub Legacy, where I can specifiy=20
+> the serial console, and have the menu simul-displayed on both vga and
+> serial (if port actually exists); Grub2 can't simul-display.
 
-As a workaround, I have it display a timeout on vga and display 
-the menu on serial if no vga input was received. Serial access is 
-more important in my environment, hence why it has primacy.
+I wonder if Robert Millan's 'Terminal split' patch will allow this.  He
+plans, I think, to support having both AT keyboard + USB keyboard
+input, so I think that supporting serial in/out and keyboard/VGA in/out
+should be a similar situation.
 
- This stinks for the occasional vga user whose machine doesn't even 
-have a serial port (tested on Laptop hardware and with Xen HVM). Grub2 is 
-just unrecoverrably hung on a phantom port and the box must be 
-physically rebooted (the default choice from the now-invisible menu does NOT 
-auto-boot!).
+I'll let Robert chime in on this.
 
-Grub Legacy:
-serial --unit=0 --speed=9600 --word=8 --parity=no --stop=1
-terminal --timeout=10 serial console
+Regards,
+Colin
 
-Grub2: 
-terminal console
-#you have to light the console first before going to serial!
+--Sig_/exg/LV=j/HiQwa936yJ+qc/
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
-echo -n "Press ESC to bypass serial console and enter the menu via VGA console... "
-if sleep --verbose --interruptible 3 ; then
-  set grubconsole=serial
-# serial --unit=0 --speed=9600 --word=8 --parity=no --stop=1
-  serial
-#I assume that this parameter autodetection is what this thread was actually about...
-  terminal serial
-else                                                                                                                                                 
-  set grubconsole=vga                                                                                                                                  
-fi
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
+iEYEARECAAYFAkkUiGEACgkQokx8fzcGbYcJ8QCglaBBWCILs2lnesuNNkEpYeck
+4jwAn2Cc1hAhu1/lZL+vdEex1VSvRTnS
+=LPZj
+-----END PGP SIGNATURE-----
 
-Best regards to the Grub2 crew,
-Joey
-
-
+--Sig_/exg/LV=j/HiQwa936yJ+qc/--
 
 
