@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KyqVP-0001TD-HX
-	for mharc-grub-devel@gnu.org; Sat, 08 Nov 2008 11:17:47 -0500
+	id 1KyrZm-0000og-GQ
+	for mharc-grub-devel@gnu.org; Sat, 08 Nov 2008 12:26:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KyqVN-0001T4-Gy
-	for grub-devel@gnu.org; Sat, 08 Nov 2008 11:17:45 -0500
+	id 1KyrZk-0000lm-1U
+	for grub-devel@gnu.org; Sat, 08 Nov 2008 12:26:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KyqVK-0001Sp-Oe
-	for grub-devel@gnu.org; Sat, 08 Nov 2008 11:17:44 -0500
-Received: from [199.232.76.173] (port=42628 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KyqVK-0001Si-MP
-	for grub-devel@gnu.org; Sat, 08 Nov 2008 11:17:42 -0500
-Received: from aybabtu.com ([69.60.117.155]:35872)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KyqVK-0006Iv-3b
-	for grub-devel@gnu.org; Sat, 08 Nov 2008 11:17:42 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KyqUM-0006C4-8q; Sat, 08 Nov 2008 17:16:43 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KyqUt-0001yP-I4; Sat, 08 Nov 2008 17:17:15 +0100
-Date: Sat, 8 Nov 2008 17:17:15 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20081108161715.GA7474@thorin>
+	id 1KyrZj-0000lJ-I7
+	for grub-devel@gnu.org; Sat, 08 Nov 2008 12:26:19 -0500
+Received: from [199.232.76.173] (port=36447 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KyrZj-0000ky-9p
+	for grub-devel@gnu.org; Sat, 08 Nov 2008 12:26:19 -0500
+Received: from web31604.mail.mud.yahoo.com ([68.142.198.150]:42301)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <viswesh_vichu@yahoo.com>) id 1KyrZi-0003U3-UB
+	for grub-devel@gnu.org; Sat, 08 Nov 2008 12:26:19 -0500
+Received: (qmail 68127 invoked by uid 60001); 8 Nov 2008 17:26:15 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
+	b=mq3NAT+gFuBe6WHnFYGXSsdVSBn/27iJ8LsH6Ymxaiol43d1hIkMJTj65NT2rqcVX+VVut6EYbvctEm983ScAR6CHrblu/lrFNBD3eQoRt/yVLtyttRv/Y/eh7NyT1JhG6L1O5ZRWDA83zsy+vZh9yGrTlfO2IC2aHzan6mwLMs=;
+X-YMail-OSG: 2L5IFyIVM1lDY7Hvmre6_.zJuwlBGwEdlPs5gAskEHyfibuHpEzykmPmJaUQ24dJAc8e0McqE_aAI4qy7lfjHRSGiBiB2ILXs2RN.CE2SHHebhXUa2DlY_6Ahqmhi_UYkH5MiMENWa5U1Q1.1dmoOiQpS4gc6wR62zziJfkKWPru9BrCBOYsJMLRzf0-
+Received: from [122.167.192.39] by web31604.mail.mud.yahoo.com via HTTP;
+	Sat, 08 Nov 2008 09:26:15 PST
+X-Mailer: YahooMailRC/1155.29 YahooMailWebService/0.7.260.1
+Date: Sat, 8 Nov 2008 09:26:15 -0800 (PST)
+From: Viswesh S <viswesh_vichu@yahoo.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="ZPt4rx8FFjLCG7dd"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Bean <bean123ch@gmail.com>
-Subject: [PATCH] split tar & cpio
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <637281.67639.qm@web31604.mail.mud.yahoo.com>
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Windows,grub and grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,306 +43,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Nov 2008 16:17:45 -0000
+X-List-Received-Date: Sat, 08 Nov 2008 17:26:20 -0000
 
-
---ZPt4rx8FFjLCG7dd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-
-Hi,
-
-I thought it would be a good idea to split tar & cpio into separate modules
-to save some space and make things easier to figure out for the users.  I
-managed to do this without duplicating code, with a bit of pre-processor
-magic.
-
-The saved size is not much, though (~400 bytes).  But users looking for tar
-will find it more easily.  How do you feel about this? Is it worth it?
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---ZPt4rx8FFjLCG7dd
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="tar.diff"
-
-Index: conf/common.rmk
-===================================================================
---- conf/common.rmk	(revision 1903)
-+++ conf/common.rmk	(working copy)
-@@ -17,7 +17,7 @@ grub_probe_SOURCES = util/grub-probe.c	\
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c		\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c		\
--	fs/ufs.c fs/xfs.c fs/afs.c				\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c			\
- 	\
- 	partmap/pc.c partmap/apple.c partmap/gpt.c 		\
- 	kern/fs.c kern/env.c fs/fshelp.c			\
-@@ -37,7 +37,7 @@ grub_fstest_SOURCES = util/grub-fstest.c
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
--	fs/ufs.c fs/xfs.c fs/afs.c					\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
- 	\
- 	kern/partition.c partmap/pc.c partmap/apple.c partmap/gpt.c 	\
- 	kern/fs.c kern/env.c fs/fshelp.c disk/lvm.c disk/raid.c		\
-@@ -150,8 +150,8 @@ grub-mkconfig_DATA += util/grub.d/README
- # Filing systems.
- pkglib_MODULES += fshelp.mod fat.mod ufs.mod ext2.mod ntfs.mod		\
- 	ntfscomp.mod minix.mod hfs.mod jfs.mod iso9660.mod xfs.mod	\
--	affs.mod sfs.mod hfsplus.mod reiserfs.mod cpio.mod udf.mod	\
--	afs.mod
-+	affs.mod sfs.mod hfsplus.mod reiserfs.mod cpio.mod tar.mod	\
-+	udf.mod	afs.mod
- 
- # For fshelp.mod.
- fshelp_mod_SOURCES = fs/fshelp.c
-@@ -233,6 +233,11 @@ cpio_mod_SOURCES = fs/cpio.c
- cpio_mod_CFLAGS = $(COMMON_CFLAGS)
- cpio_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-+# For tar.mod.
-+tar_mod_SOURCES = fs/cpio.c
-+tar_mod_CFLAGS = $(COMMON_CFLAGS) -DMODE_USTAR
-+tar_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
- # For udf.mod.
- udf_mod_SOURCES = fs/udf.c
- udf_mod_CFLAGS = $(COMMON_CFLAGS)
-Index: conf/i386-pc.rmk
-===================================================================
---- conf/i386-pc.rmk	(revision 1903)
-+++ conf/i386-pc.rmk	(working copy)
-@@ -99,7 +99,7 @@ grub_setup_SOURCES = util/i386/pc/grub-s
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c		\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c		\
--	fs/ufs.c fs/xfs.c fs/afs.c				\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c			\
- 	\
- 	partmap/pc.c partmap/gpt.c				\
- 	\
-@@ -136,7 +136,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
--	fs/ufs.c fs/xfs.c fs/afs.c					\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
- 	\
- 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
- 	util/hostdisk.c util/getroot.c					\
-Index: conf/i386-efi.rmk
-===================================================================
---- conf/i386-efi.rmk	(revision 1903)
-+++ conf/i386-efi.rmk	(working copy)
-@@ -43,7 +43,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
--	fs/ufs.c fs/xfs.c fs/afs.c					\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
- 	\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
-Index: conf/powerpc-ieee1275.rmk
-===================================================================
---- conf/powerpc-ieee1275.rmk	(revision 1903)
-+++ conf/powerpc-ieee1275.rmk	(working copy)
-@@ -48,7 +48,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c		\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c		\
--	fs/ufs.c fs/xfs.c fs/afs.c				\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c			\
- 	\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
-Index: conf/i386-coreboot.rmk
-===================================================================
---- conf/i386-coreboot.rmk	(revision 1903)
-+++ conf/i386-coreboot.rmk	(working copy)
-@@ -65,7 +65,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
--	fs/ufs.c fs/xfs.c fs/afs.c					\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
- 	\
- 	fs/fshelp.c							\
- 	io/gzio.c							\
-Index: conf/i386-ieee1275.rmk
-===================================================================
---- conf/i386-ieee1275.rmk	(revision 1903)
-+++ conf/i386-ieee1275.rmk	(working copy)
-@@ -63,7 +63,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
- 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
--	fs/ufs.c fs/xfs.c fs/afs.c					\
-+	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
- 	\
- 	fs/fshelp.c							\
- 	io/gzio.c							\
-Index: fs/tar.c
-===================================================================
---- fs/tar.c	(revision 0)
-+++ fs/tar.c	(revision 0)
-@@ -0,0 +1,2 @@
-+#define MODE_USTAR 1
-+#include "fs/cpio.c"
-Index: fs/cpio.c
-===================================================================
---- fs/cpio.c	(revision 1903)
-+++ fs/cpio.c	(working copy)
-@@ -66,16 +66,12 @@ struct HEAD_USTAR
- 
- #define HEAD_LENG	sizeof(struct HEAD_USTAR)
- 
--#define MODE_BCPIO	1
--#define MODE_USTAR	2
--
- struct grub_cpio_data
- {
-   grub_disk_t disk;
-   grub_uint32_t hofs;
-   grub_uint32_t dofs;
-   grub_uint32_t size;
--  int mode;
- };
- 
- #ifndef GRUB_UTIL
-@@ -86,8 +82,7 @@ static grub_err_t
- grub_cpio_find_file (struct grub_cpio_data *data, char **name,
- 		     grub_uint32_t * ofs)
- {
--  if (data->mode == MODE_BCPIO)
--    {
-+#ifndef MODE_USTAR
-       struct HEAD_BCPIO hd;
- 
-       if (grub_disk_read
-@@ -123,9 +118,7 @@ grub_cpio_find_file (struct grub_cpio_da
-       *ofs = data->dofs + data->size;
-       if (data->size & 1)
- 	(*ofs)++;
--    }
--  else
--    {
-+#else
-       struct HEAD_USTAR hd;
- 
-       if (grub_disk_read
-@@ -148,7 +141,7 @@ grub_cpio_find_file (struct grub_cpio_da
-       data->dofs = data->hofs + GRUB_DISK_SECTOR_SIZE;
-       *ofs = data->dofs + ((data->size + GRUB_DISK_SECTOR_SIZE - 1) &
- 			   ~(GRUB_DISK_SECTOR_SIZE - 1));
--    }
-+#endif
-   return GRUB_ERR_NONE;
- }
- 
-@@ -157,17 +150,16 @@ grub_cpio_mount (grub_disk_t disk)
- {
-   char hd[HEAD_LENG];
-   struct grub_cpio_data *data;
--  int mode;
- 
-   if (grub_disk_read (disk, 0, 0, sizeof (hd), hd))
-     goto fail;
- 
--  if (((struct HEAD_BCPIO *) hd)->magic == MAGIC_BCPIO)
--    mode = MODE_BCPIO;
--  else if (!grub_memcmp (((struct HEAD_USTAR *) hd)->magic, MAGIC_USTAR,
-+#ifndef MODE_USTAR
-+  if (((struct HEAD_BCPIO *) hd)->magic != MAGIC_BCPIO)
-+#else
-+  if (grub_memcmp (((struct HEAD_USTAR *) hd)->magic, MAGIC_USTAR,
- 			 sizeof (MAGIC_USTAR) - 1))
--    mode = MODE_USTAR;
--  else
-+#endif
-     goto fail;
- 
-   data = (struct grub_cpio_data *) grub_malloc (sizeof (*data));
-@@ -175,12 +167,17 @@ grub_cpio_mount (grub_disk_t disk)
-     goto fail;
- 
-   data->disk = disk;
--  data->mode = mode;
- 
-   return data;
- 
- fail:
--  grub_error (GRUB_ERR_BAD_FS, "not a cpio filesystem");
-+  grub_error (GRUB_ERR_BAD_FS, "not a "
-+#ifdef MODE_USTAR
-+	      "tar"
-+#else
-+	      "cpio"
-+#endif
-+	      " filesystem");
-   return 0;
- }
- 
-@@ -331,16 +328,22 @@ grub_cpio_close (grub_file_t file)
- }
- 
- static struct grub_fs grub_cpio_fs = {
-+#ifdef MODE_USTAR
-+  .name = "tarfs",
-+#else
-   .name = "cpiofs",
-+#endif
-   .dir = grub_cpio_dir,
-   .open = grub_cpio_open,
-   .read = grub_cpio_read,
-   .close = grub_cpio_close,
--  .label = 0,
--  .next = 0
- };
- 
-+#ifdef MODE_USTAR
- GRUB_MOD_INIT (cpio)
-+#else
-+GRUB_MOD_INIT (tar)
-+#endif
- {
-   grub_fs_register (&grub_cpio_fs);
- #ifndef GRUB_UTIL
-@@ -348,7 +351,11 @@ GRUB_MOD_INIT (cpio)
- #endif
- }
- 
-+#ifdef MODE_USTAR
- GRUB_MOD_FINI (cpio)
-+#else
-+GRUB_MOD_FINI (tar)
-+#endif
- {
-   grub_fs_unregister (&grub_cpio_fs);
- }
-Index: util/i386/pc/grub-mkrescue.in
-===================================================================
---- util/i386/pc/grub-mkrescue.in	(revision 1903)
-+++ util/i386/pc/grub-mkrescue.in	(working copy)
-@@ -138,7 +138,7 @@ if [ "x${image_type}" = xfloppy -o "x${e
- 
-   # build core.img
-   core_img=`mktemp`
--  ${grub_mkimage} -d ${input_dir}/ -m ${memdisk_img} -o ${core_img} memdisk cpio
-+  ${grub_mkimage} -d ${input_dir}/ -m ${memdisk_img} -o ${core_img} memdisk tar
-   rm -f ${memdisk_img}
- 
-   # build floppy image
-
---ZPt4rx8FFjLCG7dd--
+Hi,=0A=0A=0A=0A----- Original Message ----=0A> From: Viswesh S <viswesh_vic=
+hu@yahoo.com>=0A> To: The development of GRUB 2 <grub-devel@gnu.org>=0A> Se=
+nt: Tuesday, 14 October, 2008 5:04:53 PM=0A> Subject: Re: Windows,grub and =
+grub2=0A> =0A> Hi,=0A> =0A> =0A> =0A> ----- Original Message ----=0A> > Fro=
+m: Bean =0A> > To: The development of GRUB 2 =0A> > Sent: Monday, 29 Septem=
+ber, 2008 4:20:57 PM=0A> > Subject: Re: Windows,grub and grub2=0A> > =0A> >=
+ On Mon, Sep 29, 2008 at 1:18 PM, Viswesh S wrote:=0A> > > Hi,=0A> > >=0A> =
+> >=0A> > >=0A> > > ----- Original Message ----=0A> > >> From: Bean =0A> > =
+>> To: The development of GRUB 2 =0A> > >> Sent: Tuesday, 23 September, 200=
+8 7:20:49 PM=0A> > >> Subject: Re: Windows,grub and grub2=0A> > >>=0A> > >>=
+ On Tue, Sep 23, 2008 at 4:23 PM, Viswesh S wrote:=0A> > >> >=0A> > >> >=0A=
+> > >> >=0A> > >> >=0A> > >> > ----- Original Message ----=0A> > >> >> From=
+: Bean=0A> > >> >> To: The development of GRUB 2=0A> > >> >> Sent: Monday, =
+22 September, 2008 9:10:26 AM=0A> > >> >> Subject: Re: Windows,grub and gru=
+b2=0A> > >> >>=0A> > >> >> On Tue, Sep 9, 2008 at 2:00 PM, Viswesh S wrote:=
+=0A> > >> >> > Below is the dump of screen output while chainloading the nt=
+fsnew =0A> file.=0A> > >> >> > ***************************************=0A> =
+> >> >> > DI=3DCFF0 SI=3D07EE BP=3D1FF0 SP=3D1FE8 BX=3D0000 DX=3D0000 CX=3D=
+0000 AX=3D0000=0A> > >> >> > CS=3D0000 SS=3D0000 DS=3D0000 ES=3D0000 FG=3D0=
+246 IP=3D7C57=0A> > >> >> >=0A> > >> >> > DI=3D7FF0 SI=3D07EE BP=3D1FF0 SP=
+=3D7BF4 BX=3D55AA DX=3D0000 CX=3D0000 AX=3D0100 =0A> CX=3D07C0=0A> > >> >> =
+> DS=3D07C0 ES=3D0000 FG=3D0007 IP=3D0082=0A> > >> >> > *******************=
+***********************=0A> > >> >> > Could you please let me know the way =
+to disassemble the binary file =0A> > without=0A> > >> >> > any header.The =
+way in which you decoded the boot record.=0A> > >> >> >=0A> > >> >> > Also =
+one more thing to let you know is that,=0A> > >> >> >=0A> > >> >> > with th=
+e grub-1.96 ( without the chainloader patch of =0A> disk->dev->read() =0A> =
+> ) ,=0A> > >> >> > with windows2003 in partition 1 and linux in partition =
+3, when we=0A> > >> chainload,=0A> > >> >> > if we look at the partition ta=
+ble passed to another bootloader ie =0A> > location=0A> > >> >> > 0x7be - w=
+e can see that it is junk, but the surprising point is that, =0A> in=0A> > =
+>> >> > this case as I have mentioned in my first mail, windows boots up fr=
+om=0A> > >> >> > grub2.So it is that the partition table is not required fo=
+r the =0A> > chainloader=0A> > >> >> > thing and just the boot record is su=
+fficient=0A> > >> >>=0A> > >> >> Hi,=0A> > >> >>=0A> > >> >> Oh, sorry for =
+another long delay. I disassemble the file with ida,=0A> > >> >> which is a=
+n amazing tool. I don't know if there is open source=0A> > >> >> alternativ=
+e, please let me know if you find one.=0A> > >> >>=0A> > >> >> The output f=
+rom ida is in masm format, I modify it a bit so that it=0A> > >> >> can be =
+compiled using nasm. Please note that nasm doesn't generate the=0A> > >> >>=
+ same binary file as original one, but you can get an idea what it=0A> > >>=
+ >> does.=0A> > >> >>=0A> > >> >> From the output, the program fails at the=
+ second int 13 call, int=0A> > >> >> 13/ah =3D 48h. Although I notice that =
+DL=3D0, which is not supposed to=0A> > >> >> happen. Perhaps you can add a =
+grub_printf in grub_chainloader_boot to=0A> > >> >> show the value of boot =
+drive:=0A> > >> >>=0A> > >> >> static grub_err_t=0A> > >> >> grub_chainload=
+er_boot (void)=0A> > >> >> {=0A> > >> >>=A0 grub_printf ("boot_drive=3D%d\n=
+", boot_drive);=0A> > >> >>=A0 grub_chainloader_real_boot (boot_drive, boot=
+_part_addr);=0A> > >> >>=0A> > >> >>=A0 /* Never reach here.=A0 */=0A> > >>=
+ >>=A0 return GRUB_ERR_NONE;=0A> > >> >> }=0A> > >> >>=0A> > >> >> --=0A> >=
+ >> >> Bean=0A> > >> >>=0A> > >> >>=0A> > >> >=0A> > >> > Hi,=0A> > >> >=0A=
+> > >> > The value of boot drive is 0x80.=0A> > >> >=0A> > >> > This was th=
+e same value in disk->drive also.=0A> > >>=0A> > >> Hi,=0A> > >>=0A> > >> I=
+nteresting, perhaps %dx is changed somewhere. Please try the=0A> > >> follo=
+wing patch, it dumps the value of %dx just before jumping to the=0A> > >> b=
+oot sector.=0A> > >>=0A> > >> --=0A> > >> Bean=0A> > >=0A> > > The patch wo=
+rks and now Windows is booting perfectly fine from Grub2.=0A> > >=0A> > > I=
+ will go through the assembly and try to understand what modifications you =
+=0A> > have done.So there is a problem in Grub2 code, which needs to be fix=
+ed ?=0A> > >=0A> > > Till this point, I was chainloading grub from Grub2 an=
+d then chainloading =0A> > Windows2008 from it.=0A> > >=0A> > > Thanks for =
+the consistent help till this point and for the future also.=0A> > =0A> > H=
+i,=0A> > =0A> > That's strange, the patch doesn't do anything except output=
+ the value of dx:=0A> > =0A> >=A0 =A0 /* set up to pass boot drive */=0A> >=
+=A0 =A0 popl=A0 =A0 %edx=0A> > +=A0 =A0 movl=A0 =A0 %edx, %edi=0A> > =0A> >=
+=A0 =A0 /* ESI must point to a partition table entry */=0A> >=A0 =A0 popl=
+=A0 =A0 %esi=0A> > =0A> >=A0 =A0 call=A0 =A0 prot_to_real=0A> >=A0 =A0 .cod=
+e16=0A> > +=0A> > +=A0 =A0 push=A0 =A0 %dx=0A> > +=A0 =A0 call=A0 =A0 hex_o=
+ut=0A> > +=A0 =A0 push=A0 =A0 %di=0A> > +=A0 =A0 call=A0 =A0 hex_out=0A> > =
++=0A> >=A0 =A0 ljmp=A0 =A0 $0, $GRUB_MEMORY_MACHINE_BOOT_LOADER_ADDR=0A> > =
++=0A> > +hex_out:=0A> > +=A0 =A0 pushw=A0 =A0 %bp=0A> > +=A0 =A0 movw=A0 =
+=A0 %sp, %bp=0A> > +=A0 =A0 pushaw=0A> > +=A0 =A0 movb=A0 =A0 $0xE, %ah=0A>=
+ > +=A0 =A0 movw=A0 =A0 $7, %bx=0A> > +=A0 =A0 movw=A0 =A0 $4, %cx=0A> > +=
+=A0 =A0 movw=A0 =A0 4(%bp), %dx=0A> > +1:=0A> > +=A0 =A0 rol=A0 =A0 $4, %dx=
+=0A> > +=A0 =A0 movb=A0 =A0 %dl, %al=0A> > +=A0 =A0 andb=A0 =A0 $0xF, %al=
+=0A> > +=A0 =A0 cmpb=A0 =A0 $10, %al=0A> > +=A0 =A0 jb=A0 =A0 2f=0A> > +=A0=
+ =A0 subb=A0 =A0 $('0'-'A'+10), %al=0A> > +2:=0A> > +=A0 =A0 addb=A0 =A0 $'=
+0', %al=0A> > +=A0 =A0 int=A0 =A0 $0x10=0A> > +=A0 =A0 loop=A0 =A0 1b=0A> >=
+ +=A0 =A0 movb=A0 =A0 $' ', %al=0A> > +=A0 =A0 int=A0 =A0 $0x10=0A> > +=A0 =
+=A0 popaw=0A> > +=A0 =A0 popw=A0 =A0 %bp=0A> > +=A0 =A0 ret=A0 =A0 $2=0A> >=
+=A0 =A0 .code32=0A> > =0A> > #include "../loader.S"=0A> > =0A> > Perhaps yo=
+u can try:=0A> > =0A> > 1, %edi is used as backup register in case %edx is =
+changed by=0A> > prot_to_real, you can remove "movl %edx, %edi", "push %di"=
+, "call=0A> > hex_out" and see if it still works.=0A> > =0A> > 2, It's poss=
+ible that the bug is position related, replace "push %dx",=0A> > "call hex_=
+out" with equal number of nop and see what happens.=0A> > =0A> > -- =0A> > =
+Bean=0A> > =0A> =0A> We can remove the patch completely, without putting no=
+p also, but just comment =0A> out the following code=0A> =0A> /*=0A> =A0 =
+=A0 xorl=A0 =A0 %eax, %eax=0A> =A0 =A0 call=A0 =A0 EXT_C(grub_gate_a20)=0A>=
+ */=0A> =0A> This is the only difference and when I comment out this, Windo=
+ws boots up from =0A> Grub2.=0A> =0A> Regards,=0A> Viswesh=0A> =0A> =0A=0AS=
+o is this a bug in grub2 ?=0A=0ACan you people confirm this ?=0A=0AViswesh=
+=0A=0A=0A=0A      Add more friends to your messenger and enjoy! Go to http:=
+//messenger.yahoo.com/invite/
 
 
