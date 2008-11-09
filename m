@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KzISb-0006j5-Hm
-	for mharc-grub-devel@gnu.org; Sun, 09 Nov 2008 17:08:45 -0500
+	id 1KzIWm-0007z9-Sr
+	for mharc-grub-devel@gnu.org; Sun, 09 Nov 2008 17:13:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KzISZ-0006iK-Tf
-	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:08:43 -0500
+	id 1KzIWl-0007yV-Aa
+	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:13:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KzISZ-0006hz-7a
-	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:08:43 -0500
-Received: from [199.232.76.173] (port=39270 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KzISZ-0006hs-41
-	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:08:43 -0500
-Received: from aybabtu.com ([69.60.117.155]:54229)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KzISY-0005mU-Oc
-	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:08:43 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KzIRV-0003Jz-Ig; Sun, 09 Nov 2008 23:07:37 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KzIS9-0006xH-VU; Sun, 09 Nov 2008 23:08:17 +0100
-Date: Sun, 9 Nov 2008 23:08:17 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Andy Goth <unununium@aircanopy.net>
-Message-ID: <20081109220817.GA26683@thorin>
-References: <1720038063.77061223401246968.JavaMail.root@aczmb1>
+	id 1KzIWj-0007y3-QR
+	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:13:03 -0500
+Received: from [199.232.76.173] (port=58097 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KzIWj-0007y0-Ot
+	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:13:01 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:44807 helo=jenni2.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KzIWj-0006mB-Ca
+	for grub-devel@gnu.org; Sun, 09 Nov 2008 17:13:01 -0500
+Received: from [127.0.0.1] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48FC5A88010AA975 for grub-devel@gnu.org;
+	Mon, 10 Nov 2008 00:12:52 +0200
+Message-ID: <49176070.10301@nic.fi>
+Date: Mon, 10 Nov 2008 00:13:04 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1720038063.77061223401246968.JavaMail.root@aczmb1>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org
-Subject: Re: No scrolling for long input lines
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <B27EBC40D200ED48A3F4CC2EBEABAE0B2331C08F@orsmsx501.amr.corp.intel.com>	<20081106160641.GA26883@thorin>	<B27EBC40D200ED48A3F4CC2EBEABAE0B2331C1AF@orsmsx501.amr.corp.intel.com>	<B27EBC40D200ED48A3F4CC2EBEABAE0B2331C29D@orsmsx501.amr.corp.intel.com>	<20081107160725.GD17223@xolotl.n0ano.com>	<49147245.6080105@nic.fi>
+	<20081108112536.GA11583@thorin>	<491584C4.5020407@nic.fi>
+	<20081108124544.GA25958@thorin>	<20081109015819.GA4022@xolotl.n0ano.com>
+	<20081109215730.GA26330@thorin>
+In-Reply-To: <20081109215730.GA26330@thorin>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] PCI serial card support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,28 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Nov 2008 22:08:44 -0000
+X-List-Received-Date: Sun, 09 Nov 2008 22:13:03 -0000
 
-On Tue, Oct 07, 2008 at 12:40:46PM -0500, Andy Goth wrote:
-> (I said I would research this some more, but I haven't had a chance, and I won't get one for a couple days, so rather than wait, I am simply posting what I know.)
+Robert Millan wrote:
+> On Sat, Nov 08, 2008 at 06:58:19PM -0700, n0ano@n0ano.com wrote:
+>> Note that what I'm doing will make the serial module dependent upon the
+>> pci module but I don't see that that's a big concern.  Pretty much any
+>> modern machine will have a PCI bus so scanning it should not be a
+>> problem.  Also, note that the legacy serial devices (I/O ports at
+>> 0x3f8 & 0x2f8) are going away, in the not too distant future the only
+>> way to get serial output will be through PCI or USB.  Given that USB
+>> controllers hang off the PCI bus I don't see an issue with having the
+>> serial module require the pci module.
 > 
-> In GRUB 1.96, typing an input line longer than the screen is wide does not cause the screen to scroll.  Effectively this means once I get to the bottom of the screen, anything I type that's longer than 80 characters (less prompt) I have to type blind.  Aside from not being able to see what I type, everything behaves normally.
-> 
-> My GRUB configuration is plain vanilla.  GRUB's on a FAT12 floppy read in using biosdisk, there's no grub.cfg file, and I directly type in insmod, ls, linux, initrd, boot, and all that jazz.  I haven't made any modifications to the source, and I'm using the 1.96 release I found on alpha.gnu.org.  I have the biosdisk and fat modules compiled into the GRUB image.
+> If we want to soften the dependency on the pci module, I guess it can
+> always be done afterwards.  Vesa, what do you think?
 
-Andy, I just sent a patch (mail titled "split/refurbish vga_text.mod") which
-would allow you to use vga_text.c as a terminal output driver:
-
-  insmod vga_text
-  terminal_output vga_text
-
-I think this should solve your problem.  Could you test it?
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Not an issue at this point. If it comes an issue then we can modify it.
 
 
