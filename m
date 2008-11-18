@@ -1,36 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L1yRM-0005MJ-P7
-	for mharc-grub-devel@gnu.org; Mon, 17 Nov 2008 02:22:32 -0500
+	id 1L2Vr3-0005gn-At
+	for mharc-grub-devel@gnu.org; Tue, 18 Nov 2008 14:03:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L1yRK-0005LG-9d
-	for grub-devel@gnu.org; Mon, 17 Nov 2008 02:22:30 -0500
+	id 1L2Vr0-0005gS-SN
+	for grub-devel@gnu.org; Tue, 18 Nov 2008 14:03:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L1yRG-0005Jx-LN
-	for Grub-devel@gnu.org; Mon, 17 Nov 2008 02:22:29 -0500
-Received: from [199.232.76.173] (port=48625 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L1yRG-0005Jt-I3
-	for Grub-devel@gnu.org; Mon, 17 Nov 2008 02:22:26 -0500
-Received: from web15701.mail.cnb.yahoo.com ([202.165.102.68]:22571)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <yue315012-grub2@yahoo.com.cn>) id 1L1yRD-0003rx-Qi
-	for Grub-devel@gnu.org; Mon, 17 Nov 2008 02:22:26 -0500
-Received: (qmail 21899 invoked by uid 60001); 17 Nov 2008 07:22:19 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com.cn;
-	h=X-YMail-OSG:Received:X-Mailer:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=a6afM3UAjIAaAkv9YjSwdfqsZ9DizG8SxjbzvQ2f3nyil3laALd+c6qdKA9CmlOKzmHcYhsWR0yYx0NSiUUpH6frnmto/giDlbrJeNd68zneAd3/jXU4xBU2brTe4RAawJ3W5xPKtMVoLBjMAiuQuroO6LIetHXLBevsH7n/tn8=;
-X-YMail-OSG: 0FiAfk4VM1nbkUcVb5txyFXuseCH0W_2LMXPHYviYTlxRnNzA9iKvqMl52fWy8ev4AY0cycFZneCmVWqxd0oQ5AjR1FNYlGdaPXJ5F9rGtrBNY3wkobPfQVl89KtTgD3ZgwMTXKN8fgb8dEPv9HfsMa42dP8RinHdkg3OSC1kcxMPaOT141yOrM3B.uG
-Received: from [220.189.223.56] by web15701.mail.cnb.yahoo.com via HTTP;
-	Mon, 17 Nov 2008 15:22:19 CST
-X-Mailer: YahooMailWebService/0.7.260.1
-Date: Mon, 17 Nov 2008 15:22:19 +0800 (CST)
-From: yue315012-grub2@yahoo.com.cn
-To: Grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-957797538-1226906539=:21692"
-Message-ID: <917276.21692.qm@web15701.mail.cnb.yahoo.com>
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Cc: 
-Subject: the order of the modules when create core image
+	id 1L2Vqz-0005fl-B3
+	for grub-devel@gnu.org; Tue, 18 Nov 2008 14:03:14 -0500
+Received: from [199.232.76.173] (port=43267 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L2Vqz-0005fi-7U
+	for grub-devel@gnu.org; Tue, 18 Nov 2008 14:03:13 -0500
+Received: from igw3.br.ibm.com ([32.104.18.26]:52747)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1L2Vqy-0006iv-QZ
+	for grub-devel@gnu.org; Tue, 18 Nov 2008 14:03:13 -0500
+Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
+	by igw3.br.ibm.com (Postfix) with ESMTP id 395CD3902D7
+	for <grub-devel@gnu.org>; Tue, 18 Nov 2008 17:00:33 -0200 (BRDT)
+Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
+	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	mAIK2Plr1245320
+	for <grub-devel@gnu.org>; Tue, 18 Nov 2008 17:02:25 -0300
+Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	mAIJ2mgo030570
+	for <grub-devel@gnu.org>; Tue, 18 Nov 2008 17:02:48 -0200
+Received: from [9.18.253.48] ([9.18.253.48])
+	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	mAIJ2lPp030487; Tue, 18 Nov 2008 17:02:47 -0200
+From: Manoel <mrabran@linux.vnet.ibm.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="=-Uov19IUN6gf7qyv6jGlk"
+Date: Tue, 18 Nov 2008 17:02:33 -0200
+Message-Id: <1227034953.17386.29.camel@manoel-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.1 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (tstamp-)
+Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>,
+	Segher Boessenkool <segher@kernel.crashing.org>,
+	Hollis Blanchard <hollisb@us.ibm.com>
+Subject: [PATCH] Grub2 running address on PowerPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,72 +53,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Nov 2008 07:22:30 -0000
+X-List-Received-Date: Tue, 18 Nov 2008 19:03:15 -0000
 
---0-957797538-1226906539=:21692
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Hi, all,
-I don't know which mail list should I=C2=A0send this question to, so I send=
- to here. Hope somebody will help me.
-I create a MD raid0 in my VirtualBox that has two virtual=C2=A0disks (I cre=
-ate the Virtual PC according to my old PC.) Each disk has 2 partitions, one=
- for raid, one for swap. no LVM on the raid0. and I want to use grub2 on it=
-.
-I got the src from svn 2008-11-11. and compiled it successfully. But when I=
- install it with=20
-grub-install --modules=3Dmdraid /dev/hda, the grub2 can't enter into normal=
- mode. With ls command, it don't show the md1 device.
-So I changed the module order in grub-install when create core image, move =
-the $module to after biosdisk, and install again, the it shows the md1devic=
-e.=20
-I think that I made the change in the grub-install is not a good idea, I wa=
-nt to know whether there is a better way to change the order of the modules=
- when create or load the core.img.
-=C2=A0
-BTW, how to debug the main.c in kern directory? If use grub-dprintf, I can'=
-t see all the debug info because the text scrolls too fast. Do you have bet=
-ter method?
-=C2=A0
-Thanks
+--=-Uov19IUN6gf7qyv6jGlk
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From Cola=0A=0A=0A      ___________________________________________________=
-________ =0A  =E5=A5=BD=E7=8E=A9=E8=B4=BA=E5=8D=A1=E7=AD=89=E4=BD=A0=E5=8F=
-=91=EF=BC=8C=E9=82=AE=E7=AE=B1=E8=B4=BA=E5=8D=A1=E5=85=A8=E6=96=B0=E4=B8=8A=
-=E7=BA=BF=EF=BC=81 =0Ahttp://card.mail.cn.yahoo.com/
---0-957797538-1226906539=:21692
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+OF uses the address 0x4000 as base-load (as stated in NOTE section added
+by grub-mkelfimage) and grub uses 0x10000 as running address, thus
+causing segment overlapping which leads to grub2 unable to load its
+modules.
 
-<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ><tr><td valign=3D"=
-top" style=3D"font: inherit;"><DIV>Hi, all,</DIV>
-<DIV>I don't know which mail list should I&nbsp;send this question to, so I=
- send to here. Hope somebody will help me.</DIV>
-<DIV>I create a MD raid0 in my VirtualBox that has two virtual&nbsp;disks (=
-I create the Virtual PC according to my old PC.) Each disk has 2 partitions=
-, one for raid, one for swap. no LVM on the raid0. and I want to use grub2 =
-on it.</DIV>
-<DIV>I got the src from svn 2008-11-11. and compiled it successfully. But w=
-hen I install it with </DIV>
-<DIV>grub-install --modules=3Dmdraid /dev/hda, the grub2 can't enter into n=
-ormal mode. With ls command, it don't show the md1 device.</DIV>
-<DIV>So I changed the module order in grub-install when create core image, =
-move the $module to after biosdisk, and install again, the it shows the md1=
-device. </DIV>
-<DIV>I think that I made the change in the grub-install is not a good idea,=
- I want to know whether there is a better way to change the order of the mo=
-dules when create or load the core.img.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>BTW, how to debug the main.c in kern directory? If use grub-dprintf, I=
- can't see all the debug info because the text scrolls too fast. Do you hav=
-e better method?</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Thanks<BR><BR>From Cola</DIV></td></tr></table><br>=0A=0A=0A      <hr =
-size=3D1><a href=3D"http://cn.rd.yahoo.com/mail_cn/tagline/card/*http://car=
-d.mail.cn.yahoo.com/">  =E5=A5=BD=E7=8E=A9=E8=B4=BA=E5=8D=A1=E7=AD=89=E4=BD=
-=A0=E5=8F=91=EF=BC=8C=E9=82=AE=E7=AE=B1=E8=B4=BA=E5=8D=A1=E5=85=A8=E6=96=B0=
-=E4=B8=8A=E7=BA=BF=EF=BC=81</a>
---0-957797538-1226906539=:21692--
+This patch moves the running address to 0x200000 to prevent overlapping,
+its the same address used by Yaboot and is know to work well.
+
+the makefile must be regenerated using the command:
+ $ ruby genmk.rb < conf/powerpc-ieee1275.rmk> conf/powerpc-ieee1275.mk 
+
+
+-- 
+Best Regards,
+
+Manoel Abranches <mrabran@linux.vnet.ibm.com>
+IBM Linux Technology Center Brazil
+
+--=-Uov19IUN6gf7qyv6jGlk
+Content-Disposition: attachment; filename="running_address.patch"
+Content-Type: text/x-patch; name="running_address.patch"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+--- conf/powerpc-ieee1275.rmk	(revision 1917)
++++ conf/powerpc-ieee1275.rmk	(working copy)
+@@ -85,7 +85,7 @@
+ kernel_elf_CFLAGS = $(COMMON_CFLAGS)
+ kernel_elf_ASFLAGS = $(COMMON_ASFLAGS)
+ kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
+-	-Wl,-N,-S,-Ttext,0x10000,-Bstatic
++	-Wl,-N,-S,-Ttext,0x200000,-Bstatic
+ 
+ # Scripts.
+ sbin_SCRIPTS = grub-install
+
+--=-Uov19IUN6gf7qyv6jGlk--
+
 
 
