@@ -1,32 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L3uWr-0000p4-Ln
-	for mharc-grub-devel@gnu.org; Sat, 22 Nov 2008 10:36:13 -0500
+	id 1L3uoC-0002qr-Sn
+	for mharc-grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L3uWo-0000nK-Qo
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:36:11 -0500
+	id 1L3uoA-0002qO-Lw
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L3uWl-0000jW-6x
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:36:09 -0500
-Received: from [199.232.76.173] (port=49022 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L3uWk-0000j9-PX
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:36:06 -0500
-Received: from aybabtu.com ([69.60.117.155]:60298)
+	id 1L3uoA-0002pz-13
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:06 -0500
+Received: from [199.232.76.173] (port=40962 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L3uo9-0002pw-S0
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:05 -0500
+Received: from aybabtu.com ([69.60.117.155]:46032)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L3uWk-0001bv-EX
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:36:06 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L3uo9-0002uw-9T
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:05 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1L3uUN-0004AM-0H; Sat, 22 Nov 2008 16:33:40 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L3ulj-0004C5-8f
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 16:51:39 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1L3uVp-0000AR-KQ; Sat, 22 Nov 2008 16:35:09 +0100
-Date: Sat, 22 Nov 2008 16:35:09 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1L3unK-0000J3-AC
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 16:53:14 +0100
+Date: Sat, 22 Nov 2008 16:53:14 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20081122153509.GA576@thorin>
+Message-ID: <20081122155314.GA1091@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="k+w/mQv8wyuph6w0"
+Content-Type: multipart/mixed; boundary="VbJkn9YxBvnuCH5J"
 Content-Disposition: inline
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
@@ -35,8 +35,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: 
-Subject: [PATCH] (ata.mod) avoid passing grub_errno to upper layer
+Subject: [PATCH] grub-install on coreboot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,24 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Nov 2008 15:36:12 -0000
+X-List-Received-Date: Sat, 22 Nov 2008 15:54:07 -0000
 
 
---k+w/mQv8wyuph6w0
+--VbJkn9YxBvnuCH5J
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
 Hi,
 
-When an error is detected by ata.mod during drive scan, it will pass it to
-the upper layer.  This results in GRUB aborting when trying to enter normal
-mode, even if the error is not critical (e.g. affects a drive not used during
-boot).
+This patch implements grub-install on coreboot.  Since there's no pre-defined
+boot protocol on this platform, we simply generate a usable Multiboot image
+and dump it to /boot.  User can afterwards load it to flash to make the board
+boot using this disk, or load it from elsewhere (even from a BIOS rescue disk).
 
-There are a number of places in ata.mod where these errors could be handled,
-so I'm not sure if my proposed change would be the best approach.  Some comment
-would be appreciated.
+I hope it's not too intrusive to reuse i386-pc's grub-install;  I think it's
+much better than duplicating the whole script.
+
+Note: indentation changes intentionally ommitted to improve readability.
 
 -- 
 Robert Millan
@@ -75,78 +75,133 @@ Robert Millan
   how) you may access your data; but nobody's threatening your freedom: we
   still allow you to remove your data and not access it at all."
 
---k+w/mQv8wyuph6w0
+--VbJkn9YxBvnuCH5J
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ata.diff"
+Content-Disposition: attachment; filename="grub-install.diff"
 
 2008-11-22  Robert Millan  <rmh@aybabtu.com>
 
-	* disk/ata.c (grub_ata_device_initialize): Avoid passing grub_errno
-	conditions to the upper layer unless they're critical.
+	* conf/i386-coreboot.rmk (sbin_SCRIPTS): Add `grub-install'.
+	(grub_install_SOURCES): New variable.
+	* util/i386/pc/grub-install.in: Add a few condition checks to make it
+	usable on coreboot.
 
-Index: disk/ata.c
+Index: conf/i386-coreboot.rmk
 ===================================================================
---- disk/ata.c	(revision 1926)
-+++ disk/ata.c	(working copy)
-@@ -421,19 +421,13 @@ grub_ata_device_initialize (int port, in
-   grub_ata_regset (dev, GRUB_ATA_REG_SECTORS, 0x5A);  
-   grub_ata_wait ();
-   if (grub_ata_regget (dev, GRUB_ATA_REG_SECTORS) != 0x5A)
--    {
--      grub_free(dev);
--      return 0;
--    }
-+    goto fail;
+--- conf/i386-coreboot.rmk	(revision 1926)
++++ conf/i386-coreboot.rmk	(working copy)
+@@ -90,6 +90,9 @@ grub_emu_SOURCES = commands/boot.c comma
  
-   /* Detect if the device is present by issuing a EXECUTE
-      DEVICE DIAGNOSTICS command.  */
-   grub_ata_regset (dev, GRUB_ATA_REG_DISK, dev->device << 4);
-   if (grub_ata_cmd (dev, GRUB_ATA_CMD_EXEC_DEV_DIAGNOSTICS))
--    {
--      grub_free (dev);
--      return grub_errno;
--    }
-+    goto fail;
-   grub_ata_wait ();
+ grub_emu_LDFLAGS = $(LIBCURSES)
  
-   grub_dprintf ("ata", "Registers: %x %x %x %x\n",
-@@ -460,23 +454,29 @@ grub_ata_device_initialize (int port, in
-   else
-     {
-       grub_dprintf ("ata", "incorrect signature\n");
--      grub_free (dev);
--      return 0;
-+      goto fail;
-     }
- 
- 
-   /* Use the IDENTIFY DEVICE command to query the device.  */
-   if (grub_ata_identify (dev))
--    {
--      grub_free (dev);
--      return 0;
--    }
-+    goto fail;
- 
-   /* Register the device.  */
-   for (devp = &grub_ata_devices; *devp; devp = &(*devp)->next);
-   *devp = dev;
- 
-   return 0;
++sbin_SCRIPTS += grub-install
++grub_install_SOURCES = util/i386/pc/grub-install.in
 +
-+ fail:
-+  grub_free (dev);
-+
-+  /* If there were errors it means we didn't register this device.  Since other
-+     devices may be fine, we don't pass this to the upper layer.  */
-+  if (grub_errno)
-+    grub_print_error ();
-+
-+  return 0;
- }
+ # Modules.
+ pkglib_MODULES = _linux.mod linux.mod normal.mod	\
+ 	_multiboot.mod multiboot.mod aout.mod		\
+Index: util/i386/pc/grub-install.in
+===================================================================
+--- util/i386/pc/grub-install.in	(revision 1926)
++++ util/i386/pc/grub-install.in	(working copy)
+@@ -32,7 +32,11 @@ platform=@platform@
+ pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
  
- static int
+ grub_setup=${sbindir}/`echo grub-setup | sed ${transform}`
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
+ grub_mkimage=${bindir}/`echo grub-mkimage | sed ${transform}`
++else
++grub_mkimage=${bindir}/`echo grub-mkelfimage | sed ${transform}`
++fi
+ grub_mkdevicemap=${sbindir}/`echo grub-mkdevicemap | sed ${transform}`
+ grub_probe=${sbindir}/`echo grub-probe | sed ${transform}`
+ rootdir=
+@@ -152,6 +156,7 @@ device_map=${grubdir}/device.map
+ 
+ grub_probe="${grub_probe} --device-map=${device_map}"
+ 
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
+ # Check if GRUB is installed.
+ set $grub_setup dummy
+ if test -f "$1"; then
+@@ -160,6 +165,7 @@ else
+     echo "$1: Not found." 1>&2
+     exit 1
+ fi
++fi
+ 
+ set $grub_mkimage dummy
+ if test -f "$1"; then
+@@ -210,9 +216,14 @@ for file in ${grubdir}/*.mod ${grubdir}/
+ 	rm -f $file || exit 1
+     fi
+ done
+-for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst ${pkglibdir}/*.img; do
++for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst; do
++    cp -f $file ${grubdir} || exit 1
++done
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++for file in ${pkglibdir}/*.img; do
+     cp -f $file ${grubdir} || exit 1
+ done
++fi
+ 
+ # Write device to a variable so we don't have to traverse /dev every time.
+ grub_device=`$grub_probe --target=device ${grubdir}`
+@@ -234,7 +245,12 @@ partmap_module=`$grub_probe --target=par
+ devabstraction_module=`$grub_probe --target=abstraction --device ${grub_device}`
+ 
+ # The order in this list is critical.  Be careful when modifying it.
+-modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module"
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++  modules="$modules biosdisk"
++else
++  modules="$modules ata"
++fi
++modules="$modules $fs_module $partmap_module $devabstraction_module"
+ 
+ prefix_drive=
+ if [ "x${devabstraction_module}" = "x" ] ; then
+@@ -248,7 +264,16 @@ if [ "x${devabstraction_module}" = "x" ]
+     # Strip partition number
+     install_drive="`echo ${install_drive} | sed -e s/,[0-9]*//g`"
+     grub_drive="`echo ${grub_drive} | sed -e s/,[0-9]*//g`"
+-    if [ "x${grub_drive}" != "x${install_drive}" ] ; then
++    if [ "${target_cpu}-${platform}" != "i386-pc" ] ; then
++        # generic method (used on coreboot)
++        uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
++        if [ "x${uuid}" = "x" ] ; then
++          echo "UUID needed on this platform, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
++          exit 1
++        fi
++        prefix_drive="(UUID=${uuid})"
++        modules="$modules fs_uuid"
++    elif [ "x${grub_drive}" != "x${install_drive}" ] ; then
+         uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
+         if [ "x${uuid}" = "x" ] ; then
+           echo "You attempted a cross-disk install, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
+@@ -266,12 +291,20 @@ if [ "x${relative_grubdir}" = "x" ] ; th
+     relative_grubdir=/
+ fi
+ 
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++
+ $grub_mkimage --output=${grubdir}/core.img --prefix=${prefix_drive}${relative_grubdir} $modules || exit 1
+ 
+ # Now perform the installation.
+ $grub_setup ${setup_verbose} --directory=${grubdir} --device-map=${device_map} \
+     ${install_device} || exit 1
+ 
++else
++
++$grub_mkimage -d ${pkglibdir} --output=/boot/multiboot.img --prefix=${prefix_drive}${relative_grubdir} $modules || exit 1
++
++fi
++
+ # Prompt the user to check if the device map is correct.
+ echo "Installation finished. No error reported."
+ echo "This is the contents of the device map $device_map."
 
---k+w/mQv8wyuph6w0--
+--VbJkn9YxBvnuCH5J--
 
 
