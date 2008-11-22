@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L3uoC-0002qr-Sn
-	for mharc-grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:08 -0500
+	id 1L3wVa-0001nT-Ed
+	for mharc-grub-devel@gnu.org; Sat, 22 Nov 2008 12:43:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L3uoA-0002qO-Lw
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:06 -0500
+	id 1L3wVY-0001lN-Ja
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 12:43:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L3uoA-0002pz-13
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:06 -0500
-Received: from [199.232.76.173] (port=40962 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L3uo9-0002pw-S0
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:05 -0500
-Received: from aybabtu.com ([69.60.117.155]:46032)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L3uo9-0002uw-9T
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 10:54:05 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L3ulj-0004C5-8f
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 16:51:39 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1L3unK-0000J3-AC
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 16:53:14 +0100
-Date: Sat, 22 Nov 2008 16:53:14 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20081122155314.GA1091@thorin>
+	id 1L3wVX-0001kF-OD
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 12:43:00 -0500
+Received: from [199.232.76.173] (port=52917 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L3wVX-0001kA-MH
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 12:42:59 -0500
+Received: from ns39764.ovh.net ([91.121.25.85]:55195 helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1L3wVX-0002BS-Aq
+	for grub-devel@gnu.org; Sat, 22 Nov 2008 12:42:59 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 25D383DA32
+	for <grub-devel@gnu.org>; Sat, 22 Nov 2008 18:42:56 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 22 Nov 2008 18:42:54 +0100
+User-Agent: KMail/1.9.9
+References: <20081102181132.GA24737@thorin> <20081104191256.GB25519@thorin>
+	<20081107192632.GF8625@thorin>
+In-Reply-To: <20081107192632.GF8625@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="VbJkn9YxBvnuCH5J"
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] grub-install on coreboot
+Message-Id: <200811221842.54928.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Multi-terminal support (Re: [PATCH] terminal split)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,160 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Nov 2008 15:54:07 -0000
+X-List-Received-Date: Sat, 22 Nov 2008 17:43:00 -0000
 
+On Friday 07 November 2008 20:26:32 Robert Millan wrote:
+> On Tue, Nov 04, 2008 at 08:12:56PM +0100, Robert Millan wrote:
+> >   - Turn the grub_cur_term_{input,output} pointers into lists, so that
+> >     multiple terminals can be "current" at the same time.
+> >
+> >   - Implement a "magic" input (or output) terminal that can be attached
+> > to other terminals and reads from (or writes to) more than one of them.
+> > The advantage of this is that the code doesn't have to be in kernel.
+>
+> Or a third option, which derives from the second one:
+>
+>  - Move the whole terminal selection code away from kernel, into a module
+>    (e.g. terminal.mod) that manages multiple terminals, and can possibly
+>    enable them simultaneously.
 
---VbJkn9YxBvnuCH5J
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+My feeling is that it is better to include all the functionality in the kernel 
+itself, because the users of the terminal API would have to be aware of the 
+presence of multiple terminals in some cases, anyway.
 
+When you just print out a string, you can treat all kinds of terminals as dumb 
+terminals, so it is very simple. No need to care about their differences.
 
-Hi,
+However, whenever you want to do more than that, you must control each 
+terminal differently. In particular, the menu code. The menu interface may 
+not be uniform with all terminals. A terminal might have the size 80x25. 
+Another might have 120x40. This is more complex with graphical terminals.
 
-This patch implements grub-install on coreboot.  Since there's no pre-defined
-boot protocol on this platform, we simply generate a usable Multiboot image
-and dump it to /boot.  User can afterwards load it to flash to make the board
-boot using this disk, or load it from elsewhere (even from a BIOS rescue disk).
+I like the idea that GRUB displays the user interface simultaneously. But this 
+requires a lot of refactoring. Probably, the menu code will have to iterate 
+all terminals explicitly, and make actions differently for each terminal, 
+based on the capabilities. With the menu editor, how should the cursor be 
+managed? We need to think a lot.
 
-I hope it's not too intrusive to reuse i386-pc's grub-install;  I think it's
-much better than duplicating the whole script.
-
-Note: indentation changes intentionally ommitted to improve readability.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---VbJkn9YxBvnuCH5J
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub-install.diff"
-
-2008-11-22  Robert Millan  <rmh@aybabtu.com>
-
-	* conf/i386-coreboot.rmk (sbin_SCRIPTS): Add `grub-install'.
-	(grub_install_SOURCES): New variable.
-	* util/i386/pc/grub-install.in: Add a few condition checks to make it
-	usable on coreboot.
-
-Index: conf/i386-coreboot.rmk
-===================================================================
---- conf/i386-coreboot.rmk	(revision 1926)
-+++ conf/i386-coreboot.rmk	(working copy)
-@@ -90,6 +90,9 @@ grub_emu_SOURCES = commands/boot.c comma
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-+sbin_SCRIPTS += grub-install
-+grub_install_SOURCES = util/i386/pc/grub-install.in
-+
- # Modules.
- pkglib_MODULES = _linux.mod linux.mod normal.mod	\
- 	_multiboot.mod multiboot.mod aout.mod		\
-Index: util/i386/pc/grub-install.in
-===================================================================
---- util/i386/pc/grub-install.in	(revision 1926)
-+++ util/i386/pc/grub-install.in	(working copy)
-@@ -32,7 +32,11 @@ platform=@platform@
- pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
- 
- grub_setup=${sbindir}/`echo grub-setup | sed ${transform}`
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
- grub_mkimage=${bindir}/`echo grub-mkimage | sed ${transform}`
-+else
-+grub_mkimage=${bindir}/`echo grub-mkelfimage | sed ${transform}`
-+fi
- grub_mkdevicemap=${sbindir}/`echo grub-mkdevicemap | sed ${transform}`
- grub_probe=${sbindir}/`echo grub-probe | sed ${transform}`
- rootdir=
-@@ -152,6 +156,7 @@ device_map=${grubdir}/device.map
- 
- grub_probe="${grub_probe} --device-map=${device_map}"
- 
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
- # Check if GRUB is installed.
- set $grub_setup dummy
- if test -f "$1"; then
-@@ -160,6 +165,7 @@ else
-     echo "$1: Not found." 1>&2
-     exit 1
- fi
-+fi
- 
- set $grub_mkimage dummy
- if test -f "$1"; then
-@@ -210,9 +216,14 @@ for file in ${grubdir}/*.mod ${grubdir}/
- 	rm -f $file || exit 1
-     fi
- done
--for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst ${pkglibdir}/*.img; do
-+for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst; do
-+    cp -f $file ${grubdir} || exit 1
-+done
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+for file in ${pkglibdir}/*.img; do
-     cp -f $file ${grubdir} || exit 1
- done
-+fi
- 
- # Write device to a variable so we don't have to traverse /dev every time.
- grub_device=`$grub_probe --target=device ${grubdir}`
-@@ -234,7 +245,12 @@ partmap_module=`$grub_probe --target=par
- devabstraction_module=`$grub_probe --target=abstraction --device ${grub_device}`
- 
- # The order in this list is critical.  Be careful when modifying it.
--modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module"
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+  modules="$modules biosdisk"
-+else
-+  modules="$modules ata"
-+fi
-+modules="$modules $fs_module $partmap_module $devabstraction_module"
- 
- prefix_drive=
- if [ "x${devabstraction_module}" = "x" ] ; then
-@@ -248,7 +264,16 @@ if [ "x${devabstraction_module}" = "x" ]
-     # Strip partition number
-     install_drive="`echo ${install_drive} | sed -e s/,[0-9]*//g`"
-     grub_drive="`echo ${grub_drive} | sed -e s/,[0-9]*//g`"
--    if [ "x${grub_drive}" != "x${install_drive}" ] ; then
-+    if [ "${target_cpu}-${platform}" != "i386-pc" ] ; then
-+        # generic method (used on coreboot)
-+        uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
-+        if [ "x${uuid}" = "x" ] ; then
-+          echo "UUID needed on this platform, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
-+          exit 1
-+        fi
-+        prefix_drive="(UUID=${uuid})"
-+        modules="$modules fs_uuid"
-+    elif [ "x${grub_drive}" != "x${install_drive}" ] ; then
-         uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
-         if [ "x${uuid}" = "x" ] ; then
-           echo "You attempted a cross-disk install, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
-@@ -266,12 +291,20 @@ if [ "x${relative_grubdir}" = "x" ] ; th
-     relative_grubdir=/
- fi
- 
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+
- $grub_mkimage --output=${grubdir}/core.img --prefix=${prefix_drive}${relative_grubdir} $modules || exit 1
- 
- # Now perform the installation.
- $grub_setup ${setup_verbose} --directory=${grubdir} --device-map=${device_map} \
-     ${install_device} || exit 1
- 
-+else
-+
-+$grub_mkimage -d ${pkglibdir} --output=/boot/multiboot.img --prefix=${prefix_drive}${relative_grubdir} $modules || exit 1
-+
-+fi
-+
- # Prompt the user to check if the device map is correct.
- echo "Installation finished. No error reported."
- echo "This is the contents of the device map $device_map."
-
---VbJkn9YxBvnuCH5J--
+Regards,
+Okuji
 
 
