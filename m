@@ -1,54 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L44mj-000825-Dj
-	for mharc-grub-devel@gnu.org; Sat, 22 Nov 2008 21:33:17 -0500
+	id 1L4LnY-0001Kd-Al
+	for mharc-grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L44mh-000820-4i
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 21:33:15 -0500
+	id 1L4LnV-0001KI-Nc
+	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L44mf-00081o-N4
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 21:33:13 -0500
-Received: from [199.232.76.173] (port=51992 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L44mf-00081l-IJ
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 21:33:13 -0500
-Received: from ey-out-1920.google.com ([74.125.78.148]:49518)
+	id 1L4LnU-0001K5-6B
+	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:12 -0500
+Received: from [199.232.76.173] (port=35230 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L4LnU-0001K2-0I
+	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:12 -0500
+Received: from wf-out-1314.google.com ([209.85.200.171]:13197)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregg.drwho8@gmail.com>) id 1L44mf-0000ew-8A
-	for grub-devel@gnu.org; Sat, 22 Nov 2008 21:33:13 -0500
-Received: by ey-out-1920.google.com with SMTP id 4so740409eyg.24
-	for <grub-devel@gnu.org>; Sat, 22 Nov 2008 18:33:11 -0800 (PST)
+	(envelope-from <jdshewey@gmail.com>) id 1L4LnT-0004dp-L1
+	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:11 -0500
+Received: by wf-out-1314.google.com with SMTP id 28so1846579wfc.24
+	for <grub-devel@gnu.org>; Sun, 23 Nov 2008 12:43:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=Zz62bKq0sa9qmbuDcibXQ1Kjrphn+IsYDzj3ipAaWK4=;
-	b=EaHk2w5m5pIcc4jT+pvorl117LwoqQ2Y/CoDvECRkev3YcSkYMMUephd71Ymv19tbp
-	AGgRnHtkr+6x9vXiIdW5sY8O157sMyBIOuxQk8IyppIIpGnIw6Y0CCQFnv26/JRpV0uv
-	wu9Yg7zsxLf5j5bzuh+ZH5WWmS+y3tBXre2Aw=
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=YfmY97GjhlyKu6ux964ogPaqjdr37wcECWlVbgwKG/A=;
+	b=rDTwUwI6iqZ6gPVcXxH8IGJY0zg4vs1D4HbZQao5oRS4nOW3RoJuGgNXs5m21PLVtM
+	Jb57/0olIxBvLjm93An6h0c2+c9BnbrcEwbwZk4UhP73INhPtFz02c58Bfyvsamb8HFx
+	GnS0vSTMAmyXtFuXSHdId39sPQBBLmPzPW+zQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Fd5tu1o2c47SHreaLecnDCwE1DRkhqVEf6hkukvpgisnGLmqODcG5JAhIKmVLYTL69
-	Z/cLx6uI8Zs1cMCkjxWnXrgDy5hcSdyykYHevTBmUhzzjzgGDo7nDULyfAp052rHtLgu
-	vheacKakoGLK8o3pSW12TIlVkZJzrmYYQ6CDc=
-Received: by 10.210.37.11 with SMTP id k11mr2244789ebk.153.1227407591615;
-	Sat, 22 Nov 2008 18:33:11 -0800 (PST)
-Received: by 10.210.122.16 with HTTP; Sat, 22 Nov 2008 18:33:11 -0800 (PST)
-Message-ID: <18d205ed0811221833v5c4ef19sc350e9ac9abaf2a7@mail.gmail.com>
-Date: Sat, 22 Nov 2008 21:33:11 -0500
-From: "Gregg Levine" <gregg.drwho8@gmail.com>
+	:content-type:references;
+	b=kef1KYi6G5XwJQAXJlib+VSG3gjt1bO8IgTB/l06Fm3QsmvAHe+hRdMI5J0Leh7CLL
+	L6G+fOONHx5kRexonNhl+8wMGPHUmnybedXNFLNjhZ+d95fieXC10iL307USTdLxS5xT
+	koMeVEQnigxAsM8HGJyJeBmH/s/hFgKptPyRM=
+Received: by 10.142.83.4 with SMTP id g4mr1307307wfb.156.1227472989505;
+	Sun, 23 Nov 2008 12:43:09 -0800 (PST)
+Received: by 10.142.169.19 with HTTP; Sun, 23 Nov 2008 12:43:09 -0800 (PST)
+Message-ID: <da3a2a260811231243td76ebb4u6b51967d91b5d47f@mail.gmail.com>
+Date: Sun, 23 Nov 2008 15:43:09 -0500
+From: "James Shewey" <jdshewey@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20081122195819.GC7779@thorin>
+In-Reply-To: <200811221851.38569.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <30AC019EF05045F0AD1A52918F8BFC7A@who8>
-	<20081112075726.GA24075@thorin>
-	<18d205ed0811121705g3375f1f5i9d1884ff3b47bc38@mail.gmail.com>
-	<20081122195819.GC7779@thorin>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_139839_5392447.1227472989493"
+References: <511f47f50811190123m70b70b96l7bfb74f0fd20bcd1@mail.gmail.com>
+	<511f47f50811200510w3596865ei4188225038f28b8a@mail.gmail.com>
+	<1227198042.10629.6.camel@dv> <200811221851.38569.okuji@enbug.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub.elf? As in "How do I create that?"
+Subject: Re: [OT] made a blog post about grub 1.96+20080724
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,37 +57,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Nov 2008 02:33:15 -0000
+X-List-Received-Date: Sun, 23 Nov 2008 20:43:14 -0000
 
-On Sat, Nov 22, 2008 at 2:58 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Wed, Nov 12, 2008 at 08:05:24PM -0500, Gregg Levine wrote:
->>
->> Hello!
->> You did reply on the coreboot list, however I am still working out how
->> to build the grub.elf kernel.
->>
->> First I need to know how to translate the kernel.img file into
->> kernel.elf since there is a kernel.img file but not a kernel.elf one.
+------=_Part_139839_5392447.1227472989493
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+This is the beauty of open source. If you think there is a problem, you can
+jump in and contribute by fixing the problem...
+
+On Sat, Nov 22, 2008 at 12:51 PM, Yoshinori K. Okuji <okuji@enbug.org>wrote:
+
+> On Thursday 20 November 2008 17:20:42 Pavel Roskin wrote:
+> > On Thu, 2008-11-20 at 18:40 +0530, shirish wrote:
+> > > Hi all,
+> > >  Made it to the level I could understand
+> > >
+> > >
+> http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2
+> > >69
+> > >
+> > > There are 2 issues though which I hope came out as well :-
+> > >
+> > > a. There is absolute lack of documentation about how and what a user
+> > > is supposed to do.
+> > > b. This should not be how an end-user should be doing this. I hope
+> > > there is an emergence of a single or multiple GUI tools which lets
+> > > end-users touch the /etc/init.d/grub and /etc/default/grub files and
+> > > update the boot-loader.
+> > >
+> > > Suggestions, improvements are invited :)
+> >
+> > I believe blog posts are not supposed to be reviewed and refined,
+> > especially by the developers.  Their time would be better spent on
+> > writing documentation and improving the code.
+> >
+> > If you want to participate in the documentation efforts, I suggest that
+> > you have a look at the GRUB wiki: http://grub.enbug.org/
 >
-> Did you pass --with-platform=coreboot to configure?
+> I agree.
 >
-> --
-> Robert Millan
+> IMO, if one thinks that the lack of documentation is a problem, he should
+> make
+> it himself, rather than just complaining. A lot of information is already
+> piled up onto the GRUB wiki and this mailing list, so anybody can achieve
+> this work.
+>
+> (Honestly, I am very pessimistic about this, because of my experience in
+> GRUB
+> Legacy. In this case, many people only complained continuously for years,
+> although they could do themselves. So I had to write the manual myself,
+> merely because I was too tired to see those people any more.)
+>
+> Regards,
+> Okuji
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Hello!
-And that did work. Is this selection part of a wiki page some place?
-If not it should be.
+------=_Part_139839_5392447.1227472989493
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I simply created a boot disk using the available 0.97 boot images,
-then copied the resultant elf image to the disk, and then stuck an
-appropriately created menu file on that disk. Then booted the result
-using Bochs. It, ah. worked.
+This is the beauty of open source. If you think there is a problem, you can jump in and contribute by fixing the problem...<br><br><div class="gmail_quote">On Sat, Nov 22, 2008 at 12:51 PM, Yoshinori K. Okuji <span dir="ltr">&lt;<a href="mailto:okuji@enbug.org">okuji@enbug.org</a>&gt;</span> wrote:<br>
+<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">On Thursday 20 November 2008 17:20:42 Pavel Roskin wrote:<br>
+&gt; On Thu, 2008-11-20 at 18:40 +0530, shirish wrote:<br>
+&gt; &gt; Hi all,<br>
+&gt; &gt; &nbsp;Made it to the level I could understand<br>
+&gt; &gt;<br>
+&gt; &gt; <a href="http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2" target="_blank">http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2</a><br>
+&gt; &gt;69<br>
+&gt; &gt;<br>
+&gt; &gt; There are 2 issues though which I hope came out as well :-<br>
+&gt; &gt;<br>
+&gt; &gt; a. There is absolute lack of documentation about how and what a user<br>
+&gt; &gt; is supposed to do.<br>
+&gt; &gt; b. This should not be how an end-user should be doing this. I hope<br>
+&gt; &gt; there is an emergence of a single or multiple GUI tools which lets<br>
+&gt; &gt; end-users touch the /etc/init.d/grub and /etc/default/grub files and<br>
+&gt; &gt; update the boot-loader.<br>
+&gt; &gt;<br>
+&gt; &gt; Suggestions, improvements are invited :)<br>
+&gt;<br>
+&gt; I believe blog posts are not supposed to be reviewed and refined,<br>
+&gt; especially by the developers. &nbsp;Their time would be better spent on<br>
+&gt; writing documentation and improving the code.<br>
+&gt;<br>
+&gt; If you want to participate in the documentation efforts, I suggest that<br>
+&gt; you have a look at the GRUB wiki: <a href="http://grub.enbug.org/" target="_blank">http://grub.enbug.org/</a><br>
+<br>
+I agree.<br>
+<br>
+IMO, if one thinks that the lack of documentation is a problem, he should make<br>
+it himself, rather than just complaining. A lot of information is already<br>
+piled up onto the GRUB wiki and this mailing list, so anybody can achieve<br>
+this work.<br>
+<br>
+(Honestly, I am very pessimistic about this, because of my experience in GRUB<br>
+Legacy. In this case, many people only complained continuously for years,<br>
+although they could do themselves. So I had to write the manual myself,<br>
+merely because I was too tired to see those people any more.)<br>
+<br>
+Regards,<br>
+Okuji<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br>
 
-Since this is GRUB2 not Coreboot, I'll save asking about the payload
-library for there.
------
-Gregg C Levine gregg.drwho8@gmail.com
-"This signature was once found posting rude
- messages in English in the Moscow subway."
+------=_Part_139839_5392447.1227472989493--
 
 
