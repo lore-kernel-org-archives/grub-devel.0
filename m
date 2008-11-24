@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L4LnY-0001Kd-Al
-	for mharc-grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:16 -0500
+	id 1L4haU-0005fn-HK
+	for mharc-grub-devel@gnu.org; Mon, 24 Nov 2008 14:59:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L4LnV-0001KI-Nc
-	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:13 -0500
+	id 1L4haR-0005dy-4A
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 14:59:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L4LnU-0001K5-6B
-	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:12 -0500
-Received: from [199.232.76.173] (port=35230 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L4LnU-0001K2-0I
-	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:12 -0500
-Received: from wf-out-1314.google.com ([209.85.200.171]:13197)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jdshewey@gmail.com>) id 1L4LnT-0004dp-L1
-	for grub-devel@gnu.org; Sun, 23 Nov 2008 15:43:11 -0500
-Received: by wf-out-1314.google.com with SMTP id 28so1846579wfc.24
-	for <grub-devel@gnu.org>; Sun, 23 Nov 2008 12:43:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=YfmY97GjhlyKu6ux964ogPaqjdr37wcECWlVbgwKG/A=;
-	b=rDTwUwI6iqZ6gPVcXxH8IGJY0zg4vs1D4HbZQao5oRS4nOW3RoJuGgNXs5m21PLVtM
-	Jb57/0olIxBvLjm93An6h0c2+c9BnbrcEwbwZk4UhP73INhPtFz02c58Bfyvsamb8HFx
-	GnS0vSTMAmyXtFuXSHdId39sPQBBLmPzPW+zQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=kef1KYi6G5XwJQAXJlib+VSG3gjt1bO8IgTB/l06Fm3QsmvAHe+hRdMI5J0Leh7CLL
-	L6G+fOONHx5kRexonNhl+8wMGPHUmnybedXNFLNjhZ+d95fieXC10iL307USTdLxS5xT
-	koMeVEQnigxAsM8HGJyJeBmH/s/hFgKptPyRM=
-Received: by 10.142.83.4 with SMTP id g4mr1307307wfb.156.1227472989505;
-	Sun, 23 Nov 2008 12:43:09 -0800 (PST)
-Received: by 10.142.169.19 with HTTP; Sun, 23 Nov 2008 12:43:09 -0800 (PST)
-Message-ID: <da3a2a260811231243td76ebb4u6b51967d91b5d47f@mail.gmail.com>
-Date: Sun, 23 Nov 2008 15:43:09 -0500
-From: "James Shewey" <jdshewey@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <200811221851.38569.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_139839_5392447.1227472989493"
-References: <511f47f50811190123m70b70b96l7bfb74f0fd20bcd1@mail.gmail.com>
-	<511f47f50811200510w3596865ei4188225038f28b8a@mail.gmail.com>
-	<1227198042.10629.6.camel@dv> <200811221851.38569.okuji@enbug.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [OT] made a blog post about grub 1.96+20080724
+	id 1L4haM-0005bk-SB
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 14:59:09 -0500
+Received: from [199.232.76.173] (port=51668 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L4haM-0005bS-I8
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 14:59:06 -0500
+Received: from igw1.br.ibm.com ([32.104.18.24]:45665)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1L4haL-0006cq-Lj
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 14:59:06 -0500
+Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
+	by igw1.br.ibm.com (Postfix) with ESMTP id AE35F32C01F
+	for <grub-devel@gnu.org>; Mon, 24 Nov 2008 17:55:28 -0200 (BRDT)
+Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.18.232.47])
+	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
+	mAOKw4sv3801120
+	for <grub-devel@gnu.org>; Mon, 24 Nov 2008 17:58:04 -0300
+Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
+	by d24av02.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	mAOJwSGl031986
+	for <grub-devel@gnu.org>; Mon, 24 Nov 2008 17:58:28 -0200
+Received: from [9.18.200.41] ([9.18.200.41])
+	by d24av02.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	mAOJwSDK031973; Mon, 24 Nov 2008 17:58:28 -0200
+From: Manoel <mrabran@linux.vnet.ibm.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="=-KDhD7XpCgVWLfMzHTxnL"
+Date: Mon, 24 Nov 2008 17:58:23 -0200
+Message-Id: <1227556704.7585.2.camel@manoel-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.1 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (tstamp-)
+Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
+Subject: [PATCH] Compilation PowerPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,123 +51,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Nov 2008 20:43:14 -0000
+X-List-Received-Date: Mon, 24 Nov 2008 19:59:12 -0000
 
-------=_Part_139839_5392447.1227472989493
-Content-Type: text/plain; charset=ISO-8859-1
+
+--=-KDhD7XpCgVWLfMzHTxnL
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-This is the beauty of open source. If you think there is a problem, you can
-jump in and contribute by fixing the problem...
+This patch corrects compilation in PowerPC64 due to some recent changes.
+-- 
+Best Regards,
 
-On Sat, Nov 22, 2008 at 12:51 PM, Yoshinori K. Okuji <okuji@enbug.org>wrote:
+Manoel Abranches <mrabran@linux.vnet.ibm.com>
+IBM Linux Technology Center Brazil
 
-> On Thursday 20 November 2008 17:20:42 Pavel Roskin wrote:
-> > On Thu, 2008-11-20 at 18:40 +0530, shirish wrote:
-> > > Hi all,
-> > >  Made it to the level I could understand
-> > >
-> > >
-> http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2
-> > >69
-> > >
-> > > There are 2 issues though which I hope came out as well :-
-> > >
-> > > a. There is absolute lack of documentation about how and what a user
-> > > is supposed to do.
-> > > b. This should not be how an end-user should be doing this. I hope
-> > > there is an emergence of a single or multiple GUI tools which lets
-> > > end-users touch the /etc/init.d/grub and /etc/default/grub files and
-> > > update the boot-loader.
-> > >
-> > > Suggestions, improvements are invited :)
-> >
-> > I believe blog posts are not supposed to be reviewed and refined,
-> > especially by the developers.  Their time would be better spent on
-> > writing documentation and improving the code.
-> >
-> > If you want to participate in the documentation efforts, I suggest that
-> > you have a look at the GRUB wiki: http://grub.enbug.org/
->
-> I agree.
->
-> IMO, if one thinks that the lack of documentation is a problem, he should
-> make
-> it himself, rather than just complaining. A lot of information is already
-> piled up onto the GRUB wiki and this mailing list, so anybody can achieve
-> this work.
->
-> (Honestly, I am very pessimistic about this, because of my experience in
-> GRUB
-> Legacy. In this case, many people only complained continuously for years,
-> although they could do themselves. So I had to write the manual myself,
-> merely because I was too tired to see those people any more.)
->
-> Regards,
-> Okuji
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-------=_Part_139839_5392447.1227472989493
-Content-Type: text/html; charset=ISO-8859-1
+--=-KDhD7XpCgVWLfMzHTxnL
+Content-Disposition: attachment; filename="compilation_powerpc64.patch"
+Content-Type: text/x-patch; name="compilation_powerpc64.patch"; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-This is the beauty of open source. If you think there is a problem, you can jump in and contribute by fixing the problem...<br><br><div class="gmail_quote">On Sat, Nov 22, 2008 at 12:51 PM, Yoshinori K. Okuji <span dir="ltr">&lt;<a href="mailto:okuji@enbug.org">okuji@enbug.org</a>&gt;</span> wrote:<br>
-<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">On Thursday 20 November 2008 17:20:42 Pavel Roskin wrote:<br>
-&gt; On Thu, 2008-11-20 at 18:40 +0530, shirish wrote:<br>
-&gt; &gt; Hi all,<br>
-&gt; &gt; &nbsp;Made it to the level I could understand<br>
-&gt; &gt;<br>
-&gt; &gt; <a href="http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2" target="_blank">http://flossexperiences.wordpress.com/2008/11/19/jaunty-and-grub2/#more-2</a><br>
-&gt; &gt;69<br>
-&gt; &gt;<br>
-&gt; &gt; There are 2 issues though which I hope came out as well :-<br>
-&gt; &gt;<br>
-&gt; &gt; a. There is absolute lack of documentation about how and what a user<br>
-&gt; &gt; is supposed to do.<br>
-&gt; &gt; b. This should not be how an end-user should be doing this. I hope<br>
-&gt; &gt; there is an emergence of a single or multiple GUI tools which lets<br>
-&gt; &gt; end-users touch the /etc/init.d/grub and /etc/default/grub files and<br>
-&gt; &gt; update the boot-loader.<br>
-&gt; &gt;<br>
-&gt; &gt; Suggestions, improvements are invited :)<br>
-&gt;<br>
-&gt; I believe blog posts are not supposed to be reviewed and refined,<br>
-&gt; especially by the developers. &nbsp;Their time would be better spent on<br>
-&gt; writing documentation and improving the code.<br>
-&gt;<br>
-&gt; If you want to participate in the documentation efforts, I suggest that<br>
-&gt; you have a look at the GRUB wiki: <a href="http://grub.enbug.org/" target="_blank">http://grub.enbug.org/</a><br>
-<br>
-I agree.<br>
-<br>
-IMO, if one thinks that the lack of documentation is a problem, he should make<br>
-it himself, rather than just complaining. A lot of information is already<br>
-piled up onto the GRUB wiki and this mailing list, so anybody can achieve<br>
-this work.<br>
-<br>
-(Honestly, I am very pessimistic about this, because of my experience in GRUB<br>
-Legacy. In this case, many people only complained continuously for years,<br>
-although they could do themselves. So I had to write the manual myself,<br>
-merely because I was too tired to see those people any more.)<br>
-<br>
-Regards,<br>
-Okuji<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br>
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+--- conf/powerpc-ieee1275.rmk	(revision 1928)
++++ conf/powerpc-ieee1275.rmk	(working copy)
+@@ -79,7 +79,7 @@
+ 	kern/ieee1275/init.c term/ieee1275/ofconsole.c 		\
+ 	kern/ieee1275/openfw.c disk/ieee1275/ofdisk.c 		\
+ 	kern/parser.c kern/partition.c kern/env.c kern/powerpc/dl.c 	\
+-	kern/generic/millisleep.c kern/time.c                            \
++	kern/generic/millisleep.c kern/time.c   kern/ieee1275/mmap.c     \
+ 	symlist.c kern/powerpc/cache.S
+ kernel_elf_HEADERS = grub/powerpc/ieee1275/ieee1275.h
+ kernel_elf_CFLAGS = $(COMMON_CFLAGS)
+Index: include/grub/powerpc/ieee1275/memory.h
+===================================================================
+--- include/grub/powerpc/ieee1275/memory.h	(revision 0)
++++ include/grub/powerpc/ieee1275/memory.h	(revision 0)
+@@ -0,0 +1,25 @@
++/* memory.h - describe the memory map */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2002,2007  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef _GRUB_MEMORY_MACHINE_LB_HEADER
++#define _GRUB_MEMORY_MACHINE_LB_HEADER      1
++
++#define GRUB_MACHINE_MEMORY_AVAILABLE		1
++
++#endif /* ! _GRUB_MEMORY_MACHINE_HEADER */
 
-------=_Part_139839_5392447.1227472989493--
+--=-KDhD7XpCgVWLfMzHTxnL--
+
 
 
