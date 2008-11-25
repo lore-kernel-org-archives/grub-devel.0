@@ -1,51 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L4o2c-0004DI-U9
-	for mharc-grub-devel@gnu.org; Mon, 24 Nov 2008 21:52:42 -0500
+	id 1L4pRf-0007yx-FO
+	for mharc-grub-devel@gnu.org; Mon, 24 Nov 2008 23:22:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L4o2b-0004Ck-9c
-	for grub-devel@gnu.org; Mon, 24 Nov 2008 21:52:41 -0500
+	id 1L4pRe-0007yp-AS
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 23:22:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L4o2Z-0004CO-Om
-	for grub-devel@gnu.org; Mon, 24 Nov 2008 21:52:41 -0500
-Received: from [199.232.76.173] (port=47555 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L4o2Z-0004CJ-Lr
-	for grub-devel@gnu.org; Mon, 24 Nov 2008 21:52:39 -0500
-Received: from wa-out-1112.google.com ([209.85.146.177]:25716)
+	id 1L4pRd-0007yZ-BU
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 23:22:37 -0500
+Received: from [199.232.76.173] (port=35822 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L4pRd-0007yT-84
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 23:22:37 -0500
+Received: from fg-out-1718.google.com ([72.14.220.159]:16388)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1L4o2Z-00013D-B4
-	for grub-devel@gnu.org; Mon, 24 Nov 2008 21:52:39 -0500
-Received: by wa-out-1112.google.com with SMTP id n4so2137726wag.26
-	for <grub-devel@gnu.org>; Mon, 24 Nov 2008 18:52:37 -0800 (PST)
+	(envelope-from <shirishag75@gmail.com>) id 1L4pRc-0004Cb-QY
+	for grub-devel@gnu.org; Mon, 24 Nov 2008 23:22:37 -0500
+Received: by fg-out-1718.google.com with SMTP id l26so2244465fgb.30
+	for <grub-devel@gnu.org>; Mon, 24 Nov 2008 20:22:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=lyABKFsBN50pSIFwVeuO7FHWE8MSsKg/gvd34g73g+4=;
-	b=FLRS/ZcdGIYlGWSqcYvVA2oe52PA5F1dgQP6MePItguvGNcAe1pYdtDZNY+Q4UxsV4
-	lK6nOEfJYDvQlXeCs/CfjAVBqvLj2JgI5jdV3YjOKU43jqDXgFUKlZuEkd2BbHOdXDdB
-	KlvhsJuA+e2ZBoJgazqT3AUiXKEjdY4qZSA7o=
+	bh=egB04PFYPjUC6118Mz+LQoasz3ylWD0FpC0SPaWgfUU=;
+	b=SqV7w8ApYBPJJALcFqtXqOXo2NAfIWSEXOFNJPc+UsBmPIO8OtrHT2npBmRX46GF21
+	gt81In+QHybacqJQGR7f/aIVD2g9PiUqEyAI2OLvacrZQuCIbmNDaOWmrSEvJIOSUsaX
+	4gfDMHDA8TjzeUkG+qIA7mXAf+KD3MM2arrZ0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=ppvs56nbQaH9v5r642u+okJjP9zUUcb5dwA7AzU2s3bO9T33EHCVzLwm47i8Hi/djL
-	HZoiZbj531n2Zmf5k24nG6NRRPGxO6elD0Lg+1ubfaw6MztfPq6kIHPre77vuVimQ8tX
-	Pa7Ffd5Q66QmfkZQa+BlJfoUuoPAmertvYRKE=
-Received: by 10.114.177.1 with SMTP id z1mr2375185wae.68.1227581557255;
-	Mon, 24 Nov 2008 18:52:37 -0800 (PST)
-Received: by 10.114.254.8 with HTTP; Mon, 24 Nov 2008 18:52:37 -0800 (PST)
-Message-ID: <ca0f59980811241852o7d2dc289i38bbcaee59f6bdf9@mail.gmail.com>
-Date: Tue, 25 Nov 2008 10:52:37 +0800
-From: Bean <bean123ch@gmail.com>
+	b=CmTToUk75Gsr32cTT4Oc73jMEAQvZFb8G5Mn7zIcFTAvvZf+uD96479Loa70MkAFjG
+	6XhB/aQ93GI/BLVeNr69XxkBykWcmDqGbJL6EZZN5+iNRzfOYLOCwRuUJYaC4LUXh9M9
+	iDH1tM8c0FaJUvumlSeediCyQw7204xsXtiUI=
+Received: by 10.86.3.4 with SMTP id 4mr2675669fgc.44.1227586951852;
+	Mon, 24 Nov 2008 20:22:31 -0800 (PST)
+Received: by 10.86.79.20 with HTTP; Mon, 24 Nov 2008 20:22:31 -0800 (PST)
+Message-ID: <511f47f50811242022o323b761drff0d7d6ccae6bf33@mail.gmail.com>
+Date: Tue, 25 Nov 2008 09:52:31 +0530
+From: shirish <shirishag75@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <492B500A.8050506@gmail.com>
+In-Reply-To: <1227561550.28878.8.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <492B500A.8050506@gmail.com>
+References: <511f47f50811190123m70b70b96l7bfb74f0fd20bcd1@mail.gmail.com>
+	<511f47f50811200510w3596865ei4188225038f28b8a@mail.gmail.com>
+	<1227198042.10629.6.camel@dv> <200811221851.38569.okuji@enbug.org>
+	<da3a2a260811231243td76ebb4u6b51967d91b5d47f@mail.gmail.com>
+	<511f47f50811241252k4ac181f1la164f7019620e520@mail.gmail.com>
+	<1227561550.28878.8.camel@dv>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: LVM & RAID10
+Subject: Re: [OT] made a blog post about grub 1.96+20080724
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,50 +63,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Nov 2008 02:52:41 -0000
+X-List-Received-Date: Tue, 25 Nov 2008 04:22:38 -0000
 
-On Tue, Nov 25, 2008 at 9:08 AM, Wojciech Pyczak <nissarin@gmail.com> wrote:
-> Hello!
+On Tue, Nov 25, 2008 at 02:49, Pavel Roskin <proski@gnu.org> wrote:
+> On Tue, 2008-11-25 at 02:22 +0530, shirish wrote:
 >
-> I have some troubles setting up grub2 on my configuration. After I bought a
-> new computer I decided to "go wild" and setup everything on top of LVM, with
-> LVM itself on RAID array. I expected there will be some problems and here I
-> am :)
+>> My whole idea of making the blog post was simply this :-
 >
-> Few words about configuration - I have 2x WD 640GB HDDs, there is single
-> partition on each drive, those partitions are used to build RAID10 array.
-> Aray itself consists of 3 drives (third one is "missing" since I use it in
-> my "old" computer), like I mentioned before it's level 10, with 256kB chunks
-> and far2 layuout. On top of that there is LVM2, consisting of single
-> "storage" group (32MB extents), divided into few logical volumes, including
-> volumes named "root" (/) and "boot" (/boot).
+> OK, maybe I was unclear, but my point was that advertizing your blogs in
+> this list is not a good idea.  I'm not an administrator or moderator,
+> it's just my opinion based on common sense.
 >
-> I used latest RescueCD to made this up and installed fresh gentoo. I managed
-> to build entire system, I only needed to boot it. So, I emerged (using my
-> own custom ebuild) Grub2 SVN version (successfully) and tried to make
-> everythig work but it appers life is not so easy :P. The only clue I have is
-> (completly mysterius to me) error message: "We don't support multiple
-> metadata areas".
+> If you have something to say, please say that in a post to the list and
+> let others discuss your ideas by posting replies, not amendments to your
+> words on your site.
 
-Hi,
+Ah ok, cool. Point taken :)
 
-This error come from lvm, perhaps you can try raid10 first.
-
->
-> AFAIK both LVM and RAID10 are supported and it's possible to boot grub from
-> LVM volume, am I wrong ?
-> Or perhaps I'm missing something ?
-> Is there any example of LVM/RAID config files ?
-> What happens if array (RAID 5, 6, 10) is incomplete (disk failure/missing) -
-> maybe that's the problem ? And in that case, how I'm supposed to boot system
-> in such situations ?
-
-Yes, it should work out of the box, although there is a small catch.
-If you're using raid5/raid6 and one/two of the disk is missing or
-corrupted, you need to add module raid5rec/raid6rec using the --module
-option in grub-install.
+> --
+> Regards,
+> Pavel Roskin
 
 -- 
-Bean
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+http://flossexperiences.wordpress.com
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
