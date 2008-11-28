@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L69SN-000744-5X
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:56:51 -0500
+	id 1L69Vp-000802-2P
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 15:00:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L69SK-00072h-Vb
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:56:49 -0500
+	id 1L69Vm-0007zu-Vf
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:00:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L69SI-00070i-Kv
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:56:48 -0500
-Received: from [199.232.76.173] (port=51127 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L69SH-00070Q-JQ
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:56:45 -0500
-Received: from aybabtu.com ([69.60.117.155]:42108)
+	id 1L69Vm-0007zi-8k
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:00:22 -0500
+Received: from [199.232.76.173] (port=51263 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L69Vm-0007zf-2o
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:00:22 -0500
+Received: from aybabtu.com ([69.60.117.155]:50168)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69SG-0001NF-UX
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:56:45 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69Vl-0001v9-G5
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:00:21 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1L69PG-00082I-FG; Fri, 28 Nov 2008 20:53:38 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L69Sl-00082b-18
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:57:16 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1L69Rf-0002bD-VF; Fri, 28 Nov 2008 20:56:07 +0100
-Date: Fri, 28 Nov 2008 20:56:07 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1L69V5-0002d3-LL
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:59:39 +0100
+Date: Fri, 28 Nov 2008 20:59:39 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081128195607.GD7980@thorin>
-References: <1227556704.7585.2.camel@manoel-laptop>
+Message-ID: <20081128195939.GE7980@thorin>
+References: <1227885703.7095.16.camel@manoel-laptop>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1227556704.7585.2.camel@manoel-laptop>
+In-Reply-To: <1227885703.7095.16.camel@manoel-laptop>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,8 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
-Subject: Re: [PATCH] Compilation PowerPC64
+Subject: Re: ld option --build-id=none
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,14 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2008 19:56:49 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 20:00:23 -0000
 
-On Mon, Nov 24, 2008 at 05:58:23PM -0200, Manoel wrote:
-> This patch corrects compilation in PowerPC64 due to some recent changes.
+On Fri, Nov 28, 2008 at 01:21:43PM -0200, Manoel Rebelo Abranches wrote:
+> In the file conf/powerpc-ieee1275.rmk I need in newer ld versions to
+> have:
+> 
+> kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
+> 	-Wl,-N,-S,-Ttext,0x200000,-Bstatic,--build-id=none
+> 
+> 
+> and in older versions:
+> 
+> kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
+> -Wl,-N,-S,-Ttext,0x200000,-Bstatic
+> 
+> Should I move it from conf/powerpc-ieee1275.rmk to the configure script?
 
-Thanks.  Committed with some adjustments.
+I thought it was there already (or something similar):
 
-Btw, please include a ChangeLog entry next time!
+aclocal.m4:[AC_MSG_CHECKING([whether linker accepts --build-id=none])
 
 -- 
 Robert Millan
