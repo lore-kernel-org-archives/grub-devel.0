@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L69BK-0007X9-SO
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:14 -0500
+	id 1L69Db-0008JC-4U
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:41:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L69BJ-0007Ws-3D
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:13 -0500
+	id 1L69DZ-0008Ip-HL
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:41:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L69BI-0007Wc-37
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:12 -0500
-Received: from [199.232.76.173] (port=38303 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L69BH-0007WZ-SZ
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:11 -0500
-Received: from aybabtu.com ([69.60.117.155]:53302)
+	id 1L69DX-0008I8-Vc
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:41:33 -0500
+Received: from [199.232.76.173] (port=38366 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L69DX-0008I2-Re
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:41:31 -0500
+Received: from aybabtu.com ([69.60.117.155]:53304)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69BH-00071k-G6
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:11 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69DX-0007NJ-Cm
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:41:31 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L698I-00081B-FF
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:36:07 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1L69AY-00081L-Ch; Fri, 28 Nov 2008 20:38:26 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1L69Af-00027C-Jd
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:38:33 +0100
-Date: Fri, 28 Nov 2008 20:38:33 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1L69Cj-00028h-Ou; Fri, 28 Nov 2008 20:40:41 +0100
+Date: Fri, 28 Nov 2008 20:40:41 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081128193833.GB7980@thorin>
-References: <30AC019EF05045F0AD1A52918F8BFC7A@who8>
-	<20081112075726.GA24075@thorin>
-	<18d205ed0811121705g3375f1f5i9d1884ff3b47bc38@mail.gmail.com>
-	<20081122195819.GC7779@thorin>
-	<18d205ed0811221833v5c4ef19sc350e9ac9abaf2a7@mail.gmail.com>
+Message-ID: <20081128194041.GC7980@thorin>
+References: <1227556704.7585.2.camel@manoel-laptop>
+	<1227562245.28878.12.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <18d205ed0811221833v5c4ef19sc350e9ac9abaf2a7@mail.gmail.com>
+In-Reply-To: <1227562245.28878.12.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +38,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub.elf? As in "How do I create that?"
+Cc: Carlos Roberto do Nascimento Costa <crncosta@linux.vnet.ibm.com>
+Subject: Re: [PATCH] Compilation PowerPC64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,29 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2008 19:39:13 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 19:41:34 -0000
 
-On Sat, Nov 22, 2008 at 09:33:11PM -0500, Gregg Levine wrote:
-> On Sat, Nov 22, 2008 at 2:58 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> > On Wed, Nov 12, 2008 at 08:05:24PM -0500, Gregg Levine wrote:
-> >>
-> >> Hello!
-> >> You did reply on the coreboot list, however I am still working out how
-> >> to build the grub.elf kernel.
-> >>
-> >> First I need to know how to translate the kernel.img file into
-> >> kernel.elf since there is a kernel.img file but not a kernel.elf one.
-> >
-> > Did you pass --with-platform=coreboot to configure?
-> >
-> > --
-> > Robert Millan
+On Mon, Nov 24, 2008 at 04:30:45PM -0500, Pavel Roskin wrote:
+> On Mon, 2008-11-24 at 17:58 -0200, Manoel wrote:
+> > This patch corrects compilation in PowerPC64 due to some recent changes.
 > 
-> Hello!
-> And that did work. Is this selection part of a wiki page some place?
-> If not it should be.
+> The compilation problems exist even when compiling for 32-bit PowerPC.
+> However, I'm getting errors in qemu with your patch:
+> 
+> 
+> stack: 5bfff80 malloc_base: 0 0x05800000 0x06000000
+> ERROR: OF_property_copy cannot get property 'CodeGen-copyright' for
+> openprom
+> ERROR: OF_property_copy cannot get property 'architecture' for
+> device-tree
+> Warning: attempt to claim over our own code!
+> Welcome to GRUB!
+> 
+> out of memory
+> Aborted. Press any key to exit
 
-It is.  See http://grub.enbug.org/CoreBoot
+Not sure if that's related, but I suggest you try a pre-r1924 snapshot and
+see if that works.
 
 -- 
 Robert Millan
