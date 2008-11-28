@@ -1,35 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L69AG-00071H-KQ
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:08 -0500
+	id 1L69BK-0007X9-SO
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L69AE-00070J-FP
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:06 -0500
+	id 1L69BJ-0007Ws-3D
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L69AC-0006zK-OF
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:05 -0500
-Received: from [199.232.76.173] (port=38281 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L69AC-0006zA-KD
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:04 -0500
-Received: from aybabtu.com ([69.60.117.155]:53301)
+	id 1L69BI-0007Wc-37
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:12 -0500
+Received: from [199.232.76.173] (port=38303 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L69BH-0007WZ-SZ
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:11 -0500
+Received: from aybabtu.com ([69.60.117.155]:53302)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69AC-0006rX-AT
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:04 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69BH-00071k-G6
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:39:11 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L697D-000811-9K
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:34:59 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L698I-00081B-FF
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:36:07 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1L699b-00026b-Gy
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:37:27 +0100
-Date: Fri, 28 Nov 2008 20:37:27 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1L69Af-00027C-Jd
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:38:33 +0100
+Date: Fri, 28 Nov 2008 20:38:33 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081128193727.GA7980@thorin>
-References: <20081122153509.GA576@thorin> <200811252217.18586.okuji@enbug.org>
+Message-ID: <20081128193833.GB7980@thorin>
+References: <30AC019EF05045F0AD1A52918F8BFC7A@who8>
+	<20081112075726.GA24075@thorin>
+	<18d205ed0811121705g3375f1f5i9d1884ff3b47bc38@mail.gmail.com>
+	<20081122195819.GC7779@thorin>
+	<18d205ed0811221833v5c4ef19sc350e9ac9abaf2a7@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200811252217.18586.okuji@enbug.org>
+In-Reply-To: <18d205ed0811221833v5c4ef19sc350e9ac9abaf2a7@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] (ata.mod) avoid passing grub_errno to upper layer
+Subject: Re: grub.elf? As in "How do I create that?"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +54,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2008 19:38:06 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 19:39:13 -0000
 
-On Tue, Nov 25, 2008 at 10:17:17PM +0100, Yoshinori K. Okuji wrote:
-> On Saturday 22 November 2008 16:35:09 Robert Millan wrote:
-> > When an error is detected by ata.mod during drive scan, it will pass it to
-> > the upper layer.  This results in GRUB aborting when trying to enter normal
-> > mode, even if the error is not critical (e.g. affects a drive not used
-> > during boot).
+On Sat, Nov 22, 2008 at 09:33:11PM -0500, Gregg Levine wrote:
+> On Sat, Nov 22, 2008 at 2:58 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > On Wed, Nov 12, 2008 at 08:05:24PM -0500, Gregg Levine wrote:
+> >>
+> >> Hello!
+> >> You did reply on the coreboot list, however I am still working out how
+> >> to build the grub.elf kernel.
+> >>
+> >> First I need to know how to translate the kernel.img file into
+> >> kernel.elf since there is a kernel.img file but not a kernel.elf one.
 > >
-> > There are a number of places in ata.mod where these errors could be
-> > handled, so I'm not sure if my proposed change would be the best approach. 
-> > Some comment would be appreciated.
+> > Did you pass --with-platform=coreboot to configure?
+> >
+> > --
+> > Robert Millan
 > 
-> This is one way, but I think the upper layer should be more robust against 
-> errors raised from modules. For example, we can unload a module, and clear 
-> GRUB_ERRNO, if the init function in this module return an error.
+> Hello!
+> And that did work. Is this selection part of a wiki page some place?
+> If not it should be.
 
-But if the error is specific to a device unit, unloading the module would
-result in all units of this device class being disabled, which is most likely
-not what we want.
+It is.  See http://grub.enbug.org/CoreBoot
 
 -- 
 Robert Millan
