@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L65AG-000277-9G
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 10:21:52 -0500
+	id 1L69AG-00071H-KQ
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L65AE-000271-FZ
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 10:21:50 -0500
+	id 1L69AE-00070J-FP
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L65AD-00026p-SV
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 10:21:50 -0500
-Received: from [199.232.76.173] (port=48834 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L65AD-00026m-OF
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 10:21:49 -0500
-Received: from igw1.br.ibm.com ([32.104.18.24]:48559)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1L65AD-0004FW-Ak
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 10:21:49 -0500
-Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
-	by igw1.br.ibm.com (Postfix) with ESMTP id B1ADB32C29D
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2008 13:18:24 -0200 (BRDT)
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.18.232.46])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	mASGLMHP3764254
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2008 13:21:22 -0300
-Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	mASFLkFY027574
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2008 13:21:46 -0200
-Received: from [9.8.14.46] ([9.8.14.46])
-	by d24av01.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	mASFLkDd027556
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2008 13:21:46 -0200
-From: Manoel Rebelo Abranches <mrabran@linux.vnet.ibm.com>
+	id 1L69AC-0006zK-OF
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:05 -0500
+Received: from [199.232.76.173] (port=38281 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L69AC-0006zA-KD
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:04 -0500
+Received: from aybabtu.com ([69.60.117.155]:53301)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L69AC-0006rX-AT
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 14:38:04 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L697D-000811-9K
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:34:59 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1L699b-00026b-Gy
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 20:37:27 +0100
+Date: Fri, 28 Nov 2008 20:37:27 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Fri, 28 Nov 2008 13:21:43 -0200
-Message-Id: <1227885703.7095.16.camel@manoel-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.1 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (tstamp-)
-Subject: ld option --build-id=none
+Message-ID: <20081128193727.GA7980@thorin>
+References: <20081122153509.GA576@thorin> <200811252217.18586.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200811252217.18586.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] (ata.mod) avoid passing grub_errno to upper layer
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,26 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2008 15:21:50 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 19:38:06 -0000
 
-In the file conf/powerpc-ieee1275.rmk I need in newer ld versions to
-have:
+On Tue, Nov 25, 2008 at 10:17:17PM +0100, Yoshinori K. Okuji wrote:
+> On Saturday 22 November 2008 16:35:09 Robert Millan wrote:
+> > When an error is detected by ata.mod during drive scan, it will pass it to
+> > the upper layer.  This results in GRUB aborting when trying to enter normal
+> > mode, even if the error is not critical (e.g. affects a drive not used
+> > during boot).
+> >
+> > There are a number of places in ata.mod where these errors could be
+> > handled, so I'm not sure if my proposed change would be the best approach. 
+> > Some comment would be appreciated.
+> 
+> This is one way, but I think the upper layer should be more robust against 
+> errors raised from modules. For example, we can unload a module, and clear 
+> GRUB_ERRNO, if the init function in this module return an error.
 
-kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
-	-Wl,-N,-S,-Ttext,0x200000,-Bstatic,--build-id=none
+But if the error is specific to a device unit, unloading the module would
+result in all units of this device class being disabled, which is most likely
+not what we want.
 
-
-and in older versions:
-
-kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
--Wl,-N,-S,-Ttext,0x200000,-Bstatic
-
-Should I move it from conf/powerpc-ieee1275.rmk to the configure script?
 -- 
-Best Regards,
+Robert Millan
 
-Manoel Abranches <mrabran@linux.vnet.ibm.com>
-IBM Linux Technology Center Brazil
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
