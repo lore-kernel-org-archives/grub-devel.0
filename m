@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L5J7r-00021A-In
-	for mharc-grub-devel@gnu.org; Wed, 26 Nov 2008 07:04:11 -0500
+	id 1L5w82-0002s0-9D
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 00:42:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L5J7p-000215-1t
-	for grub-devel@gnu.org; Wed, 26 Nov 2008 07:04:09 -0500
+	id 1L5w7y-0002nr-V9
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 00:42:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L5J7l-0001xW-32
-	for grub-devel@gnu.org; Wed, 26 Nov 2008 07:04:07 -0500
-Received: from [199.232.76.173] (port=51633 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L5J7k-0001xK-U9
-	for grub-devel@gnu.org; Wed, 26 Nov 2008 07:04:05 -0500
-Received: from mail2.webhost.ie ([83.138.8.79]:4196)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <azez@ufomechanic.net>) id 1L5J7k-0003UG-4e
-	for grub-devel@gnu.org; Wed, 26 Nov 2008 07:04:04 -0500
-Received: from 87-194-180-175.bethere.co.uk [87.194.180.175] by
-	mail2.webhost.ie with SMTP; Wed, 26 Nov 2008 11:41:33 +0000
-Message-ID: <492D35EA.2000404@ufomechanic.net>
-Date: Wed, 26 Nov 2008 11:41:30 +0000
-From: Amin Azez <azez@ufomechanic.net>
-User-Agent: Thunderbird 2.0.0.17 (X11/20080925)
+	id 1L5w7u-0002gz-AR
+	for Grub-devel@gnu.org; Fri, 28 Nov 2008 00:42:53 -0500
+Received: from [199.232.76.173] (port=43459 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L5w7t-0002go-WE
+	for Grub-devel@gnu.org; Fri, 28 Nov 2008 00:42:50 -0500
+Received: from web54402.mail.yahoo.com ([206.190.49.132]:41779)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <vladc6@yahoo.com>) id 1L5w7t-0003Ow-J6
+	for Grub-devel@gnu.org; Fri, 28 Nov 2008 00:42:49 -0500
+Received: (qmail 22323 invoked by uid 60001); 28 Nov 2008 05:42:47 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=X-YMail-OSG:Received:X-Mailer:Date:From:Reply-To:Subject:To:Cc:MIME-Version:Content-Type:Message-ID;
+	b=nNvb/2UK7qlVKOzwwSnFZZrkGv9o7RhGuH5Tyxyb9Yhk9YWkwyfved3FXqyK+93ni7IKcvuNNCEnCZBOtaOYzwzSx8zgWi2y42ZouR/U6XxVLola0a7GVZZGaB0Ze+Fcu+1q/K3tT8TESGm5rMlu7fl/hHdzIs38iKFgmID9yBA=;
+X-YMail-OSG: WuEC_50VM1ntav_iPfvPy2u8h4NABignVQ5cfd3edvNWEFa53KIAjQh1X9je1MWLO1fLvyeagsVCMJ_yJxWJftgpq.skjARm4x8xu3GzhKeaEVZKE8FoiuUmQVIc..KYnNBwUpaa7yKBG5AZmg43AIE2TrcgNr9RqEBV5t1psAdbthniE_cEb0I_TBSkLIWhAvCkILBZyBt290Xz_cBueOJg7Q--
+Received: from [129.109.33.34] by web54402.mail.yahoo.com via HTTP;
+	Thu, 27 Nov 2008 21:42:47 PST
+X-Mailer: YahooMailWebService/0.7.260.1
+Date: Thu, 27 Nov 2008 21:42:47 -0800 (PST)
+From: Vlad <vladc6@yahoo.com>
+To: Grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20081102181132.GA24737@thorin>	<200811221842.54928.okuji@enbug.org>
-	<20081122195457.GA7779@thorin> <200811252223.53090.okuji@enbug.org>
-In-Reply-To: <200811252223.53090.okuji@enbug.org>
-Content-Type: multipart/alternative;
-	boundary="------------050005020200030808050506"
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-X-Greylist: delayed 1329 seconds by postgrey-1.27 at monty-python;
-	Wed, 26 Nov 2008 07:04:03 EST
-Subject: Re: SPAM-LOW: Re: [RFC] Multi-terminal support (Re: [PATCH] terminal
- split)
+Content-Type: text/plain; charset=us-ascii
+Message-ID: <904501.20152.qm@web54402.mail.yahoo.com>
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Cc: discuss@LessWatts.org, power@bughost.org
+Subject: Parallel kernel loading and keystroke capture in GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,122 +43,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Nov 2008 12:04:09 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 05:42:55 -0000
 
-This is a multi-part message in MIME format.
---------------050005020200030808050506
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 7bit
+Hi,
 
-* Yoshinori K. Okuji wrote, On 25/11/08 21:23:
-> On Saturday 22 November 2008 20:54:57 Robert Millan wrote:
->   
->> On Sat, Nov 22, 2008 at 06:42:54PM +0100, Yoshinori K. Okuji wrote:
->>     
->>> However, whenever you want to do more than that, you must control each
->>> terminal differently. In particular, the menu code. The menu interface
->>> may not be uniform with all terminals. A terminal might have the size
->>> 80x25. Another might have 120x40. This is more complex with graphical
->>> terminals.
->>>       
->> This problem does only happen with output terminals, right?  My primary
->> concern are input terminals, because if we want to support USB keyboards
->> we need to probe from both USB and AT ones at the same time.
->>     
->
-> Yes.
->
->   
->>> I like the idea that GRUB displays the user interface simultaneously. But
->>> this requires a lot of refactoring. Probably, the menu code will have to
->>> iterate all terminals explicitly, and make actions differently for each
->>> terminal, based on the capabilities. With the menu editor, how should the
->>> cursor be managed? We need to think a lot.
->>>       
->> I've been thinking... what if we make this generic?  I.e. with an event
->> loop, then terminals can register their poll functions to it, and write
->> their stuff to a shared resource the rest of GRUB can read from.
->>     
->
-> For inputs, this is trivial for me. But, for outputs, not simple. For example, 
-> although we don't support yet in GRUB 2, if we have a dumb terminal, the menu 
-> interface must be very different from others.
->   
+In a recent demonstration of how to boot Linux in 5 seconds [1], PowerTOP developers did not use GRUB2, even though GRUB2 is a necessary component of any production and consumer Linux system or multi-boot environment. As I see it, the greatest disadvantage of GRUB2 is that it needlessly wastes the time in which it gives the user the chance to stall the boot sequence in order to make changes to the boot settings. Of course, having this option available is a necesity in case the user's hardware requires tweaking the parameters passed to the kernel. However, GRUB2 should be loading the default kernel during this time, instead of deferring this IO-bound task to after the timeout has elapsed.
 
-I just noticed this converation.
+I'm not familiar with the internals of GRUB2, but I assume that multi-threading is impossible. Given this limitation, I have devised the following chain of events which should minimize the time needed to boot the default kernel, while still giving the user a chance to change the boot settings:
 
-I use 2x16 character 4 button serial terminals, and on "some" of them
-you have to poll for keypresses! (And ideally convert a bitmap into
-keycodes, and debounce).
+1. Start accepting and recording user keystrokes (background task)
+2. Print a message along the lines of "Press any key to change the boot settings". (background task)
+3. Record the start time (ie. start_timestamp=0)
+4. Mount the boot partition and read grub.conf
+5. If a key has been pressed, display the boot settings. Else, start loading the default kernel into memory.
+6. Record the time when the default kernel has finished loading (ie. kernel_loaded_timestamp=3)
+7. If a key has been pressed, display the boot settings. Else, if the time expended so far is less than the "timeout" variable set in grub.conf (ie. timeout=10), keep displaying the message and accepting keystrokes for the remainder of the time. Else, execute the default kernel which has previously been loaded to memory. In pseudo-code, this would be:
 
-Sam
+if (keystroke_detected){
+     display_boot_settings();
+} else if (kernel_loaded_timestamp - start_timestamp < timeout){
+     keep_displaying_intro_message(timeout - (kernel_loaded_timestamp - start_timestamp));
+} else {
+     execute(default_kernel);
+}
 
---------------050005020200030808050506
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: 7bit
+8. Once the timeout period has elapsed, if a key has been pressed, display the boot settings. Else boot the default kernel.
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-  <meta content="text/html;charset=iso-8859-1" http-equiv="Content-Type">
-</head>
-<body bgcolor="#ffffff" text="#000000">
-* Yoshinori K. Okuji wrote, On 25/11/08 21:23:
-<blockquote cite="mid:200811252223.53090.okuji@enbug.org" type="cite">
-  <pre wrap="">On Saturday 22 November 2008 20:54:57 Robert Millan wrote:
-  </pre>
-  <blockquote type="cite">
-    <pre wrap="">On Sat, Nov 22, 2008 at 06:42:54PM +0100, Yoshinori K. Okuji wrote:
-    </pre>
-    <blockquote type="cite">
-      <pre wrap="">However, whenever you want to do more than that, you must control each
-terminal differently. In particular, the menu code. The menu interface
-may not be uniform with all terminals. A terminal might have the size
-80x25. Another might have 120x40. This is more complex with graphical
-terminals.
-      </pre>
-    </blockquote>
-    <pre wrap="">This problem does only happen with output terminals, right?  My primary
-concern are input terminals, because if we want to support USB keyboards
-we need to probe from both USB and AT ones at the same time.
-    </pre>
-  </blockquote>
-  <pre wrap=""><!---->
-Yes.
+The advantage of this scheme is that the time-consuming parts of mounting the boot partition, reading grub.conf and loading the default kernel are done roughly in _parallel_ to the user seeing the intro message. This scheme also ensures that the user's keystrokes do not fall through the cracks, because they are checked before booting the default kernel at steps 5, 7 and 8.
 
-  </pre>
-  <blockquote type="cite">
-    <blockquote type="cite">
-      <pre wrap="">I like the idea that GRUB displays the user interface simultaneously. But
-this requires a lot of refactoring. Probably, the menu code will have to
-iterate all terminals explicitly, and make actions differently for each
-terminal, based on the capabilities. With the menu editor, how should the
-cursor be managed? We need to think a lot.
-      </pre>
-    </blockquote>
-    <pre wrap="">I've been thinking... what if we make this generic?  I.e. with an event
-loop, then terminals can register their poll functions to it, and write
-their stuff to a shared resource the rest of GRUB can read from.
-    </pre>
-  </blockquote>
-  <pre wrap=""><!---->
-For inputs, this is trivial for me. But, for outputs, not simple. For example, 
-although we don't support yet in GRUB 2, if we have a dumb terminal, the menu 
-interface must be very different from others.
-  </pre>
-</blockquote>
-<br>
-I just noticed this converation.<br>
-<br>
-I use 2x16 character 4 button serial terminals, and on "some" of them
-you have to poll for keypresses! (And ideally convert a bitmap into
-keycodes, and debounce).<br>
-<br>
-Sam<br>
-</body>
-</html>
+As GRUB2 is currently set up, time is just wasted displaying the "Press any key to change the boot settings" message because GRUB2 is doing nothing beside awaiting user input. Instead, GRUB2 should be doing all the necessary preparations for actually booting the default kernel during this time.
 
---------------050005020200030808050506--
+Since popular Linux distros typically display the GRUB2 intro message for 30 seconds, the time being wasted here is astronomical compared to how fast the Linux environment can actually boot. Changing GRUB2 as described above would ensure that no time is wasted while users are given a chance to change their boot settings.
 
+Thanks,
+Vlad
+
+[1] http://lwn.net/Articles/299483
+
+
+      
 
 
