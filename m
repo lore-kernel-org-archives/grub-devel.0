@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L6A6x-0001fj-Hv
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 15:38:47 -0500
+	id 1L6AAM-0003hz-Qe
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2008 15:42:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L6A6w-0001dv-6i
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:38:46 -0500
+	id 1L6AAK-0003gt-EM
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:42:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L6A6t-0001by-BS
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:38:45 -0500
-Received: from [199.232.76.173] (port=60644 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L6A6t-0001bu-5Y
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:38:43 -0500
-Received: from aybabtu.com ([69.60.117.155]:46453)
+	id 1L6AAJ-0003gR-Ns
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:42:16 -0500
+Received: from [199.232.76.173] (port=49728 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L6AAJ-0003gM-HZ
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:42:15 -0500
+Received: from aybabtu.com ([69.60.117.155]:46454)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L6A6s-0007mN-Rs
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:38:42 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L6AAJ-0008Ad-4n
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 15:42:15 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L6A3s-0008JV-Rt
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 21:35:37 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L6A7K-0008MU-2U
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 21:39:10 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1L6A6C-0003SC-OK
-	for grub-devel@gnu.org; Fri, 28 Nov 2008 21:38:00 +0100
-Date: Fri, 28 Nov 2008 21:38:00 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1L6A9h-0003U2-SS
+	for grub-devel@gnu.org; Fri, 28 Nov 2008 21:41:37 +0100
+Date: Fri, 28 Nov 2008 21:41:37 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081128203800.GA13026@thorin>
-References: <20081102181132.GA24737@thorin>
-	<200811221842.54928.okuji@enbug.org> <20081122195457.GA7779@thorin>
-	<200811252223.53090.okuji@enbug.org>
+Message-ID: <20081128204137.GB13026@thorin>
+References: <1227885703.7095.16.camel@manoel-laptop>
+	<20081128195939.GE7980@thorin>
+	<1227903072.19951.1.camel@manoel-laptop>
+	<20081128201736.GH7980@thorin>
+	<1227904222.19951.9.camel@manoel-laptop>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200811252223.53090.okuji@enbug.org>
+In-Reply-To: <1227904222.19951.9.camel@manoel-laptop>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [RFC] Multi-terminal support (Re: [PATCH] terminal split)
+Subject: Re: ld option --build-id=none
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,32 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2008 20:38:46 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 20:42:16 -0000
 
-On Tue, Nov 25, 2008 at 10:23:52PM +0100, Yoshinori K. Okuji wrote:
-> >
-> > I've been thinking... what if we make this generic?  I.e. with an event
-> > loop, then terminals can register their poll functions to it, and write
-> > their stuff to a shared resource the rest of GRUB can read from.
+On Fri, Nov 28, 2008 at 06:30:22PM -0200, Manoel Rebelo Abranches wrote:
+> Its not necessary when creating the .o object files, only when linking
+> then to create the final kern.elf.
+> That is done changing the variable  kernel_elf_LDFLAGS in
+> conf/powerpc-ieee1275.rmk.
 > 
-> For inputs, this is trivial for me. But, for outputs, not simple. For example, 
-> although we don't support yet in GRUB 2, if we have a dumb terminal, the menu 
-> interface must be very different from others.
+> but I dont know how to use the grub_cv_prog_ld_build_id_none variable in
+> aclocal.m4 to change kernelelf_LDFLAGS in the conf/powerpc-ieee1275.rm
+> file.
 
-Aside from the problem with output ones, what to you think of the event loop
-idea?  It can be useful exploit the parellelism in hardware initialisations.
-Currently GRUB can do silly things like:
+Look in genmk.rb.  The "class Image" stanza adds a "-R .note.gnu.build-id"
+to objcopy, which gets rid of the build-id for *.img files on i386-pc.
 
-  - wait for keyboard controller in grub_keyboard_controller_read() and in
-    grub_keyboard_controller_write()
-  - move on
-  - wait for ATA disk in grub_atapi_read()
-  - move on
-  - wait for _user_ to stare at the menu and pick an option
-  - move on
-
-which could be avoided this way (instead of waiting, each function would
-register a hook that will be repeatedly run untill it returns non-zero).
+For ELF images, I think you need something similar in "class Program".
 
 -- 
 Robert Millan
