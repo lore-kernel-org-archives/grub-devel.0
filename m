@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L6PGM-0005zd-Kp
-	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2008 07:49:30 -0500
+	id 1L6TDf-0003a5-8s
+	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2008 12:02:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L6PGK-0005yb-GS
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 07:49:28 -0500
+	id 1L6TDd-0003Z9-DK
+	for grub-devel@gnu.org; Sat, 29 Nov 2008 12:02:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L6PGI-0005x9-6i
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 07:49:27 -0500
-Received: from [199.232.76.173] (port=35040 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L6PGH-0005wt-LW
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 07:49:25 -0500
-Received: from aybabtu.com ([69.60.117.155]:35767)
+	id 1L6TDb-0003YD-5w
+	for grub-devel@gnu.org; Sat, 29 Nov 2008 12:02:56 -0500
+Received: from [199.232.76.173] (port=48778 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L6TDa-0003Y6-VB
+	for grub-devel@gnu.org; Sat, 29 Nov 2008 12:02:54 -0500
+Received: from aybabtu.com ([69.60.117.155]:39789)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L6PGH-0008Nh-7z
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 07:49:25 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1L6TDa-0002cV-2O
+	for grub-devel@gnu.org; Sat, 29 Nov 2008 12:02:54 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1L6PDA-0004lA-Nk
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 13:46:16 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1L6TAV-0005Sg-5F; Sat, 29 Nov 2008 17:59:43 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1L6PFF-0001V8-Mm
-	for grub-devel@gnu.org; Sat, 29 Nov 2008 13:48:21 +0100
-Date: Sat, 29 Nov 2008 13:48:20 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1L6TCw-0003NA-UL; Sat, 29 Nov 2008 18:02:14 +0100
+Date: Sat, 29 Nov 2008 18:02:14 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20081129124820.GA5612@thorin>
-References: <20081122153509.GA576@thorin> <200811252217.18586.okuji@enbug.org>
-	<20081128193727.GA7980@thorin> <49311312.2090502@nic.fi>
+Message-ID: <20081129170214.GA12870@thorin>
+References: <20080801144818.GA17609@thorin> <20080801153934.GA20000@thorin>
+	<CA8D6422F1E0436399F3A76CD929DE91@fz>
+	<200810072124.47987.okuji@enbug.org>
+	<1223546020.4143.1.camel@fz.local> <1223566611.28088.30.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <49311312.2090502@nic.fi>
+In-Reply-To: <1223566611.28088.30.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +40,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] (ata.mod) avoid passing grub_errno to upper layer
+Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: rename grub to grub-legacy ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,44 +54,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Nov 2008 12:49:28 -0000
+X-List-Received-Date: Sat, 29 Nov 2008 17:02:57 -0000
 
-On Sat, Nov 29, 2008 at 12:01:54PM +0200, Vesa Jääskeläinen wrote:
-> Robert Millan wrote:
-> > On Tue, Nov 25, 2008 at 10:17:17PM +0100, Yoshinori K. Okuji wrote:
-> >> On Saturday 22 November 2008 16:35:09 Robert Millan wrote:
-> >>> When an error is detected by ata.mod during drive scan, it will pass it to
-> >>> the upper layer.  This results in GRUB aborting when trying to enter normal
-> >>> mode, even if the error is not critical (e.g. affects a drive not used
-> >>> during boot).
-> >>>
-> >>> There are a number of places in ata.mod where these errors could be
-> >>> handled, so I'm not sure if my proposed change would be the best approach. 
-> >>> Some comment would be appreciated.
-> >> This is one way, but I think the upper layer should be more robust against 
-> >> errors raised from modules. For example, we can unload a module, and clear 
-> >> GRUB_ERRNO, if the init function in this module return an error.
+On Thu, Oct 09, 2008 at 11:36:51AM -0400, Pavel Roskin wrote:
+> On Thu, 2008-10-09 at 11:53 +0200, Felix Zielcke wrote:
+> > Am Dienstag, den 07.10.2008, 21:24 +0200 schrieb Yoshinori K. Okuji:
+> > > 
+> > > I have no objection. Sorry for a slow response.
 > > 
-> > But if the error is specific to a device unit, unloading the module would
-> > result in all units of this device class being disabled, which is most likely
-> > not what we want.
-> > 
+> > So if I understand it right then
+> > `svn mv svn+ssh://svn.sv.gnu.org/grub/trunk/grub svn+ssh://svn.sv.gnu.org/grub/trunk/grub-legacy'
+> > should do it, inclusive saving the history?
+> > I just better ask before trying it out :)
 > 
-> Perhaps this should then be handled on generic code performing the scan?
+> Preserving history is not perfect.  I believe it's impossible to refer
+> to the old revisions by the new names in diff, so one would need to use
+> old paths for the pre-move revisions.  Anyway, "svn mv" is the
+> Subversion way of doing things.  If we are certain that we want to move
+> the repository, it's better to do it early.  It's also better to do it
+> when there are no unmerged branches.
 > 
-> Just give unique error type and just ignore the error (or dump it to
-> screen) and continue to next device/operation.
+> I believe Okuji wanted to use a different naming scheme, that would put
+> "grub2" or "grub-legacy" above trunk.  You may want to check it to avoid
+> moving things twice.
+> 
+> All the above notwithstanding, I'm still skeptical about the whole
+> moving idea based on my experience with other projects.  Repositories
+> are for developers and should be used in the way that minimizes troubles
+> for developers rather than reduces the entry barrier for newbies.
+> 
+> If GRUB2 is moved in any way, I'm not sure I'll be able to keep the git
+> mirror at repo.or.cz up to date.  It doesn't seem that git-svn can deal
+> with it.  I'm going to try to keep is running, but I cannot promise it.
 
-What do you mean generic code?  It's all in ata.mod:
+Perhaps we should just rename the tarball in next release.  The point was to
+send a message down to distributors, not to create an inconvenience for us.
 
-  - grub_ata_initialize () invokes grub_pci_iterate (grub_ata_pciinit)
-
-  - grub_ata_pciinit () runs grub_ata_device_initialize () on a few
-    prospective device units
-
-  - grub_ata_device_initialize () might return with grub_errno != 0
-
-or you mean in grub_ata_pciiinit() ?
+Okuji, what do you think?
 
 -- 
 Robert Millan
