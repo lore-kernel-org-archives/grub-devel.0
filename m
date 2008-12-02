@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L7Ypp-00065D-Rd
-	for mharc-grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:53 -0500
+	id 1L7YyN-0000oR-Mb
+	for mharc-grub-devel@gnu.org; Tue, 02 Dec 2008 12:23:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L7Ypo-000654-KB
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:52 -0500
+	id 1L7YyL-0000oM-Ra
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:23:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L7Ypn-00064q-5x
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:52 -0500
-Received: from [199.232.76.173] (port=60619 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L7Ypn-00064n-0W
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:51 -0500
-Received: from mta-out.inet.fi ([195.156.147.13]:48134 helo=kirsi1.inet.fi)
+	id 1L7YyK-0000oA-GE
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:23:40 -0500
+Received: from [199.232.76.173] (port=51596 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L7YyK-0000o7-BI
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:23:40 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:54222 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1L7Ypm-0004ar-Ji
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:50 -0500
-Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
-	id 48FC5AC901F8D7A7 for grub-devel@gnu.org;
-	Tue, 2 Dec 2008 19:14:44 +0200
-Message-ID: <49356D02.4060201@nic.fi>
-Date: Tue, 02 Dec 2008 19:14:42 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+	(envelope-from <chaac@nic.fi>) id 1L7YyJ-0005J6-Lo
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:23:40 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
+	id 48FC5B8901F952FE for grub-devel@gnu.org;
+	Tue, 2 Dec 2008 19:23:39 +0200
+Message-ID: <49356F19.3060305@nic.fi>
+Date: Tue, 02 Dec 2008 19:23:37 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
 User-Agent: Thunderbird 2.0.0.18 (Windows/20081105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1228150293.7686.9.camel@manoel-laptop> <49341876.6070003@nic.fi>
-	<1228152895.7686.18.camel@manoel-laptop>
-In-Reply-To: <1228152895.7686.18.camel@manoel-laptop>
+References: <2f271b430811291748r4298417ct5d430551ad41dcd0@mail.gmail.com>	<49326B0D.7060501@nic.fi>	<2f271b430812010031y7763f67dh8fecfd1ecb7f1bf3@mail.gmail.com>
+	<2f271b430812020719s56b61665xafdb7771b28b3fe3@mail.gmail.com>
+In-Reply-To: <2f271b430812020719s56b61665xafdb7771b28b3fe3@mail.gmail.com>
 X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] --build-id= none in newer ld versions PowerPC
+Subject: Re: I'm a newb, looking for guidance
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,35 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Dec 2008 17:14:52 -0000
+X-List-Received-Date: Tue, 02 Dec 2008 17:23:42 -0000
 
-Manoel Rebelo Abranches wrote:
-> On Mon, 2008-12-01 at 19:01 +0200, Vesa J=C3=A4=C3=A4skel=C3=A4inen wro=
-te:
->> Manoel Rebelo Abranches wrote:
->>> This patch add --build-id=3Dnone option to newer ld versions when lin=
-king
->>> kernel.elf.
->>> This prevents grub-mkelfimage to behave wrongly.
->>
->>>  if test "x$grub_cv_prog_ld_build_id_none" =3D xyes; then
->>>    MODULE_LDFLAGS=3D"$MODULE_LDFLAGS -Wl,--build-id=3Dnone"
->>> +  PPC_BUILD_ID_FLAG=3D"-Wl,--build-id=3Dnone"
->>>  fi
->>>  ])
->> How about changing that to KERNEL_LDFLAGS? Then one could use it for
->> other purposes if needed?
->=20
-> There is already kernel_elf_LDFLAGS but its used for other architecture=
-s
-> too.
+Jay Sullivan wrote:
+> Okay! I realized now that I would like to install the newest version of
+> grub2 to a USB drive.  Can anyone recommend to me the best way to do this?
+> This seems like a good idea since if it fails to boot, I can easily fallback
+> to my harddrive's bootloader.
+> 
+> I'd like to point out that I'm currently having trouble getting started with
+> grub2 development.  The reason is that I currently have grub-legacy
+> installed to my system, and I can't figure out how to get grub2 working
+> properly and I have a feeling that they are conflicting.  I have downloaded
+> GRUB-1.96, and configured and successfully ran makefile, but if I run
+> make-install will I overwrite grub-legacy? If not, how can I access the
+> grub2 shell?  I've attempted to install it but /usr/local/bin/grub still
+> holds grub-legacy.  Do I chainload core.img? Am I doing this whole thing
+> wrong?  Thanks and I'm sorry if I'm asking stupid questions =)
 
-No no. I mean just KERNEL_LDFLAGS like comparison to MODULE_LDFLAGS. No
-elf or nothing like that. Is there any problem if one provides this
-setting even on x86 if linker recognizes it? (what is being tested
-here). PPC_BUILD_ID_FLAG just sounds too specific.
+These might help you:
+http://grub.enbug.org/TestingOnX86
+http://grub.enbug.org/UseCases/Ubuntu
 
-Isn't EFI also using ELF? I assume this would be beneficial also there.
-
+On first url there is example how to boot grub 2 from grub legacy.
 
 
