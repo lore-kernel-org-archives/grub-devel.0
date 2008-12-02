@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L7YDl-0001hR-2N
-	for mharc-grub-devel@gnu.org; Tue, 02 Dec 2008 11:35:33 -0500
+	id 1L7Ypp-00065D-Rd
+	for mharc-grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L7YDj-0001gt-N5
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 11:35:31 -0500
+	id 1L7Ypo-000654-KB
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L7YDi-0001fd-91
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 11:35:31 -0500
-Received: from [199.232.76.173] (port=43616 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L7YDi-0001fT-6X
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 11:35:30 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:2937)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1L7YDh-0001AP-QB
-	for grub-devel@gnu.org; Tue, 02 Dec 2008 11:35:30 -0500
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 02 Dec 2008 11:35:28 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id EB68634C6D
-	for <grub-devel@gnu.org>; Tue,  2 Dec 2008 11:41:40 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	id 1L7Ypn-00064q-5x
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:52 -0500
+Received: from [199.232.76.173] (port=60619 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L7Ypn-00064n-0W
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:51 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:48134 helo=kirsi1.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1L7Ypm-0004ar-Ji
+	for grub-devel@gnu.org; Tue, 02 Dec 2008 12:14:50 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
+	id 48FC5AC901F8D7A7 for grub-devel@gnu.org;
+	Tue, 2 Dec 2008 19:14:44 +0200
+Message-ID: <49356D02.4060201@nic.fi>
+Date: Tue, 02 Dec 2008 19:14:42 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.18 (Windows/20081105)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1228234160.6267.62.camel@manoel-laptop>
-References: <1228234160.6267.62.camel@manoel-laptop>
-Content-Type: text/plain
-Date: Tue, 02 Dec 2008 11:35:26 -0500
-Message-Id: <1228235726.32248.2.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: device.map
+References: <1228150293.7686.9.camel@manoel-laptop> <49341876.6070003@nic.fi>
+	<1228152895.7686.18.camel@manoel-laptop>
+In-Reply-To: <1228152895.7686.18.camel@manoel-laptop>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] --build-id= none in newer ld versions PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,20 +43,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Dec 2008 16:35:31 -0000
+X-List-Received-Date: Tue, 02 Dec 2008 17:14:52 -0000
 
-On Tue, 2008-12-02 at 14:09 -0200, Manoel Rebelo Abranches wrote:
-> Can someone show me where grub2 uses device.map? I'm having a hard time
-> finding it in source.
+Manoel Rebelo Abranches wrote:
+> On Mon, 2008-12-01 at 19:01 +0200, Vesa J=C3=A4=C3=A4skel=C3=A4inen wro=
+te:
+>> Manoel Rebelo Abranches wrote:
+>>> This patch add --build-id=3Dnone option to newer ld versions when lin=
+king
+>>> kernel.elf.
+>>> This prevents grub-mkelfimage to behave wrongly.
+>>
+>>>  if test "x$grub_cv_prog_ld_build_id_none" =3D xyes; then
+>>>    MODULE_LDFLAGS=3D"$MODULE_LDFLAGS -Wl,--build-id=3Dnone"
+>>> +  PPC_BUILD_ID_FLAG=3D"-Wl,--build-id=3Dnone"
+>>>  fi
+>>>  ])
+>> How about changing that to KERNEL_LDFLAGS? Then one could use it for
+>> other purposes if needed?
+>=20
+> There is already kernel_elf_LDFLAGS but its used for other architecture=
+s
+> too.
 
-include/grub/util/misc.h:
+No no. I mean just KERNEL_LDFLAGS like comparison to MODULE_LDFLAGS. No
+elf or nothing like that. Is there any problem if one provides this
+setting even on x86 if linker recognizes it? (what is being tested
+here). PPC_BUILD_ID_FLAG just sounds too specific.
 
-#define DEFAULT_DEVICE_MAP    DEFAULT_DIRECTORY "/device.map"
+Isn't EFI also using ELF? I assume this would be beneficial also there.
 
-There are several occurrences of DEFAULT_DEVICE_MAP in the code.
-
--- 
-Regards,
-Pavel Roskin
 
 
