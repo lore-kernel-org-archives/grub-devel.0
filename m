@@ -1,51 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L7vsR-0007Fu-Il
-	for mharc-grub-devel@gnu.org; Wed, 03 Dec 2008 12:51:07 -0500
+	id 1L80Gl-0000gK-Sb
+	for mharc-grub-devel@gnu.org; Wed, 03 Dec 2008 17:32:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L7vsQ-0007FU-1N
-	for grub-devel@gnu.org; Wed, 03 Dec 2008 12:51:06 -0500
+	id 1L80Gj-0000gF-Kt
+	for grub-devel@gnu.org; Wed, 03 Dec 2008 17:32:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L7vsN-0007ER-70
-	for grub-devel@gnu.org; Wed, 03 Dec 2008 12:51:04 -0500
-Received: from [199.232.76.173] (port=48700 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L7vsN-0007EO-2I
-	for grub-devel@gnu.org; Wed, 03 Dec 2008 12:51:03 -0500
-Received: from igw2.br.ibm.com ([32.104.18.25]:40114)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1L7vsM-0001Vt-DN
-	for grub-devel@gnu.org; Wed, 03 Dec 2008 12:51:02 -0500
-Received: from d24relay01.br.ibm.com (unknown [9.8.31.16])
-	by igw2.br.ibm.com (Postfix) with ESMTP id CDCF717F713
-	for <grub-devel@gnu.org>; Wed,  3 Dec 2008 14:34:26 -0200 (BRDT)
-Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.18.232.47])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v9.1) with ESMTP id
-	mB3IoXhR3145860
-	for <grub-devel@gnu.org>; Wed, 3 Dec 2008 15:50:33 -0300
-Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
-	by d24av02.br.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	mB3HowO4023635
-	for <grub-devel@gnu.org>; Wed, 3 Dec 2008 15:50:58 -0200
-Received: from [9.18.253.135] (Senigalia-009018253135.br.ibm.com
-	[9.18.253.135])
-	by d24av02.br.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	mB3How2a023603
-	for <grub-devel@gnu.org>; Wed, 3 Dec 2008 15:50:58 -0200
-From: Manoel Rebelo Abranches <mrabran@linux.vnet.ibm.com>
+	id 1L80Gi-0000g3-7z
+	for grub-devel@gnu.org; Wed, 03 Dec 2008 17:32:28 -0500
+Received: from [199.232.76.173] (port=56355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1L80Gi-0000g0-1Y
+	for grub-devel@gnu.org; Wed, 03 Dec 2008 17:32:28 -0500
+Received: from ey-out-1920.google.com ([74.125.78.149]:19828)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <nissarin@gmail.com>) id 1L80Gh-0007qj-GC
+	for grub-devel@gnu.org; Wed, 03 Dec 2008 17:32:27 -0500
+Received: by ey-out-1920.google.com with SMTP id 4so1690650eyg.24
+	for <grub-devel@gnu.org>; Wed, 03 Dec 2008 14:32:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=HSKCyGpo0fHk/MofocZfpFNl9lfLDzB1EqMFCbkWXyk=;
+	b=HRndgBev6SapmWzF6H9s5XUpgZWp6FvrBhfx+3C8nJFSIAKtd05RX7zN56bjTmSIQT
+	zeBTHcZGCBQgc7N63H793r4oZEZqYoolZu5eDfAmc0D7PU1pJ3q6w953J5qey9iv8A9U
+	GWH++HIb7wr1ufb3seqtNL7Ja5JUMvdYAuCrQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=hOyhgHWR8SuvSKvyysZYqMYaTI98igruTT41dn0KBjqucBmwsCBcJULOQxnjAWLOuL
+	kfj2dLCfhwZxD1jfckVIWG7JH5BBwkv3bkgsKAh4jOzm17dJ5Jn66Q8WQM8OJf8ecvI7
+	td/YVz1DukReo7R45E5fA+qWyA0+GDrOdbihI=
+Received: by 10.86.70.3 with SMTP id s3mr8266562fga.78.1228343545121;
+	Wed, 03 Dec 2008 14:32:25 -0800 (PST)
+Received: from ?91.189.141.21? (host-141-21.jkns.pl [91.189.141.21])
+	by mx.google.com with ESMTPS id l12sm5148833fgb.15.2008.12.03.14.32.23
+	(version=SSLv3 cipher=RC4-MD5); Wed, 03 Dec 2008 14:32:24 -0800 (PST)
+Message-ID: <493708F9.4000704@gmail.com>
+Date: Wed, 03 Dec 2008 23:32:25 +0100
+From: Wojciech Pyczak <nissarin@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); pl;
+	rv:1.9.1b1pre) Gecko/20081006 Shredder/3.0a3
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1228325384.4049.22.camel@dv>
-References: <1227556704.7585.2.camel@manoel-laptop>
-	<1227562245.28878.12.camel@dv>  <20081128194041.GC7980@thorin>
-	<1228321247.4049.0.camel@dv>  <1228325384.4049.22.camel@dv>
-Content-Type: text/plain
-Date: Wed, 03 Dec 2008 15:50:06 -0200
-Message-Id: <1228326606.7038.20.camel@manoel-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.1 
+References: <492B500A.8050506@gmail.com>
+	<ca0f59980811241852o7d2dc289i38bbcaee59f6bdf9@mail.gmail.com>
+In-Reply-To: <ca0f59980811241852o7d2dc289i38bbcaee59f6bdf9@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Compilation PowerPC64
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: LVM & RAID10
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,55 +61,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Dec 2008 17:51:06 -0000
+X-List-Received-Date: Wed, 03 Dec 2008 22:32:29 -0000
 
-Hi Pavel. The patch which changes the link address from 0x10000 to
-0x200000 was sent by me.
-there was a overlapping of the load-base used in CHRP/PAPR machines
-0x4000 and the link address of the ELF segments. The address used is the
-same that Yaboot uses but theoretically any address that don't causes
-overlap should work (provide that it also doesn't overlap real-base and
-that there is space to load the kernel).
 
-On Wed, 2008-12-03 at 12:29 -0500, Pavel Roskin wrote:
-> On Wed, 2008-12-03 at 11:20 -0500, Pavel Roskin wrote:
-> 
-> > r1923 has no "out of memory" problem.  r1924 doesn't compile.
-> 
-> I think I understand something now.  "out of memory" is caused by
-> heap_init() inside grub_claim_heap() failing due to memory overlap (by
-> the way, I hate functions inside functions).
-> 
-> In r1923:
-> 
-> _start=0x10000
-> _end=0x23640
-> addr=0x200000
-> (addr + len)=0x3fffff
-> 
-> In r1933:
-> 
-> _start=0x200000
-> _end=0x213658
-> addr=0x200000
-> (addr + len)=0x3fffff
-> 
-> Thus, we have an overlap.  This is caused by r1928.  Changing the link
-> address in conf/powerpc-ieee1275.rmk from 0x200000 to 0x100000 makes
-> _start equal 0x100000 and resolves the "out of memory" problem.
-> 
-> The "addr" variable comes from HEAP_MIN_SIZE, and it's also 0x200000.
-> 
-> I'm testing PowerPC code in qemu, which doesn't provide the memory
-> information, so the problem may not exist on real machines.
-> 
-> If linking at 0x200000 is important, we could allocate heap after _end.
-> 
--- 
-Best Regards,
+>> (...)The only clue I have is
+>> (completly mysterius to me) error message: "We don't support multiple
+>> metadata areas".
+>>      
+>
+> Hi,
+>
+> This error come from lvm, perhaps you can try raid10 first.
+>
+>    
 
-Manoel Abranches <mrabran@linux.vnet.ibm.com>
-IBM Linux Technology Center Brazil
+I played a bit when I had free time and...
+  - I learned to ignore grub error messages :D
+  - RAID10 seems to work OK
+  - LVM @ RAID10 @ single partition (on each disk) results in above 
+error message but if I add small partition (so there are 2 partitions 
+per disk) there is no error. I tried with different number of LVs, 
+different LV names, anything.. could it be some error in grub after all ?
+
+     Anyway even if there is no such error grub doesn't work - it appers 
+that core.img doesn't include LVM module (I tried to specify it 
+manually) or just doesn't install at all, of course grub-setup return 
+some error (unknown root device or something..) but in the other hand I 
+saw the same error with root filesystem on RAID device and it actually 
+worked.
+     There is also another problem: when I installed grub on single HD 
+with LVM module in core.img, I couldn't see any LVM devices in the 
+system (only hdX, mdX..), I saw something similar on some mailing list 
+(debian ?) - removing LVM module then inserting it again fixed that 
+problem, however in my case it didn't worked.
+     I'm thinking about installing grub by hand, i.e. creating core.img 
+and copying it along with boot.img after mbr,  will that work ? (I just 
+want to bypass grub-setup).
+
+>
+> Yes, it should work out of the box, although there is a small catch.
+> If you're using raid5/raid6 and one/two of the disk is missing or
+> corrupted, you need to add module raid5rec/raid6rec using the --module
+> option in grub-install.
+>    
+Just curiosity - why it's in separate modules ?
 
 
 
