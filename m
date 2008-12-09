@@ -1,52 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1L9tG2-000358-GV
-	for mharc-grub-devel@gnu.org; Mon, 08 Dec 2008 22:27:34 -0500
+	id 1LA04H-0004rq-T7
+	for mharc-grub-devel@gnu.org; Tue, 09 Dec 2008 05:43:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1L9tG1-00034l-8N
-	for grub-devel@gnu.org; Mon, 08 Dec 2008 22:27:33 -0500
+	id 1LA04G-0004rZ-41
+	for grub-devel@gnu.org; Tue, 09 Dec 2008 05:43:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1L9tFz-000349-Hu
-	for grub-devel@gnu.org; Mon, 08 Dec 2008 22:27:32 -0500
-Received: from [199.232.76.173] (port=35208 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1L9tFz-000343-BR
-	for grub-devel@gnu.org; Mon, 08 Dec 2008 22:27:31 -0500
-Received: from mail-qy0-f17.google.com ([209.85.221.17]:63474)
+	id 1LA04E-0004rA-C6
+	for grub-devel@gnu.org; Tue, 09 Dec 2008 05:43:51 -0500
+Received: from [199.232.76.173] (port=35067 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LA04E-0004r5-6H
+	for grub-devel@gnu.org; Tue, 09 Dec 2008 05:43:50 -0500
+Received: from ti-out-0910.google.com ([209.85.142.191]:22334)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jdshewey@gmail.com>) id 1L9tFz-0007FO-2S
-	for grub-devel@gnu.org; Mon, 08 Dec 2008 22:27:31 -0500
-Received: by qyk10 with SMTP id 10so1604393qyk.18
-	for <grub-devel@gnu.org>; Mon, 08 Dec 2008 19:27:30 -0800 (PST)
+	(envelope-from <deshpande.varun@gmail.com>) id 1LA04D-0004eq-Hd
+	for grub-devel@gnu.org; Tue, 09 Dec 2008 05:43:50 -0500
+Received: by ti-out-0910.google.com with SMTP id u5so1108067tia.10
+	for <grub-devel@gnu.org>; Tue, 09 Dec 2008 02:43:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:mime-version:content-class
-	:subject:date:importance:x-priority:to:content-transfer-encoding
-	:content-type:from:message-id;
-	bh=UhCtz3rVy2dt7szLB+7KgRCcc8Y67Us4Xpzdo9twMD4=;
-	b=Dh3GsLBXzO786LWezOhdq8wxaG34XP62hV+5Quhy6JJ/We+MVsusKeOWYaCQIqtREv
-	J0LcRY0JfTQKJjc5LAazDmg3OmlSPk7NUJipe/PVunfOZNn137LdN/DNAfopfmWJs8Q/
-	4LcqntJ7hG5GDErWxvAXv1PvaJUNLL45fYx4g=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=DNuifxZCqpF5lhQApQx78zDvE0Tx1qBwFizsRgEG6GQ=;
+	b=ODHMCon2Mr1Mw+GhTAj33WhTr7aPODy/wZX0DH+K9ITgtm/QGrI1KgYMYv6aFWnfkv
+	FR34LNQh9w5Hf7/jsauMNNTG7hK9iPytl9UPXt7wgt7dsVjT9+O9dWcyUPUSkG+T3OPt
+	LTwVxzZd3gZOJI30pWbP5xCSJ4EQKdDEwjLrw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:content-class:subject:date:importance:x-priority:to
-	:content-transfer-encoding:content-type:from:message-id;
-	b=A8ggBqNLifIqvleUwM/jadSj2c0um5jl9cx0HOUjA451tpXK6uOU3P4esaARjXLL0A
-	qWObDmo3CFbKEUy2stONsKU4bRhf40YSxC4WEyMe9KYhtnkn6FQKVZHcIKxKgpEYr2Lm
-	T/WnlAdrbABEQ0a6geIARO596vo7BInUyUTvc=
-Received: by 10.214.243.20 with SMTP id q20mr3230647qah.361.1228793250244;
-	Mon, 08 Dec 2008 19:27:30 -0800 (PST)
-Received: from Inbox (68-244-36-244.pools.spcsdns.net [68.244.36.244])
-	by mx.google.com with ESMTPS id 4sm1134863yxj.7.2008.12.08.19.27.27
-	(version=SSLv3 cipher=RC4-MD5); Mon, 08 Dec 2008 19:27:28 -0800 (PST)
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=W/GSz17ODHa5gEOvalrkNJ+rKeevb7Cx1BcqSMyOAeR6Z2AwKXfiUV/vjJ88kvX2Me
+	0pktU+c1bIIoE790HI1sUXy4M6SdZu1VogDsD2NnR/RsLIg0eyRtDz/kC6T/F0fhvlqp
+	XnqjWywVeMcoUBZtSiTQUZVLgqQ1+LThexv6o=
+Received: by 10.110.20.15 with SMTP id 15mr5543163tit.8.1228819426321;
+	Tue, 09 Dec 2008 02:43:46 -0800 (PST)
+Received: by 10.110.57.16 with HTTP; Tue, 9 Dec 2008 02:43:46 -0800 (PST)
+Message-ID: <42f2dd0b0812090243h49cade49u481b35c18a19f873@mail.gmail.com>
+Date: Tue, 9 Dec 2008 16:13:46 +0530
+From: "Varun Deshpande" <deshpande.varun@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-content-class: 
-Date: Mon, 8 Dec 2008 22:27:41 -0500
-Importance: normal
-X-Priority: 3
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="iso-8859-1"
-From: James Shewey <jdshewey@gmail.com>
-Message-ID: <493de5a0.4403be0a.3a5f.0392@mx.google.com>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_93133_15335250.1228819426302"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: RE: configure fail for grub
+Subject: Contribution to Grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,65 +52,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Dec 2008 03:27:33 -0000
+X-List-Received-Date: Tue, 09 Dec 2008 10:43:52 -0000
 
-This might be good to include in the wiki...
+------=_Part_93133_15335250.1228819426302
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
------Original Message-----
-From: Viswesh S <viswesh_vichu@yahoo.com>
-Sent: Monday, December 08, 2008 9:37 PM
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: configure fail for grub
-
-=0A=
-=0A=
-=0A=
-=0A=
------ Original Message ----=0A=
-> From: Pavel Roskin <proski@gnu.org>=0A=
-> To: The development of GRUB 2 <grub-devel@gnu.org>=0A=
-> Sent: Tuesday, 9 December, 2008 6:22:36 AM=0A=
-> Subject: RE: configure fail for grub=0A=
-> =0A=
-> On Mon, 2008-12-08 at 07:39 -0500, James Shewey wrote:=0A=
-> =0A=
-> > When I configure grub-1.96, I got following error message:=0A=
-> > =0A=
-> > configure: error: neither start nor _start is defined=0A=
-> > =0A=
-> > Could anybody give me some ideas for it?=0A=
-> =0A=
-> This happens if tools for 32-bit compilation are not available.=0A=
-> Compiling on x86_64 defaults to 32-bit PC platform.=A0 It's possible to=
-=0A=
-> compile for 64-bit EFI platform by specifying:=0A=
-> =0A=
-> ./configure --with-platform=3Defi=0A=
-> =0A=
-> -- =0A=
-> Regards,=0A=
-> Pavel Roskin=0A=
-> =0A=
-> =0A=
-=0A=
-Hi,=0A=
-=0A=
-As mentioned above, it is because of the 32 bit compilation tools not avail=
-able.I have faced the same problem in which my compiler was gcc-4.2.1 and t=
-o compile this I installed gcc-3.4.3 and made the CC point to the proper co=
-mpiler and it worked.=0A=
-=0A=
-Viswesh=0A=
-=0A=
-=0A=
-      Connect with friends all over the world. Get Yahoo! India Messenger a=
-t http://in.messenger.yahoo.com/?wm=3Dn/
+hi
+     I am interested to contribute something in open source. I would like to
+contribute something for grub. I downloaded source code of grub-1.96 & in
+TODO file i got this mail id.
+     I am very much familiar with C, C++, python, perl.
+     I am completed my BE Computer from Pune University & working with
+Marshall IT Services. This is my first time to work for open source & i love
+to contribute for gruub
 
 
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
+-- 
+Thanks
+VARUN DESHPANDE.
+" A proud GNU\Linux User "
+Reg Linux User #456312
 
+When You wish upon a star
+makes no different who you are
+Anything your haeart desire
+will come true
+
+------=_Part_93133_15335250.1228819426302
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+hi<br>&nbsp;&nbsp;&nbsp;&nbsp; I am interested to contribute something in open source. I would like to contribute something for grub. I downloaded source code of grub-1.96 &amp; in TODO file i got this mail id. <br>&nbsp;&nbsp;&nbsp;&nbsp; I am very much familiar with C, C++, python, perl.<br>
+&nbsp;&nbsp;&nbsp;&nbsp; I am completed my BE Computer from Pune University &amp; working with Marshall IT Services. This is my first time to work for open source &amp; i love to contribute for gruub<br><br clear="all"><br>-- <br>Thanks<br>VARUN DESHPANDE.<br>
+&quot; A proud GNU\Linux User &quot;<br> Reg Linux User #456312<br><br>When You wish upon a star <br>makes no different who you are <br>Anything your haeart desire <br>will come true<br><br>
+
+------=_Part_93133_15335250.1228819426302--
 
 
