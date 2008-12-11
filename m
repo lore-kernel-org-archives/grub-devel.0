@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LAP11-0001rZ-Jd
-	for mharc-grub-devel@gnu.org; Wed, 10 Dec 2008 08:22:11 -0500
+	id 1LAcN7-0002Sl-NG
+	for mharc-grub-devel@gnu.org; Wed, 10 Dec 2008 22:37:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LAP0w-0001pM-2h
-	for grub-devel@gnu.org; Wed, 10 Dec 2008 08:22:06 -0500
+	id 1LAcN5-0002Pa-TJ
+	for grub-devel@gnu.org; Wed, 10 Dec 2008 22:37:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LAP0t-0001oN-TR
-	for grub-devel@gnu.org; Wed, 10 Dec 2008 08:22:05 -0500
-Received: from [199.232.76.173] (port=45327 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LAP0s-0001o4-7R
-	for grub-devel@gnu.org; Wed, 10 Dec 2008 08:22:03 -0500
-Received: from rv-out-0708.google.com ([209.85.198.242]:6606)
+	id 1LAcN4-0002NS-Mt
+	for grub-devel@gnu.org; Wed, 10 Dec 2008 22:37:51 -0500
+Received: from [199.232.76.173] (port=46402 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LAcN4-0002NF-KG
+	for grub-devel@gnu.org; Wed, 10 Dec 2008 22:37:50 -0500
+Received: from ti-out-0910.google.com ([209.85.142.185]:1787)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1LAP0r-0000eG-Pq
-	for grub-devel@gnu.org; Wed, 10 Dec 2008 08:22:02 -0500
-Received: by rv-out-0708.google.com with SMTP id k29so491068rvb.6
-	for <grub-devel@gnu.org>; Wed, 10 Dec 2008 05:22:00 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1LAcN4-0006gE-6t
+	for grub-devel@gnu.org; Wed, 10 Dec 2008 22:37:50 -0500
+Received: by ti-out-0910.google.com with SMTP id u5so514408tia.10
+	for <grub-devel@gnu.org>; Wed, 10 Dec 2008 19:37:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:sender
-	:to:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references
-	:x-google-sender-auth;
-	bh=p9tFeYikmHeT2M894uux+I6crWJgnk+Nexu5F/Z8CxE=;
-	b=nZQdAb6u9tOrH7ZYh8bi4MlH9u5eriHL9vRMFRBfn44WDseBwCKdVcN0FDHZJBRRyD
-	y6aYrgFTkZH4R5s33H0DFkvaG/KK94U4+Y67QW1Id3Lbo/4HLfdm97MAFemrBpwNikoQ
-	Iptr9SNfVkE18uqsGCD5pMm5R/o/LK7DgSrwY=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=aNSTUhyBQuu8yeq4OJvXYod13WN5nQbmvYKS9jhl2jc=;
+	b=p+rIkNt1XGuqcdTDafUGerMo52QBeAA4qw5Ed2m8OaRFJN8HRKLUHtL+UbXQtYXf0C
+	cTPj3mz4ewNUhynBLvWCoxvCOU3roiXSD9EOTGY64DoOzWD/jdcj8VZmB8sOBb4Egq91
+	NhZ3WY+UBcBCQdBvNjo1/U3K2V2Nge7VzOFpU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:sender:to:subject:in-reply-to:mime-version
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
-	:references:x-google-sender-auth;
-	b=e96x/KtwjWrR/bZjDTvLAmun159Hw+eSsKshe+BmcRDQ1B9N5qd31P33X0YAAwLIdx
-	/evq7nRQdJDly7OR0p6PeTZteE9DqRmG/v87bX806WqRl3RZseLt+Dan5luYYKDXOdTf
-	RtuuWeLSfoz9z+lxV9GXlsUGU+T5LnVNFVo/I=
-Received: by 10.140.170.21 with SMTP id s21mr657976rve.205.1228915320576;
-	Wed, 10 Dec 2008 05:22:00 -0800 (PST)
-Received: by 10.141.97.10 with HTTP; Wed, 10 Dec 2008 05:22:00 -0800 (PST)
-Message-ID: <a5d587fb0812100522r485178b1y741a03e1e08494dc@mail.gmail.com>
-Date: Wed, 10 Dec 2008 14:22:00 +0100
-From: "Michal Suchanek" <hramrach@centrum.cz>
-Sender: hramrach@gmail.com
+	:references;
+	b=cbSL90NtKc1pZWMAZXwPV9dt3dyGi1tsg/hZUaPXtnGGmwlKYJLRNvFj1CUoBncC0s
+	zBBkV9H26Ky4qehTs51EoqVSlo1fSFkZxO7geKeSrUsyzYko8ypyQNNEGrTYfqVsFJl6
+	xILH8Cb4BO86ilRTyb07wWbqtRF0iIdiVi41U=
+Received: by 10.110.53.19 with SMTP id b19mr3034816tia.38.1228966666982;
+	Wed, 10 Dec 2008 19:37:46 -0800 (PST)
+Received: by 10.110.20.10 with HTTP; Wed, 10 Dec 2008 19:37:46 -0800 (PST)
+Message-ID: <ca0f59980812101937g16ef5452mf634d80af6fef2a2@mail.gmail.com>
+Date: Thu, 11 Dec 2008 11:37:46 +0800
+From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48f46e890812100416p4e2be781ne958523dd8de21f3@mail.gmail.com>
+In-Reply-To: <309a0db40812090823k182369c1m4957c32c1b23b231@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <493f0395.0610c00a.3cf5.2ea4@mx.google.com>
-	<48f46e890812100416p4e2be781ne958523dd8de21f3@mail.gmail.com>
-X-Google-Sender-Auth: 8391e470bdff898c
+References: <309a0db40812090823k182369c1m4957c32c1b23b231@mail.gmail.com>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB2 on efi32 - Apple Mac Mini
+Subject: Re: [PATCH] Fix for PXE module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,58 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Dec 2008 13:22:07 -0000
+X-List-Received-Date: Thu, 11 Dec 2008 03:37:52 -0000
 
-2008/12/10 peter cros <pxwpxw8@gmail.com>:
-> My current preferred bootloader is SVN version 1913 grub2.efi here on an
-> Apple MacBook2,1. running Macosx10.4 and Ubuntu810 i386 32bit kernel (2.6.27
-> kernel), together with rEFIt 0.12 (but also used standalone).
+On Wed, Dec 10, 2008 at 12:23 AM, Alex Smith <alex@alex-smith.me.uk> wrote:
+> Hi,
 >
-> The amd64 kernel loaded but failed to complete initialization.
+> A while ago I submitted a bug to the GRUB bugtracker with a patch
+> attached to fix the PXE module
+> (https://savannah.gnu.org/bugs/index.php?24661). It doesn't seem to
+> have been noticed so I'm submitting it here too.
 >
-> Glad to know grub.efi still runs on the mini.
+> The PXE TFTP API only allows one open connection at any one time. The
+> PXE module in GRUB2 has code to handle this in some places, but in
+> other places (grub_pxefs_open and grub_pxefs_close) it is not handled,
+> causing errors. For example, when I try to insert the multiboot module
+> from PXE, that wants to insert the _multiboot module, resulting in the
+> PXE call failing because 2 connections are being made.
 >
-> To date I have not seen any reports of running on later MacBook versions.
-> and the apple efi refused to load grub.efi on a macbook3,1. I have been
-> trying to get Ubuntu forum people to test on other macs.
->
-> I can comment on some of the issues  mentioned.
->
-> The rEFIt blesser resets to bless rEFIt on exit from Macosx.
-> The explanation for this is on the rEFIt site.
->
-> rEFIt has a case problem. The efi directory, containing grub.efi and
-> refit.efi, needs to be upper case 'EFI' not 'efi', rEFIt confuses the case
-> in the prefix passed to grub, hence loss of the grub.cfg menu.
->
-> The failure to boot legacy bios may be associated with loss of MBR sector
-> partitioning table (happens with the ubuntu linux parted partitioner for
-> GPT/MBR disks). Check by a hexdump of the MBR sector.
+> I've attached a patch which handles this properly in grub_pxefs_open()
+> and grub_pxefs_close(). With these changes made I can successfully
+> load GRUB2 from PXE, and boot a kernel.
 
-yes, I will look at the rEFIt and MBR, thanks.
+Hi,
 
->
-> I can't get grub.efi to load rEFIt using chainloader, but I don't want to do
-> that.
->
-> I find considerable advantage over grub-pc is separate installation, off the
-> linuix file system, and off the disk MBR sector, plus external drive
-> bootability. Requirement to disable accelerated graphics is a stopper for
-> some people. Pity it doesn't work on more macs.
->
+Thanks for the patch. It looks good to me, would you please add the
+changelog entry so that I can commit it to svn ?
 
-Acceleration works fine for me. The VESA framebuffer has weird colours
-(from the very start) but the X server runs fine (it locks up from
-time to time but that happens on other systems as well so it's
-probably unrelated to not having a BIOS). Also the X server would not
-run without agp driver at least (unless I would run on top of the
-broken VESA fb).
-
-Speaking of removable devices .. it seems that the CD-rom if inserted
-becomes hd0 which breaks my grub config.
-
-Thanks
-
-Michal
+-- 
+Bean
 
 
