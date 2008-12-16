@@ -1,36 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LCHBa-0004HK-6r
-	for mharc-grub-devel@gnu.org; Mon, 15 Dec 2008 12:24:50 -0500
+	id 1LCb3v-0008LO-9j
+	for mharc-grub-devel@gnu.org; Tue, 16 Dec 2008 09:38:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LCHBX-0004Dz-96
-	for grub-devel@gnu.org; Mon, 15 Dec 2008 12:24:47 -0500
+	id 1LCb3s-0008IJ-40
+	for grub-devel@gnu.org; Tue, 16 Dec 2008 09:38:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LCHBT-00048h-SZ
-	for grub-devel@gnu.org; Mon, 15 Dec 2008 12:24:46 -0500
-Received: from [199.232.76.173] (port=42420 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LCHBT-00048O-6m
-	for grub-devel@gnu.org; Mon, 15 Dec 2008 12:24:43 -0500
-Received: from web42108.mail.mud.yahoo.com ([209.191.86.241]:21342)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <mr_hyro@yahoo.com>) id 1LCHBS-0007HU-Jn
-	for grub-devel@gnu.org; Mon, 15 Dec 2008 12:24:43 -0500
-Received: (qmail 89814 invoked by uid 60001); 15 Dec 2008 17:24:41 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type:Message-ID;
-	b=UC/83NeRlyHs0YRj3tI9Fr1VHRnCpF/KlUGuNXcPGUW9jhP/yShJv/9pBcakZ8Oc9cZiqm7bVE2PFEd+nFoPk7hNRHRDLoUdHshv1jYA0X2uamdueu0FpxxOjJgZb4GKbwWljv19JZkQX00BCYkWKNkozeIdbaWeyig6SYKhVDQ=;
-X-YMail-OSG: 347hxcAVM1kWJT82AfLu6h2YBULD30pfjNYrCih1qs1t6TCEKKPxppXIEaSQWxP.g_rId1Y23ffYezdk59naQjnMdfFJKSa9z_HNeHTxLGVLGMHwFpfy7Me692xHOKI80nYv_ZyIRD3pXBGMl4ld33KXu066uJVNUXbRYEx4slmWB.EYYKcGgceBCYD7rF_q1BtvNqHvmO1JBZiFLJDLvRcyHsuW
-Received: from [75.147.75.137] by web42108.mail.mud.yahoo.com via HTTP;
-	Mon, 15 Dec 2008 09:24:41 PST
-X-Mailer: YahooMailWebService/0.7.260.1
-Date: Mon, 15 Dec 2008 09:24:41 -0800 (PST)
-From: Andrey Shuvikov <mr_hyro@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20081214011222.GD25952@thorin>
+	id 1LCb3q-0008Gw-FV
+	for grub-devel@gnu.org; Tue, 16 Dec 2008 09:38:11 -0500
+Received: from [199.232.76.173] (port=51552 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LCb3q-0008Gf-33
+	for grub-devel@gnu.org; Tue, 16 Dec 2008 09:38:10 -0500
+Received: from mail-bw0-f12.google.com ([209.85.218.12]:53795)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LCb3p-000267-KE
+	for grub-devel@gnu.org; Tue, 16 Dec 2008 09:38:09 -0500
+Received: by bwz5 with SMTP id 5so6848002bwz.18
+	for <grub-devel@gnu.org>; Tue, 16 Dec 2008 06:38:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=RLfZ99ZyRPzRniyd11u/GldGb8Y58f/7UO6dlZac720=;
+	b=mHBXESxIV+HJYwovA9cfc/laqhsMAX8uxhE8qsODqjMvxvPoDvhTCVzClM+CBe/A4G
+	jNbEeGWBD6bJUZqnNnNkl9mEjSnjjJ4aTV9fDazr5r5pLSCY0FO2AkK7u3HukjB5MQLS
+	/5CGJhjo+9awETohkeOY9l63ol6eOV7KO9UPA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=aSUEc/8j7zTlGEsDsGwYk3O3epNsgJh1RfsWqa3ikV7rizKUD7kZGn0458bNVIo74b
+	Trce0tQC0iuxRDjXIpwfNrZW5RPZ4lF8YZPbJ4YV6vvxFKeXXAmgAibArTpSGvG8+kz7
+	VMwtbF7RyNdWa57LyYqnvdTyDGJS2DOILZugg=
+Received: by 10.223.113.83 with SMTP id z19mr7949389fap.74.1229438087839;
+	Tue, 16 Dec 2008 06:34:47 -0800 (PST)
+Received: from ?129.132.210.114? (vpn-global-dhcp3-114.ethz.ch
+	[129.132.210.114])
+	by mx.google.com with ESMTPS id y15sm2788947fkd.27.2008.12.16.06.34.45
+	(version=SSLv3 cipher=RC4-MD5); Tue, 16 Dec 2008 06:34:46 -0800 (PST)
+Message-ID: <4947BC85.3070007@gmail.com>
+Date: Tue, 16 Dec 2008 15:34:45 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.18 (X11/20081125)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="0-649758807-1229361881=:88883"
-Message-ID: <163071.88883.qm@web42108.mail.mud.yahoo.com>
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: stat for FreeBSD
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48BD4C52.6040308@gmail.com>	<1220367299.23879.15.camel@localhost>	<48BD62BE.7090507@gmail.com>	<1220373059.23879.25.camel@localhost>	<48BD8847.9030502@gmail.com>	<1220386216.23879.55.camel@localhost>	<48BDBC96.3010602@gmail.com>	<1220398682.23879.70.camel@localhost>	<48BEC43A.1000309@nic.fi>	<48BECDDD.5040502@gmail.com>	<48BECF2A.4080703@nic.fi>	<1220566576.8537.5.camel@localhost>	<48C15AAF.1090007@gmail.com>	<48C58175.1010102@nic.fi>	<1220904693.13372.1.camel@localhost>	<48C58A35.3040409@nic.fi>	<1220907542.13372.5.camel@localhost>	<494661B3.4080402@gmail.com>
+	<494688C1.50909@nic.fi>
+In-Reply-To: <494688C1.50909@nic.fi>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Move kern/loader.c to boot.mod and add preboot_support
+ (was Re: Sendkey patch)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,47 +62,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Dec 2008 17:24:47 -0000
+X-List-Received-Date: Tue, 16 Dec 2008 14:38:12 -0000
 
---0-649758807-1229361881=:88883
-Content-Type: text/plain; charset=us-ascii
-
-I don't have much experience developing under FreeBSD but this call taken from the fdisk source code seems to work (see attachment also):
-
-error = ioctl(fd, DIOCGMEDIASIZE, &size);
-
-Thanks,
-Andrey
-
-
---- On Sat, 12/13/08, Robert Millan <rmh@aybabtu.com> wrote:
-
-> From: Robert Millan <rmh@aybabtu.com>
-> Subject: Re: stat for FreeBSD
-> To: "The development of GRUB 2" <grub-devel@gnu.org>
-> Date: Saturday, December 13, 2008, 8:12 PM
-> On Tue, Dec 09, 2008 at 03:26:28PM -0800, Andrey Shuvikov
-> wrote:
-> > Hello,
-> > 
-> > I tried to compile Grub2 under FreeBSD, it compiles
-> but doesn't work (grub-setup). The problem seems to be
-> in the stat() call, which is used to determine disk size.
-> The call returns 0 for st_size, and grub-setup complains for
-> "Read out of range". Is it a known issue? Is there
-> a way to use Grub2 under FreeBSD?
+I did. The discussion seems to simply have died out without any official 
+response
+Thanks
+Vladimir 'phcoder' Serbinenko
+Vesa Jääskeläinen wrote:
+> phcoder wrote:
+>> Hello,all. I was busy studying so wasn't watching the list. Is there a
+>> particular reason why my patch still isn't incorporated?
 > 
-> Do you know how to obtain the disk size on FreeBSD ?
+> Perhaps we didn't like the move of loader/boot core functionality out of
+> kernel?
 > 
-> -- 
-> Robert Millan
+> And I do not remember you describing in detail about interfaces and
+> functional design of your idea.
 > 
->   The DRM opt-in fallacy: "Your data belongs to us. We
-> will decide when (and
->   how) you may access your data; but nobody's
-> threatening your freedom: we
->   still allow you to remove your data and not access it at
-> all."
+> Tip: use threaded view to browse messages.
+> 
 > 
 > 
 > _______________________________________________
@@ -91,26 +88,5 @@ Andrey
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
-
-      
---0-649758807-1229361881=:88883
-Content-Type: application/octet-stream; name="getsize.c"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="getsize.c"
-
-I2luY2x1ZGUgPGZjbnRsLmg+DQojaW5jbHVkZSA8c3RkaW8uaD4NCiNpbmNs
-dWRlIDxzeXMvaW9jdGwuaD4NCiNpbmNsdWRlIDxzeXMvZGlzay5oPg0KDQpp
-bnQgbWFpbihpbnQgYXJnYywgY2hhciAqIGFyZ3ZbXSkgew0KICBvZmZfdCBz
-aXplOw0KICBpbnQgICBlcnJvcjsNCiAgaW50ICAgZmQ7DQoNCiAgaWYgKGFy
-Z2MgIT0gMikgew0KICAgIHByaW50ZigiVXNhZ2U6IGdldHNpemUgPGRldmlj
-ZT5cbiIpOw0KICAgIHJldHVybiAxOw0KICB9DQoNCiAgZmQgPSBvcGVuKGFy
-Z3ZbMV0sIE9fUkRPTkxZKTsNCiAgaWYgKGZkID09IC0xKSB7DQogICAgcGVy
-cm9yKCJvcGVuIik7DQogICAgcmV0dXJuIC0xOw0KICB9DQoNCiAgZXJyb3Ig
-PSBpb2N0bChmZCwgRElPQ0dNRURJQVNJWkUsICZzaXplKTsNCiAgaWYgKGVy
-cm9yID09IC0xKSB7DQogICAgcGVycm9yKCJpb2N0bCIpOw0KICB9IGVsc2Ug
-ew0KICAgIHByaW50ZigiU2l6ZTogJWxsZFxuIiwgc2l6ZSk7DQogIH0NCiAN
-CiAgY2xvc2UoZmQpOw0KICByZXR1cm4gMDsNCn0NCg==
-
---0-649758807-1229361881=:88883--
 
 
