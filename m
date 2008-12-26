@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LGIyw-0001Ss-0Z
-	for mharc-grub-devel@gnu.org; Fri, 26 Dec 2008 15:08:26 -0500
+	id 1LGJW7-0007IA-7v
+	for mharc-grub-devel@gnu.org; Fri, 26 Dec 2008 15:42:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LGIyt-0001PU-Rn
-	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:08:23 -0500
+	id 1LGJW5-0007Ha-7y
+	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:42:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LGIys-0001OW-CW
-	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:08:23 -0500
-Received: from [199.232.76.173] (port=44332 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LGIys-0001OT-7Q
-	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:08:22 -0500
-Received: from sd-green-bigip-83.dreamhost.com ([208.97.132.83]:49760
-	helo=homiemail-a2.g.dreamhost.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jidanni@jidanni.org>) id 1LGIyr-00034G-SS
-	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:08:22 -0500
-Received: from jidanni.org (122-127-32-218.dynamic.hinet.net [122.127.32.218])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by homiemail-a2.g.dreamhost.com (Postfix) with ESMTP id A5807D272F
-	for <grub-devel@gnu.org>; Fri, 26 Dec 2008 12:08:20 -0800 (PST)
-To: grub-devel@gnu.org
-References: <87k5c9h7dq.fsf@jidanni.org>
-From: jidanni@jidanni.org
-Date: Sat, 27 Dec 2008 04:08:18 +0800
-Message-ID: <87wsdmu2bx.fsf_-_@jidanni.org>
+	id 1LGJW4-0007HO-CX
+	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:42:40 -0500
+Received: from [199.232.76.173] (port=58393 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LGJW4-0007HL-AE
+	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:42:40 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:37112
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1LGJW3-00005Z-P9
+	for grub-devel@gnu.org; Fri, 26 Dec 2008 15:42:40 -0500
+Received: from pinux (unknown [192.168.0.78])
+	by mail.pina.cat (Postfix) with ESMTP id B195F288F30C3
+	for <grub-devel@gnu.org>; Fri, 26 Dec 2008 21:42:36 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 4B70D77B2; Fri, 26 Dec 2008 21:42:36 +0100 (CET)
+Date: Fri, 26 Dec 2008 21:42:36 +0100
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20081226204236.GA16297@pina.cat>
+References: <87bpxru9w3.fsf@jidanni.org> <87eizu21o0.fsf_-_@jidanni.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: [PATCH] grub-install message should mention --recheck
+Content-Disposition: inline
+In-Reply-To: <87eizu21o0.fsf_-_@jidanni.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [semi-PATCH] grub.texi: emergency booting without root passwd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,25 +43,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Dec 2008 20:08:24 -0000
+X-List-Received-Date: Fri, 26 Dec 2008 20:42:41 -0000
 
-*** grub-installORIG.in	2008-12-27 02:43:09.000000000 +0800
---- grub-install.in	2008-12-27 04:06:02.000000000 +0800
-***************
-*** 304,310 ****
-  # Prompt the user to check if the device map is correct.
-! echo "Installation finished. No error reported."
-! echo "This is the contents of the device map $device_map."
-! echo "Check if this is correct or not. If any of the lines is incorrect,"
-! echo "fix it and re-run the script \`grub-install'."
-! echo
-  
---- 304,310 ----
-  # Prompt the user to check if the device map is correct.
-! cat <<EOF
-! Installation finished. No error reported. These are the contents of
-! the device map $device_map. If any of the lines are incorrect, fix it
-! and/or re-run grub-install [--recheck].
-! EOF
+
+Hello,
+
+(I'm not Grub expert)
+
+On Dec/27/2008, jidanni@jidanni.org wrote:
+> Please add this somewhere you feel comfortable with in grub.texi.
+> 
+> I looked, but cannot find the right place.
+> 
+> Thank you.
+> 
+> @Chapter Tips
+> @node Forgot the root password
+> One place when grub can come in very handy is when one forgot the root
+> password, and hence cannot boot or even shutdown the system. Use
+> @example
+> linux	/boot/vmlinuz-... root=... rw init=/bin/sh
+> initrd	/boot/initrd.img-...
+> @end example
+> The key is the "rw init=/bin/sh". (And after editing /etc/passwd to change
+> root's :x: to ::, be sure not to just exit the shell, but hit
+> CTRL-ALT-DEL, else one has to push the reset button.)
+
+and I think that better type "sync" to synchronize the buffers.
+
+Also, I'm not sure if this should be in the Grub "Chapter Tips" (because
+it's half Grub related, half Linux related) (so, maybe would be
+useful but I wonder if it's the correct place)
+
+What other people thinks?
+
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
