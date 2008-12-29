@@ -1,49 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LHMnR-0004i9-7B
-	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2008 13:24:57 -0500
+	id 1LHNJH-0002kG-1H
+	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2008 13:57:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LHMnQ-0004i4-0e
-	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:24:56 -0500
+	id 1LHNJF-0002k8-7C
+	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:57:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LHMnN-0004hs-KC
-	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:24:54 -0500
-Received: from [199.232.76.173] (port=45625 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LHMnN-0004hp-FE
-	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:24:53 -0500
-Received: from mail-ew0-f13.google.com ([209.85.219.13]:35439)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <luis.ontanon@gmail.com>) id 1LHMnN-0003dD-41
-	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:24:53 -0500
-Received: by ewy6 with SMTP id 6so5415742ewy.18
-	for <grub-devel@gnu.org>; Mon, 29 Dec 2008 10:24:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:sender
-	:to:subject:mime-version:content-type:x-google-sender-auth;
-	bh=DfV84fPRePHzzSgHCFFOVRAoqv7EGIDpBIgtqByz9J4=;
-	b=t4G1+U6N1Rxj5RFb7sU5X0IHJ1E2heWAUIUGq8etZRVMpr9qGm6NbQx1zXsVg0DRdg
-	u26AdMLeWEhtUs8r0Eat4gR8mZPKhL+IRSQ3U4KWa82MgOz2zZAeqUXCLHWAQy4LH7dz
-	HcvVBCnXVPtuO1AO2vaXehlNHYRL8mARu7OaA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:sender:to:subject:mime-version:content-type
-	:x-google-sender-auth;
-	b=gkwFrBOh6nk6+MNc4lEa/awF6/gnKhastpCcveL81s+sghHJwiX5u4vBs8AumVCR/C
-	1tAsMqpLz+o2MUXmx/Ef3rgabWREwZ6cuwn3FHSmDg3YMneAzaSvenDhex8aUnAFRiHI
-	tzYncZzyiUN7cVpC5jigKDJd8cDsN4vlCUnrE=
-Received: by 10.210.35.10 with SMTP id i10mr14302849ebi.46.1230575090867;
-	Mon, 29 Dec 2008 10:24:50 -0800 (PST)
-Received: by 10.210.109.4 with HTTP; Mon, 29 Dec 2008 10:24:50 -0800 (PST)
-Message-ID: <f20d86b70812291024p2e759b03qad349b6a5a64ebfa@mail.gmail.com>
-Date: Mon, 29 Dec 2008 19:24:50 +0100
-From: "Luis EG Ontanon" <luis@ontanon.org>
-Sender: luis.ontanon@gmail.com
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_51811_14142514.1230575090858"
-X-Google-Sender-Auth: 02a4787df00c7c41
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: How do I read data from CMOS and pass it as a parameter to the
-	kernel?
+	id 1LHNJD-0002jv-Hr
+	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:57:48 -0500
+Received: from [199.232.76.173] (port=50987 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LHNJD-0002js-Er
+	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:57:47 -0500
+Received: from gateway05.websitewelcome.com ([64.5.50.2]:40819)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LHNJC-0006g4-TY
+	for grub-devel@gnu.org; Mon, 29 Dec 2008 13:57:47 -0500
+Received: (qmail 23103 invoked from network); 29 Dec 2008 19:13:43 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway05.websitewelcome.com with SMTP; 29 Dec 2008 19:13:43 -0000
+Received: from c-67-185-177-95.hsd1.wa.comcast.net ([67.185.177.95]:44053
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1LHNJ8-0001Ti-6h; Mon, 29 Dec 2008 12:57:42 -0600
+Date: Mon, 29 Dec 2008 10:57:38 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20081229105738.22ec18f0@gibibit.com>
+In-Reply-To: <60061.66816.qm@web90308.mail.mud.yahoo.com>
+References: <60061.66816.qm@web90308.mail.mud.yahoo.com>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.5; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/yE2ojHfxLV7WP3aNNI0ksnj";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: sky_knight02@yahoo.com
+Subject: Re: Grub memory usages help
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,38 +53,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Dec 2008 18:24:56 -0000
+X-List-Received-Date: Mon, 29 Dec 2008 18:57:49 -0000
 
-------=_Part_51811_14142514.1230575090858
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+--Sig_/yE2ojHfxLV7WP3aNNI0ksnj
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-Hi folks,
+On Mon, 29 Dec 2008 09:38:05 -0800 (PST)
+sky knight <sky_knight02@yahoo.com> wrote:
 
-In order to have the kernel knowing how to load an fsimage I need to read
-some data from the cmos (I know how to do this in C) and then pass it to the
-kernel as a parameter.
+> HICan any one point me where should i look for grub memory usage
+> details in source?and could any one point me how to make GRUB GFX
+> theme.Welkin
 
-What do I have to read to become aware where/what to modify in order to
-archieve my goal.
+Memory usage details?  Can you elaborate?  Do you mean "how to allocate
+memory on the heap", or how to determine the amount of memory used by
+GRUB at runtime?
 
-Thanks,
+As for how to create a graphical menu theme:
 
-\Lego
+Example themes
+  Screenshots: <http://grub.gibibit.com/Themes>;
+  Theme source archive:
+    <http://grub.gibibit.com/files/grub-themes-src-2008-08-15.tgz>.
 
--- 
-This information is top security. When you have read it, destroy yourself.
--- Marshall McLuhan
+Theme file format is documentation
+  <http://grub.gibibit.com/Theme_format>,
+  <http://grub.enbug.org/ThemeFormat>.
 
-------=_Part_51811_14142514.1230575090858
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+More information about the graphical menu system for developers
+  <http://grub.gibibit.com/gfxmenu_design>,
+  <http://grub.enbug.org/Subprojects/GraphicalMenu>.
 
-Hi folks,<br><br>In order to have the kernel knowing how to load an fsimage I need to read some data from the cmos (I know how to do this in C) and then pass it to the kernel as a parameter.<br><br>What do I have to read to become aware where/what to modify in order to archieve my goal.<br>
-<br>Thanks,<br><br>\Lego<br><br>-- <br>This information is top security. When you have read it, destroy yourself.<br>-- Marshall McLuhan<br>
+In order to use graphical menu themes, you currently need to build from
+a snapshot of my branch, which contains the gfxmenu feature.  It is in
+the process of being merged into GRUB mainline, but it's not there
+yet.  Here's the info on building it:
 
-------=_Part_51811_14142514.1230575090858--
+
+Building GRUB+gfxmenu, 19 December 2008
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+I have posted a source tarball
+(<http://grub.gibibit.com/files/cdbmain_r867.tar.bz2>) to make it easy
+to build GRUB 2 with gfxmenu support on your own if you want to install
+it on a real machine instead of just testing with the premade ISO image
+that I created.
+
+To build and install GRUB 2, the following commands should suffice::
+
+   tar -xjf cdbmain_r867.tar.bz2
+   cd cdbmain_r867
+   mkdir build
+   cd build
+   sh ../configure --prefix=3DYOUR_PREFIX_DIR
+   make
+   make install  (or sudo make install, depending on the prefix)
+
+Some people have tried to extract the files from the premade gfxmenu
+demo ISO I provide on the download page, and either insert new files
+into the ISO image or install the files to a hard drive device.  This
+usually does not work, so I recommend building GRUB 2 with gfxmenu from
+the source tarball yourself if you want to boot your machine with it or
+customize it.
+
+
+Regards,
+Colin
+
+--Sig_/yE2ojHfxLV7WP3aNNI0ksnj
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAklZHaUACgkQokx8fzcGbYfo2wCeOEc6Fili9yk13ISnio3yYV3j
+/eIAoKEWgwufttrOXp2LAozsXzihTIoX
+=8BPZ
+-----END PGP SIGNATURE-----
+
+--Sig_/yE2ojHfxLV7WP3aNNI0ksnj--
 
 
