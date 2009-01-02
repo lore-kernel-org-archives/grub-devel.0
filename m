@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LIBGM-0001pq-SD
-	for mharc-grub-devel@gnu.org; Wed, 31 Dec 2008 19:18:10 -0500
+	id 1LIlvN-0001jY-EK
+	for mharc-grub-devel@gnu.org; Fri, 02 Jan 2009 10:26:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LIBGL-0001oW-El
-	for grub-devel@gnu.org; Wed, 31 Dec 2008 19:18:09 -0500
+	id 1LIlvL-0001jM-NX
+	for grub-devel@gnu.org; Fri, 02 Jan 2009 10:26:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LIBGJ-0001lt-Nf
-	for grub-devel@gnu.org; Wed, 31 Dec 2008 19:18:08 -0500
-Received: from [199.232.76.173] (port=56731 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LIBGJ-0001lk-J5
-	for grub-devel@gnu.org; Wed, 31 Dec 2008 19:18:07 -0500
-Received: from sd-green-bigip-145.dreamhost.com ([208.97.132.145]:49255
-	helo=homiemail-a2.g.dreamhost.com)
+	id 1LIlvK-0001j5-3M
+	for grub-devel@gnu.org; Fri, 02 Jan 2009 10:26:55 -0500
+Received: from [199.232.76.173] (port=52271 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LIlvJ-0001j2-U2
+	for grub-devel@gnu.org; Fri, 02 Jan 2009 10:26:53 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:50843 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jidanni@jidanni.org>) id 1LIBGJ-0000Do-9V
-	for grub-devel@gnu.org; Wed, 31 Dec 2008 19:18:07 -0500
-Received: from jidanni.org (122-127-33-78.dynamic.hinet.net [122.127.33.78])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by homiemail-a2.g.dreamhost.com (Postfix) with ESMTP id 0D920D25DF
-	for <grub-devel@gnu.org>; Wed, 31 Dec 2008 16:18:03 -0800 (PST)
-To: grub-devel@gnu.org
-References: <9f50a7a00812300012q4592ea3amf5b096d173caa9f7@mail.gmail.com>
-From: jidanni@jidanni.org
-Date: Thu, 01 Jan 2009 08:18:01 +0800
-Message-ID: <87iqozop52.fsf@jidanni.org>
+	(envelope-from <chaac@nic.fi>) id 1LIlvJ-0000L7-Dq
+	for grub-devel@gnu.org; Fri, 02 Jan 2009 10:26:53 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
+	id 48FC5B89033E9DE3 for grub-devel@gnu.org;
+	Fri, 2 Jan 2009 17:26:48 +0200
+Message-ID: <495E3235.3090905@nic.fi>
+Date: Fri, 02 Jan 2009 17:26:45 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] menu.c clearer instructions
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080901092753.3918cf73@gamma.lan>	<20081004214640.5ab21f53@gibibit.com>	<48E87FB9.8070603@nic.fi>	<20081030121106.4efffecc@gibibit.com>	<20081030205736.7e080a5e@gibibit.com>	<493ADE06.7080001@nic.fi>	<20081222091443.7280e623@gibibit.com>	<49513053.20207@nic.fi>	<20081223171711.15128818@gibibit.com>	<4956C98F.3030006@nic.fi>
+	<4956C9DC.3090703@nic.fi>
+In-Reply-To: <4956C9DC.3090703@nic.fi>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] GSoC #10 new font engine (UTF-8 support+bugfix)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,18 +43,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jan 2009 00:18:09 -0000
+X-List-Received-Date: Fri, 02 Jan 2009 15:26:56 -0000
 
->>>>> "JY" == Jerone Young <jerone@gmail.com> writes:
-JY> I'll track your patches.
-Thanks!
-JY> What other patches where you going to submit like this?
-There is a total of four issues,
-[PATCH] grub-install message should mention --recheck
-[PATCH] menu.c clearer instructions
-[semi-PATCH] grub.texi: emergency booting without root passwd
-cmdline.c: ESC at any time exits: only mentioned once
+Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
+> And the actual patch...
 
-There won't be more soon as I now boot like a charm.
+... went it. Instructions being updated... with another post when ready.
 
 
