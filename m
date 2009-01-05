@@ -1,48 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LJi3p-0000aN-1C
-	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 00:31:33 -0500
+	id 1LJj6I-0000Wm-9O
+	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 01:38:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LJi3m-0000Zz-F4
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 00:31:30 -0500
+	id 1LJj6G-0000Wh-3W
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 01:38:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LJi3k-0000Zm-2i
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 00:31:29 -0500
-Received: from [199.232.76.173] (port=54990 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LJi3j-0000Zj-SQ
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 00:31:27 -0500
-Received: from fk-out-0910.google.com ([209.85.128.184]:50814)
+	id 1LJj6E-0000Vg-SQ
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 01:38:07 -0500
+Received: from [199.232.76.173] (port=41018 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LJj6E-0000VY-N9
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 01:38:06 -0500
+Received: from mail-fx0-f17.google.com ([209.85.220.17]:34787)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1LJi3j-0003WU-Cs
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 00:31:27 -0500
-Received: by fk-out-0910.google.com with SMTP id 18so3810778fkq.10
-	for <grub-devel@gnu.org>; Sun, 04 Jan 2009 21:31:26 -0800 (PST)
+	(envelope-from <jerone@gmail.com>) id 1LJj6E-0007la-3Z
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 01:38:06 -0500
+Received: by fxm10 with SMTP id 10so1168810fxm.18
+	for <grub-devel@gnu.org>; Sun, 04 Jan 2009 22:38:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type:references;
-	bh=p8hBZtgoGdGzdIHcL8wStPHx7vqClwFZcTmDnJMhvvs=;
-	b=ZzvgpWzJiMq1mIsr2zTaeJuVMV2n7UEH27vRtIg4McMs3YzlUJRhWhpLgO2Cv3YOi1
-	mrivv4pQUd1X3n+ocLpVd/FfX+8+0C/X4R6CZRy83IZk1iPuJI+ENO1ACJJxI+D8SU8s
-	UwldcwddvouBs976MFl7RthUz5OYOK51pPPTk=
+	bh=A2PCb/Cbof9uXKGlxNWc9b1FjjqmpimPGf2zIfyHb00=;
+	b=B20mTinAY8z3ohbU2NwV0kaKDTX5HVwhmSTKLibIsqhqlVthfHz5nMTqNVeZY3oZv2
+	ErFAeS/A4Z3PEMEzG17Ft3PcQCiAgquMwwZoX+ZpeJGu719hu46r2wEWE0t4jtnlS6UF
+	z/4yFqLuu5UaNPFLrWgAF9yBNa0yV2fUL8Zq8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:references;
-	b=Sa2h+drNj+RFcfuZaFi7jWG+YlGZVmzExTalSCZBlgAiTTrVrcOupNAeu8SkRZOlGI
-	jr5P6Aqmmr2NrBdfI9wjhrQspZeb9sKw8J4zV2kZCa7SfuiIASuSyj890g64PSQZROfs
-	79Z3U57j7pDYO/KlgEPXT6WwRRmO11CNRoAQA=
-Received: by 10.103.49.12 with SMTP id b12mr7244288muk.98.1231133486428;
-	Sun, 04 Jan 2009 21:31:26 -0800 (PST)
-Received: by 10.103.167.20 with HTTP; Sun, 4 Jan 2009 21:31:26 -0800 (PST)
-Message-ID: <9f50a7a00901042131t64cd263frfa524b7c9304f905@mail.gmail.com>
-Date: Sun, 4 Jan 2009 23:31:26 -0600
+	b=cTjgUVbzlhHCTSbj+PnhlAps8MyPDmZD9KwSkLATeP2DkmbAvxdX+2XsuElnmnOOJL
+	FFUKa3t9lBBjyErJD2aceBzs8EEkWYZBf5fig2QUSqJuqCfWboQfM28t9qHCbCcpp6M5
+	Fs0WfdXqi3xCcbLFZnzoXLxM/oasrjCuKEdEk=
+Received: by 10.103.175.8 with SMTP id c8mr7250464mup.117.1231137483856;
+	Sun, 04 Jan 2009 22:38:03 -0800 (PST)
+Received: by 10.103.167.20 with HTTP; Sun, 4 Jan 2009 22:38:03 -0800 (PST)
+Message-ID: <9f50a7a00901042238o2a118b52p665b1ddf698b4da7@mail.gmail.com>
+Date: Mon, 5 Jan 2009 00:38:03 -0600
 From: "Jerone Young" <jerone@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87prjesg37.fsf@jidanni.org>
+In-Reply-To: <1228399716.7319.8.camel@manoel-laptop>
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_148300_4129223.1231133486416"
-References: <20081226204645.GB16297@pina.cat> <87prjesg37.fsf@jidanni.org>
+	boundary="----=_Part_149546_33220148.1231137483856"
+References: <1228150293.7686.9.camel@manoel-laptop> <49341876.6070003@nic.fi>
+	<1228152895.7686.18.camel@manoel-laptop> <49356D02.4060201@nic.fi>
+	<1228242857.32248.16.camel@dv>
+	<1228399716.7319.8.camel@manoel-laptop>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] menu.c clearer instructions
+Subject: Re: [PATCH] --build-id= none in newer ld versions PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,83 +58,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Jan 2009 05:31:30 -0000
+X-List-Received-Date: Mon, 05 Jan 2009 06:38:08 -0000
 
-------=_Part_148300_4129223.1231133486416
+------=_Part_149546_33220148.1231137483856
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-Committed a variant of this patch into the repository.
+Did anyone have any objections to this patch. Not sure if anyone had any
+craving to use --build-id. If not I'll check it in in the next week.
 
-                      Thanks,
+                                                          Jerone
 
-                                Jerone
+On Thu, Dec 4, 2008 at 8:08 AM, Manoel Rebelo Abranches <
+mrabran@linux.vnet.ibm.com> wrote:
 
-On Fri, Dec 26, 2008 at 4:54 PM, <jidanni@jidanni.org> wrote:
-
-> 2008-12-27 jidanni@jidanni.org
+> Hi made a patch to add --build-id=3Dnone to TARGET_LDFLAGS instead of
+> MODULE_LDFLAGS. with this it is passed to ld when linking kernel.elf.
 >
->        * normal/menu.c: print clearer instructions on the screen
+> without this kernel.elf creates a additional LOAD segment with a virtual
+> address in PhysAddr witch causes problem with OF and causes
+> grub-mkelfimage to not work correctly.
 >
-> --- menuORIG.c  2008-12-27 02:42:57.000000000 +0800
-> +++ menu.c      2008-12-27 02:53:49.000000000 +0800
-> @@ -82,8 +82,8 @@
->     {
->       grub_printf ("\n\
->        Minimum Emacs-like screen editing is supported. TAB lists\n\
-> -      available completions. Press C-x (\'x\' with Ctrl) to boot,\n\
-> -      C-c (\'c\' with Ctrl) for a command-line or ESC to return menu.");
-> +      completions. C-x (\'x\' with Ctrl) to boot, C-c for command-line,\n\
-> +      or ESC to throw away changes and return to menu.");
->     }
->    else
->     {
+> On Tue, 2008-12-02 at 13:34 -0500, Pavel Roskin wrote:
+> > On Tue, 2008-12-02 at 19:14 +0200, Vesa J=E4=E4skel=E4inen wrote:
+> >
+> > > No no. I mean just KERNEL_LDFLAGS like comparison to MODULE_LDFLAGS. =
+No
+> > > elf or nothing like that. Is there any problem if one provides this
+> > > setting even on x86 if linker recognizes it? (what is being tested
+> > > here). PPC_BUILD_ID_FLAG just sounds too specific.
+> > >
+> > > Isn't EFI also using ELF? I assume this would be beneficial also ther=
+e.
+> >
+> > I agree, we should not be be multiplying hacks.  There is already code
+> > adding -Wl,--build-id=3Dnone to TARGET_LDFLAGS.  It's a macro
+> > grub_PROG_LD_BUILD_ID_NONE in aclocal.m4.  What's wrong with it?  Does
+> > it fail to add -Wl,--build-id=3Dnone on PowerPC or is TARGET_LDFLAGS no=
+t
+> > used to link kernel.elf?
+> >
+> > What are the symptoms caused by not using -Wl,--build-id=3Dnone?
+> >
+> --
+> Best Regards,
 >
->
-> "No name needed".
->
+> Manoel Abranches <mrabran@linux.vnet.ibm.com>
+> IBM Linux Technology Center Brazil
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
+>
 
-------=_Part_148300_4129223.1231133486416
+------=_Part_149546_33220148.1231137483856
 Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-Committed a variant of this patch into the repository.<br>&nbsp;&nbsp;&nbsp; <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Thanks,<br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Jerone<br><br><div class="gmail_quote">On Fri, Dec 26, 2008 at 4:54 PM,  <span dir="ltr">&lt;<a href="mailto:jidanni@jidanni.org">jidanni@jidanni.org</a>&gt;</span> wrote:<br>
-<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">2008-12-27 <a href="mailto:jidanni@jidanni.org">jidanni@jidanni.org</a><br>
+Did anyone have any objections to this patch. Not sure if anyone had any cr=
+aving to use --build-id. If not I&#39;ll check it in in the next week.<br><=
+br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Jerone<br><br>
+<div class=3D"gmail_quote">On Thu, Dec 4, 2008 at 8:08 AM, Manoel Rebelo Ab=
+ranches <span dir=3D"ltr">&lt;<a href=3D"mailto:mrabran@linux.vnet.ibm.com"=
+>mrabran@linux.vnet.ibm.com</a>&gt;</span> wrote:<br><blockquote class=3D"g=
+mail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt=
+ 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hi made a patch to add --build-id=3Dnone to TARGET_LDFLAGS instead of<br>
+MODULE_LDFLAGS. with this it is passed to ld when linking kernel.elf.<br>
 <br>
- &nbsp; &nbsp; &nbsp; &nbsp;* normal/menu.c: print clearer instructions on the screen<br>
+without this kernel.elf creates a additional LOAD segment with a virtual<br=
+>
+address in PhysAddr witch causes problem with OF and causes<br>
+grub-mkelfimage to not work correctly.<br>
+<div class=3D"Ih2E3d"><br>
+On Tue, 2008-12-02 at 13:34 -0500, Pavel Roskin wrote:<br>
+</div><div class=3D"Ih2E3d">&gt; On Tue, 2008-12-02 at 19:14 +0200, Vesa J=
+=E4=E4skel=E4inen wrote:<br>
+&gt;<br>
+&gt; &gt; No no. I mean just KERNEL_LDFLAGS like comparison to MODULE_LDFLA=
+GS. No<br>
+&gt; &gt; elf or nothing like that. Is there any problem if one provides th=
+is<br>
+&gt; &gt; setting even on x86 if linker recognizes it? (what is being teste=
+d<br>
+&gt; &gt; here). PPC_BUILD_ID_FLAG just sounds too specific.<br>
+&gt; &gt;<br>
+&gt; &gt; Isn&#39;t EFI also using ELF? I assume this would be beneficial a=
+lso there.<br>
+&gt;<br>
+&gt; I agree, we should not be be multiplying hacks. &nbsp;There is already=
+ code<br>
+&gt; adding -Wl,--build-id=3Dnone to TARGET_LDFLAGS. &nbsp;It&#39;s a macro=
 <br>
---- menuORIG.c &nbsp;2008-12-27 02:42:57.000000000 +0800<br>
-<div class="Ih2E3d">+++ menu.c &nbsp; &nbsp; &nbsp;2008-12-27 02:53:49.000000000 +0800<br>
-</div>@@ -82,8 +82,8 @@<br>
- &nbsp; &nbsp; {<br>
- &nbsp; &nbsp; &nbsp; grub_printf (&quot;\n\<br>
-<div class="Ih2E3d"> &nbsp; &nbsp; &nbsp; Minimum Emacs-like screen editing is supported. TAB lists\n\<br>
-- &nbsp; &nbsp; &nbsp;available completions. Press C-x (\&#39;x\&#39; with Ctrl) to boot,\n\<br>
-- &nbsp; &nbsp; &nbsp;C-c (\&#39;c\&#39; with Ctrl) for a command-line or ESC to return menu.&quot;);<br>
-</div><div class="Ih2E3d">+ &nbsp; &nbsp; &nbsp;completions. C-x (\&#39;x\&#39; with Ctrl) to boot, C-c for command-line,\n\<br>
-+ &nbsp; &nbsp; &nbsp;or ESC to throw away changes and return to menu.&quot;);<br>
- &nbsp; &nbsp; }<br>
-</div> &nbsp; else<br>
- &nbsp; &nbsp; {<br>
+&gt; grub_PROG_LD_BUILD_ID_NONE in aclocal.m4. &nbsp;What&#39;s wrong with =
+it? &nbsp;Does<br>
+&gt; it fail to add -Wl,--build-id=3Dnone on PowerPC or is TARGET_LDFLAGS n=
+ot<br>
+&gt; used to link kernel.elf?<br>
+&gt;<br>
+&gt; What are the symptoms caused by not using -Wl,--build-id=3Dnone?<br>
+&gt;<br>
+--<br>
+</div><div><div></div><div class=3D"Wj3C7c">Best Regards,<br>
 <br>
-<br>
-&quot;No name needed&quot;.<br>
-<div><div></div><div class="Wj3C7c"><br>
-<br>
-_______________________________________________<br>
+Manoel Abranches &lt;<a href=3D"mailto:mrabran@linux.vnet.ibm.com">mrabran@=
+linux.vnet.ibm.com</a>&gt;<br>
+IBM Linux Technology Center Brazil<br>
+</div></div><br>_______________________________________________<br>
 Grub-devel mailing list<br>
-<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br>
 
-------=_Part_148300_4129223.1231133486416--
+------=_Part_149546_33220148.1231137483856--
 
 
