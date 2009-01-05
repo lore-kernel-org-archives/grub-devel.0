@@ -1,51 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LJlM1-00036m-DM
-	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 04:02:33 -0500
+	id 1LJpX9-00013y-L1
+	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 08:30:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LJlLz-00036F-9E
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 04:02:31 -0500
+	id 1LJpX7-00013X-PW
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 08:30:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LJlLy-000363-3k
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 04:02:30 -0500
-Received: from [199.232.76.173] (port=54641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LJlLx-000360-SL
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 04:02:29 -0500
-Received: from gateway06.websitewelcome.com ([67.18.1.11]:34866)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LJlLx-0007xc-1l
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 04:02:29 -0500
-Received: (qmail 31582 invoked from network); 5 Jan 2009 08:19:03 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway06.websitewelcome.com with SMTP; 5 Jan 2009 08:19:03 -0000
-Received: from [67.185.177.95] (port=52040 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LJkNQ-0002bb-CK; Mon, 05 Jan 2009 01:59:56 -0600
-Date: Sun, 4 Jan 2009 23:59:49 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090104235949.7129e59f@gibibit.com>
-In-Reply-To: <9f50a7a00901042105p1f1b7e8ep83b9c1b36775c033@mail.gmail.com>
-References: <20080901092753.3918cf73@gamma.lan>
-	<20081030121106.4efffecc@gibibit.com>
-	<20081030205736.7e080a5e@gibibit.com> <493ADE06.7080001@nic.fi>
+	id 1LJpX6-000132-J2
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 08:30:17 -0500
+Received: from [199.232.76.173] (port=52096 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LJpX6-00012y-DC
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 08:30:16 -0500
+Received: from mail-bw0-f12.google.com ([209.85.218.12]:52860)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jerone@gmail.com>) id 1LJpX5-0000EL-Qn
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 08:30:16 -0500
+Received: by bwz5 with SMTP id 5so16310768bwz.18
+	for <grub-devel@gnu.org>; Mon, 05 Jan 2009 05:30:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:cc:in-reply-to:mime-version:content-type:references;
+	bh=67izFmjFYVF7QT1+zKL0RLyz1ocb5eedR7ie/JspBcI=;
+	b=TDlO42A4Ll7GA/ka6pg47+sHbnyw0A07oUQf1lhdE/+OjCofNNQQO767Z7Hl7DEciY
+	kAAjvgF2H82L1/s9EMSXiHWKapsDp0d3c6vBQ5Oz2gU5Bs+C1kLBM2jwf56RTC6EGF9o
+	//7z1iQyMil5055rTgHyeLNOqoy98sjhilsos=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:cc:in-reply-to:mime-version
+	:content-type:references;
+	b=seJQiwOWArhsjRztnvUIsXcuk+CHeLNvscvovqrzbQVdtqxizhZ2KsUAYdY6KA8QMy
+	p6bJL92fnLuqnkfnA/2h/YrU93hObqe2L713k7PnaP+6wjl8NI3zY3UiEmrs9gZNoTgi
+	07Nyd3T3/OxL2XZDqjMyUM680mJnQPCj7B7b0=
+Received: by 10.103.214.8 with SMTP id r8mr7375637muq.6.1231162147425;
+	Mon, 05 Jan 2009 05:29:07 -0800 (PST)
+Received: by 10.103.167.20 with HTTP; Mon, 5 Jan 2009 05:29:07 -0800 (PST)
+Message-ID: <9f50a7a00901050529x36983759l617227ce3e501ef0@mail.gmail.com>
+Date: Mon, 5 Jan 2009 07:29:07 -0600
+From: "Jerone Young" <jerone@gmail.com>
+To: "Colin D Bennett" <colin@gibibit.com>
+In-Reply-To: <20090104235949.7129e59f@gibibit.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_157782_17302152.1231162147418"
+References: <20080901092753.3918cf73@gamma.lan> <493ADE06.7080001@nic.fi>
 	<20081222091443.7280e623@gibibit.com> <49513053.20207@nic.fi>
 	<20081223171711.15128818@gibibit.com> <4956C98F.3030006@nic.fi>
 	<9f50a7a00901021444j486addd5he087dd8896afdf87@mail.gmail.com>
 	<20090103084552.39b4312e@gibibit.com>
 	<9f50a7a00901042105p1f1b7e8ep83b9c1b36775c033@mail.gmail.com>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.5; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/ge66w9cD_GDoPst+=yKjpU3";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: jerone@gmail.com
+	<20090104235949.7129e59f@gibibit.com>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: [PATCH] GSoC #10 new font engine (UTF-8 support+bugfix)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,65 +62,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Jan 2009 09:02:31 -0000
+X-List-Received-Date: Mon, 05 Jan 2009 13:30:18 -0000
 
---Sig_/ge66w9cD_GDoPst+=yKjpU3
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+------=_Part_157782_17302152.1231162147418
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Sun, 4 Jan 2009 23:05:40 -0600
-"Jerone Young" <jerone@gmail.com> wrote:
+I think if it's not too much work it would be worth a try. The thing I see
+is often times we think something is temporary and that ends up being a long
+time. So having something that works with gcj would be better.
 
-> File util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java didn't
-> make it into the repository.
->=20
->               Jerone
+                          Thanks,
+                                    Jerone
 
-Oops!  You're right; my patch is irrelevant since PFF2Loader.java is
-used only for the 'Viewer' tools, which Vesa decided not to include.
-I had not yet synced with GRUB SVN since Vesa checked in the font
-utilities, so I was working with my own feature branch.
+On Mon, Jan 5, 2009 at 1:59 AM, Colin D Bennett <colin@gibibit.com> wrote:
 
-Never mind, then.  I can still do a temporary hack to support building
-the font converter tool with gcj.  I made this work in my shell script,
-and though I think doing it properly would require some autotools
-magic, I could add a quick-and-dirty target to a makefile to build
-using gcj.  Should I try to do this?
-
-Regards,
-Colin
-
-
-> On Sat, Jan 3, 2009 at 10:45 AM, Colin D Bennett <colin@gibibit.com>
-> wrote:
->=20
-> > On Fri, 2 Jan 2009 16:44:49 -0600
-> > "Jerone Young" <jerone@gmail.com> wrote:
+> On Sun, 4 Jan 2009 23:05:40 -0600
+> "Jerone Young" <jerone@gmail.com> wrote:
+>
+> > File util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java didn't
+> > make it into the repository.
 > >
-> > > I just paid attention to this (sorry). So everything seems fine.
-> > > But the dependency on  a proprietary java stack  to generate
-> > > fonts isn't good. Does it happen to work with gcc java ?
+> >               Jerone
+>
+> Oops!  You're right; my patch is irrelevant since PFF2Loader.java is
+> used only for the 'Viewer' tools, which Vesa decided not to include.
+> I had not yet synced with GRUB SVN since Vesa checked in the font
+> utilities, so I was working with my own feature branch.
+>
+> Never mind, then.  I can still do a temporary hack to support building
+> the font converter tool with gcj.  I made this work in my shell script,
+> and though I think doing it properly would require some autotools
+> magic, I could add a quick-and-dirty target to a makefile to build
+> using gcj.  Should I try to do this?
+>
+> Regards,
+> Colin
+>
+>
+> > On Sat, Jan 3, 2009 at 10:45 AM, Colin D Bennett <colin@gibibit.com>
+> > wrote:
 > >
-> > The font tool does work with gcj (gcc's Java compiler).  I just had
-> > to make a trivial change (see attached) since gcj 4.3.2 does not yet
-> > implement the String(byte[], Charset) constructor.
-> >
-> > Regards,
-> > Colin
-> >
+> > > On Fri, 2 Jan 2009 16:44:49 -0600
+> > > "Jerone Young" <jerone@gmail.com> wrote:
+> > >
+> > > > I just paid attention to this (sorry). So everything seems fine.
+> > > > But the dependency on  a proprietary java stack  to generate
+> > > > fonts isn't good. Does it happen to work with gcc java ?
+> > >
+> > > The font tool does work with gcj (gcc's Java compiler).  I just had
+> > > to make a trivial change (see attached) since gcj 4.3.2 does not yet
+> > > implement the String(byte[], Charset) constructor.
+> > >
+> > > Regards,
+> > > Colin
+> > >
+>
 
---Sig_/ge66w9cD_GDoPst+=yKjpU3
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+------=_Part_157782_17302152.1231162147418
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+I think if it&#39;s not too much work it would be worth a try. The thing I see is often times we think something is temporary and that ends up being a long time. So having something that works with gcj would be better.<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Thanks,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Jerone<br><br><div class="gmail_quote">On Mon, Jan 5, 2009 at 1:59 AM, Colin D Bennett <span dir="ltr">&lt;<a href="mailto:colin@gibibit.com">colin@gibibit.com</a>&gt;</span> wrote:<br>
+<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">On Sun, 4 Jan 2009 23:05:40 -0600<br>
+<div class="Ih2E3d">&quot;Jerone Young&quot; &lt;<a href="mailto:jerone@gmail.com">jerone@gmail.com</a>&gt; wrote:<br>
+<br>
+</div><div class="Ih2E3d">&gt; File util/fonttool/src/org/gnu/grub/fonttool/PFF2Loader.java didn&#39;t<br>
+&gt; make it into the repository.<br>
+&gt;<br>
+&gt; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Jerone<br>
+<br>
+</div>Oops! &nbsp;You&#39;re right; my patch is irrelevant since PFF2Loader.java is<br>
+used only for the &#39;Viewer&#39; tools, which Vesa decided not to include.<br>
+I had not yet synced with GRUB SVN since Vesa checked in the font<br>
+utilities, so I was working with my own feature branch.<br>
+<br>
+Never mind, then. &nbsp;I can still do a temporary hack to support building<br>
+the font converter tool with gcj. &nbsp;I made this work in my shell script,<br>
+and though I think doing it properly would require some autotools<br>
+magic, I could add a quick-and-dirty target to a makefile to build<br>
+using gcj. &nbsp;Should I try to do this?<br>
+<br>
+Regards,<br>
+<font color="#888888">Colin<br>
+</font><div><div></div><div class="Wj3C7c"><br>
+<br>
+&gt; On Sat, Jan 3, 2009 at 10:45 AM, Colin D Bennett &lt;<a href="mailto:colin@gibibit.com">colin@gibibit.com</a>&gt;<br>
+&gt; wrote:<br>
+&gt;<br>
+&gt; &gt; On Fri, 2 Jan 2009 16:44:49 -0600<br>
+&gt; &gt; &quot;Jerone Young&quot; &lt;<a href="mailto:jerone@gmail.com">jerone@gmail.com</a>&gt; wrote:<br>
+&gt; &gt;<br>
+&gt; &gt; &gt; I just paid attention to this (sorry). So everything seems fine.<br>
+&gt; &gt; &gt; But the dependency on &nbsp;a proprietary java stack &nbsp;to generate<br>
+&gt; &gt; &gt; fonts isn&#39;t good. Does it happen to work with gcc java ?<br>
+&gt; &gt;<br>
+&gt; &gt; The font tool does work with gcj (gcc&#39;s Java compiler). &nbsp;I just had<br>
+&gt; &gt; to make a trivial change (see attached) since gcj 4.3.2 does not yet<br>
+&gt; &gt; implement the String(byte[], Charset) constructor.<br>
+&gt; &gt;<br>
+&gt; &gt; Regards,<br>
+&gt; &gt; Colin<br>
+&gt; &gt;<br>
+</div></div></blockquote></div><br>
 
-iEYEARECAAYFAklhvgIACgkQokx8fzcGbYe6TACaA1wYmr6ASm5UWN0HXko4QLcY
-uYIAn3n+z5Vx7tnDl+CE0UGndAwbTnG0
-=4Pj6
------END PGP SIGNATURE-----
-
---Sig_/ge66w9cD_GDoPst+=yKjpU3--
+------=_Part_157782_17302152.1231162147418--
 
 
