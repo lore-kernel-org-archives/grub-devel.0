@@ -1,34 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LJzG5-0004zu-8G
-	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 18:53:21 -0500
+	id 1LK03w-0006cE-Ag
+	for mharc-grub-devel@gnu.org; Mon, 05 Jan 2009 19:44:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LJzG3-0004zp-Lj
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 18:53:19 -0500
+	id 1LK03u-0006bz-Pa
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 19:44:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LJzG1-0004zc-8r
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 18:53:18 -0500
-Received: from [199.232.76.173] (port=35218 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LJzG1-0004zZ-3Y
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 18:53:17 -0500
-Received: from sd-green-bigip-145.dreamhost.com ([208.97.132.145]:60292
-	helo=homiemail-a3.dreamhost.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jidanni@jidanni.org>) id 1LJzG0-0000CC-Te
-	for grub-devel@gnu.org; Mon, 05 Jan 2009 18:53:17 -0500
-Received: from jidanni.org (122-127-36-59.dynamic.hinet.net [122.127.36.59])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by homiemail-a3.dreamhost.com (Postfix) with ESMTP id 758ADC5963
-	for <grub-devel@gnu.org>; Mon,  5 Jan 2009 15:53:13 -0800 (PST)
-To: grub-devel@gnu.org
-References: <9f50a7a00901042131t64cd263frfa524b7c9304f905@mail.gmail.com>
-From: jidanni@jidanni.org
-Date: Tue, 06 Jan 2009 07:53:08 +0800
-Message-ID: <8763ktpaxn.fsf@jidanni.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] menu.c clearer instructions
+	id 1LK03p-0006bm-Ff
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 19:44:49 -0500
+Received: from [199.232.76.173] (port=35509 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LK03p-0006bj-88
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 19:44:45 -0500
+Received: from c60.cesmail.net ([216.154.195.49]:30204)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LK03o-0003hZ-OM
+	for grub-devel@gnu.org; Mon, 05 Jan 2009 19:44:44 -0500
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 05 Jan 2009 19:44:42 -0500
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 977BA34C6A
+	for <grub-devel@gnu.org>; Mon,  5 Jan 2009 19:56:04 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <496168F5.5010507@freenet.de>
+References: <496168F5.5010507@freenet.de>
+Content-Type: text/plain
+Date: Mon, 05 Jan 2009 19:44:40 -0500
+Message-Id: <1231202680.3049.1.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.2 (2.24.2-3.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: recent builds for grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,12 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Jan 2009 23:53:20 -0000
+X-List-Received-Date: Tue, 06 Jan 2009 00:44:50 -0000
 
-JY> Committed a variant of this patch into the repository.
-OK, thanks. Say, three semi-patches of mine remain to be resolved. Their subjects were:
-[PATCH] grub-install message should mention --recheck
-[semi-PATCH] grub.texi: emergency booting without root passwd
-cmdline.c: ESC at any time exits: only mentioned once
+On Mon, 2009-01-05 at 02:57 +0100, Michael Reichenbach wrote:
+> Hi!
+> 
+> Are there recent binary builds of grub2 for i386?
+> 
+> Can someone provide please a recent build of grub2 with latest features
+> enabled (USB...)?
+
+You may get better replies if you explain why you cannot compile grub2.
+Please include exact error messages.
+
+USB support has not been committed to the repository yet.
+
+-- 
+Regards,
+Pavel Roskin
 
 
