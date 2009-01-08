@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LKl4R-0001yx-7C
-	for mharc-grub-devel@gnu.org; Wed, 07 Jan 2009 21:56:31 -0500
+	id 1LKoq8-0004TN-Ur
+	for mharc-grub-devel@gnu.org; Thu, 08 Jan 2009 01:58:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LKl4P-0001xc-DW
-	for grub-devel@gnu.org; Wed, 07 Jan 2009 21:56:29 -0500
+	id 1LKoq6-0004TD-P1
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 01:57:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LKl4O-0001wi-Kr
-	for grub-devel@gnu.org; Wed, 07 Jan 2009 21:56:28 -0500
-Received: from [199.232.76.173] (port=46921 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LKl4O-0001wc-HF
-	for grub-devel@gnu.org; Wed, 07 Jan 2009 21:56:28 -0500
-Received: from mail-bw0-f12.google.com ([209.85.218.12]:48720)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1LKl4N-0006Lx-Uf
-	for grub-devel@gnu.org; Wed, 07 Jan 2009 21:56:28 -0500
-Received: by bwz5 with SMTP id 5so19117041bwz.18
-	for <grub-devel@gnu.org>; Wed, 07 Jan 2009 18:56:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=fODxXZnIbsiTnbF64xyTYQ4G5vSCy9J0giRRo0LK5yo=;
-	b=mlcGrqMSahNnUJ7ty+05EW0/DNXUfGLCGlYwmYQkU7U4hPkTyQgRtosd+RgjZVomiM
-	nKGKRLmviHOj/iKAeLsK32ELGm251iLJBc/h0plAUv3fCfgIHERp2n9yz+shllhRoOai
-	vI1s1au8baW+WBO9mcBF07cG7pJlmfjAuh2JA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=Iv2XiwcL9MZowp3LDg8Oh1ijoOJ4pS0AZ2JDRwTpfkwib+W8zbYJdgQk+V5Q24ubwK
-	1rdIrzKzz2pHVFt3ESaD8QJTGsVRLjRRRByu0Uvx9waSrpC96Uue/Zihv6vBMnhd2uJj
-	LCVf7VRIceHrOksREcsmwObM2/w38dEUxuKn8=
-Received: by 10.103.239.10 with SMTP id q10mr8569957mur.67.1231383385464;
-	Wed, 07 Jan 2009 18:56:25 -0800 (PST)
-Received: by 10.103.167.20 with HTTP; Wed, 7 Jan 2009 18:56:25 -0800 (PST)
-Message-ID: <9f50a7a00901071856x316b300fx94351476a22dd6a6@mail.gmail.com>
-Date: Wed, 7 Jan 2009 20:56:25 -0600
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20090106090416.24e96e30@gibibit.com>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_8311_5904027.1231383385453"
+	id 1LKoq5-0004T1-00
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 01:57:57 -0500
+Received: from [199.232.76.173] (port=45134 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LKoq4-0004Sy-QX
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 01:57:56 -0500
+Received: from gateway15.websitewelcome.com ([70.85.130.11]:57670)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LKoq4-0008N3-2K
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 01:57:56 -0500
+Received: (qmail 14498 invoked from network); 8 Jan 2009 07:13:00 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway15.websitewelcome.com with SMTP; 8 Jan 2009 07:13:00 -0000
+Received: from [67.185.177.95] (port=35471 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LKopr-0003ef-Cn; Thu, 08 Jan 2009 00:57:43 -0600
+Date: Wed, 7 Jan 2009 22:57:43 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090107225743.7f699af7@gibibit.com>
+In-Reply-To: <9f50a7a00901071856x316b300fx94351476a22dd6a6@mail.gmail.com>
 References: <ca0f59980901060607w1a2bfbei4b4951ad594b57ad@mail.gmail.com>
 	<49636827.8050303@nic.fi> <20090106090416.24e96e30@gibibit.com>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<9f50a7a00901071856x316b300fx94351476a22dd6a6@mail.gmail.com>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.5; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/cr/wktQJ2hxT0jC4X+DwfDg";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: jerone@gmail.com
 Subject: Re: [PATCH] Converter for the new font engine
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,129 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Jan 2009 02:56:29 -0000
+X-List-Received-Date: Thu, 08 Jan 2009 06:57:59 -0000
 
-------=_Part_8311_5904027.1231383385453
-Content-Type: text/plain; charset=ISO-8859-1
+--Sig_/cr/wktQJ2hxT0jC4X+DwfDg
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
 
-Collin does your java converter need to stay in the repo now that
-grub-mkfont is there? Any benefits to it over grub-mkfont?
+On Wed, 7 Jan 2009 20:56:25 -0600
+"Jerone Young" <jerone@gmail.com> wrote:
 
-On Tue, Jan 6, 2009 at 11:04 AM, Colin D Bennett <colin@gibibit.com> wrote:
+> Collin does your java converter need to stay in the repo now that
+> grub-mkfont is there? Any benefits to it over grub-mkfont?
 
-> On Tue, 06 Jan 2009 16:18:15 +0200
-> Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wrote:
->
-> > Bean wrote:
-> > > Hi,
-> > >
-> > > This patch converts existing font to pf2. It uses the freetype2
-> > > library, so it can support most common file format, like bdf,
-> > > pcf.gz, ttf, etc.
->
-> Wow!  Thanks, Bean.  That is great!
->
-> > > Usage: grub-mkfont [OPTIONS] FONT_FILES
-> > >
-> > > Options:
-> > >   -o, --output=3DFILE_NAME    set output file name
-> > >   -i, --index=3DN             set font index
-> > >   -n, --name=3DS              set font name
-> > >   -s, --size=3DN              set font size
-> > >   -d, --desc=3DN              set font descent
-> > >   -b, --bold                convert to bold font
-> > >   -a, --auto-hint           enable autohint
-> > >   --no-bitmap               don't use bitmap glyth
-> > >   -h, --help                display this message and exit
-> > >   -V, --version             print version information and exit
-> > >   -v, --verbose             print verbose message
-> >
-> > Whoa... that was fast. I hope Colin didn't start yet with his
-> > implementation.
->
-> Nope, I didn't.  And I guess I won't bother making the Java converter
-> build with gcj in the GRUB makefile.
->
-> Regards,
-> Colin
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+No, I don't think there is any reason to keep it if grub-mkfont has
+been shown to work.  I haven't had a chance to test it myself yet.
+There are no intrinsic benefits to the Java converter over the C
+version.
 
-------=_Part_8311_5904027.1231383385453
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Regards,
+Colin
 
-Collin does your java converter need to stay in the repo now that grub-mkfo=
-nt is there? Any benefits to it over grub-mkfont?<br><br><div class=3D"gmai=
-l_quote">On Tue, Jan 6, 2009 at 11:04 AM, Colin D Bennett <span dir=3D"ltr"=
->&lt;<a href=3D"mailto:colin@gibibit.com">colin@gibibit.com</a>&gt;</span> =
-wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">On Tue, 06 Jan 20=
-09 16:18:15 +0200<br>
-<div class=3D"Ih2E3d">Vesa J=E4=E4skel=E4inen &lt;<a href=3D"mailto:chaac@n=
-ic.fi">chaac@nic.fi</a>&gt; wrote:<br>
-<br>
-</div><div class=3D"Ih2E3d">&gt; Bean wrote:<br>
-&gt; &gt; Hi,<br>
-&gt; &gt;<br>
-&gt; &gt; This patch converts existing font to pf2. It uses the freetype2<b=
-r>
-&gt; &gt; library, so it can support most common file format, like bdf,<br>
-&gt; &gt; pcf.gz, ttf, etc.<br>
-<br>
-</div>Wow! &nbsp;Thanks, Bean. &nbsp;That is great!<br>
-<div class=3D"Ih2E3d"><br>
-&gt; &gt; Usage: grub-mkfont [OPTIONS] FONT_FILES<br>
-&gt; &gt;<br>
-&gt; &gt; Options:<br>
-&gt; &gt; &nbsp; -o, --output=3DFILE_NAME &nbsp; &nbsp;set output file name=
-<br>
-&gt; &gt; &nbsp; -i, --index=3DN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; =
-set font index<br>
-&gt; &gt; &nbsp; -n, --name=3DS &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
-nbsp;set font name<br>
-&gt; &gt; &nbsp; -s, --size=3DN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
-nbsp;set font size<br>
-&gt; &gt; &nbsp; -d, --desc=3DN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
-nbsp;set font descent<br>
-&gt; &gt; &nbsp; -b, --bold &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp;convert to bold font<br>
-&gt; &gt; &nbsp; -a, --auto-hint &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; enable =
-autohint<br>
-&gt; &gt; &nbsp; --no-bitmap &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbs=
-p; don&#39;t use bitmap glyth<br>
-&gt; &gt; &nbsp; -h, --help &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp;display this message and exit<br>
-&gt; &gt; &nbsp; -V, --version &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; pr=
-int version information and exit<br>
-&gt; &gt; &nbsp; -v, --verbose &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; pr=
-int verbose message<br>
-&gt;<br>
-&gt; Whoa... that was fast. I hope Colin didn&#39;t start yet with his<br>
-&gt; implementation.<br>
-<br>
-</div>Nope, I didn&#39;t. &nbsp;And I guess I won&#39;t bother making the J=
-ava converter<br>
-build with gcj in the GRUB makefile.<br>
-<br>
-Regards,<br>
-<font color=3D"#888888">Colin<br>
-</font><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
+--Sig_/cr/wktQJ2hxT0jC4X+DwfDg
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
-------=_Part_8311_5904027.1231383385453--
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkllo+0ACgkQokx8fzcGbYcMxQCcCq04ytMtgYqzPKyFenTSKil6
+oMsAn2R5IIPBFK9G2qVeVPbMSmZxChFt
+=7TvG
+-----END PGP SIGNATURE-----
+
+--Sig_/cr/wktQJ2hxT0jC4X+DwfDg--
 
 
