@@ -1,40 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LKwMV-0002IS-F6
-	for mharc-grub-devel@gnu.org; Thu, 08 Jan 2009 09:59:55 -0500
+	id 1LKxse-000464-BH
+	for mharc-grub-devel@gnu.org; Thu, 08 Jan 2009 11:37:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LKwMU-0002IB-Dv
-	for grub-devel@gnu.org; Thu, 08 Jan 2009 09:59:54 -0500
+	id 1LKxsd-00045z-9w
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 11:37:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LKwMR-0002Hm-Gt
-	for grub-devel@gnu.org; Thu, 08 Jan 2009 09:59:53 -0500
-Received: from [199.232.76.173] (port=46153 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LKwMR-0002Hj-Bl
-	for grub-devel@gnu.org; Thu, 08 Jan 2009 09:59:51 -0500
-Received: from sd-green-bigip-177.dreamhost.com ([208.97.132.177]:58103
-	helo=homiemail-a1.g.dreamhost.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <turkersezer@tsdesign.info>) id 1LKwMQ-0000SH-VS
-	for grub-devel@gnu.org; Thu, 08 Jan 2009 09:59:51 -0500
-Received: from [10.0.0.30] (unknown [193.255.128.97])
-	by homiemail-a1.g.dreamhost.com (Postfix) with ESMTP id 1AAD0119DCA
-	for <grub-devel@gnu.org>; Thu,  8 Jan 2009 06:59:42 -0800 (PST)
-From: =?utf-8?q?T=C3=BCrker_SEZER?= <turkersezer@tsdesign.info>
+	id 1LKxsa-00045n-P7
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 11:37:10 -0500
+Received: from [199.232.76.173] (port=34333 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LKxsa-00045k-Mt
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 11:37:08 -0500
+Received: from gateway14.websitewelcome.com ([69.56.195.5]:47122)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LKxsa-00021G-9G
+	for grub-devel@gnu.org; Thu, 08 Jan 2009 11:37:08 -0500
+Received: (qmail 11189 invoked from network); 8 Jan 2009 17:00:40 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway14.websitewelcome.com with SMTP; 8 Jan 2009 17:00:40 -0000
+Received: from [67.185.177.95] (port=60399 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LKxsS-0004DE-UR; Thu, 08 Jan 2009 10:37:01 -0600
+Date: Thu, 8 Jan 2009 08:36:59 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 8 Jan 2009 16:59:34 +0200
-User-Agent: KMail/1.9.10
-References: <90cb5db20901061342x6c517037u26f50ef7e6bfb36c@mail.gmail.com>
-	<48f46e890901071646m73fc04c3v6c0f6120373db204@mail.gmail.com>
-	<200901080352.09829.turkersezer@tsdesign.info>
-In-Reply-To: <200901080352.09829.turkersezer@tsdesign.info>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200901081659.34166.turkersezer@tsdesign.info>
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: EFI Boot on MacPro
+Message-ID: <20090108083659.74a03c15@gibibit.com>
+In-Reply-To: <ca0f59980901060933j79f14981yfb1b0e1679f11af7@mail.gmail.com>
+References: <ca0f59980901060607w1a2bfbei4b4951ad594b57ad@mail.gmail.com>
+	<49636827.8050303@nic.fi> <20090106090416.24e96e30@gibibit.com>
+	<ca0f59980901060933j79f14981yfb1b0e1679f11af7@mail.gmail.com>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.5; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/8UTI7vlnzzOeWUpWNixl6OL";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: bean123ch@gmail.com
+Subject: Re: [PATCH] Converter for the new font engine
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,48 +54,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Jan 2009 14:59:54 -0000
+X-List-Received-Date: Thu, 08 Jan 2009 16:37:11 -0000
 
-On Thursday 08 January 2009 03:52:09 T=C3=BCrker SEZER wrote:
-> On Thursday 08 January 2009 02:46:55 peter cros wrote:
-> > If not using refit, but using 'bless' from macosx - then grub.efi needs
-> > to be in an hfsplus partition on the usb stick.
->
-> Hmm, thats insteresting point. I used bless but didnt create hfsplus
-> partition. I will try it tomorrow.
+--Sig_/8UTI7vlnzzOeWUpWNixl6OL
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-I tried this now. Formatted usb with disk utility and then bless it again. =
-It=20
-shows "EFI Boot" at startup, but when i choose this option, it opens OS X.=
-=20
-There is no grub menu, different screen etc. It boots with normal way.
+On Wed, 7 Jan 2009 01:33:42 +0800
+Bean <bean123ch@gmail.com> wrote:
 
-I added a grub.cfg for test. I add distro files to usb and create cfg file =
-as=20
-below[1].
+> Hi Colin,
+>=20
+> BTW, there seems to be some new tags in the pf2 file created by java
+> converter, perhaps you can update the wiki page sometime ?
 
-note: There is 2 harddisk on machine (at slot1 and slot2). They are mirrore=
-d=20
-with soft-raid.
+Hi Bean,
 
-T=C3=BCrker
+I have updated the font format document [1].  The following are the main
+changes I made:
 
-[1]: grub.cfg
-=2D---------------
-timeout=3D10
-#menuentry "MacOSX" {
-#  # Set the root device for Mac OS X's loader.
-#  root=3D(hd0,0)
-#  # Load the loader.
-#  chainloader /usr/standalone/i386/boot.efi
-#}
-menuentry "GNU/Linux" {
-  set root=3D(hd2,0)
-  #search --set /boot/vmlinuz
-  # Load the kernel and initrd.
-  linux /boot/2.6.25.20-114 root=3D/dev/sdc1 gpt
-  initrd /boot/initramfs-2.6.25.20-114
-}
-=2D-EOF--
+* Added information on sections FAMI, WEIG, SLAN, PTSZ.  These are used
+  to do intelligent font substitution, and later may be used to
+  programmatically request the bold version of a font, or a larger size
+  of the same font, etc.
+
+* Fixed incorrect statement of font metric value data types:  The
+  document previously stated uint32be, when in fact they are stored as
+  16-bit values (uint16be).
+
+* Added a comment to the effect that grub-mkfont will take the place of
+  the Java font converter.
+
+Regards,
+Colin
+
+[1] http://grub.enbug.org/FontFormat
+
+--Sig_/8UTI7vlnzzOeWUpWNixl6OL
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAklmK64ACgkQokx8fzcGbYdXFQCeO5yWjdi4HwBYL1JcB4Z9zisC
+LTIAn0Ym4vjgMMc0e56YAYggR8YWyj7W
+=XzS2
+-----END PGP SIGNATURE-----
+
+--Sig_/8UTI7vlnzzOeWUpWNixl6OL--
 
 
