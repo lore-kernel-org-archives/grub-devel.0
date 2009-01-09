@@ -1,59 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LLBBd-0007PW-R0
-	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:41 -0500
+	id 1LLCrG-0007kq-66
+	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LLBBb-0007Oj-1H
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:39 -0500
+	id 1LLCrE-0007j2-CJ
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LLBBV-0007Mp-Ql
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:38 -0500
-Received: from [199.232.76.173] (port=56599 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LLBBV-0007Mj-L1
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:33 -0500
-Received: from wf-out-1314.google.com ([209.85.200.169]:25800)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <zilingzhao@gmail.com>) id 1LLBBU-0003DB-MC
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:33 -0500
-Received: by wf-out-1314.google.com with SMTP id 28so11020087wfc.24
-	for <grub-devel@gnu.org>; Thu, 08 Jan 2009 22:49:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:reply-to:to:subject:date
-	:user-agent:cc:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:message-id;
-	bh=i4bEbKUEoskLGNw44A8za2s3hXItQNzb6dBtnK11vF0=;
-	b=o8OwBXHUf0p6oLjzHD6SPicMqUQ5hpg14ZXTT2rkRsXqvcf0WcY4E7knERJSxNsojy
-	pGi1Zt59LM6MgpNaMsoJECGRpxwj1vkxu0AGgYQ6lgsY0qV147VL3N0N5rbHCLmIx/mW
-	GIj5Sjjsk2UgRtYDGi1kSMKQBQzgrfYMpY4Q0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:reply-to:to:subject:date:user-agent:cc:references:in-reply-to
-	:mime-version:content-type:content-transfer-encoding
-	:content-disposition:message-id;
-	b=Kq+PRfVSv2JFkSzKlt61lMzfbINZYwa0KwBOpY/V8Q7/AgbWg14Xb+aAWbZvkjfynj
-	iVMg+985q2sLFB0tUqZ/QoG0KFeFgLPw0tg/8vxSNTCzQ4fAUzNbZwus4p5+4+1yHlbx
-	0co/QbooDwpOKrjulU5PvkwO34m9xEMGaijnk=
-Received: by 10.143.163.10 with SMTP id q10mr3624608wfo.324.1231483766485;
-	Thu, 08 Jan 2009 22:49:26 -0800 (PST)
-Received: from emperor.donotshake.net ([128.208.60.55])
-	by mx.google.com with ESMTPS id 20sm6831195wfi.27.2009.01.08.22.49.25
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 08 Jan 2009 22:49:25 -0800 (PST)
-From: Ziling Zhao <zilingzhao@gmail.com>
-To: grub-devel@gnu.org
-Date: Thu, 8 Jan 2009 22:49:21 -0800
-User-Agent: KMail/1.9.9
-References: <90cb5db20901061342x6c517037u26f50ef7e6bfb36c@mail.gmail.com>
-	<90cb5db20901081332x16ef7321va2a68e3f3f37cdbd@mail.gmail.com>
-	<ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
-In-Reply-To: <ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
+	id 1LLCrD-0007gh-59
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:43 -0500
+Received: from [199.232.76.173] (port=60534 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LLCrC-0007ga-WB
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:43 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:29125)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <ZToufie@metropolitan.co.za>)
+	id 1LLCrC-0000oo-Lg
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:42 -0500
+Received: from delivery.imcf.co.za ([196.30.14.14] helo=imcfds4.imcf.co.za)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ZToufie@metropolitan.co.za>) id 1LLCrA-00020h-Ei
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 03:36:41 -0500
+Received: from MailVault ([192.168.2.52]) by imcfds4.imcf.co.za with Microsoft
+	SMTPSVC(6.0.3790.0); Fri, 9 Jan 2009 09:36:05 +0200
+Received: from 8260-7.imcf.co.za ([192.168.1.1]) by imcfmva22.imcf.co.za with
+	Microsoft SMTPSVC(6.0.3790.3959); Fri, 9 Jan 2009 09:35:41 +0200
+X-AuditID: c0a80437-aa940bb0000004b3-eb-4967fd36a2bd
+Received: from pdcsmtp02.site (unknown [196.30.250.50])
+	by 8260-7.imcf.co.za (Symantec Mail Security) with ESMTP id 522AE55800A
+	for <grub-devel@gnu.org>; Sat, 10 Jan 2009 03:43:18 +0200 (CAT)
+Received: from PDCEXC04.za.metgroup.biz ([10.1.7.171])
+	by pdcsmtp02.site (8.14.3/8.14.3/SuSE Linux 0.8) with ESMTP id
+	n097ZhT8013885
+	for <grub-devel@gnu.org>; Fri, 9 Jan 2009 09:35:44 +0200
+Received: from pdcexc03.za.metgroup.biz ([10.1.7.170]) by
+	PDCEXC04.za.metgroup.biz with Microsoft SMTPSVC(6.0.3790.1830); 
+	Fri, 9 Jan 2009 09:35:43 +0200
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200901082249.21938.zilingzhao@gmail.com>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Bean <bean123ch@gmail.com>
-Subject: Re: EFI Boot on MacPro
+Content-Type: multipart/alternative;
+	boundary="----_=_NextPart_001_01C9722C.E0D89BC1"
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+Date: Fri, 9 Jan 2009 09:35:43 +0200
+Message-ID: <423152529E588A45B3BAA14B3553CFA602ADA893@pdcexc03.za.metgroup.biz>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: Contributing/Testing gfxmenu on x86_64 Fedora 10
+Thread-Index: AclyLOELMR8NbfDDR3q+KXb3Eaiz3g==
+From: "Zahir Toufie" <ZToufie@metropolitan.co.za>
+To: <grub-devel@gnu.org>
+X-OriginalArrivalTime: 09 Jan 2009 07:35:43.0483 (UTC)
+	FILETIME=[E0F1A4B0:01C9722C]
+X-Brightmail-Tracker: AAAAAg0iiY0NIpHr
+X-detected-kernel: by mx20.gnu.org: Windows 2000 SP4, XP SP1+
+X-Greylist: delayed 3407 seconds by postgrey-1.27 at nadesico;
+	Fri, 09 Jan 2009 03:36:38 EST
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Contributing/Testing gfxmenu on x86_64 Fedora 10
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,37 +68,200 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Jan 2009 06:49:39 -0000
+X-List-Received-Date: Fri, 09 Jan 2009 08:36:44 -0000
 
-On Thursday 08 January 2009 22:36:27 Bean wrote:
-> On Fri, Jan 9, 2009 at 5:32 AM, Ziling Zhao <zilingzhao@gmail.com> wrote:
-> > I haven't had much success with testing directly on the XServe that I
-> > have here, but I was able to get as far as getting grub to show up.
-> > However, it stalls after:
-> >
-> >      [Linux-bzImage, setup=0x2c00, size=0x2ff4701]
-> > Video mode: 180x1050-32@0
-> > Video frame buffer: f0000000
-> >
-> > Just as far as I can get the Mac Pro. I don't exactly have a macbook to
-> > test on, so I don't know if I'm just doing something wrong, or the Mac
-> > Pro/XServes are just different. Of course, using refit works on the mac
-> > pros, but applying the same process to the XServes didn't work.
-> >
-> > I've attached my .config just in case someone wants to look it over, I
-> > believe I have all the EFI stuff in there.
->
-> Hi,
->
-> The video mode line doesn't seem to be valid, so I guess xserver is
-> indeed different.
->
-> Fedora also have efi loader, which is basically some hacking with grub
-> legacy. Perhaps you can try that and see if it works.
+This is a multi-part message in MIME format.
 
-Sorry, that output is actually for the macpro. I don't have the Xserve's 
-output.
+------_=_NextPart_001_01C9722C.E0D89BC1
+Content-Type: text/plain;
+	charset="us-ascii"
+content-transfer-encoding: quoted-printable
 
-~Ziling Zhao
+Hello from Cape Town, South Africa,
+
+ 
+
+I've been following the grub 2 dev for about a month now and have been
+hacking and testing Colin's gfxmenu code on my system which is an x86_64
+based Fedora 10 installation using an ATI HD 2400 XT video card.
+
+ 
+
+I'd like to contribute fixes/enhancements, concentrating on the gfxmenu
+side of things, but my contributions will not be limted to that area as
+I have discovered other problems, e.g. getting vbe (1680x1050x32) modes
+to work, etc. 
+
+ 
+
+I do understand that Colin's gfxmenu code has'nt been committed as yet,
+but for now would anyone mind if I started testing and contributing code
+towards that area?
+
+ 
+
+Regards
+
+ 
+
+Zahir Toufie
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+This message is subject to Metropolitans disclaimer pertaining to electronic=
+ communications. To view the disclaimer please visit http://www.metropolitan=
+.co.za/disclaimer.asp 
+
+------_=_NextPart_001_01C9722C.E0D89BC1
+Content-Type: text/html;
+	charset="us-ascii"
+content-transfer-encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sch=
+emas-microsoft-com:office:word" xmlns:st1=3D"urn:schemas-microsoft-com:offic=
+e:smarttags" xmlns=3D"http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=3DContent-Type content=3D"text/html; charset=3Dus-ascii">
+<meta name=3DGenerator content=3D"Microsoft Word 11 (filtered medium)">
+<o:SmartTagType namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
+ name=3D"country-region"/>
+<o:SmartTagType namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
+ name=3D"City"/>
+<o:SmartTagType namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
+ name=3D"place"/>
+<!--[if !mso]>
+<style>
+st1\:*{behavior:url(#default#ieooui) }
+</style>
+<![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0mm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:Arial;
+	color:windowtext;}
+@page Section1
+	{size:612.0pt 792.0pt;
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+
+</head>
+
+<body lang=3DEN-US link=3Dblue vlink=3Dpurple>
+
+<div class=3DSection1>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>Hello from <st1:place w:st=3D"on"><st1:City w:st=3D"on">C=
+ape
+  Town</st1:City>, <st1:country-region w:st=3D"on">South Africa</st1:country=
+-region></st1:place>,<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>I&#8217;ve been following the grub 2 dev for about a mont=
+h
+now and have been hacking and testing Colin&#8217;s gfxmenu code on my syste=
+m
+which is an x86_64 based Fedora 10 installation using an ATI HD 2400 XT vide=
+o
+card.<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>I&#8217;d like to contribute fixes/enhancements,
+concentrating on the gfxmenu side of things, but my contributions will not b=
+e
+limted to that area as I have discovered other problems, e.g. getting vbe
+(1680x1050x32) modes to work, etc. <o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>I do understand that Colin&#8217;s gfxmenu code has&#8217=
+;nt
+been committed as yet, but for now would anyone mind if I started testing an=
+d
+contributing code towards that area?<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>Regards<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>Zahir Toufie<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span style=3D'font-size:10=
+.0pt;
+font-family:Arial'>&nbsp;<o:p></o:p></span></font></p>
+
+</div>
+
+<p>This message is subject to Metropolitans disclaimer pertaining to electro=
+nic communications. To view the disclaimer please visit http://www.metropoli=
+tan.co.za/disclaimer.asp </p>
+</body>
+
+</html>
+
+------_=_NextPart_001_01C9722C.E0D89BC1--
+
+
 
 
