@@ -1,53 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LLB2B-0004oG-Fx
-	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2009 01:39:55 -0500
+	id 1LLBBd-0007PW-R0
+	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LLB29-0004oA-TN
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:39:54 -0500
+	id 1LLBBb-0007Oj-1H
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LLB27-0004ny-Un
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:39:53 -0500
-Received: from [199.232.76.173] (port=41240 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LLB27-0004nv-JF
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:39:51 -0500
-Received: from rv-out-0708.google.com ([209.85.198.241]:62389)
+	id 1LLBBV-0007Mp-Ql
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:38 -0500
+Received: from [199.232.76.173] (port=56599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LLBBV-0007Mj-L1
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:33 -0500
+Received: from wf-out-1314.google.com ([209.85.200.169]:25800)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LLB27-0002dn-7i
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:39:51 -0500
-Received: by rv-out-0708.google.com with SMTP id k29so11100099rvb.6
-	for <grub-devel@gnu.org>; Thu, 08 Jan 2009 22:39:49 -0800 (PST)
+	(envelope-from <zilingzhao@gmail.com>) id 1LLBBU-0003DB-MC
+	for grub-devel@gnu.org; Fri, 09 Jan 2009 01:49:33 -0500
+Received: by wf-out-1314.google.com with SMTP id 28so11020087wfc.24
+	for <grub-devel@gnu.org>; Thu, 08 Jan 2009 22:49:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=PtGYY3VUudnoQjj8+pFQe6rCOP59E8nqff/3xFs7AHA=;
-	b=UtVCkDPBLdDEz9UU4nhLau4oEzdZT2pwTHsEW8KJuvCxtoxnObHNt0KGVD/Yk0yp24
-	4tUfy/eNGoBcFRFGXu7koilFpDcQyfWMuvk/qTQ9q5d+mXrxlxs7m/bm2mtbu/UJowcn
-	NHXlwZdLdBlIAEHu4juXJky+NnJOd0otjn5Ck=
+	h=domainkey-signature:received:received:from:reply-to:to:subject:date
+	:user-agent:cc:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:message-id;
+	bh=i4bEbKUEoskLGNw44A8za2s3hXItQNzb6dBtnK11vF0=;
+	b=o8OwBXHUf0p6oLjzHD6SPicMqUQ5hpg14ZXTT2rkRsXqvcf0WcY4E7knERJSxNsojy
+	pGi1Zt59LM6MgpNaMsoJECGRpxwj1vkxu0AGgYQ6lgsY0qV147VL3N0N5rbHCLmIx/mW
+	GIj5Sjjsk2UgRtYDGi1kSMKQBQzgrfYMpY4Q0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=i0PgAgcjANmhXo4NYuuHCRBczelU/YfUY2BBbyGl6gTh+XR8B+piaMppJDdAwPDA67
-	vUUQ0tjGUsuLpGzMuTcxn2Zqsa6xMMp+WZf8XfhrOZqpYD/ce4Ah8EVZ1crIimLz6iiv
-	+2Xh1Ps1847maRWA/jMa6bWX+H3eLSlAlw56Q=
-Received: by 10.114.56.1 with SMTP id e1mr16623652waa.150.1231483189914;
-	Thu, 08 Jan 2009 22:39:49 -0800 (PST)
-Received: by 10.114.13.4 with HTTP; Thu, 8 Jan 2009 22:39:49 -0800 (PST)
-Message-ID: <ca0f59980901082239oa137e79ibc79f1a42c69de5c@mail.gmail.com>
-Date: Fri, 9 Jan 2009 14:39:49 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <200901081659.34166.turkersezer@tsdesign.info>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+	h=from:reply-to:to:subject:date:user-agent:cc:references:in-reply-to
+	:mime-version:content-type:content-transfer-encoding
+	:content-disposition:message-id;
+	b=Kq+PRfVSv2JFkSzKlt61lMzfbINZYwa0KwBOpY/V8Q7/AgbWg14Xb+aAWbZvkjfynj
+	iVMg+985q2sLFB0tUqZ/QoG0KFeFgLPw0tg/8vxSNTCzQ4fAUzNbZwus4p5+4+1yHlbx
+	0co/QbooDwpOKrjulU5PvkwO34m9xEMGaijnk=
+Received: by 10.143.163.10 with SMTP id q10mr3624608wfo.324.1231483766485;
+	Thu, 08 Jan 2009 22:49:26 -0800 (PST)
+Received: from emperor.donotshake.net ([128.208.60.55])
+	by mx.google.com with ESMTPS id 20sm6831195wfi.27.2009.01.08.22.49.25
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 08 Jan 2009 22:49:25 -0800 (PST)
+From: Ziling Zhao <zilingzhao@gmail.com>
+To: grub-devel@gnu.org
+Date: Thu, 8 Jan 2009 22:49:21 -0800
+User-Agent: KMail/1.9.9
 References: <90cb5db20901061342x6c517037u26f50ef7e6bfb36c@mail.gmail.com>
-	<48f46e890901071646m73fc04c3v6c0f6120373db204@mail.gmail.com>
-	<200901080352.09829.turkersezer@tsdesign.info>
-	<200901081659.34166.turkersezer@tsdesign.info>
+	<90cb5db20901081332x16ef7321va2a68e3f3f37cdbd@mail.gmail.com>
+	<ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
+In-Reply-To: <ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200901082249.21938.zilingzhao@gmail.com>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: Bean <bean123ch@gmail.com>
 Subject: Re: EFI Boot on MacPro
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,39 +66,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Jan 2009 06:39:54 -0000
+X-List-Received-Date: Fri, 09 Jan 2009 06:49:39 -0000
 
-On Thu, Jan 8, 2009 at 10:59 PM, T=FCrker SEZER <turkersezer@tsdesign.info>=
- wrote:
-> On Thursday 08 January 2009 03:52:09 T=FCrker SEZER wrote:
->> On Thursday 08 January 2009 02:46:55 peter cros wrote:
->> > If not using refit, but using 'bless' from macosx - then grub.efi need=
-s
->> > to be in an hfsplus partition on the usb stick.
->>
->> Hmm, thats insteresting point. I used bless but didnt create hfsplus
->> partition. I will try it tomorrow.
+On Thursday 08 January 2009 22:36:27 Bean wrote:
+> On Fri, Jan 9, 2009 at 5:32 AM, Ziling Zhao <zilingzhao@gmail.com> wrote:
+> > I haven't had much success with testing directly on the XServe that I
+> > have here, but I was able to get as far as getting grub to show up.
+> > However, it stalls after:
+> >
+> >      [Linux-bzImage, setup=0x2c00, size=0x2ff4701]
+> > Video mode: 180x1050-32@0
+> > Video frame buffer: f0000000
+> >
+> > Just as far as I can get the Mac Pro. I don't exactly have a macbook to
+> > test on, so I don't know if I'm just doing something wrong, or the Mac
+> > Pro/XServes are just different. Of course, using refit works on the mac
+> > pros, but applying the same process to the XServes didn't work.
+> >
+> > I've attached my .config just in case someone wants to look it over, I
+> > believe I have all the EFI stuff in there.
 >
-> I tried this now. Formatted usb with disk utility and then bless it again=
-. It
-> shows "EFI Boot" at startup, but when i choose this option, it opens OS X=
-.
-> There is no grub menu, different screen etc. It boots with normal way.
+> Hi,
 >
-> I added a grub.cfg for test. I add distro files to usb and create cfg fil=
-e as
-> below[1].
+> The video mode line doesn't seem to be valid, so I guess xserver is
+> indeed different.
 >
-> note: There is 2 harddisk on machine (at slot1 and slot2). They are mirro=
-red
-> with soft-raid.
+> Fedora also have efi loader, which is basically some hacking with grub
+> legacy. Perhaps you can try that and see if it works.
 
-Hi,
+Sorry, that output is actually for the macpro. I don't have the Xserve's 
+output.
 
-If the grub menu doesn't show at all, it's probably because efi
-firmware is 64-bit, perhaps you can try the x86_64-efi version.
-
---=20
-Bean
+~Ziling Zhao
 
 
