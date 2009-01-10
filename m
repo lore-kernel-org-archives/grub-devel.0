@@ -1,51 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LLRMi-0002F3-Dl
-	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2009 19:06:12 -0500
+	id 1LLb1g-0006EW-UW
+	for mharc-grub-devel@gnu.org; Sat, 10 Jan 2009 05:25:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LLRMg-0002Ek-7b
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 19:06:10 -0500
+	id 1LLb1e-0006EK-5o
+	for grub-devel@gnu.org; Sat, 10 Jan 2009 05:25:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LLRMd-0002EI-KT
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 19:06:08 -0500
-Received: from [199.232.76.173] (port=47504 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LLRMd-0002EC-Dw
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 19:06:07 -0500
-Received: from mail-bw0-f12.google.com ([209.85.218.12]:59722)
+	id 1LLb1a-0006Dy-EU
+	for grub-devel@gnu.org; Sat, 10 Jan 2009 05:25:05 -0500
+Received: from [199.232.76.173] (port=47403 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LLb1a-0006Dv-0q
+	for grub-devel@gnu.org; Sat, 10 Jan 2009 05:25:02 -0500
+Received: from ctb-mesg-2-3.saix.net ([196.25.240.83]:41620)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1LLRMc-0001O1-Mo
-	for grub-devel@gnu.org; Fri, 09 Jan 2009 19:06:07 -0500
-Received: by bwz5 with SMTP id 5so21090347bwz.18
-	for <grub-devel@gnu.org>; Fri, 09 Jan 2009 16:06:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=aoZlMP7OLKaKbi15KaODl4jcIHztBTWzIrSfucWLnjE=;
-	b=E8NXUxmmUZDjxr8809xyNjxEyEVXZHscHyDPV8mD75DGZQ/sKYL2IYR08KEvz7kg0T
-	S49C6Lqjtg41mcDVQcKjjyXUyA7HOE6Xjm0ozaSuj1PLZaUgxk9vBbcVzjlEu2FVWC0c
-	apsgl7K1Dy0S48vnkIIUtvmiqmJj5u/K9YgbA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=Ri+YbSqyDewG57gO7M1941acZHiyMk0+Qf3WjA9fekG6lo1v5OmQv9oKm88Z2fqfeW
-	+qSYL78NNKey+YNpVfn2cF86HUyHSom3F8492CJUMn10+vlwgzLO2PSB3MRgJwkqezqa
-	lPMXfW78YABTr2bY6zZHQW2OcxYfJ8H+gn+1k=
+	(envelope-from <mzt@alludra.com>) id 1LLb1Z-0004qM-87
+	for grub-devel@gnu.org; Sat, 10 Jan 2009 05:25:01 -0500
+Received: from localhost.localdomain (dsl-245-141-78.telkomadsl.co.za
+	[41.245.141.78])
+	by ctb-mesg-2-3.saix.net (Postfix) with ESMTP id A520FEDDB
+	for <grub-devel@gnu.org>; Sat, 10 Jan 2009 12:25:37 +0200 (SAST)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by localhost.localdomain (8.14.1/8.14.1) with ESMTP id n0AAOhZQ004935
+	for <grub-devel@gnu.org>; Sat, 10 Jan 2009 12:24:43 +0200
+Received: (from apache@localhost)
+	by localhost.localdomain (8.14.1/8.14.1/Submit) id n0AAOfBr004934
+	for grub-devel@gnu.org; Sat, 10 Jan 2009 12:24:41 +0200
+X-Authentication-Warning: localhost.localdomain: apache set sender to
+	mzt@alludra.com using -f
+Received: from m3.alludra.com (m3.alludra.com [10.29.0.205]) by
+	dev.alludra.com (Horde MIME library) with HTTP;
+	Sat, 10 Jan 2009 12:24:40 +0200
+Message-ID: <20090110122440.eq8wrs2sgg8088ks@dev.alludra.com>
+Date: Sat, 10 Jan 2009 12:24:40 +0200
+From: Zahir Toufie <mzt@alludra.com>
+To: grub-devel@gnu.org
+References: <20081229122557.u5zrmrwpgk4o80ow@dev.alludra.com>
+	<20081229104038.05903ec5@gibibit.com>
+	<20090103163556.ekce79vqecwkskog@dev.alludra.com>
+	<20090103081236.5619160d@gibibit.com>
+In-Reply-To: <20090103081236.5619160d@gibibit.com>
 MIME-Version: 1.0
-Received: by 10.181.218.14 with SMTP id v14mr9926375bkq.48.1231545963947; Fri, 
-	09 Jan 2009 16:06:03 -0800 (PST)
-In-Reply-To: <ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
-References: <90cb5db20901061342x6c517037u26f50ef7e6bfb36c@mail.gmail.com>
-	<48f46e890901071646m73fc04c3v6c0f6120373db204@mail.gmail.com>
-	<200901080352.09829.turkersezer@tsdesign.info>
-	<200901081659.34166.turkersezer@tsdesign.info>
-	<90cb5db20901081332x16ef7321va2a68e3f3f37cdbd@mail.gmail.com>
-	<ca0f59980901082236s185c5aaeyc239d8e7dd8f3f01@mail.gmail.com>
-Date: Sat, 10 Jan 2009 11:06:03 +1100
-Message-ID: <48f46e890901091606k3f2ad81btef4ccc4f2a6e1bd0@mail.gmail.com>
-From: peter cros <pxwpxw8@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e6d99befb4a57d046015a3c3
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: EFI Boot on MacPro
+Content-Type: multipart/alternative;
+	boundary="=_6ozdyhlscf3c"
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.6)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Problem with gfxmode=1680x1050x32 (vbeinfo not showing all
+	modes)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,114 +58,203 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Jan 2009 00:06:10 -0000
+X-List-Received-Date: Sat, 10 Jan 2009 10:25:06 -0000
 
---0016e6d99befb4a57d046015a3c3
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+This message is in MIME format.
 
-It all seems a bit strange,
- [Linux-bzImage, setup=0x2c00, size=0x2ff4701]
- Size=50 MB - very big kernel if it is true.
-
-
-On Fri, Jan 9, 2009 at 5:36 PM, Bean <bean123ch@gmail.com> wrote:
-
-> On Fri, Jan 9, 2009 at 5:32 AM, Ziling Zhao <zilingzhao@gmail.com> wrote:
-> > I haven't had much success with testing directly on the XServe that I
-> have
-> > here, but I was able to get as far as getting grub to show up. However,
-> it
-> > stalls after:
-> >
-> >      [Linux-bzImage, setup=0x2c00, size=0x2ff4701]
-> > Video mode: 180x1050-32@0
-> > Video frame buffer: f0000000
-> >
-> > Just as far as I can get the Mac Pro. I don't exactly have a macbook to
-> test
-> > on, so I don't know if I'm just doing something wrong, or the Mac
-> > Pro/XServes are just different. Of course, using refit works on the mac
-> > pros, but applying the same process to the XServes didn't work.
-> >
-> > I've attached my .config just in case someone wants to look it over, I
-> > believe I have all the EFI stuff in there.
->
-> Hi,
->
-> The video mode line doesn't seem to be valid, so I guess xserver is
-> indeed different.
->
-> Fedora also have efi loader, which is basically some hacking with grub
-> legacy. Perhaps you can try that and see if it works.
->
-> --
-> Bean
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0016e6d99befb4a57d046015a3c3
-Content-Type: text/html; charset=ISO-8859-1
+--=_6ozdyhlscf3c
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
+Content-Description: Plaintext Version of Message
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-It all seems a bit strange,&nbsp;<div><div><br></div><div>&nbsp;[Linux-bzIm=
-age, setup=3D0x2c00, size=3D0x2ff4701]</div><div>&nbsp;Size=3D50 MB - very =
-big kernel if it is true.</div><div><br></div><br><div class=3D"gmail_quote=
-">On Fri, Jan 9, 2009 at 5:36 PM, Bean <span dir=3D"ltr">&lt;<a href=3D"mai=
-lto:bean123ch@gmail.com">bean123ch@gmail.com</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex;"><div class=3D"Ih2E3d">On Fri, Jan 9, 2009 a=
-t 5:32 AM, Ziling Zhao &lt;<a href=3D"mailto:zilingzhao@gmail.com">zilingzh=
-ao@gmail.com</a>&gt; wrote:<br>
 
-&gt; I haven&#39;t had much success with testing directly on the XServe tha=
-t I have<br>
-&gt; here, but I was able to get as far as getting grub to show up. However=
-, it<br>
-&gt; stalls after:<br>
-&gt;<br>
-&gt; &nbsp; &nbsp; &nbsp;[Linux-bzImage, setup=3D0x2c00, size=3D0x2ff4701]<=
-br>
-&gt; Video mode: 180x1050-32@0<br>
-&gt; Video frame buffer: f0000000<br>
-&gt;<br>
-&gt; Just as far as I can get the Mac Pro. I don&#39;t exactly have a macbo=
-ok to test<br>
-&gt; on, so I don&#39;t know if I&#39;m just doing something wrong, or the =
-Mac<br>
-&gt; Pro/XServes are just different. Of course, using refit works on the ma=
-c<br>
-&gt; pros, but applying the same process to the XServes didn&#39;t work.<br=
->
-&gt;<br>
-&gt; I&#39;ve attached my .config just in case someone wants to look it ove=
-r, I<br>
-&gt; believe I have all the EFI stuff in there.<br>
-<br>
-</div>Hi,<br>
-<br>
-The video mode line doesn&#39;t seem to be valid, so I guess xserver is<br>
-indeed different.<br>
-<br>
-Fedora also have efi loader, which is basically some hacking with grub<br>
-legacy. Perhaps you can try that and see if it works.<br>
-<br>
---<br>
-<font color=3D"#888888">Bean<br>
-</font><div><div></div><div class=3D"Wj3C7c"><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br></div>
 
---0016e6d99befb4a57d046015a3c3--
+   =C2=A0 >>=C2=A0=C2=A0 1. For some reason my VESA probe only yields riesol=
+utions upto
+=C2=A0 >> 1400x1050x32, I am assuming it's because my BIOS only provides
+=C2=A0 >> resolutions upto that depth and not 1680x1050x32. Odd though
+=C2=A0 >> because X runs fine in 1680x1050x32 mode with both the radeon and
+=C2=A0 >> fglrx drivers.
+=C2=A0 >
+=C2=A0 > That's interesting.=C2=A0 Can you try running another VBE probe pro=
+gram
+=C2=A0 > to list the modes as well and see if it's GRUB's fault or the
+=C2=A0 > BIOS's fault? Perhaps under Linux or FreeDOS or something?
+
+Hi there,
+
+   I got hold of a dos vesainfo.exe =20
+(ftp://ftp.inf.ethz.ch/pub/Oberon/ETHOberon/Contrib/Native/) utility =20
+which I ran on my notebook and it came up with the following dump; For =20
+some reason grub's vbeinfo only lists modes upto 146 whereas vesainfo =20
+goes further;
+
+   VesaInfo 2000-12-13=C2=A0 http://www.oberon.ethz.ch/native/
+VESA 3.0 16384KB ATI ATOMBIOS
+
+Mode SwtchProc Segment=C2=A0 Size=C2=A0=C2=A0 LinearFb Resolution
+=C2=A0100 C000:5165 A000 RW 64K 64K F0000000 640x400x8
+=C2=A0101 C000:5165 A000 RW 64K 64K F0000000 640x480x8
+=C2=A0103 C000:5165 A000 RW 64K 64K F0000000 800x600x8
+=C2=A0105 C000:5165 A000 RW 64K 64K F0000000 1024x768x8
+=C2=A0107 C000:5165 A000 RW 64K 64K F0000000 1280x1024x8
+=C2=A0111 C000:5165 A000 RW 64K 64K F0000000 640x480x16
+=C2=A0114 C000:5165 A000 RW 64K 64K F0000000 800x600x16
+=C2=A0117 C000:5165 A000 RW 64K 64K F0000000 1024x768x16
+=C2=A011A C000:5165 A000 RW 64K 64K F0000000 1280x1024x16
+=C2=A010E C000:5165 A000 RW 64K 64K F0000000 320x200x16
+=C2=A0120 C000:5165 A000 RW 64K 64K F0000000 320x200x32
+=C2=A0193 C000:5165 A000 RW 64K 64K F0000000 320x240x8
+=C2=A0195 C000:5165 A000 RW 64K 64K F0000000 320x240x16
+=C2=A0196 C000:5165 A000 RW 64K 64K F0000000 320x240x32
+=C2=A01B3 C000:5165 A000 RW 64K 64K F0000000 512x384x8
+=C2=A01B5 C000:5165 A000 RW 64K 64K F0000000 512x384x16
+=C2=A01B6 C000:5165 A000 RW 64K 64K F0000000 512x384x32
+=C2=A01C3 C000:5165 A000 RW 64K 64K F0000000 640x350x8
+=C2=A01C5 C000:5165 A000 RW 64K 64K F0000000 640x350x16
+=C2=A01C6 C000:5165 A000 RW 64K 64K F0000000 640x350x32
+=C2=A0183 C000:5165 A000 RW 64K 64K F0000000 640x400x8
+=C2=A0185 C000:5165 A000 RW 64K 64K F0000000 640x400x16
+=C2=A0186 C000:5165 A000 RW 64K 64K F0000000 640x400x32
+=C2=A0133 C000:5165 A000 RW 64K 64K F0000000 720x400x8
+=C2=A0135 C000:5165 A000 RW 64K 64K F0000000 720x400x16
+=C2=A0136 C000:5165 A000 RW 64K 64K F0000000 720x400x32
+=C2=A0153 C000:5165 A000 RW 64K 64K F0000000 1152x864x8
+=C2=A0155 C000:5165 A000 RW 64K 64K F0000000 1152x864x16
+=C2=A0156 C000:5165 A000 RW 64K 64K F0000000 1152x864x32
+=C2=A0163 C000:5165 A000 RW 64K 64K F0000000 1280x1024x8
+=C2=A0165 C000:5165 A000 RW 64K 64K F0000000 1280x1024x16
+=C2=A0166 C000:5165 A000 RW 64K 64K F0000000 1280x1024x32
+=C2=A0121 C000:5165 A000 RW 64K 64K F0000000 640x480x32
+=C2=A0122 C000:5165 A000 RW 64K 64K F0000000 800x600x32
+=C2=A0123 C000:5165 A000 RW 64K 64K F0000000 1024x768x32
+=C2=A0124 C000:5165 A000 RW 64K 64K F0000000 1280x1024x32
+=C2=A0143 C000:5165 A000 RW 64K 64K F0000000 1400x1050x8
+=C2=A0145 C000:5165 A000 RW 64K 64K F0000000 1400x1050x16
+=C2=A0146 C000:5165 A000 RW 64K 64K F0000000 1400x1050x32
+=C2=A0173 C000:5165 A000 RW 64K 64K F0000000 1600x1200x8
+=C2=A0175 C000:5165 A000 RW 64K 64K F0000000 1600x1200x16
+=C2=A0176 C000:5165 A000 RW 64K 64K F0000000 1600x1200x32
+=C2=A0183 C000:5165 A000 RW 64K 64K F0000000 640x400x8
+=C2=A0185 C000:5165 A000 RW 64K 64K F0000000 640x400x16
+=C2=A0186 C000:5165 A000 RW 64K 64K F0000000 640x400x32
+=C2=A01D3 C000:5165 A000 RW 64K 64K F0000000 1856x1392x8
+=C2=A01D5 C000:5165 A000 RW 64K 64K F0000000 1856x1392x16
+=C2=A01D6 C000:5165 A000 RW 64K 64K F0000000 1856x1392x32
+=C2=A01E3 C000:5165 A000 RW 64K 64K F0000000 1920x1440x8
+=C2=A01E5 C000:5165 A000 RW 64K 64K F0000000 1920x1440x16
+=C2=A01E6 C000:5165 A000 RW 64K 64K F0000000 1920x1440x32
+
+
+--=_6ozdyhlscf3c
+Content-Type: text/html;
+	charset=UTF-8
+Content-Description: HTML Version of Message
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+
+<p> =C2=A0
+&gt;&gt;=C2=A0=C2=A0 1. For some reason my VESA probe only yields riesolutio=
+ns upto<br
+/>=C2=A0
+&gt;&gt; 1400x1050x32, I am assuming it's because my BIOS only provides<br /=
+>=C2=A0
+&gt;&gt; resolutions upto that depth and not 1680x1050x32. Odd though<br />=
+=C2=A0
+&gt;&gt; because X runs fine in 1680x1050x32 mode with both the radeon and<b=
+r
+/>=C2=A0
+&gt;&gt; fglrx drivers.<br />=C2=A0
+&gt;<br />=C2=A0
+&gt; That's interesting.=C2=A0 Can you try running another VBE probe program=
+<br />=C2=A0
+&gt; to list the modes as well and see if it's GRUB's fault or the<br />=C2=
+=A0
+&gt; BIOS's fault? Perhaps under Linux or FreeDOS or something?<br />
+<br />
+Hi there,</p><p>I got hold of a dos vesainfo.exe
+(ftp://ftp.inf.ethz.ch/pub/Oberon/ETHOberon/Contrib/Native/) utility which I=
+ ran
+on my notebook and it came up with the following dump; For some reason grub'=
+s
+vbeinfo only lists modes upto 146 whereas vesainfo goes further;</p><p><font
+face=3D"courier new,courier,monospace" size=3D"2">VesaInfo 2000-12-13=C2=A0
+http://www.oberon.ethz.ch/native/<br />VESA 3.0 16384KB ATI ATOMBIOS<br /><b=
+r
+/>Mode SwtchProc Segment=C2=A0 Size=C2=A0=C2=A0 LinearFb Resolution<br />=C2=
+=A0100 C000:5165
+A000 RW 64K 64K F0000000 640x400x8<br />=C2=A0101 C000:5165 A000 RW 64K 64K =
+F0000000
+640x480x8<br />=C2=A0103 C000:5165 A000 RW 64K 64K F0000000 800x600x8<br />=
+=C2=A0105
+C000:5165 A000 RW 64K 64K F0000000 1024x768x8<br />=C2=A0107 C000:5165 A000 =
+RW 64K
+64K F0000000 1280x1024x8<br />=C2=A0111 C000:5165 A000 RW 64K 64K F0000000
+640x480x16<br />=C2=A0114 C000:5165 A000 RW 64K 64K F0000000 800x600x16<br /=
+>=C2=A0117
+C000:5165 A000 RW 64K 64K F0000000 1024x768x16<br />=C2=A011A C000:5165 A000=
+ RW 64K
+64K F0000000 1280x1024x16<br />=C2=A010E C000:5165 A000 RW 64K 64K F0000000
+320x200x16<br />=C2=A0120 C000:5165 A000 RW 64K 64K F0000000 320x200x32<br /=
+>=C2=A0193
+C000:5165 A000 RW 64K 64K F0000000 320x240x8<br />=C2=A0195 C000:5165 A000 R=
+W 64K
+64K F0000000 320x240x16<br />=C2=A0196 C000:5165 A000 RW 64K 64K F0000000
+320x240x32<br />=C2=A01B3 C000:5165 A000 RW 64K 64K F0000000 512x384x8<br />=
+=C2=A01B5
+C000:5165 A000 RW 64K 64K F0000000 512x384x16<br />=C2=A01B6 C000:5165 A000 =
+RW 64K
+64K F0000000 512x384x32<br />=C2=A01C3 C000:5165 A000 RW 64K 64K F0000000
+640x350x8<br />=C2=A01C5 C000:5165 A000 RW 64K 64K F0000000 640x350x16<br />=
+=C2=A01C6
+C000:5165 A000 RW 64K 64K F0000000 640x350x32<br />=C2=A0183 C000:5165 A000 =
+RW 64K
+64K F0000000 640x400x8<br />=C2=A0185 C000:5165 A000 RW 64K 64K F0000000
+640x400x16<br />=C2=A0186 C000:5165 A000 RW 64K 64K F0000000 640x400x32<br /=
+>=C2=A0133
+C000:5165 A000 RW 64K 64K F0000000 720x400x8<br />=C2=A0135 C000:5165 A000 R=
+W 64K
+64K F0000000 720x400x16<br />=C2=A0136 C000:5165 A000 RW 64K 64K F0000000
+720x400x32<br />=C2=A0153 C000:5165 A000 RW 64K 64K F0000000 1152x864x8<br /=
+>=C2=A0155
+C000:5165 A000 RW 64K 64K F0000000 1152x864x16<br />=C2=A0156 C000:5165 A000=
+ RW 64K
+64K F0000000 1152x864x32<br />=C2=A0163 C000:5165 A000 RW 64K 64K F0000000
+1280x1024x8<br />=C2=A0165 C000:5165 A000 RW 64K 64K F0000000 1280x1024x16<b=
+r
+/>=C2=A0166 C000:5165 A000 RW 64K 64K F0000000 1280x1024x32<br />=C2=A0121 C=
+000:5165
+A000 RW 64K 64K F0000000 640x480x32<br />=C2=A0122 C000:5165 A000 RW 64K 64K
+F0000000 800x600x32<br />=C2=A0123 C000:5165 A000 RW 64K 64K F0000000 1024x7=
+68x32<br
+/>=C2=A0124 C000:5165 A000 RW 64K 64K F0000000 1280x1024x32<br />=C2=A0143 C=
+000:5165
+A000 RW 64K 64K F0000000 1400x1050x8<br />=C2=A0145 C000:5165 A000 RW 64K 64=
+K
+F0000000 1400x1050x16<br />=C2=A0146 C000:5165 A000 RW 64K 64K F0000000
+1400x1050x32<br />=C2=A0173 C000:5165 A000 RW 64K 64K F0000000 1600x1200x8<b=
+r
+/>=C2=A0175 C000:5165 A000 RW 64K 64K F0000000 1600x1200x16<br /><font
+color=3D"#000000">=C2=A0176 C000:5165 A000 RW 64K 64K F0000000 1600x1200x32<=
+/font><br
+/>=C2=A0183 C000:5165 A000 RW 64K 64K F0000000 640x400x8<br />=C2=A0185 C000=
+:5165 A000
+RW 64K 64K F0000000 640x400x16<br />=C2=A0186 C000:5165 A000 RW 64K 64K F000=
+0000
+640x400x32<br />=C2=A01D3 C000:5165 A000 RW 64K 64K F0000000 1856x1392x8<br =
+/>=C2=A01D5
+C000:5165 A000 RW 64K 64K F0000000 1856x1392x16<br />=C2=A01D6 C000:5165 A00=
+0 RW 64K
+64K F0000000 1856x1392x32<br />=C2=A01E3 C000:5165 A000 RW 64K 64K F0000000
+1920x1440x8<br />=C2=A01E5 C000:5165 A000 RW 64K 64K F0000000 1920x1440x16<b=
+r
+/>=C2=A01E6 C000:5165 A000 RW 64K 64K F0000000 1920x1440x32</font></p><br />
+
+--=_6ozdyhlscf3c--
 
 
