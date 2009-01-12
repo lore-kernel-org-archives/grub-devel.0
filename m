@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LMF4H-0000Es-FY
-	for mharc-grub-devel@gnu.org; Mon, 12 Jan 2009 00:10:29 -0500
+	id 1LMGvE-0006BM-TS
+	for mharc-grub-devel@gnu.org; Mon, 12 Jan 2009 02:09:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LMF4G-0000El-4s
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 00:10:28 -0500
+	id 1LMGvC-00069c-SD
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 02:09:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LMF4F-0000EZ-I2
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 00:10:27 -0500
-Received: from [199.232.76.173] (port=43757 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LMF4F-0000EW-EG
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 00:10:27 -0500
-Received: from mail-bw0-f12.google.com ([209.85.218.12]:59043)
+	id 1LMGvB-000676-2d
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 02:09:14 -0500
+Received: from [199.232.76.173] (port=40865 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LMGvA-00066r-Rp
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 02:09:12 -0500
+Received: from an-out-0708.google.com ([209.85.132.240]:1174)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1LMF4F-0004hf-3f
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 00:10:27 -0500
-Received: by bwz5 with SMTP id 5so22771365bwz.18
-	for <grub-devel@gnu.org>; Sun, 11 Jan 2009 21:10:25 -0800 (PST)
+	(envelope-from <yurmaillist@gmail.com>) id 1LMGvA-0006s5-Bo
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 02:09:12 -0500
+Received: by an-out-0708.google.com with SMTP id c38so3437242ana.21
+	for <grub-devel@gnu.org>; Sun, 11 Jan 2009 23:09:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:mime-version:content-type;
-	bh=LWcG+AKAibyF8qKyrIXUJvL/15tlsRoylJeknt0dH3A=;
-	b=m591x59xzsJwi72DVHtFTHQ4A0ThKPtzWXs7QnjFYFfD+mXnd+KrmTYG/0z2nURsmu
-	pBnTielMcCJGPdIYpQKGh3RWH9rFr8WPyNWZppaku6Mt+wz9MkvOGrjiUVZou1KwleTL
-	ezijdyA2ixKi3YOV6+LYXMeBg4+0wnEsvlYUI=
+	bh=nO4MYCB9071JLl/cgOo42yaKVKgmwqRmpV5E5tnyQ7w=;
+	b=Lg3+bJ/oZSPyEAQvGmmPjP1qdZ8O0m7hkAOh9KKE44nzp61Aqt60KJisPNEjyK3yix
+	iIJrGZgZl3Y/A8o5Rx4vDpeO3HSojx/DW8nkJ751iAxmgovUALFux5Faza4B+MYAHxjL
+	9N6yClWnbR51RK3esKX0uTvDmU6baBuEoxE/A=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=hZp49Q1aM2+JVJwFgi2sLixDy3u3mpqCOpk5A12Cd7IDL7+YnUCLR2wghyDssDsR9i
-	+3vOMsO4SbKRozROz25JRBWVgnLDzEbM5LkmwRMsBCR6ezjO5Bme1GZieNB62bGjOpwv
-	Kb+dHN8kYtSGfeMGjcLx4XJCM2mGXSHkY2ylg=
-Received: by 10.103.171.6 with SMTP id y6mr10214909muo.110.1231737025179;
-	Sun, 11 Jan 2009 21:10:25 -0800 (PST)
-Received: by 10.103.167.20 with HTTP; Sun, 11 Jan 2009 21:10:25 -0800 (PST)
-Message-ID: <9f50a7a00901112110g7b7efac7p51435322a07c8045@mail.gmail.com>
-Date: Sun, 11 Jan 2009 23:10:25 -0600
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	b=cymfyPFR5nx/J95+zJCsOD3VOhqWFKEn5f11Fwdfw+gBW5/s+VnwuCLxby6VJKJnxH
+	B6ss2a4yLOKLkjZbMUKNrpUdjl3HdtzBaxJ7SObXjVYhmoJA37FLZ/M20tYsVUKzsLvb
+	a4PY+8UXJ6hibt6FbriLncUwvQTfVdbebpbe8=
+Received: by 10.100.126.15 with SMTP id y15mr14977567anc.123.1231744150592;
+	Sun, 11 Jan 2009 23:09:10 -0800 (PST)
+Received: by 10.100.191.7 with HTTP; Sun, 11 Jan 2009 23:09:10 -0800 (PST)
+Message-ID: <d9f575dc0901112309h6e1b2808n8548312aa2003df6@mail.gmail.com>
+Date: Mon, 12 Jan 2009 15:09:10 +0800
+From: "=?GB2312?B?uunT47b5?=" <yurmaillist@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_57442_18561785.1231737025180"
+	boundary="----=_Part_166759_23228044.1231744150589"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: EFI through virtualization?
+Subject: trouble about trusted grub, help me please!!!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +52,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Jan 2009 05:10:28 -0000
+X-List-Received-Date: Mon, 12 Jan 2009 07:09:15 -0000
 
-------=_Part_57442_18561785.1231737025180
+------=_Part_166759_23228044.1231744150589
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-You guys wouldn't happen to know any good ways to test out EFI through
-virtualization. I see some Qemu stuff that is rather old. But I'm not too
-trusting of it's funcationality now. I'd like to play around and test/debug
-some of the grub2 efi support, without having to buy a Mac. Any ideas?
+hi,   I am trying to make trusted grub work (refer to
+http://trousers.sourceforge.net/grub.html) in my linux system with kernel
+2.6.27.10 and TPM chip 1.2, but i failed. What i had done is the following:
 
-------=_Part_57442_18561785.1231737025180
+   (1) got the grub-0.27.patch from
+http://trousers.sourceforge.net/grub.html
+   (2) patch grub-0.27.patch into my grub-0.27.src.rpm source package
+   (3) running "rpmbuild -bb  grub.spec"
+   (4) running "rpm -Uvh grub-0.27.i386.tcg.rpm" and running "setup" command
+in the GRUB shell
+   (5) add the measure boot parameter such as "measure (hd0,6)/etc/fs"
+   (6) lastly, reboot the system
+
+   but the following error arised:
+
+   "measure (hd0,6)/etc/fs" : Invalid argument.
+
+   Could you tell me how to resolve the problem?
+
+   xueyu.hong
+   yuemaillist@gmail.com
+
+------=_Part_166759_23228044.1231744150589
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-You guys wouldn&#39;t happen to know any good ways to test out EFI through virtualization. I see some Qemu stuff that is rather old. But I&#39;m not too trusting of it&#39;s funcationality now. I&#39;d like to play around and test/debug some of the grub2 efi support, without having to buy a Mac. Any ideas?<br>
+hi,<div>&nbsp;&nbsp; I am trying to make trusted grub work (refer to&nbsp;<a href="http://trousers.sourceforge.net/grub.html">http://trousers.sourceforge.net/grub.html</a>) in my linux system with kernel 2.6.27.10 and TPM chip 1.2, but i failed. What i had done is the following:</div>
+<div><br></div><div>&nbsp;&nbsp; (1) got the grub-0.27.patch from&nbsp;<a href="http://trousers.sourceforge.net/grub.html">http://trousers.sourceforge.net/grub.html</a></div><div>&nbsp;&nbsp; (2) patch grub-0.27.patch into my grub-0.27.src.rpm source package</div>
+<div>&nbsp;&nbsp; (3) running &quot;rpmbuild -bb &nbsp;grub.spec&quot;</div><div>&nbsp;&nbsp; (4) running &quot;rpm -Uvh grub-0.27.i386.tcg.rpm&quot; and running &quot;setup&quot; command in the GRUB shell</div><div>&nbsp;&nbsp; (5) add the measure boot parameter such as &quot;measure (hd0,6)/etc/fs&quot;&nbsp;</div>
+<div>&nbsp;&nbsp; (6) lastly, reboot the system</div><div><br></div><div>&nbsp;&nbsp; but the following error arised:</div><div><br></div><div>&nbsp;&nbsp; &quot;measure (hd0,6)/etc/fs&quot; : Invalid argument.</div><div><br></div><div>&nbsp;&nbsp; Could you tell me how to resolve the problem?</div>
+<div><br></div><div>&nbsp;&nbsp; xueyu.hong</div><div>&nbsp;&nbsp; <a href="mailto:yuemaillist@gmail.com">yuemaillist@gmail.com</a></div><div><br></div><div><br></div><div>&nbsp;&nbsp;</div><div><br></div>
 
-------=_Part_57442_18561785.1231737025180--
+------=_Part_166759_23228044.1231744150589--
 
 
