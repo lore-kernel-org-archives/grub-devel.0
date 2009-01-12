@@ -1,55 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LMJ8u-0003rp-7Q
-	for mharc-grub-devel@gnu.org; Mon, 12 Jan 2009 04:31:32 -0500
+	id 1LMOT2-00051r-LA
+	for mharc-grub-devel@gnu.org; Mon, 12 Jan 2009 10:12:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LMJ8r-0003ri-Mi
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 04:31:30 -0500
+	id 1LMOSz-00051H-OK
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 10:12:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LMJ8p-0003rR-64
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 04:31:28 -0500
-Received: from [199.232.76.173] (port=34810 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LMJ8o-0003rO-Tj
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 04:31:26 -0500
-Received: from wa-out-1112.google.com ([209.85.146.180]:4183)
+	id 1LMOSy-00050z-5e
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 10:12:37 -0500
+Received: from [199.232.76.173] (port=43144 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LMOSy-00050w-0M
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 10:12:36 -0500
+Received: from an-out-0708.google.com ([209.85.132.251]:30393)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LMJ8n-0006As-VH
-	for grub-devel@gnu.org; Mon, 12 Jan 2009 04:31:26 -0500
-Received: by wa-out-1112.google.com with SMTP id j32so6057362waf.26
-	for <grub-devel@gnu.org>; Mon, 12 Jan 2009 01:31:18 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1LMOSx-0002rE-Mw
+	for grub-devel@gnu.org; Mon, 12 Jan 2009 10:12:35 -0500
+Received: by an-out-0708.google.com with SMTP id c38so3492257ana.21
+	for <grub-devel@gnu.org>; Mon, 12 Jan 2009 07:12:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=Kb/8pbllaNywpC0VTxLkOCjLPjlTVGlcbjYhlMHs5s4=;
-	b=mov/z0F4u9JDwd+bHxe8hyaE8kwZd5fkHJ6XYiprFw2QBUwap5fnLVw1xNSV5IjD6E
-	dC0fKsNMSJGt3tRkFoZHaXWMh9HggZln+uNUUcyl//WE8qATxLaOkH4KCV0HwiW6OwBO
-	PtbZ8JZoFtV8G2zCRVZwFE26NGX0gGR9IiYQc=
+	h=domainkey-signature:received:received:message-id:date:from:sender
+	:to:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references
+	:x-google-sender-auth;
+	bh=TmRrCrfjKQVP0VNlNIGd0zVH5oaNrgbZWc91wRiB0Lk=;
+	b=hMh9CJnlUlT/9Y8ky54fNkdGfwqDwSPm4EIuh6GCF9ClcJ6RlaL0z2wfosItioi1HW
+	66vlUXWP5LSrD70ziPZJ4uiDkqGBILPYv+7ZBYZ4jS1jMITxoMi87WN4EyJ5KsK5US6B
+	45JmBW3bIUWoeJZFzrd9g2ZDkyIkCuWMvqOzw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	h=message-id:date:from:sender:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Lwyi6TNg43AbZbFCnSaNHMAqheLMyUrdnzLjlbWATfoMGq2+eFNz9Aisc7rgrHyW01
-	NmTXts3Hp6vvUKUqaU5tL82jCeoD4phwX/0xsgwlT47griz7ILBQ0SCFyH0F4O8WQSiA
-	YFoNO9fb5ju1XUv0dXKsXHuNujuPnxnNEoNew=
-Received: by 10.114.168.1 with SMTP id q1mr18920785wae.152.1231752678381;
-	Mon, 12 Jan 2009 01:31:18 -0800 (PST)
-Received: by 10.114.255.17 with HTTP; Mon, 12 Jan 2009 01:31:18 -0800 (PST)
-Message-ID: <ca0f59980901120131v4a619c65ve621fa136e1b092f@mail.gmail.com>
-Date: Mon, 12 Jan 2009 17:31:18 +0800
-From: Bean <bean123ch@gmail.com>
+	:references:x-google-sender-auth;
+	b=K8KKQUyUCJx+S6WBQ9ciKQzkV5GR+6onT3FmCPE5ESM+h/JKxPB0PJxnZ9GYqEhyE/
+	jyipwjpn5pni2wrVyzzPnmx9EmTd2DDbc+oX5z+oubq6fJ000y165hhB1UIvR5eB7QHG
+	PHdoRhZ9jV7xxkxZjfRrFyouh0roEuD11FmdM=
+Received: by 10.65.11.12 with SMTP id o12mr4463212qbi.119.1231773153608;
+	Mon, 12 Jan 2009 07:12:33 -0800 (PST)
+Received: by 10.86.58.6 with HTTP; Mon, 12 Jan 2009 07:12:33 -0800 (PST)
+Message-ID: <a5d587fb0901120712i39eeaba3o709ba64d4d68f61@mail.gmail.com>
+Date: Mon, 12 Jan 2009 16:12:33 +0100
+From: "Michal Suchanek" <hramrach@centrum.cz>
+Sender: hramrach@gmail.com
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48f46e890901120040y66fb0d9es65d8d564a967c78a@mail.gmail.com>
+In-Reply-To: <48f46e890901080402g678703a9xcd3261d16ec45427@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 References: <90cb5db20901061342x6c517037u26f50ef7e6bfb36c@mail.gmail.com>
 	<48f46e890901080402g678703a9xcd3261d16ec45427@mail.gmail.com>
-	<48f46e890901101844j5563ad85w9d9d60ab782590c4@mail.gmail.com>
-	<ca0f59980901102335h4d360129vcc62593c933ab5eb@mail.gmail.com>
-	<48f46e890901110800q3903b09u271f61a5d5a9392a@mail.gmail.com>
-	<ca0f59980901110904s46b48dd6r365d591fd5602c2c@mail.gmail.com>
-	<48f46e890901120040y66fb0d9es65d8d564a967c78a@mail.gmail.com>
+X-Google-Sender-Auth: 3983891d3352d8c5
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: EFI Boot on MacPro
 X-BeenThere: grub-devel@gnu.org
@@ -64,51 +62,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Jan 2009 09:31:30 -0000
+X-List-Received-Date: Mon, 12 Jan 2009 15:12:37 -0000
 
-On Mon, Jan 12, 2009 at 4:40 PM, peter cros <pxwpxw8@gmail.com> wrote:
+2009/1/8 peter cros <pxwpxw8@gmail.com>:
+> Successfully booting linux 2.6.27 on MacBook2,1 - details.
 >
-> I tried your 64bit grub.efi, same result - hangs at start (on current
-> imac8,1).
-> I wonder if you have tested on the current MacBook or MacBook Pro, perhaps
-> Apple have made another change. Also I dont have any info on previous Imac
-> models.
+> i386 grub.efi, SVN version 1913.
 >
-> I was able to get a return via grub_main() only by excluding both of the
-> movq lines in the code before the call. Either one hangs it.
+> ubuntu 810, kernel version  2.6.27-7-generic (installed today).
+>    2244272 2008-10-24 19:29 vmlinuz-2.6.27-7-generic
+>    8177710 2009-01-08 16:48 initrd.img-2.6.27-7-generic
 >
-> Looks to be a problem with grub_efi_image_handle and grub_efi_system_table?
-> -------------------
-> kern/x86_64/efi/startup.S
->
-> codestart:
->     call    EXT_C(grub_main)
->     ret
-> -    movq    %rcx, EXT_C(grub_efi_image_handle)
-> -    movq    %rdx, EXT_C(grub_efi_system_table)
-> -----------------
-> kern/main.c
->
-> void
-> grub_main (void)
-> {
-> return;
+> grub.cfg - (sym links, /vmlinuz->  /initrd.img-> )
+> menuentry "search-vmlinuz root=sda3" {
+>     search --set  /vmlinuz
+>  linux  /vmlinuz root=/dev/sda3  video=efifb
+>  initrd  /initrd.img
 > }
-> ---------------------
 >
-> Is there anything else I can try?
+> disabled agp modules using blacklist (intel_agp, agpgart)
+> and xorg.conf change to Driver "fbdev". (Also possible to get to X gui
+> desktop without disabling agp, but with no virtual console display).
+>
 
-Hi,
+FWIW I can boot Linux 2.6.28 (32bit only, the CPU probably does not do
+64bit) on a Mac mini.
 
-I have tested it on my macbook (brought last year) and it works
-without issue. I don't know about later modals, but they shouldn't be
-too different. Anyway, this looks like a memory problem, perhaps you
-can define some global variable in startup.S and main.c, and test if
-it halts when writing to it from within the same file.
+I load grub directly without rEFIt. The vesa framebuffer has wrong
+colours and both imacfb and intelfb produce distorted image (or they
+did with some 2.6.27 kernel at least).
 
-BTW, is refit working ok ?
+However, X works with AGP and DRM with the alien coloured console
+intact - it's possible to switch between X and the console without any
+immediately visible additional problems.
 
--- 
-Bean
+The X driver works as nicely as it does on any other hardware, at
+least I do not see any glitches.
+
+Thanks
+
+Michal
 
 
