@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LMrUS-0000aS-La
-	for mharc-grub-devel@gnu.org; Tue, 13 Jan 2009 17:12:04 -0500
+	id 1LMsIX-0004U7-En
+	for mharc-grub-devel@gnu.org; Tue, 13 Jan 2009 18:03:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LMrUR-0000X3-5q
-	for grub-devel@gnu.org; Tue, 13 Jan 2009 17:12:03 -0500
+	id 1LMsIV-0004Tc-EE
+	for grub-devel@gnu.org; Tue, 13 Jan 2009 18:03:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LMrUP-0000TI-IZ
-	for grub-devel@gnu.org; Tue, 13 Jan 2009 17:12:02 -0500
-Received: from [199.232.76.173] (port=34890 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LMrUP-0000Sz-Co
-	for grub-devel@gnu.org; Tue, 13 Jan 2009 17:12:01 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:45835
+	id 1LMsIR-0004S6-NC
+	for grub-devel@gnu.org; Tue, 13 Jan 2009 18:03:45 -0500
+Received: from [199.232.76.173] (port=40574 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LMsIR-0004S2-7B
+	for grub-devel@gnu.org; Tue, 13 Jan 2009 18:03:43 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:40816
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1LMrUO-00086o-NS
-	for grub-devel@gnu.org; Tue, 13 Jan 2009 17:12:01 -0500
+	(envelope-from <carles@pina.cat>) id 1LMsIQ-0006wX-H3
+	for grub-devel@gnu.org; Tue, 13 Jan 2009 18:03:43 -0500
 Received: from pinux (107.60.221.87.dynamic.jazztel.es [87.221.60.107])
-	by mail.pina.cat (Postfix) with ESMTP id A582D28904CA1
-	for <grub-devel@gnu.org>; Tue, 13 Jan 2009 23:11:57 +0100 (CET)
+	by mail.pina.cat (Postfix) with ESMTP id 1E3BD288FBA13
+	for <grub-devel@gnu.org>; Wed, 14 Jan 2009 00:03:40 +0100 (CET)
 Received: by pinux (Postfix, from userid 1000)
-	id 7A9E02A3C; Tue, 13 Jan 2009 23:11:56 +0100 (CET)
-Date: Tue, 13 Jan 2009 23:11:56 +0100
+	id DF5EF27A5; Wed, 14 Jan 2009 00:03:38 +0100 (CET)
+Date: Wed, 14 Jan 2009 00:03:38 +0100
 From: Carles Pina i Estany <carles@pina.cat>
 To: grub-devel@gnu.org
-Message-ID: <20090113221156.GA23534@pina.cat>
+Message-ID: <20090113230338.GA15990@pina.cat>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext
+Subject: fseek in Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,63 +41,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jan 2009 22:12:03 -0000
+X-List-Received-Date: Tue, 13 Jan 2009 23:03:48 -0000
 
 
 Hello,
 
-I was thinking to implement some kind of internalization in Grub2. We
-discussed some months ago, but now I have been playing with something
-and thinking a bit more how to do it.
+(Grub2 internal functions questions, related with gettext)
 
-I have done a "draft" program (working, not shareable -needs some
-clenaup-, in standalone C) that getting a .mo file and string translates
-the string.
+I would like to use io/bufio.c to read the .mo file, so I would use
+grub_bufio_open to open, and grub_bufio_read to read.
 
-I've based my implementation on:
-http://www.gnu.org/software/autoconf/manual/gettext/MO-Files.html
-(the basic one is about 200 lines)
+I'm missing grub_bufio_fseek. I think that I could play with
+file->offset, but this would maybe break something else (that's my
+guess, I have had no time to look on it).
 
-I'm not using the gettext hash table so I safe some space (in the .mo
-files and code), and Grub doesn't have so much strings to need the hash.
-Also, I'm using bisection to search a bit faster. I'm using msgmft
---no-hash to not include the hash in the .mo file.
+Why fseek has not been implemented? I mean, because we have not need it
+or because some complication?
+Someone used to program io/bufio.c or something else wants to take a
+look?
 
-* SCRIPTS (userland)
-We could add gettext support using external gettext program like I
-commented here:
-http://lists.gnu.org/archive/html/grub-devel/2008-12/msg00030.html
+Thanks a lot,
 
-or we could use the Grub2 "gettext mo reader" program (already
-implemented the basic version): so we would be testing our mo reader
-even in userland, and have one less dependency: gettext binary (in
-Debian it comes with gettext-base package).
-
-Which are your thoughts for it?
-
-* GRUB2
-My idea is to create in Grub2 a function called _("..."). This function
-will exist in standard Grub2 and return the same string that it's
-passed.
-
-Then I would implement a module that overwrites this function and does
-something like:
-a) get Grub2 language variable (to decide the language)
-b) open the language file and search for the string that the function
-received
-c) return the translation (or same string if could not be find)
-
-Thing to maybe improve:
-not open the .mo file everytime and read a couple of headers (just a few
-fseek and fread, actually) and do it only when the variable is changed.
-So I would need a hook to reopen the .mo file and load some .mo file
-information when the user changes the variable or perhaps check the
-previous variable value with the current one and reopen the file if it's
-different.
-
-Would someone do it in a different way? Which way?
-
-Thanks,
+PS: I like Grub2 modules, so easy to create a module and start and some
+new commands!
 
 -- 
 Carles Pina i Estany		GPG id: 0x17756391
