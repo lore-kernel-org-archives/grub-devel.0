@@ -1,38 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LNW95-0003EM-6w
-	for mharc-grub-devel@gnu.org; Thu, 15 Jan 2009 12:36:43 -0500
+	id 1LNj0O-0006d4-Kv
+	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LNW93-0003E9-RO
-	for grub-devel@gnu.org; Thu, 15 Jan 2009 12:36:41 -0500
+	id 1LNj0N-0006cz-2i
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LNW91-0003DY-Qd
-	for grub-devel@gnu.org; Thu, 15 Jan 2009 12:36:41 -0500
-Received: from [199.232.76.173] (port=35567 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LNW91-0003DS-N5
-	for grub-devel@gnu.org; Thu, 15 Jan 2009 12:36:39 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:47711)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LNW91-0006Wk-BK
-	for grub-devel@gnu.org; Thu, 15 Jan 2009 12:36:39 -0500
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 15 Jan 2009 12:36:37 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 40BFA34C6D
-	for <grub-devel@gnu.org>; Thu, 15 Jan 2009 12:49:26 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	id 1LNj0K-0006cN-Iu
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:34 -0500
+Received: from [199.232.76.173] (port=33797 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LNj0K-0006cJ-GA
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:32 -0500
+Received: from rv-out-0708.google.com ([209.85.198.243]:18057)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1LNj0K-0005Bq-5j
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:32 -0500
+Received: by rv-out-0708.google.com with SMTP id k29so1760518rvb.6
+	for <grub-devel@gnu.org>; Thu, 15 Jan 2009 23:20:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=LM1JSrEFbtQ7vI5it9h63rIhLmoa5jYiNoFcYwbGuyM=;
+	b=QMF0kcr4VGwkdQIgkPJBPp1kFUlV+eaS1mNH026yiU4tn9oXEq+125j0rQv9l74Cuo
+	5emKNEMS/A5m3WKyRghLGxZUseST+RJRPB8gi9sBEeJnJ5XXrn2L9NffMfDrE8CZPX9C
+	dGLqKB4ZQZmKy+qQG2KZCGzky1WVw/c8a5vwM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=TtlKZ9lpOeo/AKjyBi5NEC8X8XsfzI9g8qOn3d/H5Y+7G/jVLX+Ko9jkJAn1HxDdMB
+	XmiPjgLbm3+6s/bEI+OQoS/0EtS7SVAyVfTyFV0Xzh9wdX9tNnPXOiL72UnrY/yATClx
+	2F915TgCux8MOwBR6DrmXTQNmV7sCo94RJH/g=
+MIME-Version: 1.0
+Received: by 10.142.89.13 with SMTP id m13mr903112wfb.185.1232090430403; Thu, 
+	15 Jan 2009 23:20:30 -0800 (PST)
+In-Reply-To: <49624C4E.1030209@nic.fi>
+References: <9f50a7a00901041945j566980c2t3fcc0390a092e24d@mail.gmail.com>
+	<49624C4E.1030209@nic.fi>
+Date: Fri, 16 Jan 2009 12:50:30 +0530
+Message-ID: <511f47f50901152320g2d846b03g8a6621761d42c9d0@mail.gmail.com>
+From: shirish <shirishag75@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <496EE550.4080807@mns.spb.ru>
-References: <496EE550.4080807@mns.spb.ru>
-Content-Type: text/plain
-Date: Thu, 15 Jan 2009 12:36:35 -0500
-Message-Id: <1232040995.16182.16.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.2 (2.24.2-3.fc10) 
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: loop device doesn't supported by grub-install
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Building a steady release cycle
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,29 +56,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Jan 2009 17:36:42 -0000
+X-List-Received-Date: Fri, 16 Jan 2009 07:20:35 -0000
 
-On Thu, 2009-01-15 at 10:27 +0300, Dmitriy Blinov wrote:
-> Hi all!
-> I tried to install grub2 on the image mounted via loop device 
-> (http://lists.gnu.org/archive/html/help-grub/2008-12/msg00009.html).
-> And it  turned out to be impossible with standard grub-install utility.
-> 
-> 
-> The reason is
-> 
-> grub-probe error: cannot find a GRUB drive for /dev/loop2
-> 
-> 
-> This error occurs then grub tries to define drive by device name
-> parsing. See file: biosdisk.c function: get_os_disk.
-> Only scsi and ide disks supported by this function.
+Hi all,
+ I would be glad to just know when there are releases being made, an
+announce list or something would be good enough.
 
-Please try the current code from the subversion repository.
-get_os_disk() doesn't exist in the code anymore.
+I use ubuntu and right now the only way I, as a user comes to know is
+when debian makes a grub2 release in the experimental repository.
+
+If such a release team is in place, it would (perhaps) be a bit more
+visible to people who are not involved in the process as to what's
+happening (people like me) .
 
 -- 
-Regards,
-Pavel Roskin
+          Regards,
+          Shirish Agarwal
+  My quotes in this email licensed under CC 3.0
+http://creativecommons.org/licenses/by-nc/3.0/
+http://flossexperiences.wordpress.com
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
