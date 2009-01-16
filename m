@@ -1,49 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LNj0O-0006d4-Kv
-	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:36 -0500
+	id 1LNkyY-0001Z5-SW
+	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 04:26:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LNj0N-0006cz-2i
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:35 -0500
+	id 1LNkyX-0001XK-2b
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 04:26:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LNj0K-0006cN-Iu
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:34 -0500
-Received: from [199.232.76.173] (port=33797 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LNj0K-0006cJ-GA
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:32 -0500
-Received: from rv-out-0708.google.com ([209.85.198.243]:18057)
+	id 1LNkyV-0001Up-3b
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 04:26:48 -0500
+Received: from [199.232.76.173] (port=49275 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LNkyU-0001Um-Tf
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 04:26:46 -0500
+Received: from moutng.kundenserver.de ([212.227.17.8]:65352)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1LNj0K-0005Bq-5j
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 02:20:32 -0500
-Received: by rv-out-0708.google.com with SMTP id k29so1760518rvb.6
-	for <grub-devel@gnu.org>; Thu, 15 Jan 2009 23:20:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=LM1JSrEFbtQ7vI5it9h63rIhLmoa5jYiNoFcYwbGuyM=;
-	b=QMF0kcr4VGwkdQIgkPJBPp1kFUlV+eaS1mNH026yiU4tn9oXEq+125j0rQv9l74Cuo
-	5emKNEMS/A5m3WKyRghLGxZUseST+RJRPB8gi9sBEeJnJ5XXrn2L9NffMfDrE8CZPX9C
-	dGLqKB4ZQZmKy+qQG2KZCGzky1WVw/c8a5vwM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=TtlKZ9lpOeo/AKjyBi5NEC8X8XsfzI9g8qOn3d/H5Y+7G/jVLX+Ko9jkJAn1HxDdMB
-	XmiPjgLbm3+6s/bEI+OQoS/0EtS7SVAyVfTyFV0Xzh9wdX9tNnPXOiL72UnrY/yATClx
-	2F915TgCux8MOwBR6DrmXTQNmV7sCo94RJH/g=
-MIME-Version: 1.0
-Received: by 10.142.89.13 with SMTP id m13mr903112wfb.185.1232090430403; Thu, 
-	15 Jan 2009 23:20:30 -0800 (PST)
-In-Reply-To: <49624C4E.1030209@nic.fi>
-References: <9f50a7a00901041945j566980c2t3fcc0390a092e24d@mail.gmail.com>
-	<49624C4E.1030209@nic.fi>
-Date: Fri, 16 Jan 2009 12:50:30 +0530
-Message-ID: <511f47f50901152320g2d846b03g8a6621761d42c9d0@mail.gmail.com>
-From: shirish <shirishag75@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1LNkyU-0001Yb-05
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 04:26:46 -0500
+Received: from [85.180.34.34] (e180034034.adsl.alicedsl.de [85.180.34.34])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1LNkyG1rAM-00055w; Fri, 16 Jan 2009 10:26:34 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Building a steady release cycle
+Content-Type: multipart/mixed; boundary="=-SF9CP/LWFqlWrBJlZI5s"
+Date: Fri, 16 Jan 2009 10:26:29 +0100
+Message-Id: <1232097989.3372.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX18gfkAqOG1TOPjlgy4DZLE0zqeKn6sLK9cyjT5
+	k/rGccwxSfChWwbHe4NkDJFNcjdp3LGHxOCjxZWNHCYdVPfdL6
+	LAoRGZVNJmomhuxNrStHE3NmteJMEjw
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] use grub-mkfont to create ascii.pf2 and unicode.pf2 if
+	it's avaible
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,25 +43,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jan 2009 07:20:35 -0000
+X-List-Received-Date: Fri, 16 Jan 2009 09:26:49 -0000
 
-Hi all,
- I would be glad to just know when there are releases being made, an
-announce list or something would be good enough.
 
-I use ubuntu and right now the only way I, as a user comes to know is
-when debian makes a grub2 release in the experimental repository.
+--=-SF9CP/LWFqlWrBJlZI5s
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-If such a release team is in place, it would (perhaps) be a bit more
-visible to people who are not involved in the process as to what's
-happening (people like me) .
+Here's a little patch for Makefile.in to use the new grub-mkfont to
+create the font files.
+Is it okay or is there a better way to do this?
 
 -- 
-          Regards,
-          Shirish Agarwal
-  My quotes in this email licensed under CC 3.0
-http://creativecommons.org/licenses/by-nc/3.0/
-http://flossexperiences.wordpress.com
-065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
+Felix Zielcke
+
+--=-SF9CP/LWFqlWrBJlZI5s
+Content-Disposition: attachment; filename=grub-mkfont.diff
+Content-Type: text/x-patch; name=grub-mkfont.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+2009-01-16  Felix Zielcke  <fzielcke@z-51.de>
+
+	Makefile.in: Use grub-mkfont to create ascii.pf2 and unicode.pf2 if it's
+	avaible.
+
+Index: Makefile.in
+===================================================================
+--- Makefile.in	(revision 1946)
++++ Makefile.in	(working copy)
+@@ -159,8 +159,13 @@ pkgdata_DATA += unicode.pf2 ascii.pf2
+ UNICODE_ARROWS=0x2190-0x2193
+ UNICODE_LINES=0x2501-0x251B
+ 
+-# Note: fonttool should be replaced with C only implementation
+-
++ifeq ($(enable_grub_mkfont),yes)
++unicode.pf2: $(UNIFONT_BDF) grub-mkfont
++	$(builddir)/grub-mkfont -o $@ $(UNIFONT_BDF)
++
++ascii.pf2: $(UNIFONT_BDF) grub-mkfont
++	$(builddir)/grub-mkfont -o $@ $(UNIFONT_BDF) -r 0x0-0x7f,$(UNICODE_ARROWS),$(UNICODE_LINES)
++else
+ $(builddir)/fonttool/fonttool.jar: 
+ 	mkdir -p "$(builddir)/fonttool/src"
+ 	javac -source 1.5 -target 1.5 -g -deprecation -encoding UTF-8 -d "$(builddir)/fonttool/src" `find "$(srcdir)/util/fonttool/src/" -name '*.java'`
+@@ -172,6 +177,7 @@ unicode.pf2: $(UNIFONT_BDF) $(builddir)/
+ ascii.pf2: $(UNIFONT_BDF) $(builddir)/fonttool/fonttool.jar
+ 	java -cp $(builddir)/fonttool/fonttool.jar org.gnu.grub.fonttool.Converter --in=$(UNIFONT_BDF) --out=$@ 0x0-0x7f $(UNICODE_ARROWS) $(UNICODE_LINES)
+ endif
++endif
+ 
+ # Used for building modules externally
+ pkglib_BUILDDIR += build_env.mk
+
+--=-SF9CP/LWFqlWrBJlZI5s--
+
 
 
