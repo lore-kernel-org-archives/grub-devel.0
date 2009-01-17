@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LO3A7-0001PN-NH
-	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 23:51:59 -0500
+	id 1LO7cg-0000NT-3B
+	for mharc-grub-devel@gnu.org; Sat, 17 Jan 2009 04:37:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LO3A4-0001Lz-8e
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 23:51:56 -0500
+	id 1LO7ce-0000NK-Ky
+	for grub-devel@gnu.org; Sat, 17 Jan 2009 04:37:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LO3A1-0001JL-UN
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 23:51:54 -0500
-Received: from [199.232.76.173] (port=43045 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LO3A1-0001JI-SA
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 23:51:53 -0500
-Received: from gateway13.websitewelcome.com ([67.18.70.11]:38495)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LO3A1-0003Gy-CS
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 23:51:53 -0500
-Received: (qmail 770 invoked from network); 17 Jan 2009 05:06:48 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway13.websitewelcome.com with SMTP; 17 Jan 2009 05:06:48 -0000
-Received: from [67.185.177.95] (port=44603 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LO39p-0007xA-QJ; Fri, 16 Jan 2009 22:51:42 -0600
-Date: Fri, 16 Jan 2009 20:51:45 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1LO7cd-0000N8-1M
+	for grub-devel@gnu.org; Sat, 17 Jan 2009 04:37:44 -0500
+Received: from [199.232.76.173] (port=54183 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LO7cc-0000N5-U6
+	for grub-devel@gnu.org; Sat, 17 Jan 2009 04:37:42 -0500
+Received: from moutng.kundenserver.de ([212.227.126.186]:55831)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LO7cc-0007Ev-Dr
+	for grub-devel@gnu.org; Sat, 17 Jan 2009 04:37:42 -0500
+Received: from [85.180.5.45] (e180005045.adsl.alicedsl.de [85.180.5.45])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1LO7cQ36V1-00038U; Sat, 17 Jan 2009 10:37:31 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090116205145.4e3dbb03@gibibit.com>
-In-Reply-To: <87fxji62u2.wl%neal@walfield.org>
-References: <87fxji62u2.wl%neal@walfield.org>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
+In-Reply-To: <4970A895.3030307@nic.fi>
+References: <1232097989.3372.0.camel@fz.local>  <4970A895.3030307@nic.fi>
+Content-Type: text/plain; charset=utf-8
+Date: Sat, 17 Jan 2009 10:37:29 +0100
+Message-Id: <1232185049.3367.0.camel@fz.local>
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/v3kvqH/KXmKPgqc_72/B0qT";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: neal@walfield.org
-Subject: Re: customizing grub-mkrecue images
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1/h/LWpRVWkWt1Jaqw2dHH9EYVALNaIZS0sxVA
+	RCvHETrq4apxxVMREbSTcwDoQTUL7JNncYM2uKEfp/MEcz636y
+	HoLJdGLPv2qWdq03v+f9FmdFB1vtiYh
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] use grub-mkfont to create ascii.pf2 and unicode.pf2 if
+	it's avaible
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,53 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Jan 2009 04:51:56 -0000
+X-List-Received-Date: Sat, 17 Jan 2009 09:37:44 -0000
 
---Sig_/v3kvqH/KXmKPgqc_72/B0qT
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-On Sat, 17 Jan 2009 04:14:45 +0100
-"Neal H. Walfield" <neal@walfield.org> wrote:
-
-> Hi,
+Am Freitag, den 16.01.2009, 17:32 +0200 schrieb Vesa J=C3=A4=C3=A4skel=C3=
+=A4inen:
+> Felix Zielcke wrote:
+> > Here's a little patch for Makefile.in to use the new grub-mkfont to
+> > create the font files.
+> > Is it okay or is there a better way to do this?
 >=20
-> grub-mkrescue is quite useful, however, I'd like to be able to
-> customize the image it creates a bit more than it currently supports.
-> In particular, I'd like to load another config file at boot time.  The
-> attached patch enables this by way of a new option, --configfile.
->=20
-> A more general solution to the customization problem would be to load
-> a config file at image compilation time.  This could be used to solve
-> my problem.  However, as it is an additional level of indirection,
-> perhaps both options would be useful.
->=20
-> Thoughts?
+> Please remove the java code & toolchain with the same change.
 
-You can already do this with the --overlay=3DDIR option.  I do this to
-add fonts, images, and graphical menu themes to the resulting ISO image
-in addition to my custom grub.cfg.
+Ok commited.
 
-Your option --configfile option does make the case when you only want
-to include your own grub.cfg file easier, by not requiring you to
-create a directory hierarchy of DIR/boot/grub/ to contain grub.cfg
-first.
+--=20
+Felix Zielcke
 
-Regards,
-Colin
-
---Sig_/v3kvqH/KXmKPgqc_72/B0qT
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAklxY+MACgkQokx8fzcGbYcPlwCgn8PJ2tPJ65T2sUzFa9Yh9QEs
-9YAAn1XIfaYCpa8glZX+RM6d5CfyqcBF
-=1RI3
------END PGP SIGNATURE-----
-
---Sig_/v3kvqH/KXmKPgqc_72/B0qT--
 
 
