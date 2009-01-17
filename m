@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LNxf1-0007zU-Pn
-	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 17:59:31 -0500
+	id 1LNzbg-0001Nw-6w
+	for mharc-grub-devel@gnu.org; Fri, 16 Jan 2009 20:04:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LNxez-0007zE-Lw
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 17:59:29 -0500
+	id 1LNzbe-0001Na-K6
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 20:04:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LNxex-0007z2-9D
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 17:59:28 -0500
-Received: from [199.232.76.173] (port=38991 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LNxex-0007yz-2o
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 17:59:27 -0500
-Received: from mailout05.t-online.de ([194.25.134.82]:47987)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LNxew-0004PW-Lp
-	for grub-devel@gnu.org; Fri, 16 Jan 2009 17:59:26 -0500
-Received: from fwd04.aul.t-online.de by mailout05.sul.t-online.de with smtp 
-	id 1LNxev-0003n6-00; Fri, 16 Jan 2009 23:59:25 +0100
-Received: from [10.3.2.2]
-	(X7CqUyZfZhd2i4c8EzJo+Qj7DsNYfh+nQE6TWlY+-OKPMeJn0CRqiv-aA21JBEYZr3@[217.235.234.24])
-	by fwd04.aul.t-online.de
-	with esmtp id 1LNxeq-0jNcQ40; Fri, 16 Jan 2009 23:59:20 +0100
-Message-ID: <49711148.3030403@t-online.de>
-Date: Fri, 16 Jan 2009 23:59:20 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+	id 1LNzbd-0001NH-Uy
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 20:04:10 -0500
+Received: from [199.232.76.173] (port=54308 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LNzbd-0001ND-N4
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 20:04:09 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:56631
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1LNzbd-0003UG-4H
+	for grub-devel@gnu.org; Fri, 16 Jan 2009 20:04:09 -0500
+Received: from pinux (unknown [192.168.0.78])
+	by mail.pina.cat (Postfix) with ESMTP id 37D00288FBA35
+	for <grub-devel@gnu.org>; Sat, 17 Jan 2009 02:04:08 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 7B88069C9; Sat, 17 Jan 2009 02:04:06 +0100 (CET)
+Date: Sat, 17 Jan 2009 02:04:06 +0100
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20090117010406.GA886@pina.cat>
+References: <20090116212812.GA14507@pina.cat>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <496E6A27.5060108@t-online.de>
-In-Reply-To: <496E6A27.5060108@t-online.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: X7CqUyZfZhd2i4c8EzJo+Qj7DsNYfh+nQE6TWlY+-OKPMeJn0CRqiv-aA21JBEYZr3
-X-TOI-MSGID: b887d81d-f266-4e1f-bc20-399321da696a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090116212812.GA14507@pina.cat>
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] (ata.mod) Add variable timeouts, fix identify,
- fix device selection
+Subject: Re: changing a function pointer in a module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,18 +43,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jan 2009 22:59:30 -0000
+X-List-Received-Date: Sat, 17 Jan 2009 01:04:10 -0000
 
-Christian Franke wrote:
-> ...
-> Other issues found, not addressed in this patch:
-> ...
-> - atapi_read does not always work (occasional timeouts, crash on VmWare)
 
-Root of this problem is in scsi.mod: It always assumes a sector size of 
-512 bytes which is not the case for ATAPI CD/DVD.
+Hello,
 
-Christian
+On Jan/16/2009, Carles Pina i Estany wrote:
 
+> I'm doing some more gettext stuff. Right now I have (relevant code for
+> the problem):
+
+printing &grub_gettext in normal/cmdline.c and gettext/gettext.c shows
+that it has a different address, even when I've declared only one time.
+
+I've also tried extern in gettext.c
+
+I will do some more checks (e.g. trying with a simple variable, and
+checking if it should be in symlist.c (it's not there because
+gensymlist.sh is not copying symbols with * in the name)
+
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
