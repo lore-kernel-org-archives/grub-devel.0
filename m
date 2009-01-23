@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LQImw-0007pO-IK
-	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2009 04:57:22 -0500
+	id 1LQRhA-0007VL-E9
+	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2009 14:28:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LQImu-0007ok-Br
-	for grub-devel@gnu.org; Fri, 23 Jan 2009 04:57:20 -0500
+	id 1LQRh7-0007Uw-P8
+	for grub-devel@gnu.org; Fri, 23 Jan 2009 14:27:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LQImt-0007oP-FW
-	for grub-devel@gnu.org; Fri, 23 Jan 2009 04:57:19 -0500
-Received: from [199.232.76.173] (port=53064 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LQImt-0007oM-A0
-	for grub-devel@gnu.org; Fri, 23 Jan 2009 04:57:19 -0500
-Received: from eta-ori.net ([91.121.142.51]:36952 helo=orion.eta-ori.net)
+	id 1LQRh5-0007Ug-MT
+	for grub-devel@gnu.org; Fri, 23 Jan 2009 14:27:56 -0500
+Received: from [199.232.76.173] (port=44984 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LQRh5-0007Ud-KJ
+	for grub-devel@gnu.org; Fri, 23 Jan 2009 14:27:55 -0500
+Received: from mailout03.t-online.de ([194.25.134.81]:43951)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <impulze@impulze.org>) id 1LQIms-0007EO-ON
-	for grub-devel@gnu.org; Fri, 23 Jan 2009 04:57:19 -0500
-Received: by orion.eta-ori.net (Postfix, from userid 1006)
-	id 5249A2EEDBB; Fri, 23 Jan 2009 10:57:10 +0100 (CET)
-Received: from [IPv6:2001:6f8:10ae:0:217:31ff:fe81:8c8]
-	(istari.kleinerfeigling.org [IPv6:2001:6f8:10ae:0:217:31ff:fe81:8c8])
-	by orion.eta-ori.net (Postfix) with ESMTPSA id B35A52EED9E
-	for <grub-devel@gnu.org>; Fri, 23 Jan 2009 10:57:07 +0100 (CET)
-Message-ID: <49799320.1000300@impulze.org>
-Date: Fri, 23 Jan 2009 10:51:28 +0100
-From: Daniel Mierswa <impulze@impulze.org>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090121)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LQRh5-0004z1-90
+	for grub-devel@gnu.org; Fri, 23 Jan 2009 14:27:55 -0500
+Received: from fwd11.aul.t-online.de by mailout03.sul.t-online.de with smtp 
+	id 1LQRh1-00057v-01; Fri, 23 Jan 2009 20:27:51 +0100
+Received: from [10.3.2.2]
+	(VUczbyZbohIsYB8cHMSL1K0E56maRrqQk7m0mNsAxDFrmL6xPFwdXp6l+miGDrPwCK@[217.235.230.153])
+	by fwd11.aul.t-online.de
+	with esmtp id 1LQRgs-04qYSG0; Fri, 23 Jan 2009 20:27:42 +0100
+Message-ID: <497A1A30.9@t-online.de>
+Date: Fri, 23 Jan 2009 20:27:44 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <49771040.7010509@impulze.org> <1232559057.17462.2.camel@dv>
-In-Reply-To: <1232559057.17462.2.camel@dv>
-X-Enigmail-Version: 0.95.7
-OpenPGP: id=ADF32F97
-Content-Type: multipart/mixed; boundary="------------060408080907040502080206"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] caseless uuid detection,
- fixed wrong behaviour for strncasecmp, added strcasecmp
+Content-Type: multipart/mixed; boundary="------------010709030307080004030603"
+X-ID: VUczbyZbohIsYB8cHMSL1K0E56maRrqQk7m0mNsAxDFrmL6xPFwdXp6l+miGDrPwCK
+X-TOI-MSGID: 23b3280e-a81a-40e2-8230-e80b7e271549
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Allow more than one line in option help text
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,153 +44,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jan 2009 09:57:20 -0000
+X-List-Received-Date: Fri, 23 Jan 2009 19:27:58 -0000
 
 This is a multi-part message in MIME format.
---------------060408080907040502080206
-Content-Type: text/plain; charset=ISO-8859-15
+--------------010709030307080004030603
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Am 01/21/09 18:30, Pavel Roskin schrieb:
-> The patch looks good to me.  I would split changes to commands/search.c
-> into a separate commit.
-> 
-> Please provide ChangeLog entries for the patches.
-> 
-I will comply. Thanks for your quick response.
+This small patch allows '\n' in option help texts, for example:
+
+static const struct grub_arg_option options[] = {
+  {"very-complex", 'c', 0,
+   "sorry, but this very complex option requires more\n"
+   "than one line to explain properly.", 0, 0},
+...
+};
+
+grub> complex -h
+...
+-c, --very-complex    sorry, but this very complex option requires more
+.                     than one line to explain properly.
+
+I need it for a new module :-)
+
+Christian
 
 
--- 
-Mierswa, Daniel
+2009-01-23  Christian Franke  <franke@computer.org>
 
-If you still don't like it, that's ok: that's why I'm boss. I simply
-know better than you do.
-               --- Linus Torvalds, comp.os.linux.advocacy, 1996/07/22
+	* normal/arg.c (grub_arg_show_help): Add indentation if '\n' appears
+	in option help text.
 
---------------060408080907040502080206
-Content-Type: text/plain;
- name="ChangeLog"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="ChangeLog"
 
-2009-01-23  Daniel Mierswa <impulze@impulze.org>
-	* kern/misc.c: add strcasecmp for consistency reasons, use grub_size_t
-	               instead of int for strfuncs, fix strncasecmp return values,
-	               use the same algorithm in str*casecmp and str*cmp
-	* include/grub/misc.h: add str{,n}casecmp, use grub_size_t for strncasecmp
 
-2009-01-23  Daniel Mierswa <impulze@impulze.org>
-	* commands/search.c: caseless UUID comparing
-
---------------060408080907040502080206
-Content-Type: text/plain;
- name="grub2_strfuncs.patch"
+--------------010709030307080004030603
+Content-Type: text/x-diff;
+ name="grub2-arg-longhelp.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="grub2_strfuncs.patch"
+ filename="grub2-arg-longhelp.patch"
 
-Index: kern/misc.c
-===================================================================
---- kern/misc.c	(revision 1952)
-+++ kern/misc.c	(working copy)
-@@ -194,7 +194,7 @@
-   while (*s1 && *s2)
-     {
-       if (*s1 != *s2)
--	return (int) *s1 - (int) *s2;
-+        break;
-       
-       s1++;
-       s2++;
-@@ -212,7 +212,7 @@
-   while (*s1 && *s2 && --n)
-     {
-       if (*s1 != *s2)
--	return (int) *s1 - (int) *s2;
-+        break;
-       
-       s1++;
-       s2++;
-@@ -222,21 +222,36 @@
- }
+diff --git a/normal/arg.c b/normal/arg.c
+index 602f7ea..42cf44e 100644
+--- a/normal/arg.c
++++ b/normal/arg.c
+@@ -156,10 +156,21 @@ grub_arg_show_help (grub_command_t cmd)
+ 		}
+ 	    }
  
- int
--grub_strncasecmp (const char *s1, const char *s2, int c)
-+grub_strcasecmp (const char *s1, const char *s2)
- {
--  int p = 1;
-+  while (*s1 && *s2)
-+    {
-+      if (grub_tolower (*s1) != grub_tolower (*s2))
-+        break;
-+      
-+      s1++;
-+      s2++;
-+    }
- 
--  while (grub_tolower (*s1) && grub_tolower (*s2) && p < c)
-+  return (int) grub_tolower (*s1) - (int) grub_tolower (*s2);
-+}
+-	  while (spacing-- > 0)
+-	    grub_putchar (' ');
++	  const char * doc = opt->doc;
++	  for (;;)
++	    {
++	      while (spacing-- > 0)
++		grub_putchar (' ');
 +
-+int
-+grub_strncasecmp (const char *s1, const char *s2, grub_size_t n)
-+{
-+  if (n == 0)
-+    return 0;
-+  
-+  while (*s1 && *s2 && --n)
-     {
-       if (grub_tolower (*s1) != grub_tolower (*s2))
--	return (int) grub_tolower (*s1) - (int) grub_tolower (*s2);
-+        break;
-       
-       s1++;
-       s2++;
--      p++;
-     }
++	      const char * nl = grub_strchr (doc, '\n');
++	      if (! nl)
++		break;
  
--  return (int) *s1 - (int) *s2;
-+  return (int) grub_tolower (*s1) - (int) grub_tolower (*s2);
- }
+-	  grub_printf ("%s\n", opt->doc);
++	      while (doc <= nl)
++		grub_putchar (*doc++);
++	      spacing = 4 + 20;
++	    }
++	  grub_printf ("%s\n", doc);
  
- char *
-Index: include/grub/misc.h
-===================================================================
---- include/grub/misc.h	(revision 1952)
-+++ include/grub/misc.h	(working copy)
-@@ -45,7 +45,8 @@
- int EXPORT_FUNC(grub_memcmp) (const void *s1, const void *s2, grub_size_t n);
- int EXPORT_FUNC(grub_strcmp) (const char *s1, const char *s2);
- int EXPORT_FUNC(grub_strncmp) (const char *s1, const char *s2, grub_size_t n);
--int EXPORT_FUNC(grub_strncasecmp) (const char *s1, const char *s2, int c);
-+int EXPORT_FUNC(grub_strcasecmp) (const char *s1, const char *s2);
-+int EXPORT_FUNC(grub_strncasecmp) (const char *s1, const char *s2, grub_size_t n);
- char *EXPORT_FUNC(grub_strchr) (const char *s, int c);
- char *EXPORT_FUNC(grub_strrchr) (const char *s, int c);
- int EXPORT_FUNC(grub_strword) (const char *s, const char *w);
+ 	  switch (opt->shortarg)
+ 	    {
 
---------------060408080907040502080206
-Content-Type: text/plain;
- name="grub2_caseless_uuid.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2_caseless_uuid.patch"
-
-Index: commands/search.c
-===================================================================
---- commands/search.c	(revision 1952)
-+++ commands/search.c	(working copy)
-@@ -115,7 +115,7 @@
- 	      (fs->uuid) (dev, &uuid);
- 	      if (grub_errno == GRUB_ERR_NONE && uuid)
- 		{
--		  if (grub_strcmp (uuid, key) == 0)
-+		  if (grub_strcasecmp (uuid, key) == 0)
- 		    {
- 		      /* Found!  */
- 		      count++;
-
---------------060408080907040502080206--
+--------------010709030307080004030603--
 
 
