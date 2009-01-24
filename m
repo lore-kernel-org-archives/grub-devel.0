@@ -1,35 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LQkAh-0006q8-RK
-	for mharc-grub-devel@gnu.org; Sat, 24 Jan 2009 10:11:43 -0500
+	id 1LQkja-0007h4-F9
+	for mharc-grub-devel@gnu.org; Sat, 24 Jan 2009 10:47:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LQkAf-0006pQ-Q8
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:11:41 -0500
+	id 1LQkjY-0007gN-Ch
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:47:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LQkAe-0006oe-8g
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:11:41 -0500
-Received: from [199.232.76.173] (port=39475 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LQkAe-0006ob-4n
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:11:40 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:39721
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1LQkAd-0005NO-Ny
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:11:40 -0500
-Received: from pinux (unknown [192.168.0.78])
-	by mail.pina.cat (Postfix) with ESMTP id 2B385288FBA3E
-	for <grub-devel@gnu.org>; Sat, 24 Jan 2009 16:11:39 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 513D328F; Sat, 24 Jan 2009 16:11:37 +0100 (CET)
-Date: Sat, 24 Jan 2009 16:11:37 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20090124151137.GA28897@pina.cat>
-References: <20090124124715.GA17347@pina.cat>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+	id 1LQkjW-0007gB-A6
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:47:43 -0500
+Received: from [199.232.76.173] (port=45197 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LQkjW-0007g8-6N
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:47:42 -0500
+Received: from gateway15.websitewelcome.com ([67.18.22.76]:57064)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LQkjV-000787-NR
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 10:47:41 -0500
+Received: (qmail 985 invoked from network); 24 Jan 2009 16:03:38 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway15.websitewelcome.com with SMTP; 24 Jan 2009 16:03:38 -0000
+Received: from [67.185.177.95] (port=55961 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LQkjM-0006TY-QQ; Sat, 24 Jan 2009 09:47:33 -0600
+Date: Sat, 24 Jan 2009 07:47:31 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090124074731.11398774@gibibit.com>
 In-Reply-To: <20090124124715.GA17347@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+References: <20090124124715.GA17347@pina.cat>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/YIPoR_b=r0lt_sPvHSRqZ1O";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: carles@pina.cat
 Subject: Re: cat with pagination
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,28 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Jan 2009 15:11:42 -0000
+X-List-Received-Date: Sat, 24 Jan 2009 15:47:44 -0000
 
+--Sig_/YIPoR_b=r0lt_sPvHSRqZ1O
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Sat, 24 Jan 2009 13:47:15 +0100
+Carles Pina i Estany <carles@pina.cat> wrote:
 
-On Jan/24/2009, Carles Pina i Estany wrote:
-
+>=20
+> Hello,
+>=20
 > In Grub command line I really miss a cat with pagination (like
 > more/less). Any reason that it's not here? I don't remember if we
 > discussed it. Or it's there and I have not found.
 
-I've just remembered set pager=1 and cat /boot/grub/grub.cfg :-) (from
-Grub console)
+Have you tried "set pager=3D1; cat FILE"?  Or are you looking for
+something different?
 
-Maybe a "more" command that would setup the pager, cat and remove the
-pager would be interesting for people who doesn't know about pager? (so
-doing "TAB" would appear a new command)
+Regards,
+Colin
 
-Cheers,
+--Sig_/YIPoR_b=r0lt_sPvHSRqZ1O
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
--- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkl7OBUACgkQokx8fzcGbYc5egCeKWKdf9DjWTubHiGgZnMHvtl+
+9SQAoJ84dhWA9lXfgQUp3y32tTxmPyTU
+=88ac
+-----END PGP SIGNATURE-----
+
+--Sig_/YIPoR_b=r0lt_sPvHSRqZ1O--
 
 
