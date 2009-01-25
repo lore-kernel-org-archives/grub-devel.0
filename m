@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LR80o-0007bj-Rw
-	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2009 11:39:06 -0500
+	id 1LREAL-0004c8-Vw
+	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2009 18:13:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LR80m-0007aA-8U
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 11:39:04 -0500
+	id 1LREAK-0004aE-NQ
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 18:13:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LR80l-0007ZA-BY
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 11:39:03 -0500
-Received: from [199.232.76.173] (port=43150 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LR80l-0007Z0-8E
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 11:39:03 -0500
-Received: from gateway05.websitewelcome.com ([67.18.144.2]:57982)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LR80k-0005Bd-Od
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 11:39:03 -0500
-Received: (qmail 24062 invoked from network); 25 Jan 2009 16:55:52 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway05.websitewelcome.com with SMTP; 25 Jan 2009 16:55:52 -0000
-Received: from [67.185.177.95] (port=45119 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LR80Y-0000kW-NH; Sun, 25 Jan 2009 10:38:50 -0600
-Date: Sun, 25 Jan 2009 08:38:48 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090125083848.3db819a8@gibibit.com>
-In-Reply-To: <1232889809.28948.4.camel@localhost>
-References: <1232851143.23773.13.camel@localhost> <497C4046.4060907@nic.fi>
-	<1232889809.28948.4.camel@localhost>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/pZa5=dg+3KWZz0dwlQOrKB_";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: lordhabbit@gmail.com
-Subject: Re: [PATCH] Build system improvement
+	id 1LREAK-0004ZS-3R
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 18:13:20 -0500
+Received: from [199.232.76.173] (port=47138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LREAJ-0004ZC-Tw
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 18:13:20 -0500
+Received: from aybabtu.com ([69.60.117.155]:54111)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LREAJ-0004e5-Ks
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 18:13:19 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1LRE6C-0006S0-L8; Mon, 26 Jan 2009 00:09:08 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1LRE9h-0007Ib-5w; Mon, 26 Jan 2009 00:12:41 +0100
+Date: Mon, 26 Jan 2009 00:12:41 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090125231241.GA27873@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="cNdxnHkX5QqsyA0e"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Christian Franke <franke@computer.org>
+Subject: [PATCH] remove target_os
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,129 +49,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Jan 2009 16:39:05 -0000
-
---Sig_/pZa5=dg+3KWZz0dwlQOrKB_
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, 25 Jan 2009 14:23:29 +0100
-Javier Mart=C3=ADn <lordhabbit@gmail.com> wrote:
-
-> El dom, 25-01-2009 a las 12:34 +0200, Vesa J=C3=A4=C3=A4skel=C3=A4inen es=
-cribi=C3=B3:
-> > Javier Mart=C3=ADn wrote:
-> > > This patch modifies several files in the build system (mainly common.=
-rmk
-> > > and genmk.rb) to reduce the general verbosity of the build process to=
- a
-> > > manageable, semi-informative level. Thus, what currently appears as
-> > > "gcc" calls, several lines long each is turned into lines like:
-> > >=20
-> > > [M xfs.mod] COMPILE ../src/fs/xfs.c ->
-> > > xfs_mod-fs_xfs.o                                                     =
-                                                                           =
- =20
-> > > [M xfs.mod] LINK xfs_mod-fs_xfs.o ->
-> > > pre-xfs.o                                                            =
-                                                                           =
-   =20
-> > > [M xfs.mod] Looking for EXPORTED SYMBOL definitions: pre-xfs.o
-> > >=20
-> > > And so on. The change also makes warning-hunting marginally easier,
-> > > though not by much since the patch intentionally shows a line for nea=
-rly
-> > > every process that did so previously. This behavior could be simplifi=
-ed
-> > > further if needed - this post is more of an RFC than anything else.
-> > > Also, it is by no means thorough or complete - only the most common
-> > > processes have been addressed - as I'm a bit busy with exams.
-> > >=20
-> > > The patch makes the new behavior the default one, so a new make-time
-> > > option is added: V (for "verbose"), which must have the value 1 in or=
-der
-> > > to get the behavior, as in "make V=3D1"
-> >=20
-> > First of all I would like compiling process to be more tidier.
-> >=20
-> > However, what is the difference between Colin's similar patch?
-> Oops... I did not remember Colin's patch, it's been so long since it was
-> last discussed that my mind considered it deceased for all intents and
-> purposes. I'll look into the post history and see what it did compared
-> to mine - if I get it to compile against a current SVN grub, that is.
-
-Basically the difference is that my 'prettymake' patch redefines
-the program variables like TARGET_CC, etc. so that they cause the echo
-of a nice like when they are executed.
-
-This is the main part of the patch (from Makefile.in)
+X-List-Received-Date: Sun, 25 Jan 2009 23:13:20 -0000
 
 
-+### Pretty output control ###
-+# Set up compiler and linker commands that either is quiet (does not print
-+# the command line being executed) or verbose (print the command line).
-+_CC :=3D $(CC)
-+_TARGET_CC :=3D $(TARGET_CC)
-+_STRIP :=3D $(STRIP)
-+_GENMODSRC :=3D sh $(srcdir)/genmodsrc.sh
-+ifeq ($(V),1)
-+ override V_PREFIX :=3D
-+ override CC =3D $(_CC)
-+ override TARGET_CC =3D $(_CC)
-+ override STRIP =3D $(_STRIP)
-+ override GENMODSRC =3D $(_GENMODSRC)
-+ override INFO_GENCMDLIST =3D
-+ override INFO_GENFSLIST =3D
-+ override INFO_GENPARTMAPLIST =3D
-+ override INFO_GEN_FINAL_COMMAND_LIST =3D
-+ override INFO_GEN_FINAL_FS_LIST =3D
-+ override INFO_GEN_FINAL_PARTMAP_LIST =3D
-+else
-+ override V_PREFIX :=3D @
-+ override CC =3D @echo "COMPILE         $<"; $(_CC)
-+ override TARGET_CC =3D @echo "COMPILE(TARGET) $<"; $(_TARGET_CC)
-+ override STRIP =3D @echo "STRIP           $@"; $(_STRIP)
-+ override GENMODSRC =3D @echo "GENMODSRC       $@"; $(_GENMODSRC)
-+ override INFO_GENCMDLIST =3D @echo "GENCMDLIST      $@"
-+ override INFO_GENFSLIST =3D @echo "GENFSLIST       $@"
-+ override INFO_GENPARTMAPLIST =3D @echo "GENPARTMAPLIST  $@"
-+ override INFO_GEN_FINAL_COMMAND_LIST =3D @echo "GENCMDLIST[final]  $@"
-+ override INFO_GEN_FINAL_FS_LIST =3D @echo "GENFSLIST[final]   $@"
-+ override INFO_GEN_FINAL_PARTMAP_LIST =3D @echo "GENPARTMAPLIST[final]  $@"
-+endif
+--cNdxnHkX5QqsyA0e
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 
-I implemented it this way because it was easiest, since I didn't have
-to hunt down all the usages of the tools to add the output control.
+Hi,
 
-This method has downsides, and I think everyone will agree Javier's
-method is much more robust and more transparent as to what it is
-doing.  Also, my patch no longer works, which shows its fragility:  For
-instance, in current GRUB SVN the value of TARGET_CC is being
-referenced outside the context of actually executing it (its value is
-being assigned to another variable).  This breaks with my patch because
-of the way TARGET_CC is redefined.
+Based on the description of host/target triplets in configure.ac:
 
-If you want to see my whole patch (against older GRUB SVN -- it
-doesn't quite work against current GRUB for the reason mentioned
-above), you can see it at
-<http://grub.gibibit.com/patches/prettymake_2008-07-04.patch>
+dnl   build  -- the environment for building GRUB
+dnl   host   -- the environment for running utilities
+dnl   target -- the environment for running GRUB
 
-Regards,
-Colin
+it seems that target_os is an oxymoron.  There's no OS in the environment
+where GRUB will run (well, there's the firmware, but we already use
+target_vendor for that, and _os has a well-defined meaning).
 
---Sig_/pZa5=dg+3KWZz0dwlQOrKB_
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+Attached patch fixes that by supressing all references to target_os, and
+replacing them with host_os where suitable.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+Christian: since this mostly affects Cygwin, could you verify that it doesn't
+cause breakage before I commit it?
 
-iEUEARECAAYFAkl8lZsACgkQokx8fzcGbYeT3QCYpzN50fgE6LwEkhcW2SeeRvZw
-ZwCaArSpzW46RUdmVoCD09CkZPqavEk=
-=XfQ4
------END PGP SIGNATURE-----
+-- 
+Robert Millan
 
---Sig_/pZa5=dg+3KWZz0dwlQOrKB_--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
+
+--cNdxnHkX5QqsyA0e
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="target_os.diff"
+
+2009-01-26  Robert Millan  <rmh@aybabtu.com>
+
+	* Makefile.in (host_os, host_cpu): New variables.
+	(target_os): Remove.  Update all users.
+
+Index: Makefile.in
+===================================================================
+--- Makefile.in	(revision 1954)
++++ Makefile.in	(working copy)
+@@ -47,8 +47,10 @@ PACKAGE_VERSION = @PACKAGE_VERSION@
+ PACKAGE_STRING = @PACKAGE_STRING@
+ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
+ 
++host_os = @host_os@
++host_cpu = @host_cpu@
++
+ target_cpu = @target_cpu@
+-target_os = @target_os@
+ platform = @platform@
+ 
+ INSTALL = @INSTALL@
+Index: conf/common.rmk
+===================================================================
+--- conf/common.rmk	(revision 1954)
++++ conf/common.rmk	(working copy)
+@@ -146,7 +146,7 @@ CLEANFILES += update-grub_lib
+ 	./config.status --file=$@:$<
+ 	chmod +x $@
+ grub-mkconfig_SCRIPTS = 00_header 10_linux 10_hurd 10_freebsd 30_os-prober 40_custom
+-ifeq ($(target_os), cygwin)
++ifeq ($(host_os), cygwin)
+ grub-mkconfig_SCRIPTS += 10_windows
+ endif
+ 
+Index: configure.ac
+===================================================================
+--- configure.ac	(revision 1955)
++++ configure.ac	(working copy)
+@@ -103,12 +103,10 @@ case "$host_os" in
+   mingw32) host_os=cygwin ;;
+ esac
+ 
+-case "$target_os" in
+-  mingw32) target_os=cygwin ;;
+-esac
++AC_SUBST(host_cpu)
++AC_SUBST(host_os)
+ 
+ AC_SUBST(target_cpu)
+-AC_SUBST(target_os)
+ AC_SUBST(platform)
+ 
+ #
+@@ -200,10 +198,10 @@ AC_CHECK_FUNCS(posix_memalign memalign a
+ 
+ # Use linker script if present, otherwise use builtin -N script.
+ AC_MSG_CHECKING([for option to link raw image])
+-if test -f "${srcdir}/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"; then
+-  TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"
++if test -f "${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"; then
++  TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
+   TARGET_IMG_LDFLAGS="-Wl,-T${TARGET_IMG_LDSCRIPT}"
+-  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"
++  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
+ else
+   TARGET_IMG_LDSCRIPT=
+   TARGET_IMG_LDFLAGS='-Wl,-N'
+@@ -215,8 +213,8 @@ AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
+ 
+ # For platforms where ELF is not the default link format.
+ AC_MSG_CHECKING([for command to convert module to ELF format])
+-case "${host_os}:${target_os}" in
+-  cygwin:cygwin) TARGET_OBJ2ELF='grub-pe2elf' ;;
++case "${host_os}" in
++  cygwin) TARGET_OBJ2ELF='grub-pe2elf' ;;
+   *) ;;
+ esac
+ AC_SUBST(TARGET_OBJ2ELF)
+
+--cNdxnHkX5QqsyA0e--
 
 
