@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LR1VO-0002xU-BT
-	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2009 04:42:14 -0500
+	id 1LR2KT-0002v5-9c
+	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2009 05:35:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LR1VM-0002xM-JI
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 04:42:12 -0500
+	id 1LR2KP-0002rb-Gj
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 05:34:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LR1VJ-0002va-Bc
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 04:42:11 -0500
-Received: from [199.232.76.173] (port=56847 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LR1VI-0002vD-73
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 04:42:08 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:37095
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1LR1VH-0004qQ-Od
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 04:42:08 -0500
-Received: from pinux (unknown [192.168.0.78])
-	by mail.pina.cat (Postfix) with ESMTP id 81C36288FBA35
-	for <grub-devel@gnu.org>; Sun, 25 Jan 2009 10:42:06 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 7E6492830; Sun, 25 Jan 2009 10:42:04 +0100 (CET)
-Date: Sun, 25 Jan 2009 10:42:04 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090125094204.GA11592@pina.cat>
-References: <87iqp6229u.fsf_-_@jidanni.org> <871vvuvhtk.fsf_-_@jidanni.org>
-	<497B75FE.2070809@nic.fi>
+	id 1LR2KN-0002pZ-QY
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 05:34:56 -0500
+Received: from [199.232.76.173] (port=33117 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LR2KN-0002pS-GT
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 05:34:55 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:59516 helo=jenni2.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1LR2KM-0003Bg-MR
+	for grub-devel@gnu.org; Sun, 25 Jan 2009 05:34:54 -0500
+Received: from [192.168.1.102] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48FC5A88042F72D5 for grub-devel@gnu.org;
+	Sun, 25 Jan 2009 12:34:52 +0200
+Message-ID: <497C4046.4060907@nic.fi>
+Date: Sun, 25 Jan 2009 12:34:46 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <497B75FE.2070809@nic.fi>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-Content-Transfer-Encoding: quoted-printable
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1232851143.23773.13.camel@localhost>
+In-Reply-To: <1232851143.23773.13.camel@localhost>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: Quoted-Printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: cmdline.c: ESC at any time exits: only mentioned once
+Subject: Re: [PATCH] Build system improvement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,41 +42,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Jan 2009 09:42:12 -0000
+X-List-Received-Date: Sun, 25 Jan 2009 10:34:57 -0000
 
-
-Hello,
-
-On Jan/24/2009, Vesa J=E4=E4skel=E4inen wrote:
-> jidanni@jidanni.org wrote:
-> > Gentlemen, there is a serious usability problem with cmdline.c.
-> >=20
-> > At the very start the user sees the message made by
-> >=20
-> >   grub_printf ("\
-> >  [ Minimal BASH-like line editing is supported. For the first word, T=
-AB\n\
-> >    lists possible command completions. Anywhere else TAB lists possib=
-le\n\
-> >    device/file completions.%s ]\n\n",
-> > 	       nested ? " ESC at any time exits." : "");
+Javier Mart=EDn wrote:
+> This patch modifies several files in the build system (mainly common.rm=
+k
+> and genmk.rb) to reduce the general verbosity of the build process to a
+> manageable, semi-informative level. Thus, what currently appears as
+> "gcc" calls, several lines long each is turned into lines like:
 >=20
-> This is kinda problem for translations anyway. So it would be
-> preferable to have static text there...
+> [M xfs.mod] COMPILE ../src/fs/xfs.c ->
+> xfs_mod-fs_xfs.o                                                       =
+                                                                         =
+ =20
+> [M xfs.mod] LINK xfs_mod-fs_xfs.o ->
+> pre-xfs.o                                                              =
+                                                                         =
+   =20
+> [M xfs.mod] Looking for EXPORTED SYMBOL definitions: pre-xfs.o
+>=20
+> And so on. The change also makes warning-hunting marginally easier,
+> though not by much since the patch intentionally shows a line for nearl=
+y
+> every process that did so previously. This behavior could be simplified
+> further if needed - this post is more of an RFC than anything else.
+> Also, it is by no means thorough or complete - only the most common
+> processes have been addressed - as I'm a bit busy with exams.
+>=20
+> The patch makes the new behavior the default one, so a new make-time
+> option is added: V (for "verbose"), which must have the value 1 in orde=
+r
+> to get the behavior, as in "make V=3D1"
 
-I'm reading it and I don't see any problem for translation. Should be
-like:
+First of all I would like compiling process to be more tidier.
 
-grub_printf (_("\
-[ Minimal BASH-like line editing is supported. For the first word, TAB\n\
-lists possible command completions. Anywhere else TAB lists possible\n\
-device/file completions.%s ]\n\n"),
-	nested ? _(" ESC at any time exits.") : "");
-
-Or I'm wrong?
-
---=20
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
+However, what is the difference between Colin's similar patch?
 
 
