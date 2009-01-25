@@ -1,37 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LQrTF-0001CH-Fq
-	for mharc-grub-devel@gnu.org; Sat, 24 Jan 2009 17:59:21 -0500
+	id 1LQutz-0007KN-BW
+	for mharc-grub-devel@gnu.org; Sat, 24 Jan 2009 21:39:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LQrTC-00018e-Nu
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 17:59:18 -0500
+	id 1LQutx-0007I0-HS
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 21:39:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LQrTA-00017b-TN
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 17:59:18 -0500
-Received: from [199.232.76.173] (port=35324 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LQrTA-00017I-KI
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 17:59:16 -0500
-Received: from mailout09.t-online.de ([194.25.134.84]:41930)
+	id 1LQutv-0007Fc-TT
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 21:39:09 -0500
+Received: from [199.232.76.173] (port=32786 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LQutv-0007F9-OJ
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 21:39:07 -0500
+Received: from ey-out-1920.google.com ([74.125.78.145]:21323)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LQrT9-0002tj-Ma
-	for grub-devel@gnu.org; Sat, 24 Jan 2009 17:59:16 -0500
-Received: from fwd07.aul.t-online.de by mailout09.sul.t-online.de with smtp 
-	id 1LQrT5-00044H-02; Sat, 24 Jan 2009 23:59:11 +0100
-Received: from [10.3.2.2]
-	(Xdfj1+Z1ohrmMRJaK9XFRCOvCkMdYclUJqVWNhSZPMZL0DdV07MVPhPruiBJqx5Zd2@[217.235.189.209])
-	by fwd07.aul.t-online.de
-	with esmtp id 1LQrSz-0Fxw480; Sat, 24 Jan 2009 23:59:05 +0100
-Message-ID: <497B9D35.5010703@t-online.de>
-Date: Sat, 24 Jan 2009 23:59:01 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------020701060803010104010207"
-X-ID: Xdfj1+Z1ohrmMRJaK9XFRCOvCkMdYclUJqVWNhSZPMZL0DdV07MVPhPruiBJqx5Zd2
-X-TOI-MSGID: ad60a3ad-e080-43d4-a353-19f35eaf1a90
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] hdparm.mod - get/set ATA disk parameters
+	(envelope-from <lordhabbit@gmail.com>) id 1LQutu-0006Fk-Vf
+	for grub-devel@gnu.org; Sat, 24 Jan 2009 21:39:07 -0500
+Received: by ey-out-1920.google.com with SMTP id 4so670596eyg.24
+	for <grub-devel@gnu.org>; Sat, 24 Jan 2009 18:39:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:content-type
+	:date:message-id:mime-version:x-mailer;
+	bh=5MxcVW5iWPPxngLqchAHei3YX0We7X3FZqMerTL9x/I=;
+	b=OFTd1a0s7du6IerN8dGmJP1ZX8RHEiboMt569B4SUe745CVo8gWFTSan9Qz1FQSOhz
+	DO/yF6fVsAerW7K0nZ6dtDC6adTSOy0mzgS1lxCoO/cr4E2NON6kDtZb/ZMsJV+zgF3C
+	ohrAIMbkOXBwTNfn0WAe+ZsosQ3W1hkjYi51I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
+	b=pESM4Blp7T7EASjjpeJ9UTY8vrdNkDik3EOU5ZzJHflj5jAjKJEeyxKKr84EV6nKV0
+	8T9boDLn1hJmPZH5X4HZ13mYDA0tJX/jQ9oHDm/LmWup5BGSIzKmVrgqJzHhle1JAnY+
+	r+8PpyvbiqqyHsZ/NKVcZaurXWDPFO0AWvOXA=
+Received: by 10.67.95.1 with SMTP id x1mr646208ugl.17.1232851144905;
+	Sat, 24 Jan 2009 18:39:04 -0800 (PST)
+Received: from ?192.168.1.102? (213.37.137.93.dyn.user.ono.com [213.37.137.93])
+	by mx.google.com with ESMTPS id x26sm2154380ugc.9.2009.01.24.18.39.02
+	(version=SSLv3 cipher=RC4-MD5); Sat, 24 Jan 2009 18:39:04 -0800 (PST)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-ht56Oud4DaQx0FHs5taQ"
+Date: Sun, 25 Jan 2009 03:39:03 +0100
+Message-Id: <1232851143.23773.13.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.2 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Build system improvement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,731 +56,248 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Jan 2009 22:59:19 -0000
-
-This is a multi-part message in MIME format.
---------------020701060803010104010207
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-
-This patch adds a command which allows to change a few (S)ATA drive 
-settings. It relies on a new pass-through function in ata.mod.
-
-Command name and option syntax are borrowed from the well-known Linux tool.
-
-Examples:
-
-- Set AAM of system drive to "fast", other drive to "quiet":
-
-hdparm -S 254 (ata0)
-hdparm -S 128 (ata1)
-
-- Change APM level
-(reportedly useful to avoid clicking noise of some Notebook disks):
-
-hdparm -B 254 (ata0)
-
-- Set standby timeout to 10min
-(e.g. if disk is likely not used in the selected boot configuration):
-
-hdparm -S 120 (ata0)
-
-- Set disk to standby or sleep mode (e.g. before running a long memtest):
-
-hdparm -y (ata0)
-hdparm -Y (ata0)
-
-- Freeze security settings (some BIOS don't):
-
-hdparm -F (ata0)
-
-Thanks for any comment.
-
-Christian
+X-List-Received-Date: Sun, 25 Jan 2009 02:39:10 -0000
 
 
-2009-01-24  Christian Franke  <franke@computer.org>
-
-	* commands/hdparm.c: New file.  Provides `hdparm' command
-	which sends ATA commands via grub_ata_pass_through.
-	* conf/i386-pc.rmk: Add hdparm.mod.
-	* disk/ata.c: Include <grub/ata.h>.
-	(GRUB_CDROM_SECTOR_SIZE): Remove.
-	(GRUB_ATA_*): Move to include/grub/ata.h.
-	(GRUB_ATAPI_*): Likewise.
-	(enum grub_ata_commands): Likewise.
-	(grub_ata_pass_through): New function.
-	(GRUB_MOD_INIT): Set grub_disk_ata_pass_through pointer.
-	(GRUB_MOD_FINI): Reset grub_disk_ata_pass_through pointer.
-	* include/grub/ata.h: New file, contains declarations from ata.c.
-	* include/grub/disk.h (grub_disk_ata_pass_through_parms): New struct.
-	(grub_disk_ata_pass_through): New exported variable.
-	* kern/disk.c (grub_disk_ata_pass_through): New variable.
+--=-ht56Oud4DaQx0FHs5taQ
+Content-Type: multipart/mixed; boundary="=-SQVpXtNRTA7YexrNXrDx"
 
 
+--=-SQVpXtNRTA7YexrNXrDx
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
---------------020701060803010104010207
-Content-Type: text/x-diff;
- name="grub2-hdparm-mod.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-hdparm-mod.patch"
+This patch modifies several files in the build system (mainly common.rmk
+and genmk.rb) to reduce the general verbosity of the build process to a
+manageable, semi-informative level. Thus, what currently appears as
+"gcc" calls, several lines long each is turned into lines like:
 
-diff --git a/commands/hdparm.c b/commands/hdparm.c
-new file mode 100644
-index 0000000..e829ced
---- /dev/null
-+++ b/commands/hdparm.c
-@@ -0,0 +1,340 @@
-+/* hdparm.c - command to get/set ATA disk parameters.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/arg.h>
-+#include <grub/ata.h>
-+#include <grub/disk.h>
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/normal.h>
-+#include <grub/mm.h>
-+#include <grub/lib/hexdump.h>
-+
-+
-+static const struct grub_arg_option options[] = {
-+  {"apm",             'B', 0, "Set Advanced Power Management\n"
-+			      "(1=low, ..., 254=high, 255=off)",
-+			      0, ARG_TYPE_INT},
-+  {"power",           'C', 0, "Check power mode", 0, ARG_TYPE_NONE},
-+  {"security-freeze", 'F', 0, "Freeze ATA security settings until reset",
-+			      0, ARG_TYPE_NONE},
-+  {"aam",             'M', 0, "Set Automatic Acoustic Management\n"
-+			      "(0=off, 128=quiet, ..., 254=fast)",
-+			      0, ARG_TYPE_INT},
-+  {"standby-timeout", 'S', 0, "Set standby timeout\n"
-+			      "(0=off, 1=5s, 2=10s, ..., 240=20m, 241=30m, ...)",
-+			      0, ARG_TYPE_INT},
-+  {"standby",         'y', 0, "Set drive to standby mode", 0, ARG_TYPE_NONE},
-+  {"sleep",           'Y', 0, "Set drive to sleep mode", 0, ARG_TYPE_NONE},
-+  {"identify",        'i', 0, "Print drive identity and settings",
-+			      0, ARG_TYPE_NONE},
-+  {"dumpid",          'I', 0, "Dump contents of ATA IDENTIFY sector",
-+			       0, ARG_TYPE_NONE},
-+  {"quiet",           'q', 0, "Do not print messages", 0, ARG_TYPE_NONE},
-+  {0, 0, 0, 0, 0, 0}
-+};
-+
-+static int quiet = 0;
-+
-+static grub_err_t
-+grub_hdparm_do_ata_cmd (grub_disk_t disk, grub_uint8_t cmd,
-+			grub_uint8_t features, grub_uint8_t sectors,
-+			grub_uint8_t *ret_sectors,
-+			void * buffer, int size)
-+{
-+  struct grub_disk_ata_pass_through_parms apt;
-+  grub_memset (&apt, 0, sizeof (apt));
-+
-+  apt.taskfile[GRUB_ATA_REG_CMD] = cmd;
-+  apt.taskfile[GRUB_ATA_REG_FEATURES] = features;
-+  apt.taskfile[GRUB_ATA_REG_SECTORS] = sectors;
-+  apt.buffer = buffer;
-+  apt.size = size;
-+
-+  if (grub_disk_ata_pass_through (disk, &apt))
-+    return grub_errno;
-+
-+  if (ret_sectors)
-+    *ret_sectors = apt.taskfile[GRUB_ATA_REG_SECTORS];
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_hdparm_simple_cmd (const char * msg,
-+			grub_disk_t disk, grub_uint8_t cmd)
-+{
-+  if (! quiet && msg)
-+    grub_printf ("%s", msg);
-+
-+  grub_err_t err = grub_hdparm_do_ata_cmd (disk, cmd, 0, 0, NULL, NULL, 0);
-+
-+  if (! quiet && msg)
-+    grub_printf ("%s\n", ! err ? "" : ": not supported");
-+  return err;
-+}
-+
-+static grub_err_t
-+grub_hdparm_set_val_cmd (const char * msg, int val,
-+			 grub_disk_t disk, grub_uint8_t cmd,
-+			 grub_uint8_t features, grub_uint8_t sectors)
-+{
-+  if (! quiet && msg && *msg)
-+    {
-+      if (val >= 0)
-+	grub_printf ("Set %s to %d", msg, val);
-+      else
-+	grub_printf ("Disable %s", msg);
-+    }
-+
-+  grub_err_t err = grub_hdparm_do_ata_cmd (disk, cmd, features, sectors,
-+					   NULL, NULL, 0);
-+
-+  if (! quiet && msg)
-+    grub_printf ("%s\n", ! err ? "" : ": not supported");
-+  return err;
-+}
-+
-+static const char *
-+le16_to_char (char *dest, const grub_uint16_t * src16, unsigned bytes)
-+{
-+  grub_uint16_t * dest16 = (grub_uint16_t *) dest;
-+  unsigned i;
-+  for (i = 0; i < bytes / 2; i++)
-+    dest16[i] = grub_be_to_cpu16 (src16[i]);
-+  return dest;
-+}
-+
-+static void
-+grub_hdparm_print_identify (const char * idbuf)
-+{
-+  const grub_uint16_t * idw = (const grub_uint16_t *) idbuf;
-+
-+  /* Print identity strings.  */
-+  char tmp[40];
-+  grub_printf ("Model:    \"%.40s\"\n", le16_to_char (tmp, &idw[27], 40));
-+  grub_printf ("Firmware: \"%.8s\"\n",  le16_to_char (tmp, &idw[23], 8));
-+  grub_printf ("Serial:   \"%.20s\"\n", le16_to_char (tmp, &idw[10], 20));
-+
-+  /* Print AAM and APM settings.  */
-+  grub_uint16_t features = grub_le_to_cpu16 (idw[83]);
-+  grub_uint16_t enabled  = grub_le_to_cpu16 (idw[86]);
-+
-+  grub_printf("Automatic Acoustic Management: ");
-+  if (features & 0x0200)
-+    {
-+      if (enabled & 0x0200)
-+	{
-+	  grub_uint16_t aam = grub_le_to_cpu16 (idw[94]);
-+	  grub_printf("%u (128=quiet, ..., 254=fast, recommended=%u)\n",
-+		      aam & 0xff, (aam >> 8) & 0xff);
-+	}
-+      else
-+	grub_printf("disabled\n");
-+    }
-+  else
-+    grub_printf("not supported\n");
-+
-+  grub_printf("Advanced Power Management: ");
-+  if (features & 0x0008)
-+    {
-+      if (enabled & 0x0008)
-+	grub_printf ("%u (1=low, ..., 254=high)\n",
-+		     grub_le_to_cpu16 (idw[91]) & 0xff);
-+      else
-+	grub_printf ("disabled\n");
-+    }
-+  else
-+    grub_printf ("not supported\n");
-+
-+  /* Print security settings.  */
-+  grub_uint16_t security = grub_le_to_cpu16 (idw[128]);
-+
-+  grub_printf("ATA Security: ");
-+  if (security & 0x0001)
-+    grub_printf ("%s, %s, %s, %s\n",
-+		 (security & 0x0002 ? "ENABLED" : "disabled"),
-+		 (security & 0x0004 ? "**LOCKED**"  : "not locked"),
-+		 (security & 0x0008 ? "frozen" : "NOT FROZEN"),
-+		 (security & 0x0010 ? "COUNT EXPIRED" : "count not expired"));
-+  else
-+    grub_printf ("no supported\n");
-+}
-+
-+static void
-+grub_hdparm_print_standby_tout (int timeout)
-+{
-+  if (timeout == 0)
-+    grub_printf ("off");
-+  else if (timeout <= 252 || timeout == 255)
-+    {
-+      int h = 0, m = 0 , s = 0;
-+      if (timeout == 255)
-+	{
-+	  m = 21;
-+	  s = 15;
-+	}
-+      else if (timeout == 252)
-+	m = 21;
-+      else if (timeout <= 240)
-+	{
-+	  s = timeout * 5;
-+	  m = s / 60;
-+	  s %= 60;
-+	}
-+      else
-+	{
-+	  m = (timeout - 240) * 30;
-+	  h  = m / 60;
-+	  m %= 60;
-+	}
-+      grub_printf("%02d:%02d:%02d", h, m, s);
-+    }
-+  else
-+    grub_printf("invalid or vendor-specific");
-+}
-+
-+static int get_int_arg (const struct grub_arg_list *state)
-+{
-+  return (state->set ? (int)grub_strtoul (state->arg, 0, 0) : -1);
-+}
-+
-+
-+static grub_err_t
-+grub_cmd_hdparm (struct grub_arg_list *state, int argc, char **args) // state????
-+{
-+  /* Check command line.  */
-+  if (argc != 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "missing device name argument");
-+
-+  grub_size_t len = grub_strlen (args[0]);
-+  if (! (args[0][0] == '(' && args[0][len - 1] == ')'))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "argument is not a device name");
-+  args[0][len - 1] = 0;
-+
-+  if (! grub_disk_ata_pass_through)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "ATA pass through not available");
-+
-+  int i = 0;
-+  int apm          = get_int_arg (&state[i++]);
-+  int power        = state[i++].set;
-+  int sec_freeze   = state[i++].set;
-+  int aam          = get_int_arg (&state[i++]);
-+  int standby_tout = get_int_arg (&state[i++]);
-+  int standby_now  = state[i++].set;
-+  int sleep_now    = state[i++].set;
-+  int ident        = state[i++].set;
-+  int dumpid       = state[i++].set;
-+  quiet            = state[i++].set;
-+
-+  /* Open disk.  */
-+  grub_disk_t disk = grub_disk_open (&args[0][1]);
-+  if (! disk)
-+    return grub_errno;
-+
-+  if (disk->partition)
-+    {
-+      grub_disk_close (disk);
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "partition not allowed");
-+    }
-+
-+  /* Change settings.  */
-+  if (aam >= 0)
-+    grub_hdparm_set_val_cmd ("Automatic Acoustic Management", (aam ? aam : -1),
-+      disk, GRUB_ATA_CMD_SET_FEATURES, (aam ? 0x42 : 0xc2), aam);
-+
-+  if (apm >= 0)
-+    grub_hdparm_set_val_cmd ("Advanced Power Management",
-+      (apm != 255 ? apm : -1), disk, GRUB_ATA_CMD_SET_FEATURES,
-+      (apm != 255 ? 0x05 : 0x85), (apm != 255 ? apm : 0));
-+
-+  if (standby_tout >= 0)
-+    {
-+      if (! quiet)
-+	{
-+	  grub_printf ("Set standby timeout to %d (", standby_tout);
-+	  grub_hdparm_print_standby_tout (standby_tout);
-+	  grub_printf (")");
-+	}
-+      /* The IDLE cmd sets disk to idle mode and configures standby timer.  */
-+      grub_hdparm_set_val_cmd ("", -1, disk, GRUB_ATA_CMD_IDLE, 0, standby_tout);
-+    }
-+
-+  if (sec_freeze)
-+    grub_hdparm_simple_cmd ("Freeze security settings", disk,
-+                            GRUB_ATA_CMD_SECURITY_FREEZE_LOCK);
-+
-+  /* Print/dump IDENTIFY.  */
-+  if (ident || dumpid)
-+    {
-+      char buf[GRUB_DISK_SECTOR_SIZE];
-+      if (grub_hdparm_do_ata_cmd (disk, GRUB_ATA_CMD_IDENTIFY_DEVICE,
-+          0, 0, NULL, buf, sizeof(buf)))
-+	grub_printf("Cannot read ATA IDENTIFY data\n");
-+      else
-+	{
-+	  if (ident)
-+	    grub_hdparm_print_identify (buf);
-+	  if (dumpid)
-+	    hexdump (0, buf, sizeof(buf));
-+	}
-+    }
-+
-+  /* Check power mode.  */
-+  if (power)
-+    {
-+      grub_printf("Disk power mode is ");
-+      grub_uint8_t mode = 0;
-+      if (grub_hdparm_do_ata_cmd (disk, GRUB_ATA_CMD_CHECK_POWER_MODE,
-+				  0, 0, &mode, NULL, 0))
-+        grub_printf ("unknown\n");
-+      else
-+        grub_printf ("%s (0x%02x)\n",
-+		     (mode == 0xff ? "active/idle" :
-+		      mode == 0x80 ? "idle" :
-+		      mode == 0x00 ? "standby" : "unknown"), mode);
-+    }
-+
-+  /* Change power mode.  */
-+  if (standby_now)
-+    grub_hdparm_simple_cmd ("Set disk to standby mode", disk,
-+			    GRUB_ATA_CMD_STANDBY_IMMEDIATE);
-+
-+  if (sleep_now)
-+    grub_hdparm_simple_cmd ("Set disk to sleep mode", disk,
-+			    GRUB_ATA_CMD_SLEEP);
-+
-+  grub_disk_close (disk);
-+  grub_errno = GRUB_ERR_NONE;
-+  return 0;
-+}
-+
-+
-+GRUB_MOD_INIT(hdparm)
-+{
-+  (void) mod;
-+
-+  grub_register_command ("hdparm", grub_cmd_hdparm, GRUB_COMMAND_FLAG_BOTH,
-+			 "hdparm [OPTIONS] DISK",
-+			 "Get/set ATA disk parameters.", options);
-+}
-+
-+GRUB_MOD_FINI(hdparm)
-+{
-+  grub_unregister_command ("hdparm");
-+}
-diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
-index 0998252..a7d652c 100644
---- a/conf/i386-pc.rmk
-+++ b/conf/i386-pc.rmk
-@@ -164,7 +164,7 @@ pkglib_MODULES = biosdisk.mod _chain.mod _linux.mod linux.mod normal.mod \
- 	vbe.mod vbetest.mod vbeinfo.mod play.mod serial.mod	\
- 	ata.mod vga.mod memdisk.mod pci.mod lspci.mod \
- 	aout.mod _bsd.mod bsd.mod pxe.mod pxecmd.mod datetime.mod date.mod \
--	datehook.mod lsmmap.mod
-+	datehook.mod lsmmap.mod hdparm.mod
- 
- # For biosdisk.mod.
- biosdisk_mod_SOURCES = disk/i386/pc/biosdisk.c
-@@ -321,5 +321,10 @@ lsmmap_mod_SOURCES = commands/lsmmap.c
- lsmmap_mod_CFLAGS = $(COMMON_CFLAGS)
- lsmmap_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-+# For hdparm.mod.
-+hdparm_mod_SOURCES = commands/hdparm.c lib/hexdump.c
-+hdparm_mod_CFLAGS = $(COMMON_CFLAGS)
-+hdparm_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
- include $(srcdir)/conf/i386.mk
- include $(srcdir)/conf/common.mk
-diff --git a/disk/.ata.c.swp b/disk/.ata.c.swp
-new file mode 100644
-index 0000000..96cc004
-Binary files /dev/null and b/disk/.ata.c.swp differ
-diff --git a/disk/ata.c b/disk/ata.c
-index e981fe9..6dd417f 100644
---- a/disk/ata.c
-+++ b/disk/ata.c
-@@ -1,7 +1,7 @@
- /* ata.c - ATA disk access.  */
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2007, 2008  Free Software Foundation, Inc.
-+ *  Copyright (C) 2007, 2008, 2009  Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -17,6 +17,7 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
-+#include <grub/ata.h>
- #include <grub/dl.h>
- #include <grub/misc.h>
- #include <grub/disk.h>
-@@ -38,54 +39,6 @@ typedef enum
- static const int grub_ata_ioaddress[] = { 0x1f0, 0x170 };
- static const int grub_ata_ioaddress2[] = { 0x3f6, 0x376 };
- 
--#define GRUB_CDROM_SECTOR_SIZE	2048
--
--#define GRUB_ATA_REG_DATA	0
--#define GRUB_ATA_REG_ERROR	1
--#define GRUB_ATA_REG_FEATURES	1
--#define GRUB_ATA_REG_SECTORS	2
--#define GRUB_ATAPI_REG_IREASON	2
--#define GRUB_ATA_REG_SECTNUM	3
--#define GRUB_ATA_REG_CYLLSB	4
--#define GRUB_ATA_REG_CYLMSB	5
--#define GRUB_ATA_REG_LBALOW	3
--#define GRUB_ATA_REG_LBAMID	4
--#define GRUB_ATAPI_REG_CNTLOW	4
--#define GRUB_ATA_REG_LBAHIGH	5
--#define GRUB_ATAPI_REG_CNTHIGH	5
--#define GRUB_ATA_REG_DISK	6
--#define GRUB_ATA_REG_CMD	7
--#define GRUB_ATA_REG_STATUS	7
--
--#define GRUB_ATA_REG2_CONTROL	0
--
--#define GRUB_ATA_STATUS_ERR	0x01
--#define GRUB_ATA_STATUS_INDEX	0x02
--#define GRUB_ATA_STATUS_ECC	0x04
--#define GRUB_ATA_STATUS_DRQ	0x08
--#define GRUB_ATA_STATUS_SEEK	0x10
--#define GRUB_ATA_STATUS_WRERR	0x20
--#define GRUB_ATA_STATUS_READY	0x40
--#define GRUB_ATA_STATUS_BUSY	0x80
--
--/* ATAPI interrupt reason values (I/O, D/C bits).  */
--#define GRUB_ATAPI_IREASON_MASK     0x3
--#define GRUB_ATAPI_IREASON_DATA_OUT 0x0
--#define GRUB_ATAPI_IREASON_CMD_OUT  0x1
--#define GRUB_ATAPI_IREASON_DATA_IN  0x2
--#define GRUB_ATAPI_IREASON_ERROR    0x3
--
--enum grub_ata_commands
--  {
--    GRUB_ATA_CMD_READ_SECTORS = 0x20,
--    GRUB_ATA_CMD_READ_SECTORS_EXT = 0x24,
--    GRUB_ATA_CMD_WRITE_SECTORS = 0x30,
--    GRUB_ATA_CMD_WRITE_SECTORS_EXT = 0x34,
--    GRUB_ATA_CMD_IDENTIFY_DEVICE = 0xEC,
--    GRUB_ATA_CMD_IDENTIFY_PACKET_DEVICE = 0xA1,
--    GRUB_ATA_CMD_PACKET = 0xA0,
--  };
--
- enum grub_ata_timeout_milliseconds
-   {
-     GRUB_ATA_TOUT_STD  =  1000,  /* 1s standard timeout.  */
-@@ -962,6 +915,67 @@ static struct grub_scsi_dev grub_atapi_dev =
-     .write = grub_atapi_write
-   }; 
- 
-+/* ATA pass through support, used by hdparm.mod.  */
-+static grub_err_t
-+grub_ata_pass_through (grub_disk_t disk,
-+		       struct grub_disk_ata_pass_through_parms *parms)
-+{
-+  if (disk->dev->id != GRUB_DISK_DEVICE_ATA_ID)
-+    return grub_error (GRUB_ERR_BAD_DEVICE,
-+		       "Device not accessed via ata.mod");
-+
-+  struct grub_ata_device *dev = (struct grub_ata_device *) disk->data;
-+
-+  if (! (parms->size == 0 || parms->size == GRUB_DISK_SECTOR_SIZE))
-+    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		       "ATA multi-sector read and DATA OUT not implemented");
-+
-+  grub_dprintf("ata", "ata_pass_through: cmd=0x%x, features=0x%x, sectors=0x%x, size=%d\n",
-+	       parms->taskfile[GRUB_ATA_REG_CMD], parms->taskfile[GRUB_ATA_REG_FEATURES],
-+	       parms->taskfile[GRUB_ATA_REG_SECTORS], parms->size);
-+
-+  /* Set registers.  */
-+  grub_ata_regset (dev, GRUB_ATA_REG_DISK, 0xE0 | dev->device << 4
-+		   | (parms->taskfile[GRUB_ATA_REG_DISK] & 0xf));
-+  if (grub_ata_check_ready (dev))
-+    return grub_errno;
-+
-+  int i;
-+  for (i = GRUB_ATA_REG_FEATURES; i <= GRUB_ATA_REG_LBAHIGH; i++)
-+    grub_ata_regset (dev, i, parms->taskfile[i]);
-+
-+  /* Start command. */
-+  grub_ata_regset (dev, GRUB_ATA_REG_CMD, parms->taskfile[GRUB_ATA_REG_CMD]);
-+
-+  /* Wait for !BSY.  */
-+  if (grub_ata_wait_not_busy(dev, GRUB_ATA_TOUT_DATA))
-+    return grub_errno;
-+
-+  /* Check status.  */
-+  grub_int8_t sts = grub_ata_regget (dev, GRUB_ATA_REG_STATUS);
-+  grub_dprintf("ata", "status=%x\n", sts);
-+
-+  /* Transfer data.  */
-+  if ((sts & (GRUB_ATA_STATUS_DRQ | GRUB_ATA_STATUS_ERR)) == GRUB_ATA_STATUS_DRQ)
-+    {
-+      if (parms->size != GRUB_DISK_SECTOR_SIZE)
-+        return grub_error (GRUB_ERR_READ_ERROR, "DRQ unexpected");
-+      grub_ata_pio_read (dev, parms->buffer, GRUB_DISK_SECTOR_SIZE);
-+    }
-+
-+  /* Return registers.  */
-+  for (i = GRUB_ATA_REG_ERROR; i <= GRUB_ATA_REG_STATUS; i++)
-+    parms->taskfile[i] = grub_ata_regget (dev, i);
-+
-+  grub_dprintf("ata", "status=%x, error=%x\n", sts,
-+	       parms->taskfile[GRUB_ATA_REG_ERROR]);
-+
-+  if (parms->taskfile[GRUB_ATA_REG_STATUS] & (GRUB_ATA_STATUS_DRQ|GRUB_ATA_STATUS_ERR))
-+    return grub_error (GRUB_ERR_READ_ERROR, "ATA passthrough failed");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- 
- 
- GRUB_MOD_INIT(ata)
-@@ -983,10 +997,16 @@ GRUB_MOD_INIT(ata)
- 
-   /* ATAPI devices are handled by scsi.mod.  */
-   grub_scsi_dev_register (&grub_atapi_dev);
-+
-+  /* Register ATA pass through function.  */
-+  grub_disk_ata_pass_through = grub_ata_pass_through;
- }
- 
- GRUB_MOD_FINI(ata)
- {
-+  if (grub_disk_ata_pass_through == grub_ata_pass_through)
-+    grub_disk_ata_pass_through = NULL;
-+
-   grub_scsi_dev_unregister (&grub_atapi_dev);
-   grub_disk_dev_unregister (&grub_atadisk_dev);
- }
-diff --git a/include/grub/ata.h b/include/grub/ata.h
-new file mode 100644
-index 0000000..f4c5d5b
---- /dev/null
-+++ b/include/grub/ata.h
-@@ -0,0 +1,76 @@
-+/* ata.h - ATA disk access.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007, 2008, 2009 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+
-+#ifndef GRUB_ATA_H
-+#define GRUB_ATA_H
-+
-+#define GRUB_ATA_REG_DATA	0
-+#define GRUB_ATA_REG_ERROR	1
-+#define GRUB_ATA_REG_FEATURES	1
-+#define GRUB_ATA_REG_SECTORS	2
-+#define GRUB_ATAPI_REG_IREASON	2
-+#define GRUB_ATA_REG_SECTNUM	3
-+#define GRUB_ATA_REG_CYLLSB	4
-+#define GRUB_ATA_REG_CYLMSB	5
-+#define GRUB_ATA_REG_LBALOW	3
-+#define GRUB_ATA_REG_LBAMID	4
-+#define GRUB_ATAPI_REG_CNTLOW	4
-+#define GRUB_ATA_REG_LBAHIGH	5
-+#define GRUB_ATAPI_REG_CNTHIGH	5
-+#define GRUB_ATA_REG_DISK	6
-+#define GRUB_ATA_REG_CMD	7
-+#define GRUB_ATA_REG_STATUS	7
-+
-+#define GRUB_ATA_REG2_CONTROL	0
-+
-+#define GRUB_ATA_STATUS_ERR	0x01
-+#define GRUB_ATA_STATUS_INDEX	0x02
-+#define GRUB_ATA_STATUS_ECC	0x04
-+#define GRUB_ATA_STATUS_DRQ	0x08
-+#define GRUB_ATA_STATUS_SEEK	0x10
-+#define GRUB_ATA_STATUS_WRERR	0x20
-+#define GRUB_ATA_STATUS_READY	0x40
-+#define GRUB_ATA_STATUS_BUSY	0x80
-+
-+/* ATAPI interrupt reason values (I/O, D/C bits).  */
-+#define GRUB_ATAPI_IREASON_MASK     0x3
-+#define GRUB_ATAPI_IREASON_DATA_OUT 0x0
-+#define GRUB_ATAPI_IREASON_CMD_OUT  0x1
-+#define GRUB_ATAPI_IREASON_DATA_IN  0x2
-+#define GRUB_ATAPI_IREASON_ERROR    0x3
-+
-+enum grub_ata_commands
-+{
-+  GRUB_ATA_CMD_CHECK_POWER_MODE		= 0xe5,
-+  GRUB_ATA_CMD_IDENTIFY_DEVICE		= 0xec,
-+  GRUB_ATA_CMD_IDENTIFY_PACKET_DEVICE	= 0xa1,
-+  GRUB_ATA_CMD_IDLE			= 0xe3,
-+  GRUB_ATA_CMD_PACKET			= 0xa0,
-+  GRUB_ATA_CMD_READ_SECTORS		= 0x20,
-+  GRUB_ATA_CMD_READ_SECTORS_EXT		= 0x24,
-+  GRUB_ATA_CMD_SECURITY_FREEZE_LOCK	= 0xf5,
-+  GRUB_ATA_CMD_SET_FEATURES		= 0xef,
-+  GRUB_ATA_CMD_SLEEP			= 0xe6,
-+  GRUB_ATA_CMD_STANDBY_IMMEDIATE	= 0xe0,
-+  GRUB_ATA_CMD_WRITE_SECTORS		= 0x30,
-+  GRUB_ATA_CMD_WRITE_SECTORS_EXT	= 0x34,
-+};
-+
-+#endif /* ! GRUB_ATA_H */
-diff --git a/include/grub/disk.h b/include/grub/disk.h
-index f2fa421..1e8046a 100644
---- a/include/grub/disk.h
-+++ b/include/grub/disk.h
-@@ -161,6 +161,17 @@ grub_uint64_t EXPORT_FUNC(grub_disk_get_size) (grub_disk_t disk);
- extern void (* EXPORT_VAR(grub_disk_firmware_fini)) (void);
- extern int EXPORT_VAR(grub_disk_firmware_is_tainted);
- 
-+/* ATA pass through parameters and function.  */
-+struct grub_disk_ata_pass_through_parms
-+{
-+  grub_uint8_t taskfile[8];
-+  void * buffer;
-+  int size;
-+};
-+
-+extern grub_err_t (* EXPORT_VAR(grub_disk_ata_pass_through)) (grub_disk_t,
-+		   struct grub_disk_ata_pass_through_parms *);
-+
- #ifdef GRUB_UTIL
- void grub_raid_init (void);
- void grub_raid_fini (void);
-diff --git a/kern/disk.c b/kern/disk.c
-index ed82506..3f7e451 100644
---- a/kern/disk.c
-+++ b/kern/disk.c
-@@ -46,6 +46,10 @@ static struct grub_disk_cache grub_disk_cache_table[GRUB_DISK_CACHE_NUM];
- void (*grub_disk_firmware_fini) (void);
- int grub_disk_firmware_is_tainted;
- 
-+grub_err_t (* grub_disk_ata_pass_through) (grub_disk_t,
-+	    struct grub_ata_pass_through_cmd *);
-+
-+
- #if 0
- static unsigned long grub_disk_cache_hits;
- static unsigned long grub_disk_cache_misses;
+[M xfs.mod] COMPILE ../src/fs/xfs.c ->
+xfs_mod-fs_xfs.o                                                           =
+                                                                      =20
+[M xfs.mod] LINK xfs_mod-fs_xfs.o ->
+pre-xfs.o                                                                  =
+                                                                        =20
+[M xfs.mod] Looking for EXPORTED SYMBOL definitions: pre-xfs.o
 
---------------020701060803010104010207--
+And so on. The change also makes warning-hunting marginally easier,
+though not by much since the patch intentionally shows a line for nearly
+every process that did so previously. This behavior could be simplified
+further if needed - this post is more of an RFC than anything else.
+Also, it is by no means thorough or complete - only the most common
+processes have been addressed - as I'm a bit busy with exams.
+
+The patch makes the new behavior the default one, so a new make-time
+option is added: V (for "verbose"), which must have the value 1 in order
+to get the behavior, as in "make V=3D1"
+
+--=-SQVpXtNRTA7YexrNXrDx
+Content-Disposition: attachment; filename="build_system.diff"
+Content-Type: text/x-patch; name="build_system.diff"; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+SW5kZXg6IE1ha2VmaWxlLmluDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQotLS0gTWFrZWZpbGUuaW4JKHJldmlzacOz
+bjogMTk1NCkNCisrKyBNYWtlZmlsZS5pbgkoY29waWEgZGUgdHJhYmFqbykNCkBAIC0xMzgsMTgg
+KzEzOCwzMCBAQA0KIENMRUFORklMRVMgKz0gJChwa2dsaWJfREFUQSkgJChwa2dkYXRhX0RBVEEp
+DQogcGtnbGliX0RBVEEgKz0gbW9kZGVwLmxzdCBjb21tYW5kLmxzdCBmcy5sc3QgcGFydG1hcC5s
+c3QNCiBtb2RkZXAubHN0OiAkKERFRlNZTUZJTEVTKSAkKFVORFNZTUZJTEVTKSBnZW5tb2RkZXAu
+YXdrDQotCWNhdCAkKERFRlNZTUZJTEVTKSAvZGV2L251bGwgXA0KK2lmbmVxICgkKFYpLDEpDQor
+CUBlY2hvIFtMIG1vZGRlcC5sc3RdIEJ1aWxkaW5nIE1PRFVMRSBERVBFTkRFTkNJRVMgbGlzdA0K
+K2VuZGlmDQorCSQoU0lMRU5UKWNhdCAkKERFRlNZTUZJTEVTKSAvZGV2L251bGwgXA0KIAkgIHwg
+JChBV0spIC1mICQoc3JjZGlyKS9nZW5tb2RkZXAuYXdrICQoVU5EU1lNRklMRVMpID4gJEAgXA0K
+IAkgIHx8IChybSAtZiAkQDsgZXhpdCAxKQ0KIA0KIGNvbW1hbmQubHN0OiAkKENPTU1BTkRGSUxF
+UykNCi0JY2F0ICReIC9kZXYvbnVsbCB8IHNvcnQgPiAkQA0KK2lmbmVxICgkKFYpLDEpDQorCUBl
+Y2hvIFtMIGNvbW1hbmQubHN0XSBCdWlsZGluZyBDT01NQU5EIGxpc3QNCitlbmRpZg0KKwkkKFNJ
+TEVOVCljYXQgJF4gL2Rldi9udWxsIHwgc29ydCA+ICRADQogDQogZnMubHN0OiAkKEZTRklMRVMp
+DQotCWNhdCAkXiAvZGV2L251bGwgfCBzb3J0ID4gJEANCitpZm5lcSAoJChWKSwxKQ0KKwlAZWNo
+byBbTCBmcy5sc3RdIEJ1aWxkaW5nIEZJTEVTWVNURU0gbGlzdA0KK2VuZGlmDQorCSQoU0lMRU5U
+KWNhdCAkXiAvZGV2L251bGwgfCBzb3J0ID4gJEANCiANCiBwYXJ0bWFwLmxzdDogJChQQVJUTUFQ
+RklMRVMpDQotCWNhdCAkXiAvZGV2L251bGwgfCBzb3J0ID4gJEANCitpZm5lcSAoJChWKSwxKQ0K
+KwlAZWNobyBbTCBwYXJ0bWFwLmxzdF0gQnVpbGRpbmcgUEFSVE1BUCBsaXN0DQorZW5kaWYNCisJ
+JChTSUxFTlQpY2F0ICReIC9kZXYvbnVsbCB8IHNvcnQgPiAkQA0KIA0KIGlmZXEgKCwgJChVTklG
+T05UX0JERikpDQogZWxzZQ0KSW5kZXg6IGNvbmYvY29tbW9uLnJtaw0KPT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KLS0t
+IGNvbmYvY29tbW9uLnJtawkocmV2aXNpw7NuOiAxOTU0KQ0KKysrIGNvbmYvY29tbW9uLnJtawko
+Y29waWEgZGUgdHJhYmFqbykNCkBAIC0xLDUgKzEsOSBAQA0KICMgLSotIG1ha2VmaWxlIC0qLQ0K
+IA0KK2lmbmVxICgkKFYpLDEpDQorU0lMRU5UID0gQA0KK2VuZGlmDQorDQogIyBGb3IgZ3J1Yi1t
+a2VsZmltYWdlLg0KIGJpbl9VVElMSVRJRVMgKz0gZ3J1Yi1ta2VsZmltYWdlDQogZ3J1Yl9ta2Vs
+ZmltYWdlX1NPVVJDRVMgPSB1dGlsL2VsZi9ncnViLW1raW1hZ2UuYyB1dGlsL21pc2MuYyBcDQpA
+QCAtMTI1LDI2ICsxMjksMjcgQEANCiANCiAjIEZvciBncnViLW1rY29uZmlnDQogZ3J1Yi1ta2Nv
+bmZpZzogdXRpbC9ncnViLW1rY29uZmlnLmluIGNvbmZpZy5zdGF0dXMNCi0JLi9jb25maWcuc3Rh
+dHVzIC0tZmlsZT0kQDokPA0KLQljaG1vZCAreCAkQA0KKwkkKFNJTEVOVCkuL2NvbmZpZy5zdGF0
+dXMgLS1maWxlPSRAOiQ8DQorCSQoU0lMRU5UKWNobW9kICt4ICRADQogc2Jpbl9TQ1JJUFRTICs9
+IGdydWItbWtjb25maWcNCiBDTEVBTkZJTEVTICs9IGdydWItbWtjb25maWcNCiANCiBncnViLW1r
+Y29uZmlnX2xpYjogdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbiBjb25maWcuc3RhdHVzDQotCS4v
+Y29uZmlnLnN0YXR1cyAtLWZpbGU9JEA6JDwNCi0JY2htb2QgK3ggJEANCisJJChTSUxFTlQpLi9j
+b25maWcuc3RhdHVzIC0tZmlsZT0kQDokPA0KKwkkKFNJTEVOVCljaG1vZCAreCAkQA0KIGxpYl9E
+QVRBICs9IGdydWItbWtjb25maWdfbGliDQogQ0xFQU5GSUxFUyArPSBncnViLW1rY29uZmlnX2xp
+Yg0KIA0KIHVwZGF0ZS1ncnViX2xpYjogdXRpbC91cGRhdGUtZ3J1Yl9saWIuaW4gY29uZmlnLnN0
+YXR1cw0KLQkuL2NvbmZpZy5zdGF0dXMgLS1maWxlPSRAOiQ8DQotCWNobW9kICt4ICRADQorCSQo
+U0lMRU5UKS4vY29uZmlnLnN0YXR1cyAtLWZpbGU9JEA6JDwNCisJJChTSUxFTlQpY2htb2QgK3gg
+JEANCiBsaWJfREFUQSArPSB1cGRhdGUtZ3J1Yl9saWINCiBDTEVBTkZJTEVTICs9IHVwZGF0ZS1n
+cnViX2xpYg0KIA0KICU6IHV0aWwvZ3J1Yi5kLyUuaW4gY29uZmlnLnN0YXR1cw0KLQkuL2NvbmZp
+Zy5zdGF0dXMgLS1maWxlPSRAOiQ8DQotCWNobW9kICt4ICRADQorI25vIG5lZWQgdG8gZWNobyBu
+b3RoaW5nIGhlcmU6IGNvbmZpZy5zdGF0dXMgYWxyZWFkeSBkb2VzIHNvDQorCSQoU0lMRU5UKS4v
+Y29uZmlnLnN0YXR1cyAtLWZpbGU9JEA6JDwNCisJJChTSUxFTlQpY2htb2QgK3ggJEANCiBncnVi
+LW1rY29uZmlnX1NDUklQVFMgPSAwMF9oZWFkZXIgMTBfbGludXggMTBfaHVyZCAxMF9mcmVlYnNk
+IDMwX29zLXByb2JlciA0MF9jdXN0b20NCiBpZmVxICgkKHRhcmdldF9vcyksIGN5Z3dpbikNCiBn
+cnViLW1rY29uZmlnX1NDUklQVFMgKz0gMTBfd2luZG93cw0KSW5kZXg6IGdlbm1rLnJiDQo9PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09DQotLS0gZ2VubWsucmIJKHJldmlzacOzbjogMTk1NCkNCisrKyBnZW5tay5yYgkoY29w
+aWEgZGUgdHJhYmFqbykNCkBAIC01NywxMCArNTcsMTYgQEANCiBNT1NUTFlDTEVBTkZJTEVTICs9
+ICN7ZGVwc19zdHJ9DQogDQogI3tAbmFtZX06ICN7ZXhlfQ0KK2lmbmVxICgkKFYpLDEpDQorCUBl
+Y2hvIFtJICN7QG5hbWV9XSBPQkpDT1BZICQ8ICctPicgJEANCitlbmRpZg0KIAkkKE9CSkNPUFkp
+IC1PIGJpbmFyeSAtUiAubm90ZSAtUiAuY29tbWVudCAtUiAubm90ZS5nbnUuYnVpbGQtaWQgJDwg
+JEANCiANCiAje2V4ZX06ICN7b2Jqc19zdHJ9DQotCSQoVEFSR0VUX0NDKSAtbyAkQCAkXiAkKFRB
+UkdFVF9MREZMQUdTKSAkKCN7cHJlZml4fV9MREZMQUdTKQ0KK2lmbmVxICgkKFYpLDEpDQorCUBl
+Y2hvIFtJICN7QG5hbWV9XSBMSU5LICQ8ICctPicgJEANCitlbmRpZg0KKwkkKFNJTEVOVCkkKFRB
+UkdFVF9DQykgLW8gJEAgJF4gJChUQVJHRVRfTERGTEFHUykgJCgje3ByZWZpeH1fTERGTEFHUykN
+CiANCiAiICsgb2Jqcy5jb2xsZWN0X3dpdGhfaW5kZXggZG8gfG9iaiwgaXwNCiAgICAgICBzcmMg
+PSBzb3VyY2VzW2ldDQpAQCAtNzEsNyArNzcsMTAgQEANCiAgICAgICBkaXIgPSBGaWxlLmRpcm5h
+bWUoc3JjKQ0KICAgICAgIA0KICAgICAgICIje29ian06ICN7c3JjfSAkKCN7c3JjfV9ERVBFTkRF
+TkNJRVMpDQotCSQoVEFSR0VUX0NDKSAtSSN7ZGlyfSAtSSQoc3JjZGlyKS8je2Rpcn0gJChUQVJH
+RVRfQ1BQRkxBR1MpICN7ZXh0cmFfZmxhZ3N9ICQoVEFSR0VUXyN7ZmxhZ30pICQoI3twcmVmaXh9
+XyN7ZmxhZ30pIC1NRCAtYyAtbyAkQCAkPA0KK2lmbmVxICgkKFYpLDEpDQorCUBlY2hvIFtJICN7
+QG5hbWV9XSBDT01QSUxFICQ8ICctPicgJEANCitlbmRpZg0KKwkkKFNJTEVOVCkkKFRBUkdFVF9D
+QykgLUkje2Rpcn0gLUkkKHNyY2RpcikvI3tkaXJ9ICQoVEFSR0VUX0NQUEZMQUdTKSAje2V4dHJh
+X2ZsYWdzfSAkKFRBUkdFVF8je2ZsYWd9KSAkKCN7cHJlZml4fV8je2ZsYWd9KSAtTUQgLWMgLW8g
+JEAgJDwNCiAtaW5jbHVkZSAje2RlcH0NCiANCiAiDQpAQCAtMTEzLDI5ICsxMjIsNDcgQEANCiBV
+TkRTWU1GSUxFUyArPSAje3VuZHN5bX0NCiANCiAje0BuYW1lfTogI3twcmVfb2JqfSAje21vZF9v
+Ymp9ICQoVEFSR0VUX09CSjJFTEYpDQotCS1ybSAtZiAkQA0KLQkkKFRBUkdFVF9DQykgJCgje3By
+ZWZpeH1fTERGTEFHUykgJChUQVJHRVRfTERGTEFHUykgJChNT0RVTEVfTERGTEFHUykgLVdsLC1y
+LC1kIC1vICRAICN7cHJlX29ian0gI3ttb2Rfb2JqfQ0KLQlpZiB0ZXN0ICEgLXogJChUQVJHRVRf
+T0JKMkVMRik7IHRoZW4gLi8kKFRBUkdFVF9PQkoyRUxGKSAkQCB8fCAocm0gLWYgJEA7IGV4aXQg
+MSk7IGZpDQotCSQoU1RSSVApIC0tc3RyaXAtdW5uZWVkZWQgLUsgZ3J1Yl9tb2RfaW5pdCAtSyBn
+cnViX21vZF9maW5pIC1LIF9ncnViX21vZF9pbml0IC1LIF9ncnViX21vZF9maW5pIC1SIC5ub3Rl
+IC1SIC5jb21tZW50ICRADQorCSQoU0lMRU5UKS1ybSAtZiAkQA0KK2lmbmVxICgkKFYpLDEpDQor
+CUBlY2hvIFtNICN7QG5hbWV9XSBMSU5LICN7cHJlX29ian0gI3ttb2Rfb2JqfSAnLT4nICRADQor
+ZW5kaWYNCisJJChTSUxFTlQpJChUQVJHRVRfQ0MpICQoI3twcmVmaXh9X0xERkxBR1MpICQoVEFS
+R0VUX0xERkxBR1MpICQoTU9EVUxFX0xERkxBR1MpIC1XbCwtciwtZCAtbyAkQCAje3ByZV9vYmp9
+ICN7bW9kX29ian0NCisJJChTSUxFTlQpaWYgdGVzdCAhIC16ICQoVEFSR0VUX09CSjJFTEYpOyB0
+aGVuIC4vJChUQVJHRVRfT0JKMkVMRikgJEAgfHwgKHJtIC1mICRAOyBleGl0IDEpOyBmaQ0KK2lm
+bmVxICgkKFYpLDEpDQorCUBlY2hvIFtNICN7QG5hbWV9XSBTVFJJUCAkQA0KK2VuZGlmDQorCSQo
+U0lMRU5UKSQoU1RSSVApIC0tc3RyaXAtdW5uZWVkZWQgLUsgZ3J1Yl9tb2RfaW5pdCAtSyBncnVi
+X21vZF9maW5pIC1LIF9ncnViX21vZF9pbml0IC1LIF9ncnViX21vZF9maW5pIC1SIC5ub3RlIC1S
+IC5jb21tZW50ICRADQogDQogI3twcmVfb2JqfTogJCgje3ByZWZpeH1fREVQRU5ERU5DSUVTKSAj
+e29ianNfc3RyfQ0KLQktcm0gLWYgJEANCi0JJChUQVJHRVRfQ0MpICQoI3twcmVmaXh9X0xERkxB
+R1MpICQoVEFSR0VUX0xERkxBR1MpIC1XbCwtciwtZCAtbyAkQCAje29ianNfc3RyfQ0KKwkkKFNJ
+TEVOVCktcm0gLWYgJEANCitpZm5lcSAoJChWKSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gTElO
+SyAje29ianNfc3RyfSAnLT4nICRADQorZW5kaWYNCisJJChTSUxFTlQpJChUQVJHRVRfQ0MpICQo
+I3twcmVmaXh9X0xERkxBR1MpICQoVEFSR0VUX0xERkxBR1MpIC1XbCwtciwtZCAtbyAkQCAje29i
+anNfc3RyfQ0KIA0KICN7bW9kX29ian06ICN7bW9kX3NyY30NCi0JJChUQVJHRVRfQ0MpICQoVEFS
+R0VUX0NQUEZMQUdTKSAkKFRBUkdFVF9DRkxBR1MpICQoI3twcmVmaXh9X0NGTEFHUykgLWMgLW8g
+JEAgJDwNCitpZm5lcSAoJChWKSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gQ09NUElMRSAkPCAn
+LT4nICRADQorZW5kaWYNCisJJChTSUxFTlQpJChUQVJHRVRfQ0MpICQoVEFSR0VUX0NQUEZMQUdT
+KSAkKFRBUkdFVF9DRkxBR1MpICQoI3twcmVmaXh9X0NGTEFHUykgLWMgLW8gJEAgJDwNCiANCiAj
+e21vZF9zcmN9OiAkKGJ1aWxkZGlyKS9tb2RkZXAubHN0ICQoc3JjZGlyKS9nZW5tb2RzcmMuc2gN
+Ci0Jc2ggJChzcmNkaXIpL2dlbm1vZHNyYy5zaCAnI3ttb2RfbmFtZX0nICQ8ID4gJEAgfHwgKHJt
+IC1mICRAOyBleGl0IDEpDQorCSQoU0lMRU5UKXNoICQoc3JjZGlyKS9nZW5tb2RzcmMuc2ggJyN7
+bW9kX25hbWV9JyAkPCA+ICRAIHx8IChybSAtZiAkQDsgZXhpdCAxKQ0KIA0KIGlmbmVxICgkKCN7
+cHJlZml4fV9FWFBPUlRTKSxubykNCiAje2RlZnN5bX06ICN7cHJlX29ian0NCi0JJChOTSkgLWcg
+LS1kZWZpbmVkLW9ubHkgLVAgLXAgJDwgfCBzZWQgJ3MvXlxcKFteIF0qXFwpLiovXFwxICN7bW9k
+X25hbWV9LycgPiAkQA0KK2lmbmVxICgkKFYpLDEpDQorCUBlY2hvIFtNICN7QG5hbWV9XSBMb29r
+aW5nIGZvciBFWFBPUlRFRCBTWU1CT0wgZGVmaW5pdGlvbnM6ICQ8DQogZW5kaWYNCisJJChTSUxF
+TlQpJChOTSkgLWcgLS1kZWZpbmVkLW9ubHkgLVAgLXAgJDwgfCBzZWQgJ3MvXlxcKFteIF0qXFwp
+LiovXFwxICN7bW9kX25hbWV9LycgPiAkQA0KK2VuZGlmDQogDQogI3t1bmRzeW19OiAje3ByZV9v
+Ymp9DQotCWVjaG8gJyN7bW9kX25hbWV9JyA+ICRADQotCSQoTk0pIC11IC1QIC1wICQ8IHwgY3V0
+IC1mMSAtZCcgJyA+PiAkQA0KK2lmbmVxICgkKFYpLDEpDQorCUBlY2hvIFtNICN7QG5hbWV9XSBM
+b29raW5nIGZvciBSRVFVRVNURUQgU1lNQk9MIGRlZmluaXRpb25zOiAkPA0KK2VuZGlmDQorCSQo
+U0lMRU5UKWVjaG8gJyN7bW9kX25hbWV9JyA+ICRADQorCSQoU0lMRU5UKSQoTk0pIC11IC1QIC1w
+ICQ8IHwgY3V0IC1mMSAtZCcgJyA+PiAkQA0KIA0KICIgKyBvYmpzLmNvbGxlY3Rfd2l0aF9pbmRl
+eCBkbyB8b2JqLCBpfA0KICAgICAgIHNyYyA9IHNvdXJjZXNbaV0NCkBAIC0xNDksNyArMTc2LDEw
+IEBADQogICAgICAgZGlyID0gRmlsZS5kaXJuYW1lKHNyYykNCiANCiAgICAgICAiI3tvYmp9OiAj
+e3NyY30gJCgje3NyY31fREVQRU5ERU5DSUVTKQ0KLQkkKFRBUkdFVF9DQykgLUkje2Rpcn0gLUkk
+KHNyY2RpcikvI3tkaXJ9ICQoVEFSR0VUX0NQUEZMQUdTKSAje2V4dHJhX2ZsYWdzfSAkKFRBUkdF
+VF8je2ZsYWd9KSAkKCN7cHJlZml4fV8je2ZsYWd9KSAtTUQgLWMgLW8gJEAgJDwNCitpZm5lcSAo
+JChWKSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gQ09NUElMRSAkPCAnLT4nICRADQorZW5kaWYN
+CisJJChTSUxFTlQpJChUQVJHRVRfQ0MpIC1JI3tkaXJ9IC1JJChzcmNkaXIpLyN7ZGlyfSAkKFRB
+UkdFVF9DUFBGTEFHUykgI3tleHRyYV9mbGFnc30gJChUQVJHRVRfI3tmbGFnfSkgJCgje3ByZWZp
+eH1fI3tmbGFnfSkgLU1EIC1jIC1vICRAICQ8DQogLWluY2x1ZGUgI3tkZXB9DQogDQogQ0xFQU5G
+SUxFUyArPSAje2NvbW1hbmR9ICN7ZnN9ICN7cGFydG1hcH0NCkBAIC0xNTgsMTcgKzE4OCwyNiBA
+QA0KIFBBUlRNQVBGSUxFUyArPSAje3BhcnRtYXB9DQogDQogI3tjb21tYW5kfTogI3tzcmN9ICQo
+I3tzcmN9X0RFUEVOREVOQ0lFUykgZ2VuY21kbGlzdC5zaA0KLQlzZXQgLWU7IFwNCitpZm5lcSAo
+JChWKSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gTG9va2luZyBmb3IgQ09NTUFORCBkZWZpbml0
+aW9uczogJDwNCitlbmRpZg0KKwkkKFNJTEVOVClzZXQgLWU7IFwNCiAJICAkKFRBUkdFVF9DQykg
+LUkje2Rpcn0gLUkkKHNyY2RpcikvI3tkaXJ9ICQoVEFSR0VUX0NQUEZMQUdTKSAkKFRBUkdFVF8j
+e2ZsYWd9KSAkKCN7cHJlZml4fV8je2ZsYWd9KSAtRSAkPCBcDQogCSAgfCBzaCAkKHNyY2Rpcikv
+Z2VuY21kbGlzdC5zaCAje3N5bWJvbGljX25hbWV9ID4gJEAgfHwgKHJtIC1mICRAOyBleGl0IDEp
+DQogDQogI3tmc306ICN7c3JjfSAkKCN7c3JjfV9ERVBFTkRFTkNJRVMpIGdlbmZzbGlzdC5zaA0K
+LQlzZXQgLWU7IFwNCitpZm5lcSAoJChWKSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gTG9va2lu
+ZyBmb3IgRklMRVNZU1RFTSBkZWZpbml0aW9uczogJDwNCitlbmRpZg0KKwkkKFNJTEVOVClzZXQg
+LWU7IFwNCiAJICAkKFRBUkdFVF9DQykgLUkje2Rpcn0gLUkkKHNyY2RpcikvI3tkaXJ9ICQoVEFS
+R0VUX0NQUEZMQUdTKSAkKFRBUkdFVF8je2ZsYWd9KSAkKCN7cHJlZml4fV8je2ZsYWd9KSAtRSAk
+PCBcDQogCSAgfCBzaCAkKHNyY2RpcikvZ2VuZnNsaXN0LnNoICN7c3ltYm9saWNfbmFtZX0gPiAk
+QCB8fCAocm0gLWYgJEA7IGV4aXQgMSkNCiANCiAje3BhcnRtYXB9OiAje3NyY30gJCgje3NyY31f
+REVQRU5ERU5DSUVTKSBnZW5wYXJ0bWFwbGlzdC5zaA0KLQlzZXQgLWU7IFwNCitpZm5lcSAoJChW
+KSwxKQ0KKwlAZWNobyBbTSAje0BuYW1lfV0gTG9va2luZyBmb3IgUEFSVE1BUCBkZWZpbml0aW9u
+czogJDwNCitlbmRpZg0KKwkkKFNJTEVOVClzZXQgLWU7IFwNCiAJICAkKFRBUkdFVF9DQykgLUkj
+e2Rpcn0gLUkkKHNyY2RpcikvI3tkaXJ9ICQoVEFSR0VUX0NQUEZMQUdTKSAkKFRBUkdFVF8je2Zs
+YWd9KSAkKCN7cHJlZml4fV8je2ZsYWd9KSAtRSAkPCBcDQogCSAgfCBzaCAkKHNyY2RpcikvZ2Vu
+cGFydG1hcGxpc3Quc2ggI3tzeW1ib2xpY19uYW1lfSA+ICRAIHx8IChybSAtZiAkQDsgZXhpdCAx
+KQ0KIA0KQEAgLTE5OSw3ICsyMzgsMTAgQEANCiBNT1NUTFlDTEVBTkZJTEVTICs9ICN7ZGVwc19z
+dHJ9DQogDQogI3tAbmFtZX06ICQoI3twcmVmaXh9X0RFUEVOREVOQ0lFUykgI3tvYmpzX3N0cn0N
+Ci0JJChDQykgLW8gJEAgI3tvYmpzX3N0cn0gJChMREZMQUdTKSAkKCN7cHJlZml4fV9MREZMQUdT
+KQ0KK2lmbmVxICgkKFYpLDEpDQorCUBlY2hvIFtVICN7QG5hbWV9XSBMSU5LICQ8ICctPicgJEAN
+CitlbmRpZg0KKwkkKFNJTEVOVCkkKENDKSAtbyAkQCAje29ianNfc3RyfSAkKExERkxBR1MpICQo
+I3twcmVmaXh9X0xERkxBR1MpDQogDQogIiArIG9ianMuY29sbGVjdF93aXRoX2luZGV4IGRvIHxv
+YmosIGl8DQogICAgICAgc3JjID0gc291cmNlc1tpXQ0KQEAgLTIwOCw3ICsyNTAsMTAgQEANCiAg
+ICAgICBkaXIgPSBGaWxlLmRpcm5hbWUoc3JjKQ0KIA0KICAgICAgICIje29ian06ICN7c3JjfSAk
+KCN7c3JjfV9ERVBFTkRFTkNJRVMpDQotCSQoQ0MpIC1JI3tkaXJ9IC1JJChzcmNkaXIpLyN7ZGly
+fSAkKENQUEZMQUdTKSAkKENGTEFHUykgLURHUlVCX1VUSUw9MSAkKCN7cHJlZml4fV9DRkxBR1Mp
+IC1NRCAtYyAtbyAkQCAkPA0KK2lmbmVxICgkKFYpLDEpDQorCUBlY2hvIFtVICN7QG5hbWV9XSBD
+T01QSUxFICQ8ICctPicgJEANCitlbmRpZg0KKwkkKFNJTEVOVCkkKENDKSAtSSN7ZGlyfSAtSSQo
+c3JjZGlyKS8je2Rpcn0gJChDUFBGTEFHUykgJChDRkxBR1MpIC1ER1JVQl9VVElMPTEgJCgje3By
+ZWZpeH1fQ0ZMQUdTKSAtTUQgLWMgLW8gJEAgJDwNCiAtaW5jbHVkZSAje2RlcH0NCiANCiAiDQpA
+QCAtMjM3LDcgKzI4MiwxMCBAQA0KIE1PU1RMWUNMRUFORklMRVMgKz0gI3tkZXBzX3N0cn0NCiAN
+CiAje0BuYW1lfTogJCgje3ByZWZpeH1fREVQRU5ERU5DSUVTKSAje29ianNfc3RyfQ0KLQkkKFRB
+UkdFVF9DQykgLW8gJEAgI3tvYmpzX3N0cn0gJChUQVJHRVRfTERGTEFHUykgJCgje3ByZWZpeH1f
+TERGTEFHUykNCitpZm5lcSAoJChWKSwxKQ0KKwlAZWNobyBbUCAje0BuYW1lfV0gTElOSyAkPCAn
+LT4nICRADQorZW5kaWYNCisJJChTSUxFTlQpJChUQVJHRVRfQ0MpIC1vICRAICN7b2Jqc19zdHJ9
+ICQoVEFSR0VUX0xERkxBR1MpICQoI3twcmVmaXh9X0xERkxBR1MpDQogDQogIiArIG9ianMuY29s
+bGVjdF93aXRoX2luZGV4IGRvIHxvYmosIGl8DQogICAgICAgc3JjID0gc291cmNlc1tpXQ0KQEAg
+LTI0Niw3ICsyOTQsMTAgQEANCiAgICAgICBkaXIgPSBGaWxlLmRpcm5hbWUoc3JjKQ0KIA0KICAg
+ICAgICIje29ian06ICN7c3JjfSAkKCN7c3JjfV9ERVBFTkRFTkNJRVMpDQotCSQoVEFSR0VUX0ND
+KSAtSSN7ZGlyfSAtSSQoc3JjZGlyKS8je2Rpcn0gJChUQVJHRVRfQ1BQRkxBR1MpICQoVEFSR0VU
+X0NGTEFHUykgJCgje3ByZWZpeH1fQ0ZMQUdTKSAtTUQgLWMgLW8gJEAgJDwNCitpZm5lcSAoJChW
+KSwxKQ0KKwlAZWNobyBbUCAje0BuYW1lfV0gQ09NUElMRSAkPCAnLT4nICRADQorZW5kaWYNCisJ
+JChTSUxFTlQpJChUQVJHRVRfQ0MpIC1JI3tkaXJ9IC1JJChzcmNkaXIpLyN7ZGlyfSAkKFRBUkdF
+VF9DUFBGTEFHUykgJChUQVJHRVRfQ0ZMQUdTKSAkKCN7cHJlZml4fV9DRkxBR1MpIC1NRCAtYyAt
+byAkQCAkPA0KIC1pbmNsdWRlICN7ZGVwfQ0KIA0KICINCkBAIC0yNzMsOCArMzI0LDkgQEANCiAg
+ICAgIkNMRUFORklMRVMgKz0gI3tAbmFtZX0NCiANCiAje0BuYW1lfTogI3tzcmN9ICQoI3tzcmN9
+X0RFUEVOREVOQ0lFUykgY29uZmlnLnN0YXR1cw0KLQkuL2NvbmZpZy5zdGF0dXMgLS1maWxlPSN7
+bmFtZX06I3tzcmN9DQotCWNobW9kICt4ICRADQorI25vIG5lZWQgdG8gZWNobyBub3RoaW5nIGhl
+cmU6IGNvbmZpZy5zdGF0dXMgYWxyZWFkeSBkb2VzIHNvDQorCSQoU0lMRU5UKS4vY29uZmlnLnN0
+YXR1cyAtLWZpbGU9I3tuYW1lfToje3NyY30NCisJJChTSUxFTlQpY2htb2QgK3ggJEANCiANCiAi
+DQogICBlbmQNCi==
+
+
+--=-SQVpXtNRTA7YexrNXrDx--
+
+--=-ht56Oud4DaQx0FHs5taQ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+ digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAABAgAGBQJJe9DCAAoJEKSl+Fbdeo72h8gP/1ogYhtB2SAMHE0qlq8sm20I
+qZl+GmEc1oIoxRyLbCYHeOhuEbRnjc0Tbpb0w8ce4X8V8+XVy8DqtKT7nWhOMBBh
+y2DoqlD1UCzCcg4ggQRMu62pnXIpj1eGfyAarWECYLRibXseELmE+lZrEZnBcr/D
++D7ifk15hKeS/LZCSMg8zwnkAQYJ6An5v0IXdsd6rtMHzSFBjCWfTfQfuweyWHuT
+/yYBzjRTd//jQX4OL9sSq8SSKYaYnVWDGhijC7D4YhkdY5IIA3VuezK+WAqxmkDZ
+A/9FjCGIGu+kTtG8FOoVUO5Q+tT2ncKx6IS+ZWv1r/VhZhvX7rHcJC+roGUmICun
+P9CGZhvyWP3Lil8cvyD3wIqEiNAAc6A00DQ3e7HqQs7+Cf18YlWhNXjRLWuBjzcT
+xHClygpnmH+CqH9/37r6/1V0lyP5s+ub+hrZ61jV5OKK6jROATKmFzHrTH/uOUTV
+hp85X5d7XVGnmN+E2SSKB7JwjPynR6uY6qMSMZMDoZY3b9PiJw25bxd7l4r13LK3
+fcPTvdw8bE9MiOWkumuzVCfI95WUBxeUQ4UJRJZQvEhh9T8iRr/b8yl7ejeqrKDL
+KB7DA4X69tjS5GIs8IXp8LGU4bjxnoHVznyueFUIMkCEAOfTec62iFM5Na0leUWd
+wo+H1ukN9S+/r56lDhfP
+=kXd4
+-----END PGP SIGNATURE-----
+
+--=-ht56Oud4DaQx0FHs5taQ--
+
 
 
