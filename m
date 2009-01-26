@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LRVP9-0008VB-VT
-	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2009 12:37:48 -0500
+	id 1LRWIy-0001A3-4F
+	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2009 13:35:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LRVP8-0008UZ-NE
-	for grub-devel@gnu.org; Mon, 26 Jan 2009 12:37:46 -0500
+	id 1LRWIw-000198-AY
+	for grub-devel@gnu.org; Mon, 26 Jan 2009 13:35:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LRVP6-0008Sy-Pz
-	for grub-devel@gnu.org; Mon, 26 Jan 2009 12:37:46 -0500
-Received: from [199.232.76.173] (port=36409 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LRVP6-0008Sk-6S
-	for grub-devel@gnu.org; Mon, 26 Jan 2009 12:37:44 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:52965)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LRVP2-0008Vm-SF
-	for grub-devel@gnu.org; Mon, 26 Jan 2009 12:37:41 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <proski@gnu.org>) id 1LRJG4-0002yW-WB
-	for grub-devel@gnu.org; Sun, 25 Jan 2009 23:39:37 -0500
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 25 Jan 2009 23:36:33 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 64A3C34C6D
-	for <grub-devel@gnu.org>; Sun, 25 Jan 2009 23:50:54 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <49765EE8.4050007@impulze.org>
-References: <49765EE8.4050007@impulze.org>
-Content-Type: text/plain
-Date: Sun, 25 Jan 2009 23:36:29 -0500
-Message-Id: <1232944589.1604.12.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Bug in UUID determiniation in fs/fat.c
+	id 1LRWIu-00018G-KA
+	for grub-devel@gnu.org; Mon, 26 Jan 2009 13:35:25 -0500
+Received: from [199.232.76.173] (port=35696 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LRWIu-000184-D4
+	for grub-devel@gnu.org; Mon, 26 Jan 2009 13:35:24 -0500
+Received: from eta-ori.net ([91.121.142.51]:46673 helo=orion.eta-ori.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <impulze@impulze.org>) id 1LRWIs-0004C0-RQ
+	for grub-devel@gnu.org; Mon, 26 Jan 2009 13:35:23 -0500
+Received: by orion.eta-ori.net (Postfix, from userid 1006)
+	id 9EE1F2FB574; Mon, 26 Jan 2009 19:35:05 +0100 (CET)
+Received: from [IPv6:2001:6f8:10ae:0:217:31ff:fe81:8c8]
+	(istari.kleinerfeigling.org [IPv6:2001:6f8:10ae:0:217:31ff:fe81:8c8])
+	by orion.eta-ori.net (Postfix) with ESMTPSA id A1A552FB51D
+	for <grub-devel@gnu.org>; Mon, 26 Jan 2009 19:35:04 +0100 (CET)
+Message-ID: <497E00B1.3090001@impulze.org>
+Date: Mon, 26 Jan 2009 19:28:01 +0100
+From: Daniel Mierswa <impulze@impulze.org>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090103)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+References: <49771040.7010509@impulze.org>
+	<1232559057.17462.2.camel@dv>	<49799320.1000300@impulze.org>
+	<1232944909.1604.18.camel@dv>
+In-Reply-To: <1232944909.1604.18.camel@dv>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=ADF32F97
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigFD5AC7C8A94BA7E3B91B96E1"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] caseless uuid detection,
+ fixed wrong behaviour for strncasecmp, added strcasecmp
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,17 +50,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jan 2009 17:37:46 -0000
+X-List-Received-Date: Mon, 26 Jan 2009 18:35:26 -0000
 
-On Wed, 2009-01-21 at 00:31 +0100, Daniel Mierswa wrote:
-> I found that during playing with ls -a. The UUID needs to be
-> right-shifted 16 times since it's a 32bit value and we need two 16bit
-> values. :)
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFD5AC7C8A94BA7E3B91B96E1
+Content-Type: multipart/mixed;
+ boundary="------------040900080007010006030204"
 
-Applied.  Thank you!
+This is a multi-part message in MIME format.
+--------------040900080007010006030204
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Regards,
-Pavel Roskin
+On 26.01.2009 05:41, Pavel Roskin wrote:
+> I'll appreciate if you write your Changelog entries according to the GN=
+U
+> coding standards.  In particular, please don't abbreviate function
+> names.
+Ok, second try.
+
+> We have a very similar function search_fs_uuid() in disk/fs_uuid.c, and=
+
+> it still uses grub_strcmp().  Should it be using grub_strcasecmp() as
+> well?  Can we export that function to reuse it in commands/search.c?
+Yes it should use grub_strcasecmp, thanks for noticing. I don't know
+exactly if we can reuse that function at another place. I leave that to
+someone who knows where this code is executed. :-)
+
+
+--=20
+Mierswa, Daniel
+
+If you still don't like it, that's ok: that's why I'm boss. I simply
+know better than you do.
+               --- Linus Torvalds, comp.os.linux.advocacy, 1996/07/22
+
+--------------040900080007010006030204
+Content-Type: text/plain;
+ name="grub2_caseless_uuid.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline;
+ filename="grub2_caseless_uuid.patch"
+
+Index: commands/search.c
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+--- commands/search.c	(revision 1954)
++++ commands/search.c	(working copy)
+@@ -115,7 +115,7 @@
+ 	      (fs->uuid) (dev, &uuid);
+ 	      if (grub_errno =3D=3D GRUB_ERR_NONE && uuid)
+ 		{
+-		  if (grub_strcmp (uuid, key) =3D=3D 0)
++		  if (grub_strcasecmp (uuid, key) =3D=3D 0)
+ 		    {
+ 		      /* Found!  */
+ 		      count++;
+Index: disk/fs_uuid.c
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+--- disk/fs_uuid.c	(revision 1954)
++++ disk/fs_uuid.c	(working copy)
+@@ -52,7 +52,7 @@
+ 		{
+ 		  (*count)++;
+=20
+-		  if (grub_strcmp (uuid, key) =3D=3D 0)
++		  if (grub_strcasecmp (uuid, key) =3D=3D 0)
+ 		    {
+ 		      ret =3D dev;
+ 		      grub_free (uuid);
+
+--------------040900080007010006030204
+Content-Type: text/plain;
+ name="ChangeLog"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline;
+ filename="ChangeLog"
+
+2009-01-23  Daniel Mierswa <impulze@impulze.org>
+	* kern/misc.c: add grub_strcasecmp for consistency reasons, use grub_siz=
+e_t
+	               instead of int for str-functions, fix grub_strncasecmp
+	               return values, use the same algorithm in both str-functio=
+ns
+	* include/grub/misc.h: add grub_strcasecmp, use grub_size_t for
+	                       grub_strncasecmp
+
+2009-01-23  Daniel Mierswa <impulze@impulze.org>
+	* commands/search.c: caseless UUID comparing
+
+--------------040900080007010006030204--
+
+--------------enigFD5AC7C8A94BA7E3B91B96E1
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.10 (GNU/Linux)
+
+iEYEARECAAYFAkl+ALcACgkQm9l44K3zL5daAACfZw/dURR68k3e00QGM5zXwfEr
+HYUAni6i5DGLjVYMpR7yjB1SoI/F/6Z3
+=1rsl
+-----END PGP SIGNATURE-----
+
+--------------enigFD5AC7C8A94BA7E3B91B96E1--
 
 
