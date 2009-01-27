@@ -1,46 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LRuc3-0002jY-Vx
-	for mharc-grub-devel@gnu.org; Tue, 27 Jan 2009 15:32:47 -0500
+	id 1LRunm-00030o-5L
+	for mharc-grub-devel@gnu.org; Tue, 27 Jan 2009 15:44:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LRuc2-0002ix-9z
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:32:46 -0500
+	id 1LRunj-0002yM-74
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:44:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LRubz-0002il-Ko
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:32:45 -0500
-Received: from [199.232.76.173] (port=37670 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LRubz-0002ii-H8
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:32:43 -0500
-Received: from rn-out-0910.google.com ([64.233.170.189]:60138)
+	id 1LRunh-0002xW-IA
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:44:50 -0500
+Received: from [199.232.76.173] (port=37444 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LRunh-0002xO-CH
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:44:49 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:36383 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mattst88@gmail.com>) id 1LRubz-0006ik-8o
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:32:43 -0500
-Received: by rn-out-0910.google.com with SMTP id k50so2364668rnd.7
-	for <grub-devel@gnu.org>; Tue, 27 Jan 2009 12:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:cc:content-type:content-transfer-encoding;
-	bh=9uBWA3FMDmHGjXCc1aZd+NLIKnW4xt/rXqBfS2iYGHs=;
-	b=GrYeHMvk0HQ4/J9F4Sl0bdVXPLOtM1qeujXViEPvrnidALVKsmf+9AjxxVPHx34isa
-	XNQ9lKMy/uZdYa2ra3h2NeG9RIBOFUT9YZvM5uBSGSBFPGzho+D4tczfVUhfSOyij7RJ
-	ukO4QLZZHHcBv/Dtpk/lss/zVK5a1dsmkKa60=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	b=ccZgPXsCvLlb7VkVn3NR2GbCpf9VgHV7r2c7mgp8uGHcX+6pPVg+q6dmfiA8hWz/HQ
-	yAae1VJbQggtFzoKc3abSqH94yXe2BSBrzXqQEO1n4JJFWT0h+LrjFh86MyryB84zXVv
-	XMGzr0XZoiyBirnaYGBx66NfaZZRndHrlAQxY=
+	(envelope-from <chaac@nic.fi>) id 1LRung-0008C6-Tv
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 15:44:49 -0500
+Received: from [192.168.1.102] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48FC5A88044C8206 for grub-devel@gnu.org;
+	Tue, 27 Jan 2009 22:44:47 +0200
+Message-ID: <497F7234.10701@nic.fi>
+Date: Tue, 27 Jan 2009 22:44:36 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
-Received: by 10.151.78.15 with SMTP id f15mr1131313ybl.58.1233088361408; Tue, 
-	27 Jan 2009 12:32:41 -0800 (PST)
-Date: Tue, 27 Jan 2009 15:32:41 -0500
-Message-ID: <b4198de60901271232q76ebb2c6pba3adb4fcd2ffa47@mail.gmail.com>
-From: Matt Turner <mattst88@gmail.com>
-To: grub-devel@gnu.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <b4198de60901271232q76ebb2c6pba3adb4fcd2ffa47@mail.gmail.com>
+In-Reply-To: <b4198de60901271232q76ebb2c6pba3adb4fcd2ffa47@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Comphuter@ICB.at, Linux on Alpha processors <axp-list@redhat.com>
-Subject: GRUB 2 for DEC Alpha?
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: GRUB 2 for DEC Alpha?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +42,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jan 2009 20:32:46 -0000
+X-List-Received-Date: Tue, 27 Jan 2009 20:44:51 -0000
 
-Hi,
+Matt Turner wrote:
+> Hi,
+> 
+> I learned today that GRUB 2 aims to be cross platform and already
+> supports in some form PPC.
+> 
+> Is there any interest in supporting the DEC Alpha (SRM) platform?
 
-I learned today that GRUB 2 aims to be cross platform and already
-supports in some form PPC.
+If you are planning to provide the code for it and maintain it :) (or
+someone else).
 
-Is there any interest in supporting the DEC Alpha (SRM) platform?
+> Alpha users currently use the long unmaintained aboot bootloader.
+> Possibly code could be reused from aboot.
 
-According to the Current Status [*] page, BSD partition maps are
-already supported, so maybe the only thing to be done is the
-SRM-specific code?
-
-Alpha users currently use the long unmaintained aboot bootloader.
-Possibly code could be reused from aboot.
-
-Thanks,
-
-Matt Turner
-
-[*] http://grub.enbug.org/CurrentStatus
+We are using GPL v3. And that is not joy either to copy code...
 
 
