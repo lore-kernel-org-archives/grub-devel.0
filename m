@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LRrol-0003Dx-Bp
-	for mharc-grub-devel@gnu.org; Tue, 27 Jan 2009 12:33:43 -0500
+	id 1LRrun-0004ml-BA
+	for mharc-grub-devel@gnu.org; Tue, 27 Jan 2009 12:39:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LRrod-0003Ci-SQ
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:33:36 -0500
+	id 1LRrul-0004ly-0Q
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:39:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LRroa-0003Bv-Lx
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:33:33 -0500
-Received: from [199.232.76.173] (port=48712 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LRroZ-0003Bm-EA
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:33:31 -0500
-Received: from mail-ew0-f20.google.com ([209.85.219.20]:36136)
+	id 1LRruj-0004lR-PK
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:39:54 -0500
+Received: from [199.232.76.173] (port=51481 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LRruj-0004lA-4R
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:39:53 -0500
+Received: from mail-ew0-f20.google.com ([209.85.219.20]:50972)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1LRroY-00010d-U4
-	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:33:31 -0500
-Received: by ewy13 with SMTP id 13so2150477ewy.18
-	for <grub-devel@gnu.org>; Tue, 27 Jan 2009 09:33:29 -0800 (PST)
+	(envelope-from <lordhabbit@gmail.com>) id 1LRrui-0001bn-LG
+	for grub-devel@gnu.org; Tue, 27 Jan 2009 12:39:52 -0500
+Received: by ewy13 with SMTP id 13so2162211ewy.18
+	for <grub-devel@gnu.org>; Tue, 27 Jan 2009 09:39:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:subject:from:to:in-reply-to
 	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=2nWo0+K6bzLcKEMiqcOVZ8GcWZpOW9oHkEnSz9IINjg=;
-	b=dL1UhBq21BsfgYfOxcLKGSQIlR0uGtyX7S3B2UDWtd0E2mefFDPMxNKTLox+RBuw/A
-	Df79ls41aky4N4zexHGK33mh49HzijAPEewFCsiKtggD5sFFz9QgYXwazQDy+rloDqp8
-	On49upQpxf9gwRj9KRq5yfidiuzHSM/yBoSLk=
+	bh=vY08hPKYfdXYc9lJjifZzPfsifhiNuhvkgR0U0qttg4=;
+	b=wFSKgx08BP7LXNzZVT12p3QgM38hva8aBM4WsYMOy4mLE5TlUZqnoTK3IqdtsxHQls
+	URR0lXAAL8+5qW7dH88MRzmoAJNjux8a9pJIIScx9IzXkK4SdakuGj4te5b5URwgGuAY
+	d6Nm/GG+u+Npq4fTTu4MJNZs7I3/9e8h8jlYM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=subject:from:to:in-reply-to:references:content-type:date:message-id
 	:mime-version:x-mailer;
-	b=APXl8iX3yPEX/IOB9IuoxI6RVjORNjd+EMWjLsDQP9x9K5CFE+YJIKKR5boJgtu+Ya
-	RTDGG8QX+U93wbnnHAouzO96rdBqZ0m2Sp/P6867mS3WPMGe/QKnUMEuSwTTNYk6ZOTo
-	wmANaLaKxKe8zzKSszweRWIsQ+U/fq1pvX9X4=
-Received: by 10.86.4.2 with SMTP id 2mr46598fgd.34.1233077609400;
-	Tue, 27 Jan 2009 09:33:29 -0800 (PST)
+	b=KsDRLVdjqNtuYYbZvnMKi+13n/nvUfPBBLIPdrx2+o0s0E8sJmrGV7gb40QX8EGHXH
+	QRZfPHHuEHVyp+LcI648x45cIyFZnRxY8i6stXO0/hIFGJoLSD2Ua2tJBeEXKAgKLdAW
+	0zq/BwVOwvI0XeXGLTQwE6qnaYw9m6IU3AOKg=
+Received: by 10.86.92.4 with SMTP id p4mr614589fgb.36.1233077990256;
+	Tue, 27 Jan 2009 09:39:50 -0800 (PST)
 Received: from ?192.168.1.102? (213.37.137.93.dyn.user.ono.com [213.37.137.93])
-	by mx.google.com with ESMTPS id l12sm3507016fgb.48.2009.01.27.09.33.28
-	(version=SSLv3 cipher=RC4-MD5); Tue, 27 Jan 2009 09:33:28 -0800 (PST)
+	by mx.google.com with ESMTPS id e11sm5553834fga.49.2009.01.27.09.39.48
+	(version=SSLv3 cipher=RC4-MD5); Tue, 27 Jan 2009 09:39:49 -0800 (PST)
 From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <497F3B98.6060504@nic.fi>
+In-Reply-To: <497F42B0.3060201@t-online.de>
 References: <20090125231241.GA27873@thorin> <497E1596.7040802@t-online.de>
-	<1233008230.24663.8.camel@localhost>  <497F3B98.6060504@nic.fi>
+	<1233008230.24663.8.camel@localhost>  <497F42B0.3060201@t-online.de>
 Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature";
-	boundary="=-yem9YvooMskWduXezgWR"
-Date: Tue, 27 Jan 2009 18:33:47 +0100
-Message-Id: <1233077628.2937.7.camel@localhost>
+	boundary="=-EX/umKfTdnQ9/U+aZg5Y"
+Date: Tue, 27 Jan 2009 18:40:09 +0100
+Message-Id: <1233078009.2937.12.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.24.2 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
@@ -60,48 +60,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jan 2009 17:33:36 -0000
+X-List-Received-Date: Tue, 27 Jan 2009 17:39:55 -0000
 
 
---=-yem9YvooMskWduXezgWR
+--=-EX/umKfTdnQ9/U+aZg5Y
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-El mar, 27-01-2009 a las 18:51 +0200, Vesa J=C3=A4=C3=A4skel=C3=A4inen escr=
-ibi=C3=B3:
+El mar, 27-01-2009 a las 18:21 +0100, Christian Franke escribi=C3=B3:
 > Javier Mart=C3=ADn wrote:
+> >> Unfortunately, gcc has no '-fno_os' option to specify the bare CPU as=20
+> >> target.
+> >>    =20
+> >
+> > Might -ffreestanding be what you are looking for?
+> >
+> >  =20
+>=20
+> The option '-ffreestanding' is the same as '-fno-hosted'.
+>=20
+> According to gcc (4.3.1) source, '-fno-hosted' clears variable=20
+> 'flag_hosted' and sets '-fno-builtin'. The latter is already set within=20
+> GRUB build.
+>=20
+> A cleared 'flag_hosted' apparently has only 2 effects:
+> - disable the special handling of 'main()'.
+> - #define __STDC_HOSTED__ to 0 instead of 1
+>=20
+> There is no effect on the target_os dependent parts of the gcc code=20
+> generation. For example, on i386, __enable_execute_stack() calls are=20
+> generated for target_os netbsd, openbsd and cygwin, but not for linux.=20
+> The emit call is hard-coded in=20
+> gcc/configs/i386/i386.c:x86_initialize_trampoline().
+
+In that case, we are dealing with a GCC bug. We might want to require
+the user to create a bare "no-OS" cross compiler. These thingies are
+most likely only known to OS developers, but you can build a perfectly
+good "i686-pc-elf" GCC (only with no libc, of course). This might be the
+Right Way (TM) of building boot code, instead of the current way of
+using the OS-targetter compiler and trying to tell it not to do what it
+was built to do.
+
+>=20
+> Other workarounds are needed to support building GRUB with code=20
+> generators tailored for various target_os.
+>=20
+>=20
+> >>
+> >>>  AC_MSG_CHECKING([for command to convert module to ELF format])
+> >>> -case "${host_os}:${target_os}" in
+> >>> -  cygwin:cygwin) TARGET_OBJ2ELF=3D'grub-pe2elf' ;;
+> >>> +case "${host_os}" in
+> >>> +  cygwin) TARGET_OBJ2ELF=3D'grub-pe2elf' ;;
+> >>>    *) ;;
+> >>>  esac
+> >>>  =20
+> >>>      =20
+> >> This won't work for a Linux cross compiler hosted on Cygwin. It would=20
+> >> emit ELF format and does not need pe2elf.
+> >>    =20
+> >
 > > A, say, AMD64 Linux cross compiler hosted on x86 Cygwin would have
 > > $build=3Di686-pc-cygwin and $host=3Damd64-linux-gnu. Thus, no conflict =
 ought
 > > to arise even with cross compilation enabled.
-> >=20
-> > AFAIK, the full power of $build+$host+$target only matters when buildin=
-g
-> > _compilers_ (and binutils, etc.), because you might want to use an
-> > AMD64/Linux machine to build a compiler that will run on PPC/Darwin but
-> > produce executables for a x86/Cygwin machine
+> >
+> >  =20
 >=20
-> Now lets move this idea to GRUB 2:
+> But the opposite won't work: $host=3Di686-pc-cygwin would enable=20
+> grub-pe2elf, even if this gcc emits ELF for a linux target.
+
+"The opposite" of a the described situation would be a Linux AMD64
+machine cross compiling for a Cygwin x86 machine, that is
+$build=3Damd64-linux-gnu and $host=3Di686-pc-cygwin. In that case,
+i686-pc-cygwin-gcc would generate PE executables, and thus grub-pe2elf
+_is_ required indeed.
+
 >=20
-> There is a build server is running on PPC/Linux and it wants to build
-> all architectures supported by GRUB 2 (provide proper boot code for all
-> arch and tools) and then makes software bundles (rpm,deb, or so) for all
-> architectures.
+> Christian
 >=20
-> In example if all shell tools are to be ran on x86-64/Linux and then
-> boot code needs to be compatible with x86-32 as there is PC-BIOS present
-> on target system.
-
-So you propose --target to be reused like this (a PS3 building GRUB2 for
-an amd64 BIOS PC with Linux) :
-./configure --build=3Dppc64-linux --host=3Dx86_64-linux-gnu --target=3Di686=
--pc
-              ^--compiling system ^--tools system         ^--boot arch
-
-I think we already have a better-geared switch for that (--with-platform
-it is?), which is currently used to distinguish between BIOS and EFI
-boot code on both x86 and x86-64.
-
 >=20
 >=20
 > _______________________________________________
@@ -109,7 +146,7 @@ boot code on both x86 and x86-64.
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
---=-yem9YvooMskWduXezgWR
+--=-EX/umKfTdnQ9/U+aZg5Y
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
  digitalmente
@@ -117,22 +154,22 @@ Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.9 (GNU/Linux)
 
-iQIcBAABAgAGBQJJf0V3AAoJEKSl+Fbdeo72FogP/3r8qrIfHEEiwwHEhpOaWQbt
-W0yk+TfApZqh1QY0Ajv1xg0Rlg7foJFmVFz6U2F2STjficS1mzxhUaOlwtLmFbab
-TxWHCJD+ukMPx2w3ZHuBCI6ypVWAxGeBVvb/UKSJOpJFo0/STyG8M3gxA5+hFd2k
-6xltOdiR95EbakFqZtWgkAkNjQDvvGfbVaDr9gQ+d7Hfxnwuwj/uxyXUgCnJ4WH+
-Wh17pGPbo+hGXX7SldxczusmutcYGhUquI07ug9voZ8qzMcOry33LaeY4XV3LNbL
-KsGDzpY3h2LKmQfD7KmGVpn2z7P1wfpqblKq/naIxQLW2zlp4ZZ5T7AplwqqPTW2
-xkO3G89mxEAEwQwC+rfPZuP+Y5CyO7EOMfg3lE5Tp2WDUFEZhu2L6oV3kL2vYewT
-x5GaS3O7yU6KwvYVo1PfF0oJMnILrx825GIjah48dtrCJfRykyBNrO0GjdYN8iAS
-m0znaArqrtVPi+VkshXju3xkdaQVvr061j/XJ7/YpbU1YI8N8w9z9n+UnCFS8UFI
-EVCEqpkPYxuPMZ7snCNrZ/0XYyHJbKKQ0tTvq/8od+UksBqCGRTQp1Q3vnP81Odh
-aDuq0Vt7Bjgyx25IfPtZNtRr+2rG0HurfLSaPdQ2y5SswuM4y3aEM1IzkwpHee5f
-T9JQsKrjm3qTriRvEl2x
-=qNav
+iQIcBAABAgAGBQJJf0b0AAoJEKSl+Fbdeo72eRgP/0xW8ReudJP3Sc8/05VaJh4c
+gyAXlm/OtCglFgOKgBocOD5WltTxAQJPsXXmcY1FqE4MYFlwkNfSS6H53t0BkSLI
+7XV0rTNZtNa+P9WdR+ZuzDd998WAEU3d2bdtjC9vxA/lH0kP2CUFONsm5Dm0l/Qa
+GVnODpLF6dvzsAJ2AReJVS3t8+Voq4eBCwo8d4gBpoz7etF4mSJpXN7XorKZ65pW
+VLeyfJMdhCUROTytbdgT2PqRSojs7dYjIVvIcePnRlh/JvCjxqfCkQsYPYLJ1IM/
+xpowKVKgxZU6N9p5B7fFnLGDWYg5cdbhrF6OKsh2ctfTxNV0kpXqcIV/mefU62o1
+w2mZQ8tPeSni8IjReEH/+Q0JcHhMYIVbJMHUFE/mAcFxIY/gXuN6uW7syNn7Vdcv
+IDPzj6tmLSPSbEsZqGBPbHAW0YrpEU9D/SN2KRMbNbfZnZcBLis4MZDt1hk53gop
+qbVsWAKxv3OzCSW+0WG4Rd7zFVHEn7Fxe1D9lT7lVCJtcwrElR6ykmVAkwpduKKF
+oDpFqYWiXJgA1cw8BU/K9oXIyUnZB2UC/YWwQOmwJo+QgDCsxSWCP9TtmhvyUbjj
+WBnDtMFs4OZ5Ceep+RHSc3JnRUy0LV/lGKPN9hYtv0ZnJcordKG/no3o7Fv1o9pl
+U+DVLo7+QjkomTPV1MxB
+=NRFY
 -----END PGP SIGNATURE-----
 
---=-yem9YvooMskWduXezgWR--
+--=-EX/umKfTdnQ9/U+aZg5Y--
 
 
 
