@@ -1,38 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LS5pw-0007jz-LC
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 03:31:52 -0500
+	id 1LSA3O-0006uZ-1Y
+	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 08:02:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LS5pv-0007iZ-13
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 03:31:51 -0500
+	id 1LSA3L-0006tc-FY
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 08:01:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LS5ps-0007hE-RD
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 03:31:49 -0500
-Received: from [199.232.76.173] (port=40239 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LS5ps-0007hB-Kx
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 03:31:48 -0500
-Received: from drak.ucw.cz ([212.71.128.78]:46327)
+	id 1LSA3J-0006sK-4N
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 08:01:58 -0500
+Received: from [199.232.76.173] (port=51225 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LSA3I-0006rs-2p
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 08:01:56 -0500
+Received: from rv-out-0708.google.com ([209.85.198.242]:59410)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ebik@drak.ucw.cz>) id 1LS5ps-0007Dz-0M
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 03:31:48 -0500
-Received: from Logran.cub (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id C0FD94B
-	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 09:31:41 +0100 (CET)
-Date: Wed, 28 Jan 2009 09:31:17 +0100
-From: ebik <ebik@drak.ucw.cz>
+	(envelope-from <anthony.cunningham@gmail.com>) id 1LSA3G-0001jO-NX
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 08:01:54 -0500
+Received: by rv-out-0708.google.com with SMTP id k29so8154691rvb.6
+	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 05:01:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=r9Ux8QLs5U2th5MNH23UkaJ4G+Y3eCqesOz/lHY56NY=;
+	b=bH5BMQKcfjHfGJQMjnewpbdkDRG1vWWqe3hhgu49y/KQxmWHK0AqGq6JBI2vXkEXZU
+	R4V7M/Dv3w78dMTgV5WMcAlAQoc45RAYMwsW+RtdPrAV2MF0GslJf5tD8c7BG0xT+3Jy
+	NXyAK81LLZYiMxndBGJe9a/3xGlll9mq7XggI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=bbPbf2Q9O0LMNu3fuEVIZdipVv3bxFMVqIPjK5LUH6WNyxBlxcU8MzqmRKuNyDh71G
+	72H67ZWvsOLzwg1kBaJmYpKB8mS+AtHVARoSNtjw+oxZfsEbuXAyhGNbqkmah2NUUZb7
+	aG02HzXD9XVF5HG8kBYpYLX+/A7FC5fXJNvIA=
+MIME-Version: 1.0
+Received: by 10.141.194.21 with SMTP id w21mr2899307rvp.259.1233147712583; 
+	Wed, 28 Jan 2009 05:01:52 -0800 (PST)
+Date: Wed, 28 Jan 2009 13:01:52 +0000
+Message-ID: <a6a0fea0901280501x45fb8b27td2f583114594ea6@mail.gmail.com>
+From: =?ISO-8859-1?Q?Ant=F3in_=D3g_=D3_Cuinneag=E1in?=
+	<anthony.cunningham@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20090128093117.63a94857@Logran.cub>
-In-Reply-To: <1233115372.2431.51.camel@dv>
-References: <49771040.7010509@impulze.org> <1232559057.17462.2.camel@dv>
-	<49799320.1000300@impulze.org> <1232944909.1604.18.camel@dv>
-	<497E00B1.3090001@impulze.org> <1233107345.8331.7.camel@dv>
-	<1233115372.2431.51.camel@dv>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] caseless uuid detection, fixed wrong behaviour for
- strncasecmp, added strcasecmp
+Subject: Random selections and changing splash screen
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jan 2009 08:31:51 -0000
+X-List-Received-Date: Wed, 28 Jan 2009 13:02:00 -0000
 
-On Tue, 27 Jan 2009 23:02:52 -0500
-Pavel Roskin <proski@gnu.org> wrote:
-> P.S. The reuse would be impractical.  fs_uuid is a separate module,
-> not the core.  Reusing search_fs_uuid() would make the "search" module
-> depend on "fs_uuid".  In my opinion, it's not worth the trouble to
-> introduce that dependency.  It's not like we would save a lot of code.=20
+Hi my name is Anthony Cunningham and I have recently joined this list.
 
-Inlining or macro may be considered at that point. (I.e., reusing code
-via .h file.) If someone will try to change such function (e.g., to
-provide HisNewFs) then he need not to patch two places.
+I'd had some ideas for features for Grub and the wiki mentions putting
+them on this list in case they exist, or others may be working on
+something similar.
 
---=20
-                                 Tom=C3=A1=C5=A1 'eb=C3=ADk' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2009.07504223744
+One idea is that after the timeout a random entry is chosen from the
+boot menu, instead of default.  The use case I had in mind would be
+where multiple distributions are installed and the user would let a
+random one boot as an incentive to learn to work with that
+distributions package manager, destop environment etc.
+the entry could be like :
+random  //any random entry
+random (4,5,8)  //random of 4, 5 or 8
+random not (3,5,9) //random , except these..for not choosing windows
+or rescue partitions etc.
 
+Also another feature I thought of (when may exist) is a per entry
+splashscreen setting, and moving up and down with the arrow keys would
+change the background splashscreen.
+I think this would be a nice feature to show OS specific splashscreens
+Windows, Red Hat, FreeBSD etc.
+
+
+Anthony
 
 
