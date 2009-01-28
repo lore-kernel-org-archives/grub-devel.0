@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LSDSJ-0002P8-Mz
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:59 -0500
+	id 1LSDSx-00037b-3v
+	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LSDSG-0002Lw-SZ
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:56 -0500
+	id 1LSDSv-00036q-UJ
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LSDSF-0002JB-44
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:56 -0500
-Received: from [199.232.76.173] (port=51448 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LSDSE-0002J3-VS
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:54 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:9916)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LSDSE-0007rH-KX
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:54 -0500
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 28 Jan 2009 11:39:53 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 3C7A934C6D;
-	Wed, 28 Jan 2009 11:40:33 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090128070905.4dcf7f4f@gibibit.com>
-References: <a6a0fea0901280501x45fb8b27td2f583114594ea6@mail.gmail.com>
-	<20090128070905.4dcf7f4f@gibibit.com>
-Content-Type: text/plain
-Date: Wed, 28 Jan 2009 11:39:50 -0500
-Message-Id: <1233160790.7234.17.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: anthony.cunningham@gmail.com
-Subject: Re: Random selections and changing splash screen
+	id 1LSDSv-00036H-CH
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
+Received: from [199.232.76.173] (port=51461 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LSDSv-00036A-8N
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
+Received: from yw-out-1718.google.com ([74.125.46.158]:12124)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kanishk.85@gmail.com>) id 1LSDSu-0007wI-Nm
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:36 -0500
+Received: by yw-out-1718.google.com with SMTP id 9so2848477ywk.66
+	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 08:40:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=VDHFCOYrrF8TT3NLug9SEe+zIfGZmpMuXTw+pDKzWe0=;
+	b=vWSfHG3A91omNUo93de36XGn8XujTnD32mYhsxMMdBUCqYG43McwGbwsHBApVN2jLy
+	y+4kew7w0+CcRhNOlQs6ONBhT1n5Y9WjENxIPDBhNkCfixlHKrjo+HAD2yRAA4wZXRgE
+	+N3ZfKIbI7rlpLYhEhHU+jpDz8Al5UaTf2PUA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=J+QDqikKAPyjilUavrBX6j4nQzS7TEZ/hNosiZ6XGmnU7z48DuqUQ/+HTZtkZ+/n1C
+	cEVwz3Cr59zdaWLuUF2PSlYRHL6KTYvBzPREavdG4Bmcd2Ly5x5mEkByn+8TzRStSP2y
+	8zlCIO/oUm63zXqVnFjeyFBj27cs4jEbrFpF0=
+MIME-Version: 1.0
+Received: by 10.151.38.12 with SMTP id q12mr78842ybj.133.1233160835507; Wed, 
+	28 Jan 2009 08:40:35 -0800 (PST)
+Date: Wed, 28 Jan 2009 22:10:35 +0530
+Message-ID: <9ee2fe770901280840pe9ccc97hb02f7bd725aab0d0@mail.gmail.com>
+From: kanishk rastogi <kanishk.85@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0015175110328d24b104618da134
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Facing problem with Grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,58 +50,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jan 2009 16:39:57 -0000
+X-List-Received-Date: Wed, 28 Jan 2009 16:40:38 -0000
 
-On Wed, 2009-01-28 at 07:09 -0800, Colin D Bennett wrote:
+--0015175110328d24b104618da134
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> I really try to avoid using indices to refer to entries in the grub.cfg
-> since that makes it brittle to change (if you add/move/delete an entry,
-> some of your index references may need to be changed, and it's up to
-> you to figure out which ones).
+hi all,
+I am installing grub  on my USB drive using command
+sudo grub-install --no-floppy --root-directory=/media/disk /dev/sdb
 
-I believe "random" would be a useless feature.  An absolute majority of
-users want their systems to be predictable.  Maybe desktop themes can
-change randomly, but changing the OS randomly could be a big annoyance.
+and creating a grub.conf file with entry as ...
 
-It's not a coincidence that random number generators are mostly used by
-security applications to foil external attacks.  Using randomness in the
-bootloader would be akin to treating the user as an enemy.
+default         0
+timeout         10
 
-If any computer vendors want that, they have enough resources to
-implement it themselves.  And then they will be blamed, no matter how
-well they do it.
+title           Ubuntu (Live)
+root            (hd0,0)
+kernel          /boot/vmlinuz boot=casper file=/preseed/ubuntu.seed
+persistent
+initrd          /boot/initrd.gz
 
-> > Also another feature I thought of (when may exist) is a per entry
-> > splashscreen setting, and moving up and down with the arrow keys would
-> > change the background splashscreen.
-> > I think this would be a nice feature to show OS specific splashscreens
-> > Windows, Red Hat, FreeBSD etc.
-> > 
-> > Anthony
-> 
-> By the 'splashscreen', do you mean the background image behind the GRUB
-> menu?  So, as you press the arrow keys up and down on the GRUB menu to
-> select an entry to boot, the background image is changing depending on
-> the highlighted menu entry?
-> 
-> This is definitely possible, and it could be done on a theme-by-theme
-> basis (this would be, IMO, a great place to use Lua scripting in
-> the theme[1]). If the background-switching feature really seems useful,
-> I can take a look at adding it to my gfxmenu branch sometime, which is
-> in the final stages of preparation for merging into mainline GRUB.
 
-For greater flexibility, we could support images that don't occupy the
-whole screen, but rather display on top of the main background.  We
-could have images for active and inactive entries.  This way, for
-example, memtest86 could show its logo instead of the text, and if it's
-selected, the logo would become brighter.  The image for the active
-entry should be shown on top, in case it overlaps with other entries.
+but when i boot from it i get grub prompt ...
+and i use command configfile to use this created file ...
+its there in /boot/grub/grub.conf.....  of USB drive ....
 
-Disclaimer: I'm not an expert in such things and I'm not going to code
-it.
+how can i make grub take this file automatically ...
 
+
+thankx
+kanishk
+
+~
 -- 
-Regards,
-Pavel Roskin
+regards
+kanishk
+
+--0015175110328d24b104618da134
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+hi all,<br>I am installing grub&nbsp; on my USB drive using command <br>sud=
+o grub-install --no-floppy --root-directory=3D/media/disk /dev/sdb<br><br>a=
+nd creating a grub.conf file with entry as ... <br><br clear=3D"all">defaul=
+t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0<br>
+timeout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10<br><br>title&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ubuntu (Live)<br>r=
+oot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (hd0,=
+0)<br>kernel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /boot/vm=
+linuz boot=3Dcasper file=3D/preseed/ubuntu.seed persistent<br>initrd&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /boot/initrd.gz<br><br><br>=
+but when i boot from it i get grub prompt ...<br>
+and i use command configfile to use this created file ...<br>its there in /=
+boot/grub/grub.conf.....&nbsp; of USB drive .... <br><br>how can i make gru=
+b take this file automatically ... <br><br><br>thankx<br>kanishk<br><br>~&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>
+-- <br>regards<br>kanishk<br>
+
+--0015175110328d24b104618da134--
 
 
