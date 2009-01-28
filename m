@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LSDSx-00037b-3v
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:39 -0500
+	id 1LSDUP-00046g-PC
+	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 11:42:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LSDSv-00036q-UJ
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
+	id 1LSDUO-00045M-20
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:42:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LSDSv-00036H-CH
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
-Received: from [199.232.76.173] (port=51461 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LSDSv-00036A-8N
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:37 -0500
-Received: from yw-out-1718.google.com ([74.125.46.158]:12124)
+	id 1LSDUL-00043v-Ks
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:42:07 -0500
+Received: from [199.232.76.173] (port=38404 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LSDUL-00043q-Bj
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:42:05 -0500
+Received: from mail-ew0-f20.google.com ([209.85.219.20]:64604)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kanishk.85@gmail.com>) id 1LSDSu-0007wI-Nm
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:40:36 -0500
-Received: by yw-out-1718.google.com with SMTP id 9so2848477ywk.66
-	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 08:40:35 -0800 (PST)
+	(envelope-from <florian.idelberger@gmail.com>) id 1LSDUK-00086P-9c
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:42:05 -0500
+Received: by ewy13 with SMTP id 13so3252967ewy.18
+	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 08:42:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=VDHFCOYrrF8TT3NLug9SEe+zIfGZmpMuXTw+pDKzWe0=;
-	b=vWSfHG3A91omNUo93de36XGn8XujTnD32mYhsxMMdBUCqYG43McwGbwsHBApVN2jLy
-	y+4kew7w0+CcRhNOlQs6ONBhT1n5Y9WjENxIPDBhNkCfixlHKrjo+HAD2yRAA4wZXRgE
-	+N3ZfKIbI7rlpLYhEhHU+jpDz8Al5UaTf2PUA=
+	h=domainkey-signature:mime-version:sender:received:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=KKN2cKKHRorIEW7wMyY1hYQ2FnYY1pEdL4ogyxW8Xh4=;
+	b=fqEDKlASBSh8ZI+tUG0QmnRyXSpP5jT6JGtNhWAfwxY4iHz7lMw9Z6T+bwHnmPdXXu
+	IFzBwlK50AXJpodaDFYh0UY79DwGCndwTkTPKll03hD/l3Gq+AHTCUH5LGWh4NJwmFnq
+	EAbsOj/IgrG7N1OsMEJfmDYKPVGUm0sNEOHJU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=J+QDqikKAPyjilUavrBX6j4nQzS7TEZ/hNosiZ6XGmnU7z48DuqUQ/+HTZtkZ+/n1C
-	cEVwz3Cr59zdaWLuUF2PSlYRHL6KTYvBzPREavdG4Bmcd2Ly5x5mEkByn+8TzRStSP2y
-	8zlCIO/oUm63zXqVnFjeyFBj27cs4jEbrFpF0=
+	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	b=dwYeaoqjf8SF+KXpj89Tay0rbXW2t7Ad1OhNF1LnPnq46FTZEhWi4rXClrIT6XtKS7
+	ov3AZkdWhcCGTVvSYcF2uILGw5PnTip4XvzN0wO9cWZtmATAx4ViW5r6lAfoycFU33/0
+	Rn5+WAmyNAiavSt5/C39rOrAQ3n6Wnsmw0gN0=
 MIME-Version: 1.0
-Received: by 10.151.38.12 with SMTP id q12mr78842ybj.133.1233160835507; Wed, 
-	28 Jan 2009 08:40:35 -0800 (PST)
-Date: Wed, 28 Jan 2009 22:10:35 +0530
-Message-ID: <9ee2fe770901280840pe9ccc97hb02f7bd725aab0d0@mail.gmail.com>
-From: kanishk rastogi <kanishk.85@gmail.com>
+Sender: florian.idelberger@gmail.com
+Received: by 10.86.96.18 with SMTP id t18mr671536fgb.68.1233160921767; Wed, 28 
+	Jan 2009 08:42:01 -0800 (PST)
+Date: Wed, 28 Jan 2009 17:42:01 +0100
+X-Google-Sender-Auth: 58b5bd2a1d35eff5
+Message-ID: <acc911d90901280842i517a218ds82c555e5922ac28d@mail.gmail.com>
+From: step21 <flo@terrorpop.de>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0015175110328d24b104618da134
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Facing problem with Grub
+Subject: grub-efi x86_64 on macbook air?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,65 +55,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jan 2009 16:40:38 -0000
+X-List-Received-Date: Wed, 28 Jan 2009 16:42:08 -0000
 
---0015175110328d24b104618da134
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Hey, while investigating possibilities on how it might be possible to
+install/run something "wubi" like on macs (without having windows
+installed) I ran into a couple of issues. I post here mainly in hope
+that one of the folks that actually wrote the code for this or at
+least have experience with it read this, cause most ppl on irc (while
+being very helpful) seem to know more about the pure x86/bios/linux
+side of things.
 
-hi all,
-I am installing grub  on my USB drive using command
-sudo grub-install --no-floppy --root-directory=/media/disk /dev/sdb
+Besides some (minor?) issues like that the command line
+freezes/becomes unresponsive after a (relatively short) amount of time
+and the fact that booting back to OS X (which everyone says should
+work 100%) does not work at all (it complains that it can't find the
+specified os x *efi, but it is there, and search correctly finds the
+right drive) my biggest problem right now is the following:
 
-and creating a grub.conf file with entry as ...
+I got some kerne/initrd combo to boot (2.6.26 from debian lenny
+netinstall iirc) but it gets to the language selection screen, first
+thing you notice, the keyboard is dead. I supplied "init=/bin/sh" to
+be able to read at least the last of the error messages. As it turns
+out to me it seems that seemingly everything pci-related is
+unavailable. Error messages are as follows:
 
-default         0
-timeout         10
+[time after boot]PCI No IRQ known for interrup pin C of device
+0000:00:1a.7. Please Try using pci=biosirq
+[time after boot]ehci_hcd 0000:00:1a.7 Found HC with no IRQ. Check
+BIOS/PCI 0000:00:1a.7 setup!
+[time after boot]ehci_hcd 0000:00:1a.7 fail, -19
+(of course time/device ids and pins (A-D) changed, but otherwise they
+were the same I think)
+I tried supplying pci=biosirq although I didn't think it would work,
+and it didn't, or some solution for a similiar issue from the debian
+wiki for the macbook (using a usb keyboard) which didn't work either.
+The usb keyboard works for refit and grub, but not once booted into
+linux. On some other wiki page it was suggested to supply "noapic
+acpi=force" and maybe "irqpoll" which I tried in various combinations
+without a change.
 
-title           Ubuntu (Live)
-root            (hd0,0)
-kernel          /boot/vmlinuz boot=casper file=/preseed/ubuntu.seed
-persistent
-initrd          /boot/initrd.gz
+The machine I use for testing this is a first generation macbook air.
+Now while there are numerous reports about people running linux on it
+(pretty well actually) by providing it with a legacy bios environment,
+I didn't find a report about one running grub-efi on it successfully
+to boot linux. The most relevant posts my searches come up with are my
+own posts on the ubunutu forums.
 
+So, I'm not sure who is to blame here, or if it's maybe just my own
+fault, but I decided that it would be nice to get the
+opinion/solutions? of some ppl who might be more intimately familiar
+with the workings of the mac boot firmware etc. and maybe know if this
+actually has been tested and should work, or not.
 
-but when i boot from it i get grub prompt ...
-and i use command configfile to use this created file ...
-its there in /boot/grub/grub.conf.....  of USB drive ....
-
-how can i make grub take this file automatically ...
-
-
-thankx
-kanishk
-
-~
--- 
-regards
-kanishk
-
---0015175110328d24b104618da134
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-hi all,<br>I am installing grub&nbsp; on my USB drive using command <br>sud=
-o grub-install --no-floppy --root-directory=3D/media/disk /dev/sdb<br><br>a=
-nd creating a grub.conf file with entry as ... <br><br clear=3D"all">defaul=
-t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0<br>
-timeout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10<br><br>title&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ubuntu (Live)<br>r=
-oot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (hd0,=
-0)<br>kernel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /boot/vm=
-linuz boot=3Dcasper file=3D/preseed/ubuntu.seed persistent<br>initrd&nbsp;&=
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /boot/initrd.gz<br><br><br>=
-but when i boot from it i get grub prompt ...<br>
-and i use command configfile to use this created file ...<br>its there in /=
-boot/grub/grub.conf.....&nbsp; of USB drive .... <br><br>how can i make gru=
-b take this file automatically ... <br><br><br>thankx<br>kanishk<br><br>~&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>
--- <br>regards<br>kanishk<br>
-
---0015175110328d24b104618da134--
+Thanks for an help in advance.
 
 
