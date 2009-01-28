@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LSC2s-0000te-HK
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 10:09:38 -0500
+	id 1LSDSJ-0002P8-Mz
+	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LSC2q-0000sy-E7
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 10:09:36 -0500
+	id 1LSDSG-0002Lw-SZ
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LSC2k-0000rB-Pu
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 10:09:35 -0500
-Received: from [199.232.76.173] (port=45279 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LSC2k-0000r4-I0
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 10:09:30 -0500
-Received: from gateway03.websitewelcome.com ([69.93.205.23]:53248)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LSC2f-0003Sx-JV
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 10:09:30 -0500
-Received: (qmail 30671 invoked from network); 28 Jan 2009 15:29:21 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway03.websitewelcome.com with SMTP; 28 Jan 2009 15:29:21 -0000
-Received: from [67.185.177.95] (port=42062 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LSC2P-0001ul-6P; Wed, 28 Jan 2009 09:09:09 -0600
-Date: Wed, 28 Jan 2009 07:09:05 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1LSDSF-0002JB-44
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:56 -0500
+Received: from [199.232.76.173] (port=51448 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LSDSE-0002J3-VS
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:54 -0500
+Received: from c60.cesmail.net ([216.154.195.49]:9916)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LSDSE-0007rH-KX
+	for grub-devel@gnu.org; Wed, 28 Jan 2009 11:39:54 -0500
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 28 Jan 2009 11:39:53 -0500
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 3C7A934C6D;
+	Wed, 28 Jan 2009 11:40:33 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090128070905.4dcf7f4f@gibibit.com>
-In-Reply-To: <a6a0fea0901280501x45fb8b27td2f583114594ea6@mail.gmail.com>
+In-Reply-To: <20090128070905.4dcf7f4f@gibibit.com>
 References: <a6a0fea0901280501x45fb8b27td2f583114594ea6@mail.gmail.com>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
+	<20090128070905.4dcf7f4f@gibibit.com>
+Content-Type: text/plain
+Date: Wed, 28 Jan 2009 11:39:50 -0500
+Message-Id: <1233160790.7234.17.camel@dv>
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/TUSa1ZPr7/AXwn+6UPUOWam";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Cc: anthony.cunningham@gmail.com
 Subject: Re: Random selections and changing splash screen
 X-BeenThere: grub-devel@gnu.org
@@ -52,105 +47,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jan 2009 15:09:36 -0000
+X-List-Received-Date: Wed, 28 Jan 2009 16:39:57 -0000
 
---Sig_/TUSa1ZPr7/AXwn+6UPUOWam
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, 2009-01-28 at 07:09 -0800, Colin D Bennett wrote:
 
-On Wed, 28 Jan 2009 13:01:52 +0000
-Ant=C3=B3in =C3=93g =C3=93 Cuinneag=C3=A1in <anthony.cunningham@gmail.com> =
-wrote:
+> I really try to avoid using indices to refer to entries in the grub.cfg
+> since that makes it brittle to change (if you add/move/delete an entry,
+> some of your index references may need to be changed, and it's up to
+> you to figure out which ones).
 
-> Hi my name is Anthony Cunningham and I have recently joined this list.
->=20
-> I'd had some ideas for features for Grub and the wiki mentions putting
-> them on this list in case they exist, or others may be working on
-> something similar.
->=20
-> One idea is that after the timeout a random entry is chosen from the
-> boot menu, instead of default.  The use case I had in mind would be
-> where multiple distributions are installed and the user would let a
-> random one boot as an incentive to learn to work with that
-> distributions package manager, destop environment etc.
-> the entry could be like :
-> random  //any random entry
-> random (4,5,8)  //random of 4, 5 or 8
-> random not (3,5,9) //random , except these..for not choosing windows
-> or rescue partitions etc.
+I believe "random" would be a useless feature.  An absolute majority of
+users want their systems to be predictable.  Maybe desktop themes can
+change randomly, but changing the OS randomly could be a big annoyance.
 
-Hi Anthony,
+It's not a coincidence that random number generators are mostly used by
+security applications to foil external attacks.  Using randomness in the
+bootloader would be akin to treating the user as an enemy.
 
-That's an interesting idea.  It wouldn't be too hard to implement, I'm
-sure.  Another implementation that might be cleaner than specifying the
-indices of the items to select from would be to use the 'class'
-attribute of menu items which has recently been added.
+If any computer vendors want that, they have enough resources to
+implement it themselves.  And then they will be blamed, no matter how
+well they do it.
 
-The 'class' attribute works similarly to the way the HTML/CSS class
-attribute functions:  Each menu entry has a set of zero or more classes
-(which are simply character strings) which characterize the entry.  The
-reason I added the 'class' attribute initially was to support showing
-an icon for each menu entry, where the most appropriate icon is chosen
-(i.e., if 'Ubuntu Linux 8.10' is an entry with classes { 'ubuntu',
-'linux', 'os' }, then an icon called 'ubuntu.png' is first looked for,
-then if that is not found, 'linux.png' is searched for, etc.).
+> > Also another feature I thought of (when may exist) is a per entry
+> > splashscreen setting, and moving up and down with the arrow keys would
+> > change the background splashscreen.
+> > I think this would be a nice feature to show OS specific splashscreens
+> > Windows, Red Hat, FreeBSD etc.
+> > 
+> > Anthony
+> 
+> By the 'splashscreen', do you mean the background image behind the GRUB
+> menu?  So, as you press the arrow keys up and down on the GRUB menu to
+> select an entry to boot, the background image is changing depending on
+> the highlighted menu entry?
+> 
+> This is definitely possible, and it could be done on a theme-by-theme
+> basis (this would be, IMO, a great place to use Lua scripting in
+> the theme[1]). If the background-switching feature really seems useful,
+> I can take a look at adding it to my gfxmenu branch sometime, which is
+> in the final stages of preparation for merging into mainline GRUB.
 
-We could use the 'class' attribute to identify which items you want to
-randomly select from.  For instance, suppose you want to choose a
-random entry from all the free operating systems installed.  Then you
-could add a class 'free-os' to the classes for each Linux, BSD, and
-other free OS menu entry.  The 'random boot' command could then be
-specified as:
-  random   // Any random entry
-  random --class=3Dfree-os    // Any free operating system
-  random --class=3Dlinux --exclude-class=3Drescue
-  // ^ Any Linux distribution, but not rescue entries.
+For greater flexibility, we could support images that don't occupy the
+whole screen, but rather display on top of the main background.  We
+could have images for active and inactive entries.  This way, for
+example, memtest86 could show its logo instead of the text, and if it's
+selected, the logo would become brighter.  The image for the active
+entry should be shown on top, in case it overlaps with other entries.
 
-I really try to avoid using indices to refer to entries in the grub.cfg
-since that makes it brittle to change (if you add/move/delete an entry,
-some of your index references may need to be changed, and it's up to
-you to figure out which ones).
+Disclaimer: I'm not an expert in such things and I'm not going to code
+it.
 
-> Also another feature I thought of (when may exist) is a per entry
-> splashscreen setting, and moving up and down with the arrow keys would
-> change the background splashscreen.
-> I think this would be a nice feature to show OS specific splashscreens
-> Windows, Red Hat, FreeBSD etc.
->=20
-> Anthony
-
-By the 'splashscreen', do you mean the background image behind the GRUB
-menu?  So, as you press the arrow keys up and down on the GRUB menu to
-select an entry to boot, the background image is changing depending on
-the highlighted menu entry?
-
-This is definitely possible, and it could be done on a theme-by-theme
-basis (this would be, IMO, a great place to use Lua scripting in
-the theme[1]). If the background-switching feature really seems useful,
-I can take a look at adding it to my gfxmenu branch sometime, which is
-in the final stages of preparation for merging into mainline GRUB.
-
+-- 
 Regards,
-Colin
-
-[1] Lua support is *not* currently planned for inclusion into GRUB, but
-    I did do a very successful 'spike' experiment which allows themes to
-    include Lua code that can use the GRUB graphics API.  I'd still
-    like to continue down the path of adding Lua support at some point,
-    because I think the value is high and the effort required is low.
-
---Sig_/TUSa1ZPr7/AXwn+6UPUOWam
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmAdRYACgkQokx8fzcGbYeJCACeKDxnGDsh1aQwndJUgLdjT21W
-aOcAnjQHlrB+lduKBs0u+okmVnXObjTk
-=8K1+
------END PGP SIGNATURE-----
-
---Sig_/TUSa1ZPr7/AXwn+6UPUOWam--
+Pavel Roskin
 
 
