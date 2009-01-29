@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LSN6J-0006O7-Ug
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2009 21:57:55 -0500
+	id 1LSQtS-00075P-Ms
+	for mharc-grub-devel@gnu.org; Thu, 29 Jan 2009 02:00:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LSN6I-0006O2-Sw
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 21:57:54 -0500
+	id 1LSQtQ-00074K-3a
+	for grub-devel@gnu.org; Thu, 29 Jan 2009 02:00:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LSN6G-0006Nq-LM
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 21:57:53 -0500
-Received: from [199.232.76.173] (port=47305 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LSN6G-0006Nn-Ha
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 21:57:52 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:36357)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LSN6F-0005nG-VA
-	for grub-devel@gnu.org; Wed, 28 Jan 2009 21:57:52 -0500
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 28 Jan 2009 21:57:50 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 50E1434C6D
-	for <grub-devel@gnu.org>; Wed, 28 Jan 2009 21:58:31 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	id 1LSQtM-00073Q-Ui
+	for grub-devel@gnu.org; Thu, 29 Jan 2009 02:00:49 -0500
+Received: from [199.232.76.173] (port=51360 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LSQtM-00073F-Hb
+	for grub-devel@gnu.org; Thu, 29 Jan 2009 02:00:48 -0500
+Received: from mailout05.t-online.de ([194.25.134.82]:51183)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LSQtL-0004XX-J1
+	for grub-devel@gnu.org; Thu, 29 Jan 2009 02:00:48 -0500
+Received: from fwd08.aul.t-online.de by mailout05.sul.t-online.de with smtp 
+	id 1LSQtJ-0003Mt-04; Thu, 29 Jan 2009 08:00:45 +0100
+Received: from [10.3.2.2]
+	(GvEgZBZFohd4RkglRJiMYr2I5OOVb5aLEmKmD4tvjaPd4CS2BGjw5434bzxrsvgZk5@[217.235.219.111])
+	by fwd08.aul.t-online.de
+	with esmtp id 1LSQtD-11YDnE0; Thu, 29 Jan 2009 08:00:39 +0100
+Message-ID: <49815418.7010302@t-online.de>
+Date: Thu, 29 Jan 2009 08:00:40 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1233040781.5108.98.camel@thor.local>
-References: <1233040781.5108.98.camel@thor.local>
-Content-Type: text/plain; charset="UTF-8"
-Date: Wed, 28 Jan 2009 21:57:47 -0500
-Message-Id: <1233197867.2727.39.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
+References: <20090125231241.GA27873@thorin>
+	<497E1596.7040802@t-online.de>	<1233008230.24663.8.camel@localhost>
+	<497F42B0.3060201@t-online.de>	<1233078009.2937.12.camel@localhost>
+	<497F670B.6080902@t-online.de> <1233093179.6503.5.camel@localhost>
+In-Reply-To: <1233093179.6503.5.camel@localhost>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: State of GRUB on PowerPC
+X-ID: GvEgZBZFohd4RkglRJiMYr2I5OOVb5aLEmKmD4tvjaPd4CS2BGjw5434bzxrsvgZk5
+X-TOI-MSGID: 31c798d1-cf67-44c1-8d16-8de6f4dd01f8
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] remove target_os
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,44 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jan 2009 02:57:55 -0000
+X-List-Received-Date: Thu, 29 Jan 2009 07:00:52 -0000
 
-On Tue, 2009-01-27 at 08:19 +0100, Michel Dänzer wrote:
-> I was able to reproduce Jordi's findings on my PowerBook G4. (Well,
-> except device.map seems to get generated correctly and the search
-> command seems to work for me, maybe this is due to differences between
-> our OF device trees or something like that)
-> 
-> After some printf-style debugging over the weekend, the failure to load
-> some modules indeed turns out to be an hfs.mod bug: the problem is that
-> strncasecmp() doesn't match the HFS B-tree sort order, which in
-> particular breaks lookup of files with an underscore in their name. The
-> first attached patch fixes this using a lookup table from Linux
-> fs/hfs/string.c.
+Javier Martín wrote:
+> El mar, 27-01-2009 a las 20:56 +0100, Christian Franke escribió:
+>   
+>> Is building a bare 'no-OS' compiler supported by the upstream GCC sources?
+>> Probably a too strict prerequisite for building GRUB.
+>>     
+>
+> I can't vouch so for all possible environments, but I can say that
+> "clean" no-OS targets like i386-pc-elf exist at least for x86 and x86_64
+> (this last being added as of GCC 4.3.2). However, as I said, if
+> -ffreestanding does not do its job of providing a "true" freestanding
+> environment (i.e. without relying on _any_ external libraries or
+> syscalls, as opposite to the usual hosted environment), a bug report
+> should be posted.
+>
+>   
 
-Actually, the return value of grub_strncasecmp() was incorrect until
-recently.  Maybe the current version would work for you?
+I haven't examined more recent gcc sources yet, the extra effect of 
+-ffreestanding on 4.3.1 is a no-op if the program does not use main().
 
-I'm not against your patch, but I'd like to understand how important it
-is for GRUB.
+How do those no-OS targets handle the platform independent libgcc 
+functions, e.g. __divdi3 which is used for 64bit integer division at 
+least on i386 ? Is a no-OS version of libgcc provided or should the 
+programmer handle these cases ?
 
-Please write a ChangeLog entry for the patch.
+Christian
 
-> The failure to auto-load some modules like search was also caused by
-> this, the auto-loading process aborts after failing to load a module. It
-> might be better to continue auto-loading other modules anyway.
-
-Patches are welcome.  With explanations, please.
-
-> BTW, I also need the second attached patch to be able to boot my
-> self-built 32 bit kernels configured to support 2GB lowmem.
-> elf->ehdr.ehdr32.e_entry ends up as 0x70000000.
-
-Strange.  The original mask should ensure that elf->ehdr.ehdr32.e_entry
-is less than 0x40000000.
-
--- 
-Regards,
-Pavel Roskin
 
 
