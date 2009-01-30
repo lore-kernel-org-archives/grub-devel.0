@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LT26d-0001sE-Cy
-	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2009 17:44:59 -0500
+	id 1LT31N-0001Kx-FN
+	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2009 18:43:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LT26b-0001rZ-Ay
-	for grub-devel@gnu.org; Fri, 30 Jan 2009 17:44:57 -0500
+	id 1LT31L-0001Jj-U5
+	for grub-devel@gnu.org; Fri, 30 Jan 2009 18:43:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LT26a-0001rJ-IG
-	for grub-devel@gnu.org; Fri, 30 Jan 2009 17:44:57 -0500
-Received: from [199.232.76.173] (port=54886 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LT26a-0001r9-As
-	for grub-devel@gnu.org; Fri, 30 Jan 2009 17:44:56 -0500
-Received: from mailout06.t-online.de ([194.25.134.19]:49268)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LT26Z-0004gS-Pf
-	for grub-devel@gnu.org; Fri, 30 Jan 2009 17:44:56 -0500
-Received: from fwd08.aul.t-online.de by mailout06.sul.t-online.de with smtp 
-	id 1LT26W-0005nz-00; Fri, 30 Jan 2009 23:44:52 +0100
-Received: from [10.3.2.2]
-	(VrhGJrZUQh+BafhMzskV0C61Rs3vkR6T1dfueoCi8Q0RasopQcU4WIcvl5ITx9ng5y@[217.235.197.250])
-	by fwd08.aul.t-online.de
-	with esmtp id 1LT26S-1H78PQ0; Fri, 30 Jan 2009 23:44:48 +0100
-Message-ID: <498382E1.8020107@t-online.de>
-Date: Fri, 30 Jan 2009 23:44:49 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	id 1LT31J-0001JX-RF
+	for grub-devel@gnu.org; Fri, 30 Jan 2009 18:43:35 -0500
+Received: from [199.232.76.173] (port=33141 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LT31J-0001JT-Le
+	for grub-devel@gnu.org; Fri, 30 Jan 2009 18:43:33 -0500
+Received: from main.gmane.org ([80.91.229.2]:49520 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1LT31J-0008B8-8E
+	for grub-devel@gnu.org; Fri, 30 Jan 2009 18:43:33 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1LT31E-0004fl-9j
+	for grub-devel@gnu.org; Fri, 30 Jan 2009 23:43:28 +0000
+Received: from ppp121-45-62-63.lns11.adl2.internode.on.net ([121.45.62.63])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 30 Jan 2009 23:43:28 +0000
+Received: from arthur.marsh by ppp121-45-62-63.lns11.adl2.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 30 Jan 2009 23:43:28 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------050308040202030009080304"
-X-ID: VrhGJrZUQh+BafhMzskV0C61Rs3vkR6T1dfueoCi8Q0RasopQcU4WIcvl5ITx9ng5y
-X-TOI-MSGID: 61871644-0af7-45e1-b003-869917adbf1d
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Skip identical lines in hexdump
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Sat, 31 Jan 2009 10:12:28 +1030
+Message-ID: <9sfc56-58g.ln1@ppp150-101-64-129.as1.adl6.internode.on.net>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp121-45-62-63.lns11.adl2.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.19 (X11/20090103)
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: update-grub failing only reporting "exiting with value 1" when
+ problems with /boot/grub/device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,62 +53,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jan 2009 22:44:57 -0000
+X-List-Received-Date: Fri, 30 Jan 2009 23:43:36 -0000
 
-This is a multi-part message in MIME format.
---------------050308040202030009080304
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Hi, I had an update-grub fail only reporting "exiting with value 1".
 
-This skips identical lines in hexdump output, like 'od' or 'xxd -a' also do.
+I eventually found the problem that /boot/grub/device.map was 
+inaccurate, due to having to use different device names as I sometimes 
+have usb drives plugged in when booting which can use the /dev/sda name 
+like the SCSI disk.
 
-Christian
+My working /boot/grub/device.map is:
 
-PS: I would suggest to change hexdump 'buf' parameter from 'char *' to 
-'const void *' to avoid unnecessary casts.
+(hd0)   /dev/hda
+(hd1)   /dev/disk/by-id/scsi-SIBM_DCAS-34330W_F3T92021
 
+I use the /dev/disk/by-id/* path for the real SCSI disk, and 
+/dev/disk/by-label/* path for any usb drives, but others might be using 
+/dev/disk/by-uuid/*.
 
-2009-01-30  Christian Franke  <franke@computer.org>
+Could someone please fix the update-grub script to better report a 
+failure due to problems with /boot/grub/device.map?
 
-	* lib/hexdump.c (hexdump): Print at most 3 lines if data is identical.
+Arthur.
 
-
-
---------------050308040202030009080304
-Content-Type: text/x-diff;
- name="grub2-hexdump-skip.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-hexdump-skip.patch"
-
-diff --git a/lib/hexdump.c b/lib/hexdump.c
-index 9b79f45..7689edf 100644
---- a/lib/hexdump.c
-+++ b/lib/hexdump.c
-@@ -61,6 +61,22 @@ hexdump (unsigned long bse, char *buf, int len)
- 
-       grub_printf ("%s\n", line);
- 
-+      /* Print only first and last line of more than 3 lines are identical.  */
-+      if (len >= 4 * 16
-+	  && ! grub_memcmp (buf, buf + 1 * 16, 16)
-+	  && ! grub_memcmp (buf, buf + 2 * 16, 16)
-+	  && ! grub_memcmp (buf, buf + 3 * 16, 16))
-+	{
-+	  grub_printf ("*\n");
-+	  do
-+	    {
-+	      bse += 16;
-+	      buf += 16;
-+	      len -= 16;
-+	    }
-+	  while (len >= 3 * 16 && ! grub_memcmp (buf, buf + 2 * 16, 16));
-+	}
-+
-       bse += 16;
-       buf += 16;
-       len -= cnt;
-
---------------050308040202030009080304--
 
 
