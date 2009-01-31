@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LTM1b-0005Ed-Dk
-	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2009 15:01:07 -0500
+	id 1LTMW1-0008F0-JJ
+	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2009 15:32:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LTM1Z-0005EN-KO
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:01:05 -0500
+	id 1LTMVy-0008EV-U8
+	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:32:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LTM1Y-0005EA-6g
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:01:05 -0500
-Received: from [199.232.76.173] (port=45121 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LTM1Y-0005E7-08
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:01:04 -0500
-Received: from gateway15.websitewelcome.com ([69.93.35.7]:44170)
+	id 1LTMVu-0008Dj-LK
+	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:32:29 -0500
+Received: from [199.232.76.173] (port=48213 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LTMVu-0008Dg-GM
+	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:32:26 -0500
+Received: from gateway04.websitewelcome.com ([69.93.179.22]:35018)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LTM1X-00015v-7q
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:01:03 -0500
-Received: (qmail 2646 invoked from network); 31 Jan 2009 20:17:29 -0000
+	(envelope-from <colin@gibibit.com>) id 1LTMVt-0007RY-O3
+	for grub-devel@gnu.org; Sat, 31 Jan 2009 15:32:26 -0500
+Received: (qmail 31406 invoked from network); 31 Jan 2009 20:51:02 -0000
 Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway15.websitewelcome.com with SMTP; 31 Jan 2009 20:17:29 -0000
-Received: from [67.185.177.95] (port=50092 helo=localhost)
+	by gateway04.websitewelcome.com with SMTP; 31 Jan 2009 20:51:02 -0000
+Received: from [67.185.177.95] (port=57895 helo=localhost)
 	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1LTM1R-0005qH-JY
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 14:00:57 -0600
-Date: Sat, 31 Jan 2009 12:00:56 -0800
+	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1LTMVo-0001Ao-62
+	for grub-devel@gnu.org; Sat, 31 Jan 2009 14:32:20 -0600
+Date: Sat, 31 Jan 2009 12:32:20 -0800
 From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20090131120056.543c3e19@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090131123220.7c4e346b@gibibit.com>
 X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/7i5/HE92hnvDnW0gb6Kb7qN";
+Content-Type: multipart/signed; boundary="Sig_/s8mhBL=G+8Akh.NAWqChULp";
 	protocol="application/pgp-signature"; micalg=PGP-SHA1
 X-AntiAbuse: This header was added to track abuse,
 	please include it with any abuse report
@@ -36,7 +36,7 @@ X-AntiAbuse: Original Domain - gnu.org
 X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
 X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] 2/5 VBE double buffering
+Subject: [PATCH] 3/5 Bitmap scaling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,337 +49,534 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Jan 2009 20:01:05 -0000
+X-List-Received-Date: Sat, 31 Jan 2009 20:32:31 -0000
 
---Sig_/7i5/HE92hnvDnW0gb6Kb7qN
-Content-Type: multipart/mixed; boundary="MP_/5EHfxs=nb02EJYODo2=g2_S"
+--Sig_/s8mhBL=G+8Akh.NAWqChULp
+Content-Type: multipart/mixed; boundary="MP_/y1sRvsitMtO=zU/YqNMc7hS"
 
---MP_/5EHfxs=nb02EJYODo2=g2_S
+--MP_/y1sRvsitMtO=zU/YqNMc7hS
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-This patch adds double buffering support support to the VBE
-video driver including page flipping and blitting from an offscreen back
-buffer.
+This patch adds bitmap scaling support to GRUB.
+
+It also adds support to gfxterm for scaling the background image to fit
+the screen.  The background_image command supports a new -m/--mode
+option, which takes "stretch" (the default) or "normal" as values.
 
 The patch is against GRUB trunk revision 1964.
+
+Vesa started a discussion about more flexible handling of bitmaps
+including the concept of optimizing loaded bitmaps into a
+display-specific format, at which point they could no longer be
+modified by functions like the bitmap scaling functions.
+
+This bitmap format optimization would be nice to add, but I think we
+can at least add this basic bitmap scaling functionality to start
+with.  It only supports 24/32 bpp direct color modes at this point to
+keep things simple.
 
 Regards,
 Colin
 
---MP_/5EHfxs=nb02EJYODo2=g2_S
+--MP_/y1sRvsitMtO=zU/YqNMc7hS
 Content-Type: text/x-patch
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename=02_vbe-doublebuf.patch
+Content-Disposition: attachment; filename=03_bitmap-scaling.patch
 
-=3D=3D=3D modified file 'include/grub/video.h'
---- include/grub/video.h	2009-01-02 15:26:06 +0000
-+++ include/grub/video.h	2009-01-31 17:48:10 +0000
-@@ -47,10 +47,10 @@
- #define GRUB_VIDEO_MODE_TYPE_DEPTH_MASK		0x0000ff00
- #define GRUB_VIDEO_MODE_TYPE_DEPTH_POS		8
+=3D=3D=3D modified file 'conf/common.rmk'
+--- conf/common.rmk	2009-01-13 16:34:26 +0000
++++ conf/common.rmk	2009-01-31 20:28:20 +0000
+@@ -446,7 +446,7 @@
+ videotest_mod_LDFLAGS =3D $(COMMON_LDFLAGS)
 =20
--/* Defined predefined render targets.  */
--#define GRUB_VIDEO_RENDER_TARGET_DISPLAY	((struct grub_video_render_target=
- *) 0)
--#define GRUB_VIDEO_RENDER_TARGET_FRONT_BUFFER	((struct grub_video_render_t=
-arget *) 0)
--#define GRUB_VIDEO_RENDER_TARGET_BACK_BUFFER	((struct grub_video_render_ta=
-rget *) 1)
-+/* The basic render target representing the whole display.  This always
-+   renders to the back buffer when double-buffering is in use.  */
-+#define GRUB_VIDEO_RENDER_TARGET_DISPLAY \
-+  ((struct grub_video_render_target *) 0)
+ # For bitmap.mod
+-bitmap_mod_SOURCES =3D video/bitmap.c
++bitmap_mod_SOURCES =3D video/bitmap.c video/bitmap_scale.c
+ bitmap_mod_CFLAGS =3D $(COMMON_CFLAGS)
+ bitmap_mod_LDFLAGS =3D $(COMMON_LDFLAGS)
 =20
- /* Defined blitting formats.  */
- enum grub_video_blit_format
 
-=3D=3D=3D modified file 'video/i386/pc/vbe.c'
---- video/i386/pc/vbe.c	2009-01-02 15:26:06 +0000
-+++ video/i386/pc/vbe.c	2009-01-31 17:48:10 +0000
-@@ -62,6 +62,7 @@
- static struct
- {
-   struct grub_video_render_target render_target;
-+  int is_double_buffered;       /* Is the video mode double buffered? */
-=20
-   unsigned int bytes_per_scan_line;
-   unsigned int bytes_per_pixel;
-@@ -76,6 +77,24 @@
- static grub_uint32_t mode_in_use =3D 0x55aa;
- static grub_uint16_t *mode_list;
-=20
-+static struct=20
-+{
-+  grub_size_t page_size;        /* The size of a page in bytes. */
-+
-+  /* For page flipping strategy. */
-+  int displayed_page;           /* The page # that is the front buffer. */
-+  int render_page;              /* The page # that is the back buffer. */
-+
-+  /* For blit strategy. */
-+  grub_uint8_t *offscreen_buffer;
-+
-+  /* Virtual functions. */
-+  int (*update_screen) (void);
-+  int (*destroy) (void);
-+} doublebuf_state;
-+
-+static void double_buffering_init (void);
-+
- static void *
- real2pm (grub_vbe_farptr_t ptr)
- {
-@@ -375,6 +394,7 @@
-   /* Reset frame buffer and render target variables.  */
-   grub_memset (&framebuffer, 0, sizeof(framebuffer));
-   render_target =3D &framebuffer.render_target;
-+  grub_memset (&doublebuf_state, 0, sizeof(doublebuf_state));
-=20
-   return GRUB_ERR_NONE;
- }
-@@ -390,6 +410,9 @@
-     /* TODO: Decide, is this something we want to do.  */
-     return grub_errno;
-=20
-+  if (doublebuf_state.destroy)
-+    doublebuf_state.destroy();
-+
-   /* TODO: Free any resources allocated by driver.  */
-   grub_free (mode_list);
-   mode_list =3D 0;
-@@ -532,9 +555,12 @@
-       render_target->viewport.width =3D active_mode_info.x_resolution;
-       render_target->viewport.height =3D active_mode_info.y_resolution;
-=20
--      /* Set framebuffer pointer and mark it as non allocated.  */
-+      /* Mark framebuffer memory as non allocated.  */
-       render_target->is_allocated =3D 0;
--      render_target->data =3D framebuffer.ptr;
-+      /* Set up double buffering information. */
-+      framebuffer.is_double_buffered =3D
-+        ((mode_type & GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED) !=3D 0);
-+      double_buffering_init ();
-=20
-       /* Copy default palette to initialize emulated palette.  */
-       for (i =3D 0;
-@@ -555,6 +581,166 @@
-   return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "no matching mode found.");
- }
-=20
-+/*=20
-+   Set framebuffer render target page and display the proper page, based on
-+   `doublebuf_state.render_page' and `doublebuf_state.displayed_page',
-+   respectively.=20
-+
-+   Returns 0 upon success, nonzero upon failure.
+=3D=3D=3D added file 'include/grub/bitmap_scale.h'
+--- include/grub/bitmap_scale.h	1970-01-01 00:00:00 +0000
++++ include/grub/bitmap_scale.h	2009-01-31 20:18:45 +0000
+@@ -0,0 +1,48 @@
++/* bitmap_scale.h - Bitmap scaling functions. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2008,2009  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
-+static int
-+doublebuf_pageflipping_commit (void)
++
++#ifndef GRUB_BITMAP_SCALE_HEADER
++#define GRUB_BITMAP_SCALE_HEADER 1
++
++#include <grub/err.h>
++#include <grub/types.h>
++#include <grub/bitmap_scale.h>
++
++enum grub_video_bitmap_scale_method
 +{
-+  /* Set the render target's data pointer to the start of the render_page.=
- */
-+  framebuffer.render_target.data =3D
-+    ((char *) framebuffer.ptr) +
-+    doublebuf_state.page_size * doublebuf_state.render_page;
++  /* Choose the fastest interpolation algorithm.  */
++  GRUB_VIDEO_BITMAP_SCALE_METHOD_FASTEST,
++  /* Choose the highest quality interpolation algorithm.  */
++  GRUB_VIDEO_BITMAP_SCALE_METHOD_BEST,
 +
-+  /* Tell the video adapter to display the new front page. */
-+  int display_start_line =3D
-+    framebuffer.render_target.mode_info.height=20
-+    * doublebuf_state.displayed_page;
-+=20
-+  grub_vbe_status_t vbe_err =3D=20
-+    grub_vbe_bios_set_display_start (0, display_start_line);
-+  if (vbe_err !=3D GRUB_VBE_STATUS_OK)
-+    return 1;
++  /* Specific algorithms:  */
++  /* Nearest neighbor interpolation.  */
++  GRUB_VIDEO_BITMAP_SCALE_METHOD_NEAREST,
++  /* Bilinear interpolation.  */
++  GRUB_VIDEO_BITMAP_SCALE_METHOD_BILINEAR
++};
 +
-+  return 0;
-+}
++grub_err_t
++grub_video_bitmap_create_scaled (struct grub_video_bitmap **dst,
++                                 int dst_width, int dst_height,
++                                 struct grub_video_bitmap *src,
++                                 enum
++                                 grub_video_bitmap_scale_method scale_meth=
+od);
 +
-+static int
-+doublebuf_pageflipping_update_screen (void)
++#endif /* ! GRUB_BITMAP_SCALE_HEADER */
+
+=3D=3D=3D modified file 'term/gfxterm.c'
+--- term/gfxterm.c	2009-01-19 17:09:53 +0000
++++ term/gfxterm.c	2009-01-31 20:28:20 +0000
+@@ -27,6 +27,7 @@
+ #include <grub/env.h>
+ #include <grub/video.h>
+ #include <grub/bitmap.h>
++#include <grub/bitmap_scale.h>
+=20
+ #define DEFAULT_VIDEO_WIDTH	640
+ #define DEFAULT_VIDEO_HEIGHT	480
+@@ -1095,8 +1096,18 @@
+   dirty_region_redraw ();
+ }
+=20
++
++/* Option array indices. */
++#define BACKGROUND_CMD_ARGINDEX_MODE 0
++
++static const struct grub_arg_option background_image_cmd_options[] =3D {
++  {"mode", 'm', 0, "Background image mode (`stretch', `normal').", 0,=20
++    ARG_TYPE_STRING},
++  {0, 0, 0, 0, 0, 0}
++};
++
+ static grub_err_t
+-grub_gfxterm_background_image_cmd (struct grub_arg_list *state __attribute=
+__ ((unused)),
++grub_gfxterm_background_image_cmd (struct grub_arg_list *state,
+                                    int argc,
+                                    char **args)
+ {
+@@ -1123,12 +1134,36 @@
+     if (grub_errno !=3D GRUB_ERR_NONE)
+       return grub_errno;
+=20
++    /* Determine if the bitmap should be scaled to fit the screen. */
++    if (!state[BACKGROUND_CMD_ARGINDEX_MODE].set
++        || grub_strcmp (state[BACKGROUND_CMD_ARGINDEX_MODE].arg,
++                        "stretch") =3D=3D 0)
++        {
++          if (mode_info.width !=3D grub_video_bitmap_get_width (bitmap)
++              || mode_info.height !=3D grub_video_bitmap_get_height (bitma=
+p))=20
++            {
++              struct grub_video_bitmap *scaled_bitmap;
++              grub_video_bitmap_create_scaled (&scaled_bitmap,
++                                              mode_info.width,=20
++                                              mode_info.height,
++                                              bitmap,
++                                              GRUB_VIDEO_BITMAP_SCALE_METH=
+OD_BEST);
++              if (grub_errno =3D=3D GRUB_ERR_NONE)
++                {
++                  /* Replace the original bitmap with the scaled one. */
++                  grub_video_bitmap_destroy (bitmap);
++                  bitmap =3D scaled_bitmap;
++                }
++            }
++        }
++
++
+     /* If bitmap was loaded correctly, display it.  */
+     if (bitmap)
+       {
+         /* Determine bitmap dimensions.  */
+         bitmap_width =3D grub_video_bitmap_get_width (bitmap);
+-        bitmap_height =3D grub_video_bitmap_get_width (bitmap);
++        bitmap_height =3D grub_video_bitmap_get_height (bitmap);
+        =20
+         /* Mark whole screen as dirty.  */
+         dirty_region_reset ();
+@@ -1171,7 +1206,7 @@
+                          GRUB_COMMAND_FLAG_BOTH,
+                          "background_image",
+                          "Load background image for active terminal",
+-                         0);
++                         background_image_cmd_options);
+ }
+=20
+ GRUB_MOD_FINI(term_gfxterm)
+
+=3D=3D=3D added file 'video/bitmap_scale.c'
+--- video/bitmap_scale.c	1970-01-01 00:00:00 +0000
++++ video/bitmap_scale.c	2009-01-31 20:22:55 +0000
+@@ -0,0 +1,307 @@
++/* bitmap_scale.c - Bitmap scaling. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2006,2007,2008,2009  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/video.h>
++#include <grub/bitmap.h>
++#include <grub/bitmap_scale.h>
++#include <grub/types.h>
++
++/* Prototypes for module-local functions.  */
++static grub_err_t scale_nn (struct grub_video_bitmap *dst,
++                            struct grub_video_bitmap *src);
++static grub_err_t scale_bilinear (struct grub_video_bitmap *dst,
++                                  struct grub_video_bitmap *src);
++
++/* This function creates a new scaled version of the bitmap SRC.  The new
++   bitmap has dimensions DST_WIDTH by DST_HEIGHT.  The scaling algorithm
++   is given by SCALE_METHOD.  If an error is encountered, the return code =
+is
++   not equal to GRUB_ERR_NONE, and the bitmap DST is either not created, or
++   it is destroyed before this function returns.
++
++   Supports only direct color modes which have components separated
++   into bytes (e.g., RGBA 8:8:8:8 or BGR 8:8:8 true color).
++   But because of this simplifying assumption, the implementation is
++   greatly simplified.  */
++grub_err_t
++grub_video_bitmap_create_scaled (struct grub_video_bitmap **dst,
++                                 int dst_width, int dst_height,
++                                 struct grub_video_bitmap *src,
++                                 enum grub_video_bitmap_scale_method
++                                 scale_method)
 +{
-+  /* Swap the page numbers in the framebuffer struct. */
-+  int new_displayed_page =3D doublebuf_state.render_page;
-+  doublebuf_state.render_page =3D doublebuf_state.displayed_page;
-+  doublebuf_state.displayed_page =3D new_displayed_page;
++  *dst =3D 0;
 +
-+  return doublebuf_pageflipping_commit ();
-+}
++  /* Verify the simplifying assumptions. */
++  if (src =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "null src bitmap in grub_video_bitmap_create_scaled=
+");
++  if (src->mode_info.red_field_pos % 8 !=3D 0
++      || src->mode_info.green_field_pos % 8 !=3D 0
++      || src->mode_info.blue_field_pos % 8 !=3D 0
++      || src->mode_info.reserved_field_pos % 8 !=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "src format not supported for scale");
++  if (src->mode_info.width =3D=3D 0 || src->mode_info.height =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "bitmap has a zero dimension=
+");
++  if (dst_width <=3D 0 || dst_height <=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "requested to scale to a size w/ a zero dimension");
++  if (src->mode_info.bytes_per_pixel * 8 !=3D src->mode_info.bpp)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "bitmap to scale has inconsistent Bpp and bpp");
 +
-+static int
-+doublebuf_pageflipping_destroy (void)
-+{
-+  doublebuf_state.update_screen =3D 0;
-+  doublebuf_state.destroy =3D 0;
-+  return 0;
-+}
++  /* Create the new bitmap. */
++  grub_err_t ret;
++  ret =3D grub_video_bitmap_create (dst, dst_width, dst_height,
++                                  src->mode_info.blit_format);
++  if (ret !=3D GRUB_ERR_NONE)
++    return ret;                 /* Error. */
 +
-+static int
-+doublebuf_pageflipping_init (void)
-+{
-+  doublebuf_state.page_size =3D
-+    framebuffer.bytes_per_scan_line * render_target->mode_info.height;
-+ =20
-+  /* Get video RAM size in bytes.  */
-+  grub_size_t vram_size =3D controller_info.total_memory << 16;
-+
-+  if (2 * doublebuf_state.page_size > vram_size)
-+    return 1;   /* Not enough video memory for 2 pages. */
-+
-+  doublebuf_state.displayed_page =3D 0;
-+  doublebuf_state.render_page =3D 1;
-+
-+  doublebuf_state.update_screen =3D doublebuf_pageflipping_update_screen;
-+  doublebuf_state.destroy =3D doublebuf_pageflipping_destroy;
-+
-+  /* Set the framebuffer memory data pointer and display the right page. */
-+  if (doublebuf_pageflipping_commit () !=3D GRUB_ERR_NONE)
-+    return 1;   /* Unable to set the display start.  */
-+
-+  framebuffer.render_target.mode_info.mode_type
-+    |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
-+  return 0;
-+}
-+
-+static int
-+doublebuf_blit_update_screen (void)
-+{
-+  grub_memcpy (framebuffer.ptr,
-+               doublebuf_state.offscreen_buffer,=20
-+               doublebuf_state.page_size);
-+  return 0;
-+}
-+
-+static int
-+doublebuf_blit_destroy (void)
-+{
-+  grub_free (doublebuf_state.offscreen_buffer);
-+  doublebuf_state.offscreen_buffer =3D 0;
-+
-+  doublebuf_state.update_screen =3D 0;
-+  doublebuf_state.destroy =3D 0;
-+  return 0;
-+}
-+
-+static int
-+doublebuf_blit_init (void)
-+{
-+  doublebuf_state.page_size =3D
-+    framebuffer.bytes_per_scan_line * render_target->mode_info.height;
-+
-+  doublebuf_state.offscreen_buffer =3D (grub_uint8_t *)
-+    grub_malloc (doublebuf_state.page_size);
-+  if (doublebuf_state.offscreen_buffer =3D=3D 0)
-+    return 1;   /* Error.  */
-+
-+  framebuffer.render_target.data =3D doublebuf_state.offscreen_buffer;
-+  doublebuf_state.update_screen =3D doublebuf_blit_update_screen;
-+  doublebuf_state.destroy =3D doublebuf_blit_destroy;
-+
-+  framebuffer.render_target.mode_info.mode_type
-+    |=3D GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
-+  return 0;
-+}
-+
-+static int
-+doublebuf_null_update_screen (void)
-+{
-+  return 0;
-+}
-+
-+static int
-+doublebuf_null_destroy (void)
-+{
-+  doublebuf_state.update_screen =3D 0;
-+  doublebuf_state.destroy =3D 0;
-+  return 0;
-+}
-+
-+static int
-+doublebuf_null_init (void)
-+{
-+  framebuffer.render_target.data =3D framebuffer.ptr;
-+  doublebuf_state.update_screen =3D doublebuf_null_update_screen;
-+  doublebuf_state.destroy =3D doublebuf_null_destroy;
-+
-+  framebuffer.render_target.mode_info.mode_type
-+    &=3D ~GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
-+  return 0;
-+}
-+
-+/* Select the best double buffering mode available.  */
-+static void
-+double_buffering_init (void)
-+{
-+  if (doublebuf_state.destroy)
-+    doublebuf_state.destroy();
-+
-+  if (framebuffer.is_double_buffered)
++  switch (scale_method)
 +    {
-+      if (doublebuf_pageflipping_init () =3D=3D 0)
-+        return;
-+
-+      if (doublebuf_blit_init () =3D=3D 0)
-+        return;
++    case GRUB_VIDEO_BITMAP_SCALE_METHOD_FASTEST:
++    case GRUB_VIDEO_BITMAP_SCALE_METHOD_NEAREST:
++      ret =3D scale_nn (*dst, src);
++      break;
++    case GRUB_VIDEO_BITMAP_SCALE_METHOD_BEST:
++    case GRUB_VIDEO_BITMAP_SCALE_METHOD_BILINEAR:
++      ret =3D scale_bilinear (*dst, src);
++      break;
++    default:
++      ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid scale_method val=
+ue");
++      break;
 +    }
 +
-+  /* Fall back to no double buffering. */
-+  doublebuf_null_init ();
++  if (ret =3D=3D GRUB_ERR_NONE)
++    {
++      /* Success:  *dst is now a pointer to the scaled bitmap. */
++      return GRUB_ERR_NONE;
++    }
++  else
++    {
++      /* Destroy the bitmap and return the error code. */
++      grub_video_bitmap_destroy (*dst);
++      *dst =3D 0;
++      return ret;
++    }
 +}
 +
- static grub_err_t
- grub_video_vbe_get_info (struct grub_video_mode_info *mode_info)
- {
-@@ -1443,7 +1629,10 @@
- static grub_err_t
- grub_video_vbe_swap_buffers (void)
- {
--  /* TODO: Implement buffer swapping.  */
-+  if (doublebuf_state.update_screen () !=3D 0)
-+    return grub_error (GRUB_ERR_INVALID_COMMAND,
-+                       "Double buffer update failed");
++/* Nearest neighbor bitmap scaling algorithm.
 +
-   return GRUB_ERR_NONE;
- }
-=20
-@@ -1542,17 +1731,13 @@
- static grub_err_t
- grub_video_vbe_set_active_render_target (struct grub_video_render_target *=
-target)
- {
--  if (target =3D=3D GRUB_VIDEO_RENDER_TARGET_FRONT_BUFFER)
-+  if (target =3D=3D GRUB_VIDEO_RENDER_TARGET_DISPLAY)
-     {
-       render_target =3D &framebuffer.render_target;
-=20
-       return GRUB_ERR_NONE;
-     }
-=20
--  if (target =3D=3D GRUB_VIDEO_RENDER_TARGET_BACK_BUFFER)
--    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--                       "double buffering not implemented yet.");
--
-   if (! target->data)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT,
-                        "invalid render target given.");
++   Copy the bitmap SRC to the bitmap DST, scaling the bitmap to fit the
++   dimensions of DST.  This function uses the nearest neighbor algorithm to
++   interpolate the pixels.
++
++   Supports only direct color modes which have components separated
++   into bytes (e.g., RGBA 8:8:8:8 or BGR 8:8:8 true color).
++   But because of this simplifying assumption, the implementation is
++   greatly simplified.  */
++static grub_err_t
++scale_nn (struct grub_video_bitmap *dst, struct grub_video_bitmap *src)
++{
++  /* Verify the simplifying assumptions. */
++  if (dst =3D=3D 0 || src =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "null bitmap in scale_nn");
++  if (dst->mode_info.red_field_pos % 8 !=3D 0
++      || dst->mode_info.green_field_pos % 8 !=3D 0
++      || dst->mode_info.blue_field_pos % 8 !=3D 0
++      || dst->mode_info.reserved_field_pos % 8 !=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst format not supported");
++  if (src->mode_info.red_field_pos % 8 !=3D 0
++      || src->mode_info.green_field_pos % 8 !=3D 0
++      || src->mode_info.blue_field_pos % 8 !=3D 0
++      || src->mode_info.reserved_field_pos % 8 !=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "src format not supported");
++  if (dst->mode_info.red_field_pos !=3D src->mode_info.red_field_pos
++      || dst->mode_info.red_mask_size !=3D src->mode_info.red_mask_size
++      || dst->mode_info.green_field_pos !=3D src->mode_info.green_field_pos
++      || dst->mode_info.green_mask_size !=3D src->mode_info.green_mask_size
++      || dst->mode_info.blue_field_pos !=3D src->mode_info.blue_field_pos
++      || dst->mode_info.blue_mask_size !=3D src->mode_info.blue_mask_size
++      || dst->mode_info.reserved_field_pos !=3D
++      src->mode_info.reserved_field_pos
++      || dst->mode_info.reserved_mask_size !=3D
++      src->mode_info.reserved_mask_size)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst and src not compatible"=
+);
++  if (dst->mode_info.bytes_per_pixel !=3D src->mode_info.bytes_per_pixel)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst and src not compatible"=
+);
++  if (dst->mode_info.width =3D=3D 0 || dst->mode_info.height =3D=3D 0
++      || src->mode_info.width =3D=3D 0 || src->mode_info.height =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "bitmap has a zero dimension=
+");
++
++  grub_uint8_t *ddata =3D dst->data;
++  grub_uint8_t *sdata =3D src->data;
++  int dw =3D dst->mode_info.width;
++  int dh =3D dst->mode_info.height;
++  int sw =3D src->mode_info.width;
++  int sh =3D src->mode_info.height;
++  int dstride =3D dst->mode_info.pitch;
++  int sstride =3D src->mode_info.pitch;
++  /* bytes_per_pixel is the same for both src and dst. */
++  int bytes_per_pixel =3D dst->mode_info.bytes_per_pixel;
++
++  int dy;
++  for (dy =3D 0; dy < dh; dy++)
++    {
++      int dx;
++      for (dx =3D 0; dx < dw; dx++)
++        {
++          grub_uint8_t *dptr;
++          grub_uint8_t *sptr;
++          int sx;
++          int sy;
++          int comp;
++
++          /* Compute the source coordinate that the destination coordinate
++             maps to.  Note: sx/sw =3D dx/dw  =3D>  sx =3D sw*dx/dw. */
++          sx =3D sw * dx / dw;
++          sy =3D sh * dy / dh;
++
++          /* Get the address of the pixels in src and dst. */
++          dptr =3D ddata + dy * dstride + dx * bytes_per_pixel;
++          sptr =3D sdata + sy * sstride + sx * bytes_per_pixel;
++
++          /* Copy the pixel color value. */
++          for (comp =3D 0; comp < bytes_per_pixel; comp++)
++            dptr[comp] =3D sptr[comp];
++        }
++    }
++  return GRUB_ERR_NONE;
++}
++
++/* Bilinear interpolation image scaling algorithm.
++
++   Copy the bitmap SRC to the bitmap DST, scaling the bitmap to fit the
++   dimensions of DST.  This function uses the bilinear interpolation algor=
+ithm
++   to interpolate the pixels.
++
++   Supports only direct color modes which have components separated
++   into bytes (e.g., RGBA 8:8:8:8 or BGR 8:8:8 true color).
++   But because of this simplifying assumption, the implementation is
++   greatly simplified.  */
++static grub_err_t
++scale_bilinear (struct grub_video_bitmap *dst, struct grub_video_bitmap *s=
+rc)
++{
++  /* Verify the simplifying assumptions. */
++  if (dst =3D=3D 0 || src =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "null bitmap in scale func");
++  if (dst->mode_info.red_field_pos % 8 !=3D 0
++      || dst->mode_info.green_field_pos % 8 !=3D 0
++      || dst->mode_info.blue_field_pos % 8 !=3D 0
++      || dst->mode_info.reserved_field_pos % 8 !=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst format not supported");
++  if (src->mode_info.red_field_pos % 8 !=3D 0
++      || src->mode_info.green_field_pos % 8 !=3D 0
++      || src->mode_info.blue_field_pos % 8 !=3D 0
++      || src->mode_info.reserved_field_pos % 8 !=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "src format not supported");
++  if (dst->mode_info.red_field_pos !=3D src->mode_info.red_field_pos
++      || dst->mode_info.red_mask_size !=3D src->mode_info.red_mask_size
++      || dst->mode_info.green_field_pos !=3D src->mode_info.green_field_pos
++      || dst->mode_info.green_mask_size !=3D src->mode_info.green_mask_size
++      || dst->mode_info.blue_field_pos !=3D src->mode_info.blue_field_pos
++      || dst->mode_info.blue_mask_size !=3D src->mode_info.blue_mask_size
++      || dst->mode_info.reserved_field_pos !=3D
++      src->mode_info.reserved_field_pos
++      || dst->mode_info.reserved_mask_size !=3D
++      src->mode_info.reserved_mask_size)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst and src not compatible"=
+);
++  if (dst->mode_info.bytes_per_pixel !=3D src->mode_info.bytes_per_pixel)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "dst and src not compatible"=
+);
++  if (dst->mode_info.width =3D=3D 0 || dst->mode_info.height =3D=3D 0
++      || src->mode_info.width =3D=3D 0 || src->mode_info.height =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "bitmap has a zero dimension=
+");
++
++  grub_uint8_t *ddata =3D dst->data;
++  grub_uint8_t *sdata =3D src->data;
++  int dw =3D dst->mode_info.width;
++  int dh =3D dst->mode_info.height;
++  int sw =3D src->mode_info.width;
++  int sh =3D src->mode_info.height;
++  int dstride =3D dst->mode_info.pitch;
++  int sstride =3D src->mode_info.pitch;
++  /* bytes_per_pixel is the same for both src and dst. */
++  int bytes_per_pixel =3D dst->mode_info.bytes_per_pixel;
++
++  int dy;
++  for (dy =3D 0; dy < dh; dy++)
++    {
++      int dx;
++      for (dx =3D 0; dx < dw; dx++)
++        {
++          grub_uint8_t *dptr;
++          grub_uint8_t *sptr;
++          int sx;
++          int sy;
++          int comp;
++
++          /* Compute the source coordinate that the destination coordinate
++             maps to.  Note: sx/sw =3D dx/dw  =3D>  sx =3D sw*dx/dw. */
++          sx =3D sw * dx / dw;
++          sy =3D sh * dy / dh;
++
++          /* Get the address of the pixels in src and dst. */
++          dptr =3D ddata + dy * dstride + dx * bytes_per_pixel;
++          sptr =3D sdata + sy * sstride + sx * bytes_per_pixel;
++
++          /* If we have enough space to do so, use bilinear interpolation.
++             Otherwise, fall back to nearest neighbor for this pixel. */
++          if (sx < sw - 1 && sy < sh - 1)
++            {
++              /* Do bilinear interpolation. */
++
++              /* Fixed-point .8 numbers representing the fraction of the
++                 distance in the x (u) and y (v) direction within the
++                 box of 4 pixels in the source. */
++              int u =3D (256 * sw * dx / dw) - (sx * 256);
++              int v =3D (256 * sh * dy / dh) - (sy * 256);
++
++              for (comp =3D 0; comp < bytes_per_pixel; comp++)
++                {
++                  /* Get the component's values for the
++                     four source corner pixels. */
++                  grub_uint8_t f00 =3D sptr[comp];
++                  grub_uint8_t f10 =3D sptr[comp + bytes_per_pixel];
++                  grub_uint8_t f01 =3D sptr[comp + sstride];
++                  grub_uint8_t f11 =3D sptr[comp + sstride + bytes_per_pix=
+el];
++
++                  /* Do linear interpolations along the top and bottom
++                     rows of the box. */
++                  grub_uint8_t f0y =3D (256 - v) * f00 / 256 + v * f01 / 2=
+56;
++                  grub_uint8_t f1y =3D (256 - v) * f10 / 256 + v * f11 / 2=
+56;
++
++                  /* Interpolate vertically. */
++                  grub_uint8_t fxy =3D (256 - u) * f0y / 256 + u * f1y / 2=
+56;
++
++                  dptr[comp] =3D fxy;
++                }
++            }
++          else
++            {
++              /* Fall back to nearest neighbor interpolation. */
++              /* Copy the pixel color value. */
++              for (comp =3D 0; comp < bytes_per_pixel; comp++)
++                dptr[comp] =3D sptr[comp];
++            }
++        }
++    }
++  return GRUB_ERR_NONE;
++}
 
 
---MP_/5EHfxs=nb02EJYODo2=g2_S--
+--MP_/y1sRvsitMtO=zU/YqNMc7hS--
 
---Sig_/7i5/HE92hnvDnW0gb6Kb7qN
+--Sig_/s8mhBL=G+8Akh.NAWqChULp
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.9 (GNU/Linux)
 
-iEYEARECAAYFAkmErfwACgkQokx8fzcGbYfobQCggTcHnlqbLVHSvTKsPEjPYKbe
-xJsAnR7MjUydGKzNQcqKYC9OshvwWmyj
-=Uy0x
+iEYEARECAAYFAkmEtVYACgkQokx8fzcGbYc+tQCfX6Ly+IYMWE034LIcBVtPVsb6
++ksAnijSxuni8jLlnwF010LLgLUjqolW
+=8Hoi
 -----END PGP SIGNATURE-----
 
---Sig_/7i5/HE92hnvDnW0gb6Kb7qN--
+--Sig_/s8mhBL=G+8Akh.NAWqChULp--
 
 
