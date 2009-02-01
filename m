@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LTXYq-0001qA-K2
-	for mharc-grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:12 -0500
+	id 1LTXzW-0000zM-6m
+	for mharc-grub-devel@gnu.org; Sun, 01 Feb 2009 03:47:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LTXYo-0001pz-3h
-	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:10 -0500
+	id 1LTXzU-0000zH-Eb
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:47:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LTXYk-0001pn-BE
-	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:09 -0500
-Received: from [199.232.76.173] (port=55523 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LTXYk-0001pk-5O
-	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:06 -0500
-Received: from moutng.kundenserver.de ([212.227.17.8]:56176)
+	id 1LTXzS-0000z5-3v
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:47:44 -0500
+Received: from [199.232.76.173] (port=53717 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LTXzR-0000z2-U3
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:47:41 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:52869 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1LTXYj-0006qH-Ng
-	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:06 -0500
-Received: from [85.180.43.194] (e180043194.adsl.alicedsl.de [85.180.43.194])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1LTXYY2Okm-0007sr; Sun, 01 Feb 2009 09:19:54 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <chaac@nic.fi>) id 1LTXzR-0004aZ-AN
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:47:41 -0500
+Received: from [192.168.1.102] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 48FC5A88047C9EE4 for grub-devel@gnu.org;
+	Sun, 1 Feb 2009 10:47:39 +0200
+Message-ID: <498561A1.4090407@nic.fi>
+Date: Sun, 01 Feb 2009 10:47:29 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <loom.20090201T014621-683@post.gmane.org>
-References: <48EDBCEA.6020507@wpkg.org> <1223540903.4139.0.camel@fz.local>
-	<loom.20090201T014621-683@post.gmane.org>
-Content-Type: text/plain
-Date: Sun, 01 Feb 2009 09:19:53 +0100
-Message-Id: <1233476393.3427.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <498525F5.7060609@earthlink.net>
+In-Reply-To: <498525F5.7060609@earthlink.net>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+Z4pY5r+BVpC4eBC9qfl4l4wHmXEmCGwkO5NU
-	/Jswh9ofEU/i9teY1fvReBXM4AgXKaeexliaLax+a15BBxSpQx
-	Zk5VxgdWC+GyAVDlPRKn3Ps5ay0eD2o
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: what RAID levels does GRUB2 support?
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Help with Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,28 +42,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Feb 2009 08:20:10 -0000
+X-List-Received-Date: Sun, 01 Feb 2009 08:47:44 -0000
 
-Am Sonntag, den 01.02.2009, 01:48 +0000 schrieb Dave Abrahams:
+BandiPat wrote:
+> Compiled and installed grub2.  Remove LILO from MBR.  Ran grub-install
+> /dev/sda.  Run grub-setup /dev/sda.  Ran update-grub to let it create a
+> grub.cfg file.  So far, so good and checking everything, it all looks
+> great according to the instructions I have been able to find.  By the
+> way, I have done a lot of researching these past 2 days!  That's how I
+> came to find this mail list, but wanted to wait to finish my testing
+> before using it.
 
-> Sooo... 
-> 
-> * Will GRUB2 boot a linux system from RAID5 without a separate /boot partition?
+you should only need to use grub-install and update-grub (or grub-mkconfig)
 
-This should work yes.
+Running grub-setup after grub-install without matching arguments given
+by grub-install to grub-setup it can create non-working setup.
 
-> * Has anyone posted a HOWTO about that?  
-> 
-> I tried and failed to configure such a system.  I wouldn't mind being the first
-> to write such a HOWTO if I could get some handholding from this group :-)
+So commands needed are:
 
-There shouldn't be anything special needed. Just make your RAID 5 and
-then do: grub-install "md0"
-in case /dev/md0 is your RAID5 and then GRUB2 gets installed onto every
-disk in the MBR.
+grub-install
+update-grub (or grub-mkconfig, or manually create grub.cfg)
 
--- 
-Felix Zielcke
+Now if you get stuck to rescue console you probably want to start
+loading normal mode first (insmod normal.mod) and required modules
+needed for booting. I think we should write something about rescue
+console to wiki.
+
+Here is what probably happened:
+
+When you issues grub-setup manually you probably forgot to specify
+filesystems and such so grub cannot load natively from MBR your system.
+
+As grub-setup is advanced tool it should not be used manually, please
+try with only grub-install and see if it help.
 
 
 
