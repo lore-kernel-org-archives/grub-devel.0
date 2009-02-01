@@ -1,36 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LTTyl-0002sZ-4S
-	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:43 -0500
+	id 1LTXYq-0001qA-K2
+	for mharc-grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LTTyi-0002rH-6O
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:40 -0500
+	id 1LTXYo-0001pz-3h
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LTTye-0002pB-VR
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:39 -0500
-Received: from [199.232.76.173] (port=60216 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LTTye-0002p3-Mm
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:36 -0500
-Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65]:50542)
+	id 1LTXYk-0001pn-BE
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:09 -0500
+Received: from [199.232.76.173] (port=55523 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LTXYk-0001pk-5O
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:06 -0500
+Received: from moutng.kundenserver.de ([212.227.17.8]:56176)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LTTye-0005nE-Ca
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:36 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-kukur.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LTTyd-0000Nf-L0
-	for grub-devel@gnu.org; Sat, 31 Jan 2009 23:30:35 -0500
-Message-ID: <498525F5.7060609@earthlink.net>
-Date: Sat, 31 Jan 2009 23:32:53 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.18 (X11/20081105)
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	(envelope-from <fzielcke@z-51.de>) id 1LTXYj-0006qH-Ng
+	for grub-devel@gnu.org; Sun, 01 Feb 2009 03:20:06 -0500
+Received: from [85.180.43.194] (e180043194.adsl.alicedsl.de [85.180.43.194])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1LTXYY2Okm-0007sr; Sun, 01 Feb 2009 09:19:54 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <loom.20090201T014621-683@post.gmane.org>
+References: <48EDBCEA.6020507@wpkg.org> <1223540903.4139.0.camel@fz.local>
+	<loom.20090201T014621-683@post.gmane.org>
+Content-Type: text/plain
+Date: Sun, 01 Feb 2009 09:19:53 +0100
+Message-Id: <1233476393.3427.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd483ceac5238334fa8db405b2ec598a0381548b785378294e88350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Help with Grub2
+X-Provags-ID: V01U2FsdGVkX1+Z4pY5r+BVpC4eBC9qfl4l4wHmXEmCGwkO5NU
+	/Jswh9ofEU/i9teY1fvReBXM4AgXKaeexliaLax+a15BBxSpQx
+	Zk5VxgdWC+GyAVDlPRKn3Ps5ay0eD2o
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: what RAID levels does GRUB2 support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,91 +46,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Feb 2009 04:30:40 -0000
+X-List-Received-Date: Sun, 01 Feb 2009 08:20:10 -0000
 
-Ok, I've poured over this for 2 days now, so find myself needing some 
-expert help!  Let me go over what I have done.  I'll try to give as much 
-details as possible.  If you don't see it, just ask.
+Am Sonntag, den 01.02.2009, 01:48 +0000 schrieb Dave Abrahams:
 
-Compiled and installed grub2.  Remove LILO from MBR.  Ran grub-install 
-/dev/sda.  Run grub-setup /dev/sda.  Ran update-grub to let it create a 
-grub.cfg file.  So far, so good and checking everything, it all looks 
-great according to the instructions I have been able to find.  By the 
-way, I have done a lot of researching these past 2 days!  That's how I 
-came to find this mail list, but wanted to wait to finish my testing 
-before using it.
+> Sooo... 
+> 
+> * Will GRUB2 boot a linux system from RAID5 without a separate /boot partition?
 
-Rebooted the computer which gave me the Welcome to Grub, then the grub 
-rescue prompt.  I tried several things there without any success.  Here 
-are some of the things I checked.  Tried setting some things there, then 
-boot, but no luck.  Checked with the "set" command:
-prefix=(hd0,2)/boot/grub
-root=hd0,2
+This should work yes.
 
-All looks good so far.  Tried "boot", got error:  no loaded kernel
-Tried "insmod linux", got error:  out of partition (I think this might 
-be needed for the kernel with Zenwalk)
+> * Has anyone posted a HOWTO about that?  
+> 
+> I tried and failed to configure such a system.  I wouldn't mind being the first
+> to write such a HOWTO if I could get some handholding from this group :-)
 
-Did "ls", got (hd0) (hd0,1) (hd0,2) (hd0,3) (hd0,4)
-
-Used "qemu -hda /dev/sda" once which corrupted my sda2 partition, so did 
-a fresh install of Zenwalk.  Upsetting, but no harm, no foul.  Acted 
-like it was working, but things moved so fast, it was booting before I 
-could stop it.  I thought it just tested, but didn't boot.  That didn't 
-seem to be the case.  After the fresh install, used it again, but it 
-went right back to the "grub rescue>" prompt.
-
-Here's my provided grub.cfg:
-#
-# DO NOT EDIT THIS FILE
-#
-# It is automatically generated by /usr/local/sbin/update-grub using 
-templates
-# from /usr/local/etc/grub.d and settings from /usr/local/etc/default/grub
-#
-
-### BEGIN /usr/local/etc/grub.d/00_header ###
-set default=0
-set timeout=5
-set root=(hd0,2)
-terminal console
-### END /usr/local/etc/grub.d/00_header ###
-
-### BEGIN /usr/local/etc/grub.d/10_hurd ###
-### END /usr/local/etc/grub.d/10_hurd ###
-
-### BEGIN /usr/local/etc/grub.d/10_linux ###
-menuentry "GNU/Linux, linux 2.6.27.10" {
-	linux	(hd0,2)/boot/vmlinuz-2.6.27.10 root=/dev/sda2 ro
-}
-menuentry "GNU/Linux, linux 2.6.27.10 (single-user mode)" {
-	linux	(hd0,2)/boot/vmlinuz-2.6.27.10 root=/dev/sda2 ro single
-}
-### END /usr/local/etc/grub.d/10_linux ###
-================
-Only thing I added to try was the "insmod linux" in the upper part. 
-Here is my setup on the HD:
-sda1=swap
-sda2=/
-sda3=/home
-sda4
-
-My head hurts, so I might have left something out.  Just ask and I'll 
-try to supply it.  :-)
-
-Ok, thanks in advance.  Would love to figure this out and get it 
-working.  I'm sure it's just something small, something I'm overlooking, 
-but I'm just not seeing it.  After I get this running, I'll be writing a 
-small manual to include in the Zenwalk package I've built as well as 
-detailed instructions on our Wiki!!  ;-)
-
-Pat
+There shouldn't be anything special needed. Just make your RAID 5 and
+then do: grub-install "md0"
+in case /dev/md0 is your RAID5 and then GRUB2 gets installed onto every
+disk in the MBR.
 
 -- 
-        ---Zenwalk v5.4--Linux 2.6.27---
-         Registered Linux User #225206
-"Ever tried Zen computing?"  http://www.zenwalk.org
-
+Felix Zielcke
 
 
 
