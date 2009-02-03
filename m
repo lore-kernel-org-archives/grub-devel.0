@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LU4it-0000eJ-M7
-	for mharc-grub-devel@gnu.org; Mon, 02 Feb 2009 14:44:47 -0500
+	id 1LU9ny-0000Ti-Rq
+	for mharc-grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LU4is-0000eE-49
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 14:44:46 -0500
+	id 1LU9nw-0000TT-UM
+	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LU4ip-0000e2-Mc
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 14:44:44 -0500
-Received: from [199.232.76.173] (port=34280 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LU4ip-0000dz-IG
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 14:44:43 -0500
-Received: from mailout01.t-online.de ([194.25.134.80]:32888)
+	id 1LU9nv-0000TH-GI
+	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:20 -0500
+Received: from [199.232.76.173] (port=38924 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LU9nv-0000TE-BX
+	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:19 -0500
+Received: from makefile.in ([64.79.213.230]:53602)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LU4ip-00064s-6C
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 14:44:43 -0500
-Received: from fwd10.aul.t-online.de by mailout01.t-online.de with smtp 
-	id 1LU4il-0002pg-02; Mon, 02 Feb 2009 20:44:39 +0100
-Received: from [10.3.2.2]
-	(ZYi5ycZCwhyJZ26Qzb6GCOR8W-Z1g1mzbJTYGMPMcxdF2OLWAJ3LkndP0Xgj0ULQro@[217.235.193.25])
-	by fwd10.aul.t-online.de
-	with esmtp id 1LU4ia-27ReT20; Mon, 2 Feb 2009 20:44:28 +0100
-Message-ID: <49874D1D.6060804@t-online.de>
-Date: Mon, 02 Feb 2009 20:44:29 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	(envelope-from <bsd@makefile.in>) id 1LU9nu-0003qT-W8
+	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:19 -0500
+Received: from aquamarine.localnet (pool-96-233-17-111.bstnma.east.verizon.net
+	[96.233.17.111]) by makefile.in (Postfix) with ESMTP id CC31C417C4C4;
+	Mon,  2 Feb 2009 17:10:16 -0800 (PST)
+From: Bandan <bsd@makefile.in>
 To: grub-devel@gnu.org
-References: <498382E1.8020107@t-online.de>
-In-Reply-To: <498382E1.8020107@t-online.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Mon, 2 Feb 2009 20:10:14 -0500
+User-Agent: KMail/1.11.0 (Linux/2.6.28-gentoo; KDE/4.2.0; x86_64; ; )
+References: <200901291911.11791.bsd@makefile.in> <49825D1E.9020706@gmail.com>
+In-Reply-To: <49825D1E.9020706@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-ID: ZYi5ycZCwhyJZ26Qzb6GCOR8W-Z1g1mzbJTYGMPMcxdF2OLWAJ3LkndP0Xgj0ULQro
-X-TOI-MSGID: 5e2e89ba-f44f-40e7-b227-3e96ca101ee9
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Skip identical lines in hexdump
+Content-Disposition: inline
+Message-Id: <200902022010.14799.bsd@makefile.in>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: phcoder <phcoder@gmail.com>
+Subject: Re: Implementing commands from TODO  list
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,16 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Feb 2009 19:44:46 -0000
+X-List-Received-Date: Tue, 03 Feb 2009 01:10:21 -0000
 
-Christian Franke wrote:
-> This skips identical lines in hexdump output, like 'od' or 'xxd -a' 
-> also do.
+Hi!
 >
+> Uppermem is i386-bound. I propose more general format:
+> meminfo [-l] [-s VAR]
+Sounds good to me.
 
-Committed.
+> Which outputs total amount of memory.
+> If launched with -s VAR this value is stored to variable
+> If launched with -v it outputs complete memory map
+>
+So, would meminfo be the equivalent of displaymem that we had in grub-legacy 
+(with a few modifications) ? Is there any reason to change the command name 
+from displaymem to meminfo ?
 
-Christian
-
+Bandan
+ 
+-- 
+BSD
 
 
