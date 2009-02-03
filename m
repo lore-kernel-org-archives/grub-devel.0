@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LU9ny-0000Ti-Rq
-	for mharc-grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:22 -0500
+	id 1LULF6-0002wf-BL
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 08:23:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LU9nw-0000TT-UM
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:20 -0500
+	id 1LULF4-0002wW-32
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 08:23:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LU9nv-0000TH-GI
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:20 -0500
-Received: from [199.232.76.173] (port=38924 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LU9nv-0000TE-BX
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:19 -0500
-Received: from makefile.in ([64.79.213.230]:53602)
+	id 1LULF0-0002vw-Ho
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 08:23:05 -0500
+Received: from [199.232.76.173] (port=47800 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LULF0-0002vs-5J
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 08:23:02 -0500
+Received: from moutng.kundenserver.de ([212.227.17.10]:50743)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bsd@makefile.in>) id 1LU9nu-0003qT-W8
-	for grub-devel@gnu.org; Mon, 02 Feb 2009 20:10:19 -0500
-Received: from aquamarine.localnet (pool-96-233-17-111.bstnma.east.verizon.net
-	[96.233.17.111]) by makefile.in (Postfix) with ESMTP id CC31C417C4C4;
-	Mon,  2 Feb 2009 17:10:16 -0800 (PST)
-From: Bandan <bsd@makefile.in>
-To: grub-devel@gnu.org
-Date: Mon, 2 Feb 2009 20:10:14 -0500
-User-Agent: KMail/1.11.0 (Linux/2.6.28-gentoo; KDE/4.2.0; x86_64; ; )
-References: <200901291911.11791.bsd@makefile.in> <49825D1E.9020706@gmail.com>
-In-Reply-To: <49825D1E.9020706@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+	(envelope-from <fzielcke@z-51.de>) id 1LULEz-0006Ai-HT
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 08:23:01 -0500
+Received: from [85.180.57.4] (e180057004.adsl.alicedsl.de [85.180.57.4])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1LULEj05ii-0002yX; Tue, 03 Feb 2009 14:22:47 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1233518913.3440.19.camel@fz.local>
+References: <1233518913.3440.19.camel@fz.local>
+Content-Type: text/plain
+Date: Tue, 03 Feb 2009 14:22:45 +0100
+Message-Id: <1233667365.29668.4.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200902022010.14799.bsd@makefile.in>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: phcoder <phcoder@gmail.com>
-Subject: Re: Implementing commands from TODO  list
+X-Provags-ID: V01U2FsdGVkX1/e53WRVLsr1C+z7Mg00JxGHViXs0K7D4mfUH7
+	Wwn6g7ktZyZhBnBt5+8t2iGquxZZXXl51ScS8IA8c1Adpex2dh
+	KLqIW+vZZFLWaJT+wCSFNwfzJGS5dM+
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: compilation of grub-emu is currently broken
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,25 +45,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Feb 2009 01:10:21 -0000
+X-List-Received-Date: Tue, 03 Feb 2009 13:23:06 -0000
 
-Hi!
->
-> Uppermem is i386-bound. I propose more general format:
-> meminfo [-l] [-s VAR]
-Sounds good to me.
+Am Sonntag, den 01.02.2009, 21:08 +0100 schrieb Felix Zielcke:
+> grub_emu-normal_main.o: In function `grub_mod_init':
+> /home/fz/grub/grub2.svn/normal/main.c:623: undefined reference to `grub_menu_viewer_register'
+> grub_emu-normal_main.o: In function `grub_normal_execute':
+> /home/fz/grub/grub2.svn/normal/main.c:580: undefined reference to `grub_menu_viewer_show_menu'
 
-> Which outputs total amount of memory.
-> If launched with -s VAR this value is stored to variable
-> If launched with -v it outputs complete memory map
->
-So, would meminfo be the equivalent of displaymem that we had in grub-legacy 
-(with a few modifications) ? Is there any reason to change the command name 
-from displaymem to meminfo ?
+Fix commited.
 
-Bandan
- 
 -- 
-BSD
+Felix Zielcke
+
 
 
