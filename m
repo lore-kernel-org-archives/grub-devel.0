@@ -1,38 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LUW7p-0003cW-SV
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:21 -0500
+	id 1LUWjE-0006P4-4M
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 20:39:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LUW7o-0003bN-1u
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:20 -0500
+	id 1LUWjB-0006MG-Nc
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LUW7l-0003Z1-RE
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:19 -0500
-Received: from [199.232.76.173] (port=53628 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LUW7l-0003Yv-MX
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:17 -0500
-Received: from elasmtp-dupuy.atl.sa.earthlink.net ([209.86.89.62]:38187)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LUW7l-0008UF-7p
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:17 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-dupuy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LUW7i-00080x-Cd
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:14 -0500
-Message-ID: <4988E948.9050407@earthlink.net>
-Date: Tue, 03 Feb 2009 20:03:04 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.18 (X11/20081105)
-MIME-Version: 1.0
+	id 1LUWj8-0006KU-5b
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:56 -0500
+Received: from [199.232.76.173] (port=60284 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LUWj7-0006KO-Uw
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:53 -0500
+Received: from gateway01.websitewelcome.com ([69.56.216.19]:42677)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LUWj7-0002cl-FI
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:53 -0500
+Received: (qmail 19773 invoked from network); 4 Feb 2009 02:02:28 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway01.websitewelcome.com with SMTP; 4 Feb 2009 02:02:28 -0000
+Received: from [67.185.177.95] (port=45121 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LUWit-0007zF-Rx; Tue, 03 Feb 2009 19:38:40 -0600
+Date: Tue, 3 Feb 2009 17:38:41 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090203173841.2ecb29b1@gibibit.com>
+In-Reply-To: <4988E948.9050407@earthlink.net>
 References: <4988A7A0.4000206@earthlink.net>
 	<1233693981.3434.10.camel@fz.local>
-In-Reply-To: <1233693981.3434.10.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48f4eef5111f70f5f5e6f98a84ef037266795b3f24a9f74b7f350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+	<4988E948.9050407@earthlink.net>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/e=3hHhrlBSiHTHLi1DvbFA6";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: magicpage91@earthlink.net
 Subject: Re: Grub2 background images
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,113 +54,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Feb 2009 01:00:20 -0000
+X-List-Received-Date: Wed, 04 Feb 2009 01:38:58 -0000
 
-Felix Zielcke wrote:
-> Am Dienstag, den 03.02.2009, 15:22 -0500 schrieb BandiPat:
-> 
->> Now on to my questions.  I have built the new svn as a Zenwalk package. 
->>   When updating Grub2 with new versions, is it advisable to run 
->> grub-install again, so that new or revised files get copied to your 
->> /boot/grub directory or is just upgrading all that is necessary for 
->> grub2 to take advantage of the new stuff?
-> 
-> Yes you need to run grub-install to really update it.
-> 
->> Next, I followed your instructions Felix, but am still not able to get a 
->> background image to display.  I will include my grub.cfg, so you guys 
->> might look at that.  Thanks again for all the help!  Since switching 
->> over to Grub2, it has been stable & reliable with my XFS partitions. 
->> I'm actually thinking it might be a good time for you guys to release 
->> another version.  1.97 would be good, but I honestly think 2.0beta1 is 
->> obtainable.  It's a good program.
-> 
-> There was already some talk about releasing 1.97 but it has stopped.
-> 
->> grub.cfg follows:
-> 
-> Your config is generated without the graphical terminal stuff.
-> It should look like this:
-> 
+--Sig_/e=3hHhrlBSiHTHLi1DvbFA6
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, 03 Feb 2009 20:03:04 -0500
+BandiPat <magicpage91@earthlink.net> wrote:
+
+> Here is my new grub.cfg file:
+...
+> ### BEGIN /usr/etc/grub.d/00_header ###
+> set default=3D0
+> set timeout=3D10
 > if loadfont /usr/share/grub/ascii.pf2 ; then
->   set gfxmode=640x480
->   insmod gfxterm
->   insmod vbe
->   terminal_output gfxterm
+>    set gfxmode=3D640x480
+>    insmod gfxterm
+>    insmod vbe
+>    terminal_output gfxterm
 > fi
 > insmod png
-> backgroung_image /boot/grub/ZenGrub.png
-> 
-===========
-Ok, it's getting better!  I can see the changes made with the above code 
-you gave me, but I can still not get a background image to display.  I 
-even reduced a picture down to 640x480-256 to see if maybe the picture 
-was too large.  Can I change the size from 640x480 to say 800x600 or 
-1024x768 for the gfxterm?
+> backgroung_image /boot/grub/Zen-splash.png
 
-Here is my new grub.cfg file:
-#
-# DO NOT EDIT THIS FILE
-#
-# It is automatically generated by /usr/sbin/grub-mkconfig using templates
-# from  and settings from /usr/etc/default/grub
-#
+^^^ 'backgroung_image' -> 'background_image'
+I think that is your problem.  Also, you can try executing
+'background_image' from the command line to see if it works that way,
+if you're having trouble.
 
-### BEGIN /usr/etc/grub.d/00_header ###
-set default=0
-set timeout=10
-if loadfont /usr/share/grub/ascii.pf2 ; then
-   set gfxmode=640x480
-   insmod gfxterm
-   insmod vbe
-   terminal_output gfxterm
-fi
-insmod png
-backgroung_image /boot/grub/Zen-splash.png
-terminal console
-### END /usr/etc/grub.d/00_header ###
+Regards,
+Colin
 
-### BEGIN /usr/etc/grub.d/10_freebsd ###
-### END /usr/etc/grub.d/10_freebsd ###
+--Sig_/e=3hHhrlBSiHTHLi1DvbFA6
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
-### BEGIN /usr/etc/grub.d/10_hurd ###
-### END /usr/etc/grub.d/10_hurd ###
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
-### BEGIN /usr/etc/grub.d/10_linux ###
-menuentry "GNU/Linux, Zenwalk 6.0" {
-         set root=(hd0,2)
-         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
-         linux   /boot/vmlinuz root=/dev/sda2 ro splash=silent vga=794
-		initrd (hd0,2)/boot/initrd.splash
-}
+iEYEARECAAYFAkmI8aQACgkQokx8fzcGbYcoBwCfUP1rfP0fxJ+ObluwPl/Fa059
+ztEAn2ENTlkY7aitOeQBgQjNtAJ7NeWL
+=Go2Q
+-----END PGP SIGNATURE-----
 
-menuentry "GNU/Linux, Zenwalk Text" {
-         set root=(hd0,2)
-         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
-         linux   /boot/vmlinuz root=/dev/sda2 3 ro splash=silent vga=794
-		initrd (hd0,2)/boot/initrd.splash
-}
-
-menuentry "Memory Test (memtest86+)" {
-		set root=(hd0,2)
-		linux (hd0,2)/boot/memtest86+-1.70.bin
-}
-
-menuentry "GNU/Linux, Linux 2.6.28.2 (single-user mode)" {
-         set root=(hd0,2)
-         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
-         linux   /boot/vmlinuz root=/dev/sda2 ro single
-}
-### END /usr/etc/grub.d/10_linux ###
-
-### BEGIN /usr/etc/grub.d/30_os-prober ###
-### END /usr/etc/grub.d/30_os-prober ###
-
-### BEGIN /usr/etc/grub.d/40_custom ###
-# This file is an example on how to add custom entries
-### END /usr/etc/grub.d/40_custom ###
-
-Thanks as always,
-Pat
+--Sig_/e=3hHhrlBSiHTHLi1DvbFA6--
 
 
