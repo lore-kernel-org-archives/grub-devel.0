@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LUkRl-00060Q-2x
-	for mharc-grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:53 -0500
+	id 1LUkfj-0007yz-C6
+	for mharc-grub-devel@gnu.org; Wed, 04 Feb 2009 11:32:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LUkRi-0005zT-Or
-	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:50 -0500
+	id 1LUkfh-0007yG-JN
+	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:32:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LUkRh-0005yj-1E
-	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:50 -0500
-Received: from [199.232.76.173] (port=35458 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LUkRg-0005yc-Mx
-	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:48 -0500
-Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65]:35451)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LUkRg-0006mw-Bd
-	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:48 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-kukur.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LUkRf-0003tV-Rt
-	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:17:47 -0500
-Message-ID: <4989C059.4020402@earthlink.net>
-Date: Wed, 04 Feb 2009 11:20:41 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
-MIME-Version: 1.0
+	id 1LUkff-0007x5-Na
+	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:32:17 -0500
+Received: from [199.232.76.173] (port=38977 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LUkff-0007wv-JG
+	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:32:15 -0500
+Received: from c60.cesmail.net ([216.154.195.49]:41273)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LUkff-0000oU-0N
+	for grub-devel@gnu.org; Wed, 04 Feb 2009 11:32:15 -0500
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 04 Feb 2009 11:32:12 -0500
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 6945434C6A
+	for <grub-devel@gnu.org>; Wed,  4 Feb 2009 11:47:59 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4988A7A0.4000206@earthlink.net>	<1233693981.3434.10.camel@fz.local>	<4988E948.9050407@earthlink.net>
-	<20090203173841.2ecb29b1@gibibit.com>
-In-Reply-To: <20090203173841.2ecb29b1@gibibit.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <498983B3.8090904@gmail.com>
+References: <498983B3.8090904@gmail.com>
+Content-Type: text/plain
+Date: Wed, 04 Feb 2009 11:32:09 -0500
+Message-Id: <1233765129.2487.10.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
 Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48f629e8a13aef42016cd47462e531f2077510c956a98deb90350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: Grub2 background images
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Remove trailing space from FAT label
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,44 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Feb 2009 16:17:51 -0000
+X-List-Received-Date: Wed, 04 Feb 2009 16:32:17 -0000
 
-Colin D Bennett wrote:
-> On Tue, 03 Feb 2009 20:03:04 -0500
-> BandiPat <magicpage91@earthlink.net> wrote:
-> 
->> Here is my new grub.cfg file:
-> ...
->> ### BEGIN /usr/etc/grub.d/00_header ###
->> set default=0
->> set timeout=10
->> if loadfont /usr/share/grub/ascii.pf2 ; then
->>    set gfxmode=640x480
->>    insmod gfxterm
->>    insmod vbe
->>    terminal_output gfxterm
->> fi
->> insmod png
->> backgroung_image /boot/grub/Zen-splash.png
-> 
-> ^^^ 'backgroung_image' -> 'background_image'
-> I think that is your problem.  Also, you can try executing
-> 'background_image' from the command line to see if it works that way,
-> if you're having trouble.
-> 
-> Regards,
-> Colin
-> 
-> 
-> ------------------------------------------------------------------------
-Thanks Colin,
-This gave me the last little bit of info I needed to get this working! 
-Thanks very much for everyone's help & patience.  Grub2 rocks!  Now all 
-I have to do is convince the head guys for Slackware and Zenwalk to 
-switch over.  I have a snapshot of the screen, but didn't know if this 
-list allowed attachments.
+On Wed, 2009-02-04 at 13:01 +0100, phcoder wrote:
+> Hello. Here is the patch to remove trailing spaces from FAT label. These 
+> spaces generally aren't considiered to be part of label
 
+Suppose the label is "DOS \0DDDDDDDD", then your algorithm will fail to
+strip the final space, as it would iterate past the binary null.  I
+don't know if it can happen, but I guess it's better to be prepared.
+
+Also, please see how ordinary 8.3 filenames are handled.  Look for "8.3"
+in fs/fat.c.  grub_isspace() is used to check for spaces.  Binary nulls
+and spaces terminate the name.  There may be no spaces anywhere in the
+name.
+
+Perhaps we could use the same mechanism for the label except that no "."
+is added.
+
+-- 
 Regards,
-Pat
+Pavel Roskin
 
 
