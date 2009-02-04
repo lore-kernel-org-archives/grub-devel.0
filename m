@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LUTPD-0005fu-Eo
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 17:06:07 -0500
+	id 1LUW7p-0003cW-SV
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LUTPB-0005dR-QT
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 17:06:05 -0500
+	id 1LUW7o-0003bN-1u
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LUTPB-0005cV-Cp
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 17:06:05 -0500
-Received: from [199.232.76.173] (port=36861 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LUTPB-0005cB-0W
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 17:06:05 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:44193)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LUTPA-00043H-GV
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 17:06:04 -0500
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 03 Feb 2009 17:06:04 -0500
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 0561034C6A
-	for <grub-devel@gnu.org>; Tue,  3 Feb 2009 17:21:43 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	id 1LUW7l-0003Z1-RE
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:19 -0500
+Received: from [199.232.76.173] (port=53628 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LUW7l-0003Yv-MX
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:17 -0500
+Received: from elasmtp-dupuy.atl.sa.earthlink.net ([209.86.89.62]:38187)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <magicpage91@earthlink.net>) id 1LUW7l-0008UF-7p
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:17 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-dupuy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LUW7i-00080x-Cd
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:00:14 -0500
+Message-ID: <4988E948.9050407@earthlink.net>
+Date: Tue, 03 Feb 2009 20:03:04 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.18 (X11/20081105)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4988B758.5060408@gmail.com>
-References: <4988B758.5060408@gmail.com>
-Content-Type: text/plain
-Date: Tue, 03 Feb 2009 17:06:00 -0500
-Message-Id: <1233698760.17258.5.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.3 (2.24.3-1.fc10) 
+References: <4988A7A0.4000206@earthlink.net>
+	<1233693981.3434.10.camel@fz.local>
+In-Reply-To: <1233693981.3434.10.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [Bugfix] Hang on new mac laptops
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48f4eef5111f70f5f5e6f98a84ef037266795b3f24a9f74b7f350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Grub2 background images
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,24 +46,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Feb 2009 22:06:06 -0000
+X-List-Received-Date: Wed, 04 Feb 2009 01:00:20 -0000
 
-On Tue, 2009-02-03 at 22:30 +0100, phcoder wrote:
-> -      status = efi_call_3 (b->wait_for_event, 1, &(i->wait_for_key), 
-> &index);
-> +      /*      status = efi_call_3 (b->wait_for_event, 1, 
-> &(i->wait_for_key), &index);
->         if (status != GRUB_EFI_SUCCESS)
-> -        return -1;
-> +        return -1;*/
-> +      grub_millisleep (10);
+Felix Zielcke wrote:
+> Am Dienstag, den 03.02.2009, 15:22 -0500 schrieb BandiPat:
+> 
+>> Now on to my questions.  I have built the new svn as a Zenwalk package. 
+>>   When updating Grub2 with new versions, is it advisable to run 
+>> grub-install again, so that new or revised files get copied to your 
+>> /boot/grub directory or is just upgrading all that is necessary for 
+>> grub2 to take advantage of the new stuff?
+> 
+> Yes you need to run grub-install to really update it.
+> 
+>> Next, I followed your instructions Felix, but am still not able to get a 
+>> background image to display.  I will include my grub.cfg, so you guys 
+>> might look at that.  Thanks again for all the help!  Since switching 
+>> over to Grub2, it has been stable & reliable with my XFS partitions. 
+>> I'm actually thinking it might be a good time for you guys to release 
+>> another version.  1.97 would be good, but I honestly think 2.0beta1 is 
+>> obtainable.  It's a good program.
+> 
+> There was already some talk about releasing 1.97 but it has stopped.
+> 
+>> grub.cfg follows:
+> 
+> Your config is generated without the graphical terminal stuff.
+> It should look like this:
+> 
+> if loadfont /usr/share/grub/ascii.pf2 ; then
+>   set gfxmode=640x480
+>   insmod gfxterm
+>   insmod vbe
+>   terminal_output gfxterm
+> fi
+> insmod png
+> backgroung_image /boot/grub/ZenGrub.png
+> 
+===========
+Ok, it's getting better!  I can see the changes made with the above code 
+you gave me, but I can still not get a background image to display.  I 
+even reduced a picture down to 640x480-256 to see if maybe the picture 
+was too large.  Can I change the size from 640x480 to say 800x600 or 
+1024x768 for the gfxterm?
 
-Please don't leave commented out code.  If you want a comment to be
-there, you can write something.  If you want to preserve the file
-history, Subversion does it already.
+Here is my new grub.cfg file:
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by /usr/sbin/grub-mkconfig using templates
+# from  and settings from /usr/etc/default/grub
+#
 
--- 
-Regards,
-Pavel Roskin
+### BEGIN /usr/etc/grub.d/00_header ###
+set default=0
+set timeout=10
+if loadfont /usr/share/grub/ascii.pf2 ; then
+   set gfxmode=640x480
+   insmod gfxterm
+   insmod vbe
+   terminal_output gfxterm
+fi
+insmod png
+backgroung_image /boot/grub/Zen-splash.png
+terminal console
+### END /usr/etc/grub.d/00_header ###
+
+### BEGIN /usr/etc/grub.d/10_freebsd ###
+### END /usr/etc/grub.d/10_freebsd ###
+
+### BEGIN /usr/etc/grub.d/10_hurd ###
+### END /usr/etc/grub.d/10_hurd ###
+
+### BEGIN /usr/etc/grub.d/10_linux ###
+menuentry "GNU/Linux, Zenwalk 6.0" {
+         set root=(hd0,2)
+         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
+         linux   /boot/vmlinuz root=/dev/sda2 ro splash=silent vga=794
+		initrd (hd0,2)/boot/initrd.splash
+}
+
+menuentry "GNU/Linux, Zenwalk Text" {
+         set root=(hd0,2)
+         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
+         linux   /boot/vmlinuz root=/dev/sda2 3 ro splash=silent vga=794
+		initrd (hd0,2)/boot/initrd.splash
+}
+
+menuentry "Memory Test (memtest86+)" {
+		set root=(hd0,2)
+		linux (hd0,2)/boot/memtest86+-1.70.bin
+}
+
+menuentry "GNU/Linux, Linux 2.6.28.2 (single-user mode)" {
+         set root=(hd0,2)
+         search --fs-uuid --set aa0d3fde-d609-45b8-9af9-081d159768ef
+         linux   /boot/vmlinuz root=/dev/sda2 ro single
+}
+### END /usr/etc/grub.d/10_linux ###
+
+### BEGIN /usr/etc/grub.d/30_os-prober ###
+### END /usr/etc/grub.d/30_os-prober ###
+
+### BEGIN /usr/etc/grub.d/40_custom ###
+# This file is an example on how to add custom entries
+### END /usr/etc/grub.d/40_custom ###
+
+Thanks as always,
+Pat
 
 
