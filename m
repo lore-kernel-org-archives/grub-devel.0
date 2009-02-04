@@ -1,47 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LUWjE-0006P4-4M
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 20:39:00 -0500
+	id 1LUXCF-0007QL-Cv
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2009 21:08:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LUWjB-0006MG-Nc
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:57 -0500
+	id 1LUXCD-0007Pp-9h
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 21:08:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LUWj8-0006KU-5b
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:56 -0500
-Received: from [199.232.76.173] (port=60284 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LUWj7-0006KO-Uw
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:53 -0500
-Received: from gateway01.websitewelcome.com ([69.56.216.19]:42677)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LUWj7-0002cl-FI
-	for grub-devel@gnu.org; Tue, 03 Feb 2009 20:38:53 -0500
-Received: (qmail 19773 invoked from network); 4 Feb 2009 02:02:28 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway01.websitewelcome.com with SMTP; 4 Feb 2009 02:02:28 -0000
-Received: from [67.185.177.95] (port=45121 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LUWit-0007zF-Rx; Tue, 03 Feb 2009 19:38:40 -0600
-Date: Tue, 3 Feb 2009 17:38:41 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090203173841.2ecb29b1@gibibit.com>
-In-Reply-To: <4988E948.9050407@earthlink.net>
-References: <4988A7A0.4000206@earthlink.net>
-	<1233693981.3434.10.camel@fz.local>
-	<4988E948.9050407@earthlink.net>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/e=3hHhrlBSiHTHLi1DvbFA6";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: magicpage91@earthlink.net
-Subject: Re: Grub2 background images
+	id 1LUXCB-0007OU-RU
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 21:08:56 -0500
+Received: from [199.232.76.173] (port=36729 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LUXCB-0007O9-L1
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 21:08:55 -0500
+Received: from mail-qy0-f17.google.com ([209.85.221.17]:39996)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <deshpande.varun@gmail.com>) id 1LUXCB-0004G3-8n
+	for grub-devel@gnu.org; Tue, 03 Feb 2009 21:08:55 -0500
+Received: by qyk10 with SMTP id 10so3255583qyk.18
+	for <grub-devel@gnu.org>; Tue, 03 Feb 2009 18:08:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=g49nNgXRgpFB+FNohqShUh0O1GAANSQJHrsYRnE34Yk=;
+	b=Y5yDo//2GXhMHLCwZ62NdHGjaArDV2YOd0Xlf6bjrbwW4dEaHin0QUGTMX6YsSq6rx
+	mqO6e+pTWGVBT8WRvMiynxX9I28IQzSekKlHHf/OE3l5aQ0wfNtM3uL8rYGKwbK1HVBK
+	1eixdozXdNGwgYIrUfSQs+C38RH53u8S7aaqA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=nKBnc6nD9qThQTcNnlewjwxgrCFaSfvF5X3cIpRtqfYhUJvBlehbMnu39muNXS+4Um
+	DGpoqvBvFqiEfb0Fi6J9oaAcRQTR2gDJVQ/Kj//xJgAE1cMq7d8LDynl8zE576Lf672b
+	wEqgAR7smk2qzIrC8f5HrMaatfTEdmBOn1ezQ=
+Received: by 10.214.113.16 with SMTP id l16mr959837qac.340.1233713333138;
+	Tue, 03 Feb 2009 18:08:53 -0800 (PST)
+Received: from ?172.16.3.196? ([125.18.111.194])
+	by mx.google.com with ESMTPS id 6sm713949qwd.54.2009.02.03.18.08.24
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 03 Feb 2009 18:08:52 -0800 (PST)
+Message-ID: <4988F880.8090802@gmail.com>
+Date: Wed, 04 Feb 2009 07:38:00 +0530
+From: Varun Deshpande <deshpande.varun@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Internationalization 
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,49 +58,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Feb 2009 01:38:58 -0000
+X-List-Received-Date: Wed, 04 Feb 2009 02:08:58 -0000
 
---Sig_/e=3hHhrlBSiHTHLi1DvbFA6
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+hi
+while going through todo list i came across Internationalization.
+http://grub.enbug.org/AboutInternationalization
+I would like to do translation or coding for indic languages. As i am 
+very new so can someone guide me for this.
 
-On Tue, 03 Feb 2009 20:03:04 -0500
-BandiPat <magicpage91@earthlink.net> wrote:
 
-> Here is my new grub.cfg file:
-...
-> ### BEGIN /usr/etc/grub.d/00_header ###
-> set default=3D0
-> set timeout=3D10
-> if loadfont /usr/share/grub/ascii.pf2 ; then
->    set gfxmode=3D640x480
->    insmod gfxterm
->    insmod vbe
->    terminal_output gfxterm
-> fi
-> insmod png
-> backgroung_image /boot/grub/Zen-splash.png
-
-^^^ 'backgroung_image' -> 'background_image'
-I think that is your problem.  Also, you can try executing
-'background_image' from the command line to see if it works that way,
-if you're having trouble.
-
-Regards,
-Colin
-
---Sig_/e=3hHhrlBSiHTHLi1DvbFA6
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmI8aQACgkQokx8fzcGbYcoBwCfUP1rfP0fxJ+ObluwPl/Fa059
-ztEAn2ENTlkY7aitOeQBgQjNtAJ7NeWL
-=Go2Q
------END PGP SIGNATURE-----
-
---Sig_/e=3hHhrlBSiHTHLi1DvbFA6--
 
 
