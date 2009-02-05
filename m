@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LV8zp-00077n-Ej
-	for mharc-grub-devel@gnu.org; Thu, 05 Feb 2009 13:30:41 -0500
+	id 1LVAgh-0000Wu-Gb
+	for mharc-grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LV8zn-00077W-RG
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 13:30:39 -0500
+	id 1LVAgf-0000W4-W0
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LV8zm-00077I-9N
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 13:30:39 -0500
-Received: from [199.232.76.173] (port=56923 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LV8zm-00077F-4t
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 13:30:38 -0500
-Received: from mta-out.inet.fi ([195.156.147.13]:34485 helo=jenni1.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1LV8zl-0006kz-RO
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 13:30:38 -0500
-Received: from [192.168.1.102] (84.248.105.254) by jenni1.inet.fi (8.5.014)
-	id 48FC59C704AC0806 for grub-devel@gnu.org;
-	Thu, 5 Feb 2009 20:30:31 +0200
-Message-ID: <498B3047.2050109@nic.fi>
-Date: Thu, 05 Feb 2009 20:30:31 +0200
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
-MIME-Version: 1.0
+	id 1LVAge-0000Ud-Cj
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:01 -0500
+Received: from [199.232.76.173] (port=41763 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVAge-0000UB-3H
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:00 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:59939
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1LVAgd-00052S-LR
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:18:59 -0500
+Received: from pinux (240.60.221.87.dynamic.jazztel.es [87.221.60.240])
+	by mail.pina.cat (Postfix) with ESMTP id 7C304288F300B
+	for <grub-devel@gnu.org>; Thu,  5 Feb 2009 21:18:56 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id F29A7759D; Thu,  5 Feb 2009 21:18:54 +0100 (CET)
+Date: Thu, 5 Feb 2009 21:18:54 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <498B2850.1090008@gmail.com>
-In-Reply-To: <498B2850.1090008@gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
+Message-ID: <20090205201854.GA7629@pina.cat>
+References: <4988F880.8090802@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4988F880.8090802@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [Bugfix] vbetest doesn't return to text mode
+Subject: Re: Internationalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,19 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Feb 2009 18:30:40 -0000
+X-List-Received-Date: Thu, 05 Feb 2009 20:19:02 -0000
 
-phcoder wrote:
-> Hello. In text mode bits_per_pixel isn't set. Because of it
-> grub_vbe_set_video_mode refuses to go back to text mode after vbetest
-> command. Here is a bugfix
 
-Thanks for the report that there was a problem.
+Hello,
 
-I didn't like the hackishm in that patch so I rewrote that part of the
-code so it can also handle text modes.
+On Feb/04/2009, Varun Deshpande wrote:
 
-Thanks,
-Vesa J=E4=E4skel=E4inen
+> while going through todo list i came across Internationalization.
+> http://grub.enbug.org/AboutInternationalization I would like to do
+> translation or coding for indic languages. As i am  very new so can
+> someone guide me for this.
+
+Last month I did some work. For example:
+http://lists.gnu.org/archive/html/grub-devel/2009-01/msg00118.html
+
+You will see some threads and patches.
+
+It's a full implementation of gettext, as example one string is
+translating. Work to do: the compilation part (generate the .pot, .po,
+generate the .mo, etc.). 
+
+If you have knnowledge about autotools please, feel free (I can give
+some help about "what has to do", but I have had no time to implement
+and I'm not familiar on it).
+
+Even, the scripts in Bash are translated (well, some strings, as
+example, after comiting the infrastructure I will add the tranlsation to
+other parts...)
+
+Cheers,
+
+-- 
+Carles Pina i Estany		GPG id: 0x17756391
+	http://pinux.info
 
 
