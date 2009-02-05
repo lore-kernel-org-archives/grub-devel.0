@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVAgh-0000Wu-Gb
-	for mharc-grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:03 -0500
+	id 1LVB0O-0006DE-7w
+	for mharc-grub-devel@gnu.org; Thu, 05 Feb 2009 15:39:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVAgf-0000W4-W0
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:02 -0500
+	id 1LVB0M-0006CW-Gw
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:39:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVAge-0000Ud-Cj
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:01 -0500
-Received: from [199.232.76.173] (port=41763 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVAge-0000UB-3H
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:19:00 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:59939
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1LVAgd-00052S-LR
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:18:59 -0500
-Received: from pinux (240.60.221.87.dynamic.jazztel.es [87.221.60.240])
-	by mail.pina.cat (Postfix) with ESMTP id 7C304288F300B
-	for <grub-devel@gnu.org>; Thu,  5 Feb 2009 21:18:56 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id F29A7759D; Thu,  5 Feb 2009 21:18:54 +0100 (CET)
-Date: Thu, 5 Feb 2009 21:18:54 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1LVB0K-0006Bb-9Z
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:39:21 -0500
+Received: from [199.232.76.173] (port=39262 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVB0K-0006BM-2b
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:39:20 -0500
+Received: from moutng.kundenserver.de ([212.227.126.171]:57764)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LVB0J-0007Y4-Hu
+	for grub-devel@gnu.org; Thu, 05 Feb 2009 15:39:19 -0500
+Received: from [85.180.12.6] (e180012006.adsl.alicedsl.de [85.180.12.6])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1LVB0I1WUN-0002oP; Thu, 05 Feb 2009 21:39:18 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090205201854.GA7629@pina.cat>
-References: <4988F880.8090802@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4988F880.8090802@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Internationalization
+Content-Type: text/plain
+Date: Thu, 05 Feb 2009 21:39:20 +0100
+Message-Id: <1233866360.3426.31.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+j03TPootM1epmKi6oCtO1ZfA1jkP/yG5yo2N
+	99A9VGjsiTMzfwbogbZ+FE3FruMrqEY8jczECblfqITy+XYcbY
+	ZuQ7xArNdBjeafPyBdbikIIl6+Z1C0i
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,39 +43,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Feb 2009 20:19:02 -0000
+X-List-Received-Date: Thu, 05 Feb 2009 20:39:22 -0000
 
+Here's a little patch to check if
+bpb.version_specific.fat12_or_fat16.fstype or
+bpb.version_specific.fat32.fstype has the string FAT12/FAT16/FAT32
+As can be seen on [0] and [1] Dell PCs have a small FAT partition
+containing some utilities.
+It seems like mkfs.ext2 isn't always clearing the first 512 bytes.
+Good for us is that fstype is set to .AT16 on these Dell partitions, so
+it can be easily avoided.
+Are there any objections?
 
-Hello,
-
-On Feb/04/2009, Varun Deshpande wrote:
-
-> while going through todo list i came across Internationalization.
-> http://grub.enbug.org/AboutInternationalization I would like to do
-> translation or coding for indic languages. As i am  very new so can
-> someone guide me for this.
-
-Last month I did some work. For example:
-http://lists.gnu.org/archive/html/grub-devel/2009-01/msg00118.html
-
-You will see some threads and patches.
-
-It's a full implementation of gettext, as example one string is
-translating. Work to do: the compilation part (generate the .pot, .po,
-generate the .mo, etc.). 
-
-If you have knnowledge about autotools please, feel free (I can give
-some help about "what has to do", but I have had no time to implement
-and I'm not familiar on it).
-
-Even, the scripts in Bash are translated (well, some strings, as
-example, after comiting the infrastructure I will add the tranlsation to
-other parts...)
-
-Cheers,
-
+[0] http://bugs.debian.org/514263
+[1] http://bugs.debian.org/505137
 -- 
-Carles Pina i Estany		GPG id: 0x17756391
-	http://pinux.info
+Felix Zielcke
+
 
 
