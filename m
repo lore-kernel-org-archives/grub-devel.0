@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVVUG-0004eN-M0
-	for mharc-grub-devel@gnu.org; Fri, 06 Feb 2009 13:31:36 -0500
+	id 1LVXYT-0003m8-HZ
+	for mharc-grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVVUE-0004dn-94
-	for grub-devel@gnu.org; Fri, 06 Feb 2009 13:31:34 -0500
+	id 1LVXYR-0003lr-I1
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVVUC-0004dW-Qi
-	for grub-devel@gnu.org; Fri, 06 Feb 2009 13:31:33 -0500
-Received: from [199.232.76.173] (port=36938 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVVUC-0004dT-LL
-	for grub-devel@gnu.org; Fri, 06 Feb 2009 13:31:32 -0500
-Received: from fg-out-1718.google.com ([72.14.220.152]:13508)
+	id 1LVXYQ-0003lO-1j
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:03 -0500
+Received: from [199.232.76.173] (port=36931 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVXYP-0003lL-To
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:01 -0500
+Received: from elasmtp-curtail.atl.sa.earthlink.net ([209.86.89.64]:58346)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LVVUC-0000wf-8Y
-	for grub-devel@gnu.org; Fri, 06 Feb 2009 13:31:32 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so633646fgb.30
-	for <grub-devel@gnu.org>; Fri, 06 Feb 2009 10:31:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=TXurqKb9kPkrAwAmu0T0cGKQf0IvhUBOmu1eBXg2NDk=;
-	b=Auv0IG0HPcbMz79cFxHsl1e9Rn2CHrohws1Jt/UqEfqyb6ToF1CzXQ4I2hENjCduR9
-	v2aCkzeCvK8bJdnBtlXwdFqM5dDTmen6BF1D8B7b2qhw3Xs2nTMLGIMdOTakelep20NI
-	F9sHuudoBZ4JpyquuBjafyxryTt5ers/WzGFc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=jrewVOO3lH5Bn/94uBUczrDmj4j3myR/qulYDPbq5lWvoUGyA4TT+AIa/OZPqVXsGA
-	aYgQRKEKQp24B++BVuEW6Fp0WdzHUe7hsuR6H6+F0lAnxVn4P9Bkso5Jkf9i3RVL/bFg
-	h/9BzhkmP6qiaGU08Ix7WseT+3A/OpRjhDbaY=
-Received: by 10.86.59.18 with SMTP id h18mr965497fga.5.1233945089392;
-	Fri, 06 Feb 2009 10:31:29 -0800 (PST)
-Received: from ?192.168.1.25? (196-234.62-81.cust.bluewin.ch [81.62.234.196])
-	by mx.google.com with ESMTPS id
-	e20sm3617973fga.46.2009.02.06.10.31.28
-	(version=SSLv3 cipher=RC4-MD5); Fri, 06 Feb 2009 10:31:28 -0800 (PST)
-Message-ID: <498C81FF.9000101@gmail.com>
-Date: Fri, 06 Feb 2009 19:31:27 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <magicpage91@earthlink.net>) id 1LVXYP-0005Ev-K7
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:01 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-curtail.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LVXYO-0004KK-F9
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 15:44:00 -0500
+Message-ID: <498CA1D8.5040201@earthlink.net>
+Date: Fri, 06 Feb 2009 15:47:20 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1233866360.3426.31.camel@fz.local> <498BD389.60902@gmail.com>
-	<1233935204.3420.3.camel@fz.local>
-In-Reply-To: <1233935204.3420.3.camel@fz.local>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+To: Grub2 Development <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48c253779723541a08b58b7accc0eb1b0a8a4b8a4ee4b2abb2350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Zenwalk WIKI page for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,37 +43,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Feb 2009 18:31:34 -0000
+X-List-Received-Date: Fri, 06 Feb 2009 20:44:03 -0000
 
-Currently GRUB tries first the filesystem which was loaded at last. If 
-you do
-rmmod ext2
-insmod ext2
-then ext2 will be probed first. If we want reliable ordering we need 
-priority field.
-Thanks
-Vladimir 'phcoder' Serbinenko
+OK, you guys, I've attempted to add a wiki page that gives 
+instructions/tutorial for installing Grub2, using it to either replace 
+LILO or Grub Legacy.  Please, if you have time, run an eye over it to 
+see if I have left anything out or given wrong instructions.  I would be 
+happy, also, if you felt it was written well enough, to point any users 
+needing help getting their Grub2 running.
 
-Felix Zielcke wrote:
-> Am Freitag, den 06.02.2009, 07:07 +0100 schrieb phcoder:
->> If I understood you correctly you propose to use partition table 
->> information to determine filesystem. I'm personally against it. First of 
->> all it isn't portable - it probably wouldn't work on GPT. Second if you 
->> just do mkfs.* <device> the partition type isn't changed. Linux ignores 
->> partition type and so if your patch is applied there will be many bug 
->> reports like "hey, *FS isn't detected". Finally sometimes you 
->> intentionally change partition type in the technics like partition 
->> hiding. IMO the correct solution to this problem is to make sure that 
->> fat and ntfs are probed at last. Should we add a priority field for this?
-> No I don't want to check the partition type.
-> FAT partitions normally have the string FAT12/FAT16/FAT32 at the
-> beginning of 512 bytes of the partition. But these DELL FAT partions
-> have there the string .AT16 so it would be a solution for the Debian bug
-> report we got.
-> But yes the best would be to probe for FAT at last but I don't know how
-> to change the order, in fs.lst FAT is listed after ext2 but it seems
-> that FAT is checked before ext2.
-> 
+Thanks for a great program and keep up the good work.  I'll also thank 
+you again for your help & patience in giving me instructions.
+
+Regards,
+Pat
+
+Here is the link:
+http://wiki.zenwalk.org/index.php?title=Welcome_to_GRUB2--replacing_Grub_legacy_or_LILO_with_GRUB2
+
+
+-- 
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
+
 
 
 
