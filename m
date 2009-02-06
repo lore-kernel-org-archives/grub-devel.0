@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVD7K-000582-GZ
-	for mharc-grub-devel@gnu.org; Thu, 05 Feb 2009 17:54:42 -0500
+	id 1LVRHo-0001ee-BT
+	for mharc-grub-devel@gnu.org; Fri, 06 Feb 2009 09:02:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVD7I-00054S-1j
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 17:54:40 -0500
+	id 1LVJrs-0004pf-CN
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 01:07:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVD7E-0004yb-EH
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 17:54:39 -0500
-Received: from [199.232.76.173] (port=41957 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVD7E-0004yI-7K
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 17:54:36 -0500
-Received: from gateway16.websitewelcome.com ([69.56.239.11]:34939)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LVD7D-0007QD-KL
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 17:54:36 -0500
-Received: (qmail 5494 invoked from network); 5 Feb 2009 23:12:14 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway16.websitewelcome.com with SMTP; 5 Feb 2009 23:12:14 -0000
-Received: from [146.187.134.233] (port=53138 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1LVD76-0003ex-4P
-	for grub-devel@gnu.org; Thu, 05 Feb 2009 16:54:28 -0600
-Date: Thu, 5 Feb 2009 14:54:28 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20090205145428.2859b6c3@gibibit.com>
-In-Reply-To: <498B4FCB.6090106@gmail.com>
-References: <498B4FCB.6090106@gmail.com>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/7IrGr6+bZI.RpOVuEO3h/Wf";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Framebuffer address and kernel video mode
+	id 1LVJrq-0004on-41
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 01:07:11 -0500
+Received: from [199.232.76.173] (port=36235 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVJrp-0004ok-OF
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 01:07:09 -0500
+Received: from fg-out-1718.google.com ([72.14.220.158]:10400)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LVJrp-0007KE-7G
+	for grub-devel@gnu.org; Fri, 06 Feb 2009 01:07:09 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so417956fgb.30
+	for <grub-devel@gnu.org>; Thu, 05 Feb 2009 22:07:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=NGJcTrJ/cIQhkJkTIyUfPvaiF5E/oUIqvvt01zAEu6M=;
+	b=l8Sv43hJiyoNEAsW57zttiey6la08rq04aSUx8IdO9NOUzVYggN+1T+my0Ig5TzXIF
+	61CXVUponNGnIzAQzsWuylonbUcVzAVDfZRNbZJK35VpUSUSqUC4CrXninnavLKutE48
+	G97FzA+HqPgSfaU5RxGhU8YPUNR4250SxHh4U=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=IiCYWnK1KTY/zbot+wnxJ7ZgFl/0e6GGjAjlsOYZDd6yxkEAlrEh4+ay4Ryc9TP/xx
+	DvmH/S8KyKLQX08VlKbl4MaL7TUVapY9T4fOxOGxDzK3t7KBQWfPuK4vDfV3ZujbnJwG
+	cKgOzce8XI+f/L7+ibg2zzdrYtB0IDF+AVsLc=
+Received: by 10.86.100.19 with SMTP id x19mr775241fgb.18.1233900426631;
+	Thu, 05 Feb 2009 22:07:06 -0800 (PST)
+Received: from ?192.168.1.25? (89-139.62-81.cust.bluewin.ch [81.62.139.89])
+	by mx.google.com with ESMTPS id 3sm2434339fge.42.2009.02.05.22.07.05
+	(version=SSLv3 cipher=RC4-MD5); Thu, 05 Feb 2009 22:07:06 -0800 (PST)
+Message-ID: <498BD389.60902@gmail.com>
+Date: Fri, 06 Feb 2009 07:07:05 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1233866360.3426.31.camel@fz.local>
+In-Reply-To: <1233866360.3426.31.camel@fz.local>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,61 +59,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Feb 2009 22:54:40 -0000
+X-List-Received-Date: Fri, 06 Feb 2009 06:07:12 -0000
 
---Sig_/7IrGr6+bZI.RpOVuEO3h/Wf
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+If I understood you correctly you propose to use partition table 
+information to determine filesystem. I'm personally against it. First of 
+all it isn't portable - it probably wouldn't work on GPT. Second if you 
+just do mkfs.* <device> the partition type isn't changed. Linux ignores 
+partition type and so if your patch is applied there will be many bug 
+reports like "hey, *FS isn't detected". Finally sometimes you 
+intentionally change partition type in the technics like partition 
+hiding. IMO the correct solution to this problem is to make sure that 
+fat and ntfs are probed at last. Should we add a priority field for this?
+Thanks
+Vladimir 'phcoder' Serbinenko
+Felix Zielcke wrote:
+> Here's a little patch to check if
+> bpb.version_specific.fat12_or_fat16.fstype or
+> bpb.version_specific.fat32.fstype has the string FAT12/FAT16/FAT32
+> As can be seen on [0] and [1] Dell PCs have a small FAT partition
+> containing some utilities.
+> It seems like mkfs.ext2 isn't always clearing the first 512 bytes.
+> Good for us is that fstype is set to .AT16 on these Dell partitions, so
+> it can be easily avoided.
+> Are there any objections?
+> 
+> [0] http://bugs.debian.org/514263
+> [1] http://bugs.debian.org/505137
 
-On Thu, 05 Feb 2009 21:44:59 +0100
-phcoder <phcoder@gmail.com> wrote:
-
-> Hello. First of all some good news: I managed to boot xnu kernel. To do=20
-> so I need to set it to video mode and pass video mode info to kernel.=20
-> Now I do it in adapter-specific way which is bad and ugly. So I would=20
-> like to propose an interface to set video mode before loading kernel and=
-=20
-> then retrieve information:
-> For this I propose to put grub_gfxterm_init lines 253 (modevar =3D=20
-> grub_env_get ("gfxmode"))-482 (grub_video_fill_rect (...)) into video.c as
-> grub_video_setup_by_var (char *varname)
-> The informations I need is:
->=20
-> framebuffer address, bytes_per_scan_line, resolution, color depth
->=20
-> Unfortunately framebuffer_address and bytes_per_scanline is missing from=
-=20
->   struct grub_video_mode_info. I propose to add it to this structure
->=20
-> Thanks
-> Vladimir 'phcoder' Serbinenko
-
-Well, we could do this, but I don't really like the idea of making
-framebuffer address and bytes_per_scan line parts of the generic video
-API.
-
-I think it would be OK to make these data accessible as an optional
-feature.  That is, potentially future video drivers might not use a
-framebuffer. (OpenGL driver? :-)  The VBE driver can return the
-framebuffer address, but if another driver can't provide it, then maybe
-NULL is returned instead, and this would have to be handled by clients
-of the video API.
-
-Regards,
-Colin
-
---Sig_/7IrGr6+bZI.RpOVuEO3h/Wf
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmLbicACgkQokx8fzcGbYfMaQCaAs5kEgFeB3D9LmQk1bV24XEB
-lVsAn3VoKVBOkaLaD4rsrVQFoof2zIcN
-=Nddg
------END PGP SIGNATURE-----
-
---Sig_/7IrGr6+bZI.RpOVuEO3h/Wf--
 
 
