@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVtpG-0001wM-R1
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 15:30:54 -0500
+	id 1LVtsY-0005pM-IG
+	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVtpF-0001vF-2P
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:30:53 -0500
+	id 1LVtsX-0005oe-6H
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVtpA-0001po-JZ
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:30:52 -0500
-Received: from [199.232.76.173] (port=53639 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVtpA-0001pg-Dl
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:30:48 -0500
-Received: from aybabtu.com ([69.60.117.155]:56453)
+	id 1LVtsW-0005ng-59
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:16 -0500
+Received: from [199.232.76.173] (port=37135 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVtsV-0005na-TU
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:16 -0500
+Received: from aybabtu.com ([69.60.117.155]:43929)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVtpA-00053y-40
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:30:48 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVtsV-0005Mg-Gl
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:15 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVtjy-0005zn-5H
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:25:26 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVtnH-000608-Cf
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:28:51 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LVtog-0000lI-1U
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:30:18 +0100
-Date: Sat, 7 Feb 2009 21:30:18 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LVtrz-0000nU-Ct
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:33:43 +0100
+Date: Sat, 7 Feb 2009 21:33:43 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090207203017.GF988@thorin>
-References: <9f50a7a00901041945j566980c2t3fcc0390a092e24d@mail.gmail.com>
-	<9f50a7a00901041955m2f1c9169mecef3aa7d4b83285@mail.gmail.com>
+Message-ID: <20090207203343.GG988@thorin>
+References: <492863A7.7090902@wp.pl> <20081128201408.GG7980@thorin>
+	<4963988E.1010304@wp.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9f50a7a00901041955m2f1c9169mecef3aa7d4b83285@mail.gmail.com>
+In-Reply-To: <4963988E.1010304@wp.pl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Building a steady release cycle
+Subject: Re: [PATCH] Corrections to affs and sfs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +51,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Feb 2009 20:30:53 -0000
+X-List-Received-Date: Sat, 07 Feb 2009 20:34:17 -0000
 
-On Sun, Jan 04, 2009 at 09:55:13PM -0600, Jerone Young wrote:
+On Tue, Jan 06, 2009 at 06:44:46PM +0100, Krzysztof Smiechowicz wrote:
+> Robert Millan pisze:
 > 
-> Also Robert Millan has done a great job keeping things going (just had to
-> say that).
-
-Thank you!  But I never have as much time as I'd like to :-/
-
-> >         The main features that seem to be on everyones mind (from what I
-> > see is):
-> >                      - stable x86 & x86-64 support
-> >                              - have some testing matrix for crazy old
-> > bioses that don't work and some quirk is needed
-> >                      - ability to boot grub2 from a CD (to replace
-> > isolinux)
-> >                      - More of a test matrix for features
-> >                              - LVM booting work?
-> >                              - RAID ?
-> >                              - RAID + LVM work?
-> >                      - EFI support
+> >>Index: fs/sfs.c
+> >>===================================================================
+> >>--- fs/sfs.c	(revision 1919)
+> >>+++ fs/sfs.c	(working copy)
+> >>@@ -172,7 +172,8 @@
+> >> 	  return grub_errno;
+> >> 	}
+> >> 
+> >>-      for (i = 0; i < grub_be_to_cpu16 (tree->nodes); i++)
+> >>+      grub_uint16_t nodescount = grub_be_to_cpu16(tree->nodes);
+> >>+      for (i = nodescount - 1; i >= 0; i--)
 > >
-> >          Some other features:
-> >                      - UUID support
-> >                      - loop
-> >                      - ntfs
+> >nodescount is only used once; why adding a variable?
+> >
+> >> 	  /* Follow the tree down to the leaf level.  */
+> >>-	  if ((grub_be_to_cpu32 (EXTNODE(tree, i)->key) >= block)
+> >>+	  if ((grub_be_to_cpu32 (EXTNODE(tree, i)->key) <= block)
+> >> 	      && !tree->leaf)
+> >> 	    {
+> >>-	      next = grub_be_to_cpu32 (EXTNODE (tree, i - 1)->data);
+> >>-	      break;
+> >>-	    }
+> >>-
+> >>-	  /* In case the last node is reached just use that one, it is
+> >>-	     the right match.  */
+> >>-	  if (i + 1 == grub_be_to_cpu16 (tree->nodes) && !tree->leaf)
+> >>-	    {
+> >> 	      next = grub_be_to_cpu32 (EXTNODE (tree, i)->data);
+> >> 	      break;
+> >> 	    }
+> >
+> >I'm not familiar with our SFS code.  Marco, if you have a minute could you
+> >review this part?
+> >
+> 
+> Hello,
+> 
+> Any news about applying this patch? :)
 
-Note that we have a document to keep track of these things (was it NEWS?).
-If stuff is missing you could update it there.
+Since Marco (who wrote that file) is not currently active, and nobody else
+seems to be able to test and/or proofread it, we could just trust that you
+know what you're doing.
 
-Re: doing releases, currently only Marco or Okuji have permissions for that,
-and in practice I think only Okuji has done it.  You'd have to speak with
-them if you want to be added.
+Please, could you resend the patch without the unneeded 'nodescount' and
+a ChangeLog entry?
 
 -- 
 Robert Millan
