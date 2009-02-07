@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVtsY-0005pM-IG
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:18 -0500
+	id 1LVtww-0007p1-Ii
+	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 15:38:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVtsX-0005oe-6H
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:17 -0500
+	id 1LVtwv-0007ne-2H
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:38:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVtsW-0005ng-59
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:16 -0500
-Received: from [199.232.76.173] (port=37135 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVtsV-0005na-TU
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:16 -0500
-Received: from aybabtu.com ([69.60.117.155]:43929)
+	id 1LVtwu-0007mJ-6T
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:38:48 -0500
+Received: from [199.232.76.173] (port=38484 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVtwu-0007mA-3V
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:38:48 -0500
+Received: from aybabtu.com ([69.60.117.155]:58639)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVtsV-0005Mg-Gl
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:34:15 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVtwt-0005k4-Kj
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 15:38:47 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVtnH-000608-Cf
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:28:51 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVtrh-00060T-HG
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:33:26 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LVtrz-0000nU-Ct
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:33:43 +0100
-Date: Sat, 7 Feb 2009 21:33:43 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LVtwP-0000pr-Th
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 21:38:17 +0100
+Date: Sat, 7 Feb 2009 21:38:17 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090207203343.GG988@thorin>
-References: <492863A7.7090902@wp.pl> <20081128201408.GG7980@thorin>
-	<4963988E.1010304@wp.pl>
+Message-ID: <20090207203817.GH988@thorin>
+References: <423152529E588A45B3BAA14B3553CFA602ADA893@pdcexc03.za.metgroup.biz>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4963988E.1010304@wp.pl>
+In-Reply-To: <423152529E588A45B3BAA14B3553CFA602ADA893@pdcexc03.za.metgroup.biz>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Corrections to affs and sfs
+Subject: Re: Contributing/Testing gfxmenu on x86_64 Fedora 10
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,56 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Feb 2009 20:34:17 -0000
+X-List-Received-Date: Sat, 07 Feb 2009 20:38:49 -0000
 
-On Tue, Jan 06, 2009 at 06:44:46PM +0100, Krzysztof Smiechowicz wrote:
-> Robert Millan pisze:
+On Fri, Jan 09, 2009 at 09:35:43AM +0200, Zahir Toufie wrote:
 > 
-> >>Index: fs/sfs.c
-> >>===================================================================
-> >>--- fs/sfs.c	(revision 1919)
-> >>+++ fs/sfs.c	(working copy)
-> >>@@ -172,7 +172,8 @@
-> >> 	  return grub_errno;
-> >> 	}
-> >> 
-> >>-      for (i = 0; i < grub_be_to_cpu16 (tree->nodes); i++)
-> >>+      grub_uint16_t nodescount = grub_be_to_cpu16(tree->nodes);
-> >>+      for (i = nodescount - 1; i >= 0; i--)
-> >
-> >nodescount is only used once; why adding a variable?
-> >
-> >> 	  /* Follow the tree down to the leaf level.  */
-> >>-	  if ((grub_be_to_cpu32 (EXTNODE(tree, i)->key) >= block)
-> >>+	  if ((grub_be_to_cpu32 (EXTNODE(tree, i)->key) <= block)
-> >> 	      && !tree->leaf)
-> >> 	    {
-> >>-	      next = grub_be_to_cpu32 (EXTNODE (tree, i - 1)->data);
-> >>-	      break;
-> >>-	    }
-> >>-
-> >>-	  /* In case the last node is reached just use that one, it is
-> >>-	     the right match.  */
-> >>-	  if (i + 1 == grub_be_to_cpu16 (tree->nodes) && !tree->leaf)
-> >>-	    {
-> >> 	      next = grub_be_to_cpu32 (EXTNODE (tree, i)->data);
-> >> 	      break;
-> >> 	    }
-> >
-> >I'm not familiar with our SFS code.  Marco, if you have a minute could you
-> >review this part?
-> >
-> 
-> Hello,
-> 
-> Any news about applying this patch? :)
+> I do understand that Colin's gfxmenu code has'nt been committed as yet,
+> but for now would anyone mind if I started testing and contributing code
+> towards that area?
 
-Since Marco (who wrote that file) is not currently active, and nobody else
-seems to be able to test and/or proofread it, we could just trust that you
-know what you're doing.
+We can't really give you an answer without knowing what you intend to change
+or implement.  If you think your changes will be acceptable, then just go ahead
+and do them, if you have doubts you can always ask first so your time is not
+wasted.  And if you don't mind the risk, you can always send them right away.
 
-Please, could you resend the patch without the unneeded 'nodescount' and
-a ChangeLog entry?
+(This answer is pretty generic, it applies to most free software projects
+really)
 
 -- 
 Robert Millan
