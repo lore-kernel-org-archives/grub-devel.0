@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVspd-0004Ut-RJ
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 14:27:13 -0500
+	id 1LVssk-0004jW-Dp
+	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 14:30:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVspc-0004Un-GW
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:27:12 -0500
+	id 1LVssi-0004jR-8v
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:30:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVspa-0004Ua-Ep
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:27:11 -0500
-Received: from [199.232.76.173] (port=43763 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVspa-0004UX-8z
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:27:10 -0500
-Received: from aybabtu.com ([69.60.117.155]:58359)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVspZ-00040m-Sk
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:27:10 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVskM-0005or-CI
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 20:21:48 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LVsoh-0000Dn-Hx
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 20:26:15 +0100
-Date: Sat, 7 Feb 2009 20:26:15 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1LVssg-0004jF-7n
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:30:22 -0500
+Received: from [199.232.76.173] (port=38017 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVssg-0004jA-1k
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:30:22 -0500
+Received: from moutng.kundenserver.de ([212.227.126.177]:63137)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LVssf-0004DL-HF
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 14:30:21 -0500
+Received: from [85.180.62.134] (e180062134.adsl.alicedsl.de [85.180.62.134])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1LVssU15MX-0007zc; Sat, 07 Feb 2009 20:30:10 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090207192615.GB32756@thorin>
-References: <1220398682.23879.70.camel@localhost> <48BEC43A.1000309@nic.fi>
-	<48BECDDD.5040502@gmail.com> <48BECF2A.4080703@nic.fi>
-	<1220566576.8537.5.camel@localhost>
-	<48C15AAF.1090007@gmail.com> <48C58175.1010102@nic.fi>
-	<1220904693.13372.1.camel@localhost> <48C58A35.3040409@nic.fi>
-	<1220907542.13372.5.camel@localhost>
-MIME-Version: 1.0
+In-Reply-To: <1233752938.30696.4.camel@localhost>
+References: <20080703140211.GA19341@thorin> <20080704000829.GE4074@thorin>
+	<1215135163.26019.44.camel@localhost> <20080704142125.GC2663@thorin>
+	<1215182702.26019.130.camel@localhost> <20080704185723.GB32625@thorin>
+	<1215204095.26019.142.camel@localhost> <20080705120757.GA1647@thorin>
+	<1215282973.26019.183.camel@localhost> <20080719142707.GA23778@thorin>
+	<bda1cfca0808110714p55b3065cicb8aefcd3cad635e@mail.gmail.com>
+	<1233733265.3441.6.camel@fz.local> <1233752938.30696.4.camel@localhost>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1220907542.13372.5.camel@localhost>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Date: Sat, 07 Feb 2009 20:30:14 +0100
+Message-Id: <1234035014.3506.3.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1+3bkYcgFq7GyMIj7BG02evDJMjtoXdUZWCodx
+	oDYuQDddS5BcHb7qmfxjNkNlWFgBW1L78N+7SA4W1GoT5k3/P3
+	Ve2DHnMbnyn9372zGNXkFDVUBXnzkiq
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Move kern/loader.c to boot.mod and add preboot_support
-	(was Re: Sendkey patch)
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,33 +51,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Feb 2009 19:27:12 -0000
+X-List-Received-Date: Sat, 07 Feb 2009 19:30:24 -0000
 
-On Mon, Sep 08, 2008 at 10:59:02PM +0200, Javier Martín wrote:
-> El lun, 08-09-2008 a las 23:25 +0300, Vesa Jääskeläinen escribió:
-> > Javier Martín wrote:
-> > > El lun, 08-09-2008 a las 22:48 +0300, Vesa Jääskeläinen escribió:
-> > >> phcoder wrote:
-> > >>> Hello. As I said in another email there is no need for it. I send a
-> > >>> patch for it.
-> > >> Doesn't this break our rescue mode ?
-> > > How would it? As with other commands, there would be two versions of it,
-> > > one for rescue and one for normal. Besides, what is the point in having
-> > > the "boot" command in kernel -and thus always available- if you can't
-> > > load a kernel to boot?
-> > 
-> > You may want to chainload something?
-> Isn't "chainloader" also a command external to the kernel? I recall
-> seeing _chain.mod (rescue) and chain.mod (normal). So, as long as those
-> don't go with core.img, you won't chainload a thing.
+Am Mittwoch, den 04.02.2009, 14:08 +0100 schrieb Javier Mart=C3=ADn:
 
-It is.  We just happen to load it by default on i386-pc.
+> Well, I am happy to post a diff of the patch against current SVN head
+> (r1973). I have personally confirmed (in a VM) that it:
+> 1) Still builds (and even runs! ^^)
+> 2) Works with existing ext2/3 file systems (I haven't checked ext4 FSs
+> but the "extents" bit is marked as supported, so it should work)
+> 3) Correctly rejects journal devices, which will then appear as "unknown
+> filesystem" when accessed.
 
--- 
-Robert Millan
+FLEX_BG needs to be added to the list of ignored flags.
+As Robert already said in his last reply to this thread [0]
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+const char *local_error =3D 0;
+Please use NULL.
+
+ +    EXT2_DRIVER_MOUNT_FAIL(0);
+
+I share his opinion that this isn't needed.
+
+If you fix this and write a changelog then I commit this.
+
+[0] http://lists.gnu.org/archive/html/grub-devel/2008-08/msg00645.html
+--=20
+Felix Zielcke
+
 
 
