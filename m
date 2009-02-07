@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVvZs-00010a-Gm
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 17:23:08 -0500
+	id 1LVvlY-0006Ns-0h
+	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 17:35:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVvZq-00010C-8c
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:23:06 -0500
+	id 1LVvlV-0006Na-SL
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:35:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVvZo-0000zg-QH
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:23:04 -0500
-Received: from [199.232.76.173] (port=43038 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVvZo-0000zZ-Ns
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:23:04 -0500
-Received: from aybabtu.com ([69.60.117.155]:59617)
+	id 1LVvlU-0006NC-1Q
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:35:09 -0500
+Received: from [199.232.76.173] (port=49751 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVvlT-0006N9-U5
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:35:07 -0500
+Received: from aybabtu.com ([69.60.117.155]:46606)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVvZo-0004Dt-De
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:23:04 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVvlT-0004xg-K1
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:35:07 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVvUc-0006Jq-4y
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:17:42 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVvgH-0006KQ-8h
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:29:45 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LVvZK-0002Cx-H5
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:22:34 +0100
-Date: Sat, 7 Feb 2009 23:22:34 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LVvkz-0002Jr-NU
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:34:37 +0100
+Date: Sat, 7 Feb 2009 23:34:37 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090207222234.GO6343@thorin>
-References: <200901291911.11791.bsd@makefile.in>
+Message-ID: <20090207223437.GP6343@thorin>
+References: <4988B758.5060408@gmail.com> <1233698760.17258.5.camel@dv>
+	<49894A2C.7040509@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200901291911.11791.bsd@makefile.in>
+In-Reply-To: <49894A2C.7040509@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Implementing commands from TODO  list
+Subject: Re: [Bugfix] Hang on new mac laptops
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,15 +51,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Feb 2009 22:23:06 -0000
+X-List-Received-Date: Sat, 07 Feb 2009 22:35:10 -0000
 
-On Thu, Jan 29, 2009 at 07:11:11PM -0500, Bandan wrote:
-> First thing's first; I finally realized while getting my daily dose of grub2 
-> that I had unintentionally tried to post my message in a wrong thread 
-> here :
-> http://lists.gnu.org/archive/html/grub-devel/2009-01/msg00157.html 
+On Wed, Feb 04, 2009 at 08:56:28AM +0100, phcoder wrote:
+> -      status = efi_call_3 (b->wait_for_event, 1, &(i->wait_for_key), &index);
+> -      if (status != GRUB_EFI_SUCCESS)
+> -        return -1;
+> +      /* Don't use wait_for_event it's known 
+> +	 to cause hangs on some mac models */
+> +      grub_millisleep (10);
 
-I already sent a reply about this to your other thread.  Please check it out.
+I'm fine with the workaround, but please could you check if at_keyboard.mod
+works there?  It's not the first time we have trouble due to buggy keyboard
+drivers, I'd be very happy if we could avoid more of the same.
+
+  insmod at_keyboard
+  terminal_input at_keyboard
 
 -- 
 Robert Millan
