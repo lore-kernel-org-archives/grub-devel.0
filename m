@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LVvEx-00049r-GM
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 17:01:31 -0500
+	id 1LVvJJ-0006JS-O6
+	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 17:06:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LVvEv-00046Y-MR
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:01:29 -0500
+	id 1LVvJH-0006GQ-F5
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:05:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LVvEu-000447-64
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:01:29 -0500
-Received: from [199.232.76.173] (port=52901 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LVvEu-00043w-2t
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:01:28 -0500
-Received: from aybabtu.com ([69.60.117.155]:35256)
+	id 1LVvJG-0006FS-3l
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:05:59 -0500
+Received: from [199.232.76.173] (port=59220 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LVvJF-0006F7-Rr
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:05:57 -0500
+Received: from aybabtu.com ([69.60.117.155]:35787)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVvEt-0002w8-IS
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:01:27 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LVvJF-0003Li-9m
+	for grub-devel@gnu.org; Sat, 07 Feb 2009 17:05:57 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LVv9h-0006C0-18
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 22:56:05 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1LVvE2-0006CE-Bt; Sat, 07 Feb 2009 23:00:34 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LVvEP-000221-FR
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:00:57 +0100
-Date: Sat, 7 Feb 2009 23:00:57 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1LVvIj-00024D-PX; Sat, 07 Feb 2009 23:05:25 +0100
+Date: Sat, 7 Feb 2009 23:05:25 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090207220057.GK6343@thorin>
-References: <497F303B.30608@gmail.com> <497F750E.5080906@gmail.com>
-	<497F78D2.8000706@nic.fi> <200901272030.33342.bsd@makefile.in>
+Message-ID: <20090207220525.GL6343@thorin>
+References: <a6a0fea0901280501x45fb8b27td2f583114594ea6@mail.gmail.com>
+	<20090128070905.4dcf7f4f@gibibit.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200901272030.33342.bsd@makefile.in>
+In-Reply-To: <20090128070905.4dcf7f4f@gibibit.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Grub 2 command : uppermem (patch proposal)
+Cc: anthony.cunningham@gmail.com
+Subject: Re: Random selections and changing splash screen
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,27 +52,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Feb 2009 22:01:29 -0000
+X-List-Received-Date: Sat, 07 Feb 2009 22:06:00 -0000
 
-On Tue, Jan 27, 2009 at 08:30:32PM -0500, Bandan Das wrote:
-> Hello List,
-> 
-> I was going through the Grub 2 TODO here : http://grub.enbug.org/TodoList and 
-> I see that one of the many commands that need to be implemented is "uppermem". 
+On Wed, Jan 28, 2009 at 07:09:05AM -0800, Colin D Bennett wrote:
+>   random   // Any random entry
+>   random --class=free-os    // Any free operating system
+>   random --class=linux --exclude-class=rescue
+>   // ^ Any Linux distribution, but not rescue entries.
 
-The text in that list was a bit confusing.  We don't have to implement _all_
-missing commands, only those we find useful.
-
-> Having played around with uppermem quite a bit (thanks to the weird systems I 
-> have to work with) on Grub Legacy, I was wondering if a patch for the same 
-> would be considered for inclusion? Please note that I haven't started work on 
-> it yet. I wanted to make sure that it's something desirable before putting up 
-> a patch.
-
-Could you describe your problem in more detail, so we can discuss if it's
-something that makes uppermem worthy or we'd rather solve it in some other
-way?  We don't want to leave your use case out in the cold, only to see if it
-can be supported in a better way.
+This looks very ad-hoc.  Is it possible we could just provide a facility to
+obtain entropy (e.g. random --min 0 --max 3) and let scripting do the rest?
 
 -- 
 Robert Millan
