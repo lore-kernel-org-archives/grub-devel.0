@@ -1,45 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LW1Qi-0001E4-CL
-	for mharc-grub-devel@gnu.org; Sat, 07 Feb 2009 23:38:04 -0500
+	id 1LW5KN-00038V-Ki
+	for mharc-grub-devel@gnu.org; Sun, 08 Feb 2009 03:47:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LW1Qg-0001CT-OX
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:38:02 -0500
+	id 1LW5KL-00037d-Eg
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:47:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LW1Qf-0001Ad-1Q
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:38:02 -0500
-Received: from [199.232.76.173] (port=43753 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LW1Qe-0001AL-Qy
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:38:00 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:47638)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LW1Qe-0003sx-Fa
-	for grub-devel@gnu.org; Sat, 07 Feb 2009 23:38:00 -0500
-Received: from unknown (HELO webmail1) ([192.168.1.181])
-	by c60.cesmail.net with ESMTP; 07 Feb 2009 23:37:59 -0500
-Received: from 209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com
-	(209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com [209.6.146.114])
-	by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Sat, 07 Feb 2009
-	23:38:36 -0500
-Message-ID: <20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
-Date: Sat, 07 Feb 2009 23:38:36 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
-	<rmh@aybabtu.com>
-References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
-In-Reply-To: <20090207194859.GC988@thorin>
+	id 1LW5KK-00037R-Fj
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:47:44 -0500
+Received: from [199.232.76.173] (port=44292 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LW5KK-00037O-AN
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:47:44 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:40428 helo=kirsi1.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1LW5KJ-0007on-Ql
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:47:44 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
+	id 48FC5AC904CAB8BF for grub-devel@gnu.org;
+	Sun, 8 Feb 2009 10:47:39 +0200
+Message-ID: <498E9C26.40407@nic.fi>
+Date: Sun, 08 Feb 2009 10:47:34 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=UTF-8;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Michel =?utf-8?b?RMOkbnplcg==?= <michel@daenzer.net>
-Subject: Re: hfs patch (Re: State of GRUB on PowerPC)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <498E15D0.4090101@gmail.com>
+In-Reply-To: <498E15D0.4090101@gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [Bugfix] Characters disappearing in gfxterm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,46 +42,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Feb 2009 04:38:03 -0000
+X-List-Received-Date: Sun, 08 Feb 2009 08:47:46 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+phcoder wrote:
+> Hello. I've run into the bug that when editing menu entry in gfxterm
+> characters disappear after cursor moves away from its position. Here is
+> bugfix
 
-> On Tue, Jan 27, 2009 at 08:19:41AM +0100, Michel D=C3=A4nzer wrote:
->> +/*
->> + * unsigned char caseorder[]
->> + *
->> + * Defines the lexical ordering of characters on the Macintosh
->> + *
->> + * Composition of the 'casefold' and 'order' tables from ARDI's code
->> + * with the entry for 0x20 changed to match that for 0xCA to remove
->> + * special case for those two characters.
->> + */
->> +static unsigned char caseorder[256] =3D {
->> +=090x00,0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0A,0x0B,0x0C,0x0D=
-,0x0E,0x0F,
->
-> Could you be more specific about what the table contents mean?
+I don't think this is a clean fix:
 
-Michel may know better, but I think it's the order of characters.  =20
-Those with the lower order go first in the sorted binary tree.  Those =20
-with the same order are equivalent on the filesystem level.  That is, =20
-"foo" can only be between "bar" and "quux" in the node tree.  "foo" =20
-and "Foo" are the same tree node and thus the same file.
+> Index: term/gfxterm.c
+> ===================================================================
+> --- term/gfxterm.c	(revision 1974)
+> +++ term/gfxterm.c	(working copy)
+> @@ -744,6 +744,8 @@
+>    /* Render cursor to text layer.  */
+>    grub_video_set_active_render_target (text_layer);
+>    grub_video_fill_rect (color, x, y, width, height);
+> +  if (! show)
+> +    write_char ();
+>    grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPLAY);
+>  
+>    /* Mark cursor to be redrawn.  */
 
->> +  for (i =3D 0; i < k1->strlen && i < k2->strlen; i++) {
->> +    cmp =3D caseorder[k1->str[i]] - caseorder[k2->str[i]];
->
-> I think "a =3D (b !=3D c)" would be more efficient (and also work).
-
-I don't think so.
-
-"The function strcasecmp() returns a positive integer if, disregarding =20
-case, string s1 is lexically greater than string s2; zero if, other =20
-than case the two strings are identical; and a negative integer if, =20
-disregarding case, string s1 is lexically less than string s2."
-
---=20
-Regards,
-Pavel Roskin
+It is not designed to work in there. I think modifying this needs
+logical level approach and not ad hoc fix.
 
 
