@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWFlV-0001pt-Op
-	for mharc-grub-devel@gnu.org; Sun, 08 Feb 2009 14:56:29 -0500
+	id 1LWFmS-0002Ro-1V
+	for mharc-grub-devel@gnu.org; Sun, 08 Feb 2009 14:57:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWFlU-0001pY-HC
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:56:28 -0500
+	id 1LWFmQ-0002Rj-I2
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:57:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWFlT-0001pM-3F
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:56:27 -0500
-Received: from [199.232.76.173] (port=54233 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWFlS-0001pJ-UL
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:56:26 -0500
-Received: from aybabtu.com ([69.60.117.155]:55113)
+	id 1LWFmO-0002RX-6C
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:57:25 -0500
+Received: from [199.232.76.173] (port=54249 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWFmO-0002RU-0c
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:57:24 -0500
+Received: from aybabtu.com ([69.60.117.155]:55114)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWFlS-0000ai-GR
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:56:26 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWFmN-0000ea-Hy
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 14:57:23 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWFgA-0005jd-OX
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 20:50:59 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWFh5-0005jj-RF
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 20:51:56 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LWFky-0000x4-77
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 20:55:56 +0100
-Date: Sun, 8 Feb 2009 20:55:56 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LWFls-0000xX-8y
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 20:56:52 +0100
+Date: Sun, 8 Feb 2009 20:56:52 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090208195556.GA3579@thorin>
-References: <4988B758.5060408@gmail.com> <1233698760.17258.5.camel@dv>
-	<49894A2C.7040509@gmail.com> <20090207223437.GP6343@thorin>
-	<acc911d90902080902p572ed0d5vfd416a99cc3a9141@mail.gmail.com>
-	<20090208180059.GA22127@thorin>
-	<acc911d90902081052k5ebd28d5wa2c334f27bff96cb@mail.gmail.com>
+Message-ID: <20090208195652.GB3579@thorin>
+References: <1233866360.3426.31.camel@fz.local> <20090207225222.GU6343@thorin>
+	<1234083823.3429.3.camel@fz.local> <20090208180217.GB22127@thorin>
+	<1234120687.3429.9.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <acc911d90902081052k5ebd28d5wa2c334f27bff96cb@mail.gmail.com>
+In-Reply-To: <1234120687.3429.9.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [Bugfix] Hang on new mac laptops
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,15 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Feb 2009 19:56:28 -0000
+X-List-Received-Date: Sun, 08 Feb 2009 19:57:26 -0000
 
-On Sun, Feb 08, 2009 at 07:52:39PM +0100, step21 wrote:
-> ok makes sense. I did set debug=at_keyboard (before insmod I think)
-> but not output at all.
+On Sun, Feb 08, 2009 at 08:18:07PM +0100, Felix Zielcke wrote:
+> Am Sonntag, den 08.02.2009, 19:02 +0100 schrieb Robert Millan:
+> 
+> > 
+> > This looks different than what you described:
+> > 
+> > > Here's a little patch to check if
+> > > bpb.version_specific.fat12_or_fat16.fstype or
+> > > bpb.version_specific.fat32.fstype has the string FAT12/FAT16/FAT32
+> 
+> Uhm for this change I did provide a full patch with the code change.
 
-Sorry, it should have been debug=atkeyb.
-
-Also, you need a #define DEBUG_AT_KEYBOARD line as mentioned on IRC.
+I reviewed this thread and couldn't find it.  Did you send it elsewhere?
 
 -- 
 Robert Millan
