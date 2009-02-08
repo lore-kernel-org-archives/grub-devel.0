@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LW5Kr-0003Rn-7z
-	for mharc-grub-devel@gnu.org; Sun, 08 Feb 2009 03:48:17 -0500
+	id 1LW5Zq-0003ti-1A
+	for mharc-grub-devel@gnu.org; Sun, 08 Feb 2009 04:03:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LW5Kp-0003Qw-5P
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:48:15 -0500
+	id 1LW5Zn-0003sF-H3
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 04:03:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LW5Kn-0003QI-H0
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:48:14 -0500
-Received: from [199.232.76.173] (port=48696 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LW5Kn-0003QB-9N
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:48:13 -0500
-Received: from moutng.kundenserver.de ([212.227.126.188]:61310)
+	id 1LW5Zl-0003qx-S3
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 04:03:42 -0500
+Received: from [199.232.76.173] (port=35451 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LW5Zl-0003qr-I0
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 04:03:41 -0500
+Received: from moutng.kundenserver.de ([212.227.17.8]:62821)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1LW5Km-0007u3-Nf
-	for grub-devel@gnu.org; Sun, 08 Feb 2009 03:48:13 -0500
+	(envelope-from <fzielcke@z-51.de>) id 1LW5Zk-0000Nf-R7
+	for grub-devel@gnu.org; Sun, 08 Feb 2009 04:03:41 -0500
 Received: from [85.180.55.22] (e180055022.adsl.alicedsl.de [85.180.55.22])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1LW5Kj05Xv-00021D; Sun, 08 Feb 2009 09:48:11 +0100
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1LW5Zi136T-00035y; Sun, 08 Feb 2009 10:03:38 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1234044437.4276.8.camel@radscorpion>
-References: <48EDBCEA.6020507@wpkg.org> <1223540903.4139.0.camel@fz.local>
-	<loom.20090201T014621-683@post.gmane.org>
-	<1233476393.3427.1.camel@fz.local>
-	<1234044437.4276.8.camel@radscorpion>
-Content-Type: text/plain
-Date: Sun, 08 Feb 2009 09:48:13 +0100
-Message-Id: <1234082893.3429.1.camel@fz.local>
+In-Reply-To: <20090207225222.GU6343@thorin>
+References: <1233866360.3426.31.camel@fz.local> <20090207225222.GU6343@thorin>
+Content-Type: multipart/mixed; boundary="=-DsQcT/RqboRNaCePQQcQ"
+Date: Sun, 08 Feb 2009 10:03:43 +0100
+Message-Id: <1234083823.3429.3.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+aSjrBOdQEBGhUf1D244vxLxUvbaBTJqvb9rd
-	B7qrsnRt3qf81kEYZFZ3s5PgO93bipSRuWFyiHPQOhhoIocWZs
-	vxNAA01r3IUB+8Zxu5pK+1CpGC+Qy02
+X-Provags-ID: V01U2FsdGVkX1+o/w28mKnQmcXgGulVqizih3cGbDLiLbAHs9l
+	CNqqh3d5/EifrZm3JCfK65q5H2aH0F70Y5tjA4ZGVlZsXE8g+S
+	yziILckPbd5QU+HfjE0fNJ9KneZ7ka2
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: what RAID levels does GRUB2 support?
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,56 +44,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Feb 2009 08:48:15 -0000
+X-List-Received-Date: Sun, 08 Feb 2009 09:03:44 -0000
 
-Am Samstag, den 07.02.2009, 23:07 +0100 schrieb Wojciech Pyczak:
 
-> 
-> Yet another RAID related question, I decided to try out RAID partitions
-> (using grub svn versions), basically I've such disk layout:
-> 
-> md0: (RAID10 on 2 of 3 disks - /dev/sda1, /dev/sdb1)
->    md0p1 - ext2, /boot
->    md0p2 - reiserfs, /
->    md0p3 - LVM2
-> 
-> 
-> Grub-mkconfig worked as expected detecting:
-> 
-> menuentry "GNU/Linux, linux 2.6.28.3" {
->         insmod raid mdraid
->         set root=(md0p1)
->         linux   /vmlinux-2.6.28.3 root=/dev/md0p2 ro  
-> }
-> 
-> 
-> However grub-install /dev/(md0 | /dev/md0p1 | /dev/sda | /dev/sdb) throw
-> some errors(every time the same): 
-> 
-> grub-probe: error: no mapping exists for `md0p1'
-> Auto-detection of a filesystem module failed.
-> Please specify the module with the option `--modules' explicitly.
-> 
-> I tried using --modules="raid mdraid" but it didn't help much:
-> 
-> grub-probe: error: no mapping exists for `md0p1'
-> error: We don't support multiple metadata areas
-> Invalid device `md0'.
-> Try ``grub-setup --help'' for more information.
-> 
-> 
-> Error about multiple metadata is something which I reported here before
-> (related to LVM) but it doesn't really matter since grub isn't installed
-> at all (well, I suppose so at least). 
-> 
-> Is there any trick to make it work or is partitioned raid support still
-> work in progress ?
-> 
-Then you used revision < 1973
-/dev/mdNpN style devices are supported since 1937
+--=-DsQcT/RqboRNaCePQQcQ
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+Am Samstag, den 07.02.2009, 23:52 +0100 schrieb Robert Millan:
+
+> There's one, you forgot to attach it ;-)
+
+Actually I didn't forgot it, I was too lazy. I thought such a simple
+change doestn't need a patch send to list :)
+Well here it is.
 
 -- 
 Felix Zielcke
+
+--=-DsQcT/RqboRNaCePQQcQ
+Content-Disposition: attachment; filename=move_fat_before_ext2.patch
+Content-Type: text/x-patch; name=move_fat_before_ext2.patch; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+2009-02-08  Felix Zielcke  <fzielcke@z-51.de>
+
+	* conf/common.rmk (grub_probe_SOURCES): Move fs/ext2.c before fs/fat.c
+	to avoid false posivites with FAT.
+	(grub_fstest_SOURCES): Likewise.
+	* conf/i386-pc.rmk (grub_emu_SOURCES): Likewise.
+	* conf/x86_64-efi.rmk (grub_emu_SOURCES): Likewise.
+	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+	* conf/i386-coreboot.rmk (grub_emu_SOURCES): Likewise.
+	* conf/sparc64-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+	* conf/i386-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+
+Index: conf/common.rmk
+===================================================================
+--- conf/common.rmk	(revision 1980)
++++ conf/common.rmk	(working copy)
+@@ -14,7 +14,7 @@ grub_probe_SOURCES = util/grub-probe.c	\
+ 	kern/device.c kern/disk.c kern/err.c kern/misc.c	\
+ 	kern/parser.c kern/partition.c kern/file.c		\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c		\
++	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c		\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c		\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c			\
+@@ -34,7 +34,7 @@ grub_fstest_SOURCES = util/grub-fstest.c
+ 	disk/host.c disk/loopback.c  normal/arg.c normal/misc.c		\
+ 	lib/hexdump.c lib/crc.c commands/blocklist.c commands/ls.c 	\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c			\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
+Index: conf/i386-pc.rmk
+===================================================================
+--- conf/i386-pc.rmk	(revision 1980)
++++ conf/i386-pc.rmk	(working copy)
+@@ -134,7 +134,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	partmap/amiga.c	partmap/apple.c partmap/pc.c partmap/sun.c	\
+ 	partmap/acorn.c partmap/gpt.c					\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c  fs/fat.c fs/ext2.c fs/hfs.c		\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
+Index: conf/x86_64-efi.rmk
+===================================================================
+--- conf/x86_64-efi.rmk	(revision 1980)
++++ conf/x86_64-efi.rmk	(working copy)
+@@ -42,7 +42,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	commands/i386/cpuid.c						\
+ 	disk/loopback.c							\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c			\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c					\
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+--- conf/powerpc-ieee1275.rmk	(revision 1980)
++++ conf/powerpc-ieee1275.rmk	(working copy)
+@@ -45,7 +45,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	lib/hexdump.c commands/halt.c commands/reboot.c			\
+ 	disk/loopback.c							\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/ext2.c fs/hfs.c	\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
+Index: conf/i386-coreboot.rmk
+===================================================================
+--- conf/i386-coreboot.rmk	(revision 1980)
++++ conf/i386-coreboot.rmk	(working copy)
+@@ -62,7 +62,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	lib/hexdump.c commands/i386/cpuid.c				\
+ 	disk/host.c disk/loopback.c					\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c  fs/hfs.c		\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
+Index: conf/sparc64-ieee1275.rmk
+===================================================================
+--- conf/sparc64-ieee1275.rmk	(revision 1980)
++++ conf/sparc64-ieee1275.rmk	(working copy)
+@@ -48,7 +48,7 @@ grub_mkimage_SOURCES = util/sparc64/ieee
+ #	commands/timeout.c commands/test.c				\
+ #	commands/halt.c commands/reboot.c		\
+ #	disk/loopback.c							\
+-#	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c  \
++#	fs/affs.c fs/fat.c fs/ext2.c fs/fshelp.c fs/hfs.c fs/iso9660.c  \
+ #	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c                  \
+ #	grub_script.tab.c						\
+ #	io/gzio.c                                                       \
+Index: conf/i386-ieee1275.rmk
+===================================================================
+--- conf/i386-ieee1275.rmk	(revision 1980)
++++ conf/i386-ieee1275.rmk	(working copy)
+@@ -61,7 +61,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	commands/i386/cpuid.c						\
+ 	disk/host.c disk/loopback.c					\
+ 	\
+-	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
++	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c			\
+ 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c		\
+ 	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c			\
+ 	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c				\
+
+--=-DsQcT/RqboRNaCePQQcQ--
 
 
 
