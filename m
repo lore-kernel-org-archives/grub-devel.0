@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWeHE-0006es-31
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 17:06:52 -0500
+	id 1LWfdL-0000EA-M3
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 18:33:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWeHC-0006eZ-Eu
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 17:06:50 -0500
+	id 1LWfdJ-0000D0-QR
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:33:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWeH9-0006d4-9Q
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 17:06:49 -0500
-Received: from [199.232.76.173] (port=57804 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWeH9-0006d1-2J
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 17:06:47 -0500
-Received: from makefile.in ([64.79.213.230]:50380)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bsd@makefile.in>) id 1LWeH8-00029o-Ee
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 17:06:46 -0500
-Received: from aquamarine.localnet (pool-96-233-22-4.bstnma.east.verizon.net
-	[96.233.22.4]) by makefile.in (Postfix) with ESMTP id 52DED417C4C4
-	for <grub-devel@gnu.org>; Mon,  9 Feb 2009 14:06:42 -0800 (PST)
-From: Bandan <bsd@makefile.in>
-To: grub-devel@gnu.org
-Date: Mon, 9 Feb 2009 15:06:39 -0500
-User-Agent: KMail/1.11.0 (Linux/2.6.28-gentoo; KDE/4.2.0; x86_64; ; )
-References: <497F303B.30608@gmail.com> <497F78D2.8000706@nic.fi>
-	<200901272030.33342.bsd@makefile.in>
-In-Reply-To: <200901272030.33342.bsd@makefile.in>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200902091506.40161.bsd@makefile.in>
+	id 1LWfdJ-0000CO-4f
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:33:45 -0500
+Received: from [199.232.76.173] (port=39673 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWfdJ-0000CB-1U
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:33:45 -0500
+Received: from freyalise.ephaone.org ([88.191.57.15]:59775)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <misc@mandriva.org>) id 1LWfdI-0001st-OG
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:33:44 -0500
+Received: from [192.168.30.71] (unknown [78.224.16.7])
+	by freyalise.ephaone.org (Postfix) with ESMTPSA id 136D53E86C
+	for <grub-devel@gnu.org>; Tue, 10 Feb 2009 00:33:40 +0100 (CET)
+Message-Id: <40D65437-36FB-4305-AFB1-14E1DB3E4915@mandriva.org>
+From: Michael Scherer <misc@mandriva.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090209170748.GB26034@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed; delsp=yes
+Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Apple Message framework v930.3)
+Date: Tue, 10 Feb 2009 00:33:36 +0100
+References: <48f46e890902090424sc91d00eycceea4244d27a3b7@mail.gmail.com>
+	<acc911d90902090438l4b7d5822s6ea051c4d81da131@mail.gmail.com>
+	<20090209141234.GE4394@thorin>
+	<acc911d90902090626h5677d9bbv7c2bfe7758b1e33f@mail.gmail.com>
+	<20090209144344.GD4841@thorin>
+	<a5d587fb0902090656q5872c835sd8c07dd84d962d50@mail.gmail.com>
+	<20090209170748.GB26034@thorin>
+X-Mailer: Apple Mail (2.930.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub 2 command : uppermem (patch proposal)
+Subject: Re: grub.efi x86_64 on Apple 64bit efi models - status of testing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,64 +48,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 22:06:50 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 23:33:46 -0000
 
-Hi, 
 
-(Somehow I lost some of my emails, so copy pasting for reference.)
+Le 9 f=E9vr. 09 =E0 18:07, Robert Millan a =E9crit :
 
-Robert, please have a look at http://savannah.gnu.org/bugs/?18471 for the 
-related bug report on grub-legacy. This description is wrt grub-legacy and I 
-will soon follow up with my observations with grub2.
+> On Mon, Feb 09, 2009 at 03:56:42PM +0100, Michal Suchanek wrote:
+>>>> So usb_keyboard is not loaded
+>>>> automatically or is it?
+>>>
+>>> No.  First we need it to be complete / stable and add support for =20=
 
-In short, the systems have a memory hole somewhere at the beginning of the 
-map, and the main problem is due to the fact that grub(legacy) does not find a 
-contiguous memory region. So, if we have a large initrd or if we try to load a 
-multiboot module (as in XEN), grub will bail out with error 28. 
+>>> EHCI
+>>> (btw, anyone feels like writing an EHCI driver?).
+>>
+>> Is EHCi driver needed for keyboard support?
+>>
+>> I was under the impression that keyboards always appear connected to
+>> the low-full speed root hub, not the hihg-speed one.
+>
+> This would change things.  Can someone confirm?
 
-With load_initrd(), we came up with a way to get away with the initial read of 
-the initrd (please see patch attached with the above bug) and place it where 
-the Linux kernel expects it to be. But with load_module(), it appeared there 
-was no easy way out. So, we used uppermem to fool grub and place the multiboot 
-module somewhere around 15M beyond the uppermem limit set by us. This took 
-care of the problem temporarily.
 
-I hadn't had a chance to try Grub2 on these machines, a first glance at 
-grub_multiboot() and related functions tells me that things are significantly 
-different from the way load_module() used to  work. I will soon try out grub2 
-on these machines and come up with my observations.
+Using system-profiler, it show me that the webcam is connected on a =20
+High speed usb bus, and not the
+keyboard :
 
-Thanks,
-Bandan
+USB Bus:
 
- 
-On Tue, Jan 27, 2009 at 08:30:32PM -0500, Bandan Das wrote:
-> Hello List,
-> 
-> I was going through the Grub 2 TODO here : http://grub.enbug.org/TodoList 
-and 
-> I see that one of the many commands that need to be implemented is 
-> "uppermem". 
+       Host Controller Location: Built In USB
+       Host Controller Driver: AppleUSBUHCI
+       PCI Device ID: 0x27c8
+       PCI Revision ID: 0x0002
+       PCI Vendor ID: 0x8086
+       Bus Number: 0x1d
 
-The text in that list was a bit confusing.  We don't have to implement _all_
-missing commands, only those we find useful.
+         Apple Internal Keyboard / Trackpad:
 
-> Having played around with uppermem quite a bit (thanks to the weird systems 
-I 
-> have to work with) on Grub Legacy, I was wondering if a patch for the same 
-> would be considered for inclusion? Please note that I haven't started work 
-on 
-> it yet. I wanted to make sure that it's something desirable before putting 
-up 
-> a patch.
+           Product ID: 0x021b
+           Vendor ID: 0x05ac  (Apple Inc.)
+           Version: 0.18
+           Speed: Up to 12 Mb/sec
+           Manufacturer: Apple Computer
+           Location ID: 0x1d200000
+           Current Available (mA): 500
+           Current Required (mA): 40
 
-Could you describe your problem in more detail, so we can discuss if it's
-something that makes uppermem worthy or we'd rather solve it in some other
-way?  We don't want to leave your use case out in the cold, only to see if it
-can be supported in a better way.
 
--- 
-Robert Millan
+this make sense, as a high speed bus is not really needed for a =20
+keyboard, I guess.
+
+--=20
+Michael Scherer
+
+
 
 
 
