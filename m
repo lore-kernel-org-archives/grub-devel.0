@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWYod-00072Y-Jb
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 11:16:59 -0500
+	id 1LWZQJ-0007G5-4T
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWYoc-00071z-1j
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:16:58 -0500
+	id 1LWZQH-0007FU-Ua
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWYob-00071i-De
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:16:57 -0500
-Received: from [199.232.76.173] (port=56241 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWYob-00071V-4n
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:16:57 -0500
-Received: from fg-out-1718.google.com ([72.14.220.158]:39264)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LWYoa-0007ev-LU
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:16:56 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so1191569fgb.30
-	for <grub-devel@gnu.org>; Mon, 09 Feb 2009 08:16:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=PV0LhHoVI15zV4vc265QNh5NAiALXcgrXyk8C1cpa1M=;
-	b=ksu4mnBHdIlq210Hji2qidH55aCwblE1aiE5+S1BLMQ9sm2yttenGnuDa1TFw0NoVX
-	0H49ne/uAXWH5XDOfI9ItVaxbGU+wdt7NH1aDGiqZDZ8ABJ8+sjU1UFg8xQt79VaBnvM
-	m0W0TTrRT0UbKVbrx6Nmc4mgL7iIfaBgnUc8g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=XUOqHPKDNcSPpBVpzg1K8wUk0nX2OrXyEPpMfUB0PHgtg8zSsAI3CQGvkYbo/n8vM+
-	RlUi6RkkVU3nPCI1EAj6pjIJmVa++JijJ9i1yRzQA9ZK8curt42zCxuOVZ94DPEVzzJX
-	0jFyxpBQ/ibieA8XLqIw4qeHRi+Df6koXq6tY=
-Received: by 10.86.31.18 with SMTP id e18mr681551fge.72.1234196214321;
-	Mon, 09 Feb 2009 08:16:54 -0800 (PST)
-Received: from ?192.168.1.2? (166-87.3-85.cust.bluewin.ch [85.3.87.166])
-	by mx.google.com with ESMTPS id l12sm952919fgb.41.2009.02.09.08.16.53
-	(version=SSLv3 cipher=RC4-MD5); Mon, 09 Feb 2009 08:16:53 -0800 (PST)
-Message-ID: <499056F4.6000800@gmail.com>
-Date: Mon, 09 Feb 2009 17:16:52 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	id 1LWZQF-0007Dz-8J
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:53 -0500
+Received: from [199.232.76.173] (port=51682 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWZQF-0007Dp-3l
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:51 -0500
+Received: from gateway07.websitewelcome.com ([69.41.247.30]:52689)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LWZ7I-0001Zd-Rj
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:36:19 -0500
+Received: (qmail 3825 invoked from network); 9 Feb 2009 16:43:50 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway07.websitewelcome.com with SMTP; 9 Feb 2009 16:43:50 -0000
+Received: from [67.185.177.95] (port=56801 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LWYvs-0005se-9C; Mon, 09 Feb 2009 10:24:28 -0600
+Date: Mon, 9 Feb 2009 08:24:25 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------000306050103040707050103"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Bugfix: directories: not reported as such on case-insensitive fs
+Message-ID: <20090209082425.3d5ff676@gibibit.com>
+In-Reply-To: <20090209141116.GD4394@thorin>
+References: <20090208134953.00aef328@gibibit.com>
+	<20090209141116.GD4394@thorin>
+X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/u.oCM8.JF+VPg3Dd=bzrGFF";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: rmh@aybabtu.com
+Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,65 +53,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 16:16:58 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 16:55:54 -0000
 
-This is a multi-part message in MIME format.
---------------000306050103040707050103
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+--Sig_/u.oCM8.JF+VPg3Dd=bzrGFF
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Bugfix. Patch attached
-Vladimir 'phcoder' Serbinenko
+On Mon, 9 Feb 2009 15:11:16 +0100
+Robert Millan <rmh@aybabtu.com> wrote:
 
---------------000306050103040707050103
-Content-Type: text/x-diff;
- name="hfspbf.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="hfspbf.diff"
+> On Sun, Feb 08, 2009 at 01:49:53PM -0800, Colin D Bennett wrote:
+> > This patch greatly=E2=80=94*tremendously*, even, if higher-numbered Uni=
+code
+> > characters are used=E2=80=94speeds up retrieving a glyph for a particul=
+ar
+> > Unicode character.  This makes text rendering in general much faster.
+> >=20
+> > My text benchmark shows the new text rendering speed is somewhere from
+> > 2.6x to 31x of the previous speed.  Basically, PFF2 font files are now
+> > required to have the character index ordered in ascending order of code
+> > point.
+> >=20
+> > Fonts created by 'grub-mkfont' already satisfy this requirement.  Fonts
+> > created by my old Java 'fonttool' do not, and cannot be used any longer.
+> >=20
+> > The font loader verifies that fonts fulfill the character ordering
+> > requirement, refusing to load invalid fonts, but the primary change is
+> > in the 'find_glyph()' function, which now uses a binary search rather
+> > than a linear search to find the glyph.
+>=20
+> Very nice!
+>=20
+> With this patch, how does retrieving glyphs from the complete unicode font
+> compare to retrieving glyphs (without the patch) from the ascii ascii one?
 
-Index: fs/hfsplus.c
-===================================================================
---- fs/hfsplus.c	(revision 1985)
-+++ fs/hfsplus.c	(working copy)
-@@ -899,8 +899,8 @@
- 				grub_fshelp_node_t node)
-     {
-       grub_free (node);
--      
--      if (filetype == GRUB_FSHELP_DIR)
-+
-+      if ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR)
- 	return hook (filename, 1);
-       else 
- 	return hook (filename, 0);
-Index: ChangeLog
-===================================================================
---- ChangeLog	(revision 1985)
-+++ ChangeLog	(working copy)
-@@ -1,0 +1,8 @@
-+2009-02-09  Vladimir Serbinenko  <phcoder@gmail.com>
-+
-+	Bugfix: directories not reported as such on case-insensitive hfs+
-+
-+	* include/grub/fshelp.h: included definition of GRUB_FSHELP_TYPE_MASK 
-+	and GRUB_FSHELP_FLAGS_MASK
-+	* fs/hfsplus.c (grub_hfsplus_dir): ignore filetype flags
-+
-Index: include/grub/fshelp.h
-===================================================================
---- include/grub/fshelp.h	(revision 1985)
-+++ include/grub/fshelp.h	(working copy)
-@@ -27,6 +27,8 @@
- typedef struct grub_fshelp_node *grub_fshelp_node_t;
- 
- #define GRUB_FSHELP_CASE_INSENSITIVE	0x100
-+#define GRUB_FSHELP_TYPE_MASK	0xff
-+#define GRUB_FSHELP_FLAGS_MASK	0x100
- 
- enum grub_fshelp_filetype
-   {
+Here is the result of my benchmark with two kinds of text:
+(1) 104 characters of ASCII English text, and
+(2) 104 Unicode characters randomly selected from the characters in
+    unifont, uniformly distributed over all 61050 characters in the
+    font.
 
---------------000306050103040707050103--
+Also, I ran the tests with both the 'ascii.pf2' and 'unicode.pf2' font
+files generated by GRUB's Makefile.  Here are the results:
+
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+9 February 2009 videotest bench, text rendering
+benchmark 640x480 resolution                     =20
+                              ASCII Text  Unicode Text
+Algorithm       Unifont used   (Chars/s)   (Chars/s)
+--------------- ------------- ----------  ------------
+Linear search   ASCII Font      255113       12098 [1]
+Linear search   Unicode Font    250874       23068 [2]
+Binary search   ASCII Font      255746       96231 [1]
+Binary search   Unicode Font    255113      194741 [2]
+
+[1] Note that using the ASCII font for Unicode text results in a
+    performance hit because the grub_font_draw_string() function will
+    use font fallback to search for the missing glyphs in another
+    font.  I had other fonts loaded while running the benchmark, so
+    GRUB had to scan them for the missing characters.
+
+[2] These numbers, for full Unicode text with the full unifont, show
+    the improvement in worst-case performance when using the binary
+    search versus linear search.
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Note that most of the time is now spent actually rendering the bitmaps
+on screen (instead of retrieving glyphs from the font), which actually
+takes longer for the Unicode text because many of the glyphs are wider
+than the English ASCII characters.
+
+(BTW, is there any way to run GRUB in a profiler?  I'd like to know
+where the graphics performance bottlenecks are.)
+
+> Can we make unicode font the default now?
+
+I think so.  Using the full Unicode font does not seem to have a
+significant effect on rendering speed now.  I will commit the patch if
+it looks OK to you.
+
+Regards,
+Colin
+
+--Sig_/u.oCM8.JF+VPg3Dd=bzrGFF
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkmQWLwACgkQokx8fzcGbYf9rwCePyD3hCY/BXS4DbhDcvyLNzc3
+wPQAoI17z5cMXpo5SlRKIkjHczU8XPEb
+=FV19
+-----END PGP SIGNATURE-----
+
+--Sig_/u.oCM8.JF+VPg3Dd=bzrGFF--
 
 
