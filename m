@@ -1,46 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWWzg-0006De-Hb
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:20:16 -0500
+	id 1LWX5i-00081d-20
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWWze-0006DV-5F
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:20:14 -0500
+	id 1LWX5g-00080t-LK
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWWzc-0006Cx-D2
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:20:12 -0500
-Received: from [199.232.76.173] (port=40229 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWWzc-0006Cu-9y
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:20:12 -0500
-Received: from aybabtu.com ([69.60.117.155]:35258)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWWzb-0001iL-UT
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:20:12 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1LWWuF-0001Ug-8c; Mon, 09 Feb 2009 15:14:39 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1LWWz6-0001IQ-Gx; Mon, 09 Feb 2009 15:19:40 +0100
-Date: Mon, 9 Feb 2009 15:19:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090209141940.GA4841@thorin>
-References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
-	<20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
+	id 1LWX5f-000808-4y
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:28 -0500
+Received: from [199.232.76.173] (port=34483 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWX5f-0007zz-05
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:27 -0500
+Received: from fg-out-1718.google.com ([72.14.220.155]:17750)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <florian.idelberger@gmail.com>) id 1LWX5e-0002GS-JE
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:26 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so1169256fgb.30
+	for <grub-devel@gnu.org>; Mon, 09 Feb 2009 06:26:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=CYTJ7SHfOgyHSw1thLY3M2O+KSXTJ2EQhhw/oN5cpGg=;
+	b=Qd4ydpkluepCJaz6krWHnf4FFjzP6OaI9KslSSLqGtdwsm7lmpb3I/j3ftdinA1moN
+	xeWr0huimSjC/zmed5CYSFoonlPatCTdEGLpR/LaC5sxsfLkN+UwLcbfwzp/DAS6OVP7
+	pMgjWieuBCDthpz3ECZxkrm6vwySWJwNRZHG8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=CQBa6ga0IBivXD96QoY/MufejsBFL5Niiu8ISYMp5uZtqdjUfNgGCqmNQ8nfgYC2j5
+	JHyYTKMiArUrPPW8ANBGm/tb4Q2U36mFyt9RayyUlRxxV/+vbOkOyTentC6dYvPJAbLw
+	WdCqh4s3vLh8e3uIjLqdn5ouiCBRe0B+KY7Ac=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Michel =?utf-8?Q?D=C3=A4nzer?= <michel@daenzer.net>
-Subject: Re: hfs patch (Re: State of GRUB on PowerPC)
+Sender: florian.idelberger@gmail.com
+Received: by 10.86.4.2 with SMTP id 2mr2744068fgd.50.1234189585097; Mon, 09 
+	Feb 2009 06:26:25 -0800 (PST)
+In-Reply-To: <20090209141234.GE4394@thorin>
+References: <48f46e890902090424sc91d00eycceea4244d27a3b7@mail.gmail.com>
+	<acc911d90902090438l4b7d5822s6ea051c4d81da131@mail.gmail.com>
+	<20090209141234.GE4394@thorin>
+Date: Mon, 9 Feb 2009 15:26:25 +0100
+X-Google-Sender-Auth: 20007be6ed6825d4
+Message-ID: <acc911d90902090626h5677d9bbv7c2bfe7758b1e33f@mail.gmail.com>
+From: step21 <flo@terrorpop.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub.efi x86_64 on Apple 64bit efi models - status of testing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,42 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 14:20:14 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 14:26:28 -0000
 
-On Sat, Feb 07, 2009 at 11:38:36PM -0500, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
-> 
-> >On Tue, Jan 27, 2009 at 08:19:41AM +0100, Michel Dänzer wrote:
-> >>+/*
-> >>+ * unsigned char caseorder[]
-> >>+ *
-> >>+ * Defines the lexical ordering of characters on the Macintosh
-> >>+ *
-> >>+ * Composition of the 'casefold' and 'order' tables from ARDI's code
-> >>+ * with the entry for 0x20 changed to match that for 0xCA to remove
-> >>+ * special case for those two characters.
-> >>+ */
-> >>+static unsigned char caseorder[256] = {
-> >>+ 
-> >>0x00,0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0A,0x0B,0x0C,0x0D,0x0E,0x0F,
-> >
-> >Could you be more specific about what the table contents mean?
-> 
-> Michel may know better, but I think it's the order of characters.   
-> Those with the lower order go first in the sorted binary tree.  Those  
-> with the same order are equivalent on the filesystem level.  That is,  
-> "foo" can only be between "bar" and "quux" in the node tree.  "foo"  
-> and "Foo" are the same tree node and thus the same file.
+Mmm, I was under the impression I should test at_keyboard. However now
+this doesn't seem to make much sense. So usb_keyboard is not loaded
+automatically or is it?
 
-I think what we need here is enough information so that someone can understand
-what the table means and be able to modify it if need arised.  An undocumented
-table just looks like a "blob" of binary data.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+On Mon, Feb 9, 2009 at 3:12 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Mon, Feb 09, 2009 at 01:38:49PM +0100, step21 wrote:
+>> Keyboard and usb in general is already an issue. For example the
+>> keyboard in the air, and probably in all macs is connected through
+>> usb, which so far seems to mean it for example does not work with a
+>> new module calle "at_keyboard" which should support keymaps and other
+>> nice stuff in the future.
+>
+> Note at_keyboard is for PC/AT keyboards. =A0But what you said applies to
+> usb_keyboard too.
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
