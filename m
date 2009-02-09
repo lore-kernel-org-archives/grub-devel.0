@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWZQJ-0007G5-4T
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:55 -0500
+	id 1LWZbD-0006ic-76
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 12:07:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWZQH-0007FU-Ua
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:53 -0500
+	id 1LWZbA-0006g7-QD
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 12:07:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWZQF-0007Dz-8J
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:53 -0500
-Received: from [199.232.76.173] (port=51682 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWZQF-0007Dp-3l
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:55:51 -0500
-Received: from gateway07.websitewelcome.com ([69.41.247.30]:52689)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LWZ7I-0001Zd-Rj
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 11:36:19 -0500
-Received: (qmail 3825 invoked from network); 9 Feb 2009 16:43:50 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway07.websitewelcome.com with SMTP; 9 Feb 2009 16:43:50 -0000
-Received: from [67.185.177.95] (port=56801 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LWYvs-0005se-9C; Mon, 09 Feb 2009 10:24:28 -0600
-Date: Mon, 9 Feb 2009 08:24:25 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1LWZb9-0006e4-5o
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 12:07:07 -0500
+Received: from [199.232.76.173] (port=33302 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWZb9-0006dx-12
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 12:07:07 -0500
+Received: from aybabtu.com ([69.60.117.155]:56019)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWZb8-0006OJ-Li
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 12:07:06 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWZVk-00026O-Ob
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:01:34 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1LWZaS-0006mX-AK
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 18:06:24 +0100
+Date: Mon, 9 Feb 2009 18:06:24 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090209082425.3d5ff676@gibibit.com>
-In-Reply-To: <20090209141116.GD4394@thorin>
-References: <20090208134953.00aef328@gibibit.com>
-	<20090209141116.GD4394@thorin>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/u.oCM8.JF+VPg3Dd=bzrGFF";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: rmh@aybabtu.com
-Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
+Message-ID: <20090209170623.GA26034@thorin>
+References: <1233866360.3426.31.camel@fz.local> <20090207225222.GU6343@thorin>
+	<1234083823.3429.3.camel@fz.local> <20090209144029.GC4841@thorin>
+	<1234190986.24013.6.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1234190986.24013.6.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,100 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 16:55:54 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 17:07:09 -0000
 
---Sig_/u.oCM8.JF+VPg3Dd=bzrGFF
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Feb 09, 2009 at 03:49:46PM +0100, Felix Zielcke wrote:
+> Am Montag, den 09.02.2009, 15:40 +0100 schrieb Robert Millan:
+> 
+> > 
+> > After your other commit, is this one still needed/useful?
+> > 
+> Well my other commit just fixes the problem probable for these Dell
+> utiliti FAT partitions because they don't have a valid FAT16 string.
+> It could be still useful for the people who have a broken mkfs.ext2
+> which doestn't zero out the first 512 bytes of the partition, but did
+> had a real valid FAT partition.
+> And I think it shouldn't hurt to check first for ext2 and then FAT.
 
-On Mon, 9 Feb 2009 15:11:16 +0100
-Robert Millan <rmh@aybabtu.com> wrote:
+No objection from me.
 
-> On Sun, Feb 08, 2009 at 01:49:53PM -0800, Colin D Bennett wrote:
-> > This patch greatly=E2=80=94*tremendously*, even, if higher-numbered Uni=
-code
-> > characters are used=E2=80=94speeds up retrieving a glyph for a particul=
-ar
-> > Unicode character.  This makes text rendering in general much faster.
-> >=20
-> > My text benchmark shows the new text rendering speed is somewhere from
-> > 2.6x to 31x of the previous speed.  Basically, PFF2 font files are now
-> > required to have the character index ordered in ascending order of code
-> > point.
-> >=20
-> > Fonts created by 'grub-mkfont' already satisfy this requirement.  Fonts
-> > created by my old Java 'fonttool' do not, and cannot be used any longer.
-> >=20
-> > The font loader verifies that fonts fulfill the character ordering
-> > requirement, refusing to load invalid fonts, but the primary change is
-> > in the 'find_glyph()' function, which now uses a binary search rather
-> > than a linear search to find the glyph.
->=20
-> Very nice!
->=20
-> With this patch, how does retrieving glyphs from the complete unicode font
-> compare to retrieving glyphs (without the patch) from the ascii ascii one?
+-- 
+Robert Millan
 
-Here is the result of my benchmark with two kinds of text:
-(1) 104 characters of ASCII English text, and
-(2) 104 Unicode characters randomly selected from the characters in
-    unifont, uniformly distributed over all 61050 characters in the
-    font.
-
-Also, I ran the tests with both the 'ascii.pf2' and 'unicode.pf2' font
-files generated by GRUB's Makefile.  Here are the results:
-
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-9 February 2009 videotest bench, text rendering
-benchmark 640x480 resolution                     =20
-                              ASCII Text  Unicode Text
-Algorithm       Unifont used   (Chars/s)   (Chars/s)
---------------- ------------- ----------  ------------
-Linear search   ASCII Font      255113       12098 [1]
-Linear search   Unicode Font    250874       23068 [2]
-Binary search   ASCII Font      255746       96231 [1]
-Binary search   Unicode Font    255113      194741 [2]
-
-[1] Note that using the ASCII font for Unicode text results in a
-    performance hit because the grub_font_draw_string() function will
-    use font fallback to search for the missing glyphs in another
-    font.  I had other fonts loaded while running the benchmark, so
-    GRUB had to scan them for the missing characters.
-
-[2] These numbers, for full Unicode text with the full unifont, show
-    the improvement in worst-case performance when using the binary
-    search versus linear search.
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-Note that most of the time is now spent actually rendering the bitmaps
-on screen (instead of retrieving glyphs from the font), which actually
-takes longer for the Unicode text because many of the glyphs are wider
-than the English ASCII characters.
-
-(BTW, is there any way to run GRUB in a profiler?  I'd like to know
-where the graphics performance bottlenecks are.)
-
-> Can we make unicode font the default now?
-
-I think so.  Using the full Unicode font does not seem to have a
-significant effect on rendering speed now.  I will commit the patch if
-it looks OK to you.
-
-Regards,
-Colin
-
---Sig_/u.oCM8.JF+VPg3Dd=bzrGFF
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmQWLwACgkQokx8fzcGbYf9rwCePyD3hCY/BXS4DbhDcvyLNzc3
-wPQAoI17z5cMXpo5SlRKIkjHczU8XPEb
-=FV19
------END PGP SIGNATURE-----
-
---Sig_/u.oCM8.JF+VPg3Dd=bzrGFF--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
