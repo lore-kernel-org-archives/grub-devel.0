@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWWsm-0003r1-Ex
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:13:08 -0500
+	id 1LWWx9-0005D5-45
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:17:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWWsk-0003qO-M2
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:13:06 -0500
+	id 1LWWx7-0005CN-9n
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:17:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWWsj-0003pd-5f
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:13:06 -0500
-Received: from [199.232.76.173] (port=36053 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWWsi-0003pa-UW
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:13:04 -0500
-Received: from aybabtu.com ([69.60.117.155]:55888)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWWsi-0000ny-KZ
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:13:04 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWWnM-0001Tv-GD
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:07:32 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LWWsE-0001EI-7Y
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:12:34 +0100
-Date: Mon, 9 Feb 2009 15:12:34 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1LWWx5-0005BU-KO
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:17:36 -0500
+Received: from [199.232.76.173] (port=36104 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWWx5-0005BP-Ef
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:17:35 -0500
+Received: from moutng.kundenserver.de ([212.227.17.9]:60853)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LWWx4-0001HW-VJ
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:17:35 -0500
+Received: from [85.180.35.61] (e180035061.adsl.alicedsl.de [85.180.35.61])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1LWWx32Ve2-0007eG; Mon, 09 Feb 2009 15:17:33 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090209141234.GE4394@thorin>
-References: <48f46e890902090424sc91d00eycceea4244d27a3b7@mail.gmail.com>
-	<acc911d90902090438l4b7d5822s6ea051c4d81da131@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <acc911d90902090438l4b7d5822s6ea051c4d81da131@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <20090209140757.GB4394@thorin>
+References: <1233866360.3426.31.camel@fz.local>
+	<20090207225222.GU6343@thorin> <1234083823.3429.3.camel@fz.local>
+	<20090208180217.GB22127@thorin> <1234120687.3429.9.camel@fz.local>
+	<20090208195652.GB3579@thorin> <1234123198.3429.11.camel@fz.local>
+	<20090209140757.GB4394@thorin>
+Content-Type: text/plain
+Date: Mon, 09 Feb 2009 15:17:39 +0100
+Message-Id: <1234189059.3437.3.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19fPAYKeGnnVCeSA8IhcftdkJHYLux9jQiVJWi
+	K3ay6k13JOcfmqASp0LAmbIjzD+cVYcvpMafuMp0VvittHz5Bi
+	BkLzCMVL4tH/QND1xbL00NW6tb0onpA
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub.efi x86_64 on Apple 64bit efi models - status of testing
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +49,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 14:13:07 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 14:17:37 -0000
 
-On Mon, Feb 09, 2009 at 01:38:49PM +0100, step21 wrote:
-> Keyboard and usb in general is already an issue. For example the
-> keyboard in the air, and probably in all macs is connected through
-> usb, which so far seems to mean it for example does not work with a
-> new module calle "at_keyboard" which should support keymaps and other
-> nice stuff in the future.
+Am Montag, den 09.02.2009, 15:07 +0100 schrieb Robert Millan:
 
-Note at_keyboard is for PC/AT keyboards.  But what you said applies to
-usb_keyboard too.
+> Looks good to me.  But please add spaces between ')' and 'b', and after ','.
+
+Ok commited.
 
 -- 
-Robert Millan
+Felix Zielcke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
