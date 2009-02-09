@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWX5i-00081d-20
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:30 -0500
+	id 1LWX6V-0000Cx-UI
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:27:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWX5g-00080t-LK
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:28 -0500
+	id 1LWX6S-00009G-BR
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:27:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWX5f-000808-4y
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:28 -0500
-Received: from [199.232.76.173] (port=34483 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWX5f-0007zz-05
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:27 -0500
-Received: from fg-out-1718.google.com ([72.14.220.155]:17750)
+	id 1LWX6Q-00007n-OV
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:27:15 -0500
+Received: from [199.232.76.173] (port=34496 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWX6Q-00007Y-EE
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:27:14 -0500
+Received: from fg-out-1718.google.com ([72.14.220.158]:23260)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <florian.idelberger@gmail.com>) id 1LWX5e-0002GS-JE
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:26:26 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so1169256fgb.30
-	for <grub-devel@gnu.org>; Mon, 09 Feb 2009 06:26:25 -0800 (PST)
+	(envelope-from <florian.idelberger@gmail.com>) id 1LWX6Q-0002Lg-0W
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:27:14 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so1169401fgb.30
+	for <grub-devel@gnu.org>; Mon, 09 Feb 2009 06:27:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=CYTJ7SHfOgyHSw1thLY3M2O+KSXTJ2EQhhw/oN5cpGg=;
-	b=Qd4ydpkluepCJaz6krWHnf4FFjzP6OaI9KslSSLqGtdwsm7lmpb3I/j3ftdinA1moN
-	xeWr0huimSjC/zmed5CYSFoonlPatCTdEGLpR/LaC5sxsfLkN+UwLcbfwzp/DAS6OVP7
-	pMgjWieuBCDthpz3ECZxkrm6vwySWJwNRZHG8=
+	bh=QXqly1mdl3MskGH4hHRIjwGegGXVxdGWWE6vM3RJc/M=;
+	b=csd3XdOtYZEpWWOaI+4GEq6ykvjcXkZDmKtR4E0u2qoToIRpe/0kXDka9Imi9cBfdl
+	IFsYLVJwTI21lhAPuFBA7v1aLbCKuEfu+0eKyNCcPYsn6GlguHY/wxDSMswt8NNiVPax
+	fUfdzzEXIofOrojEK1JHtKG+M1iWltMgsxQtg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=CQBa6ga0IBivXD96QoY/MufejsBFL5Niiu8ISYMp5uZtqdjUfNgGCqmNQ8nfgYC2j5
-	JHyYTKMiArUrPPW8ANBGm/tb4Q2U36mFyt9RayyUlRxxV/+vbOkOyTentC6dYvPJAbLw
-	WdCqh4s3vLh8e3uIjLqdn5ouiCBRe0B+KY7Ac=
+	b=dGvFyg+FMwOJTVUnV5Ly2nbNbhkTwIlKOiwPc/3R4Oe1vuYeyRQ/PCxzWCAVGDINz5
+	jx6sOLpXSbgzHKCLzjLic1RQdiL9X3RL0AMtaoDsrxBrztTVG9+GAi+2LZW9ze1Q7UBr
+	wwQb1xsv99Y1Fias0y07dgXj8hUFMELvsITzw=
 MIME-Version: 1.0
 Sender: florian.idelberger@gmail.com
-Received: by 10.86.4.2 with SMTP id 2mr2744068fgd.50.1234189585097; Mon, 09 
-	Feb 2009 06:26:25 -0800 (PST)
-In-Reply-To: <20090209141234.GE4394@thorin>
-References: <48f46e890902090424sc91d00eycceea4244d27a3b7@mail.gmail.com>
-	<acc911d90902090438l4b7d5822s6ea051c4d81da131@mail.gmail.com>
-	<20090209141234.GE4394@thorin>
-Date: Mon, 9 Feb 2009 15:26:25 +0100
-X-Google-Sender-Auth: 20007be6ed6825d4
-Message-ID: <acc911d90902090626h5677d9bbv7c2bfe7758b1e33f@mail.gmail.com>
+Received: by 10.86.59.18 with SMTP id h18mr791972fga.45.1234189632977; Mon, 09 
+	Feb 2009 06:27:12 -0800 (PST)
+In-Reply-To: <20090209140914.GC4394@thorin>
+References: <20090208195323.GA3425@thorin>
+	<acc911d90902081204o6e312c0ek1dcde1e8607bb883@mail.gmail.com>
+	<20090209140914.GC4394@thorin>
+Date: Mon, 9 Feb 2009 15:27:12 +0100
+X-Google-Sender-Auth: 894d832b5393cdf6
+Message-ID: <acc911d90902090627s47288f5h3f42882a108671f3@mail.gmail.com>
 From: step21 <flo@terrorpop.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub.efi x86_64 on Apple 64bit efi models - status of testing
+Subject: Re: [PATCH] USB keyboard
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,22 +60,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 14:26:28 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 14:27:17 -0000
 
-Mmm, I was under the impression I should test at_keyboard. However now
-this doesn't seem to make much sense. So usb_keyboard is not loaded
-automatically or is it?
+Thanks for clarifying this.
 
-On Mon, Feb 9, 2009 at 3:12 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Mon, Feb 09, 2009 at 01:38:49PM +0100, step21 wrote:
->> Keyboard and usb in general is already an issue. For example the
->> keyboard in the air, and probably in all macs is connected through
->> usb, which so far seems to mean it for example does not work with a
->> new module calle "at_keyboard" which should support keymaps and other
->> nice stuff in the future.
+
+
+On Mon, Feb 9, 2009 at 3:09 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sun, Feb 08, 2009 at 09:04:56PM +0100, step21 wrote:
+>> didn't this work already? or was this only cause of efi? just while test=
+ing
+>> the input issue on my mac i attached a usb keyboard too, and that worked=
+.
 >
-> Note at_keyboard is for PC/AT keyboards. =A0But what you said applies to
-> usb_keyboard too.
+> When the firmware (BIOS/EFI/OFW) supports USB and GRUB uses its callbacks=
+,
+> then USB keyboards can work. =A0Using the driver helps when the firmware
+> doesn't support USB, or when its USB support is broken in some way.
 >
 > --
 > Robert Millan
