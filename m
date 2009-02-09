@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWXIm-0007h4-N5
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:40:00 -0500
+	id 1LWXJn-0000Tu-Jw
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:41:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWXIl-0007fc-89
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:39:59 -0500
+	id 1LWXJl-0000Ru-KV
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:41:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWXIk-0007ei-Gt
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:39:58 -0500
-Received: from [199.232.76.173] (port=60690 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWXIk-0007ed-C1
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:39:58 -0500
-Received: from aybabtu.com ([69.60.117.155]:49479)
+	id 1LWXJk-0000QK-LG
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:41:00 -0500
+Received: from [199.232.76.173] (port=60715 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWXJk-0000Q0-FK
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:41:00 -0500
+Received: from aybabtu.com ([69.60.117.155]:49480)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWXIj-0003qE-Tu
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:39:58 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWXJk-00043D-0Y
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:41:00 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWXDN-0001cm-EM
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:34:25 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWXEN-0001cw-NA
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:35:28 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LWXIE-0001T4-SC
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:39:26 +0100
-Date: Mon, 9 Feb 2009 15:39:26 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LWXJF-0001Tc-AU
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:40:29 +0100
+Date: Mon, 9 Feb 2009 15:40:29 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090209143926.GB4841@thorin>
-References: <20090121211706.GA4175@pina.cat> <20090124142604.GB27695@pina.cat>
+Message-ID: <20090209144029.GC4841@thorin>
+References: <1233866360.3426.31.camel@fz.local> <20090207225222.GU6343@thorin>
+	<1234083823.3429.3.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20090124142604.GB27695@pina.cat>
+In-Reply-To: <1234083823.3429.3.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: gettext patch (beta)
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,74 +51,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 14:39:59 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 14:41:02 -0000
 
-
-Hi Carles
-
-On Sat, Jan 24, 2009 at 03:26:04PM +0100, Carles Pina i Estany wrote:
-> Index: Makefile.in
+On Sun, Feb 08, 2009 at 10:03:43AM +0100, Felix Zielcke wrote:
+> 2009-02-08  Felix Zielcke  <fzielcke@z-51.de>
+> 
+> 	* conf/common.rmk (grub_probe_SOURCES): Move fs/ext2.c before fs/fat.c
+> 	to avoid false posivites with FAT.
+> 	(grub_fstest_SOURCES): Likewise.
+> 	* conf/i386-pc.rmk (grub_emu_SOURCES): Likewise.
+> 	* conf/x86_64-efi.rmk (grub_emu_SOURCES): Likewise.
+> 	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+> 	* conf/i386-coreboot.rmk (grub_emu_SOURCES): Likewise.
+> 	* conf/sparc64-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+> 	* conf/i386-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+> 
+> Index: conf/common.rmk
 > ===================================================================
-> --- Makefile.in	(revision 1954)
-> +++ Makefile.in	(working copy)
-> @@ -112,6 +112,7 @@
->  PKGDATA = $(pkgdata_DATA) $(pkgdata_SRCDIR)
->  PROGRAMS = $(bin_UTILITIES) $(sbin_UTILITIES)
->  SCRIPTS = $(bin_SCRIPTS) $(sbin_SCRIPTS) $(grub-mkconfig_SCRIPTS)
-> +GRUBD = $(srcdir)/util/grub.d
+> --- conf/common.rmk	(revision 1980)
+> +++ conf/common.rmk	(working copy)
+> @@ -14,7 +14,7 @@ grub_probe_SOURCES = util/grub-probe.c	\
+>  	kern/device.c kern/disk.c kern/err.c kern/misc.c	\
+>  	kern/parser.c kern/partition.c kern/file.c		\
+>  	\
+> -	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c		\
+> +	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c		\
+>  	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
+>  	fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c		\
+>  	fs/ufs.c fs/xfs.c fs/afs.c fs/tar.c			\
 
-If you're adding GRUBD, perhaps you can use it in other places that currently
-hardcode "util/grub.d".
-
-> +"Content-Type: text/plain; charset=CHARSET\n"
-
-That should be charset=utf-8
-
-> +"      Presioneu retorn per arrancar el SO seleccionat, 'e' editar\n"
-
-"l'SO" ;-)
-
-> +"      les comandes abans d'arrancar, 'c' per línia d'ordres."
-
-The 'í' should be in utf-8 (it displays in utf-8 here because
-your mailer set Content-Type to iso-8859-1).
-
-> +#: util/grub.d/10_linux.in:148
-> +#, sh-format
-> +msgid "${OS}, linux ${version} (single-user mode)"
-> +msgstr "${OS}, linux ${version} (mode mono-usuari)"
-
-I wonder if we should replace the original string "single-user mode" with
-something else.  Novice users find it confusing, since they may assume
-"single-user mode" is the normal mode for them (a single user) to use
-the computer.
-
-> +          grub_free(current_string);
-> +          min=current;
-> [...]
-> +    current = (max+min)/2;
-
-Remember to add spaces in such places.
-
-> +  if (magic != 0x950412de)
-
-This should be a macro.  Also, it probably needs endian conversion (use the
-macros in types.h).
-
-> +  /* Testing:
-> +  grub_register_command ("_", grub_cmd_translate, GRUB_COMMAND_FLAG_BOTH,
-> +			 "_", "internalization support trans", 0);
-> +  */
-
-We could register the "gettext" command and leave it there by default.
-
-> +else
-> +  echo "gettext module is not available"
-> +fi
-
-This should have ">&2", or it might end up as part of grub.cfg.  Also it
-could be more descriptive (like, letting user know text output will be in
-English).
+After your other commit, is this one still needed/useful?
 
 -- 
 Robert Millan
