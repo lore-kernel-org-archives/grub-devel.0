@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWWlZ-0008FS-E2
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:05:41 -0500
+	id 1LWWoK-0001xF-MO
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 09:08:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWWlW-0008DI-Gg
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:05:38 -0500
+	id 1LWWoI-0001x4-5O
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:08:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWWlT-0008AQ-SR
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:05:38 -0500
-Received: from [199.232.76.173] (port=38888 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWWlT-0008AN-NC
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:05:35 -0500
-Received: from aybabtu.com ([69.60.117.155]:40013)
+	id 1LWWoG-0001vu-67
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:08:29 -0500
+Received: from [199.232.76.173] (port=51272 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWWoG-0001vr-1W
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:08:28 -0500
+Received: from aybabtu.com ([69.60.117.155]:40015)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWWlT-0008I9-9k
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:05:35 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LWWoF-0000I6-Jb
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 09:08:27 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWWg2-0001TC-Mb
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 14:59:59 +0100
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1LWWit-0001TQ-Dz
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:02:55 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1LWWku-00019b-9b
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:05:00 +0100
-Date: Mon, 9 Feb 2009 15:05:00 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LWWnl-0001Bd-8y
+	for grub-devel@gnu.org; Mon, 09 Feb 2009 15:07:57 +0100
+Date: Mon, 9 Feb 2009 15:07:57 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090209140500.GA4394@thorin>
-References: <4988B758.5060408@gmail.com> <1233698760.17258.5.camel@dv>
-	<49894A2C.7040509@gmail.com> <20090207223437.GP6343@thorin>
-	<acc911d90902080902p572ed0d5vfd416a99cc3a9141@mail.gmail.com>
-	<20090208180059.GA22127@thorin>
-	<acc911d90902081052k5ebd28d5wa2c334f27bff96cb@mail.gmail.com>
-	<20090208195556.GA3579@thorin>
-	<acc911d90902081746y3473176do598cf0b8fef42677@mail.gmail.com>
+Message-ID: <20090209140757.GB4394@thorin>
+References: <1233866360.3426.31.camel@fz.local> <20090207225222.GU6343@thorin>
+	<1234083823.3429.3.camel@fz.local> <20090208180217.GB22127@thorin>
+	<1234120687.3429.9.camel@fz.local> <20090208195652.GB3579@thorin>
+	<1234123198.3429.11.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <acc911d90902081746y3473176do598cf0b8fef42677@mail.gmail.com>
+In-Reply-To: <1234123198.3429.11.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -43,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [Bugfix] Hang on new mac laptops
+Subject: Re: [PATCH] try to avoid false positives on FAT filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,24 +53,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2009 14:05:39 -0000
+X-List-Received-Date: Mon, 09 Feb 2009 14:08:30 -0000
 
-On Mon, Feb 09, 2009 at 02:46:01AM +0100, step21 wrote:
-> Ok, confirmed that keyboard is attached with usb. lsusb wans't very helpful
-> cause apart from wireless and bluetooth it only mentioned "apple devices"
-> and "linux foundation devices" however os x has a similiar command line tool
-> ioreg which with -p IOUSB can be restricted to usb. Output
-> http://pastebin.com/m4d3e9c83
-> I then updated to the usb patch with rev 1985, and compiled etc. debug still
-> seemed to do nothing and as previously terminal_input at_keyboard forces to
-> manually swithc the machine off.
+On Sun, Feb 08, 2009 at 08:59:58PM +0100, Felix Zielcke wrote:
+> Am Sonntag, den 08.02.2009, 20:56 +0100 schrieb Robert Millan:
+> 
+> > I reviewed this thread and couldn't find it.  Did you send it elsewhere?
+> 
+> In my first message where you quoted the changelog entry.
+> Well again attached.
 
-Use the following:
+Sorry, I must have lost it.
 
-  insmod uhci ; insmod usb_keyboard ; terminal_input usb_keyboard
+> 2009-02-05  Felix Zielcke  <fzielcke@z-51.de>
+> 
+> 	fs/fat.c (grub_fat_mount): Try to avoid false positives by checking
+> 	bpb.version_specific.fat12_or_fat16.fstype and
+> 	bpb.version_specific.fat32.fstype.
+> 
+> Index: fs/fat.c
+> ===================================================================
+> --- fs/fat.c	(revision 1973)
+> +++ fs/fat.c	(working copy)
+> @@ -187,6 +187,11 @@ grub_fat_mount (grub_disk_t disk)
+>    if (grub_disk_read (disk, 0, 0, sizeof (bpb), (char *) &bpb))
+>      goto fail;
+>  
+> +  if (! grub_strncmp((const char *)bpb.version_specific.fat12_or_fat16.fstype,"FAT12",5)
+> +      || ! grub_strncmp((const char *)bpb.version_specific.fat12_or_fat16.fstype,"FAT16",5)
+> +      || ! grub_strncmp((const char *)bpb.version_specific.fat32.fstype,"FAT32",5))
+> +    goto fail;
+> +  
+>    /* Get the sizes of logical sectors and clusters.  */
+>    data->logical_sector_bits =
+>      fat_log2 (grub_le_to_cpu16 (bpb.bytes_per_sector));
 
-It is important to use semicolons, since after "insmod uhci" your keyboard
-will stop working (and hopefully be restored with "terminal_input usb_keyboard")
+Looks good to me.  But please add spaces between ')' and 'b', and after ','.
 
 -- 
 Robert Millan
