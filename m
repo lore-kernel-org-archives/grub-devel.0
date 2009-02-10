@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWhuy-0003OW-GD
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:08 -0500
+	id 1LWpGd-0005xh-7i
+	for mharc-grub-devel@gnu.org; Tue, 10 Feb 2009 04:50:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWhuw-0003OD-Mv
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:06 -0500
+	id 1LWpGb-0005wi-Ou
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:50:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWhuu-0003O1-Sb
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:06 -0500
-Received: from [199.232.76.173] (port=41674 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWhuu-0003Ny-LL
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:04 -0500
-Received: from elasmtp-dupuy.atl.sa.earthlink.net ([209.86.89.62]:34304)
+	id 1LWpGZ-0005ud-Mx
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:50:57 -0500
+Received: from [199.232.76.173] (port=59377 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWpGZ-0005uP-HS
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:50:55 -0500
+Received: from moutng.kundenserver.de ([212.227.126.177]:53365)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LWhuu-0007F2-7U
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:04 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-dupuy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LWhut-0005lw-SU
-	for grub-devel@gnu.org; Mon, 09 Feb 2009 21:00:03 -0500
-Message-ID: <4990E097.2060204@earthlink.net>
-Date: Mon, 09 Feb 2009 21:04:07 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1LWpGY-0004vO-T4
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:50:55 -0500
+Received: from [85.180.26.104] (e180026104.adsl.alicedsl.de [85.180.26.104])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1LWpGI1DBs-0004q2; Tue, 10 Feb 2009 10:50:42 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <498E15D0.4090101@gmail.com> <498E9C26.40407@nic.fi>
-In-Reply-To: <498E9C26.40407@nic.fi>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <1234225160.10940.25.camel@localhost>
+References: <1234225160.10940.25.camel@localhost>
+Content-Type: text/plain; charset=utf-8
+Date: Tue, 10 Feb 2009 10:50:44 +0100
+Message-Id: <1234259444.3416.8.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: quoted-printable
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd481a732e67b63a6837dc8f436c36d41b938498dd5c8d2f0fb0350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: [Bugfix] Characters disappearing in gfxterm
+X-Provags-ID: V01U2FsdGVkX19HRQ9apDYyuaLZtX2tQvZSfk9nknYjlQO+jfE
+	44OzH7xlpMPkKajGMlR9/YGI4YZ8FuGW7KH13LlObScfj7E1DM
+	JNqA9nhH+Zp7DqPYVYaQO6TabK8cnog
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] r1986 broke FAT detection
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,44 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Feb 2009 02:00:07 -0000
+X-List-Received-Date: Tue, 10 Feb 2009 09:50:58 -0000
 
-Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
-> phcoder wrote:
->> Hello. I've run into the bug that when editing menu entry in gfxterm
->> characters disappear after cursor moves away from its position. Here i=
-s
->> bugfix
+Am Dienstag, den 10.02.2009, 01:19 +0100 schrieb Javier Mart=C3=ADn:
+> At r1985, "sudo ./grub-probe -t fs -d /dev/fd0" outputs "fat" with a
+> freshly-formatted VFAT floppy in the drive. At r1986, it spits "error:
+> unknown filesystem". The cause is this error, repeated three times:
 >=20
-> I don't think this is a clean fix:
+> if (! grub_strncmp(something, "FAT12", 5))
+>   goto fail;
 >=20
->> Index: term/gfxterm.c
->> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> --- term/gfxterm.c	(revision 1974)
->> +++ term/gfxterm.c	(working copy)
->> @@ -744,6 +744,8 @@
->>    /* Render cursor to text layer.  */
->>    grub_video_set_active_render_target (text_layer);
->>    grub_video_fill_rect (color, x, y, width, height);
->> +  if (! show)
->> +    write_char ();
->>    grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPL=
-AY);
->> =20
->>    /* Mark cursor to be redrawn.  */
->=20
-> It is not designed to work in there. I think modifying this needs
-> logical level approach and not ad hoc fix.
->=20
->=20
-> _______________________________________________
+> Strncmp does not return a boolean result (i.e. matches or doesn't), but
+> an _integer_ that is supposed to establish a comparison order between
+> strings. Thus, a return value of 0 is actually a match. See why I insist
+> on treating semantic-ints different than semantic-bools even though the
+> language does not? The correction is obvious (a patch is attached):
 
-Has this fix been committed yet or is there further work to be done to=20
-clean it up before applying it?
+Thanks for your patch. Commited.
 
-Pat
+--=20
+Felix Zielcke
 
 
 
