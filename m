@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LWpLJ-0007vT-V3
-	for mharc-grub-devel@gnu.org; Tue, 10 Feb 2009 04:55:49 -0500
+	id 1LWqCT-0001SJ-Lx
+	for mharc-grub-devel@gnu.org; Tue, 10 Feb 2009 05:50:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LWpLI-0007uc-SC
-	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:55:48 -0500
+	id 1LWqCQ-0001S3-Vx
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 05:50:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LWpLI-0007ti-7U
-	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:55:48 -0500
-Received: from [199.232.76.173] (port=35650 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LWpLH-0007tc-Ns
-	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:55:47 -0500
-Received: from darkcity.gna.ch ([195.226.6.51]:46349 helo=mail.gna.ch)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michel@daenzer.net>) id 1LWpLG-0005Sj-UX
-	for grub-devel@gnu.org; Tue, 10 Feb 2009 04:55:47 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by darkcity.gna.ch (Postfix) with ESMTP id 776D4C6650;
-	Tue, 10 Feb 2009 10:55:46 +0100 (CET)
-X-Virus-Scanned: amavisd-new at gna.ch
-Received: from mail.gna.ch ([127.0.0.1])
-	by localhost (gna.ch [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
-	id Ts+rwWn5mpyw; Tue, 10 Feb 2009 10:55:46 +0100 (CET)
-Received: from thor.local (217-162-255-249.dclient.hispeed.ch
-	[217.162.255.249])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by darkcity.gna.ch (Postfix) with ESMTPSA id 14307C5A79;
-	Tue, 10 Feb 2009 10:55:46 +0100 (CET)
-Received: from daenzer by thor.local with local (Exim 4.69)
-	(envelope-from <michel@daenzer.net>)
-	id 1LWpLF-0006TO-Lo; Tue, 10 Feb 2009 10:55:45 +0100
-From: Michel =?ISO-8859-1?Q?D=E4nzer?= <michel@daenzer.net>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20090209141940.GA4841@thorin>
+	id 1LWqCN-0001Rf-T5
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 05:50:41 -0500
+Received: from [199.232.76.173] (port=49048 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LWqCN-0001RY-Kj
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 05:50:39 -0500
+Received: from flatline.sindominio.net ([82.144.4.26]:47903)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1LWqCN-0006NF-0Z
+	for grub-devel@gnu.org; Tue, 10 Feb 2009 05:50:39 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 18096A1D014A
+	for <grub-devel@gnu.org>; Tue, 10 Feb 2009 11:50:37 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id ohmiOFmZIzmE for <grub-devel@gnu.org>;
+	Tue, 10 Feb 2009 11:50:36 +0100 (CET)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id BC0E8A1D0152
+	for <grub-devel@gnu.org>; Tue, 10 Feb 2009 11:50:24 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id D27CC3AE763; Tue, 10 Feb 2009 11:50:18 +0100 (CET)
+Date: Tue, 10 Feb 2009 11:50:18 +0100
+From: Jordi Mallach <jordi@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090210105018.GA16255@nubol.oskuro.net>
 References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
 	<20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
-	<20090209141940.GA4841@thorin>
-Content-Type: text/plain; charset=utf-8
+	<1234259695.5081.680.camel@thor.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <1234259695.5081.680.camel@thor.local>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.26-1-686 i686)
+User-Agent: Mutt/1.5.18 (2008-05-17)
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 10 Feb 2009 10:55:44 +0100
-Message-Id: <1234259744.5081.682.camel@thor.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: hfs patch (Re: State of GRUB on PowerPC)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -57,56 +57,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Feb 2009 09:55:49 -0000
+X-List-Received-Date: Tue, 10 Feb 2009 10:50:43 -0000
 
-On Mon, 2009-02-09 at 15:19 +0100, Robert Millan wrote:
-> On Sat, Feb 07, 2009 at 11:38:36PM -0500, Pavel Roskin wrote:
-> > Quoting Robert Millan <rmh@aybabtu.com>:
-> >=20
-> > >On Tue, Jan 27, 2009 at 08:19:41AM +0100, Michel D=C3=A4nzer wrote:
-> > >>+/*
-> > >>+ * unsigned char caseorder[]
-> > >>+ *
-> > >>+ * Defines the lexical ordering of characters on the Macintosh
-> > >>+ *
-> > >>+ * Composition of the 'casefold' and 'order' tables from ARDI's code
-> > >>+ * with the entry for 0x20 changed to match that for 0xCA to remove
-> > >>+ * special case for those two characters.
-> > >>+ */
-> > >>+static unsigned char caseorder[256] =3D {
-> > >>+=20
-> > >>0x00,0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0A,0x0B,0x0C,0x0D=
-,0x0E,0x0F,
-> > >
-> > >Could you be more specific about what the table contents mean?
-> >=20
-> > Michel may know better, but I think it's the order of characters.  =20
-> > Those with the lower order go first in the sorted binary tree.  Those =20
-> > with the same order are equivalent on the filesystem level.  That is, =20
-> > "foo" can only be between "bar" and "quux" in the node tree.  "foo" =20
-> > and "Foo" are the same tree node and thus the same file.
->=20
-> I think what we need here is enough information so that someone can under=
-stand
-> what the table means
+On Tue, Feb 10, 2009 at 10:54:55AM +0100, Michel D=E4nzer wrote:
+> > > Could you be more specific about what the table contents mean?
+> BTW, let me point out again that this table including comment is a
+> verbatim copy from the Linux kernel fs/hfs/string.c . Sorry if I didn't
+> make this clear enough in my original post.
 
-I'm not sure what more information I can provide. :(
+Ugh, welcome our GPLv3 party. v2 members not invited. :/
 
-> and be able to modify it if need arised.
-
-I think that's very unlikely: the Linux kernel code this is copied from
-hasn't changed at all since Linus started using Git for 2.6.12-rc,
-possibly much longer.
-
-> An undocumented table just looks like a "blob" of binary data.
-
-I guess to some extent it could be considered that - it's a blob which
-is needed to correctly interpret the blobs in an HFS filesystem.
-
+Thanks for working on this, Michel!
 
 --=20
-Earthling Michel D=C3=A4nzer           |                http://www.vmware.c=
-om
-Libre software enthusiast         |          Debian, X and DRI developer
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
