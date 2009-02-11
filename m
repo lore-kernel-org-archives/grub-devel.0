@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LXBL7-0000fu-Gm
-	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 04:25:05 -0500
+	id 1LXCLT-0008R4-Td
+	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 05:29:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LXBL5-0000fC-NS
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 04:25:03 -0500
+	id 1LXCLR-0008Pf-Un
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:29:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LXBL4-0000eW-K3
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 04:25:03 -0500
-Received: from [199.232.76.173] (port=50029 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LXBL4-0000eM-Dy
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 04:25:02 -0500
-Received: from darkcity.gna.ch ([195.226.6.51]:57003 helo=mail.gna.ch)
+	id 1LXCLR-0008OO-3Q
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:29:29 -0500
+Received: from [199.232.76.173] (port=42668 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LXCLQ-0008O5-NL
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:29:28 -0500
+Received: from fg-out-1718.google.com ([72.14.220.158]:39219)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michel@daenzer.net>) id 1LXBL4-00007F-3x
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 04:25:02 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by darkcity.gna.ch (Postfix) with ESMTP id F0046CC8BA;
-	Wed, 11 Feb 2009 10:25:00 +0100 (CET)
-X-Virus-Scanned: amavisd-new at gna.ch
-Received: from mail.gna.ch ([127.0.0.1])
-	by localhost (gna.ch [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
-	id MWFDG5bq0nsE; Wed, 11 Feb 2009 10:25:00 +0100 (CET)
-Received: from thor.local (217-162-255-249.dclient.hispeed.ch
-	[217.162.255.249])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by darkcity.gna.ch (Postfix) with ESMTPSA id 6E9A1CC421;
-	Wed, 11 Feb 2009 10:24:59 +0100 (CET)
-Received: from daenzer by thor.local with local (Exim 4.69)
-	(envelope-from <michel@daenzer.net>)
-	id 1LXBL0-0006Xe-S5; Wed, 11 Feb 2009 10:24:58 +0100
-From: Michel =?ISO-8859-1?Q?D=E4nzer?= <michel@daenzer.net>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20090210144733.GC25305@thorin>
-References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
-	<20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
-	<1234259695.5081.680.camel@thor.local> <20090210144733.GC25305@thorin>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 11 Feb 2009 10:24:57 +0100
-Message-Id: <1234344297.5081.849.camel@thor.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: hfs patch (Re: State of GRUB on PowerPC)
+	(envelope-from <phcoder@gmail.com>) id 1LXCLP-0006yX-GX
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:29:28 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so38097fgb.30
+	for <grub-devel@gnu.org>; Wed, 11 Feb 2009 02:29:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=DNnISW6eZtG71E3YxaFH6j89ScSQFlbwYC4Hwj4+POs=;
+	b=XAuOzM4HYgtB14E802jOv7NlIuuDDiPSByrkezW42sYKsnKt4weAKMK2xz4tqAF5Nn
+	hei1OJiPtAhCbtesh7AlzQQHdmaFG2ZgF3FU/z2b9eWFDGds8hYlDWBMCXDrI/hCfV6B
+	9LMzkRncnl7o6mqJ3VPZSNzQthZeArhvQELxo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=AkRkpwkoeU34z5LtbxVfAACaWlFcqtjQlt0lI+w2MS2DRxiS166VoL6r9p9jaWVQZ2
+	B9w6zbzk3ycUSm6GuF46OiJjPn/o2m9wvGMhnUJfqHIej7+VxVlEemvDNkY1UlZrSyBx
+	WCIamXceC7npd7wrZvwbxuUv8qHXYNFkG/cOc=
+Received: by 10.86.72.15 with SMTP id u15mr519551fga.8.1234348165957;
+	Wed, 11 Feb 2009 02:29:25 -0800 (PST)
+Received: from ?192.168.1.25? (230-40.1-85.cust.bluewin.ch [85.1.40.230])
+	by mx.google.com with ESMTPS id 4sm4916615fgg.45.2009.02.11.02.29.25
+	(version=SSLv3 cipher=RC4-MD5); Wed, 11 Feb 2009 02:29:25 -0800 (PST)
+Message-ID: <4992A884.4050406@gmail.com>
+Date: Wed, 11 Feb 2009 11:29:24 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------040200080704000508030905"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [Patch] remove bsd asm helper functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,52 +55,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Feb 2009 09:25:03 -0000
+X-List-Received-Date: Wed, 11 Feb 2009 10:29:30 -0000
 
-On Tue, 2009-02-10 at 15:47 +0100, Robert Millan wrote:
-> On Tue, Feb 10, 2009 at 10:54:55AM +0100, Michel D=C3=A4nzer wrote:
->=20
-> > > Michel may know better, but I think it's the order of characters.  =20
-> > > Those with the lower order go first in the sorted binary tree.  Those=
- =20
-> > > with the same order are equivalent on the filesystem level.  That is,=
- =20
-> > > "foo" can only be between "bar" and "quux" in the node tree.  "foo" =20
-> > > and "Foo" are the same tree node and thus the same file.
-> >=20
-> > I think that's a nice summary, thanks.
->=20
-> Ok. There's a pair of things that need to be cleaned up though.  If I
-> understand correctly, the definition of caseorder[i] is such that given t=
-oo
-> distinct values of i, it can be used to sort them (if this is so, I think
-> it should be explicitly mentioned in the comment).
+This is a multi-part message in MIME format.
+--------------040200080704000508030905
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Yes, for a given filename character value i, caseorder[i] is the
-corresponding B-tree sort order.
+Hello. Asm helper functions for bsd aren't really needed. Actually BSD 
+entry point may be called directly as cdecl function. With this approach 
+theese helper functions don't take place in kernel anymore. Tested with 
+freebsd, openbsd and netbsd. However my tests were limited to launching 
+kernel and see if it complains about not being able to mount root. Can 
+someone test it with complete system?
+Thanks
+Vladimir 'phcoder' Serbinenko
 
-> So if the table is basicaly storing values that enumerate something, why =
-are
-> we using hex to represent them?  Hex gives the impression they're an opaq=
-ue
-> sort of thing, like code, bitmasks or magic numbers.
+--------------040200080704000508030905
+Content-Type: text/x-diff;
+ name="bsd.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="bsd.patch"
 
-Your guess is as good as mine.
+Index: kern/i386/loader.S
+===================================================================
+--- kern/i386/loader.S	(revision 1989)
++++ kern/i386/loader.S	(working copy)
+@@ -117,23 +117,0 @@
+-/*
+- * Use cdecl calling convention for *BSD kernels.
+- */
+-
+-FUNCTION(grub_unix_real_boot)
+-
+-        call    EXT_C(grub_dl_unload_all)
+-        call    EXT_C(grub_stop_floppy)
+-
+-	/* Interrupts should be disabled.  */
+-        cli
+-
+-	/* Discard `grub_unix_real_boot' return address.  */
+-        popl    %eax
+-
+-        /* Fetch `entry' address ...  */
+-        popl	%eax
+-
+-        /*
+-         * ... and put our return address in its place. The kernel will
+-         * ignore it, but it expects %esp to point to it.
+-         */
+-        call	*%eax
+Index: include/grub/i386/loader.h
+===================================================================
+--- include/grub/i386/loader.h	(revision 1989)
++++ include/grub/i386/loader.h	(working copy)
+@@ -22,7 +22,6 @@
+ #include <grub/types.h>
+ #include <grub/err.h>
+ #include <grub/symbol.h>
+-#include <grub/multiboot.h>
+ 
+ extern grub_uint32_t EXPORT_VAR(grub_linux_prot_size);
+ extern char *EXPORT_VAR(grub_linux_tmp_addr);
+@@ -33,22 +32,21 @@
+ void EXPORT_FUNC(grub_multiboot2_real_boot) (grub_addr_t entry,
+                                              struct grub_multiboot_info *mbi)
+      __attribute__ ((noreturn));
+-void EXPORT_FUNC(grub_unix_real_boot) (grub_addr_t entry, ...)
+-     __attribute__ ((cdecl,noreturn));
+ 
+ extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_orig);
+ extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_dest);
+ extern grub_size_t EXPORT_VAR(grub_multiboot_payload_size);
+ extern grub_uint32_t EXPORT_VAR(grub_multiboot_payload_entry_offset);
+ 
+ /* It is necessary to export these functions, because normal mode commands
+    reuse rescue mode commands.  */
+ void grub_rescue_cmd_linux (int argc, char *argv[]);
+ void grub_rescue_cmd_initrd (int argc, char *argv[]);
+ 
+ extern grub_uint8_t EXPORT_VAR(grub_multiboot_forward_relocator);
+ extern grub_uint8_t EXPORT_VAR(grub_multiboot_forward_relocator_end);
+ extern grub_uint8_t EXPORT_VAR(grub_multiboot_backward_relocator);
+ extern grub_uint8_t EXPORT_VAR(grub_multiboot_backward_relocator_end);
++void EXPORT_FUNC(grub_stop_floppy) (void);
+ 
+ #define RELOCATOR_SIZEOF(x)	(&grub_multiboot_##x##_relocator_end - &grub_multiboot_##x##_relocator)
 
-> The reference to "the Macintosh" is a bit confusing, it usually means a
-> computer, or an OS.  I assume it refers to HFS?
+ #endif /* ! GRUB_LOADER_CPU_HEADER */
+Index: loader/i386/bsd.c
+===================================================================
+--- loader/i386/bsd.c	(revision 1989)
++++ loader/i386/bsd.c	(working copy)
+@@ -302,9 +302,17 @@
+ 
+   bi.bi_kernend = kern_end;
+ 
+-  grub_unix_real_boot (entry, bootflags | FREEBSD_RB_BOOTINFO, bootdev,
+-		       0, 0, 0, &bi, bi.bi_modulep, kern_end);
++  grub_stop_floppy ();
+ 
++  asm volatile ("cli");
++
++  ((void (* __attribute__ ((cdecl,regparm (0))))  
++    (grub_uint32_t, grub_uint32_t, grub_uint32_t, grub_uint32_t, 
++     grub_uint32_t, struct grub_freebsd_bootinfo *,
++     grub_addr_t, grub_addr_t))entry)
++    (bootflags | FREEBSD_RB_BOOTINFO, bootdev,
++     0, 0, 0, &bi, bi.bi_modulep, kern_end);
++  
+   /* Not reached.  */
+   return GRUB_ERR_NONE;
+ }
+@@ -348,10 +356,18 @@
+   bootdev = (OPENBSD_B_DEVMAGIC + (unit << OPENBSD_B_UNITSHIFT) +
+ 	     (part << OPENBSD_B_PARTSHIFT));
+ 
+-  grub_unix_real_boot (entry, bootflags, bootdev, OPENBSD_BOOTARG_APIVER,
+-		       0, grub_upper_mem >> 10, grub_lower_mem >> 10,
+-		       (char *) pa - buf, buf);
++  grub_stop_floppy ();
+ 
++  asm volatile ("cli");
++
++  ((void (* __attribute__ ((cdecl,regparm (0))))  
++    (grub_uint32_t, grub_uint32_t, grub_uint32_t, grub_uint32_t, 
++     grub_uint32_t, grub_uint32_t,
++     grub_uint32_t, char *)) entry) 
++    (bootflags, bootdev, OPENBSD_BOOTARG_APIVER,
++     0, grub_upper_mem >> 10, grub_lower_mem >> 10,
++     (char *) pa - buf, buf);
++
+   /* Not reached.  */
+   return GRUB_ERR_NONE;
+ }
+@@ -376,9 +392,16 @@
+   bootinfo->bi_count = 1;
+   bootinfo->bi_data[0] = rootdev;
+ 
+-  grub_unix_real_boot (entry, bootflags, 0, bootinfo,
+-		       0, grub_upper_mem >> 10, grub_lower_mem >> 10);
++  grub_stop_floppy ();
+ 
++  asm volatile ("cli");
++
++  ((void (* __attribute__ ((cdecl,regparm (0))))  
++    (grub_uint32_t, grub_uint32_t, struct grub_netbsd_bootinfo *, 
++     grub_uint32_t, grub_uint32_t, grub_uint32_t)) entry) 
++    (bootflags, 0, bootinfo,
++     0, grub_upper_mem >> 10, grub_lower_mem >> 10);
++
+   /* Not reached.  */
+   return GRUB_ERR_NONE;
+ }
 
-Yes. I think HFS used to be 'the Macintosh filesystem' before OS X.
-
-> We'd also need to know what are these "'casefold' and 'order' tables from
-> ARDI's code", and what exactly means this is a "composition" of them.
-
-Your guess is as good as mine.
-
-
---=20
-Earthling Michel D=C3=A4nzer           |                http://www.vmware.c=
-om
-Libre software enthusiast         |          Debian, X and DRI developer
+--------------040200080704000508030905--
 
 
