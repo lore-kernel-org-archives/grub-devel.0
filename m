@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LXDz7-0000HB-4D
-	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:33 -0500
+	id 1LXEWC-0006H6-JQ
+	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 07:48:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LXDz4-0000H6-Of
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:30 -0500
+	id 1LXEWA-0006ED-I8
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:48:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LXDz3-0000Gk-Kp
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:30 -0500
-Received: from [199.232.76.173] (port=52813 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LXDz3-0000Gh-Ey
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:29 -0500
-Received: from fg-out-1718.google.com ([72.14.220.156]:64552)
+	id 1LXEW8-0006C1-6J
+	for Grub-devel@gnu.org; Wed, 11 Feb 2009 07:48:41 -0500
+Received: from [199.232.76.173] (port=43313 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LXEW8-0006By-1E
+	for Grub-devel@gnu.org; Wed, 11 Feb 2009 07:48:40 -0500
+Received: from xsmtp0.ethz.ch ([82.130.70.14]:6868)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LXDz2-0000ni-Qk
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:29 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so52958fgb.30
-	for <grub-devel@gnu.org>; Wed, 11 Feb 2009 04:14:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=IRxToE6pkXV7sGRDq8TilJPSxPPuymeqdUEcut5GZxo=;
-	b=I/tRZnkgBHWpyAS6WlNTkamWL1L8ygtg0dvgfKpmSePLgUZId5DkcX8xYPOf/jXifw
-	+X/0h4G/gGkXnI/qHOdOBynq3L8H4HZcSsgoxnb2YUK18ZltjnkwQmU8e6IyT9a7RHHs
-	YkK6RB2/a9S6fAWCW73Cdr9QYhep5e2dQ1md8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=OAT4Vf3gMZuTAEuBrJTZxVMuIKt9nkKIo6VzBNns8rVtPvXLOxWqb7Se2iVj1YzoV4
-	u1lU3c5vbjHsySDgliydHhMMy4y3lOTwrnPypxMT8Ce/8ZujM+YdPLR+CceTyXOlqUDD
-	DFJGrkrwGAVpX3f+dugyrS4gA+cbFoH07+jFA=
-Received: by 10.86.91.3 with SMTP id o3mr90818fgb.35.1234354467848;
-	Wed, 11 Feb 2009 04:14:27 -0800 (PST)
-Received: from ?192.168.1.25? (230-40.1-85.cust.bluewin.ch [85.1.40.230])
-	by mx.google.com with ESMTPS id 4sm4142071fge.44.2009.02.11.04.14.26
-	(version=SSLv3 cipher=RC4-MD5); Wed, 11 Feb 2009 04:14:27 -0800 (PST)
-Message-ID: <4992C121.4030501@gmail.com>
-Date: Wed, 11 Feb 2009 13:14:25 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <janalsenz@student.ethz.ch>) id 1LXEW7-0007yS-GP
+	for Grub-devel@gnu.org; Wed, 11 Feb 2009 07:48:39 -0500
+Received: from xfe0.d.ethz.ch ([82.130.124.40]) by XSMTP0.ethz.ch with
+	Microsoft SMTPSVC(6.0.3790.3959); Wed, 11 Feb 2009 13:48:39 +0100
+Received: from [82.130.79.208] ([82.130.79.208]) by xfe0.d.ethz.ch over TLS
+	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
+	Wed, 11 Feb 2009 13:48:38 +0100
+Message-ID: <4992C902.4090400@student.ethz.ch>
+Date: Wed, 11 Feb 2009 13:48:02 +0100
+From: Jan Alsenz <janalsenz@student.ethz.ch>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090201)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------010404070801030205000605"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] mtools-like FAT-label behaviour
+To: Grub-devel@gnu.org
+References: <4991C150.3090504@student.ethz.ch>
+In-Reply-To: <4991C150.3090504@student.ethz.ch>
+X-Enigmail-Version: 0.95.7
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig1EBF9FEE10AA5CA58FAC5502"
+X-OriginalArrivalTime: 11 Feb 2009 12:48:38.0198 (UTC)
+	FILETIME=[0F2D8D60:01C98C47]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Cc: 
+Subject: Re: [PATCH] Long linux kernel command lines
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,365 +48,183 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Feb 2009 12:14:31 -0000
+X-List-Received-Date: Wed, 11 Feb 2009 12:48:42 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig1EBF9FEE10AA5CA58FAC5502
+Content-Type: multipart/mixed;
+ boundary="------------000807060401070603090309"
 
 This is a multi-part message in MIME format.
---------------010404070801030205000605
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+--------------000807060401070603090309
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: quoted-printable
 
-Hello. Now the handling of FAT-labels keeps the trailing spaces and 
-ignores VFAT label generated by mlabel tool. Here is the patch to 
-correct this. Unfortunately m$ when user set a mixed case label only 
-uppercase one is saved to FS, moreover m$ keeps the mixed case label in 
-the registry fooling  the user. So no way to read these. To test mixed 
-case labels be sure that mlabel reports it as mixed case.
-Thanks
-Vladimir 'phcoder' Serbinenko
+Hi again!
 
---------------010404070801030205000605
-Content-Type: text/x-diff;
- name="fat.diff"
-Content-Transfer-Encoding: 7bit
+I checked the boot protocol documentation and found that since version
+2.06 (kernel 2.6.22) there is a field with the supported command line siz=
+e.
+
+I updated my patch to respect this field if it is present, otherwise the
+maximum 4k buffer is used.
+
+Greets,
+
+Jan
+
+
+Jan Alsenz schrieb:
+> Hello!
+>=20
+> I just noticed, that the pc linux loader (loader/i386/pc/linux.c) alway=
+s
+> truncates the kernel command line to less than 256 characters.
+> Well since I needed a longer command line, I fixed this problem.
+>=20
+> I found a patch on this list from last year (
+> http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00005.html ),
+> which apparently was lost in some other discussion.
+> I didn't use it, because I think my version works better with older ker=
+nels.
+>=20
+> I tested this on my machine and it worked without a problem with a
+> 2.6.27 kernel.
+>=20
+> It would be great if you could add this (or something like it), so I ca=
+n
+> switch to the official version again.
+>=20
+> Thanks and Regards,
+>=20
+> Jan
+>=20
+
+--------------000807060401070603090309
+Content-Type: text/plain;
+ name="pc_linux_loader.patch"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline;
- filename="fat.diff"
+ filename="pc_linux_loader.patch"
 
-Index: ChangeLog
-===================================================================
---- ChangeLog	(revision 1989)
-+++ ChangeLog	(working copy)
-@@ -1,0 +1,8 @@
-+2009-02-11  Vladimir Serbinenko  <phcoder@gmail.com>
-+
-+	Trim trailing spaces in FAT label and support mtools-like labels
-+	
-+	* fs/fat.c (grub_fat_iterate_dir): New function based 
-+	on grub_fat_find_dir
-+	(grub_fat_find_dir): use grub_fat_iterate_dir
-+	(grub_fat_label): likewise
-Index: fs/fat.c
-===================================================================
---- fs/fat.c	(revision 1989)
-+++ fs/fat.c	(working copy)
-@@ -45,7 +45,8 @@
- 				 | GRUB_FAT_ATTR_HIDDEN \
- 				 | GRUB_FAT_ATTR_SYSTEM \
- 				 | GRUB_FAT_ATTR_DIRECTORY \
--				 | GRUB_FAT_ATTR_ARCHIVE)
-+				 | GRUB_FAT_ATTR_ARCHIVE \
-+				 | GRUB_FAT_ATTR_VOLUME_ID)
- 
- struct grub_fat_bpb
- {
-@@ -467,51 +468,21 @@
-   return ret;
- }
- 
--/* Find the underlying directory or file in PATH and return the
--   next path. If there is no next path or an error occurs, return NULL.
--   If HOOK is specified, call it with each file name.  */
--static char *
--grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
--		   const char *path,
--		   int (*hook) (const char *filename, int dir))
-+static grub_err_t
-+grub_fat_iterate_dir (grub_disk_t disk, struct grub_fat_data *data,
-+		      int (*hook) (const char *filename, 
-+				   struct grub_fat_dir_entry *dir))
- {
-   struct grub_fat_dir_entry dir;
--  char *dirname, *dirp;
-   char *filename, *filep = 0;
-   grub_uint16_t *unibuf;
-   int slot = -1, slots = -1;
-   int checksum = -1;
-   grub_ssize_t offset = -sizeof(dir);
--  int call_hook;
-   
-   if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
--    {
--      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
--      return 0;
--    }
-+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
-   
--  /* Extract a directory name.  */
--  while (*path == '/')
--    path++;
--
--  dirp = grub_strchr (path, '/');
--  if (dirp)
--    {
--      unsigned len = dirp - path;
--      
--      dirname = grub_malloc (len + 1);
--      if (! dirname)
--	return 0;
--
--      grub_memcpy (dirname, path, len);
--      dirname[len] = '\0';
--    }
--  else
--    /* This is actually a file.  */
--    dirname = grub_strdup (path);
--
--  call_hook = (! dirp && hook);
--  
-   /* Allocate space enough to hold a long name.  */
-   filename = grub_malloc (0x40 * 13 * 4 + 1);
-   unibuf = (grub_uint16_t *) grub_malloc (0x40 * 13 * 2);
-@@ -519,7 +490,6 @@
-     {
-       grub_free (filename);
-       grub_free (unibuf);
--      grub_free (dirname);
-       return 0;
-     }
-       
-@@ -533,15 +503,8 @@
-       /* Read a directory entry.  */
-       if ((grub_fat_read_data (disk, data, 0,
- 			       offset, sizeof (dir), (char *) &dir)
--	   != sizeof (dir))
--	  || dir.name[0] == 0)
--	{
--	  if (grub_errno == GRUB_ERR_NONE && ! call_hook)
--	    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
--
--	  break;
--	}
--
-+	   != sizeof (dir) || dir.name[0] == 0))
-+	break;
-       /* Handle long name entries.  */
-       if (dir.attr == GRUB_FAT_ATTR_LONG_NAME)
- 	{
-@@ -594,22 +557,11 @@
- 	      *grub_utf16_to_utf8 ((grub_uint8_t *) filename, unibuf,
- 				   slots * 13) = '\0';
- 	      
--	      if (*dirname == '\0' && call_hook)
--		{
--		  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
--		    break;
--		  
--		  checksum = -1;
--		  continue;
--		}
--
--	      if (grub_strcmp (dirname, filename) == 0)
--		{
--		  if (call_hook)
--		    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
--		  
--		  break;
--		}
-+	      if (hook (filename, &dir))
-+		break;
-+	      
-+	      checksum = -1;
-+	      continue;
- 	    }
- 
- 	  checksum = -1;
-@@ -617,44 +569,109 @@
- 
-       /* Convert the 8.3 file name.  */
-       filep = filename;
--      
--      for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
--	*filep++ = grub_tolower (dir.name[i]);
--      
--      *filep = '.';
--      
--      for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
--	*++filep = grub_tolower (dir.name[i]);
--
--      if (*filep != '.')
--	filep++;
--      
--      *filep = '\0';
--
--      if (*dirname == '\0' && call_hook)
-+      if (dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
- 	{
--	  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
--	    break;
-+	  for (i = 0; i < sizeof (dir.name) && dir.name[i] 
-+		 && ! grub_isspace (dir.name[i]); i++)
-+	    *filep++ = dir.name[i];
- 	}
--      else if (grub_strncasecmp (dirname, filename, GRUB_FAT_MAXFILE) == 0)
-+      else
- 	{
--	  if (call_hook)
--	    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
-+	  for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
-+	    *filep++ = grub_tolower (dir.name[i]);
-+      
-+	  *filep = '.';
-+	  
-+	  for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
-+	    *++filep = grub_tolower (dir.name[i]);
- 
--	  break;
-+	  if (*filep != '.')
-+	    filep++;
- 	}
-+      *filep = '\0';
-+
-+      if (hook (filename, &dir))
-+	break;
-     }
- 
-   grub_free (filename);
--  grub_free (dirname);
- 
--  data->attr = dir.attr;
--  data->file_size = grub_le_to_cpu32 (dir.file_size);
--  data->file_cluster = ((grub_le_to_cpu16 (dir.first_cluster_high) << 16)
--			| grub_le_to_cpu16 (dir.first_cluster_low));
--  data->cur_cluster_num = ~0U;
-+  return grub_errno;
-+}
-+
-+
-+/* Find the underlying directory or file in PATH and return the
-+   next path. If there is no next path or an error occurs, return NULL.
-+   If HOOK is specified, call it with each file name.  */
-+static char *
-+grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
-+		   const char *path,
-+		   int (*hook) (const char *filename, int dir))
-+{
-+  char *dirname, *dirp;
-+  int call_hook;
-+  int found = 0;
-+
-+  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
-+  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
-+  {
-+    if (dir->attr & GRUB_FAT_ATTR_VOLUME_ID)
-+      return 0;
-+    if (*dirname == '\0' && call_hook)
-+      return hook (filename, dir->attr & GRUB_FAT_ATTR_DIRECTORY);
-+
-+    if (grub_strcmp (dirname, filename) == 0)
-+      {
-+	found = 1;
-+	data->attr = dir->attr;
-+	data->file_size = grub_le_to_cpu32 (dir->file_size);
-+	data->file_cluster = ((grub_le_to_cpu16 (dir->first_cluster_high) << 16)
-+			      | grub_le_to_cpu16 (dir->first_cluster_low));
-+	data->cur_cluster_num = ~0U;
-+
-+	if (call_hook)
-+	  hook (filename, dir->attr & GRUB_FAT_ATTR_DIRECTORY);
-+	    
-+	return 1;
-+      }
-+    return 0;
-+  }
-   
--  return dirp;
-+  if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
-+    {
-+      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
-+      return 0;
-+    }
-+  
-+  /* Extract a directory name.  */
-+  while (*path == '/')
-+    path++;
-+
-+  dirp = grub_strchr (path, '/');
-+  if (dirp)
-+    {
-+      unsigned len = dirp - path;
-+      
-+      dirname = grub_malloc (len + 1);
-+      if (! dirname)
-+	return 0;
-+
-+      grub_memcpy (dirname, path, len);
-+      dirname[len] = '\0';
-+    }
-+  else
-+    /* This is actually a file.  */
-+    dirname = grub_strdup (path);
-+
-+  call_hook = (! dirp && hook);
-+  
-+  grub_fat_iterate_dir (disk, data, iter_hook);
-+  if (grub_errno == GRUB_ERR_NONE && ! found && !call_hook)
-+    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+
-+  grub_free (dirname);
-+
-+  return found ? dirp : 0;
- }
- 
+--- loader/i386/pc/linux.c.orig	2009-02-11 10:56:27.000000000 +0100
++++ loader/i386/pc/linux.c	2009-02-11 10:56:38.000000000 +0100
+@@ -30,6 +30,7 @@
+ #include <grub/rescue.h>
+ #include <grub/dl.h>
+ #include <grub/cpu/linux.h>
++#include <grub/mm.h>
+=20
+ #define GRUB_LINUX_CL_OFFSET		0x9000
+ #define GRUB_LINUX_CL_END_OFFSET	0x90FF
+@@ -38,11 +39,15 @@
+=20
+ static grub_size_t linux_mem_size;
+ static int loaded;
++static char* kernel_cl_space =3D NULL;
++#define GRUB_LINUX_CL_MAX_SIZE 0x1000  /* maximum defined for linux kern=
+els */
+=20
  static grub_err_t
-@@ -773,8 +790,17 @@
+ grub_linux_unload (void)
  {
-   struct grub_fat_data *data;
-   grub_disk_t disk = device->disk;
--  grub_ssize_t offset = -sizeof(struct grub_fat_dir_entry);
- 
-+  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
-+  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
-+  {
-+    if (dir->attr == GRUB_FAT_ATTR_VOLUME_ID)
-+      {
-+	*label = grub_strdup (filename);
-+	return 1;
+   grub_dl_unref (my_mod);
++  grub_free(kernel_cl_space);
++  kernel_cl_space =3D NULL;
+   loaded =3D 0;
+   return GRUB_ERR_NONE;
+ }
+@@ -119,9 +124,14 @@
+ 	  lh.loadflags |=3D GRUB_LINUX_FLAG_CAN_USE_HEAP;
+ 	}
+      =20
+-      if (grub_le_to_cpu16 (lh.version) >=3D 0x0202)
+-	lh.cmd_line_ptr =3D grub_linux_real_addr + GRUB_LINUX_CL_OFFSET;
+-      else
++      if (grub_le_to_cpu16 (lh.version) >=3D 0x0202) {
++          if (grub_le_to_cpu16 (lh.version) >=3D 0x0206) {
++        	  kernel_cl_space =3D grub_malloc(lh.cmdline_size+1);
++          } else {
++        	  kernel_cl_space =3D grub_malloc(GRUB_LINUX_CL_MAX_SIZE);
++          }
++    	  lh.cmd_line_ptr =3D kernel_cl_space;
++      } else
+ 	{
+ 	  lh.cl_magic =3D grub_cpu_to_le16 (GRUB_LINUX_CL_MAGIC);
+ 	  lh.cl_offset =3D grub_cpu_to_le16 (GRUB_LINUX_CL_OFFSET);
+@@ -245,16 +255,29 @@
+ 		 ((GRUB_LINUX_MAX_SETUP_SECTS - setup_sects - 1)
+ 		  << GRUB_DISK_SECTOR_BITS));
+=20
++  /* Choose the command line area */
++  char* cl_end;
++  if (kernel_cl_space) {
++	  dest =3D kernel_cl_space;
++      if (grub_le_to_cpu16 (lh.version) >=3D 0x0206) {
++    	  cl_end =3D dest + lh.cmdline_size;
++      } else {
++    	  cl_end =3D dest + GRUB_LINUX_CL_MAX_SIZE - 1;
 +      }
-+    return 0;
++  } else {
++	  dest =3D grub_linux_tmp_addr + GRUB_LINUX_CL_OFFSET;
++	  cl_end =3D grub_linux_tmp_addr + GRUB_LINUX_CL_END_OFFSET;
 +  }
- 
- #ifndef GRUB_UTIL
-   grub_dl_ref (my_mod);
-@@ -790,37 +816,10 @@
-       return 0;
-     }
- 
--  while (1)
--    {
--      struct grub_fat_dir_entry dir;
--
--      /* Adjust the offset.  */
--      offset += sizeof (dir);
--      
--      /* Read a directory entry.  */
--      if ((grub_fat_read_data (disk, data, 0,
--			       offset, sizeof (dir), (char *) &dir)
--	   != sizeof (dir))
--	  || dir.name[0] == 0)
--	{
--	  if (grub_errno != GRUB_ERR_NONE)
--	    goto fail;
--	  else
--	    {
--	      *label = 0;
--	      return GRUB_ERR_NONE;
--	    }
--	}
--
--      if (dir.attr == GRUB_FAT_ATTR_VOLUME_ID)
--	{
--	  *label = grub_strndup ((char *) dir.name, 11);
--	  return GRUB_ERR_NONE;
--	}
--    }
--
-   *label = 0;
-   
-+  grub_fat_iterate_dir (disk, data, iter_hook);
-+
-  fail:
- 
- #ifndef GRUB_UTIL
++ =20
+   /* Specify the boot file.  */
+-  dest =3D grub_stpcpy (grub_linux_tmp_addr + GRUB_LINUX_CL_OFFSET,
++  dest =3D grub_stpcpy (dest,
+ 		      "BOOT_IMAGE=3D");
+   dest =3D grub_stpcpy (dest, argv[0]);
+  =20
+   /* Copy kernel parameters.  */
+   for (i =3D 1;
+        i < argc
+-	 && dest + grub_strlen (argv[i]) + 1 < (grub_linux_tmp_addr
+-						+ GRUB_LINUX_CL_END_OFFSET);
++	 && dest + grub_strlen (argv[i]) + 1 < cl_end;
+        i++)
+     {
+       *dest++ =3D ' ';
+--- include/grub/i386/linux.h.orig	2009-02-11 10:43:01.000000000 +0100
++++ include/grub/i386/linux.h	2009-02-11 10:50:33.000000000 +0100
+@@ -123,6 +123,15 @@
+   grub_uint16_t pad1;			/* Unused */
+   char *cmd_line_ptr;			/* Points to the kernel command line */
+   grub_uint32_t initrd_addr_max;        /* Highest address for initrd */=
 
---------------010404070801030205000605--
++  /* 2.05+ */
++  grub_uint32_t kernel_alignment;	/* Physical addr alignment required fo=
+r kernel */
++  grub_uint8_t relocatable_kernel;	/* Whether kernel is relocatable or n=
+ot */
++  grub_uint8_t pad2[3];				/* Unused */
++  /* 2.06+ */
++  grub_uint32_t cmdline_size;		/* Maximum size of the kernel command lin=
+e */
++  /* 2.07+ */
++  grub_uint32_t hardware_subarch;	/* Hardware subarchitecture */
++  grub_uint64_t hardware_subarch_data;	/* Subarchitecture-specific data =
+*/
+ } __attribute__ ((packed));
+=20
+ /* Boot parameters for Linux based on 2.6.12. This is used by the setup
+
+--------------000807060401070603090309--
+
+--------------enig1EBF9FEE10AA5CA58FAC5502
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iEYEARECAAYFAkmSyQoACgkQfZylhtn4Xvfn3QCeP6nAV9BKk7KhyN5sq7AikAem
+WPsAnjpT7bGaQFaVjQxWtZsT+TAwmAgK
+=KaXA
+-----END PGP SIGNATURE-----
+
+--------------enig1EBF9FEE10AA5CA58FAC5502--
 
 
