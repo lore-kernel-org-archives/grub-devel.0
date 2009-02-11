@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LXCYQ-0006Ry-B4
-	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 05:42:54 -0500
+	id 1LXDz7-0000HB-4D
+	for mharc-grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LXCYN-0006Qr-Ny
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:42:51 -0500
+	id 1LXDz4-0000H6-Of
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LXCYM-0006QP-R5
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:42:51 -0500
-Received: from [199.232.76.173] (port=57214 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LXCYL-0006Pq-Ug
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:42:50 -0500
-Received: from fg-out-1718.google.com ([72.14.220.152]:46880)
+	id 1LXDz3-0000Gk-Kp
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:30 -0500
+Received: from [199.232.76.173] (port=52813 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LXDz3-0000Gh-Ey
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:29 -0500
+Received: from fg-out-1718.google.com ([72.14.220.156]:64552)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LXCYL-0000F8-6h
-	for grub-devel@gnu.org; Wed, 11 Feb 2009 05:42:49 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so40030fgb.30
-	for <grub-devel@gnu.org>; Wed, 11 Feb 2009 02:42:48 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1LXDz2-0000ni-Qk
+	for grub-devel@gnu.org; Wed, 11 Feb 2009 07:14:29 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so52958fgb.30
+	for <grub-devel@gnu.org>; Wed, 11 Feb 2009 04:14:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:content-type;
-	bh=E5GCOobje0TTMQkDN1xDWcdfx2b9fBZT/d5+U/BwjiU=;
-	b=UUZz/61q1vf8qU/Y/n8YUbULmbP4jnslhWw384dB8y6wvrYIqdvPzF2Tt7BApf54N8
-	By0cY8q+HwAHUrGE4HVZXsOWoOyAeB0N5ZOB1EQFoRhYIdEyQ9lPsdM41zAumoGI0Ofj
-	+CZOoYnUe4YdWYcTd41QWkmLNo/1U2knnQyVg=
+	bh=IRxToE6pkXV7sGRDq8TilJPSxPPuymeqdUEcut5GZxo=;
+	b=I/tRZnkgBHWpyAS6WlNTkamWL1L8ygtg0dvgfKpmSePLgUZId5DkcX8xYPOf/jXifw
+	+X/0h4G/gGkXnI/qHOdOBynq3L8H4HZcSsgoxnb2YUK18ZltjnkwQmU8e6IyT9a7RHHs
+	YkK6RB2/a9S6fAWCW73Cdr9QYhep5e2dQ1md8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject
 	:content-type;
-	b=W6jaoBrADSWjVuEcVrF6QYTcoVNQQRtWTIp6upCHINl6KID3lyWOOjh+dzwXbTG1iL
-	v7MYiNKZlsZn52aCzIYb0HvDUSIQC37XeWN323eUVwXP88n2Jbi7NsLJyEfChMHHsLJc
-	IIf/FfU37KHrKHp65Xb2NDYVo2DsZQlHZkV+0=
-Received: by 10.86.4.14 with SMTP id 14mr502981fgd.76.1234348968100;
-	Wed, 11 Feb 2009 02:42:48 -0800 (PST)
+	b=OAT4Vf3gMZuTAEuBrJTZxVMuIKt9nkKIo6VzBNns8rVtPvXLOxWqb7Se2iVj1YzoV4
+	u1lU3c5vbjHsySDgliydHhMMy4y3lOTwrnPypxMT8Ce/8ZujM+YdPLR+CceTyXOlqUDD
+	DFJGrkrwGAVpX3f+dugyrS4gA+cbFoH07+jFA=
+Received: by 10.86.91.3 with SMTP id o3mr90818fgb.35.1234354467848;
+	Wed, 11 Feb 2009 04:14:27 -0800 (PST)
 Received: from ?192.168.1.25? (230-40.1-85.cust.bluewin.ch [85.1.40.230])
-	by mx.google.com with ESMTPS id d4sm4941107fga.28.2009.02.11.02.42.46
-	(version=SSLv3 cipher=RC4-MD5); Wed, 11 Feb 2009 02:42:47 -0800 (PST)
-Message-ID: <4992ABA6.7040200@gmail.com>
-Date: Wed, 11 Feb 2009 11:42:46 +0100
+	by mx.google.com with ESMTPS id 4sm4142071fge.44.2009.02.11.04.14.26
+	(version=SSLv3 cipher=RC4-MD5); Wed, 11 Feb 2009 04:14:27 -0800 (PST)
+Message-ID: <4992C121.4030501@gmail.com>
+Date: Wed, 11 Feb 2009 13:14:25 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------010901000704030504060501"
+Content-Type: multipart/mixed; boundary="------------010404070801030205000605"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [Patch] Move multiboot helpers out of the kernel
+Subject: [PATCH] mtools-like FAT-label behaviour
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,412 +55,365 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Feb 2009 10:42:52 -0000
+X-List-Received-Date: Wed, 11 Feb 2009 12:14:31 -0000
 
 This is a multi-part message in MIME format.
---------------010901000704030504060501
+--------------010404070801030205000605
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello. multiboot helpers have no real reason to stay in kernel. So here 
-is the proposition to move them out of it to _multiboot.mod.
-Changelog:
-2009-02-11  Vladimir Serbinenko  <phcoder@gmail.com>
-
-	Move multiboot helper out of kernel
-
-	* conf/i386-pc.rmk: Add loader/i386/multiboot.S to
-	_multiboot.mod
-	* conf/i386-coreboot.rmk: Likewise
-	* conf/i386-ieee1275.rmk: Likewise
-	* kern/i386/loader.S: Move multiboot helpers from here...
-	* loader/i386/multiboot.S: ...moved here
-	* include/grub/i386/loader.h: Move declarations of multiboot
-	helpers from here...
-	* include/grub/i386/multiboot.h: ...moved here
-	* loader/i386/pc/multiboot.c: Added include of
-	grub/cpu/multiboot.h
-
+Hello. Now the handling of FAT-labels keeps the trailing spaces and 
+ignores VFAT label generated by mlabel tool. Here is the patch to 
+correct this. Unfortunately m$ when user set a mixed case label only 
+uppercase one is saved to FS, moreover m$ keeps the mixed case label in 
+the registry fooling  the user. So no way to read these. To test mixed 
+case labels be sure that mlabel reports it as mixed case.
 Thanks
 Vladimir 'phcoder' Serbinenko
 
---------------010901000704030504060501
+--------------010404070801030205000605
 Content-Type: text/x-diff;
- name="mb.patch"
+ name="fat.diff"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="mb.patch"
+ filename="fat.diff"
 
-Index: conf/i386-pc.rmk
+Index: ChangeLog
 ===================================================================
---- conf/i386-pc.rmk	(revision 1989)
-+++ conf/i386-pc.rmk	(working copy)
-@@ -236,11 +248,13 @@
- 
- # For _multiboot.mod.
- _multiboot_mod_SOURCES = loader/i386/pc/multiboot.c \
-+			 loader/i386/multiboot.S \
-                          loader/i386/pc/multiboot2.c \
-                          loader/multiboot2.c \
-                          loader/multiboot_loader.c
- _multiboot_mod_CFLAGS = $(COMMON_CFLAGS)
- _multiboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+_multiboot_mod_ASFLAGS = $(COMMON_ASFLAGS)
- 
- # For multiboot.mod.
- multiboot_mod_SOURCES = loader/multiboot_loader_normal.c 
-Index: conf/i386-coreboot.rmk
-===================================================================
---- conf/i386-coreboot.rmk	(revision 1989)
-+++ conf/i386-coreboot.rmk	(working copy)
-@@ -150,10 +150,12 @@
- # For _multiboot.mod.
- _multiboot_mod_SOURCES = loader/i386/pc/multiboot.c \
-                          loader/i386/pc/multiboot2.c \
-+			 loader/i386/multiboot.S \
-                          loader/multiboot2.c \
-                          loader/multiboot_loader.c
- _multiboot_mod_CFLAGS = $(COMMON_CFLAGS)
- _multiboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+_multiboot_mod_ASFLAGS = $(COMMON_ASFLAGS)
- 
- # For multiboot.mod.
- multiboot_mod_SOURCES = loader/multiboot_loader_normal.c 
-Index: conf/i386-ieee1275.rmk
-===================================================================
---- conf/i386-ieee1275.rmk	(revision 1989)
-+++ conf/i386-ieee1275.rmk	(working copy)
-@@ -124,10 +124,12 @@
- 
- # For _multiboot.mod.
- _multiboot_mod_SOURCES = loader/ieee1275/multiboot2.c \
-+			 loader/i386/multiboot.S \
- 			 loader/multiboot2.c \
- 			 loader/multiboot_loader.c
- _multiboot_mod_CFLAGS = $(COMMON_CFLAGS)
- _multiboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+_multiboot_mod_ASFLAGS = $(COMMON_ASFLAGS)
- 
- # For multiboot.mod.
- multiboot_mod_SOURCES = loader/multiboot_loader_normal.c 
-Index: kern/i386/loader.S
-===================================================================
---- kern/i386/loader.S	(revision 1989)
-+++ kern/i386/loader.S	(working copy)
-@@ -117,104 +117,3 @@
- linux_setup_seg:
- 	.word	0
- 	.code32
--
--
--/*
-- * This starts the multiboot kernel.
-- */
--
--VARIABLE(grub_multiboot_payload_size)
--	.long	0
--VARIABLE(grub_multiboot_payload_orig)
--	.long	0
--VARIABLE(grub_multiboot_payload_dest)
--	.long	0
--VARIABLE(grub_multiboot_payload_entry_offset)
--	.long	0
--
--/*
-- * The relocators below understand the following parameters:
-- * ecx:	Size of the block to be copied.
-- * esi:	Where to copy from (always lowest address, even if we're relocating
-- *      backwards).
-- * edi:	Where to copy to (likewise).
-- * edx:	Offset of the entry point (relative to the beginning of the block).
-- */
--VARIABLE(grub_multiboot_forward_relocator)
--	/* Add entry offset.  */
--	addl	%edi, %edx
--
--	/* Forward copy.  */
--	cld
--	rep
--	movsb
--
--	jmp	*%edx
--VARIABLE(grub_multiboot_forward_relocator_end)
--
--VARIABLE(grub_multiboot_backward_relocator)
--	/* Add entry offset (before %edi is mangled).  */
--	addl	%edi, %edx
--
--	/* Backward movsb is implicitly off-by-one.  compensate that.  */
--	decl	%esi
--	decl	%edi
--
--	/* Backward copy.  */
--	std
--	addl	%ecx, %esi
--	addl	%ecx, %edi
--	rep
--	movsb
--
--	jmp	*%edx
--VARIABLE(grub_multiboot_backward_relocator_end)
--
--FUNCTION(grub_multiboot_real_boot)
--	/* Push the entry address on the stack.  */
--	pushl	%eax
--	/* Move the address of the multiboot information structure to ebx.  */
--	movl	%edx,%ebx
--
--	/* Unload all modules and stop the floppy driver.  */
--	call	EXT_C(grub_dl_unload_all)
--	call	EXT_C(grub_stop_floppy)
--
--	/* Interrupts should be disabled.  */
--	cli
--
--	/* Where do we copy what from.  */
--	movl	EXT_C(grub_multiboot_payload_size), %ecx
--	movl	EXT_C(grub_multiboot_payload_orig), %esi
--	movl	EXT_C(grub_multiboot_payload_dest), %edi
--	movl	EXT_C(grub_multiboot_payload_entry_offset), %edx
--
--	/* Move the magic value into eax.  */
--	movl	$MULTIBOOT_MAGIC2, %eax
--				
--	/* Jump to the relocator.  */
--	popl	%ebp
--	jmp 	*%ebp
--	
--/*
-- * This starts the multiboot 2 kernel.
-- */
--
--FUNCTION(grub_multiboot2_real_boot)
--        /* Push the entry address on the stack.  */
--        pushl   %eax
--        /* Move the address of the multiboot information structure to ebx.  */
--        movl    %edx,%ebx
--
--        /* Unload all modules and stop the floppy driver.  */
--        call    EXT_C(grub_dl_unload_all)
--        call    EXT_C(grub_stop_floppy)
--
--        /* Interrupts should be disabled.  */
--        cli
--
--        /* Move the magic value into eax and jump to the kernel.  */
--        movl    $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
--        popl    %ecx
--        jmp     *%ecx
--
-Index: include/grub/i386/multiboot.h
-===================================================================
---- include/grub/i386/multiboot.h	(revision 0)
-+++ include/grub/i386/multiboot.h	(revision 0)
-@@ -0,0 +1,24 @@
-+#ifndef GRUB_MULTIBOOT_CPU_HEADER
-+#define GRUB_MULTIBOOT_CPU_HEADER	1
+--- ChangeLog	(revision 1989)
++++ ChangeLog	(working copy)
+@@ -1,0 +1,8 @@
++2009-02-11  Vladimir Serbinenko  <phcoder@gmail.com>
 +
-+/* The asm part of the multiboot loader.  */
-+void grub_multiboot_real_boot (grub_addr_t entry,
-+			       struct grub_multiboot_info *mbi)
-+     __attribute__ ((noreturn));
-+void grub_multiboot2_real_boot (grub_addr_t entry,
-+				struct grub_multiboot_info *mbi)
-+     __attribute__ ((noreturn));
-+
-+extern grub_addr_t grub_multiboot_payload_orig;
-+extern grub_addr_t grub_multiboot_payload_dest;
-+extern grub_size_t grub_multiboot_payload_size;
-+extern grub_uint32_t grub_multiboot_payload_entry_offset;
-+
-+extern grub_uint8_t grub_multiboot_forward_relocator;
-+extern grub_uint8_t grub_multiboot_forward_relocator_end;
-+extern grub_uint8_t grub_multiboot_backward_relocator;
-+extern grub_uint8_t grub_multiboot_backward_relocator_end;
-+
-+#define RELOCATOR_SIZEOF(x)	(&grub_multiboot_##x##_relocator_end - &grub_multiboot_##x##_relocator)
-+
-+#endif /* ! GRUB_MULTIBOOT_CPU_HEADER */
-Index: include/grub/i386/loader.h
-===================================================================
---- include/grub/i386/loader.h	(revision 1989)
-+++ include/grub/i386/loader.h	(working copy)
-@@ -22,7 +22,6 @@
- #include <grub/types.h>
- #include <grub/err.h>
- #include <grub/symbol.h>
--#include <grub/multiboot.h>
- 
- extern grub_uint32_t EXPORT_VAR(grub_linux_prot_size);
- extern char *EXPORT_VAR(grub_linux_tmp_addr);
-@@ -33,31 +32,15 @@
- 
- grub_err_t EXPORT_FUNC(grub_linux_boot) (void);
- 
--/* The asm part of the multiboot loader.  */
--void EXPORT_FUNC(grub_multiboot_real_boot) (grub_addr_t entry,
--					    struct grub_multiboot_info *mbi)
--     __attribute__ ((noreturn));
--void EXPORT_FUNC(grub_multiboot2_real_boot) (grub_addr_t entry,
--                                             struct grub_multiboot_info *mbi)
--     __attribute__ ((noreturn));
- void EXPORT_FUNC(grub_unix_real_boot) (grub_addr_t entry, ...)
-      __attribute__ ((cdecl,noreturn));
- 
--extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_orig);
--extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_dest);
--extern grub_size_t EXPORT_VAR(grub_multiboot_payload_size);
--extern grub_uint32_t EXPORT_VAR(grub_multiboot_payload_entry_offset);
--
- /* It is necessary to export these functions, because normal mode commands
-    reuse rescue mode commands.  */
- void grub_rescue_cmd_linux (int argc, char *argv[]);
- void grub_rescue_cmd_initrd (int argc, char *argv[]);
- 
--extern grub_uint8_t EXPORT_VAR(grub_multiboot_forward_relocator);
--extern grub_uint8_t EXPORT_VAR(grub_multiboot_forward_relocator_end);
--extern grub_uint8_t EXPORT_VAR(grub_multiboot_backward_relocator);
--extern grub_uint8_t EXPORT_VAR(grub_multiboot_backward_relocator_end);
-+void EXPORT_FUNC(grub_stop_floppy) (void);
- 
--#define RELOCATOR_SIZEOF(x)	(&grub_multiboot_##x##_relocator_end - &grub_multiboot_##x##_relocator)
- 
- #endif /* ! GRUB_LOADER_CPU_HEADER */
-Index: loader/i386/multiboot.S
-===================================================================
---- loader/i386/multiboot.S	(revision 0)
-+++ loader/i386/multiboot.S	(revision 0)
-@@ -0,0 +1,97 @@
-+#include <grub/symbol.h>
-+#include <multiboot.h>
-+#include <multiboot2.h>
++	Trim trailing spaces in FAT label and support mtools-like labels
 +	
-+	.p2align	2	/* force 4-byte alignment */
-+
-+/*
-+ * This starts the multiboot kernel.
-+ */
-+
-+VARIABLE(grub_multiboot_payload_size)
-+	.long	0
-+VARIABLE(grub_multiboot_payload_orig)
-+	.long	0
-+VARIABLE(grub_multiboot_payload_dest)
-+	.long	0
-+VARIABLE(grub_multiboot_payload_entry_offset)
-+	.long	0
-+
-+/*
-+ * The relocators below understand the following parameters:
-+ * ecx:	Size of the block to be copied.
-+ * esi:	Where to copy from (always lowest address, even if we're relocating
-+ *      backwards).
-+ * edi:	Where to copy to (likewise).
-+ * edx:	Offset of the entry point (relative to the beginning of the block).
-+ */
-+
-+VARIABLE(grub_multiboot_forward_relocator)
-+	/* Add entry offset.  */
-+	addl	%edi, %edx
-+
-+	/* Forward copy.  */
-+	cld
-+	rep
-+	movsb
-+
-+	jmp	*%edx
-+VARIABLE(grub_multiboot_forward_relocator_end)
-+
-+VARIABLE(grub_multiboot_backward_relocator)
-+	/* Add entry offset (before %edi is mangled).  */
-+	addl	%edi, %edx
-+
-+	/* Backward movsb is implicitly off-by-one.  compensate that.  */
-+	decl	%esi
-+	decl	%edi
-+
-+	/* Backward copy.  */
-+	std
-+	addl	%ecx, %esi
-+	addl	%ecx, %edi
-+	rep
-+	movsb
-+
-+	jmp	*%edx
-+VARIABLE(grub_multiboot_backward_relocator_end)
-+
-+FUNCTION(grub_multiboot_real_boot)
-+	/* Push the entry address on the stack.  */
-+	pushl	%eax
-+	/* Move the address of the multiboot information structure to ebx.  */
-+	movl	%edx,%ebx
-+
-+	/* Interrupts should be disabled.  */
-+	cli
-+
-+	/* Where do we copy what from.  */
-+	movl	EXT_C(grub_multiboot_payload_size), %ecx
-+	movl	EXT_C(grub_multiboot_payload_orig), %esi
-+	movl	EXT_C(grub_multiboot_payload_dest), %edi
-+	movl	EXT_C(grub_multiboot_payload_entry_offset), %edx
-+
-+	/* Move the magic value into eax.  */
-+	movl	$MULTIBOOT_MAGIC2, %eax
-+				
-+	/* Jump to the relocator.  */
-+	popl	%ebp
-+	jmp 	*%ebp
-+
-+/*
-+ * This starts the multiboot 2 kernel.
-+ */
-+
-+FUNCTION(grub_multiboot2_real_boot)
-+        /* Push the entry address on the stack.  */
-+        pushl   %eax
-+        /* Move the address of the multiboot information structure to ebx.  */
-+        movl    %edx,%ebx
-+
-+        /* Interrupts should be disabled.  */
-+        cli
-+
-+        /* Move the magic value into eax and jump to the kernel.  */
-+        movl    $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
-+        popl    %ecx
-+        jmp     *%ecx
-Index: loader/i386/pc/multiboot.c
++	* fs/fat.c (grub_fat_iterate_dir): New function based 
++	on grub_fat_find_dir
++	(grub_fat_find_dir): use grub_fat_iterate_dir
++	(grub_fat_label): likewise
+Index: fs/fat.c
 ===================================================================
---- loader/i386/pc/multiboot.c	(revision 1989)
-+++ loader/i386/pc/multiboot.c	(working copy)
-@@ -32,6 +32,7 @@
- #include <grub/multiboot.h>
- #include <grub/machine/init.h>
- #include <grub/machine/memory.h>
-+#include <grub/cpu/multiboot.h>
- #include <grub/elf.h>
- #include <grub/aout.h>
- #include <grub/file.h>
-@@ -52,6 +53,7 @@
- static grub_err_t
- grub_multiboot_boot (void)
- {
-+  grub_stop_floppy ();
-   grub_multiboot_real_boot (entry, mbi);
+--- fs/fat.c	(revision 1989)
++++ fs/fat.c	(working copy)
+@@ -45,7 +45,8 @@
+ 				 | GRUB_FAT_ATTR_HIDDEN \
+ 				 | GRUB_FAT_ATTR_SYSTEM \
+ 				 | GRUB_FAT_ATTR_DIRECTORY \
+-				 | GRUB_FAT_ATTR_ARCHIVE)
++				 | GRUB_FAT_ATTR_ARCHIVE \
++				 | GRUB_FAT_ATTR_VOLUME_ID)
  
-   /* Not reached.  */
-Index: loader/i386/pc/multiboot2.c
-===================================================================
---- loader/i386/pc/multiboot2.c	(revision 1989)
-+++ loader/i386/pc/multiboot2.c	(working copy)
-@@ -73,6 +73,7 @@
- void
- grub_mb2_arch_boot (grub_addr_t entry, void *tags)
+ struct grub_fat_bpb
  {
-+  grub_stop_floppy ();
-   grub_multiboot2_real_boot (entry, tags);
+@@ -467,51 +468,21 @@
+   return ret;
  }
  
+-/* Find the underlying directory or file in PATH and return the
+-   next path. If there is no next path or an error occurs, return NULL.
+-   If HOOK is specified, call it with each file name.  */
+-static char *
+-grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+-		   const char *path,
+-		   int (*hook) (const char *filename, int dir))
++static grub_err_t
++grub_fat_iterate_dir (grub_disk_t disk, struct grub_fat_data *data,
++		      int (*hook) (const char *filename, 
++				   struct grub_fat_dir_entry *dir))
+ {
+   struct grub_fat_dir_entry dir;
+-  char *dirname, *dirp;
+   char *filename, *filep = 0;
+   grub_uint16_t *unibuf;
+   int slot = -1, slots = -1;
+   int checksum = -1;
+   grub_ssize_t offset = -sizeof(dir);
+-  int call_hook;
+   
+   if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
+-    {
+-      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
+-      return 0;
+-    }
++    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
+   
+-  /* Extract a directory name.  */
+-  while (*path == '/')
+-    path++;
+-
+-  dirp = grub_strchr (path, '/');
+-  if (dirp)
+-    {
+-      unsigned len = dirp - path;
+-      
+-      dirname = grub_malloc (len + 1);
+-      if (! dirname)
+-	return 0;
+-
+-      grub_memcpy (dirname, path, len);
+-      dirname[len] = '\0';
+-    }
+-  else
+-    /* This is actually a file.  */
+-    dirname = grub_strdup (path);
+-
+-  call_hook = (! dirp && hook);
+-  
+   /* Allocate space enough to hold a long name.  */
+   filename = grub_malloc (0x40 * 13 * 4 + 1);
+   unibuf = (grub_uint16_t *) grub_malloc (0x40 * 13 * 2);
+@@ -519,7 +490,6 @@
+     {
+       grub_free (filename);
+       grub_free (unibuf);
+-      grub_free (dirname);
+       return 0;
+     }
+       
+@@ -533,15 +503,8 @@
+       /* Read a directory entry.  */
+       if ((grub_fat_read_data (disk, data, 0,
+ 			       offset, sizeof (dir), (char *) &dir)
+-	   != sizeof (dir))
+-	  || dir.name[0] == 0)
+-	{
+-	  if (grub_errno == GRUB_ERR_NONE && ! call_hook)
+-	    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
+-
+-	  break;
+-	}
+-
++	   != sizeof (dir) || dir.name[0] == 0))
++	break;
+       /* Handle long name entries.  */
+       if (dir.attr == GRUB_FAT_ATTR_LONG_NAME)
+ 	{
+@@ -594,22 +557,11 @@
+ 	      *grub_utf16_to_utf8 ((grub_uint8_t *) filename, unibuf,
+ 				   slots * 13) = '\0';
+ 	      
+-	      if (*dirname == '\0' && call_hook)
+-		{
+-		  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
+-		    break;
+-		  
+-		  checksum = -1;
+-		  continue;
+-		}
+-
+-	      if (grub_strcmp (dirname, filename) == 0)
+-		{
+-		  if (call_hook)
+-		    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
+-		  
+-		  break;
+-		}
++	      if (hook (filename, &dir))
++		break;
++	      
++	      checksum = -1;
++	      continue;
+ 	    }
+ 
+ 	  checksum = -1;
+@@ -617,44 +569,109 @@
+ 
+       /* Convert the 8.3 file name.  */
+       filep = filename;
+-      
+-      for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
+-	*filep++ = grub_tolower (dir.name[i]);
+-      
+-      *filep = '.';
+-      
+-      for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
+-	*++filep = grub_tolower (dir.name[i]);
+-
+-      if (*filep != '.')
+-	filep++;
+-      
+-      *filep = '\0';
+-
+-      if (*dirname == '\0' && call_hook)
++      if (dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
+ 	{
+-	  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
+-	    break;
++	  for (i = 0; i < sizeof (dir.name) && dir.name[i] 
++		 && ! grub_isspace (dir.name[i]); i++)
++	    *filep++ = dir.name[i];
+ 	}
+-      else if (grub_strncasecmp (dirname, filename, GRUB_FAT_MAXFILE) == 0)
++      else
+ 	{
+-	  if (call_hook)
+-	    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
++	  for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
++	    *filep++ = grub_tolower (dir.name[i]);
++      
++	  *filep = '.';
++	  
++	  for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
++	    *++filep = grub_tolower (dir.name[i]);
+ 
+-	  break;
++	  if (*filep != '.')
++	    filep++;
+ 	}
++      *filep = '\0';
++
++      if (hook (filename, &dir))
++	break;
+     }
+ 
+   grub_free (filename);
+-  grub_free (dirname);
+ 
+-  data->attr = dir.attr;
+-  data->file_size = grub_le_to_cpu32 (dir.file_size);
+-  data->file_cluster = ((grub_le_to_cpu16 (dir.first_cluster_high) << 16)
+-			| grub_le_to_cpu16 (dir.first_cluster_low));
+-  data->cur_cluster_num = ~0U;
++  return grub_errno;
++}
++
++
++/* Find the underlying directory or file in PATH and return the
++   next path. If there is no next path or an error occurs, return NULL.
++   If HOOK is specified, call it with each file name.  */
++static char *
++grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
++		   const char *path,
++		   int (*hook) (const char *filename, int dir))
++{
++  char *dirname, *dirp;
++  int call_hook;
++  int found = 0;
++
++  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
++  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
++  {
++    if (dir->attr & GRUB_FAT_ATTR_VOLUME_ID)
++      return 0;
++    if (*dirname == '\0' && call_hook)
++      return hook (filename, dir->attr & GRUB_FAT_ATTR_DIRECTORY);
++
++    if (grub_strcmp (dirname, filename) == 0)
++      {
++	found = 1;
++	data->attr = dir->attr;
++	data->file_size = grub_le_to_cpu32 (dir->file_size);
++	data->file_cluster = ((grub_le_to_cpu16 (dir->first_cluster_high) << 16)
++			      | grub_le_to_cpu16 (dir->first_cluster_low));
++	data->cur_cluster_num = ~0U;
++
++	if (call_hook)
++	  hook (filename, dir->attr & GRUB_FAT_ATTR_DIRECTORY);
++	    
++	return 1;
++      }
++    return 0;
++  }
+   
+-  return dirp;
++  if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
++    {
++      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
++      return 0;
++    }
++  
++  /* Extract a directory name.  */
++  while (*path == '/')
++    path++;
++
++  dirp = grub_strchr (path, '/');
++  if (dirp)
++    {
++      unsigned len = dirp - path;
++      
++      dirname = grub_malloc (len + 1);
++      if (! dirname)
++	return 0;
++
++      grub_memcpy (dirname, path, len);
++      dirname[len] = '\0';
++    }
++  else
++    /* This is actually a file.  */
++    dirname = grub_strdup (path);
++
++  call_hook = (! dirp && hook);
++  
++  grub_fat_iterate_dir (disk, data, iter_hook);
++  if (grub_errno == GRUB_ERR_NONE && ! found && !call_hook)
++    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++
++  grub_free (dirname);
++
++  return found ? dirp : 0;
+ }
+ 
+ static grub_err_t
+@@ -773,8 +790,17 @@
+ {
+   struct grub_fat_data *data;
+   grub_disk_t disk = device->disk;
+-  grub_ssize_t offset = -sizeof(struct grub_fat_dir_entry);
+ 
++  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
++  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
++  {
++    if (dir->attr == GRUB_FAT_ATTR_VOLUME_ID)
++      {
++	*label = grub_strdup (filename);
++	return 1;
++      }
++    return 0;
++  }
+ 
+ #ifndef GRUB_UTIL
+   grub_dl_ref (my_mod);
+@@ -790,37 +816,10 @@
+       return 0;
+     }
+ 
+-  while (1)
+-    {
+-      struct grub_fat_dir_entry dir;
+-
+-      /* Adjust the offset.  */
+-      offset += sizeof (dir);
+-      
+-      /* Read a directory entry.  */
+-      if ((grub_fat_read_data (disk, data, 0,
+-			       offset, sizeof (dir), (char *) &dir)
+-	   != sizeof (dir))
+-	  || dir.name[0] == 0)
+-	{
+-	  if (grub_errno != GRUB_ERR_NONE)
+-	    goto fail;
+-	  else
+-	    {
+-	      *label = 0;
+-	      return GRUB_ERR_NONE;
+-	    }
+-	}
+-
+-      if (dir.attr == GRUB_FAT_ATTR_VOLUME_ID)
+-	{
+-	  *label = grub_strndup ((char *) dir.name, 11);
+-	  return GRUB_ERR_NONE;
+-	}
+-    }
+-
+   *label = 0;
+   
++  grub_fat_iterate_dir (disk, data, iter_hook);
++
+  fail:
+ 
+ #ifndef GRUB_UTIL
 
---------------010901000704030504060501--
+--------------010404070801030205000605--
 
 
