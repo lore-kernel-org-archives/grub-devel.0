@@ -1,48 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LXd94-0005AC-TO
-	for mharc-grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:30 -0500
+	id 1LXf8C-0003LZ-Jg
+	for mharc-grub-devel@gnu.org; Thu, 12 Feb 2009 12:13:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LXd92-00059W-N4
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:28 -0500
+	id 1LXf89-0003K3-VR
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 12:13:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LXd90-00058R-8L
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:28 -0500
-Received: from [199.232.76.173] (port=37818 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LXd90-00058L-4B
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:26 -0500
-Received: from fg-out-1718.google.com ([72.14.220.154]:45289)
+	id 1LXf88-0003JF-13
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 12:13:41 -0500
+Received: from [199.232.76.173] (port=37461 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LXf87-0003J7-So
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 12:13:39 -0500
+Received: from fg-out-1718.google.com ([72.14.220.158]:58187)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LXd8v-0007Zo-EC
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:25 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so256851fgb.30
-	for <grub-devel@gnu.org>; Thu, 12 Feb 2009 07:06:15 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1LXf86-0000Pc-5s
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 12:13:39 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so280370fgb.30
+	for <grub-devel@gnu.org>; Thu, 12 Feb 2009 09:13:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=CgojNWSkwet+UFu3VLCGaMExrHUASgguJclYfVGzRGw=;
-	b=HShN+nf/MYg/VOY19FjVrh386iWxlZi2Va7tRE4XUX/yyQe3vdo0qMHbHfg0Gu3ZS6
-	bdl+MKonVyKybuFLBqXrV9rwcs0SfT3JaV2JY97ZgJW63XgKzKVnh0IxgdY9fsAkT/mU
-	TczJdfZDSUVJCVrB8UFoqG5AvZCm3zfQMM+tI=
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type; bh=m/tw20LBS3vW3r1vdv4tU3/1X/Sqm1RJy++2D79JhGU=;
+	b=uXLVOAH2tkpecxV5ZTWmKLMMGTdIA2lUDItppg8mPJ3IkQpjIlQgP7jkMmv9rhwP5b
+	xDRW6zc5XLF0CIXNzn5xI7oH0BqB480bCAVdLr1eSHahndhiahxp11HbJon4rMDQ2fch
+	3UPU8WIIQpca8QlVYphON30vn8MYhAF0cRd3o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=hX0E8QOVaKgzaRx8PeTo+Msv9IC/VjYI429hWb+z50raeDPVe75KBA+ldxrOGSm96A
-	Fg/5Z3X9GUsnQp9PGip5LvURyKDDr1J8cx8vV96zEYKXD4GQFhfm+/vUc+Mkr5Q4f6hX
-	gZhEnBlmp42HHQuy5HtbqhG4IdF9eIOmhkUNk=
-Received: by 10.86.91.3 with SMTP id o3mr1448524fgb.77.1234451175079;
-	Thu, 12 Feb 2009 07:06:15 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	b=ua8K5hTOyH4WLFbdajiUs1muP49xXP91wrkphSkjIRikO3+og2LnFtgjipRw7Dg2NR
+	ciFliyE3LnR/3jwjsn6uNnVr9gQrn/3EXBXvuFRdwqujSVa2pzbX4JPaCcUuLhNCxfym
+	7yg+qgGytlr5X60Yjgr7W6zatf/N6uTucUVfo=
+Received: by 10.86.92.7 with SMTP id p7mr1546437fgb.24.1234458816363;
+	Thu, 12 Feb 2009 09:13:36 -0800 (PST)
 Received: from ?192.168.1.25? (120-197.62-81.cust.bluewin.ch [81.62.197.120])
-	by mx.google.com with ESMTPS id d4sm738636fga.38.2009.02.12.07.06.12
-	(version=SSLv3 cipher=RC4-MD5); Thu, 12 Feb 2009 07:06:14 -0800 (PST)
-Message-ID: <49943AE4.5040008@gmail.com>
-Date: Thu, 12 Feb 2009 16:06:12 +0100
+	by mx.google.com with ESMTPS id
+	e20sm2000366fga.56.2009.02.12.09.13.33
+	(version=SSLv3 cipher=RC4-MD5); Thu, 12 Feb 2009 09:13:35 -0800 (PST)
+Message-ID: <499458BA.4010700@gmail.com>
+Date: Thu, 12 Feb 2009 18:13:30 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------030905070100000402000401"
+References: <49943AE4.5040008@gmail.com>
+In-Reply-To: <49943AE4.5040008@gmail.com>
+Content-Type: multipart/mixed; boundary="------------090905030503080100000108"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] mtime support
+Subject: Re: [PATCH] mtime support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,21 +58,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Feb 2009 15:06:28 -0000
+X-List-Received-Date: Thu, 12 Feb 2009 17:13:42 -0000
 
 This is a multi-part message in MIME format.
---------------030905070100000402000401
+--------------090905030503080100000108
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello. Here is the patch to support mtime. This is a prerequisite for 
--nt test which can be very useful for e.g. finding last compiled kernel
-Also in the same time it makes the dir call easily extendable
-
+Made corrections to issues pointed by Vesa Jääskeläinen
 Regards
 Vladimir 'phcoder' Serbinenko
 
---------------030905070100000402000401
+phcoder wrote:
+> Hello. Here is the patch to support mtime. This is a prerequisite for 
+> -nt test which can be very useful for e.g. finding last compiled kernel
+> Also in the same time it makes the dir call easily extendable
+> 
+> Regards
+> Vladimir 'phcoder' Serbinenko
+> 
+
+
+--------------090905030503080100000108
 Content-Type: text/x-patch;
  name="mtime.diff"
 Content-Transfer-Encoding: 7bit
@@ -78,160 +88,211 @@ Content-Disposition: inline;
 
 Index: conf/common.rmk
 ===================================================================
---- conf/common.rmk	(revision 1989)
-+++ conf/common.rmk	(working copy)
-@@ -352,7 +358,7 @@ terminal_mod_CFLAGS = $(COMMON_CFLAGS)
- terminal_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ls.mod.
--ls_mod_SOURCES = commands/ls.c
-+ls_mod_SOURCES = commands/ls.c lib/datetime.c
- ls_mod_CFLAGS = $(COMMON_CFLAGS)
- ls_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
 Index: conf/i386-coreboot.rmk
 ===================================================================
 --- conf/i386-coreboot.rmk	(revision 1989)
 +++ conf/i386-coreboot.rmk	(working copy)
-@@ -87,7 +87,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
--	grub_emu_init.c
-+	grub_emu_init.c lib/datetime.c
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-@@ -127,7 +127,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+@@ -75,7 +75,7 @@
+ 	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
+ 	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
+-	normal/completion.c normal/main.c				\
++	normal/completion.c normal/datetime.c normal/main.c		\
+ 	normal/menu.c normal/menu_entry.c normal/menu_viewer.c		\
+ 	normal/misc.c normal/script.c					\
+ 	normal/color.c							\
+@@ -121,7 +121,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
  	normal/menu_viewer.c normal/menu_entry.c			\
- 	normal/misc.c grub_script.tab.c 				\
- 	normal/script.c							\
--	normal/i386/setjmp.S
-+	normal/i386/setjmp.S lib/datetime.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
- normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
 Index: conf/i386-efi.rmk
 ===================================================================
 --- conf/i386-efi.rmk	(revision 1989)
 +++ conf/i386-efi.rmk	(working copy)
-@@ -64,7 +64,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
--	grub_emu_init.c
-+	grub_emu_init.c lib/datetime.c
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-@@ -124,7 +124,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+@@ -52,7 +52,8 @@
+ 	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
+ 	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
+-	normal/completion.c normal/context.c normal/main.c		\
++	normal/completion.c normal/datetime.c normal/context.c 		\
++	normal/main.c		\
+ 	normal/menu.c normal/menu_entry.c normal/menu_viewer.c		\
+ 	normal/misc.c normal/script.c					\
+ 	normal/color.c							\
+@@ -118,9 +119,9 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
  	normal/menu_viewer.c normal/menu_entry.c			\
  	normal/misc.c grub_script.tab.c 				\
  	normal/script.c							\
--	normal/i386/setjmp.S
-+	normal/i386/setjmp.S lib/datetime.c
+	normal/i386/setjmp.S
  normal_mod_CFLAGS = $(COMMON_CFLAGS)
  normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
  normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -175,7 +176,7 @@
+ lspci_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For datetime.mod
+-datetime_mod_SOURCES = lib/datetime.c lib/efi/datetime.c
++datetime_mod_SOURCES = lib/efi/datetime.c
+ datetime_mod_CFLAGS = $(COMMON_CFLAGS)
+ datetime_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
 Index: conf/i386-ieee1275.rmk
 ===================================================================
 --- conf/i386-ieee1275.rmk	(revision 1989)
 +++ conf/i386-ieee1275.rmk	(working copy)
-@@ -117,8 +117,8 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+@@ -74,7 +74,7 @@
+ 	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
+ 	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
+-	normal/completion.c normal/main.c				\
++	normal/completion.c normal/datetime.c normal/main.c		\
+ 	normal/menu.c normal/menu_entry.c normal/menu_viewer.c		\
+ 	normal/misc.c normal/script.c					\
+ 	normal/color.c							\
+@@ -111,7 +111,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
  	normal/menu_viewer.c normal/menu_entry.c			\
- 	normal/misc.c grub_script.tab.c 				\
- 	normal/script.c							\
--	normal/i386/setjmp.S
-+	normal/i386/setjmp.S lib/datetime.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
- normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -190,7 +192,7 @@
+ lspci_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For datetime.mod
+-datetime_mod_SOURCES = lib/datetime.c lib/i386/datetime.c
++datetime_mod_SOURCES = lib/i386/datetime.c
+ datetime_mod_CFLAGS = $(COMMON_CFLAGS)
+ datetime_mod_LDFLAGS = $(COMMON_LDFLAGS)
  
 Index: conf/i386-pc.rmk
 ===================================================================
 --- conf/i386-pc.rmk	(revision 1989)
 +++ conf/i386-pc.rmk	(working copy)
-@@ -145,8 +145,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
--	grub_emu_init.c
--
-+	grub_emu_init.c lib/datetime.c
- grub_emu_LDFLAGS = $(LIBCURSES) 
+@@ -128,7 +128,8 @@
+ 	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
+ 	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
+-	normal/completion.c normal/main.c normal/color.c		\
++	normal/completion.c normal/datetime.c normal/main.c 		\
++	normal/color.c		\
+ 	normal/menu.c normal/menu_entry.c normal/menu_viewer.c		\
+ 	normal/misc.c normal/script.c					\
+ 	partmap/amiga.c	partmap/apple.c partmap/pc.c partmap/sun.c	\
+@@ -208,7 +228,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c  normal/execute.c		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+@@ -344,7 +368,7 @@
+ pxecmd_mod_LDFLAGS = $(COMMON_LDFLAGS)
  
- ifeq ($(enable_grub_emu_usb), yes)
+ # For datetime.mod
+-datetime_mod_SOURCES = lib/datetime.c lib/i386/datetime.c
++datetime_mod_SOURCES = lib/i386/datetime.c
+ datetime_mod_CFLAGS = $(COMMON_CFLAGS)
+ datetime_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
 Index: conf/powerpc-ieee1275.rmk
 ===================================================================
 --- conf/powerpc-ieee1275.rmk	(revision 1989)
 +++ conf/powerpc-ieee1275.rmk	(working copy)
-@@ -69,7 +69,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
--	grub_script.tab.c grub_emu_init.c
-+	grub_script.tab.c grub_emu_init.c lib/datetime.c
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-@@ -137,7 +137,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
- 	normal/menu_viewer.c normal/menu_entry.c			\
- 	normal/misc.c grub_script.tab.c 				\
+@@ -56,7 +56,7 @@
+ 	kern/misc.c kern/parser.c kern/partition.c kern/rescue.c	\
+ 	kern/term.c fs/fshelp.c						\
+ 	normal/arg.c normal/cmdline.c normal/command.c			\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c 	\
+ 	normal/menu_entry.c normal/menu_viewer.c normal/misc.c 		\
  	normal/script.c							\
--	normal/powerpc/setjmp.S
-+	normal/powerpc/setjmp.S lib/datetime.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
- normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -131,7 +131,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
+ 	normal/menu_viewer.c normal/menu_entry.c			\
 Index: conf/sparc64-ieee1275.rmk
 ===================================================================
 --- conf/sparc64-ieee1275.rmk	(revision 1989)
 +++ conf/sparc64-ieee1275.rmk	(working copy)
-@@ -64,7 +64,7 @@ grub_mkimage_SOURCES = util/sparc64/ieee1275/grub-
- #	partmap/acorn.c							\
- #	util/console.c util/grub-emu.c util/misc.c			\
- #	util/hostdisk.c util/getroot.c					\
--#	util/sparc64/ieee1275/misc.c
-+#	util/sparc64/ieee1275/misc.c lib/datetime.c
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-@@ -170,7 +170,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+@@ -56,7 +56,8 @@
+ #	kern/file.c kern/fs.c kern/loader.c kern/main.c kern/misc.c	\
+ #	kern/parser.c kern/partition.c kern/rescue.c kern/term.c	\
+ #	normal/arg.c normal/cmdline.c normal/command.c			\
+-#	normal/completion.c normal/context.c normal/execute.c		\
++#	normal/completion.c normal/datetime.c normal/context.c		\
++#	normal/execute.c		\
+ #	normal/function.c normal/lexer.c				\
+ #	normal/main.c normal/menu.c normal/menu_entry.c			\
+ #	normal/menu_viewer.c normal/misc.c				\
+@@ -164,7 +165,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
  	normal/menu_viewer.c normal/menu_entry.c			\
- 	normal/misc.c grub_script.tab.c 				\
- 	normal/script.c							\
--	normal/sparc64/setjmp.S
-+	normal/sparc64/setjmp.S lib/datetime.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
- normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
 Index: conf/x86_64-efi.rmk
 ===================================================================
 --- conf/x86_64-efi.rmk	(revision 1989)
 +++ conf/x86_64-efi.rmk	(working copy)
-@@ -66,7 +66,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
--	grub_emu_init.c
-+	grub_emu_init.c lib/datetime.c
- 
- grub_emu_LDFLAGS = $(LIBCURSES)
- 
-@@ -126,7 +126,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+@@ -54,7 +54,8 @@
+ 	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
+ 	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
+-	normal/completion.c normal/context.c normal/main.c		\
++	normal/completion.c normal/datetime.c normal/context.c \
++	normal/main.c		\
+ 	normal/menu.c normal/menu_entry.c normal/menu_viewer.c		\
+ 	normal/misc.c normal/script.c					\
+ 	normal/color.c							\
+@@ -120,7 +121,7 @@
+ # keep it simpler to update to different architectures.
+ #
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+-	normal/completion.c normal/execute.c		 		\
++	normal/completion.c normal/datetime.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+ 	normal/color.c							\
  	normal/menu_viewer.c normal/menu_entry.c			\
- 	normal/misc.c grub_script.tab.c 				\
- 	normal/script.c							\
--	normal/x86_64/setjmp.S
-+	normal/x86_64/setjmp.S lib/datetime.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
- normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -177,7 +178,7 @@
+ lspci_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For datetime.mod
+-datetime_mod_SOURCES = lib/datetime.c lib/efi/datetime.c
++datetime_mod_SOURCES = lib/efi/datetime.c
+ datetime_mod_CFLAGS = $(COMMON_CFLAGS)
+ datetime_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
 Index: kern/fs.c
 ===================================================================
 --- kern/fs.c	(revision 1989)
 +++ kern/fs.c	(working copy)
-@@ -65,10 +65,10 @@ grub_fs_t
+@@ -65,10 +65,10 @@
  grub_fs_probe (grub_device_t device)
  {
    grub_fs_t p;
@@ -248,7 +309,7 @@ Index: kern/rescue.c
 ===================================================================
 --- kern/rescue.c	(revision 1989)
 +++ kern/rescue.c	(working copy)
-@@ -176,9 +176,9 @@ grub_rescue_print_devices (const char *name)
+@@ -176,9 +176,9 @@
  }
  
  static int
@@ -260,61 +321,104 @@ Index: kern/rescue.c
    
    return 0;
  }
+Index: hook/datehook.c
+===================================================================
+--- hook/datehook.c	(revision 1989)
++++ hook/datehook.c	(working copy)
+@@ -22,7 +22,7 @@
+ #include <grub/env.h>
+ #include <grub/misc.h>
+ #include <grub/normal.h>
+-#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
+ 
+ static char *grub_datetime_names[] =
+ {
+Index: lib/efi/datetime.c
+===================================================================
+--- lib/efi/datetime.c	(revision 1989)
++++ lib/efi/datetime.c	(working copy)
+@@ -21,7 +21,7 @@
+ #include <grub/symbol.h>
+ #include <grub/efi/api.h>
+ #include <grub/efi/efi.h>
+-#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
+ 
+ grub_err_t
+ grub_get_datetime (struct grub_datetime *datetime)
+Index: lib/i386/datetime.c
+===================================================================
+--- lib/i386/datetime.c	(revision 1989)
++++ lib/i386/datetime.c	(working copy)
+@@ -17,7 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+-#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
+ #include <grub/i386/cmos.h>
+ 
+ grub_err_t
 Index: lib/datetime.c
 ===================================================================
 --- lib/datetime.c	(revision 1989)
 +++ lib/datetime.c	(working copy)
-@@ -47,3 +47,45 @@ grub_get_weekday_name (struct grub_datetime *datet
- {
-   return grub_weekday_names[grub_get_weekday (datetime)];
- }
-+
-+#define SECPERMIN 60
-+#define SECPERHOUR (60*SECPERMIN)
-+#define SECPERDAY (24*SECPERHOUR)
-+#define SECPERYEAR (365*SECPERDAY)
-+#define SECPER4YEARS (4*SECPERYEAR+SECPERDAY)
-+
-+
-+void
-+grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
-+{
-+  int i;
-+  grub_uint8_t months[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; 
-+  /* Convenience: let's have 3 consecutive non-bissextile years 
-+     at the begining of the epoch. So count from 1971 instead of 1970 */
-+  nix -= SECPERYEAR + SECPERDAY;
-+  if (nix > 0)
-+    {
-+      datetime->year = 1971 + 4 * (nix / SECPER4YEARS);
-+      nix %= SECPER4YEARS;
-+    }
-+  else
-+    {
-+      /* Transform C divisions and modulos to mathematical ones */
-+      datetime->year = 1971 + 4 * (nix / SECPER4YEARS) - 4;
-+      nix = SECPER4YEARS + (nix % SECPER4YEARS);
-+    }
-+  datetime->year += nix / SECPERYEAR;
-+  nix %= SECPERYEAR;
-+  for (i = 0; i < 12 
-+	 && nix >= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
-+				    ? 29 : months[i]))*SECPERDAY; i++)
-+    nix -= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
-+			    ? 29 : months[i]))*SECPERDAY;
-+  datetime->month = i + 1; 
-+  datetime->day = 1 + (nix / SECPERDAY);
-+  nix %= SECPERDAY;
-+  datetime->hour = (nix / SECPERHOUR);  
-+  nix %= SECPERHOUR;
-+  datetime->minute = nix / SECPERMIN;
-+  datetime->second = nix % SECPERMIN;
-+}
+@@ -1,49 +0,0 @@
+-/* datetime.c - Module for common datetime function.  */
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2008  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <grub/lib/datetime.h>
+-
+-static char *grub_weekday_names[] =
+-{
+-  "Sunday",
+-  "Monday",
+-  "Tuesday",
+-  "Wednesday",
+-  "Thursday",
+-  "Friday",
+-  "Saturday",
+-};
+-
+-int
+-grub_get_weekday (struct grub_datetime *datetime)
+-{
+-  int a, y, m;
+-
+-  a = (14 - datetime->month) / 12;
+-  y = datetime->year - a;
+-  m = datetime->month + 12 * a - 2;
+-
+-  return (datetime->day + y + y / 4 - y / 100 + y / 400 + (31 * m / 12)) % 7;
+-}
+-
+-char *
+-grub_get_weekday_name (struct grub_datetime *datetime)
+-{
+-  return grub_weekday_names[grub_get_weekday (datetime)];
+-}
 Index: fs/xfs.c
 ===================================================================
 --- fs/xfs.c	(revision 1989)
 +++ fs/xfs.c	(working copy)
-@@ -620,7 +620,7 @@ grub_xfs_mount (grub_disk_t disk)
+@@ -620,7 +620,7 @@
  
  static grub_err_t
  grub_xfs_dir (grub_device_t device, const char *path, 
@@ -323,7 +427,7 @@ Index: fs/xfs.c
  {
    struct grub_xfs_data *data = 0;;
    struct grub_fshelp_node *fdiro = 0;
-@@ -633,14 +633,11 @@ grub_xfs_dir (grub_device_t device, const char *pa
+@@ -633,14 +633,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -346,7 +450,7 @@ Index: fs/afs.c
 ===================================================================
 --- fs/afs.c	(revision 1989)
 +++ fs/afs.c	(working copy)
-@@ -562,7 +562,7 @@ grub_afs_close (grub_file_t file)
+@@ -562,7 +562,7 @@
  
  static grub_err_t
  grub_afs_dir (grub_device_t device, const char *path,
@@ -355,7 +459,7 @@ Index: fs/afs.c
  {
    struct grub_afs_data *data = 0;;
    struct grub_fshelp_node *fdiro = 0;
-@@ -575,14 +575,11 @@ grub_afs_dir (grub_device_t device, const char *pa
+@@ -575,14 +575,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -378,7 +482,7 @@ Index: fs/ntfs.c
 ===================================================================
 --- fs/ntfs.c	(revision 1989)
 +++ fs/ntfs.c	(working copy)
-@@ -864,7 +864,8 @@ fail:
+@@ -864,7 +864,8 @@
  
  static grub_err_t
  grub_ntfs_dir (grub_device_t device, const char *path,
@@ -388,7 +492,7 @@ Index: fs/ntfs.c
  {
    struct grub_ntfs_data *data = 0;
    struct grub_fshelp_node *fdiro = 0;
-@@ -877,14 +878,11 @@ grub_ntfs_dir (grub_device_t device, const char *p
+@@ -877,14 +878,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
    {
@@ -422,7 +526,7 @@ Index: fs/fat.c
  
  struct grub_fat_bpb
  {
-@@ -467,51 +468,21 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+@@ -467,51 +468,21 @@
    return ret;
  }
  
@@ -479,7 +583,7 @@ Index: fs/fat.c
    /* Allocate space enough to hold a long name.  */
    filename = grub_malloc (0x40 * 13 * 4 + 1);
    unibuf = (grub_uint16_t *) grub_malloc (0x40 * 13 * 2);
-@@ -519,7 +490,6 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+@@ -519,7 +490,6 @@
      {
        grub_free (filename);
        grub_free (unibuf);
@@ -487,7 +591,7 @@ Index: fs/fat.c
        return 0;
      }
        
-@@ -533,15 +503,8 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+@@ -533,15 +503,8 @@
        /* Read a directory entry.  */
        if ((grub_fat_read_data (disk, data, 0,
  			       offset, sizeof (dir), (char *) &dir)
@@ -505,7 +609,7 @@ Index: fs/fat.c
        /* Handle long name entries.  */
        if (dir.attr == GRUB_FAT_ATTR_LONG_NAME)
  	{
-@@ -594,22 +557,11 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+@@ -594,22 +557,11 @@
  	      *grub_utf16_to_utf8 ((grub_uint8_t *) filename, unibuf,
  				   slots * 13) = '\0';
  	      
@@ -533,7 +637,7 @@ Index: fs/fat.c
  	    }
  
  	  checksum = -1;
-@@ -617,49 +569,121 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+@@ -617,49 +569,121 @@
  
        /* Convert the 8.3 file name.  */
        filep = filename;
@@ -684,7 +788,7 @@ Index: fs/fat.c
  {
    struct grub_fat_data *data = 0;
    grub_disk_t disk = device->disk;
-@@ -773,8 +797,17 @@ grub_fat_label (grub_device_t device, char **label
+@@ -773,8 +797,17 @@
  {
    struct grub_fat_data *data;
    grub_disk_t disk = device->disk;
@@ -703,7 +807,7 @@ Index: fs/fat.c
  
  #ifndef GRUB_UTIL
    grub_dl_ref (my_mod);
-@@ -790,37 +823,10 @@ grub_fat_label (grub_device_t device, char **label
+@@ -790,37 +823,10 @@
        return 0;
      }
  
@@ -747,7 +851,7 @@ Index: fs/udf.c
 ===================================================================
 --- fs/udf.c	(revision 1989)
 +++ fs/udf.c	(working copy)
-@@ -768,7 +768,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
+@@ -768,7 +768,7 @@
  
  static grub_err_t
  grub_udf_dir (grub_device_t device, const char *path,
@@ -756,7 +860,7 @@ Index: fs/udf.c
  {
    struct grub_udf_data *data = 0;
    struct grub_fshelp_node rootnode;
-@@ -782,14 +782,11 @@ grub_udf_dir (grub_device_t device, const char *pa
+@@ -782,14 +782,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
    {
@@ -780,7 +884,7 @@ Index: fs/iso9660.c
 ===================================================================
 --- fs/iso9660.c	(revision 1989)
 +++ fs/iso9660.c	(working copy)
-@@ -666,7 +666,8 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+@@ -666,7 +666,8 @@
  
  static grub_err_t
  grub_iso9660_dir (grub_device_t device, const char *path, 
@@ -790,7 +894,7 @@ Index: fs/iso9660.c
  {
    struct grub_iso9660_data *data = 0;
    struct grub_fshelp_node rootnode;
-@@ -680,14 +681,11 @@ grub_iso9660_dir (grub_device_t device, const char
+@@ -680,14 +681,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -813,7 +917,7 @@ Index: fs/affs.c
 ===================================================================
 --- fs/affs.c	(revision 1989)
 +++ fs/affs.c	(working copy)
-@@ -456,7 +456,8 @@ grub_affs_read (grub_file_t file, char *buf, grub_
+@@ -456,7 +456,8 @@
  
  static grub_err_t
  grub_affs_dir (grub_device_t device, const char *path, 
@@ -823,7 +927,7 @@ Index: fs/affs.c
  {
    struct grub_affs_data *data = 0;
    struct grub_fshelp_node *fdiro = 0;
-@@ -469,14 +470,11 @@ grub_affs_dir (grub_device_t device, const char *p
+@@ -469,14 +470,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -846,7 +950,7 @@ Index: fs/hfs.c
 ===================================================================
 --- fs/hfs.c	(revision 1989)
 +++ fs/hfs.c	(working copy)
-@@ -721,7 +721,8 @@ grub_hfs_find_dir (struct grub_hfs_data *data, con
+@@ -721,7 +721,8 @@
  
  static grub_err_t
  grub_hfs_dir (grub_device_t device, const char *path, 
@@ -856,7 +960,7 @@ Index: fs/hfs.c
  {
    int inode;
  
-@@ -732,13 +733,17 @@ grub_hfs_dir (grub_device_t device, const char *pa
+@@ -732,13 +733,17 @@
        char fname[32] = { 0 };
        char *filetype = rec->data;
        struct grub_hfs_catalog_key *ckey = rec->key;
@@ -882,7 +986,7 @@ Index: fs/reiserfs.c
 ===================================================================
 --- fs/reiserfs.c	(revision 1989)
 +++ fs/reiserfs.c	(working copy)
-@@ -1266,7 +1266,8 @@ grub_reiserfs_close (grub_file_t file)
+@@ -1266,7 +1266,8 @@
  /* Call HOOK with each file under DIR.  */
  static grub_err_t
  grub_reiserfs_dir (grub_device_t device, const char *path,
@@ -892,7 +996,7 @@ Index: fs/reiserfs.c
  {
    struct grub_reiserfs_data *data = 0;
    struct grub_fshelp_node root, *found;
-@@ -1280,12 +1281,11 @@ grub_reiserfs_dir (grub_device_t device, const cha
+@@ -1280,12 +1281,11 @@
                                  enum grub_fshelp_filetype filetype,
                                  grub_fshelp_node_t node)
      {
@@ -913,7 +1017,7 @@ Index: fs/jfs.c
 ===================================================================
 --- fs/jfs.c	(revision 1989)
 +++ fs/jfs.c	(working copy)
-@@ -728,7 +728,7 @@ grub_jfs_lookup_symlink (struct grub_jfs_data *dat
+@@ -728,7 +728,7 @@
  
  static grub_err_t
  grub_jfs_dir (grub_device_t device, const char *path, 
@@ -922,7 +1026,7 @@ Index: fs/jfs.c
  {
    struct grub_jfs_data *data = 0;
    struct grub_jfs_diropen *diro = 0;
-@@ -752,14 +752,15 @@ grub_jfs_dir (grub_device_t device, const char *pa
+@@ -752,14 +752,15 @@
    while (grub_jfs_getent (diro) != GRUB_ERR_OUT_OF_RANGE)
      {
        struct grub_jfs_inode inode;
@@ -946,7 +1050,7 @@ Index: fs/ext2.c
 ===================================================================
 --- fs/ext2.c	(revision 1989)
 +++ fs/ext2.c	(working copy)
-@@ -662,11 +662,12 @@ grub_ext2_iterate_dir (grub_fshelp_node_t dir,
+@@ -662,11 +662,12 @@
  	  fdiro = grub_malloc (sizeof (struct grub_fshelp_node));
  	  if (! fdiro)
  	    return 0;
@@ -960,7 +1064,7 @@ Index: fs/ext2.c
  
  	  if (dirent.filetype != FILETYPE_UNKNOWN)
  	    {
-@@ -682,9 +683,10 @@ grub_ext2_iterate_dir (grub_fshelp_node_t dir,
+@@ -682,9 +683,10 @@
  	  else
  	    {
  	      /* The filetype can not be read from the dirent, read
@@ -973,7 +1077,7 @@ Index: fs/ext2.c
  				    &fdiro->inode);
  	      if (grub_errno)
  		{
-@@ -788,7 +790,8 @@ grub_ext2_read (grub_file_t file, char *buf, grub_
+@@ -788,7 +790,8 @@
  
  static grub_err_t
  grub_ext2_dir (grub_device_t device, const char *path, 
@@ -983,7 +1087,7 @@ Index: fs/ext2.c
  {
    struct grub_ext2_data *data = 0;;
    struct grub_fshelp_node *fdiro = 0;
-@@ -801,14 +804,24 @@ grub_ext2_dir (grub_device_t device, const char *p
+@@ -801,14 +804,24 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -1015,7 +1119,7 @@ Index: fs/ext2.c
      }
  
  #ifndef GRUB_UTIL
-@@ -895,6 +908,34 @@ grub_ext2_uuid (grub_device_t device, char **uuid)
+@@ -895,6 +908,34 @@
    return grub_errno;
  }
  
@@ -1050,7 +1154,7 @@ Index: fs/ext2.c
  
  static struct grub_fs grub_ext2_fs =
    {
-@@ -905,6 +946,7 @@ static struct grub_fs grub_ext2_fs =
+@@ -905,6 +946,7 @@
      .close = grub_ext2_close,
      .label = grub_ext2_label,
      .uuid = grub_ext2_uuid,
@@ -1062,7 +1166,7 @@ Index: fs/minix.c
 ===================================================================
 --- fs/minix.c	(revision 1989)
 +++ fs/minix.c	(working copy)
-@@ -461,7 +461,8 @@ grub_minix_mount (grub_disk_t disk)
+@@ -461,7 +461,8 @@
  
  static grub_err_t
  grub_minix_dir (grub_device_t device, const char *path, 
@@ -1072,7 +1176,7 @@ Index: fs/minix.c
  {
    struct grub_minix_data *data = 0;
    struct grub_minix_sblock *sblock;
-@@ -492,6 +493,9 @@ grub_minix_dir (grub_device_t device, const char *
+@@ -492,6 +493,9 @@
        grub_uint16_t ino;
        char filename[data->filename_size + 1];
        int dirino = data->ino;
@@ -1082,7 +1186,7 @@ Index: fs/minix.c
        
        if (grub_minix_read_file (data, 0, pos, sizeof (ino),
  				(char *) &ino) < 0)
-@@ -506,8 +510,9 @@ grub_minix_dir (grub_device_t device, const char *
+@@ -506,8 +510,9 @@
        /* The filetype is not stored in the dirent.  Read the inode to
  	 find out the filetype.  This *REALLY* sucks.  */
        grub_minix_read_inode (data, grub_le_to_cpu16 (ino));
@@ -1098,7 +1202,7 @@ Index: fs/hfsplus.c
 ===================================================================
 --- fs/hfsplus.c	(revision 1989)
 +++ fs/hfsplus.c	(working copy)
-@@ -885,7 +885,8 @@ grub_hfsplus_read (grub_file_t file, char *buf, gr
+@@ -885,7 +885,8 @@
  
  static grub_err_t
  grub_hfsplus_dir (grub_device_t device, const char *path, 
@@ -1108,7 +1212,7 @@ Index: fs/hfsplus.c
  {
    struct grub_hfsplus_data *data = 0;
    struct grub_fshelp_node *fdiro = 0;
-@@ -898,14 +899,11 @@ grub_hfsplus_dir (grub_device_t device, const char
+@@ -898,14 +899,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -1131,7 +1235,7 @@ Index: fs/cpio.c
 ===================================================================
 --- fs/cpio.c	(revision 1989)
 +++ fs/cpio.c	(working copy)
-@@ -183,7 +183,8 @@ fail:
+@@ -183,7 +183,8 @@
  
  static grub_err_t
  grub_cpio_dir (grub_device_t device, const char *path,
@@ -1141,7 +1245,7 @@ Index: fs/cpio.c
  {
    struct grub_cpio_data *data;
    grub_uint32_t ofs;
-@@ -227,7 +228,11 @@ grub_cpio_dir (grub_device_t device, const char *p
+@@ -227,7 +228,11 @@
  
  	  if ((!prev) || (grub_strcmp (prev, name) != 0))
  	    {
@@ -1158,7 +1262,7 @@ Index: fs/sfs.c
 ===================================================================
 --- fs/sfs.c	(revision 1989)
 +++ fs/sfs.c	(working copy)
-@@ -527,7 +527,8 @@ grub_sfs_read (grub_file_t file, char *buf, grub_s
+@@ -527,7 +527,8 @@
  
  static grub_err_t
  grub_sfs_dir (grub_device_t device, const char *path, 
@@ -1168,7 +1272,7 @@ Index: fs/sfs.c
  {
    struct grub_sfs_data *data = 0;
    struct grub_fshelp_node *fdiro = 0;
-@@ -540,14 +541,11 @@ grub_sfs_dir (grub_device_t device, const char *pa
+@@ -540,14 +541,11 @@
  				enum grub_fshelp_filetype filetype,
  				grub_fshelp_node_t node)
      {
@@ -1191,7 +1295,7 @@ Index: fs/ufs.c
 ===================================================================
 --- fs/ufs.c	(revision 1989)
 +++ fs/ufs.c	(working copy)
-@@ -544,7 +544,8 @@ grub_ufs_mount (grub_disk_t disk)
+@@ -544,7 +544,8 @@
  
  static grub_err_t
  grub_ufs_dir (grub_device_t device, const char *path, 
@@ -1201,7 +1305,7 @@ Index: fs/ufs.c
  {
    struct grub_ufs_data *data;
    struct grub_ufs_sblock *sblock;
-@@ -586,13 +587,16 @@ grub_ufs_dir (grub_device_t device, const char *pa
+@@ -586,13 +587,16 @@
        
        {
  	char filename[dirent.namelen + 1];
@@ -1219,11 +1323,62 @@ Index: fs/ufs.c
  	  break;
        }
        
+Index: include/grub/fs.h
+===================================================================
+--- include/grub/fs.h	(revision 1989)
++++ include/grub/fs.h	(working copy)
+@@ -27,6 +27,13 @@
+ /* Forward declaration is required, because of mutual reference.  */
+ struct grub_file;
+ 
++struct grub_dirhook_info
++{
++  int dir:1;
++  int mtimeset:1;
++  grub_int32_t mtime;
++};
++
+ /* Filesystem descriptor.  */
+ struct grub_fs
+ {
+@@ -35,7 +42,8 @@
+ 
+   /* Call HOOK with each file under DIR.  */
+   grub_err_t (*dir) (grub_device_t device, const char *path,
+-		     int (*hook) (const char *filename, int dir));
++		     int (*hook) (const char *filename, 
++				  struct grub_dirhook_info info));
+   
+   /* Open a file named NAME and initialize FILE.  */
+   grub_err_t (*open) (struct grub_file *file, const char *name);
+@@ -56,6 +64,9 @@
+      caller.  */
+   grub_err_t (*uuid) (grub_device_t device, char **uuid);
+ 
++  /* Get writing time of filesystem. */
++  grub_err_t (*mtime) (grub_device_t device, grub_int32_t *timebuf);
++
+   /* The next filesystem.  */
+   struct grub_fs *next;
+ };
+Index: include/grub/fshelp.h
+===================================================================
+--- include/grub/fshelp.h	(revision 1989)
++++ include/grub/fshelp.h	(working copy)
+@@ -27,6 +27,8 @@
+ typedef struct grub_fshelp_node *grub_fshelp_node_t;
+ 
+ #define GRUB_FSHELP_CASE_INSENSITIVE	0x100
++#define GRUB_FSHELP_TYPE_MASK	0xff
++#define GRUB_FSHELP_FLAGS_MASK	0x100
+ 
+ enum grub_fshelp_filetype
+   {
 Index: normal/completion.c
 ===================================================================
 --- normal/completion.c	(revision 1989)
 +++ normal/completion.c	(working copy)
-@@ -123,9 +123,9 @@ iterate_partition (grub_disk_t disk, const grub_pa
+@@ -123,9 +123,9 @@
  }
  
  static int
@@ -1235,19 +1390,6 @@ Index: normal/completion.c
      {
        const char *prefix;
        if (cmdline_state == GRUB_PARSER_STATE_DQUOTE)
-Index: normal/cmdline.c
-===================================================================
---- normal/cmdline.c	(revision 1989)
-+++ normal/cmdline.c	(working copy)
-@@ -304,7 +304,7 @@ grub_cmdline_get (const char *prompt, char cmdline
-   if ((grub_getxy () >> 8) != 0)
-     grub_putchar ('\n');
-   
--  grub_printf (prompt);
-+  grub_printf ("%s", prompt);
-   
-   xpos = plen;
-   ystart = ypos = (grub_getxy () & 0xFF);
 Index: normal/misc.c
 ===================================================================
 --- normal/misc.c	(revision 1989)
@@ -1256,11 +1398,11 @@ Index: normal/misc.c
  #include <grub/err.h>
  #include <grub/misc.h>
  #include <grub/mm.h>
-+#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
  
  /* Print the information on the device NAME.  */
  grub_err_t
-@@ -63,6 +64,23 @@ grub_normal_print_device_info (const char *name)
+@@ -63,6 +64,23 @@
  		}
  	      grub_errno = GRUB_ERR_NONE;
  	    }
@@ -1284,6 +1426,92 @@ Index: normal/misc.c
  	  if (fs->uuid)
  	    {
  	      char *uuid;
+Index: normal/datetime.c
+===================================================================
+--- normal/datetime.c	(revision 1989)
++++ normal/datetime.c	(working copy)
+@@ -17,7 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+-#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
+ 
+ static char *grub_weekday_names[] =
+ {
+@@ -47,3 +47,54 @@
+ {
+   return grub_weekday_names[grub_get_weekday (datetime)];
+ }
++
++#define SECPERMIN 60
++#define SECPERHOUR (60*SECPERMIN)
++#define SECPERDAY (24*SECPERHOUR)
++#define SECPERYEAR (365*SECPERDAY)
++#define SECPER4YEARS (4*SECPERYEAR+SECPERDAY)
++
++
++void
++grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
++{
++  int i;
++  int div;
++  grub_uint8_t months[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; 
++  /* In the period of validity of unixtime all years divisible by 4 
++     are bissextile*/
++  /* Convenience: let's have 3 consecutive non-bissextile years 
++     at the begining of the epoch. So count from 1973 instead of 1970 */
++  nix -= 3*SECPERYEAR + SECPERDAY;
++  /* Transform C divisions and modulos to mathematical ones */
++  div = nix / SECPER4YEARS;
++  if (nix < 0)
++    div--;
++  datetime->year = 1973 + 4 * div;
++  nix -= div * SECPER4YEARS;
++
++  /* On 31st december of bissextile years 365 days from the begining 
++     of the year elapsed but year isn't finished yet*/
++  if (nix / SECPERYEAR == 4)
++    {
++      datetime->year += 3;
++      nix -= 3*SECPERYEAR;
++    }
++  else
++    {
++      datetime->year += nix / SECPERYEAR;
++      nix %= SECPERYEAR;
++    }
++  for (i = 0; i < 12 
++	 && nix >= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
++				    ? 29 : months[i]))*SECPERDAY; i++)
++    nix -= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
++			    ? 29 : months[i]))*SECPERDAY;
++  datetime->month = i + 1; 
++  datetime->day = 1 + (nix / SECPERDAY);
++  nix %= SECPERDAY;
++  datetime->hour = (nix / SECPERHOUR);  
++  nix %= SECPERHOUR;
++  datetime->minute = nix / SECPERMIN;
++  datetime->second = nix % SECPERMIN;
++}
+
+Property changes on: normal/datetime.c
+___________________________________________________________________
+Added: svn:mergeinfo
+
+Index: commands/date.c
+===================================================================
+--- commands/date.c	(revision 1989)
++++ commands/date.c	(working copy)
+@@ -22,7 +22,7 @@
+ #include <grub/arg.h>
+ #include <grub/err.h>
+ #include <grub/misc.h>
+-#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
+ 
+ #define GRUB_DATETIME_SET_YEAR		1
+ #define GRUB_DATETIME_SET_MONTH		2
 Index: commands/ls.c
 ===================================================================
 --- commands/ls.c	(revision 1989)
@@ -1292,11 +1520,11 @@ Index: commands/ls.c
  #include <grub/term.h>
  #include <grub/partition.h>
  #include <grub/file.h>
-+#include <grub/lib/datetime.h>
++#include <grub/datetime.h>
  
  static const struct grub_arg_option options[] =
    {
-@@ -68,25 +69,27 @@ grub_ls_list_files (char *dirname, int longlist, i
+@@ -68,25 +69,27 @@
    grub_fs_t fs;
    const char *path;
    grub_device_t dev;
@@ -1330,7 +1558,7 @@ Index: commands/ls.c
  	{
  	  grub_file_t file;
  	  
-@@ -138,7 +141,23 @@ grub_ls_list_files (char *dirname, int longlist, i
+@@ -138,7 +141,23 @@
        else
  	grub_printf ("%-12s", "DIR");
  
@@ -1355,16 +1583,16 @@ Index: commands/ls.c
  
        return 0;
      }
-@@ -181,7 +200,7 @@ grub_ls_list_files (char *dirname, int longlist, i
+@@ -181,3 +200,4 @@
  	  /* PATH might be a regular file.  */
  	  char *p;
  	  grub_file_t file;
--
 +	  struct grub_dirhook_info info;
+
  	  grub_errno = 0;
  	  
  	  file = grub_file_open (dirname);
-@@ -196,10 +215,11 @@ grub_ls_list_files (char *dirname, int longlist, i
+@@ -196,10 +215,11 @@
  	    goto fail;
  
  	  all = 1;
@@ -1382,7 +1610,7 @@ Index: util/hostfs.c
 ===================================================================
 --- util/hostfs.c	(revision 1989)
 +++ util/hostfs.c	(working copy)
-@@ -57,7 +57,8 @@ is_dir (const char *path, const char *name)
+@@ -57,7 +57,8 @@
  
  static grub_err_t
  grub_hostfs_dir (grub_device_t device, const char *path, 
@@ -1392,7 +1620,7 @@ Index: util/hostfs.c
  {
    DIR *dir;
  
-@@ -73,16 +74,20 @@ grub_hostfs_dir (grub_device_t device, const char
+@@ -73,16 +74,20 @@
    while (1)
      {
        struct dirent *de;
@@ -1415,80 +1643,18 @@ Index: util/hostfs.c
      }
  
    closedir (dir);
-Index: include/grub/lib/datetime.h
-===================================================================
---- include/grub/lib/datetime.h	(revision 1989)
-+++ include/grub/lib/datetime.h	(working copy)
-@@ -41,4 +41,8 @@ grub_err_t grub_set_datetime (struct grub_datetime
- int grub_get_weekday (struct grub_datetime *datetime);
- char *grub_get_weekday_name (struct grub_datetime *datetime);
- 
-+void grub_unixtime2datetime (grub_int32_t nix, 
-+			     struct grub_datetime *datetime);
-+
-+
- #endif /* ! KERNEL_DATETIME_HEADER */
-Index: include/grub/fs.h
-===================================================================
---- include/grub/fs.h	(revision 1989)
-+++ include/grub/fs.h	(working copy)
-@@ -27,6 +27,13 @@
- /* Forward declaration is required, because of mutual reference.  */
- struct grub_file;
- 
-+struct grub_dirhook_info
-+{
-+  int dir:1;
-+  int mtimeset:1;
-+  grub_int32_t mtime;
-+};
-+
- /* Filesystem descriptor.  */
- struct grub_fs
- {
-@@ -35,7 +42,8 @@ struct grub_fs
- 
-   /* Call HOOK with each file under DIR.  */
-   grub_err_t (*dir) (grub_device_t device, const char *path,
--		     int (*hook) (const char *filename, int dir));
-+		     int (*hook) (const char *filename, 
-+				  struct grub_dirhook_info info));
-   
-   /* Open a file named NAME and initialize FILE.  */
-   grub_err_t (*open) (struct grub_file *file, const char *name);
-@@ -56,6 +64,9 @@ struct grub_fs
-      caller.  */
-   grub_err_t (*uuid) (grub_device_t device, char **uuid);
- 
-+  /* Get writing time of filesystem. */
-+  grub_err_t (*mtime) (grub_device_t device, grub_int32_t *timebuf);
-+
-   /* The next filesystem.  */
-   struct grub_fs *next;
- };
-Index: include/grub/fshelp.h
-===================================================================
---- include/grub/fshelp.h	(revision 1989)
-+++ include/grub/fshelp.h	(working copy)
-@@ -27,6 +27,8 @@
- typedef struct grub_fshelp_node *grub_fshelp_node_t;
- 
- #define GRUB_FSHELP_CASE_INSENSITIVE	0x100
-+#define GRUB_FSHELP_TYPE_MASK	0xff
-+#define GRUB_FSHELP_FLAGS_MASK	0x100
- 
- enum grub_fshelp_filetype
-   {
 Index: ChangeLog
 ===================================================================
 --- ChangeLog	(revision 1989)
 +++ ChangeLog	(working copy)
-@@ -1,3 +1,63 @@
+@@ -1,3 +1,67 @@
 +2009-02-12  Vladimir Serbinenko  <phcoder@gmail.com>
 +
 +	Support for mtime and further expandability of dir command
 +
-+	* include/grub/lib/datetime.h: declaration of grub_unixtime2datetime
++	* include/grub/lib/datetime.h: moved to ...
++	* include/grub/datetime.h: ... moved here and added 
++	declaration of grub_unixtime2datetime. All users updated
 +	* include/grub/fs.h: new syntax for dir and mtime functionin 
 +	struct grub_fs 
 +	* include/grub/fshelp.h: new declarations of GRUB_FSHELP_TYPE_MASK
@@ -1511,15 +1677,17 @@ Index: ChangeLog
 +	* fs/xfs.c (grub_xfs_dir): likewise
 +	* fs/ufs.c (grub_ufs_dir): likewise
 +	* util/hostfs.c (grub_hostfs_dir): likewise
-+	* lib/datetime.c (grub_unixtime2datetime): new function
++	* lib/datetime.c: moved to ...
++	* normal/datetime.c: ... moved here
++	(grub_unixtime2datetime): new function
 +	* kern/rescue.c (grub_rescue_print_files): use new dir syntax
 +	* normal/completition.c (iterate_dir): use new dir syntax
 +	* normal/misc.c (grub_normal_print_device_info): tell the 
 +	last modification time of a volume
 +	* kern/fs.c (grub_fs_probe): updated dummy function to use new syntax 
 +	* conf/common.rmk: added lib/datetime.c to ls.mod
-+	* conf/i386-coreboot.rmk: added lib/datetime.c to grub-emu 
-+	and normal.mod
++	* conf/i386-coreboot.rmk: added normal/datetime.c to grub-emu 
++	and normal.mod. Removed lib/datetime.c from datetime.mod
 +	* conf/i386-efi.rmk: likewise
 +	* conf/i386-ieee1275.rmk: likewise	
 +	* conf/i386-pc.rmk: likewise
@@ -1548,6 +1716,6 @@ Index: ChangeLog
  
  	* util/grub.d/00_header.in: Update old reference to `font' command.
 
---------------030905070100000402000401--
+--------------090905030503080100000108--
 
 
