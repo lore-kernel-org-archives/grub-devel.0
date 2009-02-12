@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LXaGa-00010h-Oz
-	for mharc-grub-devel@gnu.org; Thu, 12 Feb 2009 07:02:04 -0500
+	id 1LXd94-0005AC-TO
+	for mharc-grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LXaGY-0000yj-38
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 07:02:02 -0500
+	id 1LXd92-00059W-N4
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LXaGX-0000xp-6l
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 07:02:01 -0500
-Received: from [199.232.76.173] (port=43266 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LXaGW-0000xc-Ab
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 07:02:00 -0500
-Received: from ti-out-0910.google.com ([209.85.142.191]:56827)
+	id 1LXd90-00058R-8L
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:28 -0500
+Received: from [199.232.76.173] (port=37818 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LXd90-00058L-4B
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:26 -0500
+Received: from fg-out-1718.google.com ([72.14.220.154]:45289)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LXaGU-0007Hx-IS
-	for grub-devel@gnu.org; Thu, 12 Feb 2009 07:01:59 -0500
-Received: by ti-out-0910.google.com with SMTP id j3so356625tid.10
-	for <grub-devel@gnu.org>; Thu, 12 Feb 2009 04:01:54 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1LXd8v-0007Zo-EC
+	for grub-devel@gnu.org; Thu, 12 Feb 2009 10:06:25 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so256851fgb.30
+	for <grub-devel@gnu.org>; Thu, 12 Feb 2009 07:06:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=297hIEBIrFsYAq7kvizE+PfvUB5kC4RBvJO9u2kcYyY=;
-	b=mFMwSk/+r4z6eCdmZOmnxTv0nvDzuxX9Hgw4egPkNFkSAKBXIVc+G+1JnZcN4M4QL4
-	Ommdhj4ojWo3xRGgNSW3iuk+nYK2jhFeJAlDCrX7tvrwbgIZbLJcWZt2qplYWUyNdRvP
-	47GHe5PVQ7BRBJlo5gbTR5NDgIQzwcrL0J1Ao=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=CgojNWSkwet+UFu3VLCGaMExrHUASgguJclYfVGzRGw=;
+	b=HShN+nf/MYg/VOY19FjVrh386iWxlZi2Va7tRE4XUX/yyQe3vdo0qMHbHfg0Gu3ZS6
+	bdl+MKonVyKybuFLBqXrV9rwcs0SfT3JaV2JY97ZgJW63XgKzKVnh0IxgdY9fsAkT/mU
+	TczJdfZDSUVJCVrB8UFoqG5AvZCm3zfQMM+tI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=xDpMuY/z3SuHqUW4DvYWq5sWEtMRJhCUXh+lAe6lSAEq63nYk9Xvtnzy6xrPRH64Ct
-	dTTD+50BDFSE/fwRTGl2wgOYLDCNfpaWbJCsrVX0sz0fsH8Lm0Hf3/YAN5cc0s6JhiKb
-	/XGVvIDucLMQyfkZWlbwJt6ItUDc6jCghsCsI=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=hX0E8QOVaKgzaRx8PeTo+Msv9IC/VjYI429hWb+z50raeDPVe75KBA+ldxrOGSm96A
+	Fg/5Z3X9GUsnQp9PGip5LvURyKDDr1J8cx8vV96zEYKXD4GQFhfm+/vUc+Mkr5Q4f6hX
+	gZhEnBlmp42HHQuy5HtbqhG4IdF9eIOmhkUNk=
+Received: by 10.86.91.3 with SMTP id o3mr1448524fgb.77.1234451175079;
+	Thu, 12 Feb 2009 07:06:15 -0800 (PST)
+Received: from ?192.168.1.25? (120-197.62-81.cust.bluewin.ch [81.62.197.120])
+	by mx.google.com with ESMTPS id d4sm738636fga.38.2009.02.12.07.06.12
+	(version=SSLv3 cipher=RC4-MD5); Thu, 12 Feb 2009 07:06:14 -0800 (PST)
+Message-ID: <49943AE4.5040008@gmail.com>
+Date: Thu, 12 Feb 2009 16:06:12 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
-Received: by 10.110.3.15 with SMTP id 15mr936794tic.43.1234440113613; Thu, 12 
-	Feb 2009 04:01:53 -0800 (PST)
-Date: Thu, 12 Feb 2009 20:01:53 +0800
-Message-ID: <ca0f59980902120401y1c4f0bd3ga60c9e0962c56d40@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485f4225e77ecfc0462b77cc1
+Content-Type: multipart/mixed; boundary="------------030905070100000402000401"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Handler support
+Subject: [PATCH] mtime support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,808 +55,1499 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Feb 2009 12:02:02 -0000
+X-List-Received-Date: Thu, 12 Feb 2009 15:06:28 -0000
 
---001485f4225e77ecfc0462b77cc1
-Content-Type: text/plain; charset=ISO-8859-1
+This is a multi-part message in MIME format.
+--------------030905070100000402000401
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi,
+Hello. Here is the patch to support mtime. This is a prerequisite for 
+-nt test which can be very useful for e.g. finding last compiled kernel
+Also in the same time it makes the dir call easily extendable
 
-This patch add handler support, the lowest level structure is list,
-which represent a linked list:
+Regards
+Vladimir 'phcoder' Serbinenko
 
-struct grub_list
-{
-  struct grub_list *next;
-};
+--------------030905070100000402000401
+Content-Type: text/x-patch;
+ name="mtime.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="mtime.diff"
 
-functions to manipulate the list object:
-grub_list_push, grub_list_pop, grub_list_remove and grub_list_iterate.
+Index: conf/common.rmk
+===================================================================
+--- conf/common.rmk	(revision 1989)
++++ conf/common.rmk	(working copy)
+@@ -352,7 +358,7 @@ terminal_mod_CFLAGS = $(COMMON_CFLAGS)
+ terminal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For ls.mod.
+-ls_mod_SOURCES = commands/ls.c
++ls_mod_SOURCES = commands/ls.c lib/datetime.c
+ ls_mod_CFLAGS = $(COMMON_CFLAGS)
+ ls_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+Index: conf/i386-coreboot.rmk
+===================================================================
+--- conf/i386-coreboot.rmk	(revision 1989)
++++ conf/i386-coreboot.rmk	(working copy)
+@@ -87,7 +87,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+-	grub_emu_init.c
++	grub_emu_init.c lib/datetime.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+@@ -127,7 +127,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/i386/setjmp.S
++	normal/i386/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+Index: conf/i386-efi.rmk
+===================================================================
+--- conf/i386-efi.rmk	(revision 1989)
++++ conf/i386-efi.rmk	(working copy)
+@@ -64,7 +64,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+-	grub_emu_init.c
++	grub_emu_init.c lib/datetime.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+@@ -124,7 +124,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/i386/setjmp.S
++	normal/i386/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+Index: conf/i386-ieee1275.rmk
+===================================================================
+--- conf/i386-ieee1275.rmk	(revision 1989)
++++ conf/i386-ieee1275.rmk	(working copy)
+@@ -117,8 +117,8 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/i386/setjmp.S
++	normal/i386/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+Index: conf/i386-pc.rmk
+===================================================================
+--- conf/i386-pc.rmk	(revision 1989)
++++ conf/i386-pc.rmk	(working copy)
+@@ -145,8 +145,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+-	grub_emu_init.c
+-
++	grub_emu_init.c lib/datetime.c
+ grub_emu_LDFLAGS = $(LIBCURSES) 
+ 
+ ifeq ($(enable_grub_emu_usb), yes)
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+--- conf/powerpc-ieee1275.rmk	(revision 1989)
++++ conf/powerpc-ieee1275.rmk	(working copy)
+@@ -69,7 +69,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+-	grub_script.tab.c grub_emu_init.c
++	grub_script.tab.c grub_emu_init.c lib/datetime.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+@@ -137,7 +137,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/powerpc/setjmp.S
++	normal/powerpc/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+Index: conf/sparc64-ieee1275.rmk
+===================================================================
+--- conf/sparc64-ieee1275.rmk	(revision 1989)
++++ conf/sparc64-ieee1275.rmk	(working copy)
+@@ -64,7 +64,7 @@ grub_mkimage_SOURCES = util/sparc64/ieee1275/grub-
+ #	partmap/acorn.c							\
+ #	util/console.c util/grub-emu.c util/misc.c			\
+ #	util/hostdisk.c util/getroot.c					\
+-#	util/sparc64/ieee1275/misc.c
++#	util/sparc64/ieee1275/misc.c lib/datetime.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+@@ -170,7 +170,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/sparc64/setjmp.S
++	normal/sparc64/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+Index: conf/x86_64-efi.rmk
+===================================================================
+--- conf/x86_64-efi.rmk	(revision 1989)
++++ conf/x86_64-efi.rmk	(working copy)
+@@ -66,7 +66,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+-	grub_emu_init.c
++	grub_emu_init.c lib/datetime.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+@@ -126,7 +126,7 @@ normal_mod_SOURCES = normal/arg.c normal/cmdline.c
+ 	normal/menu_viewer.c normal/menu_entry.c			\
+ 	normal/misc.c grub_script.tab.c 				\
+ 	normal/script.c							\
+-	normal/x86_64/setjmp.S
++	normal/x86_64/setjmp.S lib/datetime.c
+ normal_mod_CFLAGS = $(COMMON_CFLAGS)
+ normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
+ normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
+Index: kern/fs.c
+===================================================================
+--- kern/fs.c	(revision 1989)
++++ kern/fs.c	(working copy)
+@@ -65,10 +65,10 @@ grub_fs_t
+ grub_fs_probe (grub_device_t device)
+ {
+   grub_fs_t p;
+-  auto int dummy_func (const char *filename, int dir);
++  auto int dummy_func (const char *filename, struct grub_dirhook_info info);
+ 
+   int dummy_func (const char *filename __attribute__ ((unused)),
+-		  int dir __attribute__ ((unused)))
++		  struct grub_dirhook_info info  __attribute__ ((unused)))
+     {
+       return 1;
+     }
+Index: kern/rescue.c
+===================================================================
+--- kern/rescue.c	(revision 1989)
++++ kern/rescue.c	(working copy)
+@@ -176,9 +176,9 @@ grub_rescue_print_devices (const char *name)
+ }
+ 
+ static int
+-grub_rescue_print_files (const char *filename, int dir)
++grub_rescue_print_files (const char *filename, struct grub_dirhook_info info)
+ {
+-  grub_printf ("%s%s ", filename, dir ? "/" : "");
++  grub_printf ("%s%s ", filename, info.dir ? "/" : "");
+   
+   return 0;
+ }
+Index: lib/datetime.c
+===================================================================
+--- lib/datetime.c	(revision 1989)
++++ lib/datetime.c	(working copy)
+@@ -47,3 +47,45 @@ grub_get_weekday_name (struct grub_datetime *datet
+ {
+   return grub_weekday_names[grub_get_weekday (datetime)];
+ }
++
++#define SECPERMIN 60
++#define SECPERHOUR (60*SECPERMIN)
++#define SECPERDAY (24*SECPERHOUR)
++#define SECPERYEAR (365*SECPERDAY)
++#define SECPER4YEARS (4*SECPERYEAR+SECPERDAY)
++
++
++void
++grub_unixtime2datetime (grub_int32_t nix, struct grub_datetime *datetime)
++{
++  int i;
++  grub_uint8_t months[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; 
++  /* Convenience: let's have 3 consecutive non-bissextile years 
++     at the begining of the epoch. So count from 1971 instead of 1970 */
++  nix -= SECPERYEAR + SECPERDAY;
++  if (nix > 0)
++    {
++      datetime->year = 1971 + 4 * (nix / SECPER4YEARS);
++      nix %= SECPER4YEARS;
++    }
++  else
++    {
++      /* Transform C divisions and modulos to mathematical ones */
++      datetime->year = 1971 + 4 * (nix / SECPER4YEARS) - 4;
++      nix = SECPER4YEARS + (nix % SECPER4YEARS);
++    }
++  datetime->year += nix / SECPERYEAR;
++  nix %= SECPERYEAR;
++  for (i = 0; i < 12 
++	 && nix >= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
++				    ? 29 : months[i]))*SECPERDAY; i++)
++    nix -= ((grub_int32_t) (i==1 && datetime->year % 4 == 0 
++			    ? 29 : months[i]))*SECPERDAY;
++  datetime->month = i + 1; 
++  datetime->day = 1 + (nix / SECPERDAY);
++  nix %= SECPERDAY;
++  datetime->hour = (nix / SECPERHOUR);  
++  nix %= SECPERHOUR;
++  datetime->minute = nix / SECPERMIN;
++  datetime->second = nix % SECPERMIN;
++}
+Index: fs/xfs.c
+===================================================================
+--- fs/xfs.c	(revision 1989)
++++ fs/xfs.c	(working copy)
+@@ -620,7 +620,7 @@ grub_xfs_mount (grub_disk_t disk)
+ 
+ static grub_err_t
+ grub_xfs_dir (grub_device_t device, const char *path, 
+-	      int (*hook) (const char *filename, int dir))
++	      int (*hook) (const char *filename, struct grub_dirhook_info info))
+ {
+   struct grub_xfs_data *data = 0;;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -633,14 +633,11 @@ grub_xfs_dir (grub_device_t device, const char *pa
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else 
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/afs.c
+===================================================================
+--- fs/afs.c	(revision 1989)
++++ fs/afs.c	(working copy)
+@@ -562,7 +562,7 @@ grub_afs_close (grub_file_t file)
+ 
+ static grub_err_t
+ grub_afs_dir (grub_device_t device, const char *path,
+-              int (*hook) (const char *filename, int dir))
++              int (*hook) (const char *filename, struct grub_dirhook_info info))
+ {
+   struct grub_afs_data *data = 0;;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -575,14 +575,11 @@ grub_afs_dir (grub_device_t device, const char *pa
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else
+-	return hook (filename, 0);
+-
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/ntfs.c
+===================================================================
+--- fs/ntfs.c	(revision 1989)
++++ fs/ntfs.c	(working copy)
+@@ -864,7 +864,8 @@ fail:
+ 
+ static grub_err_t
+ grub_ntfs_dir (grub_device_t device, const char *path,
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_ntfs_data *data = 0;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -877,14 +878,11 @@ grub_ntfs_dir (grub_device_t device, const char *p
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+   {
+-    grub_free (node);
+-
+-    if (filetype == GRUB_FSHELP_DIR)
+-      return hook (filename, 1);
+-    else
+-      return hook (filename, 0);
+-
+-    return 0;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
++      grub_free (node);
++      return hook (filename, info);
+   }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/fat.c
+===================================================================
+--- fs/fat.c	(revision 1989)
++++ fs/fat.c	(working copy)
+@@ -45,7 +45,8 @@
+ 				 | GRUB_FAT_ATTR_HIDDEN \
+ 				 | GRUB_FAT_ATTR_SYSTEM \
+ 				 | GRUB_FAT_ATTR_DIRECTORY \
+-				 | GRUB_FAT_ATTR_ARCHIVE)
++				 | GRUB_FAT_ATTR_ARCHIVE \
++				 | GRUB_FAT_ATTR_VOLUME_ID)
+ 
+ struct grub_fat_bpb
+ {
+@@ -467,51 +468,21 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+   return ret;
+ }
+ 
+-/* Find the underlying directory or file in PATH and return the
+-   next path. If there is no next path or an error occurs, return NULL.
+-   If HOOK is specified, call it with each file name.  */
+-static char *
+-grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+-		   const char *path,
+-		   int (*hook) (const char *filename, int dir))
++static grub_err_t
++grub_fat_iterate_dir (grub_disk_t disk, struct grub_fat_data *data,
++		      int (*hook) (const char *filename, 
++				   struct grub_fat_dir_entry *dir))
+ {
+   struct grub_fat_dir_entry dir;
+-  char *dirname, *dirp;
+   char *filename, *filep = 0;
+   grub_uint16_t *unibuf;
+   int slot = -1, slots = -1;
+   int checksum = -1;
+   grub_ssize_t offset = -sizeof(dir);
+-  int call_hook;
+   
+   if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
+-    {
+-      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
+-      return 0;
+-    }
++    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
+   
+-  /* Extract a directory name.  */
+-  while (*path == '/')
+-    path++;
+-
+-  dirp = grub_strchr (path, '/');
+-  if (dirp)
+-    {
+-      unsigned len = dirp - path;
+-      
+-      dirname = grub_malloc (len + 1);
+-      if (! dirname)
+-	return 0;
+-
+-      grub_memcpy (dirname, path, len);
+-      dirname[len] = '\0';
+-    }
+-  else
+-    /* This is actually a file.  */
+-    dirname = grub_strdup (path);
+-
+-  call_hook = (! dirp && hook);
+-  
+   /* Allocate space enough to hold a long name.  */
+   filename = grub_malloc (0x40 * 13 * 4 + 1);
+   unibuf = (grub_uint16_t *) grub_malloc (0x40 * 13 * 2);
+@@ -519,7 +490,6 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+     {
+       grub_free (filename);
+       grub_free (unibuf);
+-      grub_free (dirname);
+       return 0;
+     }
+       
+@@ -533,15 +503,8 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+       /* Read a directory entry.  */
+       if ((grub_fat_read_data (disk, data, 0,
+ 			       offset, sizeof (dir), (char *) &dir)
+-	   != sizeof (dir))
+-	  || dir.name[0] == 0)
+-	{
+-	  if (grub_errno == GRUB_ERR_NONE && ! call_hook)
+-	    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
+-
+-	  break;
+-	}
+-
++	   != sizeof (dir) || dir.name[0] == 0))
++	break;
+       /* Handle long name entries.  */
+       if (dir.attr == GRUB_FAT_ATTR_LONG_NAME)
+ 	{
+@@ -594,22 +557,11 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+ 	      *grub_utf16_to_utf8 ((grub_uint8_t *) filename, unibuf,
+ 				   slots * 13) = '\0';
+ 	      
+-	      if (*dirname == '\0' && call_hook)
+-		{
+-		  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
+-		    break;
+-		  
+-		  checksum = -1;
+-		  continue;
+-		}
+-
+-	      if (grub_strcmp (dirname, filename) == 0)
+-		{
+-		  if (call_hook)
+-		    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
+-		  
+-		  break;
+-		}
++	      if (hook (filename, &dir))
++		break;
++	      
++	      checksum = -1;
++	      continue;
+ 	    }
+ 
+ 	  checksum = -1;
+@@ -617,49 +569,121 @@ grub_fat_read_data (grub_disk_t disk, struct grub_
+ 
+       /* Convert the 8.3 file name.  */
+       filep = filename;
+-      
+-      for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
+-	*filep++ = grub_tolower (dir.name[i]);
+-      
+-      *filep = '.';
+-      
+-      for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
+-	*++filep = grub_tolower (dir.name[i]);
+-
+-      if (*filep != '.')
+-	filep++;
+-      
+-      *filep = '\0';
+-
+-      if (*dirname == '\0' && call_hook)
++      if (dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
+ 	{
+-	  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
+-	    break;
++	  for (i = 0; i < sizeof (dir.name) && dir.name[i] 
++		 && ! grub_isspace (dir.name[i]); i++)
++	    *filep++ = dir.name[i];
+ 	}
+-      else if (grub_strncasecmp (dirname, filename, GRUB_FAT_MAXFILE) == 0)
++      else
+ 	{
+-	  if (call_hook)
+-	    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
++	  for (i = 0; i < 8 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
++	    *filep++ = grub_tolower (dir.name[i]);
++      
++	  *filep = '.';
++	  
++	  for (i = 8; i < 11 && dir.name[i] && ! grub_isspace (dir.name[i]); i++)
++	    *++filep = grub_tolower (dir.name[i]);
+ 
+-	  break;
++	  if (*filep != '.')
++	    filep++;
+ 	}
++      *filep = '\0';
++
++      if (hook (filename, &dir))
++	break;
+     }
+ 
+   grub_free (filename);
++
++  return grub_errno;
++}
++
++
++/* Find the underlying directory or file in PATH and return the
++   next path. If there is no next path or an error occurs, return NULL.
++   If HOOK is specified, call it with each file name.  */
++static char *
++grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
++		   const char *path,
++		   int (*hook) (const char *filename, 
++				struct grub_dirhook_info info))
++{
++  char *dirname, *dirp;
++  int call_hook;
++  int found = 0;
++
++  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
++  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
++  {
++    struct grub_dirhook_info info;
++    grub_memset (&info, 0, sizeof (info));
++
++    info.dir = (dir->attr & GRUB_FAT_ATTR_DIRECTORY);
++
++    if (dir->attr & GRUB_FAT_ATTR_VOLUME_ID)
++      return 0;
++    if (*dirname == '\0' && call_hook)
++      return hook (filename, info);
++
++    if (grub_strcasecmp (dirname, filename) == 0)
++      {
++	found = 1;
++	data->attr = dir->attr;
++	data->file_size = grub_le_to_cpu32 (dir->file_size);
++	data->file_cluster = ((grub_le_to_cpu16 (dir->first_cluster_high) << 16)
++			      | grub_le_to_cpu16 (dir->first_cluster_low));
++	data->cur_cluster_num = ~0U;
++
++	if (call_hook)
++	  hook (filename, info);
++	    
++	return 1;
++      }
++    return 0;
++  }
++  
++  if (! (data->attr & GRUB_FAT_ATTR_DIRECTORY))
++    {
++      grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
++      return 0;
++    }
++  
++  /* Extract a directory name.  */
++  while (*path == '/')
++    path++;
++
++  dirp = grub_strchr (path, '/');
++  if (dirp)
++    {
++      unsigned len = dirp - path;
++      
++      dirname = grub_malloc (len + 1);
++      if (! dirname)
++	return 0;
++
++      grub_memcpy (dirname, path, len);
++      dirname[len] = '\0';
++    }
++  else
++    /* This is actually a file.  */
++    dirname = grub_strdup (path);
++
++  call_hook = (! dirp && hook);
++  
++  grub_fat_iterate_dir (disk, data, iter_hook);
++  if (grub_errno == GRUB_ERR_NONE && ! found && !call_hook)
++    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++
+   grub_free (dirname);
+ 
+-  data->attr = dir.attr;
+-  data->file_size = grub_le_to_cpu32 (dir.file_size);
+-  data->file_cluster = ((grub_le_to_cpu16 (dir.first_cluster_high) << 16)
+-			| grub_le_to_cpu16 (dir.first_cluster_low));
+-  data->cur_cluster_num = ~0U;
+-  
+-  return dirp;
++  return found ? dirp : 0;
+ }
+ 
+ static grub_err_t
+ grub_fat_dir (grub_device_t device, const char *path,
+-	      int (*hook) (const char *filename, int dir))
++	      int (*hook) (const char *filename, 
++			   struct grub_dirhook_info info))
+ {
+   struct grub_fat_data *data = 0;
+   grub_disk_t disk = device->disk;
+@@ -773,8 +797,17 @@ grub_fat_label (grub_device_t device, char **label
+ {
+   struct grub_fat_data *data;
+   grub_disk_t disk = device->disk;
+-  grub_ssize_t offset = -sizeof(struct grub_fat_dir_entry);
+ 
++  auto int iter_hook (const char *filename, struct grub_fat_dir_entry *dir);
++  int iter_hook (const char *filename, struct grub_fat_dir_entry *dir)
++  {
++    if (dir->attr == GRUB_FAT_ATTR_VOLUME_ID)
++      {
++	*label = grub_strdup (filename);
++	return 1;
++      }
++    return 0;
++  }
+ 
+ #ifndef GRUB_UTIL
+   grub_dl_ref (my_mod);
+@@ -790,37 +823,10 @@ grub_fat_label (grub_device_t device, char **label
+       return 0;
+     }
+ 
+-  while (1)
+-    {
+-      struct grub_fat_dir_entry dir;
+-
+-      /* Adjust the offset.  */
+-      offset += sizeof (dir);
+-      
+-      /* Read a directory entry.  */
+-      if ((grub_fat_read_data (disk, data, 0,
+-			       offset, sizeof (dir), (char *) &dir)
+-	   != sizeof (dir))
+-	  || dir.name[0] == 0)
+-	{
+-	  if (grub_errno != GRUB_ERR_NONE)
+-	    goto fail;
+-	  else
+-	    {
+-	      *label = 0;
+-	      return GRUB_ERR_NONE;
+-	    }
+-	}
+-
+-      if (dir.attr == GRUB_FAT_ATTR_VOLUME_ID)
+-	{
+-	  *label = grub_strndup ((char *) dir.name, 11);
+-	  return GRUB_ERR_NONE;
+-	}
+-    }
+-
+   *label = 0;
+   
++  grub_fat_iterate_dir (disk, data, iter_hook);
++
+  fail:
+ 
+ #ifndef GRUB_UTIL
+Index: fs/udf.c
+===================================================================
+--- fs/udf.c	(revision 1989)
++++ fs/udf.c	(working copy)
+@@ -768,7 +768,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
+ 
+ static grub_err_t
+ grub_udf_dir (grub_device_t device, const char *path,
+-	      int (*hook) (const char *filename, int dir))
++	      int (*hook) (const char *filename, struct grub_dirhook_info info))
+ {
+   struct grub_udf_data *data = 0;
+   struct grub_fshelp_node rootnode;
+@@ -782,14 +782,11 @@ grub_udf_dir (grub_device_t device, const char *pa
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+   {
+-    grub_free (node);
+-
+-    if (filetype == GRUB_FSHELP_DIR)
+-      return hook (filename, 1);
+-    else
+-      return hook (filename, 0);
+-
+-    return 0;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
++      grub_free (node);
++      return hook (filename, info);
+   }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/iso9660.c
+===================================================================
+--- fs/iso9660.c	(revision 1989)
++++ fs/iso9660.c	(working copy)
+@@ -666,7 +666,8 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+ 
+ static grub_err_t
+ grub_iso9660_dir (grub_device_t device, const char *path, 
+-		  int (*hook) (const char *filename, int dir))
++		  int (*hook) (const char *filename, 
++			       struct grub_dirhook_info info))
+ {
+   struct grub_iso9660_data *data = 0;
+   struct grub_fshelp_node rootnode;
+@@ -680,14 +681,11 @@ grub_iso9660_dir (grub_device_t device, const char
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else 
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/affs.c
+===================================================================
+--- fs/affs.c	(revision 1989)
++++ fs/affs.c	(working copy)
+@@ -456,7 +456,8 @@ grub_affs_read (grub_file_t file, char *buf, grub_
+ 
+ static grub_err_t
+ grub_affs_dir (grub_device_t device, const char *path, 
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_affs_data *data = 0;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -469,14 +470,11 @@ grub_affs_dir (grub_device_t device, const char *p
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else 
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/hfs.c
+===================================================================
+--- fs/hfs.c	(revision 1989)
++++ fs/hfs.c	(working copy)
+@@ -721,7 +721,8 @@ grub_hfs_find_dir (struct grub_hfs_data *data, con
+ 
+ static grub_err_t
+ grub_hfs_dir (grub_device_t device, const char *path, 
+-		  int (*hook) (const char *filename, int dir))
++		  int (*hook) (const char *filename,
++			       struct grub_dirhook_info info))
+ {
+   int inode;
+ 
+@@ -732,13 +733,17 @@ grub_hfs_dir (grub_device_t device, const char *pa
+       char fname[32] = { 0 };
+       char *filetype = rec->data;
+       struct grub_hfs_catalog_key *ckey = rec->key;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
+       
+       grub_strncpy (fname, (char *) (ckey->str), ckey->strlen);
+       
+-      if (*filetype == GRUB_HFS_FILETYPE_DIR)
+-	return hook (fname, 1);
+-      else if (*filetype == GRUB_HFS_FILETYPE_FILE)
+-	return hook (fname, 0);
++      if (*filetype == GRUB_HFS_FILETYPE_DIR 
++	  || *filetype == GRUB_HFS_FILETYPE_FILE)
++	{
++	  info.dir = (*filetype == GRUB_HFS_FILETYPE_DIR);
++	  return hook (fname, info);
++	}
+       return 0;
+     }
+   
+Index: fs/reiserfs.c
+===================================================================
+--- fs/reiserfs.c	(revision 1989)
++++ fs/reiserfs.c	(working copy)
+@@ -1266,7 +1266,8 @@ grub_reiserfs_close (grub_file_t file)
+ /* Call HOOK with each file under DIR.  */
+ static grub_err_t
+ grub_reiserfs_dir (grub_device_t device, const char *path,
+-                   int (*hook) (const char *filename, int dir))
++                   int (*hook) (const char *filename, 
++				struct grub_dirhook_info info))
+ {
+   struct grub_reiserfs_data *data = 0;
+   struct grub_fshelp_node root, *found;
+@@ -1280,12 +1281,11 @@ grub_reiserfs_dir (grub_device_t device, const cha
+                                 enum grub_fshelp_filetype filetype,
+                                 grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-        return hook (filename, 1);
+-      else
+-        return hook (filename, 0);
++      return hook (filename, info);
+     }
+ #ifndef GRUB_UTIL
+   grub_dl_ref (my_mod);
+Index: fs/jfs.c
+===================================================================
+--- fs/jfs.c	(revision 1989)
++++ fs/jfs.c	(working copy)
+@@ -728,7 +728,7 @@ grub_jfs_lookup_symlink (struct grub_jfs_data *dat
+ 
+ static grub_err_t
+ grub_jfs_dir (grub_device_t device, const char *path, 
+-	      int (*hook) (const char *filename, int dir))
++	      int (*hook) (const char *filename, struct grub_dirhook_info info))
+ {
+   struct grub_jfs_data *data = 0;
+   struct grub_jfs_diropen *diro = 0;
+@@ -752,14 +752,15 @@ grub_jfs_dir (grub_device_t device, const char *pa
+   while (grub_jfs_getent (diro) != GRUB_ERR_OUT_OF_RANGE)
+     {
+       struct grub_jfs_inode inode;
+-      int isdir;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
+       
+       if (grub_jfs_read_inode (data, diro->ino, &inode))
+ 	goto fail;
+       
+-      isdir = (grub_le_to_cpu32 (inode.mode)
+-	       & GRUB_JFS_FILETYPE_MASK) == GRUB_JFS_FILETYPE_DIR;
+-      if (hook (diro->name, isdir))
++      info.dir = (grub_le_to_cpu32 (inode.mode)
++		  & GRUB_JFS_FILETYPE_MASK) == GRUB_JFS_FILETYPE_DIR;
++      if (hook (diro->name, info))
+ 	goto fail;
+     }
+   
+Index: fs/ext2.c
+===================================================================
+--- fs/ext2.c	(revision 1989)
++++ fs/ext2.c	(working copy)
+@@ -662,11 +662,12 @@ grub_ext2_iterate_dir (grub_fshelp_node_t dir,
+ 	  fdiro = grub_malloc (sizeof (struct grub_fshelp_node));
+ 	  if (! fdiro)
+ 	    return 0;
+-	  
++
+ 	  fdiro->data = diro->data;
+ 	  fdiro->ino = grub_le_to_cpu32 (dirent.inode);
+ 	  
+ 	  filename[dirent.namelen] = '\0';
++	  
+ 
+ 	  if (dirent.filetype != FILETYPE_UNKNOWN)
+ 	    {
+@@ -682,9 +683,10 @@ grub_ext2_iterate_dir (grub_fshelp_node_t dir,
+ 	  else
+ 	    {
+ 	      /* The filetype can not be read from the dirent, read
+-		 the inode to get more information.  */
++		 the inode to get more information.  */	      
++	      
+ 	      grub_ext2_read_inode (diro->data,
+-                                    grub_le_to_cpu32 (dirent.inode),
++				    grub_le_to_cpu32 (dirent.inode),
+ 				    &fdiro->inode);
+ 	      if (grub_errno)
+ 		{
+@@ -788,7 +790,8 @@ grub_ext2_read (grub_file_t file, char *buf, grub_
+ 
+ static grub_err_t
+ grub_ext2_dir (grub_device_t device, const char *path, 
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_ext2_data *data = 0;;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -801,14 +804,24 @@ grub_ext2_dir (grub_device_t device, const char *p
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      if (! node->inode_read)
++	{
++	  grub_ext2_read_inode (data, node->ino, &node->inode);
++	  if (!grub_errno)
++	    node->inode_read = 1;
++	  grub_errno = GRUB_ERR_NONE;
++	}
++      if (node->inode_read)
++	{
++	  info.mtimeset = 1;
++	  info.mtime = grub_le_to_cpu32 (node->inode.mtime);
++	}
++
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else 
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+@@ -895,6 +908,34 @@ grub_ext2_uuid (grub_device_t device, char **uuid)
+   return grub_errno;
+ }
+ 
++/* Get mtime.  */
++static grub_err_t 
++grub_ext2_mtime (grub_device_t device, grub_int32_t *tm)
++{
++  struct grub_ext2_data *data;
++  grub_disk_t disk = device->disk;
++
++#ifndef GRUB_UTIL
++  grub_dl_ref (my_mod);
++#endif
++
++  data = grub_ext2_mount (disk);
++  if (!data)
++    *tm = 0;
++  else 
++    *tm = grub_le_to_cpu32 (data->sblock.utime);
++
++#ifndef GRUB_UTIL
++  grub_dl_unref (my_mod);
++#endif
++
++  grub_free (data);
++
++  return grub_errno;
++
++}
++
++
+ 
+ static struct grub_fs grub_ext2_fs =
+   {
+@@ -905,6 +946,7 @@ static struct grub_fs grub_ext2_fs =
+     .close = grub_ext2_close,
+     .label = grub_ext2_label,
+     .uuid = grub_ext2_uuid,
++    .mtime = grub_ext2_mtime,
+     .next = 0
+   };
+ 
+Index: fs/minix.c
+===================================================================
+--- fs/minix.c	(revision 1989)
++++ fs/minix.c	(working copy)
+@@ -461,7 +461,8 @@ grub_minix_mount (grub_disk_t disk)
+ 
+ static grub_err_t
+ grub_minix_dir (grub_device_t device, const char *path, 
+-		  int (*hook) (const char *filename, int dir))
++		  int (*hook) (const char *filename, 
++			       struct grub_dirhook_info info))
+ {
+   struct grub_minix_data *data = 0;
+   struct grub_minix_sblock *sblock;
+@@ -492,6 +493,9 @@ grub_minix_dir (grub_device_t device, const char *
+       grub_uint16_t ino;
+       char filename[data->filename_size + 1];
+       int dirino = data->ino;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++
+       
+       if (grub_minix_read_file (data, 0, pos, sizeof (ino),
+ 				(char *) &ino) < 0)
+@@ -506,8 +510,9 @@ grub_minix_dir (grub_device_t device, const char *
+       /* The filetype is not stored in the dirent.  Read the inode to
+ 	 find out the filetype.  This *REALLY* sucks.  */
+       grub_minix_read_inode (data, grub_le_to_cpu16 (ino));
+-      if (hook (filename, ((GRUB_MINIX_INODE_MODE (data) 
+-			    & GRUB_MINIX_IFDIR) == GRUB_MINIX_IFDIR)) ? 1 : 0)
++      info.dir = ((GRUB_MINIX_INODE_MODE (data) 
++		   & GRUB_MINIX_IFDIR) == GRUB_MINIX_IFDIR);
++      if (hook (filename, info) ? 1 : 0)
+ 	break;
+       
+       /* Load the old inode back in.  */
+Index: fs/hfsplus.c
+===================================================================
+--- fs/hfsplus.c	(revision 1989)
++++ fs/hfsplus.c	(working copy)
+@@ -885,7 +885,8 @@ grub_hfsplus_read (grub_file_t file, char *buf, gr
+ 
+ static grub_err_t
+ grub_hfsplus_dir (grub_device_t device, const char *path, 
+-		  int (*hook) (const char *filename, int dir))
++		  int (*hook) (const char *filename, 
++			       struct grub_dirhook_info info))
+ {
+   struct grub_hfsplus_data *data = 0;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -898,14 +899,11 @@ grub_hfsplus_dir (grub_device_t device, const char
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else 
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/cpio.c
+===================================================================
+--- fs/cpio.c	(revision 1989)
++++ fs/cpio.c	(working copy)
+@@ -183,7 +183,8 @@ fail:
+ 
+ static grub_err_t
+ grub_cpio_dir (grub_device_t device, const char *path,
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_cpio_data *data;
+   grub_uint32_t ofs;
+@@ -227,7 +228,11 @@ grub_cpio_dir (grub_device_t device, const char *p
+ 
+ 	  if ((!prev) || (grub_strcmp (prev, name) != 0))
+ 	    {
+-	      hook (name + len, p != NULL);
++	      struct grub_dirhook_info info;
++	      grub_memset (&info, 0, sizeof (info));
++	      info.dir = (p != NULL);
++
++	      hook (name + len, info);
+ 	      if (prev)
+ 		grub_free (prev);
+ 	      prev = name;
+Index: fs/sfs.c
+===================================================================
+--- fs/sfs.c	(revision 1989)
++++ fs/sfs.c	(working copy)
+@@ -527,7 +527,8 @@ grub_sfs_read (grub_file_t file, char *buf, grub_s
+ 
+ static grub_err_t
+ grub_sfs_dir (grub_device_t device, const char *path, 
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_sfs_data *data = 0;
+   struct grub_fshelp_node *fdiro = 0;
+@@ -540,14 +541,11 @@ grub_sfs_dir (grub_device_t device, const char *pa
+ 				enum grub_fshelp_filetype filetype,
+ 				grub_fshelp_node_t node)
+     {
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
++      info.dir = ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR);
+       grub_free (node);
+-      
+-      if (filetype == GRUB_FSHELP_DIR)
+-	return hook (filename, 1);
+-      else
+-	return hook (filename, 0);
+-      
+-      return 0;
++      return hook (filename, info);
+     }
+ 
+ #ifndef GRUB_UTIL
+Index: fs/ufs.c
+===================================================================
+--- fs/ufs.c	(revision 1989)
++++ fs/ufs.c	(working copy)
+@@ -544,7 +544,8 @@ grub_ufs_mount (grub_disk_t disk)
+ 
+ static grub_err_t
+ grub_ufs_dir (grub_device_t device, const char *path, 
+-	       int (*hook) (const char *filename, int dir))
++	       int (*hook) (const char *filename, 
++			    struct grub_dirhook_info info))
+ {
+   struct grub_ufs_data *data;
+   struct grub_ufs_sblock *sblock;
+@@ -586,13 +587,16 @@ grub_ufs_dir (grub_device_t device, const char *pa
+       
+       {
+ 	char filename[dirent.namelen + 1];
++	struct grub_dirhook_info info;
++	grub_memset (&info, 0, sizeof (info));
+ 	
+ 	if (grub_ufs_read_file (data, 0, pos + sizeof (dirent),
+ 				dirent.namelen, filename) < 0)
+ 	  break;
+ 	
+ 	filename[dirent.namelen] = '\0';
+-	if (hook (filename, dirent.filetype == GRUB_UFS_FILETYPE_DIR))
++	info.dir = (dirent.filetype == GRUB_UFS_FILETYPE_DIR);
++	if (hook (filename, info))
+ 	  break;
+       }
+       
+Index: normal/completion.c
+===================================================================
+--- normal/completion.c	(revision 1989)
++++ normal/completion.c	(working copy)
+@@ -123,9 +123,9 @@ iterate_partition (grub_disk_t disk, const grub_pa
+ }
+ 
+ static int
+-iterate_dir (const char *filename, int dir)
++iterate_dir (const char *filename, struct grub_dirhook_info info)
+ {
+-  if (! dir)
++  if (! info.dir)
+     {
+       const char *prefix;
+       if (cmdline_state == GRUB_PARSER_STATE_DQUOTE)
+Index: normal/cmdline.c
+===================================================================
+--- normal/cmdline.c	(revision 1989)
++++ normal/cmdline.c	(working copy)
+@@ -304,7 +304,7 @@ grub_cmdline_get (const char *prompt, char cmdline
+   if ((grub_getxy () >> 8) != 0)
+     grub_putchar ('\n');
+   
+-  grub_printf (prompt);
++  grub_printf ("%s", prompt);
+   
+   xpos = plen;
+   ystart = ypos = (grub_getxy () & 0xFF);
+Index: normal/misc.c
+===================================================================
+--- normal/misc.c	(revision 1989)
++++ normal/misc.c	(working copy)
+@@ -23,6 +23,7 @@
+ #include <grub/err.h>
+ #include <grub/misc.h>
+ #include <grub/mm.h>
++#include <grub/lib/datetime.h>
+ 
+ /* Print the information on the device NAME.  */
+ grub_err_t
+@@ -63,6 +64,23 @@ grub_normal_print_device_info (const char *name)
+ 		}
+ 	      grub_errno = GRUB_ERR_NONE;
+ 	    }
++	  if (fs->mtime)
++	    {
++	      grub_int32_t tm;
++	      struct grub_datetime datetime;
++	      (fs->mtime) (dev, &tm);
++	      if (grub_errno == GRUB_ERR_NONE)
++		{
++		  grub_unixtime2datetime (tm, &datetime);
++		  grub_printf (", Last modification time %d-%02d-%02d "
++			       "%02d:%02d:%02d %s",
++			       datetime.year, datetime.month, datetime.day,
++			       datetime.hour, datetime.minute, datetime.second,
++			       grub_get_weekday_name (&datetime));
++
++		}
++	      grub_errno = GRUB_ERR_NONE;
++	    }
+ 	  if (fs->uuid)
+ 	    {
+ 	      char *uuid;
+Index: commands/ls.c
+===================================================================
+--- commands/ls.c	(revision 1989)
++++ commands/ls.c	(working copy)
+@@ -29,6 +29,7 @@
+ #include <grub/term.h>
+ #include <grub/partition.h>
+ #include <grub/file.h>
++#include <grub/lib/datetime.h>
+ 
+ static const struct grub_arg_option options[] =
+   {
+@@ -68,25 +69,27 @@ grub_ls_list_files (char *dirname, int longlist, i
+   grub_fs_t fs;
+   const char *path;
+   grub_device_t dev;
+-  auto int print_files (const char *filename, int dir);
+-  auto int print_files_long (const char *filename, int dir);
++
++  auto int print_files (const char *filename, struct grub_dirhook_info info);
++  auto int print_files_long (const char *filename, 
++			     struct grub_dirhook_info info);
+   
+-  int print_files (const char *filename, int dir)
++  int print_files (const char *filename, struct grub_dirhook_info info)
+     {
+       if (all || filename[0] != '.')
+-	grub_printf ("%s%s ", filename, dir ? "/" : "");
++	grub_printf ("%s%s ", filename, info.dir ? "/" : "");
+       
+       return 0;
+     }
+      
+-  int print_files_long (const char *filename, int dir)
++  int print_files_long (const char *filename, struct grub_dirhook_info info)
+     {
+       char pathname[grub_strlen (dirname) + grub_strlen (filename) + 1];
+ 
+       if ((! all) && (filename[0] == '.'))
+ 	return 0;
+ 
+-      if (! dir)
++      if (! info.dir)
+ 	{
+ 	  grub_file_t file;
+ 	  
+@@ -138,7 +141,23 @@ grub_ls_list_files (char *dirname, int longlist, i
+       else
+ 	grub_printf ("%-12s", "DIR");
+ 
+-      grub_printf ("%s%s\n", filename, dir ? "/" : "");
++      if (info.mtimeset)
++	{
++	  struct grub_datetime datetime;
++	  grub_unixtime2datetime (info.mtime, &datetime);
++	  if (human)
++	    grub_printf (" %d-%02d-%02d %02d:%02d:%02d %-11s ",
++			 datetime.year, datetime.month, datetime.day,
++			 datetime.hour, datetime.minute, 
++			 datetime.second,
++			 grub_get_weekday_name (&datetime));
++	  else
++	    grub_printf (" %04d%02d%02d%02d%02d%02d ",
++			 datetime.year, datetime.month, 
++			 datetime.day, datetime.hour, 
++			 datetime.minute, datetime.second);
++	}
++      grub_printf ("%s%s\n", filename, info.dir ? "/" : "");
+ 
+       return 0;
+     }
+@@ -181,7 +200,7 @@ grub_ls_list_files (char *dirname, int longlist, i
+ 	  /* PATH might be a regular file.  */
+ 	  char *p;
+ 	  grub_file_t file;
+-
++	  struct grub_dirhook_info info;
+ 	  grub_errno = 0;
+ 	  
+ 	  file = grub_file_open (dirname);
+@@ -196,10 +215,11 @@ grub_ls_list_files (char *dirname, int longlist, i
+ 	    goto fail;
+ 
+ 	  all = 1;
++	  grub_memset (&info, 0, sizeof (info));
+ 	  if (longlist)
+-	    print_files_long (p, 0);
++	    print_files_long (p, info);
+ 	  else
+-	    print_files (p, 0);
++	    print_files (p, info);
+ 
+ 	  grub_free (dirname);
+ 	}
+Index: util/hostfs.c
+===================================================================
+--- util/hostfs.c	(revision 1989)
++++ util/hostfs.c	(working copy)
+@@ -57,7 +57,8 @@ is_dir (const char *path, const char *name)
+ 
+ static grub_err_t
+ grub_hostfs_dir (grub_device_t device, const char *path, 
+-		 int (*hook) (const char *filename, int dir))
++		 int (*hook) (const char *filename, 
++			      struct grub_dirhook_info info))
+ {
+   DIR *dir;
+ 
+@@ -73,16 +74,20 @@ grub_hostfs_dir (grub_device_t device, const char
+   while (1)
+     {
+       struct dirent *de;
++      struct grub_dirhook_info info;
++      grub_memset (&info, 0, sizeof (info));
+ 
+       de = readdir (dir);
+       if (! de)
+ 	break;
+ 
+ #ifdef DT_DIR
+-      hook (de->d_name, de->d_type == DT_DIR);
++      info.dir = (de->d_type == DT_DIR);
+ #else
+-      hook (de->d_name, is_dir (path, de->d_name));
++      info.dir = is_dir (path, de->d_name);
+ #endif
++      hook (de->d_name, info);
++
+     }
+ 
+   closedir (dir);
+Index: include/grub/lib/datetime.h
+===================================================================
+--- include/grub/lib/datetime.h	(revision 1989)
++++ include/grub/lib/datetime.h	(working copy)
+@@ -41,4 +41,8 @@ grub_err_t grub_set_datetime (struct grub_datetime
+ int grub_get_weekday (struct grub_datetime *datetime);
+ char *grub_get_weekday_name (struct grub_datetime *datetime);
+ 
++void grub_unixtime2datetime (grub_int32_t nix, 
++			     struct grub_datetime *datetime);
++
++
+ #endif /* ! KERNEL_DATETIME_HEADER */
+Index: include/grub/fs.h
+===================================================================
+--- include/grub/fs.h	(revision 1989)
++++ include/grub/fs.h	(working copy)
+@@ -27,6 +27,13 @@
+ /* Forward declaration is required, because of mutual reference.  */
+ struct grub_file;
+ 
++struct grub_dirhook_info
++{
++  int dir:1;
++  int mtimeset:1;
++  grub_int32_t mtime;
++};
++
+ /* Filesystem descriptor.  */
+ struct grub_fs
+ {
+@@ -35,7 +42,8 @@ struct grub_fs
+ 
+   /* Call HOOK with each file under DIR.  */
+   grub_err_t (*dir) (grub_device_t device, const char *path,
+-		     int (*hook) (const char *filename, int dir));
++		     int (*hook) (const char *filename, 
++				  struct grub_dirhook_info info));
+   
+   /* Open a file named NAME and initialize FILE.  */
+   grub_err_t (*open) (struct grub_file *file, const char *name);
+@@ -56,6 +64,9 @@ struct grub_fs
+      caller.  */
+   grub_err_t (*uuid) (grub_device_t device, char **uuid);
+ 
++  /* Get writing time of filesystem. */
++  grub_err_t (*mtime) (grub_device_t device, grub_int32_t *timebuf);
++
+   /* The next filesystem.  */
+   struct grub_fs *next;
+ };
+Index: include/grub/fshelp.h
+===================================================================
+--- include/grub/fshelp.h	(revision 1989)
++++ include/grub/fshelp.h	(working copy)
+@@ -27,6 +27,8 @@
+ typedef struct grub_fshelp_node *grub_fshelp_node_t;
+ 
+ #define GRUB_FSHELP_CASE_INSENSITIVE	0x100
++#define GRUB_FSHELP_TYPE_MASK	0xff
++#define GRUB_FSHELP_FLAGS_MASK	0x100
+ 
+ enum grub_fshelp_filetype
+   {
+Index: ChangeLog
+===================================================================
+--- ChangeLog	(revision 1989)
++++ ChangeLog	(working copy)
+@@ -1,3 +1,63 @@
++2009-02-12  Vladimir Serbinenko  <phcoder@gmail.com>
++
++	Support for mtime and further expandability of dir command
++
++	* include/grub/lib/datetime.h: declaration of grub_unixtime2datetime
++	* include/grub/fs.h: new syntax for dir and mtime functionin 
++	struct grub_fs 
++	* include/grub/fshelp.h: new declarations of GRUB_FSHELP_TYPE_MASK
++	and GRUB_FSHELP_FLAGS_MASK
++	* commands/ls.c (grub_ls_list_files): Write mtime in long format
++	* fs/ext2.c (grub_ext2_dir): use new dir syntax and supply mtime
++	(grub_ext2_mtime): new function
++	* fs/affs.c (grub_affs_dir): use new dir syntax
++	* fs/afs.c (grub_afs_dir): likewise
++	* fs/cpio.c (grub_cpio_dir): likewise
++	* fs/fat.c (grub_fat_find_dir): likewise
++	* fs/hfs.c (grub_hfs_dir): likewise
++	* fs/hfsplus.c (grub_hfsplus_dir): likewise
++	* fs/iso9660.c (grub_iso9660_dir): likewise
++	* fs/jfs.c (grub_jfs_dir): likewise
++	* fs/minix.c (grub_minix_dir): likewise
++	* fs/ntfs.c (grub_ntfs_dir): likewise
++	* fs/reiserfs.c (grub_reiserfs_dir): likewise
++	* fs/sfs.c (grub_sfs_dir): likewise
++	* fs/xfs.c (grub_xfs_dir): likewise
++	* fs/ufs.c (grub_ufs_dir): likewise
++	* util/hostfs.c (grub_hostfs_dir): likewise
++	* lib/datetime.c (grub_unixtime2datetime): new function
++	* kern/rescue.c (grub_rescue_print_files): use new dir syntax
++	* normal/completition.c (iterate_dir): use new dir syntax
++	* normal/misc.c (grub_normal_print_device_info): tell the 
++	last modification time of a volume
++	* kern/fs.c (grub_fs_probe): updated dummy function to use new syntax 
++	* conf/common.rmk: added lib/datetime.c to ls.mod
++	* conf/i386-coreboot.rmk: added lib/datetime.c to grub-emu 
++	and normal.mod
++	* conf/i386-efi.rmk: likewise
++	* conf/i386-ieee1275.rmk: likewise	
++	* conf/i386-pc.rmk: likewise
++	* conf/powerpc-ieee1275.rmk: likewise
++	* conf/sparc64-ieee1275.rmk: likewise	
++	* conf/x86_64-efi.rmk: likewise	
++	
++2009-02-11  Vladimir Serbinenko  <phcoder@gmail.com>
++
++	Trim trailing spaces in FAT label and support mtools-like labels
++	
++	* fs/fat.c (grub_fat_iterate_dir): New function based 
++	on grub_fat_find_dir
++	(grub_fat_find_dir): use grub_fat_iterate_dir
++	(grub_fat_label): likewise
++
++2009-02-09  Vladimir Serbinenko  <phcoder@gmail.com>
++
++	Bugfix: directories not reported as such on case-insensitive hfs+
++
++	* include/grub/fshelp.h: included definition of GRUB_FSHELP_TYPE_MASK 
++	and GRUB_FSHELP_FLAGS_MASK
++	* fs/hfsplus.c (grub_hfsplus_dir): ignore filetype flags
++
+ 2009-02-11  Robert Millan  <rmh@aybabtu.com>
+ 
+ 	* util/grub.d/00_header.in: Update old reference to `font' command.
 
-Another new structure is handler class, which represent a class of handlers:
-
-struct grub_handler_class
-{
-  struct grub_handler_class *next;
-  const char *name;
-  grub_list_t handler_list;
-  struct grub_handler *cur_handler;
-};
-
-functions:
-grub_handler_class_register, grub_handler_class_unregister,
-grub_handler_class_iterate
-
-Finally, it's the handler structure:
-
-struct grub_handler
-{
-  struct grub_handler *next;
-  const char *name;
-  grub_err_t (*init) (void);
-  grub_err_t (*fini) (void);
-};
-
-functions:
-grub_handler_register, grub_handler_unregister, grub_handler_iterate,
-grub_handler_set_current, grub_handler_get_current
-
-handler class and handler are lists, the register and unregister
-function calls the list function to do the job.
-
-I convert the terminal_input and terminal_output to use the new
-handler modal, but this can also apply to other parts of grub2.
-Structure lile fs, partmap, modules, commands are lists, and script
-engine, menu viewer and so on can be converted to handlers.
-
-Using handler method, terminal_input and terminal_output command are
-not necessary anymore. Instead, we can have a generic handler command:
-
-handler [class [handler]]
-
-called with no argument, it lists all handler class.
-called with 1 argument, it lists all handlers in a selected class.
-called with 2 argument, it set the current handler for a selected class.
-
-handler might be better implemented using the object orient features,
-however, this would be a overkill for grub2. Instead, I use a simpler
-compiler type checking method. For example, here is a code segment:
-
-void
-grub_handler_register (grub_handler_class_t class, void *handler)
-{
-  int first_handler = (class->cur_handler == 0);
-
-  GRUB_ASSERT_IS_LIST (grub_handler);
-  grub_list_push (&class->handler_list, handler);
-
-  if (first_handler)
-    grub_handler_set_current (class, handler);
-}
-
-the handler type is void*, which allows it to pass pointers around
-without casting. Inside the function, when we want to use handler as a
-list object, we call macro GRUB_ASSERT_IS_LIST. This macro confirms
-that the fields required by grub_list is at the same location as in
-grub_handler, so we don't run into problem when accessing the
-structure in lower layout. Likewise, GRUB_ASSERT_IS_HANDLER checks
-whether a structure, such as grub_term_input_t, can be safely cast as
-grub_handler_t. The macro runs at compiled time, if no problem is
-found, it wouldn't generate any extra code.
-
--- 
-Bean
-
---001485f4225e77ecfc0462b77cc1
-Content-Type: text/plain; charset=US-ASCII; name="handler.diff"
-Content-Disposition: attachment; filename="handler.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fr3drqbf0
-
-ZGlmZiAtLWdpdCBhL2NvbW1hbmRzL2hhbmRsZXIuYyBiL2NvbW1hbmRzL2hhbmRsZXIuYwpuZXcg
-ZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwLi4wNGY4OWY4Ci0tLSAvZGV2L251bGwKKysr
-IGIvY29tbWFuZHMvaGFuZGxlci5jCkBAIC0wLDAgKzEsMTA1IEBACisvKiBoYW5kbGVyLmMgLSB0
-ZXN0IG1vZHVsZSBmb3IgZHluYW1pYyBsb2FkaW5nICovCisvKgorICogIEdSVUIgIC0tICBHUmFu
-ZCBVbmlmaWVkIEJvb3Rsb2FkZXIKKyAqICBDb3B5cmlnaHQgKEMpIDIwMDkgIEZyZWUgU29mdHdh
-cmUgRm91bmRhdGlvbiwgSW5jLgorICoKKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBj
-YW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnkKKyAqICBpdCB1bmRlciB0aGUgdGVybXMg
-b2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogIHRo
-ZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vu
-c2UsIG9yCisgKiAgKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KKyAqCisgKiAg
-R1JVQiBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAor
-ICogIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdh
-cnJhbnR5IG9mCisgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxB
-UiBQVVJQT1NFLiAgU2VlIHRoZQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBt
-b3JlIGRldGFpbHMuCisgKgorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2Yg
-dGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYg
-bm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+LgorICovCisKKyNpbmNsdWRl
-IDxncnViL25vcm1hbC5oPgorI2luY2x1ZGUgPGdydWIvZGwuaD4KKyNpbmNsdWRlIDxncnViL2Vy
-ci5oPgorI2luY2x1ZGUgPGdydWIvbWlzYy5oPgorI2luY2x1ZGUgPGdydWIvaGFuZGxlci5oPgor
-CitzdGF0aWMgZ3J1Yl9lcnJfdAorZ3J1Yl9jbWRfaGFuZGxlciAoc3RydWN0IGdydWJfYXJnX2xp
-c3QgKnN0YXRlIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKKwkJICBpbnQgYXJnYywgY2hhciAq
-KmFyZ3MpCit7CisgIGNoYXIgKmZpbmRfbmFtZTsKKyAgdm9pZCAqZmluZF9yZXN1bHQ7CisgIHZv
-aWQgKmN1cnJfaXRlbSA9IDA7CisKKyAgYXV0byBpbnQgbGlzdF9pdGVtIChncnViX2hhbmRsZXJf
-Y2xhc3NfdCBpdGVtKTsKKyAgaW50IGxpc3RfaXRlbSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgaXRl
-bSkKKyAgICB7CisgICAgICBpZiAoaXRlbSA9PSBjdXJyX2l0ZW0pCisJZ3J1Yl9wdXRjaGFyICgn
-KicpOworCisgICAgICBncnViX3ByaW50ZiAoIiVzXG4iLCBpdGVtLT5uYW1lKTsKKworICAgICAg
-cmV0dXJuIDA7CisgICAgfQorCisgIGF1dG8gaW50IGZpbmRfaXRlbSAoZ3J1Yl9oYW5kbGVyX2Ns
-YXNzX3QgaXRlbSk7CisgIGludCBmaW5kX2l0ZW0gKGdydWJfaGFuZGxlcl9jbGFzc190IGl0ZW0p
-CisgICAgeworICAgICAgaWYgKCEgZ3J1Yl9zdHJjbXAgKGl0ZW0tPm5hbWUsIGZpbmRfbmFtZSkp
-CisJeworCSAgZmluZF9yZXN1bHQgPSBpdGVtOworCSAgcmV0dXJuIDE7CisJfQorCisgICAgICBy
-ZXR1cm4gMDsKKyAgICB9CisKKyAgaWYgKGFyZ2MgPT0gMCkKKyAgICB7CisgICAgICBncnViX2hh
-bmRsZXJfY2xhc3NfaXRlcmF0ZSAobGlzdF9pdGVtKTsKKyAgICB9CisgIGVsc2UKKyAgICB7Cisg
-ICAgICBncnViX2hhbmRsZXJfY2xhc3NfdCBjbGFzczsKKworICAgICAgZmluZF9uYW1lID0gYXJn
-c1swXTsKKyAgICAgIGZpbmRfcmVzdWx0ID0gMDsKKyAgICAgIGdydWJfaGFuZGxlcl9jbGFzc19p
-dGVyYXRlIChmaW5kX2l0ZW0pOworICAgICAgaWYgKCEgZmluZF9yZXN1bHQpCisJcmV0dXJuIGdy
-dWJfZXJyb3IgKEdSVUJfRVJSX0ZJTEVfTk9UX0ZPVU5ELCAiY2xhc3Mgbm90IGZvdW5kIik7CisK
-KyAgICAgIGNsYXNzID0gZmluZF9yZXN1bHQ7CisKKyAgICAgIGlmIChhcmdjID09IDEpCisJewor
-CSAgY3Vycl9pdGVtID0gY2xhc3MtPmN1cl9oYW5kbGVyOworCSAgZ3J1Yl9oYW5kbGVyX2l0ZXJh
-dGUgKGZpbmRfcmVzdWx0LCAoZ3J1Yl9saXN0X2hvb2tfdCkgbGlzdF9pdGVtKTsKKwl9CisgICAg
-ICBlbHNlCisJeworCSAgZmluZF9uYW1lID0gYXJnc1sxXTsKKwkgIGZpbmRfcmVzdWx0ID0gMDsK
-KwkgIGdydWJfaGFuZGxlcl9pdGVyYXRlIChjbGFzcywgKGdydWJfbGlzdF9ob29rX3QpIGZpbmRf
-aXRlbSk7CisKKwkgIGlmICghIGZpbmRfcmVzdWx0KQorCSAgICByZXR1cm4gZ3J1Yl9lcnJvciAo
-R1JVQl9FUlJfRklMRV9OT1RfRk9VTkQsICJoYW5kbGVyIG5vdCBmb3VuZCIpOworCisJICBncnVi
-X2hhbmRsZXJfc2V0X2N1cnJlbnQgKGNsYXNzLCBmaW5kX3Jlc3VsdCk7CisJfQorICAgIH0KKwor
-ICByZXR1cm4gMDsKK30KKworR1JVQl9NT0RfSU5JVChoYW5kbGVyKQoreworICAodm9pZCltb2Q7
-CQkJLyogVG8gc3RvcCB3YXJuaW5nLiAqLworICBncnViX3JlZ2lzdGVyX2NvbW1hbmQgKCJoYW5k
-bGVyIiwgZ3J1Yl9jbWRfaGFuZGxlciwgR1JVQl9DT01NQU5EX0ZMQUdfQk9USCwKKwkJCSAiaGFu
-ZGxlciBbY2xhc3MgW2hhbmRsZXJdXSIsCisJCQkgIkxpc3Qgb3Igc2VsZWN0IGEgaGFuZGxlciIs
-IDApOworfQorCitHUlVCX01PRF9GSU5JKGhhbmRsZXIpCit7CisgIGdydWJfdW5yZWdpc3Rlcl9j
-b21tYW5kICgiaGVsbG8iKTsKK30KZGlmZiAtLWdpdCBhL2NvbmYvY29tbW9uLnJtayBiL2NvbmYv
-Y29tbW9uLnJtawppbmRleCBkZmQ0ODFhLi45YTYyYWMzIDEwMDY0NAotLS0gYS9jb25mL2NvbW1v
-bi5ybWsKKysrIGIvY29uZi9jb21tb24ucm1rCkBAIC0zMzAsNyArMzMwLDcgQEAgc2NzaV9tb2Rf
-Q0ZMQUdTID0gJChDT01NT05fQ0ZMQUdTKQogc2NzaV9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xE
-RkxBR1MpCiAKICMgQ29tbWFuZHMuCi1wa2dsaWJfTU9EVUxFUyArPSBoZWxsby5tb2QgYm9vdC5t
-b2QgdGVybWluYWwubW9kIGxzLm1vZAlcCitwa2dsaWJfTU9EVUxFUyArPSBoZWxsby5tb2QgYm9v
-dC5tb2QgaGFuZGxlci5tb2QgbHMubW9kCVwKIAljbXAubW9kIGNhdC5tb2QgaGVscC5tb2Qgc2Vh
-cmNoLm1vZAkJCQkJXAogCWxvb3BiYWNrLm1vZCBmc191dWlkLm1vZCBjb25maWdmaWxlLm1vZCBl
-Y2hvLm1vZAlcCiAJdGVybWluZm8ubW9kIHRlc3QubW9kIGJsb2NrbGlzdC5tb2QgaGV4ZHVtcC5t
-b2QJCVwKQEAgLTM0NiwxMCArMzQ2LDEwIEBAIGJvb3RfbW9kX1NPVVJDRVMgPSBjb21tYW5kcy9i
-b290LmMKIGJvb3RfbW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKIGJvb3RfbW9kX0xERkxB
-R1MgPSAkKENPTU1PTl9MREZMQUdTKQogCi0jIEZvciB0ZXJtaW5hbC5tb2QuCi10ZXJtaW5hbF9t
-b2RfU09VUkNFUyA9IGNvbW1hbmRzL3Rlcm1pbmFsLmMKLXRlcm1pbmFsX21vZF9DRkxBR1MgPSAk
-KENPTU1PTl9DRkxBR1MpCi10ZXJtaW5hbF9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xERkxBR1Mp
-CisjIEZvciBoYW5kbGVyLm1vZC4KK2hhbmRsZXJfbW9kX1NPVVJDRVMgPSBjb21tYW5kcy9oYW5k
-bGVyLmMKK2hhbmRsZXJfbW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKK2hhbmRsZXJfbW9k
-X0xERkxBR1MgPSAkKENPTU1PTl9MREZMQUdTKQogCiAjIEZvciBscy5tb2QuCiBsc19tb2RfU09V
-UkNFUyA9IGNvbW1hbmRzL2xzLmMKZGlmZiAtLWdpdCBhL2NvbmYvaTM4Ni1jb3JlYm9vdC5ybWsg
-Yi9jb25mL2kzODYtY29yZWJvb3Qucm1rCmluZGV4IGYyNmJmNGEuLmQ4MzcyODEgMTAwNjQ0Ci0t
-LSBhL2NvbmYvaTM4Ni1jb3JlYm9vdC5ybWsKKysrIGIvY29uZi9pMzg2LWNvcmVib290LnJtawpA
-QCAtMTcsNyArMTcsNyBAQCBrZXJuZWxfZWxmX1NPVVJDRVMgPSBrZXJuL2kzODYvY29yZWJvb3Qv
-c3RhcnR1cC5TIFwKIAlrZXJuL21haW4uYyBrZXJuL2RldmljZS5jIFwKIAlrZXJuL2Rpc2suYyBr
-ZXJuL2RsLmMga2Vybi9maWxlLmMga2Vybi9mcy5jIGtlcm4vZXJyLmMgXAogCWtlcm4vbWlzYy5j
-IGtlcm4vbW0uYyBrZXJuL2xvYWRlci5jIGtlcm4vcmVzY3VlLmMga2Vybi90ZXJtLmMgXAotCWtl
-cm4vdGltZS5jIFwKKwlrZXJuL3RpbWUuYyBrZXJuL2xpc3QuYyBrZXJuL2hhbmRsZXIuYyBcCiAJ
-a2Vybi9pMzg2L2RsLmMga2Vybi9wYXJzZXIuYyBrZXJuL3BhcnRpdGlvbi5jIFwKIAlrZXJuL2kz
-ODYvdHNjLmMga2Vybi9pMzg2L3BpdC5jIFwKIAlrZXJuL2dlbmVyaWMvcnRjX2dldF90aW1lX21z
-LmMgXApAQCAtMzAsNyArMzAsNyBAQCBrZXJuZWxfZWxmX0hFQURFUlMgPSBhcmcuaCBib290Lmgg
-Y2FjaGUuaCBkZXZpY2UuaCBkaXNrLmggZGwuaCBlbGYuaCBlbGZsb2FkLmggXAogCWVudi5oIGVy
-ci5oIGZpbGUuaCBmcy5oIGtlcm5lbC5oIGxvYWRlci5oIG1pc2MuaCBtbS5oIG5ldC5oIHBhcnNl
-ci5oIFwKIAlwYXJ0aXRpb24uaCBwY19wYXJ0aXRpb24uaCByZXNjdWUuaCBzeW1ib2wuaCB0ZXJt
-LmggdGltZS5oIHR5cGVzLmggXAogCW1hY2hpbmUvYm9vdC5oIG1hY2hpbmUvY29uc29sZS5oIG1h
-Y2hpbmUvaW5pdC5oIFwKLQltYWNoaW5lL21lbW9yeS5oIG1hY2hpbmUvbG9hZGVyLmgKKwltYWNo
-aW5lL21lbW9yeS5oIG1hY2hpbmUvbG9hZGVyLmggbGlzdC5oIGhhbmRsZXIuaAoga2VybmVsX2Vs
-Zl9DRkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCiBrZXJuZWxfZWxmX0FTRkxBR1MgPSAkKENPTU1P
-Tl9BU0ZMQUdTKQoga2VybmVsX2VsZl9MREZMQUdTID0gJChDT01NT05fTERGTEFHUykgLVdsLC1O
-LC1TLC1UdGV4dCwweDgyMDAsLUJzdGF0aWMKQEAgLTU3LDcgKzU3LDcgQEAgZ3J1Yl9ta2Rldmlj
-ZW1hcF9TT1VSQ0VTID0gdXRpbC9ncnViLW1rZGV2aWNlbWFwLmMgdXRpbC9taXNjLmMKIHV0aWwv
-Z3J1Yi1lbXUuY19ERVBFTkRFTkNJRVMgPSBncnViX2VtdV9pbml0LmgKIGdydWJfZW11X1NPVVJD
-RVMgPSBjb21tYW5kcy9ib290LmMgY29tbWFuZHMvY2F0LmMgY29tbWFuZHMvY21wLmMJXAogCWNv
-bW1hbmRzL2NvbmZpZ2ZpbGUuYyBjb21tYW5kcy9lY2hvLmMgY29tbWFuZHMvaGVscC5jCQlcCi0J
-Y29tbWFuZHMvdGVybWluYWwuYyBjb21tYW5kcy9scy5jIGNvbW1hbmRzL3Rlc3QuYyAJCVwKKwlj
-b21tYW5kcy9oYW5kbGVyLmMgY29tbWFuZHMvbHMuYyBjb21tYW5kcy90ZXN0LmMgCQlcCiAJY29t
-bWFuZHMvc2VhcmNoLmMgY29tbWFuZHMvYmxvY2tsaXN0LmMgY29tbWFuZHMvaGV4ZHVtcC5jCVwK
-IAlsaWIvaGV4ZHVtcC5jIGNvbW1hbmRzL2kzODYvY3B1aWQuYwkJCQlcCiAJZGlzay9ob3N0LmMg
-ZGlzay9sb29wYmFjay5jCQkJCQlcCmRpZmYgLS1naXQgYS9jb25mL2kzODYtZWZpLnJtayBiL2Nv
-bmYvaTM4Ni1lZmkucm1rCmluZGV4IGRjMDU0N2UuLmZlODNmNzEgMTAwNjQ0Ci0tLSBhL2NvbmYv
-aTM4Ni1lZmkucm1rCisrKyBiL2NvbmYvaTM4Ni1lZmkucm1rCkBAIC0zNCw3ICszNCw3IEBAIGdy
-dWJfbWtkZXZpY2VtYXBfU09VUkNFUyA9IHV0aWwvZ3J1Yi1ta2RldmljZW1hcC5jIHV0aWwvbWlz
-Yy5jCiB1dGlsL2dydWItZW11LmNfREVQRU5ERU5DSUVTID0gZ3J1Yl9lbXVfaW5pdC5oCiBncnVi
-X2VtdV9TT1VSQ0VTID0gY29tbWFuZHMvYm9vdC5jIGNvbW1hbmRzL2NhdC5jIGNvbW1hbmRzL2Nt
-cC5jIAlcCiAJY29tbWFuZHMvY29uZmlnZmlsZS5jIGNvbW1hbmRzL2hlbHAuYwkJCQlcCi0JY29t
-bWFuZHMvdGVybWluYWwuYyBjb21tYW5kcy9scy5jIGNvbW1hbmRzL3Rlc3QuYyAJCVwKKwljb21t
-YW5kcy9oYW5kbGVyLmMgY29tbWFuZHMvbHMuYyBjb21tYW5kcy90ZXN0LmMgCQlcCiAJY29tbWFu
-ZHMvc2VhcmNoLmMgY29tbWFuZHMvaGV4ZHVtcC5jIGxpYi9oZXhkdW1wLmMJCVwKIAljb21tYW5k
-cy9oYWx0LmMgY29tbWFuZHMvcmVib290LmMJCQkJXAogCWNvbW1hbmRzL2kzODYvY3B1aWQuYwkJ
-CQkJCVwKQEAgLTg3LDE0ICs4NywxNCBAQCBrZXJuZWxfbW9kX1NPVVJDRVMgPSBrZXJuL2kzODYv
-ZWZpL3N0YXJ0dXAuUyBrZXJuL21haW4uYyBrZXJuL2RldmljZS5jIFwKIAlrZXJuL2kzODYvZGwu
-YyBrZXJuL2kzODYvZWZpL2luaXQuYyBrZXJuL3BhcnNlci5jIGtlcm4vcGFydGl0aW9uLmMgXAog
-CWtlcm4vZW52LmMgc3ltbGlzdC5jIGtlcm4vZWZpL2VmaS5jIGtlcm4vZWZpL2luaXQuYyBrZXJu
-L2VmaS9tbS5jIFwKIAl0ZXJtL2VmaS9jb25zb2xlLmMgZGlzay9lZmkvZWZpZGlzay5jIFwKLQlr
-ZXJuL3RpbWUuYyBcCisJa2Vybi90aW1lLmMga2Vybi9saXN0LmMga2Vybi9oYW5kbGVyLmMgXAog
-CWtlcm4vaTM4Ni90c2MuYyBrZXJuL2kzODYvcGl0LmMgXAogCWtlcm4vZ2VuZXJpYy9ydGNfZ2V0
-X3RpbWVfbXMuYyBcCiAJa2Vybi9nZW5lcmljL21pbGxpc2xlZXAuYwoga2VybmVsX21vZF9IRUFE
-RVJTID0gYXJnLmggYm9vdC5oIGNhY2hlLmggZGV2aWNlLmggZGlzay5oIGRsLmggZWxmLmggZWxm
-bG9hZC5oIFwKIAllbnYuaCBlcnIuaCBmaWxlLmggZnMuaCBrZXJuZWwuaCBsb2FkZXIuaCBtaXNj
-LmggbW0uaCBuZXQuaCBwYXJzZXIuaCBcCiAJcGFydGl0aW9uLmggcGNfcGFydGl0aW9uLmggcmVz
-Y3VlLmggc3ltYm9sLmggdGVybS5oIHRpbWUuaCB0eXBlcy5oIFwKLQllZmkvZWZpLmggZWZpL3Rp
-bWUuaCBlZmkvZGlzay5oCisJZWZpL2VmaS5oIGVmaS90aW1lLmggZWZpL2Rpc2suaCBsaXN0Lmgg
-aGFuZGxlci5oCiBrZXJuZWxfbW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKIGtlcm5lbF9t
-b2RfQVNGTEFHUyA9ICQoQ09NTU9OX0FTRkxBR1MpCiBrZXJuZWxfbW9kX0xERkxBR1MgPSAkKENP
-TU1PTl9MREZMQUdTKQpkaWZmIC0tZ2l0IGEvY29uZi9pMzg2LWllZWUxMjc1LnJtayBiL2NvbmYv
-aTM4Ni1pZWVlMTI3NS5ybWsKaW5kZXggOTBmYzJmMC4uM2E4ODg2ZiAxMDA2NDQKLS0tIGEvY29u
-Zi9pMzg2LWllZWUxMjc1LnJtaworKysgYi9jb25mL2kzODYtaWVlZTEyNzUucm1rCkBAIC0yMCw3
-ICsyMCw3IEBAIGtlcm5lbF9lbGZfU09VUkNFUyA9IGtlcm4vaTM4Ni9pZWVlMTI3NS9zdGFydHVw
-LlMga2Vybi9pMzg2L2llZWUxMjc1L2luaXQuYyBcCiAJa2Vybi9taXNjLmMga2Vybi9tbS5jIGtl
-cm4vbG9hZGVyLmMga2Vybi9yZXNjdWUuYyBrZXJuL3Rlcm0uYyBcCiAJa2Vybi9pMzg2L2RsLmMg
-a2Vybi9wYXJzZXIuYyBrZXJuL3BhcnRpdGlvbi5jIFwKIAlrZXJuL2Vudi5jIFwKLQlrZXJuL3Rp
-bWUuYyBcCisJa2Vybi90aW1lLmMga2Vybi9saXN0LmMga2Vybi9oYW5kbGVyLmMgXAogCWtlcm4v
-Z2VuZXJpYy9taWxsaXNsZWVwLmMgXAogCWtlcm4vaWVlZTEyNzUvaWVlZTEyNzUuYyBcCiAJdGVy
-bS9pZWVlMTI3NS9vZmNvbnNvbGUuYyBcCkBAIC0yOSw3ICsyOSw4IEBAIGtlcm5lbF9lbGZfU09V
-UkNFUyA9IGtlcm4vaTM4Ni9pZWVlMTI3NS9zdGFydHVwLlMga2Vybi9pMzg2L2llZWUxMjc1L2lu
-aXQuYyBcCiBrZXJuZWxfZWxmX0hFQURFUlMgPSBhcmcuaCBjYWNoZS5oIGRldmljZS5oIGRpc2su
-aCBkbC5oIGVsZi5oIGVsZmxvYWQuaCBcCiAJZW52LmggZXJyLmggZmlsZS5oIGZzLmgga2VybmVs
-LmggbG9hZGVyLmggbWlzYy5oIG1tLmggbmV0LmggcGFyc2VyLmggXAogCXBhcnRpdGlvbi5oIHBj
-X3BhcnRpdGlvbi5oIHJlc2N1ZS5oIHN5bWJvbC5oIHRlcm0uaCB0aW1lLmggdHlwZXMuaCBcCi0J
-aWVlZTEyNzUvaWVlZTEyNzUuaCBtYWNoaW5lL2tlcm5lbC5oIG1hY2hpbmUvbG9hZGVyLmggbWFj
-aGluZS9tZW1vcnkuaAorCWllZWUxMjc1L2llZWUxMjc1LmggbWFjaGluZS9rZXJuZWwuaCBtYWNo
-aW5lL2xvYWRlci5oIG1hY2hpbmUvbWVtb3J5LmggXAorCWxpc3QuaCBoYW5kbGVyLmgKIGtlcm5l
-bF9lbGZfQ0ZMQUdTID0gJChDT01NT05fQ0ZMQUdTKQoga2VybmVsX2VsZl9MREZMQUdTID0gJChD
-T01NT05fTERGTEFHUykgLVdsLC1OLC1TLC1UdGV4dCwweDEwMDAwLC1Cc3RhdGljCiAKQEAgLTU1
-LDcgKzU2LDcgQEAgZ3J1Yl9ta2RldmljZW1hcF9TT1VSQ0VTID0gdXRpbC9ncnViLW1rZGV2aWNl
-bWFwLmMgdXRpbC9taXNjLmMKIHV0aWwvZ3J1Yi1lbXUuY19ERVBFTkRFTkNJRVMgPSBncnViX2Vt
-dV9pbml0LmgKIGdydWJfZW11X1NPVVJDRVMgPSBjb21tYW5kcy9ib290LmMgY29tbWFuZHMvY2F0
-LmMgY29tbWFuZHMvY21wLmMJXAogCWNvbW1hbmRzL2NvbmZpZ2ZpbGUuYyBjb21tYW5kcy9lY2hv
-LmMgY29tbWFuZHMvaGVscC5jCQlcCi0JY29tbWFuZHMvdGVybWluYWwuYyBjb21tYW5kcy9scy5j
-IGNvbW1hbmRzL3Rlc3QuYyAJCVwKKwljb21tYW5kcy9oYW5kbGVyLmMgY29tbWFuZHMvbHMuYyBj
-b21tYW5kcy90ZXN0LmMgCQlcCiAJY29tbWFuZHMvc2VhcmNoLmMgY29tbWFuZHMvYmxvY2tsaXN0
-LmMgY29tbWFuZHMvaGV4ZHVtcC5jCVwKIAlsaWIvaGV4ZHVtcC5jIGNvbW1hbmRzL2hhbHQuYyBj
-b21tYW5kcy9yZWJvb3QuYwkJCVwKIAljb21tYW5kcy9pMzg2L2NwdWlkLmMJCQkJCQlcCmRpZmYg
-LS1naXQgYS9jb25mL2kzODYtcGMucm1rIGIvY29uZi9pMzg2LXBjLnJtawppbmRleCAyZmQwM2I1
-Li43YWJmYTU4IDEwMDY0NAotLS0gYS9jb25mL2kzODYtcGMucm1rCisrKyBiL2NvbmYvaTM4Ni1w
-Yy5ybWsKQEAgLTQyLDcgKzQyLDcgQEAgY2Rib290X2ltZ19MREZMQUdTID0gJChDT01NT05fTERG
-TEFHUykgJChUQVJHRVRfSU1HX0xERkxBR1MpIC1XbCwtVHRleHQsN0MwMAoga2VybmVsX2ltZ19T
-T1VSQ0VTID0ga2Vybi9pMzg2L3BjL3N0YXJ0dXAuUyBrZXJuL21haW4uYyBrZXJuL2RldmljZS5j
-IFwKIAlrZXJuL2Rpc2suYyBrZXJuL2RsLmMga2Vybi9maWxlLmMga2Vybi9mcy5jIGtlcm4vZXJy
-LmMgXAogCWtlcm4vbWlzYy5jIGtlcm4vbW0uYyBrZXJuL2xvYWRlci5jIGtlcm4vcmVzY3VlLmMg
-a2Vybi90ZXJtLmMgXAotCWtlcm4vdGltZS5jIFwKKwlrZXJuL3RpbWUuYyBrZXJuL2xpc3QuYyBr
-ZXJuL2hhbmRsZXIuYyBcCiAJa2Vybi9pMzg2L2RsLmMga2Vybi9pMzg2L3BjL2luaXQuYyBrZXJu
-L2kzODYvcGMvbW1hcC5jIFwKIAlrZXJuL3BhcnNlci5jIGtlcm4vcGFydGl0aW9uLmMgXAogCWtl
-cm4vaTM4Ni90c2MuYyBrZXJuL2kzODYvcGl0LmMgXApAQCAtNTYsNyArNTYsNyBAQCBrZXJuZWxf
-aW1nX0hFQURFUlMgPSBhcmcuaCBib290LmggY2FjaGUuaCBkZXZpY2UuaCBkaXNrLmggZGwuaCBl
-bGYuaCBlbGZsb2FkLmggXAogCXBhcnRpdGlvbi5oIHBjX3BhcnRpdGlvbi5oIHJlc2N1ZS5oIHN5
-bWJvbC5oIHRlcm0uaCB0aW1lLmggdHlwZXMuaCBcCiAJbWFjaGluZS9iaW9zZGlzay5oIG1hY2hp
-bmUvYm9vdC5oIG1hY2hpbmUvY29uc29sZS5oIG1hY2hpbmUvaW5pdC5oIFwKIAltYWNoaW5lL21l
-bW9yeS5oIG1hY2hpbmUvbG9hZGVyLmggbWFjaGluZS92Z2EuaCBtYWNoaW5lL3ZiZS5oIFwKLQlt
-YWNoaW5lL2tlcm5lbC5oIG1hY2hpbmUvcHhlLmgKKwltYWNoaW5lL2tlcm5lbC5oIG1hY2hpbmUv
-cHhlLmggbGlzdC5oIGhhbmRsZXIuaAoga2VybmVsX2ltZ19DRkxBR1MgPSAkKENPTU1PTl9DRkxB
-R1MpCiBrZXJuZWxfaW1nX0FTRkxBR1MgPSAkKENPTU1PTl9BU0ZMQUdTKQoga2VybmVsX2ltZ19M
-REZMQUdTID0gJChDT01NT05fTERGTEFHUykgJChUQVJHRVRfSU1HX0xERkxBR1MpIC1XbCwtVHRl
-eHQsJChHUlVCX01FTU9SWV9NQUNISU5FX0xJTktfQUREUikgJChDT01NT05fQ0ZMQUdTKQpAQCAt
-MTE0LDcgKzExNCw3IEBAIGdydWJfbWtkZXZpY2VtYXBfU09VUkNFUyA9IHV0aWwvZ3J1Yi1ta2Rl
-dmljZW1hcC5jIHV0aWwvbWlzYy5jCiB1dGlsL2dydWItZW11LmNfREVQRU5ERU5DSUVTID0gZ3J1
-Yl9lbXVfaW5pdC5oCiBncnViX2VtdV9TT1VSQ0VTID0gY29tbWFuZHMvYm9vdC5jIGNvbW1hbmRz
-L2NhdC5jIGNvbW1hbmRzL2NtcC5jCVwKIAljb21tYW5kcy9jb25maWdmaWxlLmMgY29tbWFuZHMv
-ZWNoby5jIGNvbW1hbmRzL2hlbHAuYwkJXAotCWNvbW1hbmRzL3Rlcm1pbmFsLmMgY29tbWFuZHMv
-bHMuYyBjb21tYW5kcy90ZXN0LmMgCQlcCisJY29tbWFuZHMvaGFuZGxlci5jIGNvbW1hbmRzL2xz
-LmMgY29tbWFuZHMvdGVzdC5jIAkJXAogCWNvbW1hbmRzL3NlYXJjaC5jIGNvbW1hbmRzL2Jsb2Nr
-bGlzdC5jIGNvbW1hbmRzL2hleGR1bXAuYwlcCiAJbGliL2hleGR1bXAuYyBjb21tYW5kcy9pMzg2
-L3BjL2hhbHQuYyBjb21tYW5kcy9yZWJvb3QuYwkJXAogCWNvbW1hbmRzL2kzODYvY3B1aWQuYwkJ
-CQkJCVwKZGlmZiAtLWdpdCBhL2NvbmYvcG93ZXJwYy1pZWVlMTI3NS5ybWsgYi9jb25mL3Bvd2Vy
-cGMtaWVlZTEyNzUucm1rCmluZGV4IGI0OGYzMDMuLjE3ZTkyYmYgMTAwNjQ0Ci0tLSBhL2NvbmYv
-cG93ZXJwYy1pZWVlMTI3NS5ybWsKKysrIGIvY29uZi9wb3dlcnBjLWllZWUxMjc1LnJtawpAQCAt
-NDAsNyArNDAsNyBAQCBncnViX21rZGV2aWNlbWFwX1NPVVJDRVMgPSB1dGlsL2dydWItbWtkZXZp
-Y2VtYXAuYyB1dGlsL21pc2MuYwogdXRpbC9ncnViLWVtdS5jX0RFUEVOREVOQ0lFUyA9IGdydWJf
-ZW11X2luaXQuaAogZ3J1Yl9lbXVfU09VUkNFUyA9IGNvbW1hbmRzL2Jvb3QuYyBjb21tYW5kcy9j
-YXQuYyBjb21tYW5kcy9jbXAuYyAJXAogCWNvbW1hbmRzL2NvbmZpZ2ZpbGUuYyBjb21tYW5kcy9o
-ZWxwLmMJCQkJXAotCWNvbW1hbmRzL3NlYXJjaC5jIGNvbW1hbmRzL3Rlcm1pbmFsLmMgY29tbWFu
-ZHMvdGVzdC5jIAkJXAorCWNvbW1hbmRzL3NlYXJjaC5jIGNvbW1hbmRzL2hhbmRsZXIuYyBjb21t
-YW5kcy90ZXN0LmMgCQlcCiAJY29tbWFuZHMvbHMuYyBjb21tYW5kcy9ibG9ja2xpc3QuYyBjb21t
-YW5kcy9oZXhkdW1wLmMJCVwKIAlsaWIvaGV4ZHVtcC5jIGNvbW1hbmRzL2hhbHQuYyBjb21tYW5k
-cy9yZWJvb3QuYwkJCVwKIAlkaXNrL2xvb3BiYWNrLmMJCQkJCQkJXApkaWZmIC0tZ2l0IGEvY29u
-Zi9zcGFyYzY0LWllZWUxMjc1LnJtayBiL2NvbmYvc3BhcmM2NC1pZWVlMTI3NS5ybWsKaW5kZXgg
-Y2UxMzNlOS4uM2EyOGU5NCAxMDA2NDQKLS0tIGEvY29uZi9zcGFyYzY0LWllZWUxMjc1LnJtawor
-KysgYi9jb25mL3NwYXJjNjQtaWVlZTEyNzUucm1rCkBAIC00NCw3ICs0NCw3IEBAIGdydWJfbWtp
-bWFnZV9TT1VSQ0VTID0gdXRpbC9zcGFyYzY0L2llZWUxMjc1L2dydWItbWtpbWFnZS5jIHV0aWwv
-bWlzYy5jIFwKICMgRm9yIGdydWItZW11CiAjZ3J1Yl9lbXVfU09VUkNFUyA9IGNvbW1hbmRzL2Jv
-b3QuYyBjb21tYW5kcy9jYXQuYyBjb21tYW5kcy9jbXAuYyAJXAogIwljb21tYW5kcy9jb25maWdm
-aWxlLmMgY29tbWFuZHMvZGVmYXVsdC5jIGNvbW1hbmRzL2hlbHAuYwlcCi0jCWNvbW1hbmRzL3Nl
-YXJjaC5jIGNvbW1hbmRzL3Rlcm1pbmFsLmMgY29tbWFuZHMvbHMuYwkJXAorIwljb21tYW5kcy9z
-ZWFyY2guYyBjb21tYW5kcy9oYW5kbGVyLmMgY29tbWFuZHMvbHMuYwkJXAogIwljb21tYW5kcy90
-aW1lb3V0LmMgY29tbWFuZHMvdGVzdC5jCQkJCVwKICMJY29tbWFuZHMvaGFsdC5jIGNvbW1hbmRz
-L3JlYm9vdC5jCQlcCiAjCWRpc2svbG9vcGJhY2suYwkJCQkJCQlcCkBAIC03NSw4ICs3NSw4IEBA
-IGtlcm5lbF9lbGZfU09VUkNFUyA9IGtlcm4vc3BhcmM2NC9pZWVlMTI3NS9pbml0LmMga2Vybi9p
-ZWVlMTI3NS9pZWVlMTI3NS5jIFwKIAlrZXJuL3NwYXJjNjQvaWVlZTEyNzUvb3BlbmZ3LmMgZGlz
-ay9pZWVlMTI3NS9vZmRpc2suYyBcCiAJa2Vybi9wYXJ0aXRpb24uYyBrZXJuL2Vudi5jIGtlcm4v
-c3BhcmM2NC9kbC5jIHN5bWxpc3QuYyBcCiAJa2Vybi9nZW5lcmljL21pbGxpc2xlZXAuYyBrZXJu
-L2dlbmVyaWMvZ2V0X3RpbWVfbXMuYyBcCi0Ja2Vybi9zcGFyYzY0L2NhY2hlLlMga2Vybi9wYXJz
-ZXIuYwota2VybmVsX2VsZl9IRUFERVJTID0gZ3J1Yi9zcGFyYzY0L2llZWUxMjc1L2llZWUxMjc1
-LmgKKwlrZXJuL3NwYXJjNjQvY2FjaGUuUyBrZXJuL3BhcnNlci5jIGtlcm4vbGlzdC5jIGtlcm4v
-aGFuZGxlci5jCitrZXJuZWxfZWxmX0hFQURFUlMgPSBncnViL3NwYXJjNjQvaWVlZTEyNzUvaWVl
-ZTEyNzUuaCBsaXN0LmggaGFuZGxlci5oCiBrZXJuZWxfZWxmX0NGTEFHUyA9ICQoQ09NTU9OX0NG
-TEFHUykKIGtlcm5lbF9lbGZfQVNGTEFHUyA9ICQoQ09NTU9OX0FTRkxBR1MpCiBrZXJuZWxfZWxm
-X0xERkxBR1MgPSAtbW5vLWFwcC1yZWdzIC1ub3N0ZGxpYiAtV2wsLU4sLVR0ZXh0LDB4MjAwMDAw
-LC1Cc3RhdGljLC1tZWxmNjRfc3BhcmMKQEAgLTg1LDcgKzg1LDcgQEAga2VybmVsX2VsZl9MREZM
-QUdTID0gLW1uby1hcHAtcmVncyAtbm9zdGRsaWIgLVdsLC1OLC1UdGV4dCwweDIwMDAwMCwtQnN0
-YXRpYywtbWUKICNfbGludXgubW9kIGxpbnV4Lm1vZAogcGtnbGliX01PRFVMRVMgPSBmYXQubW9k
-IHVmcy5tb2QgZXh0Mi5tb2QgbWluaXgubW9kIFwKIAloZnMubW9kIGpmcy5tb2Qgbm9ybWFsLm1v
-ZCBoZWxsby5tb2QgZm9udC5tb2QgbHMubW9kIFwKLQlib290Lm1vZCBjbXAubW9kIGNhdC5tb2Qg
-dGVybWluYWwubW9kIGZzaGVscC5tb2QgYW1pZ2EubW9kIGFwcGxlLm1vZCBcCisJYm9vdC5tb2Qg
-Y21wLm1vZCBjYXQubW9kIGhhbmRsZXIubW9kIGZzaGVscC5tb2QgYW1pZ2EubW9kIGFwcGxlLm1v
-ZCBcCiAJcGMubW9kIHN1c3BlbmQubW9kIGxvb3BiYWNrLm1vZCBoZWxwLm1vZCByZWJvb3QubW9k
-IGhhbHQubW9kIHN1bi5tb2QgXAogCWNvbmZpZ2ZpbGUubW9kIHNlYXJjaC5tb2QgZ3ppby5tb2Qg
-eGZzLm1vZCBcCiAJYWZmcy5tb2Qgc2ZzLm1vZCBhY29ybi5tb2QKQEAgLTE4NSwxMCArMTg1LDEw
-IEBAIGJvb3RfbW9kX1NPVVJDRVMgPSBjb21tYW5kcy9ib290LmMKIGJvb3RfbW9kX0NGTEFHUyA9
-ICQoQ09NTU9OX0NGTEFHUykKIGJvb3RfbW9kX0xERkxBR1MgPSAkKENPTU1PTl9MREZMQUdTKQog
-Ci0jIEZvciB0ZXJtaW5hbC5tb2QuCi10ZXJtaW5hbF9tb2RfU09VUkNFUyA9IGNvbW1hbmRzL3Rl
-cm1pbmFsLmMKLXRlcm1pbmFsX21vZF9DRkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCi10ZXJtaW5h
-bF9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xERkxBR1MpCisjIEZvciBoYW5kbGVyLm1vZC4KK2hh
-bmRsZXJfbW9kX1NPVVJDRVMgPSBjb21tYW5kcy9oYW5kbGVyLmMKK2hhbmRsZXJfbW9kX0NGTEFH
-UyA9ICQoQ09NTU9OX0NGTEFHUykKK2hhbmRsZXJfbW9kX0xERkxBR1MgPSAkKENPTU1PTl9MREZM
-QUdTKQogCiAjIEZvciBscy5tb2QuCiBsc19tb2RfU09VUkNFUyA9IGNvbW1hbmRzL2xzLmMKZGlm
-ZiAtLWdpdCBhL2NvbmYveDg2XzY0LWVmaS5ybWsgYi9jb25mL3g4Nl82NC1lZmkucm1rCmluZGV4
-IDk3MzI2MGIuLjY2YjNkMWEgMTAwNjQ0Ci0tLSBhL2NvbmYveDg2XzY0LWVmaS5ybWsKKysrIGIv
-Y29uZi94ODZfNjQtZWZpLnJtawpAQCAtMzYsNyArMzYsNyBAQCBncnViX21rZGV2aWNlbWFwX1NP
-VVJDRVMgPSB1dGlsL2dydWItbWtkZXZpY2VtYXAuYyB1dGlsL21pc2MuYwogdXRpbC9ncnViLWVt
-dS5jX0RFUEVOREVOQ0lFUyA9IGdydWJfZW11X2luaXQuaAogZ3J1Yl9lbXVfU09VUkNFUyA9IGNv
-bW1hbmRzL2Jvb3QuYyBjb21tYW5kcy9jYXQuYyBjb21tYW5kcy9jbXAuYyAJXAogCWNvbW1hbmRz
-L2NvbmZpZ2ZpbGUuYyBjb21tYW5kcy9oZWxwLmMJCQkJXAotCWNvbW1hbmRzL3Rlcm1pbmFsLmMg
-Y29tbWFuZHMvbHMuYyBjb21tYW5kcy90ZXN0LmMgCQlcCisJY29tbWFuZHMvaGFuZGxlci5jIGNv
-bW1hbmRzL2xzLmMgY29tbWFuZHMvdGVzdC5jIAkJXAogCWNvbW1hbmRzL3NlYXJjaC5jIGNvbW1h
-bmRzL2hleGR1bXAuYyBsaWIvaGV4ZHVtcC5jCQlcCiAJY29tbWFuZHMvaGFsdC5jIGNvbW1hbmRz
-L3JlYm9vdC5jCQkJCVwKIAljb21tYW5kcy9pMzg2L2NwdWlkLmMJCQkJCQlcCkBAIC04OSwxNCAr
-ODksMTQgQEAga2VybmVsX21vZF9TT1VSQ0VTID0ga2Vybi94ODZfNjQvZWZpL3N0YXJ0dXAuUyBr
-ZXJuL3g4Nl82NC9lZmkvY2FsbHdyYXAuUyBcCiAJa2Vybi9taXNjLmMga2Vybi9tbS5jIGtlcm4v
-bG9hZGVyLmMga2Vybi9yZXNjdWUuYyBrZXJuL3Rlcm0uYyBcCiAJa2Vybi94ODZfNjQvZGwuYyBr
-ZXJuL2kzODYvZWZpL2luaXQuYyBrZXJuL3BhcnNlci5jIGtlcm4vcGFydGl0aW9uLmMgXAogCWtl
-cm4vZW52LmMgc3ltbGlzdC5jIGtlcm4vZWZpL2VmaS5jIGtlcm4vZWZpL2luaXQuYyBrZXJuL2Vm
-aS9tbS5jIFwKLQlrZXJuL3RpbWUuYyBcCisJa2Vybi90aW1lLmMga2Vybi9saXN0LmMga2Vybi9o
-YW5kbGVyLmMgXAogCWtlcm4vaTM4Ni90c2MuYyBrZXJuL2kzODYvcGl0LmMgXAogCWtlcm4vZ2Vu
-ZXJpYy9taWxsaXNsZWVwLmMga2Vybi9nZW5lcmljL3J0Y19nZXRfdGltZV9tcy5jIFwKIAl0ZXJt
-L2VmaS9jb25zb2xlLmMgZGlzay9lZmkvZWZpZGlzay5jCiBrZXJuZWxfbW9kX0hFQURFUlMgPSBh
-cmcuaCBib290LmggY2FjaGUuaCBkZXZpY2UuaCBkaXNrLmggZGwuaCBlbGYuaCBlbGZsb2FkLmgg
-XAogCWVudi5oIGVyci5oIGZpbGUuaCBmcy5oIGtlcm5lbC5oIGxvYWRlci5oIG1pc2MuaCBtbS5o
-IG5ldC5oIHBhcnNlci5oIFwKIAlwYXJ0aXRpb24uaCBwY19wYXJ0aXRpb24uaCByZXNjdWUuaCBz
-eW1ib2wuaCB0ZXJtLmggdGltZS5oIHR5cGVzLmggXAotCWVmaS9lZmkuaCBlZmkvdGltZS5oIGVm
-aS9kaXNrLmggbWFjaGluZS9sb2FkZXIuaAorCWVmaS9lZmkuaCBlZmkvdGltZS5oIGVmaS9kaXNr
-LmggbWFjaGluZS9sb2FkZXIuaCBsaXN0LmggaGFuZGxlci5oCiBrZXJuZWxfbW9kX0NGTEFHUyA9
-ICQoQ09NTU9OX0NGTEFHUykKIGtlcm5lbF9tb2RfQVNGTEFHUyA9ICQoQ09NTU9OX0FTRkxBR1Mp
-CiBrZXJuZWxfbW9kX0xERkxBR1MgPSAkKENPTU1PTl9MREZMQUdTKQpkaWZmIC0tZ2l0IGEvaW5j
-bHVkZS9ncnViL2hhbmRsZXIuaCBiL2luY2x1ZGUvZ3J1Yi9oYW5kbGVyLmgKbmV3IGZpbGUgbW9k
-ZSAxMDA2NDQKaW5kZXggMDAwMDAwMC4uMjZjOThkMwotLS0gL2Rldi9udWxsCisrKyBiL2luY2x1
-ZGUvZ3J1Yi9oYW5kbGVyLmgKQEAgLTAsMCArMSw2OSBAQAorLyogaGFuZGxlci5oIC0gaGVhZGVy
-IGZvciBncnViIGhhbmRsZXIgKi8NCisvKg0KKyAqICBHUlVCICAtLSAgR1JhbmQgVW5pZmllZCBC
-b290bG9hZGVyDQorICogIENvcHlyaWdodCAoQykgMjAwOSAgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0
-aW9uLCBJbmMuDQorICoNCisgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlz
-dHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5DQorICogIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUg
-R05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5DQorICogIHRoZSBGcmVl
-IFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9y
-DQorICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uDQorICoNCisgKiAgR1JV
-QiBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLA0KKyAq
-ICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJy
-YW50eSBvZg0KKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFS
-IFBVUlBPU0UuICBTZWUgdGhlDQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBt
-b3JlIGRldGFpbHMuDQorICoNCisgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29weSBv
-ZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UNCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAg
-SWYgbm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+Lg0KKyAqLw0KKw0KKyNp
-Zm5kZWYgR1JVQl9IQU5ETEVSX0hFQURFUg0KKyNkZWZpbmUgR1JVQl9IQU5ETEVSX0hFQURFUiAx
-DQorDQorI2luY2x1ZGUgPGdydWIvbGlzdC5oPg0KKyNpbmNsdWRlIDxncnViL2Vyci5oPg0KKw0K
-K3N0cnVjdCBncnViX2hhbmRsZXINCit7DQorICBzdHJ1Y3QgZ3J1Yl9oYW5kbGVyICpuZXh0Ow0K
-KyAgY29uc3QgY2hhciAqbmFtZTsNCisgIGdydWJfZXJyX3QgKCppbml0KSAodm9pZCk7DQorICBn
-cnViX2Vycl90ICgqZmluaSkgKHZvaWQpOw0KK307DQordHlwZWRlZiBzdHJ1Y3QgZ3J1Yl9oYW5k
-bGVyICpncnViX2hhbmRsZXJfdDsNCisNCitzdHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzDQorew0K
-KyAgc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyAqbmV4dDsNCisgIGNvbnN0IGNoYXIgKm5hbWU7
-DQorICBncnViX2xpc3RfdCBoYW5kbGVyX2xpc3Q7DQorICBzdHJ1Y3QgZ3J1Yl9oYW5kbGVyICpj
-dXJfaGFuZGxlcjsNCit9Ow0KK3R5cGVkZWYgc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyAqZ3J1
-Yl9oYW5kbGVyX2NsYXNzX3Q7DQorDQordm9pZCBFWFBPUlRfRlVOQyhncnViX2hhbmRsZXJfY2xh
-c3NfcmVnaXN0ZXIpIChncnViX2hhbmRsZXJfY2xhc3NfdCBjbGFzcyk7DQordm9pZCBFWFBPUlRf
-RlVOQyhncnViX2hhbmRsZXJfY2xhc3NfdW5yZWdpc3RlcikgKGdydWJfaGFuZGxlcl9jbGFzc190
-IGNsYXNzKTsNCit2b2lkIEVYUE9SVF9GVU5DKGdydWJfaGFuZGxlcl9jbGFzc19pdGVyYXRlKSAo
-aW50ICgqaG9vaykNCisJCQkJCSAgICAgIChncnViX2hhbmRsZXJfY2xhc3NfdCBpdGVtKSk7DQor
-DQordm9pZCBFWFBPUlRfRlVOQyhncnViX2hhbmRsZXJfcmVnaXN0ZXIpIChncnViX2hhbmRsZXJf
-Y2xhc3NfdCBjbGFzcywNCisJCQkJCSB2b2lkICpoYW5kbGVyKTsNCit2b2lkIEVYUE9SVF9GVU5D
-KGdydWJfaGFuZGxlcl91bnJlZ2lzdGVyKSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsDQor
-CQkJCQkgICB2b2lkICpoYW5kbGVyKTsNCit2b2lkIEVYUE9SVF9GVU5DKGdydWJfaGFuZGxlcl9p
-dGVyYXRlKSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsDQorCQkJCQlncnViX2xpc3RfaG9v
-a190IGhvb2spOw0KK2dydWJfZXJyX3QgRVhQT1JUX0ZVTkMoZ3J1Yl9oYW5kbGVyX3NldF9jdXJy
-ZW50KSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsDQorCQkJCQkJICB2b2lkICpoYW5kbGVy
-KTsNCit2b2lkICogRVhQT1JUX0ZVTkMoZ3J1Yl9oYW5kbGVyX2dldF9jdXJyZW50KSAoZ3J1Yl9o
-YW5kbGVyX2NsYXNzX3QgY2xhc3MpOw0KKw0KKyNkZWZpbmUgR1JVQl9BU1NFUlRfSVNfSEFORExF
-Uih0eXBlKSBcDQorICB7IFwNCisgICAgc3RydWN0IHR5cGUgdDE7IFwNCisgICAgc3RydWN0IGdy
-dWJfaGFuZGxlciB0MjsgXA0KKyAgICBHUlVCX0FTU0VSVF9DSEVDS19GSUVMRCAobmV4dCk7IFwN
-CisgICAgR1JVQl9BU1NFUlRfQ0hFQ0tfRklFTEQgKG5hbWUpOyBcDQorICAgIEdSVUJfQVNTRVJU
-X0NIRUNLX0ZJRUxEIChpbml0KTsgXA0KKyAgICBHUlVCX0FTU0VSVF9DSEVDS19GSUVMRCAoZmlu
-aSk7IFwNCisgIH0NCisNCisjZW5kaWYgLyogISBHUlVCX0hBTkRMRVJfSEVBREVSICovDQpkaWZm
-IC0tZ2l0IGEvaW5jbHVkZS9ncnViL2xpc3QuaCBiL2luY2x1ZGUvZ3J1Yi9saXN0LmgKbmV3IGZp
-bGUgbW9kZSAxMDA2NDQKaW5kZXggMDAwMDAwMC4uNzYyMDkzNwotLS0gL2Rldi9udWxsCisrKyBi
-L2luY2x1ZGUvZ3J1Yi9saXN0LmgKQEAgLTAsMCArMSw1NiBAQAorLyogbGlzdC5oIC0gaGVhZGVy
-IGZvciBncnViIGxpc3QgKi8NCisvKg0KKyAqICBHUlVCICAtLSAgR1JhbmQgVW5pZmllZCBCb290
-bG9hZGVyDQorICogIENvcHlyaWdodCAoQykgMjAwOSAgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9u
-LCBJbmMuDQorICoNCisgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJp
-YnV0ZSBpdCBhbmQvb3IgbW9kaWZ5DQorICogIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05V
-IEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5DQorICogIHRoZSBGcmVlIFNv
-ZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yDQor
-ICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uDQorICoNCisgKiAgR1JVQiBp
-cyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLA0KKyAqICBi
-dXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50
-eSBvZg0KKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBV
-UlBPU0UuICBTZWUgdGhlDQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3Jl
-IGRldGFpbHMuDQorICoNCisgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29weSBvZiB0
-aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UNCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYg
-bm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+Lg0KKyAqLw0KKw0KKyNpZm5k
-ZWYgR1JVQl9MSVNUX0hFQURFUg0KKyNkZWZpbmUgR1JVQl9MSVNUX0hFQURFUiAxDQorDQorI2lu
-Y2x1ZGUgPGdydWIvc3ltYm9sLmg+DQorI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4NCisNCitzdHJ1
-Y3QgZ3J1Yl9saXN0DQorew0KKyAgc3RydWN0IGdydWJfbGlzdCAqbmV4dDsNCit9Ow0KK3R5cGVk
-ZWYgc3RydWN0IGdydWJfbGlzdCAqZ3J1Yl9saXN0X3Q7DQorDQordHlwZWRlZiBpbnQgKCpncnVi
-X2xpc3RfaG9va190KSAoZ3J1Yl9saXN0X3QgaXRlbSk7DQorDQordm9pZCBFWFBPUlRfRlVOQyhn
-cnViX2xpc3RfcHVzaCkgKGdydWJfbGlzdF90ICpoZWFkLCB2b2lkICppdGVtKTsNCit2b2lkICog
-RVhQT1JUX0ZVTkMoZ3J1Yl9saXN0X3BvcCkgKGdydWJfbGlzdF90ICpoZWFkKTsNCit2b2lkIEVY
-UE9SVF9GVU5DKGdydWJfbGlzdF9yZW1vdmUpIChncnViX2xpc3RfdCAqaGVhZCwgdm9pZCAqaXRl
-bSk7DQordm9pZCBFWFBPUlRfRlVOQyhncnViX2xpc3RfaXRlcmF0ZSkgKGdydWJfbGlzdF90IGhl
-YWQsDQorCQkJCSAgICAgZ3J1Yl9saXN0X2hvb2tfdCBob29rKTsNCisNCisvKiBUaGlzIGZ1bmN0
-aW9uIGRvZXNuJ3QgZXhpc3QsIHNvIGlmIGFzc2VydGlvbiBpcyBmYWxzZSBmb3Igc29tZSByZWFz
-b24sIHRoZQ0KKyAgIGxpbmtlciB3b3VsZCBmYWlsLiAgKi8NCitleHRlcm4gdm9pZCBncnViX2Fz
-c2VydF9mYWlsICh2b2lkKTsNCisNCisjZGVmaW5lIEdSVUJfQVNTRVJUX0NIRUNLX0ZJRUxEKGZp
-ZWxkKSBcDQorICBpZiAoKGNoYXIgKikgJnQxLiBmaWVsZCAtIChjaGFyICopICZ0MSAhPSBcDQor
-ICAgICAgKGNoYXIgKikgJnQyLiBmaWVsZCAtIChjaGFyICopICZ0MikgXA0KKyAgICBncnViX2Fz
-c2VydF9mYWlsICgpOw0KKw0KKyNkZWZpbmUgR1JVQl9BU1NFUlRfSVNfTElTVCh0eXBlKSBcDQor
-ICB7IFwNCisgICAgc3RydWN0IHR5cGUgdDE7IFwNCisgICAgc3RydWN0IGdydWJfbGlzdCB0Mjsg
-XA0KKyAgICBHUlVCX0FTU0VSVF9DSEVDS19GSUVMRCAobmV4dCk7IFwNCisgIH0NCisNCisjZW5k
-aWYgLyogISBHUlVCX0xJU1RfSEVBREVSICovDQpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL3Rl
-cm0uaCBiL2luY2x1ZGUvZ3J1Yi90ZXJtLmgKaW5kZXggMTM4MzViYi4uZmJlODkwZCAxMDA2NDQK
-LS0tIGEvaW5jbHVkZS9ncnViL3Rlcm0uaAorKysgYi9pbmNsdWRlL2dydWIvdGVybS5oCkBAIC0z
-OCw2ICszOCw3IEBACiAjaW5jbHVkZSA8Z3J1Yi9lcnIuaD4KICNpbmNsdWRlIDxncnViL3N5bWJv
-bC5oPgogI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4KKyNpbmNsdWRlIDxncnViL2hhbmRsZXIuaD4K
-IAogLyogVGhlc2UgYXJlIHVzZWQgdG8gcmVwcmVzZW50IHRoZSB2YXJpb3VzIGNvbG9yIHN0YXRl
-cyB3ZSB1c2UuICAqLwogdHlwZWRlZiBlbnVtCkBAIC0xMzksNiArMTQwLDkgQEAgZ3J1Yl90ZXJt
-X2NvbG9yX3N0YXRlOwogCiBzdHJ1Y3QgZ3J1Yl90ZXJtX2lucHV0CiB7CisgIC8qIFRoZSBuZXh0
-IHRlcm1pbmFsLiAgKi8KKyAgc3RydWN0IGdydWJfdGVybV9pbnB1dCAqbmV4dDsKKwogICAvKiBU
-aGUgdGVybWluYWwgbmFtZS4gICovCiAgIGNvbnN0IGNoYXIgKm5hbWU7CiAKQEAgLTE1MywxNCAr
-MTU3LDE0IEBAIHN0cnVjdCBncnViX3Rlcm1faW5wdXQKICAgCiAgIC8qIEdldCBhIGNoYXJhY3Rl
-ci4gICovCiAgIGludCAoKmdldGtleSkgKHZvaWQpOwotCi0gIC8qIFRoZSBuZXh0IHRlcm1pbmFs
-LiAgKi8KLSAgc3RydWN0IGdydWJfdGVybV9pbnB1dCAqbmV4dDsKIH07CiB0eXBlZGVmIHN0cnVj
-dCBncnViX3Rlcm1faW5wdXQgKmdydWJfdGVybV9pbnB1dF90OwogCiBzdHJ1Y3QgZ3J1Yl90ZXJt
-X291dHB1dAogeworICAvKiBUaGUgbmV4dCB0ZXJtaW5hbC4gICovCisgIHN0cnVjdCBncnViX3Rl
-cm1fb3V0cHV0ICpuZXh0OworCiAgIC8qIFRoZSB0ZXJtaW5hbCBuYW1lLiAgKi8KICAgY29uc3Qg
-Y2hhciAqbmFtZTsKIApAQCAtMjA4LDI0ICsyMTIsOSBAQCBzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1
-dAogCiAgIC8qIFRoZSBmZWF0dXJlIGZsYWdzIGRlZmluZWQgYWJvdmUuICAqLwogICBncnViX3Vp
-bnQzMl90IGZsYWdzOwotICAKLSAgLyogVGhlIG5leHQgdGVybWluYWwuICAqLwotICBzdHJ1Y3Qg
-Z3J1Yl90ZXJtX291dHB1dCAqbmV4dDsKIH07CiB0eXBlZGVmIHN0cnVjdCBncnViX3Rlcm1fb3V0
-cHV0ICpncnViX3Rlcm1fb3V0cHV0X3Q7CiAKLXZvaWQgRVhQT1JUX0ZVTkMoZ3J1Yl90ZXJtX3Jl
-Z2lzdGVyX2lucHV0KSAoZ3J1Yl90ZXJtX2lucHV0X3QgdGVybSk7Ci12b2lkIEVYUE9SVF9GVU5D
-KGdydWJfdGVybV9yZWdpc3Rlcl9vdXRwdXQpIChncnViX3Rlcm1fb3V0cHV0X3QgdGVybSk7Ci12
-b2lkIEVYUE9SVF9GVU5DKGdydWJfdGVybV91bnJlZ2lzdGVyX2lucHV0KSAoZ3J1Yl90ZXJtX2lu
-cHV0X3QgdGVybSk7Ci12b2lkIEVYUE9SVF9GVU5DKGdydWJfdGVybV91bnJlZ2lzdGVyX291dHB1
-dCkgKGdydWJfdGVybV9vdXRwdXRfdCB0ZXJtKTsKLXZvaWQgRVhQT1JUX0ZVTkMoZ3J1Yl90ZXJt
-X2l0ZXJhdGVfaW5wdXQpIChpbnQgKCpob29rKSAoZ3J1Yl90ZXJtX2lucHV0X3QgdGVybSkpOwot
-dm9pZCBFWFBPUlRfRlVOQyhncnViX3Rlcm1faXRlcmF0ZV9vdXRwdXQpIChpbnQgKCpob29rKSAo
-Z3J1Yl90ZXJtX291dHB1dF90IHRlcm0pKTsKLQotZ3J1Yl9lcnJfdCBFWFBPUlRfRlVOQyhncnVi
-X3Rlcm1fc2V0X2N1cnJlbnRfaW5wdXQpIChncnViX3Rlcm1faW5wdXRfdCB0ZXJtKTsKLWdydWJf
-ZXJyX3QgRVhQT1JUX0ZVTkMoZ3J1Yl90ZXJtX3NldF9jdXJyZW50X291dHB1dCkgKGdydWJfdGVy
-bV9vdXRwdXRfdCB0ZXJtKTsKLWdydWJfdGVybV9pbnB1dF90IEVYUE9SVF9GVU5DKGdydWJfdGVy
-bV9nZXRfY3VycmVudF9pbnB1dCkgKHZvaWQpOwotZ3J1Yl90ZXJtX291dHB1dF90IEVYUE9SVF9G
-VU5DKGdydWJfdGVybV9nZXRfY3VycmVudF9vdXRwdXQpICh2b2lkKTsKLQogdm9pZCBFWFBPUlRf
-RlVOQyhncnViX3B1dGNoYXIpIChpbnQgYyk7CiB2b2lkIEVYUE9SVF9GVU5DKGdydWJfcHV0Y29k
-ZSkgKGdydWJfdWludDMyX3QgY29kZSk7CiBncnViX3NzaXplX3QgRVhQT1JUX0ZVTkMoZ3J1Yl9n
-ZXRjaGFyd2lkdGgpIChncnViX3VpbnQzMl90IGNvZGUpOwpAQCAtMjQ4LDYgKzIzNywxNSBAQCB2
-b2lkIEVYUE9SVF9GVU5DKGdydWJfc2V0X21vcmUpIChpbnQgb25vZmYpOwogLyogRm9yIGNvbnZl
-bmllbmNlLiAgKi8KICNkZWZpbmUgR1JVQl9URVJNX0FTQ0lJX0NIQVIoYykJKChjKSAmIDB4ZmYp
-CiAKK2V4dGVybiBzdHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIEVYUE9SVF9WQVIoZ3J1Yl90ZXJt
-X2lucHV0X2NsYXNzKTsKK2V4dGVybiBzdHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIEVYUE9SVF9W
-QVIoZ3J1Yl90ZXJtX291dHB1dF9jbGFzcyk7CisKKyNkZWZpbmUgZ3J1Yl9jdXJfdGVybV9pbnB1
-dCBcCisgICgoZ3J1Yl90ZXJtX2lucHV0X3QpIGdydWJfdGVybV9pbnB1dF9jbGFzcy5jdXJfaGFu
-ZGxlcikKKworI2RlZmluZSBncnViX2N1cl90ZXJtX291dHB1dCBcCisgICgoZ3J1Yl90ZXJtX291
-dHB1dF90KSBncnViX3Rlcm1fb3V0cHV0X2NsYXNzLmN1cl9oYW5kbGVyKQorCiAjZW5kaWYgLyog
-ISBBU01fRklMRSAqLwogCiAjZW5kaWYgLyogISBHUlVCX1RFUk1fSEVBREVSICovCmRpZmYgLS1n
-aXQgYS9rZXJuL2hhbmRsZXIuYyBiL2tlcm4vaGFuZGxlci5jCm5ldyBmaWxlIG1vZGUgMTAwNjQ0
-CmluZGV4IDAwMDAwMDAuLjIwM2Q3YjAKLS0tIC9kZXYvbnVsbAorKysgYi9rZXJuL2hhbmRsZXIu
-YwpAQCAtMCwwICsxLDg4IEBACisvKiBoYW5kbGVyLmMgLSBncnViIGhhbmRsZXIgZnVuY3Rpb24q
-Lw0KKy8qDQorICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXINCisgKiAgQ29w
-eXJpZ2h0IChDKSAyMDA5ICBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4NCisgKg0KKyAq
-ICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBt
-b2RpZnkNCisgKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMg
-TGljZW5zZSBhcyBwdWJsaXNoZWQgYnkNCisgKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlv
-biwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3INCisgKiAgKGF0IHlvdXIgb3B0
-aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4NCisgKg0KKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGlu
-IHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsDQorICogIGJ1dCBXSVRIT1VUIEFOWSBX
-QVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mDQorICogIE1FUkNI
-QU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGUN
-CisgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4NCisgKg0K
-KyAqICBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQ
-dWJsaWMgTGljZW5zZQ0KKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8aHR0cDov
-L3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uDQorICovDQorDQorI2luY2x1ZGUgPGdydWIvaGFuZGxl
-ci5oPg0KKw0KK3N0YXRpYyBncnViX2xpc3RfdCBncnViX2hhbmRsZXJfY2xhc3NfbGlzdDsNCisN
-Cit2b2lkDQorZ3J1Yl9oYW5kbGVyX2NsYXNzX3JlZ2lzdGVyIChncnViX2hhbmRsZXJfY2xhc3Nf
-dCBjbGFzcykNCit7DQorICBHUlVCX0FTU0VSVF9JU19MSVNUIChncnViX2hhbmRsZXJfY2xhc3Mp
-Ow0KKyAgZ3J1Yl9saXN0X3B1c2ggKCZncnViX2hhbmRsZXJfY2xhc3NfbGlzdCwgY2xhc3MpOw0K
-K30NCisNCit2b2lkDQorZ3J1Yl9oYW5kbGVyX2NsYXNzX3VucmVnaXN0ZXIgKGdydWJfaGFuZGxl
-cl9jbGFzc190IGNsYXNzKQ0KK3sNCisgIGdydWJfbGlzdF9yZW1vdmUgKCZncnViX2hhbmRsZXJf
-Y2xhc3NfbGlzdCwgY2xhc3MpOw0KK30NCisNCit2b2lkDQorZ3J1Yl9oYW5kbGVyX2NsYXNzX2l0
-ZXJhdGUgKGludCAoKmhvb2spIChncnViX2hhbmRsZXJfY2xhc3NfdCBpdGVtKSkNCit7DQorICBn
-cnViX2xpc3RfaXRlcmF0ZSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX2xpc3QsIChncnViX2xpc3RfaG9v
-a190KSBob29rKTsNCit9DQorDQordm9pZA0KK2dydWJfaGFuZGxlcl9yZWdpc3RlciAoZ3J1Yl9o
-YW5kbGVyX2NsYXNzX3QgY2xhc3MsIHZvaWQgKmhhbmRsZXIpDQorew0KKyAgaW50IGZpcnN0X2hh
-bmRsZXIgPSAoY2xhc3MtPmN1cl9oYW5kbGVyID09IDApOw0KKw0KKyAgR1JVQl9BU1NFUlRfSVNf
-TElTVCAoZ3J1Yl9oYW5kbGVyKTsNCisgIGdydWJfbGlzdF9wdXNoICgmY2xhc3MtPmhhbmRsZXJf
-bGlzdCwgaGFuZGxlcik7DQorDQorICBpZiAoZmlyc3RfaGFuZGxlcikNCisgICAgZ3J1Yl9oYW5k
-bGVyX3NldF9jdXJyZW50IChjbGFzcywgaGFuZGxlcik7DQorfQ0KKw0KK3ZvaWQNCitncnViX2hh
-bmRsZXJfdW5yZWdpc3RlciAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsIHZvaWQgKmhhbmRs
-ZXIpDQorew0KKyAgZ3J1Yl9saXN0X3JlbW92ZSAoJmNsYXNzLT5oYW5kbGVyX2xpc3QsIGhhbmRs
-ZXIpOw0KK30NCisNCit2b2lkDQorZ3J1Yl9oYW5kbGVyX2l0ZXJhdGUgKGdydWJfaGFuZGxlcl9j
-bGFzc190IGNsYXNzLCBncnViX2xpc3RfaG9va190IGhvb2spDQorew0KKyAgZ3J1Yl9saXN0X2l0
-ZXJhdGUgKGNsYXNzLT5oYW5kbGVyX2xpc3QsIGhvb2spOw0KK30NCisNCitncnViX2Vycl90DQor
-Z3J1Yl9oYW5kbGVyX3NldF9jdXJyZW50IChncnViX2hhbmRsZXJfY2xhc3NfdCBjbGFzcywgdm9p
-ZCAqaGFuZGxlcikNCit7DQorICBncnViX2hhbmRsZXJfdCBuZXdfaGFuZGxlciA9IGhhbmRsZXI7
-DQorDQorICBpZiAoY2xhc3MtPmN1cl9oYW5kbGVyICYmIGNsYXNzLT5jdXJfaGFuZGxlci0+Zmlu
-aSkNCisgICAgaWYgKChjbGFzcy0+Y3VyX2hhbmRsZXItPmZpbmkpICgpICE9IEdSVUJfRVJSX05P
-TkUpDQorICAgICAgcmV0dXJuIGdydWJfZXJybm87DQorDQorICBpZiAobmV3X2hhbmRsZXItPmlu
-aXQpDQorICAgIGlmICgobmV3X2hhbmRsZXItPmluaXQpICgpICE9IEdSVUJfRVJSX05PTkUpDQor
-ICAgICAgcmV0dXJuIGdydWJfZXJybm87DQorDQorICBjbGFzcy0+Y3VyX2hhbmRsZXIgPSBuZXdf
-aGFuZGxlcjsNCisgIHJldHVybiBHUlVCX0VSUl9OT05FOw0KK30NCisNCit2b2lkICoNCitncnVi
-X2hhbmRsZXJfZ2V0X2N1cnJlbnQgKGdydWJfaGFuZGxlcl9jbGFzc190IGNsYXNzKQ0KK3sNCisg
-IHJldHVybiBjbGFzcy0+Y3VyX2hhbmRsZXI7DQorfQ0KZGlmZiAtLWdpdCBhL2tlcm4vbGlzdC5j
-IGIva2Vybi9saXN0LmMKbmV3IGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMDAwMDAwMC4uY2RlZWVj
-ZgotLS0gL2Rldi9udWxsCisrKyBiL2tlcm4vbGlzdC5jCkBAIC0wLDAgKzEsNjIgQEAKKy8qIGxp
-c3QuYyAtIGdydWIgbGlzdCBmdW5jdGlvbiovDQorLyoNCisgKiAgR1JVQiAgLS0gIEdSYW5kIFVu
-aWZpZWQgQm9vdGxvYWRlcg0KKyAqICBDb3B5cmlnaHQgKEMpIDIwMDkgIEZyZWUgU29mdHdhcmUg
-Rm91bmRhdGlvbiwgSW5jLg0KKyAqDQorICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNh
-biByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeQ0KKyAqICBpdCB1bmRlciB0aGUgdGVybXMg
-b2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQ0KKyAqICB0
-aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNl
-bnNlLCBvcg0KKyAqICAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLg0KKyAqDQor
-ICogIEdSVUIgaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1
-bCwNCisgKiAgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxp
-ZWQgd2FycmFudHkgb2YNCisgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFS
-VElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQ0KKyAqICBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5z
-ZSBmb3IgbW9yZSBkZXRhaWxzLg0KKyAqDQorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBh
-IGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlDQorICogIGFsb25nIHdpdGgg
-R1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3LmdudS5vcmcvbGljZW5zZXMvPi4NCisgKi8N
-CisNCisjaW5jbHVkZSA8Z3J1Yi9saXN0Lmg+DQorDQordm9pZA0KK2dydWJfbGlzdF9wdXNoIChn
-cnViX2xpc3RfdCAqaGVhZCwgdm9pZCAqaXRlbSkNCit7DQorICAoKGdydWJfbGlzdF90KSBpdGVt
-KS0+bmV4dCA9ICpoZWFkOw0KKyAgKmhlYWQgPSBpdGVtOw0KK30NCisNCit2b2lkICoNCitncnVi
-X2xpc3RfcG9wIChncnViX2xpc3RfdCAqaGVhZCkNCit7DQorICBncnViX2xpc3RfdCBpdGVtOw0K
-Kw0KKyAgaXRlbSA9ICpoZWFkOw0KKyAgaWYgKGl0ZW0pDQorICAgICpoZWFkID0gaXRlbS0+bmV4
-dDsNCisNCisgIHJldHVybiBpdGVtOw0KK30NCisNCit2b2lkDQorZ3J1Yl9saXN0X3JlbW92ZSAo
-Z3J1Yl9saXN0X3QgKmhlYWQsIHZvaWQgKml0ZW0pDQorew0KKyAgZ3J1Yl9saXN0X3QgKnAsIHE7
-DQorDQorICBmb3IgKHAgPSBoZWFkLCBxID0gKnA7IHE7IHAgPSAmKHEtPm5leHQpLCBxID0gcS0+
-bmV4dCkNCisgICAgaWYgKHEgPT0gaXRlbSkNCisgICAgICB7DQorCSpwID0gcS0+bmV4dDsNCisJ
-YnJlYWs7DQorICAgICAgfQ0KK30NCisNCit2b2lkDQorZ3J1Yl9saXN0X2l0ZXJhdGUgKGdydWJf
-bGlzdF90IGhlYWQsIGdydWJfbGlzdF9ob29rX3QgaG9vaykNCit7DQorICBncnViX2xpc3RfdCBw
-Ow0KKw0KKyAgZm9yIChwID0gaGVhZDsgcDsgcCA9IHAtPm5leHQpDQorICAgIGlmIChob29rIChw
-KSkNCisgICAgICBicmVhazsNCit9DQpkaWZmIC0tZ2l0IGEva2Vybi9tYWluLmMgYi9rZXJuL21h
-aW4uYwppbmRleCA0MDMwMGIyLi4wMDAzNzRjIDEwMDY0NAotLS0gYS9rZXJuL21haW4uYworKysg
-Yi9rZXJuL21haW4uYwpAQCAtMjcsNiArMjcsNyBAQAogI2luY2x1ZGUgPGdydWIvZGV2aWNlLmg+
-CiAjaW5jbHVkZSA8Z3J1Yi9lbnYuaD4KICNpbmNsdWRlIDxncnViL21tLmg+CisjaW5jbHVkZSA8
-Z3J1Yi9oYW5kbGVyLmg+CiAKIHZvaWQKIGdydWJfbW9kdWxlX2l0ZXJhdGUgKGludCAoKmhvb2sp
-IChzdHJ1Y3QgZ3J1Yl9tb2R1bGVfaGVhZGVyICpoZWFkZXIpKQpAQCAtNjAsNyArNjEsNyBAQCBn
-cnViX2xvYWRfbW9kdWxlcyAodm9pZCkKICAgICB7CiAgICAgICAvKiBOb3QgYW4gRUxGIG1vZHVs
-ZSwgc2tpcC4gICovCiAgICAgICBpZiAoaGVhZGVyLT50eXBlICE9IE9CSl9UWVBFX0VMRikKLSAg
-ICAgICAgcmV0dXJuIDA7CisJcmV0dXJuIDA7CiAKICAgICAgIGlmICghIGdydWJfZGxfbG9hZF9j
-b3JlICgoY2hhciAqKSBoZWFkZXIgKyBzaXplb2YgKHN0cnVjdCBncnViX21vZHVsZV9oZWFkZXIp
-LAogCQkJICAgICAgIChoZWFkZXItPnNpemUgLSBzaXplb2YgKHN0cnVjdCBncnViX21vZHVsZV9o
-ZWFkZXIpKSkpCkBAIC0xMjYsNiArMTI3LDEyIEBAIGdydWJfbG9hZF9ub3JtYWxfbW9kZSAodm9p
-ZCkKIHZvaWQKIGdydWJfbWFpbiAodm9pZCkKIHsKKyAgLyogUmVnaXN0ZXIgaGFuZGxlciBjbGFz
-c2VzLiAgKi8KKyAgR1JVQl9BU1NFUlRfSVNfSEFORExFUihncnViX3Rlcm1faW5wdXQpOworICBH
-UlVCX0FTU0VSVF9JU19IQU5ETEVSKGdydWJfdGVybV9vdXRwdXQpOworICBncnViX2hhbmRsZXJf
-Y2xhc3NfcmVnaXN0ZXIgKCZncnViX3Rlcm1faW5wdXRfY2xhc3MpOworICBncnViX2hhbmRsZXJf
-Y2xhc3NfcmVnaXN0ZXIgKCZncnViX3Rlcm1fb3V0cHV0X2NsYXNzKTsKKwogICAvKiBGaXJzdCBv
-ZiBhbGwsIGluaXRpYWxpemUgdGhlIG1hY2hpbmUuICAqLwogICBncnViX21hY2hpbmVfaW5pdCAo
-KTsKIApkaWZmIC0tZ2l0IGEva2Vybi9taXNjLmMgYi9rZXJuL21pc2MuYwppbmRleCA2NDFiZDdh
-Li45N2E2MWYyIDEwMDY0NAotLS0gYS9rZXJuL21pc2MuYworKysgYi9rZXJuL21pc2MuYwpAQCAt
-MTA2MywxMSArMTA2MywxMSBAQCBncnViX3V0ZjhfdG9fdWNzNCAoZ3J1Yl91aW50MzJfdCAqZGVz
-dCwgZ3J1Yl9zaXplX3QgZGVzdHNpemUsCiB2b2lkCiBncnViX2Fib3J0ICh2b2lkKQogewotICBp
-ZiAoZ3J1Yl90ZXJtX2dldF9jdXJyZW50X291dHB1dCAoKSkKKyAgaWYgKGdydWJfY3VyX3Rlcm1f
-b3V0cHV0KQogICAgIHsKICAgICAgIGdydWJfcHJpbnRmICgiXG5BYm9ydGVkLiIpOwogCi0gICAg
-ICBpZiAoZ3J1Yl90ZXJtX2dldF9jdXJyZW50X2lucHV0ICgpKQorICAgICAgaWYgKGdydWJfY3Vy
-X3Rlcm1faW5wdXQpCiAJewogCSAgZ3J1Yl9wcmludGYgKCIgUHJlc3MgYW55IGtleSB0byBleGl0
-LiIpOwogCSAgZ3J1Yl9nZXRrZXkgKCk7CmRpZmYgLS1naXQgYS9rZXJuL3Rlcm0uYyBiL2tlcm4v
-dGVybS5jCmluZGV4IDhkNWEyM2IuLjUyNGI3OWQgMTAwNjQ0Ci0tLSBhL2tlcm4vdGVybS5jCisr
-KyBiL2tlcm4vdGVybS5jCkBAIC0yMSwxNCArMjEsMTcgQEAKICNpbmNsdWRlIDxncnViL21tLmg+
-CiAjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+CiAjaW5jbHVkZSA8Z3J1Yi9lbnYuaD4KKyNpbmNsdWRl
-IDxncnViL2hhbmRsZXIuaD4KIAotLyogVGhlIGxpc3Qgb2YgdGVybWluYWxzLiAgKi8KLXN0YXRp
-YyBncnViX3Rlcm1faW5wdXRfdCBncnViX3Rlcm1fbGlzdF9pbnB1dDsKLXN0YXRpYyBncnViX3Rl
-cm1fb3V0cHV0X3QgZ3J1Yl90ZXJtX2xpc3Rfb3V0cHV0Oworc3RydWN0IGdydWJfaGFuZGxlcl9j
-bGFzcyBncnViX3Rlcm1faW5wdXRfY2xhc3MgPQorICB7CisgICAgLm5hbWUgPSAiaW5wdXQiCisg
-IH07CiAKLS8qIFRoZSBjdXJyZW50IHRlcm1pbmFsLiAgKi8KLXN0YXRpYyBncnViX3Rlcm1faW5w
-dXRfdCBncnViX2N1cl90ZXJtX2lucHV0Owotc3RhdGljIGdydWJfdGVybV9vdXRwdXRfdCBncnVi
-X2N1cl90ZXJtX291dHB1dDsKK3N0cnVjdCBncnViX2hhbmRsZXJfY2xhc3MgZ3J1Yl90ZXJtX291
-dHB1dF9jbGFzcyA9CisgIHsKKyAgICAubmFtZSA9ICJvdXRwdXQiCisgIH07CiAKIC8qIFRoZSBh
-bW91bnQgb2YgbGluZXMgY291bnRlZCBieSB0aGUgcGFnZXIuICAqLwogc3RhdGljIGludCBncnVi
-X21vcmVfbGluZXM7CkBAIC0zOSwxMTIgKzQyLDYgQEAgc3RhdGljIGludCBncnViX21vcmU7CiAv
-KiBUaGUgY3VycmVudCBjdXJzb3Igc3RhdGUuICAqLwogc3RhdGljIGludCBjdXJzb3Jfc3RhdGUg
-PSAxOwogCi12b2lkCi1ncnViX3Rlcm1fcmVnaXN0ZXJfaW5wdXQgKGdydWJfdGVybV9pbnB1dF90
-IHRlcm0pCi17Ci0gIHRlcm0tPm5leHQgPSBncnViX3Rlcm1fbGlzdF9pbnB1dDsKLSAgZ3J1Yl90
-ZXJtX2xpc3RfaW5wdXQgPSB0ZXJtOwotICBpZiAoISBncnViX2N1cl90ZXJtX2lucHV0KQotICAg
-IGdydWJfdGVybV9zZXRfY3VycmVudF9pbnB1dCAodGVybSk7Ci19Ci0KLXZvaWQKLWdydWJfdGVy
-bV9yZWdpc3Rlcl9vdXRwdXQgKGdydWJfdGVybV9vdXRwdXRfdCB0ZXJtKQotewotICB0ZXJtLT5u
-ZXh0ID0gZ3J1Yl90ZXJtX2xpc3Rfb3V0cHV0OwotICBncnViX3Rlcm1fbGlzdF9vdXRwdXQgPSB0
-ZXJtOwotICBpZiAoISBncnViX2N1cl90ZXJtX291dHB1dCkKLSAgICBncnViX3Rlcm1fc2V0X2N1
-cnJlbnRfb3V0cHV0ICh0ZXJtKTsKLX0KLQotdm9pZAotZ3J1Yl90ZXJtX3VucmVnaXN0ZXJfaW5w
-dXQgKGdydWJfdGVybV9pbnB1dF90IHRlcm0pCi17Ci0gIGdydWJfdGVybV9pbnB1dF90ICpwLCBx
-OwotICAKLSAgZm9yIChwID0gJmdydWJfdGVybV9saXN0X2lucHV0LCBxID0gKnA7IHE7IHAgPSAm
-KHEtPm5leHQpLCBxID0gcS0+bmV4dCkKLSAgICBpZiAocSA9PSB0ZXJtKQotICAgICAgewotICAg
-ICAgICAqcCA9IHEtPm5leHQ7Ci0JYnJlYWs7Ci0gICAgICB9Ci19Ci0KLXZvaWQKLWdydWJfdGVy
-bV91bnJlZ2lzdGVyX291dHB1dCAoZ3J1Yl90ZXJtX291dHB1dF90IHRlcm0pCi17Ci0gIGdydWJf
-dGVybV9vdXRwdXRfdCAqcCwgcTsKLSAgCi0gIGZvciAocCA9ICZncnViX3Rlcm1fbGlzdF9vdXRw
-dXQsIHEgPSAqcDsgcTsgcCA9ICYocS0+bmV4dCksIHEgPSBxLT5uZXh0KQotICAgIGlmIChxID09
-IHRlcm0pCi0gICAgICB7Ci0gICAgICAgICpwID0gcS0+bmV4dDsKLQlicmVhazsKLSAgICAgIH0K
-LX0KLQotdm9pZAotZ3J1Yl90ZXJtX2l0ZXJhdGVfaW5wdXQgKGludCAoKmhvb2spIChncnViX3Rl
-cm1faW5wdXRfdCB0ZXJtKSkKLXsKLSAgZ3J1Yl90ZXJtX2lucHV0X3QgcDsKLSAgCi0gIGZvciAo
-cCA9IGdydWJfdGVybV9saXN0X2lucHV0OyBwOyBwID0gcC0+bmV4dCkKLSAgICBpZiAoaG9vayAo
-cCkpCi0gICAgICBicmVhazsKLX0KLQotdm9pZAotZ3J1Yl90ZXJtX2l0ZXJhdGVfb3V0cHV0IChp
-bnQgKCpob29rKSAoZ3J1Yl90ZXJtX291dHB1dF90IHRlcm0pKQotewotICBncnViX3Rlcm1fb3V0
-cHV0X3QgcDsKLSAgCi0gIGZvciAocCA9IGdydWJfdGVybV9saXN0X291dHB1dDsgcDsgcCA9IHAt
-Pm5leHQpCi0gICAgaWYgKGhvb2sgKHApKQotICAgICAgYnJlYWs7Ci19Ci0KLWdydWJfZXJyX3QK
-LWdydWJfdGVybV9zZXRfY3VycmVudF9pbnB1dCAoZ3J1Yl90ZXJtX2lucHV0X3QgdGVybSkKLXsK
-LSAgaWYgKGdydWJfY3VyX3Rlcm1faW5wdXQgJiYgZ3J1Yl9jdXJfdGVybV9pbnB1dC0+ZmluaSkK
-LSAgICBpZiAoKGdydWJfY3VyX3Rlcm1faW5wdXQtPmZpbmkpICgpICE9IEdSVUJfRVJSX05PTkUp
-Ci0gICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKLQotICBpZiAodGVybS0+aW5pdCkKLSAgICBpZiAo
-KHRlcm0tPmluaXQpICgpICE9IEdSVUJfRVJSX05PTkUpCi0gICAgICByZXR1cm4gZ3J1Yl9lcnJu
-bzsKLSAgCi0gIGdydWJfY3VyX3Rlcm1faW5wdXQgPSB0ZXJtOwotICByZXR1cm4gR1JVQl9FUlJf
-Tk9ORTsKLX0KLQotZ3J1Yl9lcnJfdAotZ3J1Yl90ZXJtX3NldF9jdXJyZW50X291dHB1dCAoZ3J1
-Yl90ZXJtX291dHB1dF90IHRlcm0pCi17Ci0gIGlmIChncnViX2N1cl90ZXJtX291dHB1dCAmJiBn
-cnViX2N1cl90ZXJtX291dHB1dC0+ZmluaSkKLSAgICBpZiAoKGdydWJfY3VyX3Rlcm1fb3V0cHV0
-LT5maW5pKSAoKSAhPSBHUlVCX0VSUl9OT05FKQotICAgICAgcmV0dXJuIGdydWJfZXJybm87Ci0K
-LSAgaWYgKHRlcm0tPmluaXQpCi0gICAgaWYgKCh0ZXJtLT5pbml0KSAoKSAhPSBHUlVCX0VSUl9O
-T05FKQotICAgICAgcmV0dXJuIGdydWJfZXJybm87Ci0gIAotICBncnViX2N1cl90ZXJtX291dHB1
-dCA9IHRlcm07Ci0gIHJldHVybiBHUlVCX0VSUl9OT05FOwotfQotCi1ncnViX3Rlcm1faW5wdXRf
-dAotZ3J1Yl90ZXJtX2dldF9jdXJyZW50X2lucHV0ICh2b2lkKQotewotICByZXR1cm4gZ3J1Yl9j
-dXJfdGVybV9pbnB1dDsKLX0KLQotZ3J1Yl90ZXJtX291dHB1dF90Ci1ncnViX3Rlcm1fZ2V0X2N1
-cnJlbnRfb3V0cHV0ICh2b2lkKQotewotICByZXR1cm4gZ3J1Yl9jdXJfdGVybV9vdXRwdXQ7Ci19
-Ci0KIC8qIFB1dCBhIFVuaWNvZGUgY2hhcmFjdGVyLiAgKi8KIHZvaWQKIGdydWJfcHV0Y29kZSAo
-Z3J1Yl91aW50MzJfdCBjb2RlKQpkaWZmIC0tZ2l0IGEvdGVybS9lZmkvY29uc29sZS5jIGIvdGVy
-bS9lZmkvY29uc29sZS5jCmluZGV4IDBiZjI0NDkuLjA5NzRmZGYgMTAwNjQ0Ci0tLSBhL3Rlcm0v
-ZWZpL2NvbnNvbGUuYworKysgYi90ZXJtL2VmaS9jb25zb2xlLmMKQEAgLTM2NiwxMyArMzY2LDEz
-IEBAIGdydWJfY29uc29sZV9pbml0ICh2b2lkKQogICAgICAgcmV0dXJuOwogICAgIH0KIAotICBn
-cnViX3Rlcm1fcmVnaXN0ZXJfaW5wdXQgKCZncnViX2NvbnNvbGVfdGVybV9pbnB1dCk7Ci0gIGdy
-dWJfdGVybV9yZWdpc3Rlcl9vdXRwdXQgKCZncnViX2NvbnNvbGVfdGVybV9vdXRwdXQpOworICBn
-cnViX2hhbmRsZXJfcmVnaXN0ZXIgKCZncnViX3Rlcm1fb3V0cHV0X2NsYXNzLCAmZ3J1Yl9jb25z
-b2xlX3Rlcm1fb3V0cHV0KTsKKyAgZ3J1Yl9oYW5kbGVyX3JlZ2lzdGVyICgmZ3J1Yl90ZXJtX2lu
-cHV0X2NsYXNzLCAmZ3J1Yl9jb25zb2xlX3Rlcm1faW5wdXQpOwogfQogCiB2b2lkCiBncnViX2Nv
-bnNvbGVfZmluaSAodm9pZCkKIHsKLSAgZ3J1Yl90ZXJtX3VucmVnaXN0ZXJfaW5wdXQgKCZncnVi
-X2NvbnNvbGVfdGVybV9pbnB1dCk7Ci0gIGdydWJfdGVybV91bnJlZ2lzdGVyX291dHB1dCAoJmdy
-dWJfY29uc29sZV90ZXJtX291dHB1dCk7CisgIGdydWJfaGFuZGxlcl91bnJlZ2lzdGVyICgmZ3J1
-Yl90ZXJtX2lucHV0X2NsYXNzLCAmZ3J1Yl9jb25zb2xlX3Rlcm1faW5wdXQpOworICBncnViX2hh
-bmRsZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9vdXRwdXRfY2xhc3MsICZncnViX2NvbnNvbGVf
-dGVybV9vdXRwdXQpOwogfQpkaWZmIC0tZ2l0IGEvdGVybS9nZnh0ZXJtLmMgYi90ZXJtL2dmeHRl
-cm0uYwppbmRleCBhYmIxYjllLi5hZDJlZGVjIDEwMDY0NAotLS0gYS90ZXJtL2dmeHRlcm0uYwor
-KysgYi90ZXJtL2dmeHRlcm0uYwpAQCAtMTE2NCw3ICsxMTY0LDcgQEAgc3RhdGljIHN0cnVjdCBn
-cnViX3Rlcm1fb3V0cHV0IGdydWJfdmlkZW9fdGVybSA9CiBHUlVCX01PRF9JTklUKHRlcm1fZ2Z4
-dGVybSkKIHsKICAgbXlfbW9kID0gbW9kOwotICBncnViX3Rlcm1fcmVnaXN0ZXJfb3V0cHV0ICgm
-Z3J1Yl92aWRlb190ZXJtKTsKKyAgZ3J1Yl9oYW5kbGVyX3JlZ2lzdGVyICgmZ3J1Yl90ZXJtX291
-dHB1dF9jbGFzcywgJmdydWJfdmlkZW9fdGVybSk7CiAKICAgZ3J1Yl9yZWdpc3Rlcl9jb21tYW5k
-ICgiYmFja2dyb3VuZF9pbWFnZSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9nZnh0
-ZXJtX2JhY2tncm91bmRfaW1hZ2VfY21kLApAQCAtMTE3Nyw1ICsxMTc3LDUgQEAgR1JVQl9NT0Rf
-SU5JVCh0ZXJtX2dmeHRlcm0pCiBHUlVCX01PRF9GSU5JKHRlcm1fZ2Z4dGVybSkKIHsKICAgZ3J1
-Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKCJiZ2ltYWdlIik7Ci0gIGdydWJfdGVybV91bnJlZ2lzdGVy
-X291dHB1dCAoJmdydWJfdmlkZW9fdGVybSk7CisgIGdydWJfaGFuZGxlcl91bnJlZ2lzdGVyICgm
-Z3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfdmlkZW9fdGVybSk7CiB9CmRpZmYgLS1naXQg
-YS90ZXJtL2kzODYvcGMvYXRfa2V5Ym9hcmQuYyBiL3Rlcm0vaTM4Ni9wYy9hdF9rZXlib2FyZC5j
-CmluZGV4IGZmNTI0NmQuLjViNjczMDMgMTAwNjQ0Ci0tLSBhL3Rlcm0vaTM4Ni9wYy9hdF9rZXli
-b2FyZC5jCisrKyBiL3Rlcm0vaTM4Ni9wYy9hdF9rZXlib2FyZC5jCkBAIC0yMjYsMTAgKzIyNiwx
-MCBAQCBzdGF0aWMgc3RydWN0IGdydWJfdGVybV9pbnB1dCBncnViX2F0X2tleWJvYXJkX3Rlcm0g
-PQogCiBHUlVCX01PRF9JTklUKGF0X2tleWJvYXJkKQogewotICBncnViX3Rlcm1fcmVnaXN0ZXJf
-aW5wdXQgKCZncnViX2F0X2tleWJvYXJkX3Rlcm0pOworICBncnViX2hhbmRsZXJfcmVnaXN0ZXIg
-KCZncnViX3Rlcm1faW5wdXRfY2xhc3MsICZncnViX2F0X2tleWJvYXJkX3Rlcm0pOwogfQogCiBH
-UlVCX01PRF9GSU5JKGF0X2tleWJvYXJkKQogewotICBncnViX3Rlcm1fdW5yZWdpc3Rlcl9pbnB1
-dCAoJmdydWJfYXRfa2V5Ym9hcmRfdGVybSk7CisgIGdydWJfaGFuZGxlcl91bnJlZ2lzdGVyICgm
-Z3J1Yl90ZXJtX2lucHV0X2NsYXNzLCAmZ3J1Yl9hdF9rZXlib2FyZF90ZXJtKTsKIH0KZGlmZiAt
-LWdpdCBhL3Rlcm0vaTM4Ni9wYy9jb25zb2xlLmMgYi90ZXJtL2kzODYvcGMvY29uc29sZS5jCmlu
-ZGV4IDZjNmJlNDYuLjU3NjlmZDggMTAwNjQ0Ci0tLSBhL3Rlcm0vaTM4Ni9wYy9jb25zb2xlLmMK
-KysrIGIvdGVybS9pMzg2L3BjL2NvbnNvbGUuYwpAQCAtNDYsOCArNDYsOCBAQCBzdGF0aWMgc3Ry
-dWN0IGdydWJfdGVybV9vdXRwdXQgZ3J1Yl9jb25zb2xlX3Rlcm1fb3V0cHV0ID0KIHZvaWQKIGdy
-dWJfY29uc29sZV9pbml0ICh2b2lkKQogewotICBncnViX3Rlcm1fcmVnaXN0ZXJfb3V0cHV0ICgm
-Z3J1Yl9jb25zb2xlX3Rlcm1fb3V0cHV0KTsKLSAgZ3J1Yl90ZXJtX3JlZ2lzdGVyX2lucHV0ICgm
-Z3J1Yl9jb25zb2xlX3Rlcm1faW5wdXQpOworICBncnViX2hhbmRsZXJfcmVnaXN0ZXIgKCZncnVi
-X3Rlcm1fb3V0cHV0X2NsYXNzLCAmZ3J1Yl9jb25zb2xlX3Rlcm1fb3V0cHV0KTsKKyAgZ3J1Yl9o
-YW5kbGVyX3JlZ2lzdGVyICgmZ3J1Yl90ZXJtX2lucHV0X2NsYXNzLCAmZ3J1Yl9jb25zb2xlX3Rl
-cm1faW5wdXQpOwogfQogCiB2b2lkCkBAIC01NSw4ICs1NSw4IEBAIGdydWJfY29uc29sZV9maW5p
-ICh2b2lkKQogewogICAvKiBUaGlzIGlzIHRvIG1ha2Ugc3VyZSB0aGUgY29uc29sZSBpcyByZXN0
-b3JlZCB0byB0ZXh0IG1vZGUgYmVmb3JlCiAgICAgIHdlIGJvb3QuICAqLwotICBncnViX3Rlcm1f
-c2V0X2N1cnJlbnRfb3V0cHV0ICgmZ3J1Yl9jb25zb2xlX3Rlcm1fb3V0cHV0KTsKKyAgZ3J1Yl9o
-YW5kbGVyX3NldF9jdXJyZW50ICgmZ3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfY29uc29s
-ZV90ZXJtX291dHB1dCk7CiAKLSAgZ3J1Yl90ZXJtX3VucmVnaXN0ZXJfaW5wdXQgKCZncnViX2Nv
-bnNvbGVfdGVybV9pbnB1dCk7Ci0gIGdydWJfdGVybV91bnJlZ2lzdGVyX291dHB1dCAoJmdydWJf
-Y29uc29sZV90ZXJtX291dHB1dCk7CisgIGdydWJfaGFuZGxlcl91bnJlZ2lzdGVyICgmZ3J1Yl90
-ZXJtX2lucHV0X2NsYXNzLCAmZ3J1Yl9jb25zb2xlX3Rlcm1faW5wdXQpOworICBncnViX2hhbmRs
-ZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9vdXRwdXRfY2xhc3MsICZncnViX2NvbnNvbGVfdGVy
-bV9vdXRwdXQpOwogfQpkaWZmIC0tZ2l0IGEvdGVybS9pMzg2L3BjL3NlcmlhbC5jIGIvdGVybS9p
-Mzg2L3BjL3NlcmlhbC5jCmluZGV4IDAzYTQ2YmEuLjUzNjgxODggMTAwNjQ0Ci0tLSBhL3Rlcm0v
-aTM4Ni9wYy9zZXJpYWwuYworKysgYi90ZXJtL2kzODYvcGMvc2VyaWFsLmMKQEAgLTU3Nyw4ICs1
-NzcsOCBAQCBncnViX2NtZF9zZXJpYWwgKHN0cnVjdCBncnViX2FyZ19saXN0ICpzdGF0ZSwKICAg
-ICAgIC8qIFJlZ2lzdGVyIHRlcm1pbmFsIGlmIG5vdCB5ZXQgcmVnaXN0ZXJlZC4gICovCiAgICAg
-ICBpZiAocmVnaXN0ZXJlZCA9PSAwKQogCXsKLQkgIGdydWJfdGVybV9yZWdpc3Rlcl9pbnB1dCAo
-JmdydWJfc2VyaWFsX3Rlcm1faW5wdXQpOwotCSAgZ3J1Yl90ZXJtX3JlZ2lzdGVyX291dHB1dCAo
-JmdydWJfc2VyaWFsX3Rlcm1fb3V0cHV0KTsKKwkgIGdydWJfaGFuZGxlcl9yZWdpc3RlciAoJmdy
-dWJfdGVybV9pbnB1dF9jbGFzcywgJmdydWJfc2VyaWFsX3Rlcm1faW5wdXQpOworCSAgZ3J1Yl9o
-YW5kbGVyX3JlZ2lzdGVyICgmZ3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfc2VyaWFsX3Rl
-cm1fb3V0cHV0KTsKIAkgIHJlZ2lzdGVyZWQgPSAxOwogCX0KICAgICB9CkBAIC01OTMsOCArNTkz
-LDggQEAgZ3J1Yl9jbWRfc2VyaWFsIChzdHJ1Y3QgZ3J1Yl9hcmdfbGlzdCAqc3RhdGUsCiAJICBp
-ZiAoc2VyaWFsX2h3X2luaXQgKCkgIT0gR1JVQl9FUlJfTk9ORSkKIAkgICAgewogCSAgICAgIC8q
-IElmIHVuYWJsZSB0byByZXN0b3JlIHNldHRpbmdzLCB1bnJlZ2lzdGVyIHRlcm1pbmFsLiAgKi8K
-LQkgICAgICBncnViX3Rlcm1fdW5yZWdpc3Rlcl9pbnB1dCAoJmdydWJfc2VyaWFsX3Rlcm1faW5w
-dXQpOwotCSAgICAgIGdydWJfdGVybV91bnJlZ2lzdGVyX291dHB1dCAoJmdydWJfc2VyaWFsX3Rl
-cm1fb3V0cHV0KTsKKwkgICAgICBncnViX2hhbmRsZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9p
-bnB1dF9jbGFzcywgJmdydWJfc2VyaWFsX3Rlcm1faW5wdXQpOworCSAgICAgIGdydWJfaGFuZGxl
-cl91bnJlZ2lzdGVyICgmZ3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfc2VyaWFsX3Rlcm1f
-b3V0cHV0KTsKIAkgICAgICByZWdpc3RlcmVkID0gMDsKIAkgICAgfQogCX0KQEAgLTYyMSw3ICs2
-MjEsNyBAQCBHUlVCX01PRF9GSU5JKHNlcmlhbCkKICAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQg
-KCJzZXJpYWwiKTsKICAgaWYgKHJlZ2lzdGVyZWQgPT0gMSkJCS8qIFVucmVnaXN0ZXIgdGVybWlu
-YWwgb25seSBpZiByZWdpc3RlcmVkLiAqLwogICAgIHsKLSAgICAgIGdydWJfdGVybV91bnJlZ2lz
-dGVyX2lucHV0ICgmZ3J1Yl9zZXJpYWxfdGVybV9pbnB1dCk7Ci0gICAgICBncnViX3Rlcm1fdW5y
-ZWdpc3Rlcl9vdXRwdXQgKCZncnViX3NlcmlhbF90ZXJtX291dHB1dCk7CisgICAgICBncnViX2hh
-bmRsZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9pbnB1dF9jbGFzcywgJmdydWJfc2VyaWFsX3Rl
-cm1faW5wdXQpOworICAgICAgZ3J1Yl9oYW5kbGVyX3VucmVnaXN0ZXIgKCZncnViX3Rlcm1fb3V0
-cHV0X2NsYXNzLCAmZ3J1Yl9zZXJpYWxfdGVybV9vdXRwdXQpOwogICAgIH0KIH0KZGlmZiAtLWdp
-dCBhL3Rlcm0vaTM4Ni9wYy92Z2EuYyBiL3Rlcm0vaTM4Ni9wYy92Z2EuYwppbmRleCBkMzJjODZl
-Li4yZjIyYzVkIDEwMDY0NAotLS0gYS90ZXJtL2kzODYvcGMvdmdhLmMKKysrIGIvdGVybS9pMzg2
-L3BjL3ZnYS5jCkBAIC01MTAsMTAgKzUxMCwxMCBAQCBHUlVCX01PRF9JTklUKHZnYSkKICNpZm5k
-ZWYgR1JVQl9VVElMCiAgIG15X21vZCA9IG1vZDsKICNlbmRpZgotICBncnViX3Rlcm1fcmVnaXN0
-ZXJfb3V0cHV0ICgmZ3J1Yl92Z2FfdGVybSk7CisgIGdydWJfaGFuZGxlcl9yZWdpc3RlciAoJmdy
-dWJfdGVybV9vdXRwdXRfY2xhc3MsICZncnViX3ZnYV90ZXJtKTsKIH0KIAogR1JVQl9NT0RfRklO
-SSh2Z2EpCiB7Ci0gIGdydWJfdGVybV91bnJlZ2lzdGVyX291dHB1dCAoJmdydWJfdmdhX3Rlcm0p
-OworICBncnViX2hhbmRsZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9vdXRwdXRfY2xhc3MsICZn
-cnViX3ZnYV90ZXJtKTsKIH0KZGlmZiAtLWdpdCBhL3Rlcm0vaTM4Ni9wYy92Z2FfdGV4dC5jIGIv
-dGVybS9pMzg2L3BjL3ZnYV90ZXh0LmMKaW5kZXggZTA2N2VkNi4uYzI5MmNkNSAxMDA2NDQKLS0t
-IGEvdGVybS9pMzg2L3BjL3ZnYV90ZXh0LmMKKysrIGIvdGVybS9pMzg2L3BjL3ZnYV90ZXh0LmMK
-QEAgLTE2OCwxMCArMTY4LDEwIEBAIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dCBncnVi
-X3ZnYV90ZXh0X3Rlcm0gPQogCiBHUlVCX01PRF9JTklUKHZnYV90ZXh0KQogewotICBncnViX3Rl
-cm1fcmVnaXN0ZXJfb3V0cHV0ICgmZ3J1Yl92Z2FfdGV4dF90ZXJtKTsKKyAgZ3J1Yl9oYW5kbGVy
-X3JlZ2lzdGVyICgmZ3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfdmdhX3RleHRfdGVybSk7
-CiB9CiAKIEdSVUJfTU9EX0ZJTkkodmdhX3RleHQpCiB7Ci0gIGdydWJfdGVybV91bnJlZ2lzdGVy
-X291dHB1dCAoJmdydWJfdmdhX3RleHRfdGVybSk7CisgIGdydWJfaGFuZGxlcl91bnJlZ2lzdGVy
-ICgmZ3J1Yl90ZXJtX291dHB1dF9jbGFzcywgJmdydWJfdmdhX3RleHRfdGVybSk7CiB9CmRpZmYg
-LS1naXQgYS90ZXJtL2llZWUxMjc1L29mY29uc29sZS5jIGIvdGVybS9pZWVlMTI3NS9vZmNvbnNv
-bGUuYwppbmRleCA3MGZkYTlhLi41NGJjMmNjIDEwMDY0NAotLS0gYS90ZXJtL2llZWUxMjc1L29m
-Y29uc29sZS5jCisrKyBiL3Rlcm0vaWVlZTEyNzUvb2Zjb25zb2xlLmMKQEAgLTQyMCwxMyArNDIw
-LDEzIEBAIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dCBncnViX29mY29uc29sZV90ZXJt
-X291dHB1dCA9CiB2b2lkCiBncnViX2NvbnNvbGVfaW5pdCAodm9pZCkKIHsKLSAgZ3J1Yl90ZXJt
-X3JlZ2lzdGVyX2lucHV0ICgmZ3J1Yl9vZmNvbnNvbGVfdGVybV9pbnB1dCk7Ci0gIGdydWJfdGVy
-bV9yZWdpc3Rlcl9vdXRwdXQgKCZncnViX29mY29uc29sZV90ZXJtX291dHB1dCk7CisgIGdydWJf
-aGFuZGxlcl9yZWdpc3RlciAoJmdydWJfdGVybV9vdXRwdXRfY2xhc3MsICZncnViX29mY29uc29s
-ZV90ZXJtX291dHB1dCk7CisgIGdydWJfaGFuZGxlcl9yZWdpc3RlciAoJmdydWJfdGVybV9pbnB1
-dF9jbGFzcywgJmdydWJfb2Zjb25zb2xlX3Rlcm1faW5wdXQpOwogfQogCiB2b2lkCiBncnViX2Nv
-bnNvbGVfZmluaSAodm9pZCkKIHsKLSAgZ3J1Yl90ZXJtX3VucmVnaXN0ZXJfaW5wdXQgKCZncnVi
-X29mY29uc29sZV90ZXJtX2lucHV0KTsKLSAgZ3J1Yl90ZXJtX3VucmVnaXN0ZXJfb3V0cHV0ICgm
-Z3J1Yl9vZmNvbnNvbGVfdGVybV9vdXRwdXQpOworICBncnViX2hhbmRsZXJfdW5yZWdpc3RlciAo
-JmdydWJfdGVybV9pbnB1dF9jbGFzcywgJmdydWJfb2Zjb25zb2xlX3Rlcm1faW5wdXQpOworICBn
-cnViX2hhbmRsZXJfdW5yZWdpc3RlciAoJmdydWJfdGVybV9vdXRwdXRfY2xhc3MsICZncnViX29m
-Y29uc29sZV90ZXJtX291dHB1dCk7CiB9CmRpZmYgLS1naXQgYS91dGlsL2dydWItZWRpdGVudi5j
-IGIvdXRpbC9ncnViLWVkaXRlbnYuYwppbmRleCA0NzVkMTJkLi4xOGY1NzI1IDEwMDY0NAotLS0g
-YS91dGlsL2dydWItZWRpdGVudi5jCisrKyBiL3V0aWwvZ3J1Yi1lZGl0ZW52LmMKQEAgLTIxLDYg
-KzIxLDcgQEAKICNpbmNsdWRlIDxncnViL3R5cGVzLmg+CiAjaW5jbHVkZSA8Z3J1Yi91dGlsL21p
-c2MuaD4KICNpbmNsdWRlIDxncnViL2xpYi9lbnZibGsuaD4KKyNpbmNsdWRlIDxncnViL3Rlcm0u
-aD4KIAogI2luY2x1ZGUgPHN0ZGlvLmg+CiAjaW5jbHVkZSA8dW5pc3RkLmg+CkBAIC0yOCw2ICsy
-OSw5IEBACiAjaW5jbHVkZSA8c3RkbGliLmg+CiAjaW5jbHVkZSA8Z2V0b3B0Lmg+CiAKK3N0cnVj
-dCBncnViX2hhbmRsZXJfY2xhc3MgZ3J1Yl90ZXJtX2lucHV0X2NsYXNzOworc3RydWN0IGdydWJf
-aGFuZGxlcl9jbGFzcyBncnViX3Rlcm1fb3V0cHV0X2NsYXNzOworCiB2b2lkCiBncnViX3B1dGNo
-YXIgKGludCBjKQogewpAQCAtNDAsMTggKzQ0LDYgQEAgZ3J1Yl9yZWZyZXNoICh2b2lkKQogICBm
-Zmx1c2ggKHN0ZG91dCk7CiB9CiAKLXZvaWQgKgotZ3J1Yl90ZXJtX2dldF9jdXJyZW50X2lucHV0
-ICh2b2lkKQotewotICByZXR1cm4gMDsKLX0KLQotdm9pZCAqCi1ncnViX3Rlcm1fZ2V0X2N1cnJl
-bnRfb3V0cHV0ICh2b2lkKQotewotICByZXR1cm4gMDsKLX0KLQogaW50CiBncnViX2dldGtleSAo
-dm9pZCkKIHsKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1mc3Rlc3QuYyBiL3V0aWwvZ3J1Yi1mc3Rl
-c3QuYwppbmRleCBjYTI1NDI1Li43MjA3MzRhIDEwMDY0NAotLS0gYS91dGlsL2dydWItZnN0ZXN0
-LmMKKysrIGIvdXRpbC9ncnViLWZzdGVzdC5jCkBAIC00MSw2ICs0MSw5IEBACiAjaW5jbHVkZSA8
-c3RkbGliLmg+CiAjaW5jbHVkZSA8Z2V0b3B0Lmg+CiAKK3N0cnVjdCBncnViX2hhbmRsZXJfY2xh
-c3MgZ3J1Yl90ZXJtX2lucHV0X2NsYXNzOworc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyBncnVi
-X3Rlcm1fb3V0cHV0X2NsYXNzOworCiB2b2lkCiBncnViX3B1dGNoYXIgKGludCBjKQogewpAQCAt
-NTMsMTggKzU2LDYgQEAgZ3J1Yl9nZXRrZXkgKHZvaWQpCiAgIHJldHVybiAtMTsKIH0KIAotZ3J1
-Yl90ZXJtX2lucHV0X3QKLWdydWJfdGVybV9nZXRfY3VycmVudF9pbnB1dCAodm9pZCkKLXsKLSAg
-cmV0dXJuIDA7Ci19Ci0KLWdydWJfdGVybV9vdXRwdXRfdAotZ3J1Yl90ZXJtX2dldF9jdXJyZW50
-X291dHB1dCAodm9pZCkKLXsKLSAgcmV0dXJuIDA7Ci19Ci0KIHZvaWQKIGdydWJfcmVmcmVzaCAo
-dm9pZCkKIHsKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1wcm9iZS5jIGIvdXRpbC9ncnViLXByb2Jl
-LmMKaW5kZXggNDAyYjc1OC4uZDJiNTEyOCAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLXByb2JlLmMK
-KysrIGIvdXRpbC9ncnViLXByb2JlLmMKQEAgLTU0LDYgKzU0LDkgQEAgZW51bSB7CiBpbnQgcHJp
-bnQgPSBQUklOVF9GUzsKIHN0YXRpYyB1bnNpZ25lZCBpbnQgYXJndW1lbnRfaXNfZGV2aWNlID0g
-MDsKIAorc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyBncnViX3Rlcm1faW5wdXRfY2xhc3M7Citz
-dHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIGdydWJfdGVybV9vdXRwdXRfY2xhc3M7CisKIHZvaWQK
-IGdydWJfcHV0Y2hhciAoaW50IGMpCiB7CkBAIC02NiwxOCArNjksNiBAQCBncnViX2dldGtleSAo
-dm9pZCkKICAgcmV0dXJuIC0xOwogfQogCi1ncnViX3Rlcm1faW5wdXRfdAotZ3J1Yl90ZXJtX2dl
-dF9jdXJyZW50X2lucHV0ICh2b2lkKQotewotICByZXR1cm4gMDsKLX0KLQotZ3J1Yl90ZXJtX291
-dHB1dF90Ci1ncnViX3Rlcm1fZ2V0X2N1cnJlbnRfb3V0cHV0ICh2b2lkKQotewotICByZXR1cm4g
-MDsKLX0KLQogdm9pZAogZ3J1Yl9yZWZyZXNoICh2b2lkKQogewpkaWZmIC0tZ2l0IGEvdXRpbC9p
-Mzg2L3BjL2dydWItc2V0dXAuYyBiL3V0aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMKaW5kZXggY2Ni
-YjQ2NS4uM2I4ZjQ0NiAxMDA2NDQKLS0tIGEvdXRpbC9pMzg2L3BjL2dydWItc2V0dXAuYworKysg
-Yi91dGlsL2kzODYvcGMvZ3J1Yi1zZXR1cC5jCkBAIC02Miw2ICs2Miw5IEBAIHN0cnVjdCBib290
-X2Jsb2NrbGlzdAogICBncnViX3VpbnQxNl90IHNlZ21lbnQ7CiB9IF9fYXR0cmlidXRlX18gKChw
-YWNrZWQpKTsKIAorc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyBncnViX3Rlcm1faW5wdXRfY2xh
-c3M7CitzdHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIGdydWJfdGVybV9vdXRwdXRfY2xhc3M7CisK
-IHZvaWQKIGdydWJfcHV0Y2hhciAoaW50IGMpCiB7CkBAIC03NCwxOCArNzcsNiBAQCBncnViX2dl
-dGtleSAodm9pZCkKICAgcmV0dXJuIC0xOwogfQogCi1ncnViX3Rlcm1faW5wdXRfdAotZ3J1Yl90
-ZXJtX2dldF9jdXJyZW50X2lucHV0ICh2b2lkKQotewotICByZXR1cm4gMDsKLX0KLQotZ3J1Yl90
-ZXJtX291dHB1dF90Ci1ncnViX3Rlcm1fZ2V0X2N1cnJlbnRfb3V0cHV0ICh2b2lkKQotewotICBy
-ZXR1cm4gMDsKLX0KLQogdm9pZAogZ3J1Yl9yZWZyZXNoICh2b2lkKQogewo=
---001485f4225e77ecfc0462b77cc1--
+--------------030905070100000402000401--
 
 
