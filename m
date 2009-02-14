@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LY4Ke-0000YY-UI
-	for mharc-grub-devel@gnu.org; Fri, 13 Feb 2009 15:08:16 -0500
+	id 1LYLH8-0003Ps-9D
+	for mharc-grub-devel@gnu.org; Sat, 14 Feb 2009 09:13:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LY4Kb-0000XT-TF
-	for grub-devel@gnu.org; Fri, 13 Feb 2009 15:08:13 -0500
+	id 1LYLH5-0003PB-Fs
+	for grub-devel@gnu.org; Sat, 14 Feb 2009 09:13:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LY4Ka-0000XE-Ac
-	for grub-devel@gnu.org; Fri, 13 Feb 2009 15:08:13 -0500
-Received: from [199.232.76.173] (port=47593 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LY4Ka-0000XB-5s
-	for grub-devel@gnu.org; Fri, 13 Feb 2009 15:08:12 -0500
-Received: from gateway15.websitewelcome.com ([69.56.160.12]:55947)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LY4KZ-0000KC-Ab
-	for grub-devel@gnu.org; Fri, 13 Feb 2009 15:08:11 -0500
-Received: (qmail 5026 invoked from network); 13 Feb 2009 20:25:18 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway15.websitewelcome.com with SMTP; 13 Feb 2009 20:25:18 -0000
-Received: from [67.185.177.95] (port=53084 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1LY4KR-0000rA-49
-	for grub-devel@gnu.org; Fri, 13 Feb 2009 14:08:03 -0600
-Date: Fri, 13 Feb 2009 12:08:03 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20090213120803.31005090@gibibit.com>
-In-Reply-To: <20090205094004.0ee4b7d8@gibibit.com>
-References: <20090131115743.34bb6762@gibibit.com> <4984BDC7.60707@nic.fi>
-	<20090205094004.0ee4b7d8@gibibit.com>
-X-Mailer: Claws Mail 3.7.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/8yMBBe3d4RIqofYnjI=2y7Y";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
+	id 1LYLH3-0003Ov-Hq
+	for grub-devel@gnu.org; Sat, 14 Feb 2009 09:13:42 -0500
+Received: from [199.232.76.173] (port=43471 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LYLH3-0003Os-Eh
+	for grub-devel@gnu.org; Sat, 14 Feb 2009 09:13:41 -0500
+Received: from mailout07.t-online.de ([194.25.134.83]:40940)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LYLH3-0000bz-74
+	for grub-devel@gnu.org; Sat, 14 Feb 2009 09:13:41 -0500
+Received: from fwd00.aul.t-online.de by mailout07.sul.t-online.de with smtp 
+	id 1LYLH0-0007i0-00; Sat, 14 Feb 2009 15:13:38 +0100
+Received: from [10.3.2.2]
+	(GD7YPGZOohrEm6VbZbZepirK4Vp0hk7PFSRTyLXzEWstOI174IWd2KDGyQx1n3mQOm@[217.235.254.55])
+	by fwd00.aul.t-online.de
+	with esmtp id 1LYLGu-0TWYZk0; Sat, 14 Feb 2009 15:13:32 +0100
+Message-ID: <4996D18B.2060505@t-online.de>
+Date: Sat, 14 Feb 2009 15:13:31 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <497B9D35.5010703@t-online.de>
+	<20090207213813.GF6343@thorin>	<498E0F4F.6000503@t-online.de>
+	<20090207225921.GX6343@thorin>	<498E1560.7060106@t-online.de>
+	<20090208003247.GA17277@thorin> <4994A0FF.5060808@t-online.de>
+In-Reply-To: <4994A0FF.5060808@t-online.de>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: GD7YPGZOohrEm6VbZbZepirK4Vp0hk7PFSRTyLXzEWstOI174IWd2KDGyQx1n3mQOm
+X-TOI-MSGID: 14ff5c7e-5c96-47e3-939e-1473ddf3893e
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] 1/5 Multiple fallback entries
+Subject: Re: [PATCH] hdparm.mod - get/set ATA disk parameters
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,30 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Feb 2009 20:08:14 -0000
+X-List-Received-Date: Sat, 14 Feb 2009 14:13:43 -0000
 
---Sig_/8yMBBe3d4RIqofYnjI=2y7Y
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Christian Franke wrote:
+> ...
+> New patch below. Function grub_ata_pass_through() now moved to new 
+> module ata_pthru.mod.
+>
 
-Committed, with a few improvement to error handling when executing menu
-entries.
+Committed. Now also includes a SMART status check.
 
-Regards,
-Colin
 
---Sig_/8yMBBe3d4RIqofYnjI=2y7Y
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+grub.cfg example (assumes ata.mod is used):
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+...
+insmod ata_pthru
+insmod hdparm
 
-iEYEARECAAYFAkmV0yYACgkQokx8fzcGbYetQgCaA1ELlVycIJMWont07s2PRrYk
-b0gAn0n7Tu2klZu4UsIhXTqEIPpTaf1A
-=01Bx
------END PGP SIGNATURE-----
+# Make sure disks cannot be locked by an ATA password
+hdparm --quiet --security-freeze (ata4)
+hdparm --quiet --security-freeze (ata6)
 
---Sig_/8yMBBe3d4RIqofYnjI=2y7Y--
+menuentry "Boot" {
+
+  # Check health
+  if hdparm --quiet --health (ata4) ; then echo -n ; else
+    echo "Warning: SMART status check failed"
+    read
+  fi
+
+  # Set boot disk to "fast", disable spin down
+  hdparm --quiet --aam=254 --standby-timeout=0 (ata4)
+
+  # Set other disk to "quiet", spin down after 5min inactivity
+  hdparm --quiet --aam=128 --standby-timeout=60 (ata6)
+
+  # Boot ...
+}
+
+menuentry "Memory Test" {
+
+  # Spin down both disks after 10min
+  hdparm --quiet --standby-timeout=120 (ata4)
+  hdparm --quiet --standby-timeout=120 (ata6)
+
+  # Load memtest ...
+}
+
+
+Christian
+
 
 
