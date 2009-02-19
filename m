@@ -1,53 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LaEbC-000257-B6
-	for mharc-grub-devel@gnu.org; Thu, 19 Feb 2009 14:30:18 -0500
+	id 1LaG0M-0007be-1Z
+	for mharc-grub-devel@gnu.org; Thu, 19 Feb 2009 16:00:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LaEbA-00024Z-M8
-	for grub-devel@gnu.org; Thu, 19 Feb 2009 14:30:16 -0500
+	id 1LaG0K-0007af-MP
+	for grub-devel@gnu.org; Thu, 19 Feb 2009 16:00:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LaEb8-00023d-Ko
-	for grub-devel@gnu.org; Thu, 19 Feb 2009 14:30:16 -0500
-Received: from [199.232.76.173] (port=59546 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LaEb8-00023O-9Z
-	for grub-devel@gnu.org; Thu, 19 Feb 2009 14:30:14 -0500
-Received: from mail-fx0-f174.google.com ([209.85.220.174]:36105)
+	id 1LaG0I-0007YQ-Ij
+	for Grub-devel@gnu.org; Thu, 19 Feb 2009 16:00:18 -0500
+Received: from [199.232.76.173] (port=40098 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LaG0I-0007YJ-5f
+	for Grub-devel@gnu.org; Thu, 19 Feb 2009 16:00:18 -0500
+Received: from mail-bw0-f160.google.com ([209.85.218.160]:54081)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LaEb7-0004e3-Qj
-	for grub-devel@gnu.org; Thu, 19 Feb 2009 14:30:14 -0500
-Received: by fxm22 with SMTP id 22so100620fxm.18
-	for <grub-devel@gnu.org>; Thu, 19 Feb 2009 11:30:12 -0800 (PST)
+	(envelope-from <alex.besogonov@gmail.com>) id 1LaG0H-0000qI-I8
+	for Grub-devel@gnu.org; Thu, 19 Feb 2009 16:00:17 -0500
+Received: by bwz4 with SMTP id 4so1704536bwz.18
+	for <Grub-devel@gnu.org>; Thu, 19 Feb 2009 13:00:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=9OBFfa6ECI/YcawPhUZStpRd3aKyzTDTZwNnFvkYsGI=;
-	b=cVu2xKPZfnrS40qdCTUjFeI/7OrbcLHM2MJDd76Y1MQUr619J505+J/J7TGT9kk8sd
-	l28pEL5veP9hDkhc7lqwSTR9nNPOBMdX/LE44p2D6a7hNeVi6zrldOIK/J6Mlb+Cx1tv
-	9pyd+VidhAsjRQKEyYh/HDRnKa8mM13jVEFfk=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=WBB7dk37pKsIw7mNkLdALddAEwfy+AytGX5vUxWzOwU=;
+	b=kjRudSwfweExGyZFYUoibc4snnoEM84/wP9Q5BX92HJNl3mcuIrM6I+i9svpXIhxW+
+	guhX6rU6eKQ8l5ZdYVxN4q3Lp+HL3K2iQja8cSMVMZc9yQG9YTeK5CswldwdRDRNFkNG
+	8IkNEK2/kLRVlv5IrLyrd8CcVMP3tvNhVMbFs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=hDcNFQuBWaQlcCz688Vs/hL5wKt2VQ2iOfABLl38NptAHkMiQ+DINYW+YwfONyUXl6
-	tU5syJf+BOD99EkhxvBXIsmX+Grei/7SuOpzJOOu9iesDkZ0kcRZRUteGXVDoBPrkKqR
-	J6OW2DY8Tqu5fi2x1mVb1TYs6vIUtFony5Q8s=
-Received: by 10.223.113.200 with SMTP id b8mr1108552faq.84.1235071812741;
-	Thu, 19 Feb 2009 11:30:12 -0800 (PST)
-Received: from ?129.132.210.85? (vpn-global-dhcp3-085.ethz.ch [129.132.210.85])
-	by mx.google.com with ESMTPS id d13sm3048400fka.20.2009.02.19.11.30.11
-	(version=SSLv3 cipher=RC4-MD5); Thu, 19 Feb 2009 11:30:12 -0800 (PST)
-Message-ID: <499DB343.9020301@gmail.com>
-Date: Thu, 19 Feb 2009 20:30:11 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=oqM/skjFzJYOOdb1DIgCfTdvM9bAv2VnJ3v0q+IEcafr8TBdf7RrMpTZykiAcq9hky
+	Jf21QGcCdjBlk4C5RSAntjvG2mahqrOHrwFWEjGpPupykSJ6Ub1d89icapwW2dr4WBGP
+	r+HR7BLHl1ulXMnHqQdVN+P+Fez2TigNVkR5I=
 MIME-Version: 1.0
-To: Alex Besogonov <alex.besogonov@gmail.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
+Received: by 10.181.240.10 with SMTP id s10mr425915bkr.108.1235077216326; Thu, 
+	19 Feb 2009 13:00:16 -0800 (PST)
+In-Reply-To: <499DB343.9020301@gmail.com>
 References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
-In-Reply-To: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	<499DB343.9020301@gmail.com>
+Date: Thu, 19 Feb 2009 23:00:16 +0200
+Message-ID: <f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>
+From: Alex Besogonov <alex.besogonov@gmail.com>
+To: phcoder <phcoder@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
+Cc: grub-devel <Grub-devel@gnu.org>
 Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,78 +57,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Feb 2009 19:30:16 -0000
+X-List-Received-Date: Thu, 19 Feb 2009 21:00:21 -0000
 
-Alex Besogonov wrote:
->> First of all your system is still totally vulnerable to emanation and
->> power analysis or hw tampering.
-> Yes, but that's way too hard.
+On Thu, Feb 19, 2009 at 9:30 PM, phcoder <phcoder@gmail.com> wrote:
+>> Yes, but that's way too hard.
+> Sure? There was a demonstration when rsa key was recovered just by plotting
+> variations on powerline of usb port
+TPM performs encoding/decoding, and I consider it secure.
 
-Sure? There was a demonstration when rsa key was recovered just by 
-plotting variations on powerline of usb port
-And what about cache attack?
+I don't think it's possible to recover the symmetric key used later
+during normal system operation.
 
->> By reflashing bios one can bypass all
->> tpm protections (don't say it's difficult because it's closed source and
->> so on. Look at all closed source obfuscations/pseudo-protections that
->> get cracked every day)
-> That's possible, but again I consider this not critical. BIOS itself
-> is checksummed and checked by the root of trust.
-Isn't bios (or part of it) the root of "trust"
-> 
->> Personally if tpm support is merged into mainline grub2 I'll stop using
->> it.
-> Why?
-Because I don't want support this technology. 
-TPM=obfuscation=unsecurity. And as an opensource and open security fan I 
-can't claim to have solved an impossible problem. But if you want to use 
-obfuscation schemes it's your right
-> Won't work.
-> 
-> For example, attacker can run everything inside a hypervisor and then
-> just dump memory and extract decryption keys. You have no reliable
-> ways to detect hypervisor from inside the running OS. You can pile
-> layers upon layers of integrity checks, but they are useless if
-> hardware itself is not trusted.  TPM allows me to establish this
-> trust.
-You assume that noone will develop hypervisor able to fool tpm bios. One 
-could powercut the tpm chip (similar to how a resistor is remove to 
-avoid burning efuses in xbox) then power would be reestablished to it 
-and bios would be executed on hypervisor which will retrieve the keys. 
-Actually you can trust tpm only as much as you trust in obfuscation 
-power of bios. Only obfuscation prevents attacker from disconnecting tpm 
-and reading keys from it. And there are only few types of tpm. Sooner or 
-later someone will figure their interface. Then it can be read by 
-special usb adapter
-> 
-> Actually, I can probably even formally prove this assumption.
-> 
-I really don't see you point. With my proposition mbr still can be 
-verified by tpm but grub2 needs to know nothing about tpm as long as it 
-ensures it doesn't load any unsigned modules. This approach is more 
-versatile. It can be used also for e.g. checking that debian install is 
-really from debian. And having experience with manufacturers supplying 
-buggy hw and sw  tend to avoid solutions directly relying on hardware 
-when another implementation is possible
-Which collaboration other than not loading anything unchecked does your 
-scheme need from grub?
- From readme of trustedgrub the only thing it does is checking integrity
->> First advantage is that you can override it manually supplying grub password
-> Administrator can manually override TPM by supplying the decryption
-> key directly instead of fetching them from my key server.
-> 
-> [skipped because this scheme just won't work]
-> 
->> I personally would be interested in implementing security features in
->> grub2 as long as tpm stays away
-> Then that's a religion, not engineering.
-Tell it what you want but I don't trust code that I can't verify. And 
-tpm is root of obfuscation.
-> 
-> PS: please, can you CC me when you answer my posts?
-Could you come to irc channel or meet me at jabber/gtalk?
-Regards
-Vladimir 'phcoder' Serbinenko
+> And what about cache attack?
+You mean frozen memory chip attack?
 
+>> That's possible, but again I consider this not critical. BIOS itself
+>> is checksummed and checked by the root of trust.
+> Isn't bios (or part of it) the root of "trust"
+As far as I understand - no.
+
+>> Why?
+> Because I don't want support this technology. TPM=obfuscation=unsecurity.
+No. TPM is just a secure way to store keys, nothing more. It can be
+used for good and bad.
+
+> And as an opensource and open security fan I can't claim to have solved an
+> impossible problem. But if you want to use obfuscation schemes it's your
+> right
+I want a reasonably secure scheme that DOESN'T use obfuscation.
+
+> You assume that noone will develop hypervisor able to fool tpm bios. One
+> could powercut the tpm chip (similar to how a resistor is remove to avoid
+> burning efuses in xbox) then power would be reestablished to it and bios
+> would be executed on hypervisor which will retrieve the keys.
+Would not work. Or rather it'll require uber-precise timing, a lot of
+soldering and access to private data of the mainboard developer.
+
+> Actually you
+> can trust tpm only as much as you trust in obfuscation power of bios. Only
+> obfuscation prevents attacker from disconnecting tpm and reading keys from
+> it. And there are only few types of tpm. Sooner or later someone will figure
+> their interface. Then it can be read by special usb adapter
+TPMs are fairly well engineered, it requires several magnitudes more
+time to crack it than any pure software security system.
+
+>> Actually, I can probably even formally prove this assumption.
+> I really don't see you point. With my proposition mbr still can be verified
+> by tpm but grub2 needs to know nothing about tpm as long as it ensures it
+> doesn't load any unsigned modules.
+First, I don't think it's possible to implement SHA-1 hashing in MBR -
+there's probably just not enough space left in 512-byte code segment
+for that.
+
+Second, the only safe action non TPM-aware MBR can perform if it
+detects tampering is just shutting down hard. Everything else is
+dangerous.
+
+Third, it would be nice to be able to measure (attest integrity) of
+other files, but that's just nice and not really necessary.
+
+> This approach is more versatile. It can
+> be used also for e.g. checking that debian install is really from debian.
+> And having experience with manufacturers supplying buggy hw and sw  tend to
+> avoid solutions directly relying on hardware when another implementation is
+> possible
+TPM will be used in the most minimalistic way possible. I'll even add
+pure software signature checking support (which can be useful for
+another purposes like checking that kernel is not damaged, etc.).
+
+> Which collaboration other than not loading anything unchecked does your
+> scheme need from grub?
+Mainly, communicating with TPM in MBR to tell it that the next stage
+has passed checks.
+
+> From readme of trustedgrub the only thing it does is checking integrity
+Yes.
+
+>> PS: please, can you CC me when you answer my posts?
+> Could you come to irc channel or meet me at jabber/gtalk?
+Feel free to contact me on Alex.Besogonov _atttttttt___ gmail.com in Jabber.
 
 
