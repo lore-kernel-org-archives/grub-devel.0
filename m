@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LaTXc-0001KF-43
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 06:27:36 -0500
+	id 1LaUF1-0007yt-W2
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 07:12:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LaTXY-0001JA-Ut
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 06:27:33 -0500
+	id 1LaUF0-0007yD-6o
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 07:12:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LaTXW-0001IR-WE
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 06:27:32 -0500
-Received: from [199.232.76.173] (port=48329 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LaTXW-0001IL-Rk
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 06:27:30 -0500
-Received: from fg-out-1718.google.com ([72.14.220.152]:56805)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LaTXV-0002QL-UQ
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 06:27:30 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so1387910fgb.30
-	for <grub-devel@gnu.org>; Fri, 20 Feb 2009 03:27:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=L+VdnNYT0v7Oir0scSehq3KPpdzCm+uPFDnJn167z9s=;
-	b=le9epCzXfPvqSCxMI/UQMUbBVhZ1L4GoeEarAzEAYAQVE3T0l+ys+1b8QF2y6owaZe
-	D+fTUvukqKhG1QHPzhfF0YMTqgJ6KVDK48MiIVYONCMxkOa8Lwr8VYe+Y1Pp18/hCck/
-	6QTSvHp/kAKoafoP9Slmt1fJaKnjvd//4kqMg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=IcjkRuXEswO5Fd6pznPLL9g+1dxc2wEqLUlWvZPnjoGmWN15Q0tDLMHpNkxxaXedV2
-	Mezzz2Vbo+oxZHESBx8GY8QHlrYDR3Om7HmBoTXHpS5aujfZJwoHnGYjuTG1+pDXeTKt
-	IgEQKB8YmhEmwi8vYNPAcTv15Khx7R+gW+MF0=
-Received: by 10.86.53.8 with SMTP id b8mr991911fga.58.1235129249007;
-	Fri, 20 Feb 2009 03:27:29 -0800 (PST)
-Received: from ?192.168.1.25? (184-134.62-81.cust.bluewin.ch [81.62.134.184])
-	by mx.google.com with ESMTPS id d6sm2069743fga.59.2009.02.20.03.27.28
-	(version=SSLv3 cipher=RC4-MD5); Fri, 20 Feb 2009 03:27:28 -0800 (PST)
-Message-ID: <499E93A0.2090108@gmail.com>
-Date: Fri, 20 Feb 2009 12:27:28 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	id 1LaUEy-0007xM-2M
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 07:12:25 -0500
+Received: from [199.232.76.173] (port=47864 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LaUEx-0007xC-Iv
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 07:12:23 -0500
+Received: from mammon.mene.za.net ([78.46.253.195]:38627 helo=mail.mene.za.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1LaUEx-0000cs-45
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 07:12:23 -0500
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id 868B633A5E3
+	for <grub-devel@gnu.org>; Fri, 20 Feb 2009 13:12:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=S8uPXJf9SqCkj
+	Qw6NbEmfyurUBU=; b=dEp42itMkqY0e2gc+heNZ4yQE4LKdUK8a53jh6+UtJ4KJ
+	aLHk0kzXR2OSBtf9jJwUV6Na8+WXmTX9YmzcYmxKPeeEZH2AFq7uQ0ha5g+hArs9
+	ALr+6mzJ2zMwaDqyvHicV3KHg+vc8c8MU1J+aDEXIgepocwGvc+fNDPU1nnIoU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
+	:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=2p4MfCx
+	3ze7YN7bK+b6zlHb1tyaT8owFhr8fv1V1gu3l8id0zoTUFhPjUfPbjQSSddoIl55
+	YgYn9/UzxCEztOJFn2bVLYw6XedZPYbvgn73kUcLhUl57b7LibjXMi7aJQhTvSBK
+	OCEAOrLhbCP19uYJradcK77RLbgZ1hbCgddE=
+Received: from molech (bengueladev.com [196.33.159.117])
+	by mail.mene.za.net (Postfix) with ESMTPSA id 7A6F633A5B5
+	for <grub-devel@gnu.org>; Fri, 20 Feb 2009 13:12:19 +0100 (CET)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>	<f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>	<499DF97E.1080800@student.ethz.ch>
+Date: Fri, 20 Feb 2009 14:12:01 +0200
+User-Agent: KMail/1.9.10
+References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
 	<200902200945.51426.michael@gorven.za.net>
-In-Reply-To: <200902200945.51426.michael@gorven.za.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<499E93A0.2090108@gmail.com>
+In-Reply-To: <499E93A0.2090108@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart4274075.u8cpWyDbSc";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-Id: <200902201412.15026.michael@gorven.za.net>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
 Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,54 +60,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Feb 2009 11:27:33 -0000
+X-List-Received-Date: Fri, 20 Feb 2009 12:12:26 -0000
 
-Free software is about freedom of choice. I think we should have 
-possibility to have multiple authentication and key sources. Then one 
-could e.g. not save password as md5 somewhere in configfile or embedded 
-in module but check that this password opens luks. Or that it's a 
-password of somebody in wheel group basing on /etc/passwd, /etc/shadow 
-and /etc/group. In this case tpm-keyretrieve module may be developed 
-outside of main trunk and if someone wants it he can download it
+--nextPart4274075.u8cpWyDbSc
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+On Friday 20 February 2009 13:27:28 phcoder wrote:
+> Free software is about freedom of choice. I think we should have
+> possibility to have multiple authentication and key sources. Then one
+> could e.g. not save password as md5 somewhere in configfile or embedded
+> in module but check that this password opens luks. Or that it's a
+> password of somebody in wheel group basing on /etc/passwd, /etc/shadow
+> and /etc/group. In this case tpm-keyretrieve module may be developed
+> outside of main trunk and if someone wants it he can download it
+
+Yes, I agree that there should be multiple methods, but I don't see why the=
+=20
+TPM module shouldn't be in the main trunk. It wouldn't be forced on GRUB=20
+users in any way -- we would just be giving them the option to use it. They=
+=20
+would have to explicitly enable and set it up. As Jan said, the TPM is a=20
+passive device which can be used in any way we wish, and I don't see why=20
+using some of its features to create a more secure system is wrong.
+
 Regards
-Vladimir 'phcoder' Serbinenko
-Michael Gorven wrote:
-> On Friday 20 February 2009 02:29:50 Jan Alsenz wrote:
->> So in the end (after boot) you have a bunch of PCR values, that represent
->> all the code and data, that was used to boot the system. If you have this
->> and are sure, that the current configuration is correct, you have a
->> reference value of the expected system state, which you can use for the
->> following:
->> - seal a key:
->> 	You can create a key with the TPM and "bind" it to specific values of the
->> PCRs, so it only en/decrypts with it, if these values match.
->> 	You can encrypt any kind of data with this, but the only useful thing for
->> boot is to encrypt a cryptographic key needed to further start the system.
-> 
-> Last year I implemented support for encrypted partitions in GRUB2 [1], which 
-> means that it can load kernels and ramdisks off encrypted partitions. TPM 
-> support in GRUB2 would allow the key to be stored in the TPM and only 
-> provided to GRUB once the system has checked that GRUB hasn't been tampered 
-> with.
-> 
-> TPM can be used for good or for bad, but this is the case for everything 
-> involving cryptography. We don't refuse to use encryption algorithms because 
-> they could be used for DRM, so why should we refuse to use TPM? TPM has the 
-> potential to make Linux even more secure.
-> 
-> Regards
-> Michael
-> 
-> [1] My work is yet to be merged into GRUB2.
-> 
-> 
-> 
-> ------------------------------------------------------------------------
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Michael
 
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID AAF09E0E
+
+--nextPart4274075.u8cpWyDbSc
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBJnp4eO9SWvWYS/oURAtnhAJ0ekXxccGUUxupj1DcS5F7Xgv4q0wCdHhgA
+VMDpcMPgDSUft6zaWfAjiMY=
+=39GM
+-----END PGP SIGNATURE-----
+
+--nextPart4274075.u8cpWyDbSc--
 
 
