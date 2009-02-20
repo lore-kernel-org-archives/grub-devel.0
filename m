@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Laaze-00031l-Lg
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 14:25:02 -0500
+	id 1LabBA-0004O8-Jv
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 14:36:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Laazc-00031g-Hz
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:25:00 -0500
+	id 1LabB9-0004Nx-N3
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:36:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Laaza-00031U-Cz
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:24:59 -0500
-Received: from [199.232.76.173] (port=37110 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Laaza-00031R-9e
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:24:58 -0500
-Received: from elasmtp-masked.atl.sa.earthlink.net ([209.86.89.68]:44371)
+	id 1LabB7-0004NU-Ib
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:36:54 -0500
+Received: from [199.232.76.173] (port=43720 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LabB7-0004NR-ED
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:36:53 -0500
+Received: from xsmtp1.ethz.ch ([82.130.70.13]:25860)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LaazZ-0004zP-W6
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:24:58 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-masked.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LaazZ-0001T1-1i
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:24:57 -0500
-Message-ID: <499F04F2.7040302@earthlink.net>
-Date: Fri, 20 Feb 2009 14:30:58 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
+	(envelope-from <janalsenz@student.ethz.ch>) id 1LabB6-0007SC-Pk
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 14:36:53 -0500
+Received: from xfe1.d.ethz.ch ([82.130.124.41]) by xsmtp1.ethz.ch with
+	Microsoft SMTPSVC(6.0.3790.3959); Fri, 20 Feb 2009 20:36:51 +0100
+Received: from [192.168.2.75] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
+	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
+	Fri, 20 Feb 2009 20:36:51 +0100
+Message-ID: <499F05FA.1040400@student.ethz.ch>
+Date: Fri, 20 Feb 2009 20:35:22 +0100
+From: Jan Alsenz <janalsenz@student.ethz.ch>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
 MIME-Version: 1.0
-To: Grub2 Development <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48af607fb6fc3bd539d354243d7ab111ab93caf27dac41a8fd350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Writing to superblock?
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>	<200902200945.51426.michael@gorven.za.net>	<499E93A0.2090108@gmail.com>	<200902201412.15026.michael@gorven.za.net>	<499EE8EF.7070503@student.ethz.ch>
+	<499EF7FB.7090609@nic.fi>
+In-Reply-To: <499EF7FB.7090609@nic.fi>
+X-Enigmail-Version: 0.95.7
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigCA587F5FB017F1C2C39606F9"
+X-OriginalArrivalTime: 20 Feb 2009 19:36:51.0469 (UTC)
+	FILETIME=[9405DBD0:01C99392]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,29 +48,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Feb 2009 19:25:00 -0000
+X-List-Received-Date: Fri, 20 Feb 2009 19:36:55 -0000
 
-Quickly getting the devs of Zenwalk convinced to move over to Grub2 it 
-seems.  They are now busy working on a script that will help the user 
-set up Grub2 when installing Zenwalk!  Let me just say I'm very pleased 
-with their enthusiasm over converting from Lilo to Grub2.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigCA587F5FB017F1C2C39606F9
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Anyway, the writer of the script ask me a question I have not been able 
-to find anything about, so I thought I would come straight to you guys! 
-  I already know that Grub2 will work with XFS and will write to the 
-MBR, but he is asking about Superblocks also when using XFS.  Will it? 
-Any special instructions needed to do that?  I hope I am asking the 
-right question.  Just let me know if you need more clarification.
+Vesa J=E4=E4skel=E4inen wrote:
+> In case it will get some day in. I would propose that you make own MBR
+> code like that gets compiled to own img file like tpmboot.img (512
+> bytes). Then you can just provide img file for tool chain. You are
+> probably throwing code away anyway from normal mbr boot code.
+That should be possible I guess.
 
-TIA,
-Pat
+And I have multiple versions, using different TPM commands.
+One of the versions keeps all the existing functionality!
+I had to squeeze the existing code a bit though. It should still work as
+expected, but I didn't have the time to test it yet. (If someone wants to=
+
+volunteer, I could send the code).
+
+Greets,
+
+Jan
 
 
--- 
-        ---Zenwalk v6.0--Linux 2.6.28---
-         Registered Linux User #225206
-"Ever tried Zen computing?"  http://www.zenwalk.org
+--------------enigCA587F5FB017F1C2C39606F9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
+iEYEARECAAYFAkmfBgAACgkQfZylhtn4XveAygCfbPEbwHvlBqXh1LEjU7lJ/SuW
+pDIAmQHuwYT01ZhNUS29rlMA23woqJyr
+=8ooy
+-----END PGP SIGNATURE-----
+
+--------------enigCA587F5FB017F1C2C39606F9--
 
 
