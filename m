@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LahUL-0004pi-SO
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 21:21:09 -0500
+	id 1LahaZ-0007vo-CO
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2009 21:27:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LahUJ-0004oA-Ix
-	for grub-devel@gnu.org; Fri, 20 Feb 2009 21:21:07 -0500
+	id 1LahaY-0007vj-7A
+	for grub-devel@gnu.org; Fri, 20 Feb 2009 21:27:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LahUH-0004na-7X
-	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:21:06 -0500
-Received: from [199.232.76.173] (port=35738 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LahUH-0004nX-0m
-	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:21:05 -0500
-Received: from mail-bw0-f160.google.com ([209.85.218.160]:61526)
+	id 1LahaW-0007vX-74
+	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:27:32 -0500
+Received: from [199.232.76.173] (port=32795 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LahaW-0007vU-3T
+	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:27:32 -0500
+Received: from mail-fx0-f174.google.com ([209.85.220.174]:38797)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.besogonov@gmail.com>) id 1LahUG-0003Lh-MX
-	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:21:04 -0500
-Received: by bwz4 with SMTP id 4so3239131bwz.18
-	for <Grub-devel@gnu.org>; Fri, 20 Feb 2009 18:21:02 -0800 (PST)
+	(envelope-from <alex.besogonov@gmail.com>) id 1LahaV-0004Ks-Pu
+	for Grub-devel@gnu.org; Fri, 20 Feb 2009 21:27:31 -0500
+Received: by fxm22 with SMTP id 22so525578fxm.18
+	for <Grub-devel@gnu.org>; Fri, 20 Feb 2009 18:27:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type:content-transfer-encoding;
-	bh=rzIZ3B1W1CCTdl6dILHSDB0Dpuatm0KPhFo0LIZnqyk=;
-	b=CJ/zGN1CgpwnCeV9wWzTQSQNl9p1O5L/Z50fwupZRU1Tquf4eJiLxk4Ev5l47AgxZP
-	+6510VtW0QVOJkAfcmOtDZ7n8lbyb5uzIliCAi/ui0BQU6BPusYRKvf4iCEWdYep2oY9
-	BmY5bpw5n3tvHYy6yy3ChpjPvIQkUG5j481jM=
+	bh=V9gnfcUD/hOgTIpqX+sPTXXpw1v++O9S8bb3F5iGEPU=;
+	b=bq9v3m9g3g8CLdN4sc3mXkLXvDXygCOIRAZ/lI4ii047bVfwUQvVx7ubvj7CmGfaOk
+	bSBJA33S0BfH92iCgrSPq2kDnhWlqskXaSCGwaQGfT1tc0rUZKJjuT869FEAZdwkHuPh
+	ruVCw3UnrQ3P/IST9sy94KU0lThVK56MBtKf4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=N8Z2B4kBrcyzzZzuM6gerayP5YRc3+KWnMdUgDf5Zk7RlbbvIGr/wEfWMCcg9Cx3ht
-	dpA0Nt5zuS5onV+mqjw3v6fDqR0eqwTDnR87PzC2JEz7dcKEj8N7G72wcSMl8pYnlsCX
-	EWVns2ZHj1nJyq7Cbkpz1MNyyMLK01KgmW3tg=
+	b=ZJH4su2+0QjMe8n2MYYWKeduGzqBH/0zAETWuvxrIgPH/Zn55KKE77vCQH8+jQBcRX
+	G64+Nfk+qqBqiH9ZtZt/UNK9syffWYVZDH3si/BW57koOwCPm7NZBIUZQdrSb95fGH8J
+	f0hZNQYGiubTfky90/4muCWVc0Nf0dL2EDf+k=
 MIME-Version: 1.0
-Received: by 10.180.214.13 with SMTP id m13mr497459bkg.157.1235182862147; Fri, 
-	20 Feb 2009 18:21:02 -0800 (PST)
-Date: Sat, 21 Feb 2009 04:21:02 +0200
-Message-ID: <f9ca530f0902201821j2f9dc93cved80e7f04f3bb601@mail.gmail.com>
+Received: by 10.180.250.7 with SMTP id x7mr499306bkh.175.1235183250571; Fri, 
+	20 Feb 2009 18:27:30 -0800 (PST)
+Date: Sat, 21 Feb 2009 04:27:30 +0200
+Message-ID: <f9ca530f0902201827m20e3c0f5k47545390da178546@mail.gmail.com>
 From: Alex Besogonov <alex.besogonov@gmail.com>
 To: grub-devel <Grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Cc: 
-Subject: Re: SHA-1 MBR
+Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,31 +53,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 02:21:08 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 02:27:34 -0000
 
-T>his paranoid security talk is growing some big pink elephants which are
->being conveniently ignored: you people are trying to protect a HD within
->a computer that could be stolen, but you trust that the BIOS chip (in
->ROM and whatever you want), which performs the systems initialization
->(including RAM and the TPM) cannot be tampered with or even replaced.
-The BIOS itself is checksummed and verified by the TPM. So a simple
-reflashing won't work.
-
-Please, don't think that all engineers who designed the TPM are complete id=
-iots.
-
->When someone pointed the key-in-RAM problem the answer was "I'll just
->glue it with epoxy resin"! For crying out loud! Without taking into
->account that most epoxy resins take weeks to solidify under 100 =C2=BAC,
-Uhm.. It takes about 8 hours for the resin with hardener to solidify
-(speaking from experience).
-
->if the computer is physically stolen it could be subjected to EM-field
->analysis.
-That's WAY more complex than just swapping chips.
-
-Also, there's another small thing - I can just delete the key from my
-key server, and then no amount of hacking will unlock hard drive. TPM
-and other measures just buy time.
+>> The hard part is initializing the hardware without the use of the
+>> original BIOS - the specifics of initializing various chips are not
+>> public, and probably depend on companion hardware and/or trace length
+>> on the particular board as well.
+>It's not actually needed. If one can nop tpm code in bios then he can
+>boot from anything and read tpm keys. You don't need to understand the
+>whole bios to do it. Of course it's obfuscated but obfuscation isn't a
+>security in any way. Also if you write completely different code to
+>flash bios you don't need to be able to initialise the whole hardware
+>all you need is being able to read tpm and write to serial port. Then
+>you can simply read the key at your serial console. Actually bios isn't
+>protected. It's just obfuscated.
+It won't work. BIOS itself is checksummed by the TPM. And TPM by
+design gains control even _before_ BIOS.
 
 
