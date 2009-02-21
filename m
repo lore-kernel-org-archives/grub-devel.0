@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Latu3-0003Xj-VH
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 10:36:31 -0500
+	id 1LauHy-0006eH-ED
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Latu2-0003Us-2X
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:36:30 -0500
+	id 1LauHw-0006e4-Cn
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lattz-0003Ru-VK
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:36:29 -0500
-Received: from [199.232.76.173] (port=33678 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lattz-0003Rh-Lz
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:36:27 -0500
-Received: from xsmtp1.ethz.ch ([82.130.70.13]:38159)
+	id 1LauHu-0006dq-SP
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:12 -0500
+Received: from [199.232.76.173] (port=60112 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LauHu-0006dn-Li
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:10 -0500
+Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65]:50821)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janalsenz@student.ethz.ch>) id 1Lattz-0007Lx-9P
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:36:27 -0500
-Received: from xfe1.d.ethz.ch ([82.130.124.41]) by xsmtp1.ethz.ch with
-	Microsoft SMTPSVC(6.0.3790.3959); Sat, 21 Feb 2009 16:36:26 +0100
-Received: from [192.168.2.105] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
-	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sat, 21 Feb 2009 16:36:25 +0100
-Message-ID: <49A01F17.4030406@student.ethz.ch>
-Date: Sat, 21 Feb 2009 16:34:47 +0100
-From: Jan Alsenz <janalsenz@student.ethz.ch>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
+	(envelope-from <magicpage91@earthlink.net>) id 1LauHu-0003VA-8H
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:10 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-kukur.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LauHt-0001Tr-3g
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 11:01:09 -0500
+Message-ID: <49A026BA.7050409@earthlink.net>
+Date: Sat, 21 Feb 2009 11:07:22 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4991C150.3090504@student.ethz.ch> <20090221145759.GB16851@thorin>
-In-Reply-To: <20090221145759.GB16851@thorin>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig27CCE03AD8F40CE0FDA998BB"
-X-OriginalArrivalTime: 21 Feb 2009 15:36:25.0430 (UTC)
-	FILETIME=[27D8BF60:01C9943A]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: Re: [PATCH] Long linux kernel command lines
+References: <20090121211706.GA4175@pina.cat>
+	<20090124142604.GB27695@pina.cat>	<20090209143926.GB4841@thorin>
+	<4990DF32.4050308@earthlink.net> <20090221130254.GC16068@thorin>
+In-Reply-To: <20090221130254.GC16068@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48f5c1c1dc9fd594f96aae7c236830315e666fa475841a1c7a350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: "single-user mode" string (Re: gettext patch (beta))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,61 +47,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 15:36:30 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig27CCE03AD8F40CE0FDA998BB
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+X-List-Received-Date: Sat, 21 Feb 2009 16:01:12 -0000
 
 Robert Millan wrote:
-> On Tue, Feb 10, 2009 at 07:02:56PM +0100, Jan Alsenz wrote:
->> Hello!
->>
->> I just noticed, that the pc linux loader (loader/i386/pc/linux.c) alwa=
-ys
->> truncates the kernel command line to less than 256 characters.
->> Well since I needed a longer command line, I fixed this problem.
->=20
-> Hi,
->=20
-> Thanks for your effort, but note that this can't be changed carelessly.=
-  It's
-> possible we have this limit for backward compatibility.
->=20
-> If newer versions of Linux allow a longer cmdline, our code should chec=
-k for
-> that instead.
 
-If you look at the patch I send on Feb 11, I think it does all the necess=
-ary checks.
+> I'd keep it a bit less technical.  Something like "rescue mode" or
+> "recovery mode".
+> 
+> Suggestions?
+> 
+------------------
 
-> Also, would be cool if you can check whether loader/i386/linux.c also h=
-as
-> this problem.
+I think either of those may work better.  Either better describes the 
+level the machine boots to, yet will be less confusing to the user as to 
+why it's in the list.
 
-Well, it uses a fixed 4k command-line area. But I don't know, if this is =
-a
-problem there.
-
-Greets,
-
-Jan
-
-
---------------enig27CCE03AD8F40CE0FDA998BB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmgHyMACgkQfZylhtn4Xvc5bwCeK4jAL9YAycaQxTuDY4aN7Wvn
-JuAAoLRN8JN785WuLcuoA4kP9q7/SHgv
-=D529
------END PGP SIGNATURE-----
-
---------------enig27CCE03AD8F40CE0FDA998BB--
+--
+Pat
 
 
