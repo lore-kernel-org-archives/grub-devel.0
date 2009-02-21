@@ -1,54 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LaoOG-00075z-8P
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 04:43:20 -0500
+	id 1LarFP-0004k4-7x
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LaoOD-00075s-RQ
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 04:43:17 -0500
+	id 1LarFN-0004jr-6y
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LaoOD-00075g-C3
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 04:43:17 -0500
-Received: from [199.232.76.173] (port=39663 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LaoOD-00075d-6M
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 04:43:17 -0500
-Received: from fg-out-1718.google.com ([72.14.220.156]:34872)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LaoOC-0008VH-Mo
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 04:43:17 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so1620253fgb.30
-	for <grub-devel@gnu.org>; Sat, 21 Feb 2009 01:43:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=Gzu3Mq3+TZROR7bj9lN0/EKQF1CUG/PmhcdlbB1/OL0=;
-	b=h+UCvwSsEuDf6FIeQZGfDPdVAvtVoZUHsAvCzf7OQ9O0ixJW4Tk32NRUcorTuDrvVl
-	VQKJmJ79AbtMR4sgezqq8i59X3lemvSzYWmkMKYjU5Xt8kXBahBLoject1N6TTt7NiM+
-	DAUMVRMmkqLTVzLg4u8Jbfr+4A75z+U+/qJ/o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=S4toJ/bHLKgM1NVMH6U5AqMBwTNubBC8a2JKpeDfFnuBLlwsxoqx3IqwEz1EG2rkOl
-	jg6IZqMQPimiYUAGf9qOBpyRKfWfPCvCaOKaAxo/GctH1/5p8WBkjVDpPoH40MegjAt3
-	7AXBmHztvKgJq/VrHerkgpAU4h6aJHeqgazmA=
-Received: by 10.86.99.9 with SMTP id w9mr1588965fgb.31.1235209395364;
-	Sat, 21 Feb 2009 01:43:15 -0800 (PST)
-Received: from ?192.168.1.25? (166-90.62-81.cust.bluewin.ch [81.62.90.166])
-	by mx.google.com with ESMTPS id l12sm4402218fgb.51.2009.02.21.01.43.14
-	(version=SSLv3 cipher=RC4-MD5); Sat, 21 Feb 2009 01:43:15 -0800 (PST)
-Message-ID: <499FCCB2.7000303@gmail.com>
-Date: Sat, 21 Feb 2009 10:43:14 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	id 1LarFL-0004jd-MD
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:20 -0500
+Received: from [199.232.76.173] (port=55009 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LarFL-0004ja-JB
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:19 -0500
+Received: from aybabtu.com ([69.60.117.155]:52132)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LarFL-0001dE-5i
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:19 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Lar8o-0006vk-Vs; Sat, 21 Feb 2009 13:39:35 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1LarFI-0004Bj-0T; Sat, 21 Feb 2009 13:46:16 +0100
+Date: Sat, 21 Feb 2009 13:46:16 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <499F25B0.8000202@gmail.com>
-	<499F3FB9.9070304@gmail.com>	<499F4B86.2000904@student.ethz.ch>	<200902202002.12963.ml@isaac.cedarswampstudios.org>
-	<1235179301.27212.10.camel@localhost>
-In-Reply-To: <1235179301.27212.10.camel@localhost>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Message-ID: <20090221124615.GA16068@thorin>
+References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
+	<20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
+	<1234259695.5081.680.camel@thor.local>
+	<20090210105018.GA16255@nubol.oskuro.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: SHA-1 MBR
+In-Reply-To: <20090210105018.GA16255@nubol.oskuro.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Michel =?utf-8?Q?D=C3=A4nzer?= <michel@daenzer.net>
+Subject: Re: hfs patch (Re: State of GRUB on PowerPC)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,71 +55,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 09:43:17 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 12:46:21 -0000
 
-I agree that these measures aren't here to protect against serious 
-cryptanalyst. Actually there is a way which is even in my reach to crack 
-it. I would buy:
-pci firewire card $10
-Then I would download firewire debug tools and put pci card into target 
-computer then wait that it boots and dump the whole memory (a bug in 
-many firewire implementations allows to do it). Then the key can be 
-easily found in this dump. However the first question of security is
--What are the threats faced?
-(Bruce Schneier "Beyond Fear")
-Classical cryptography works under some assumptions and this scheme is 
-totally unsecure under these assumptions. However I recognise that it 
-can be useful in some cases.
-Regards
-Vladimir 'phcoder' Serbinenko
-Javier Martín wrote:
-> El vie, 20-02-2009 a las 20:02 -0500, Isaac Dupree escribió:
->> Jan Alsenz wrote:
->>> Yes, that was my point. You need a trusted first step.
->>> But the only thing besides a TPM, that can be used for this is the BIOS,
->>> which can be flashed.
->>> And even, if we assume, that we can construct a BIOS that only boots if the
->>> MBR hash matches and can not be flashed prior to this point, there are
->>> still two points missing:
->>> - After the system has started, the BIOS could be flashed. This is a very
->>> possible scenario in a multi user environment.
->>> - They could take out the disk and put it in another machine, tamper with
->>> the boot code and switch it on. And all your protection is gone.
->>>   Ok, you could try to put a needed key in the BIOS too, but then we're
->>> back to problem one - and the BIOS can not check if a request for the key
->>> is valid. I'm not even sure, if something in the BIOS can be read
->>> protected.
->> BIOS could be in ROM, un-flashable, including hash/keys and all!  Refuse to 
->> boot if the hash doesn't match!  Admittedly this poses some limitations on 
->> whether the system can be upgraded, depending how sophisticated you want to 
->> be.
+On Tue, Feb 10, 2009 at 11:50:18AM +0100, Jordi Mallach wrote:
+> On Tue, Feb 10, 2009 at 10:54:55AM +0100, Michel Dänzer wrote:
+> > > > Could you be more specific about what the table contents mean?
+> > BTW, let me point out again that this table including comment is a
+> > verbatim copy from the Linux kernel fs/hfs/string.c . Sorry if I didn't
+> > make this clear enough in my original post.
 > 
-> This paranoid security talk is growing some big pink elephants which are
-> being conveniently ignored: you people are trying to protect a HD within
-> a computer that could be stolen, but you trust that the BIOS chip (in
-> ROM and whatever you want), which performs the systems initialization
-> (including RAM and the TPM) cannot be tampered with or even replaced.
-> When someone pointed the key-in-RAM problem the answer was "I'll just
-> glue it with epoxy resin"! For crying out loud! Without taking into
-> account that most epoxy resins take weeks to solidify under 100 ºC, if
-> the computer is physically stolen it could be subjected to EM-field
-> analysis. What will be the next madness? Will you wrap every RAM module
-> in tinfoil, a-la Faraday cage? Will you build a plasma shield around
-> them? This is going way out of proportion: with non-interactive key
-> initialization, if the computer is stolen, you are screwed period,
-> because you have a Mallory-on-steroids-holding-Alice-ransom instead of a
-> tame Eve. It does not take a rocket scientist (what I'm studying) nor a
-> cryptographer (one of my hobbies) to notice!
-> 
-> 
-> 
-> 
-> ------------------------------------------------------------------------
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> Ugh, welcome our GPLv3 party. v2 members not invited. :/
 
+Just to make it clear: I haven't said there's a problem with license
+compatibility.  There *might* be, depending on the exact meaning of those
+bytes, but it's unlikely.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
