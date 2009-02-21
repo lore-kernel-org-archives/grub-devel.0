@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LaskJ-0004I4-HS
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 09:22:23 -0500
+	id 1LaswO-0003Br-LA
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 09:34:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LaskH-0004GF-4d
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:22:21 -0500
+	id 1LaswM-0003Bb-MB
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:34:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LaskD-0004DC-TM
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:22:20 -0500
-Received: from [199.232.76.173] (port=55039 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LaskC-0004CJ-70
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:22:16 -0500
-Received: from xsmtp1.ethz.ch ([82.130.70.13]:28757)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janalsenz@student.ethz.ch>) id 1LaskB-0005y6-Ky
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:22:15 -0500
-Received: from xfe1.d.ethz.ch ([82.130.124.41]) by xsmtp1.ethz.ch with
-	Microsoft SMTPSVC(6.0.3790.3959); Sat, 21 Feb 2009 15:22:14 +0100
-Received: from [192.168.2.105] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
-	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sat, 21 Feb 2009 15:22:14 +0100
-Message-ID: <49A00DB7.2080003@student.ethz.ch>
-Date: Sat, 21 Feb 2009 15:20:39 +0100
-From: Jan Alsenz <janalsenz@student.ethz.ch>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
-MIME-Version: 1.0
+	id 1LaswK-0003BB-84
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:34:49 -0500
+Received: from [199.232.76.173] (port=47562 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LaswK-0003B8-2V
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:34:48 -0500
+Received: from aybabtu.com ([69.60.117.155]:42273)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LaswJ-0000KF-CB
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:34:47 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Laspj-0007Dx-C0
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 15:27:59 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LaswC-0004Lg-EL
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 15:34:40 +0100
+Date: Sat, 21 Feb 2009 15:34:40 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090221143440.GA16682@thorin>
 References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
 	<499DB343.9020301@gmail.com>
 	<f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>
 	<499DF97E.1080800@student.ethz.ch>
 	<f9ca530f0902191703r48015c32h7d54cfac9b32cae3@mail.gmail.com>
-	<20090221134607.GJ16068@thorin>
-In-Reply-To: <20090221134607.GJ16068@thorin>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig4A0B5D40BBA35460854CD139"
-X-OriginalArrivalTime: 21 Feb 2009 14:22:14.0305 (UTC)
-	FILETIME=[CAC4F910:01C9942F]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+	<20090221134607.GJ16068@thorin> <49A00DB7.2080003@student.ethz.ch>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49A00DB7.2080003@student.ethz.ch>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,79 +55,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 14:22:21 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 14:34:51 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4A0B5D40BBA35460854CD139
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+On Sat, Feb 21, 2009 at 03:20:39PM +0100, Jan Alsenz wrote:
+> > 
+> > "remote attestation" is only useful when you want to coerce others into
+> > running your (generaly proprietary) software.  I hope this is not what you
+> > want to do.
+> Yes, this is exactly what he tries do to: convince his keyserver, that the
+> requesting server runs, what it's supposed to.
+> 
+> Which is exactly remote attestation, just in this case he controls both sides,
+> which I think makes it an interesting use of the technology.
 
-Robert Millan wrote:
-> On Fri, Feb 20, 2009 at 03:03:04AM +0200, Alex Besogonov wrote:
->> On Fri, Feb 20, 2009 at 2:29 AM, Jan Alsenz <janalsenz@student.ethz.ch=
-> wrote:
->> [skip]
->>>        The TPM can proof to another party, that the PCRs have certain=
- values (of
->>> course the communication needs to be established by normal software r=
-unning on
->>> the machine)
->> Yes, I'm trying to do remote attestation.
->=20
-> You're confusing things.  I think you simply want to ensure data integr=
-ity, and
-> the TPM doesn't even do that: it simply puts the problem in hands of a =
-third
-> party.
->=20
-> "remote attestation" is only useful when you want to coerce others into=
+That would be like trying to rob yourself by threatening yourself with a gun,
+instead of simply drawing money from your wallet.
 
-> running your (generaly proprietary) software.  I hope this is not what =
-you
-> want to do.
-Yes, this is exactly what he tries do to: convince his keyserver, that th=
-e
-requesting server runs, what it's supposed to.
+If you just want to ensure noone is tampering your box, simply make your box
+tamper-proof.  You don't need a protocol to allow third parties to check
+anything.
 
-Which is exactly remote attestation, just in this case he controls both s=
-ides,
-which I think makes it an interesting use of the technology.
+> > This is unnecessary.  Once GRUB supports crypto, it can simply load
+> > itself from an encrypted filesystem on disk.  An image can be of
+> > arbitrary size.
+> Ok, but where does it get the key from?
 
+The public key (or just a hash) can be embedded in GRUB itself.  In the
+instance of GRUB that goes to the flash chip, that is.
 
->>>> First, I don't think it's possible to implement SHA-1 hashing in MBR=
- -
->>>> there's probably just not enough space left in 512-byte code segment=
+> And how can wherever the key comes from be sure that it's talking to GRUB?
 
->>>> for that.
->>> I am very sure of that.
->> Well, I spoke phcoder on Jabber - there might be a way to do this.
->> He's going to investigate it.
->=20
-> This is unnecessary.  Once GRUB supports crypto, it can simply load
-> itself from an encrypted filesystem on disk.  An image can be of
-> arbitrary size.
-Ok, but where does it get the key from?
-And how can wherever the key comes from be sure that it's talking to GRUB=
-?
+Because you put it there, and made sure noone can overwrite it afterwards.
 
-Greets,
+-- 
+Robert Millan
 
-Jan
-
-
---------------enig4A0B5D40BBA35460854CD139
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmgDcAACgkQfZylhtn4Xvd8ewCg3tgbLMfNewuyxat4OP/u+jf4
-JDoAoNY917QaJJXB1vRt1Lb2YyPTS8BM
-=k/gh
------END PGP SIGNATURE-----
-
---------------enig4A0B5D40BBA35460854CD139--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
