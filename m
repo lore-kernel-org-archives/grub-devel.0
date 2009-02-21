@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LarXh-0003sT-6Q
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 08:05:17 -0500
+	id 1LaraR-00066A-5K
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 08:08:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LarXf-0003sF-Rw
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:05:15 -0500
+	id 1LaraP-000652-DZ
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:08:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LarXe-0003s3-Cf
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:05:15 -0500
-Received: from [199.232.76.173] (port=49018 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LarXe-0003rq-AK
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:05:14 -0500
-Received: from aybabtu.com ([69.60.117.155]:54309)
+	id 1LaraL-00061j-PB
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:08:04 -0500
+Received: from [199.232.76.173] (port=49055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LaraL-00061V-Gx
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:08:01 -0500
+Received: from aybabtu.com ([69.60.117.155]:54310)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LarXd-0005yt-QX
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:05:14 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LaraL-0006X0-4m
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:08:01 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LarR8-0006wX-5s
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 13:58:30 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LarTp-0006wi-60
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 14:01:17 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LarXb-0004Ck-8I
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 14:05:11 +0100
-Date: Sat, 21 Feb 2009 14:05:11 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LaraI-0004DK-7Y
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 14:07:58 +0100
+Date: Sat, 21 Feb 2009 14:07:58 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090221130511.GD16068@thorin>
-References: <497B9D35.5010703@t-online.de> <20090207213813.GF6343@thorin>
-	<498E0F4F.6000503@t-online.de> <20090207225921.GX6343@thorin>
-	<498E1560.7060106@t-online.de> <20090208003247.GA17277@thorin>
-	<4994A0FF.5060808@t-online.de> <4996D18B.2060505@t-online.de>
+Message-ID: <20090221130758.GE16068@thorin>
+References: <497F303B.30608@gmail.com> <497F78D2.8000706@nic.fi>
+	<200901272030.33342.bsd@makefile.in>
+	<200902091506.40161.bsd@makefile.in>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4996D18B.2060505@t-online.de>
+In-Reply-To: <200902091506.40161.bsd@makefile.in>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] hdparm.mod - get/set ATA disk parameters
+Subject: Re: Grub 2 command : uppermem (patch proposal)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,47 +52,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 13:05:16 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 13:08:05 -0000
 
-On Sat, Feb 14, 2009 at 03:13:31PM +0100, Christian Franke wrote:
-> insmod ata_pthru
+On Mon, Feb 09, 2009 at 03:06:39PM -0500, Bandan wrote:
+> This description is wrt grub-legacy and I 
+> will soon follow up with my observations with grub2.
 
-(note that module dependencies should make this unnecessary)
+Hi,
 
-> insmod hdparm
->
-> # Make sure disks cannot be locked by an ATA password
-> hdparm --quiet --security-freeze (ata4)
-> hdparm --quiet --security-freeze (ata6)
->
-> menuentry "Boot" {
->
->  # Check health
->  if hdparm --quiet --health (ata4) ; then echo -n ; else
->    echo "Warning: SMART status check failed"
->    read
->  fi
->
->  # Set boot disk to "fast", disable spin down
->  hdparm --quiet --aam=254 --standby-timeout=0 (ata4)
->
->  # Set other disk to "quiet", spin down after 5min inactivity
->  hdparm --quiet --aam=128 --standby-timeout=60 (ata6)
->
->  # Boot ...
-> }
->
-> menuentry "Memory Test" {
->
->  # Spin down both disks after 10min
->  hdparm --quiet --standby-timeout=120 (ata4)
->  hdparm --quiet --standby-timeout=120 (ata6)
->
->  # Load memtest ...
-> }
+Please try with GRUB 2 first.  GRUB Legacy is not maintained anymore.
 
-Very interesting.  Do you think any of these features could be useful as a
-default option in grub-mkconfig?
+In particular, the problem you describe is unlikely to affect the multiboot
+loader, as the relocation process makes it very flexible.
 
 -- 
 Robert Millan
