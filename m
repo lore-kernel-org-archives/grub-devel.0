@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LatIr-0003yb-Cr
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 09:58:05 -0500
+	id 1LatMk-0005dn-OS
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 10:02:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LatIp-0003xC-Ks
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:58:03 -0500
+	id 1LatMh-0005bD-QV
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:02:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LatIo-0003va-Gw
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:58:03 -0500
-Received: from [199.232.76.173] (port=44641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LatIo-0003vJ-AL
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:58:02 -0500
-Received: from aybabtu.com ([69.60.117.155]:58039)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LatIn-0005zU-TC
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 09:58:02 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LatCH-0007Yk-MP
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 15:51:18 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LatIl-0004W9-7f
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 15:57:59 +0100
-Date: Sat, 21 Feb 2009 15:57:59 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090221145759.GB16851@thorin>
-References: <4991C150.3090504@student.ethz.ch>
+	id 1LatMh-0005aN-6r
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:02:03 -0500
+Received: from [199.232.76.173] (port=43098 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LatMh-0005aI-2S
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:02:03 -0500
+Received: from xsmtp0.ethz.ch ([82.130.70.14]:32971)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <janalsenz@student.ethz.ch>) id 1LatMg-000731-Hi
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 10:02:02 -0500
+Received: from xfe1.d.ethz.ch ([82.130.124.41]) by XSMTP0.ethz.ch with
+	Microsoft SMTPSVC(6.0.3790.3959); Sat, 21 Feb 2009 16:02:00 +0100
+Received: from [192.168.2.105] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
+	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
+	Sat, 21 Feb 2009 16:02:01 +0100
+Message-ID: <49A0170E.9040908@student.ethz.ch>
+Date: Sat, 21 Feb 2009 16:00:30 +0100
+From: Jan Alsenz <janalsenz@student.ethz.ch>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4991C150.3090504@student.ethz.ch>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Long linux kernel command lines
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>	<499DB343.9020301@gmail.com>	<f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>	<499DF97E.1080800@student.ethz.ch>	<f9ca530f0902191703r48015c32h7d54cfac9b32cae3@mail.gmail.com>	<20090221134607.GJ16068@thorin>
+	<49A00DB7.2080003@student.ethz.ch> <20090221143440.GA16682@thorin>
+In-Reply-To: <20090221143440.GA16682@thorin>
+X-Enigmail-Version: 0.95.7
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig56C73BDB130C14D108099DB8"
+X-OriginalArrivalTime: 21 Feb 2009 15:02:01.0242 (UTC)
+	FILETIME=[597EA7A0:01C99435]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,31 +48,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 14:58:03 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 15:02:04 -0000
 
-On Tue, Feb 10, 2009 at 07:02:56PM +0100, Jan Alsenz wrote:
-> Hello!
-> 
-> I just noticed, that the pc linux loader (loader/i386/pc/linux.c) always
-> truncates the kernel command line to less than 256 characters.
-> Well since I needed a longer command line, I fixed this problem.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig56C73BDB130C14D108099DB8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Robert Millan wrote:
+> On Sat, Feb 21, 2009 at 03:20:39PM +0100, Jan Alsenz wrote:
+>>> "remote attestation" is only useful when you want to coerce others in=
+to
+>>> running your (generaly proprietary) software.  I hope this is not wha=
+t you
+>>> want to do.
+>> Yes, this is exactly what he tries do to: convince his keyserver, that=
+ the
+>> requesting server runs, what it's supposed to.
+>>
+>> Which is exactly remote attestation, just in this case he controls bot=
+h sides,
+>> which I think makes it an interesting use of the technology.
+>=20
+> That would be like trying to rob yourself by threatening yourself with =
+a gun,
+> instead of simply drawing money from your wallet.
 
-Thanks for your effort, but note that this can't be changed carelessly.  It's
-possible we have this limit for backward compatibility.
+Sorry, I don't get that analogy...
 
-If newer versions of Linux allow a longer cmdline, our code should check for
-that instead.
+> If you just want to ensure noone is tampering your box, simply make you=
+r box
+> tamper-proof.  You don't need a protocol to allow third parties to chec=
+k
+> anything.
 
-Also, would be cool if you can check whether loader/i386/linux.c also has
-this problem.
+Ok, but if you have such a protocol, only use it for yourself and do trus=
+t the
+manufacturer, you only have to secure one of your boxes instead of them a=
+ll,
+which is usually much easier.
 
--- 
-Robert Millan
+>>> This is unnecessary.  Once GRUB supports crypto, it can simply load
+>>> itself from an encrypted filesystem on disk.  An image can be of
+>>> arbitrary size.
+>> Ok, but where does it get the key from?
+>=20
+> The public key (or just a hash) can be embedded in GRUB itself.  In the=
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+> instance of GRUB that goes to the flash chip, that is.
+>=20
+>> And how can wherever the key comes from be sure that it's talking to G=
+RUB?
+>=20
+> Because you put it there, and made sure noone can overwrite it afterwar=
+ds.
+
+Making sure, that noone can override it, can be awfully difficult, especi=
+ally
+under a physical attacker. A hardware that is at least a bit designed to
+withstand such an attack can help a lot.
+
+Greets,
+
+Jan
+
+
+--------------enig56C73BDB130C14D108099DB8
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkmgFxMACgkQfZylhtn4XvdZfQCfQdknOeM/uRAxzCUqDFaAv+RX
+6M0An2+8lEgJgQS8vxDKS1mMbD744QNY
+=YdFb
+-----END PGP SIGNATURE-----
+
+--------------enig56C73BDB130C14D108099DB8--
 
 
