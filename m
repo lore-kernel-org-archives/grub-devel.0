@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LarFP-0004k4-7x
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:23 -0500
+	id 1LarTm-0001dE-DC
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 08:01:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LarFN-0004jr-6y
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:21 -0500
+	id 1LarTk-0001cA-O8
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:01:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LarFL-0004jd-MD
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:20 -0500
-Received: from [199.232.76.173] (port=55009 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LarFL-0004ja-JB
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:19 -0500
-Received: from aybabtu.com ([69.60.117.155]:52132)
+	id 1LarTj-0001b2-5c
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:01:12 -0500
+Received: from [199.232.76.173] (port=45063 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LarTi-0001ar-Rc
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:01:10 -0500
+Received: from aybabtu.com ([69.60.117.155]:57465)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LarFL-0001dE-5i
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 07:46:19 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LarTi-00053x-CD
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 08:01:10 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
 	(envelope-from <rmh@aybabtu.com>)
-	id 1Lar8o-0006vk-Vs; Sat, 21 Feb 2009 13:39:35 +0100
+	id 1LarNC-0006wE-9R; Sat, 21 Feb 2009 13:54:26 +0100
 Received: from rmh by thorin with local (Exim 4.69)
 	(envelope-from <rmh@aybabtu.com>)
-	id 1LarFI-0004Bj-0T; Sat, 21 Feb 2009 13:46:16 +0100
-Date: Sat, 21 Feb 2009 13:46:16 +0100
+	id 1LarTf-0004CU-HU; Sat, 21 Feb 2009 14:01:07 +0100
+Date: Sat, 21 Feb 2009 14:01:07 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090221124615.GA16068@thorin>
+Message-ID: <20090221130107.GB16068@thorin>
 References: <1233040781.5108.98.camel@thor.local> <20090207194859.GC988@thorin>
 	<20090207233836.1yh2s7te1ccgo0wc-cebfxv@webmail.spamcop.net>
 	<1234259695.5081.680.camel@thor.local>
-	<20090210105018.GA16255@nubol.oskuro.net>
+	<20090210144733.GC25305@thorin>
+	<1234344297.5081.849.camel@thor.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20090210105018.GA16255@nubol.oskuro.net>
+In-Reply-To: <1234344297.5081.849.camel@thor.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -55,20 +56,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 12:46:21 -0000
+X-List-Received-Date: Sat, 21 Feb 2009 13:01:13 -0000
 
-On Tue, Feb 10, 2009 at 11:50:18AM +0100, Jordi Mallach wrote:
-> On Tue, Feb 10, 2009 at 10:54:55AM +0100, Michel Dänzer wrote:
-> > > > Could you be more specific about what the table contents mean?
-> > BTW, let me point out again that this table including comment is a
-> > verbatim copy from the Linux kernel fs/hfs/string.c . Sorry if I didn't
-> > make this clear enough in my original post.
+On Wed, Feb 11, 2009 at 10:24:57AM +0100, Michel Dänzer wrote:
+> > So if the table is basicaly storing values that enumerate something, why are
+> > we using hex to represent them?  Hex gives the impression they're an opaque
+> > sort of thing, like code, bitmasks or magic numbers.
 > 
-> Ugh, welcome our GPLv3 party. v2 members not invited. :/
+> Your guess is as good as mine.
+> [...]
+> 
+> > We'd also need to know what are these "'casefold' and 'order' tables from
+> > ARDI's code", and what exactly means this is a "composition" of them.
+> 
+> Your guess is as good as mine.
 
-Just to make it clear: I haven't said there's a problem with license
-compatibility.  There *might* be, depending on the exact meaning of those
-bytes, but it's unlikely.
+My impression so far is that this is a confusing mess (which can probably
+be fixed with a little effort), that this situation doesn't bother you at
+all, and that you want to make it clear to us how all of this is irrelevant
+to you.
 
 -- 
 Robert Millan
