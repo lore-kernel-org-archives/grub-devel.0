@@ -1,34 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbGrP-0005ga-2L
-	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:19 -0500
+	id 1LbHWe-00084o-08
+	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 11:49:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbGrN-0005g9-Gp
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:17 -0500
+	id 1LbHWc-00083V-U0
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:49:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbGrL-0005eK-AG
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:16 -0500
-Received: from [199.232.76.173] (port=48012 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbGrL-0005e9-73
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:15 -0500
-Received: from mta-out.inet.fi ([195.156.147.13]:48767 helo=kirsi2.inet.fi)
+	id 1LbHWa-00080L-06
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:49:53 -0500
+Received: from [199.232.76.173] (port=39068 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LbHWZ-00080H-RW
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:49:51 -0500
+Received: from xsmtp0.ethz.ch ([82.130.70.14]:33069)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1LbGrK-00081g-Kd
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:14 -0500
-Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
-	id 48FC5B890562635B for grub-devel@gnu.org;
-	Sun, 22 Feb 2009 18:07:14 +0200
-Message-ID: <49A1782B.3010000@nic.fi>
-Date: Sun, 22 Feb 2009 18:07:07 +0200
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+	(envelope-from <janalsenz@student.ethz.ch>) id 1LbHWZ-0004k0-DB
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:49:51 -0500
+Received: from xfe1.d.ethz.ch ([82.130.124.41]) by XSMTP0.ethz.ch with
+	Microsoft SMTPSVC(6.0.3790.3959); Sun, 22 Feb 2009 17:49:49 +0100
+Received: from [192.168.2.71] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
+	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
+	Sun, 22 Feb 2009 17:49:50 +0100
+Message-ID: <49A181D1.7080707@student.ethz.ch>
+Date: Sun, 22 Feb 2009 17:48:17 +0100
+From: Jan Alsenz <janalsenz@student.ethz.ch>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <49A152BD.6010907@student.ethz.ch>
-In-Reply-To: <49A152BD.6010907@student.ethz.ch>
+	<49A15982.4000001@gmail.com>	<49A16B5E.2020701@student.ethz.ch>
+	<49A1727D.9070400@gmail.com>
+In-Reply-To: <49A1727D.9070400@gmail.com>
 X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigD2F204090D11C1593E4BEAFE"
+X-OriginalArrivalTime: 22 Feb 2009 16:49:50.0103 (UTC)
+	FILETIME=[93A64270:01C9950D]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
 Subject: Re: GRUB trusted boot framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,51 +49,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 16:07:17 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 16:49:55 -0000
 
-Hi All,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD2F204090D11C1593E4BEAFE
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: quoted-printable
 
-Ok. Please keep the fighting of TPM out of this thread ;). Lets keep it
-to the topic first... (I am already waiting for summary of that other
-discussion at some point ;))
+phcoder wrote:
+>> Ok, but your already talking of a specific solution here. My
+>> conclusion would
+>> be: The hooks need to be able to determine the filename, that is
+>> currently read.
+>>
+> And then also where it comes from but some files may have different
+> filenames. IMO the solution work independently of the order of files an=
+d
+> where they come from. TPM checking is too limited for grub2 architectur=
+e.
 
-Jan Alsenz wrote:
-> Next I think we can agree, that some sort of trusted boot chain can be useful.
-> 
-> Also there should be more than one implementation for this (or at least the
-> possibility to have them).
+I agree and I'm not talking TPM here.
+Do you know if it is possible to determine where the files come from?
 
-I like the idea of modularity in here. However. It should work with
-different schemes but same generic interfaces if that is what is planned.
+>> The reason why I want generic read hooks, is that I want it to inter
+>> operate
+>> with everything else. So I should not need to figure out what files
+>> e.g. the
+>> linux loader is going to read, or change it's code to do so.
+> You can do anything secure without collaboration from upper layers.
+> Consider a huge loopback image from which you load only kernel. In you
+> solution it will unnecessary check the whole image
 
-> If we could agree on this, then I think we could find a way to extend the GRUB
-> module system to fully allow this.
-> 
-> From my point of view the minimal needed features for these systems are:
-> - easy exchange of the MBR binary to be installed
-> - easy exchange of the core.img loader binary
-> - hooks for any disk read (not sure if write is necessary)
+Hmm, to be precise we're interested in file reads. So if the loopback ima=
+ge is
+implemented as disk driver, it should work.
 
-Note: I will skip MBR+core.img validation for a reason here now.
+Greets,
 
-I do like the idea what some protected systems use, they sign the binary
-(in our case .mod file and kernels of loaded OSes). Now in that scenario
-it is responsibility of the kernel module loader to first verify the
-signature for correctness. This way the signature checking would be
-somewhat transparent to the rest of the system.
+Jan
 
-I do not see a need to add any hooks to disk read. It should be
-responsibility of the code needing signature checking to handle that.
 
-And please try to share some code with password/authentication features :)
+--------------enigD2F204090D11C1593E4BEAFE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-> Last part to agree on would then be, that these infrastructure features should
-> be in the mainline code.
-> That way it would be easy to develop various trusted boot solutions (and
-> probably some other systems too), but keep all the controversial code out of
-> mainline.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
-Yes.
+iEYEARECAAYFAkmhgdYACgkQfZylhtn4XvfmuwCgoqeW6LUh5QOtFj4Kknx8Huyw
+0AUAnj0o99bSG9cn951QKRwvqFMUV27b
+=afYk
+-----END PGP SIGNATURE-----
 
+--------------enigD2F204090D11C1593E4BEAFE--
 
 
