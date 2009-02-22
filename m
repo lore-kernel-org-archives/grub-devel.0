@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbGTp-0001U7-9I
-	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 10:42:57 -0500
+	id 1LbGXu-0002V3-66
+	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbGTo-0001Tp-B8
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:42:56 -0500
+	id 1LbGXs-0002UV-IK
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbGTn-0001TT-Pi
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:42:55 -0500
-Received: from [199.232.76.173] (port=39200 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbGTn-0001TP-JG
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:42:55 -0500
-Received: from fg-out-1718.google.com ([72.14.220.155]:4901)
+	id 1LbGXr-0002TU-6Z
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:08 -0500
+Received: from [199.232.76.173] (port=33682 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LbGXq-0002TN-UB
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:06 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:35509 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LbGTn-0003bi-5d
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:42:55 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so1799779fgb.30
-	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 07:42:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=qQbAMVJlo20XEGrpOKgOQDNosvWB5XPj7N9QydgmvvM=;
-	b=TAv758GeqviliE4KYBWFvO0eDFVQF0cAttCkxp09tu7lIcWUfTx6g/gv1PExNT+HYY
-	nwzvzZ2Kuv0ysBH3HTIOy6q8eHUz9iPdgKsSZnyz53OBS1BBU7bBOHXYFyD2hvVusU6U
-	nPZvU4YAzTE+dw5fblE3M1GQRzG10l/DAKARw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Cv2AUFZUBmtrKhfgRtoz/CqYk7Kn1mhvovV4OaTVvVTQIU06njxwSvJcFwdMfoij2Y
-	NouxOfCfLf73Oku8nPqSL5AAMu0Zr25pr1T/HwI55lEmjD1BYEJ5oEFZ0En5+/+GdN4C
-	2fQ9G1W7mCswU0k7D5NdCrC+0N6I3dMLTuUsU=
-Received: by 10.86.3.4 with SMTP id 4mr2315939fgc.41.1235317374019;
-	Sun, 22 Feb 2009 07:42:54 -0800 (PST)
-Received: from ?192.168.1.25? (112-27.1-85.cust.bluewin.ch [85.1.27.112])
-	by mx.google.com with ESMTPS id 4sm7298805fgg.55.2009.02.22.07.42.53
-	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Feb 2009 07:42:53 -0800 (PST)
-Message-ID: <49A1727D.9070400@gmail.com>
-Date: Sun, 22 Feb 2009 16:42:53 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <chaac@nic.fi>) id 1LbGXq-0004KE-3C
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:06 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
+	id 48FC5B89056244E9 for grub-devel@gnu.org;
+	Sun, 22 Feb 2009 17:47:05 +0200
+Message-ID: <49A17371.8020009@nic.fi>
+Date: Sun, 22 Feb 2009 17:46:57 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A152BD.6010907@student.ethz.ch> <49A15982.4000001@gmail.com>
-	<49A16B5E.2020701@student.ethz.ch>
-In-Reply-To: <49A16B5E.2020701@student.ethz.ch>
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB trusted boot framework
+References: <49A1707A.2060208@nic.fi>
+In-Reply-To: <49A1707A.2060208@nic.fi>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: qemu + gdb debugging...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,26 +42,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 15:42:56 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 15:47:08 -0000
 
-> Ok, but your already talking of a specific solution here. My conclusion would
-> be: The hooks need to be able to determine the filename, that is currently read.
-> 
-And then also where it comes from but some files may have different 
-filenames. IMO the solution work independently of the order of files and 
-where they come from. TPM checking is too limited for grub2 architecture.
+Oh... The usage information was left behind :)
 
-> The reason why I want generic read hooks, is that I want it to inter operate
-> with everything else. So I should not need to figure out what files e.g. the
-> linux loader is going to read, or change it's code to do so.
-You can do anything secure without collaboration from upper layers. 
-Consider a huge loopback image from which you load only kernel. In you 
-solution it will unnecessary check the whole image
-> Greets,
-> 
-> Jan
+You might need to have most recent QEMU and GDB versions for most
+challenging bugs :)...
 
-Regards
-Vladimir 'phcoder' Serbinenko
+1. Copy grub.gdb and gmodule.pl to your build directory.
+
+2. Create image for QEMU (grub2.iso in my case).
+
+3. Launch QEMU with GDB stub:
+
+qemu -s -S -cdrom grub2.iso
+
+4. Launch GDB
+
+gdb -x grub.gdb
+
+5. Load connect to QEMU
+
+target remote localhost:1234
+
+6. Load debug symbols for grub 2 kernel
+
+load_kernel
+
+7. Setup breakpoint in grub_main
+
+break grub_main
+
+8. Continue execution until there
+
+c
+
+9. Next time you are at grub_main
+
+10. Delete grub_main breakpoint if it haunts you
+
+del 1
+
+; where 1 is being breakpoint number use 'info break' to see numbers if
+you lost that.
+
+11. Setup automatic symbol loading
+
+break_load
+
+12. Happy debugging!
+
+If you want to debug boot code that can be done also... but its a bit
+more tricky... and I leave that to another time :).
+
+Tips for RM code debugging: 'set arch i8086' and 'x/10i ($cs<<4)+$eip'.
+
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
