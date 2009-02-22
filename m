@@ -1,56 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lb3nz-00082x-4H
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 21:10:55 -0500
+	id 1Lb4pl-00045f-Fl
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 22:16:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lb3nx-00082s-Di
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 21:10:53 -0500
+	id 1Lb4pi-00045a-LL
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 22:16:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lb3nw-00082c-R2
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 21:10:53 -0500
-Received: from [199.232.76.173] (port=52417 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb3nw-00082S-LB
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 21:10:52 -0500
-Received: from arnold.marlboro.edu ([206.192.68.78]:38493)
+	id 1Lb4pg-00045O-VR
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 22:16:45 -0500
+Received: from [199.232.76.173] (port=56586 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb4pg-00045L-Qd
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 22:16:44 -0500
+Received: from asmtpout021.mac.com ([17.148.16.96]:43394)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Lb3nw-0006cx-7x
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 21:10:52 -0500
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by arnold.marlboro.edu (Postfix) with ESMTP id 2D03817805A
-	for <grub-devel@gnu.org>; Sat, 21 Feb 2009 21:10:19 -0500 (EST)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id 281CD11E558
-	for <grub-devel@gnu.org>; Sat, 21 Feb 2009 21:10:19 -0500 (EST)
-Received: from east.localnet (mdhcp104.marlboro.edu [10.1.4.104])
-	by xyz.marlboro.edu (Postfix) with ESMTP id 9D2723AC0D0
-	for <grub-devel@gnu.org>; Sat, 21 Feb 2009 21:10:13 -0500 (EST)
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-To: grub-devel@gnu.org
-Date: Sat, 21 Feb 2009 21:10:11 -0500
-User-Agent: KMail/1.10.3 (Linux/2.6.27-11-generic; KDE/4.1.3; x86_64; ; )
-References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
-	<200902211729.52450.michael@gorven.za.net>
-	<20090221203136.GF18492@thorin>
-In-Reply-To: <20090221203136.GF18492@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200902212110.12184.ml@isaac.cedarswampstudios.org>
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: 2D03817805A.C2A45
-X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
-	score=-4.399, required 6, autolearn=disabled, ALL_TRUSTED -1.80,
-	BAYES_00 -2.60)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1235873419.86834@z1sbesrH4o0u4FTwiV1ilA
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: A _good_ and valid use for TPM
+	(envelope-from <drewsta@mac.com>) id 1Lb4pg-0007Bw-9H
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 22:16:44 -0500
+MIME-version: 1.0
+Content-type: multipart/alternative;
+	boundary="Boundary_(ID_UaqDWcoxqjIt4QISG6G1mw)"
+Received: from new-host-2.home ([98.112.63.106])
+	by asmtp021.mac.com (Sun Java(tm) System Messaging Server 6.3-7.03
+	(built Aug
+	7 2008; 32bit)) with ESMTPSA id <0KFG00KBU6FQLY20@asmtp021.mac.com> for
+	grub-devel@gnu.org; Sat, 21 Feb 2009 19:16:41 -0800 (PST)
+Message-id: <71F6312F-7D75-4814-857E-D75862A180C9@mac.com>
+From: Drew Rosen <drewsta@mac.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-reply-to: <48f46e890902202132o74b7451dk2757b7532eb938fc@mail.gmail.com>
+Date: Sat, 21 Feb 2009 19:16:38 -0800
+References: <ca0f59980902190712r60cc224al8b4c8408ac6f9105@mail.gmail.com>
+	<48f46e890902200628w20025ec0tc680f64d3e7568b@mail.gmail.com>
+	<72845EBE-2E56-454F-9547-8C16A59A9C99@mac.com>
+	<48f46e890902202132o74b7451dk2757b7532eb938fc@mail.gmail.com>
+X-Mailer: Apple Mail (2.930.3)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: [PATCH] bug fix for x86_64 efi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,143 +46,337 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 02:10:53 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 03:16:47 -0000
 
-Robert Millan wrote:
-> On Sat, Feb 21, 2009 at 05:29:34PM +0200, Michael Gorven wrote:
-> > On Saturday 21 February 2009 15:51:42 Robert Millan wrote:
-> > > On Fri, Feb 20, 2009 at 09:45:28AM +0200, Michael Gorven wrote:
-> > > > TPM can be used for good or for bad, but this is the case for
-> > > > everything involving cryptography. We don't refuse to use encryption
-> > > > algorithms because they could be used for DRM, so why should we
-> > > > refuse to use TPM?
-> > >
-> > > I don't agree with this analogy.  Unlike cryptography, TPMs have been
-> > > designed from the ground up to serve an evil purpose.  They *could*
-> > > have designed them with good intent, for example either of these could
-> > > apply:
-> > >
-> > >   - Buyer gets a printed copy of the TPM's private key when they buy a
-> > > board.
-> > >
-> > >   - An override button that's physically accessible from the chip can
-> > > be used to disable "hostile mode" and make the TPM sign everything. 
-> > > From that point physical access can be managed with traditional methods
-> > > (e.g. locks).
-> > >
-> > > But they didn't.
-> >
-> > Just to clarify, are you objecting to the use of TPM on principle and
-> > because you don't want to encourage use of it, or because you think this
-> > specific use (trusted boot path) is dangerous?
+
+--Boundary_(ID_UaqDWcoxqjIt4QISG6G1mw)
+Content-type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
+Content-transfer-encoding: 7BIT
+
+Thanks for your interest in helping Peter. At first look, the ubuntu  
+forum looks like we're seeing xserver info, but no one using MacIntel  
+Xserve hardware to test grub. If you know anyone who could help us  
+push thru what is causing the Xserve to not work like the MacIntel Mac  
+Pro Desktops, I'M LOOKING FOR THAT PERSON...
+
+Cheers.
+
+
+On Feb 20, 2009, at 9:32 PM, Peter Cros wrote:
+
+> I am just  a  grub.efi user/tester/enthusiast.
 >
-> I can't reply to this question, because it's not just a specific use, it's
-> part of the design, of its purpose.  One of the design goals is remote
-> attestation, which is a threat to our freedom and is unethical.
+> I don't know the Xserve but some previous reports in this list of  
+> people getting grub.efi to boot on Xserve, and if so it will boot hd/ 
+> usb linux on other Apple intel Macs with varying results .
 >
-> If there was a device that behaves like a TPM except remote attestation is
-> not possible (e.g. by one of the means described above), I wouldn't object
-> to it, and I think the GNU project wouldn't either, but then referring to
-> that as "TPM" is misleading.
+> There are some  grub.efi 64/32 bit test packages on ubuntuforums   
+> that you might try (include the patch) . Xserve results would be  
+> interesting.
+>
+> grub2 EFI boot loader internal/external booting
+>
+>
+> On Sat, Feb 21, 2009 at 3:16 AM, Drew Rosen <drewsta@mac.com> wrote:
+> Hi Peter / phcoder / all other grub gurus,
+>
+> I've joined the grub-devel mail list while attempting to get  
+> MacIntel Xserves to boot linux. I work with a 3d Movie Effects  
+> company that has 25 MacIntel Xserves that are becoming close to as  
+> useful as paperweights because they can't run Maya at 64bit for  
+> rendering. (and we can't repurpose them as linux servers).
+>
+> Any chance we can help test this patch in an xserve environment, and/ 
+> or do you have any ideas that would help us?
+>
+> Here's the most discouraging info I've received in my research to  
+> date:
+>
+> The Xserve does not have BIOS compatibility, and so you'll need to  
+> boot through EFI. The Apple EFI implementation will not boot  
+> directly off ISO9660 media, so you'll need to find a way to get to  
+> the EFI console. You'll need a kernel configured with EFI support.  
+> There's no especially sensible way to get a working framebuffer on  
+> this hardware, so you'll need to work out what arguments need to be  
+> passed to your distribution's installer in order to get it to run  
+> over the serial port. elilo or grub-efi should be able to boot the  
+> kernel and initramfs.
+>
+> I've been catologing my research at:
+> http://drewsta.com/xserve.html
+>
+> Thanks!
+>
+> Drew
+>
+>
+>
+> On Feb 20, 2009, at 6:28 AM, Peter Cros wrote:
+>
+>> Tested the patch applied to rev 1996 for grub.efi 64 bit and 32  
+>> bit, on Imac81 (4GB ram), MacBookPro41 (4GB and 2GB ram)  MacBook21  
+>> (i386)
+>> with Macosx 10.4 10.5, ubuntu810.
+>> All good.
+>>
+>> 64bit Macs have other ongoing EFI problems with linux kernel  
+>> initializtion and keyboard.
+>>
+>>
+>> On Fri, Feb 20, 2009 at 2:12 AM, Bean <bean123ch@gmail.com> wrote:
+>> Hi,
+>>
+>> This patch contains several important update for x86_64 efi:
+>>
+>> 1, Support memory larger than 2G.
+>> 2, Fix a bug in efi_call_6 that could cause chainloadering osx to  
+>> fail.
+>> 3, Improve the method to detect frame buffer address and line length
+>> in linux loader.
+>>
+>> 2009-02-19  Bean  <bean123ch@gmail.com>
+>>
+>>        * configure.ac: Check for -mcmodel=large in x86_64 target.
+>>
+>>        * include/grub/efi/api.h (efi_call_10): New macro.
+>>        (efi_wrap_10): New function.
+>>
+>>        * include/grub/efi/pe32.h (GRUB_PE32_REL_BASE_HIGH): New  
+>> macro.
+>>        (GRUB_PE32_REL_BASED_HIGH): Likewise.
+>>        (GRUB_PE32_REL_BASED_LOW): Likewise.
+>>        (GRUB_PE32_REL_BASED_HIGHLOW): Likewise.
+>>        (GRUB_PE32_REL_BASED_HIGHADJ): Likewise.
+>>        (GRUB_PE32_REL_BASED_MIPS_JMPADDR): Likewise.
+>>        (GRUB_PE32_REL_BASED_SECTION): Likewise.
+>>        (GRUB_PE32_REL_BASED_REL): Likewise.
+>>        (GRUB_PE32_REL_BASED_IA64_IMM64): Likewise.
+>>        (GRUB_PE32_REL_BASED_DIR64): Likewise.
+>>        (GRUB_PE32_REL_BASED_HIGH3ADJ): Likewise.
+>>
+>>        * kern/x86_64/dl.c (grub_arch_dl_relocate_symbols): Fixed  
+>> relocation
+>>        issue.
+>>
+>>        * kern/x86_64/efi/callwrap.S (efi_wrap_6): Bug fix.
+>>        (efi_wrap_10): New function.
+>>
+>>        * kern/x86_64/efi/startup.S (codestart): Use relative  
+>> addressing.
+>>
+>>        * loader/efi/appleloader.c (devpath_5): Add support for late  
+>> 2008
+>>        MB/MBP model (NV chipset).
+>>        (devdata_devs): Add devpath_5 to the list.
+>>
+>>        * load/i386/efi/linux.c (video_base): Remove variable.
+>>        (RGB_MASK): New macro.
+>>        (RGB_MAGIC): Likewise.
+>>        (LINE_MIN): Likewise.
+>>        (LINE_MAX): Likewise.
+>>        (FBTEST_STEP): Likewise.
+>>        (FBTEST_COUNT): Likewise.
+>>        (fb_list): New variable.
+>>        (grub_find_video_card): Remove function.
+>>        (find_framebuf): New function.
+>>        (grub_linux_setup_video): Use find_framebuf to get frame  
+>> buffer and
+>>        line length.
+>>
+>>        * util/i386/efi/grub-mkimage.c (grub_reloc_section): Fix  
+>> relocation
+>>        problem for x86_64.
+>>
+>> --
+>> Bean
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>>
+>>
+>> -- 
+>> Cros (pxw)
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+>
+> -- 
+> Cros (pxw)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-(warning, I accidentally wrote a long essay exploring when these TPM-like 
-things are evil)
 
-Okay, suppose we use this means to make them not-so-evil: "Buyer gets a 
-printed copy of the TPM's private key when they buy a board."  I'll call them 
-"(pseudo)TPMs" when they meet GNU demands.  (They could be built with Free 
-software, openly specified hardware designs, etc... why not throw in a bonus 
-:-))
+--Boundary_(ID_UaqDWcoxqjIt4QISG6G1mw)
+Content-type: text/html; charset=US-ASCII
+Content-transfer-encoding: quoted-printable
 
-Alex Besogonov's use case is still possible.  Which should make us suspicious 
-of whether our moral problem is solved.  Here's how it's possible:
+<html><body style=3D"word-wrap: break-word; -webkit-nbsp-mode: space; =
+-webkit-line-break: after-white-space; ">Thanks for your interest in =
+helping Peter. At first look, the ubuntu forum looks like we're seeing =
+xserver info, but no one using MacIntel Xserve hardware to test grub. If =
+you know anyone who could help us push thru what is causing the Xserve =
+to not work like the MacIntel Mac Pro Desktops, I'M LOOKING FOR THAT =
+PERSON...<div><br></div><div>Cheers.</div><div><br></div><div><br><div><di=
+v>On Feb 20, 2009, at 9:32 PM, Peter Cros wrote:</div><br =
+class=3D"Apple-interchange-newline"><blockquote type=3D"cite"><div =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; font: normal normal normal 17px/normal Helvetica; ">I =
+am just&nbsp; a&nbsp; grub.efi user/tester/enthusiast.</div><div =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; font: normal normal normal 17px/normal Helvetica; =
+min-height: 20px; "><br></div><div style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px; font: normal =
+normal normal 17px/normal Helvetica; ">I don't know the Xserve but some =
+previous reports in this list of people getting grub.efi to boot on =
+Xserve, and if so it will boot hd/usb linux on other Apple intel Macs =
+with varying results .</div><div style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px; font: normal normal normal =
+17px/normal Helvetica; min-height: 20px; "><br></div><div =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; font: normal normal normal 17px/normal Helvetica; =
+">There are some&nbsp; grub.efi 64/32 bit test packages on ubuntuforums =
+&nbsp;that you might try (include the patch) . Xserve results would be =
+interesting.</div><div style=3D"margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px; font: normal normal normal =
+17px/normal Helvetica; min-height: 20px; "><br></div><div =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; font: normal normal normal 17px/normal Helvetica; "><a =
+href=3D"http://ubuntuforums.org/showthread.php?t=3D995704">grub2 EFI =
+boot loader internal/external booting</a></div><div><span =
+class=3D"Apple-style-span" style=3D"font-family: Helvetica; font-size: =
+17px;"><br> </span></div><br><div class=3D"gmail_quote">On Sat, Feb 21, =
+2009 at 3:16 AM, Drew Rosen <span dir=3D"ltr">&lt;<a =
+href=3D"mailto:drewsta@mac.com">drewsta@mac.com</a>></span> =
+wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
+.8ex;border-left:1px #ccc solid;padding-left:1ex;"> <div =
+style=3D"word-wrap:break-word">Hi Peter / phcoder / all other grub =
+gurus,<div><br></div><div>I've joined the grub-devel mail list while =
+attempting to get MacIntel Xserves to boot linux. I work with a 3d Movie =
+Effects company that has 25 MacIntel Xserves that are becoming close to =
+as useful as paperweights because they can't run Maya at 64bit for =
+rendering. (and we can't repurpose them as linux servers).</div> =
+<div><br></div><div>Any chance we can help test this patch in an xserve =
+environment, and/or do you have any ideas that would help =
+us?&nbsp;</div><div><br></div><div>Here's the most discouraging info =
+I've received in my research to date:</div> <div><br></div><div>The =
+Xserve does not have BIOS compatibility, and so you'll need to boot =
+through EFI. The Apple EFI implementation will not boot directly off =
+ISO9660 media, so you'll need to find a way to get to the EFI console. =
+You'll need a kernel configured with EFI support. There's no especially =
+sensible way to get a working framebuffer on this hardware, so you'll =
+need to work out what arguments need to be passed to your distribution's =
+installer in order to get it to run over the serial port. elilo or =
+grub-efi should be able to boot the kernel and initramfs.</div> =
+<div><br></div><div>I've been catologing my research at:</div><div><a =
+href=3D"http://drewsta.com/xserve.html" =
+target=3D"_blank">http://drewsta.com/xserve.html</a></div><div><br></div><=
+div>Thanks!</div><div><br></div><font color=3D"#888888"><div> =
+Drew</div></font><div><div></div><div =
+class=3D"Wj3C7c"><div><br></div><div><br></div><div><br></div><div><div><d=
+iv>On Feb 20, 2009, at 6:28 AM, Peter Cros wrote:</div><br><blockquote =
+type=3D"cite"><div>Tested the patch applied to rev 1996 for grub.efi 64 =
+bit and 32 bit, on Imac81 (4GB ram), MacBookPro41 (4GB and 2GB ram) =
+&nbsp;MacBook21 (i386)</div> <div>with Macosx 10.4 10.5, =
+ubuntu810.</div><div>All good.</div><div><br> </div><div>64bit Macs have =
+other ongoing EFI problems with linux kernel initializtion and =
+keyboard.</div><div><br></div><br><div class=3D"gmail_quote"> On Fri, =
+Feb 20, 2009 at 2:12 AM, Bean <span dir=3D"ltr">&lt;<a =
+href=3D"mailto:bean123ch@gmail.com" =
+target=3D"_blank">bean123ch@gmail.com</a>></span> wrote:<br> <blockquote =
+class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex"> Hi,<br> <br> This patch contains several =
+important update for x86_64 efi:<br> <br> 1, Support memory larger than =
+2G.<br> 2, Fix a bug in efi_call_6 that could cause chainloadering osx =
+to fail.<br> 3, Improve the method to detect frame buffer address and =
+line length<br> in linux loader.<br> <br> 2009-02-19 &nbsp;Bean =
+&nbsp;&lt;<a href=3D"mailto:bean123ch@gmail.com" =
+target=3D"_blank">bean123ch@gmail.com</a>><br> <br> &nbsp; &nbsp; &nbsp; =
+&nbsp;* <a href=3D"http://configure.ac" =
+target=3D"_blank">configure.ac</a>: Check for -mcmodel=3Dlarge in x86_64 =
+target.<br> <br> &nbsp; &nbsp; &nbsp; &nbsp;* include/grub/efi/api.h =
+(efi_call_10): New macro.<br> &nbsp; &nbsp; &nbsp; &nbsp;(efi_wrap_10): =
+New function.<br> <br> &nbsp; &nbsp; &nbsp; &nbsp;* =
+include/grub/efi/pe32.h (GRUB_PE32_REL_BASE_HIGH): New macro.<br> &nbsp; =
+&nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_HIGH): Likewise.<br> &nbsp; =
+&nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_LOW): Likewise.<br> &nbsp; =
+&nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_HIGHLOW): Likewise.<br> &nbsp; =
+&nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_HIGHADJ): Likewise.<br> &nbsp; =
+&nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_MIPS_JMPADDR): Likewise.<br> =
+&nbsp; &nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_SECTION): Likewise.<br> =
+&nbsp; &nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_REL): Likewise.<br> =
+&nbsp; &nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_IA64_IMM64): =
+Likewise.<br> &nbsp; &nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_DIR64): =
+Likewise.<br> &nbsp; &nbsp; &nbsp; &nbsp;(GRUB_PE32_REL_BASED_HIGH3ADJ): =
+Likewise.<br> <br> &nbsp; &nbsp; &nbsp; &nbsp;* kern/x86_64/dl.c =
+(grub_arch_dl_relocate_symbols): Fixed relocation<br> &nbsp; &nbsp; =
+&nbsp; &nbsp;issue.<br> <br> &nbsp; &nbsp; &nbsp; &nbsp;* =
+kern/x86_64/efi/callwrap.S (efi_wrap_6): Bug fix.<br> &nbsp; &nbsp; =
+&nbsp; &nbsp;(efi_wrap_10): New function.<br> <br> &nbsp; &nbsp; &nbsp; =
+&nbsp;* kern/x86_64/efi/startup.S (codestart): Use relative =
+addressing.<br> <br> &nbsp; &nbsp; &nbsp; &nbsp;* =
+loader/efi/appleloader.c (devpath_5): Add support for late 2008<br> =
+&nbsp; &nbsp; &nbsp; &nbsp;MB/MBP model (NV chipset).<br> &nbsp; &nbsp; =
+&nbsp; &nbsp;(devdata_devs): Add devpath_5 to the list.<br> <br> &nbsp; =
+&nbsp; &nbsp; &nbsp;* load/i386/efi/linux.c (video_base): Remove =
+variable.<br> &nbsp; &nbsp; &nbsp; &nbsp;(RGB_MASK): New macro.<br> =
+&nbsp; &nbsp; &nbsp; &nbsp;(RGB_MAGIC): Likewise.<br> &nbsp; &nbsp; =
+&nbsp; &nbsp;(LINE_MIN): Likewise.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(LINE_MAX): Likewise.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(FBTEST_STEP): Likewise.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(FBTEST_COUNT): Likewise.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(fb_list): New variable.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(grub_find_video_card): Remove function.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(find_framebuf): New function.<br> &nbsp; &nbsp; &nbsp; =
+&nbsp;(grub_linux_setup_video): Use find_framebuf to get frame buffer =
+and<br> &nbsp; &nbsp; &nbsp; &nbsp;line length.<br> <br> &nbsp; &nbsp; =
+&nbsp; &nbsp;* util/i386/efi/grub-mkimage.c (grub_reloc_section): Fix =
+relocation<br> &nbsp; &nbsp; &nbsp; &nbsp;problem for x86_64.<br> <br> =
+--<br> <font color=3D"#888888">Bean<br> =
+</font><br>_______________________________________________<br> =
+Grub-devel mailing list<br> <a href=3D"mailto:Grub-devel@gnu.org" =
+target=3D"_blank">Grub-devel@gnu.org</a><br> <a =
+href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" =
+target=3D"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>=
+ <br></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros =
+(pxw)<br><br><br> _______________________________________________<br> =
+Grub-devel mailing list<br><a href=3D"mailto:Grub-devel@gnu.org" =
+target=3D"_blank">Grub-devel@gnu.org</a><br><a =
+href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" =
+target=3D"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>=
+ =
+</blockquote></div><br></div></div></div></div><br>_______________________=
+________________________<br> Grub-devel mailing list<br> <a =
+href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br> <a =
+href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" =
+target=3D"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>=
+ <br></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros =
+(pxw)<br><br><br> =
+_______________________________________________<br>Grub-devel mailing =
+list<br><a =
+href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>http://lists.=
+gnu.org/mailman/listinfo/grub-devel<br></blockquote></div><br></div></body=
+></html>=
 
-Assume he has access to computer A, which is physically secured.
-
-He buys computer B, which he wants to be able to wander around in the world 
-without much effort put into physical security.  He accepts that the hard drive 
-contents can be tampered with, but he's willing to pay for a smaller 
-cryptographic unit that guards its secrets jealously -- the (pseudo)TPM -- in 
-order to "prove" to computer A that computer B hasn't been changed.  Alex is 
-the buyer, so he received the printed copy of the private key, and (for 
-example) stashes it where computer A is, or burns it.
-
-How does that make computer B free?  Computer A and its buddies (if any) will 
-still refuse to communicate with B if B runs different software than what Alex 
-had put on it.  Unless there are laws in place, Alex can go on to sell (or 
-lease) computer B to someone else, without giving *them* the printed private 
-key.  Or in the case of the "override button" and securing the (pseudo)TPM 
-with physical locks, Alex could secure it with a lock, and then sell computer 
-B without giving the lock's key to person who buys the computer from him.
-
-This look at (pseudo)TPM makes them look to me as a weak way of asserting at-
-a-distance your legal/political ownership of a computer.  Even if 
-manufacturers cooperate with GNU demands, resulting (pseudo)TPMs are only 
-useful for a purpose that is arguably evil... although the political arguments 
-might be different between an end-user, a small non-computer-focused 
-corporation, a large one, and a computer-manufacturer, asserting ownership.  
-And it depends on whether they share such information (with police, public 
-internets or other networks) in an attempt to detect fugitive computers.
-
-I think, in the U.S. we can make laws that coerce corporations pretty 
-effectively, and individuals don't have much power (most people buy their 
-computing devices from mass marketers, large corporations, not people on the 
-streets), so -- if we chose -- we could make laws that ensured that 
-(pseudo)TPM technology was not used for its most serious moral transgressions.  
-(I'm not sure though, because the Internet is so strange.)  Also because most 
-software is made by big corporations that can be sued (e.g. Microsoft, Apple), 
-and most Free non-corporate software isn't evil.  But I suspect that in a part 
-of the world where people know their immediate oppressors more intimately, 
-where the mass market (the "free market"?) isn't trusted as much, the TPM 
-(well, like any other piece of software or hardware, only worse) could be 
-abused to control people.  I could spin that argument one way to say that U.S. 
-capitalism is to be desired (at least once we can make the legislators do what 
-we want, rather than what big rich corporations want).
-
-I think my question is: how essential is it that individual people should 
-(always? usually?) have an easy time taking apart their computers, putting 
-them back together, and changing them, and having them behave as "black boxes" 
-to the outside world.  How much is physical security acceptable, when you have 
-a thing you can lock up and yet still use (until the object decides to stop 
-cooperating with you)?  Cryptography simply makes clear that any one piece of 
-hardware can be uncooperative (not share everything it knows) and this has big 
-consequences.  The big manufacturers have a lot of control here...
-
-Back to Alex's circumstance, you can just make the computer hardware and 
-software make it more difficult to (without the right password) install different 
-software.  The BIOS could be unwilling to boot unrecognized software -- and 
-since the BIOS is harder to remove/replace, therefore an attacker can't flash 
-the BIOS if they don't have the password, either.  The BIOS could store the 
-secret key we use to identify ourselves to third parties (or that we use to 
-encrypt the disk -- not stored on-disk because hard disks are usually too easy 
-to remove and read), but the BIOS will reveal it happily to a running system.  
-And we've already determined that (in Alex's case) we're not trying to protect 
-against people who can spy on our RAM or install other treacherous hardware 
-(in a non-TPM sense, simply that it does something not quite equivalent to its 
-normal expected function), because that already compromises everything.
-
-FSF argument is that in our specific political circumstance, end-user can be 
-defined legally and has a history of being used effectively to protect 
-consumers, and TPM specifically is an attempt by manufacturers (and whoever 
-pressures them) to take some control without putting out the expense, lack of 
-modularity/interoperability/etc. to make their hardware actually hard to 
-modify and put free software on.  Actually it's also an attempt to be 
-deceptive because they're not banning end-user software freedom outright, so 
-people and governments don't look as askance at the monopolies that could soon 
-be imposed on the end-users, perhaps?
-
-I think that we can understand these issues better when we actually have 
-access to Free software (including BIOS) that implements a crypto stack to 
-lock down a computer, on relatively Free hardware designed with some physical 
-security (which is obviously possible, just as the mini-computers called TPMs 
-are designed with some physical security).  Whole computer becomes analogous 
-to TPM in its ability to hide keys etc. -- except that it can be unlocked.  
-Then the issues go back to ones we've been dealing with for centuries, such as 
-whether you should hide a spare key under the doormat in case something 
-happens to the one you normally carry.  Ugh, alright, at least we're back in 
-the physical.
-
--Isaac
-
+--Boundary_(ID_UaqDWcoxqjIt4QISG6G1mw)--
 
 
