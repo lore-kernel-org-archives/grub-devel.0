@@ -1,38 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbEOO-0001ZL-77
-	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 08:29:12 -0500
+	id 1LbEok-00077o-8m
+	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 08:56:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbEOK-0001Y7-Q7
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:29:08 -0500
+	id 1LbEog-000777-Mr
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:56:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbEOJ-0001XT-2H
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:29:08 -0500
-Received: from [199.232.76.173] (port=48561 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbEOI-0001XP-VG
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:29:06 -0500
-Received: from xsmtp1.ethz.ch ([82.130.70.13]:29279)
+	id 1LbEog-00076v-9a
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:56:22 -0500
+Received: from [199.232.76.173] (port=57733 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LbEog-00076s-3u
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:56:22 -0500
+Received: from fg-out-1718.google.com ([72.14.220.158]:62710)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janalsenz@student.ethz.ch>) id 1LbEOI-0006Wh-JO
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:29:06 -0500
-Received: from xfe1.d.ethz.ch ([82.130.124.41]) by xsmtp1.ethz.ch with
-	Microsoft SMTPSVC(6.0.3790.3959); Sun, 22 Feb 2009 14:28:59 +0100
-Received: from [192.168.2.71] ([81.221.97.38]) by xfe1.d.ethz.ch over TLS
-	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sun, 22 Feb 2009 14:28:59 +0100
-Message-ID: <49A152BD.6010907@student.ethz.ch>
-Date: Sun, 22 Feb 2009 14:27:25 +0100
-From: Jan Alsenz <janalsenz@student.ethz.ch>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
+	(envelope-from <phcoder@gmail.com>) id 1LbEof-0002Ow-Jj
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 08:56:21 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so1791195fgb.30
+	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 05:56:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=rAf7JOpG/m3nD4nzmgpVZ5VaJ0a7x6UqOQnYGYG5L3w=;
+	b=Arxrq2FP5xQD8J4gLMycpnVP4GDK8H4wMGW962Run9t0PYiI36/quH1CPmQwZnxtfF
+	4Ft3qbpU5+Tbx8YmoP7IVwanvVmcopQCpXss9LDW6Y1n90goWohVdgbs9N7aZJ20v3ZJ
+	c6Aw+T5rtCUKoagLzoKCgNRCnTgxJ0tg2ZDJU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=iUjRcRJ2OFJrehf/f+laugg0Il9nd9fuIgmP5vbfolWbG0lmJDk7P0/JExwO2pCSWe
+	pDgbs7EZxQceiqAkVZjMJod/CycKWFYNnuUklQZANJYQcFVJTEI10eBvKbuENCHIQVcZ
+	NTvDD1Z73gZQy/7AIoR3244BsohnxPk9l6wcA=
+Received: by 10.86.92.4 with SMTP id p4mr2270024fgb.36.1235310979704;
+	Sun, 22 Feb 2009 05:56:19 -0800 (PST)
+Received: from ?192.168.1.25? (112-27.1-85.cust.bluewin.ch [85.1.27.112])
+	by mx.google.com with ESMTPS id 12sm9861033fgg.53.2009.02.22.05.56.19
+	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Feb 2009 05:56:19 -0800 (PST)
+Message-ID: <49A15982.4000001@gmail.com>
+Date: Sun, 22 Feb 2009 14:56:18 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig80311FD244946DFCFB4DBA80"
-X-OriginalArrivalTime: 22 Feb 2009 13:28:59.0166 (UTC)
-	FILETIME=[84BB33E0:01C994F1]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: GRUB trusted boot framework
+References: <49A152BD.6010907@student.ethz.ch>
+In-Reply-To: <49A152BD.6010907@student.ethz.ch>
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: GRUB trusted boot framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,70 +59,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 13:29:09 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 13:56:23 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig80311FD244946DFCFB4DBA80
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: quoted-printable
+> - hooks for any disk read (not sure if write is necessary)
+This way how trusted grub does it is an ad-hoc solution which results in 
+a MESS. They just try to hash and rehash everything without design. So 
+if grub is instructed to load all modules in a directory and filesystem 
+is reindexed then grub will load the same modules in a different order 
+which results in a different hash. IMO we can't allow such thing to come 
+to grub2 it's just against its basic design principles. Much better 
+would be a layer similar to gzio:
 
-Hello!
+grub_gnupg_open (const char *filename, int flags, struct grub_gnupg_info 
+*info);
+Which internally checks the certificate. This layer can also 
+encrypt/decrypt from gnupg containers
+Then all kernel and config loads would use this function instead of 
+grub_gzio_open and grub_gnupg_open would check if its contents is 
+gzipped. Flags can include:
+GRUB_GNUPG_FLAGS_ALLOW_UNSIGNED
+if signature can be checked later on (e.g. signed ELF)
+Then the behavior is controlled by an environment variable
+allow_unsigned=yes|no
+If grub_gnupg_open is invoked without GRUB_GNUPG_FLAGS_ALLOW_UNSIGNED 
+and allow_unsigned=no and signature is broken or not present it should 
+prompt for password (if it isn't supplied yet) and write something like
+File %s is unsigned. Are you sure you want to load it? Type "YES" if you do.
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Alright, lets try to end the pointless (in the sense, that I guess noone =
-here,
-including myself, will change their opinion anytime soon) TPM discussion =
-and get
-something done.
-
-First I'd say we can agree, that we don't agree on whether/how to use a T=
-PM.
-I don't know about you, but I can perfectly live with that!
-
-Next I think we can agree, that some sort of trusted boot chain can be us=
-eful.
-
-Also there should be more than one implementation for this (or at least t=
-he
-possibility to have them).
-
-If we could agree on this, then I think we could find a way to extend the=
- GRUB
-module system to fully allow this.
-
-=46rom my point of view the minimal needed features for these systems are=
-:
-- easy exchange of the MBR binary to be installed
-- easy exchange of the core.img loader binary
-- hooks for any disk read (not sure if write is necessary)
-
-(I didn't check if any of these is already implemented)
-
-Last part to agree on would then be, that these infrastructure features s=
-hould
-be in the mainline code.
-That way it would be easy to develop various trusted boot solutions (and
-probably some other systems too), but keep all the controversial code out=
- of
-mainline.
-
-Greets,
-
-Jan
-
-
---------------enig80311FD244946DFCFB4DBA80
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmhUsIACgkQfZylhtn4XvfQTACgh5oM0FN+1PpdC0YuJfu1Vud8
-WNIAoM/pq5mvm0rsGDdOm/WHUQNsm+ce
-=UXzl
------END PGP SIGNATURE-----
-
---------------enig80311FD244946DFCFB4DBA80--
 
 
