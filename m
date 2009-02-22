@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbGXu-0002V3-66
-	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:10 -0500
+	id 1LbGrP-0005ga-2L
+	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbGXs-0002UV-IK
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:08 -0500
+	id 1LbGrN-0005g9-Gp
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbGXr-0002TU-6Z
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:08 -0500
-Received: from [199.232.76.173] (port=33682 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbGXq-0002TN-UB
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:06 -0500
-Received: from mta-out.inet.fi ([195.156.147.13]:35509 helo=kirsi2.inet.fi)
+	id 1LbGrL-0005eK-AG
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:16 -0500
+Received: from [199.232.76.173] (port=48012 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LbGrL-0005e9-73
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:15 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:48767 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1LbGXq-0004KE-3C
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 10:47:06 -0500
+	(envelope-from <chaac@nic.fi>) id 1LbGrK-00081g-Kd
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 11:07:14 -0500
 Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
-	id 48FC5B89056244E9 for grub-devel@gnu.org;
-	Sun, 22 Feb 2009 17:47:05 +0200
-Message-ID: <49A17371.8020009@nic.fi>
-Date: Sun, 22 Feb 2009 17:46:57 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+	id 48FC5B890562635B for grub-devel@gnu.org;
+	Sun, 22 Feb 2009 18:07:14 +0200
+Message-ID: <49A1782B.3010000@nic.fi>
+Date: Sun, 22 Feb 2009 18:07:07 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
 User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A1707A.2060208@nic.fi>
-In-Reply-To: <49A1707A.2060208@nic.fi>
+References: <49A152BD.6010907@student.ethz.ch>
+In-Reply-To: <49A152BD.6010907@student.ethz.ch>
 X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: qemu + gdb debugging...
+Subject: Re: GRUB trusted boot framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,62 +42,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 15:47:08 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 16:07:17 -0000
 
-Oh... The usage information was left behind :)
+Hi All,
 
-You might need to have most recent QEMU and GDB versions for most
-challenging bugs :)...
+Ok. Please keep the fighting of TPM out of this thread ;). Lets keep it
+to the topic first... (I am already waiting for summary of that other
+discussion at some point ;))
 
-1. Copy grub.gdb and gmodule.pl to your build directory.
+Jan Alsenz wrote:
+> Next I think we can agree, that some sort of trusted boot chain can be useful.
+> 
+> Also there should be more than one implementation for this (or at least the
+> possibility to have them).
 
-2. Create image for QEMU (grub2.iso in my case).
+I like the idea of modularity in here. However. It should work with
+different schemes but same generic interfaces if that is what is planned.
 
-3. Launch QEMU with GDB stub:
+> If we could agree on this, then I think we could find a way to extend the GRUB
+> module system to fully allow this.
+> 
+> From my point of view the minimal needed features for these systems are:
+> - easy exchange of the MBR binary to be installed
+> - easy exchange of the core.img loader binary
+> - hooks for any disk read (not sure if write is necessary)
 
-qemu -s -S -cdrom grub2.iso
+Note: I will skip MBR+core.img validation for a reason here now.
 
-4. Launch GDB
+I do like the idea what some protected systems use, they sign the binary
+(in our case .mod file and kernels of loaded OSes). Now in that scenario
+it is responsibility of the kernel module loader to first verify the
+signature for correctness. This way the signature checking would be
+somewhat transparent to the rest of the system.
 
-gdb -x grub.gdb
+I do not see a need to add any hooks to disk read. It should be
+responsibility of the code needing signature checking to handle that.
 
-5. Load connect to QEMU
+And please try to share some code with password/authentication features :)
 
-target remote localhost:1234
+> Last part to agree on would then be, that these infrastructure features should
+> be in the mainline code.
+> That way it would be easy to develop various trusted boot solutions (and
+> probably some other systems too), but keep all the controversial code out of
+> mainline.
 
-6. Load debug symbols for grub 2 kernel
+Yes.
 
-load_kernel
-
-7. Setup breakpoint in grub_main
-
-break grub_main
-
-8. Continue execution until there
-
-c
-
-9. Next time you are at grub_main
-
-10. Delete grub_main breakpoint if it haunts you
-
-del 1
-
-; where 1 is being breakpoint number use 'info break' to see numbers if
-you lost that.
-
-11. Setup automatic symbol loading
-
-break_load
-
-12. Happy debugging!
-
-If you want to debug boot code that can be done also... but its a bit
-more tricky... and I leave that to another time :).
-
-Tips for RM code debugging: 'set arch i8086' and 'x/10i ($cs<<4)+$eip'.
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
