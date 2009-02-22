@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lb1E4-0006OI-3C
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 18:25:40 -0500
+	id 1Lb2IZ-0002M5-Bj
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lb1E2-0006O2-1B
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 18:25:38 -0500
+	id 1Lb2IX-0002Lo-Et
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lb1Dz-0006NW-Io
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 18:25:36 -0500
-Received: from [199.232.76.173] (port=53285 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb1Dz-0006NT-G7
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 18:25:35 -0500
-Received: from aybabtu.com ([69.60.117.155]:52285)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lb1Dz-0000le-2z
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 18:25:35 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Lb17P-0004ZS-1h
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 00:18:47 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Lb1Du-000130-MU
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 00:25:30 +0100
-Date: Sun, 22 Feb 2009 00:25:30 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090221232530.GA3980@thorin>
-References: <1234723778.4746.7.camel@fz.local>
+	id 1Lb2IV-0002LZ-0C
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:20 -0500
+Received: from [199.232.76.173] (port=58660 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb2IU-0002LW-R0
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:18 -0500
+Received: from elasmtp-banded.atl.sa.earthlink.net ([209.86.89.70]:57291)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <magicpage91@earthlink.net>) id 1Lb2IU-00031r-Gf
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:18 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-banded.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1Lb2IR-00042c-Pz
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 19:34:15 -0500
+Message-ID: <49A09F03.7030403@earthlink.net>
+Date: Sat, 21 Feb 2009 19:40:35 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1234723778.4746.7.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] implement grub_millisleep in util/misc.c for grub-emu
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090121211706.GA4175@pina.cat>
+	<20090124142604.GB27695@pina.cat>	<20090209143926.GB4841@thorin>
+	<4990DF32.4050308@earthlink.net>	<20090221130254.GC16068@thorin>
+	<49A026BA.7050409@earthlink.net> <20090221194920.GA18492@thorin>
+In-Reply-To: <20090221194920.GA18492@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48625006ee9274f1e2318b4c60d7f170fb9072ae4777b98cc8350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: "single-user mode" string (Re: gettext patch (beta))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +48,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Feb 2009 23:25:38 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 00:34:22 -0000
 
-On Sun, Feb 15, 2009 at 07:49:38PM +0100, Felix Zielcke wrote:
-> --- util/misc.c	(revision 1996)
-> +++ util/misc.c	(working copy)
-> @@ -27,6 +27,9 @@
->  #include <sys/time.h>
->  #include <unistd.h>
->  
-> +#define _POSIX_C_SOURCE 199309L
-> +#include <time.h>
+Robert Millan wrote:
+> On Sat, Feb 21, 2009 at 11:07:22AM -0500, BandiPat wrote:
+>> Robert Millan wrote:
+>>
+>>> I'd keep it a bit less technical.  Something like "rescue mode" or
+>>> "recovery mode".
+>>>
+>>> Suggestions?
+>>>
+>> ------------------
+>>
+>> I think either of those may work better.  Either better describes the  
+>> level the machine boots to, yet will be less confusing to the user as to  
+>> why it's in the list.
+> 
+> Uhm the current "single-user mode" string is inspired by the one in debian's
+> original update-grub script, which used to be "recovery mode" but was changed
+> in 2006:
+> 
+>   http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=370110
+> 
+> I guess it'd be polite to ask Martin about it before switching to
+> "recovery mode" or "rescue mode".
+> 
+> Martin, our problem is that "single-user mode" is very confusing for those
+> not experienced with Un*x.  They tend to think this is the normal mode of
+> operation since they are (usually) a "single user".
+> 
+> Any comments?
+> 
+===========
+Why not then make it a combination of both?  Maybe 
+recovery--single-user-mode or single-user-mode/rescue?  Just some little 
+something to help clarify it to a new user or user that didn't play with 
+Unix.  :-)
 
-I'm not sure this is garanteed to work unless it's defined before any
-header is included.  Did it compile without warnings?
+It wouldn't extend the selection in either the loader list or the 
+grub.cfg that much.
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--
+Pat
 
 
