@@ -1,54 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbF0d-0004tV-EK
-	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 09:08:43 -0500
+	id 1LbFe5-0007oZ-B8
+	for mharc-grub-devel@gnu.org; Sun, 22 Feb 2009 09:49:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbF0a-0004tM-Tj
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:08:40 -0500
+	id 1LbFe3-0007o9-7w
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:49:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbF0Y-0004tA-Dx
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:08:39 -0500
-Received: from [199.232.76.173] (port=48371 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbF0Y-0004t7-8h
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:08:38 -0500
-Received: from mail-bw0-f160.google.com ([209.85.218.160]:44731)
+	id 1LbFe1-0007nx-P0
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:49:25 -0500
+Received: from [199.232.76.173] (port=36674 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LbFe1-0007nu-KF
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:49:25 -0500
+Received: from fg-out-1718.google.com ([72.14.220.152]:9831)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1LbF0X-0004Mf-Et
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:08:38 -0500
-Received: by bwz4 with SMTP id 4so4048148bwz.18
-	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 06:08:35 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1LbFe1-0002fI-1g
+	for grub-devel@gnu.org; Sun, 22 Feb 2009 09:49:25 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so1796128fgb.30
+	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 06:49:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=fmMjrhpgTYBPzuryN440RqmXCHUBcfTmZ16qzbhi5IA=;
-	b=aJJVWq0T42vbscsbEVsaf+iOjr3A4B2dVE2FKfZNlpb99XiD+g7nhfvf77MH7Fbzf4
-	t/FVE92jtvbAeUMs3A8tZ0szqexkuOxKsWcMOe6F6y60yvO3k/1v2g7mdShmeX0vmYDS
-	jdZAuwKQIEX03WpmySgwHiZMB22oJy7m/3w2M=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=C5cpMQZozSCafKTocgIJmr79Jc1xWQFtIAadDGabZ+U=;
+	b=FOpv/38PPgqqLcsoNUJXuwF4iIj698g1xlcER4mOL+29idvQeJ3u4iWfigaBI81IoB
+	pEWkZvLHOJJwPfI+3Fi+Ol8WZSNDti8MCASOTj9MVgJEbOhZ8oZ5qS8znZwrGc3wrb0q
+	QLnqVMbgEnIoN7bcKJfAgWST8eCU09Dcq3hs0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=nNSTx+NMFdzmZLWoqufOKLBwXp7kqx/xiHBd0ocT/x9Jqy+++yxlD7pCX8VeIQaZl9
-	tOYHPssRAVva38zU8cMieYvgio2ipGgQf8j/Wpl2+5LF7RBP2al9l1fZJD0FvB8SC+MS
-	uUomaJXOjDsHl3snP0DYTBxepAOpVkmAIbzIA=
-Received: by 10.103.93.18 with SMTP id v18mr2809835mul.43.1235311715783;
-	Sun, 22 Feb 2009 06:08:35 -0800 (PST)
-Received: from ?192.168.1.100? (213.37.137.93.dyn.user.ono.com [213.37.137.93])
-	by mx.google.com with ESMTPS id n7sm1028467mue.36.2009.02.22.06.08.34
-	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Feb 2009 06:08:35 -0800 (PST)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=ZSE+FU5Q8csV8Fgjlx+8Y/bQhHHgrakEFzD/j/yIMcTXm2jEhdO5DJKUgiqS+pAlg+
+	7oXbpCPXOk1HWoSsOwjG4uwHvKXlWEZjUVW+LnoQxV+HB57CYYpfFsJjZTuOypsPqlfy
+	HiDJajmPlFUU7Ogjhudj473g2YVc0IztcPwNw=
+MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.70.3 with SMTP id s3mr2296550fga.56.1235314162531; Sun, 22 
+	Feb 2009 06:49:22 -0800 (PST)
+In-Reply-To: <49A11E82.2040909@gmail.com>
+References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
+	<499DF97E.1080800@student.ethz.ch>
+	<f9ca530f0902191703r48015c32h7d54cfac9b32cae3@mail.gmail.com>
+	<20090221134607.GJ16068@thorin> <49A00DB7.2080003@student.ethz.ch>
+	<20090221143440.GA16682@thorin> <49A0170E.9040908@student.ethz.ch>
+	<20090221200844.GC18492@thorin> <gnq9ai$1mq$1@ger.gmane.org>
+	<49A11E82.2040909@gmail.com>
+Date: Sun, 22 Feb 2009 15:49:22 +0100
+X-Google-Sender-Auth: 961431dfbfc3b343
+Message-ID: <a5d587fb0902220649j68f5e3f0o532e8190d2fbb379@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090221131355.GF16068@thorin>
-References: <1234225160.10940.25.camel@localhost>
-	<1234259444.3416.8.camel@fz.local> <1234266254.7325.12.camel@localhost>
-	<20090221131355.GF16068@thorin>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-gYiizjNa6OeclImnYy+f"
-Date: Sun, 22 Feb 2009 15:08:39 +0100
-Message-Id: <1235311719.21397.14.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.3 
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] r1986 broke FAT detection
+Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,86 +64,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 14:08:41 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 14:49:27 -0000
 
+On 22/02/2009, phcoder <phcoder@gmail.com> wrote:
+> >
+> > > In any case, if your attacker is that much determined to archieve their
+> goal,
+> > > reverse engineering a small chip isn't going to stop them.
+> > >
+> > Reverse engineering the TPM chip is very costly. And I'm not going to try
+> to protect data from NSA or CIA or another three-letter agency.
+> >
+>  On this you have to trust the manufacturer. Actually you can't know how
+> difficult reverse-engineering is before you do. And it's only a matter of
+> time before some crypto-hardware geek reverse-engineers it because he was
+> bored or a crypto-student does it because it gives him an excellent diploma.
+> This is quite possible because universities often have the necessary
+> equipment and diploma works are supposed to be long and difficult. At this
+> point reading a publication and using its results is trivial. And look at
+> reverse-engineered opensource drivers. It's just a matter of obfuscation and
+> we already know that it brings no security. If you want to protect your keys
+> the only ways is to physically protect them like putting concrete around the
+> flash chip
 
---=-gYiizjNa6OeclImnYy+f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hmm, so let me collect the data from this discussion:
 
-El s=C3=A1b, 21-02-2009 a las 14:13 +0100, Robert Millan escribi=C3=B3:
-> On Tue, Feb 10, 2009 at 12:44:14PM +0100, Javier Mart=C3=ADn wrote:
-> > >=20
-> > You're welcome. I see that nevertheless the "0 !=3D " comparisons were
-> > substituted for standard C int-to-bool-conversion-based comparisons.
-> > Maybe people should know the signature _and_ semantic contract of
-> > strncmp, but frequently they don't (I had to look it up in the
-> > handbook), and while the code that was committed may look like an
-> > "obvious error" to a wanderer (because, of course, comparison functions
-> > should return a semantic-bool, shouldn't they?), the version with the
-> > explicit "0 !=3D " checks at least looks like it was written like that =
-_on
-> > purpose_ (and the actual binary cost should be zero with any sensible
-> > compiler), thus making future developers on bug-fixing quests at least
-> > scratch their heads before proposing the change to the "if (!strncmp)"
-> > error. So, keeping the coding style consistent is important, but I thin=
-k
-> > a balance with readability is in order. Thus, you are the maintainers
-> > and you know what you're doing, but I think it's not worth to keep the
-> > coding style so strict as to become confusing.
->=20
-> I think you're confusing things.  C has no boolean type.  I know strcmp
-> gives more info than just a semantic boolean, but in this case it's not
-> interesting to us.
->=20
-My point is that the current code _looks_ confusing: due to the lack of
-a proper boolean type in C (and no, C99 _Bool does not count either),
-functions that return "semantic-booleans" return int's instead, with the
-C convention of 0->false, other->true. This is a common convention, and
-there are heaps of functions that work like that. So many, in fact, that
-those invocations of strncmp are likely to look odd to someone that does
-not have the semantic contract (and not just the formal C signature) in
-mind; because under the "usual" convention the code _seems_ to be
-checking whether the filesystem is fat12, fat16 _and_ fat32 at once.
-However, the return value of strncmp is actually a semantic integer, and
-thus the Right Thing (TM, and sorry if I sound preaching) is to perform
-the very exact comparison we want, that is "strncmp() =3D=3D 0".
+There is somebody who wants to lock his own computer in software so
+that his data is not easily accessible.
 
-As I already said, the explicit integer comparison would, given its
-relative rarity in normal C code, at least make people scratch their
-heads before thinking "hey, this comparison should use 'or's instead of
-'and's": in fact, I think that's the advantage of my version - it keeps
-the original "x or y or z" logical structure of the comparison. Given
-that the cost in binary size would most likely be zero for any average
-compiler, I think the change is worth performing.
+For some reason he wants to store the data encrypted in multiple
+locations rather than using a simple terminal to retreive the data
+over network which makes things needlessly hard.
 
---=20
--- Lazy, Oblivious, Rational Disaster -- Habbit
+He can have a custom solution developed for the purpose (like take an
+ALIX board and have the BIOS on it customized and have the flash chip
+covered with concrete ;-)
 
---=-gYiizjNa6OeclImnYy+f
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
- digitalmente
+He can also use a ready made solution - a board with a TPM chip.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
+Now I am not sure how secure this solution is. You can usually remove
+the battery to reset BIOS password, reflash the BIOS, etc.
 
-iQIcBAABAgAGBQJJoVxiAAoJEKSl+Fbdeo72oekP/iSLZ6rcp07XsijbyFmrHfb3
-aD6tbJWKiMtUtr33Qj+ppEFvKMerlyjbqW+AkPtfeKmAoVgHXvOcm8gH3BxYEpbE
-li7Ou8GhCZRbyJo09FMtcFuYtBLbGPw4wvVnOOvt5y+kd3v49OVr4ciy6Albpt7W
-OXKq9Z2Jg1eR29/FCAjaXNAPosdSJBoiC2XaMOZq66puW/CZ2q3jMOq212Gk6YsI
-Npd+hSVQWS620YNftVFR6AMC4928UVN5ngGpICTszKrgo8II4bSV0IFrsK42d1cs
-jIyCtQgfzbAV/jItoBayvXL+Ea9jIHKq0grIN5argZCb/sPPSVimGMgT6IqPc6/W
-mLrvHnw/EZzebL7xdWqEkWQ7zpDFI0PrfkISuoutznTQ5em3I68nqwZ1y6fhbs2x
-BUZcLnJ/RwNSrhcbLiQpaCc+flXifs4r7NqimY2hq53LXRvu9rr/Jq4lMoVyDzN1
-I0RuT5pCVXmrFDHuluhoIcemDp4iCU94HG6rtS3GzJXgXqEdVYroDMMaQJEvcuZp
-HAVYFCn3KprkPOpjIagMWKFohh7oYmAtXdFwdadqVvRAc0uA5BLjmnEUFNnLkDOr
-FuYiQbKCz4aCO1ZxkGoTMLI2LTO9QUpwR/vW08CaIPEh38MHSW865VuLLbhgiaFT
-Dnrx4SQCrg32Penk7bb8
-=OYR5
------END PGP SIGNATURE-----
+Since manufacturers claim (or used to) that you can pry the TPM chip
+off your board and it will still work the board is bootstrapped by the
+main CPU, not the TPM. This makes it possible to short some pins on
+the TPM chip so that is cannot be accessed during boot, boot a virtual
+machine, and have the BIOS initialize the chip inside that.
 
---=-gYiizjNa6OeclImnYy+f--
+There's also the possibility to remove the RAM from a running computer
+given you find out what kind of RAM it uses and get a different
+compatible computer.
 
+Generally this shifts the attack from the realm of plain vandalism to
+the realm of planned attack which is certainly a bonus.
+
+Still I would rather rely on a custom solution because I would know
+exactly what it does. The manufacturers of PC mainboards tend to not
+release exact specifications and there are often serious problems.
+
+Still finding the flaw in the particular mainboard would probably take
+some non-trivial effort.
+If the attacker just wants to break something there would likely be
+easier targets. If you are specifically targeted you are doomed. Hire
+a security agency to guard your computers so that you can blame them
+when the data is stolen.
+
+Now to the TPM support in GRUB.
+
+It appears that if grub supports *any* integrity check of the loaded
+software, and the BIOS can make the TPM check GRUB you are set, the
+GRUB itself needs not talk to the TPM diractly, it's just a nice
+bonus.
+
+And if somebody wanted to lock your computer from you they would ship
+it with software that does it, they would not have to rely on GRUB.
+Most likely GRUB would not be able to load their system anyway.
+
+This makes the TPM support debate seem quite pointless.
+
+Well, enjoy the flames ;-)
+
+MS
 
 
