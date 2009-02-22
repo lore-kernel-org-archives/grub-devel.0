@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lb37N-0008Tn-PD
-	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 20:26:53 -0500
+	id 1Lb39k-0000Zi-Ux
+	for mharc-grub-devel@gnu.org; Sat, 21 Feb 2009 20:29:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lb37L-0008Tf-6T
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:26:51 -0500
+	id 1Lb39j-0000Zb-5p
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:29:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lb37I-0008TT-On
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:26:49 -0500
-Received: from [199.232.76.173] (port=54728 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb37I-0008TQ-Iq
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:26:48 -0500
-Received: from main.gmane.org ([80.91.229.2]:47935 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1Lb37I-0000z3-2A
-	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:26:48 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1Lb37E-00059M-Kl
-	for grub-devel@gnu.org; Sun, 22 Feb 2009 01:26:44 +0000
-Received: from ip.82.144.214.15.stat.volia.net ([82.144.214.15])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 01:26:44 +0000
-Received: from cyberax by ip.82.144.214.15.stat.volia.net with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 22 Feb 2009 01:26:44 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	id 1Lb39g-0000ZO-RB
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:29:17 -0500
+Received: from [199.232.76.173] (port=54761 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lb39g-0000ZL-MH
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:29:16 -0500
+Received: from mail-fx0-f174.google.com ([209.85.220.174]:46468)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kalamatee@gmail.com>) id 1Lb39g-0001JQ-BG
+	for grub-devel@gnu.org; Sat, 21 Feb 2009 20:29:16 -0500
+Received: by fxm22 with SMTP id 22so837518fxm.18
+	for <grub-devel@gnu.org>; Sat, 21 Feb 2009 17:29:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=Owt5g9ncZeM9ynZWkY+YvAtvF0jbg2toJXv5ylpJCbg=;
+	b=OtL516Ez3PIUVBLLkIoM1cXGuisBzeWgq20Vc1lCs1e1+b7OLIg7xD/cCiokvzBZWM
+	ZT+BqVwzvaJtklDYeiMnmC8sG+vk0A76BuA69CcfHhU8hconoLVKJ/P2p85IpX+W1rDS
+	luepxiPfmsRf3KDqckHjm1QIODzrPDICecvyQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=SgXncypNm8DLV98RQjAMvwP3EEYZgeKzhPqmNVuWY1CdSA8hbqoLiO4kboOLaiQUpb
+	+YVvLUWlOk+x0+lyN9LwjqLHOtC9Tx2iVMgNg45sMGz4hofIBHYjTBxNSIn1rK0ZKuEq
+	Wus62cqCtmQZ2hT+zOy/+snh6pl88NlgjHfAE=
+MIME-Version: 1.0
+Received: by 10.181.149.19 with SMTP id b19mr908061bko.82.1235266153976; Sat, 
+	21 Feb 2009 17:29:13 -0800 (PST)
+Date: Sun, 22 Feb 2009 01:29:13 +0000
+Message-ID: <5cc84b460902211729re63a55fxd619dca8e8ed5793@mail.gmail.com>
+From: Kalamatee <kalamatee@gmail.com>
 To: grub-devel@gnu.org
-From: Alex Besogonov <cyberax@staffdirector.net>
-Date: Sun, 22 Feb 2009 03:26:32 +0200
-Message-ID: <gnq9k9$28p$1@ger.gmane.org>
-References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>	<499DB343.9020301@gmail.com>	<f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>	<499DF97E.1080800@student.ethz.ch>	<f9ca530f0902191703r48015c32h7d54cfac9b32cae3@mail.gmail.com>	<20090221134607.GJ16068@thorin>	<f9ca530f0902210829l62173417m85287e53b22a156d@mail.gmail.com>
-	<20090221202158.GD18492@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: ip.82.144.214.15.stat.volia.net
-User-Agent: Thunderbird 2.0.0.17 (Windows/20080914)
-In-Reply-To: <20090221202158.GD18492@thorin>
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: A _good_ and valid use for TPM
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] implement grub_millisleep in util/misc.c for grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,43 +52,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Feb 2009 01:26:51 -0000
+X-List-Received-Date: Sun, 22 Feb 2009 01:29:19 -0000
 
-Robert Millan wrote:
->> It's exactly what I want to do (minus the 'coercing' part). I want to
->> ensure that devices run only my unmodified software (which I consider
->> secure) and only in this case provide decryption keys for sensitive
->> data. Of course, it done not for DRM purposes, but rather to protect
->> sensitive data from theft (real theft, not copyright infringement).
-> There's no fundamental difference between hardening a device and using that
-> as your root of trust and using someone else's hardened device and using
-> that as your root of trust.  
-There's a difference. It's impossible to create the root-of-trust 
-without some hardware/firmware support.
+Robert Millan wrote ..
+>I'm not sure this is garanteed to work unless it's defined before any
+>header is included.  Did it compile without warnings?
 
-> The only differences are:
->   - One more link in the trust chain (irrelevant).
->   - Because it's _someone else's_ computer (the TPM), you're irrationally
->     assuming that its security is flawless.
-Security of TPM vendors is audited by a third party. For most practical 
-purposes it can be considered quite adequate.
+Compiles perfectly with the patch here.
 
->   - Because it's someone else's computer, this helps them get their foot in
->     your door.  Next time you notice, each PC will be verified by one of
->     these, and then you can kiss all your freedom goodbye.
-And how does not supporting this functionality in GRUB affect this?
-
->> > This is unnecessary.  Once GRUB supports crypto, it can simply load
->> > itself from an encrypted filesystem on disk.  An image can be of
->> > arbitrary size.
->> Nope. Still no way to test system integrity.
-> I was repliing to the idea of implementing sha-1 checks in the MBR.  Please
-> don't bring it out of context.
-Sorry, I didn't mean to.
-
--- 
-With respect,
-             Alex Besogonov (cyberax@staffdirector.net)
-
+Without the patch grub fails to compile when configured with
+"--enable-grub-emu --enable-grub-fstest"
 
 
