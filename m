@@ -1,53 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LbxCd-0000A9-8q
-	for mharc-grub-devel@gnu.org; Tue, 24 Feb 2009 08:20:03 -0500
+	id 1LcG0T-0002JJ-3M
+	for mharc-grub-devel@gnu.org; Wed, 25 Feb 2009 04:24:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LbxCb-00009U-2w
-	for grub-devel@gnu.org; Tue, 24 Feb 2009 08:20:01 -0500
+	id 1LcG0R-0002IW-17
+	for grub-devel@gnu.org; Wed, 25 Feb 2009 04:24:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LbxCX-00008z-G5
-	for grub-devel@gnu.org; Tue, 24 Feb 2009 08:20:00 -0500
-Received: from [199.232.76.173] (port=38729 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LbxCX-00008u-C8
-	for grub-devel@gnu.org; Tue, 24 Feb 2009 08:19:57 -0500
-Received: from ti-out-0910.google.com ([209.85.142.187]:39257)
+	id 1LcG0O-0002IB-Lh
+	for grub-devel@gnu.org; Wed, 25 Feb 2009 04:24:41 -0500
+Received: from [199.232.76.173] (port=41201 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LcG0O-0002I8-HU
+	for grub-devel@gnu.org; Wed, 25 Feb 2009 04:24:40 -0500
+Received: from mail-gx0-f160.google.com ([209.85.217.160]:61468)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LbxCW-0008Ho-OW
-	for grub-devel@gnu.org; Tue, 24 Feb 2009 08:19:57 -0500
-Received: by ti-out-0910.google.com with SMTP id j3so1968044tid.10
-	for <grub-devel@gnu.org>; Tue, 24 Feb 2009 05:19:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
-	b=K8wqgUebpMjTjIfEMCDWp5il22fg/0XUcjjgag39gOLIy/MmsR9ABymBeo6djksYCT
-	nnC4jlfBVgK1tI7FPyEhE0x2Y54pb5zMCxPDtYIGYDLlV9OCeBtoOttWtLgQwVI0IIcV
-	3UdtGwu9UVl45Uc5R31oPkPDSQLme8HgGSdlo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Pbz30CKE7XGjJ7u9qOsF+GbMlmt0jGugI0VpoOZxKU/q/812N1/2rDFHlE0x+KgWD5
-	8dgZOom4WrA3255Nm2wgPs0LYGDEoSx1SLFeOfr9HWDg/gYLmSzUctsBjR/p2sb0wLRk
-	BE4rahA2jRTUqVGf7oOOfulCtpvf3CtsEZcKg=
+	(envelope-from <cbergstrom@netsyncro.com>) id 1LcG0O-0000Uu-6k
+	for grub-devel@gnu.org; Wed, 25 Feb 2009 04:24:40 -0500
+Received: by gxk4 with SMTP id 4so8447478gxk.18
+	for <grub-devel@gnu.org>; Wed, 25 Feb 2009 01:24:38 -0800 (PST)
+Received: by 10.100.140.20 with SMTP id n20mr943862and.12.1235553878392;
+	Wed, 25 Feb 2009 01:24:38 -0800 (PST)
+Received: from ?192.168.1.34? ([78.162.30.34])
+	by mx.google.com with ESMTPS id g30sm21725029ugd.26.2009.02.25.01.24.36
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 25 Feb 2009 01:24:37 -0800 (PST)
+Message-ID: <49A50DA2.20604@netsyncro.com>
+Date: Wed, 25 Feb 2009 11:21:38 +0200
+From: =?UTF-8?B?IkMuIEJlcmdzdHLDtm0i?= <cbergstrom@netsyncro.com>
+User-Agent: Thunderbird 2.0.0.18 (X11/20090113)
 MIME-Version: 1.0
-Received: by 10.110.43.18 with SMTP id q18mr7688703tiq.21.1235481592582; Tue, 
-	24 Feb 2009 05:19:52 -0800 (PST)
-In-Reply-To: <48f46e890902212054x4722b128u3e8727a9f5599b1d@mail.gmail.com>
-References: <ca0f59980902190712r60cc224al8b4c8408ac6f9105@mail.gmail.com>
-	<48f46e890902200628w20025ec0tc680f64d3e7568b@mail.gmail.com>
-	<72845EBE-2E56-454F-9547-8C16A59A9C99@mac.com>
-	<48f46e890902202132o74b7451dk2757b7532eb938fc@mail.gmail.com>
-	<71F6312F-7D75-4814-857E-D75862A180C9@mac.com>
-	<48f46e890902212054x4722b128u3e8727a9f5599b1d@mail.gmail.com>
-Date: Tue, 24 Feb 2009 21:19:52 +0800
-Message-ID: <ca0f59980902240519v769de146x41744c0a0cdd6920@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] bug fix for x86_64 efi
+Subject: Interesting GSoC project ideas for 09
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,11 +44,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Feb 2009 13:20:01 -0000
+X-List-Received-Date: Wed, 25 Feb 2009 09:24:43 -0000
 
-Committed.
 
--- 
-Bean
+Hi everyone.
+
+I'm not a grub developer, but I'm interested to try to spur some ideas 
+around how grub could benefit from participating in the 09 GSoC.   My 
+initial ideas are selfish and seeing if there's any interest to have the 
+zfs support ported from sun's fork to grub 2 upstream.  I've checked the 
+licensing on the files and it does say GPL 2+ or something like that.
+
+Anyone have any other ideas?  Interested to help mentor?  The deadline 
+is around the corner so if planning hasn't happened yet it should start 
+soon.
+
+Thanks
+
+./Christopher
 
 
