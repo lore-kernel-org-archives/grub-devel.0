@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LchKx-0004ui-I7
-	for mharc-grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:43 -0500
+	id 1Lci7L-0008DF-9b
+	for mharc-grub-devel@gnu.org; Thu, 26 Feb 2009 10:25:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LchKu-0004tt-IC
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:40 -0500
+	id 1Lci7I-0008CB-PM
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 10:25:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LchKp-0004s8-Lz
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:39 -0500
-Received: from [199.232.76.173] (port=44163 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LchKp-0004rz-10
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:35 -0500
-Received: from mailout04.t-online.de ([194.25.134.18]:40008)
+	id 1Lci7H-0008BU-Ft
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 10:25:39 -0500
+Received: from [199.232.76.173] (port=51753 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lci7H-0008BK-7O
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 10:25:39 -0500
+Received: from yx-out-1718.google.com ([74.125.44.157]:50768)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LchKo-0001ty-Ck
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:34 -0500
-Received: from fwd02.aul.t-online.de by mailout04.sul.t-online.de with smtp 
-	id 1LchKi-00062T-01; Thu, 26 Feb 2009 15:35:28 +0100
-Received: from localhost
-	(bVDbV6ZfghzqIb3a15dSQ8rbCTTPkn-r6S6+VXOcwBXs+5uFP3dwMIQEQHK1VWIwBc@[172.20.101.250])
-	by fwd02.aul.t-online.de
-	with esmtp id 1LchKH-1cdto00; Thu, 26 Feb 2009 15:35:01 +0100
+	(envelope-from <aleaxander@gmail.com>) id 1Lci7G-0002rD-QM
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 10:25:39 -0500
+Received: by yx-out-1718.google.com with SMTP id 34so427235yxf.66
+	for <grub-devel@gnu.org>; Thu, 26 Feb 2009 07:25:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=NpUw6gRbrTdtpAdmCddp8jSMoz2hOzuXkmcPOYrDy4k=;
+	b=fFjG9ZQ+acUS74VX4fJPGKwMZ/fmEciCnntROv1avMY/YJnVKvtpgSOZUUOQ+8oiub
+	Rp6hJ2gMI7KJ2WSJGEcu2LmkLixYCG7BoL/RSiRhbhJ/IzzaxZapuAw/iUo/n7SKUKWt
+	SVfmHGpp6+0+7sk+AJeaTajERPx6kntT7ngvY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=UTC9jDA4P4csTCYdsFvnKvkrRalA1Yn3l5wcOCH77b0RmUbXlln6I5BTSYbkTR/AVN
+	0B7hHdV6rw8PK7MBeFe0M8C94PqJ1J2V85lyPfjFfNiBSpw+/x+VN57TxAOp6GdvJb1J
+	J6Jr7FwPtE/Uh+eJknrieWjxuZ3XC/LxRXRj0=
 MIME-Version: 1.0
-Received: from 194.45.13.131:51790 by cmpweb07.aul.t-online.de with HTTP/1.1
-	(Kommunikationscenter V9-2-24 on API V3-3-19)
-In-Reply-To: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>
-References: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>
-Date: Thu, 26 Feb 2009 15:35:01 +0100
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-X-UMS: email
-X-Mailer: TOI Kommunikationscenter V9-2-24
-From: "Christian Franke" <Christian.Franke@t-online.de>
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-ID: <1LchKH-1cdto00@fwd02.aul.t-online.de>
-X-ID: bVDbV6ZfghzqIb3a15dSQ8rbCTTPkn-r6S6+VXOcwBXs+5uFP3dwMIQEQHK1VWIwBc@t-dialin.net
-X-TOI-MSGID: 8e77bcd7-386f-475c-873f-0f4474ed4a48
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Building grub2 for windows
+Received: by 10.150.191.15 with SMTP id o15mr2033385ybf.177.1235661933764; 
+	Thu, 26 Feb 2009 07:25:33 -0800 (PST)
+Date: Thu, 26 Feb 2009 23:25:33 +0800
+Message-ID: <b741c2440902260725i7a8fe0deja37c4e92c6aaa68@mail.gmail.com>
+From: liu Aleaxander <aleaxander@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=000e0cd6ab709fe1550463d3f6df
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: advise on grub-soc?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,41 +50,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Feb 2009 14:35:41 -0000
+X-List-Received-Date: Thu, 26 Feb 2009 15:25:41 -0000
 
-Alexandre Bique wrote:
-> 
-> I am trying to build grub2-svn for windows by using mingw32 or cygwin
-> but it fails to generate valid windows executables (grub-setup,
-> grub-mkimage, etc...).
-> 
-> My configure line:
-> ./configure --prefix $HOME/grub-install
-> 
-> using mingw32, msys, gcc 3.4.5 (mingw-vista special r3), binutils
-> 2.19.1 
-> I also tried with cygwin, gcc 3.4.4, binutils 2.18.50.20080625.
-> 
+--000e0cd6ab709fe1550463d3f6df
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Grub2 should build out of the box on Cygwin. The following works for me
-with current grub2 svn (revision 2001) on current Cygwin 1.5.25-15:
+Hi, All.
+I'm new to soc, also new to grub. This year is the first time i have heard
+about google-soc.That attracted me, for may be i can also something to open
+soft. So i looked all the metoring organizations on the soc-2008, then I
+chosed grub. Because this is what i love.
 
-$ ./configure --enable-grub-fstest --prefix=/tmp/inst
-$ make
-$ make install
-$ /tmp/inst/bin/grub-mkrescue grub-rescue.iso
-... boot grub-rescue.iso ...
+The google soc is coming soon, and I'm just a newbie to grub; the whole grub
+code is huge to me, i can't take this down in a short days or even in
+months.
 
-There is actually one issue in current grub2 svn: Build with
---enable-grub-emu configure option does not work. It fails with
-undefined symbol 'grub_millisleep'.
+For now, C language  is what i can do to my best. and some assemble language
+knowledge that should help me having no problems in understanding the asm
+code. and i owned my own kernel, it just a hobby. So i would also know
+something about computer low level things.
 
-What is the error message you got on Cygwin ?
+is there any hope for me to participate the grub-soc ?
+if there are, please tell me more informations about grub(the grub's wiki
+isn't enough), such as how can i know the grub more and more since days
+coming,  what part is a MUST  that i must know or what part isn't a must
+that i mustn't know.
 
--- 
-Christian Franke
+Preciated for all the replies.
 
+--000e0cd6ab709fe1550463d3f6df
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
+Hi, All.<br>I&#39;m new to soc, also new to grub. This year is the first ti=
+me i have heard about google-soc.That attracted me, for may be i can also s=
+omething to open soft. So i looked all the metoring organizations on the so=
+c-2008, then I chosed grub. Because this is what i love.<br>
+<br>The google soc is coming soon, and I&#39;m just a newbie to grub; the w=
+hole grub code is huge to me, i can&#39;t take this down in a short days or=
+ even in months.<br><br>For now, C language=A0 is what i can do to my best.=
+ and some assemble language knowledge that should help me having no problem=
+s in understanding the asm code. and i owned my own kernel, it just a hobby=
+. So i would also know something about computer low level things.<br>
+<br>is there any hope for me to participate the grub-soc ?=A0 <br>if there =
+are, please tell me more informations about grub(the grub&#39;s wiki isn&#3=
+9;t enough), such as how can i know the grub more and more since days comin=
+g,=A0 what part is a MUST=A0 that i must know or what part isn&#39;t a must=
+ that i mustn&#39;t know. <br>
+<br>Preciated for all the replies. <br>
 
+--000e0cd6ab709fe1550463d3f6df--
 
 
