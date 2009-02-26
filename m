@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LceDf-0007e3-94
-	for mharc-grub-devel@gnu.org; Thu, 26 Feb 2009 06:15:59 -0500
+	id 1LchKx-0004ui-I7
+	for mharc-grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LceDc-0007bw-FP
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 06:15:56 -0500
+	id 1LchKu-0004tt-IC
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LceDa-0007ar-Ho
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 06:15:55 -0500
-Received: from [199.232.76.173] (port=37659 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LceDa-0007aT-7x
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 06:15:54 -0500
-Received: from wf-out-1314.google.com ([209.85.200.172]:39023)
+	id 1LchKp-0004s8-Lz
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:39 -0500
+Received: from [199.232.76.173] (port=44163 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LchKp-0004rz-10
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:35 -0500
+Received: from mailout04.t-online.de ([194.25.134.18]:40008)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bique.alexandre@gmail.com>) id 1LceDZ-0007jp-Vc
-	for grub-devel@gnu.org; Thu, 26 Feb 2009 06:15:54 -0500
-Received: by wf-out-1314.google.com with SMTP id 28so550325wfc.24
-	for <grub-devel@gnu.org>; Thu, 26 Feb 2009 03:15:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=I37M9k7oKs3Rl1iDa3S3krL4YgPTRS/sqrehdoSg9+c=;
-	b=dcY8Ad4oIiMo8jWFpcBJFvd8lQG9KSKQNseT/YeHhLtDf18RFqcOz5KMs53MkpAf5p
-	8lwGY5+1OxiHV0KJbuuth6aRh0/aZjh/vUur/5kE4NNRPEB3bPjdDMjpnvLnQHeUeVz7
-	n7esCJf0rMKttqgSXzsy161RYzAnw9w+dIfB0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=Ebo/+NeWQ/96VA0aw0aQ6Qy9oSsC7X5o+GVfnjsYc7uFRr3+ZMZZEs1/CEnmbQSeec
-	H61Tqg5+InLzwuzVhchInmtRcvK6s4pf6WavbUW2AYmyMXYUR8Y6FgWMTQzhJ+12CSXP
-	w4C+EDr6cNT9opK1VN4pSYV7W9k41c8vWWoVU=
+	(envelope-from <Christian.Franke@t-online.de>) id 1LchKo-0001ty-Ck
+	for grub-devel@gnu.org; Thu, 26 Feb 2009 09:35:34 -0500
+Received: from fwd02.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1LchKi-00062T-01; Thu, 26 Feb 2009 15:35:28 +0100
+Received: from localhost
+	(bVDbV6ZfghzqIb3a15dSQ8rbCTTPkn-r6S6+VXOcwBXs+5uFP3dwMIQEQHK1VWIwBc@[172.20.101.250])
+	by fwd02.aul.t-online.de
+	with esmtp id 1LchKH-1cdto00; Thu, 26 Feb 2009 15:35:01 +0100
 MIME-Version: 1.0
-Received: by 10.142.157.6 with SMTP id f6mr613723wfe.248.1235646951637; Thu, 
-	26 Feb 2009 03:15:51 -0800 (PST)
-Date: Thu, 26 Feb 2009 11:15:51 +0000
-Message-ID: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>
-From: Alexandre Bique <bique.alexandre@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
+Received: from 194.45.13.131:51790 by cmpweb07.aul.t-online.de with HTTP/1.1
+	(Kommunikationscenter V9-2-24 on API V3-3-19)
+In-Reply-To: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>
+References: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>
+Date: Thu, 26 Feb 2009 15:35:01 +0100
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-2-24
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Building grub2 for windows
+Message-ID: <1LchKH-1cdto00@fwd02.aul.t-online.de>
+X-ID: bVDbV6ZfghzqIb3a15dSQ8rbCTTPkn-r6S6+VXOcwBXs+5uFP3dwMIQEQHK1VWIwBc@t-dialin.net
+X-TOI-MSGID: 8e77bcd7-386f-475c-873f-0f4474ed4a48
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Building grub2 for windows
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,28 +49,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Feb 2009 11:15:56 -0000
+X-List-Received-Date: Thu, 26 Feb 2009 14:35:41 -0000
 
-Hi,
+Alexandre Bique wrote:
+> 
+> I am trying to build grub2-svn for windows by using mingw32 or cygwin
+> but it fails to generate valid windows executables (grub-setup,
+> grub-mkimage, etc...).
+> 
+> My configure line:
+> ./configure --prefix $HOME/grub-install
+> 
+> using mingw32, msys, gcc 3.4.5 (mingw-vista special r3), binutils
+> 2.19.1 
+> I also tried with cygwin, gcc 3.4.4, binutils 2.18.50.20080625.
+> 
 
-I am trying to build grub2-svn for windows by using mingw32 or cygwin
-but it fails to generate valid windows executables (grub-setup,
-grub-mkimage, etc...).
+Grub2 should build out of the box on Cygwin. The following works for me
+with current grub2 svn (revision 2001) on current Cygwin 1.5.25-15:
 
-My configure line:
-./configure --prefix $HOME/grub-install
+$ ./configure --enable-grub-fstest --prefix=/tmp/inst
+$ make
+$ make install
+$ /tmp/inst/bin/grub-mkrescue grub-rescue.iso
+... boot grub-rescue.iso ...
 
-using mingw32, msys, gcc 3.4.5 (mingw-vista special r3), binutils 2.19.1
+There is actually one issue in current grub2 svn: Build with
+--enable-grub-emu configure option does not work. It fails with
+undefined symbol 'grub_millisleep'.
 
-I also tried with cygwin, gcc 3.4.4, binutils 2.18.50.20080625.
-
-So is it possible to build grub2-svn for windows ? If yes, is it
-possible to build it on linux using mingw32 ? What the configure line
-should looks like ?
-
-Thank you very much.
+What is the error message you got on Cygwin ?
 
 -- 
-Alexandre Bique
+Christian Franke
+
+
+
 
 
