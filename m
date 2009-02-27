@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ld95m-00048N-Aj
+	id 1Ld95m-000481-43
 	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ld95j-00044D-GJ
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:51 -0500
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ld95h-00041i-5K
+	id 1Ld95i-000437-GQ
 	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:50 -0500
-Received: from [199.232.76.173] (port=53928 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld95g-00041E-G2
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:48 -0500
-Received: from aybabtu.com ([69.60.117.155]:35045)
+Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
+	id 1Ld95e-0003z8-Jl
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:47 -0500
+Received: from [199.232.76.173] (port=53926 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld95e-0003yt-Az
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:46 -0500
+Received: from aybabtu.com ([69.60.117.155]:35043)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld95g-0001DP-42
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:48 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld95d-0001D3-Vd
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:46 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld8yY-0006Wu-H3
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:06:27 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld8yW-0006Wu-C9
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:06:25 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld8rg-0008G4-Dk
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 20:59:20 +0100
-Date: Fri, 27 Feb 2009 20:59:20 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld8zL-0008GR-Hl
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:07:15 +0100
+Date: Fri, 27 Feb 2009 21:07:15 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090227195920.GC31629@thorin>
-References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
-	<499DB343.9020301@gmail.com>
-	<f9ca530f0902191300m8b742cahd691f038ffd7ff89@mail.gmail.com>
-	<499DF97E.1080800@student.ethz.ch>
-	<f9ca530f0902191703r48015c32h7d54cfac9b32cae3@mail.gmail.com>
-	<499E6007.9050902@student.ethz.ch> <gnq8sv$cm$1@ger.gmane.org>
+Message-ID: <20090227200715.GE31629@thorin>
+References: <20090221134607.GJ16068@thorin> <49A00DB7.2080003@student.ethz.ch>
+	<20090221143440.GA16682@thorin> <49A0170E.9040908@student.ethz.ch>
+	<20090221200844.GC18492@thorin> <gnq9ai$1mq$1@ger.gmane.org>
+	<49A11E82.2040909@gmail.com>
+	<a5d587fb0902220649j68f5e3f0o532e8190d2fbb379@mail.gmail.com>
+	<49A1705B.7030702@gmail.com>
+	<acc911d90902221834u2221526bhb41ca43918fd7b0c@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <gnq8sv$cm$1@ger.gmane.org>
+In-Reply-To: <acc911d90902221834u2221526bhb41ca43918fd7b0c@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -55,24 +56,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Feb 2009 20:13:52 -0000
+X-List-Received-Date: Fri, 27 Feb 2009 20:13:51 -0000
 
-On Sun, Feb 22, 2009 at 03:14:07AM +0200, Alex Besogonov wrote:
-> Jan Alsenz wrote:
->>>> Yeah, but an attacker could patch that out too.
->>> Not if we first measure the MBR. It can be done without any
->>> TPM-specific code in the MBR if I'm not very mistaken.
->> Could you elaborate on that?
->> E.g. where do you measure the MBR from?
-> MBR is automatically measured by the TPM module, it requires no  
-> intervention from GRUB.
+On Mon, Feb 23, 2009 at 03:34:56AM +0100, step21 wrote:
+> if  there is one company that I think would try to lock their hardware
+> down as much as possible using something like a tpm, it's apple, but
+> they don't.
 
-Well, that is true, but for GRUB to measure all of its own stages
-it gets quite complicated.  Overall, from a technical POV it looks
-like a lousy approach.  It makes a lot more sense to simply have the
-firmware load GRUB as an executable image and measure that IMO.
+You're looking at the wrong place.  Check the iphone.
 
-You can do that easily when you're in a legacy-free environment.
+Anyway, it's nice to hear TPMs are disappearing from desktops.  I hope it's
+true.
 
 -- 
 Robert Millan
