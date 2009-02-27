@@ -1,40 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdBs8-0003Hj-Cr
-	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 18:12:00 -0500
+	id 1LdBwn-0004Th-If
+	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 18:16:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdBs6-0003HM-Gk
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:11:58 -0500
+	id 1LdBwm-0004Sm-9a
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:16:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdBs4-0003HA-Qv
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:11:58 -0500
-Received: from [199.232.76.173] (port=49167 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdBs4-0003H7-Mm
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:11:56 -0500
-Received: from xsmtp0.ethz.ch ([82.130.70.14]:19717)
+	id 1LdBwi-0004Pu-8z
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:16:47 -0500
+Received: from [199.232.76.173] (port=39903 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdBwi-0004Pp-1G
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:16:44 -0500
+Received: from fg-out-1718.google.com ([72.14.220.157]:21974)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janalsenz@student.ethz.ch>) id 1LdBs4-0004MV-Fm
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:11:56 -0500
-Received: from xfe2.d.ethz.ch ([82.130.124.42]) by XSMTP0.ethz.ch with
-	Microsoft SMTPSVC(6.0.3790.3959); Sat, 28 Feb 2009 00:11:51 +0100
-Received: from [192.168.2.75] ([81.221.130.170]) by xfe2.d.ethz.ch over TLS
-	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sat, 28 Feb 2009 00:11:52 +0100
-Message-ID: <49A872D1.5010608@student.ethz.ch>
-Date: Sat, 28 Feb 2009 00:10:09 +0100
-From: Jan Alsenz <janalsenz@student.ethz.ch>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
+	(envelope-from <phcoder@gmail.com>) id 1LdBwh-0004lA-PX
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 18:16:43 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so684897fgb.30
+	for <grub-devel@gnu.org>; Fri, 27 Feb 2009 15:16:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=hXjVraN3gHb8NC+2EApaPGkwItWi3TfxTfi7/jPHEic=;
+	b=gqMT5dO2bge8tUmXp2WQWzFAzTjB1OJaw1YauDGEOK3/v9vvj2pfLju9DlbGEI81hp
+	5VkGLr7CY2HFLziQ/oC5l3ztbpER5tMVencrysv3uWrKU0VjuxzpdDCHmPgTzLKnJ0XU
+	o8WjgN6nCemkAsqJ6QZD4SdbilnenngmT3lVg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=VGHQiy23edo1wWdEc6dTyqkqPzJg2tkiR35/aBZwfQFPyQf/Ck6wO6oNvZU7KabF6n
+	yDHadL9vXGrlGN3X38HNGhbimjpoap7hQedS/3xOHJ1egoy/8kgtMTck/boUB95sNSvb
+	rvxlhsvB1MkBTIWvS9YpwR+o/eJ9fd7+EV2nM=
+Received: by 10.86.51.10 with SMTP id y10mr3704405fgy.51.1235776602613;
+	Fri, 27 Feb 2009 15:16:42 -0800 (PST)
+Received: from ?192.168.1.25? (220-185.62-81.cust.bluewin.ch [81.62.185.220])
+	by mx.google.com with ESMTPS id d4sm1973328fga.55.2009.02.27.15.16.41
+	(version=SSLv3 cipher=RC4-MD5); Fri, 27 Feb 2009 15:16:42 -0800 (PST)
+Message-ID: <49A8745A.2000007@gmail.com>
+Date: Sat, 28 Feb 2009 00:16:42 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A152BD.6010907@student.ethz.ch>	<20090227204226.GI31629@thorin>	<49A861A0.2000601@student.ethz.ch>	<20090227222230.GA7907@thorin>
-	<49A86F7B.8030201@gmail.com>
-In-Reply-To: <49A86F7B.8030201@gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig2CB30853E26C7CBF935F06A4"
-X-OriginalArrivalTime: 27 Feb 2009 23:11:52.0097 (UTC)
-	FILETIME=[C649B910:01C99930]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+References: <49A152BD.6010907@student.ethz.ch>
+	<20090227204226.GI31629@thorin>	<49A861A0.2000601@student.ethz.ch>	<20090227222230.GA7907@thorin>
+	<49A86F7B.8030201@gmail.com> <20090227230851.GC7907@thorin>
+In-Reply-To: <20090227230851.GC7907@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: GRUB hardened boot framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,73 +61,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Feb 2009 23:11:58 -0000
+X-List-Received-Date: Fri, 27 Feb 2009 23:16:48 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig2CB30853E26C7CBF935F06A4
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+> 
+> I stand corrected;  But in that case, measurement can still be implemented
+> at the filesystem level?
+> 
+Yes it can be done. Most common way is to attach a mac to every sector 
+(like a signature but uncheckable without the key). One could also 
+implement mac on filesystems like btrfs. It doesn't solve all the 
+problems however. It can't be used e.g. for checking authenticity of 
+files received through network. IMO both approaches are important and we 
+should provide the basic interface for both. Then people who are 
+interested in implementing it can do it in a clean way which fits the 
+general design.
 
-phcoder wrote:
->>
->> I'm no crypto expert, but I was under the impression that when the
->> data is
->> encrypted, measurement comes "for free": if someone tampered it, you'd=
- be
->> unable to decrypt.  Is this correct?
->>
-> It's not. Encryption is permutation
-> E_{key,sector} (P) -> C
-> Which permutes transforms plaintext P to ciphertext P. Without knowing
-> the key an attacker still can reuse the values he has already seen (e.g=
-=2E
-> if he has an image of FS at previous date).
-> He can also replace the sector with anything. He can't predict to what
-> it will be decrypted but not to what it originally was
-> Additionally most current modes subdivide sectors in 16-byte blocks. An=
-d
-> how a block is encrypted depends on previous but not next blocks in
-> sector. Then if attacker knows where the authentication is he can
-> rewrite this place with anything. It will decrypt to garbage and with
-> some quite high probability it won't crash and will let the attacker in=
-=2E
-> With XTS block encryptions depends neither on previous nor on next bloc=
-k
-> . So attacker doesn't even need the authenthication code to be at the
-> end of the sector.
-> In various CBC modes if an attacker replaces sector A with sector B
-> first block of sector B will decrypt to garbage but the rest will
-> decrypt just fine. It can be used for e.g. launching printk to output
-> the encryption keys.
-> In conclusion encryption doesn't check for modifications. Some
-> encryption systems do it additionally through separate mechanism but
-> encryption itself does no such thing
+-- 
 
-If the code that does the authentication is loaded from the encrypted par=
-tition,
-without being checked, this is true, but we assume, that core.img is alre=
-ady
-loaded (and checked), so the authentication code is not on the encrypted
-partition, and can detect any tampering.
-
-Greets,
-
-Jan
-
-
---------------enig2CB30853E26C7CBF935F06A4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkmoctYACgkQfZylhtn4XveIYACgqPyyuShSBi/6kbUN4cGTU9Sm
-l1gAoIYs4YUISkeMkbvl2vqRuCKqb4YW
-=cxlg
------END PGP SIGNATURE-----
-
---------------enig2CB30853E26C7CBF935F06A4--
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
