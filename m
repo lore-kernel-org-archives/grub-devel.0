@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ld95o-0004AZ-5m
-	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:56 -0500
+	id 1Ld9Jx-0000kZ-MJ
+	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 15:28:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ld95k-00046C-SU
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:53 -0500
+	id 1Ld9Jv-0000gY-5Z
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:28:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ld95i-00042Y-CO
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:51 -0500
-Received: from [199.232.76.173] (port=53929 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld95h-00042L-Sw
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:49 -0500
-Received: from aybabtu.com ([69.60.117.155]:35046)
+	id 1Ld9Jp-0000Xm-Uc
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:28:30 -0500
+Received: from [199.232.76.173] (port=48056 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld9Jp-0000XY-Pg
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:28:25 -0500
+Received: from aybabtu.com ([69.60.117.155]:45133)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld95h-0001Db-70
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:13:49 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld9Jp-0003Oo-8f
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:28:25 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld8yZ-0006Wu-JC
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:06:28 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld9Ch-0006ek-Rc
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:21:04 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld8ms-0008Fr-Pi
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 20:54:22 +0100
-Date: Fri, 27 Feb 2009 20:54:22 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld9Jm-0008L2-Jg
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:28:22 +0100
+Date: Fri, 27 Feb 2009 21:28:22 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090227195422.GB31629@thorin>
-References: <ca0f59980902120401y1c4f0bd3ga60c9e0962c56d40@mail.gmail.com>
-	<ca0f59980902140646n416175cbi3e1c6355948463d7@mail.gmail.com>
-	<1234624271.3443.2.camel@fz.local>
-	<ca0f59980902140728q1e3907c2m5f975519319499dd@mail.gmail.com>
-	<4997C512.8040808@nic.fi>
-	<ca0f59980902150058o7e830b37r3c9731f21e33f193@mail.gmail.com>
-	<ca0f59980902150714k216951dfu2983bcd7de7cf294@mail.gmail.com>
+Message-ID: <20090227202822.GG31629@thorin>
+References: <f9ca530f0902190943w37b6b6d1pb28d78748607a772@mail.gmail.com>
+	<200902211729.52450.michael@gorven.za.net>
+	<20090221203136.GF18492@thorin>
+	<200902212110.12184.ml@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980902150714k216951dfu2983bcd7de7cf294@mail.gmail.com>
+In-Reply-To: <200902212110.12184.ml@isaac.cedarswampstudios.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -43,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Handler support
+Subject: Re: A _good_ and valid use for TPM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,28 +53,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Feb 2009 20:13:53 -0000
+X-List-Received-Date: Fri, 27 Feb 2009 20:28:31 -0000
 
-On Sun, Feb 15, 2009 at 11:14:18PM +0800, Bean wrote:
-> diff --git a/conf/sparc64-ieee1275.rmk b/conf/sparc64-ieee1275.rmk
-> index 640ceda..18c108e 100644
-> --- a/conf/sparc64-ieee1275.rmk
-> +++ b/conf/sparc64-ieee1275.rmk
+On Sat, Feb 21, 2009 at 09:10:11PM -0500, Isaac Dupree wrote:
+> 
+> (warning, I accidentally wrote a long essay exploring when these TPM-like 
+> things are evil)
+> 
+> Okay, suppose we use this means to make them not-so-evil: "Buyer gets a 
+> printed copy of the TPM's private key when they buy a board."  I'll call them 
+> "(pseudo)TPMs" when they meet GNU demands.  (They could be built with Free 
+> software, openly specified hardware designs, etc... why not throw in a bonus 
+> :-))
+> 
+> Alex Besogonov's use case is still possible.  Which should make us suspicious 
+> of whether our moral problem is solved.
 
-Don't bother updating sparc64-ieee1275.rmk, it's completely broken by now.
+I don't think there's anything morally wrong with Alex' use case, although
+it's not technically unreplaceable either.
 
->  void
->  grub_term_register_input (grub_term_input_t term)
->  {
-> -  term->next = grub_term_list_input;
-> -  grub_term_list_input = term;
-> -  if (! grub_cur_term_input)
-> -    grub_term_set_current_input (term);
-> +  grub_handler_register (&grub_term_input_class, GRUB_AS_HANDLER (term));
->  }
+> I think my question is: how essential is it that individual people should 
+> (always? usually?) have an easy time taking apart their computers, putting 
+> them back together, and changing them, and having them behave as "black boxes" 
+> to the outside world.
 
-Is grub_handler_register() always used this way?  Perhaps it should be
-inline.
+Note that our concern is software, not hardware.  Your microwave oven is
+probably a computer too, and it's not a serious problem that it's locked
+down and you can't change its software (that would be really dangerous!).
+
+However, if your free programs, which you run on unlocked hardware, suddenly
+stop working because they have to interact with third parties (e.g. a web
+server) who now demand you use the "Trusted" version, you lose the ability to
+modify them, which is one of your basic freedoms.
+
+> I think that we can understand these issues better when we actually have 
+> access to Free software (including BIOS) that implements a crypto stack to 
+> lock down a computer, on relatively Free hardware designed with some physical 
+> security (which is obviously possible, just as the mini-computers called TPMs 
+> are designed with some physical security).  Whole computer becomes analogous 
+> to TPM in its ability to hide keys etc. -- except that it can be unlocked.  
+> Then the issues go back to ones we've been dealing with for centuries, such as 
+> whether you should hide a spare key under the doormat in case something 
+> happens to the one you normally carry.  Ugh, alright, at least we're back in 
+> the physical.
+
+Another interesting example are crypto cards.  They are designed to hide keys,
+but they don't do any more than that.  They serve their purpose of
+authenticating you to a third party, but can't spy on your memory, and
+can't coerce you into running a certain program.
 
 -- 
 Robert Millan
