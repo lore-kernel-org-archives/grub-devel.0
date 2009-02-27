@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ld9XU-0003qX-EA
-	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 15:42:32 -0500
+	id 1Ld9iX-0007yF-EU
+	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 15:53:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ld9XT-0003qM-0r
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:42:31 -0500
+	id 1Ld9iU-0007vr-U1
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:53:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ld9XR-0003py-Tf
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:42:30 -0500
-Received: from [199.232.76.173] (port=57787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld9XR-0003pv-Om
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:42:29 -0500
-Received: from aybabtu.com ([69.60.117.155]:39288)
+	id 1Ld9iS-0007vW-US
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:53:54 -0500
+Received: from [199.232.76.173] (port=47675 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ld9iS-0007vT-QZ
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:53:52 -0500
+Received: from aybabtu.com ([69.60.117.155]:59405)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld9XR-0005YW-9o
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:42:29 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ld9iR-0006oD-Kl
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 15:53:52 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld9QJ-0006fv-RL
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:35:08 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld9bE-0006gZ-4N
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:46:26 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ld9XO-0008Me-Rn
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:42:26 +0100
-Date: Fri, 27 Feb 2009 21:42:26 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ld9i3-0008OI-TC
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 21:53:27 +0100
+Date: Fri, 27 Feb 2009 21:53:27 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090227204226.GI31629@thorin>
-References: <49A152BD.6010907@student.ethz.ch>
+To: grub-devel@gnu.org
+Message-ID: <20090227205327.GA32242@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <49A152BD.6010907@student.ethz.ch>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +35,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: GRUB trusted boot framework
+Subject: Menu locks / password authentication
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,40 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Feb 2009 20:42:31 -0000
+X-List-Received-Date: Fri, 27 Feb 2009 20:53:55 -0000
 
-On Sun, Feb 22, 2009 at 02:27:25PM +0100, Jan Alsenz wrote:
-> 
-> If we could agree on this, then I think we could find a way to extend the GRUB
-> module system to fully allow this.
-> 
-> From my point of view the minimal needed features for these systems are:
-> - easy exchange of the MBR binary to be installed
-> - easy exchange of the core.img loader binary
-> - hooks for any disk read (not sure if write is necessary)
-> 
-> (I didn't check if any of these is already implemented)
-> 
-> Last part to agree on would then be, that these infrastructure features should
-> be in the mainline code.
 
-Hi,
+It's funny, we're all discussing about performing security measurements in
+GRUB and nobody mentioned that our user interface lacks even the most basic
+lock mechanism :-)
 
-The last stage is much simpler.  Just put /boot/ in a crypted filesystem (we
-have a patch liing around which is pending to merge).
+Perhaps this would be a good time to retake the discussion on implementing
+an equivalent to "lock" and "password" commands.  I think I even sent a patch
+a while ago!
 
-That only leaves MBR and core.img.  You can either check both from firmware
-(does any BIOS allow this?) or do some funny gimmicks in MBR ;-)
-
-> That way it would be easy to develop various trusted boot solutions (and
-> probably some other systems too), but keep all the controversial code out of
-> mainline.
-
-I appreciate your interest in avoiding controversy.  If you want that, then
-please don't refer to this as "trusted".  It is implied that all the code in
-GRUB is already trusted by its user.  The difference here is that our system
-would be hardened against physical attack, it doesn't change anything about
-who is able to "trust" your computer and who isn't.
+Vesa, do you still think we should design an extensible framework for
+authentication before we do anything else?  I think it'd be interesting if
+we could implement the lock/password paradigm, even if later it would be
+replaced, since our users commonly need this, and it's blocking the
+transition from GRUB Legacy.
 
 -- 
 Robert Millan
