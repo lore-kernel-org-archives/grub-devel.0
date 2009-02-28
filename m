@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdN9M-0002Ia-AT
-	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 06:14:32 -0500
+	id 1LdNi7-0002o7-Ik
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 06:50:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdN9K-0002IA-6B
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:14:30 -0500
+	id 1LdNi5-0002mH-01
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:50:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdN9I-0002Hk-H2
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:14:29 -0500
-Received: from [199.232.76.173] (port=49056 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdN9I-0002Hg-AE
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:14:28 -0500
-Received: from fg-out-1718.google.com ([72.14.220.156]:32384)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LdN9H-0004uW-SU
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:14:28 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so722804fgb.30
-	for <grub-devel@gnu.org>; Sat, 28 Feb 2009 03:14:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=ZaXV9M0A3Qg26V2JcmZEWc1kok4YHdNfJbulduTOCpc=;
-	b=tv/fgXuIaPK98aTrLwfdRC/Lagwiml5PrVYWB78B2nsbW+Da8+HuUoanNXJ1E2l/1O
-	y5ZW65xsTrnTbFyO0nOgg3zTRhnFJ2xbW4JSwtk53/PlXLB6ZLAOtUDfIekSnkqAemi0
-	BncpPvMxfMqDB8IdvjQ4+dNve6+fsF5aGvjfs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=b7WqzIpXHCkL7bIkTv+I/raTKx3DG2yGuH3fFHJINxNIXW3H4jGRnH//Quv7vHouZk
-	/F6oYAcxEt4+oslxKrv7Z9yyV0YlzCqbPBo+T42eGXGHTsUOu9nQLtHEGCrOaUr+BvLi
-	3dDbyCfjssM2HS+vU83UR1yElHQcqoHNL9kQQ=
-Received: by 10.86.50.8 with SMTP id x8mr4912966fgx.14.1235819666810;
-	Sat, 28 Feb 2009 03:14:26 -0800 (PST)
-Received: from ?192.168.1.25? (165-103.203-62.cust.bluewin.ch [62.203.103.165])
-	by mx.google.com with ESMTPS id 12sm9114814fgg.43.2009.02.28.03.14.26
-	(version=SSLv3 cipher=RC4-MD5); Sat, 28 Feb 2009 03:14:26 -0800 (PST)
-Message-ID: <49A91C92.2030708@gmail.com>
-Date: Sat, 28 Feb 2009 12:14:26 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	id 1LdNi2-0002lk-Rn
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:50:23 -0500
+Received: from [199.232.76.173] (port=51270 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdNi2-0002lU-7X
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:50:22 -0500
+Received: from aybabtu.com ([69.60.117.155]:38500)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LdNi1-0001Wz-Pc
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 06:50:21 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LdNam-0001MO-H6
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:42:54 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LdNhq-0005lw-Me
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:50:10 +0100
+Date: Sat, 28 Feb 2009 12:50:10 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Possible improvements to build system
+Message-ID: <20090228115010.GA22149@thorin>
+References: <49A91C92.2030708@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49A91C92.2030708@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Possible improvements to build system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,40 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 11:14:30 -0000
+X-List-Received-Date: Sat, 28 Feb 2009 11:50:25 -0000
 
-Hello, I noticed that updating some pieces of code needs modification of 
-nearly all *.rmk. IMO it's bad thing because e.g. it easily brings 
-different architectures out of sync. My improvement propositions:
-1. normal.mod
-There is one part which is CPU-dependent - setjmp.S. t's used only in
-static grub_err_t
-rescue_command (struct grub_arg_list *state __attribute__ ((unused)),
-                 int argc __attribute__ ((unused)),
-                 char **args __attribute__ ((unused)))
-{
-   grub_longjmp (grub_exit_env, 0);
+On Sat, Feb 28, 2009 at 12:14:26PM +0100, phcoder wrote:
+> 2. ata.mod, hdparm.mod, ata_pthru.mod, usbms.mod, ohci.mod, uhci.mod,  
+> usbtest.mod, usb.mod, memdisk.mod
+> I don't see why these modules are in i386-pc.rmk and not in common.rmk
 
-   /* Never reach here.  */
-   return 0;
-}
+This is because nobody implemented grub_in* and grub_out* functions on
+powerpc.  But in the meantime, they could move to i386.rmk.
 
-We could replace this longjmp by a call of grub_enter_rescue_mode and 
-move the call to attempt_normal_mode to grub_main.
-Another possibility is to create a symlink normal/cpu during configure 
-time and then during build time just use normal/cpu/setjmp.S
-2. ata.mod, hdparm.mod, ata_pthru.mod, usbms.mod, ohci.mod, uhci.mod, 
-usbtest.mod, usb.mod, memdisk.mod
-I don't see why these modules are in i386-pc.rmk and not in common.rmk
-3. kernel.img, grub-setup
-These contain a number of files shared by all platforms. Like e.g. 
-filesystems. I propose to create an additional file common-pre.rmk which 
-could contain the variables like
-FS_files=...
-which platform-specific files can use later
+As for memdisk, it used to depend on the image format (thus PE had to be
+excluded), but IIRC this is not so anymore.  It could move to common.rmk.
+
+> 3. kernel.img, grub-setup
+> These contain a number of files shared by all platforms. Like e.g.  
+> filesystems. I propose to create an additional file common-pre.rmk which  
+> could contain the variables like
+> FS_files=...
+> which platform-specific files can use later
+
+This is trickier than it seems.  Many of the gen* scripts parse those files
+and changing them this way would break stuff.  It needs to be done carefully.
+
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
