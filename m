@@ -1,50 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdDDy-0002ie-Na
-	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 19:38:38 -0500
+	id 1LdHx8-0005T4-1L
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 00:41:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdDDx-0002fJ-0e
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:38:37 -0500
+	id 1LdHx6-0005Rt-1w
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 00:41:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdDDv-0002bn-Do
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:38:36 -0500
-Received: from [199.232.76.173] (port=33651 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdDDv-0002bU-5G
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:38:35 -0500
-Received: from rv-out-0708.google.com ([209.85.198.243]:57292)
+	id 1LdHx5-0005Qs-40
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 00:41:31 -0500
+Received: from [199.232.76.173] (port=49883 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdHx4-0005Qa-TN
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 00:41:30 -0500
+Received: from ti-out-0910.google.com ([209.85.142.185]:63775)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bique.alexandre@gmail.com>) id 1LdDDu-0004pG-N8
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:38:34 -0500
-Received: by rv-out-0708.google.com with SMTP id f25so1481383rvb.6
-	for <grub-devel@gnu.org>; Fri, 27 Feb 2009 16:38:33 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1LdHx4-0001RO-6Y
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 00:41:30 -0500
+Received: by ti-out-0910.google.com with SMTP id j3so1827307tid.10
+	for <grub-devel@gnu.org>; Fri, 27 Feb 2009 21:41:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=UZZRuWShdevniRntTtn80Yem5mT+t29hDpVQeQ3UBqA=;
-	b=ochtSa3EGJcHigrCk0sPJUyj3UpNfK8DFqmwjWqkqHxO0G7zYeDQ0UPtUY/5OqBBpI
-	78YH0sjsZm/8elPlbN8UDakWYPTvU9eU/VNQgVtHbSn2orWpkhYhM6uvLM/oexkiJiNh
-	jwZyQDyzpbKXOZSREy1IkAnmy4sPVz/+aZAD4=
+	bh=eJAD9+lpIqAOj6SkZwnGZbWHh3yGs1bDfipUg/1pmRw=;
+	b=PUT6GD34ick/ZgYtmo52j21Mp2SBBy7yn1pw1yC6u6cGn+OjVf86nBIVF2ClwDxRlR
+	NUa12b50RNJS5ID0JN9d1VdrGSzs2WDL832j1QMKa5/mXjlFIFeXVD1LU1cPIpZ5Jliq
+	CdAFhquVxNeOX0Sc9rXUl0fVlD+20kXk3+sX4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=R2wZWCX/6u9M4fLlOmT3SrBXetXybvVrzqPlDcoYewiyrL0cb6ItCcKmn76bjhSmfB
-	DivAV2T3yDLskcIPh0BzEmLaHSacg/dYV9Mjqs7pyacF0ElpbqSPUMInRPWoA8p9HkFu
-	Qfq/GdwxGqe4yHUzLFdNlxoSuYYJnOFnVMMI4=
+	b=e/739BD1OsPgXb+knFp/GMsRe4JEGGYXBZLH8RVMWSh7mZGNltCu5v4XloZDuvhvDc
+	m95M+XsybvehYA99t94uJt8VGZqjnTe/+PAZZHsTgHPpL11nLHvRkQhQTfySEe89mOuB
+	ol0eCP+QUQ9HarPFHEvApoH0tCg3MXLgjp1e0=
 MIME-Version: 1.0
-Received: by 10.142.242.8 with SMTP id p8mr1569277wfh.25.1235781513258; Fri, 
-	27 Feb 2009 16:38:33 -0800 (PST)
-In-Reply-To: <49A88626.4060904@t-online.de>
-References: <5d3bb3090902260840y49d4a519hf8012d992306176@mail.gmail.com>
-	<5d3bb3090902260849k6e0e7550n918b07b144aaf7c5@mail.gmail.com>
-	<49A88626.4060904@t-online.de>
-Date: Sat, 28 Feb 2009 00:38:33 +0000
-Message-ID: <5d3bb3090902271638w374aca5bv9cf82dda221151a9@mail.gmail.com>
-From: Alexandre Bique <bique.alexandre@gmail.com>
+Received: by 10.110.43.18 with SMTP id q18mr5027433tiq.3.1235799688535; Fri, 
+	27 Feb 2009 21:41:28 -0800 (PST)
+In-Reply-To: <20090227195422.GB31629@thorin>
+References: <ca0f59980902120401y1c4f0bd3ga60c9e0962c56d40@mail.gmail.com>
+	<ca0f59980902140646n416175cbi3e1c6355948463d7@mail.gmail.com>
+	<1234624271.3443.2.camel@fz.local>
+	<ca0f59980902140728q1e3907c2m5f975519319499dd@mail.gmail.com>
+	<4997C512.8040808@nic.fi>
+	<ca0f59980902150058o7e830b37r3c9731f21e33f193@mail.gmail.com>
+	<ca0f59980902150714k216951dfu2983bcd7de7cf294@mail.gmail.com>
+	<20090227195422.GB31629@thorin>
+Date: Sat, 28 Feb 2009 13:41:28 +0800
+Message-ID: <ca0f59980902272141h2c4c8320o961c967eb2c688ef@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] make install on windows
+Subject: Re: [PATCH] Handler support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,55 +62,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 00:38:37 -0000
+X-List-Received-Date: Sat, 28 Feb 2009 05:41:32 -0000
 
-On Sat, Feb 28, 2009 at 12:32 AM, Christian Franke
-<Christian.Franke@t-online.de> wrote:
+On Sat, Feb 28, 2009 at 3:54 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sun, Feb 15, 2009 at 11:14:18PM +0800, Bean wrote:
+>> diff --git a/conf/sparc64-ieee1275.rmk b/conf/sparc64-ieee1275.rmk
+>> index 640ceda..18c108e 100644
+>> --- a/conf/sparc64-ieee1275.rmk
+>> +++ b/conf/sparc64-ieee1275.rmk
 >
-> Alexandre Bique wrote:
->>
->>
->>>
->>> Hi,
->>>
->>> On windows with cygwin or mingw, when i do make install, it installs
->>> linux elf32 files instead of windows *.exe.
->>>
->>> Here is a patch to install the right file depending on $(EXEEXT).
->>>
->>> Thank you.
->>>
->>
->> Ooouuuppss, there is a little mistake : $(EXEXT) instead of $(EXEEXT).
->> Take the new patch.
->>
->>
+> Don't bother updating sparc64-ieee1275.rmk, it's completely broken by now=
+.
 >
->> --- Makefile.in =C2=A0 =C2=A0(revision 2001)
->> +++ Makefile.in =C2=A0 =C2=A0(working copy)
->> @@ -222,14 +222,14 @@
->> =C2=A0 =C2=A0 =C2=A0 $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(pkgdatadir)=
-/$$dest; \
->> =C2=A0 =C2=A0 done
->> =C2=A0 =C2=A0 $(mkinstalldirs) $(DESTDIR)$(bindir) $(DESTDIR)$(mandir)/m=
-an1
->> - =C2=A0 =C2=A0@list=3D'$(bin_UTILITIES)'; for file in $$list; do \
->> + =C2=A0 =C2=A0@list=3D'$(bin_UTILITIES:=3D$(EXEEXT))'; for file in $$li=
-st; do \
->> =C2=A0 =C2=A0 =C2=A0 if test -f "$$file"; then dir=3D; else dir=3D"$(src=
-dir)/"; fi; \
->> =C2=A0 =C2=A0 =C2=A0 dest=3D"`echo $$file | sed 's,.*/,,' | sed '$(trans=
-form)'`"; \
+>> =A0void
+>> =A0grub_term_register_input (grub_term_input_t term)
+>> =A0{
+>> - =A0term->next =3D grub_term_list_input;
+>> - =A0grub_term_list_input =3D term;
+>> - =A0if (! grub_cur_term_input)
+>> - =A0 =A0grub_term_set_current_input (term);
+>> + =A0grub_handler_register (&grub_term_input_class, GRUB_AS_HANDLER (ter=
+m));
+>> =A0}
 >
-> This is not necessary on Cygwin. Its /usr/bin/install handles the .exe is=
-sue itself, such that most existing Makefiles work OOTB.
->
-> Please make sure that /usr/bin/install and no other install is found in t=
-he PATH.
+> Is grub_handler_register() always used this way? =A0Perhaps it should be
+> inline.
 
-Ok i will check it tomorow or monday.
+Hi,
 
---
-Alexandre Bique
+Good point. In fact, I change all occurrence of
+grub_term_register_input to grub_handler_register previously, but
+considered the amount of code to change, I decide to provide the
+wrapper function grub_term_register_input. Using inline function would
+utilize the new handler infrastructure while retaining code
+compatibility.
+
+--=20
+Bean
 
 
