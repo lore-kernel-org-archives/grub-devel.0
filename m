@@ -1,51 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdTP8-0008Sr-QX
-	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 12:55:14 -0500
+	id 1LdWAJ-0007Xq-W6
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 15:52:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdTP7-0008RE-K3
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:55:13 -0500
+	id 1LdWAI-0007Wi-JE
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:52:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdTP6-0008PE-3B
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:55:13 -0500
-Received: from [199.232.76.173] (port=57137 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdTP5-0008P3-U4
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:55:11 -0500
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:59572)
+	id 1LdWAE-0007UA-VQ
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:52:05 -0500
+Received: from [199.232.76.173] (port=50758 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdWAE-0007Ti-Ht
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:52:02 -0500
+Received: from mailout09.t-online.de ([194.25.134.84]:52319)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <aesir.ml@gmail.com>) id 1LdTP5-0001A6-E0
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 12:55:11 -0500
-Received: by bwz20 with SMTP id 20so1461053bwz.42
-	for <grub-devel@gnu.org>; Sat, 28 Feb 2009 09:55:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=0kCFmjmmkYiMm6efOuBS1rChdKTJwQyTtNskn+glfWs=;
-	b=XPMVb4cmOUJNjCdfRQBuwCKBDWpy+Ml/HzinwVNw9P8HzqTfMPk7Sbsoye8WMyL1Rt
-	ZXE6yEt3XyR+9fjs5ttThaSmHUB6W42VbwijPMNsA7IIAeCbexovATyEuSx+6Pozxd7U
-	THDzLBwboSdHeb9Zl/5Dg2uzizvioorzsalXE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	b=c/cCz9Tes6uYuJkUgcPVRyDSQ/qpLXdPKc2RE0EwnSu/6SBcgGmrB18HjX1BGBFW4v
-	KRl1DUYT3F2bXvSDodVmGR7h/rnrgThLQT4y7oqDS11SlwmkeivDNMWJWMevn5Mzoprf
-	mAiM/iKXjZoWE8hbVv0mi8E0hJZrKN5TC6rqw=
-Received: by 10.103.238.4 with SMTP id p4mr1972935mur.68.1235843708728;
-	Sat, 28 Feb 2009 09:55:08 -0800 (PST)
-Received: from arch.homenet.telecomitalia.it
-	(host131-142-dynamic.7-79-r.retail.telecomitalia.it [79.7.142.131])
-	by mx.google.com with ESMTPS id j6sm6350450mue.34.2009.02.28.09.55.07
-	(version=SSLv3 cipher=RC4-MD5); Sat, 28 Feb 2009 09:55:08 -0800 (PST)
-Date: Sat, 28 Feb 2009 18:55:09 +0100
-From: Aesir <aesir.ml@gmail.com>
-To: grub-devel@gnu.org
-Message-Id: <20090228185509.44b5711f.aesir.ml@gmail.com>
-X-Mailer: Sylpheed 2.6.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+	(envelope-from <Christian.Franke@t-online.de>) id 1LdWAE-0006yZ-5Q
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:52:02 -0500
+Received: from fwd09.aul.t-online.de by mailout09.sul.t-online.de with smtp 
+	id 1LdWAC-0004PZ-00; Sat, 28 Feb 2009 21:52:00 +0100
+Received: from [10.3.2.2]
+	(SsSw9aZYwhDy99AQeUFwHNGtnLhAkKfFRBLnGzNFBFUnCP69E0c+3NriGlpYuoKwTS@[217.235.210.202])
+	by fwd09.aul.t-online.de
+	with esmtp id 1LdWA0-1La2eu0; Sat, 28 Feb 2009 21:51:48 +0100
+Message-ID: <49A9A3E5.8050804@t-online.de>
+Date: Sat, 28 Feb 2009 21:51:49 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1234723778.4746.7.camel@fz.local> <20090221232530.GA3980@thorin>
+In-Reply-To: <20090221232530.GA3980@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Set an LVM volume as default root device
+X-ID: SsSw9aZYwhDy99AQeUFwHNGtnLhAkKfFRBLnGzNFBFUnCP69E0c+3NriGlpYuoKwTS
+X-TOI-MSGID: d9642511-a2f1-47ef-8e69-cdd913324eee
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] implement grub_millisleep in util/misc.c for grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,27 +47,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 17:55:13 -0000
+X-List-Received-Date: Sat, 28 Feb 2009 20:52:06 -0000
 
-Hi everyone,
+Robert Millan wrote:
+> On Sun, Feb 15, 2009 at 07:49:38PM +0100, Felix Zielcke wrote:
+>   
+>> --- util/misc.c	(revision 1996)
+>> +++ util/misc.c	(working copy)
+>> @@ -27,6 +27,9 @@
+>>  #include <sys/time.h>
+>>  #include <unistd.h>
+>>  
+>> +#define _POSIX_C_SOURCE 199309L
+>> +#include <time.h>
+>>     
+>
+> I'm not sure this is garanteed to work unless it's defined before any
+> header is included.  Did it compile without warnings?
+>
+>   
 
-while discovering the beauties of grub2 I'm trying to get a working setup with /boot partition on LVM. Unfortunately until now to boot this system I had to set root device and prefix "by hand" from the rescue shell. In fact, while the working values should be
+At least with glibc headers, the #define from the patch has no effect, 
+because at least unistd.h has already included features.h which handles 
+these settings. There is no warning, because none of the headers define 
+_POSIX_C_SOURCE.
 
-root (vg0-boot)
-prefix (vg0-boot)/grub
+ From features.h:
+/* If none of the ANSI/POSIX macros are defined, use POSIX.1 and POSIX.2
+   (and IEEE Std 1003.1b-1993 unless _XOPEN_SOURCE is defined).  */
+#if (...!defined (_POSIX_C_SOURCE)...)
+# define _POSIX_SOURCE  1
+# if defined _XOPEN_SOURCE ...
+#  ...
+# else
+#  define _POSIX_C_SOURCE       200112L
+# endif
+#endif
 
-the ones that grub2 uses by default are
+I would suggest to remove the #define and commit the patch.
 
-root (hd0)
-prefix (hd0)/grub
-
-I haven't figured out yet how to change that default value, even reading grub-setup help I couldn't find it out. I would be really pleased if someone could help me.
-
-Sorry if this is a silly question, hope for your comprehension :-)
-
-Thanks!
+BTW: compiles fine on Cygwin, with or without the #define.
 
 -- 
-Maurizio Longari <aesir.ml@gmail.com>
+Christian Franke
+
 
 
