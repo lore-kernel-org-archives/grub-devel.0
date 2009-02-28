@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdWFB-0001r4-4q
-	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 15:57:09 -0500
+	id 1LdYxb-0006Il-Fg
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdWF9-0001pv-5F
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:57:07 -0500
+	id 1LdYxZ-0006IU-PQ
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdWF7-0001oX-GE
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:57:06 -0500
-Received: from [199.232.76.173] (port=56039 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdWF7-0001oO-CA
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:57:05 -0500
-Received: from mailout08.t-online.de ([194.25.134.20]:52260)
+	id 1LdYxX-0006IC-7w
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:08 -0500
+Received: from [199.232.76.173] (port=50518 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdYxX-0006I9-3M
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:07 -0500
+Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67]:43019)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1LdWF6-0007YC-Vm
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 15:57:05 -0500
-Received: from fwd07.aul.t-online.de by mailout08.sul.t-online.de with smtp 
-	id 1LdWF3-0002Rw-03; Sat, 28 Feb 2009 21:57:01 +0100
-Received: from [10.3.2.2]
-	(ZkgrO-ZZZhPN1aaoa0apBaEtpoNn9y4+UcxvxcW3fSNzbTCNsqpkCm42TlL48c6wbw@[217.235.210.202])
-	by fwd07.aul.t-online.de
-	with esmtp id 1LdWEv-25XgUC0; Sat, 28 Feb 2009 21:56:53 +0100
-Message-ID: <49A9A516.4010307@t-online.de>
-Date: Sat, 28 Feb 2009 21:56:54 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
+	(envelope-from <magicpage91@earthlink.net>) id 1LdYxW-0007p0-PB
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:06 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-scoter.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LdYxW-0002Zt-6m
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:06 -0500
+Message-ID: <49A9CE36.5000808@earthlink.net>
+Date: Sat, 28 Feb 2009 18:52:22 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1234723778.4746.7.camel@fz.local> <20090221232530.GA3980@thorin>
-	<49A9A3E5.8050804@t-online.de>
-In-Reply-To: <49A9A3E5.8050804@t-online.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+References: <499358D6.5080300@earthlink.net> <20090227214036.GB6167@thorin>
+In-Reply-To: <20090227214036.GB6167@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ID: ZkgrO-ZZZhPN1aaoa0apBaEtpoNn9y4+UcxvxcW3fSNzbTCNsqpkCm42TlL48c6wbw
-X-TOI-MSGID: 6529fc6e-39cc-4b9c-a57a-6744373fdf12
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] implement grub_millisleep in util/misc.c for grub-emu
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4818a974d62db9f4f2294d34358794ebd293caf27dac41a8fd350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Where?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,16 +45,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 20:57:07 -0000
+X-List-Received-Date: Sat, 28 Feb 2009 23:51:10 -0000
 
-Christian Franke wrote:
-> There is no warning, because none of the headers define _POSIX_C_SOURCE.
+Robert Millan wrote:
+> On Wed, Feb 11, 2009 at 06:01:42PM -0500, BandiPat wrote:
+>> Hey guys, where does it specify the initial screen border title?
+>> (GNU GRUB version 1.96)
+>>
+>> I would at least like to change that for the Zenwalk build, if that's  
+>> ok?  I've looked in several pieces of the code, but can't seem to find 
+>> it.
+> 
+> "grep -r" is your friend.  From now on, please check using that command
+> before you ask.
+> 
+--------
+Thanks Robert, committed to memory along with other things to learn 
+about Linux commands!  This would have been helpful to know and of 
+course, some other helpful guys pointed me to it.  Learning to use what 
+is in front of you makes things simpler and easier on everyone!  I 
+welcome any and all instructions in better utilizing what's available.  :-)
 
-This should read: There is a warning, because features.h defines 
-_POSIX_C_SOURCE :-)
+Pat
 
 -- 
-Christian Franke
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
+
 
 
 
