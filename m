@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdClf-0005nY-H6
-	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 19:09:23 -0500
+	id 1LdCmx-00068N-8o
+	for mharc-grub-devel@gnu.org; Fri, 27 Feb 2009 19:10:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdCld-0005mq-2S
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:09:21 -0500
+	id 1LdCmv-000688-1W
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:10:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdCla-0005iE-Jz
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:09:19 -0500
-Received: from [199.232.76.173] (port=37463 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdCla-0005i3-Ak
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:09:18 -0500
-Received: from xsmtp0.ethz.ch ([82.130.70.14]:24398)
+	id 1LdCmt-00067w-J3
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:10:40 -0500
+Received: from [199.232.76.173] (port=37489 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LdCmt-00067t-E5
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:10:39 -0500
+Received: from mailout04.t-online.de ([194.25.134.18]:43972)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janalsenz@student.ethz.ch>) id 1LdClZ-0001rJ-Od
-	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:09:18 -0500
-Received: from xfe2.d.ethz.ch ([82.130.124.42]) by XSMTP0.ethz.ch with
-	Microsoft SMTPSVC(6.0.3790.3959); Sat, 28 Feb 2009 01:09:16 +0100
-Received: from [192.168.2.75] ([81.221.130.170]) by xfe2.d.ethz.ch over TLS
-	secured channel with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sat, 28 Feb 2009 01:09:16 +0100
-Message-ID: <49A88045.3020209@student.ethz.ch>
-Date: Sat, 28 Feb 2009 01:07:33 +0100
-From: Jan Alsenz <janalsenz@student.ethz.ch>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090104)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LdCms-00023R-VT
+	for grub-devel@gnu.org; Fri, 27 Feb 2009 19:10:39 -0500
+Received: from fwd07.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1LdCmq-0004um-04; Sat, 28 Feb 2009 01:10:36 +0100
+Received: from [10.3.2.2]
+	(Gt5r-6ZAohrB2NXrucGHzBzE+BN28D7ajY0bgCX2kepN9-fYdTD2WfbUn+W9--zZyc@[217.235.201.214])
+	by fwd07.aul.t-online.de
+	with esmtp id 1LdCmp-1A6O5Q0; Sat, 28 Feb 2009 01:10:35 +0100
+Message-ID: <49A880FC.5020604@t-online.de>
+Date: Sat, 28 Feb 2009 01:10:36 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A152BD.6010907@student.ethz.ch>
-	<20090227204226.GI31629@thorin>	<49A861A0.2000601@student.ethz.ch>	<20090227222230.GA7907@thorin>
-	<49A86F7B.8030201@gmail.com>	<49A872D1.5010608@student.ethz.ch>
-	<49A874B9.8030403@gmail.com> <20090227232607.GA29722@thorin>
-In-Reply-To: <20090227232607.GA29722@thorin>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig841C51177C57BB58462FF42E"
-X-OriginalArrivalTime: 28 Feb 2009 00:09:16.0519 (UTC)
-	FILETIME=[CB52CF70:01C99938]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: Re: GRUB hardened boot framework
+References: <5d3bb3090902260315n30ef082epd4321488c5c245cd@mail.gmail.com>	<1LchKH-1cdto00@fwd02.aul.t-online.de>
+	<5d3bb3090902260748h3d15e67fg83d2dc6a2838267c@mail.gmail.com>
+In-Reply-To: <5d3bb3090902260748h3d15e67fg83d2dc6a2838267c@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: Gt5r-6ZAohrB2NXrucGHzBzE+BN28D7ajY0bgCX2kepN9-fYdTD2WfbUn+W9--zZyc
+X-TOI-MSGID: cdee989b-fb15-4a57-a018-2f3a87e404a9
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Building grub2 for windows
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,70 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 00:09:21 -0000
+X-List-Received-Date: Sat, 28 Feb 2009 00:10:41 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig841C51177C57BB58462FF42E
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Alexandre Bique wrote:
+> On Thu, Feb 26, 2009 at 2:35 PM, Christian Franke
+> <...> wrote:
+>   
+>> What is the error message you got on Cygwin ?
+>>     
+>
+> The problem is that make install installs elf binaries and not win32
+> binaries. But win32 binaries are compiled. I moved win32 binaries by
+> hand.
+>
+>   
 
-Robert Millan wrote:
-> On Sat, Feb 28, 2009 at 12:18:17AM +0100, phcoder wrote:
->>> If the code that does the authentication is loaded from the encrypted=
- partition,
->>> without being checked, this is true, but we assume, that core.img is =
-already
->>> loaded (and checked), so the authentication code is not on the encryp=
-ted
->>> partition, and can detect any tampering.
->> As far as I understood Robert Millan was suggesting that just encrypti=
-ng =20
->>  (but not verifying) your kernel is enough. I wanted to show wha it is=
-n't
->=20
-> Fair enough.  My point is that we don't need overcomplicated mechanisms=
- to
-> measure every module, config file or component separately.  After core.=
-img
-> is verified/loaded, it's much simpler to handle the rest at this layer
-> below the filesystem, which doesn't require significant redesign of how=
+I could not reproduce this.
 
-> GRUB works.
+Is the Cygwin PATH correct, such that the Cygwin tools /usr/bin/make, 
+/usr/bin/install ... are actually used during build?
 
-Well, the problem there will probably be, that no commonly used disk encr=
-yption
-(e.g. dm-crypt) uses checksums (as far as I know), when reading from disk=
-=2E So if
-you want to be compatible, the check of the files needs to be done either=
- by the
-filesystem (which only very few can do), or by a separate layer.
-Which brings us back to the initial idea.
-
-In any case, for all the crypto stuff it would be a good idea, to have so=
-me
-general GRUB crypto-library, that everyone could use. Probably like it is=
- done
-in the linux kernel.
-This could then also be used for the password command.
-
-Greets,
-
-Jan
+Where do those 'elf binaries' come from? The Cygwin gcc toolchain cannot 
+produce elf binaries. That's why grub-pe2elf exists to convert the *.mod 
+files to ELF format.
 
 
---------------enig841C51177C57BB58462FF42E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> There is also a problem if you specify a root directory with space, i
+> think that some variables are not protected with "$my_var" in some
+> shell scripts.
+>
+>   
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+Yes, that is correct and should IMO be fixed in the future.
 
-iEYEARECAAYFAkmogEsACgkQfZylhtn4XvcaUgCeKuVC8BfTN8spHaNy4ENGfDKA
-epoAn0xs/Q2HLMykomaswtEfN6UkLvTt
-=DaXl
------END PGP SIGNATURE-----
 
---------------enig841C51177C57BB58462FF42E--
+-- 
+Christian Franke
+
 
 
