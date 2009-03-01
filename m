@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LdYxb-0006Il-Fg
-	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:11 -0500
+	id 1LddHg-0007fP-Jr
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2009 23:28:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LdYxZ-0006IU-PQ
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:09 -0500
+	id 1LddHe-0007fI-Mo
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 23:28:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LdYxX-0006IC-7w
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:08 -0500
-Received: from [199.232.76.173] (port=50518 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LdYxX-0006I9-3M
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:07 -0500
-Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67]:43019)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LdYxW-0007p0-PB
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:06 -0500
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-scoter.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LdYxW-0002Zt-6m
-	for grub-devel@gnu.org; Sat, 28 Feb 2009 18:51:06 -0500
-Message-ID: <49A9CE36.5000808@earthlink.net>
-Date: Sat, 28 Feb 2009 18:52:22 -0500
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
-MIME-Version: 1.0
+	id 1LddHc-0007d6-9l
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 23:28:10 -0500
+Received: from [199.232.76.173] (port=50512 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LddHc-0007d3-3g
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 23:28:08 -0500
+Received: from c60.cesmail.net ([216.154.195.49]:50577)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LddHb-00082G-TJ
+	for grub-devel@gnu.org; Sat, 28 Feb 2009 23:28:08 -0500
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 28 Feb 2009 23:28:07 -0500
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 097CC34C6A
+	for <grub-devel@gnu.org>; Sat, 28 Feb 2009 23:27:15 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <499358D6.5080300@earthlink.net> <20090227214036.GB6167@thorin>
-In-Reply-To: <20090227214036.GB6167@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <49A9260E.1020909@gmail.com>
+References: <49A50DA2.20604@netsyncro.com> <49A532A3.1090007@gmail.com>
+	<20090227210809.GK31629@thorin>  <49A9260E.1020909@gmail.com>
+Content-Type: text/plain
+Date: Sat, 28 Feb 2009 23:28:05 -0500
+Message-Id: <1235881685.24700.7.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.4 (2.24.4-1.fc10) 
 Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4818a974d62db9f4f2294d34358794ebd293caf27dac41a8fd350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: Where?
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Interesting GSoC project ideas for 09
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,34 +46,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2009 23:51:10 -0000
+X-List-Received-Date: Sun, 01 Mar 2009 04:28:10 -0000
 
-Robert Millan wrote:
-> On Wed, Feb 11, 2009 at 06:01:42PM -0500, BandiPat wrote:
->> Hey guys, where does it specify the initial screen border title?
->> (GNU GRUB version 1.96)
->>
->> I would at least like to change that for the Zenwalk build, if that's  
->> ok?  I've looked in several pieces of the code, but can't seem to find 
->> it.
-> 
-> "grep -r" is your friend.  From now on, please check using that command
-> before you ask.
-> 
---------
-Thanks Robert, committed to memory along with other things to learn 
-about Linux commands!  This would have been helpful to know and of 
-course, some other helpful guys pointed me to it.  Learning to use what 
-is in front of you makes things simpler and easier on everyone!  I 
-welcome any and all instructions in better utilizing what's available.  :-)
+On Sat, 2009-02-28 at 12:54 +0100, phcoder wrote:
+> Robert Millan wrote:
+> > Seems nice.  Would you be willing to write a summary for these?  Then we
+> > could add it to grub-soc.html.
+> Where is this file?
+> Here is elaborated list:
 
-Pat
+In my opinion, matching all features of GRUB 1 on i386-pc should be the
+highest priority.  It would allow distributions to switch to GRUB 2,
+bringing more users and more developers.  As it stands now, GRUB 2 is
+seen as something much more experimental and dangerous than GRUB 1.
+
+We won't win many users by the mouse and bluetooth support if distros
+don't switch to the new GRUB.  And distros are reluctant to make any
+changes that would be seen as regressions.
+
+If we cannot match some features, such as network support, we should
+offer alternative solutions and document them.
 
 -- 
-        ---Zenwalk v6.0--Linux 2.6.28---
-         Registered Linux User #225206
-"Ever tried Zen computing?"  http://www.zenwalk.org
-
-
+Regards,
+Pavel Roskin
 
 
