@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ldsz9-0006ye-Db
-	for mharc-grub-devel@gnu.org; Sun, 01 Mar 2009 16:14:07 -0500
+	id 1Ldt2J-0000G9-IU
+	for mharc-grub-devel@gnu.org; Sun, 01 Mar 2009 16:17:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ldsz8-0006yN-3Z
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:14:06 -0500
+	id 1Ldt2G-0000CX-UY
+	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:17:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ldsz4-0006xK-Iq
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:14:05 -0500
-Received: from [199.232.76.173] (port=40352 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ldsz4-0006x9-Cv
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:14:02 -0500
-Received: from mail-fx0-f172.google.com ([209.85.220.172]:40399)
+	id 1Ldt2G-0000BK-6q
+	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:17:20 -0500
+Received: from [199.232.76.173] (port=40409 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ldt2G-0000B6-39
+	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:17:20 -0500
+Received: from fg-out-1718.google.com ([72.14.220.155]:60276)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Ldsz3-0004bb-TQ
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:14:02 -0500
-Received: by fxm20 with SMTP id 20so1757786fxm.42
-	for <grub-devel@gnu.org>; Sun, 01 Mar 2009 13:14:00 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Ldt2F-00057T-Lo
+	for grub-devel@gnu.org; Sun, 01 Mar 2009 16:17:19 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so849200fgb.30
+	for <grub-devel@gnu.org>; Sun, 01 Mar 2009 13:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=AkAGmZsjDLovH+SkzPTLe8fBDM516kAndzoHsZKbzWw=;
-	b=CXLlbBStqm5M7511Gge7bSX2VIbwp0wkCWLAeOEckh93BhOhhNwkfH/Oizwu5kWgyk
-	pRl6mfa5iWTAPfNI9qo2wNA+ZNQBlXUXzG9nOFLW3wsb5PTnNocI2cJVVfq7MIhxfBk4
-	RN+zpJeJT5f/GBVyWrjgIV/dZ/y8SD8gtcDVM=
+	bh=aUPA/NzR9CQOzpJEyXOWI6/oJr56SXYXWbyw1MxcAaA=;
+	b=rsAZwH53F5xdr8/hUlPhNOB9/++P3XS6xsgqvfjcJfesZv87YlMLwSw1ksLilykGkV
+	N74bbfB3Z5c8wlSjV4mZfeD3l4ByKtjzfaYj3qCvf6jlB5vix3Unww4l6/S0MVqoiWIW
+	N7oX3aWlE7Z/TnOTLCB3ERZKW0OoRr4t259Gg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=Jj31qSv9C00lgw0Ljys7pS85BPy9tpH1jDcgw7BYD6nEX37nmgwswtAixXdD58SEXL
-	pElL1CKtth96cTiokpxa80nuyYIgMJC1ayLSuQ1Tp5BrIknc92SrsKQVoyp92AzR0B0t
-	xTkUDgj+BX0sZev+q2IgIzjvdtxLLawamWck0=
-Received: by 10.86.50.8 with SMTP id x8mr5773940fgx.14.1235942040738;
-	Sun, 01 Mar 2009 13:14:00 -0800 (PST)
+	b=NUBe1PsVscNfA+NbBluFQqH8k5Y3Hr1UZdhWS5t0MYZyDtBH3+Bb+FK1BZ4ad3CQVM
+	6Wfo15lz3d2lpu8TF9ylSEkxhSK11lm3Q+i9381fQNTW/L1e7OiUskWCmpN8G6YXmd8B
+	eE8oIQapPklQ7sOSQoXQppNkUePwxNWJalnGg=
+Received: by 10.86.91.3 with SMTP id o3mr143233fgb.17.1235942238399;
+	Sun, 01 Mar 2009 13:17:18 -0800 (PST)
 Received: from ?192.168.1.2? (211-140.79-83.cust.bluewin.ch [83.79.140.211])
-	by mx.google.com with ESMTPS id e11sm26095fga.50.2009.03.01.13.14.00
-	(version=SSLv3 cipher=RC4-MD5); Sun, 01 Mar 2009 13:14:00 -0800 (PST)
-Message-ID: <49AAFA97.7010504@gmail.com>
-Date: Sun, 01 Mar 2009 22:13:59 +0100
+	by mx.google.com with ESMTPS id 4sm6905391fge.44.2009.03.01.13.17.17
+	(version=SSLv3 cipher=RC4-MD5); Sun, 01 Mar 2009 13:17:18 -0800 (PST)
+Message-ID: <49AAFB5D.8060007@gmail.com>
+Date: Sun, 01 Mar 2009 22:17:17 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A96398.1070609@gmail.com> <49AA682D.4040602@gmail.com>
-	<ca0f59980903011200t55589582iae817fc5e9c8f301@mail.gmail.com>
-In-Reply-To: <ca0f59980903011200t55589582iae817fc5e9c8f301@mail.gmail.com>
+References: <49AAB6E6.2080805@gmail.com>
+	<ca0f59980903011113i2744f417ud5e805a835283c80@mail.gmail.com>
+In-Reply-To: <ca0f59980903011113i2744f417ud5e805a835283c80@mail.gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Efiemu
+Subject: Re: [PATCH] FAT, UFS and mtime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,29 +60,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Mar 2009 21:14:06 -0000
+X-List-Received-Date: Sun, 01 Mar 2009 21:17:21 -0000
 
 Bean wrote:
+> On Mon, Mar 2, 2009 at 12:25 AM, phcoder <phcoder@gmail.com> wrote:
+>> Hello all. It seems that gcc has trouble with -m32 when structure is passed
+>> as argument. So I replaced that part by a pointer. Also I made some
+>> improvements to ufs code to support solaris branch of ufs. I tested it also
+>> with freebsd and netbsd's branch and it works fine on it too.
+>> As my 3 FS patches: mtime, FAT and UFS are interdependent I submit a patch
+>> with all 3 features. If it's really necessary I can split them but it
+>> requires a lot of unnecessary work
 > 
-> First, I notice some novel use of macro. For example, use GRUB_EFI to
-> wrap around efi calls, which expands to different prefix in different
-> environment. I'm not a big fan of macro, and this seems a little
-> weird.
-It can't be done without at least some macros because it's able to load 
-64-bit efiemu from 32-bit mode and vice-versa. But GRUB_EFI can be 
-replaced to a set of grub_autoefi_* aliases
+> Hi,
+> 
+> Please don't merge patch, it makes it harder to track down bugs later.
+>
+Actually these patches aren't merged. The problem is that my copyright 
+assignment hasn't been signed by FSF yet so uncommited patches 
+accumulate in my grub2 tree
 
+ >
+> Also, perhaps you should keep datetime.c as it is. I'm planning to
+> split the normal mode into separate components, it'd be nice if you
+> don't add files to the normal directory.
 > 
-> Also, perhaps you should just avoid linux_efiemu altogether. The efi
-> linux loader contains some tricks that mostly make sense in apple efi
-> firmware, and it might cause hazard in bios environment. Besides, if
-> it's just for testing purpose, linux is not a very good efi citizen,
-> it doesn't even have a efi loader of its own.
-> 
-I agree that for now this part of patch should probably be left out. At 
-least until we merge all i386/*/linux.c to i386/linux.c by using Vesa's 
-memory manager and video functions. However efiemu can help linux to get 
-decent efi support in future.
+Feel free to put datetime.c wherever you want
 
 -- 
 
