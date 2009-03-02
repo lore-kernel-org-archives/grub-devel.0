@@ -1,50 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LeDjh-0007AU-O7
-	for mharc-grub-devel@gnu.org; Mon, 02 Mar 2009 14:23:33 -0500
+	id 1LeEqf-00082S-Cd
+	for mharc-grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LeDjg-0007AP-Tv
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 14:23:32 -0500
+	id 1LeEqe-00080Y-7D
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LeDjd-0007AD-FN
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 14:23:31 -0500
-Received: from [199.232.76.173] (port=41568 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LeDjd-0007AA-8q
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 14:23:29 -0500
-Received: from barmail1.idig.net ([64.34.111.254]:43628)
+	id 1LeEqd-0007yB-1E
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:47 -0500
+Received: from [199.232.76.173] (port=54658 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LeEqc-0007xx-TH
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:46 -0500
+Received: from elasmtp-mealy.atl.sa.earthlink.net ([209.86.89.69]:50561)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kevin@lacqui.com>) id 1LeDjc-0002L4-V6
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 14:23:29 -0500
-Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70])
-	by barmail1.idig.net (Spam Firewall) with ESMTP id 776B71F6850A
-	for <grub-devel@gnu.org>; Mon,  2 Mar 2009 11:23:22 -0800 (PST)
-Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70]) by
-	barmail1.idig.net with ESMTP id wLmGKCgdy7EDvg2G for
-	<grub-devel@gnu.org>; Mon, 02 Mar 2009 11:23:22 -0800 (PST)
-Received: from s0106001c109f79db.gv.shawcable.net ([24.108.102.77]
-	helo=[192.168.1.101]) by nweb1.idig.net with esmtpa (Exim 4.69)
-	(envelope-from <kevin@lacqui.com>) id 1LeDjV-0004Nc-E7
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 11:23:21 -0800
-Message-ID: <49AC31F1.6020806@lacqui.com>
-Date: Mon, 02 Mar 2009 11:22:25 -0800
-From: Kevin Lacquement <kevin@lacqui.com>
-User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+	(envelope-from <magicpage91@earthlink.net>) id 1LeEqc-0003Zq-HH
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:46 -0500
+Received: from [24.148.247.139] (helo=[192.168.0.199])
+	by elasmtp-mealy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LeEqZ-0005WT-TF
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 15:34:43 -0500
+Message-ID: <49AC4349.6060304@earthlink.net>
+Date: Mon, 02 Mar 2009 15:36:25 -0500
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.7
-OpenPGP: id=5282A213
-Content-Type: text/plain; charset=ISO-8859-1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - nweb1.idig.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - lacqui.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-Content-Transfer-Encoding: quoted-printable
+References: <49AC1131.4050508@earthlink.net>
+In-Reply-To: <49AC1131.4050508@earthlink.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48a33ec292650bca0244724097a42838709822d29d99174f51350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.139
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Menus and Functions
+Subject: Re: gfx & backgrounds
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,36 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Mar 2009 19:23:33 -0000
+X-List-Received-Date: Mon, 02 Mar 2009 20:34:48 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+BandiPat wrote:
+> Hi all,
+> Just downloaded and built the 2010 svn today, moving from the 1996 
+> release.  What has changed from the two versions?  I no longer get the 
+> gfxterm or background images.  Only the 640x480 text mode is active and 
+> I've not found anything to make that change.  Here is grub.cfg I'm 
+> using.  Let me know if you need more.  This was not changed from the 
+> 1996 to 2010 either.
+[...]
+> Compile shows no errors during build and the build script has not 
+> changed, except for the version number.  Everything I know to check 
+> seems normal, so I'll depend on your guidance for the problem.
+> 
+> Thanks,
+> Pat
+--------------------
+Ok, problem solved, chalk this error up to the short between the 
+keyboard and chair!  Sorry to have bothered you guys.  I'll try to be 
+more careful in compiling next time!  svn2010 working good so far.
 
-Greetings all,
+Boy is my face red,
+Pat
 
-I was browsing through the recent SVN head, and noticed that functions
-and menu items are implemented separately.  I was wondering if there's
-actually a reason for that.
+-- 
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
 
-It seems to me that a menu entry is nothing more than a function that,
-instead of being referred to by a function name, is referred to by a
-menu title.
 
-Would it be difficult to re-implement menu entries to hold a function
-pointer?  This should simplify the scripting engine, as it can all be
-put into one place.
-
-Cheers,
-Kevin
-- --
-Sic non confunctus, non reficiat.
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (Cygwin)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iEYEARECAAYFAkmsMfEACgkQASQ0HFKCohNQYACfSs1SNshxsp/nD8S/yqZL3/f2
-kVwAoIG4JEJIXp2Oqc4pTAHytfvdkusb
-=3DANIt
------END PGP SIGNATURE-----
 
 
