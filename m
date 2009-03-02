@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ldztx-0008KA-He
-	for mharc-grub-devel@gnu.org; Sun, 01 Mar 2009 23:37:13 -0500
+	id 1Le2wf-00008h-2C
+	for mharc-grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ldztv-0008Jg-FR
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 23:37:11 -0500
+	id 1Le2wd-000081-QV
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ldztu-0008J3-00
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 23:37:11 -0500
-Received: from [199.232.76.173] (port=48526 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ldztt-0008Iu-OS
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 23:37:09 -0500
-Received: from c60.cesmail.net ([216.154.195.49]:7527)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Ldztt-00043J-Ct
-	for grub-devel@gnu.org; Sun, 01 Mar 2009 23:37:09 -0500
-Received: from unknown (HELO webmail1) ([192.168.1.181])
-	by c60.cesmail.net with ESMTP; 01 Mar 2009 23:37:07 -0500
-Received: from pool-96-227-101-144.phlapa.east.verizon.net
-	(pool-96-227-101-144.phlapa.east.verizon.net [96.227.101.144]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 01 Mar 2009
-	23:39:42 -0500
-Message-ID: <20090301233942.xh8skoaf448o4w0g-cebfxv@webmail.spamcop.net>
-Date: Sun, 01 Mar 2009 23:39:42 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49AAB6E6.2080805@gmail.com>
-	<ca0f59980903011113i2744f417ud5e805a835283c80@mail.gmail.com>
-	<49AAFB5D.8060007@gmail.com>
-	<ca0f59980903011958m5b7b3fe5x69e48ae75c525490@mail.gmail.com>
-In-Reply-To: <ca0f59980903011958m5b7b3fe5x69e48ae75c525490@mail.gmail.com>
+	id 1Le2wc-00007Z-36
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:11 -0500
+Received: from [199.232.76.173] (port=35846 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Le2wb-00007U-H8
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:09 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:13633)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <aleaxander@gmail.com>)
+	id 1Le2wa-0001x8-QZ
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:08 -0500
+Received: from mail-gx0-f160.google.com ([209.85.217.160])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <aleaxander@gmail.com>) id 1Le2wZ-0005Mh-4O
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:07 -0500
+Received: by gxk4 with SMTP id 4so4343790gxk.18
+	for <grub-devel@gnu.org>; Sun, 01 Mar 2009 23:52:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=zmyuoDSGGJmQsWMECKAAie7jMy8B6oIVOSUxC+vvRV0=;
+	b=lXbZI1zIQAfcOXhZ/VbBR0RXt0jseqdlaSm8omSmH3Lee4ASqNgKi/X2l6ia3FR/Sd
+	E5YSjDU67AekkHLFVkC+hhiUlkvXJXBfN3cNe4kMZm/j6gRZY3SNmpMkLFtzaNECP0rM
+	aTvbRFtwsZO+9eXNqR8rocFj+tyWfRTuh/Y6Q=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=a6/80Guq17wV9oBUdpVK4hXT5K6+FYmkGByyHit+KJTJfEFEfwzpV0prXpUZ8X5IdE
+	LkSY79PDkfBw6bh1HuNqmB9d1iB/GmdLU7nsy6ZlnJpH4FhfjnJg8vRZgzpLRe2dSa+Z
+	/wsyWrPnf8BWj08vl2f22OMY/4naKMCDkWzok=
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] FAT, UFS and mtime
+Received: by 10.150.98.18 with SMTP id v18mr9881675ybb.231.1235980325735; Sun, 
+	01 Mar 2009 23:52:05 -0800 (PST)
+In-Reply-To: <49A9260E.1020909@gmail.com>
+References: <49A50DA2.20604@netsyncro.com> <49A532A3.1090007@gmail.com>
+	<20090227210809.GK31629@thorin> <49A9260E.1020909@gmail.com>
+Date: Mon, 2 Mar 2009 15:52:05 +0800
+Message-ID: <b741c2440903012352w5460a3f4ifa065f8f9381a0e9@mail.gmail.com>
+From: liu Aleaxander <aleaxander@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=000e0cd519bc43cc5704641e18e9
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Interesting GSoC project ideas for 09
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +61,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Mar 2009 04:37:11 -0000
+X-List-Received-Date: Mon, 02 Mar 2009 07:52:12 -0000
 
-Quoting Bean <bean123ch@gmail.com>:
+--000e0cd519bc43cc5704641e18e9
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> I suggest that you try some VCS that supports local commits, such as
-> bzr or git. This make it easier to manage your patches before it's
-> committed to upstream.
+On Sat, Feb 28, 2009 at 7:54 PM, phcoder <phcoder@gmail.com> wrote:
 
-I'm maintaining a git mirror.  The details are here:
-http://repo.or.cz/w/grub2.git
+> ...
+>
+...
+> Scripts:
+> -Finish scripting engine, loops, functions, pipes,...
+> Scripting engine is still incomplete
+> -Runtime autoconfig.
+> It scans all the drives and creates a list of detected OSes in grub2. Very
+> useful for demonstrations and recovery.
 
-The synchronization stopped a few days ago because an entry needed to  
-be made for a new committer, but now the git mirror is up-to-date again.
 
-I suggest using stgit with the repository.  It's a wrapper around git  
-made specifically for working with patches.
+HI,
+are the "-Finish scripting engine, loops, functions, pipes,..." and
+"-Runtime autoconfig" two different idea? or just AN idea but two tasks?
 
--- 
-Regards,
-Pavel Roskin
+Thanks.
+
+--000e0cd519bc43cc5704641e18e9
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote">On Sat, Feb 28, 2009 at 7:54 PM, phcoder=
+ <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.c=
+om</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"bord=
+er-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-l=
+eft: 1ex;">
+<div>... <br></div></blockquote><blockquote class=3D"gmail_quote" style=3D"=
+border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; paddi=
+ng-left: 1ex;"><div class=3D"Ih2E3d">...<br>
+Scripts:<br>
+-Finish scripting engine, loops, functions, pipes,...<br></div>
+Scripting engine is still incomplete<br>
+-Runtime autoconfig.<br>
+It scans all the drives and creates a list of detected OSes in grub2. Very =
+useful for demonstrations and recovery.</blockquote></div><br>HI,<br>are th=
+e &quot;-Finish scripting engine, loops, functions, pipes,...&quot; and &qu=
+ot;-Runtime autoconfig&quot; two different idea? or just AN idea but two ta=
+sks?<br>
+<br>Thanks.<br>
+
+--000e0cd519bc43cc5704641e18e9--
 
 
