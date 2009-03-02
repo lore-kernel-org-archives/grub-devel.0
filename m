@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Le2wf-00008h-2C
-	for mharc-grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:13 -0500
+	id 1LeABM-0001UU-GW
+	for mharc-grub-devel@gnu.org; Mon, 02 Mar 2009 10:35:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Le2wd-000081-QV
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:11 -0500
+	id 1LeABK-0001Sy-0M
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 10:35:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Le2wc-00007Z-36
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:11 -0500
-Received: from [199.232.76.173] (port=35846 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Le2wb-00007U-H8
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:09 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:13633)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <aleaxander@gmail.com>)
-	id 1Le2wa-0001x8-QZ
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:08 -0500
-Received: from mail-gx0-f160.google.com ([209.85.217.160])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <aleaxander@gmail.com>) id 1Le2wZ-0005Mh-4O
-	for grub-devel@gnu.org; Mon, 02 Mar 2009 02:52:07 -0500
-Received: by gxk4 with SMTP id 4so4343790gxk.18
-	for <grub-devel@gnu.org>; Sun, 01 Mar 2009 23:52:05 -0800 (PST)
+	id 1LeABJ-0001Rs-1V
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 10:35:49 -0500
+Received: from [199.232.76.173] (port=57735 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LeABI-0001Rp-Up
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 10:35:48 -0500
+Received: from yx-out-1718.google.com ([74.125.44.153]:47567)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <aleaxander@gmail.com>) id 1LeABI-0002gL-FA
+	for grub-devel@gnu.org; Mon, 02 Mar 2009 10:35:48 -0500
+Received: by yx-out-1718.google.com with SMTP id 34so1410166yxf.66
+	for <grub-devel@gnu.org>; Mon, 02 Mar 2009 07:35:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=zmyuoDSGGJmQsWMECKAAie7jMy8B6oIVOSUxC+vvRV0=;
-	b=lXbZI1zIQAfcOXhZ/VbBR0RXt0jseqdlaSm8omSmH3Lee4ASqNgKi/X2l6ia3FR/Sd
-	E5YSjDU67AekkHLFVkC+hhiUlkvXJXBfN3cNe4kMZm/j6gRZY3SNmpMkLFtzaNECP0rM
-	aTvbRFtwsZO+9eXNqR8rocFj+tyWfRTuh/Y6Q=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=Ls7uybccneLUj3UcOaDlXpeYAmsRd0y0SyQkGspcu8g=;
+	b=p5hQYOCeaQjj474Qcyp/nmTiSdmuCGEDqDFrVl0LYLEoLgl+RJAJ0sS+pr/FsVzInv
+	k7HEtuK4YO0zK2Gzk1xPRcsN8VyzjffzUBQOj7AOScHybdAmnbAGouzIDV53prvb8Xjg
+	KDWAcZ1q8QwouS3JUxCbgeiuUQcQyCd4OVCRk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=a6/80Guq17wV9oBUdpVK4hXT5K6+FYmkGByyHit+KJTJfEFEfwzpV0prXpUZ8X5IdE
-	LkSY79PDkfBw6bh1HuNqmB9d1iB/GmdLU7nsy6ZlnJpH4FhfjnJg8vRZgzpLRe2dSa+Z
-	/wsyWrPnf8BWj08vl2f22OMY/4naKMCDkWzok=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=W0pb7J8L2jnFFxzrjIrPjCY3M6w8+uJDWlEmPsROcAZj6SQ4nifETTVOZ3D7mjxd/8
+	IiheHIogLrUR6ZHcQXc5hj2L+Lv80vzFBhhxzSkrgk4yHjT6+oxhMY1UdvYk02H8A4Mu
+	cOr8P/m4/2V3Gm9GdIIM+X573/Z/YWsH3c+kM=
 MIME-Version: 1.0
-Received: by 10.150.98.18 with SMTP id v18mr9881675ybb.231.1235980325735; Sun, 
-	01 Mar 2009 23:52:05 -0800 (PST)
-In-Reply-To: <49A9260E.1020909@gmail.com>
-References: <49A50DA2.20604@netsyncro.com> <49A532A3.1090007@gmail.com>
-	<20090227210809.GK31629@thorin> <49A9260E.1020909@gmail.com>
-Date: Mon, 2 Mar 2009 15:52:05 +0800
-Message-ID: <b741c2440903012352w5460a3f4ifa065f8f9381a0e9@mail.gmail.com>
+Received: by 10.151.102.16 with SMTP id e16mr866828ybm.15.1236008144674; Mon, 
+	02 Mar 2009 07:35:44 -0800 (PST)
+Date: Mon, 2 Mar 2009 23:35:44 +0800
+Message-ID: <b741c2440903020735vf3b117bk410eeeefd07b33fd@mail.gmail.com>
 From: liu Aleaxander <aleaxander@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=000e0cd519bc43cc5704641e18e9
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Interesting GSoC project ideas for 09
+Content-Type: multipart/alternative; boundary=00151750ec70671fdc0464249210
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: advise on the make the hook function's name more readable..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,54 +50,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Mar 2009 07:52:12 -0000
+X-List-Received-Date: Mon, 02 Mar 2009 15:35:50 -0000
 
---000e0cd519bc43cc5704641e18e9
+--00151750ec70671fdc0464249210
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
-On Sat, Feb 28, 2009 at 7:54 PM, phcoder <phcoder@gmail.com> wrote:
+Hi,all.
 
-> ...
->
-...
-> Scripts:
-> -Finish scripting engine, loops, functions, pipes,...
-> Scripting engine is still incomplete
-> -Runtime autoconfig.
-> It scans all the drives and creates a list of detected OSes in grub2. Very
-> useful for demonstrations and recovery.
+There all lots of hook functions , and in almost, these function are defined
+and passed as an argument in the following way or something like that:
+
+static grub_err_t
+grub_ls_list_devices (int longlist)
+{
+  /* hook function defined here */
+  int grub_ls_print_devices (const char *name)
+    {
+      ...
+      ...
+      return 0;
+    }
+
+  .....
+  grub_device_iterate (grub_ls_print_devices);
+  .....
+}
+
+then grub_device_iterate function defines like this:
+int grub_device_iterate( int (*hook)(const char *name));
 
 
-HI,
-are the "-Finish scripting engine, loops, functions, pipes,..." and
-"-Runtime autoconfig" two different idea? or just AN idea but two tasks?
+
+
+why not changed the function grub_device_iterate's define like this:
+int grub_device_iterate(int (*hook_ls_print_devices)(const char *name))
+
+
+i think that's would make the code much easier to read. 'cause in some case,
+the hook will be passed as an argument across two or more function.
 
 Thanks.
 
---000e0cd519bc43cc5704641e18e9
+--00151750ec70671fdc0464249210
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote">On Sat, Feb 28, 2009 at 7:54 PM, phcoder=
- <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.c=
-om</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"bord=
-er-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-l=
-eft: 1ex;">
-<div>... <br></div></blockquote><blockquote class=3D"gmail_quote" style=3D"=
-border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; paddi=
-ng-left: 1ex;"><div class=3D"Ih2E3d">...<br>
-Scripts:<br>
--Finish scripting engine, loops, functions, pipes,...<br></div>
-Scripting engine is still incomplete<br>
--Runtime autoconfig.<br>
-It scans all the drives and creates a list of detected OSes in grub2. Very =
-useful for demonstrations and recovery.</blockquote></div><br>HI,<br>are th=
-e &quot;-Finish scripting engine, loops, functions, pipes,...&quot; and &qu=
-ot;-Runtime autoconfig&quot; two different idea? or just AN idea but two ta=
-sks?<br>
+Hi,all.<br><br>There all lots of hook functions , and in almost, these func=
+tion are defined and passed as an argument in the following way or somethin=
+g like that:<br><br>static grub_err_t<br>grub_ls_list_devices (int longlist=
+)<br>
+{<br>=A0 /* hook function defined here */<br>=A0 int grub_ls_print_devices =
+(const char *name)<br>=A0=A0=A0 {<br>=A0=A0=A0=A0=A0 ...<br>=A0=A0=A0=A0=A0=
+ ...<br>=A0=A0=A0=A0=A0 return 0;<br>=A0=A0=A0 }<br>=A0 <br>=A0 .....<br>=
+=A0 grub_device_iterate (grub_ls_print_devices);<br>
+=A0 .....<br>}<br><br>then grub_device_iterate function defines like this:<=
+br>int grub_device_iterate( int (*hook)(const char *name));<br><br><br><br>=
+<br>why not changed the function grub_device_iterate&#39;s define like this=
+:<br>
+int grub_device_iterate(int (*<span style=3D"color: rgb(255, 0, 0);">hook_l=
+s_print_devices</span>)(const char *name))<br><br><br>i think that&#39;s wo=
+uld make the code much easier to read. &#39;cause in some case, the hook wi=
+ll be passed as an argument across two or more function.<br>
 <br>Thanks.<br>
 
---000e0cd519bc43cc5704641e18e9--
+--00151750ec70671fdc0464249210--
 
 
