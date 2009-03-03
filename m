@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Leaot-0004YZ-5l
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 15:02:27 -0500
+	id 1Leaui-0001eg-BM
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 15:08:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Leaoq-0004XX-Lu
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:02:24 -0500
+	id 1Leaug-0001cN-GW
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:08:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Leaoo-0004VT-2H
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:02:23 -0500
-Received: from [199.232.76.173] (port=34621 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Leaon-0004VQ-VG
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:02:21 -0500
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:4852)
+	id 1Leauf-0001bA-KW
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:08:26 -0500
+Received: from [199.232.76.173] (port=37297 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Leauf-0001b0-Gc
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:08:25 -0500
+Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102]:12480)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Leaon-0006TF-BE
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:02:21 -0500
-Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id n23K2Hdc014981
-	for <grub-devel@gnu.org>; Tue, 3 Mar 2009 21:02:18 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <daniel@centurion.net.nz>) id 1Leaue-0007FO-WD
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 15:08:25 -0500
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: ApoEAP8crUnAqAJa/2dsb2JhbADYI4QGBg
+X-IronPort-AV: E=Sophos;i="4.38,297,1233486000"; d="scan'208";a="114624095"
+Received: from smtp02.maxnet.net.nz ([123.100.71.111])
+	by ironport-smtp02.maxnet.net.nz with ESMTP; 04 Mar 2009 09:04:16 +1300
+Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
+	[121.73.135.210])
+	by smtp02.maxnet.net.nz (Postfix) with ESMTPA id CE1816BD7C
+	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 09:04:16 +1300 (NZDT)
+From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49AC31F1.6020806@lacqui.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 03 Mar 2009 21:07:56 +0100
-In-Reply-To: <49AC31F1.6020806@lacqui.com> (Kevin Lacquement's message of
-	"Mon, 02 Mar 2009 11:22:25 -0800")
-Message-ID: <87eixe4bfn.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Menus and Functions
+Content-Type: text/plain
+Organization: Centurion Computer Technology (2005) Ltd
+Date: Wed, 04 Mar 2009 09:04:16 +1300
+Message-Id: <1236110656.5292.171.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Detection and installation of Grub on Raid1 disks.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,25 +47,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2009 20:02:25 -0000
+X-List-Received-Date: Tue, 03 Mar 2009 20:08:26 -0000
 
 Hi,
 
-Kevin Lacquement <kevin@lacqui.com> writes:
+I've just tried installing debian lenny on Raid1 with Grub2 for boot.
 
-> I was browsing through the recent SVN head, and noticed that functions
-> and menu items are implemented separately.  I was wondering if there's
-> actually a reason for that.
->
-> It seems to me that a menu entry is nothing more than a function that,
-> instead of being referred to by a function name, is referred to by a
-> menu title.
+The disks are raided using the command to create the raid:
+mdadm -C /dev/md/d0 -ap2 -l1 /dev/sda /dev/sdb
 
-This was on purpose.  My idea was that menu entries can be generated
-in a macro like fashion.
+I've tried both the lenny v1.96+20080724-16 and experimental v196
++20081201-1 on x86
 
---
-Marco
+I can't get grub-install to work (fails with grub setup), and grub-probe
+only works properly for the symlink /dev/md_d0p1 not the /dev/md/d0p1
+
+If I run grub-emu everything I can acess the raid disks and partions
+fine using the (md0) and (md0,n) fine, but I obviously can't install
+from there like I used to do from grub-legacy  (I found it to be the
+most reliable way of installing grub legacy anyway).
+
+Has anything chaged since the december build that may have fixed this?
+
+If not, I'll pull the latest svn and have a hack and see if I can solve
+this.
+
+Thanks,
+ 
+-- 
+Daniel Reurich
+
+Centurion Computer Technology (2005) Limited.
+Ph: 021 797 722
 
 
 
