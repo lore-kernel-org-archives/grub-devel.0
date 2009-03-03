@@ -1,47 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LeX8c-00065G-8I
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 11:06:34 -0500
+	id 1LeX9e-0006iI-Vz
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 11:07:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LeX8a-000657-0Q
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:06:32 -0500
+	id 1LeX9b-0006eN-9t
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:07:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LeX8X-00064v-M1
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:06:30 -0500
-Received: from [199.232.76.173] (port=52147 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LeX8X-00064s-G5
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:06:29 -0500
-Received: from ti-out-0910.google.com ([209.85.142.187]:44559)
+	id 1LeX9Z-0006dH-Oc
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:07:34 -0500
+Received: from [199.232.76.173] (port=59073 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LeX9Z-0006dD-HW
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:07:33 -0500
+Received: from mail-fx0-f172.google.com ([209.85.220.172]:62102)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LeX8W-0005Kk-P3
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:06:29 -0500
-Received: by ti-out-0910.google.com with SMTP id j3so3024797tid.10
-	for <grub-devel@gnu.org>; Tue, 03 Mar 2009 08:06:27 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1LeX9Z-0005TQ-46
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 11:07:33 -0500
+Received: by fxm20 with SMTP id 20so2501715fxm.42
+	for <grub-devel@gnu.org>; Tue, 03 Mar 2009 08:07:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=fPEkO0xg6O6NDWAhRkmB+58fcr49HDHVkpMndX0PKHU=;
-	b=ZzgdDVRLtmRcFbTAw3hSDf4j3fUKJPr/67NkbU9MPLaVbUONdtf4/s18w4m63hge1h
-	VZPy/5iie3xVaTd1CUkUmMgVCyBC9XhYoC81wXeqMamJbHeOQ5JnNwHZdgiDVLqvQ8EC
-	Gtsf/CnDj29hxsYWVUhccTbwk3zYK131NuGN4=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=iSr6t2n8G1v3Ac5DgKj5IB0Mo7WabK7ENZPlLYrpCaI=;
+	b=Yxlsi8dFXvJkwiqOIB9ypKeGhjgGfiwfH1EgOaZCCPeBAKE9aSgN7qKk2N4BbWyGWm
+	WD5vqsU3SJpD+UQhkXmTj+9xsit35NI28yOxn+EHRocCULNIwG7zy7L7nkQuX/S+f+em
+	J1YCCxwJgy+iFpwMRuPwrOW0913YnymOf5dFg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=rKDoj373T672k56dwN/wTJM1qfj7pTNJyCYV2vhinOeaJ6aW155EpJCpnDnsleD8ML
-	2HKgMeCPzx13eKS0KK3FSMwcS8khprapQ8x0eVvquoMdz3OWJG+DYUZbyf6trsg0pGjh
-	ttP3Wgzpf8Rh1BA3fOKycvOCgl45+fRd0lkbs=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=eujcq9QzogMjkX+I9pg3KAcIQwOPZ6ki98ls1T8dFFmN7z0hk7ktj3IueqEx+Z3644
+	FmQOuE7W1fUBl07p3TTNRZANATV/VXG/8ceYS9oj8e3NOh8zKxdWsgYFynfUWQJu6iby
+	AjJXZKTqCvB5qpcOZEwMbo+MKJG/VOYwK4eDc=
+Received: by 10.86.82.6 with SMTP id f6mr7386954fgb.42.1236096451715;
+	Tue, 03 Mar 2009 08:07:31 -0800 (PST)
+Received: from ?192.168.1.2? (20-72.3-85.cust.bluewin.ch [85.3.72.20])
+	by mx.google.com with ESMTPS id 4sm775245fge.4.2009.03.03.08.07.31
+	(version=SSLv3 cipher=RC4-MD5); Tue, 03 Mar 2009 08:07:31 -0800 (PST)
+Message-ID: <49AD55C3.9030202@gmail.com>
+Date: Tue, 03 Mar 2009 17:07:31 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
-Received: by 10.110.7.5 with SMTP id 5mr4296061tig.42.1236096383747; Tue, 03 
-	Mar 2009 08:06:23 -0800 (PST)
-In-Reply-To: <49AD43FB.8050708@gmail.com>
-References: <ca0f59980903030622w1723bf2dx1858e1eb81fc1ccd@mail.gmail.com>
-	<49AD43FB.8050708@gmail.com>
-Date: Wed, 4 Mar 2009 00:06:23 +0800
-Message-ID: <ca0f59980903030806o44856252h969a11d2d2dbcdad@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485f87056dc86bb0464391ddb
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: A serious stack issue caused by gcc optimization
+Subject: Solaris assumptions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,49 +57,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2009 16:06:32 -0000
+X-List-Received-Date: Tue, 03 Mar 2009 16:07:36 -0000
 
---001485f87056dc86bb0464391ddb
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Hello, investigating Solaris/OpenSolaris/Pulsar kernel I found that it 
+makes assumptions which are false in grub2 environment. Now we should 
+decide what to do. Assumptions:
+1) Bad multiboot header. AOUT_KLUDGE bit is set but no aout multiboot 
+fields. Actually the image is elf. I fixed it by just putting this bit 
+to zero in the binary. It's possible to add a workaround but it's 
+basically a sun's issue
+2) solaris is able to open its own kernels file by the name from grub's 
+cmdline. It's also a bad assumption which is entirely sun's fault
+3) mbi, cmdline and mmap are in low memory. These bits are discuttable. 
+Specification doesn't guarantee these parts to be on low memory however 
+different OSes assume that and it makes mapping memory much easier. If 
+we want to superseed grub1 we should use daChaac's memory management and 
+allocate the space for these parts on low memory
+-- 
 
-On Tue, Mar 3, 2009 at 10:51 PM, phcoder <phcoder@gmail.com> wrote:
-> Hello
-> Have you tried -mno-red-zone? Here is an extract from man gcc:
-> =A0 =A0 =A0 -mno-red-zone
-> =A0 =A0 =A0 =A0 =A0 Do not use a so called red zone for x86-64 code. =A0T=
-he red zone is
-> =A0 =A0 =A0 =A0 =A0 mandated by the x86-64 ABI, it is a 128-byte area bey=
-ond the
-> =A0 =A0 =A0 =A0 =A0 location of the stack pointer that will not be modifi=
-ed by signal
-> =A0 =A0 =A0 =A0 =A0 or interrupt handlers and therefore can be used for t=
-emporary data
-> =A0 =A0 =A0 =A0 =A0 without adjusting the stack pointer. =A0The flag -mno=
--red-zone
-> =A0 =A0 =A0 =A0 =A0 disables this red zone.
-
-Hi,
-
-Oh, thanks a lot, this option does the trick. Here is the patch file.
-
---=20
-Bean
-
---001485f87056dc86bb0464391ddb
-Content-Type: application/octet-stream; name="amd64_efi.diff"
-Content-Disposition: attachment; filename="amd64_efi.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_frurv04k0
-
-ZGlmZiAtLWdpdCBhL2NvbmZpZ3VyZS5hYyBiL2NvbmZpZ3VyZS5hYwppbmRleCBmZDg5ZDMwLi5m
-MDE2NmU4IDEwMDY0NAotLS0gYS9jb25maWd1cmUuYWMKKysrIGIvY29uZmlndXJlLmFjCkBAIC0z
-MDgsNyArMzA4LDcgQEAgaWYgdGVzdCAieCR0YXJnZXRfbTY0IiA9IHgxOyB0aGVuCiAgIGlmIHRl
-c3QgIngkZ3J1Yl9jdl9jY19tY21vZGVsIiA9IHhubzsgdGhlbgogICAgIEFDX01TR19FUlJPUihb
-LW1jbW9kZWw9bGFyZ2Ugbm90IHN1cHBvcnRlZCwgdXBncmFkZSB5b3VyIGdjY10pCiAgIGZpCi0g
-IFRBUkdFVF9DRkxBR1M9IiRUQVJHRVRfQ0ZMQUdTIC1tNjQgLW1jbW9kZWw9bGFyZ2UiCisgIFRB
-UkdFVF9DRkxBR1M9IiRUQVJHRVRfQ0ZMQUdTIC1tNjQgLW1jbW9kZWw9bGFyZ2UgLW1uby1yZWQt
-em9uZSIKICAgVEFSR0VUX0xERkxBR1M9IiRUQVJHRVRfTERGTEFHUyAtbTY0IgogZmkKIAo=
---001485f87056dc86bb0464391ddb--
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
