@@ -1,32 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Len9b-0007Jv-HP
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 04:12:39 -0500
+	id 1LenEu-0001KP-C0
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 04:18:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Len9Z-0007HN-4T
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:12:37 -0500
+	id 1LenEs-0001Iz-I0
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:18:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Len9Y-0007Gh-DR
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:12:36 -0500
-Received: from [199.232.76.173] (port=52181 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Len9X-0007GV-RH
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:12:35 -0500
-Received: from [74.93.104.97] (port=33596 helo=sunset.davemloft.net)
+	id 1LenEr-0001I7-JW
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:18:05 -0500
+Received: from [199.232.76.173] (port=56739 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LenEr-0001Hs-8m
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:18:05 -0500
+Received: from [74.93.104.97] (port=55904 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1Len9X-0004iH-9U
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:12:35 -0500
+	(envelope-from <davem@davemloft.net>) id 1LenEq-0005Ka-JZ
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 04:18:05 -0500
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 5C2E235C04E
-	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 01:12:21 -0800 (PST)
-Date: Wed, 04 Mar 2009 01:12:21 -0800 (PST)
-Message-Id: <20090304.011221.191351907.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 94DE835C04E
+	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 01:17:50 -0800 (PST)
+Date: Wed, 04 Mar 2009 01:17:50 -0800 (PST)
+Message-Id: <20090304.011750.32826533.davem@davemloft.net>
 To: grub-devel@gnu.org
 From: David Miller <davem@davemloft.net>
+In-Reply-To: <20090304.010735.238297503.davem@davemloft.net>
+References: <20090304.010735.238297503.davem@davemloft.net>
 X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: Strip boot block built objects.
+Subject: Re: [PATCH]: Add sparc64 boot block code.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,112 +41,304 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 09:12:37 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 09:18:06 -0000
 
+From: David Miller <davem@davemloft.net>
+Date: Wed, 04 Mar 2009 01:07:35 -0800 (PST)
 
-In order for the boot block images for sparc to work properly,
-we have to strip them out before doing the objcopy.
+> 
+> 2009-03-04  David S. Miller  <davem@davemloft.net>
+> 
+> 	* include/grub/sparc64/ieee1275/boot.h: New file.
+> 	* boot/sparc/ieee1275/boot.S: Likewise.
+> 	* boot/sparc/ieee1275/diskboot.S: Likewise.
+> 	* conf/sparc64-ieee1275.rmk: Build sparc boot blocks.
+> 	* conf/sparc64-ieee1275.mk: Regenerate.
 
-This is harmless on i386-pc and some other future grub
-targets might need this too, so do it universally.
+Here is a document, extracted from a blog entry I wrote when I wrote
+this code, which explains how this GRUB sparc64 boot block assembler
+works.
 
-2009-03-04  David S. Miller  <davem@davemloft.net>
+Enjoy.
 
-	* genmk.rb: Strip object files built for boot images.
-	* conf/i386-pc.mk: Rebuilt.
-	* conf/sparc64-ieee1275.mk: Likewise.
----
- conf/i386-pc.mk          |    6 ++++++
- conf/sparc64-ieee1275.mk |    2 ++
- genmk.rb                 |    1 +
- 3 files changed, 9 insertions(+), 0 deletions(-)
+--------------------
+The first task is to get the first stage boot block going. There are
+two choices on how to do this. When you type "boot" for a block
+device, the firmware loads 7.5K starting at the second 512-byte
+block. If this block device is the third partition (the "all disk"
+partition in the Sun disk label) this bootblock starts after the disk
+label.
 
-diff --git a/conf/i386-pc.mk b/conf/i386-pc.mk
-index 98dcbd2..dab7d40 100644
---- a/conf/i386-pc.mk
-+++ b/conf/i386-pc.mk
-@@ -25,6 +25,7 @@ boot.img: boot.exec
- 
- boot.exec: boot_img-boot_i386_pc_boot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(boot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- boot_img-boot_i386_pc_boot.o: boot/i386/pc/boot.S $(boot/i386/pc/boot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/i386/pc -I$(srcdir)/boot/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(boot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -43,6 +44,7 @@ pxeboot.img: pxeboot.exec
- 
- pxeboot.exec: pxeboot_img-boot_i386_pc_pxeboot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(pxeboot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- pxeboot_img-boot_i386_pc_pxeboot.o: boot/i386/pc/pxeboot.S $(boot/i386/pc/pxeboot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/i386/pc -I$(srcdir)/boot/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(pxeboot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -61,6 +63,7 @@ diskboot.img: diskboot.exec
- 
- diskboot.exec: diskboot_img-boot_i386_pc_diskboot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(diskboot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- diskboot_img-boot_i386_pc_diskboot.o: boot/i386/pc/diskboot.S $(boot/i386/pc/diskboot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/i386/pc -I$(srcdir)/boot/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(diskboot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -79,6 +82,7 @@ lnxboot.img: lnxboot.exec
- 
- lnxboot.exec: lnxboot_img-boot_i386_pc_lnxboot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(lnxboot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- lnxboot_img-boot_i386_pc_lnxboot.o: boot/i386/pc/lnxboot.S $(boot/i386/pc/lnxboot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/i386/pc -I$(srcdir)/boot/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(lnxboot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -97,6 +101,7 @@ cdboot.img: cdboot.exec
- 
- cdboot.exec: cdboot_img-boot_i386_pc_cdboot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(cdboot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- cdboot_img-boot_i386_pc_cdboot.o: boot/i386/pc/cdboot.S $(boot/i386/pc/cdboot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/i386/pc -I$(srcdir)/boot/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(cdboot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -126,6 +131,7 @@ kernel.img: kernel.exec
- 
- kernel.exec: kernel_img-kern_i386_pc_startup.o kernel_img-kern_main.o kernel_img-kern_device.o kernel_img-kern_disk.o kernel_img-kern_dl.o kernel_img-kern_file.o kernel_img-kern_fs.o kernel_img-kern_err.o kernel_img-kern_misc.o kernel_img-kern_mm.o kernel_img-kern_loader.o kernel_img-kern_rescue.o kernel_img-kern_term.o kernel_img-kern_time.o kernel_img-kern_list.o kernel_img-kern_handler.o kernel_img-kern_i386_dl.o kernel_img-kern_i386_pc_init.o kernel_img-kern_i386_pc_mmap.o kernel_img-kern_parser.o kernel_img-kern_partition.o kernel_img-kern_i386_tsc.o kernel_img-kern_i386_pit.o kernel_img-kern_generic_rtc_get_time_ms.o kernel_img-kern_generic_millisleep.o kernel_img-kern_env.o kernel_img-term_i386_pc_console.o kernel_img-term_i386_vga_common.o kernel_img-symlist.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(kernel_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- kernel_img-kern_i386_pc_startup.o: kern/i386/pc/startup.S $(kern/i386/pc/startup.S_DEPENDENCIES)
- 	$(TARGET_CC) -Ikern/i386/pc -I$(srcdir)/kern/i386/pc $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(kernel_img_ASFLAGS) -MD -c -o $@ $<
-diff --git a/conf/sparc64-ieee1275.mk b/conf/sparc64-ieee1275.mk
-index 0d69eac..3d9c400 100644
---- a/conf/sparc64-ieee1275.mk
-+++ b/conf/sparc64-ieee1275.mk
-@@ -23,6 +23,7 @@ boot.img: boot.exec
- 
- boot.exec: boot_img-boot_sparc_ieee1275_boot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(boot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- boot_img-boot_sparc_ieee1275_boot.o: boot/sparc/ieee1275/boot.S $(boot/sparc/ieee1275/boot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/sparc/ieee1275 -I$(srcdir)/boot/sparc/ieee1275 $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(boot_img_ASFLAGS) -MD -c -o $@ $<
-@@ -41,6 +42,7 @@ diskboot.img: diskboot.exec
- 
- diskboot.exec: diskboot_img-boot_sparc_ieee1275_diskboot.o
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(diskboot_img_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- diskboot_img-boot_sparc_ieee1275_diskboot.o: boot/sparc/ieee1275/diskboot.S $(boot/sparc/ieee1275/diskboot.S_DEPENDENCIES)
- 	$(TARGET_CC) -Iboot/sparc/ieee1275 -I$(srcdir)/boot/sparc/ieee1275 $(TARGET_CPPFLAGS) -DASM_FILE=1 $(TARGET_ASFLAGS) $(diskboot_img_ASFLAGS) -MD -c -o $@ $<
-diff --git a/genmk.rb b/genmk.rb
-index fe022cd..83ef639 100644
---- a/genmk.rb
-+++ b/genmk.rb
-@@ -61,6 +61,7 @@ MOSTLYCLEANFILES += #{deps_str}
- 
- #{exe}: #{objs_str}
- 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(#{prefix}_LDFLAGS)
-+	$(STRIP) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $@
- 
- " + objs.collect_with_index do |obj, i|
-       src = sources[i]
--- 
-1.6.1.2.253.ga34a
+Under Linux we really can only use 512 bytes of that boot block area,
+because it's possible for the filesystem superblock to show up as
+early as the very next 512 byte block.
 
+The firmware lets you put in the block some sparc executable image
+(tried by the firmware as 64-bit ELF, then 32-bit ELF, and finally as
+A.OUT) or tokenized forth. Since 1) we only have 512 bytes and 2)
+there are no fully GPL'd forth tokenizer implementations (the openbios
+folks use something that is BSD and MIT licensed) we'll need to go the
+sparc image route.
+
+The task of this 512 byte sequence of code is to load the next stage
+of the bootloader. For GRUB I've choosen a multi-tiered scheme similar
+to how the x86 stuff works. The first stage bootloader loads a single
+block from the disk and jumps to it. This block we load is actually a
+header block of the main boot loader binary, a second stage loader,
+which loads the rest of the image.
+
+This first stage loader therefore needs a few parameters. It needs to
+know the OF device path where the second stage header block
+resides. It needs to know the block to read, and finally it needs to
+know where to load that block and thus where to jump to it for
+execution.
+
+We'd also like to print some status messages to the screen while this
+happens and have at least some minimal error handling. Not a small
+feat in 512 bytes.
+
+We put everything in the text section, and the first thing we do is
+jump over our embedded data bits:
+
+	.text
+	.align	4
+	.globl	_start
+_start:
+	/* OF CIF entry point arrives in %o4 */
+pic_base:
+	call	boot_continue
+	 mov	%o4, CIF_REG
+
+The "CIF" is the client interface to openfirmware. Calls are made by
+initializing an array of cells (64-bits on sparc64) in memory which
+describe the call to be made, the input arguments, and the return
+values (if any). This value provided in %o4 is the OF entry point we
+jump to when making calls. The only register argument goes in %o0 and
+is the base of the aforementioned array of cells.
+
+The offsets into the bits coming up are defined in a GRUB boot.h
+header file so that tools can patch in values during bootblock
+installation.
+
+	. = _start + GRUB_BOOT_MACHINE_VER_MAJ
+boot_version:		.byte	GRUB_BOOT_VERSION_MAJOR, GRUB_BOOT_VERSION_MINOR
+boot_path:
+	. = _start + GRUB_BOOT_MACHINE_KERNEL_ADDRESS
+kernel_sector:		.xword 2
+kernel_address:		.word  GRUB_BOOT_MACHINE_KERNEL_ADDR
+
+The boot_version is just a version blob that various tools and
+sub-bootloaders could validate for compatibility if they wanted to. It
+is unused currently.
+
+The boot_path will be filled in by the boot block installation tools
+with the boot device OF path. kernel_sector and kernel_address tell
+where to load the image from the device into memory. Next, we have
+string constants we'll need to make OF calls and put messages onto the
+console:
+
+prom_finddev_name:	.asciz "finddevice"
+prom_chosen_path:	.asciz "/chosen"
+prom_getprop_name:	.asciz "getprop"
+prom_stdout_name:	.asciz "stdout"
+prom_write_name:	.asciz "write"
+prom_bootpath_name:	.asciz "bootpath"
+prom_open_name:		.asciz "open"
+prom_seek_name:		.asciz "seek"
+prom_read_name:		.asciz "read"
+prom_exit_name:		.asciz "exit"
+grub_name:		.asciz "GRUB "
+
+To simplify things we'll write all of our code as position
+independent. There are other macros in the boot.h header which
+describe these register name macros such as CIF_REG, PIC_REG,
+etc. most are local registers which are not volatils across OF calls,
+so we can keep stable values in them. It also defines macros to
+compute absolute addresses of a symbol using this PIC_REG, into a
+register.
+
+The next chunk of code are helpers for doing OF calls with various
+sets of input and output arguments.
+
+prom_open_error:
+	GET_ABS(prom_open_name, %o2)
+	call	console_write
+	 mov	4, %o3
+	/* fallthru */
+
+prom_error:
+	GET_ABS(prom_exit_name, %o0)
+	/* fallthru */
+
+	/* %o0: OF call name
+	 * %o1: input arg 1
+	 */
+prom_call_1_1:
+	mov	1, %g1
+	ba	prom_call
+	 mov	1, %o5
+
+	/* %o2: message string
+	 * %o3: message length
+	 */
+console_write:
+	GET_ABS(prom_write_name, %o0)
+	mov	STDOUT_NODE_REG, %o1
+	/* fallthru */
+
+	/* %o0: OF call name
+	 * %o1: input arg 1
+	 * %o2: input arg 2
+	 * %o3: input arg 3
+	 */
+prom_call_3_1:
+	mov	3, %g1
+	mov	1, %o5
+	/* fallthru */
+	
+	/* %o0: OF call name
+	 * %g1: num inputs
+	 * %o5: num outputs
+	 * %o1-%o4: inputs
+	 */
+prom_call:
+	stx	%o0, [%l1 + 0x00]
+	stx	%g1, [%l1 + 0x08]
+	stx	%o5, [%l1 + 0x10]
+	stx	%o1, [%l1 + 0x18]
+	stx	%o2, [%l1 + 0x20]
+	stx	%o3, [%l1 + 0x28]
+	stx	%o4, [%l1 + 0x30]
+	jmpl	CIF_REG, %g0
+	 mov	%l1, %o0
+
+All of those routines are "call" invoked, and we do the CIF OF call
+using "jmpl" with no return register write in order to make the CIF OF
+call return to the stub caller, ie. a tail call. This way we don't
+need to allocate a register window here or anything complicated like
+that.
+
+Now for the code we jumped to at the _start header. Our first task is
+to save away the PIC_REG (%o7 was set by the initial "call"
+instruction, and will be equal to _start, we use it to reference our
+data blobs PC relative). Also we setup register %l1 which holds the
+base of the OF cell argument data block used above. SCRATCH_PAD is
+defined to 0x10000, which is guarenteed to be mapped by OF and outside
+of where we will be executing (which is at 0x4000).
+
+boot_continue:
+	mov	%o7, PIC_REG		/* PIC base */
+	sethi	%hi(SCRATCH_PAD), %l1	/* OF argument slots */
+
+We need the console stdout handle to write console messages, this is
+done by finding the "/chosen" directory in the OF device tree, and
+fetching from there the "stdout" property which is a 32-bit handle.
+
+	GET_ABS(prom_finddev_name, %o0)
+	GET_ABS(prom_chosen_path, %o1)
+	call	prom_call_1_1
+	 clr	%o2
+	ldx	[%l1 + 0x20], CHOSEN_NODE_REG
+	brz	CHOSEN_NODE_REG, prom_error
+	 GET_ABS(prom_getprop_name, %o0)
+	mov	4, %g1
+	mov	1, %o5
+	mov	CHOSEN_NODE_REG, %o1
+	GET_ABS(prom_stdout_name, %o2)
+	add	%l1, 256, %o3
+	mov	1024, %o4
+	call	prom_call
+	 stx	%g1, [%l1 + 256]
+	lduw	[%l1 + 256], STDOUT_NODE_REG
+	brz,pn	STDOUT_NODE_REG, prom_error
+
+Since we have very little space, the error handling has to be
+small. The "clr %o2" in the prom_call_1_1 invocation causes the return
+value cell slot (at %l1 + 0x20) to be cleared by the prom_call
+code. Zero is not a prom handle we'll get back, so if the slot stays
+zero we took an error. In the getprop call to get the 'stdout' handle,
+we rely upon OF providing us with zero'd memory outside of the boot
+block image.
+
+Now that we have the console output cookie, we can print out a message:
+
+	 GET_ABS(grub_name, %o2)
+	call	console_write
+	 mov	5, %o3
+
+Next, we open up the boot device:
+
+	GET_ABS(prom_open_name, %o0)
+	GET_ABS(boot_path, %o1)
+	call	prom_call_1_1
+	 clr	%o2
+
+	ldx	[%l1 + 0x20], BOOTDEV_REG
+	brz,pn	BOOTDEV_REG, prom_open_error
+
+We now seek to the appropriate block:
+
+	 GET_ABS(prom_seek_name, %o0)
+	mov	BOOTDEV_REG, %o1
+	clr	%o2
+	LDX_ABS(kernel_sector, 0x00, %o3)
+	call	prom_call_3_1
+	 sllx	%o3, 9, %o3
+
+and finally read the block into memory:
+
+	GET_ABS(prom_read_name, %o0)
+	mov	BOOTDEV_REG, %o1
+	LDUW_ABS(kernel_address, 0x00, %o2)
+	call	prom_call_3_1
+	 mov	512, %o3
+
+This image will be an A.OUT image as well, so we jump into it right
+past the A.OUT header:
+
+	LDUW_ABS(kernel_address, 0x00, %o2)
+	jmpl	%o2 + GRUB_BOOT_AOUT_HEADER_SIZE, %o7
+	 nop
+1:	ba,a	1b
+
+Just for fun we put an endless loop after the jump in case it does
+return for some reason. We could, alternatively, call prom_error
+instead. Now skip to 4 bytes right before the end of the 512-byte
+block and write a signature cookie.
+
+	. = _start + GRUB_BOOT_MACHINE_CODE_END
+
+/* the last 4 bytes in the sector 0 contain the signature */
+	.word	GRUB_BOOT_MACHINE_SIGNATURE
+
+And that's the whole boot block implementation. This file is compiled
+normally into first an ELF image using GCC. Then we strip out all the
+symbols and other junk, and finally use objcopy to output an A.OUT
+object. It is exactly 512 bytes in size and the bootblock installer
+verifies this.
+
+The second stage header block code now can take advantage of all of
+the values the first stage has computed, such as the stdout handle,
+the handle for the boot device, etc. In the second stage image, it
+begins with assembler just like the first stage does above. But, it
+implements a block + length tuple list which grows down from the end
+of the block. This tells us where to read in the rest of the GRUB
+kernel from the actual file on the disk.
+
+The GRUB installer program links in with modules that understand how
+various filesystems work. It has a block traverser that can be run on
+arbitrary files. This is the mechanism used to build the block list
+which is patched into this second stage loader block list.
+
+I've tested both of these using a Sun LDOM guest, which is the fastest
+way to test low-level stuff like this since resetting (which you need
+to do every test boot attempt) is nearly instantaneous.
+
+The current task is to flesh out the installer programs and make sure
+the rest of the GRUB ieee1275 code is going to work properly on
+sparc. I already know some bits that will need some tweaking. For
+example, partitions on OF paths are indicated (aparently) by adding
+":N" where N is a partition number. On sparc this "N" is instead a
+letter.
 
 
