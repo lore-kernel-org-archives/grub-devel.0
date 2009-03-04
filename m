@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LepbL-0007B6-G7
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 06:49:27 -0500
+	id 1Lepce-000843-OZ
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 06:50:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LepbJ-000792-VO
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:49:26 -0500
+	id 1Lepcd-00081d-6B
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:50:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LepbI-00077O-4C
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:49:25 -0500
-Received: from [199.232.76.173] (port=58900 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LepbH-000771-PW
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:49:23 -0500
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:60976)
+	id 1LepcZ-0007xf-Q7
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:50:45 -0500
+Received: from [199.232.76.173] (port=58927 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LepcZ-0007xc-Jk
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:50:43 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:48189 helo=kirsi1.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LepbH-0004gQ-Bb
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:49:23 -0500
-Received: by bwz20 with SMTP id 20so2772770bwz.42
-	for <grub-devel@gnu.org>; Wed, 04 Mar 2009 03:49:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=eduYGQ9o3/lWYVACMgmRHOek/0veSutW8Fhbbc5lAYY=;
-	b=KFckJjO2+yvfsMAef1eOfbadW5ZkciqYmkIYWMS6MGN7ZQMFxvxcOdVYHMr62X/sxl
-	lttce9IVWeOIyb/GdJWk6Qj/zUdWVnHHr5YDJLxQOOo7N81uFhWIkrKHua7y1H3zN8hj
-	Sx3EyKoMpfrZDwTninxrcAO8iTbQziTon9TP4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=LbIiB29urklbfJwFdZzvZ5SaTaOffaaxD+mgzfdAybrQxdu0PsdMNd634/zFJC9phJ
-	yEFh8+96xocKaoNHyWuo1tw2e3Witzu7EMuvjh7/bnR55F1bBc/DpMI4RyQidc3evN/Y
-	GRnvL87euFsnd7EuFDypdcKxQtZslnfsQPAxo=
-Received: by 10.223.114.68 with SMTP id d4mr8046023faq.86.1236167362018;
-	Wed, 04 Mar 2009 03:49:22 -0800 (PST)
-Received: from ?82.130.79.8? (ifw-public-dock-8-dhcp.ethz.ch [82.130.79.8])
-	by mx.google.com with ESMTPS id g28sm11505527fkg.18.2009.03.04.03.49.21
-	(version=SSLv3 cipher=RC4-MD5); Wed, 04 Mar 2009 03:49:21 -0800 (PST)
-Message-ID: <49AE6AC1.1010500@gmail.com>
-Date: Wed, 04 Mar 2009 12:49:21 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <chaac@nic.fi>) id 1LepcZ-0004uF-3A
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:50:43 -0500
+Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
+	id 49ACEC2D000FC027 for grub-devel@gnu.org;
+	Wed, 4 Mar 2009 13:50:42 +0200
+Message-ID: <49AE6B0D.2080106@nic.fi>
+Date: Wed, 04 Mar 2009 13:50:37 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090303.181527.200306325.davem@davemloft.net>	<49AE6990.6090805@nic.fi>
-	<20090304.034651.00675428.davem@davemloft.net>
-In-Reply-To: <20090304.034651.00675428.davem@davemloft.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+References: <20090303.181539.225802738.davem@davemloft.net>
+In-Reply-To: <20090303.181539.225802738.davem@davemloft.net>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 5/7]: Add sparc64 loader implementation.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH 7/7]: Get cob-webs out of sparc64-ieee1275.rmk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,25 +42,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 11:49:26 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 11:50:47 -0000
 
+David Miller wrote:
+> There is no way anyone tried to build the sparc target in
+> years :-)  This updates sparc64-ieee1275.rmk with modern
+> times and regenerates sparc64-ieee1275.mk as well as
+> DISTLIST.
 > 
-> Sure, then powerpc needs the same.  I'll unify both sparc
-> and powerpc in this way after my patches are added, promise :-)
-
-If you need powerpc testing you can contact me. I can offer testing on 
-iMac G3. But I'm not yet familiar with powerpc.
+> 2009-03-03 David S. Miller <davem@davemloft.net>
 > 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 	* conf/sparc64-ieee1275.rmk: Update.
+> 	* conf/sparc64-ieee1275.mk: Rebuilt.
+> 	* DISTLIST: Rebuilt.
 
+There is no need to include .mk files in patches. They just make it a
+bit chaotic.
 
--- 
+Please make sure to sync in example normal.mod to be exactly how x86 is.
+This way that is much easier to maintain.
 
-Regards
-Vladimir 'phcoder' Serbinenko
+Please compare those to each other and look that they match as much as
+possible. If you see it sensible to differentiate common arch stuff to
+own file like in:
+
+i386-pc.rmk
+i386.rmk
+common.rmk
+
+Then please do so.
 
 
