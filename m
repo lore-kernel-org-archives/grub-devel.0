@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LeoIn-0002Ly-8r
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 05:26:13 -0500
+	id 1LeopJ-0005P0-Im
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 05:59:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LeoIk-0002IY-Ie
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:26:10 -0500
+	id 1LeopG-0005Lp-O5
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:59:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LeoIi-0002GJ-VP
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:26:09 -0500
-Received: from [199.232.76.173] (port=38071 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LeoIi-0002G7-JC
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:26:08 -0500
-Received: from moutng.kundenserver.de ([212.227.126.186]:49952)
+	id 1LeopE-0005LL-Th
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:59:46 -0500
+Received: from [199.232.76.173] (port=54852 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LeopE-0005LI-OC
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:59:44 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:46116 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1LeoIh-0000YV-CJ
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:26:07 -0500
-Received: from [85.180.58.81] (e180058081.adsl.alicedsl.de [85.180.58.81])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1LeoIg11zW-000DlC; Wed, 04 Mar 2009 11:26:06 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <chaac@nic.fi>) id 1LeopE-0005Ua-5V
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 05:59:44 -0500
+Received: from [192.168.1.102] (84.248.105.254) by jenni2.inet.fi (8.5.014)
+	id 49ACEB21000F349A for grub-devel@gnu.org;
+	Wed, 4 Mar 2009 12:59:41 +0200
+Message-ID: <49AE5F19.8030105@nic.fi>
+Date: Wed, 04 Mar 2009 12:59:37 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <49A9A3E5.8050804@t-online.de>
-References: <1234723778.4746.7.camel@fz.local>
-	<20090221232530.GA3980@thorin>  <49A9A3E5.8050804@t-online.de>
-Content-Type: text/plain
-Date: Wed, 04 Mar 2009 11:26:30 +0100
-Message-Id: <1236162390.4299.2.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <20090303.181513.19285049.davem@davemloft.net>
+In-Reply-To: <20090303.181513.19285049.davem@davemloft.net>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18A0xBbJTr//axX2b4nMq9osvKn3Lh1LKN36O4
-	TwogZUb+akJgiE//PjWfa8sx49McTUdgZ5yqXCUKUWR8nulAS/
-	0BXLlBl68Z/zDLCFregnQ==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] implement grub_millisleep in util/misc.c for grub-emu
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH 1/7]:  Fix sparc64 setjmp implementation.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,17 +42,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 10:26:10 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 10:59:47 -0000
 
-Am Samstag, den 28.02.2009, 21:51 +0100 schrieb Christian Franke:
+David Miller wrote:
 
-> I would suggest to remove the #define and commit the patch.
-> 
+> +	stx	%g1, [%sp + 2047 + (14 * 8)]
+> +        retl
+> +	 restore %o1, 0, %o0
 
-Ok commited.
-
--- 
-Felix Zielcke
+Please check your white spaces. As we can see here those three commands
+are on different columns (mixed tabs and spaces). This applies to every
+other patch you sent too...
 
 
 
