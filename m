@@ -1,24 +1,24 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LehEG-0007oC-Tn
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:05 -0500
+	id 1LehEI-0007pa-Q4
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LehEC-0007m1-2A
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:00 -0500
+	id 1LehEH-0007oF-09
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LehEA-0007l5-0Z
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:58 -0500
-Received: from [199.232.76.173] (port=33224 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LehE9-0007kq-Oj
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
-Received: from [74.93.104.97] (port=55350 helo=sunset.davemloft.net)
+	id 1LehEE-0007mu-IX
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:02 -0500
+Received: from [199.232.76.173] (port=33228 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LehED-0007mj-I2
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:01 -0500
+Received: from [74.93.104.97] (port=55407 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LehE8-00044r-Rw
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
+	(envelope-from <davem@davemloft.net>) id 1LehEC-00045o-Pz
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:01 -0500
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 6400635C053
-	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:15:27 -0800 (PST)
-Date: Tue, 03 Mar 2009 18:15:27 -0800 (PST)
-Message-Id: <20090303.181527.200306325.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 5CCDB35C051
+	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:15:21 -0800 (PST)
+Date: Tue, 03 Mar 2009 18:15:21 -0800 (PST)
+Message-Id: <20090303.181521.232154830.davem@davemloft.net>
 To: grub-devel@gnu.org
 From: David Miller <davem@davemloft.net>
 X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
@@ -26,7 +26,7 @@ Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH 5/7]: Add sparc64 loader implementation.
+Subject: [PATCH 3/7]: Implement proper sparc64 kern startup.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,38 +39,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 02:53:01 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 02:53:05 -0000
 
+
+This replaces the C implementation with a proper assembler
+one.  Also add missing grub_prefix[] declaration to
+kernel.h
 
 2009-03-03  David S. Miller  <davem@davemloft.net>
 
-	* include/grub/sparc64/ieee1275/loader.h: New file.
-	* include/grub/sparc64/ieee1275/memory.h: Likewise.
-	* include/grub/sparc64/kernel.h: Likewise.
-	* loader/sparc64/ieee1275/linux.c: Likewise.
-	* loader/sparc64/ieee1275/linux_normal.c: Likewise.
+	* kern/sparc64/ieee1275/init.c: Delete, replace with...
+	* kern/sparc64/ieee1275/crt0.S: assembler implementation.
+	* include/grub/sparc64/ieee1275/kernel.h: Declare grub_prefix[].
 ---
- include/grub/sparc64/ieee1275/loader.h |   27 +++
- include/grub/sparc64/ieee1275/memory.h |   24 +++
- include/grub/sparc64/kernel.h          |   28 +++
- loader/sparc64/ieee1275/linux.c        |  318 ++++++++++++++++++++++++++++++++
- loader/sparc64/ieee1275/linux_normal.c |   60 ++++++
- 5 files changed, 457 insertions(+), 0 deletions(-)
- create mode 100644 include/grub/sparc64/ieee1275/loader.h
- create mode 100644 include/grub/sparc64/ieee1275/memory.h
- create mode 100644 include/grub/sparc64/kernel.h
- create mode 100644 loader/sparc64/ieee1275/linux.c
- create mode 100644 loader/sparc64/ieee1275/linux_normal.c
+ include/grub/sparc64/ieee1275/kernel.h |    4 +
+ kern/sparc64/ieee1275/crt0.S           |   53 +++++++
+ kern/sparc64/ieee1275/init.c           |  237 --------------------------------
+ 3 files changed, 57 insertions(+), 237 deletions(-)
+ create mode 100644 kern/sparc64/ieee1275/crt0.S
+ delete mode 100644 kern/sparc64/ieee1275/init.c
 
-diff --git a/include/grub/sparc64/ieee1275/loader.h b/include/grub/sparc64/ieee1275/loader.h
+diff --git a/include/grub/sparc64/ieee1275/kernel.h b/include/grub/sparc64/ieee1275/kernel.h
+index 0b6bce2..a292657 100644
+--- a/include/grub/sparc64/ieee1275/kernel.h
++++ b/include/grub/sparc64/ieee1275/kernel.h
+@@ -24,6 +24,10 @@
+ void EXPORT_FUNC (grub_reboot) (void);
+ void EXPORT_FUNC (grub_halt) (void);
+ 
++/* The prefix which points to the directory where GRUB modules and its
++   configuration file are located.  */
++extern char grub_prefix[];
++
+ /* Where grub-mkimage places the core modules in memory.  */
+ #define GRUB_IEEE1275_MODULE_BASE 0x00300000
+ 
+diff --git a/kern/sparc64/ieee1275/crt0.S b/kern/sparc64/ieee1275/crt0.S
 new file mode 100644
-index 0000000..12bb2a6
+index 0000000..8b22b07
 --- /dev/null
-+++ b/include/grub/sparc64/ieee1275/loader.h
-@@ -0,0 +1,27 @@
++++ b/kern/sparc64/ieee1275/crt0.S
+@@ -0,0 +1,53 @@
++/* crt0.S - Startup code for the Sparc64.  */
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *  Copyright (C) 2008  Free Software Foundation, Inc.
 + *
 + *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
@@ -85,470 +98,284 @@ index 0000000..12bb2a6
 + *  You should have received a copy of the GNU General Public License
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
-+
-+#ifndef GRUB_LOADER_MACHINE_HEADER
-+#define GRUB_LOADER_MACHINE_HEADER	1
-+
-+/* The symbol shared between the normal mode and rescue mode
-+   loader.  */
-+void grub_rescue_cmd_linux (int argc, char *argv[]);
-+void grub_rescue_cmd_initrd (int argc, char *argv[]);
-+
-+#endif /* ! GRUB_LOADER_MACHINE_HEADER */
-diff --git a/include/grub/sparc64/ieee1275/memory.h b/include/grub/sparc64/ieee1275/memory.h
-new file mode 100644
-index 0000000..c997f66
---- /dev/null
-+++ b/include/grub/sparc64/ieee1275/memory.h
-@@ -0,0 +1,24 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_MEMORY_MACHINE_HEADER
-+#define GRUB_MEMORY_MACHINE_HEADER	1
-+
-+#define GRUB_MACHINE_MEMORY_AVAILABLE		1
-+
-+#endif
-diff --git a/include/grub/sparc64/kernel.h b/include/grub/sparc64/kernel.h
-new file mode 100644
-index 0000000..5c03720
---- /dev/null
-+++ b/include/grub/sparc64/kernel.h
-@@ -0,0 +1,28 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_KERNEL_CPU_HEADER
-+#define GRUB_KERNEL_CPU_HEADER	1
-+
-+#define GRUB_MOD_ALIGN 0x2000
-+#define GRUB_MOD_GAP 0x8000
-+
-+#define GRUB_KERNEL_CPU_PREFIX		0x8
-+#define GRUB_KERNEL_CPU_DATA_END	0x48
-+
-+#endif
-diff --git a/loader/sparc64/ieee1275/linux.c b/loader/sparc64/ieee1275/linux.c
-new file mode 100644
-index 0000000..4ec1628
---- /dev/null
-+++ b/loader/sparc64/ieee1275/linux.c
-@@ -0,0 +1,318 @@
-+/* linux.c - boot Linux */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2003, 2004, 2005, 2007  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/elf.h>
-+#include <grub/elfload.h>
-+#include <grub/loader.h>
-+#include <grub/dl.h>
-+#include <grub/mm.h>
-+#include <grub/rescue.h>
-+#include <grub/misc.h>
-+#include <grub/ieee1275/ieee1275.h>
-+#include <grub/machine/loader.h>
-+
-+static grub_dl_t my_mod;
-+
-+static int loaded;
-+
-+static grub_addr_t initrd_addr;
-+static grub_size_t initrd_size;
-+
-+static grub_addr_t linux_addr;
-+static grub_size_t linux_size;
-+
-+static char *linux_args;
-+
-+typedef void (*kernel_entry_t) (unsigned long, unsigned long,
-+				unsigned long, unsigned long, int (void *));
-+
-+struct linux_bootstr_info {
-+	int len, valid;
-+	char buf[];
-+};
-+
-+struct linux_hdrs {
-+	/* All HdrS versions support these fields.  */
-+	unsigned int start_insns[2];
-+	char magic[4]; /* "HdrS" */
-+	unsigned int linux_kernel_version; /* LINUX_VERSION_CODE */
-+	unsigned short hdrs_version;
-+	unsigned short root_flags;
-+	unsigned short root_dev;
-+	unsigned short ram_flags;
-+	unsigned int __deprecated_ramdisk_image;
-+	unsigned int ramdisk_size;
-+
-+	/* HdrS versions 0x0201 and higher only */
-+	char *reboot_command;
-+
-+	/* HdrS versions 0x0202 and higher only */
-+	struct linux_bootstr_info *bootstr_info;
-+
-+	/* HdrS versions 0x0301 and higher only */
-+	unsigned long ramdisk_image;
-+};
-+
-+static grub_err_t
-+grub_linux_boot (void)
-+{
-+  struct linux_bootstr_info *bp;
-+  kernel_entry_t linuxmain;
-+  struct linux_hdrs *hp;
-+
-+  hp = (struct linux_hdrs *) linux_addr;
-+  bp = hp->bootstr_info;
-+
-+  /* Set the command line arguments, unless the kernel has been
-+     built with a fixed CONFIG_CMDLINE.  */
-+  if (!bp->valid)
-+    {
-+      int len = grub_strlen (linux_args) + 1;
-+      if (bp->len < len)
-+	len = bp->len;
-+      memcpy(bp->buf, linux_args, len);
-+      bp->buf[len-1] = '\0';
-+    }
-+
-+  if (initrd_addr)
-+    {
-+      /* XXX translate XXX */
-+      hp->ramdisk_image = initrd_addr;
-+      hp->ramdisk_size = initrd_size;
-+    }
-+
-+  grub_dprintf ("loader", "Entry point: 0x%lx\n", linux_addr);
-+  grub_dprintf ("loader", "Initrd at: 0x%lx, size 0x%lx\n", initrd_addr,
-+		initrd_size);
-+  grub_dprintf ("loader", "Boot arguments: %s\n", linux_args);
-+  grub_dprintf ("loader", "Jumping to Linux...\n");
-+
-+  /* Boot the kernel.  */
-+  linuxmain = (kernel_entry_t) linux_addr;
-+  linuxmain (0, 0, 0, 0, grub_ieee1275_entry_fn);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_linux_release_mem (void)
-+{
-+  grub_free (linux_args);
-+  linux_args = 0;
-+
-+  if (linux_addr && grub_ieee1275_release (linux_addr, linux_size))
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not release memory");
-+
-+  if (initrd_addr && grub_ieee1275_release (initrd_addr, initrd_size))
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not release memory");
-+
-+  linux_addr = 0;
-+  initrd_addr = 0;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_linux_unload (void)
-+{
-+  grub_err_t err;
-+
-+  err = grub_linux_release_mem ();
-+  grub_dl_unref (my_mod);
-+
-+  loaded = 0;
-+
-+  return err;
-+}
-+
-+static grub_err_t
-+grub_linux_load64 (grub_elf_t elf)
-+{
-+  Elf64_Addr entry;
-+  int found_addr = 0;
-+
-+  entry = elf->ehdr.ehdr64.e_entry;
-+
-+  linux_size = grub_elf64_size (elf);
-+  if (linux_size == 0)
-+    return grub_errno;
-+
-+  grub_dprintf ("loader", "Attempting to claim at 0x%lx, size 0x%lx.\n",
-+		linux_addr, linux_size);
-+  found_addr = grub_claimmap (linux_addr, linux_size);
-+  if (found_addr == -1)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Could not claim memory.");
-+
-+  /* Now load the segments into the area we claimed.  */
-+  return grub_elf64_load (elf, 0, 0, 0);
-+}
-+
-+void
-+grub_rescue_cmd_linux (int argc, char *argv[])
-+{
-+  grub_elf_t elf = 0;
-+  int i;
-+  int size;
-+  char *dest;
-+
-+  grub_dl_ref (my_mod);
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, "no kernel specified");
-+      goto out;
-+    }
-+
-+  elf = grub_elf_open (argv[0]);
-+  if (! elf)
-+    goto out;
-+
-+  if (elf->ehdr.ehdr32.e_type != ET_EXEC)
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_OS,
-+		  "This ELF file is not of the right type\n");
-+      goto out;
-+    }
-+
-+  /* Release the previously used memory.  */
-+  grub_loader_unset ();
-+
-+  if (grub_elf_is_elf64 (elf))
-+    grub_linux_load64 (elf);
-+  else
-+    {
-+      grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unknown ELF class");
-+      goto out;
-+    }
-+
-+  size = sizeof ("BOOT_IMAGE=") + grub_strlen (argv[0]);
-+  for (i = 0; i < argc; i++)
-+    size += grub_strlen (argv[i]) + 1;
-+
-+  linux_args = grub_malloc (size);
-+  if (! linux_args)
-+    goto out;
-+
-+  /* Specify the boot file.  */
-+  dest = grub_stpcpy (linux_args, "BOOT_IMAGE=");
-+  dest = grub_stpcpy (dest, argv[0]);
-+  
-+  for (i = 1; i < argc; i++)
-+    {
-+      *dest++ = ' ';
-+      dest = grub_stpcpy (dest, argv[i]);
-+    }
-+
-+out:
-+
-+  if (elf)
-+    grub_elf_close (elf);
-+
-+  if (grub_errno != GRUB_ERR_NONE)
-+    {
-+      grub_linux_release_mem ();
-+      grub_dl_unref (my_mod);
-+      loaded = 0;
-+    }
-+  else
-+    {
-+      grub_loader_set (grub_linux_boot, grub_linux_unload, 1);
-+      initrd_addr = 0;
-+      loaded = 1;
-+    }
-+}
-+
-+void
-+grub_rescue_cmd_initrd (int argc, char *argv[])
-+{
-+  grub_file_t file = 0;
-+  grub_ssize_t size;
-+  grub_addr_t first_addr;
-+  grub_addr_t addr;
-+  int found_addr = 0;
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, "no initrd specified");
-+      goto fail;
-+    }
-+
-+  if (!loaded)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, "You need to load the kernel first.");
-+      goto fail;
-+    }
-+
-+  file = grub_file_open (argv[0]);
-+  if (! file)
-+    goto fail;
-+
-+  first_addr = linux_addr + linux_size;
-+  size = grub_file_size (file);
-+
-+  /* Attempt to claim at a series of addresses until successful in
-+     the same way that grub_rescue_cmd_linux does.  */
-+  for (addr = first_addr; addr < first_addr + 200 * 0x100000; addr += 0x100000) 
-+    {
-+      grub_dprintf ("loader", "Attempting to claim at 0x%lx, size 0x%lx.\n", 
-+		    addr, size);
-+      found_addr = grub_claimmap (addr, size);
-+      if (found_addr != -1)
-+	break;
-+    }
-+
-+  if (found_addr == -1)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not claim memory");
-+      goto fail;
-+    }
-+
-+  grub_dprintf ("loader", "Loading initrd at 0x%lx, size 0x%lx\n", addr, size);
-+
-+  if (grub_file_read (file, (void *) addr, size) != size)
-+    {
-+      grub_ieee1275_release (addr, size);
-+      grub_error (GRUB_ERR_FILE_READ_ERROR, "Couldn't read file");
-+      goto fail;
-+    }
-+
-+  initrd_addr = addr;
-+  initrd_size = size;
-+
-+ fail:
-+  if (file)
-+    grub_file_close (file);
-+}
-+
-+
-+
-+GRUB_MOD_INIT(linux)
-+{
-+  grub_rescue_register_command ("linux", grub_rescue_cmd_linux,
-+				"load a linux kernel");
-+  grub_rescue_register_command ("initrd", grub_rescue_cmd_initrd,
-+				"load an initrd");
-+  my_mod = mod;
-+}
-+
-+GRUB_MOD_FINI(linux)
-+{
-+  grub_rescue_unregister_command ("linux");
-+  grub_rescue_unregister_command ("initrd");
-+}
-diff --git a/loader/sparc64/ieee1275/linux_normal.c b/loader/sparc64/ieee1275/linux_normal.c
-new file mode 100644
-index 0000000..619eb33
---- /dev/null
-+++ b/loader/sparc64/ieee1275/linux_normal.c
-@@ -0,0 +1,60 @@
-+/* linux_normal.c - boot Linux */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004,2007  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/normal.h>
-+#include <grub/dl.h>
-+#include <grub/machine/loader.h>
-+
-+static const struct grub_arg_option options[] =
-+  {
-+    {0, 0, 0, 0, 0, 0}
-+  };
-+
-+static grub_err_t
-+grub_cmd_linux (struct grub_arg_list *state  __attribute__ ((unused)),
-+		int argc, char **args)
-+{
-+  grub_rescue_cmd_linux (argc, args);
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_cmd_initrd (struct grub_arg_list *state  __attribute__ ((unused)),
-+		 int argc, char **args)
-+{
-+  grub_rescue_cmd_initrd (argc, args);
-+  return GRUB_ERR_NONE;
-+}
-+
-+GRUB_MOD_INIT(linux_normal)
-+{
-+  (void) mod;
-+  grub_register_command ("linux", grub_cmd_linux, GRUB_COMMAND_FLAG_BOTH,
-+			 "linux [KERNELARGS...]",
-+			 "Loads linux", options);
-+  grub_register_command ("initrd", grub_cmd_initrd, GRUB_COMMAND_FLAG_BOTH,
-+			 "initrd FILE",
-+			 "Loads initrd", options);
-+}
-+
-+GRUB_MOD_FINI(linux_normal)
-+{
-+  grub_unregister_command ("linux");
-+  grub_unregister_command ("initrd");
-+}
++#include <grub/symbol.h>
++#include <grub/cpu/kernel.h>
++	.text
++	.align	4
++	.globl	_start
++_start:	
++	ba	codestart
++	 nop
++
++	. = EXT_C(_start) + GRUB_KERNEL_CPU_PREFIX
++
++VARIABLE(grub_prefix)
++	/* to be filled by grub-mkelfimage */
++
++	/*
++	 *  Leave some breathing room for the prefix.
++	 */
++
++	. = EXT_C(_start) + GRUB_KERNEL_CPU_DATA_END
++
++codestart:
++	sethi	%hi(__bss_start), %o2
++	or	%o2, %lo(__bss_start), %o2
++	sethi	%hi(_end), %o3
++	or	%o3, %lo(_end), %o3
++1:	stx	%g0, [%o2]
++	add	%o2, 8, %o2
++	cmp	%o2, %o3
++	blt,pt	%xcc, 1b
++	 nop
++	sethi	%hi(grub_ieee1275_entry_fn), %o2
++	stx	%o0, [%o2 + %lo(grub_ieee1275_entry_fn)]
++	call	grub_main
++	 nop
++1:	ba,a	1b
+diff --git a/kern/sparc64/ieee1275/init.c b/kern/sparc64/ieee1275/init.c
+deleted file mode 100644
+index a342557..0000000
+--- a/kern/sparc64/ieee1275/init.c
++++ /dev/null
+@@ -1,237 +0,0 @@
+-/*  init.c -- Initialize GRUB on the Ultra Sprac (sparc64).  */
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2003,2004,2005,2007,2008  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <grub/kernel.h>
+-#include <grub/dl.h>
+-#include <grub/disk.h>
+-#include <grub/mm.h>
+-#include <grub/partition.h>
+-#include <grub/normal.h>
+-#include <grub/fs.h>
+-#include <grub/setjmp.h>
+-#include <grub/env.h>
+-#include <grub/misc.h>
+-#include <grub/time.h>
+-#include <grub/machine/console.h>
+-#include <grub/machine/kernel.h>
+-#include <grub/ieee1275/ofdisk.h>
+-#include <grub/ieee1275/ieee1275.h>
+-
+-/* OpenBoot entry point.  */
+-int (*grub_ieee1275_entry_fn) (void *);
+-grub_ieee1275_phandle_t grub_ieee1275_chosen;
+-static grub_uint32_t grub_ieee1275_flags;
+-/* FIXME (sparc64).  */
+-static const grub_addr_t grub_heap_start = 0x40000;
+-static grub_addr_t grub_heap_len;
+-
+-void
+-_start (uint64_t r0 __attribute__((unused)),
+-        uint64_t r1 __attribute__((unused)),
+-        uint64_t r2 __attribute__((unused)),
+-        uint64_t r3 __attribute__((unused)),
+-        uint64_t r4,
+-        uint64_t r5 __attribute__((unused)));
+-void
+-_start (uint64_t r0 __attribute__((unused)),
+-        uint64_t r1 __attribute__((unused)),
+-        uint64_t r2 __attribute__((unused)),
+-        uint64_t r3 __attribute__((unused)),
+-        uint64_t r4,
+-        uint64_t r5 __attribute__((unused)))
+-{
+-  grub_ieee1275_entry_fn = (int (*)(void *)) r4;
+-
+-  grub_ieee1275_finddevice ("/chosen", &grub_ieee1275_chosen);
+-
+-  /* Now invoke the main function.  */
+-  grub_main ();
+-
+-  /* Never reached.  */
+-}
+-
+-int
+-grub_ieee1275_test_flag (enum grub_ieee1275_flag flag)
+-{
+-  return (grub_ieee1275_flags & (1 << flag));
+-}
+-
+-void
+-grub_ieee1275_set_flag (enum grub_ieee1275_flag flag)
+-{
+-  grub_ieee1275_flags |= (1 << flag);
+-}
+-
+-/* Translate an OF filesystem path (separated by backslashes), into a GRUB
+-   path (separated by forward slashes).  */
+-static void
+-grub_translate_ieee1275_path (char *filepath)
+-{
+-  char *backslash;
+-
+-  backslash = grub_strchr (filepath, '\\');
+-  while (backslash != 0)
+-    {
+-      *backslash = '/';
+-      backslash = grub_strchr (filepath, '\\');
+-    }
+-}
+-
+-void
+-grub_machine_set_prefix (void)
+-{
+-  char bootpath[64]; /* XXX check length */
+-  char *filename;
+-  char *prefix;
+-
+-  if (grub_ieee1275_get_property (grub_ieee1275_chosen, "bootpath", bootpath,
+-				  sizeof (bootpath), 0))
+-    {
+-      /* Should never happen.  */
+-      grub_printf ("/chosen/bootpath property missing!\n");
+-      grub_env_set ("prefix", "");
+-      return;
+-    }
+-
+-  /* Transform an OF device path to a GRUB path.  */
+-
+-  prefix = grub_ieee1275_encode_devname (bootpath);
+-
+-  filename = grub_ieee1275_get_filename (bootpath);
+-  if (filename)
+-    {
+-      char *newprefix;
+-      char *lastslash = grub_strrchr (filename, '\\');
+-
+-      /* Truncate at last directory.  */
+-      if (lastslash)
+-        {
+-	  *lastslash = '\0';
+-	  grub_translate_ieee1275_path (filename);
+-
+-	  newprefix = grub_malloc (grub_strlen (prefix)
+-				   + grub_strlen (filename));
+-	  grub_sprintf (newprefix, "%s%s", prefix, filename);
+-	  grub_free (prefix);
+-	  prefix = newprefix;
+-	}
+-    }
+-
+-  grub_env_set ("prefix", prefix);
+-
+-  grub_free (filename);
+-  grub_free (prefix);
+-}
+-
+-grub_uint64_t ieee1275_get_time_ms (void);
+-
+-void
+-grub_machine_init (void)
+-{
+-  char *args;
+-  grub_ssize_t length;
+-
+-  grub_console_init ();
+-
+-  /* FIXME (sparc64).  */
+-  grub_heap_len = (grub_addr_t) &_start - 0x1000 - grub_heap_start;
+-
+-  if (grub_ieee1275_claim (grub_heap_start, grub_heap_len, 0, 0))
+-      grub_fatal ("Failed to claim heap at %p, len 0x%x\n", grub_heap_start,
+-		   grub_heap_len);
+-  grub_mm_init_region ((void *) grub_heap_start, grub_heap_len);
+-
+-  grub_ofdisk_init ();
+-
+-  /* Process commandline.  */
+-  if (grub_ieee1275_get_property_length (grub_ieee1275_chosen, "bootargs",
+-                                         &length) == 0 &&
+-      length > 0)
+-    {
+-      grub_ssize_t i = 0;
+-
+-      args = grub_malloc (length);
+-      grub_ieee1275_get_property (grub_ieee1275_chosen, "bootargs", args,
+-				  length, 0);
+-
+-      while (i < length)
+-	{
+-	  char *command = &args[i];
+-	  char *end;
+-	  char *val;
+-
+-	  end = grub_strchr (command, ';');
+-	  if (end == 0)
+-	    i = length; /* No more commands after this one.  */
+-	  else
+-	    {
+-	      *end = '\0';
+-	      i += end - command + 1;
+-	      while (grub_isspace(args[i]))
+-		i++;
+-	    }
+-
+-	  /* Process command.  */
+-	  val = grub_strchr (command, '=');
+-	  if (val)
+-	    {
+-	      *val = '\0';
+-	      grub_env_set (command, val + 1);
+-	    }
+-	}
+-    }
+-
+-  grub_install_get_time_ms (ieee1275_get_time_ms);
+-}
+-
+-void
+-grub_machine_fini (void)
+-{
+-  grub_ofdisk_fini ();
+-  grub_console_fini ();
+-}
+-
+-void
+-grub_exit (void)
+-{
+-  grub_ieee1275_enter ();
+-}
+-
+-grub_uint64_t
+-ieee1275_get_time_ms (void)
+-{
+-  return grub_get_rtc ();
+-}
+-
+-grub_uint32_t
+-grub_get_rtc (void)
+-{
+-  grub_uint32_t msecs;
+-
+-  if (grub_ieee1275_milliseconds (&msecs))
+-    return 0;
+-
+-  return msecs;
+-}
+-
+-grub_addr_t
+-grub_arch_modules_addr (void)
+-{
+-  return GRUB_IEEE1275_MODULE_BASE;
+-}
 -- 
 1.6.1.2.253.ga34a
 
