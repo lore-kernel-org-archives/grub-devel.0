@@ -1,24 +1,24 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LehEI-0007pI-CB
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:06 -0500
+	id 1LehEH-0007oU-6m
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LehEG-0007nh-0G
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:04 -0500
+	id 1LehEC-0007mN-Rb
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LehED-0007mo-Tm
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:02 -0500
-Received: from [199.232.76.173] (port=33227 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LehED-0007mi-HV
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:01 -0500
-Received: from [74.93.104.97] (port=55410 helo=sunset.davemloft.net)
+	id 1LehE9-0007ku-Pm
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:58 -0500
+Received: from [199.232.76.173] (port=33221 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LehE9-0007kY-I4
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
+Received: from [74.93.104.97] (port=55351 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LehEC-00045q-Q6
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:01 -0500
+	(envelope-from <davem@davemloft.net>) id 1LehE8-00044t-Ro
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id A882E35C050
-	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:15:17 -0800 (PST)
-Date: Tue, 03 Mar 2009 18:15:17 -0800 (PST)
-Message-Id: <20090303.181517.248308747.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 7761135C052
+	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:15:24 -0800 (PST)
+Date: Tue, 03 Mar 2009 18:15:24 -0800 (PST)
+Message-Id: <20090303.181524.199126354.davem@davemloft.net>
 To: grub-devel@gnu.org
 From: David Miller <davem@davemloft.net>
 X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
@@ -26,7 +26,7 @@ Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH 2/7]:  Fix sparc64 cache flush implementation.
+Subject: [PATCH 4/7]: Don't try to use -mcmodel=large on sparc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,60 +39,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 02:53:04 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 02:53:01 -0000
 
 
-The sparc64 cache flush implementation was wrong in so many
-ways.
-
-When you "save" you have to allocate at least a full register
-save area, which would be 128 bytes on sparc64.  But we
-actually don't need a register window here, this is a leaf
-function and there are enough global and out registers available
-for what we need to do.
-
-The 'flush' instruction is guarenteed to operate on at least
-8 bytes, so we only need to flush as many 8 byte chunks as
-necessary after alignment.
+We don't have that code model, and such a code model is unnecessary
+on sparc64.
 
 2009-03-03  David S. Miller  <davem@davemloft.net>
 
-	* kern/sparc64/cache.S: Fix grub_arch_sync_caches implementation.
+	* configure.ac: Don't try to use -mcmodel=large on sparc.
+	* configure: Rebuilt.
 ---
- kern/sparc64/cache.S |   22 +++++++++-------------
- 1 files changed, 9 insertions(+), 13 deletions(-)
+ configure    |    9 ++++++++-
+ configure.ac |    9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/kern/sparc64/cache.S b/kern/sparc64/cache.S
-index 2ebb693..a8d3843 100644
---- a/kern/sparc64/cache.S
-+++ b/kern/sparc64/cache.S
-@@ -27,17 +27,13 @@
-  * void grub_arch_sync_caches (void *address, grub_size_t len)
-  */
- FUNCTION(grub_arch_sync_caches)
--        save            %o6,    -0xC,  %o6      ! Get a new register window,
--                                                ! reserve space on stack for
--                                                ! %i0, %i1, %i2
--        brz,pn          %i0,    return          ! Return if address == 0.
--         nop
--        brz,pn          %i1,    return          ! Return if len == 0.
--         clr             %i2                    ! index = 0.
--loop:   flush           %i0 + %i2               ! Flush address + index.
--        cmp             %i1,    %i2             ! Compare len & index .
--        bpos,a,pt       %xcc,   loop            ! If len > index, loop.
--         add            %i2,    8,      %i2     ! Go to next doubleword.
--return: ret                                     ! Restore caller's register
--         restore                                ! window and return.
-+	brz,pn		%o1, 2f
-+	 andn		%o0, 7, %o0
-+	add		%o1, 7, %o1
-+	andn		%o1, 7, %o1
-+1:	subcc		%o1, 8, %o1
-+	bne,pt		%icc, 1b
-+	 flush		%o0 + %o1
-+2:	retl
-+	 nop
+diff --git a/configure b/configure
+index c3677c6..a4b9603 100755
+--- a/configure
++++ b/configure
+@@ -1999,7 +1999,8 @@ esac
  
+ case "$target_cpu" in
+   i386 | powerpc) target_m32=1 ;;
+-  x86_64 | sparc64) target_m64=1 ;;
++  x86_64) target_m64_large=1 ;;
++  sparc64) target_m64=1 ;;
+ esac
+ 
+ case "$host_os" in
+@@ -6774,6 +6775,12 @@ fi
+ 
+ if test "x$target_m64" = x1; then
+   # Force 64-bit mode.
++  TARGET_CFLAGS="$TARGET_CFLAGS -m64"
++  TARGET_LDFLAGS="$TARGET_LDFLAGS -m64"
++fi
++
++if test "x$target_m64_large" = x1; then
++  # Force 64-bit mode.
+   { echo "$as_me:$LINENO: checking whether option -mcmodel=large works" >&5
+ echo $ECHO_N "checking whether option -mcmodel=large works... $ECHO_C" >&6; }
+ if test "${grub_cv_cc_mcmodel+set}" = set; then
+diff --git a/configure.ac b/configure.ac
+index fd89d30..9a8713d 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -96,7 +96,8 @@ esac
+ 
+ case "$target_cpu" in
+   i386 | powerpc) target_m32=1 ;;
+-  x86_64 | sparc64) target_m64=1 ;;
++  x86_64) target_m64_large=1 ;;
++  sparc64) target_m64=1 ;;
+ esac
+ 
+ case "$host_os" in
+@@ -299,6 +300,12 @@ fi
+ 
+ if test "x$target_m64" = x1; then
+   # Force 64-bit mode.
++  TARGET_CFLAGS="$TARGET_CFLAGS -m64"
++  TARGET_LDFLAGS="$TARGET_LDFLAGS -m64"
++fi
++
++if test "x$target_m64_large" = x1; then
++  # Force 64-bit mode.
+   AC_CACHE_CHECK([whether option -mcmodel=large works], grub_cv_cc_mcmodel, [
+     CFLAGS="-m64 -mcmodel=large"
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
 -- 
 1.6.1.2.253.ga34a
 
