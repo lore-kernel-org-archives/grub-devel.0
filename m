@@ -1,59 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LemY1-0007CA-Qn
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:49 -0500
+	id 1Lemh6-0002pS-5i
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LemY0-0007BV-On
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:48 -0500
+	id 1Lemh4-0002oN-LF
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LemXz-0007AI-7c
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:48 -0500
-Received: from [199.232.76.173] (port=47093 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LemXy-0007AF-VQ
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:47 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:7028)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1LemXy-0008N1-4S
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:46 -0500
-Received: from mail-fx0-f172.google.com ([209.85.220.172])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LemXx-0003Uk-CK
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:33:45 -0500
-Received: by fxm20 with SMTP id 20so2763378fxm.42
-	for <grub-devel@gnu.org>; Wed, 04 Mar 2009 00:33:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=yK2G2PxGSF5Kk2kdFypYNVvSYOibMYS2QJSbpcGLQDE=;
-	b=Gp3+ZEjNg6l8X0pyPcITG50h5u0rNHebHFc2gnhzM6sl6scVY3GVMpxj6qQPA7KRhc
-	yDdrv0QMuWFTZHBGhVhfgyOSWEIa0MyrhuKKt+Wns1nYhdmeSnJ6NxDpE4dcPzdAKZiq
-	4onmERxjVqnMRah5MSQcuxNZgffdTGr1mXzys=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=xjLJHyJ6tAgvCSuxqqFBRiEXg/vtWoi3tqTVbNjikYAyTqozU5y7cbhILV8UdLLvnB
-	QYjwAwWGwPLWlMU4GOophTYVu1cv1x47lSDLWAz/zMBkfsGIElrfWVXH35U6Q0KAjJyP
-	iwonEIXjhmK8adMdtsbTdtVOHRCdIhjCRvVUE=
-Received: by 10.223.120.197 with SMTP id e5mr6776170far.25.1236155622723;
-	Wed, 04 Mar 2009 00:33:42 -0800 (PST)
-Received: from ?129.132.210.180? (vpn-global-dhcp3-180.ethz.ch
-	[129.132.210.180])
-	by mx.google.com with ESMTPS id b17sm14050208fka.24.2009.03.04.00.33.42
-	(version=SSLv3 cipher=RC4-MD5); Wed, 04 Mar 2009 00:33:42 -0800 (PST)
-Message-ID: <49AE3CE6.90509@gmail.com>
-Date: Wed, 04 Mar 2009 09:33:42 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49AD5B12.8090904@gmail.com> <49ADFA79.8020105@lacqui.com>
-In-Reply-To: <49ADFA79.8020105@lacqui.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	id 1Lemh4-0002nz-1T
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:10 -0500
+Received: from [199.232.76.173] (port=44005 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lemh3-0002nn-Qs
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:09 -0500
+Received: from [74.93.104.97] (port=49146 helo=sunset.davemloft.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1Lemh3-0001Ak-0q
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:09 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id C66EA35C04E
+	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 00:42:54 -0800 (PST)
+Date: Wed, 04 Mar 2009 00:42:54 -0800 (PST)
+Message-Id: <20090304.004254.206977696.davem@davemloft.net>
+To: grub-devel@gnu.org
+From: David Miller <davem@davemloft.net>
+X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: multiboot2
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH]: Fix several warnings on sparc64.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,29 +39,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 08:33:49 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 08:43:11 -0000
 
-In 4 and 7 I meant parameters passed from the bootloader to the OS.
-> With that, you also don't need to worry about "higher numbers are newer
-> version", as we can determine our own versioning, and load appropriate
-> features.
-With that we can avoid alternative bootloaders with version passing like 
-13b5.1.1rc2
-Which would be an unnecessary hassle for the OS to parse.
-> 
-> I'm not really understanding what you're saying here.  Are you proposing
-> that the OS lets us know what command-line options it allows, for use in
-> tab completion?  Or that they're listing the default command line (for
-> editing perhaps?)  Or am I thinking in the wrong direction here?
-Yes you're. I mean command line parameters. E.g. if you launch the 
-kernel like
-multiboot /mykernel root=myroot debug=ttyS0
-Then kernel should be able to know what's passed after the kernel name I 
-propose it to be exported as a tag 0x0005 and contents
-"root=myroot debug=ttyS0" as a NUL-terminated UTF-8 string
+
+Many of these warnings are for two reasons:
+
+1) grub_ssize_t is != 'int' on sparc64, and many pieces of code
+   try to pass an int pointer in for the final arg of several
+   ieee1275 "get property" functions which take a grub_ssize_t
+   pointer.
+
+2) The third arg to grub_ieee1275_get_integer_property is
+   "uint32_t *" but we try passing pointers to grub_ieee1275_ihandle_t
+   objects there, but those are of grub_ieee1275_cell_t type,
+   which is uint64_t on sparc64.
+
+2009-03-04  David S. Miller  <davem@davemloft.net>
+
+	* kern/ieee1275/cmain.c (grub_ieee1275_init): Third arg to
+	grub_ieee1275_get_integer_property is a uint32_t pointer.
+	* kern/ieee1275/init.c (grub_machine_init): Fix type of
+	'actual'.
+	* kern/ieee1275/openfw.c (grub_children_iterate): Likewise.
+	(grub_devalias_iterate): Likewise.
+	* term/ieee1275/ofconsole.c (grub_ofconsole_init_input):
+	Fix third arg to grub_ieee1275_get_integer_property.
+	(grub_ofconsole_init_output): Likewise.
+---
+ kern/ieee1275/cmain.c     |    6 +++++-
+ kern/ieee1275/init.c      |    2 +-
+ kern/ieee1275/openfw.c    |    4 ++--
+ term/ieee1275/ofconsole.c |   10 ++++++++--
+ 4 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/kern/ieee1275/cmain.c b/kern/ieee1275/cmain.c
+index b5e2ba6..847d9fd 100644
+--- a/kern/ieee1275/cmain.c
++++ b/kern/ieee1275/cmain.c
+@@ -157,11 +157,15 @@ grub_ieee1275_find_options (void)
+ void
+ grub_ieee1275_init (void)
+ {
++  uint32_t val;
++
+   grub_ieee1275_finddevice ("/chosen", &grub_ieee1275_chosen);
+ 
+-  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &grub_ieee1275_mmu,
++  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &val,
+ 					  sizeof grub_ieee1275_mmu, 0) < 0)
+     grub_ieee1275_mmu = 0;
++  else
++    grub_ieee1275_mmu = val;
+ 
+   grub_ieee1275_find_options ();
+ }
+diff --git a/kern/ieee1275/init.c b/kern/ieee1275/init.c
+index d345ba2..27783cc 100644
+--- a/kern/ieee1275/init.c
++++ b/kern/ieee1275/init.c
+@@ -213,7 +213,7 @@ void
+ grub_machine_init (void)
+ {
+   char args[256];
+-  int actual;
++  grub_ssize_t actual;
+ 
+   grub_ieee1275_init ();
+ 
+diff --git a/kern/ieee1275/openfw.c b/kern/ieee1275/openfw.c
+index e88f3b3..4229c6e 100644
+--- a/kern/ieee1275/openfw.c
++++ b/kern/ieee1275/openfw.c
+@@ -53,7 +53,7 @@ grub_children_iterate (char *devpath,
+       char childname[64];
+       char fullname[64];
+       struct grub_ieee1275_devalias alias;
+-      int actual;
++      grub_ssize_t actual;
+ 
+       if (grub_ieee1275_get_property (child, "device_type", &childtype,
+ 				      sizeof childtype, &actual))
+@@ -86,7 +86,7 @@ grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
+ {
+   grub_ieee1275_phandle_t aliases;
+   char aliasname[32];
+-  int actual;
++  grub_ssize_t actual;
+   struct grub_ieee1275_devalias alias;
+ 
+   if (grub_ieee1275_finddevice ("/aliases", &aliases))
+diff --git a/term/ieee1275/ofconsole.c b/term/ieee1275/ofconsole.c
+index 70fda9a..c24a4c2 100644
+--- a/term/ieee1275/ofconsole.c
++++ b/term/ieee1275/ofconsole.c
+@@ -341,12 +341,15 @@ static grub_err_t
+ grub_ofconsole_init_input (void)
+ {
+   grub_ssize_t actual;
++  uint32_t val;
+ 
+-  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdin", &stdin_ihandle,
++  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdin", &val,
+ 					  sizeof stdin_ihandle, &actual)
+       || actual != sizeof stdin_ihandle)
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Cannot find stdin");
+ 
++  stdin_ihandle = val;
++
+   return 0;
+ }
+ 
+@@ -354,6 +357,7 @@ static grub_err_t
+ grub_ofconsole_init_output (void)
+ {
+   grub_ssize_t actual;
++  uint32_t val;
+   int col;
+ 
+   /* The latest PowerMacs don't actually initialize the screen for us, so we
+@@ -362,11 +366,13 @@ grub_ofconsole_init_output (void)
+   if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_BROKEN_OUTPUT))
+     grub_ieee1275_interpret ("output-device output", 0);
+ 
+-  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdout", &stdout_ihandle,
++  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdout", &val,
+ 					  sizeof stdout_ihandle, &actual)
+       || actual != sizeof stdout_ihandle)
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Cannot find stdout");
+ 
++  stdout_ihandle = val;
++
+   /* Initialize colors.  */
+   if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_SET_COLORS))
+     {
 -- 
+1.6.1.2.253.ga34a
 
-Regards
-Vladimir 'phcoder' Serbinenko
 
 
