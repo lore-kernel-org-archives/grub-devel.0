@@ -1,24 +1,24 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lemh6-0002pS-5i
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:12 -0500
+	id 1Lemtq-0000of-9A
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 03:56:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lemh4-0002oN-LF
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:10 -0500
+	id 1Lemtp-0000nV-5O
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:56:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lemh4-0002nz-1T
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:10 -0500
-Received: from [199.232.76.173] (port=44005 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lemh3-0002nn-Qs
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:09 -0500
-Received: from [74.93.104.97] (port=49146 helo=sunset.davemloft.net)
+	id 1Lemto-0000mz-DT
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:56:20 -0500
+Received: from [199.232.76.173] (port=33138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lemto-0000mn-6D
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:56:20 -0500
+Received: from [74.93.104.97] (port=45458 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1Lemh3-0001Ak-0q
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:43:09 -0500
+	(envelope-from <davem@davemloft.net>) id 1Lemtn-0002kW-8r
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 03:56:19 -0500
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id C66EA35C04E
-	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 00:42:54 -0800 (PST)
-Date: Wed, 04 Mar 2009 00:42:54 -0800 (PST)
-Message-Id: <20090304.004254.206977696.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 32EDC35C04E
+	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 00:56:05 -0800 (PST)
+Date: Wed, 04 Mar 2009 00:56:05 -0800 (PST)
+Message-Id: <20090304.005605.137471418.davem@davemloft.net>
 To: grub-devel@gnu.org
 From: David Miller <davem@davemloft.net>
 X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
@@ -26,7 +26,7 @@ Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: Fix several warnings on sparc64.
+Subject: [PATCH]: Allow targets to define boot block image format.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,139 +39,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 08:43:11 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 08:56:21 -0000
 
 
-Many of these warnings are for two reasons:
-
-1) grub_ssize_t is != 'int' on sparc64, and many pieces of code
-   try to pass an int pointer in for the final arg of several
-   ieee1275 "get property" functions which take a grub_ssize_t
-   pointer.
-
-2) The third arg to grub_ieee1275_get_integer_property is
-   "uint32_t *" but we try passing pointers to grub_ieee1275_ihandle_t
-   objects there, but those are of grub_ieee1275_cell_t type,
-   which is uint64_t on sparc64.
+This facility will be used on sparc because the bootblocks
+I will generate will be in A.OUT, so we need to pass that
+to objcopy instead of 'binary'.
 
 2009-03-04  David S. Miller  <davem@davemloft.net>
 
-	* kern/ieee1275/cmain.c (grub_ieee1275_init): Third arg to
-	grub_ieee1275_get_integer_property is a uint32_t pointer.
-	* kern/ieee1275/init.c (grub_machine_init): Fix type of
-	'actual'.
-	* kern/ieee1275/openfw.c (grub_children_iterate): Likewise.
-	(grub_devalias_iterate): Likewise.
-	* term/ieee1275/ofconsole.c (grub_ofconsole_init_input):
-	Fix third arg to grub_ieee1275_get_integer_property.
-	(grub_ofconsole_init_output): Likewise.
+	* genmk.rb: Allow rmk file to specify pkglib_IMAGES object
+	file format in IMG_FMT.
+	* conf/i386-pc.rmk (IMG_FMT): Define.
+	* conf/i386-pc.mk: Regenerate.
 ---
- kern/ieee1275/cmain.c     |    6 +++++-
- kern/ieee1275/init.c      |    2 +-
- kern/ieee1275/openfw.c    |    4 ++--
- term/ieee1275/ofconsole.c |   10 ++++++++--
- 4 files changed, 16 insertions(+), 6 deletions(-)
+ conf/i386-pc.mk  |   13 +++++++------
+ conf/i386-pc.rmk |    1 +
+ genmk.rb         |    2 +-
+ 3 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/kern/ieee1275/cmain.c b/kern/ieee1275/cmain.c
-index b5e2ba6..847d9fd 100644
---- a/kern/ieee1275/cmain.c
-+++ b/kern/ieee1275/cmain.c
-@@ -157,11 +157,15 @@ grub_ieee1275_find_options (void)
- void
- grub_ieee1275_init (void)
- {
-+  uint32_t val;
-+
-   grub_ieee1275_finddevice ("/chosen", &grub_ieee1275_chosen);
+diff --git a/conf/i386-pc.mk b/conf/i386-pc.mk
+index 7b56782..98dcbd2 100644
+--- a/conf/i386-pc.mk
++++ b/conf/i386-pc.mk
+@@ -11,6 +11,7 @@ COMMON_LDFLAGS = -m32 -nostdlib
+ normal/lexer.c_DEPENDENCIES = grub_script.tab.h
  
--  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &grub_ieee1275_mmu,
-+  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &val,
- 					  sizeof grub_ieee1275_mmu, 0) < 0)
-     grub_ieee1275_mmu = 0;
-+  else
-+    grub_ieee1275_mmu = val;
+ # Images.
++IMG_FMT = binary
+ pkglib_IMAGES = boot.img diskboot.img kernel.img pxeboot.img lnxboot.img \
+ 		cdboot.img
  
-   grub_ieee1275_find_options ();
- }
-diff --git a/kern/ieee1275/init.c b/kern/ieee1275/init.c
-index d345ba2..27783cc 100644
---- a/kern/ieee1275/init.c
-+++ b/kern/ieee1275/init.c
-@@ -213,7 +213,7 @@ void
- grub_machine_init (void)
- {
-   char args[256];
--  int actual;
-+  grub_ssize_t actual;
+@@ -20,7 +21,7 @@ CLEANFILES += boot.img boot.exec boot_img-boot_i386_pc_boot.o
+ MOSTLYCLEANFILES += boot_img-boot_i386_pc_boot.d
  
-   grub_ieee1275_init ();
+ boot.img: boot.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
  
-diff --git a/kern/ieee1275/openfw.c b/kern/ieee1275/openfw.c
-index e88f3b3..4229c6e 100644
---- a/kern/ieee1275/openfw.c
-+++ b/kern/ieee1275/openfw.c
-@@ -53,7 +53,7 @@ grub_children_iterate (char *devpath,
-       char childname[64];
-       char fullname[64];
-       struct grub_ieee1275_devalias alias;
--      int actual;
-+      grub_ssize_t actual;
+ boot.exec: boot_img-boot_i386_pc_boot.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(boot_img_LDFLAGS)
+@@ -38,7 +39,7 @@ CLEANFILES += pxeboot.img pxeboot.exec pxeboot_img-boot_i386_pc_pxeboot.o
+ MOSTLYCLEANFILES += pxeboot_img-boot_i386_pc_pxeboot.d
  
-       if (grub_ieee1275_get_property (child, "device_type", &childtype,
- 				      sizeof childtype, &actual))
-@@ -86,7 +86,7 @@ grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
- {
-   grub_ieee1275_phandle_t aliases;
-   char aliasname[32];
--  int actual;
-+  grub_ssize_t actual;
-   struct grub_ieee1275_devalias alias;
+ pxeboot.img: pxeboot.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
  
-   if (grub_ieee1275_finddevice ("/aliases", &aliases))
-diff --git a/term/ieee1275/ofconsole.c b/term/ieee1275/ofconsole.c
-index 70fda9a..c24a4c2 100644
---- a/term/ieee1275/ofconsole.c
-+++ b/term/ieee1275/ofconsole.c
-@@ -341,12 +341,15 @@ static grub_err_t
- grub_ofconsole_init_input (void)
- {
-   grub_ssize_t actual;
-+  uint32_t val;
+ pxeboot.exec: pxeboot_img-boot_i386_pc_pxeboot.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(pxeboot_img_LDFLAGS)
+@@ -56,7 +57,7 @@ CLEANFILES += diskboot.img diskboot.exec diskboot_img-boot_i386_pc_diskboot.o
+ MOSTLYCLEANFILES += diskboot_img-boot_i386_pc_diskboot.d
  
--  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdin", &stdin_ihandle,
-+  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdin", &val,
- 					  sizeof stdin_ihandle, &actual)
-       || actual != sizeof stdin_ihandle)
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Cannot find stdin");
+ diskboot.img: diskboot.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
  
-+  stdin_ihandle = val;
-+
-   return 0;
- }
+ diskboot.exec: diskboot_img-boot_i386_pc_diskboot.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(diskboot_img_LDFLAGS)
+@@ -74,7 +75,7 @@ CLEANFILES += lnxboot.img lnxboot.exec lnxboot_img-boot_i386_pc_lnxboot.o
+ MOSTLYCLEANFILES += lnxboot_img-boot_i386_pc_lnxboot.d
  
-@@ -354,6 +357,7 @@ static grub_err_t
- grub_ofconsole_init_output (void)
- {
-   grub_ssize_t actual;
-+  uint32_t val;
-   int col;
+ lnxboot.img: lnxboot.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
  
-   /* The latest PowerMacs don't actually initialize the screen for us, so we
-@@ -362,11 +366,13 @@ grub_ofconsole_init_output (void)
-   if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_BROKEN_OUTPUT))
-     grub_ieee1275_interpret ("output-device output", 0);
+ lnxboot.exec: lnxboot_img-boot_i386_pc_lnxboot.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(lnxboot_img_LDFLAGS)
+@@ -92,7 +93,7 @@ CLEANFILES += cdboot.img cdboot.exec cdboot_img-boot_i386_pc_cdboot.o
+ MOSTLYCLEANFILES += cdboot_img-boot_i386_pc_cdboot.d
  
--  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdout", &stdout_ihandle,
-+  if (grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "stdout", &val,
- 					  sizeof stdout_ihandle, &actual)
-       || actual != sizeof stdout_ihandle)
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Cannot find stdout");
+ cdboot.img: cdboot.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
  
-+  stdout_ihandle = val;
-+
-   /* Initialize colors.  */
-   if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_SET_COLORS))
-     {
+ cdboot.exec: cdboot_img-boot_i386_pc_cdboot.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(cdboot_img_LDFLAGS)
+@@ -121,7 +122,7 @@ CLEANFILES += kernel.img kernel.exec kernel_img-kern_i386_pc_startup.o kernel_im
+ MOSTLYCLEANFILES += kernel_img-kern_i386_pc_startup.d kernel_img-kern_main.d kernel_img-kern_device.d kernel_img-kern_disk.d kernel_img-kern_dl.d kernel_img-kern_file.d kernel_img-kern_fs.d kernel_img-kern_err.d kernel_img-kern_misc.d kernel_img-kern_mm.d kernel_img-kern_loader.d kernel_img-kern_rescue.d kernel_img-kern_term.d kernel_img-kern_time.d kernel_img-kern_list.d kernel_img-kern_handler.d kernel_img-kern_i386_dl.d kernel_img-kern_i386_pc_init.d kernel_img-kern_i386_pc_mmap.d kernel_img-kern_parser.d kernel_img-kern_partition.d kernel_img-kern_i386_tsc.d kernel_img-kern_i386_pit.d kernel_img-kern_generic_rtc_get_time_ms.d kernel_img-kern_generic_millisleep.d kernel_img-kern_env.d kernel_img-term_i386_pc_console.d kernel_img-term_i386_vga_common.d kernel_img-symlist.d
+ 
+ kernel.img: kernel.exec
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
+ 
+ kernel.exec: kernel_img-kern_i386_pc_startup.o kernel_img-kern_main.o kernel_img-kern_device.o kernel_img-kern_disk.o kernel_img-kern_dl.o kernel_img-kern_file.o kernel_img-kern_fs.o kernel_img-kern_err.o kernel_img-kern_misc.o kernel_img-kern_mm.o kernel_img-kern_loader.o kernel_img-kern_rescue.o kernel_img-kern_term.o kernel_img-kern_time.o kernel_img-kern_list.o kernel_img-kern_handler.o kernel_img-kern_i386_dl.o kernel_img-kern_i386_pc_init.o kernel_img-kern_i386_pc_mmap.o kernel_img-kern_parser.o kernel_img-kern_partition.o kernel_img-kern_i386_tsc.o kernel_img-kern_i386_pit.o kernel_img-kern_generic_rtc_get_time_ms.o kernel_img-kern_generic_millisleep.o kernel_img-kern_env.o kernel_img-term_i386_pc_console.o kernel_img-term_i386_vga_common.o kernel_img-symlist.o
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(kernel_img_LDFLAGS)
+diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
+index 4221db4..5e97c0e 100644
+--- a/conf/i386-pc.rmk
++++ b/conf/i386-pc.rmk
+@@ -10,6 +10,7 @@ COMMON_LDFLAGS = -m32 -nostdlib
+ normal/lexer.c_DEPENDENCIES = grub_script.tab.h
+ 
+ # Images.
++IMG_FMT = binary
+ pkglib_IMAGES = boot.img diskboot.img kernel.img pxeboot.img lnxboot.img \
+ 		cdboot.img
+ 
+diff --git a/genmk.rb b/genmk.rb
+index c41872c..fe022cd 100644
+--- a/genmk.rb
++++ b/genmk.rb
+@@ -57,7 +57,7 @@ class Image
+ MOSTLYCLEANFILES += #{deps_str}
+ 
+ #{@name}: #{exe}
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(IMG_FMT) -R .note -R .comment -R .note.gnu.build-id $< $@
+ 
+ #{exe}: #{objs_str}
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(#{prefix}_LDFLAGS)
 -- 
 1.6.1.2.253.ga34a
 
