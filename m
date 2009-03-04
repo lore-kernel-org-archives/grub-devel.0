@@ -1,32 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LehEG-0007o8-PZ
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:04 -0500
+	id 1Lehdk-0003mS-Aw
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 22:19:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LehEC-0007m5-II
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:53:00 -0500
+	id 1Lehdi-0003m3-PU
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 22:19:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LehE9-0007ko-Vs
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:58 -0500
-Received: from [199.232.76.173] (port=33220 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LehE9-0007kX-GD
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
-Received: from [74.93.104.97] (port=55353 helo=sunset.davemloft.net)
+	id 1Lehdh-0003lc-2R
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 22:19:22 -0500
+Received: from [199.232.76.173] (port=52063 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lehdg-0003lZ-Ul
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 22:19:20 -0500
+Received: from barmail1.idig.net ([64.34.111.254]:43012)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LehE8-00044x-Qo
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:52:57 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 5DBAF35C054
-	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:15:31 -0800 (PST)
-Date: Tue, 03 Mar 2009 18:15:31 -0800 (PST)
-Message-Id: <20090303.181531.149682578.davem@davemloft.net>
-To: grub-devel@gnu.org
-From: David Miller <davem@davemloft.net>
-X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH 6/7]: Fix sparc build of grub_mb2_arch_boot()
+	(envelope-from <kevin@lacqui.com>) id 1Lehdg-0006Un-So
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 22:19:21 -0500
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70])
+	by barmail1.idig.net (Spam Firewall) with ESMTP id 9760D227B529
+	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 19:19:18 -0800 (PST)
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70]) by
+	barmail1.idig.net with ESMTP id BEOXoMdagIdJ1vIL for
+	<grub-devel@gnu.org>; Tue, 03 Mar 2009 19:19:18 -0800 (PST)
+Received: from s0106001c109f79db.gv.shawcable.net ([24.108.102.77]
+	helo=[192.168.1.101]) by nweb1.idig.net with esmtpa (Exim 4.69)
+	(envelope-from <kevin@lacqui.com>) id 1Lehde-0005BJ-HZ
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 19:19:18 -0800
+Message-ID: <49ADF2ED.3060102@lacqui.com>
+Date: Tue, 03 Mar 2009 19:18:05 -0800
+From: Kevin Lacquement <kevin@lacqui.com>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=5282A213
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigE75A6AB35916443CBF21A9B6"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - nweb1.idig.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - lacqui.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,34 +58,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 02:53:01 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 03:19:23 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigE75A6AB35916443CBF21A9B6
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Again looking at the script parser, I notices that it uses a
+Yacc-generated parser, but a hand-written tokenizer. Is there a reason
+that it doesn't use Lex?  Is it due to external dependencies, and if so,
+is there a way to recreate these deps (library or whatever) within the
+constraints of the bootloader?
+
+--=20
+Sic non confunctus, non reficiat.
 
 
-This isn't %100 correct, but it gets the tree building.
+--------------enigE75A6AB35916443CBF21A9B6
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-2009-03-03 David S. Miller <davem@davemloft.net>
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (Cygwin)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-* loader/ieee1275/multiboot2.c (grub_mb2_arch_boot): Handle
-	sparc like powerpc.
----
- loader/ieee1275/multiboot2.c |    2 +-
- 1 files changed, 1 insertions(+), 1 deletions(-)
+iEYEARECAAYFAkmt8vIACgkQASQ0HFKCohO1/gCfRI1e4awKRhNFNy34kkknpm3f
+MAUAn1w5I7dvLcDYJuxXalG8RKaFZy8d
+=co+7
+-----END PGP SIGNATURE-----
 
-diff --git a/loader/ieee1275/multiboot2.c b/loader/ieee1275/multiboot2.c
-index c253fc9..6d0e781 100644
---- a/loader/ieee1275/multiboot2.c
-+++ b/loader/ieee1275/multiboot2.c
-@@ -115,7 +115,7 @@ grub_mb2_arch_unload (struct multiboot_tag_header *tags)
- void
- grub_mb2_arch_boot (grub_addr_t entry_addr, void *tags)
- {
--#if defined(__powerpc__)
-+#if defined(__powerpc__) || defined(__sparc__)
-   kernel_entry_t entry = (kernel_entry_t) entry_addr;
-   entry (MULTIBOOT2_BOOTLOADER_MAGIC, tags, grub_ieee1275_entry_fn, 0, 0);
- #elif defined(__i386__)
--- 
-1.6.1.2.253.ga34a
-
+--------------enigE75A6AB35916443CBF21A9B6--
 
 
