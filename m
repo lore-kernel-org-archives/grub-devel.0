@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LepOg-0001vy-TO
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:22 -0500
+	id 1LepOy-00026I-8c
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LepOe-0001sC-Fy
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:20 -0500
+	id 1LepOw-00025n-Kg
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LepOe-0001rv-22
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:20 -0500
-Received: from [199.232.76.173] (port=55032 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LepOd-0001rs-So
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:19 -0500
-Received: from [74.93.104.97] (port=34720 helo=sunset.davemloft.net)
+	id 1LepOv-000256-Au
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:38 -0500
+Received: from [199.232.76.173] (port=55039 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LepOu-00024r-TZ
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:36 -0500
+Received: from mta-out.inet.fi ([195.156.147.13]:37583 helo=jenni1.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LepOd-0002kk-GJ
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:19 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 6544635C04E;
-	Wed,  4 Mar 2009 03:36:05 -0800 (PST)
-Date: Wed, 04 Mar 2009 03:36:05 -0800 (PST)
-Message-Id: <20090304.033605.238092958.davem@davemloft.net>
-To: grub-devel@gnu.org, chaac@nic.fi
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <49AE6756.10404@nic.fi>
-References: <20090303.181513.19285049.davem@davemloft.net>
-	<49AE6756.10404@nic.fi>
-X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <chaac@nic.fi>) id 1LepOu-0002nI-A8
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 06:36:36 -0500
+Received: from [192.168.1.102] (84.248.105.254) by jenni1.inet.fi (8.5.014)
+	id 49ACEA30000F5156 for grub-devel@gnu.org;
+	Wed, 4 Mar 2009 13:36:35 +0200
+Message-ID: <49AE67BE.4060903@nic.fi>
+Date: Wed, 04 Mar 2009 13:36:30 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090303.181508.53165554.davem@davemloft.net>
+In-Reply-To: <20090303.181508.53165554.davem@davemloft.net>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: [PATCH 1/7]: Fix sparc64 setjmp implementation.
+Subject: Re: [PATCH 0/7]: Get sparc building again.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,37 +42,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 11:36:21 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 11:36:38 -0000
 
-From: Vesa J=E4=E4skel=E4inen <chaac@nic.fi>
-Date: Wed, 04 Mar 2009 13:34:46 +0200
+David Miller wrote:
+> Here is a series of patches that fix the most obvious sparc bugs and
+> get the grub2 tree building again.
+> 
+> I have code for boot/ that will implement the sparc boot blocks and
+> things of that nature, but that will come later.
+> 
+> First things first, let's get it to actually build. :)
 
-> David Miller wrote:
-> > diff --git a/include/grub/sparc64/setjmp.h b/include/grub/sparc64/s=
-etjmp.h
-> > index 12d8e01..183a820 100644
-> > --- a/include/grub/sparc64/setjmp.h
-> > +++ b/include/grub/sparc64/setjmp.h
-> > @@ -19,8 +19,7 @@
-> >  #ifndef GRUB_SETJMP_CPU_HEADER
-> >  #define GRUB_SETJMP_CPU_HEADER	1
-> >  =
+Thanks for looking at it. It has been rotting for some time now.
 
-> > -/* FIXME (sparc64).  */
-> > -typedef unsigned long grub_jmp_buf[20];
-> > +typedef unsigned long grub_jmp_buf[3];
-> =
+Basic principle is to look how it is done on other archs (mainly x86 at
+this time). And adapt same principle there too. If those match quite
+close each other it is easier to keep them all in sync...
 
-> I assume unsigned long is 64bit in sparc?
-
-Yes, for sparc64 long is always 64-bit, no exceptions.
-
-> Would it be more practical to use grub_uint64_t?
-
-This is a "sparc64" file, so I don't think so.
-
-> Are there any other registers that needs to be preserved ?
-
-Not for GRUB, no.
 
 
