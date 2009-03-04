@@ -1,50 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LecNR-000302-MV
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 16:42:13 -0500
+	id 1LegmN-0005yT-IT
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2009 21:24:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LecNO-0002wn-PV
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 16:42:10 -0500
+	id 1LegmK-0005yI-Te
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:24:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LecNN-0002w7-50
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 16:42:10 -0500
-Received: from [199.232.76.173] (port=33564 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LecNM-0002w4-W3
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 16:42:09 -0500
-Received: from mail-fx0-f172.google.com ([209.85.220.172]:41512)
+	id 1LegmK-0005y4-35
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:24:12 -0500
+Received: from [199.232.76.173] (port=44649 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LegmJ-0005y1-W5
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:24:12 -0500
+Received: from barmail1.idig.net ([64.34.111.254]:34525)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LecNM-0004w0-EH
-	for grub-devel@gnu.org; Tue, 03 Mar 2009 16:42:08 -0500
-Received: by fxm20 with SMTP id 20so2630266fxm.42
-	for <grub-devel@gnu.org>; Tue, 03 Mar 2009 13:42:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=rC9+xTQTUPgL7gbA5sXDvW3MH6B3CSQAbKh5EkK3Duk=;
-	b=OjhMdIfsnUNVzgZwnFcBba+PdvBzWmrwoYYWoU7cnpN+Qna4YVxk0bE2okLx02ju8H
-	cVEL0Xgh0RkE7/w3Cd+ZpB0zD/36oWo4FNAQTT2LVFhVvQZnvNDp0yXoaBYKrYAl6z4v
-	p/zPmI8RooxkwP2HsgNdQiRnKfyL7m6AcBDFI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=NMLSpnmGfDHRlvqQHf7sr6Rfe2MDynPhmBPNC1GI2/OpgN99dX7zsG16sr1UZ8Wt+2
-	bLEQy10pqxTo3oxZMKKwOS1YTkM9fXlFrQJjv/akbc3Pulsoztotq0wB2bAePF1v6W1q
-	qcCpiHw55bnAPhO8PMGpMdxj3w8vc+lvbIeLU=
-Received: by 10.86.3.4 with SMTP id 4mr71697fgc.41.1236116526848;
-	Tue, 03 Mar 2009 13:42:06 -0800 (PST)
-Received: from ?192.168.1.2? (20-72.3-85.cust.bluewin.ch [85.3.72.20])
-	by mx.google.com with ESMTPS id d6sm1219754fga.2.2009.03.03.13.42.06
-	(version=SSLv3 cipher=RC4-MD5); Tue, 03 Mar 2009 13:42:06 -0800 (PST)
-Message-ID: <49ADA42E.4020300@gmail.com>
-Date: Tue, 03 Mar 2009 22:42:06 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <kevin@lacqui.com>) id 1LegmJ-0001HL-M4
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 21:24:11 -0500
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70])
+	by barmail1.idig.net (Spam Firewall) with ESMTP id CCD191F8845B
+	for <grub-devel@gnu.org>; Tue,  3 Mar 2009 18:24:05 -0800 (PST)
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70]) by
+	barmail1.idig.net with ESMTP id 9wcvaPQwsUbDVVMh for
+	<grub-devel@gnu.org>; Tue, 03 Mar 2009 18:24:05 -0800 (PST)
+Received: from s0106001c109f79db.gv.shawcable.net ([24.108.102.77]
+	helo=[192.168.1.101]) by nweb1.idig.net with esmtpa (Exim 4.69)
+	(envelope-from <kevin@lacqui.com>) id 1LegmD-0001uX-98
+	for grub-devel@gnu.org; Tue, 03 Mar 2009 18:24:05 -0800
+Message-ID: <49ADE5FD.30607@lacqui.com>
+Date: Tue, 03 Mar 2009 18:22:53 -0800
+From: Kevin Lacquement <kevin@lacqui.com>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Summer of code proposition: TCP/IP Anybody want to mentor?
+References: <49AC31F1.6020806@lacqui.com> <87eixe4bfn.fsf@xs4all.nl>
+In-Reply-To: <87eixe4bfn.fsf@xs4all.nl>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=5282A213
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig9398F15BA757FE9614FB9685"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - nweb1.idig.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - lacqui.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Menus and Functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,42 +60,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2009 21:42:11 -0000
+X-List-Received-Date: Wed, 04 Mar 2009 02:24:13 -0000
 
-Hello. Here is a zeroth draft of SoC proposal:
-Complete TCP/IP stack
-GRUB Legacy supported tftp. This is a basic protocal specially adapted 
-for netbooting. However we feel that grub2 can be much more flexible if 
-it supports other widely-used protocols like ftp, http, smb, nfs and 
-dns. The common base for these protocols can be 
-lwIP(http://savannah.nongnu.org/projects/lwip/) which is under BSD 
-licence. Drivers already present in grub1 can be easily ported to this 
-framework. Then application layer protocols would have to be written. 
-Each one offers its benefits:
-TFTP: classical netbooting protocol. Offers easy integration with 
-existing netboot environment, including uniform configuration when some 
-machines support pxe and other don't
-DNS: not only make configuration nice by using domain name instead of IP 
-address but also makes configuration more robust against network changes
-NFS: this protocol is widely used to access remote server as if it was a 
-local disk. In particular many netbooting environments use nfs for the 
-root filesystem. If GRUB supports nfs such configurations can be 
-simplified because no need of setupping separate service for kernel images
-SMB: is the easist protocol to setup. It would be beneficial for 
-individual or small organisations. It also allows fast addition of 
-netbooting on the top of existing file sharing architecture.
-FTP and HTTP: These two are the core protocols of internet. Their 
-support will enable booting over internet. The typical usage case would 
-be installing a linux distribution by simply pointing grub2 to right server
-Telnet: This protocol would allow a simple remote control of grub2 for 
-headless machines.
-SSH: the secure version of previous item. Very useful for controlling 
-over unsecure network or from internet
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig9398F15BA757FE9614FB9685
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Is anybody interested in mentoring this project?
--- 
+Marco Gerards wrote:
+> Hi,
+>=20
+> Kevin Lacquement <kevin@lacqui.com> writes:
 
-Regards
-Vladimir 'phcoder' Serbinenko
+ [...]
+
+>>
+>> It seems to me that a menu entry is nothing more than a function that,=
+
+>> instead of being referred to by a function name, is referred to by a
+>> menu title.
+>=20
+> This was on purpose.  My idea was that menu entries can be generated
+> in a macro like fashion.
+
+OK, it just seemed odd to me, but that makes sense.  I was looking at
+adding some of the missing shell features (like loops) and came across
+that separation.
+
+--=20
+Sic non confunctus, non reficiat.
+
+
+--------------enig9398F15BA757FE9614FB9685
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (Cygwin)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iEYEARECAAYFAkmt5gEACgkQASQ0HFKCohN86QCfdnNvb1yIZ126SC8QsDB5PKmK
+cdsAnjS/fbupZjMyNsCnQ2kWNPSdyGFC
+=Z6m1
+-----END PGP SIGNATURE-----
+
+--------------enig9398F15BA757FE9614FB9685--
 
 
