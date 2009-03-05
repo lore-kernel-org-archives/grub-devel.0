@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LfE2d-000723-CB
-	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2009 08:55:15 -0500
+	id 1LfHIv-0001SU-Eu
+	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2009 12:24:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LfE2b-0006zy-Ib
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:55:13 -0500
+	id 1LfHIt-0001R9-IF
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 12:24:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LfE2a-0006xr-CK
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:55:12 -0500
-Received: from [199.232.76.173] (port=52277 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LfE2a-0006xS-54
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:55:12 -0500
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:60214)
+	id 1LfHIr-0001QL-Ln
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 12:24:15 -0500
+Received: from [199.232.76.173] (port=60045 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LfHIr-0001QD-CZ
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 12:24:13 -0500
+Received: from mail-gx0-f160.google.com ([209.85.217.160]:50206)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <aesir.ml@gmail.com>) id 1LfE2Z-0001x8-KJ
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:55:11 -0500
-Received: by bwz20 with SMTP id 20so3234185bwz.42
-	for <grub-devel@gnu.org>; Thu, 05 Mar 2009 05:55:08 -0800 (PST)
+	(envelope-from <aleaxander@gmail.com>) id 1LfHIr-0008Jn-03
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 12:24:13 -0500
+Received: by gxk4 with SMTP id 4so76817gxk.18
+	for <grub-devel@gnu.org>; Thu, 05 Mar 2009 09:24:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:in-reply-to:references:x-mailer:mime-version
-	:content-type:content-transfer-encoding;
-	bh=OPnHY//FfVmKtGwderkvfCNRjG+Tk9vq0F/Uv/BnMUM=;
-	b=w5wtWWfvtd2e6lx+YWaW+QpRoawxf0H/oUyNsuCsKHBvM0+7y7VMYID+gNZBTsOSR5
-	JWvzLWHhsj/UqCoI2nsd0M6xAQMqd4GjfrHsQThZqhuUqnKeL/5XIDoc+S78E5DXKkLf
-	nP1747JWKRgfpgTQ2iBDm1/j4/zQoIXTGZWcM=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=mMGZ50phQdCEtCuuLQ6TZhPkVikghyY5lySRZ8h2blU=;
+	b=m9ysP8R7YfjESGiggsV4aMkn9PBS5FLfxNqYHFGIe3v33fdhV7ax/QbmGLXN4AV8jZ
+	BoIewyEp5Dxe2mfjHp/xVEPvLvchpzPff7eSKqWUcFBTMkYqqoIb4ueLA9tkK0tJmhmi
+	FZr+ZaffED1ETCuzyw1FbN0YN30wcja4hWgis=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	b=Tmp+rq5pcBMkOBF7SlFCfyy0aVGoP7wNkv8/lMTNSNBX+MYjF5TC3kGMzrKEL2mgFm
-	BaWJvc1yIbbelO+/vAWa9gCQbVd0o7Ds4V8DoGOdMd+ujl8PQ/y0blkyTHMKslnYRWmT
-	jEDBtmUci9taOTs3zH9kdFZ6LE+X20LbubjhE=
-Received: by 10.223.110.3 with SMTP id l3mr975419fap.48.1236261307750;
-	Thu, 05 Mar 2009 05:55:07 -0800 (PST)
-Received: from arch.homenet.telecomitalia.it
-	(host232-145-dynamic.54-79-r.retail.telecomitalia.it [79.54.145.232])
-	by mx.google.com with ESMTPS id b17sm2530fka.4.2009.03.05.05.55.06
-	(version=SSLv3 cipher=RC4-MD5); Thu, 05 Mar 2009 05:55:07 -0800 (PST)
-Date: Thu, 5 Mar 2009 14:55:18 +0100
-From: Aesir <aesir.ml@gmail.com>
-To: grub-devel@gnu.org
-Message-Id: <20090305145518.20e2e18a.aesir.ml@gmail.com>
-In-Reply-To: <20090304210538.GF31201@thorin>
-References: <20090228185509.44b5711f.aesir.ml@gmail.com>
-	<20090304210538.GF31201@thorin>
-X-Mailer: Sylpheed 2.6.0 (GTK+ 2.14.7; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=kselY2S9ZAoadNPXnm5sq7+FqOe0QaOOBdqLQIDt6ItYplvyXcx87s0mrZ7gUwtAFi
+	POz/JYrfaKj0lqJFwhIeyqnkoGyYL53OgwErsADpgYoMjIgQcOZwlQJUejYzw8OCxLJL
+	A5to498wCgGVUzS54Vx7uGrMi3YeRuJ70mNgI=
+MIME-Version: 1.0
+Received: by 10.150.200.8 with SMTP id x8mr1468100ybf.188.1236273852010; Thu, 
+	05 Mar 2009 09:24:12 -0800 (PST)
+Date: Fri, 6 Mar 2009 01:24:11 +0800
+Message-ID: <b741c2440903050924s432d5f72ge9bf4982c0d1ffff@mail.gmail.com>
+From: liu Aleaxander <aleaxander@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=000e0cd3070acb53910464626ff1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Set an LVM volume as default root device
+Subject: How to add command's summary to command.lst?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,61 +50,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Mar 2009 13:55:14 -0000
+X-List-Received-Date: Thu, 05 Mar 2009 17:24:16 -0000
 
-On Wed, 4 Mar 2009 22:05:38 +0100
-Robert Millan <rmh@aybabtu.com> wrote:
+--000e0cd3070acb53910464626ff1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> On Sat, Feb 28, 2009 at 06:55:09PM +0100, Aesir wrote:
-> > Hi everyone,
-> > 
-> > while discovering the beauties of grub2 I'm trying to get a working setup with /boot partition on LVM. Unfortunately until now to boot this system I had to set root device and prefix "by hand" from the rescue shell. In fact, while the working values should be
-> > 
-> > root (vg0-boot)
-> > prefix (vg0-boot)/grub
-> > 
-> > the ones that grub2 uses by default are
-> > 
-> > root (hd0)
-> > prefix (hd0)/grub
-> > 
-> > I haven't figured out yet how to change that default value, even reading grub-setup help I couldn't find it out. I would be really pleased if someone could help me.
-> > 
-> > Sorry if this is a silly question, hope for your comprehension :-)
-> 
-> grub-install / grub-mkconfig should already DTRT.  Are you using those to
-> install and generate grub.cfg ?
-> 
-> -- 
-> Robert Millan
-> 
->   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->   how) you may access your data; but nobody's threatening your freedom: we
->   still allow you to remove your data and not access it at all."
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Hi, all.
+I'm sorry to bother you again.
 
-Thanks for the reply.
-I realized what the problem was.
+I want add something like the command's summary to the command.lst, so i
+found how the command.lst file generated, then found the file gencmdlist.sh.
+but unfortunatel**y, i learnd nothing about sed before, but with night's
+internet searching, i finally knows how it works mostly, but failed to add
+the command's summary to the the command list file.
 
-The commands I was using were:
+here is the reason why i wanna add it to the command list file.
 
-grub-mkimage --output=/boot/grub/core.img ext2 _chain pc gpt biosdisk lvm --prefix=/grub
+I found that the command "help" will get all the possible command mod
+loaded, which is a waste of time, because there are many commands we don't
+even use, so there is no need to load it. But we need know it's some
+information like it's summay without loading it for humman's typing "help"
+(human type help doesn't mean will execute all the command displayed by help
+, but just to know what command's grub have or even forgoted it.)
 
-and
+so, i want add the command's summary to command.lst, with ther first command
+register. then humman can "type" help for getting all the command and the
+GRUB have but without loading it.  Loaded only when we executed it.
 
-grub-setup --root-device='(vg0-boot)' /dev/sda
+That make "help" behavie much faster.
 
-Obviously my fault was to indicate only the relative path in the --prefix option instead of '(vg0-boot)/grub'. I mistakenly tought that the --root-device option in grub-setup served for that purpose.
+Thanks.
 
-Now everything is perfectly working, 
-Thanks again.
+--000e0cd3070acb53910464626ff1
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Maurizio Longari
+Hi, all. <br>I&#39;m sorry to bother you again.<br><br><div style=3D"text-a=
+lign: left;"><div style=3D"text-align: left;">I want add something like the=
+ command&#39;s summary to the command.lst, so i found how the command.lst f=
+ile generated, then found the file gencmdlist.sh. but unfortunatel<strong><=
+span id=3D"en_1cc399"></span></strong>y, i learnd nothing about sed before,=
+ but with night&#39;s internet searching, i finally knows how it works most=
+ly, but failed to add the command&#39;s summary to the the command list fil=
+e.<br>
+<br>here is the reason why i wanna add it to the command list file.<br><br>=
+I found that the command &quot;help&quot; will get all the possible command=
+ mod loaded, which is a waste of time, because there are many commands we d=
+on&#39;t even use, so there is no need to load it. But we need know it&#39;=
+s some information like it&#39;s summay without loading it for humman&#39;s=
+ typing &quot;help&quot; (human type help doesn&#39;t mean will execute all=
+ the command displayed by help , but just to know what command&#39;s grub h=
+ave or even forgoted it.)<br>
+<br>so, i want add the command&#39;s summary to command.lst, with ther firs=
+t command register. then humman can &quot;type&quot; help for getting all t=
+he command and the GRUB have but without loading it.=A0 Loaded only when we=
+ executed it.<br>
+<br>That make &quot;help&quot; behavie much faster.<br><br>Thanks.<br></div=
+></div>
+
+--000e0cd3070acb53910464626ff1--
 
 
