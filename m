@@ -1,57 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lf6Dv-0005r6-5g
-	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2009 00:34:23 -0500
+	id 1LfDFp-0007DN-AA
+	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2009 08:04:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lf6Dr-0005qb-W1
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 00:34:20 -0500
+	id 1LfDFn-0007Bw-6i
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:04:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lf6Dq-0005qN-3k
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 00:34:19 -0500
-Received: from [199.232.76.173] (port=39095 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lf6Dp-0005qK-TV
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 00:34:17 -0500
-Received: from mail-gx0-f160.google.com ([209.85.217.160]:33443)
+	id 1LfDFm-0007Bk-I9
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:04:46 -0500
+Received: from [199.232.76.173] (port=39287 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LfDFm-0007Bh-Dh
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:04:46 -0500
+Received: from arnold.marlboro.edu ([206.192.68.78]:59690)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lf6Dp-0005yO-Ji
-	for grub-devel@gnu.org; Thu, 05 Mar 2009 00:34:17 -0500
-Received: by gxk4 with SMTP id 4so235528gxk.18
-	for <grub-devel@gnu.org>; Wed, 04 Mar 2009 21:34:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=bR58w/jWOTWvygVWU5ZiBlnAqiIVM/974f+qUe9PBHE=;
-	b=XWHJsb5PB/IDY0uhx8dl2PU0S13QumJq1hVu2X1fHQKfDSYYVz/NVoigcD/lL4Jur6
-	TTH0LixnR3Fqe8vzSNutbq2TK/SmeBSBTpOVUEcmGvPHDR+EZ8YHmBoaTb2BCf7LXJgt
-	Mm0PF0IiASNFihOqtPv/OxO6Bzx4Mb7kkyvlc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=AEvj9FgnsEqJxTm+BU9noxKdbqcR3RLf390sNJVR4+xSuXN+XxmcZBeRYbKAxCVTl4
-	8Y3Oz5PZfkrHIDd2MovuSNZA0fIJT+n1+CZlZ1qAtbqnY7Mmh6ZDRAFBcc2G0Jw1RuFM
-	ahVFvDGZ0U1CmqsrUOfcL5LBOOM0Fak6weidQ=
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1LfDFl-0003i4-SQ
+	for grub-devel@gnu.org; Thu, 05 Mar 2009 08:04:46 -0500
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by arnold.marlboro.edu (Postfix) with ESMTP id 221ED178063
+	for <grub-devel@gnu.org>; Thu,  5 Mar 2009 08:04:16 -0500 (EST)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id 1471411E55B
+	for <grub-devel@gnu.org>; Thu,  5 Mar 2009 08:04:16 -0500 (EST)
+Received: from east.localnet (mdhcp5-98.marlboro.edu [10.1.5.98])
+	by xyz.marlboro.edu (Postfix) with ESMTP id 39B0F3AC114
+	for <grub-devel@gnu.org>; Thu,  5 Mar 2009 08:04:09 -0500 (EST)
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+To: grub-devel@gnu.org
+Date: Thu, 5 Mar 2009 08:04:07 -0500
+User-Agent: KMail/1.10.4 (Linux/2.6.27-11-generic; KDE/4.1.4; x86_64; ; )
+References: <49AE6756.10404@nic.fi> <1236182302.31907.11.camel@localhost>
+	<20090304.130223.202852927.davem@davemloft.net>
+In-Reply-To: <20090304.130223.202852927.davem@davemloft.net>
 MIME-Version: 1.0
-Received: by 10.110.53.14 with SMTP id b14mr1163809tia.17.1236231253370; Wed, 
-	04 Mar 2009 21:34:13 -0800 (PST)
-In-Reply-To: <20090304205511.GB31201@thorin>
-References: <ca0f59980902120401y1c4f0bd3ga60c9e0962c56d40@mail.gmail.com>
-	<1234624271.3443.2.camel@fz.local>
-	<ca0f59980902140728q1e3907c2m5f975519319499dd@mail.gmail.com>
-	<4997C512.8040808@nic.fi>
-	<ca0f59980902150058o7e830b37r3c9731f21e33f193@mail.gmail.com>
-	<ca0f59980902150714k216951dfu2983bcd7de7cf294@mail.gmail.com>
-	<20090227195422.GB31629@thorin>
-	<ca0f59980902272141h2c4c8320o961c967eb2c688ef@mail.gmail.com>
-	<ca0f59980903010952o372c2d07v287dcbea7416cbc4@mail.gmail.com>
-	<20090304205511.GB31201@thorin>
-Date: Thu, 5 Mar 2009 13:34:13 +0800
-Message-ID: <ca0f59980903042134t1ebdbf4fjcd53ccc93257b145@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Handler support
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200903050804.07474.ml@isaac.cedarswampstudios.org>
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 221ED178063.782BC
+X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
+	score=-4.399, required 6, autolearn=disabled, ALL_TRUSTED -1.80,
+	BAYES_00 -2.60)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1236863056.66295@mdD1kYM0D19n3WbbDxVeig
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH 1/7]: Fix sparc64 setjmp implementation.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,33 +62,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Mar 2009 05:34:20 -0000
+X-List-Received-Date: Thu, 05 Mar 2009 13:04:47 -0000
 
-On Thu, Mar 5, 2009 at 4:55 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Mon, Mar 02, 2009 at 01:52:21AM +0800, Bean wrote:
->>
->> Hi,
->>
->> Fixed and committed.
->
-> So what happened to the terminal module? =A0Is there a new way to change
-> terminals? :-)
+David Miller wrote:
+> "unsigned long" is always safe because it is going to be
+> the largest natural word size on the machine, at least
+> as large as a pointer will be.
 
-Hi,
+er... C standard doesn't guarantee this, and I think that Windows in fact has 
+32-bit longs on machines with 64-bit pointers
 
-Handler is the new generic handler manipulation command, for example:
+> We've been using "unsigned long" for storing virtual addresses in the
+> Linux kernel for 10+ years and it works just fine.  :-)
 
-handler terminal_output gfxterm
+and Linux kernel uses GCC compiler in precise ways
 
-is the same as:
+I believe that ptrdiff_t is the proper standardized type for an integer the 
+size of a pointer.  except... it's always signed :-)
 
-terminal_output gfxterm
+Can you just use pointer types and pointer arithmetic?
 
-The handler module also export command terminal_input and
-terminal_output for backward compatibility, so you can also use the
-old command.
+also, standards aside, a common way to get such a type, is "configure" script 
+testing various possibilities like "unsigned long" and "unsigned long long" 
+and seeing which one is the right size for the target architecture. (not sure 
+if that works when cross-compiling though)
 
---=20
-Bean
+-Isaac
+
 
 
