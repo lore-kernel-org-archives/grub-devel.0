@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Leymf-000346-Nm
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 16:37:45 -0500
+	id 1Lf2Rr-0004ho-Kn
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Leymd-00032p-US
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 16:37:44 -0500
+	id 1Lf2Rp-0004hH-NU
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Leyma-00031K-Vu
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 16:37:43 -0500
-Received: from [199.232.76.173] (port=58116 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Leyma-000318-R1
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 16:37:40 -0500
-Received: from aybabtu.com ([69.60.117.155]:39755)
+	id 1Lf2Rp-0004h3-6G
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:29 -0500
+Received: from [199.232.76.173] (port=33234 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lf2Ro-0004h0-Vx
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:29 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:35424)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Leyma-0001VQ-FE
-	for grub-devel@gnu.org; Wed, 04 Mar 2009 16:37:40 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Leyey-0002Jk-Ma; Wed, 04 Mar 2009 22:29:49 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1LeymX-0008Hr-Cz; Wed, 04 Mar 2009 22:37:37 +0100
-Date: Wed, 4 Mar 2009 22:37:37 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: David Miller <davem@davemloft.net>
-Message-ID: <20090304213737.GB31733@thorin>
-References: <20090303.181508.53165554.davem@davemloft.net>
-	<20090304212651.GM31201@thorin>
-	<20090304.133329.122153326.davem@davemloft.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090304.133329.122153326.davem@davemloft.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/7]: Get sparc building again.
+	(Exim 4.60) (envelope-from <davem@davemloft.net>) id 1Lf2Ro-0006nF-Kh
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:28 -0500
+Received: from [74.93.104.97] (helo=sunset.davemloft.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1Lf2Rn-0007Ds-TC
+	for grub-devel@gnu.org; Wed, 04 Mar 2009 20:32:28 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id A8479C8D983
+	for <grub-devel@gnu.org>; Wed,  4 Mar 2009 17:32:12 -0800 (PST)
+Date: Wed, 04 Mar 2009 17:32:12 -0800 (PST)
+Message-Id: <20090304.173212.109357658.davem@davemloft.net>
+To: grub-devel@gnu.org
+From: David Miller <davem@davemloft.net>
+X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 3)
+X-Greylist: delayed 83820 seconds by postgrey-1.27 at nadesico;
+	Wed, 04 Mar 2009 20:32:26 EST
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: [PATCH 1/10]: Fix sparc64 setjmp
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,39 +47,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2009 21:37:44 -0000
+X-List-Received-Date: Thu, 05 Mar 2009 01:32:29 -0000
 
-On Wed, Mar 04, 2009 at 01:33:29PM -0800, David Miller wrote:
-> From: Robert Millan <rmh@aybabtu.com>
-> Date: Wed, 4 Mar 2009 22:26:51 +0100
-> 
-> > On Tue, Mar 03, 2009 at 06:15:08PM -0800, David Miller wrote:
-> > > 
-> > > Here is a series of patches that fix the most obvious sparc bugs and
-> > > get the grub2 tree building again.
-> > > 
-> > > I have code for boot/ that will implement the sparc boot blocks and
-> > > things of that nature, but that will come later.
-> > > 
-> > > First things first, let's get it to actually build. :)
-> > 
-> > Hi,
-> > 
-> > I suggest you get rid of sparc64-ieee1275.rmk and use powerpc-ieee1275.rmk
-> > as a basis.  The sparc one has gone completely bitrot, and it'll be more
-> > work to try to fix that than making a few adjustments to the powerpc one.
-> 
-> I did!  Look at the final sparc64-ieee1275.rmk I end up with
-> in my patches, it's essentially the powerpc one with
-> s/powerpc/sparc64/
 
-Oh, alright :-)
+2009-03-03  David S. Miller  <davem@davemloft.net>
 
+	* normal/sparc64/setjmp.S: Fix setjmp implementation.
+	* include/grub/sparc64/setjmp.h: Update grub_jmp_buf[].
+---
+ include/grub/sparc64/setjmp.h |    7 ++++---
+ normal/sparc64/setjmp.S       |   20 ++++++++++++++------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/include/grub/sparc64/setjmp.h b/include/grub/sparc64/setjmp.h
+index 12d8e01..c8abb12 100644
+--- a/include/grub/sparc64/setjmp.h
++++ b/include/grub/sparc64/setjmp.h
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002,2004,2006,2007  Free Software Foundation, Inc.
++ *  Copyright (C) 2002,2004,2006,2007,2009  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -19,8 +19,9 @@
+ #ifndef GRUB_SETJMP_CPU_HEADER
+ #define GRUB_SETJMP_CPU_HEADER	1
+ 
+-/* FIXME (sparc64).  */
+-typedef unsigned long grub_jmp_buf[20];
++#include <grub/types.h>
++
++typedef grub_uint64_t grub_jmp_buf[3];
+ 
+ int grub_setjmp (grub_jmp_buf env);
+ void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
+diff --git a/normal/sparc64/setjmp.S b/normal/sparc64/setjmp.S
+index b1a9b6e..827299c 100644
+--- a/normal/sparc64/setjmp.S
++++ b/normal/sparc64/setjmp.S
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2005,2007  Free Software Foundation, Inc.
++ *  Copyright (C) 2005,2007,2009  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -26,13 +26,21 @@
+  * int grub_setjmp (grub_jmp_buf env)
+  */
+ FUNCTION(grub_setjmp)
+-        ret
+-         nop
++	stx	%o7, [%o0 + 0x00]
++	stx	%sp, [%o0 + 0x08]
++	retl
++	 stx	%fp, [%o0 + 0x10]
+ 
+ /*
+  * int grub_longjmp (grub_jmp_buf env, int val)
+  */
+ FUNCTION(grub_longjmp)
+-        ret
+-         nop
+-
++	ldx	[%o0 + 0x10], %g1
++	movrz	%o1, 1, %o1
++	ta	0x3
++	ldx	[%o0 + 0x00], %o7
++	ldx	[%o0 + 0x08], %fp
++	sub	%fp, 192, %sp
++	stx	%g1, [%sp + 2047 + (14 * 8)]
++	retl
++	 restore %o1, 0, %o0
 -- 
-Robert Millan
+1.6.2
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
