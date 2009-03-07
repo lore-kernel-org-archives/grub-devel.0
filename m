@@ -1,54 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lg1Y9-0000E2-Pd
-	for mharc-grub-devel@gnu.org; Sat, 07 Mar 2009 13:47:05 -0500
+	id 1Lg20V-0006Ip-Co
+	for mharc-grub-devel@gnu.org; Sat, 07 Mar 2009 14:16:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lg1Y7-0000Cq-2V
-	for grub-devel@gnu.org; Sat, 07 Mar 2009 13:47:03 -0500
+	id 1Lg20T-0006IB-SQ
+	for grub-devel@gnu.org; Sat, 07 Mar 2009 14:16:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lg1Y6-0000CY-Jm
-	for grub-devel@gnu.org; Sat, 07 Mar 2009 13:47:02 -0500
-Received: from [199.232.76.173] (port=52040 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lg1Y6-0000CU-Fd
-	for grub-devel@gnu.org; Sat, 07 Mar 2009 13:47:02 -0500
-Received: from fg-out-1718.google.com ([72.14.220.152]:20567)
+	id 1Lg20R-0006Gz-UM
+	for grub-devel@gnu.org; Sat, 07 Mar 2009 14:16:21 -0500
+Received: from [199.232.76.173] (port=60599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lg20R-0006Gw-Qv
+	for grub-devel@gnu.org; Sat, 07 Mar 2009 14:16:19 -0500
+Received: from fg-out-1718.google.com ([72.14.220.157]:33400)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lg1Y5-0000Og-Re
-	for grub-devel@gnu.org; Sat, 07 Mar 2009 13:47:02 -0500
-Received: by fg-out-1718.google.com with SMTP id l27so661271fgb.30
-	for <grub-devel@gnu.org>; Sat, 07 Mar 2009 10:47:01 -0800 (PST)
+	(envelope-from <plr.vincent@gmail.com>) id 1Lg20R-0005Ku-9Z
+	for grub-devel@gnu.org; Sat, 07 Mar 2009 14:16:19 -0500
+Received: by fg-out-1718.google.com with SMTP id l27so662824fgb.30
+	for <grub-devel@gnu.org>; Sat, 07 Mar 2009 11:16:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=ceTJiHwq6esgsnzEPWbGIvgWJdIVKKv2UpX3ze2yGEY=;
-	b=ptkvqoOWyUUPZd5UxyHqhiVhIpv4Bij7gaxVZmtCOwDIcy6oT1FVCgFN4kECYi5zOs
-	hrUixZbVAttvu6SFXUgJ7ZI2dLkrHWdcGaBflhhpLKg1hxIuQkSG/kygO9u7c6r4xYpj
-	DtzCqVO3+2CTkRmJDWgjecygp2ca767yFdSW8=
+	h=domainkey-signature:received:received:from:to:subject:date
+	:user-agent:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id;
+	bh=Ns8acDrQ8IElFggTew7liIsnMDfIZmLiMpH/LT3ofJ4=;
+	b=b6Crmqq2PR1FRwBAU2+WajhE5XlMCObqZH/Vr/9hJdNIonzALaT1D83LE+EOha/PeU
+	eqCUu5szXCI/cACAVgR/1jvxRlxeARqe5TOYZHhWVi97ibF9KjlUslIfpbfvk875HSLu
+	AVp1n3MncAhBpxNB/ulbQplRtgypSVgeuMnus=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=B96TB97d2l7V+4F9SPjlemkd6TJkwYGoitORBcYVC4UWR/ALbxUSf34yJV09sy0h+v
-	GXMT+Ypu2zIYUtE/uCeUq242cFRPiosqQUbQF9wXC69PPilTtpierWdK0hUrmLQD10yB
-	USPGOQ3q/CgtS305OrX8sEZyni20qfM+xlzSI=
-Received: by 10.86.72.15 with SMTP id u15mr2822045fga.33.1236451621010;
-	Sat, 07 Mar 2009 10:47:01 -0800 (PST)
-Received: from ?192.168.1.25? (181-74.0-85.cust.bluewin.ch [85.0.74.181])
-	by mx.google.com with ESMTPS id 4sm1314761fgg.16.2009.03.07.10.47.00
-	(version=SSLv3 cipher=RC4-MD5); Sat, 07 Mar 2009 10:47:00 -0800 (PST)
-Message-ID: <49B2C11E.6030304@gmail.com>
-Date: Sat, 07 Mar 2009 19:46:54 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	h=from:to:subject:date:user-agent:references:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:message-id;
+	b=WfVvJWw+yN+Jwgkaml1+9++uGA+wxXyVMeEALpa0jFNOF/Lj8iIPmTjU83qEuTsdEF
+	WfAahDa3AE2SEsJXWrVRvvw+EzY1dfZMtQyk9+TwGGBU5g8G5+Yy1yMz/0oHxs6JGEqr
+	KRyMGjSo0rHYYo9ejA7nmSLni770q088KVDU8=
+Received: by 10.86.95.8 with SMTP id s8mr2860457fgb.16.1236453376231;
+	Sat, 07 Mar 2009 11:16:16 -0800 (PST)
+Received: from x2 (ALille-154-1-23-139.w86-196.abo.wanadoo.fr [86.196.14.139])
+	by mx.google.com with ESMTPS id 4sm1348990fge.24.2009.03.07.11.16.15
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 07 Mar 2009 11:16:15 -0800 (PST)
+From: Vincent Pelletier <plr.vincent@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49B28BA6.3030109@gmail.com>
-	<20090307153815.GA15220@thorin>	<49B29AEE.4000409@gmail.com>
-	<ca0f59980903071005v7f444200l740de3051f89feec@mail.gmail.com>
-In-Reply-To: <ca0f59980903071005v7f444200l740de3051f89feec@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Sat, 7 Mar 2009 20:16:07 +0100
+User-Agent: KMail/1.9.9
+References: <20090304.173209.205614276.davem@davemloft.net>
+	<20090306.163847.69930483.davem@davemloft.net>
+	<20090307103736.GC20540@thorin>
+In-Reply-To: <20090307103736.GC20540@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart4289180.h6pDn1dGLJ";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
+Message-Id: <200903072016.13346.plr.vincent@gmail.com>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Design] nested partitions: Unify grub_partition and grub_disk
+Subject: Re: [PATCH 0/10]: Respin of sparc patches.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,49 +63,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Mar 2009 18:47:03 -0000
+X-List-Received-Date: Sat, 07 Mar 2009 19:16:22 -0000
 
-Bean wrote:
-> Hi,
-> 
->> Hello. I was looking into nested partitions issue and propose to unify grub_partition and grub_disk. In this case when a code calls grub_disk_read with a >grub_disk_t which represents a partition it will correct the offset and call grub_disk_read with underlying partition or disk. In this way not only nested partitions >become natural but also conceptually similar fields of total_sectors and len become unified. As it's an important design change I send this e-mail before coding it
-> 
-> Actually, this is already how it works. grub_disk has a partition
-> pointer, which indicate if it is partition or disk, and
-> grub_disk_adjust_range adjust the offset for partition.
->
+--nextPart4289180.h6pDn1dGLJ
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-> My suggestion is, always treats grub_disk as a partition, and use the
-> offset. For the root partition, offset is 0 so we get the whole disk.
-> 
-The problem with such a design is that the partition code would always 
-have to add parent partition offset to the start of subpartitions. It's 
-something that I would like to hide from partition code mainly because 
-people don't usually care if their code works well in nested partition 
-environments and its cleaner if partition code doesn't need to not 
-whether it divides a disk or subdivides a partition. In my proposition 
-at each step I call a function which naturally resolves the current 
-level of indirection. E.g. if we have sun partition in fdisk partition 
-on biosdisk I call:
-1) device->partition->probe it gives the offset
-2) device->parent->partition->probe it gives the second offset
-3) device->parent->parent->dev->read
-As you see at every step I just resolve a level of indirection
-> 
-> This flag could be useful sometimes. For example, in raid devices, the
-> first disk may contain partition table, but we shouldn't use it.
-> 
-I'm not familiar with raid but could it be that boot partition is at the 
-first disk of raid just after the partition map. Then to read it we 
-don't need raid modules. I don't see why such a usage case should be 
-specifically excluded
-And don't raid disk contain a volume header? If they do how can they 
-contain the partition table in the usual place
-Also existence of (hd0,1) doesn't prevent you from accessing (hd0)
+Le Saturday 07 March 2009 11:37:36 Robert Millan, vous avez =E9crit=A0:
+> I'm not sure how many of us are experienced with sparc (Vincent?  Who
+> else?).
 
--- 
+I wouldn't call me experienced, except if it only means that I did=20
+experimentation with that arch :) .
 
-Regards
-Vladimir 'phcoder' Serbinenko
+> I'm very interested to see proper sparc support completed/merged.  Your
+> effort is much appreciated.
+
++1
+
+=2D-=20
+Vincent Pelletier
+
+--nextPart4289180.h6pDn1dGLJ
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEABECAAYFAkmyx/cACgkQFEQoKRQyjtU06QCgguxIV+jXWxnxAtn1HjWEJo8m
+YhEAn3c24O4PT14s3vBarFjVnDb/RLQT
+=OqQ5
+-----END PGP SIGNATURE-----
+
+--nextPart4289180.h6pDn1dGLJ--
 
 
