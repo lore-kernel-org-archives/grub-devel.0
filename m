@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LgKFw-0001U8-Hb
-	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 10:45:32 -0400
+	id 1LgLpQ-0008RF-Ep
+	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 12:26:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LgKFu-0001Rq-Nx
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 10:45:30 -0400
+	id 1LgLpO-0008PH-7h
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 12:26:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LgKFs-0001PO-SE
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 10:45:30 -0400
-Received: from [199.232.76.173] (port=33379 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LgKFs-0001Oz-Iz
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 10:45:28 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:44050)
+	id 1LgLpM-0008Ne-87
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 12:26:13 -0400
+Received: from [199.232.76.173] (port=43599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LgLpL-0008NP-VM
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 12:26:12 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:19669)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LgKFr-0005W9-UM
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 10:45:28 -0400
-Received: by ti-out-0910.google.com with SMTP id j3so723117tid.10
-	for <grub-devel@gnu.org>; Sun, 08 Mar 2009 07:45:26 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LgLpL-0002o9-Gh
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 12:26:11 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so727344fgb.30
+	for <grub-devel@gnu.org>; Sun, 08 Mar 2009 09:26:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=MC5yu63082UjrGe+gU5Q+KABh2LoKcrMISvbfbL+sJo=;
-	b=BWyGDwq9nqORh2WMKdiSSIseVUXa6CGZ6U4PUpegXXmMnd8/Ig25nZ1h+d+pK+R/8+
-	dOddL0K40rJIz50awSV3BDFugoz4sC6no2kpG338yGSkhH4RQfhOUD51BiMrlznthLHg
-	RcQP8zzz80EWxuZVFNeh/42e8XeurvRlkaL8g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=nndpJV64VtSCCkL+/IHzqyCxgUpZyUUptRHQZ0tUyBmHv+uLgBrSaqb1nSeavdzPtp
-	kHA6Hbr0edPtSdt00TjVzZ2SPRaQALfJdYdusUivf7RgiDLZv05y/UsHVtHaBnkv1AkF
-	FiLi3CaxTS2wa3xOgZWeilsldOqq0lQK2uV/s=
+	bh=kWkJo4Wb82ULWxHAVfDCZPXls0S3klAAfNuhq6Uebmc=;
+	b=Z18ERPlU9WboiWiUio/smymXzplgFsFYTDFvbr8ztinQXMUwG3Cwp0h+ZZ2j3kf6KT
+	rdjp95E6A9rg1ZtcxcmT/K8gaoIaS0USDguPwdS140sDbJpVc84FPu2MHvrqMCd9pfSX
+	a+4AIjEtWkIDXYWPtqsq5UT28b9xY+qQ7DcQo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=d2YcQC6spn8GgJ5VcMQq9WY+s3WhFMMz61667FjhHVeb8yJZHg5chvSyDMDR9JbH5h
+	J2hlpUnqbgb3XYOiR7IOU3g/JhNqeeUU0uuhZxJcdm4lCCCBXT7+UQT5EiwK3CCvt1dv
+	LFmtLy+Bf7cC5NHWiiCkL5l5a8X3Byb3GOdvY=
+Received: by 10.86.51.10 with SMTP id y10mr3376720fgy.9.1236529570274;
+	Sun, 08 Mar 2009 09:26:10 -0700 (PDT)
+Received: from ?192.168.1.25? (232-156.62-81.cust.bluewin.ch [81.62.156.232])
+	by mx.google.com with ESMTPS id
+	e11sm2381928fga.50.2009.03.08.09.26.08
+	(version=SSLv3 cipher=RC4-MD5); Sun, 08 Mar 2009 09:26:09 -0700 (PDT)
+Message-ID: <49B3F19F.2010103@gmail.com>
+Date: Sun, 08 Mar 2009 17:26:07 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
-Received: by 10.110.11.4 with SMTP id 4mr7355287tik.55.1236523525760; Sun, 08 
-	Mar 2009 07:45:25 -0700 (PDT)
-In-Reply-To: <20090308130741.GD28707@thorin>
-References: <ca0f59980903050940g5d728f04h292f30ab3dbd19c3@mail.gmail.com>
-	<20090308130741.GD28707@thorin>
-Date: Sun, 8 Mar 2009 22:45:25 +0800
-Message-ID: <ca0f59980903080745r2090ba67rc543c70377166985@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+References: <49B2FB1A.9040208@gmail.com> <49B3C96B.1050208@nic.fi>
+In-Reply-To: <49B3C96B.1050208@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Unify rescue and normal commands
+Subject: Re: [PATCH] dynamic cache allocation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,46 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Mar 2009 14:45:31 -0000
+X-List-Received-Date: Sun, 08 Mar 2009 16:26:14 -0000
 
-On Sun, Mar 8, 2009 at 9:07 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Fri, Mar 06, 2009 at 01:40:36AM +0800, Bean wrote:
->> Hi,
->>
->> This patch unify the two command set, make them available in both
->> rescue and normal mode.
->
-> Could you provide a bit of insight on what we archieve with this? =A0I as=
-sume
-> the idea is that a number of commands no longer need to drag normal.mod i=
-n,
-> which is useful for size constrained use cases (which ones do you have in
-> mind?).
->
-> Is there something else to this? =A0Does normal mode still work the same =
-way?
+Vesa Jääskeläinen wrote:
+> phcoder wrote:
+>> Hello. Discussing with Robert Millan and Bean on IRC we noticed that
+>> disk cache index is statically allocated. Here is a proposal to change
+>> it to dynamic allocation proportional to the size of available memory.
+> 
+> And the gain is ?
 
-Hi,
+Faster booting if extensive directory scanning is needed to load OS 
+(applies to xnu)
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Some reason for unify command set:
 
-1, Some of the normal mode function are just duplication, such as set,
-unset, insmod, lsmod, rmmod, boot. And loader commands usually have
-two sets, the normal mode part just calls the underlying rescue one,
-such as _linux and linux, _chain and chain, _bsd and bsd, etc. These
-are eliminated with unify commands.
+-- 
 
-2, It frees command from normal.mod. The basic command is supported in
-kernel, and extended commands only needs extcmd.mod. This make it
-possible to embedded some useful command in core.img itself.
-
-3, It's also an important step for my planning of splitting the normal
-mode. IMO, it'd be nice to have an unify interface in grub2, users get
-different function by loading different modules. For example, to get
-rescue mode, he uses minicmd + basic command line + basic line parser,
-to get normal mode, he uses menu viewer + bash like parser.
-
---=20
-Bean
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
