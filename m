@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LgI88-0000cx-Ew
-	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 08:29:20 -0400
+	id 1LgIAz-0003ge-04
+	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 08:32:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LgI86-0000cQ-Nb
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:29:18 -0400
+	id 1LgIAx-0003ex-AX
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:32:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LgI83-0000b7-FV
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:29:18 -0400
-Received: from [199.232.76.173] (port=58438 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LgI83-0000b1-88
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:29:15 -0400
-Received: from aybabtu.com ([69.60.117.155]:43512)
+	id 1LgIAw-0003e4-GH
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:32:14 -0400
+Received: from [199.232.76.173] (port=42328 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LgIAw-0003du-Cq
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:32:14 -0400
+Received: from aybabtu.com ([69.60.117.155]:41576)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LgI82-0005tH-Rh
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:29:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LgIAv-0006G8-Vg
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:32:14 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LgHzu-0004Ij-CB
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:20:53 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LgI2y-0004Iu-6Q
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:24:01 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LgI7l-0007So-OM
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:28:57 +0100
-Date: Sun, 8 Mar 2009 13:28:57 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LgIAp-0007Sw-R5
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:32:07 +0100
+Date: Sun, 8 Mar 2009 13:32:07 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090308122857.GA28676@thorin>
-References: <ca0f59980903050940g5d728f04h292f30ab3dbd19c3@mail.gmail.com>
-	<ca0f59980903070925w29ea04d5se67a3dce8241ae6d@mail.gmail.com>
+Message-ID: <20090308123207.GB28676@thorin>
+References: <49B29605.4020802@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980903070925w29ea04d5se67a3dce8241ae6d@mail.gmail.com>
+In-Reply-To: <49B29605.4020802@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Unify rescue and normal commands
+Subject: Re: Interrupt testing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,37 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Mar 2009 12:29:18 -0000
+X-List-Received-Date: Sun, 08 Mar 2009 12:32:15 -0000
 
-On Sun, Mar 08, 2009 at 01:25:37AM +0800, Bean wrote:
-> Hi,
-> 
-> This is an update version of the patch:
-> 
-> 1, Add new base class grub_prio_list, which represent a named list
-> with priority parameter:
-> 
-> struct
-> {
->   next;
->   name;
->   prio;
-> }
-> 
-> The list would be sorted by name, then by priority, it would ensure
-> that first one found is of the highest priority.
-> 
-> Now grub_command is a subclass of grub_prio_list, and use its function
-> to insert/remove items.
-> 
-> grub_list -> grub_named_list -> grub_prio_list -> grub_command.
-> 
-> 2, sync with svn r2021
-> 
-> 3, Misc bug fixes.
+On Sat, Mar 07, 2009 at 04:43:01PM +0100, phcoder wrote:
+> Hello. Here is a trivial patch for testing which interrupts are and  
+> which aren't handled by BIOS. Can be used as a simple but not reliable  
+> test for boot viruses
 
-Could you send patches as inline attachments?  It's cumbersome to review them
-when they're inside a zip file.
+Would it be feasible to make this more generic?  BIOS works with 16-bit 8086
+mode interrupt handlers, others might have setup 32-bit interrupt handlers.
+
+What would you think of:
+
+  - Detect both 16-bit / 8086 interrupts and 32-bit ones.
+  - Make it agnostic about what firmware instead of assuming BIOS.
+  - Building it in i386.rmk instead.
+
+  ?
 
 -- 
 Robert Millan
