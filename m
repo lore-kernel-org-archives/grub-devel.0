@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LgII8-0006ux-PD
-	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 08:39:40 -0400
+	id 1LgIMd-0000VP-1A
+	for mharc-grub-devel@gnu.org; Sun, 08 Mar 2009 08:44:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LgII6-0006ul-Mt
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:39:38 -0400
+	id 1LgIMa-0000UN-Mk
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:44:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LgII2-0006uZ-LW
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:39:37 -0400
-Received: from [199.232.76.173] (port=49057 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LgII2-0006uW-JB
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:39:34 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:46951)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LgII1-0006oq-MP
-	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:39:34 -0400
-Received: by ti-out-0910.google.com with SMTP id j3so697685tid.10
-	for <grub-devel@gnu.org>; Sun, 08 Mar 2009 05:39:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Lu/JRBk63pSPP7/xu8KEfoc2R9EoRhJn0eze2Er/So4=;
-	b=bwJQwQd5bk8qeu7gVGGZVQVnVfyKtPMDFq/B5sRq5IyVJ8/tl1BaCB6PmBOXl0cuCb
-	x10Vd9qV/PosJOc3m7EJuAV9AwG47ZR4hnC5HYRQnFlCCardbkr6s6zTlZU2JQFR/xgl
-	y2Xf8IqNA+AZADF7GJbHWAxCKMGZKFhJmWtX8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=xrMNjcLnhJhAh/PzSwWL9bd/+vMSazd5Q4x1I3ryWxmn8WFg7OK5SEODIbuNU4XlWQ
-	cyi35lcoUxvuMsub1aUKcxlmuKWbQFpJGeWwvQzJNqLCjKlL8bU+QxJkTErI43jQ3ueT
-	uLGOTmncQ1L0I7ZOlHiK9fDM8wJi1QI+Ict+0=
-MIME-Version: 1.0
-Received: by 10.110.84.3 with SMTP id h3mr7255374tib.5.1236515966415; Sun, 08 
-	Mar 2009 05:39:26 -0700 (PDT)
-In-Reply-To: <20090308122857.GA28676@thorin>
-References: <ca0f59980903050940g5d728f04h292f30ab3dbd19c3@mail.gmail.com>
-	<ca0f59980903070925w29ea04d5se67a3dce8241ae6d@mail.gmail.com>
-	<20090308122857.GA28676@thorin>
-Date: Sun, 8 Mar 2009 20:39:26 +0800
-Message-ID: <ca0f59980903080539t60f136b3o682b3399934767e9@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1LgIMY-0000Sz-Js
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:44:15 -0400
+Received: from [199.232.76.173] (port=60271 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LgIMY-0000Ss-E3
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:44:14 -0400
+Received: from aybabtu.com ([69.60.117.155]:33811)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LgIMX-0007MP-M1
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 08:44:14 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LgIEW-0004Jd-Tp
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:35:59 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LgIMJ-0007U4-JC
+	for grub-devel@gnu.org; Sun, 08 Mar 2009 13:43:59 +0100
+Date: Sun, 8 Mar 2009 13:43:59 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Unify rescue and normal commands
+Message-ID: <20090308124359.GA28707@thorin>
+References: <49B2FB1A.9040208@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49B2FB1A.9040208@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] dynamic cache allocation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,45 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Mar 2009 12:39:38 -0000
+X-List-Received-Date: Sun, 08 Mar 2009 12:44:17 -0000
 
-On Sun, Mar 8, 2009 at 8:28 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Mar 08, 2009 at 01:25:37AM +0800, Bean wrote:
->> Hi,
->>
->> This is an update version of the patch:
->>
->> 1, Add new base class grub_prio_list, which represent a named list
->> with priority parameter:
->>
->> struct
->> {
->> =A0 next;
->> =A0 name;
->> =A0 prio;
->> }
->>
->> The list would be sorted by name, then by priority, it would ensure
->> that first one found is of the highest priority.
->>
->> Now grub_command is a subclass of grub_prio_list, and use its function
->> to insert/remove items.
->>
->> grub_list -> grub_named_list -> grub_prio_list -> grub_command.
->>
->> 2, sync with svn r2021
->>
->> 3, Misc bug fixes.
->
-> Could you send patches as inline attachments? =A0It's cumbersome to revie=
-w them
-> when they're inside a zip file.
+On Sat, Mar 07, 2009 at 11:54:18PM +0100, phcoder wrote:
+> +      grub_disk_cache_table = (struct grub_disk_cache *)
+> +	grub_malloc (grub_disk_cache_num * sizeof (struct grub_disk_cache));
+> [...]
+> +   By default use up to one quarter of memory available for allocation  */
+> +#define GRUB_DISK_CACHE_DIVIDE	16536
 
-Hi,
+I might be missing something, but I think this implies our cache will stop
+working if the memory map doesn't include a contigous block that is as big
+as one quarter of total memory.
 
-Oh, the patch is too big, I got rebound when using plain file.
+I think we should be more conservative and define an upper bound for how
+big our cache is supposed to be in a normal use case.  In most cases, we'll
+have as much memory available as we need for this purpose, and it's only a
+few situations (i.e. machines with very low memory) that might be a problem.
 
---=20
-Bean
+Thoughts?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
