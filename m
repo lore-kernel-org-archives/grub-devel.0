@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lgglo-0005mw-KS
-	for mharc-grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:56 -0400
+	id 1LgiaB-0003o7-Qc
+	for mharc-grub-devel@gnu.org; Mon, 09 Mar 2009 12:44:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lgglm-0005mr-5d
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:54 -0400
+	id 1Lgia9-0003kH-6x
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 12:44:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lgglj-0005mf-PY
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:52 -0400
-Received: from [199.232.76.173] (port=49734 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lgglj-0005mc-N7
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:51 -0400
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:36176)
+	id 1Lgia7-0003gZ-L0
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 12:44:00 -0400
+Received: from [199.232.76.173] (port=41366 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lgia7-0003gJ-8Q
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 12:43:59 -0400
+Received: from barmail1.idig.net ([64.34.111.254]:55752)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lgglj-0006Ev-31
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:51 -0400
-Received: by bwz20 with SMTP id 20so1130570bwz.42
-	for <grub-devel@gnu.org>; Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=YYxVa7mjqI8YhfemTXocDEEKicWtSkO6C99VgfVLYdA=;
-	b=E7uHg/QUKXRXpI/ydvifoKCs7b/wqW+ai7VbHyX+PWoX6U4SOFZ46CnXKzQatBZtD8
-	FqMpUOs7K8/uj/H52q+N1VnY4enO4YfIWhEk+sObe0Cpo5rRTOYF5CFg5/btRHTYa1vx
-	VB/vlRFolElhbz+/NZSCp4hS1gC9maAGtEy3w=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=K2HEb8aDh+uwBvQhP7UB0ccfaCLbbscSiqJ1AW+I87BENBgZenB5AJlGb9/3aNXE+o
-	XGKsKTaaFmz2b54PUZ47Ys9gL9ybZkMF+WfOcQecf17Huirqu31xDviT8nlrRo5bFaQG
-	XFGhtDPG8BtMM4lO2o6I9CAtmawaiMMoBY6KY=
-Received: by 10.223.113.136 with SMTP id a8mr4527556faq.101.1236610067497;
-	Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
-Received: from ?82.130.80.93? (hg-public-dock-93-dhcp.ethz.ch [82.130.80.93])
-	by mx.google.com with ESMTPS id
-	k29sm6102627fkk.36.2009.03.09.07.47.46
-	(version=SSLv3 cipher=RC4-MD5); Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
-Message-ID: <49B52C12.5080105@gmail.com>
-Date: Mon, 09 Mar 2009 15:47:46 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	(envelope-from <kevin@lacqui.com>) id 1Lgia6-000475-87
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 12:43:58 -0400
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70])
+	by barmail1.idig.net (Spam Firewall) with ESMTP id F11C722B2564
+	for <grub-devel@gnu.org>; Mon,  9 Mar 2009 09:43:42 -0700 (PDT)
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70]) by
+	barmail1.idig.net with ESMTP id brZ4QaKpzYT2gjQU for
+	<grub-devel@gnu.org>; Mon, 09 Mar 2009 09:43:42 -0700 (PDT)
+Received: from s0106001c109f79db.gv.shawcable.net ([24.108.102.77]
+	helo=[192.168.1.101]) by nweb1.idig.net with esmtpa (Exim 4.69)
+	(envelope-from <kevin@lacqui.com>) id 1LgiZp-00066v-Uq
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 09:43:42 -0700
+Message-ID: <49B5471E.4060007@lacqui.com>
+Date: Mon, 09 Mar 2009 09:43:10 -0700
+From: Kevin Lacquement <kevin@lacqui.com>
+User-Agent: Thunderbird 2.0.0.19 (Windows/20081209)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------020101050006040706060207"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Leak fixes
+References: <49ADF2ED.3060102@lacqui.com> <87zlfxd1no.fsf@xs4all.nl>
+In-Reply-To: <87zlfxd1no.fsf@xs4all.nl>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=5282A213
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig7D65F2EDC9BB84BEFD6AD5EE"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - nweb1.idig.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - lacqui.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,113 +60,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Mar 2009 14:47:54 -0000
+X-List-Received-Date: Mon, 09 Mar 2009 16:44:01 -0000
 
-This is a multi-part message in MIME format.
---------------020101050006040706060207
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7D65F2EDC9BB84BEFD6AD5EE
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Hello I discovered some memory leaks. Here is the fix
-The main one was is that if a hash collision occurs new cache entry 
-overwrites the old one but the old one wasn't freed. When loading a big 
-file it was leaking huge amounts of memory
+Marco Gerards wrote:
+> Kevin Lacquement <kevin@lacqui.com> writes:
+>=20
+>> Again looking at the script parser, I notices that it uses a
+>> Yacc-generated parser, but a hand-written tokenizer. Is there a reason=
 
--- 
+>> that it doesn't use Lex?  Is it due to external dependencies, and if s=
+o,
+>> is there a way to recreate these deps (library or whatever) within the=
 
-Regards
-Vladimir 'phcoder' Serbinenko
+>> constraints of the bootloader?
+>=20
+> Right, and I really hate the handwritten parser.  It is easy to
+> cleanly use bison.  Lex, OTOH, isn't easy and clean to use.  IIRC it
+> depended on file IO, etc.  If you know a *clean* way to deal with
+> this, I would favor it.  Making all kinds of dirty stubs is something
+> I don't really like.
+>=20
 
---------------020101050006040706060207
-Content-Type: text/x-patch;
- name="leakfix.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="leakfix.diff"
+I've looked at flex (including its source), and it looks like the
+standard library #includes are hardcoded in.  I'm going to look into
+some alternatives to allow the lexer to be created cleanly without
+adding too much of a burden to other developers in the way of project dep=
+s.
 
-Index: kern/disk.c
-===================================================================
---- kern/disk.c	(revision 2023)
-+++ kern/disk.c	(working copy)
-@@ -157,11 +175,14 @@ grub_disk_cache_store (unsigned long dev_id, unsig
- {
-   unsigned index;
-   struct grub_disk_cache *cache;
--  
--  grub_disk_cache_invalidate (dev_id, disk_id, sector);
-  
-   index = grub_disk_cache_get_index (dev_id, disk_id, sector);
-   cache = grub_disk_cache_table + index;
-+
-+  cache->lock = 1;
-+  grub_free (cache->data);
-+  cache->data = 0;
-+  cache->lock = 0;
-   
-   cache->data = grub_malloc (GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
-   if (! cache->data)
-Index: disk/scsi.c
-===================================================================
---- disk/scsi.c	(revision 2023)
-+++ disk/scsi.c	(working copy)
-@@ -255,6 +255,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
- 	  scsi->name = grub_strdup (name);
- 	  if (! scsi->name)
- 	    {
-+	      grub_free (scsi);
- 	      return grub_errno;
- 	    }
- 
-@@ -263,6 +264,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
- 	  err = grub_scsi_inquiry (scsi);
- 	  if (err)
- 	    {
-+	      grub_free (scsi);
- 	      grub_dprintf ("scsi", "inquiry failed\n");
- 	      return grub_errno;
- 	    }
-@@ -275,6 +277,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
- 	  if (scsi->devtype != grub_scsi_devtype_direct
- 	      && scsi->devtype != grub_scsi_devtype_cdrom)
- 	    {
-+	      grub_free (scsi);
- 	      return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
- 				 "unknown SCSI device");
- 	    }
-@@ -287,6 +290,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
- 	  err = grub_scsi_read_capacity (scsi);
- 	  if (err)
- 	    {
-+	      grub_free (scsi);
- 	      grub_dprintf ("scsi", "READ CAPACITY failed\n");
- 	      return grub_errno;
- 	    }
-@@ -303,6 +307,8 @@ grub_scsi_open (const char *name, grub_disk_t disk
- 	}
-     }
- 
-+  grub_free (scsi);
-+
-   return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a SCSI disk");
- }
- 
-Index: ChangeLog
-===================================================================
---- ChangeLog	(revision 2023)
-+++ ChangeLog	(working copy)
-@@ -1,3 +1,11 @@
-+2009-03-09  Vladimir Serbinenko  <phcoder@gmail.com>
-+
-+	Leak fixes
-+
-+	* kern/disk.c (grub_disk_cache_store): Invalidate previous cache 
-+	in case of collision
-+	* disk/scsi.c (grub_scsi_open): free scsi in case of error
-+
- 2009-03-09  Felix Zielcke  <fzielcke@z-51.de>
- 
- 	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Remove duplicated
+Alternatively, is there a clean, portable way to make the C compiler
+think that the grub headers are actually the system headers?  Or
+possibly to replace the system header calls in the generated C code?
+(Using sed or something similar)
 
---------------020101050006040706060207--
+--=20
+Sic non confunctus, non reficiat.
+
+
+--------------enig7D65F2EDC9BB84BEFD6AD5EE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (Cygwin)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iEYEARECAAYFAkm1RyQACgkQASQ0HFKCohPKBACeLzjWhH1Yxw2xbwF5Fq3hqcaO
+wyIAoIFDqF26RvPZUcMKLLQ5HbR65m8N
+=bc3Z
+-----END PGP SIGNATURE-----
+
+--------------enig7D65F2EDC9BB84BEFD6AD5EE--
 
 
