@@ -1,54 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LgdB4-0006nI-R9
-	for mharc-grub-devel@gnu.org; Mon, 09 Mar 2009 06:57:46 -0400
+	id 1Lgglo-0005mw-KS
+	for mharc-grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LgdB3-0006l2-Hd
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 06:57:45 -0400
+	id 1Lgglm-0005mr-5d
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LgdB2-0006h1-2N
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 06:57:45 -0400
-Received: from [199.232.76.173] (port=41759 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LgdB1-0006gp-M8
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 06:57:43 -0400
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:37756)
+	id 1Lgglj-0005mf-PY
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:52 -0400
+Received: from [199.232.76.173] (port=49734 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lgglj-0005mc-N7
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:51 -0400
+Received: from mail-bw0-f172.google.com ([209.85.218.172]:36176)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LgdB1-0004cV-4y
-	for grub-devel@gnu.org; Mon, 09 Mar 2009 06:57:43 -0400
-Received: by bwz20 with SMTP id 20so1045264bwz.42
-	for <grub-devel@gnu.org>; Mon, 09 Mar 2009 03:57:40 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Lgglj-0006Ev-31
+	for grub-devel@gnu.org; Mon, 09 Mar 2009 10:47:51 -0400
+Received: by bwz20 with SMTP id 20so1130570bwz.42
+	for <grub-devel@gnu.org>; Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=6HJ6ogSWHEJBWrkGjjvRvE0NZyYILcbJdabS8bm8Z1g=;
-	b=lkUpOLiw19xq2X/nLil+eU5LnOk0AH7OAPBuzjVfPPrrfjNvXmljsabTYR2s4SA1MN
-	BsgsGzo0UsAxHe3ESM+ht+HETNKl/g4WJciQR3x9yQTEXfxJQT1KlE3k6bx59QPrFwa7
-	qV7m/Rg71ApFfHM93rIUvUEMomX/Sk5xNYJY8=
+	:user-agent:mime-version:to:subject:content-type;
+	bh=YYxVa7mjqI8YhfemTXocDEEKicWtSkO6C99VgfVLYdA=;
+	b=E7uHg/QUKXRXpI/ydvifoKCs7b/wqW+ai7VbHyX+PWoX6U4SOFZ46CnXKzQatBZtD8
+	FqMpUOs7K8/uj/H52q+N1VnY4enO4YfIWhEk+sObe0Cpo5rRTOYF5CFg5/btRHTYa1vx
+	VB/vlRFolElhbz+/NZSCp4hS1gC9maAGtEy3w=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=ctKeoXwExsooC6dyMo89BSU8KwSxTg/OcN5XmqGKzLzAO1KFZRw5/3g+lkmAoTZS0A
-	OtJMeF6/viFuCE/9ZIE4PynQHT5rmn/8RIVF8ZNb8rApauBHfZj0D2EaIMiBV8966lTy
-	lswtV2A//Mf3rhsfsAceasOrCbxESgzX2RZzI=
-Received: by 10.223.124.147 with SMTP id u19mr4371183far.28.1236596260801;
-	Mon, 09 Mar 2009 03:57:40 -0700 (PDT)
-Received: from ?82.130.80.175? (hg-public-dock-175-dhcp.ethz.ch
-	[82.130.80.175])
-	by mx.google.com with ESMTPS id 35sm5880939fkt.3.2009.03.09.03.57.40
-	(version=SSLv3 cipher=RC4-MD5); Mon, 09 Mar 2009 03:57:40 -0700 (PDT)
-Message-ID: <49B4F624.4050503@gmail.com>
-Date: Mon, 09 Mar 2009 11:57:40 +0100
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=K2HEb8aDh+uwBvQhP7UB0ccfaCLbbscSiqJ1AW+I87BENBgZenB5AJlGb9/3aNXE+o
+	XGKsKTaaFmz2b54PUZ47Ys9gL9ybZkMF+WfOcQecf17Huirqu31xDviT8nlrRo5bFaQG
+	XFGhtDPG8BtMM4lO2o6I9CAtmawaiMMoBY6KY=
+Received: by 10.223.113.136 with SMTP id a8mr4527556faq.101.1236610067497;
+	Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
+Received: from ?82.130.80.93? (hg-public-dock-93-dhcp.ethz.ch [82.130.80.93])
+	by mx.google.com with ESMTPS id
+	k29sm6102627fkk.36.2009.03.09.07.47.46
+	(version=SSLv3 cipher=RC4-MD5); Mon, 09 Mar 2009 07:47:47 -0700 (PDT)
+Message-ID: <49B52C12.5080105@gmail.com>
+Date: Mon, 09 Mar 2009 15:47:46 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090227205327.GA32242@thorin>	<20090308221449.GA15511@vm93.example.net>	<49B4C240.5050105@gmail.com>
-	<20090309104951.GB15511@vm93.example.net>
-In-Reply-To: <20090309104951.GB15511@vm93.example.net>
-Content-Type: text/plain; charset=ISO-8859-2; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="------------020101050006040706060207"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Menu locks / password authentication
+Subject: Leak fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,71 +56,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Mar 2009 10:57:45 -0000
+X-List-Received-Date: Mon, 09 Mar 2009 14:47:54 -0000
 
-Micha³ Radomski wrote:
-> On Mon, Mar 09, 2009 at 08:16:16AM +0100, phcoder wrote:
->> Micha³ Radomski wrote:
->>> On Fri, Feb 27, 2009 at 09:53:27PM +0100, Robert Millan wrote:
->>>> It's funny, we're all discussing about performing security measurements in
->>>> GRUB and nobody mentioned that our user interface lacks even the most basic
->>>> lock mechanism :-)
->>>>
->>> Actualy... I'm working on password command... 
->>>
->>> At this moment I have plain password checking and almost finished MD5 
->>> support.
->>>
->> What is your design? Is it expandable? Flexible?
->>
-> Flexible Yes, expandable I think yes. 
-> 
-> Password checking is implemented as grub module, which blocks grub
-> execution until user supply a valid password. Take a look at 2 sample
-> configs: 
-> 
-> # this config will wait for valid password 
-> # after that it will show grub menu 
-> set timeout=5
-> password --plain qwerty 
-> 
-> menuentry "Linux" {
-> set root=(hd0,1)
-> linux /vmlinuz26 root=/dev/sda1 ro
-> initrd /kernel26.img
-> }
->  
-> # this config will show menu, but if user would like to boot os,
-> # it will ask for a password.  
-> set timeout=5
-> 
-> menuentry "Linux" {
-> password --md5 md5_hash  
-> set root=(hd0,1)
-> linux /vmlinuz26 root=/dev/sda1 ro
-> initrd /kernel26.img
-> }
-> 
-> 
-> md5 algoritm is implemented as a library(grub2/lib), So it can by easy
-> used in other source files. 
-> 
-> I've also think about more complex solution (password file)
-> And I think that it is possible to add, without many changes. 
-> 
-> 
+This is a multi-part message in MIME format.
+--------------020101050006040706060207
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-What prevents an attacker from simply pressing 'e' or 'c' in menu? I 
-personally would prefer the architecture with users as I described. Also 
-I would recommend using other hashes that md5 (e.g. whirlpool or sha-2) 
-because it's been depreceated
-And blocking is a bad idea because if a legitimate user accidently 
-chooses wrong entry he can't press ESC to go back.
-Do you already have a copyright assignment?
+Hello I discovered some memory leaks. Here is the fix
+The main one was is that if a hash collision occurs new cache entry 
+overwrites the old one but the old one wasn't freed. When loading a big 
+file it was leaking huge amounts of memory
 
 -- 
 
 Regards
 Vladimir 'phcoder' Serbinenko
+
+--------------020101050006040706060207
+Content-Type: text/x-patch;
+ name="leakfix.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="leakfix.diff"
+
+Index: kern/disk.c
+===================================================================
+--- kern/disk.c	(revision 2023)
++++ kern/disk.c	(working copy)
+@@ -157,11 +175,14 @@ grub_disk_cache_store (unsigned long dev_id, unsig
+ {
+   unsigned index;
+   struct grub_disk_cache *cache;
+-  
+-  grub_disk_cache_invalidate (dev_id, disk_id, sector);
+  
+   index = grub_disk_cache_get_index (dev_id, disk_id, sector);
+   cache = grub_disk_cache_table + index;
++
++  cache->lock = 1;
++  grub_free (cache->data);
++  cache->data = 0;
++  cache->lock = 0;
+   
+   cache->data = grub_malloc (GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
+   if (! cache->data)
+Index: disk/scsi.c
+===================================================================
+--- disk/scsi.c	(revision 2023)
++++ disk/scsi.c	(working copy)
+@@ -255,6 +255,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
+ 	  scsi->name = grub_strdup (name);
+ 	  if (! scsi->name)
+ 	    {
++	      grub_free (scsi);
+ 	      return grub_errno;
+ 	    }
+ 
+@@ -263,6 +264,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
+ 	  err = grub_scsi_inquiry (scsi);
+ 	  if (err)
+ 	    {
++	      grub_free (scsi);
+ 	      grub_dprintf ("scsi", "inquiry failed\n");
+ 	      return grub_errno;
+ 	    }
+@@ -275,6 +277,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
+ 	  if (scsi->devtype != grub_scsi_devtype_direct
+ 	      && scsi->devtype != grub_scsi_devtype_cdrom)
+ 	    {
++	      grub_free (scsi);
+ 	      return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+ 				 "unknown SCSI device");
+ 	    }
+@@ -287,6 +290,7 @@ grub_scsi_open (const char *name, grub_disk_t disk
+ 	  err = grub_scsi_read_capacity (scsi);
+ 	  if (err)
+ 	    {
++	      grub_free (scsi);
+ 	      grub_dprintf ("scsi", "READ CAPACITY failed\n");
+ 	      return grub_errno;
+ 	    }
+@@ -303,6 +307,8 @@ grub_scsi_open (const char *name, grub_disk_t disk
+ 	}
+     }
+ 
++  grub_free (scsi);
++
+   return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a SCSI disk");
+ }
+ 
+Index: ChangeLog
+===================================================================
+--- ChangeLog	(revision 2023)
++++ ChangeLog	(working copy)
+@@ -1,3 +1,11 @@
++2009-03-09  Vladimir Serbinenko  <phcoder@gmail.com>
++
++	Leak fixes
++
++	* kern/disk.c (grub_disk_cache_store): Invalidate previous cache 
++	in case of collision
++	* disk/scsi.c (grub_scsi_open): free scsi in case of error
++
+ 2009-03-09  Felix Zielcke  <fzielcke@z-51.de>
+ 
+ 	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Remove duplicated
+
+--------------020101050006040706060207--
 
 
