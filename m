@@ -1,52 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lh62a-0007dS-40
-	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2009 13:46:56 -0400
+	id 1LhBYR-0002Tz-22
+	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2009 19:40:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lh62X-0007Zb-RD
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 13:46:53 -0400
+	id 1LhBYO-0002Tm-KX
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:40:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lh62W-0007Z8-Eo
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 13:46:52 -0400
-Received: from [199.232.76.173] (port=50753 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lh62W-0007Z5-8w
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 13:46:52 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:64259)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lh62V-0003F5-Ox
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 13:46:52 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so976199fgb.30
-	for <grub-devel@gnu.org>; Tue, 10 Mar 2009 10:46:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=mkfIRTKSjWzlVrBiLipz+w+tC80abE2WAiX1qNjrHTg=;
-	b=iUR/9eGkj2jSEdfEQV6zBnODqrOP6USJvLGPekpcNNztktl2NlNSdDQiBBW8Auw2+c
-	bm09SP9cruXRNy/14jEyAPAMIgUzWvaOsUhjwJCdZ+yBmvc/g4OVGe8fODPpHPOarWWu
-	EqIFqZoKgr3+r5/Gw/cvx5VYOXYbfnKksigX4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=YBuWs+5lhEfb7qigbLBn2jH9tkBuRgCt/zROAyYYPu8+XN13+9vBsGGlpsAf0dFxLB
-	agn6GK64ee14FUM0t6qIFzYbCbCMOclk90t6xxARw1i2dmuev4n2K0NMUzyPcQwbBv3B
-	ap/3FwIFoib3AKHDKj7fDIzlTgWKw00+jdyHI=
-Received: by 10.86.53.8 with SMTP id b8mr5231954fga.13.1236707210269;
-	Tue, 10 Mar 2009 10:46:50 -0700 (PDT)
-Received: from ?192.168.1.2? (32-95.3-85.cust.bluewin.ch [85.3.95.32])
-	by mx.google.com with ESMTPS id e11sm5297449fga.20.2009.03.10.10.46.49
-	(version=SSLv3 cipher=RC4-MD5); Tue, 10 Mar 2009 10:46:49 -0700 (PDT)
-Message-ID: <49B6A789.3080600@gmail.com>
-Date: Tue, 10 Mar 2009 18:46:49 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090227194253.GA31474@thorin> <49B66393.2040301@gmail.com>
-In-Reply-To: <49B66393.2040301@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	id 1LhBYO-0002Ta-1H
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:40:08 -0400
+Received: from [199.232.76.173] (port=52281 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhBYN-0002TX-Ud
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:40:07 -0400
+Received: from main.gmane.org ([80.91.229.2]:46614 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1LhBYN-00042X-DZ
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:40:07 -0400
+Received: from root by ciao.gmane.org with local (Exim 4.43)
+	id 1LhBYJ-0004ef-5I
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 23:40:03 +0000
+Received: from 65.111.170.175 ([65.111.170.175])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 10 Mar 2009 23:40:03 +0000
+Received: from grante by 65.111.170.175 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 10 Mar 2009 23:40:03 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Grant Edwards <grante@visi.com>
+Date: Tue, 10 Mar 2009 23:36:00 +0000 (UTC)
+Message-ID: <gp6th0$qlr$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] badram filtering
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: 65.111.170.175
+User-Agent: slrn/pre0.9.9-102 (Linux)
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Boot delay when using grub.efi on Mac Mini
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,65 +52,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Mar 2009 17:46:54 -0000
+X-List-Received-Date: Tue, 10 Mar 2009 23:40:08 -0000
 
-I've looked in depth in memory map and have seen that (1) is already 
-done so except for EFI systems. And except that memory types are defined 
-on per-machine basis. IMO generic memory types should be shared at the 
-output of grub_machine_memory_iterate but it's not critical. I will code 
-a similar function for EFI and adapt multiboot loader for EFI systems
-phcoder wrote:
-> Very interesting. I have following suggestions:
-> 1) define platform independent way to enumerate memory map. This 
-> function wouldn't mark types with GRUB_MACHINE_* but with one of the 
-> following types:
-> GRUB_MMAP_HOLE - means that at this position there is no RAM at all. 
-> Should this be iterated at all?
-> GRUB_MMAP_IO - usable only by I/O drivers
-> GRUB_MMAP_FREE - usable by ACPI and firmware-unaware OS. But may be 
-> unusable by grub itself. memory allocator should be used for requesting 
-> memory in grub
-> GRUB_MMAP_ACPI - usable by ACPI-aware OS after loading tables
-> GRUB_MMAP_PLATFORM_FIRST...GRUB_MMAP_PLATFORM_LAST - platform specific 
-> types which can't be used except by firmware-aware code and OS
-> 2) when badram variable is set corresponding memory chunks should be 
-> removed from memory manager
-> 3) add a method to specify badram in init.c so that grub2 itself has no 
-> risk of using any of this memory. I propose to embed initial environment 
-> in core.img. Then prefix and root can be changed to use this mechanism. 
-> It would also be able to override this initial environment through 
-> multiboot command line when grub2 is loaded by multiboot loader
-> 
-> 
-> Robert Millan wrote:
->> Hi,
->>
->> This patch implements badram filtering in GRUB.  It's the same idea as in
->> http://rick.vanrein.org/linux/badram/ but applied to GRUB.
->>
->> The badram module sits between loaders (or other users like lsmmap) and
->> filters the mmap entries, but only when user previously set the "badram"
->> variable (whose syntax is the same as the one in badram patch for Linux).
->>
->> NOTE this won't affect loadees that get the memory map from BIOS instead
->> of from GRUB.  This means it currently works for Multiboot and for the
->> new/experimental Linux loader.
->>
->>
->>
->> ------------------------------------------------------------------------
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> 
+I installed EFI grub (svn r2024) on a Mac Mini (1.8GHz Core 2
+Duo) following the instructions at http://grub.enbug.org/TestingOnEFI.
+
+Grub seems to work fine: the menu works, and I can either boot
+a Linux kernel or I can "chainload" OS X via /usr/standalone/i386/boot.efi.
+
+I had previously attempted to use elilo (an old binary I
+downloaded from somewhere), but it didn't seem to be able to
+load the initrd correctly.
+
+There do seem to be two problems -- I don't think either of
+them are grub's fault, but I thought I ask just in case
+somebody has seen either one before:
+
+ 1) I blessed grub.efi using this command adapted from the Wiki page:
+
+          bash-3.2# bless --mount=/efi --verbose --file=/efi/grub/grub.efi --setBoot
+     
+          EFI found at IODeviceTree:/efi
+          Mount point for /efi is /efi
+          Mount point is '/efi'
+          No BootX creation requested
+          No boot.efi creation requested
+          GPT detected
+          Booter partition required at index 2
+          System partition found
+          Returning booter information dictionary:
+          <CFDictionary 0x109320 [0xa08891a0]>{type = mutable, count = 3, capacity = 3, pairs = (
+                  0 : <CFString 0x18db0 [0xa08891a0]>{contents = "Auxiliary Partitions"} = <CFArray 0x103a80 [0xa08891a0]>{type = immutable, count = 0, values = (
+          )}
+                  2 : <CFString 0x18da0 [0xa08891a0]>{contents = "Data Partitions"} = <CFArray 0x109770 [0xa08891a0]>{type = immutable, count = 1, values = (
+                  0 : <CFString 0x109750 [0xa08891a0]>{contents = "disk0s1"}
+          )}
+                  3 : <CFString 0x18dc0 [0xa08891a0]>{contents = "System Partitions"} = <CFArray 0x104ff0 [0xa08891a0]>{type = immutable, count = 1, values = (
+                  0 : <CFString 0x109670 [0xa08891a0]>{contents = "disk0s1"}
+          )}
+          )}
+          Relative path of /efi/grub/grub.efi is \grub\grub.efi
+          IOMedia disk0s1 has UUID CD08BC7E-4A45-4814-A27A-7FA6D02A2F3A
+          Setting EFI NVRAM:
+                  efi-boot-device='<array><dict><key>IOMatch</key><dict><key>IOProviderClass</key><string>IOMedia</string><key>IOPropertyMatch</key><dict><key>UUID</key><string>CD08BC7E-4A45-4814-A27A-7FA6D02A2F3A</string></dict></dict><key>BLLastBSDName</key><string>disk0s1</string></dict><dict><key>IOEFIDevicePathType</key><string>MediaFilePath</string><key>Path</key><string>\grub\grub.efi</string></dict></array>'
+          Setting EFI NVRAM:
+                  IONVRAM-DELETE-PROPERTY='efi-boot-file'
+          Setting EFI NVRAM:
+                  IONVRAM-DELETE-PROPERTY='efi-boot-mkext'
+          NVRAM variable "boot-args" not set.
+      
+    Now the machine boots into grub, but there's about a 30
+    second delay between the "chime" and when grub starts (it
+    was the same for elilo).  If I have a USB flash drive
+    plugged in, I see the activity LED flash once every 2
+    seconds or so until grub starts.
+
+    If I hold down the "option" key on startup, there is no
+    delay and I immediately get the screen where I click on a
+    button underneath a picture of a hard-drive to boot.
+
+    Any ideas on how to eliminate the 30s delay?
+
+    
+ 2) With the linux kernel command line option video=vesafb, I
+    get a working console, framebuffer graphics don't work.
+    Without that option, I don't get a working console.  It's
+    not a grub problem, but any pointers will be appreciated.
 
 
 -- 
+Grant Edwards                   grante             Yow! Wow!  Look!!  A stray
+                                  at               meatball!!  Let's interview
+                               visi.com            it!
 
-Regards
-Vladimir 'phcoder' Serbinenko
 
 
