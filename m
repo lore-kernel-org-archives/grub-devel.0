@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LhPUx-0000uC-Qz
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:31 -0400
+	id 1LhQ1P-0001PN-8S
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 11:07:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LhPUw-0000sY-57
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:30 -0400
+	id 1LhQ1N-0001P9-Le
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 11:07:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LhPUu-0000qc-3d
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:29 -0400
-Received: from [199.232.76.173] (port=43980 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LhPUt-0000qO-Ti
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:27 -0400
-Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67]:34291)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1LhPUt-0003Su-I1
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:27 -0400
-Received: from [24.148.247.139] (helo=[192.168.0.199])
-	by elasmtp-scoter.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1LhPUq-0004MC-Mt
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 10:33:24 -0400
-Message-ID: <49B7CC78.405@earthlink.net>
-Date: Wed, 11 Mar 2009 10:36:40 -0400
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.19 (X11/20081209)
-MIME-Version: 1.0
-To: GRUB 2 <grub-devel@gnu.org>
-References: <498E15D0.4090101@gmail.com> <498E9C26.40407@nic.fi>
-In-Reply-To: <498E9C26.40407@nic.fi>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48f7a1f9b2bf8740f5710a1e447fd112abe925a8e63659b694350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.139
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: [Bugfix] Characters disappearing in gfxterm
+	id 1LhQ1M-0001Os-4j
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 11:07:01 -0400
+Received: from [199.232.76.173] (port=46947 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhQ1M-0001Oo-29
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 11:07:00 -0400
+Received: from main.gmane.org ([80.91.229.2]:39539 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1LhQ1L-0002Rd-9M
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 11:06:59 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1LhQ1I-0005B8-85
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 15:06:56 +0000
+Received: from 65.111.170.175 ([65.111.170.175])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 15:06:56 +0000
+Received: from grante by 65.111.170.175 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 15:06:56 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Grant Edwards <grante@visi.com>
+Date: Wed, 11 Mar 2009 15:06:44 +0000 (UTC)
+Message-ID: <gp8k24$d44$1@ger.gmane.org>
+References: <gp6th0$qlr$1@ger.gmane.org> <gp6u7p$sc8$1@ger.gmane.org>
+	<48f46e890903101858k73ca6673qc56dac25fad8d0d0@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: 65.111.170.175
+User-Agent: slrn/pre0.9.9-102 (Linux)
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Boot delay when using grub.efi on Mac Mini
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,63 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2009 14:33:30 -0000
+X-List-Received-Date: Wed, 11 Mar 2009 15:07:01 -0000
 
-Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
-> phcoder wrote:
->> Hello. I've run into the bug that when editing menu entry in gfxterm
->> characters disappear after cursor moves away from its position. Here i=
-s
->> bugfix
->=20
-> I don't think this is a clean fix:
->=20
->> Index: term/gfxterm.c
->> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> --- term/gfxterm.c	(revision 1974)
->> +++ term/gfxterm.c	(working copy)
->> @@ -744,6 +744,8 @@
->>    /* Render cursor to text layer.  */
->>    grub_video_set_active_render_target (text_layer);
->>    grub_video_fill_rect (color, x, y, width, height);
->> +  if (! show)
->> +    write_char ();
->>    grub_video_set_active_render_target (GRUB_VIDEO_RENDER_TARGET_DISPL=
-AY);
->> =20
->>    /* Mark cursor to be redrawn.  */
->=20
-> It is not designed to work in there. I think modifying this needs
-> logical level approach and not ad hoc fix.
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+On 2009-03-11, Peter Cros <pxwpxw8@gmail.com> wrote:
+> Hi,
+>
+>
+> Try the other instructions for MacBook
+>
+>
+> http://grub.enbug.org/TestingOnMacbook ( recentlu updated )
+>
+> including bless --folder --file --setBoot
+>
+> (not --mount)
 
-Has there been any further work done on the disappearing characters in=20
-gfxterm?  I know you guys had looked at it, but the last word was it was =
+When I do that, it still goes through 15 of the 2-second
+time-wasting operations, then it boots directly into OS-X.
+I was under the impression that the --folder version only
+worked if grub was installed in the default HFS filesystem.
 
-not fixed yet.  I understand it's not a priority, but a fix would help=20
-in me getting the devs for Zenwalk to approve it's use in the next=20
-release version.
+Changing back to the "--mount" version of the bless command
+results in the same 30-second delay, but at least it loads
+grub.efi.
 
-Also, do you intend to release another stable version soon?  As I watch=20
-the progress of Grub2, I continue to see a good program get even better, =
-
-so using svn is fine for me!  You've added so much since the 1.96=20
-release though, it just seems another stable release is past due.=20
-Continue the great work you're doing though, as good software never=20
-truly gets finished!
-
-Thanks,
-Pat
-
-
---=20
-        ---Zenwalk v6.0--Linux 2.6.28---
-         Registered Linux User #225206
-"Ever tried Zen computing?"  http://www.zenwalk.org
-
-
+-- 
+Grant Edwards                   grante             Yow! LBJ, LBJ, how many
+                                  at               JOKES did you tell today??!
+                               visi.com            
 
 
 
