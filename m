@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LhVcs-0002W8-Aj
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 17:06:06 -0400
+	id 1LhVgv-0004HP-Bu
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 17:10:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LhVcq-0002W1-W4
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:06:05 -0400
+	id 1LhVgt-0004Fg-9G
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:10:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LhVcp-0002Vk-Gq
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:06:04 -0400
-Received: from [199.232.76.173] (port=54986 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LhVcp-0002Vd-Eh
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:06:03 -0400
-Received: from aybabtu.com ([69.60.117.155]:40821)
+	id 1LhVgq-0004Et-Rr
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:10:13 -0400
+Received: from [199.232.76.173] (port=56390 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhVgq-0004Eq-LU
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:10:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:43265)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LhVcn-0000NO-SD
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:06:02 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LhVgq-0000lg-7x
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 17:10:12 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LhVUU-0008A5-1C
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 21:57:26 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LhVYY-0008AO-74
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:01:39 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LhVcc-0007nr-5R
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:05:50 +0100
-Date: Wed, 11 Mar 2009 22:05:50 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LhVgj-0007of-BZ
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:10:05 +0100
+Date: Wed, 11 Mar 2009 22:10:05 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090311210550.GA29956@thorin>
-References: <1236620234.16943.20.camel@mj>
+Message-ID: <20090311211005.GB29956@thorin>
+References: <498E15D0.4090101@gmail.com> <498E9C26.40407@nic.fi>
+	<49B7CC78.405@earthlink.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1236620234.16943.20.camel@mj>
+In-Reply-To: <49B7CC78.405@earthlink.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Use hfs case ordering - another try
+Subject: Re: [Bugfix] Characters disappearing in gfxterm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,25 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2009 21:06:05 -0000
+X-List-Received-Date: Wed, 11 Mar 2009 21:10:15 -0000
 
-On Mon, Mar 09, 2009 at 01:37:14PM -0400, Pavel Roskin wrote:
-> Hello!
-> 
-> It's a shame the discussion about hfs got nowhere.  I've made another
-> patch.  I didn't look at the Linux hfs sources or at any previous
-> patches.  I took the case ordering table from hfsutils 3.2.6, which is
-> licensed under GPL v2 or newer.  Then I ran the table through a simple
-> program to make it more readable (attached for reference).  The values
-> in the table have been normalized to avoid gaps.  Values for equal
-> characters are initialized on the same line for readability.
-> 
-> ChangeLog:
-> 
-> 	* fs/hfs.c (grub_hfs_strncasecmp): New function.
-> 	(grub_hfs_cmp_catkeys): Use HFS specific string comparison.
+On Wed, Mar 11, 2009 at 10:36:40AM -0400, BandiPat wrote:
+>
+> Has there been any further work done on the disappearing characters in  
+> gfxterm?  I know you guys had looked at it, but the last word was it was  
+> not fixed yet.  I understand it's not a priority, but a fix would help  
+> in me getting the devs for Zenwalk to approve it's use in the next  
+> release version.
+>
+> Also, do you intend to release another stable version soon?  As I watch  
+> the progress of Grub2, I continue to see a good program get even better,  
+> so using svn is fine for me!  You've added so much since the 1.96  
+> release though, it just seems another stable release is past due.  
+> Continue the great work you're doing though, as good software never  
+> truly gets finished!
 
-Seems good to me.  Thanks Pavel.
+Perhaps you could help by doing a regression check and telling us which
+commit introduced this problem?
+
+(there's a "svn-bisect" program in subversion-tools you can use)
 
 -- 
 Robert Millan
