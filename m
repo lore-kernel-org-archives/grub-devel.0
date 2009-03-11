@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LhBgQ-0008Sb-5A
-	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2009 19:48:26 -0400
+	id 1LhCPM-0000zc-UK
+	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2009 20:34:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LhBgO-0008Qz-Na
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:48:24 -0400
+	id 1LhCPL-0000zX-Fw
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 20:34:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LhBgN-0008OJ-2b
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:48:23 -0400
-Received: from [199.232.76.173] (port=52673 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LhBgM-0008O1-Qb
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:48:22 -0400
-Received: from main.gmane.org ([80.91.229.2]:32844 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1LhBgM-0004gl-B3
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 19:48:22 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1LhBgL-00052C-44
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 23:48:21 +0000
-Received: from 65.111.170.175 ([65.111.170.175])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 10 Mar 2009 23:48:21 +0000
-Received: from grante by 65.111.170.175 with local (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 10 Mar 2009 23:48:21 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Grant Edwards <grante@visi.com>
-Date: Tue, 10 Mar 2009 23:48:09 +0000 (UTC)
-Message-ID: <gp6u7p$sc8$1@ger.gmane.org>
-References: <gp6th0$qlr$1@ger.gmane.org>
+	id 1LhCPK-0000yq-4s
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 20:34:51 -0400
+Received: from [199.232.76.173] (port=54108 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhCPK-0000yk-1r
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 20:34:50 -0400
+Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102]:37286)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <daniel@centurion.net.nz>) id 1LhCPJ-0000Jf-Ib
+	for grub-devel@gnu.org; Tue, 10 Mar 2009 20:34:49 -0400
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: ApoEAF+jtknAqAJa/2dsb2JhbADSPIQNBg
+X-IronPort-AV: E=Sophos;i="4.38,338,1233486000"; d="scan'208";a="116983819"
+Received: from smtp01.maxnet.net.nz ([123.100.71.110])
+	by ironport-smtp02.maxnet.net.nz with ESMTP; 11 Mar 2009 13:34:44 +1300
+Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
+	[121.73.135.210])
+	by smtp01.maxnet.net.nz (Postfix) with ESMTPA id 46427A3B85
+	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 13:34:43 +1300 (NZDT)
+From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain
+Organization: Centurion Computer Technology (2005) Ltd
+Date: Wed, 11 Mar 2009 13:34:46 +1300
+Message-Id: <1236731686.9908.22.camel@localhost.localdomain>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: 65.111.170.175
-User-Agent: slrn/pre0.9.9-102 (Linux)
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Boot delay when using grub.efi on Mac Mini
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Search command.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,24 +47,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Mar 2009 23:48:24 -0000
+X-List-Received-Date: Wed, 11 Mar 2009 00:34:51 -0000
 
-On 2009-03-10, Grant Edwards <grante@visi.com> wrote:
+Hi,
 
-> I installed EFI grub (svn r2024) on a Mac Mini (1.8GHz Core 2
-> Duo) following the instructions at http://grub.enbug.org/TestingOnEFI.
->
-> Grub seems to work fine: the menu works, and I can either boot
-> a Linux kernel or I can "chainload" OS X via /usr/standalone/i386/boot.efi.
+I am playing with the search command in grub2 from debian experimental
+and have noticed some oddness
 
-One more problem I haven't figured out: the control keys don't
-work (known issue), so after you've edited a menu entry, how do
-you boot it?
+The search command currently returns the device as hdX,X rather than
+(hdX,X).  This means that the variable created using -s can't be used as
+a replacement for the device string.  For Example I'd like to be able to
+do this:
+
+# Set our root device
+search -f /grub/grub.cfg -s root
+# Set our prefix 
+set prefix=${root}/grub/  # I think broken variable handling means this
+doesn't work.
+
+menuentry "My Linux OS" {
+search -s LINUX_ROOT -u XXXX-YYYY-ZZZZ-AAAA-BBBB
+set root=$LINUX_ROOT
+linux=/vmlinuz
+initrd=/intrd.img
+}
+
+Or do I completely misunderstand the search command and usage of
+variables?
+
+
+
+
+
+
+ 
+
 
 -- 
-Grant Edwards                   grante             Yow! Quick, sing me the
-                                  at               BUDAPEST NATIONAL ANTHEM!!
-                               visi.com            
+Daniel Reurich
+
+Centurion Computer Technology (2005) Limited.
+Ph: 021 797 722
 
 
 
