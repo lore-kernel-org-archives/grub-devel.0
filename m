@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LhEak-0008EI-P6
-	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2009 22:54:46 -0400
+	id 1LhFgN-0004YY-MZ
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 00:04:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LhEai-0008E0-VG
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 22:54:44 -0400
+	id 1LhFgM-0004X2-9r
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 00:04:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LhEah-0008Dj-0W
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 22:54:44 -0400
-Received: from [199.232.76.173] (port=57993 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LhEag-0008Dg-Se
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 22:54:42 -0400
-Received: from main.gmane.org ([80.91.229.2]:44867 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1LhEag-0002xI-DB
-	for grub-devel@gnu.org; Tue, 10 Mar 2009 22:54:42 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1LhEaf-0003QB-6J
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 02:54:41 +0000
-Received: from 67-220-10-117.usiwireless.com ([67.220.10.117])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 02:54:41 +0000
-Received: from grante by 67-220-10-117.usiwireless.com with local (Gmexim 0.1
-	(Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 02:54:41 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Grant Edwards <grante@visi.com>
-Date: Wed, 11 Mar 2009 02:54:25 +0000 (UTC)
-Message-ID: <gp7951$kvq$1@ger.gmane.org>
-References: <gp6th0$qlr$1@ger.gmane.org> <gp6u7p$sc8$1@ger.gmane.org>
-	<48f46e890903101858k73ca6673qc56dac25fad8d0d0@mail.gmail.com>
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: 67-220-10-117.usiwireless.com
-User-Agent: slrn/0.9.8.1pl1 (Linux)
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Boot delay when using grub.efi on Mac Mini
+	id 1LhFgL-0004WF-9M
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 00:04:37 -0400
+Received: from [199.232.76.173] (port=56959 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhFgL-0004W4-6I
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 00:04:37 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:60228)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LhFgK-00085z-Oe
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 00:04:36 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 11 Mar 2009 00:04:34 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 462ED34C6D
+	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 00:04:16 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1236731686.9908.22.camel@localhost.localdomain>
+References: <1236731686.9908.22.camel@localhost.localdomain>
+Content-Type: text/plain
+Date: Wed, 11 Mar 2009 00:04:33 -0400
+Message-Id: <1236744273.27368.7.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Search command.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +45,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2009 02:54:45 -0000
+X-List-Received-Date: Wed, 11 Mar 2009 04:04:38 -0000
 
-On 2009-03-11, Peter Cros <pxwpxw8@gmail.com> wrote:
+On Wed, 2009-03-11 at 13:34 +1300, Centurion Computer Technology (2005)
+Ltd wrote:
 > Hi,
->
->
-> Try the other instructions for MacBook
->
->
-> http://grub.enbug.org/TestingOnMacbook ( recentlu updated )
->
-> including bless --folder --file --setBoot
->
-> (not --mount)
+> 
+> I am playing with the search command in grub2 from debian experimental
+> and have noticed some oddness
+> 
+> The search command currently returns the device as hdX,X rather than
+> (hdX,X).  This means that the variable created using -s can't be used as
+> a replacement for the device string.
 
-I'll try it.
+Actually, you can assign it to the root variable and use relative path.
+You don't need parentheses in the root variable.
 
-Why does one Wiki page say to use folder mode, and the other to
-use mount mode?
+>   For Example I'd like to be able to
+> do this:
+> 
+> # Set our root device
+> search -f /grub/grub.cfg -s root
+> # Set our prefix 
+> set prefix=${root}/grub/  # I think broken variable handling means this
+> doesn't work.
 
-> Some more tests done at ubuntuforums.org
->
-> http://ubuntuforums.org/showthread.php?t=995704
+True.  Variable expansion is broken.  But you can use
 
-I've already spent quite a bit of time reading that thread. If
-there is any useful info in there, the odds of stumbling across
-it are awfully remote.  There are 371 posts over about 1-1/2
-years, and I've never been able to get the "search" facility to
-do anything at all useful.
+set prefix=/grub/
+
+That would allow you to load more modules as long as $root is unchanged.
+
+> menuentry "My Linux OS" {
+> search -s LINUX_ROOT -u XXXX-YYYY-ZZZZ-AAAA-BBBB
+> set root=$LINUX_ROOT
+
+This is broken for the same reason.  But this would work:
+
+search -s root -u XXXX-YYYY-ZZZZ-AAAA-BBBB
+
+> Or do I completely misunderstand the search command and usage of
+> variables?
+
+You understand it correctly.  But the implementation is limited.
 
 -- 
-Grant
-
-
+Regards,
+Pavel Roskin
 
 
