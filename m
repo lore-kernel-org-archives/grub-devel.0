@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lhb8a-0004T3-Mm
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 22:59:12 -0400
+	id 1LhbP8-0000h9-6N
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 23:16:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lhb8Y-0004Ss-Px
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:59:10 -0400
+	id 1LhbP6-0000h1-83
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 23:16:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lhb8X-0004Sg-Pw
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:59:10 -0400
-Received: from [199.232.76.173] (port=38615 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lhb8X-0004Sd-Ka
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:59:09 -0400
-Received: from ironport-smtp01.maxnet.net.nz ([123.100.71.100]:29660)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1Lhb8X-0006oM-16
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:59:09 -0400
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApoEABcXuEnAqAJa/2dsb2JhbADSQYQNBg
-X-IronPort-AV: E=Sophos;i="4.38,347,1233486000"; d="scan'208";a="112290828"
-Received: from smtp02.maxnet.net.nz ([123.100.71.111])
-	by ironport-smtp01.maxnet.net.nz with ESMTP; 12 Mar 2009 15:59:03 +1300
-Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
-	[121.73.135.210])
-	by smtp02.maxnet.net.nz (Postfix) with ESMTPA id 29A956BD99
-	for <grub-devel@gnu.org>; Thu, 12 Mar 2009 15:59:03 +1300 (NZDT)
-From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+	id 1LhbP4-0000gp-On
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 23:16:15 -0400
+Received: from [199.232.76.173] (port=42632 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhbP4-0000gj-Hy
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 23:16:14 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:54620)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LhbP4-000879-9H
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 23:16:14 -0400
+Received: from unknown (HELO webmail2) ([192.168.1.183])
+	by c60.cesmail.net with ESMTP; 11 Mar 2009 23:16:11 -0400
+Received: from pool-141-152-252-28.phlapa.east.verizon.net
+	(pool-141-152-252-28.phlapa.east.verizon.net [141.152.252.28]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 11 Mar 2009
+	23:16:32 -0400
+Message-ID: <20090311231632.w672x2v9c4g8owsg-cebfxv@webmail.spamcop.net>
+Date: Wed, 11 Mar 2009 23:16:32 -0400
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <49B85C8A.2090202@gmail.com>
 References: <1236731686.9908.22.camel@localhost.localdomain>
 	<1236744273.27368.7.camel@mj>
 	<1236815560.8320.78.camel@localhost.localdomain>
-	<1236816744.8320.85.camel@localhost.localdomain>
-	<49B85C8A.2090202@gmail.com>
-Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Thu, 12 Mar 2009 15:59:02 +1300
-Message-Id: <1236826742.8320.88.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+In-Reply-To: <1236815560.8320.78.camel@localhost.localdomain>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: Search command.
@@ -53,28 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Mar 2009 02:59:11 -0000
+X-List-Received-Date: Thu, 12 Mar 2009 03:16:16 -0000
 
+Quoting "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>:
 
-> > An easy fix would be for search to return the device with parentheses
-> > 
-> > This would solve most of the problems, and allow for:
-> > search -s OSdevice -u XXXX-YYYY-ZZZZ-AAAA-BBBB
-> > chainloader ${OSdevice}+1
-> > 
-> > 
-> 
-> search -s OSdevice -u XXXX-YYYY-ZZZZ-AAAA-BBBB
-> chainloader (${OSdevice})+1
+> Nope, as above, because we cannot set Prefix to include the device
+> programmatically, as soon as you've changed your root, you can no longer
+> load modules or use commands.
 
-It doesn't currently do parameter expansion so it parses as far as the
-( and stops
+You can preload all the modules you need with insmod in the common  
+section.  Then you don't need to worry about the prefix anymore.  The  
+memory will be freed once the OS starts loading.
 
 -- 
-Daniel Reurich
-
-Centurion Computer Technology (2005) Limited.
-Ph: 021 797 722
-
+Regards,
+Pavel Roskin
 
 
