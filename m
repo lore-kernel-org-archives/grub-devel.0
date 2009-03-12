@@ -1,53 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LhZ90-00063O-0J
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 20:51:30 -0400
+	id 1LhaUF-0008TI-AN
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2009 22:17:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LhZ8w-00062k-Oc
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 20:51:26 -0400
+	id 1LhaUC-0008TD-Eu
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:17:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LhZ8u-00062O-NH
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 20:51:25 -0400
-Received: from [199.232.76.173] (port=50957 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LhZ8u-00062L-Df
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 20:51:24 -0400
-Received: from mail-fx0-f176.google.com ([209.85.220.176]:43429)
+	id 1LhaUA-0008T1-Vi
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:17:27 -0400
+Received: from [199.232.76.173] (port=48419 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhaUA-0008Sy-QM
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:17:26 -0400
+Received: from wf-out-1314.google.com ([209.85.200.169]:48345)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LhZ8t-00025A-Ug
-	for grub-devel@gnu.org; Wed, 11 Mar 2009 20:51:24 -0400
-Received: by fxm24 with SMTP id 24so223674fxm.42
-	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 17:51:22 -0700 (PDT)
+	(envelope-from <pxwpxw8@gmail.com>) id 1LhaUA-0001sv-6o
+	for grub-devel@gnu.org; Wed, 11 Mar 2009 22:17:26 -0400
+Received: by wf-out-1314.google.com with SMTP id 28so331068wfc.24
+	for <grub-devel@gnu.org>; Wed, 11 Mar 2009 19:17:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=fILf6IjWY2EM9Aywkoma20zRmSeHeeZlkZd4lkmLG38=;
-	b=MyWM8FC23fEJj4S8ri7LX8M+bRD99vY6lhxLsnhWfPg0IOPiIctzRtA+9oZ859Urml
-	Gc3pukdghEHEYhEPMa6yVzeZmwGYHTvJoCnCBFfkyf60HvYRzY+n2BxvY3zwT3QQ0CO2
-	gpHcLSPegZhvuOJFnL9xY5zkqC+tgwBthEjyU=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=lfBQOmwU/mvEeIeRKzSPup8gVdGoOJuApVjFVerDwJ4=;
+	b=DYz0SP6BmxeHQWWBp8gsrnFps758gz3bq/J4j8sU9pWAiitD9TqG0eYI960Hu1Idvg
+	AHHY/lHw7094v6ajUMMGPVnnSJ12Uz7/SfjD4gulTfVkHrRgUp3baAOXlTTaM333r+xC
+	sN15lXRh+xqlQh4Quw0xIA93Z1lQuGLDh5kH8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=UrA8P3Ikz/RM+An0ftuSfh7NQaKPm6pWiDm0VWuaVNi0Yg9BhdGISpx+ZZ/V9R5W2R
-	y1K7uqNFqg2ysm+HIwR+4fB61FrsHOxfxqYqICuRAik+ppc06cqgloUHVSXGHM4u0VsL
-	Wt9Cr0Ylnco+YS+f8WWG0GKbxQHQ98/1Es/2E=
-Received: by 10.86.65.9 with SMTP id n9mr6332001fga.61.1236819082407;
-	Wed, 11 Mar 2009 17:51:22 -0700 (PDT)
-Received: from ?192.168.1.2? (44-46.3-85.cust.bluewin.ch [85.3.46.44])
-	by mx.google.com with ESMTPS id 3sm1264727fge.48.2009.03.11.17.51.21
-	(version=SSLv3 cipher=RC4-MD5); Wed, 11 Mar 2009 17:51:22 -0700 (PDT)
-Message-ID: <49B85C8A.2090202@gmail.com>
-Date: Thu, 12 Mar 2009 01:51:22 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=dYgi6IU3AbFeyyC1IBznkfBUrCZB3Mrc9JrGhMnIQlGUHQKnrEo3mmS1TAi4qpviP6
+	4SF4AAS0WaK7Pq8qn1iCHn/qmBQ9l6mORhZdgENXvGSe16ILw+6vhgKFsep5WuVn3K7P
+	qnOP0oxTFgq7lsMm6NQ/Q8T1crhq+fO486YIc=
 MIME-Version: 1.0
+Received: by 10.142.103.11 with SMTP id a11mr4027884wfc.208.1236824244561; 
+	Wed, 11 Mar 2009 19:17:24 -0700 (PDT)
+In-Reply-To: <gp9f95$f30$3@ger.gmane.org>
+References: <gp6th0$qlr$1@ger.gmane.org> <gp6u7p$sc8$1@ger.gmane.org>
+	<48f46e890903101858k73ca6673qc56dac25fad8d0d0@mail.gmail.com>
+	<gp8k24$d44$1@ger.gmane.org> <gp9d0l$ad1$1@ger.gmane.org>
+	<gp9emh$f30$1@ger.gmane.org> <49B83E6B.1040300@gmail.com>
+	<gp9f95$f30$3@ger.gmane.org>
+Date: Thu, 12 Mar 2009 13:17:24 +1100
+Message-ID: <48f46e890903111917o204a235s7dd808c79f3c184f@mail.gmail.com>
+From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1236731686.9908.22.camel@localhost.localdomain>	<1236744273.27368.7.camel@mj>	<1236815560.8320.78.camel@localhost.localdomain>
-	<1236816744.8320.85.camel@localhost.localdomain>
-In-Reply-To: <1236816744.8320.85.camel@localhost.localdomain>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/alternative; boundary=00504502c8eebf29780464e29565
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Search command.
+Subject: Re: Boot delay when using grub.efi on Mac Mini
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,67 +57,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Mar 2009 00:51:27 -0000
+X-List-Received-Date: Thu, 12 Mar 2009 02:17:29 -0000
 
-Centurion Computer Technology (2005) Ltd wrote:
-> On Thu, 2009-03-12 at 12:52 +1300, Centurion Computer Technology (2005)
-> Ltd wrote:
->> On Wed, 2009-03-11 at 00:04 -0400, Pavel Roskin wrote:
->>> On Wed, 2009-03-11 at 13:34 +1300, Centurion Computer Technology (2005)
->>> Ltd wrote:
->>>> Hi,
->>>>
->>>> I am playing with the search command in grub2 from debian experimental
->>>> and have noticed some oddness
->>>>
->>>> The search command currently returns the device as hdX,X rather than
->>>> (hdX,X).  This means that the variable created using -s can't be used as
->>>> a replacement for the device string.
->>> Actually, you can assign it to the root variable and use relative path.
->>> You don't need parentheses in the root variable.
->>>
->>>>   For Example I'd like to be able to
->>>> do this:
->>>>
->>>> # Set our root device
->>>> search -f /grub/grub.cfg -s root
->>>> # Set our prefix 
->>>> set prefix=${root}/grub/  # I think broken variable handling means this
->>>> doesn't work.
->>> True.  Variable expansion is broken.  But you can use
->>>
->>> set prefix=/grub/
->> but this means as soon as root is set to the new device, that we can't
->> load anymore modules which breaks chainloader, linux, intrd, boot etc
->>
->> and it appears preloading boot doesn't work anyway, as it tries to find
->> it.  This problem doesn't occur if I manually set prefix=(hdX,X)/grub
->>> That would allow you to load more modules as long as $root is
->>> unchanged.
->>>
->>>> menuentry "My Linux OS" {
->>>> search -s LINUX_ROOT -u XXXX-YYYY-ZZZZ-AAAA-BBBB
->>>> set root=$LINUX_ROOT
->>> This is broken for the same reason.  But this would work:
->>>
->>> search -s root -u XXXX-YYYY-ZZZZ-AAAA-BBBB
->> Nope, as above, because we cannot set Prefix to include the device
->> programmatically, as soon as you've changed your root, you can no longer
->> load modules or use commands.
-> 
-> An easy fix would be for search to return the device with parentheses
-> 
-> This would solve most of the problems, and allow for:
-> search -s OSdevice -u XXXX-YYYY-ZZZZ-AAAA-BBBB
-> chainloader ${OSdevice}+1
-> 
-> 
+--00504502c8eebf29780464e29565
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-search -s OSdevice -u XXXX-YYYY-ZZZZ-AAAA-BBBB
-chainloader (${OSdevice})+1
+I have used a separate small hfs+ partition, works well, and fast if
+blessed.
+
+The EFI FAT32 partition is OK and a good backup if using rEFIt to recognise
+it without needing to bless, but cant be blessed --folder.
+
+On Thu, Mar 12, 2009 at 9:51 AM, Grant Edwards <grante@visi.com> wrote:
+
+> On 2009-03-11, phcoder <phcoder@gmail.com> wrote:
+> > Grant Edwards wrote:
+> >> On 2009-03-11, Grant Edwards <grante@visi.com> wrote:
+> >>
+> >>> Moving grub from the EFI FAT32 partition to the HFS+ partition
+> >>> eliminates the 30-second delay.  In this case the status looks
+> >>> like this:
+> >>
+> >> It's usable this way except it would be nice to have grub in a
+> >> second parition.  That way if I break grub, I can still hold
+> >> down the option key and select the OS-X HFS+ partition.
+> >
+> > You can always format an additional HFS+ partition
+>
+> That sounds like something worth trying.  We don't know if it's
+> working because it's in an HFS+ partition or if it's working
+> because it's in the same parition as OS-X.
+>
+> Maybe I'll stick in a USB flash drive with a GPT partition
+> table and an HFS+ partition.
+>
+> --
+> Grant Edwards                   grante             Yow! -- I love KATRINKA
+>                                  at               because she drives a
+>                               visi.com            PONTIAC.  We're going
+>                                                   away now.  I fed the cat.
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+
 -- 
+Cros (pxw)
 
-Regards
-Vladimir 'phcoder' Serbinenko
+--00504502c8eebf29780464e29565
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div>I have used a separate small hfs+ partition, works well, and fast if b=
+lessed.</div><div><br></div><div>The EFI FAT32 partition is OK and a good b=
+ackup if using rEFIt to recognise it without needing to bless, but cant be =
+blessed --folder.</div>
+<div><br></div><div class=3D"gmail_quote">On Thu, Mar 12, 2009 at 9:51 AM, =
+Grant Edwards <span dir=3D"ltr">&lt;<a href=3D"mailto:grante@visi.com">gran=
+te@visi.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" styl=
+e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
+<div class=3D"im">On 2009-03-11, phcoder &lt;<a href=3D"mailto:phcoder@gmai=
+l.com">phcoder@gmail.com</a>&gt; wrote:<br>
+</div><div class=3D"im">&gt; Grant Edwards wrote:<br>
+&gt;&gt; On 2009-03-11, Grant Edwards &lt;<a href=3D"mailto:grante@visi.com=
+">grante@visi.com</a>&gt; wrote:<br>
+&gt;&gt;<br>
+&gt;&gt;&gt; Moving grub from the EFI FAT32 partition to the HFS+ partition=
+<br>
+&gt;&gt;&gt; eliminates the 30-second delay. =A0In this case the status loo=
+ks<br>
+&gt;&gt;&gt; like this:<br>
+&gt;&gt;<br>
+&gt;&gt; It&#39;s usable this way except it would be nice to have grub in a=
+<br>
+&gt;&gt; second parition. =A0That way if I break grub, I can still hold<br>
+&gt;&gt; down the option key and select the OS-X HFS+ partition.<br>
+&gt;<br>
+&gt; You can always format an additional HFS+ partition<br>
+<br>
+</div>That sounds like something worth trying. =A0We don&#39;t know if it&#=
+39;s<br>
+working because it&#39;s in an HFS+ partition or if it&#39;s working<br>
+because it&#39;s in the same parition as OS-X.<br>
+<br>
+Maybe I&#39;ll stick in a USB flash drive with a GPT partition<br>
+table and an HFS+ partition.<br>
+<font color=3D"#888888"><br>
+--<br>
+Grant Edwards =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 grante =A0 =A0 =A0 =A0 =
+=A0 =A0 Yow! -- I love KATRINKA<br>
+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0at =A0 =
+=A0 =A0 =A0 =A0 =A0 =A0 because she drives a<br>
+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 <a href=3D"htt=
+p://visi.com" target=3D"_blank">visi.com</a> =A0 =A0 =A0 =A0 =A0 =A0PONTIAC=
+. =A0We&#39;re going<br>
+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 away now. =A0I fed the cat.<br>
+</font><div><div></div><div class=3D"h5"><br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<=
+br><br><br>
+
+--00504502c8eebf29780464e29565--
 
 
