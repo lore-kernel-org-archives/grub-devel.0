@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lhi3s-0002cU-4Y
-	for mharc-grub-devel@gnu.org; Thu, 12 Mar 2009 06:22:48 -0400
+	id 1LhjaP-0004nZ-Nr
+	for mharc-grub-devel@gnu.org; Thu, 12 Mar 2009 08:00:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lhi3p-0002an-8Y
-	for grub-devel@gnu.org; Thu, 12 Mar 2009 06:22:45 -0400
+	id 1LhjaM-0004lg-VY
+	for grub-devel@gnu.org; Thu, 12 Mar 2009 08:00:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lhi3l-0002ab-Vb
-	for grub-devel@gnu.org; Thu, 12 Mar 2009 06:22:43 -0400
-Received: from [199.232.76.173] (port=50516 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lhi3l-0002aY-Q6
-	for grub-devel@gnu.org; Thu, 12 Mar 2009 06:22:41 -0400
-Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102]:31237)
+	id 1LhjaL-0004kU-3S
+	for grub-devel@gnu.org; Thu, 12 Mar 2009 08:00:26 -0400
+Received: from [199.232.76.173] (port=49972 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LhjaK-0004kP-TW
+	for grub-devel@gnu.org; Thu, 12 Mar 2009 08:00:24 -0400
+Received: from mail-fx0-f176.google.com ([209.85.220.176]:42547)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1Lhi3k-0006h2-Np
-	for grub-devel@gnu.org; Thu, 12 Mar 2009 06:22:41 -0400
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApoEAJ9/uEnAqAJa/2dsb2JhbADSSYQNBmE
-X-IronPort-AV: E=Sophos;i="4.38,350,1233486000"; d="scan'208";a="117571931"
-Received: from smtp01.maxnet.net.nz ([123.100.71.110])
-	by ironport-smtp02.maxnet.net.nz with ESMTP; 12 Mar 2009 23:22:32 +1300
-Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
-	[121.73.135.210])
-	by smtp01.maxnet.net.nz (Postfix) with ESMTPA id DD8AEA3B84
-	for <grub-devel@gnu.org>; Thu, 12 Mar 2009 23:22:32 +1300 (NZDT)
-From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+	(envelope-from <phcoder@gmail.com>) id 1LhjaK-0005Og-9p
+	for grub-devel@gnu.org; Thu, 12 Mar 2009 08:00:24 -0400
+Received: by fxm24 with SMTP id 24so379127fxm.42
+	for <grub-devel@gnu.org>; Thu, 12 Mar 2009 05:00:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=DciO9FGpw20weqhMiukgjWgv5ZJSm4aYkWrFEsnOOvI=;
+	b=TYPWD/GqXUPYOh6e45VufMJ9clqQqQDKMGh1YPPR9wuj0/5CVju1POz4xmf+iTTeCp
+	oD4Z5XoiFImRwUO/nr0FV2z3upRcRdieimLrCOMRe1GitlWubKNUxcBT9pl8s5F1Mwh4
+	sujbHKNG0LmEG8tYPzE1FhvO11FikOtyb1gF0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=iTkJ2PjgYGIZBAvjoIozx5a/VVkcYJIgZKYjQRJravQEj933H7fgu4Nzz1lgZ3V5Ah
+	dqP4gAgGnJLLpoDVXt1hRcRUXqtSG62cGOQlINMu2roaRXbKLd5XBHVHlkKlKDfivL7F
+	fPA1YbrEfAv2etfeeUBRPOKtRUL0TktduCtoY=
+Received: by 10.223.126.145 with SMTP id c17mr7235653fas.102.1236859223050;
+	Thu, 12 Mar 2009 05:00:23 -0700 (PDT)
+Received: from ?82.130.80.49? (hg-public-dock-49-dhcp.ethz.ch [82.130.80.49])
+	by mx.google.com with ESMTPS id 12sm869174fks.25.2009.03.12.05.00.22
+	(version=SSLv3 cipher=RC4-MD5); Thu, 12 Mar 2009 05:00:22 -0700 (PDT)
+Message-ID: <49B8F957.7080203@gmail.com>
+Date: Thu, 12 Mar 2009 13:00:23 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090311231632.w672x2v9c4g8owsg-cebfxv@webmail.spamcop.net>
-References: <1236731686.9908.22.camel@localhost.localdomain>
-	<1236744273.27368.7.camel@mj>
-	<1236815560.8320.78.camel@localhost.localdomain>
-	<20090311231632.w672x2v9c4g8owsg-cebfxv@webmail.spamcop.net>
-Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Thu, 12 Mar 2009 23:22:32 +1300
-Message-Id: <1236853352.8320.99.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <4992A884.4050406@gmail.com> <4992AAD9.2020200@gmail.com>
+In-Reply-To: <4992AAD9.2020200@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Search command.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [Patch] remove bsd asm helper functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +59,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Mar 2009 10:22:45 -0000
+X-List-Received-Date: Thu, 12 Mar 2009 12:00:27 -0000
 
-On Wed, 2009-03-11 at 23:16 -0400, Pavel Roskin wrote:
-> Quoting "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>:
+Hello. Now I noticed that the helper are still necessary when booting 
+i386 kernel on efi-x86_64. I would like this code to be uniform accross 
+i386 branches so please don't commit this patch it will be soon 
+superseed by my next work
+phcoder wrote:
+> Sorry, forgot changelog entry. Here it is:
+> 2009-02-11  Vladimir Serbinenko  <phcoder@gmail.com>
 > 
-> > Nope, as above, because we cannot set Prefix to include the device
-> > programmatically, as soon as you've changed your root, you can no longer
-> > load modules or use commands.
+>     Move BSD helper out of kernel
 > 
-> You can preload all the modules you need with insmod in the common  
-> section.  Then you don't need to worry about the prefix anymore.  The  
-> memory will be freed once the OS starts loading.
+>     * conf/i386-pc.rmk: Add loader/i386/bsd_helper.S to _bsd.mod
+>     * kern/i386/loader.S: Removed BSD helpers
+>     * include/grub/i386/loader.h: Removed declaration of
+>     grub_unix_real_boot
+>     * loader/i386/bsd.c (grub_freebsd_boot): Replaced call to
+>     grub_unix_real_boot by direct call of kernel
+>     (grub_netbsd_boot): Likewise
+>     (grub_openbsd_boot): Likewise
 > 
-Tried that too.  Fails with command not found.  
+> phcoder wrote:
+>> Hello. Asm helper functions for bsd aren't really needed. Actually BSD 
+>> entry point may be called directly as cdecl function. With this 
+>> approach theese helper functions don't take place in kernel anymore. 
+>> Tested with freebsd, openbsd and netbsd. However my tests were limited 
+>> to launching kernel and see if it complains about not being able to 
+>> mount root. Can someone test it with complete system?
+>> Thanks
+>> Vladimir 'phcoder' Serbinenko
+>>
+> 
+
+
 -- 
-Daniel Reurich
 
-Centurion Computer Technology (2005) Limited.
-Ph: 021 797 722
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
