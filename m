@@ -1,52 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LiEDe-0005Fu-6R
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 16:43:02 -0400
+	id 1LiEFt-000651-JT
+	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 16:45:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LiEDb-0005Ba-Rw
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:42:59 -0400
+	id 1LiEFs-00064L-3r
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:45:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LiEDW-00051x-PN
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:42:58 -0400
-Received: from [199.232.76.173] (port=49859 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LiEDW-00051p-Hs
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:42:54 -0400
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:46751)
+	id 1LiEFr-000646-Fk
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:45:19 -0400
+Received: from [199.232.76.173] (port=47783 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LiEFr-00063w-8D
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:45:19 -0400
+Received: from [74.93.104.97] (port=35488 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LiEDW-0001pI-4H
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:42:54 -0400
-Received: by bwz20 with SMTP id 20so2866941bwz.42
-	for <grub-devel@gnu.org>; Fri, 13 Mar 2009 13:42:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=0oKQHqEz6zw9h3LFTQQlfr/Ql7/j+yulrx9Y1wCvEXc=;
-	b=pO0rTZNw8HSf6IFNqAv+w+Gvtrvuc08IFPNsfcVstCGd3oqgnNoupQIeoVTcP5Q8rV
-	naqH1aRYMeig/38sWH9wiSfxbYH3n66QSc3R4p6on96txzCvhDWQFd4PslJrupjp7u3i
-	HIQCh1AqzGgI0ZfZkeSNPbjIT9mjBFQwfrOes=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=tLp8S6fAd03qBFEsXNY2R7a1ykBJd40UfgsIIDcZz40LPhu2VgHcw1yolwH7pDhaVt
-	9Ep2AA1mGRkG8aF5GwhFU+p1ms2rkTYs7vUybgOJcjCDo1UozaW7ZcLYhlCT4ucDgbTQ
-	/BDwf6DnPWUBiHERrS9bEi3Co5XSf8fXpTC+E=
-Received: by 10.103.171.20 with SMTP id y20mr815729muo.19.1236976972603;
-	Fri, 13 Mar 2009 13:42:52 -0700 (PDT)
-Received: from ?192.168.1.25? (7.86.202.62.cust.bluewin.ch [62.202.86.7])
-	by mx.google.com with ESMTPS id y6sm4433917mug.57.2009.03.13.13.42.51
-	(version=SSLv3 cipher=RC4-MD5); Fri, 13 Mar 2009 13:42:52 -0700 (PDT)
-Message-ID: <49BAC54A.2060205@gmail.com>
-Date: Fri, 13 Mar 2009 21:42:50 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <499056F4.6000800@gmail.com> <20090313193241.GF17068@thorin>
-In-Reply-To: <20090313193241.GF17068@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	(envelope-from <davem@davemloft.net>) id 1LiEFq-00023X-4p
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 16:45:19 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 36FCFC8D979;
+	Fri, 13 Mar 2009 13:45:05 -0700 (PDT)
+Date: Fri, 13 Mar 2009 13:45:05 -0700 (PDT)
+Message-Id: <20090313.134505.185970759.davem@davemloft.net>
+To: grub-devel@gnu.org, phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <49BAC506.2030006@gmail.com>
+References: <49B82B65.3080506@gmail.com> <20090313191442.GC17068@thorin>
+	<49BAC506.2030006@gmail.com>
+X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Bugfix: directories: not reported as such on case-insensitive fs
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: ELF bugfixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,23 +43,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2009 20:43:00 -0000
+X-List-Received-Date: Fri, 13 Mar 2009 20:45:20 -0000
 
-Robert Millan wrote:
-> On Mon, Feb 09, 2009 at 05:16:52PM +0100, phcoder wrote:
->> -      if (filetype == GRUB_FSHELP_DIR)
->> +      if ((filetype & GRUB_FSHELP_TYPE_MASK) == GRUB_FSHELP_DIR)
-> 
-> Uhm actually I don't understand why you need a mask for this.  filetype is
-> an enum, which we define ourselves.  What's the root of the problem?
-> 
-The usage of
-#define GRUB_FSHELP_CASE_INSENSITIVE    0x100
-as a flag on filetype
+From: phcoder <phcoder@gmail.com>
+Date: Fri, 13 Mar 2009 21:41:42 +0100
 
--- 
+> Actually our segment table is also our table for transforming
+> between virtual and physical address. I don't see why entry point
+> would be defined against virtual address of lowest physical segement
 
-Regards
-Vladimir 'phcoder' Serbinenko
+I would suggest simply looping over the phdrs and remembering
+which one the e_entry falls into.
+
+Won't that make things work in the case you're describing?
+
 
 
