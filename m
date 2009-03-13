@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LiCmT-00073X-9c
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:53 -0400
+	id 1LiCqW-0000Pw-Un
+	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 15:15:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LiCmR-00070n-EU
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:51 -0400
+	id 1LiCqU-0000PS-WA
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:15:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LiCmM-0006wt-G6
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:50 -0400
-Received: from [199.232.76.173] (port=59038 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LiCmM-0006wq-9x
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:46 -0400
-Received: from aybabtu.com ([69.60.117.155]:56923)
+	id 1LiCqQ-0000KX-ID
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:15:02 -0400
+Received: from [199.232.76.173] (port=43812 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LiCqQ-0000KQ-AR
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:14:58 -0400
+Received: from aybabtu.com ([69.60.117.155]:49825)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LiCmL-0003zz-T5
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:46 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LiCqP-0004qC-RT
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:14:58 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LiCdl-0008Gc-VI
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:01:56 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LiChr-0008Gv-Qn
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:06:13 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LiCm6-0004TU-KA
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:10:30 +0100
-Date: Fri, 13 Mar 2009 20:10:30 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LiCqA-0004U8-1f
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:14:42 +0100
+Date: Fri, 13 Mar 2009 20:14:42 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090313191030.GB17068@thorin>
-References: <49AAB6E6.2080805@gmail.com>
+Message-ID: <20090313191442.GC17068@thorin>
+References: <49AB29BA.6040609@gmail.com> <20090311211541.GC29956@thorin>
+	<49B82B65.3080506@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <49AAB6E6.2080805@gmail.com>
+In-Reply-To: <49B82B65.3080506@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] FAT, UFS and mtime
+Subject: Re: ELF bugfixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,22 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2009 19:10:51 -0000
+X-List-Received-Date: Fri, 13 Mar 2009 19:15:03 -0000
 
-On Sun, Mar 01, 2009 at 05:25:10PM +0100, phcoder wrote:
-> Hello all. It seems that gcc has trouble with -m32 when structure is  
-> passed as argument. So I replaced that part by a pointer. Also I made  
-> some improvements to ufs code to support solaris branch of ufs. I tested  
-> it also with freebsd and netbsd's branch and it works fine on it too.
-> As my 3 FS patches: mtime, FAT and UFS are interdependent I submit a  
-> patch with all 3 features. If it's really necessary I can split them but  
-> it requires a lot of unnecessary work
+On Wed, Mar 11, 2009 at 10:21:41PM +0100, phcoder wrote:
+> Robert Millan wrote:
+>> On Mon, Mar 02, 2009 at 01:35:06AM +0100, phcoder wrote:
+>>> +	* include/grub/elf.h: added missing attributes
+>>
+>> This should be a bit more descriptive.
+>>
+>>>    for (i = 0; i < ehdr->e_phnum; i++)
+>>>      if (phdr(i)->p_type == PT_LOAD && phdr(i)->p_filesz != 0)
+>>>        {
+>>> -	if (phdr(i)->p_paddr < phdr(lowest_segment)->p_paddr)
+>>> +	if (lowest_segment == -1 +	    || phdr(i)->p_paddr < 
+>>> phdr(lowest_segment)->p_paddr)
+>>>  	  lowest_segment = i;
+>>> -	if (phdr(i)->p_paddr > phdr(highest_segment)->p_paddr)
+>>> +	if (highest_segment == -1
+>>> +	    || phdr(i)->p_paddr > phdr(highest_segment)->p_paddr)
+>>>  	  highest_segment = i;
+>>>        }
+>>
+>> Why?
+>
+> Because if first segment doesn't have the PT_LOAD attribute set then it  
+> should be considered in this comparison
 
-Please do.  It is definitely confusing to review patches that merge
-unrelated things.
+But you didn't remove the PT_LOAD check.  And in the routine below that
+does the actual segment load, we still check for PT_LOAD.  Those should be
+consistent, right?
 
-Also, please don't include the changelog entry in your patch, since those
-break too easily.  Just paste it at the top of your mail.
+>>> -  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_vaddr;
+>>> +  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_paddr;
+>>
+>> Are you sure about this?  IIRC e_entry is in the virtual address space.  I
+>> think we had some trouble with this (with NetBSD?), which lead to the current
+>> use of p_vaddr in this line.
+>>
+> Actually now thinking I see that the problem is more deep. The section  
+> which is loaded at the lowest address isn't necessarily the section  
+> which contains entry point. I'll fix this part cleanly and will resubmit  
+> the patch
+
+No, but AFAICT the entry point is defined relative to that address, regardless
+of which segment contains it.
 
 -- 
 Robert Millan
