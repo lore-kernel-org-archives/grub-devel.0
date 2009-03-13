@@ -1,56 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LiB3N-0004To-34
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 13:20:13 -0400
+	id 1LiCmT-00073X-9c
+	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LiB3J-0004TA-JH
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 13:20:09 -0400
+	id 1LiCmR-00070n-EU
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LiB3E-0004Sf-Jt
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 13:20:08 -0400
-Received: from [199.232.76.173] (port=49947 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LiB3E-0004Sc-Ge
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 13:20:04 -0400
-Received: from mail-bw0-f172.google.com ([209.85.218.172]:51613)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LiB3E-0002M0-4O
-	for grub-devel@gnu.org; Fri, 13 Mar 2009 13:20:04 -0400
-Received: by bwz20 with SMTP id 20so2796187bwz.42
-	for <grub-devel@gnu.org>; Fri, 13 Mar 2009 10:20:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=F0WgQIwpn11/N+Hs2EdzhQAS6KaHBLg+e/c0yzd4sW0=;
-	b=w70yoJ70lupXAjNEfuTDt1X1unKYlwOiuqZBQJ+Sfz1VTToOmubTJbDvVbcSo6zNln
-	M4IxE5XJA42ufZgtnh0IPCWRS1EvAzcWfLNlYpYiwAWCFztDeMWhCLNW9Wj7FoouxB64
-	2MQOR4tLAbbiDzzBpuk1g21/mJvvCtLnlFgFk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=SHjQH4gIpQiYZhia4imi/pA2y54vsWZ53UexTc8ztlmIDhKUuYOCHQ8+jf+L2S05W9
-	JTWdcJIoRa0wgKTcRG0bCYTzP297Ig0GRJdGtIvIYoRi9sdSRLd17Mpxye3U95kt1mUI
-	aHT7S5Rb7JM64uLAswZmhwn2cptz4CYdBgP3I=
-Received: by 10.103.227.10 with SMTP id e10mr720435mur.30.1236964802546;
-	Fri, 13 Mar 2009 10:20:02 -0700 (PDT)
-Received: from ?192.168.1.2? (76-169.3-85.cust.bluewin.ch [85.3.169.76])
-	by mx.google.com with ESMTPS id i5sm4105493mue.43.2009.03.13.10.20.01
-	(version=SSLv3 cipher=RC4-MD5); Fri, 13 Mar 2009 10:20:02 -0700 (PDT)
-Message-ID: <49BA95C0.2030702@gmail.com>
-Date: Fri, 13 Mar 2009 18:20:00 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	id 1LiCmM-0006wt-G6
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:50 -0400
+Received: from [199.232.76.173] (port=59038 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LiCmM-0006wq-9x
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:46 -0400
+Received: from aybabtu.com ([69.60.117.155]:56923)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LiCmL-0003zz-T5
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 15:10:46 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LiCdl-0008Gc-VI
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:01:56 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LiCm6-0004TU-KA
+	for grub-devel@gnu.org; Fri, 13 Mar 2009 20:10:30 +0100
+Date: Fri, 13 Mar 2009 20:10:30 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <gp6th0$qlr$1@ger.gmane.org>
-	<gp6u7p$sc8$1@ger.gmane.org>	<48f46e890903101858k73ca6673qc56dac25fad8d0d0@mail.gmail.com>	<gp8k24$d44$1@ger.gmane.org>
-	<gp9d0l$ad1$1@ger.gmane.org>	<gp9emh$f30$1@ger.gmane.org>
-	<49B83E6B.1040300@gmail.com>	<gp9f95$f30$3@ger.gmane.org>	<48f46e890903111917o204a235s7dd808c79f3c184f@mail.gmail.com>	<gpb6mm$579$1@ger.gmane.org>	<48f46e890903130359r2a8eda3enff50f2db108c7174@mail.gmail.com>	<gpdqek$qbs$1@ger.gmane.org>
-	<49BA7E18.8080509@gmail.com> <gpe129$jk9$1@ger.gmane.org>
-In-Reply-To: <gpe129$jk9$1@ger.gmane.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Boot delay when using grub.efi on Mac Mini
+Message-ID: <20090313191030.GB17068@thorin>
+References: <49AAB6E6.2080805@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49AAB6E6.2080805@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] FAT, UFS and mtime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,26 +50,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2009 17:20:10 -0000
+X-List-Received-Date: Fri, 13 Mar 2009 19:10:51 -0000
 
-Apple says that booting from msdos partition is unsupported, however 
-I've reports of people successfully doing so
-Grant Edwards wrote:
-> On 2009-03-13, phcoder <phcoder@gmail.com> wrote:
-> 
->> Have you tried booting from hfs+ on msdos?
-> 
-> Actually I haven't.  I found multiple postings in various
-> places saying that Mac firmware would only boot from USB drives
-> if they were GPT partitioned, so I never bothered to try it.
-> 
-> I'll give that a try as well.
-> 
+On Sun, Mar 01, 2009 at 05:25:10PM +0100, phcoder wrote:
+> Hello all. It seems that gcc has trouble with -m32 when structure is  
+> passed as argument. So I replaced that part by a pointer. Also I made  
+> some improvements to ufs code to support solaris branch of ufs. I tested  
+> it also with freebsd and netbsd's branch and it works fine on it too.
+> As my 3 FS patches: mtime, FAT and UFS are interdependent I submit a  
+> patch with all 3 features. If it's really necessary I can split them but  
+> it requires a lot of unnecessary work
 
+Please do.  It is definitely confusing to review patches that merge
+unrelated things.
+
+Also, please don't include the changelog entry in your patch, since those
+break too easily.  Just paste it at the top of your mail.
 
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
