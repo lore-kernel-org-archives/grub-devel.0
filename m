@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LiWXJ-0002Db-S8
-	for mharc-grub-devel@gnu.org; Sat, 14 Mar 2009 12:16:33 -0400
+	id 1LiWsM-0003YE-Rg
+	for mharc-grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LiWXH-0002Ap-Un
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:16:31 -0400
+	id 1LiWsK-0003Vj-Ei
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LiWXC-00029N-Ma
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:16:30 -0400
-Received: from [199.232.76.173] (port=46838 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LiWXC-00029D-Fw
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:16:26 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:4308)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LiWXB-0003la-TJ
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:16:26 -0400
-Received: by ti-out-0910.google.com with SMTP id j3so522811tid.10
-	for <grub-devel@gnu.org>; Sat, 14 Mar 2009 09:16:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=9fU0oEaoU4yYRH+NKbwaaXI+n02SA6uAgQnKUm8lVO4=;
-	b=sv8i7crxRjNIbmBImZmY0W/YlLhrnQYfrhkno/wEfB6GuT6rEXYgDuKxzXrqZIj1Va
-	bVe9oGi9m7beLiiRSTZy/ezgMQyKLMas3QG7Xsl4KrhFEkMDBIXCYrxlfhl5Yoziub17
-	9eDYKNfqjA3iZoQVwalNoOo2qwIoQtZF1F9yk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=Zm6HaQxCUaXw0SorR9fIpC336dpoPzmkpA5DsCUFPOArheppe7iVGSofV3d3Yr70ls
-	4DF1PfgDD6tmXrwiMUSUvyHu6l35h4DAc+uaIxGeq7WXQLURojLf6kL0MqJB63Wp7ka7
-	6mhC/hfKOH7Cb1j6xIwP4tNN90ycYog7seWSc=
-MIME-Version: 1.0
-Received: by 10.110.43.18 with SMTP id q18mr4173209tiq.21.1237047383296; Sat, 
-	14 Mar 2009 09:16:23 -0700 (PDT)
-Date: Sun, 15 Mar 2009 00:16:23 +0800
-Message-ID: <ca0f59980903140916i62deb797va96a7b0caee098d7@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1LiWsF-0003RD-UW
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:16 -0400
+Received: from [199.232.76.173] (port=53362 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LiWsF-0003R3-O1
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:11 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:29955)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LiWsF-00066c-C5
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:11 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1LiWsA-0000tP-GA
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 12:38:06 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LiWjX-0003MK-T1
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:29:12 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LiWs1-0003eS-Iu
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:37:57 +0100
+Date: Sat, 14 Mar 2009 17:37:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485f07c0cda0d93046516897f
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Bug fix for ext2.c
+Message-ID: <20090314163757.GA13991@thorin>
+References: <ca0f59980903140916i62deb797va96a7b0caee098d7@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980903140916i62deb797va96a7b0caee098d7@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Bug fix for ext2.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,46 +55,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Mar 2009 16:16:32 -0000
+X-List-Received-Date: Sat, 14 Mar 2009 16:38:17 -0000
 
---001485f07c0cda0d93046516897f
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Sun, Mar 15, 2009 at 12:16:23AM +0800, Bean wrote:
+> Hi,
+> 
+> I've discovered a bug in ext2.c, inside grub_ext2_mount. The mount
+> function must return GRUB_ERR_BAD_FS if something goes wrong, because
+> grub_fs_probe would stop as soon as it sees a non-GRUB_ERR_BAD_FS
+> error, thus preventing other fs driver from detecting the correct fs
+> type. This patch fixes the problem.
 
-Hi,
+I think current behaviour is correct.  If a failure is triggered by
+grub_disk_read(), from grub_fs_probe perspective it means something is
+fucked up other than just "this is not the FS we're looking for", so it
+should be aware of the difference.
 
-I've discovered a bug in ext2.c, inside grub_ext2_mount. The mount
-function must return GRUB_ERR_BAD_FS if something goes wrong, because
-grub_fs_probe would stop as soon as it sees a non-GRUB_ERR_BAD_FS
-error, thus preventing other fs driver from detecting the correct fs
-type. This patch fixes the problem.
+Or is grub_ext2_read_inode() failure the one that's causing trouble for
+you?
 
 -- 
-Bean
+Robert Millan
 
---001485f07c0cda0d93046516897f
-Content-Type: application/octet-stream; name="ext2.diff"
-Content-Disposition: attachment; filename="ext2.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fsai1v1p0
-
-ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCBhYzA3NTdlLi5hYWQxMzg0
-IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC01NDgsMTcgKzU0OCwx
-NCBAQCBncnViX2V4dDJfbW91bnQgKGdydWJfZGlza190IGRpc2spCiAKICAgLyogTWFrZSBzdXJl
-IHRoaXMgaXMgYW4gZXh0MiBmaWxlc3lzdGVtLiAgKi8KICAgaWYgKGdydWJfbGVfdG9fY3B1MTYg
-KGRhdGEtPnNibG9jay5tYWdpYykgIT0gRVhUMl9NQUdJQykKLSAgICB7Ci0gICAgICBncnViX2Vy
-cm9yIChHUlVCX0VSUl9CQURfRlMsICJub3QgYW4gZXh0MiBmaWxlc3lzdGVtIik7Ci0gICAgICBn
-b3RvIGZhaWw7Ci0gICAgfQorICAgIGdvdG8gZmFpbDsKICAgCiAgIC8qIENoZWNrIHRoZSBGUyBk
-b2Vzbid0IGhhdmUgZmVhdHVyZSBiaXRzIGVuYWJsZWQgdGhhdCB3ZSBkb24ndCBzdXBwb3J0LiAq
-LwogICBpZiAoZ3J1Yl9sZV90b19jcHUzMiAoZGF0YS0+c2Jsb2NrLmZlYXR1cmVfaW5jb21wYXQp
-CiAgICAgICAgICYgfihFWFQyX0RSSVZFUl9TVVBQT1JURURfSU5DT01QQVQgfCBFWFQyX0RSSVZF
-Ul9JR05PUkVEX0lOQ09NUEFUKSkKICAgICB7CiAgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9C
-QURfRlMsICJmaWxlc3lzdGVtIGhhcyB1bnN1cHBvcnRlZCBpbmNvbXBhdGlibGUgZmVhdHVyZXMi
-KTsKLSAgICAgIGdvdG8gZmFpbDsKKyAgICAgIGdvdG8gZmFpbF8xOwogICAgIH0KICAgICAKICAg
-CkBAIC01NzYsNyArNTczLDEwIEBAIGdydWJfZXh0Ml9tb3VudCAoZ3J1Yl9kaXNrX3QgZGlzaykK
-ICAgCiAgIHJldHVybiBkYXRhOwogCi0gZmFpbDoKK2ZhaWw6CisgIGdydWJfZXJyb3IgKEdSVUJf
-RVJSX0JBRF9GUywgIm5vdCBhbiBleHQyIGZpbGVzeXN0ZW0iKTsKKyAKK2ZhaWxfMToKICAgZ3J1
-Yl9mcmVlIChkYXRhKTsKICAgcmV0dXJuIDA7CiB9Cg==
---001485f07c0cda0d93046516897f--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
