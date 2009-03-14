@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LiZVs-0005ba-7y
-	for mharc-grub-devel@gnu.org; Sat, 14 Mar 2009 15:27:16 -0400
+	id 1Lib8E-0007Ti-AY
+	for mharc-grub-devel@gnu.org; Sat, 14 Mar 2009 17:10:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LiZVo-0005Z3-Tk
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 15:27:13 -0400
+	id 1Lib8C-0007TQ-5R
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:10:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LiZVk-0005U9-Kv
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 15:27:12 -0400
-Received: from [199.232.76.173] (port=56216 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LiZVk-0005U0-Hk
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 15:27:08 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:28073)
+	id 1Lib89-0007T9-TI
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:10:54 -0400
+Received: from [199.232.76.173] (port=50906 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lib89-0007Sz-LC
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:10:53 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:57079 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LiZVj-0000Ts-LT
-	for grub-devel@gnu.org; Sat, 14 Mar 2009 15:27:08 -0400
-Received: by ti-out-0910.google.com with SMTP id j3so540679tid.10
-	for <grub-devel@gnu.org>; Sat, 14 Mar 2009 12:27:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=/Sj81gc1c0S36w0DMDZoocgYwW/5V34yO3FDHLmawtY=;
-	b=DF6hd1x4/IjCGKr9W/1uHYx3zMbTh7yoPt7D8tcvnzxJ8KuhnXiyEgk2ZgtT//4wcD
-	6f7/g9RCPM4CSb3M8ZQ7EgPm+a1nXLyevw5dYlhfqWMzC8hleFp+ySRiaMMUdjyML43j
-	cle6J0P/ZXTvXIyI7ALKqfUet0p470sx3mr5o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=XiTzCayprj4KZHzkhQEniLr0fcJ0in4ulLchxVYYPV7okyASKxvIi5UBwUfKmSnl+G
-	3IXBmvwyb1xjR728yktW3n6hCf1GsY7VbsBfDTvVC8I2BdGareBtFfUaGVFnpGnGl8GU
-	arJ5emUENOTXOZJNTnerZl7F85r5f9gOiyqoo=
-MIME-Version: 1.0
-Received: by 10.110.43.20 with SMTP id q20mr4383513tiq.33.1237058825969; Sat, 
-	14 Mar 2009 12:27:05 -0700 (PDT)
-Date: Sun, 15 Mar 2009 03:27:05 +0800
-Message-ID: <ca0f59980903141227x2c6172g47a2f712af563cbc@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <okuji@enbug.org>) id 1Lib89-00089V-8v
+	for grub-devel@gnu.org; Sat, 14 Mar 2009 17:10:53 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id D9C523D9EF
+	for <grub-devel@gnu.org>; Sat, 14 Mar 2009 22:10:46 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485ec1020e361ac04651933b5
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] patch to compile grub2 in msys/mingw environment
+Date: Sun, 15 Mar 2009 06:10:40 +0900
+User-Agent: KMail/1.9.10
+References: <49A50DA2.20604@netsyncro.com>
+	<200903132050.12393.okuji@enbug.org> <49BA5037.60007@gmail.com>
+In-Reply-To: <49BA5037.60007@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200903150610.40823.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Migrating to GRUB 2 in Debian (Re: Interesting GSoC project
+	ideas for 09)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,92 +46,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Mar 2009 19:27:13 -0000
+X-List-Received-Date: Sat, 14 Mar 2009 21:10:56 -0000
 
---001485ec1020e361ac04651933b5
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Friday 13 March 2009 21:23:19 phcoder wrote:
+> Look at load_env/save_env commands and grub-editenv util
 
-Hi,
+Thanks. Now I really regret that I didn't find those additions earlier.
 
-There are three issue related to msys/mingw environment.
+I do not like this implementation for the following reasons:
 
-1, no nanosleep in mingw, although, the windows API Sleep support millisecond.
+- The saved file is not plain text, unlike GRUB Legacy. This is a bad choice. 
+Please let me know the reason why it must be binary, if any.
 
-2, Use stat on device like //./PHYSICALDRIVE0 would fail. It should
-use utility function grub_util_get_disk_size in read_device_map.
+- The command names are ugly. Why didn't anybody follow Pavel's advise 
+using "env"?
 
-3, The ln command in msys can't handle symbol link properly, which
-causes AC_CONFIG_LINKS to fail. This patch add new test
-grub_CHECK_LINK_DIR, which is used to decide whether to call
-AC_CONFIG_LINKS or copy directory itself.
+- The utility name is also ugly. I like Pavel's suggestion "grub-env".
 
-2009-03-14  Bean  <bean123ch@gmail.com>
+If nobody stops me, I will rewrite it in one week, without caring about 
+backward compatibility.
 
-	* util/hostdisk.c (read_device_map): Use grub_util_get_disk_size to
-	instead of stat in mingw environment.
+Regards,
+Okuji
 
-	* util/misc.c (grub_millisleep): New function in environment.
+>
+> Yoshinori K. Okuji wrote:
+> > On Thursday 05 March 2009 05:59:52 Robert Millan wrote:
+> >> We don't need a complete match of all the GRUB Legacy features in order
+> >> to migrate.  The things I identified as needed for migration in Debian
+> >> are listed here:
+> >>
+> >>   http://wiki.debian.org/GrubTransition
+> >>
+> >> I think Xen is fixed now though (someone can confirm?).  For grub-reboot
+> >> / savedefault almost all the pieces are there already (thanks to bean).
+> >>
+> >> For lock / password we need to agree on whether the proposed approach is
+> >> acceptable, or otherwise what needs to be done.
+> >
+> > I have the same regression problem as Debian, personally. The
+> > password-based security feature is not quite important for me, but
+> > savedefault / fallback are critical to use GRUB in a remote environment
+> > (to upgrade / replace a kernel safely).
+> >
+> > So, I am ready for spending time to review any patch about this. Could
+> > you pinpoint where the "proposed approach" is?
+> >
+> > Regards,
+> > Okuji
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
 
-	* aclocal.m4 (grub_CHECK_LINK_DIR): New function.
 
-	* configure.ac: Use grub_CHECK_LINK_DIR to determine whether to use
-	AC_CONFIG_LINKS.
-
--- 
-Bean
-
---001485ec1020e361ac04651933b5
-Content-Type: application/octet-stream; name="mingw.diff"
-Content-Disposition: attachment; filename="mingw.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fsaouvnh0
-
-ZGlmZiAtLWdpdCBhL2FjbG9jYWwubTQgYi9hY2xvY2FsLm00CmluZGV4IDFkZDVmZmIuLjNjNzJj
-YTkgMTAwNjQ0Ci0tLSBhL2FjbG9jYWwubTQKKysrIGIvYWNsb2NhbC5tNApAQCAtNDQ4LDMgKzQ0
-OCwyMSBAQCBlbHNlCiAgIEFDX01TR19SRVNVTFQoW25vXSkKIFtmaV0KIF0pCisKK2RubCBDaGVj
-ayBpZiBsbiBjYW4gaGFuZGxlIGRpcmVjdG9yaWVzIHByb3Blcmx5IChtaW5ndykuCitBQ19ERUZV
-TihncnViX0NIRUNLX0xJTktfRElSLFsKK0FDX01TR19DSEVDS0lORyhbd2hldGhlciBsbiBjYW4g
-aGFuZGxlIGRpcmVjdG9yaWVzIHByb3Blcmx5XSkKK1tta2RpciB0ZXN0ZGlyIDI+L2Rldi9udWxs
-CitjYXNlICRzcmNkaXIgaW4KK1tcXC8kXSogfCA/OltcXC9dKiApIHJlbGRpcj0kc3JjZGlyL2lu
-Y2x1ZGUvZ3J1Yi91dGlsIDs7CisgICAgKikgcmVsZGlyPS4uLyRzcmNkaXIvaW5jbHVkZS9ncnVi
-L3V0aWwgOzsKK2VzYWMKK2lmIGxuIC1zICRyZWxkaXIgdGVzdGRpci91dGlsIDI+L2Rldi9udWxs
-IDsgdGhlbl0KKyAgQUNfTVNHX1JFU1VMVChbeWVzXSkKKyAgW2xpbmtfZGlyPXllcworZWxzZQor
-ICBsaW5rX2Rpcj1ub10KKyAgQUNfTVNHX1JFU1VMVChbbm9dKQorW2ZpCitybSAtcmYgdGVzdGRp
-cl0KK10pCmRpZmYgLS1naXQgYS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKaW5kZXggMTM0
-ZTBhMy4uZDlmMTgyZCAxMDA2NDQKLS0tIGEvY29uZmlndXJlLmFjCisrKyBiL2NvbmZpZ3VyZS5h
-YwpAQCAtNDc0LDggKzQ3NCwxNyBAQCBBQ19TVUJTVChbZnJlZXR5cGVfY2ZsYWdzXSkKIEFDX1NV
-QlNUKFtmcmVldHlwZV9saWJzXSkKIAogIyBPdXRwdXQgZmlsZXMuCi1BQ19DT05GSUdfTElOS1Mo
-W2luY2x1ZGUvZ3J1Yi9jcHU6aW5jbHVkZS9ncnViLyR0YXJnZXRfY3B1CitncnViX0NIRUNLX0xJ
-TktfRElSCitpZiB0ZXN0IHgiJGxpbmtfZGlyIiA9IHh5ZXMgOyB0aGVuCisgIEFDX0NPTkZJR19M
-SU5LUyhbaW5jbHVkZS9ncnViL2NwdTppbmNsdWRlL2dydWIvJHRhcmdldF9jcHUKIAlpbmNsdWRl
-L2dydWIvbWFjaGluZTppbmNsdWRlL2dydWIvJHRhcmdldF9jcHUvJHBsYXRmb3JtXSkKK2Vsc2UK
-KyAgbWtkaXIgLXAgaW5jbHVkZS9ncnViIDI+L2Rldi9udWxsCisgIHJtIC1yZiBpbmNsdWRlL2dy
-dWIvY3B1CisgIGNwIC1ycCAkc3JjZGlyL2luY2x1ZGUvZ3J1Yi8kdGFyZ2V0X2NwdSBpbmNsdWRl
-L2dydWIvY3B1IDI+L2Rldi9udWxsCisgIHJtIC1yZiBpbmNsdWRlL2dydWIvbWFjaGluZQorICBj
-cCAtcnAgJHNyY2Rpci9pbmNsdWRlL2dydWIvJHRhcmdldF9jcHUvJHBsYXRmb3JtIGluY2x1ZGUv
-Z3J1Yi9tYWNoaW5lIDI+L2Rldi9udWxsCitmaQogQUNfQ09ORklHX0ZJTEVTKFtNYWtlZmlsZSBn
-ZW5zeW1saXN0LnNoIGdlbmtlcm5zeW1zLnNoXSkKIEFDX0NPTkZJR19GSUxFUyhbc3RhbXAtaF0s
-IFtlY2hvIHRpbWVzdGFtcCA+IHN0YW1wLWhdKQogQUNfT1VUUFVUCmRpZmYgLS1naXQgYS91dGls
-L2hvc3RkaXNrLmMgYi91dGlsL2hvc3RkaXNrLmMKaW5kZXggNjdhMTIzMy4uM2U3MzM1OSAxMDA2
-NDQKLS0tIGEvdXRpbC9ob3N0ZGlzay5jCisrKyBiL3V0aWwvaG9zdGRpc2suYwpAQCAtNTU1LDcg
-KzU1NSwxMiBAQCByZWFkX2RldmljZV9tYXAgKGNvbnN0IGNoYXIgKmRldl9tYXApCiAJZSsrOwog
-ICAgICAgKmUgPSAnXDAnOwogCisjaWZkZWYgX19NSU5HVzMyX18KKyAgICAgICh2b2lkKSBzdDsK
-KyAgICAgIGlmIChncnViX3V0aWxfZ2V0X2Rpc2tfc2l6ZSAocCkgPT0gLTFMTCkKKyNlbHNlCiAg
-ICAgICBpZiAoc3RhdCAocCwgJnN0KSA9PSAtMSkKKyNlbmRpZgkKIAl7CiAJICBmcmVlIChtYXBb
-ZHJpdmVdLmRyaXZlKTsKIAkgIG1hcFtkcml2ZV0uZHJpdmUgPSBOVUxMOwpkaWZmIC0tZ2l0IGEv
-dXRpbC9taXNjLmMgYi91dGlsL21pc2MuYwppbmRleCA4ZDdkMDgwLi40MzA1MGNlIDEwMDY0NAot
-LS0gYS91dGlsL21pc2MuYworKysgYi91dGlsL21pc2MuYwpAQCAtMzExLDYgKzMxMSw3IEBAIGdy
-dWJfZ2V0X3RpbWVfbXMgKHZvaWQpCiAgIHJldHVybiAodHYudHZfc2VjICogMTAwMCArIHR2LnR2
-X3VzZWMgLyAxMDAwKTsKIH0KIAorI2lmbmRlZiBfX01JTkdXMzJfXwogdm9pZAogZ3J1Yl9taWxs
-aXNsZWVwIChncnViX3VpbnQzMl90IG1zKQogewpAQCAtMzIwLDYgKzMyMSw3IEBAIGdydWJfbWls
-bGlzbGVlcCAoZ3J1Yl91aW50MzJfdCBtcykKICAgdHMudHZfbnNlYyA9IChtcyAlIDEwMDApICog
-MTAwMDAwMDsKICAgbmFub3NsZWVwICgmdHMsIE5VTEwpOwogfQorI2VuZGlmCiAKIHZvaWQgCiBn
-cnViX2FyY2hfc3luY19jYWNoZXMgKHZvaWQgKmFkZHJlc3MgX19hdHRyaWJ1dGVfXyAoKHVudXNl
-ZCkpLApAQCAtMzYxLDYgKzM2MywxMiBAQCB2b2lkIHNsZWVwIChpbnQgcykKICAgU2xlZXAgKHMg
-KiAxMDAwKTsKIH0KIAordm9pZAorZ3J1Yl9taWxsaXNsZWVwIChncnViX3VpbnQzMl90IG1zKQor
-eworICBTbGVlcCAobXMpOworfQorCiBncnViX2ludDY0X3QKIGdydWJfdXRpbF9nZXRfZGlza19z
-aXplIChjaGFyICpuYW1lKQogewo=
---001485ec1020e361ac04651933b5--
 
 
