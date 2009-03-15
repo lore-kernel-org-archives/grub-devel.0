@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Liz1Q-00084p-Vb
-	for mharc-grub-devel@gnu.org; Sun, 15 Mar 2009 18:41:33 -0400
+	id 1LizCD-0006AM-8g
+	for mharc-grub-devel@gnu.org; Sun, 15 Mar 2009 18:52:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Liz1P-00083N-KS
-	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:41:31 -0400
+	id 1LizCB-00067Y-Nm
+	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:52:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Liz1O-000823-NV
-	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:41:31 -0400
-Received: from [199.232.76.173] (port=50541 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Liz1O-00081x-EQ
-	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:41:30 -0400
-Received: from [74.93.104.97] (port=45691 helo=sunset.davemloft.net)
+	id 1LizCB-00067M-AJ
+	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:52:39 -0400
+Received: from [199.232.76.173] (port=34307 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LizCB-00067J-7O
+	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:52:39 -0400
+Received: from [74.93.104.97] (port=55456 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1Liz1N-0002po-W4
-	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:41:30 -0400
+	(envelope-from <davem@davemloft.net>) id 1LizCA-0003ox-OG
+	for grub-devel@gnu.org; Sun, 15 Mar 2009 18:52:38 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 74C12C8D940;
-	Sun, 15 Mar 2009 15:41:16 -0700 (PDT)
-Date: Sun, 15 Mar 2009 15:41:16 -0700 (PDT)
-Message-Id: <20090315.154116.198032129.davem@davemloft.net>
-To: grub-devel@gnu.org, rmh@aybabtu.com
+	by sunset.davemloft.net (Postfix) with ESMTP id 3D821C8D940;
+	Sun, 15 Mar 2009 15:52:26 -0700 (PDT)
+Date: Sun, 15 Mar 2009 15:52:26 -0700 (PDT)
+Message-Id: <20090315.155226.169145783.davem@davemloft.net>
+To: grub-devel@gnu.org, chaac@nic.fi
 From: David Miller <davem@davemloft.net>
-In-Reply-To: <20090315154531.GD24554@thorin>
+In-Reply-To: <49BCC8CD.7030903@nic.fi>
 References: <20090314.151417.194555320.davem@davemloft.net>
-	<20090315154531.GD24554@thorin>
+	<49BCC8CD.7030903@nic.fi>
 X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: Text/Plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Cc: 
 Subject: Re: GRUB device names wrt. ieee1275
@@ -43,56 +43,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Mar 2009 22:41:31 -0000
+X-List-Received-Date: Sun, 15 Mar 2009 22:52:39 -0000
 
-From: Robert Millan <rmh@aybabtu.com>
-Date: Sun, 15 Mar 2009 16:45:31 +0100
+From: Vesa J=E4=E4skel=E4inen <chaac@nic.fi>
+Date: Sun, 15 Mar 2009 11:22:21 +0200
 
-> It's not an absolute must that device names are unique.  You can still
-> identify partitions by their filesystem UUID or label, and in fact this
-> is what our default scripts (grub-mkconfig) do anyway.
+> David Miller wrote:
+> > The problem is two fold:
+> > =
 
-Things like UUID and labels are not an option for the 512-byte
-boot block where I have to know the exact OBP path of the boot
-device, and this is what the GRUB kernel fetches from the
-'bootpath' environment variable to compose the root device
-and path.
+> > 1) "," characters can appear anywhere in an openfirmware path
+> >    name.  For example my workstations disk is:
+> > =
 
-So the point is that we need this information anyways.
+> > 	/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@0
+> > =
 
-> Making GRUB specify partitions differently depending on the platform we're
-> on seems troublesome, specially if we end up with such long an ugly names.
+> >    There are no quick workarounds for this.  For example, even if w=
+e
+> >    can change the partition fetching code in GRUB to use "strrchr()=
+"
+> >    instead of "strchr()" in kern/disk.c:grub_disk_open() it will
+> >    still think the above path has partition ",600000" or something
+> >    silly like that.
+> =
 
-If there are commas in the openfirmware paths, which there are,
-there are only two ways to resolve the conflict between how
-GRUB uses comma characters (to delimit partition specifications)
-and how the firmware uses them:
+> Actually related question here is that how do you specify similar dev=
+ice
+> paths in x86? Now that there is pci support and some kinda usb suppor=
+t
+> it could be good idea to specify exact device somehow in some use cas=
+es.
 
-1) My suggestion, which is to use ":" on openfirmware platforms.
-   To me this is the best because people using openfirmware
-   platforms are familiar with this syntax.  We gain nothing by
-   giving them something else to learn, on top of openfirmware
-   path naming, just for the sake of GRUB.
+I have no idea, it has to be something very similar.
 
-2) Munge the openfirmware path back and forth, for example changing
-   the openfirmware "," characters into something else.
+My suspicion is that they've been purely using device aliases which
+elides the whole "commas in the path" issue.
 
-   We'd need to do this back and forth, as device paths go in and
-   out of GRUB's realm.  I don't really think that is maintainable.
+> > 2) Disks can have multiple comma seperated components especially
+> >    on SCSI in OF path names.  For example a disk on target 2,
+> >    lun 3, would have final path component "disk@2,3"
+> > =
 
-> If we really need this, can't we just assign names dynamically like
-> hd0, hd1, etc, and keep a memory structure that matches them with the
-> actual OFW device?
+> >    And currently that ",3" would look like a parition specification=
 
-I need the fully expanded path for things like the boot block
-anyways.  Here is the devicemap file on my workstation:
+> >    to GRUB.
+> > =
 
-(/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@0)        /dev/sda
-(/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@1)        /dev/sdb
+> > Therefore, I would suggest that we adopt the openfirmware partition=
 
-And that looks just fine to me.
+> > specification of ":" on GRUB for ieee1275 platforms.
+> > =
 
-We could enhance this (and I planned on implementing this) by
-using the shorter devalias names which match the above paths.
+> > Then we just have a machine specific path seperator, defined in
+> > some <grub/machine/foo.h> header file and the kernel/disk.c code
+> > and elsewhere use the macro instead of ","
+> > =
+
+> > Any objections?
+> =
+
+> So you propose following:
+> =
+
+> (/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@0:1)
+> (/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@0:a,1)
+> =
+
+> ( $FW_DISK_NAME + ':' + $GRUB_PARTITION_SCHEME )
+
+I'm proposing purely ":a" instead of how grub currently says ",1".
+
+There is work some folks are doing on EFI support for openfirmware.
+One consequence of that is that you have to support more partitions
+than 'a' - 'z' can represent, and the encoding there would be to
+use decimal numbers for partitions larger than 25 so it would be
+":26", ":27", etc.
+
+> Lets try couple of examples:
+> =
+
+> 1. (hd0) =3D> a-d) device alias 'hd0', no partition
+> =
+
+> 2. (hd0,1) =3D> a-d) device alias 'hd0', partition '1'
+> =
+
+> 3. (hd0:1) =3D>
+>   a) device alias 'hd0:1', no partition
+>   b) device alias 'hd0:1', no partition
+>   c) device alias 'hd0', partition '1'
+>   d) device alias 'hd0:1', no partition
+
+This is not what I'm proposing at all.
+
+On openfirmware platforms (only) what you would call
+"hd0,1" would become "$(OPENFIRMWARE_PATH_OR_DEVALIAS):a"
+
+So we'd have things like:
+
+	disk:a	/* openfirmware devalias */
+	disk1:a	/* openfirmware devalias */
+	/pci@1e,600000/pci@0/pci@9/pci@0/scsi@1/disk@0:a /* full path */
+
+etc.
+
+There is no confusion here, ":" always means the path has ended
+and we are about to see a partition specifier.
+
+Lack of ":" means whole-disk.
 
 
