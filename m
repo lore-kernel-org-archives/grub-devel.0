@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LjsoS-0003LG-46
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 06:15:52 -0400
+	id 1LjsrQ-00041L-H3
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 06:18:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LjsoQ-0003JF-Ee
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:15:50 -0400
+	id 1LjsrP-00041E-4Y
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:18:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LjsoL-0003FF-Ln
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:15:49 -0400
-Received: from [199.232.76.173] (port=45775 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LjsoL-0003FB-GQ
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:15:45 -0400
-Received: from aybabtu.com ([69.60.117.155]:40066)
+	id 1LjsrK-00040Z-Kb
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:18:54 -0400
+Received: from [199.232.76.173] (port=56836 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LjsrK-00040W-GN
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:18:50 -0400
+Received: from aybabtu.com ([69.60.117.155]:41284)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LjsoL-0004JG-4v
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:15:45 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LjsrK-0004i7-5w
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:18:50 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LjsfQ-0008Mf-NK
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:06:33 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LjsiP-0008N6-9W
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:09:38 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LjsoI-0005Fx-D2
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:15:42 +0100
-Date: Wed, 18 Mar 2009 11:15:42 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1LjsrG-0005Gu-Ub
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:18:46 +0100
+Date: Wed, 18 Mar 2009 11:18:46 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090318101542.GC20072@thorin>
-References: <ca0f59980903141227x2c6172g47a2f712af563cbc@mail.gmail.com>
-	<20090315154002.GC24554@thorin>
-	<ca0f59980903162254me9f2ac7v8bef8f6070cea1c@mail.gmail.com>
+Message-ID: <20090318101846.GD20072@thorin>
+References: <20090314.151417.194555320.davem@davemloft.net>
+	<20090315154531.GD24554@thorin>
+	<20090315.154116.198032129.davem@davemloft.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980903162254me9f2ac7v8bef8f6070cea1c@mail.gmail.com>
+In-Reply-To: <20090315.154116.198032129.davem@davemloft.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] patch to compile grub2 in msys/mingw environment
+Subject: Re: GRUB device names wrt. ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +52,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2009 10:15:50 -0000
+X-List-Received-Date: Wed, 18 Mar 2009 10:18:55 -0000
 
-On Tue, Mar 17, 2009 at 01:54:22PM +0800, Bean wrote:
-> >
-> > It seems you defined the mingw32 version of grub_millisleep unconditionally.
+On Sun, Mar 15, 2009 at 03:41:16PM -0700, David Miller wrote:
+> From: Robert Millan <rmh@aybabtu.com>
+> Date: Sun, 15 Mar 2009 16:45:31 +0100
 > 
-> Hi,
+> > It's not an absolute must that device names are unique.  You can still
+> > identify partitions by their filesystem UUID or label, and in fact this
+> > is what our default scripts (grub-mkconfig) do anyway.
 > 
-> Are you suggesting adding some test in configure.ac ? Although
-> grub_millisleep for mingw32 uses Windows API Sleep, I guess it's safe
-> to assume it's present.
+> Things like UUID and labels are not an option for the 512-byte
+> boot block where I have to know the exact OBP path of the boot
+> device, and this is what the GRUB kernel fetches from the
+> 'bootpath' environment variable to compose the root device
+> and path.
 
-I just meant that when __MINGW32__ is not defined, the function is implemented
-twice:
-
-> +#ifndef __MINGW32__
->  void
->  grub_millisleep (grub_uint32_t ms)
->  {
-> @@ -320,6 +321,7 @@ grub_millisleep (grub_uint32_t ms)
->    ts.tv_nsec = (ms % 1000) * 1000000;
->    nanosleep (&ts, NULL);
->  }
-> +#endif
-> 
->  void
->  grub_arch_sync_caches (void *address __attribute__ ((unused)),
-> @@ -361,6 +363,12 @@ void sleep (int s)
->    Sleep (s * 1000);
->  }
-> 
-> +void
-> +grub_millisleep (grub_uint32_t ms)
-> +{
-> +  Sleep (ms);
-> +}
-> +
-
-why not put them together anyway?  Like #ifdef __MINGW32__ ... #else ... #endif
+What 512-byte boot block?
 
 -- 
 Robert Millan
