@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LjvnG-0005Oe-0F
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 09:26:50 -0400
+	id 1Ljvz5-0001U6-4T
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 09:39:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LjvnE-0005NY-1K
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:26:48 -0400
+	id 1Ljvz3-0001Tt-SM
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:39:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ljvn9-0005Lu-DX
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:26:47 -0400
-Received: from [199.232.76.173] (port=36529 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ljvn8-0005Lo-SO
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:26:42 -0400
-Received: from mail-bw0-f167.google.com ([209.85.218.167]:60203)
+	id 1Ljvyz-0001TY-3O
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:39:01 -0400
+Received: from [199.232.76.173] (port=33811 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ljvyz-0001TV-04
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:38:57 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:57598)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Ljvn8-0003OZ-AI
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:26:42 -0400
-Received: by bwz11 with SMTP id 11so44305bwz.42
-	for <grub-devel@gnu.org>; Wed, 18 Mar 2009 06:26:40 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Ljvyy-00056T-0Z
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 09:38:56 -0400
+Received: by fxm10 with SMTP id 10so49769fxm.42
+	for <grub-devel@gnu.org>; Wed, 18 Mar 2009 06:38:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=a+x+65zyr8GapP7CmeNz1sFzxJUcE1+7OmNQDG514Bo=;
-	b=K0bQmx9ngFnccN0Fx8Voz9kU0Ud3CUMAoN75zo6Hqz9rYWtMUHk99JrKfmRm6P4XzK
-	OCQ+9WCkCsN1SpqN5sv9UGLJj1jERf8JAdrn4VIkHYU1M+KK6RHgkMjMG+Yz6ViWTzep
-	rNvY2JosVmo+auyHzeYXKlpqjTFf8zfMFizgQ=
+	:content-type:content-transfer-encoding;
+	bh=wWa8P4q5NpULUJvPeQbwD4Vp2kPHpnUaNnt61VZllnY=;
+	b=Jbt4vOq49bnNNAWHM3XE7Nv6ziXNgGC/iAk3ueb8wLbITX/dbkaSQ/TjnNrcTh8/Xf
+	cRXp/1SugfR/wbsalEs3sBXqu1Gnpw2mvSoyNgru+VlmMBy8nHRuTJj4lswJACRKLzvv
+	oD8ruYLKq/Yp3Aksfw+dP0MkFvzz3MrnvY/wQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=nVrxlgzFhIqy81ohnDbp0v4pEgVHxea93PkDLJpvTxvHwDY1HZqbYh4pT31lU9VC41
-	xDqFkdJb6Xx0lig6jgbK6GwPR58MaV6MdoeEoDIS/XIf2Qw9ZiKYI/A027CPO3LUkMWE
-	wlw3aW3NrEr8+e2E6xvTtO68/Um/wYIdSvpF4=
-Received: by 10.223.108.15 with SMTP id d15mr1017661fap.62.1237382800639;
-	Wed, 18 Mar 2009 06:26:40 -0700 (PDT)
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=Lgnq2YPKIS7zK3ruSdnpRSf5+VANEz7ZPxYwWksN/J8I50x3goKDOMqZk8zU3L3Ea+
+	4pOcjZcjJzJKaJzvA/Wu+uO75P4s54v98MdAirc2ZS8+5nhbaEO5ygxTNGaAEWkBJ6Jv
+	A2uYlAyUDQ3U7aXyAvQ9y5msGElXoPf4T/3jc=
+Received: by 10.223.107.76 with SMTP id a12mr1043704fap.29.1237383530259;
+	Wed, 18 Mar 2009 06:38:50 -0700 (PDT)
 Received: from ?82.130.79.102? (ifw-public-dock-102-dhcp.ethz.ch
 	[82.130.79.102])
-	by mx.google.com with ESMTPS id f31sm199222fkf.35.2009.03.18.06.26.39
-	(version=SSLv3 cipher=RC4-MD5); Wed, 18 Mar 2009 06:26:39 -0700 (PDT)
-Message-ID: <49C0F690.7060305@gmail.com>
-Date: Wed, 18 Mar 2009 14:26:40 +0100
+	by mx.google.com with ESMTPS id y15sm220433fkd.32.2009.03.18.06.38.49
+	(version=SSLv3 cipher=RC4-MD5); Wed, 18 Mar 2009 06:38:49 -0700 (PDT)
+Message-ID: <49C0F96A.5080807@gmail.com>
+Date: Wed, 18 Mar 2009 14:38:50 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49B82B65.3080506@gmail.com>
-	<20090313191442.GC17068@thorin>	<49BAC506.2030006@gmail.com>	<20090313.134505.185970759.davem@davemloft.net>	<49BAC797.9010200@gmail.com>
-	<20090318101227.GB20072@thorin>
-In-Reply-To: <20090318101227.GB20072@thorin>
-Content-Type: multipart/mixed; boundary="------------040303040005000707010601"
+References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
+	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
+In-Reply-To: <fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: ELF bugfixes
+Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,108 +61,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2009 13:26:48 -0000
+X-List-Received-Date: Wed, 18 Mar 2009 13:39:02 -0000
 
-This is a multi-part message in MIME format.
---------------040303040005000707010601
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+It isn't done yet but I'm working on it. You can be tester if you're 
+interested
+uzer cheg wrote:
+> Dear all,
+> 
+> I'm trying to run Xen Dom0 kernel on my Xserve.
+> As I see I need Grub's entry like this:
+> 
+> menuentry "Xen 3.3 unstable -i386
+> {
+>   search --set /boot/xen-3.3.gz
+>   multiboot /boot/xen-3.3.gz
+>   module /boot/vmlinuz-2.6.29-rc8-tip root=LABEL=/ ro console=tty0
+>   module /boot/initrd-2.6.29-rc8-tip.img
+> }
+> 
+> I just downloaded from svn latest grub2 (revision 2032) and tried to build it.
+> # cd grub2
+> # ./configure --with-platform=efi --target=i386
+> # make
+> # ./grub-mkimage -d . -o grub.efi apple appleldr boot cat chain
+> configfile cpio date ext2 echo fat gpt help hexdump hfs hfsplus
+> iso9660 linux ls normal pc reboot reiserfs scsi search sleep xfs
+> multiboot module
+> 
+> I got error message
+> # grub-mkimage: error: cannot stat ./multiboot.mod
+> 
+> I think that make did not build multiboot.mod for efi.
+> Help me please.
+> Tell me please how to enable multiboot and module support in efi grub2?
+> 
+> Thank you in advance.
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Robert Millan wrote:
-> On Fri, Mar 13, 2009 at 09:52:39PM +0100, phcoder wrote:
->> -  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_vaddr;
->> +  for (i = 0; i < ehdr->e_phnum; i++)
->> +    if (phdr(i)->p_vaddr <= ehdr->e_entry 
->> +	&& phdr(i)->p_vaddr + phdr(i)->p_memsz > ehdr->e_entry)
->> +      grub_multiboot_payload_entry_offset = (ehdr->e_entry - phdr(i)->p_vaddr)
->> +	+ (phdr(i)->p_paddr  - phdr(lowest_segment)->p_paddr);
-> 
-> You need to handle the case in which grub_multiboot_payload_entry_offset is left
-> uninitialized (it needs to be initialized each time the multiboot command is
-> run, not just when the module is loaded).
-> 
-module? actually it's when loading image. Perhaps you mean that 
-additional error check is necessary
 
 -- 
 
 Regards
 Vladimir 'phcoder' Serbinenko
-
---------------040303040005000707010601
-Content-Type: text/x-diff;
- name="elf.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="elf.diff"
-
-diff --git a/loader/i386/multiboot_elfxx.c b/loader/i386/multiboot_elfxx.c
-index 801800c..706d44d 100644
---- a/loader/i386/multiboot_elfxx.c
-+++ b/loader/i386/multiboot_elfxx.c
-@@ -49,7 +49,7 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, void *buffer)
- {
-   Elf_Ehdr *ehdr = (Elf_Ehdr *) buffer;
-   char *phdr_base;
--  int lowest_segment = 0, highest_segment = 0;
-+  int lowest_segment = -1, highest_segment = -1;
-   int i;
- 
-   if (ehdr->e_ident[EI_CLASS] != ELFCLASSXX)
-@@ -83,11 +83,18 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, void *buffer)
-   for (i = 0; i < ehdr->e_phnum; i++)
-     if (phdr(i)->p_type == PT_LOAD && phdr(i)->p_filesz != 0)
-       {
--	if (phdr(i)->p_paddr < phdr(lowest_segment)->p_paddr)
-+	/* Beware that segment 0 isn't necessarily loadable */
-+	if (lowest_segment == -1 
-+	    || phdr(i)->p_paddr < phdr(lowest_segment)->p_paddr)
- 	  lowest_segment = i;
--	if (phdr(i)->p_paddr > phdr(highest_segment)->p_paddr)
-+	if (highest_segment == -1
-+	    || phdr(i)->p_paddr > phdr(highest_segment)->p_paddr)
- 	  highest_segment = i;
-       }
-+
-+  if (lowest_segment == -1)
-+    return grub_error (GRUB_ERR_BAD_OS, "ELF contains no loadable segments");
-+
-   code_size = (phdr(highest_segment)->p_paddr + phdr(highest_segment)->p_memsz) - phdr(lowest_segment)->p_paddr;
-   grub_multiboot_payload_dest = phdr(lowest_segment)->p_paddr;
- 
-@@ -105,8 +112,8 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, void *buffer)
-         {
- 	  char *load_this_module_at = (char *) (grub_multiboot_payload_orig + (long) (phdr(i)->p_paddr - phdr(lowest_segment)->p_paddr));
- 
--	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx\n",
--			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz);
-+	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
-+			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
- 
- 	  if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
- 	      == (grub_off_t) -1)
-@@ -124,11 +131,18 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, void *buffer)
-         }
-     }
- 
--  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_vaddr;
-+  for (i = 0; i < ehdr->e_phnum; i++)
-+    if (phdr(i)->p_vaddr <= ehdr->e_entry 
-+	&& phdr(i)->p_vaddr + phdr(i)->p_memsz > ehdr->e_entry)
-+      {
-+	grub_multiboot_payload_entry_offset = (ehdr->e_entry - phdr(i)->p_vaddr)
-+	  + (phdr(i)->p_paddr  - phdr(lowest_segment)->p_paddr);
-+	return grub_errno;
-+      }
- 
- #undef phdr
- 
--  return grub_errno;
-+  return grub_error (GRUB_ERR_BAD_OS, "entry point isn't in a segment");
- }
- 
- #undef XX
-
---------------040303040005000707010601--
 
 
