@@ -1,54 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ljcsp-0000l3-5n
-	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2009 13:15:19 -0400
+	id 1LjsiU-0001la-PY
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 06:09:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ljcsn-0000jG-08
-	for grub-devel@gnu.org; Tue, 17 Mar 2009 13:15:17 -0400
+	id 1LjsiT-0001lB-Nr
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:09:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ljcsi-0000fd-1Y
-	for grub-devel@gnu.org; Tue, 17 Mar 2009 13:15:16 -0400
-Received: from [199.232.76.173] (port=59170 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ljcsh-0000fW-S3
-	for grub-devel@gnu.org; Tue, 17 Mar 2009 13:15:11 -0400
-Received: from mail-bw0-f167.google.com ([209.85.218.167]:48658)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Ljcsh-0003Nb-Ax
-	for grub-devel@gnu.org; Tue, 17 Mar 2009 13:15:11 -0400
-Received: by bwz11 with SMTP id 11so160328bwz.42
-	for <grub-devel@gnu.org>; Tue, 17 Mar 2009 10:15:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=qJ1fjg3RChaqKy1U4MmtTQcDqI9zjT7tTXyjQGvcjls=;
-	b=U9b1isLqJihsTr4Y/b4z4zwjLCqmymYVMrsq/BS48k7kAgJaJ1E3pRPLSe8AFUcea7
-	nNNBZmZhkpNVqzW8DH8yHGop6DC+5tMpz+oDKcQ//5YNQjNl15qX7KQnC205DbeXSol+
-	RaoQ+JKn3dStzHZRgRxV7e42T1pcUrYVDS0M0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=AnixuB2fspdXqU9MFrLEX8nAcFyPMfO7cqT3XXg/j/xdAE1il/LWrWFkE5vwiu9/cO
-	d16PpsKWTKjXEH/MNI0Jqf1QYc0BOoaLfBKu0gvHA8Xdwm1SLkwCbJQVzEFAZMbekH3X
-	qjSi2Ro7i/5JhsxUy3EjidOP2kVmpoHLjQvhg=
-Received: by 10.103.226.20 with SMTP id d20mr125475mur.8.1237310109775;
-	Tue, 17 Mar 2009 10:15:09 -0700 (PDT)
-Received: from ?129.132.210.12? (vpn-global-dhcp3-012.ethz.ch [129.132.210.12])
-	by mx.google.com with ESMTPS id j6sm13315524mue.4.2009.03.17.10.15.09
-	(version=SSLv3 cipher=RC4-MD5); Tue, 17 Mar 2009 10:15:09 -0700 (PDT)
-Message-ID: <49BFDA9D.7000304@gmail.com>
-Date: Tue, 17 Mar 2009 18:15:09 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
+	id 1LjsiO-0001iQ-Jn
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:09:40 -0400
+Received: from [199.232.76.173] (port=60353 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LjsiO-0001iG-Do
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:09:36 -0400
+Received: from aybabtu.com ([69.60.117.155]:60194)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LjsiN-0003RJ-Us
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:09:36 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LjsZT-0008M1-Bg
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:00:23 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LjsiL-0005EF-13
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:09:33 +0100
+Date: Wed, 18 Mar 2009 11:09:33 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090318100933.GA20072@thorin>
+References: <affa79920808171058s2eee060cub12928ea33b50d82@mail.gmail.com>
+	<affa79920808172222j1dd7565bmdcdec43e988e723e@mail.gmail.com>
+	<affa79920808220526w8727609x7d5a5e2d62fe431b@mail.gmail.com>
+	<affa79920903120149i381f13a6m3131283e0f9b2506@mail.gmail.com>
+	<20090313192016.GD17068@thorin>
+	<affa79920903161138o580c3216h617cf2666f4df7b7@mail.gmail.com>
 MIME-Version: 1.0
-To: liu Aleaxander <aleaxander@gmail.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <b741c2440903171013t46e69f82rd8a592718842b4f2@mail.gmail.com>
-In-Reply-To: <b741c2440903171013t46e69f82rd8a592718842b4f2@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: Re: When will GSoC 2009 Ideas for GRUB be published?
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <affa79920903161138o580c3216h617cf2666f4df7b7@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: precision formatting in grub_printf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,35 +55,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Mar 2009 17:15:17 -0000
+X-List-Received-Date: Wed, 18 Mar 2009 10:09:41 -0000
 
-As I said before don't see my pages as a reference. But probably the 
-amount of work needed for both features together is still too small for 
-GSoC. That's why it's in section "Probably not suitable for GSoC"
-liu Aleaxander wrote:
-> Thank you very much.
+On Tue, Mar 17, 2009 at 12:08:25AM +0530, Deepak Vankadaru wrote:
+> Hi,
 > 
-> /*******
->  Scripts:
+> There was a redundant piece of code in the diff file I sent earlier. I have
+> removed it and prepared another patch file. I am attaching the same. Please
+> use this one instead.
 > 
->    - Finish scripting engine, loops, functions, pipes,... Scripting engine
->    is still incomplete
->    - Runtime autoconfig. It scans all the drives and creates a list of
->    detected OSes in grub2. Very useful for demonstrations and recovery.
+> Following is the changelog.
 > 
-> *******/
-> is that just one idea with two task or two ideas? I'm sorry to bother you
-> for the simple or silly question, but as you can see, I'm very eager to
-> participate in this year's GRUB-GSoC! So, I'll try every job I can try and I
-> can do!
+> Changelog:
+> 2008-08-17  Deepak Vankadaru  <deepak.vankadaru@gmail.com>
 > 
-> Thanks again!
+>        Support for precision formatting in grub_printf
 > 
+>        * kern/misc.c: modified grub_vsprintf to parse and handle precision
+> formatting
 
+Thanks.  Please could you provide this in unified diff format? (diff -u)
 
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
