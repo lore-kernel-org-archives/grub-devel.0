@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LjxE1-0000SG-0i
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 10:58:33 -0400
+	id 1LjzyX-0003cT-Jv
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 13:54:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LjxE0-0000Rz-1q
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 10:58:32 -0400
+	id 1LjzyV-0003cM-IW
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 13:54:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LjxDv-0000QC-8s
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 10:58:31 -0400
-Received: from [199.232.76.173] (port=40851 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LjxDv-0000Q9-5O
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 10:58:27 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:35164)
+	id 1LjzyQ-0003c8-5G
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 13:54:42 -0400
+Received: from [199.232.76.173] (port=37656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LjzyP-0003c5-VS
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 13:54:38 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:51201)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LjxDu-0007ZQ-Oj
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 10:58:26 -0400
-Received: by fxm10 with SMTP id 10so81440fxm.42
-	for <grub-devel@gnu.org>; Wed, 18 Mar 2009 07:58:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=fh+NNzqN1iAZfGYCZ6zEzA7alnORbEQL0bINr9zMtgY=;
-	b=Tg8ThHzZB1apSleCPyUcd1zTCY7lMwdrf1ehzpUw1kAKq2yU+J6DnW1bUTElfEMpI5
-	4peDrzRUnYVa3JcCDf+zzOjY7qpn49ZqIATUV1j3sc0ecPO8xR6F/OSPwV9IVG7pugfE
-	hCA7Fuf6+/j2WrD6OxP6DzVoVXzvfmJbE2SIU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=i82uE+omj7jOZb20U+JFs+69mBVwJbC1r/Iq5sBpDaWZwBt7LLZGDubsSnl1rBKSUe
-	TB20AlS/cqFQcLmj6KRusiZaCxPSRq/2JSDb75wTnVF76nM82clKXL1TiBHVpKIV0FEY
-	pjeoTRX7ha5/YuiJOdYbymH6eRDBvmEJ15wYs=
-Received: by 10.103.212.2 with SMTP id o2mr574663muq.131.1237388305295;
-	Wed, 18 Mar 2009 07:58:25 -0700 (PDT)
-Received: from ?82.130.79.102? (ifw-public-dock-102-dhcp.ethz.ch
-	[82.130.79.102])
-	by mx.google.com with ESMTPS id i7sm410809mue.44.2009.03.18.07.58.24
-	(version=SSLv3 cipher=RC4-MD5); Wed, 18 Mar 2009 07:58:25 -0700 (PDT)
-Message-ID: <49C10C11.9070003@gmail.com>
-Date: Wed, 18 Mar 2009 15:58:25 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090105)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1LjzyP-0000eD-8o
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 13:54:37 -0400
+Received: from [85.180.55.126] (e180055126.adsl.alicedsl.de [85.180.55.126])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1LjzyM2KzH-000jUo; Wed, 18 Mar 2009 18:54:34 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>	<49C0F96A.5080807@gmail.com>	<fd8d61830903180654k20ec5c4p94fb84dcd41df695@mail.gmail.com>	<49C1009E.2080709@gmail.com>
-	<fd8d61830903180715k464fd772nc3ba8011a7f21a90@mail.gmail.com>
-In-Reply-To: <fd8d61830903180715k464fd772nc3ba8011a7f21a90@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386
+Content-Type: multipart/mixed; boundary="=-fKxSnEN2Fz8fzseVtV2C"
+Date: Wed, 18 Mar 2009 18:54:46 +0100
+Message-Id: <1237398886.3415.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 
+X-Provags-ID: V01U2FsdGVkX18pssM+tHbwUw6wwJ9hZcijxs4qX9TEfvzGUBJ
+	PKOfc5SJCX1Qi/M7syqyq+QnefaL8BQ1HVIa0z7rWjpwM0vOWe
+	VL+XrT2CGGHIVLhC8t64g==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [Fwd: Re: Bug#520286: ext2 module fails to recognize ext4 files
+ with extents on big endian]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +43,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2009 14:58:32 -0000
-
-No code will be commited before correct testing
-uzer cheg wrote:
-> Ok.
-> 
-> I mean is hard for you to commit you code into SVN?
-> Anyway I hope that you inform me when it will be possible to test.
-> Isn't it?
-> 
-> Thank you.
-> 
-> 
->> You don't need to. commit=upload. download=checkout. See instructions on
->> grub.enbug.org
->> uzer cheg wrote:
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Wed, 18 Mar 2009 17:54:43 -0000
 
 
--- 
+--=-fKxSnEN2Fz8fzseVtV2C
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Regards
-Vladimir 'phcoder' Serbinenko
+Any objection that I commit his patch?
+
+-------- Weitergeleitete Nachricht --------
+Von: Michel D=C3=A4nzer <daenzer@debian.org>
+An: Felix Zielcke <fzielcke@z-51.de>
+Kopie: 520286@bugs.debian.org
+Betreff: Re: Bug#520286: ext2 module fails to recognize ext4 files with
+extents on big endian
+Datum: Wed, 18 Mar 2009 18:41:47 +0100
+
+On Mit, 2009-03-18 at 18:26 +0100, Felix Zielcke wrote:
+> Am Mittwoch, den 18.03.2009, 18:00 +0100 schrieb Michel D=C3=A4nzer:
+>=20
+> > The function grub_ext2_read_block() doesn't take endianness into accoun=
+t
+> > when checking the inode flags for EXT4_EXTENTS_FLAG, so the check doesn=
+'t
+> > work properly on big endian. The attached patch fixes this, it was nece=
+ssary
+> > for loading and booting a Linux kernel from an ext4 filesystem on my Po=
+werBook.
+>=20
+> Hi,
+>=20
+> it would be nice if you could write a ChangeLog entry for this and send
+> your patch directly upstream to grub-devel@gnu.org, though you need to
+> subscribe first.
+
+Last time I tried this wasn't too pleasant an experience for me I'm
+afraid (as a result I filed #516458, which was fixed with a different
+patch, for which I thanked the author personally). The attached includes
+a ChangeLog entry, but I'd appreciate if you or someone else could take
+care of getting it integrated upstream.
+
+Thanks,
+
+
+--=20
+Felix Zielcke
+
+--=-fKxSnEN2Fz8fzseVtV2C
+Content-Disposition: attachment; filename="grub2-ext4-endianness.diff"
+Content-Type: text/x-patch; name="grub2-ext4-endianness.diff"; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+--- grub2-1.96+20090317.orig/fs/ext2.c	2009-02-08 01:28:09.000000000 +0100
++++ grub2-1.96+20090317/fs/ext2.c	2009-03-18 17:29:03.000000000 +0100
+@@ -385,7 +385,7 @@ grub_ext2_read_block (grub_fshelp_node_t
+   unsigned int blksz =3D EXT2_BLOCK_SIZE (data);
+   int log2_blksz =3D LOG2_EXT2_BLOCK_SIZE (data);
+  =20
+-  if (inode->flags & EXT4_EXTENTS_FLAG)
++  if (grub_le_to_cpu32(inode->flags) & EXT4_EXTENTS_FLAG)
+     {
+       char buf[EXT2_BLOCK_SIZE(data)];
+       struct grub_ext4_extent_header *leaf;
+--- grub2-1.96+20090317.orig/ChangeLog	2009-03-14 16:18:59.000000000 +0100
++++ grub2-1.96+20090317/ChangeLog	2009-03-18 18:39:26.000000000 +0100
+@@ -0,0 +1,5 @@
++2009-03-18  Michel D=C3=A4nzer  <michel@daenzer.net>
++
++	* fs/ext2.c (grub_ext2_read_block): Take endianness into account when
++	checking inode flags for EXT4_EXTENTS_FLAG.
++
+
+--=-fKxSnEN2Fz8fzseVtV2C--
+
 
 
