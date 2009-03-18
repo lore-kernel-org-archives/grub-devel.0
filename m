@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ljsy6-0006BU-Ds
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 06:25:50 -0400
+	id 1LjtLV-0003in-Sq
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2009 06:50:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ljsy4-000688-EF
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:25:48 -0400
+	id 1LjtLU-0003hm-OD
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:50:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ljsxz-00063f-L9
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:25:47 -0400
-Received: from [199.232.76.173] (port=53288 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ljsxz-00063T-4X
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:25:43 -0400
-Received: from aybabtu.com ([69.60.117.155]:40961)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ljsxy-0005aW-Px
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:25:42 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ljsp3-0008Nd-K7
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:16:30 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ljsxv-0005Il-Eu
-	for grub-devel@gnu.org; Wed, 18 Mar 2009 11:25:39 +0100
-Date: Wed, 18 Mar 2009 11:25:39 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090318102539.GE20072@thorin>
-References: <20090306195735.GA9992@thorin> <20090308130106.GC28707@thorin>
-	<49B3C9A2.3050101@nic.fi> <20090313194447.GA17416@thorin>
+	id 1LjtLP-0003du-FL
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:49:59 -0400
+Received: from [199.232.76.173] (port=45636 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LjtLP-0003dr-A8
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:49:55 -0400
+Received: from mailout03.t-online.de ([194.25.134.81]:42769)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LjtLM-00023E-GK
+	for grub-devel@gnu.org; Wed, 18 Mar 2009 06:49:53 -0400
+Received: from fwd11.aul.t-online.de by mailout03.sul.t-online.de with smtp 
+	id 1LjtLG-0003JH-01; Wed, 18 Mar 2009 11:49:46 +0100
+Received: from localhost
+	(r47RbiZCwhSvQDstl1K7zI1jBmRJklbfGVZhUbgf-GGR2qtfzKOUDeCjqUi4sO1gn8@[172.20.101.250])
+	by fwd11.aul.t-online.de
+	with esmtp id 1LjtKx-0qHDTE0; Wed, 18 Mar 2009 11:49:27 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090313194447.GA17416@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: new Linux loader (Re: [PATCH] linux/gfxterm integration)
+Received: from 194.45.13.131:38701 by cmpweb27.aul.t-online.de with HTTP/1.1
+	(Kommunikationscenter V9-2-24 on API V3-3-19)
+In-Reply-To: <20090318100933.GA20072@thorin>
+References: <affa79920808171058s2eee060cub12928ea33b50d82@mail.gmail.com>
+	<affa79920808172222j1dd7565bmdcdec43e988e723e@mail.gmail.com>
+	<affa79920808220526w8727609x7d5a5e2d62fe431b@mail.gmail.com>
+	<affa79920903120149i381f13a6m3131283e0f9b2506@mail.gmail.com>
+	<20090313192016.GD17068@thorin>
+	<affa79920903161138o580c3216h617cf2666f4df7b7@mail.gmail.com>
+	<20090318100933.GA20072@thorin>
+Date: Wed, 18 Mar 2009 11:49:27 +0100
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-2-24
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-ID: <1LjtKx-0qHDTE0@fwd11.aul.t-online.de>
+X-ID: r47RbiZCwhSvQDstl1K7zI1jBmRJklbfGVZhUbgf-GGR2qtfzKOUDeCjqUi4sO1gn8@t-dialin.net
+X-TOI-MSGID: f55fa7f9-26b0-4b08-8875-ad81e6b3e7c3
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: precision formatting in grub_printf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,36 +55,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2009 10:25:49 -0000
+X-List-Received-Date: Wed, 18 Mar 2009 10:50:01 -0000
 
-On Fri, Mar 13, 2009 at 08:44:47PM +0100, Robert Millan wrote:
+Robert Millan wrote:
+> > Changelog:
+> > 2008-08-17  Deepak Vankadaru  <deepak.vankadaru@gmail.com>
+> > 
+> > Support for precision formatting in grub_printf
+> > 
+> > * kern/misc.c: modified grub_vsprintf to parse and handle precision
+> > formatting
+> > 
 > 
-> This new patch avoids the problem by accessing struct grub_video_render_target
-> from its current location.
-> 
-> When we have more than one video backend, and a clear idea on which parts are
-> generic and which are backend-specific, we could readjust.  For now this makes
-> VBE happy.
-> 
-> Thoughts?
+> Thanks.  Please could you provide this in unified diff format? (diff
+> -u) 
 
-Ok, committed.
 
-Btw, I'm happy to announce that the new Linux loader is fully usable on i386-pc
-now, with no significant regressions.
-
-I'd like to find a way to make it available to end users.  How would you think
-of a rename?
-
-  - loader/i386/pc/linux.c becomes the "legacy_linux" command or so.
-
-  - loader/i386/linux.c becomes "linux" command.
+I already added (fixed) the precision parsing and added handling of '%s'
+precision (truncation):
+http://svn.savannah.gnu.org/viewvc/trunk/grub2/kern/misc.c?root=grub&r1=1936&r2=1954
+The parsing part of this new patch might conflict with this change.
 
 -- 
-Robert Millan
+Christian Franke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+
+
 
 
