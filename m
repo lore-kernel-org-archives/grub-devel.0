@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LkkSr-0003WK-Dn
-	for mharc-grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:09 -0400
+	id 1LkkTH-0003pK-Sk
+	for mharc-grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LkkSp-0003W2-2P
-	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:07 -0400
+	id 1LkkTF-0003mY-6y
+	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LkkSj-0003Vp-8K
-	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:05 -0400
-Received: from [199.232.76.173] (port=35433 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LkkSj-0003Vm-4C
-	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:01 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:37456)
+	id 1LkkT9-0003g9-Vo
+	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:32 -0400
+Received: from [199.232.76.173] (port=35441 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LkkT9-0003fw-Na
+	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:27 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:39994)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LkkSi-00055Q-He
-	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:00 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so325065fgg.7
-	for <grub-devel@gnu.org>; Fri, 20 Mar 2009 12:32:58 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LkkT8-00057g-US
+	for grub-devel@gnu.org; Fri, 20 Mar 2009 15:33:27 -0400
+Received: by fxm10 with SMTP id 10so964984fxm.42
+	for <grub-devel@gnu.org>; Fri, 20 Mar 2009 12:33:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=qLoMZOcPtI7hsQb7lI2UapQvU551U0OCZG07nkUsNXk=;
-	b=AGUrF3vXE6Zmfs6FDqcvygsWk5Dcl3Etl+bfyAt2kdIwFGp22N2Y0dgbCF+xm1KJ1E
-	O2NXwlN1eFsDQOc7DsTI18Q5w8xg+qFu8b+iOF5RRZXxxUQRZJ+jOMcefW/olqm07UDZ
-	hEo9EA9EDXwcARnz+VvZmLVSfsCGcv6PvX4Zg=
+	:content-type; bh=8hOt0nV9mviAArbLk4gCNMVTYKkxdOGHtaNDk+j12qM=;
+	b=Tx2NubvpAm8RFzvSMsvB/jHFXJhSy0USMEMh1nHgsDjbTBgIq/vGlxFwjmjMociAv9
+	p06nzHjgc2y4QhKpcpn1pUYflgTLElKunQ+xrjA17z7NpdaaMLpMhhqwFscjGl4E7eum
+	Ze9eHOk1UI0ekxwQX8C7lMdarOMdO0WofE9F8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	b=hG+LntDD8B1CwNPRMmDHao9DtGkhKJvRMJ43A8jD2zPMgeyKYN5QHRZ7gehVAQWNxq
-	MRCLxRHcECQx2i9mOcZAbUGK8uTurD2jMP6dX9fsgsgFhiDwx4hwVxBihv+bdEYtrAhb
-	57uCwnPqlEdaeZ3lLVs0O/b6gTxtb06cVaaOQ=
-Received: by 10.86.54.3 with SMTP id c3mr1797595fga.63.1237577576666;
-	Fri, 20 Mar 2009 12:32:56 -0700 (PDT)
+	b=HjyJN89cmEqtsLCwbQBu8cofHP+AdO+Y1pc4ckcqWm3dBtTNsCmmIke2dR94YDgPM6
+	PMridVHM75A/0cmYU1cKh02fSH2x9OQxdWaIZdBJ8xSDEls2g3D12LpE8ACABNnkJSKu
+	vPRUOBD+ClOAELGhYAKgmBLceXjQyKi3UTBVQ=
+Received: by 10.86.74.4 with SMTP id w4mr1817559fga.52.1237577605905;
+	Fri, 20 Mar 2009 12:33:25 -0700 (PDT)
 Received: from ?192.168.1.25? (39.69.3.213.cust.bluewin.ch [213.3.69.39])
-	by mx.google.com with ESMTPS id d4sm1342629fga.29.2009.03.20.12.32.55
-	(version=SSLv3 cipher=RC4-MD5); Fri, 20 Mar 2009 12:32:55 -0700 (PDT)
-Message-ID: <49C3EF68.3070906@gmail.com>
-Date: Fri, 20 Mar 2009 20:32:56 +0100
+	by mx.google.com with ESMTPS id l19sm67536fgb.11.2009.03.20.12.33.24
+	(version=SSLv3 cipher=RC4-MD5); Fri, 20 Mar 2009 12:33:25 -0700 (PDT)
+Message-ID: <49C3EF85.5080908@gmail.com>
+Date: Fri, 20 Mar 2009 20:33:25 +0100
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49A96398.1070609@gmail.com> <49AA682D.4040602@gmail.com>
-	<ca0f59980903011200t55589582iae817fc5e9c8f301@mail.gmail.com>
-	<49AAFA97.7010504@gmail.com>
-In-Reply-To: <49AAFA97.7010504@gmail.com>
-Content-Type: multipart/mixed; boundary="------------000307070101080304070106"
+References: <49AEEF72.5050000@gmail.com> <49B6A727.7090201@gmail.com>
+In-Reply-To: <49B6A727.7090201@gmail.com>
+Content-Type: multipart/mixed; boundary="------------070105050702090504070607"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Efiemu
+Subject: Re: [PATCH] parttool
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,36 +57,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Mar 2009 19:33:07 -0000
+X-List-Received-Date: Fri, 20 Mar 2009 19:33:33 -0000
 
 This is a multi-part message in MIME format.
---------------000307070101080304070106
+--------------070105050702090504070607
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-update on patch
+Update
 phcoder wrote:
-> Bean wrote:
->>
->> First, I notice some novel use of macro. For example, use GRUB_EFI to
->> wrap around efi calls, which expands to different prefix in different
->> environment. I'm not a big fan of macro, and this seems a little
->> weird.
-> It can't be done without at least some macros because it's able to load 
-> 64-bit efiemu from 32-bit mode and vice-versa. But GRUB_EFI can be 
-> replaced to a set of grub_autoefi_* aliases
+> Sorry I forgot include/grub/parttool.h
 > 
+> phcoder wrote:
+>> Hello here is the implementation of parttool with the syntax I 
+>> proposed earlier and equivalent of parttype, makeactive and hide/unhide
 >>
->> Also, perhaps you should just avoid linux_efiemu altogether. The efi
->> linux loader contains some tricks that mostly make sense in apple efi
->> firmware, and it might cause hazard in bios environment. Besides, if
->> it's just for testing purpose, linux is not a very good efi citizen,
->> it doesn't even have a efi loader of its own.
->>
-> I agree that for now this part of patch should probably be left out. At 
-> least until we merge all i386/*/linux.c to i386/linux.c by using Vesa's 
-> memory manager and video functions. However efiemu can help linux to get 
-> decent efi support in future.
+> 
 > 
 
 
@@ -97,235 +81,648 @@ phcoder wrote:
 Regards
 Vladimir 'phcoder' Serbinenko
 
---------------000307070101080304070106
+--------------070105050702090504070607
 Content-Type: text/x-diff;
- name="efiemu.diff"
+ name="parttool.diff"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="efiemu.diff"
+ filename="parttool.diff"
 
 diff --git a/ChangeLog b/ChangeLog
-index 12da2c9..e3ac3ac 100644
+index e3ac3ac..5fc3e37 100644
 --- a/ChangeLog
 +++ b/ChangeLog
-@@ -1,4 +1,53 @@
+@@ -1,4 +1,20 @@
  2009-03-15  Vladimir Serbinenko  <phcoder@gmail.com>
-+ 
-+	Efiemu
-+ 
-+	* conf/i386-pc.rmk: new modules efiemu, efiemu_acpi, efiemu_pnvram,
-+ 	_linux_efi, linux_efi. 
-+ 	new files in grub-emu 
-+ 	new targets efiemu32.o and efiemu64.o
-+ 	* lib/i386/pc/acpi.c: new file
-+ 	* loader/linux_normal_efiemu.c: likewise
-+ 	* loader/i386/efi/linux.c: added preliminary efiemu support
-+ 	* util/i386/pc/grub-install.in: add efiemu??.o to the list of 
-+ 	files to copy
-+ 	* include/grub/autoefi.h: new file
-+ 	* nclude/grub/i386/efiemu.h: likewise
-+ 	* include/grub/i386/pc/efiemu.h: likewise
-+ 	* include/grub/acpi.h: likewise
-+ 	* include/grub/i386/pc/memory.h: 
-+ 	(GRUB_MACHINE_MEMORY_ACPI): new definition
-+ 	(GRUB_MACHINE_MEMORY_NVS): likewise
-+ 	* include/grub/efi/api.h: add LL suffix when necessary
-+ 	new definitions relating to tables
-+ 	* include/grub/types.h: new definitions for pointer conversion
-+ 	* include/grub/efiemu/efiemu.h: new file
-+ 	* include/grub/efiemu/runtime.h: likewise
-+ 	* efiemu/prepare.c: likewise
-+ 	* efiemu/loadcore_common.c: likewise
-+ 	* efiemu/loadcore64.c: likewise
-+ 	* efiemu/runtime/efiemu.sh: likewise
-+ 	* efiemu/runtime/efiemu.S: likewise
-+ 	* efiemu/runtime/efiemu.c: likewise
-+ 	* efiemu/runtime/config.h: likewise
-+ 	* efiemu/prepare32.c: likewise
-+ 	* efiemu/main.c: likewise
-+ 	* efiemu/modules/pnvram.c: likewise
-+ 	* efiemu/modules/i386: likewise
-+ 	* efiemu/modules/i386/pc: likewise
-+ 	* efiemu/modules/acpi.c: likewise
-+ 	* efiemu/i386/pc/cfgtables.c: likewise
-+ 	* efiemu/i386/loadcore64.c: likewise
-+ 	* efiemu/i386/loadcore32.c: likewise
-+ 	* efiemu/prepare64.c: likewise
-+ 	* efiemu/loadcore.c: likewise
-+ 	* efiemu/symbols.c: likewise
-+ 	* efiemu/mm.c: likewise
-+	* efiemu/loadcore32.c: likewise
-+ 	* lib/i386/uppermem.c: likewise
-+ 	* include/grub/i386/uppermem.h: likewise
-+ 	
++
++	Parttool
++
++	* parttool/pcpart.c: new file
++	* commands/parttool.c: likewise
++	* conf/common.rmk: Added parttool.mod and pcpart.mod
++	* conf/i386-coreboot.rmk: added commands/parttool.c 
++	and parttool/pcpart.c to grub-emu
++	* conf/i386-efi.rmk: likewise
++	* conf/i386-ieee1275.rmk: likewise
++	* conf/i386-pc.rmk: likewise
++	* conf/powerpc-ieee1275.rmk: likewise
++	* conf/sparc64-ieee1275.rmk: likewise
++	* conf/x86_64-ieee1275.rmk: likewise
++
 +2009-03-15  Vladimir Serbinenko  <phcoder@gmail.com>
+  
+ 	Efiemu
+  
+diff --git a/commands/parttool.c b/commands/parttool.c
+new file mode 100644
+index 0000000..fb6bdaa
+--- /dev/null
++++ b/commands/parttool.c
+@@ -0,0 +1,261 @@
++/* parttool.c - common dispatcher and parser for partition operations */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *
++ *  This program is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with this program; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/dl.h>
++#include <grub/normal.h>
++#include <grub/device.h>
++#include <grub/disk.h>
++#include <grub/partition.h>
++#include <grub/parttool.h>
++
++struct grub_parttool *parts = 0;
++static int curhandle = 0;
++static grub_dl_t mymod;
++
++int 
++grub_parttool_register(const char *part_name, 
++		       const grub_parttool_function_t func,
++		       const struct grub_parttool_argdesc *args)
++{
++  struct grub_parttool *cur;
++  int nargs = 0;
++  struct grub_parttool_argdesc *curarg;
++
++#ifndef GRUB_UTIL
++  if (!parts)
++    grub_dl_ref (mymod);
++#endif
++
++  cur = (struct grub_parttool *) grub_malloc (sizeof (struct grub_parttool));
++  cur->next = parts;
++  cur->name = grub_strdup (part_name);
++  cur->handle = curhandle++;
++  for (curarg = args; curarg->name != 0; curarg++)
++    nargs++;
++  cur->nargs = nargs;
++  cur->args = (struct grub_parttool_argdesc *) 
++    grub_malloc ((nargs + 1) * sizeof (struct grub_parttool_argdesc));
++  grub_memcpy (cur->args, args, 
++	       (nargs + 1) * sizeof (struct grub_parttool_argdesc));
++  
++  cur->func = func;
++  parts = cur;
++  return cur->handle;
++}
++
++void
++grub_parttool_unregister (int handle)
++{
++  struct grub_parttool *prev = 0, *cur, *t;
++  for (cur = parts; cur; )
++    if (cur->handle == handle)
++      {
++	grub_free (cur->args);
++	grub_free (cur->name);
++	if (prev)
++	  prev->next = cur->next;
++	else
++	  parts = cur->next;
++	t = cur;
++	cur = cur->next;
++	grub_free (t);
++      }
++    else
++      {
++	prev = cur;
++	cur = cur->next;
++      }
++#ifndef GRUB_UTIL
++  if (!parts)
++    grub_dl_unref (mymod);
++#endif
++}
++
++static grub_err_t
++grub_cmd_parttool (struct grub_arg_list *state __attribute__ ((unused)),
++		   int argc, char **args)
++{
++  grub_device_t dev;
++  struct grub_parttool *cur, *ptool;
++  int *parsed;
++  int i, j;
++  grub_err_t err = GRUB_ERR_NONE;
++
++  if (argc < 2)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "too few arguments");
++
++  if (args[0][0] == '(' && args[0][grub_strlen (args[0]) - 1] == ')')
++    {
++      args[0][grub_strlen (args[0])-1] = 0;
++      args[0]++;
++    }
++
++  dev = grub_device_open (args[0]); 
++
++  if (!dev)
++    return grub_errno;
++
++  if (!dev->disk)
++    {
++      grub_device_close (dev);
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "not a disk");
++    }
++
++  if (!dev->disk->partition)
++    {
++      grub_device_close (dev);
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "not a partition");
++    }
++
++  parsed = (int *)grub_malloc (argc * sizeof (int));
++  grub_memset (parsed, 0, argc * sizeof (int));
++
++  for (i = 1; i < argc; i++)
++    if (!grub_strcmp (args[i], "help"))
++      {
++	int found = 0;
++	for (cur = parts; cur; cur = cur->next)
++	  if (!grub_strcmp (dev->disk->partition->partmap->name, cur->name))
++	    {
++	      struct grub_parttool_argdesc *curarg;
++	      found = 1;
++	      for (curarg = cur->args; curarg->name; curarg++)
++		{
++		  int spacing = 20;
++		
++		  spacing -= grub_strlen (curarg->name);
++		  grub_printf ("%s", curarg->name);
++
++		  switch (curarg->type)
++		    {
++		    case GRUB_PARTTOOL_ARG_BOOL:
++		      grub_printf ("+/-");
++		      spacing-=3;
++		      break;
++
++		    case GRUB_PARTTOOL_ARG_VAL:		      
++		      grub_printf ("=VAL");
++		      spacing-=4;
++		      break;
++
++		    case GRUB_PARTTOOL_ARG_END:
++		      break;
++		    }
++		  while (spacing-- > 0)
++		    grub_printf (" ");
++		  grub_printf ("%s\n", curarg->desc);
++		}
++	    }
++	if (!found)
++	  grub_printf ("Sorry no parttool is available for %s\n", 
++		       dev->disk->partition->partmap->name);
++	return GRUB_ERR_NONE;
++      }
++
++  for (i = 1; i < argc; i++)
++    if (!parsed[i])
++      {
++	struct grub_parttool_argdesc *curarg;
++	struct grub_parttool_args *pargs;
++	for (cur = parts; cur; cur = cur->next)
++	  if (!grub_strcmp (dev->disk->partition->partmap->name, cur->name))
++	    {
++	      for (curarg = cur->args; curarg->name; curarg++)
++		if (!grub_strncmp (curarg->name, args[i], 
++				   grub_strlen (curarg->name))
++		    && ((curarg->type == GRUB_PARTTOOL_ARG_BOOL 
++			 && (args[i][grub_strlen (curarg->name)] == '+' 
++			     || args[i][grub_strlen (curarg->name)] == '-'))
++			|| (curarg->type==GRUB_PARTTOOL_ARG_VAL
++			    && args[i][grub_strlen (curarg->name)] == '=')))
++		    
++		  break;
++	      if (curarg->name)
++		break;
++	    }
++	if (!cur)
++	  return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised argument %s",
++			     args[i]);
++	ptool = cur;
++	pargs = (struct grub_parttool_args *) 
++	  grub_malloc (ptool->nargs * sizeof (struct grub_parttool_args));
++	grub_memset (pargs, 0, 
++		     ptool->nargs * sizeof (struct grub_parttool_args));
++	for (j = i; j < argc; j++)
++	  if (!parsed[j])
++	    {
++	      for (curarg = ptool->args; curarg->name; curarg++)
++		if (!grub_strncmp (curarg->name, args[i], 
++				   grub_strlen (curarg->name))
++		    && ((curarg->type == GRUB_PARTTOOL_ARG_BOOL 
++			 && (args[j][grub_strlen (curarg->name)] == '+' 
++			     || args[j][grub_strlen (curarg->name)] == '-'))
++			|| (curarg->type == GRUB_PARTTOOL_ARG_VAL
++			    && args[j][grub_strlen (curarg->name)] == '=')))
++		  {
++		    parsed[j] = 1;
++		    pargs[curarg - ptool->args].set = 1;
++		    switch (curarg->type)
++		      {
++		      case GRUB_PARTTOOL_ARG_BOOL:
++			pargs[curarg - ptool->args].bool 
++			  = (args[j][grub_strlen (curarg->name)] != '-');
++			break;
++
++		      case GRUB_PARTTOOL_ARG_VAL:
++			pargs[curarg - ptool->args].str 
++			  = (args[j]+grub_strlen (curarg->name)+ 1);
++			break;
++			
++		      case GRUB_PARTTOOL_ARG_END:
++			break;
++		      }
++		  }
++	    }
++
++	err = ptool->func (dev, pargs);
++	grub_free (pargs);
++	if (err)
++	  break;
++      }
++
++  grub_device_close (dev);
++  return err;
++}
++
++GRUB_MOD_INIT(parttool)
++{
++  (void)mod;			/* To stop warning. */
++  mymod = mod;
++  grub_register_command ("parttool", grub_cmd_parttool, GRUB_COMMAND_FLAG_BOTH,
++			 "parttool PARTITION COMMANDS", 
++			 "perform COMMANDS on partition."
++			 " use parttool PARTITION help for the list "
++			 " of available commands", 0);
++}
++
++GRUB_MOD_FINI(parttool)
++{
++  grub_unregister_command ("parttool");
++}
+diff --git a/conf/common.rmk b/conf/common.rmk
+index 857d8b8..100fae7 100644
+--- a/conf/common.rmk
++++ b/conf/common.rmk
+@@ -334,7 +334,7 @@ pkglib_MODULES += hello.mod boot.mod handler.mod ls.mod	\
+ 	cmp.mod cat.mod help.mod search.mod					\
+ 	loopback.mod fs_uuid.mod configfile.mod echo.mod	\
+ 	terminfo.mod test.mod blocklist.mod hexdump.mod		\
+-	read.mod sleep.mod loadenv.mod crc.mod
++	read.mod sleep.mod loadenv.mod crc.mod parttool.mod pcpart.mod
  
- 	UFS improvements
+ # For hello.mod.
+ hello_mod_SOURCES = hello/hello.c
+@@ -346,6 +346,16 @@ boot_mod_SOURCES = commands/boot.c
+ boot_mod_CFLAGS = $(COMMON_CFLAGS)
+ boot_mod_LDFLAGS = $(COMMON_LDFLAGS)
  
-diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
-index a2fca47..d5e1fab 100644
---- a/conf/i386-pc.rmk
-+++ b/conf/i386-pc.rmk
-@@ -147,6 +147,11 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
++# For parttool.mod.
++parttool_mod_SOURCES = commands/parttool.c
++parttool_mod_CFLAGS = $(COMMON_CFLAGS)
++parttool_mod_LDFLAGS = $(COMMON_LDFLAGS)
++
++# For pcpart.mod.
++pcpart_mod_SOURCES = parttool/pcpart.c
++pcpart_mod_CFLAGS = $(COMMON_CFLAGS)
++pcpart_mod_LDFLAGS = $(COMMON_LDFLAGS)
++
+ # For handler.mod.
+ handler_mod_SOURCES = commands/handler.c
+ handler_mod_CFLAGS = $(COMMON_CFLAGS)
+diff --git a/conf/i386-coreboot.rmk b/conf/i386-coreboot.rmk
+index 33b798c..ddcc308 100644
+--- a/conf/i386-coreboot.rmk
++++ b/conf/i386-coreboot.rmk
+@@ -89,6 +89,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
  	\
  	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
  	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
-+	efiemu/main.c efiemu/loadcore64.c 		\
-+	efiemu/loadcore32.c efiemu/loadcore_common.c efiemu/mm.c	\
-+	efiemu/modules/pnvram.c efiemu/i386/loadcore32.c 		\
-+	efiemu/i386/loadcore64.c efiemu/symbols.c efiemu/prepare32.c	\
-+	efiemu/prepare64.c efiemu/uppermem.c lib/crc.c 	\
++	commands/parttool.c parttool/pcpart.c				\
+ 	grub_emu_init.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+diff --git a/conf/i386-efi.rmk b/conf/i386-efi.rmk
+index f9380d1..a2454d9 100644
+--- a/conf/i386-efi.rmk
++++ b/conf/i386-efi.rmk
+@@ -66,6 +66,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
++	commands/parttool.c parttool/pcpart.c				\
+ 	grub_emu_init.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
+index d5e1fab..3a00d17 100644
+--- a/conf/i386-pc.rmk
++++ b/conf/i386-pc.rmk
+@@ -152,6 +152,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
+ 	efiemu/modules/pnvram.c efiemu/i386/loadcore32.c 		\
+ 	efiemu/i386/loadcore64.c efiemu/symbols.c efiemu/prepare32.c	\
+ 	efiemu/prepare64.c efiemu/uppermem.c lib/crc.c 	\
++	commands/parttool.c parttool/pcpart.c				\
  	grub_emu_init.c
  
  grub_emu_LDFLAGS = $(LIBCURSES) 
-@@ -174,7 +179,21 @@ pkglib_MODULES = biosdisk.mod _chain.mod _linux.mod linux.mod normal.mod \
- 	ata.mod vga.mod memdisk.mod pci.mod lspci.mod \
- 	aout.mod _bsd.mod bsd.mod pxe.mod pxecmd.mod datetime.mod date.mod \
- 	datehook.mod lsmmap.mod ata_pthru.mod hdparm.mod \
--	usb.mod uhci.mod ohci.mod usbtest.mod usbms.mod usb_keyboard.mod
-+	usb.mod uhci.mod ohci.mod usbtest.mod usbms.mod usb_keyboard.mod \
-+	efiemu.mod efiemu_acpi.mod efiemu_pnvram.mod
-+
-+# For efiemu.mod.
-+efiemu_mod_SOURCES = efiemu/main.c efiemu/i386/loadcore32.c efiemu/i386/loadcore64.c efiemu/i386/pc/cfgtables.c efiemu/mm.c efiemu/loadcore_common.c efiemu/symbols.c efiemu/loadcore32.c efiemu/loadcore64.c efiemu/prepare32.c efiemu/prepare64.c lib/i386/pc/acpi.c efiemu/uppermem.c
-+efiemu_mod_CFLAGS = $(COMMON_CFLAGS) -Werror -Wall
-+efiemu_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
-+efiemu_acpi_mod_SOURCES = efiemu/modules/acpi.c
-+efiemu_acpi_mod_CFLAGS = $(COMMON_CFLAGS) -Werror -Wall
-+efiemu_acpi_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
-+efiemu_pnvram_mod_SOURCES = efiemu/modules/pnvram.c 
-+efiemu_pnvram_mod_CFLAGS = $(COMMON_CFLAGS) -Werror -Wall
-+efiemu_pnvram_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For biosdisk.mod.
- biosdisk_mod_SOURCES = disk/i386/pc/biosdisk.c
-@@ -381,5 +400,19 @@ hdparm_mod_SOURCES = commands/hdparm.c lib/hexdump.c
- hdparm_mod_CFLAGS = $(COMMON_CFLAGS)
- hdparm_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-+efiemu32.o: efiemu/runtime/efiemu.c
-+	$(CC) -c -m32 -DELF32 -o $@ -Wall -Werror efiemu/runtime/efiemu.c -nostdlib -O2 -Iefiemu/runtime -Iinclude 
-+efiemu64_c.o: efiemu/runtime/efiemu.c
-+	$(CC) -c -m64 -DELF64 -o $@ -Wall -Werror efiemu/runtime/efiemu.c -nostdlib  -mcmodel=large -O2 -Iefiemu/runtime -Iinclude 
-+
-+efiemu64_s.o: efiemu/runtime/efiemu.S
-+	$(CC) -c -m64 -DELF64 -o $@ -Wall -Werror efiemu/runtime/efiemu.S -nostdlib  -mcmodel=large -O2 -Iefiemu/runtime -Iinclude 
-+
-+efiemu64.o: efiemu64_c.o efiemu64_s.o
-+	ld -o $@ -r efiemu64_c.o efiemu64_s.o -nostdlib 
-+
-+CLEANFILES += efiemu32.o efiemu64.o efiemu64_c.o efiemu64_s.o
-+lib_DATA += efiemu32.o efiemu64.o
-+
- include $(srcdir)/conf/i386.mk
- include $(srcdir)/conf/common.mk
 diff --git a/conf/i386.rmk b/conf/i386.rmk
-index 93f84ce..4e86ed8 100644
+index 9ae65ae..4e86ed8 100644
 --- a/conf/i386.rmk
 +++ b/conf/i386.rmk
-@@ -14,3 +14,8 @@ pkglib_MODULES += vga_text.mod
- vga_text_mod_SOURCES = term/i386/pc/vga_text.c term/i386/vga_common.c
- vga_text_mod_CFLAGS = $(COMMON_CFLAGS)
- vga_text_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -19,13 +19,3 @@ pkglib_MODULES += uppermem.mod
+ uppermem_mod_SOURCES = lib/i386/uppermem.c
+ uppermem_mod_CFLAGS = $(COMMON_CFLAGS)
+ uppermem_mod_LDFLAGS = $(COMMON_LDFLAGS)
+-
+-pkglib_MODULES += xnu.mod _xnu.mod
+-_xnu_mod_SOURCES = loader/xnu_resume.c loader/i386/xnu.c loader/macho.c loader/xnu.c loader/xnu_rescue.c loader/i386/xnu_helper.S
+-_xnu_mod_CFLAGS = $(COMMON_CFLAGS) -Werror -Wall
+-_xnu_mod_LDFLAGS = $(COMMON_LDFLAGS)
+-_xnu_mod_ASFLAGS = $(COMMON_ASFLAGS)
+-
+-xnu_mod_SOURCES = loader/xnu_normal.c
+-xnu_mod_CFLAGS = $(COMMON_CFLAGS) -Werror -Wall
+-xnu_mod_LDFLAGS = $(COMMON_LDFLAGS)
+diff --git a/conf/powerpc-ieee1275.rmk b/conf/powerpc-ieee1275.rmk
+index f33d19a..66d1d58 100644
+--- a/conf/powerpc-ieee1275.rmk
++++ b/conf/powerpc-ieee1275.rmk
+@@ -70,6 +70,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
++	commands/parttool.c parttool/pcpart.c				\
+ 	grub_script.tab.c grub_emu_init.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+diff --git a/conf/sparc64-ieee1275.rmk b/conf/sparc64-ieee1275.rmk
+index 75cc1f4..0794dc0 100644
+--- a/conf/sparc64-ieee1275.rmk
++++ b/conf/sparc64-ieee1275.rmk
+@@ -67,6 +67,7 @@ grub_mkimage_SOURCES = util/sparc64/ieee1275/grub-mkimage.c util/misc.c \
+ #	partmap/acorn.c							\
+ #	util/console.c util/grub-emu.c util/misc.c			\
+ #	util/hostdisk.c util/getroot.c					\
++#	commands/parttool.c parttool/pcpart.c				\
+ #	util/sparc64/ieee1275/misc.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+diff --git a/conf/x86_64-efi.rmk b/conf/x86_64-efi.rmk
+index ebbfb23..fb7bb32 100644
+--- a/conf/x86_64-efi.rmk
++++ b/conf/x86_64-efi.rmk
+@@ -68,6 +68,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
++	commands/parttool.c parttool/pcpart.c				\
+ 	grub_emu_init.c
+ 
+ grub_emu_LDFLAGS = $(LIBCURSES)
+diff --git a/include/grub/parttool.h b/include/grub/parttool.h
+new file mode 100644
+index 0000000..0e05f4c
+--- /dev/null
++++ b/include/grub/parttool.h
+@@ -0,0 +1,58 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
 +
-+pkglib_MODULES += uppermem.mod
-+uppermem_mod_SOURCES = lib/i386/uppermem.c
-+uppermem_mod_CFLAGS = $(COMMON_CFLAGS)
-+uppermem_mod_LDFLAGS = $(COMMON_LDFLAGS)
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index a764b37..f359ed3 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -40,15 +40,15 @@
- #define GRUB_EFI_TPL_NOTIFY		16
- #define GRUB_EFI_TPL_HIGH_LEVEL		31
- 
--#define GRUB_EFI_MEMORY_UC	0x0000000000000001
--#define GRUB_EFI_MEMORY_WC	0x0000000000000002
--#define GRUB_EFI_MEMORY_WT	0x0000000000000004
--#define GRUB_EFI_MEMORY_WB	0x0000000000000008
--#define GRUB_EFI_MEMORY_UCE	0x0000000000000010
--#define GRUB_EFI_MEMORY_WP	0x0000000000001000
--#define GRUB_EFI_MEMORY_RP	0x0000000000002000
--#define GRUB_EFI_MEMORY_XP	0x0000000000004000
--#define GRUB_EFI_MEMORY_RUNTIME	0x8000000000000000
-+#define GRUB_EFI_MEMORY_UC	0x0000000000000001LL
-+#define GRUB_EFI_MEMORY_WC	0x0000000000000002LL
-+#define GRUB_EFI_MEMORY_WT	0x0000000000000004LL
-+#define GRUB_EFI_MEMORY_WB	0x0000000000000008LL
-+#define GRUB_EFI_MEMORY_UCE	0x0000000000000010LL
-+#define GRUB_EFI_MEMORY_WP	0x0000000000001000LL
-+#define GRUB_EFI_MEMORY_RP	0x0000000000002000LL
-+#define GRUB_EFI_MEMORY_XP	0x0000000000004000LL
-+#define GRUB_EFI_MEMORY_RUNTIME	0x8000000000000000LL
- 
- #define GRUB_EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL	0x00000001
- #define GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL		0x00000002
-@@ -619,7 +619,7 @@ struct grub_efi_time
-   grub_efi_int16_t time_zone;
-   grub_efi_uint8_t daylight;
-   grub_efi_uint8_t pad2;
--};
-+} __attribute__ ((packed));
- typedef struct grub_efi_time grub_efi_time_t;
- 
- struct grub_efi_time_capabilities
-@@ -936,6 +936,9 @@ struct grub_efi_configuration_table
- };
- typedef struct grub_efi_configuration_table grub_efi_configuration_table_t;
- 
-+#define GRUB_EFIEMU_SYSTEM_TABLE_SIGNATURE 0x5453595320494249LL
-+#define GRUB_EFIEMU_RUNTIME_SERVICES_SIGNATURE 0x56524553544e5552LL
++#ifndef GRUB_PARTTOOL_HEADER
++#define GRUB_PARTTOOL_HEADER	1
 +
- struct grub_efi_simple_input_interface
- {
-   grub_efi_status_t
-diff --git a/include/grub/types.h b/include/grub/types.h
-index 8d51b66..faf2257 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -100,6 +100,16 @@ typedef grub_int32_t	grub_ssize_t;
- # define LONG_MAX 2147483647UL
- #endif
- 
-+#if GRUB_CPU_SIZEOF_VOID_P == 4
-+#define UINT_TO_PTR(x) ((void*)(grub_uint32_t)(x))
-+#define PTR_TO_UINT64(x) ((grub_uint64_t)(grub_uint32_t)(x))
-+#define PTR_TO_UINT32(x) ((grub_uint32_t)(x))
-+#else
-+#define UINT_TO_PTR(x) ((void*)(grub_uint64_t)(x))
-+#define PTR_TO_UINT64(x) ((grub_uint64_t)(x))
-+#define PTR_TO_UINT32(x) ((grub_uint32_t)(grub_uint64_t)(x))
-+#endif
++struct grub_parttool_argdesc
++{
++  char *name;
++  char *desc;
++  enum {GRUB_PARTTOOL_ARG_END, GRUB_PARTTOOL_ARG_BOOL, GRUB_PARTTOOL_ARG_VAL} 
++    type;
++};
 +
- /* The type for representing a file offset.  */
- typedef grub_uint64_t	grub_off_t;
- 
-diff --git a/util/i386/pc/grub-install.in b/util/i386/pc/grub-install.in
-index ff1ed1e..d1d8a40 100644
---- a/util/i386/pc/grub-install.in
-+++ b/util/i386/pc/grub-install.in
-@@ -211,7 +211,7 @@ if test -n "$tmp"; then
- fi
- 
- # Copy the GRUB images to the GRUB directory.
--for file in ${grubdir}/*.mod ${grubdir}/*.lst ${grubdir}/*.img; do
-+for file in ${grubdir}/*.mod ${grubdir}/*.lst ${grubdir}/*.img ${grubdir}/efiemu??.o; do
-     if test -f $file && [ "`basename $file`" != menu.lst ]; then
- 	rm -f $file || exit 1
-     fi
-@@ -220,7 +220,7 @@ for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst; do
-     cp -f $file ${grubdir} || exit 1
- done
- if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
--    for file in ${pkglibdir}/*.img; do
-+    for file in ${pkglibdir}/*.img ${grubdir}/efiemu??.o; do
-         cp -f $file ${grubdir} || exit 1
-     done
- fi
++struct grub_parttool_args
++{
++  int set;
++  union
++  {
++    int bool;
++    char *str;
++  };
++};
++
++typedef grub_err_t (*grub_parttool_function_t) (const grub_device_t dev, 
++						const struct grub_parttool_args *args);
++
++struct grub_parttool
++{
++  struct grub_parttool *next;
++  char *name;
++  int handle;
++  int nargs;
++  struct grub_parttool_argdesc *args;
++  grub_parttool_function_t func;
++};
++
++int grub_parttool_register(const char *part_name, 
++			   const grub_parttool_function_t func,
++			   const struct grub_parttool_argdesc *args);
++void grub_parttool_unregister (int handle);
++
++#endif /* ! GRUB_PARTTOOL_HEADER*/
+diff --git a/parttool/pcpart.c b/parttool/pcpart.c
+new file mode 100644
+index 0000000..53e6403
+--- /dev/null
++++ b/parttool/pcpart.c
+@@ -0,0 +1,152 @@
++/* pcpart.c - manipulate fdisk partitions */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *
++ *  This program is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with this program; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/pc_partition.h>
++#include <grub/device.h>
++#include <grub/disk.h>
++#include <grub/partition.h>
++#include <grub/parttool.h>
++
++static int activate_table_handle = -1;
++static int type_table_handle = -1;
++
++static struct grub_parttool_argdesc grub_pcpart_bootargs[] =
++{
++  {"boot", "Make partition active", GRUB_PARTTOOL_ARG_BOOL},
++  {0, 0, 0}
++};
++
++static grub_err_t grub_pcpart_boot (const grub_device_t dev, 
++				    const struct grub_parttool_args *args)
++{
++  int i, index;
++  grub_partition_t part;
++  struct grub_pc_partition_mbr mbr;
++
++  if (dev->disk->partition->offset)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "not a primary partition");
++
++  index = dev->disk->partition->index;
++  part = dev->disk->partition;
++  dev->disk->partition = 0;
++
++  /* Read the MBR.  */
++  if (grub_disk_read (dev->disk, 0, 0, sizeof (mbr), (char *) &mbr))
++    {
++      dev->disk->partition = part;
++      return grub_errno;
++    }
++
++  if (args[0].set && args[0].bool)
++    {
++      for (i = 0; i < 4; i++)
++	mbr.entries[i].flag = 0x0;
++      mbr.entries[index].flag = 0x80;
++    }
++  else
++    mbr.entries[index].flag = 0x0;
++
++   /* Write the MBR.  */
++  grub_disk_write (dev->disk, 0, 0, sizeof (mbr), (char *) &mbr);
++
++  dev->disk->partition = part;
++
++  return GRUB_ERR_NONE;
++}
++
++static struct grub_parttool_argdesc grub_pcpart_typeargs[] =
++{
++  {"type", "Change partition type", GRUB_PARTTOOL_ARG_VAL},
++  {"hidden", "Make partition hidden", GRUB_PARTTOOL_ARG_BOOL},
++  {0, 0, 0}
++};
++
++static grub_err_t grub_pcpart_type (const grub_device_t dev, 
++				    const struct grub_parttool_args *args)
++{
++  int index;
++  grub_uint8_t type;
++  grub_partition_t part;
++  struct grub_pc_partition_mbr mbr;
++
++  index = dev->disk->partition->index;
++  part = dev->disk->partition;
++  dev->disk->partition = 0;
++
++  /* Read the parttable.  */
++  if (grub_disk_read (dev->disk, part->offset, 0, 
++		      sizeof (mbr), (char *) &mbr))
++    {
++      dev->disk->partition = part;
++      return grub_errno;
++    }
++
++  if (args[0].set)
++    type = grub_strtoul (args[0].str, 0, 0);
++  else
++    type = mbr.entries[index].type;
++
++  if (args[1].set)
++    {
++      if (args[1].bool)
++	type |= GRUB_PC_PARTITION_TYPE_HIDDEN_FLAG;
++      else
++	type &= ~GRUB_PC_PARTITION_TYPE_HIDDEN_FLAG;
++    }
++
++  if (grub_pc_partition_is_empty (type) 
++      || grub_pc_partition_is_extended (type))
++    {
++      dev->disk->partition = part;
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "invalid type");
++    }
++
++  mbr.entries[index].type = type;
++
++   /* Write the parttable.  */
++  grub_disk_write (dev->disk, part->offset, 0, 
++		   sizeof (mbr), (char *) &mbr);
++
++  dev->disk->partition = part;
++
++  return GRUB_ERR_NONE;
++}
++
++GRUB_MOD_INIT (pcpart)
++{
++  (void)mod;			/* To stop warning. */
++
++  activate_table_handle = grub_parttool_register("pc_partition_map", 
++						 grub_pcpart_boot,
++						 grub_pcpart_bootargs);
++  type_table_handle = grub_parttool_register("pc_partition_map", 
++					     grub_pcpart_type,
++					     grub_pcpart_typeargs);
++ 
++}
++GRUB_MOD_FINI(pcpart)
++{
++  grub_parttool_unregister (activate_table_handle);
++  grub_parttool_unregister (type_table_handle);
++}
 
---------------000307070101080304070106--
+--------------070105050702090504070607--
 
 
