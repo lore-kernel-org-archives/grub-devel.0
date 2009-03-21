@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ll42I-0007UJ-QY
-	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 12:27:02 -0400
+	id 1Ll45j-00009J-3d
+	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 12:30:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ll42G-0007TW-FV
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:27:00 -0400
+	id 1Ll45f-00008u-Q2
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:30:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ll42B-0007Ry-VG
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:27:00 -0400
-Received: from [199.232.76.173] (port=58724 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ll42B-0007Rv-Pa
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:26:55 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:46389)
+	id 1Ll45a-00006K-LV
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:30:31 -0400
+Received: from [199.232.76.173] (port=33550 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ll45a-000068-F6
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:30:26 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:36176)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Ll42B-0004IQ-BS
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:26:55 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so888140tia.10
-	for <grub-devel@gnu.org>; Sat, 21 Mar 2009 09:26:53 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Ll45a-0004nD-0m
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 12:30:26 -0400
+Received: by ti-out-0910.google.com with SMTP id y8so888549tia.10
+	for <grub-devel@gnu.org>; Sat, 21 Mar 2009 09:30:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=ubjHVaHuK40XITJe2mwhK/HO8eSQBe3vmCzuEx6eNiA=;
-	b=l8+P/oyIXVtQsPao49p+eidSVA7iE5f7O3h7zsdjgXR3Et9j+K8lUrqjS8IoHKzhJd
-	intkejmK5G3R9TZ14OWyxPI0RkyJcZf6yyy4jSy0QRXUaEbO7YW8SYolBPEjLJoXpg2Q
-	0B9Dc16OYUeV8cIjYStwLYWOtyxW3CXcP5mkE=
+	bh=icaP8bADtwXGGdopEQUF0sC7Obb9n8iRwOdWBtXfdBY=;
+	b=JxBFw69Zgz0VwjPyb8A4T5JdC3Jl+F0+emqysey+cKQR1t27W5QPQFo3QeB59G6757
+	1aAONctKQfxcfmEyD4itogPOzOXhmXW/e9nTTTGKI999RRnM9ZJsMOBKVzBpZJCo1n+G
+	0dJVcsUriqHIsTg7ZWD6V/HWKk/cMkQno0loM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=O44icTYIrJcVc5WJ+t7nvEZU42UeKo8h9ecXZuVgtDkzqeJt82pTLj+031bFb+DSV6
-	6EysHPExblUS05L/7fyVDSwYfAeIWfqjxPAT0XiEO2J1k2ZlCAfkPAQxDjAczWLSe+uR
-	5ZTMWFZsriDEMrKbkgEXOa12nr5fkOYLSrkbA=
+	b=NtiNX6GkCHdy78m74ePMc1ADHdKNlye/Yfg5X8+kbLSxDkUIQmcXzxnLQBXw0C4Arb
+	tsIxAwJVn+fnPUV2nuduYRgN3y5c6poQCd4aJ17lmEBoMjDDCKvxbMMSNNj7kBV09snU
+	Bv8PgYUCeyAfwIv/KlajNKy2or8417NtMMuyA=
 MIME-Version: 1.0
-Received: by 10.110.2.2 with SMTP id 2mr7837944tib.29.1237652813837; Sat, 21 
-	Mar 2009 09:26:53 -0700 (PDT)
-In-Reply-To: <200903211841.40026.okuji@enbug.org>
-References: <200903211841.40026.okuji@enbug.org>
-Date: Sun, 22 Mar 2009 00:26:53 +0800
-Message-ID: <ca0f59980903210926g15fdf7dfmbb6a3a8ea4346cf7@mail.gmail.com>
+Received: by 10.110.3.15 with SMTP id 15mr7924200tic.0.1237653023881; Sat, 21 
+	Mar 2009 09:30:23 -0700 (PDT)
+In-Reply-To: <acc911d90903210849i4ab80572t1026326ca842dc@mail.gmail.com>
+References: <ca0f59980903210338t7e479dhf2ce69207c450c62@mail.gmail.com>
+	<acc911d90903210849i4ab80572t1026326ca842dc@mail.gmail.com>
+Date: Sun, 22 Mar 2009 00:30:23 +0800
+Message-ID: <ca0f59980903210930w705bab08n145638fae878f867@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Google Summer of Code 2009
+Subject: Re: [PATCH] New frame buffer detection algorithm and loadrom
+	command for efi platform
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,24 +57,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Mar 2009 16:27:00 -0000
+X-List-Received-Date: Sat, 21 Mar 2009 16:30:32 -0000
 
-On Sat, Mar 21, 2009 at 5:41 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> Hi all,
->
-> I would like to know if anybody wants to be a mentor in this year for Google
-> SoC. If none, I must tell Karl (the coordinator of the GNU participation to
-> SoC) to get rid of the link to GRUB. Otherwise, I would like to help the
-> preparation of ideas. In order to make a good list, one or more mentors are
-> required for such a discussion, because mentors might not be able to support
-> all kinds of ideas, so a list of ideas must be tweaked, based on their
-> interest and skills.
->
-> For convenience, I will be on the IRC channel for some hours today.
+On Sat, Mar 21, 2009 at 11:49 PM, step21 <flo@terrorpop.de> wrote:
+> nice ... will try to test this asap.
 
 Hi,
 
-I'd like to be a mentor if it's not occupied already.
+Oh btw, there is still problem concerning the nvidia card, intel and
+ati cards should be all right.
 
 -- 
 Bean
