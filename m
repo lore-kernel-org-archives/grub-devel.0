@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ll8mP-0005Et-U0
-	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 17:30:57 -0400
+	id 1Ll9Hm-0008Pq-OE
+	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 18:03:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ll8mO-0005C8-4E
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 17:30:56 -0400
+	id 1Ll9Hl-0008PZ-B7
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:03:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ll8mK-00055w-0W
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 17:30:55 -0400
-Received: from [199.232.76.173] (port=41757 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ll8mJ-00055c-MZ
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 17:30:51 -0400
-Received: from main.gmane.org ([80.91.229.2]:59310 helo=ciao.gmane.org)
+	id 1Ll9Hh-0008PK-RQ
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:03:21 -0400
+Received: from [199.232.76.173] (port=46635 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ll9Hh-0008PH-P8
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:03:17 -0400
+Received: from aybabtu.com ([69.60.117.155]:51882)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1Ll8mG-0000H7-9B
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 17:30:51 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1Ll8m8-0007Y8-LZ
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 21:30:40 +0000
-Received: from 67-220-10-117.usiwireless.com ([67.220.10.117])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 21 Mar 2009 21:30:40 +0000
-Received: from grante by 67-220-10-117.usiwireless.com with local (Gmexim 0.1
-	(Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 21 Mar 2009 21:30:40 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Grant Edwards <grante@visi.com>
-Date: Sat, 21 Mar 2009 21:30:29 +0000 (UTC)
-Message-ID: <gq3m9l$70p$1@ger.gmane.org>
-References: <gp6th0$qlr$1@ger.gmane.org> <gp8k24$d44$1@ger.gmane.org>
-	<gp9d0l$ad1$1@ger.gmane.org> <gp9emh$f30$1@ger.gmane.org>
-	<49B83E6B.1040300@gmail.com> <gp9f95$f30$3@ger.gmane.org>
-	<48f46e890903111917o204a235s7dd808c79f3c184f@mail.gmail.com>
-	<gpb6mm$579$1@ger.gmane.org>
-	<48f46e890903130359r2a8eda3enff50f2db108c7174@mail.gmail.com>
-	<gpdqek$qbs$1@ger.gmane.org>
-	<48f46e890903132257u51f7ecdap15253b114073c957@mail.gmail.com>
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: 67-220-10-117.usiwireless.com
-User-Agent: slrn/0.9.8.1pl1 (Linux)
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Boot delay when using grub.efi on Mac Mini
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ll9Hh-0006ei-A3
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:03:17 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Ll98P-0006VF-MP
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 22:53:42 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Ll9Hc-00056I-9Y
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 23:03:12 +0100
+Date: Sat, 21 Mar 2009 23:03:12 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090321220312.GA19598@thorin>
+References: <20090313191442.GC17068@thorin> <49BAC506.2030006@gmail.com>
+	<20090313.134505.185970759.davem@davemloft.net>
+	<49BAC797.9010200@gmail.com> <20090318101227.GB20072@thorin>
+	<49C0F690.7060305@gmail.com> <20090321174629.GB18284@thorin>
+	<49C52AE2.5070202@gmail.com> <20090321180315.GF18284@thorin>
+	<49C52C63.4050904@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49C52C63.4050904@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: ELF bugfixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,66 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Mar 2009 21:30:56 -0000
+X-List-Received-Date: Sat, 21 Mar 2009 22:03:21 -0000
 
-On 2009-03-14, Peter Cros <pxwpxw8@gmail.com> wrote:
-> On Sat, Mar 14, 2009 at 1:26 AM, Grant Edwards <grante@visi.com> wrote:
->
->>  1) Mac firmware not being able to boot from anything other
->>     than an HFS+ partion on a GPT partioned drive.
->
-> I got curious and rechecked this -
-> Here is grub.efi booting from usb msdos drive with hfsplus partition -
+On Sat, Mar 21, 2009 at 07:05:23PM +0100, phcoder wrote:
+> Robert Millan wrote:
+>> On Sat, Mar 21, 2009 at 06:58:58PM +0100, phcoder wrote:
+>>> Robert Millan wrote:
+>>>> On Wed, Mar 18, 2009 at 02:26:40PM +0100, phcoder wrote:
+>>>>> Robert Millan wrote:
+>>>>>> On Fri, Mar 13, 2009 at 09:52:39PM +0100, phcoder wrote:
+>>>>>>> -  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_vaddr;
+>>>>>>> +  for (i = 0; i < ehdr->e_phnum; i++)
+>>>>>>> +    if (phdr(i)->p_vaddr <= ehdr->e_entry +	&& 
+>>>>>>> phdr(i)->p_vaddr + phdr(i)->p_memsz > ehdr->e_entry)
+>>>>>>> +      grub_multiboot_payload_entry_offset = (ehdr->e_entry - phdr(i)->p_vaddr)
+>>>>>>> +	+ (phdr(i)->p_paddr  - phdr(lowest_segment)->p_paddr);
+>>>>>> You need to handle the case in which grub_multiboot_payload_entry_offset is left
+>>>>>> uninitialized (it needs to be initialized each time the multiboot command is
+>>>>>> run, not just when the module is loaded).
+>>>>>>
+>>>>> module? actually it's when loading image. Perhaps you mean that   
+>>>>> additional error check is necessary
+>>>> I meant GRUB's multiboot.mod, not the payload's module.  Sorry I wasn't clear.
+>>>>
+>>> With this error check if grub_multiboot_payload_entry_offset it can   
+>>> happen only if no image is loaded. And actually   
+>>> grub_multiboot_payload_entry_offset is set to 0 at multiboot.mod load
+>>> So I don't really understand the problem
+>>
+>> You can't rely on grub_multiboot_payload_entry_offset being set to 0, because
+>> any subsequent call of "multiboot /something" has the potential to override
+>> this.  You must not assume the multiboot command is only going to be run once.
+>>
+> No but it always corresponds to the current image. It's set either in  
+> multiboot.c or in grub_multiboot_load_elf
 
-When I try that, I get one of two things:
-
- 1) When it boots directly into grub, grub can only see hd0
-    (which appears to be the USB drive), but it can't see any
-    of the paritions on hd0.  Needless to say, it can't find
-    it's config file.
-
- 2) Holding down the Option key and selecting grub allows it to
-    see both disks -- it can see partitions on the
-    GPT-partitioned hard drive but not on the MS-DOS
-    partitioned USB drive.  I can manually load a config-file
-    from the hard drive, none of the menu entries work -- I see
-    stuff like
-
-       error: unknown command `initrd'
-
-     or
-
-       error: unkown command `search'     
-
-Here's the info on the USB drive:
-
-bash-3.2# diskutil list /dev/disk1
-/dev/disk1
-   #:                       TYPE NAME                    SIZE       IDENTIFIER
-   0:     FDisk_partition_scheme                        *3.7 Gi     disk1
-   1:                 DOS_FAT_32 minimyth                1.9 Gi     disk1s1
-   2:                  Apple_HFS mmhfs                   1.9 Gi     disk1s2
-
-bash-3.2# bless --info /Volumes/mmhfs
-finderinfo[0]:      2 => Blessed System Folder is /Volumes/mmhfs/
-finderinfo[1]:    120 => Blessed System File is /Volumes/mmhfs/efi/grub/grub.efi
-finderinfo[2]:      0 => Open-folder linked list empty
-finderinfo[3]:      0 => No OS 9 + X blessed 9 folder
-finderinfo[4]:      0 => Unused field unset
-finderinfo[5]:      2 => OS X blessed folder is /Volumes/mmhfs/
-64-bit VSDB volume id:  0xA3FBF66150DE9BB1
-
-> --setBoot gives deafult fast boot to grub menu, but when booted that way,
-> grub can only see its own disk (hd0)
-
-Same here, and it can't see any of the partitions on that disk.
-
-End result: still no luck booting from USB drive, just a larger
-variety of failure modes.
+It is now, but your code makes this conditional.
 
 -- 
-Grant
+Robert Millan
 
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
