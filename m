@@ -1,54 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LlA2e-00029g-Mx
-	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 18:51:48 -0400
+	id 1LlA6Q-0002zx-SK
+	for mharc-grub-devel@gnu.org; Sat, 21 Mar 2009 18:55:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LlA2b-00029B-NZ
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:51:45 -0400
+	id 1LlA6P-0002zr-EI
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:55:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LlA2W-00028q-9o
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:51:44 -0400
-Received: from [199.232.76.173] (port=53287 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LlA2W-00028n-4F
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:51:40 -0400
-Received: from fg-out-1718.google.com ([72.14.220.154]:4386)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LlA2V-0003Qm-Ji
-	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:51:39 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so423848fgg.7
-	for <grub-devel@gnu.org>; Sat, 21 Mar 2009 15:51:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=OrdAap9/XI/6E/HvZGUaUHZ3eKqZ6Az5qqwllBaXENU=;
-	b=QGcpCXNoIokt4rCZezw44m1Gj0LR2mWMvl86TGCr595K4s4kllR7GRXt6WRes+qqNM
-	sV77QhkjueTF0hf36CPB54HPjnOAzl1dhKwVldt9zigAIYCP9MP0GuLKU69egGTzkshV
-	n7jyO5oaHxdf6tBPp6XYMFtusrifBwYjJbkXs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=PLYDKLaOdRc3MIpQQ+rgwQ5wu27GEKNqOe6qB6GrmGrIBabN11msNnWcxt6SM7ETPB
-	HVmBesBrfDDD3GsZcBA4dVVsLq9Y9hdHSFYGH92l3h5cLem4uMdvmgD5+xOobtmS9OGg
-	v4VnLf3o/eCG7ERcBzutknRfa7oIurOG6ALFs=
-Received: by 10.86.76.16 with SMTP id y16mr2488914fga.18.1237675895976;
-	Sat, 21 Mar 2009 15:51:35 -0700 (PDT)
-Received: from ?192.168.1.25? (217-154.203-62.cust.bluewin.ch [62.203.154.217])
-	by mx.google.com with ESMTPS id 12sm1154687fgg.7.2009.03.21.15.51.35
-	(version=SSLv3 cipher=RC4-MD5); Sat, 21 Mar 2009 15:51:35 -0700 (PDT)
-Message-ID: <49C56F76.8010400@gmail.com>
-Date: Sat, 21 Mar 2009 23:51:34 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	id 1LlA6K-0002z5-9X
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:55:41 -0400
+Received: from [199.232.76.173] (port=48095 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlA6K-0002z2-5p
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:55:36 -0400
+Received: from aybabtu.com ([69.60.117.155]:59304)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LlA6J-0003lf-O2
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 18:55:35 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Ll9x3-0006eL-LP
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 23:46:02 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LlA6G-0005CG-97
+	for grub-devel@gnu.org; Sat, 21 Mar 2009 23:55:32 +0100
+Date: Sat, 21 Mar 2009 23:55:32 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4992ABA6.7040200@gmail.com>
-	<49BAEDAD.3030704@gmail.com>	<20090314144844.GA13451@thorin>
-	<49BBEEF7.9000107@gmail.com> <20090315153455.GA24554@thorin>
-In-Reply-To: <20090315153455.GA24554@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] Move multiboot helpers out of the kernel
+Message-ID: <20090321225532.GA19948@thorin>
+References: <49BAC506.2030006@gmail.com>
+	<20090313.134505.185970759.davem@davemloft.net>
+	<49BAC797.9010200@gmail.com> <20090318101227.GB20072@thorin>
+	<49C0F690.7060305@gmail.com> <20090321174629.GB18284@thorin>
+	<49C52AE2.5070202@gmail.com> <20090321180315.GF18284@thorin>
+	<49C52C63.4050904@gmail.com> <20090321220312.GA19598@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090321220312.GA19598@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: ELF bugfixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,55 +55,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Mar 2009 22:51:45 -0000
+X-List-Received-Date: Sat, 21 Mar 2009 22:55:41 -0000
 
-Robert Millan wrote:
-> On Sat, Mar 14, 2009 at 06:52:55PM +0100, phcoder wrote:
->> Robert Millan wrote:
->>> On Sat, Mar 14, 2009 at 12:35:09AM +0100, phcoder wrote:
->>>> Index: conf/i386-ieee1275.rmk
->>>> ===================================================================
->>>> --- conf/i386-ieee1275.rmk	(revision 2030)
->>>> +++ conf/i386-ieee1275.rmk	(working copy)
->>>> @@ -126,10 +126,12 @@
->>>>   # For _multiboot.mod.
->>>>  _multiboot_mod_SOURCES = loader/ieee1275/multiboot2.c \
->>>> +			 loader/i386/multiboot_helper.S \
->>> multiboot_helper.S is not being used on i386-ieee1275 AFAICT
->> How can it be if multiboot.c is the same for pc and ieee1275?
+On Sat, Mar 21, 2009 at 11:03:12PM +0100, Robert Millan wrote:
+> >>
+> > No but it always corresponds to the current image. It's set either in  
+> > multiboot.c or in grub_multiboot_load_elf
 > 
-> $ grep multiboot.c conf/*.rmk
-> conf/i386-coreboot.rmk:_multiboot_mod_SOURCES = loader/i386/multiboot.c \
-> conf/i386-pc.rmk:_multiboot_mod_SOURCES = loader/i386/multiboot.c \
-> 
-void
-grub_mb2_arch_boot (grub_addr_t entry_addr, void *tags)
-{
-#if defined(__powerpc__)
-   kernel_entry_t entry = (kernel_entry_t) entry_addr;
-   entry (MULTIBOOT2_BOOTLOADER_MAGIC, tags, grub_ieee1275_entry_fn, 0, 0);
-#elif defined(__i386__)
-   grub_multiboot2_real_boot (entry_addr, tags);
-#else
-#error
-#endif
-}
+> It is now, but your code makes this conditional.
 
-As you see it uses grub_multiboot2_real_boot
->>> grub_dl_unload_all() just disappeared.  Is this intentional?  I
->>> tend to agree that grub_dl_unload_all() is a waste of time, but
->>> this should be discussed separately.
->> It is intentional because multiboot_real_boot is now in a module so we  
->> can't unload it
-> 
-> Ok then, I'm fine with disabling the unload.  What does everybody else
-> think?
-> 
-
+My bad.  This' been clarified on IRC.  Sometimes I read code too quickly...
 
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
