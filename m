@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LlNl3-0002vV-JJ
-	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 09:30:33 -0400
+	id 1LlO02-0000Oj-5Q
+	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 09:46:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LlNl0-0002vC-P8
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:30:30 -0400
+	id 1LlO00-0000OM-TF
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:46:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LlNkw-0002um-6D
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:30:30 -0400
-Received: from [199.232.76.173] (port=40957 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LlNkw-0002uj-0x
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:30:26 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:3577)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LlNkv-0003mS-JO
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:30:25 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so462711fgg.7
-	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 06:30:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=lOrVBtgympNKF0iNxlM3pMR67lUTuptEAMNa1kkUbwo=;
-	b=AGrIsrsLSex9oy9QaLe5iWCV0qqGk3CNsOEtP0BpsrMMnRXExvIMklhbm/hXQYbGsJ
-	RBisOW1x9aAdqI/lROHJK5PZ7FqLD6ZH0R6vgvlXB/XvjZ78f2nJpzpbe7QgHz8+fUnF
-	U/T8RBxt/1rPg9r+pkrFsENvs0iARYCgUiMQ4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=JJ81qGwbi1b9Yj+uCFD4r0mkKrNz0G4HRm2fEJxohJtEQKkcI4NH3OCSgM/UqxIsFi
-	XZ1To4CBm5UGZ+mX+1rNCLwJU14qNb1JI0DtUHMFZ2EsAg5Mv4zPJpHLIr2C6KWLq1kd
-	HznLWQpdGV98vxIGUho94lIH6mA4viKdfXcmQ=
-Received: by 10.86.95.8 with SMTP id s8mr2820470fgb.79.1237728624749;
-	Sun, 22 Mar 2009 06:30:24 -0700 (PDT)
-Received: from ?192.168.1.25? (252.80.3.213.cust.bluewin.ch [213.3.80.252])
-	by mx.google.com with ESMTPS id l19sm1764718fgb.11.2009.03.22.06.30.24
-	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Mar 2009 06:30:24 -0700 (PDT)
-Message-ID: <49C63D70.5020908@gmail.com>
-Date: Sun, 22 Mar 2009 14:30:24 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	id 1LlNzw-0000Mh-BD
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:46:00 -0400
+Received: from [199.232.76.173] (port=41479 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlNzv-0000MX-VS
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:45:56 -0400
+Received: from aybabtu.com ([69.60.117.155]:49919)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LlNzv-00057o-MV
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:45:55 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LlNqb-0004SM-KV
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 14:36:18 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LlNzs-0001uQ-1V
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 14:45:52 +0100
+Date: Sun, 22 Mar 2009 14:45:52 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49C63395.9090304@gmail.com>
-	<200903222157.33568.okuji@enbug.org>	<49C637DC.4050002@gmail.com>
-	<200903222212.34194.okuji@enbug.org>
-In-Reply-To: <200903222212.34194.okuji@enbug.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Move loader.c out of the kernel
+Message-ID: <20090322134551.GA7324@thorin>
+References: <49B52C12.5080105@gmail.com> <49C638A0.3060506@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49C638A0.3060506@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Leak fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,56 +50,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Mar 2009 13:30:31 -0000
+X-List-Received-Date: Sun, 22 Mar 2009 13:46:01 -0000
 
-Yoshinori K. Okuji wrote:
-> On Sunday 22 March 2009 22:06:36 phcoder wrote:
->> Yoshinori K. Okuji wrote:
->>> On Sunday 22 March 2009 21:48:21 phcoder wrote:
->>>> Hello. Now when boot command isn't in kernel anymore I don't see why
->>>> loader.c stays in kernel. Here is the patch to move it to boot.mod
->>> This is not useful in reality, because the loader interface needs to be
->>> pre-loaded into core.img anyway.
->> Why? I successfully tested core.img with just pc fat and biosdisk
->> modules integrated. It loads boot.mod just fine and boots linux and
->> multiboot with no problem
-> 
-> Try the rescue mode with no extra module loaded. If the core.img does not have 
-> any loader, it is useless.
-If it's unable to read FS then it can't boot much anyway. If it's it can 
-load modules from its own partition. The only use I see is when grub 
-partition is corrupted but OS one is intact and you already have FS 
-driver for root in grub2.
-Alternatively commands/boot.c can be a part of minicmd
+On Sun, Mar 22, 2009 at 02:09:52PM +0100, phcoder wrote:
+>    
+> -  grub_disk_cache_invalidate (dev_id, disk_id, sector);
+> -  
+>    index = grub_disk_cache_get_index (dev_id, disk_id, sector);
+>    cache = grub_disk_cache_table + index;
+> + 
+> +  cache->lock = 1;
+> +  grub_free (cache->data);
+> +  cache->data = 0;
+> +  cache->lock = 0;
 
-> 
-> Okuji
-> 
->>  > Note that the more you split code into
->>> modules, the more the size of core.img is, as long as they are all
->>> pre-loaded.
->>>
->>> Regards,
->>> Okuji
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+Does this imply grub_disk_cache_invalidate() is not working properly?  Can it
+be fixed instead?
 
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
