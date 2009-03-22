@@ -1,53 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LlO6X-00023i-Pz
-	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 09:52:45 -0400
+	id 1LlOFR-0005Tp-NA
+	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 10:01:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LlO6V-00022Y-KJ
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:52:43 -0400
+	id 1LlOFO-0005T6-Uf
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 10:01:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LlO6R-00022M-4h
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:52:43 -0400
-Received: from [199.232.76.173] (port=50691 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LlO6Q-00022J-VW
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:52:39 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:16645)
+	id 1LlOFN-0005S5-67
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 10:01:54 -0400
+Received: from [199.232.76.173] (port=47251 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlOFN-0005S0-1v
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 10:01:53 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:35831 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LlO6Q-0005eU-H4
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:52:38 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so242367fgb.7
-	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 06:52:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=YleXxmH/OkvRLajVNgbWL5kNLKbm7czOmzwix/Ku2EE=;
-	b=a+86ymD6NEtU3yV6GpWZJj7vK8IHuLepbg0Itsrg8S2GCxrp8F6REKyHvycpHFAau0
-	9fvGj8XWayrDPb45YppIX6ify15UVbbK/OrnY0J7nMyIv5+9lqTOCRS+q1R9d+d1IFR6
-	TcuzCVH0rVCCvbv5I5xxxZ2674sbLtiYV1i1s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=pdWls4+Gn18TnVbvBsF5vHMEAzq0w4i2US8XvdERT4yxiCJH0gA0J+eHElp3cdrHaV
-	la/VU6MSm+3SJqgxQeYTkCKFf6JLzC8CexgVb7hiskauMV8lTjgpW3mDq4zx56QBFtEm
-	akt1Z2qOxdhQpoRLY3q0HwBGcygsUqT9ouU7U=
-Received: by 10.86.86.2 with SMTP id j2mr1837725fgb.74.1237729956987;
-	Sun, 22 Mar 2009 06:52:36 -0700 (PDT)
-Received: from ?192.168.1.25? (252.80.3.213.cust.bluewin.ch [213.3.80.252])
-	by mx.google.com with ESMTPS id d4sm3059812fga.9.2009.03.22.06.52.36
-	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Mar 2009 06:52:36 -0700 (PDT)
-Message-ID: <49C6429F.30604@gmail.com>
-Date: Sun, 22 Mar 2009 14:52:31 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1LlOFM-0006UB-Hn
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 10:01:52 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id EF7DE3D9F4
+	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 15:01:49 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49B52C12.5080105@gmail.com> <49C638A0.3060506@gmail.com>
-	<20090322134551.GA7324@thorin>
-In-Reply-To: <20090322134551.GA7324@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Sun, 22 Mar 2009 23:01:41 +0900
+User-Agent: KMail/1.9.10
+References: <49C63395.9090304@gmail.com> <200903222212.34194.okuji@enbug.org>
+	<49C63D70.5020908@gmail.com>
+In-Reply-To: <49C63D70.5020908@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Leak fixes
+Content-Disposition: inline
+Message-Id: <200903222301.41688.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Move loader.c out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,31 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Mar 2009 13:52:43 -0000
+X-List-Received-Date: Sun, 22 Mar 2009 14:01:55 -0000
 
-Robert Millan wrote:
-> On Sun, Mar 22, 2009 at 02:09:52PM +0100, phcoder wrote:
->>    
->> -  grub_disk_cache_invalidate (dev_id, disk_id, sector);
->> -  
->>    index = grub_disk_cache_get_index (dev_id, disk_id, sector);
->>    cache = grub_disk_cache_table + index;
->> + 
->> +  cache->lock = 1;
->> +  grub_free (cache->data);
->> +  cache->data = 0;
->> +  cache->lock = 0;
-> 
-> Does this imply grub_disk_cache_invalidate() is not working properly?  Can it
-> be fixed instead?
-> 
-No it works fine. But it's used to say to cache subsystem "block number 
-N on disk DISK" was updated. In this case when new block collides with 
-old one old one has to be freed even if it's still valid
+On Sunday 22 March 2009 22:30:24 phcoder wrote:
+> Yoshinori K. Okuji wrote:
+> > On Sunday 22 March 2009 22:06:36 phcoder wrote:
+> >> Yoshinori K. Okuji wrote:
+> >>> On Sunday 22 March 2009 21:48:21 phcoder wrote:
+> >>>> Hello. Now when boot command isn't in kernel anymore I don't see why
+> >>>> loader.c stays in kernel. Here is the patch to move it to boot.mod
+> >>>
+> >>> This is not useful in reality, because the loader interface needs to be
+> >>> pre-loaded into core.img anyway.
+> >>
+> >> Why? I successfully tested core.img with just pc fat and biosdisk
+> >> modules integrated. It loads boot.mod just fine and boots linux and
+> >> multiboot with no problem
+> >
+> > Try the rescue mode with no extra module loaded. If the core.img does not
+> > have any loader, it is useless.
+>
+> If it's unable to read FS then it can't boot much anyway. If it's it can
+> load modules from its own partition. The only use I see is when grub
+> partition is corrupted but OS one is intact and you already have FS
+> driver for root in grub2.
+> Alternatively commands/boot.c can be a part of minicmd
 
--- 
+"cannot load any more module" != "cannot read the filesystem"
 
-Regards
-Vladimir 'phcoder' Serbinenko
+The most typical case is where the user has failed in installing GRUB 
+correctly; in this case, the user can still reset the prefix, and load 
+normal.mod manually. But, surprisingly, some users accidentally remove 
+modules. Indeed, I have heard many times this kind of "bug reports" in GRUB 
+Legacy. In this case, the only way is to boot an OS somehow and re-install 
+GRUB.
+
+Regards,
+Okuji
 
 
