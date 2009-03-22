@@ -1,42 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LlNFL-0001WD-Mp
-	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:47 -0400
+	id 1LlNO1-0003UF-GY
+	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 09:06:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LlNFJ-0001US-VU
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:46 -0400
+	id 1LlNO0-0003TS-3d
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:06:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LlNFI-0001SA-Hw
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:44 -0400
-Received: from [199.232.76.173] (port=33787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LlNFI-0001S3-CE
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:44 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:51443)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <okuji@enbug.org>) id 1LlNFH-0007ib-UT
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:44 -0400
-Received: from mail.nexedi.com ([91.121.25.85] helo=nexedi.com)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1LlNFH-0006bu-6K
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 08:57:43 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 22FCE3D9F4
-	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 13:57:39 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 22 Mar 2009 21:57:33 +0900
-User-Agent: KMail/1.9.10
-References: <49C63395.9090304@gmail.com>
-In-Reply-To: <49C63395.9090304@gmail.com>
+	id 1LlNNv-0003T0-C6
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:06:43 -0400
+Received: from [199.232.76.173] (port=37025 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlNNv-0003Sx-88
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:06:39 -0400
+Received: from fg-out-1718.google.com ([72.14.220.157]:22783)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LlNNu-0001SM-RE
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 09:06:39 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so239768fgb.7
+	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 06:06:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=ZGo5owjP2TjBbV3bY498qpVkgddYattxfbV4gfVd2oM=;
+	b=xq3+zQJxWrCXqHTJNjg0LVgA79x0/9vxCyujl7/RppU1Csgn+7p/qo6G9S+ZlvPvon
+	4cpRETFxWHvYXK/lo7tbPL3MEofhFpD5+tWeqtvuOdBikyt7gHqDzwXnb8iHj9hhXp72
+	okn8Fc6A7laijMFSjI1pK6mCRroZxM+nJtgO8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=gFRL419wK22STWYClbAuu8h6PTjyGbSrDJrFKYgChIKIukzB72qMF5e6UDs8+pqtKy
+	jP4U5zBwqE6xAtGlzPRwUvDvzlq64z7bEZiKD9M9y5WXq8Rz6HgfHyZJIDUEmyYtDhce
+	Mt0qXA4vMwmp1jU2qs1XrYHCoamZFNscJQ1E8=
+Received: by 10.86.80.5 with SMTP id d5mr2808226fgb.27.1237727197326;
+	Sun, 22 Mar 2009 06:06:37 -0700 (PDT)
+Received: from ?192.168.1.25? (252.80.3.213.cust.bluewin.ch [213.3.80.252])
+	by mx.google.com with ESMTPS id e11sm4925088fga.25.2009.03.22.06.06.36
+	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Mar 2009 06:06:36 -0700 (PDT)
+Message-ID: <49C637DC.4050002@gmail.com>
+Date: Sun, 22 Mar 2009 14:06:36 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <49C63395.9090304@gmail.com> <200903222157.33568.okuji@enbug.org>
+In-Reply-To: <200903222157.33568.okuji@enbug.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200903222157.33568.okuji@enbug.org>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Move loader.c out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,18 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Mar 2009 12:57:46 -0000
+X-List-Received-Date: Sun, 22 Mar 2009 13:06:44 -0000
 
-On Sunday 22 March 2009 21:48:21 phcoder wrote:
-> Hello. Now when boot command isn't in kernel anymore I don't see why
-> loader.c stays in kernel. Here is the patch to move it to boot.mod
+Yoshinori K. Okuji wrote:
+> On Sunday 22 March 2009 21:48:21 phcoder wrote:
+>> Hello. Now when boot command isn't in kernel anymore I don't see why
+>> loader.c stays in kernel. Here is the patch to move it to boot.mod
+> 
+> This is not useful in reality, because the loader interface needs to be 
+> pre-loaded into core.img anyway.
 
-This is not useful in reality, because the loader interface needs to be 
-pre-loaded into core.img anyway. Note that the more you split code into 
-modules, the more the size of core.img is, as long as they are all 
-pre-loaded.
+Why? I successfully tested core.img with just pc fat and biosdisk 
+modules integrated. It loads boot.mod just fine and boots linux and 
+multiboot with no problem
 
-Regards,
-Okuji
+ > Note that the more you split code into
+> modules, the more the size of core.img is, as long as they are all 
+> pre-loaded.
+> 
+> Regards,
+> Okuji
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+-- 
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
