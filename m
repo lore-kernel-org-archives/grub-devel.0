@@ -1,47 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LlQ6Q-00036L-Sc
-	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 12:00:47 -0400
+	id 1LlWVp-0005dq-AD
+	for mharc-grub-devel@gnu.org; Sun, 22 Mar 2009 18:51:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LlQ6M-00035Q-FN
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 12:00:43 -0400
+	id 1LlWVn-0005ct-A7
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 18:51:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LlQ6G-00033Y-PL
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 12:00:41 -0400
-Received: from [199.232.76.173] (port=54684 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LlQ6F-00033M-Vc
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 12:00:36 -0400
-Received: from aybabtu.com ([69.60.117.155]:57388)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LlQ6F-0001sm-E6
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 12:00:35 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LlPwv-0004nE-3L
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 16:50:57 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LlQ6C-0005iE-5G
-	for grub-devel@gnu.org; Sun, 22 Mar 2009 17:00:32 +0100
-Date: Sun, 22 Mar 2009 17:00:32 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090322160032.GA21948@thorin>
-References: <20090306195735.GA9992@thorin> <20090308130106.GC28707@thorin>
-	<49B3C9A2.3050101@nic.fi> <20090313194447.GA17416@thorin>
-	<20090318102539.GE20072@thorin> <49C0F277.2050004@gmail.com>
-	<20090321175056.GC18284@thorin>
+	id 1LlWVi-0005aG-FC
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 18:51:22 -0400
+Received: from [199.232.76.173] (port=59816 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlWVi-0005aA-B9
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 18:51:18 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:42524)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LlWVh-0000wP-S9
+	for grub-devel@gnu.org; Sun, 22 Mar 2009 18:51:18 -0400
+Received: by fxm10 with SMTP id 10so1451116fxm.42
+	for <grub-devel@gnu.org>; Sun, 22 Mar 2009 15:51:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=IIsYKIbRuy4NZTr7V5ynuF0WTGhNaY/YsSzh0oeioCc=;
+	b=TJ1/bicfx/EX2s7VSFwdGtzr/PIfBwFW8cOCAn/p0uaJEiAWLxC4yO5M29elkYsMNz
+	oBsYhRgAbZIWLnXrOR4KSRJdHTugJnK1VY5Vnumzqf6LFzrGTEfeg8lzQnfVBTrcV3Qj
+	Qv/mVhlMTqNWUZS91j2QlDTaEytz7ftkqFkA4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=On5kus1/7lFq8ImKr73TRfHyvtmgmBq76EB7c459peAXbiFRdQXzgd6aGRvoAy/7kI
+	CUzZuAbT4OxNks30U+IghlNkcSZu41fcXStp36h2OjmomuM9Hp3tJfAJZYtqhHsEEWo3
+	wV+9pstiImtjJvF664asYTfuO8YxDuWxkE7tI=
+Received: by 10.86.89.20 with SMTP id m20mr3130059fgb.39.1237762275105;
+	Sun, 22 Mar 2009 15:51:15 -0700 (PDT)
+Received: from ?192.168.1.2? (100-209.0-85.cust.bluewin.ch [85.0.209.100])
+	by mx.google.com with ESMTPS id e20sm2406280fga.29.2009.03.22.15.51.14
+	(version=SSLv3 cipher=RC4-MD5); Sun, 22 Mar 2009 15:51:14 -0700 (PDT)
+Message-ID: <49C6C0E2.7020308@gmail.com>
+Date: Sun, 22 Mar 2009 23:51:14 +0100
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MGYHOYXEY6WxJCY8"
-Content-Disposition: inline
-In-Reply-To: <20090321175056.GC18284@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] build 32-bit Linux loader as `linux', rename legacy loader
-	to `linux16'
+To: David Miller <davem@davemloft.net>, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+References: <49C58950.90104@gmail.com>	<20090321.185640.75768008.davem@davemloft.net>	<49C61E3D.3040901@gmail.com>
+	<20090322.153022.233646325.davem@davemloft.net>
+In-Reply-To: <20090322.153022.233646325.davem@davemloft.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: Re: GRUB device names wrt. ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,169 +62,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Mar 2009 16:00:43 -0000
+X-List-Received-Date: Sun, 22 Mar 2009 22:51:23 -0000
 
-
---MGYHOYXEY6WxJCY8
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Sat, Mar 21, 2009 at 06:50:56PM +0100, Robert Millan wrote:
-> On Wed, Mar 18, 2009 at 02:09:11PM +0100, phcoder wrote:
-> > IMO linux16 for pc/linux.c would better reflect the difference with  
-> > normal 'linux' command.
+You could do it the way similar to how it's done on i386-pc:
+jmp use_hardcoded
+<code to retrieve boot block path>
+use_hardcoded:
+And then the grub-setup tool nops out the first jump if stage2 resides 
+on a disk different than where bootblock is
+David Miller wrote:
+> From: phcoder <phcoder@gmail.com>
+> Date: Sun, 22 Mar 2009 12:17:17 +0100
 > 
-> I'm fine with that.  Does anyone object to the proposed rename?
+>> As for the boot block I would prefer to acquire bootpath from OFW
+>> instead of hardcoding in the boot sector. It has an obvious
+>> advantage of e.g. USB booting even if no "usb" alias is defined. Is
+>> it possible? (It seems it is but I'm not familiar with OFW yet,
+>> looking at nvram is a bad idea because user may manually boot
+>> another device from OFW console)
 > 
-> Note this implies the new Linux loader becomes the default in grub-mkconfig
-> setup (it is already but only with coreboot).
+> You can obtain the disk where the boot block was loaded from but with
+> GRUB that can be miles away from where the second stage boot block and
+> rest of the GRUB kernel reside.
+> 
+> I've been through this thought process already, that's why I've
+> designed it this way with the full path encoded into the first stage
+> boot block.
 
-Here's a patch to rename `linux' to `linux16' and build the 32-bit loader as
-simply `linux'.
 
 -- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---MGYHOYXEY6WxJCY8
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="linux16.diff"
-
-2009-03-22  Robert Millan  <rmh@aybabtu.com>
-
-	* conf/i386-pc.rmk (pkglib_MODULES): Add `linux16.mod'.
-	(linux16_mod_SOURCES, linux16_mod_CFLAGS, linux16_mod_LDFLAGS): New
-	variables.  Use 16-bit loader.
-	(linux_mod_SOURCES, linux_mod_CFLAGS, linux_mod_LDFLAGS): Use 32-bit
-	loader.
-	* kern/i386/loader.S (grub_linux_boot): Rename to ...
-	(grub_linux16_boot): ... this.  Update all users.
-	* loader/i386/linux.c (grub_linux32_boot): Rename to ...
-	(grub_linux_boot): ... this.  Update all users.
-
-	* loader/i386/pc/linux.c (GRUB_MOD_INIT(linux)): Rename to ...
-	(GRUB_MOD_INIT(linux16)): ... this.  Rename `linux' and `initrd'
-	commands to `linux16' and `initrd16'.
-	(GRUB_MOD_FINI(linux)): Rename to ...
-	(GRUB_MOD_FINI(linux16)): ... this.
-
-Index: conf/i386-pc.rmk
-===================================================================
---- conf/i386-pc.rmk	(revision 2043)
-+++ conf/i386-pc.rmk	(working copy)
-@@ -167,7 +167,7 @@ grub_install_SOURCES = util/i386/pc/grub
- # For grub-mkrescue.
- grub_mkrescue_SOURCES = util/i386/pc/grub-mkrescue.in
- 
--pkglib_MODULES = biosdisk.mod chain.mod linux.mod normal.mod \
-+pkglib_MODULES = biosdisk.mod chain.mod normal.mod \
- 	multiboot.mod reboot.mod halt.mod	\
- 	vbe.mod vbetest.mod vbeinfo.mod play.mod serial.mod	\
- 	ata.mod vga.mod memdisk.mod pci.mod lspci.mod	\
-@@ -185,8 +185,13 @@ chain_mod_SOURCES = loader/i386/pc/chain
- chain_mod_CFLAGS = $(COMMON_CFLAGS)
- chain_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
--# For _linux.mod.
--linux_mod_SOURCES = loader/i386/pc/linux.c
-+pkglib_MODULES += linux16.mod
-+linux16_mod_SOURCES = loader/i386/pc/linux.c
-+linux16_mod_CFLAGS = $(COMMON_CFLAGS)
-+linux16_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
-+pkglib_MODULES += linux.mod
-+linux_mod_SOURCES = loader/i386/linux.c
- linux_mod_CFLAGS = $(COMMON_CFLAGS)
- linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-Index: kern/i386/loader.S
-===================================================================
---- kern/i386/loader.S	(revision 2043)
-+++ kern/i386/loader.S	(working copy)
-@@ -59,7 +59,7 @@ VARIABLE(grub_linux_real_addr)
- VARIABLE(grub_linux_is_bzimage)
- 	.long	0
- 
--FUNCTION(grub_linux_boot)
-+FUNCTION(grub_linux16_boot)
- 	/* Must be done before zImage copy.  */
- 	call	EXT_C(grub_dl_unload_all)
- 
-Index: include/grub/i386/loader.h
-===================================================================
---- include/grub/i386/loader.h	(revision 2043)
-+++ include/grub/i386/loader.h	(working copy)
-@@ -30,7 +30,7 @@ extern grub_int32_t EXPORT_VAR(grub_linu
- extern grub_addr_t EXPORT_VAR(grub_os_area_addr);
- extern grub_size_t EXPORT_VAR(grub_os_area_size);
- 
--grub_err_t EXPORT_FUNC(grub_linux_boot) (void);
-+grub_err_t EXPORT_FUNC(grub_linux16_boot) (void);
- 
- void EXPORT_FUNC(grub_unix_real_boot) (grub_addr_t entry, ...)
-      __attribute__ ((cdecl,noreturn));
-Index: loader/i386/linux.c
-===================================================================
---- loader/i386/linux.c	(revision 2043)
-+++ loader/i386/linux.c	(working copy)
-@@ -263,7 +263,7 @@ struct
- #endif
- 
- static grub_err_t
--grub_linux32_boot (void)
-+grub_linux_boot (void)
- {
-   struct linux_kernel_params *params;
-   int e820_num;
-@@ -522,7 +522,7 @@ grub_cmd_linux (grub_command_t cmd __att
- 
-   if (grub_errno == GRUB_ERR_NONE)
-     {
--      grub_loader_set (grub_linux32_boot, grub_linux_unload,
-+      grub_loader_set (grub_linux_boot, grub_linux_unload,
- 		       0 /* set noreturn=0 in order to avoid grub_console_fini() */);
-       loaded = 1;
-     }
-Index: loader/i386/pc/linux.c
-===================================================================
---- loader/i386/pc/linux.c	(revision 2043)
-+++ loader/i386/pc/linux.c	(working copy)
-@@ -269,7 +269,7 @@ grub_cmd_linux (grub_command_t cmd __att
-   if (grub_errno == GRUB_ERR_NONE)
-     {
-       grub_linux_prot_size = prot_size;
--      grub_loader_set (grub_linux_boot, grub_linux_unload, 1);
-+      grub_loader_set (grub_linux16_boot, grub_linux_unload, 1);
-       loaded = 1;
-     }
- 
-@@ -378,18 +378,18 @@ grub_cmd_initrd (grub_command_t cmd __at
- 
- static grub_command_t cmd_linux, cmd_initrd;
- 
--GRUB_MOD_INIT(linux)
-+GRUB_MOD_INIT(linux16)
- {
-   cmd_linux =
--    grub_register_command ("linux", grub_cmd_linux,
-+    grub_register_command ("linux16", grub_cmd_linux,
- 			   0, "load linux");
-   cmd_initrd =
--    grub_register_command ("initrd", grub_cmd_initrd,
-+    grub_register_command ("initrd16", grub_cmd_initrd,
- 			   0, "load initrd");
-   my_mod = mod;
- }
- 
--GRUB_MOD_FINI(linux)
-+GRUB_MOD_FINI(linux16)
- {
-   grub_unregister_command (cmd_linux);
-   grub_unregister_command (cmd_initrd);
-
---MGYHOYXEY6WxJCY8--
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
