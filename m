@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Llqi9-0007Vf-Rw
-	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2009 16:25:29 -0400
+	id 1LlrVX-0002P7-83
+	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2009 17:16:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Llqi8-0007UF-4A
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 16:25:28 -0400
+	id 1LlrVU-0002Oc-I7
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 17:16:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Llqi7-0007TU-7U
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 16:25:27 -0400
-Received: from [199.232.76.173] (port=59578 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Llqi7-0007TE-1E
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 16:25:27 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:28013)
+	id 1LlrVP-0002O6-LR
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 17:16:27 -0400
+Received: from [199.232.76.173] (port=59704 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LlrVP-0002O3-Fo
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 17:16:23 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:54453)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Llqi6-00026Y-LW
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 16:25:26 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so621840fgg.7
-	for <grub-devel@gnu.org>; Mon, 23 Mar 2009 13:25:25 -0700 (PDT)
+	(envelope-from <usercheg@gmail.com>) id 1LlrVP-0000Fh-5B
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 17:16:23 -0400
+Received: by fxm10 with SMTP id 10so1850429fxm.42
+	for <grub-devel@gnu.org>; Mon, 23 Mar 2009 14:16:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=/qY29i4MCS9r+V3F/cRWekBh0DRB/sKlPdCmfys3gdg=;
-	b=IOIHsaoQ778zl61/eNpEsOnJniwFLdOoMpKQ6slxiAbAlJ4eelSL++c3pmxA68WRp3
-	F3dPWxY4909FbewUelj/SQS1Rlu0Z3zLyGKRpJ1Qfsx6Hd46plEkvnqoZAgNsCAliJvH
-	Bw58Uqa9ALsDnMvBgEgx5kfW0SJt1Hh+SLKzo=
+	bh=3GhX2buGdZS1mEuysBRhb1X8COLA2g86s7L3veK0Psw=;
+	b=K34fip/O8FPSbmAbHiLrj4tZERbNnTAD+Ye0s/yaCY1GO6SfzHRDJe2BBnSKRdN7cw
+	7lCXD8VLOadW4OGgCTNu7XpermEuoEV1vYkkakuA1ZFTx/6iCx9r0qJ0NOS6SNpi7wAZ
+	8U3d7aU0fYQOYGiOn3zlpLBqs/RfFjPo1J9Uw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=jcUleO4SqMKaIFPlw6UjlA0aCHqoCk6Ws/oc/1574yP5EbhIpgCrcXyjivBvegUE74
-	Wrruf/VxgcEz3eryBEbr2Abj6aTtAazb78tjJL7zZ4QY+z3cdEHiS4IqnSIsbVEunre5
-	4NjaM5woCSVwfgCFSKTrHwO7WS/g68s8XcSSs=
-Received: by 10.86.86.2 with SMTP id j2mr3021966fgb.74.1237839925631;
-	Mon, 23 Mar 2009 13:25:25 -0700 (PDT)
-Received: from ?192.168.1.2? (173-122.3-85.cust.bluewin.ch [85.3.122.173])
-	by mx.google.com with ESMTPS id l19sm3801505fgb.26.2009.03.23.13.25.24
-	(version=SSLv3 cipher=RC4-MD5); Mon, 23 Mar 2009 13:25:25 -0700 (PDT)
-Message-ID: <49C7F035.1090101@gmail.com>
-Date: Mon, 23 Mar 2009 21:25:25 +0100
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	b=Yn6W9E6lJ12aEqhTt27bqkH8tSV6MaUfiC9ku3MfFbW/mhs+Ws3R0SdF6qsNdI0MSM
+	X9HYGxbGF5R69LJf85IqYYYiMChs3Sbjw78JvvTCcwEfw23aSHZjNYzPjZPpinZvEdC1
+	g/kBvyrGtnc+oBxM6zTgpmmCW02AdjGZQWai8=
 MIME-Version: 1.0
+Received: by 10.204.113.198 with SMTP id b6mr2649667bkq.115.1237842980741; 
+	Mon, 23 Mar 2009 14:16:20 -0700 (PDT)
+In-Reply-To: <49C780C3.4010403@gmail.com>
+References: <49C780C3.4010403@gmail.com>
+Date: Mon, 23 Mar 2009 23:16:20 +0200
+Message-ID: <fd8d61830903231416m4f61e791vd8dc0add241113b0@mail.gmail.com>
+From: uzer cheg <usercheg@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [Design] savedefault
+Subject: Re: multiboot on EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,59 +55,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Mar 2009 20:25:28 -0000
+X-List-Received-Date: Mon, 23 Mar 2009 21:16:29 -0000
 
-Hello we had a discussion on IRC about implementing savedefault. We've 
-found 3 possible solutions:
-1) just add support for it in grub-mkimage in following way:
-load_env
+Vladimir,
 
-menuentry "menu entry 1" {
-    default=0
-    save_env
-	....
-}
-menuentry "menu entry 2" {
-    default=1
-    save_env
-	....
-}
+First of all I'd like to say thank you for a quick feedback and development.
 
-This method has disadvantage of the necessity of counting entries in 
-grub-mkconfig. This is easily broken OS-specific script count entries 
-wrong. Also it breaks if user adds entries manually in the middle of the 
-file
+I  tried to apply your patches and test it on my Apple Xserve Intel 32 bit.
+I've done following;
 
-2) Export a variable selected_menu. Then syntax would be sth like
-load_env
-
-menuentry "menu entry 1" {
-    default=$selected_menu
-    save_env
-	....
-}
-menuentry "menu entry 2" {
-    default=$selected_menu
-    save_env
-	....
-}
-3) Add label support syntax would be sth like:
-default=ubuntu
-menuentry --label ubuntu "Ubuntu" {
-	....
-}
-And for savedefault it would be something like
-load_env
-menuentry --label linux_<random id> "Linux" {
-    default=linux_<random id>
-    save_env
-	....
-}
+# svn co svn://svn.sv.gnu.org/grub/trunk/grub2
+# cd ./grub2
+# patch -b -p1 < ./uppermem.diff
+patching file conf/i386.rmk
+patching file lib/i386/uppermem.c
+ --- it's Ok
+ --- Than
+#  patch -b -p1 < ./efiboot.diff
+patching file conf/common.rmk
+Hunk #1 succeeded at 503 (offset -4 lines).
+patching file conf/i386-coreboot.rmk
+Hunk #1 succeeded at 99 with fuzz 2 (offset -3 lines).
+Hunk #2 succeeded at 200 (offset -10 lines).
+patching file conf/i386-efi.rmk
+Hunk #1 FAILED at 80.
+Hunk #2 FAILED at 103.
+...
+etc.
 
 
--- 
+I would like to ask you for what revision of grub2 this patches where done?
+Do I have to checkout any specific branch of grub2?
 
-Regards
-Vladimir 'phcoder' Serbinenko
+Thank you in advance.
+
+2009/3/23 phcoder <phcoder@gmail.com>:
+> Hello. Here is an initial version of patch for booting multiboot kernels on
+> i386-efi. No Changelog yet because it's not for inclusion yet.
+> --
+>
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
 
