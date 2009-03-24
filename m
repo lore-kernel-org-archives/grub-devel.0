@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Llt9d-0004Lo-8v
-	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2009 19:02:01 -0400
+	id 1LlufC-00042g-C0
+	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2009 20:38:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Llt9b-0004LD-OF
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 19:01:59 -0400
+	id 1LlufA-00042Z-KF
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 20:38:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Llt9X-0004Jk-Aj
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 19:01:59 -0400
-Received: from [199.232.76.173] (port=43733 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Llt9X-0004Jf-4m
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 19:01:55 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:21137)
+	id 1Lluf5-00040H-4G
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 20:38:39 -0400
+Received: from [199.232.76.173] (port=34984 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lluf4-00040E-Sw
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 20:38:34 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:37883)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Llt9W-0004gy-It
-	for grub-devel@gnu.org; Mon, 23 Mar 2009 19:01:54 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Lluf4-0000sC-FU
+	for grub-devel@gnu.org; Mon, 23 Mar 2009 20:38:34 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 23 Mar 2009 19:01:52 -0400
+	by c60.cesmail.net with ESMTP; 23 Mar 2009 20:38:33 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 238F634C6D
-	for <grub-devel@gnu.org>; Mon, 23 Mar 2009 19:02:16 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 335DA34C6D
+	for <grub-devel@gnu.org>; Mon, 23 Mar 2009 20:38:56 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <49C7F035.1090101@gmail.com>
-References: <49C7F035.1090101@gmail.com>
-Content-Type: text/plain
-Date: Mon, 23 Mar 2009 19:01:50 -0400
-Message-Id: <1237849310.2783.43.camel@mj>
+In-Reply-To: <49C7D857.9070108@nic.fi>
+References: <1237827389.25031.24.camel@mj>  <49C7D857.9070108@nic.fi>
+Content-Type: text/plain; charset="ISO-8859-1"
+Date: Mon, 23 Mar 2009 20:38:30 -0400
+Message-Id: <1237855110.5199.28.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [Design] savedefault
+Subject: Re: multiboot2.h includes stdint.h - not good
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,122 +45,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Mar 2009 23:01:59 -0000
+X-List-Received-Date: Tue, 24 Mar 2009 00:38:41 -0000
 
-On Mon, 2009-03-23 at 21:25 +0100, phcoder wrote:
-> Hello we had a discussion on IRC about implementing savedefault. We've 
-> found 3 possible solutions:
-> 1) just add support for it in grub-mkimage in following way:
-> load_env
+On Mon, 2009-03-23 at 20:43 +0200, Vesa Jääskeläinen wrote:
+> Pavel Roskin wrote:
+> > By the way, I already noticed that the inclusion of stdint.h from
+> > multiboot2.h is one of the problems preventing cross-compilation of GRUB
+> > without the libc for the target.  Perhaps GRUB should provide its
+> > replacement for stdint.h when compiling for the target.  Alternatively,
+> > multiboot2.h should use GRUB types.
 > 
-> menuentry "menu entry 1" {
->     default=0
->     save_env
-> 	....
-> }
-> menuentry "menu entry 2" {
->     default=1
->     save_env
-> 	....
-> }
+> In grub ecosystem grub_* types should be used to specify arch dependent
+> types. Where as I favor stdint.h types like uint8_t for many things, the
+> idea for grub's own replacement is to easily detect wrong types used on
+> compilation process.
 > 
-> This method has disadvantage of the necessity of counting entries in 
-> grub-mkconfig. This is easily broken OS-specific script count entries 
-> wrong. Also it breaks if user adds entries manually in the middle of the 
-> file
+> So... stdint.h out... grub types in..
 
-I agree.  Configuration files should be easily editable.
+OK, let's fix the error messages for now.
 
-> 2) Export a variable selected_menu. Then syntax would be sth like
-> load_env
-> 
-> menuentry "menu entry 1" {
->     default=$selected_menu
->     save_env
+It turns out *.lst files for *.S files are generated without ASM_FILE
+defined.  Real compilation defines ASM_FILE.  Several *.S files define
+ASM_FILE internally, but loader/i386/multiboot_helper.S is not one of
+them.
 
-Maybe we could have an option for save_env to specify the target name so
-that it could be done in one operation, e.g.
+It's hard to capture errors in the *.lst generation without splitting a
+pipe into separate commands and introducing a temporary file, so it's
+probably not worth the trouble.  Besides, any errors in the list
+generation will be caught at the compilation stage if the compiler flags
+are the same.  But they are not the same, and that's a problem.
 
-save_env --as default $selected_menu
+ASM_FILE should be consistently defined for the same files in the
+compilation rules and in the list generating rules in genmk.rb.
 
-Another approach would be to change the "default" variable in the menu
-rather than "selected_menu".  The original "default" could be saved in
-the common part if necessary.
+ChangeLog:
 
-In any case, I think it's better to save the "default" variable only
-rather than the whole environment.
+	* genmk.rb: Define ASM_FILE for *.S files when generating
+	any lists.
 
-> 3) Add label support syntax would be sth like:
-> default=ubuntu
-> menuentry --label ubuntu "Ubuntu" {
-> 	....
-> }
-> And for savedefault it would be something like
-> load_env
-> menuentry --label linux_<random id> "Linux" {
->     default=linux_<random id>
->     save_env
-> 	....
-> }
+Index: genmk.rb
+===================================================================
+--- genmk.rb	(revision 2043)
++++ genmk.rb	(working copy)
+@@ -159,17 +159,17 @@
+ 
+ #{command}: #{src} $(#{src}_DEPENDENCIES) gencmdlist.sh
+ 	set -e; \
+-	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
++	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) #{extra_flags} $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
+ 	  | sh $(srcdir)/gencmdlist.sh #{symbolic_name} > $@ || (rm -f $@; exit 1)
+ 
+ #{fs}: #{src} $(#{src}_DEPENDENCIES) genfslist.sh
+ 	set -e; \
+-	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
++	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) #{extra_flags} $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
+ 	  | sh $(srcdir)/genfslist.sh #{symbolic_name} > $@ || (rm -f $@; exit 1)
+ 
+ #{partmap}: #{src} $(#{src}_DEPENDENCIES) genpartmaplist.sh
+ 	set -e; \
+-	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
++	  $(TARGET_CC) -I#{dir} -I$(srcdir)/#{dir} $(TARGET_CPPFLAGS) #{extra_flags} $(TARGET_#{flag}) $(#{prefix}_#{flag}) -E $< \
+ 	  | sh $(srcdir)/genpartmaplist.sh #{symbolic_name} > $@ || (rm -f $@; exit 1)
+ 
+ 
 
-That's a good idea.  Actually, we could export "selected_menu" or
-"default" in this case as well to avoid extra statements.
-
-The good thing about textual default is that it won't change if new
-entries are added.
-
-I don't think we really need labels.  The entry names can be used as
-labels.  They will be unique most of the time.  And if they are not, the
-wrong default won't add much to the preexisting confusion.
-
-Here's a far-flung idea.  We could use "classes" rather than labels for
-advanced configuration.  Classes won't be unique.  For instance, all
-Fedora entries could have class "fedora".  Selecting any Fedora kernel
-would make the first entry of the "fedora" class load by default.  If
-another Fedora kernel is installed, the latest kernel would load.  But
-if an entry of the "ubuntu" class is selected, the first entry of the
-"ubuntu" class would be the default.
-
-menuentry --class fedora "Fedora Linux 2.6.28.1-195" {
-        save_env --as default selected_class
-...
-}
-
-menuentry --class fedora "Fedora Linux 2.6.28-177" {
-        save_env --as default selected_class
-...
-}
-
-menuentry --class ubuntu "Ubuntu Linux 2.6.27-5" {
-        save_env --as default selected_class
-...
-}
-
-menuentry --class ubuntu "Ubuntu Linux 2.6.27-2" {
-        save_env --as default selected_class
-...
-}
-
-menuentry --class windows "Windows XP" {
-        save_env --as default selected_class
-...
-}
-
-menuentry --class windows "Windows XP safe mode" {
-        save_env --as default selected_class
-...
-}
-
-menuentry "FreeBSD" {
-        # classless entry
-        save_env --as default selected_menu
-...
-}
-
-menuentry "memtest86" {
-        # no save_env
-...
-}
 
 -- 
 Regards,
