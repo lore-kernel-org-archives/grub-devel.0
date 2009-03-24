@@ -1,52 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lm4LB-0000kr-ED
-	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2009 06:58:41 -0400
+	id 1Lm7QU-0003pn-HQ
+	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2009 10:16:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lm4L8-0000kk-Qm
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 06:58:38 -0400
+	id 1Lm7QT-0003pi-Ds
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 10:16:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lm4L4-0000kJ-1Q
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 06:58:38 -0400
-Received: from [199.232.76.173] (port=35316 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lm4L3-0000kG-Rv
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 06:58:33 -0400
-Received: from mail-bw0-f167.google.com ([209.85.218.167]:38602)
+	id 1Lm7QS-0003pW-PN
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 10:16:21 -0400
+Received: from [199.232.76.173] (port=53952 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lm7QS-0003pT-Lu
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 10:16:20 -0400
+Received: from yx-out-1718.google.com ([74.125.44.158]:25142)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <usercheg@gmail.com>) id 1Lm4L3-0004wu-8j
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 06:58:33 -0400
-Received: by bwz11 with SMTP id 11so2008589bwz.42
-	for <grub-devel@gnu.org>; Tue, 24 Mar 2009 03:58:31 -0700 (PDT)
+	(envelope-from <pxwpxw8@gmail.com>) id 1Lm7QS-0006AU-9m
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 10:16:20 -0400
+Received: by yx-out-1718.google.com with SMTP id 3so1773157yxi.66
+	for <grub-devel@gnu.org>; Tue, 24 Mar 2009 07:16:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=iq8XrajGVjPrktPOZ355Hxq+JR2djyowSS4hz53lYOE=;
-	b=rOxsRA/NH8asSlV141w8UbO3anh7Y9N8C5hDANCkAKM3iTsTTSWSqAKfPxFTAN8hP8
-	iloOUM4KMavngLcOkLp4xd8I74FYPzObWLc5L1uPc6k8gt1JHXMDQR/qxB4GDsvjnEtB
-	Dnl9cRPEEekZ8FV3P8v00R7OR/z1Rr3L/FW/E=
+	:date:message-id:subject:from:to:content-type;
+	bh=MvM48cy5ZN3gU99CTeQYoPNmltfqQbiUQcz8ffIG2GI=;
+	b=wBkiESDehpjuBPBipHe3iRsjCwVyYxpZ2X6j9KmEl4h9ApeMBSPV68EieSJbmGJVnY
+	shLylNSzPTw+ihNWOwbqnDHo9uN/0h6FvuRh9Todr0awxUyphZk/NI75+ly5pWw9hoED
+	PV+n5Qo3KoRnJoZUTty+lH+3Bk9jSwRNzuR/I=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=c+0sCG/ame1ToVED4SCnqlXxjDzRIPm0svJTfbcALWHbjzu27FAvNC9CoCxo/nimAL
-	9EN+BuaA9ia2rztOQKKxsEuKQLT2z26E5bM/UvQAfxwv0GMN0aUY5Aq/gyVoco+9LdrU
-	OrkM/Bo6CiAgfPgS6+Yq3njgXo+tLgCuK8kBg=
+	:content-type;
+	b=GuIVN1u0BhKR97ul0sevLj+lFcgjnuh3buV1O+G3ocRBaJ/WRIv+ncDEHqpd/HVv7r
+	TvSOcSKrP5qfoOHKiVYioDO3cmeWnxojHpxi2lFPaarKrPosar/R+DYj/ELmdMDEkyTU
+	nXHnPF5q36bbTZG63yZrCZFThFEgUNUTRqDT8=
 MIME-Version: 1.0
-Received: by 10.204.119.16 with SMTP id x16mr2892198bkq.102.1237892311379; 
-	Tue, 24 Mar 2009 03:58:31 -0700 (PDT)
-In-Reply-To: <49C8BC02.4090104@gmail.com>
-References: <49C780C3.4010403@gmail.com>
-	<fd8d61830903231416m4f61e791vd8dc0add241113b0@mail.gmail.com>
-	<49C809BB.2000006@gmail.com>
-	<fd8d61830903240331q1d3901b2r41a2cece67713e32@mail.gmail.com>
-	<49C8BC02.4090104@gmail.com>
-Date: Tue, 24 Mar 2009 12:58:31 +0200
-Message-ID: <fd8d61830903240358x3dedca6el378db2db776e2727@mail.gmail.com>
-From: uzer cheg <usercheg@gmail.com>
+Received: by 10.90.53.5 with SMTP id b5mr4848387aga.91.1237904178832; Tue, 24 
+	Mar 2009 07:16:18 -0700 (PDT)
+In-Reply-To: <ca0f59980903210338t7e479dhf2ce69207c450c62@mail.gmail.com>
+References: <ca0f59980903210338t7e479dhf2ce69207c450c62@mail.gmail.com>
+Date: Wed, 25 Mar 2009 01:16:15 +1100
+Message-ID: <48f46e890903240716x4aec7666i6c256865934dee6e@mail.gmail.com>
+From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/alternative; boundary=001636283b0ad8657f0465de0684
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: multiboot on EFI
+Subject: Re: [PATCH] New frame buffer detection algorithm and loadrom
+	command for efi platform
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,138 +54,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Mar 2009 10:58:39 -0000
+X-List-Received-Date: Tue, 24 Mar 2009 14:16:21 -0000
 
-Ok. I see.
+--001636283b0ad8657f0465de0684
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-So I will wait for rediffed patches and number of revision.
+Hi,
+svn rev 2043 patched loadrom.diff on imac81 with ati fglrx.
 
-Thank you in advance.
+I find loadrom needs time when called in menuentry, otherwise linux load
+fails or loadrom fails. So I had to use sleep.
+Then it works very nicely.
+----------------------
+insmod sleep
 
-On Tue, Mar 24, 2009 at 12:54 PM, phcoder <phcoder@gmail.com> wrote:
-> Hello. I have to write rights to svn. And even if I had I would never com=
-mit
-> a code in such stage (not reviewed, tested only on qemu, still in
-> developement)
-> However I'll rediff the code against HEAD when I'll have time
+menuentry "loadrom hd0,4 sda4" {
+search --set /ivt.bin
+loadrom /bios.bin /ivt.bin
+sleep 1
+root=hd0,4
+linux /vmlinuz root=/dev/sda4 video=vesafb
+initrd /initrd.img
+}
+
+This is not apparent from command line with manual entry pauses.
+---------------------------------
+
+2009/3/21 Bean <bean123ch@gmail.com>
+
+> Hi,
 >
-> uzer cheg wrote:
->>
->> Dear Vladimir,
->> I tried rev 2030 and 2037.
->> And I also had few errors on patching stage.
->>
->> I think it is a good idea to commit your code to head branch.
->> I will wait for it and try it asap.
->>
->> Thank you.
->>
->> On Tue, Mar 24, 2009 at 12:14 AM, phcoder <phcoder@gmail.com> wrote:
->>>
->>> Try with 2030. Actually it's diffed against 2030+some of my posted and
->>> unposted patches. If it still doesn't apply please report I'll update a=
-nd
->>> rediff it against HEAD.
->>> I'm interested in behaviour of this code on real EFI however doesn't
->>> expect
->>> this version to be able to work completely.
->>> x86_64-efi isn't supported by this patch yet
->>> Also if xen uses any bios interrupts it will probably triple fault. On
->>> IRC
->>> we discussed a possibility of loading seabios and it's probably feasibl=
-e
->>> but
->>> will take more time
->>> uzer cheg wrote:
->>>>
->>>> Vladimir,
->>>>
->>>> First of all I'd like to say thank you for a quick feedback and
->>>> development.
->>>>
->>>> I =A0tried to apply your patches and test it on my Apple Xserve Intel =
-32
->>>> bit.
->>>> I've done following;
->>>>
->>>> # svn co svn://svn.sv.gnu.org/grub/trunk/grub2
->>>> # cd ./grub2
->>>> # patch -b -p1 < ./uppermem.diff
->>>> patching file conf/i386.rmk
->>>> patching file lib/i386/uppermem.c
->>>> =A0--- it's Ok
->>>> =A0--- Than
->>>> # =A0patch -b -p1 < ./efiboot.diff
->>>> patching file conf/common.rmk
->>>> Hunk #1 succeeded at 503 (offset -4 lines).
->>>> patching file conf/i386-coreboot.rmk
->>>> Hunk #1 succeeded at 99 with fuzz 2 (offset -3 lines).
->>>> Hunk #2 succeeded at 200 (offset -10 lines).
->>>> patching file conf/i386-efi.rmk
->>>> Hunk #1 FAILED at 80.
->>>> Hunk #2 FAILED at 103.
->>>> ...
->>>> etc.
->>>>
->>>>
->>>> I would like to ask you for what revision of grub2 this patches where
->>>> done?
->>>> Do I have to checkout any specific branch of grub2?
->>>>
->>>> Thank you in advance.
->>>>
->>>> 2009/3/23 phcoder <phcoder@gmail.com>:
->>>>>
->>>>> Hello. Here is an initial version of patch for booting multiboot
->>>>> kernels
->>>>> on
->>>>> i386-efi. No Changelog yet because it's not for inclusion yet.
->>>>> --
->>>>>
->>>>> Regards
->>>>> Vladimir 'phcoder' Serbinenko
->>>>>
->>>>> _______________________________________________
->>>>> Grub-devel mailing list
->>>>> Grub-devel@gnu.org
->>>>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>>>
->>>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>> --
->>>
->>> Regards
->>> Vladimir 'phcoder' Serbinenko
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
+> This patch improves the frame buffer detection algorithm. It uses pci
+> to find the video memory base, then scan it for frame buffer.
 >
+> It also add a loadrom command which can be used to enable accel
+> graphic driver. The idea is that you can grab the video bios dump, and
+> optionally the IVT from pc mode, then load them in efi.
+>
+> To grab bios dump:
+> sudo dd if=/dev/mem of=bios.bin bs=65536 skip=12 count=1
+>
+> You can also include the system bios by changing the count to 4.
+>
+> To grab IVT dump:
+> sudo dd if=/dev/mem of=ivt.bin bs=1024 count=1
+>
+> Then, to load them in grub-efi (ivt.bin is optionally):
+> loadrom /bios.bin /ivt.bin
+>
+> Here are some of the findings concerning different video cards:
+>
+> Old 32-bit efi model, intel card:
+> Works with intel driver, no need to load vbios or ivt.
+>
+> New 64-bit efi model, intel card:
+> Works with intel driver, needs to load vbios.
+>
+> New 64-bit efi model, nvidia card:
+> Works with nvidia driver, no needs to load vbios or ivt. However, the
+> backlight value is set too low so desktop is barely visible. You need
+> to use a small tool to adjust backlight. The nv driver doesn't work.
+>
+> New 64-bit efi model, ati radeon card:
+> Works with fglrx driver, needs to load vbios and ivt. The radeonhd
+> driver doesn't work.
 >
 > --
->
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
+> Bean
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
+>
+
+
+-- 
+Cros (pxw)
+
+--001636283b0ad8657f0465de0684
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi,<div><br></div><div><div>svn rev 2043 patched loadrom.diff on imac81 wit=
+h ati fglrx.</div><div><br></div><div>I find loadrom needs time when called=
+ in menuentry, otherwise linux load fails or loadrom fails. So I had to use=
+ sleep.</div>
+<div>Then it works very nicely.</div><div>----------------------</div><div>=
+insmod sleep</div><div><br></div><div>menuentry &quot;loadrom hd0,4 sda4&qu=
+ot; {</div><div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	<=
+/span>search --set /ivt.bin</div>
+<div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>loadr=
+om /bios.bin /ivt.bin</div><div><span class=3D"Apple-tab-span" style=3D"whi=
+te-space:pre">	</span>sleep 1</div><div><span class=3D"Apple-tab-span" styl=
+e=3D"white-space:pre">	</span>root=3Dhd0,4</div>
+<div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>linux=
+ /vmlinuz root=3D/dev/sda4 video=3Dvesafb</div><div><span class=3D"Apple-ta=
+b-span" style=3D"white-space:pre">	</span>initrd /initrd.img</div><div>}</d=
+iv><div>
+<br></div><div>This is not apparent from command line with manual entry pau=
+ses.</div><div>---------------------------------</div><br><div class=3D"gma=
+il_quote">2009/3/21 Bean <span dir=3D"ltr">&lt;<a href=3D"mailto:bean123ch@=
+gmail.com">bean123ch@gmail.com</a>&gt;</span><br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex;">Hi,<br>
+<br>
+This patch improves the frame buffer detection algorithm. It uses pci<br>
+to find the video memory base, then scan it for frame buffer.<br>
+<br>
+It also add a loadrom command which can be used to enable accel<br>
+graphic driver. The idea is that you can grab the video bios dump, and<br>
+optionally the IVT from pc mode, then load them in efi.<br>
+<br>
+To grab bios dump:<br>
+sudo dd if=3D/dev/mem of=3Dbios.bin bs=3D65536 skip=3D12 count=3D1<br>
+<br>
+You can also include the system bios by changing the count to 4.<br>
+<br>
+To grab IVT dump:<br>
+sudo dd if=3D/dev/mem of=3Divt.bin bs=3D1024 count=3D1<br>
+<br>
+Then, to load them in grub-efi (ivt.bin is optionally):<br>
+loadrom /bios.bin /ivt.bin<br>
+<br>
+Here are some of the findings concerning different video cards:<br>
+<br>
+Old 32-bit efi model, intel card:<br>
+Works with intel driver, no need to load vbios or ivt.<br>
+<br>
+New 64-bit efi model, intel card:<br>
+Works with intel driver, needs to load vbios.<br>
+<br>
+New 64-bit efi model, nvidia card:<br>
+Works with nvidia driver, no needs to load vbios or ivt. However, the<br>
+backlight value is set too low so desktop is barely visible. You need<br>
+to use a small tool to adjust backlight. The nv driver doesn&#39;t work.<br=
+>
+<br>
+New 64-bit efi model, ati radeon card:<br>
+Works with fglrx driver, needs to load vbios and ivt. The radeonhd<br>
+driver doesn&#39;t work.<br>
+<br>
+--<br>
+<font color=3D"#888888">Bean<br>
+</font><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<br><br><=
+br>
+</div>
+
+--001636283b0ad8657f0465de0684--
 
 
