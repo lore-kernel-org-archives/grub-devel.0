@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LmCu7-0005B6-PZ
-	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:19 -0400
+	id 1LmDP2-00065l-S1
+	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2009 16:39:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LmCu5-0005A2-4y
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:17 -0400
+	id 1LmDP0-00065N-Km
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:39:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LmCu0-00057q-A1
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:16 -0400
-Received: from [199.232.76.173] (port=52831 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LmCu0-00057g-0j
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:12 -0400
-Received: from io.pong.be ([208.94.48.42]:56037)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <ward@gnu.org>) id 1LmCtz-0004nR-Is
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:11 -0400
-Received: from terminus-est.gnu.org ([66.92.78.210]:46038
-	helo=countzero.vandewege.net)
-	by io.pong.be with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <ward@gnu.org>) id 1LmCtz-0007aD-1Q
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:07:11 -0400
-Date: Tue, 24 Mar 2009 16:07:13 -0400
-From: Ward Vandewege <ward@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20090324200713.GA15132@localdomain>
+	id 1LmDOv-000648-51
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:39:13 -0400
+Received: from [199.232.76.173] (port=56771 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LmDOu-000645-Uo
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:39:08 -0400
+Received: from mailout07.t-online.de ([194.25.134.83]:52851)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1LmDOu-0000vS-GU
+	for grub-devel@gnu.org; Tue, 24 Mar 2009 16:39:08 -0400
+Received: from fwd03.aul.t-online.de by mailout07.sul.t-online.de with smtp 
+	id 1LmDOs-0000B9-01; Tue, 24 Mar 2009 21:39:06 +0100
+Received: from [10.3.2.2]
+	(r497iiZOohtJNOuyulrgBBwwlntIicswET+w3XzhUwnr3aBy3wfZ5mNW58MoiPPwIm@[217.235.222.19])
+	by fwd03.aul.t-online.de
+	with esmtp id 1LmDOr-07fAVk0; Tue, 24 Mar 2009 21:39:05 +0100
+Message-ID: <49C944EA.202@t-online.de>
+Date: Tue, 24 Mar 2009 21:39:06 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.16) Gecko/20080702 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-message-flag: Outlook (Express) is an extremely dangerous program that
-	will get you all sorts of nasty viruses.
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by io.pong.be: Error: This connection is not (no
-	longer?) in the cache.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <affa79920808171058s2eee060cub12928ea33b50d82@mail.gmail.com>	<affa79920808172222j1dd7565bmdcdec43e988e723e@mail.gmail.com>	<affa79920808220526w8727609x7d5a5e2d62fe431b@mail.gmail.com>	<affa79920903120149i381f13a6m3131283e0f9b2506@mail.gmail.com>	<20090313192016.GD17068@thorin>
+	<affa79920903161138o580c3216h617cf2666f4df7b7@mail.gmail.com>
+In-Reply-To: <affa79920903161138o580c3216h617cf2666f4df7b7@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: r497iiZOohtJNOuyulrgBBwwlntIicswET+w3XzhUwnr3aBy3wfZ5mNW58MoiPPwIm
+X-TOI-MSGID: 91292b81-06e8-4dfa-a7a3-39a8e6631920
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: unknown command 'boot' with coreboot/grub2
+Subject: Re: precision formatting in grub_printf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,33 +48,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Mar 2009 20:07:17 -0000
+X-List-Received-Date: Tue, 24 Mar 2009 20:39:14 -0000
 
-I've built grub2 from source (r2045). My modules list is:
+Deepak Vankadaru wrote:
+> Hi,
+>
+> There was a redundant piece of code in the diff file I sent earlier. I 
+> have removed it and prepared another patch file. I am attaching the 
+> same. Please use this one instead.
+>
+> Following is the changelog.
+>
+> Changelog:
+> 2008-08-17  Deepak Vankadaru  <deepak.vankadaru@gmail.com 
+> <mailto:deepak.vankadaru@gmail.com>>
+>
+>        Support for precision formatting in grub_printf
+>
+>        * kern/misc.c: modified grub_vsprintf to parse and handle 
+> precision formatting
+>
 
-MODULES="minicmd normal ls cat help ext2 iso9660 reiserfs xfs fat pc gpt ata
-serial memdisk multiboot linux configfile search tar"
+Thanks.
 
-but when booting a multiboot xen kernel I get
+Unfortunately, the patch can no longer be applied to current svn without 
+a conflict.
+The precision parsing and '%s' precision (truncation) handling is 
+already implemented.
 
- unknown command 'boot'
+But the '%d' precision (zero fill) handling part of your patch is still 
+missing in the code.
 
-My grub stanza is:
+Could you please repost an updated patch in diff -u format?
+Note that the current code does not use a format2_default flag buts sets 
+format2 to ~0U ('infinite' :-) if no precision is specified.
 
-  menuentry "Xen 3.1.4" {
-    set root=(ata0,1)
-    multiboot /boot/xen-3.gz no-real-mode com1=115200,8n1 console=com1,vga
-    module /boot/vmlinuz-2.6.18.8-xen root=/dev/hda1 ro console=tty0 console=ttyS0,115200n8
-    module  /boot/initrd.img-2.6.18.8-xen
-  }
-
-Am I missing a module, or is the order wrong?
-
-Thanks,
-Ward.
+Thanks
 
 -- 
-Ward Vandewege <ward@fsf.org>
-Free Software Foundation - Senior Systems Administrator
+Christian Franke
+
 
 
