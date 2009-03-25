@@ -1,52 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LmEoZ-0007Kz-Pl
-	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2009 18:09:43 -0400
+	id 1LmKIn-0000WS-EL
+	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2009 00:01:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LmEoV-0007IA-Ik
-	for grub-devel@gnu.org; Tue, 24 Mar 2009 18:09:39 -0400
+	id 1LmKIm-0000WM-E5
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 00:01:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LmEoQ-0007ES-1D
-	for Grub-devel@gnu.org; Tue, 24 Mar 2009 18:09:39 -0400
-Received: from [199.232.76.173] (port=59633 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LmEoP-0007EL-P9
-	for Grub-devel@gnu.org; Tue, 24 Mar 2009 18:09:33 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:25882)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <james.collier412@gmail.com>) id 1LmEoP-0006rv-5C
-	for Grub-devel@gnu.org; Tue, 24 Mar 2009 18:09:33 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1675592tia.10
-	for <Grub-devel@gnu.org>; Tue, 24 Mar 2009 15:09:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:reply-to:to
-	:content-type:date:message-id:mime-version:x-mailer;
-	bh=Y254riKlxRu7/Dfh+MvKL45ByGnoreyLee/6qWe8AyM=;
-	b=bRCfesOQ0KastJH/wLeYfe9UMOJqhkBj3r/91zVsR5gmw42ZLJRF/DsLtvriu4BISn
-	8I3Uk36h7GUM0gD75Jtm3aavhHE38ERirFCFV4zDbG6IFDEx5XFkGQhOfpmgcPttc3G2
-	5bunj483rkFm/TLwzI64UVbWnxghvDXnVwDhA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:reply-to:to:content-type:date:message-id:mime-version
-	:x-mailer;
-	b=n1q+t92qrH3A8/8j7p9pXQZca9vNzD0Qwa2EBh9CrTHNFK3aIqWR4c1qJfqVCjIZq6
-	kbWqJk0zpoIpKZGlEiMsUWfXTMEyHNijxmLiKPwmPXSeggwQrgxp4NEGoanqkEQ1u29M
-	MeN74ieJiRk9piwmFyOSlN4JCJ9mbiv29Pjak=
-Received: by 10.110.40.8 with SMTP id n8mr13630187tin.28.1237932570711;
-	Tue, 24 Mar 2009 15:09:30 -0700 (PDT)
-Received: from ?118.138.209.127? (dyn-118-138-209-127.mannix.monash.edu.au
-	[118.138.209.127])
-	by mx.google.com with ESMTPS id 25sm223166tif.32.2009.03.24.15.09.28
-	(version=SSLv3 cipher=RC4-MD5); Tue, 24 Mar 2009 15:09:29 -0700 (PDT)
-From: James Collier <james.collier412@gmail.com>
-To: Grub-devel@gnu.org
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-Q9jEpj4Px3o62nzRrYz6"
-Date: Wed, 25 Mar 2009 09:12:45 +1100
-Message-Id: <1237932765.14567.19.camel@jcollier-work-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: Overlaying default grub.cfg makes qemu "fat:" partition inaccessible
+	id 1LmKIi-0000UN-Us
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 00:01:16 -0400
+Received: from [199.232.76.173] (port=36937 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LmKIi-0000UH-Qr
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 00:01:12 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:48454)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LmKIi-0004RJ-DY
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 00:01:12 -0400
+Received: from unknown (HELO epsilon2) ([192.168.1.60])
+	by c60.cesmail.net with ESMTP; 25 Mar 2009 00:01:09 -0400
+Received: from c-69-141-194-35.hsd1.pa.comcast.net
+	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 25 Mar 2009
+	00:01:09 -0400
+Message-ID: <20090325000109.in304oxsrcc4oks0-cebfxv@webmail.spamcop.net>
+Date: Wed, 25 Mar 2009 00:01:09 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+References: <1237932765.14567.19.camel@jcollier-work-laptop>
+In-Reply-To: <1237932765.14567.19.camel@jcollier-work-laptop>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Overlaying default grub.cfg makes qemu "fat:" partition
+	inaccessible
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,73 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Mar 2009 22:09:39 -0000
+X-List-Received-Date: Wed, 25 Mar 2009 04:01:16 -0000
 
+Quoting James Collier <james.collier412@gmail.com>:
 
---=-Q9jEpj4Px3o62nzRrYz6
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+> In the case of option 1, grub2 boots straight to the menu as expected.
+> Typeing 'c' to get to the prompt then 'ls' at the prompt reveals only
+> the (memdisk) device.
+> It was expected that at least (hd0,1) for the -hda fat: partition would
+> be available
 
-Hi all,
-I'm using GRUB2 from svn (r2039) with qemu.
-Steps I take to reproduce:
-1. create an overlay directory e.g. /grub2/overlay
-2. populate the directory with
-	overlay/boot
-	overlay/boot/grub
-	overlay/goot/grub/grub.cfg
-Where grub.cfg contains "some-menuentry" for example I use:
-menuentry "Viengoos" {
-	multiboot /viengoos -D 3 -o serial
-	module /hieronymus
-}
+Even without the -hda option, you should get (fd0).  I can reproduce  
+the problem with the current GRUB.
 
-3. run (option1):=20
-$ cd /grub2
-$ grub-mkrescue --image-type=3Dfloppy --emulation=3Dfloppy \
---overlay=3Doverlay  grub2-boot-floppy
+My impression is that loading grub.cfg stops the initial automatic  
+loading of the modules for the existing hardware.  You still can load  
+such modules manually:
 
+insmod biosdisk
+insmod pc
 
-or (option2):=20
-$ cd /grub2
-$ grub-mkrescue --image-type=3Dcdrom --overlay=3Doverlay \ grub2-boot-cdrom
+After that, ls will show (fd0) and other devices.
 
-4. start qemu with:
-$ cd /grub2
-(option 1):
-$ qemu --serial stdio -hda fat:kernel-dir -fda grub2-boot-floppy -boot a
-or
-(option 2):
-$ qemu --serial stdio -hda fat:kernel-dir -fda grub2-boot-cdrom -boot d
+It looks like a bug to me.
 
-In the case of option 1, grub2 boots straight to the menu as expected.
-Typeing 'c' to get to the prompt then 'ls' at the prompt reveals only
-the (memdisk) device.
-It was expected that at least (hd0,1) for the -hda fat: partition would
-be available
-
-Option: following the above and typing 'ls' at the prompt reveals
-(hd0) and (hd96) where (hd0,1) was also expected as above.
-
-qemu version 0.9.1
-
-Thanks,
-
-James Collier
-
---=-Q9jEpj4Px3o62nzRrYz6
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBJyVrdSpDebXGjXT8RAn55AKCdt+yumAmvyKeiWCZHcZbHXSbToACfX89W
-HuIKngTKZSeKTNFhwU6tSKo=
-=mH/M
------END PGP SIGNATURE-----
-
---=-Q9jEpj4Px3o62nzRrYz6--
-
+-- 
+Regards,
+Pavel Roskin
 
 
