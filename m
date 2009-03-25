@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LmWrr-000776-EF
-	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2009 13:26:19 -0400
+	id 1Lmc3Y-0005SV-Id
+	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2009 18:58:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LmWrp-00075j-32
-	for grub-devel@gnu.org; Wed, 25 Mar 2009 13:26:17 -0400
+	id 1Lmc3W-0005QQ-C1
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 18:58:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LmWrj-00072B-NJ
-	for grub-devel@gnu.org; Wed, 25 Mar 2009 13:26:16 -0400
-Received: from [199.232.76.173] (port=33014 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LmWrj-000726-Et
-	for grub-devel@gnu.org; Wed, 25 Mar 2009 13:26:11 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:5234)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LmWrj-00029D-5k
-	for grub-devel@gnu.org; Wed, 25 Mar 2009 13:26:11 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 25 Mar 2009 13:26:09 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 5676A34C6D
-	for <grub-devel@gnu.org>; Wed, 25 Mar 2009 13:26:39 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <874oxhwzdb.wl%neal@walfield.org>
-References: <1237932765.14567.19.camel@jcollier-work-laptop>
-	<874oxhwzdb.wl%neal@walfield.org>
-Content-Type: text/plain
-Date: Wed, 25 Mar 2009 13:26:08 -0400
-Message-Id: <1238001968.6518.25.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+	id 1Lmc3R-0005Kj-EF
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 18:58:41 -0400
+Received: from [199.232.76.173] (port=51855 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lmc3R-0005KU-7r
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 18:58:37 -0400
+Received: from mout3.freenet.de ([195.4.92.93]:49081)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael_reichenbach@freenet.de>) id 1Lmc3Q-0006XV-Ra
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 18:58:37 -0400
+Received: from [195.4.92.26] (helo=16.mx.freenet.de)
+	by mout3.freenet.de with esmtpa (ID michael_reichenbach@freenet.de)
+	(port 25) (Exim 4.69 #76) id 1Lmc3N-00009G-5D
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 23:58:33 +0100
+Received: from p54b9b3d6.dip0.t-ipconnect.de ([84.185.179.214]:4002
+	helo=[192.168.2.101])
+	by 16.mx.freenet.de with esmtpsa (ID michael_reichenbach@freenet.de)
+	(TLSv1:AES256-SHA:256) (port 465) (Exim 4.69 #76) id 1Lmc3M-0001FB-WB
+	for grub-devel@gnu.org; Wed, 25 Mar 2009 23:58:33 +0100
+Message-ID: <49CAB717.2030900@freenet.de>
+Date: Wed, 25 Mar 2009 23:58:31 +0100
+From: Michael Reichenbach <michael_reichenbach@freenet.de>
+User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-15
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Overlaying default grub.cfg makes qemu "fat:" partition
- inaccessible
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: grub2 vs. kexec
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,30 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Mar 2009 17:26:17 -0000
+X-List-Received-Date: Wed, 25 Mar 2009 22:58:42 -0000
 
-On Wed, 2009-03-25 at 13:39 +0100, Neal H. Walfield wrote:
-> Taking a look at grub-mkrescue, it seems that it creates a
-> boot/grub/grub.cfg that executes an insmod for each specified module.
-> It then copies the overlay files overwriting the just-created
-> grub.cfg.
-> 
-> The user's grub.cfg should either be appended to the one created by
-> grub-mkrescue or there should be a way to specify a config file, which
-> the generated grub.cfg loads.
+With great interrest I was reading http://grub.enbug.org/GSoC/Ideas2009
+the new ideas sound really innovative.
 
-This behavior seems inconsistent to me.  It's not like loading grub.cfg
-is the main goal of GRUB.  The main goal is loading an OS, which may
-require more modules.
+I see two possible approaches to implement such features. Either
+- doing it the GRUB2 way or
+- loading a linux kernel (which supports already all the stuff), loading
+the needed drivers (bluetooth for menu, wlan and tcp/ip for network
+booting) and use kexec to boot the the new kernel
 
-An equivalent in the OS world would be an OS failing to load network
-drivers if X window system is started successfully.
+I mean you are going to implement almost a complete operating system
+again for booting another operating system. At the same time there is
+already a complete operating system (linux) which is also able to boot
+another operating system (kexec).
 
-Perhaps loading of grub.cfg should be separated from entering the normal
-mode.
+What is the advantage of the GRUB2 way?
 
--- 
-Regards,
-Pavel Roskin
+-mr
 
 
