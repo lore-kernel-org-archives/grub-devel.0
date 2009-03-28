@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnYdS-00040l-Mn
-	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:31:42 -0400
+	id 1LnYhR-00060M-BT
+	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnYdQ-00040a-LY
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:31:40 -0400
+	id 1LnYhP-0005yG-M0
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnYdL-00040M-6n
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:31:39 -0400
-Received: from [199.232.76.173] (port=58085 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYdL-00040J-1Y
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:31:35 -0400
-Received: from flatline.sindominio.net ([82.144.4.26]:36590)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1LnYdJ-0001Hd-Vg
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:31:34 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 29FD3A1BABCD
-	for <grub-devel@gnu.org>; Sat, 28 Mar 2009 14:31:26 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id y7BuxJhj4-hC for <grub-devel@gnu.org>;
-	Sat, 28 Mar 2009 14:31:25 +0100 (CET)
-Received: from nubol.oskuro.net (unknown [85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id A8BE3A1AADB8
-	for <grub-devel@gnu.org>; Sat, 28 Mar 2009 14:31:17 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 08DE33AE595; Sat, 28 Mar 2009 14:31:11 +0100 (CET)
-Date: Sat, 28 Mar 2009 14:31:11 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20090328133111.GA26174@nubol.oskuro.net>
-References: <1236620234.16943.20.camel@mj>
-	<20090323032339.GA27423@nubol.oskuro.net>
+	id 1LnYhL-0005vj-6Z
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:47 -0400
+Received: from [199.232.76.173] (port=55482 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYhL-0005vg-0r
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:43 -0400
+Received: from aybabtu.com ([69.60.117.155]:50741)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LnYhK-0002FJ-Lq
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:42 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LnYXQ-0005ov-7U
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:25:29 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LnYhD-0002P7-6v
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:35:35 +0100
+Date: Sat, 28 Mar 2009 14:35:35 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090328133535.GD8493@thorin>
+References: <49CAB717.2030900@freenet.de>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="zYM0uCDKw75PZbzx"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090323032339.GA27423@nubol.oskuro.net>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.26-1-686 i686)
+In-Reply-To: <49CAB717.2030900@freenet.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Use hfs case ordering - another try
+Subject: Re: grub2 vs. kexec
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,164 +50,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Mar 2009 13:31:40 -0000
+X-List-Received-Date: Sat, 28 Mar 2009 13:35:47 -0000
 
+On Wed, Mar 25, 2009 at 11:58:31PM +0100, Michael Reichenbach wrote:
+> With great interrest I was reading http://grub.enbug.org/GSoC/Ideas2009
+> the new ideas sound really innovative.
+> 
+> I see two possible approaches to implement such features. Either
+> - doing it the GRUB2 way or
+> - loading a linux kernel (which supports already all the stuff), loading
+> the needed drivers (bluetooth for menu, wlan and tcp/ip for network
+> booting) and use kexec to boot the the new kernel
+> 
+> I mean you are going to implement almost a complete operating system
+> again for booting another operating system. At the same time there is
+> already a complete operating system (linux) which is also able to boot
+> another operating system (kexec).
+> 
+> What is the advantage of the GRUB2 way?
 
---zYM0uCDKw75PZbzx
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Actually, it's the other way around.  GRUB is designed from scratch to be
+a bootloader.  It can have many features, but that's not the important.  When
+it comes to a bootloader, other things, such as being small/fast and having
+a reliable installation system are.
 
-Hi, I'm attaching Michel's reply to this post, as he isn't subscribed.
+We do realize GRUB is not an OS kernel, and it doesn't intend to be anything
+more than a temporary stage that can load kernels (Marco once joked about
+adding context switching and a scheduler, but it was just a joke ;-)).
 
-On Mon, Mar 23, 2009 at 04:23:39AM +0100, Jordi Mallach wrote:
-> However, I'm having the same boot problems as before. I've installed
-> the new version of GRUB to OF, and when I boot I get the known "initrd:
-> command not found" error.
->=20
-> Furthermore, the search command still appears to fail on at least Apple
-> OF, and if it's in my boot commandlist, it'll set root to an invalid de=
-vice,
-> making the boot fail with "you need to load the kernel first".
->=20
-> Has anyone else had success with this patch in Debian or using SVN/Git =
-code,
-> on PPC?
+OTOH, this "kexec" idea strikes me as Linux trying to be a bootloader instead
+of a kernel [1].  Sure, it can be a bootloader if someone implements the missing
+things (a GUI, an installation system, etc), but it can't fit the purpose that
+well, since every single line of its code is designed with another idea in
+mind: "once we're running, we stay there".
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+This just means they aim at different things.  Which is good because in the
+end, the parts complement each other.
 
---zYM0uCDKw75PZbzx
-Content-Type: message/rfc822
-Content-Disposition: inline
+[1] It's funny, it reminds me of EFI in the exact opposite situation :-)
 
-Return-Path: <jordi@gnu.org>
-X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on nubol.oskuro.net
-X-Spam-Level: 
-X-Spam-Status: No, score=-5.2 required=5.0 tests=AWL,BAYES_00,
-	RCVD_IN_DNSWL_MED autolearn=ham version=3.2.5
-X-Original-To: jordi@localhost
-Delivered-To: jordi@localhost
-Received: from nubol.oskuro.net (localhost.localdomain [127.0.0.1])
-	by nubol.oskuro.net (Postfix) with ESMTP id 7AC073AEFAF
-	for <jordi@localhost>; Mon, 23 Mar 2009 13:17:00 +0100 (CET)
-X-Original-To: jordi@sindominio.net
-Delivered-To: jordi@sindominio.net
-Received: from flatline.sindominio.net [198.18.1.6]
-	by nubol.oskuro.net with POP3 (fetchmail-6.3.9-rc2)
-	for <jordi@localhost> (single-drop); Mon, 23 Mar 2009 13:17:00 +0100 (CET)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id B048CA1E1956
-	for <jordi@sindominio.net>; Mon, 23 Mar 2009 12:39:33 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id AzqbIkW4czSt for <jordi@sindominio.net>;
-	Mon, 23 Mar 2009 12:39:13 +0100 (CET)
-Received: from fencepost.gnu.org (fencepost.gnu.org [140.186.70.10])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by flatline.sindominio.net (Postfix) with ESMTP id 09E50A1786FB
-	for <jordi@sindominio.net>; Mon, 23 Mar 2009 12:38:41 +0100 (CET)
-Received: from jordi by fencepost.gnu.org with local (Exim 4.67)
-	(envelope-from <jordi@gnu.org>)
-	id 1LliTl-0000vP-Hs
-	for jordi@sindominio.net; Mon, 23 Mar 2009 07:38:05 -0400
-Received: from mail.gnu.org ([199.232.76.166]:36613 helo=mx10.gnu.org)
-	by fencepost.gnu.org with esmtp (Exim 4.67)
-	(envelope-from <michel@daenzer.net>)
-	id 1LliTl-0000ux-6z
-	for jordi@gnu.org; Mon, 23 Mar 2009 07:38:05 -0400
-Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim 4.60)
-	(envelope-from <michel@daenzer.net>)
-	id 1LliTi-0002F5-AH
-	for jordi@gnu.org; Mon, 23 Mar 2009 07:38:04 -0400
-Received: from darkcity.gna.ch ([195.226.6.51]:55855 helo=mail.gna.ch)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michel@daenzer.net>)
-	id 1LliTh-0002Dv-VE; Mon, 23 Mar 2009 07:38:02 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by darkcity.gna.ch (Postfix) with ESMTP id E40D9E5387;
-	Mon, 23 Mar 2009 12:37:56 +0100 (CET)
-X-Virus-Scanned: amavisd-new at gna.ch
-Received: from mail.gna.ch ([127.0.0.1])
-	by localhost (gna.ch [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
-	id QjKYnhFfocPx; Mon, 23 Mar 2009 12:37:56 +0100 (CET)
-Received: from thor.local (84-75-221-39.dclient.hispeed.ch [84.75.221.39])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by darkcity.gna.ch (Postfix) with ESMTPSA id 7313EE5382;
-	Mon, 23 Mar 2009 12:37:56 +0100 (CET)
-Received: from daenzer by thor.local with local (Exim 4.69)
-	(envelope-from <michel@daenzer.net>)
-	id 1LliTb-0000JQ-QS; Mon, 23 Mar 2009 12:37:55 +0100
-Subject: Re: [PATCH] Use hfs case ordering - another try
-From: Michel =?ISO-8859-1?Q?D=E4nzer?= <michel@daenzer.net>
-To: Jordi Mallach <jordi@gnu.org>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090323032339.GA27423@nubol.oskuro.net>
-References: <1236620234.16943.20.camel@mj>
-	 <20090323032339.GA27423@nubol.oskuro.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 23 Mar 2009 12:37:54 +0100
-Message-Id: <1237808274.25253.700.camel@thor.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Sender: Jordi Mallach <jordi@gnu.org>
+-- 
+Robert Millan
 
-On Mon, 2009-03-23 at 04:23 +0100, Jordi Mallach wrote:=20
->=20
-> On Mon, Mar 09, 2009 at 01:37:14PM -0400, Pavel Roskin wrote:
-> > Hello!
-> >=20
-> > It's a shame the discussion about hfs got nowhere.  I've made another
-> > patch.  I didn't look at the Linux hfs sources or at any previous
-> > patches.  I took the case ordering table from hfsutils 3.2.6, which is
-> > licensed under GPL v2 or newer.  Then I ran the table through a simple
-> > program to make it more readable (attached for reference).  The values
-> > in the table have been normalized to avoid gaps.  Values for equal
-> > characters are initialized on the same line for readability.
->=20
-> Thanks for rescuing this fix!
->=20
-> Felix uploaded a new GRUB snapshot which should include this patch.
->=20
-> However, I'm having the same boot problems as before. I've installed
-> the new version of GRUB to OF, and when I boot I get the known "initrd:
-> command not found" error.
->=20
-> Furthermore, the search command still appears to fail on at least Apple
-> OF, and if it's in my boot commandlist, it'll set root to an invalid devi=
-ce,
-> making the boot fail with "you need to load the kernel first".
->=20
-> Has anyone else had success with this patch in Debian or using SVN/Git co=
-de,
-> on PPC?
-
-I didn't get around to trying Pavel's patch, but from your description
-it most likely didn't fix the problem properly. Do grub2 file access
-commands like hexdump or cat work for special filenames like _linux.mod?
-
-Looking at Pavel's patch, one problem that jumps out immediately is that
-it doesn't handle the string lengths correctly. HFS strings aren't
-zero-terminated, so grub_hfs_cmp_catkeys() needs to make sure it only
-compares characters up to the length of min(k1->strlen, k2->strlen) and
-if they all match, return k1->strlen - k2->strlen.
-
-I'm not sure that's what causes your problem though Jordi, but anyway,
-why wasn't I CC'd on the new patch? :(
-
-
---=20
-Earthling Michel D=C3=A4nzer           |                http://www.vmware.c=
-om
-Libre software enthusiast         |          Debian, X and DRI developer
-
---zYM0uCDKw75PZbzx--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
