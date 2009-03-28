@@ -1,46 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnYrU-0003Wq-Oc
-	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:46:12 -0400
+	id 1LnZZM-0007iL-1Q
+	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 10:31:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnYrQ-0003Ua-3p
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:46:08 -0400
+	id 1LnZZH-0007hK-MA
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 10:31:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnYrL-0003R3-Be
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:46:07 -0400
-Received: from [199.232.76.173] (port=56612 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYrK-0003Ql-S6
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:46:02 -0400
-Received: from aybabtu.com ([69.60.117.155]:45827)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LnYrJ-0004Wf-94
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:46:02 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LnYhN-0005q0-5T
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:35:46 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LnYr9-0002RL-P0
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:45:51 +0100
-Date: Sat, 28 Mar 2009 14:45:51 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1LnZZE-0007g5-3H
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 10:31:26 -0400
+Received: from [199.232.76.173] (port=58050 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnZZD-0007fq-Px
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 10:31:23 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:49568 helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1LnZZD-0006Dw-EA
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 10:31:23 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 8BD723E0DF
+	for <grub-devel@gnu.org>; Sat, 28 Mar 2009 15:31:18 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090328134551.GH8493@thorin>
-References: <1237930869.3438.4.camel@fz.local>
-	<ca0f59980903242217m5f1a3e15ma6922bc80d6c2ba9@mail.gmail.com>
-	<20090328131544.GC8493@thorin>
-	<ca0f59980903280626h7c8dc8tac5137d86a1b2a45@mail.gmail.com>
+Date: Sat, 28 Mar 2009 23:31:14 +0900
+User-Agent: KMail/1.9.10
+References: <49C780C3.4010403@gmail.com> <20090328131306.GB8493@thorin>
+In-Reply-To: <20090328131306.GB8493@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <ca0f59980903280626h7c8dc8tac5137d86a1b2a45@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-emu is broken since rev 2036
+Message-Id: <200903282331.14645.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: multiboot on EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,22 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Mar 2009 13:46:08 -0000
+X-List-Received-Date: Sat, 28 Mar 2009 14:31:28 -0000
 
-On Sat, Mar 28, 2009 at 09:26:50PM +0800, Bean wrote:
-> 
-> Hi,
-> 
-> The dynamic command loader can be separated in a module.
+On Saturday 28 March 2009 22:13:06 Robert Millan wrote:
+> Do we need the memory map to be sorted?  AFAIK loadees can cope with
+> unsorted maps fine;  is there an exception?
 
-I suppose you mean separated to another .c file;  putting the dynamic loader
-in a module is like... uhm :-)
+As I wrote in the draft, a boot loader should sort the memory map. An OS image 
+must deal with an unsorted memory map, because the wording is "should", but 
+it is still user-friendly (especially for debugging).
 
--- 
-Robert Millan
+> > +#ifdef GRUB_MACHINE_PCBIOS
+> > +  grub_stop_floppy ();
+> > +#endif
+>
+> grub_stop_floppy() doesn't do any BIOS-specific stuff.  Wouldn't __i386__
+> be more appropiate?
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+This should be moved to an arch-specific finalization function. Honestly, I 
+prefer that this is done by disk drivers automatically when unloading, but 
+some people seem to like giving up unloading modules.
+
+Regards,
+Okuji
 
 
