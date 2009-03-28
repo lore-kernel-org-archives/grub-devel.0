@@ -1,52 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnYkN-00085B-80
-	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:51 -0400
+	id 1LnYlV-0000nX-KP
+	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:40:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnYkK-00082C-RG
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:48 -0400
+	id 1LnYlU-0000mq-Ml
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:40:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnYkF-0007wX-40
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:47 -0400
-Received: from [199.232.76.173] (port=55602 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYkE-0007wU-VG
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:43 -0400
-Received: from flatline.sindominio.net ([82.144.4.26]:44000)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1LnYkE-0002uX-4y
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:42 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id F0495A1BABB0;
-	Sat, 28 Mar 2009 14:38:39 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024)
-	with ESMTP id KJYwBKNqIY1W; Sat, 28 Mar 2009 14:38:39 +0100 (CET)
-Received: from nubol.oskuro.net (unknown [85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id AF198A1B3F38;
-	Sat, 28 Mar 2009 14:38:39 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id D25853AE595; Sat, 28 Mar 2009 14:38:38 +0100 (CET)
-Date: Sat, 28 Mar 2009 14:38:38 +0100
-From: Jordi Mallach <jordi@gnu.org>
+	id 1LnYlP-0000hf-WB
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:40:00 -0400
+Received: from [199.232.76.173] (port=55646 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYlP-0000hR-Qj
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:39:55 -0400
+Received: from aybabtu.com ([69.60.117.155]:57954)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LnYlP-0003Ay-E6
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:39:55 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LnYbV-0005pJ-B5
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:29:42 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1LnYlI-0002Ph-4z
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:39:48 +0100
+Date: Sat, 28 Mar 2009 14:39:48 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090328133838.GA26298@nubol.oskuro.net>
-References: <1236620234.16943.20.camel@mj>
-	<20090323032339.GA27423@nubol.oskuro.net>
-	<1237822796.23341.11.camel@mj>
+Message-ID: <20090328133948.GE8493@thorin>
+References: <20090325.211352.91562933.davem@davemloft.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1237822796.23341.11.camel@mj>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.26-1-686 i686)
+In-Reply-To: <20090325.211352.91562933.davem@davemloft.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: daenzer@debian.org
-Subject: Re: [PATCH] Use hfs case ordering - another try
+Subject: Re: [PATCH]: grub: Fix sparc64 setjmp implementation, update
+	grub_setjmp() attributes.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,40 +51,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Mar 2009 13:38:49 -0000
+X-List-Received-Date: Sat, 28 Mar 2009 13:40:00 -0000
+
+On Wed, Mar 25, 2009 at 09:13:52PM -0700, David Miller wrote:
+> 
+> The FSF has received my copyright assignment paperwork so I'm starting
+> to feed fresh copies of my sparc64 changes.
+> 
+> Here, we fix the setjmp assembler implementation for sparc64 and also
+> we fix all of the grub_setjmp declarations to have the proper
+> "returns_twice" attribute.
+> 
+> For normal "setjmp" GCC recognizes this special function name and
+> internally adds the attribute.  Amongst other things this makes sure
+> GCC does not emit a tail-call in functions that call grub_setjmp().
+> Since we use a special name for setjmp in GRUB we need to explicitly
+> add the attribute.
+> 
+> Without this fix, GCC on sparc64 really did emit a tail-call in the
+> nomal module where grub_setjmp() is called, and this led to myserious
+> crashes :-)
+> 
+> 2009-03-25  David S. Miller  <davem@davemloft.net>
+> 
+> 	* normal/sparc64/setjmp.S: Fix setjmp implementation.
+> 	* include/grub/sparc64/setjmp.h (grub_jmp_buf): Update.
+> 	(grub_setjmp): Mark with 'returns_twice' attribute.
+> 	* include/grub/i386/setjmp.h (grub_setjmp): Likewise
+> 	* include/grub/powerpc/setjmp.h (grub_setjmp): Likewise.
+> 	* include/grub/x86_64/setjmp.h (grub_setjmp): Likewise.
 
 Hi,
 
-On Mon, Mar 23, 2009 at 11:39:56AM -0400, Pavel Roskin wrote:
-> Please realize that the hfs fix is just a part of what needs to be done=
-.
->=20
-> For GRUB to be a drop-in replacement for yaboot (at least on Fedora),
-> the installation script should be able to understand the layout where
-> only few files are located on the true boot partition (in hfs format,
-> perhaps not mounted), whereas most GRUB files and kernels are placed on
-> a "second boot partition" in ext2 format mounted under /boot.
+Unless there's someone else in the list who is knowledgeable about sparc
+assembly and is going to review this part of David's patch, I'm going to
+assume it's fine and check it in.
 
-I agree that grub-install and the other tools should know more about
-/boot/grub being a separate partition in order to be able to mount it for=
- a
-correct install. Not so much on the two boostrap partitions, my tiny one
-as generated by the Debian installer ages ago is good enough to hold a
-copy of GRUB and a "just in case" copy of yaboot. But of course, this cou=
-ld
-be an optional setup.
+This also goes for future patches sent by David.  So if you will speak,
+do it now :-)
 
-/dev/hda2             974K  697K  278K  72% /boot/grub
+-- 
+Robert Millan
 
-See Michel D=E4nzer's post I just forwarded. Besides what you pointed out=
-,
-it seems there are other serious problems with the new HFS patch which
-make it fail as before.
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
