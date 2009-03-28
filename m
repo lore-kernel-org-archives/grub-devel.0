@@ -1,43 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnYhR-00060M-BT
-	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:49 -0400
+	id 1LnYkN-00085B-80
+	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnYhP-0005yG-M0
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:47 -0400
+	id 1LnYkK-00082C-RG
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnYhL-0005vj-6Z
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:47 -0400
-Received: from [199.232.76.173] (port=55482 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYhL-0005vg-0r
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:43 -0400
-Received: from aybabtu.com ([69.60.117.155]:50741)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LnYhK-0002FJ-Lq
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:35:42 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LnYXQ-0005ov-7U
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:25:29 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LnYhD-0002P7-6v
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 14:35:35 +0100
-Date: Sat, 28 Mar 2009 14:35:35 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1LnYkF-0007wX-40
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:47 -0400
+Received: from [199.232.76.173] (port=55602 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnYkE-0007wU-VG
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:43 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:44000)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1LnYkE-0002uX-4y
+	for grub-devel@gnu.org; Sat, 28 Mar 2009 09:38:42 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id F0495A1BABB0;
+	Sat, 28 Mar 2009 14:38:39 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024)
+	with ESMTP id KJYwBKNqIY1W; Sat, 28 Mar 2009 14:38:39 +0100 (CET)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id AF198A1B3F38;
+	Sat, 28 Mar 2009 14:38:39 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id D25853AE595; Sat, 28 Mar 2009 14:38:38 +0100 (CET)
+Date: Sat, 28 Mar 2009 14:38:38 +0100
+From: Jordi Mallach <jordi@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090328133535.GD8493@thorin>
-References: <49CAB717.2030900@freenet.de>
+Message-ID: <20090328133838.GA26298@nubol.oskuro.net>
+References: <1236620234.16943.20.camel@mj>
+	<20090323032339.GA27423@nubol.oskuro.net>
+	<1237822796.23341.11.camel@mj>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <49CAB717.2030900@freenet.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <1237822796.23341.11.camel@mj>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.26-1-686 i686)
 User-Agent: Mutt/1.5.18 (2008-05-17)
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub2 vs. kexec
+Cc: daenzer@debian.org
+Subject: Re: [PATCH] Use hfs case ordering - another try
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,50 +59,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Mar 2009 13:35:47 -0000
+X-List-Received-Date: Sat, 28 Mar 2009 13:38:49 -0000
 
-On Wed, Mar 25, 2009 at 11:58:31PM +0100, Michael Reichenbach wrote:
-> With great interrest I was reading http://grub.enbug.org/GSoC/Ideas2009
-> the new ideas sound really innovative.
-> 
-> I see two possible approaches to implement such features. Either
-> - doing it the GRUB2 way or
-> - loading a linux kernel (which supports already all the stuff), loading
-> the needed drivers (bluetooth for menu, wlan and tcp/ip for network
-> booting) and use kexec to boot the the new kernel
-> 
-> I mean you are going to implement almost a complete operating system
-> again for booting another operating system. At the same time there is
-> already a complete operating system (linux) which is also able to boot
-> another operating system (kexec).
-> 
-> What is the advantage of the GRUB2 way?
+Hi,
 
-Actually, it's the other way around.  GRUB is designed from scratch to be
-a bootloader.  It can have many features, but that's not the important.  When
-it comes to a bootloader, other things, such as being small/fast and having
-a reliable installation system are.
+On Mon, Mar 23, 2009 at 11:39:56AM -0400, Pavel Roskin wrote:
+> Please realize that the hfs fix is just a part of what needs to be done=
+.
+>=20
+> For GRUB to be a drop-in replacement for yaboot (at least on Fedora),
+> the installation script should be able to understand the layout where
+> only few files are located on the true boot partition (in hfs format,
+> perhaps not mounted), whereas most GRUB files and kernels are placed on
+> a "second boot partition" in ext2 format mounted under /boot.
 
-We do realize GRUB is not an OS kernel, and it doesn't intend to be anything
-more than a temporary stage that can load kernels (Marco once joked about
-adding context switching and a scheduler, but it was just a joke ;-)).
+I agree that grub-install and the other tools should know more about
+/boot/grub being a separate partition in order to be able to mount it for=
+ a
+correct install. Not so much on the two boostrap partitions, my tiny one
+as generated by the Debian installer ages ago is good enough to hold a
+copy of GRUB and a "just in case" copy of yaboot. But of course, this cou=
+ld
+be an optional setup.
 
-OTOH, this "kexec" idea strikes me as Linux trying to be a bootloader instead
-of a kernel [1].  Sure, it can be a bootloader if someone implements the missing
-things (a GUI, an installation system, etc), but it can't fit the purpose that
-well, since every single line of its code is designed with another idea in
-mind: "once we're running, we stay there".
+/dev/hda2             974K  697K  278K  72% /boot/grub
 
-This just means they aim at different things.  Which is good because in the
-end, the parts complement each other.
+See Michel D=E4nzer's post I just forwarded. Besides what you pointed out=
+,
+it seems there are other serious problems with the new HFS patch which
+make it fail as before.
 
-[1] It's funny, it reminds me of EFI in the exact opposite situation :-)
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Jordi
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
