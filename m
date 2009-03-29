@@ -1,41 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnkoN-0005nZ-CF
-	for mharc-grub-devel@gnu.org; Sat, 28 Mar 2009 22:31:47 -0400
+	id 1LnpHt-0005tq-0i
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnkoK-0005nU-Ul
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 22:31:44 -0400
+	id 1LnpHq-0005rY-Vi
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnkoG-0005nH-EN
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 22:31:44 -0400
-Received: from [199.232.76.173] (port=38154 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnkoG-0005nE-92
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 22:31:40 -0400
-Received: from aybabtu.com ([69.60.117.155]:50395)
+	id 1LnpHo-0005nd-0Y
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:29 -0400
+Received: from [199.232.76.173] (port=55559 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnpHn-0005nJ-OP
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:27 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:22467)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LnkoF-0006lo-TV
-	for grub-devel@gnu.org; Sat, 28 Mar 2009 22:31:40 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LnkeI-0002kr-75
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 04:21:24 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Lnko5-0004fI-Hk
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 04:31:29 +0200
-Date: Sun, 29 Mar 2009 04:31:29 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090329023129.GA17926@thorin>
+	(Exim 4.60) (envelope-from <michael@gorven.za.net>)
+	id 1LnpHn-0004o0-7m
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:27 -0400
+Received: from mammon.mene.za.net ([78.46.253.195] helo=mail.mene.za.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1LnpHk-00071T-Bf
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 03:18:24 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id 2F12533A5E8
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 07:18:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=gReBbKcWlhPUx
+	TWxC8icQGbSNXI=; b=pq/dF8KLmTz1nx7nCXQmbx3qp+F6v+LvXUOQ8tqch6KNa
+	W3VToF8jm0L2ZG/n51iOE/0+wzVxU6XL4qKSrw62NclVvG4sredxE6GAVIe6CHEN
+	KRr6x/k+tq78zBh6kcUWVPjKA4tDZsBdg39hSv1krX6p0s24cBhxYfJzFbjLQo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
+	:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=T8QwOL5
+	0OpKM/tJgZAu6Nr9whS0SdU3isy/Xs3QySNsiwvVF0PiNJw4xpoO4nFiJeriJMTn
+	npWAmNjnM9CGhGRy6BZuYDC3ApBnQA8eyGDcHr0rEsnEDHOTAbBtjj8bJIsPwo95
+	3mXET4Do8xFa3Cxfzh8CumAU4R2I2dfwdejA=
+Received: from molech (unknown [41.145.113.191])
+	by mail.mene.za.net (Postfix) with ESMTPSA id 4605133A5E6
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 09:18:19 +0200 (CEST)
+From: Michael Gorven <michael@gorven.za.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 29 Mar 2009 09:17:39 +0200
+User-Agent: KMail/1.9.10
+References: <4b0e68160903281552w7fe1d761oecf885e51f9efe6b@mail.gmail.com>
+In-Reply-To: <4b0e68160903281552w7fe1d761oecf885e51f9efe6b@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="5mCyUwZo2JvN/JJP"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] GRUB_GFXMODE_LINUX user variable
+Content-Type: multipart/signed; boundary="nextPart49544955.qHTWESVVcB";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200903290917.46077.michael@gorven.za.net>
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Current state of grub2 encryption support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,65 +64,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 02:31:45 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 07:18:31 -0000
 
-
---5mCyUwZo2JvN/JJP
-Content-Type: text/plain; charset=us-ascii
+--nextPart49544955.qHTWESVVcB
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
+On Sunday 29 March 2009 00:52:43 steve wrote:
+> I have been following the past conversations about support for cryptoroot
+> and LUKS in grub2, concerning various patches and licensing issues, and i
+> would like to know what is the current status of the development process?
+> Is there a separate development tree i should be pulling the code from for
+> testing? Or is support for things like LUKS due to be merged into the main
+> tree sometime soon?
 
-This patch adds GRUB_GFXMODE_LINUX user variable to make it easy for
-users to set graphical mode before booting Linux.
+I still need to get round to sorting out my copyright assignment and cleani=
+ng=20
+the code up a bit. In the meantime, I can publish a patch or hg repo if you=
+'d=20
+like.
 
--- 
-Robert Millan
+Michael
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--nextPart49544955.qHTWESVVcB
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
 
---5mCyUwZo2JvN/JJP
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="gfxmode_linux.diff"
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-2009-03-29  Robert Millan  <rmh@aybabtu.com>
+iD8DBQBJzyCaO9SWvWYS/oURAvC2AJsHnvopLY1T/nra2FUgf2hgPOryMwCggQGv
+XetY9IKce/qDzXpRbRSwmKU=
+=dD/b
+-----END PGP SIGNATURE-----
 
-	* util/grub-mkconfig.in (GRUB_GFXMODE_LINUX): Export variable.
-	* util/grub.d/10_linux.in (linux_entry): If $GRUB_GFXMODE_LINUX
-	was set by the user, set mode as per specified before boot.
-
-Index: util/grub.d/10_linux.in
-===================================================================
---- util/grub.d/10_linux.in	(revision 2048)
-+++ util/grub.d/10_linux.in	(working copy)
-@@ -107,6 +107,11 @@ EOF
- 	initrd	${rel_dirname}/${initrd}
- EOF
-   fi
-+  if [ "$GRUB_GFXMODE_LINUX" ] ; then cat << EOF
-+	set gfxmode=$GRUB_GFXMODE_LINUX
-+	terminal_output gfxterm
-+EOF
-+  fi
-   cat << EOF
- }
- EOF
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2047)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -173,7 +173,8 @@ esac
- export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_FS GRUB_FONT_PATH GRUB_PRELOAD_MODULES
- 
- # These are optional, user-defined variables.
--export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_GFXMODE
-+export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_OUTPUT \
-+	GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_GFXMODE GRUB_GFXMODE_LINUX
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f ${grub_cfg}.new
-
---5mCyUwZo2JvN/JJP--
+--nextPart49544955.qHTWESVVcB--
 
 
