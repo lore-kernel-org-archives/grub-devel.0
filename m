@@ -1,35 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lnuyy-00005x-L5
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 09:23:24 -0400
+	id 1LnvYQ-0002kS-SK
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 10:00:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lnuyx-0008Vh-Fz
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:23:23 -0400
+	id 1LnvYP-0002kJ-9u
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 10:00:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lnuys-0008Ln-L9
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:23:23 -0400
-Received: from [199.232.76.173] (port=43536 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lnuys-0008Lb-FB
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:23:18 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:37242 helo=jenni2.inet.fi)
+	id 1LnvYK-0002j4-IB
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 10:00:01 -0400
+Received: from [199.232.76.173] (port=37264 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnvYK-0002j1-Dc
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:59:56 -0400
+Received: from ti-out-0910.google.com ([209.85.142.187]:5976)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Lnuys-00071c-0S
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:23:18 -0400
-Received: from [192.168.1.102] (84.248.105.254) by jenni2.inet.fi (8.5.014)
-	id 49CA1E6700289C9E for grub-devel@gnu.org;
-	Sun, 29 Mar 2009 16:23:17 +0300
-Message-ID: <49CF763F.2040305@nic.fi>
-Date: Sun, 29 Mar 2009 16:23:11 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
+	(envelope-from <bean123ch@gmail.com>) id 1LnvYJ-0001r9-M8
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:59:56 -0400
+Received: by ti-out-0910.google.com with SMTP id y8so1073254tia.10
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 06:59:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=RWix96naZTxGhvbVDIS7azDExNXFgqQYY1xeoPSPJpI=;
+	b=gzOs2OHus9BT30KeK7w1y3pyDb1HJPgeNRtcsMMviNGgfrXxhVAwJn7AfI1S0xSaNI
+	vFnvI+/eFN5MasUzSa00nKdOGyAGKYiszalSa0Zcg3BMOvGuH25vfHsu/JdXA5TwXj7b
+	Rw5WQBGiQy9VuoQyjI5qIlkh5u+Yo/4ci4qPs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=DAA9xiu/WH/JTk9FAw/m71CPcXSlxmfihXJo/OXN0obGTCaGBic7U/mAsE3tTWynis
+	yIZhb8cIcbzDdGY89lphPuc3i1+Lt7cshBHPg9ll28yarfS3Qocr1rrgrrDte6q6X3NU
+	ckE98rEfWMbMGr1X2ci/QiLWuPd9cwZbv6plQ=
 MIME-Version: 1.0
+Received: by 10.110.103.5 with SMTP id a5mr6656100tic.17.1238335193790; Sun, 
+	29 Mar 2009 06:59:53 -0700 (PDT)
+In-Reply-To: <200903292210.34870.okuji@enbug.org>
+References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
+	<200903292051.07210.okuji@enbug.org>
+	<ca0f59980903290509i9747a8q392c66edcfef3c9f@mail.gmail.com>
+	<200903292210.34870.okuji@enbug.org>
+Date: Sun, 29 Mar 2009 21:59:53 +0800
+Message-ID: <ca0f59980903290659m3d6d6252y6bb68d45b9db9e31@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200903291909.56201.okuji@enbug.org>	<200903292029.26967.okuji@enbug.org>	<20090329.044017.240977477.davem@davemloft.net>
-	<200903292155.34578.okuji@enbug.org>
-In-Reply-To: <200903292155.34578.okuji@enbug.org>
-X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,60 +58,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 13:23:23 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 14:00:01 -0000
 
-Yoshinori K. Okuji wrote:
-> On Sunday 29 March 2009 20:40:17 David Miller wrote:
->> Everybody is too busy to give this project the attention and time it
->> deserves to be maintained properly.
+On Sun, Mar 29, 2009 at 9:10 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Sunday 29 March 2009 21:09:05 Bean wrote:
+>> Hi,
 >>
->> I honestly do not think the situation will change significantly until
->> someone is able to devote real time as a maintainer and process all of
->> the patches that get submitted each day.
-> 
-> This is ideal but not absolutely required. If you look at some popular 
-> projects, such as Linux and Firefox, you can find out that not all (actually, 
-> very few) patches are handled so quickly, but those projects are functioning 
-> so well.
+>> Some of my consideration about splitting of normal mode.
+>>
+>> 1, In some environment, we have size limit of the boot image.
+>> Normal.mod is too big, and rescue mode has too little functionality.
+>> Using the split method, we could combine modules in anyway we wanted.
+>
+> In my opinion, you are postponing the decision to the runtime too much. If you
+> have N modules, you have N! combinations, but we don't need to support that
+> many in reality. I bet that you know which portions of the normal mode you
+> would like to select for your own need. Surely, others might have different
+> needs, but the number of modules you added looks overkill to me.
 
-For both of those projects there are people that are paid to do that
-work either directly or indirectly. How it internally affects, I don't
-know.
+Actually, there is still only one normal configuration. But others
+could be useful in some situation. We could hide the details from
+normal user, but they can do such configuration if required.
 
-Anyway... when people are paid to work there is certainly different
-driving force behind it.
+>
+>> 2, Speaking of linux, it's actually doing the same thing. The kernel
+>> is in vmlinuz, while the initialization script is in initrd.img. We
+>> don't want the user to enter those commands manually, a default
+>> boot.cfg should be used by grub-mkimage.
+>
+> Mmh, I hardly agree on this. The purpose of initrd.img is, although it could
+> be abused, to bootstrap an OS environment for further work, which is
+> analogous to core.img in GRUB. For the rest of the work, ifplugd, udev, etc.
+> take care of loading appropriate modules on demand.
+>
 
-Both of those projects has divided work force dedicated to maintain and
-drive enhancements to defined goals.
+Sometime we need to setup the environment before it can access boot
+media. For example, locating the boot partition using label/uuid,
+setting the network address, etc, this is where boot.cfg can be quite
+useful.
 
-Now if we map this to our situation:
+>> 3. Currently, the structure of normal.mod just mix things together to
+>> a point that make modification difficult, if not impossible. For
+>> example, the current bash script engine is not quite suitable for gui
+>> interaction. With the split mode, we could develop a new parser
+>> without interfere with existing function.
+>
+> I prefer that you replace the existing code with a better implementation in
+> this case. From my point of view, fancy menu support is a key feature in
+> GRUB, thus if the current engine is not good enough, we need to improve it
+> rather than to provide an alternative.
 
-- We are missing what we want to do (eg. roadmap, feature plan)
+If I were to fix this problem, I'd separate parser and reader code
+anyway. In fact, colin already separate the menu viewer code. The
+problem is to still keep them in a single normal.mod, or to move them
+to logical independent modules. I see no problem with the later.
 
-- What different components should be able to do, eg. design documentation.
-
-- Use cases what we want to support
-
-- We don't really have defined responsibilities (expect for maintainers,
-and even that can be a bit vague)
-
-- What is philosophy what kind of work is being accepted and what we
-require for patches/commits
-
-- Systematic software functionality verification (either manual or
-automated)
-
-- If I am not mistaken no-one is being paid to maintain GRUB* or to
-develop for. (not so big deal)
-
-I have tried from time to time enhance some of those... but they seem
-not to drive enough interest. Perhaps with better coordination it could
-work.
-
-So perhaps it would be best to form some kind of organization that
-defines the goals and then defines responsibilities and backups for
-components and tries to drive targeting those goals. Those could be like
-though like internal maintainers for specific components. It could be
-like bi-monthly meeting to tackle issues on horizon.
+-- 
+Bean
 
 
