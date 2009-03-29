@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LnyU0-0001Hf-Jq
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 13:07:40 -0400
+	id 1Lo15v-00015q-UU
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LnyTy-0001HZ-T0
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 13:07:38 -0400
+	id 1Lo15t-00015R-BY
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LnyTt-0001Gg-FO
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 13:07:37 -0400
-Received: from [199.232.76.173] (port=60493 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LnyTt-0001Gb-AH
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 13:07:33 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:58293)
+	id 1Lo15s-00015A-3l
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:56 -0400
+Received: from [199.232.76.173] (port=53077 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lo15r-000157-VS
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:56 -0400
+Received: from yw-out-1718.google.com ([74.125.46.156]:63409)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LnyTs-0003a3-Sn
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 13:07:33 -0400
-Received: by fxm10 with SMTP id 10so1591336fxm.42
-	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 10:07:31 -0700 (PDT)
+	(envelope-from <mrsteveman1@gmail.com>) id 1Lo15r-0004ua-Jc
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:55 -0400
+Received: by yw-out-1718.google.com with SMTP id 9so1178159ywk.66
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 12:54:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=sUasmhKszB7sT8pVJegd2TCrysf8I81hyMkztIDdtY0=;
-	b=SnyyGREL3R43upOV9295ROaSHLLTBTceeMeX7d5Aq1Am7JK2oHnEN/v4NZDcoOw57N
-	eI6j1mb344atgasR3vZRWO9nZbgt2sGmmXLLrMVGUWPom5VA6JKSgLnwWaiGhJrUqBSn
-	vlTCXKdjM6Ms7W6JpzrxILyzWGboTCPE8qJOg=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=eFxDXo1RVjgXetGWsVpdOf8OANjmXzBRKjPggziCS+g=;
+	b=RUy6OdArmIOFsNQ6uK4HnDu0B9aD1Pkg9tcKnkBTpLOPcOMOHWshStLwIbh9S01H16
+	QWXzQB27m1ISppqBUTYJ3RmxXjPk4GSKKAL0kUXssW8g9Sf1V2lRE+pJyrNPjLrjEEMP
+	65s8BNRa9l8TsKDOr+FbS7iFpIxmR6PkCZLCM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=CAhx+J/PA1p1f9Z7l5mDHUMr2qV/QpAGVHMh1PCpdn7Ze39xKDaNSg+5Ftn04cHrzj
-	xZwY+Sj1SQfb/1s36wt5ALzp0Mky7GqpaLJv/CbwuDTyhLqizXplRVh/FoueV6CCac2I
-	b71sz1tG0A6Piroyxh7T4ZgVputjt3E3t426s=
-Received: by 10.86.49.13 with SMTP id w13mr3547963fgw.76.1238346451716;
-	Sun, 29 Mar 2009 10:07:31 -0700 (PDT)
-Received: from ?192.168.1.25? (242-90.62-81.cust.bluewin.ch [81.62.90.242])
-	by mx.google.com with ESMTPS id e11sm4425477fga.0.2009.03.29.10.07.31
-	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Mar 2009 10:07:31 -0700 (PDT)
-Message-ID: <49CFAAB7.3020807@gmail.com>
-Date: Sun, 29 Mar 2009 19:07:03 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=V/yVlZNiTH557bSkvwMNvSdaYHng1E8yaPRXhQA5LBA7JAgJw5w6MSSF7ckoBBsIZz
+	1yQDyVlWKSwRnClCs8UU7/NaeVIK5bY75iLvKppiGYJ8OBHp2vCmYHawkPqQIsplF21O
+	jo1AHm4OMWqP8Eumi8nDEBcl47hBikSOgRoHY=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>	<200903292051.07210.okuji@enbug.org>
-	<49CF70D5.7010008@gmail.com> <200903292351.03456.okuji@enbug.org>
-In-Reply-To: <200903292351.03456.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by 10.100.106.1 with SMTP id e1mr3351636anc.80.1238356494980; Sun, 
+	29 Mar 2009 12:54:54 -0700 (PDT)
+Date: Sun, 29 Mar 2009 15:54:54 -0400
+Message-ID: <4b0e68160903291254u26b4dd18g4f974116e97b70c7@mail.gmail.com>
+From: steve <mrsteveman1@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016e64079c0fd16c80466475646
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Split of the normal mode
+Subject: Re: Current state of grub2 encryption support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,16 +50,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 17:07:39 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 19:54:58 -0000
+
+--0016e64079c0fd16c80466475646
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+Whatever is easier for you, though a repo would be easier for me.
+
+I have not used mailing lists before, so apologies if this message does not
+appear correctly in the thread.
+
+Thanks,
+Steve
+Xerces Partners
 
 
-Yoshinori K. Okuji wrote:
-  > I wish your help on this.
-Ok. You have it. Just at the moment I'm quite busybut in 2 weeks I'll be 
-more available
--- 
+>
+> I still need to get round to sorting out my copyright assignment and
+> cleaning
 
-Regards
-Vladimir 'phcoder' Serbinenko
+The code up a bit. In the meantime, I can publish a patch or hg repo if
+> you'd like.
+>
+Michael
+>
+
+--0016e64079c0fd16c80466475646
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div>Whatever is easier for you, though a repo would be easier for me.<br><=
+br>I have not used mailing lists before, so apologies if this message does =
+not appear correctly in the thread.<br><br>Thanks,<br>Steve<br>Xerces Partn=
+ers<br>
+=A0</div>=A0<blockquote style=3D"border-left: 1px solid rgb(204, 204, 204);=
+ margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote">I sti=
+ll need to get round to sorting out my copyright assignment and cleaning</b=
+lockquote>
+<blockquote style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt=
+ 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote"><div>The code up =
+a bit. In the meantime, I can publish a patch or hg repo if you&#39;d like.=
+</div>
+</blockquote><blockquote style=3D"border-left: 1px solid rgb(204, 204, 204)=
+; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote"><div=
+>Michael<br></div></blockquote>
+
+--0016e64079c0fd16c80466475646--
 
 
