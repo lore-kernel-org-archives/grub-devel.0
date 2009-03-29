@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LntxC-0006Om-U0
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 08:17:30 -0400
+	id 1LnuYE-0002Uv-B3
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 08:55:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LntxB-0006NM-8f
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:17:29 -0400
+	id 1LnuYC-0002T5-Et
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:55:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lntx5-0006FB-Fx
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:17:27 -0400
-Received: from [199.232.76.173] (port=35140 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lntx5-0006Ez-CZ
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:17:23 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:57966 helo=jenni1.inet.fi)
+	id 1LnuYA-0002R2-Vx
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:55:44 -0400
+Received: from [199.232.76.173] (port=60138 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnuYA-0002Qr-TT
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:55:42 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:37410 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Lntx4-0000Gq-VK
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:17:23 -0400
-Received: from [192.168.1.102] (84.248.105.254) by jenni1.inet.fi (8.5.014)
-	id 49CD1471000C4394 for grub-devel@gnu.org;
-	Sun, 29 Mar 2009 15:17:22 +0300
-Message-ID: <49CF66BD.7040506@nic.fi>
-Date: Sun, 29 Mar 2009 15:17:01 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1LnuYA-0003Tq-Fb
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 08:55:42 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 430853D9F7
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 14:55:40 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>	<49CF4200.7010500@nic.fi>	<200903291909.56201.okuji@enbug.org>
-	<49CF520D.8090506@nic.fi>
-In-Reply-To: <49CF520D.8090506@nic.fi>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
+Date: Sun, 29 Mar 2009 21:55:34 +0900
+User-Agent: KMail/1.9.10
+References: <200903291909.56201.okuji@enbug.org>
+	<200903292029.26967.okuji@enbug.org>
+	<20090329.044017.240977477.davem@davemloft.net>
+In-Reply-To: <20090329.044017.240977477.davem@davemloft.net>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200903292155.34578.okuji@enbug.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
@@ -43,17 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 12:17:29 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 12:55:44 -0000
 
-Vesa J=E4=E4skel=E4inen wrote:
-> Yoshinori K. Okuji wrote:
->> Any objection?
->=20
-> Not really. I will make some grief, but it might be a good thing in ove=
-rall.
+On Sunday 29 March 2009 20:40:17 David Miller wrote:
+> From: "Yoshinori K. Okuji" <okuji@enbug.org>
+> Date: Sun, 29 Mar 2009 20:29:26 +0900
+>
+> > So if nobody else can, I would like to get it straight again myself,
+> > although I am pretty busy (as I have a startup company, can you
+> > imagine how tough it is?).
+>
+> Everybody is too busy to give this project the attention and time it
+> deserves to be maintained properly.
+>
+> I honestly do not think the situation will change significantly until
+> someone is able to devote real time as a maintainer and process all of
+> the patches that get submitted each day.
 
-Just to make it clear:
+This is ideal but not absolutely required. If you look at some popular 
+projects, such as Linux and Firefox, you can find out that not all (actually, 
+very few) patches are handled so quickly, but those projects are functioning 
+so well.
 
-It will... ;)
+> As top level maintainter that has to be your number one priority,
+> processing patches efficiently.  Otherwise developers go elsewhere and
+> you will eventually be working on all the features and bug fixes
+> yourself.
+>
+> If you, on the other hand, devote the necessary time to patches
+> then developers will be motivated.  They will do all the work and
+> you can take all the credit :-)
+>
+> But I do appreicate that you understand the issue of trust.  It is
+> the only way to operate sanely.
+
+Thanks.
+
+Okuji
 
 
