@@ -1,50 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lnwm0-0004Hp-FT
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 11:18:08 -0400
+	id 1LnxB5-0002kT-F9
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 11:44:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lnwlx-0004GP-UW
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:18:05 -0400
+	id 1LnxB3-0002jY-Dl
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:44:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lnwlt-0004Dr-Gb
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:18:05 -0400
-Received: from [199.232.76.173] (port=46689 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lnwlt-0004Do-Ab
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:18:01 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:29597)
+	id 1LnxAz-0002gw-6u
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:44:01 -0400
+Received: from [199.232.76.173] (port=34581 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LnxAy-0002go-TM
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:43:56 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:60998 helo=kirsi2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lnwls-00012m-Mo
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:18:01 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1085101tia.10
-	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 08:17:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=RU7MAU64mZLz3/WF6qlslYBqdAnLX6NHUKnO6RiLGDM=;
-	b=gbviTtqgnwVEQrJLJn4Kswvb4WJG/EY9s0r3twj2/TWNYppPCS1ctjAkx7HRjX3xNt
-	w375pdW1nAgvVcLMYoAAzY3WakSkHmJeDME1smYpIAFdmPppvzGbCbzpz87fhiS3h/yC
-	E5BgkdATFBcU82ZzDVIX1poe9SOPyxnJmo9Dg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=fqobgl6Q08lHH2Ks/ANZqoX0pzScQq9iW2/3/cJqV9ZSqW1VVT/dzvDX4y3ipprjsB
-	WNh+ShNha/atKyPyxBGhbUN6f1wjEm1Yy633V8GPtZykwUWMewpIQ7qnKFqkYE29lzmU
-	skv83hFYy1GwWy8aasltMRbh0NVfa/XOup8SI=
+	(envelope-from <chaac@nic.fi>) id 1LnxAy-0003Du-8f
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 11:43:56 -0400
+Received: from [192.168.1.102] (84.248.105.254) by kirsi2.inet.fi (8.5.014)
+	id 49CA1EE500297233 for grub-devel@gnu.org;
+	Sun, 29 Mar 2009 18:43:54 +0300
+Message-ID: <49CF972E.1090309@nic.fi>
+Date: Sun, 29 Mar 2009 18:43:42 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
 MIME-Version: 1.0
-Received: by 10.110.62.4 with SMTP id k4mr5467527tia.54.1238339879218; Sun, 29 
-	Mar 2009 08:17:59 -0700 (PDT)
-In-Reply-To: <200903292354.48625.okuji@enbug.org>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
-	<200903292320.38804.okuji@enbug.org>
-	<ca0f59980903290730h23ad2d4bwaee0fc1ab73e4736@mail.gmail.com>
-	<200903292354.48625.okuji@enbug.org>
-Date: Sun, 29 Mar 2009 23:17:59 +0800
-Message-ID: <ca0f59980903290817p5e4621dbt5389f0a083ff7de@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200903291909.56201.okuji@enbug.org>	<200903292155.34578.okuji@enbug.org>
+	<49CF763F.2040305@nic.fi> <200903292349.51566.okuji@enbug.org>
+In-Reply-To: <200903292349.51566.okuji@enbug.org>
+X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -58,63 +43,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 15:18:06 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 15:44:01 -0000
 
-On Sun, Mar 29, 2009 at 10:54 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> On Sunday 29 March 2009 23:30:48 Bean wrote:
->> > If you use a label, label support should be loaded automatically.
->> > If you use an uuid, uuid support should be loaded automatically.
->> > If you set up a network, network support should be loaded automatically.
->> >
->> > So I see no reason to stop automatic loading.
+Yoshinori K. Okuji wrote:
+> On Sunday 29 March 2009 22:23:11 Vesa J=E4=E4skel=E4inen wrote:
+>> Both of those projects has divided work force dedicated to maintain an=
+d
+>> drive enhancements to defined goals.
 >>
->> But how to store the parameters ? Boot media is not available, so we
->> can't read file, and we can't embed them in code.
->
-> Could you be more specific? What case are you talking about?
->
-
-For example, something the boot modules can't detect boot partition
-properly, such as some raid/lvm, etc. We might want to use uuid or
-label to identify the partition. Then, there is a problem, how to
-store the uuid value for the boot modules to use.
-
-Previously, I have thought of embedding a envblk in the kernel, then
-modules can read variables at startup. But this method is quite
-clumsy, and it needs to reserve valuable kernel size. Using a boot
-script seems much flexible to me. Besides, it doesn't require
-additional kernel space. The kernel can already parse commands in
-rescue shell, I just reuse this function to run the boot script.
-
->> >> >> 3. Currently, the structure of normal.mod just mix things together to
->> >> >> a point that make modification difficult, if not impossible. For
->> >> >> example, the current bash script engine is not quite suitable for gui
->> >> >> interaction. With the split mode, we could develop a new parser
->> >> >> without interfere with existing function.
->> >> >
->> >> > I prefer that you replace the existing code with a better
->> >> > implementation in this case. From my point of view, fancy menu support
->> >> > is a key feature in GRUB, thus if the current engine is not good
->> >> > enough, we need to improve it rather than to provide an alternative.
->> >>
->> >> If I were to fix this problem, I'd separate parser and reader code
->> >> anyway. In fact, colin already separate the menu viewer code. The
->> >> problem is to still keep them in a single normal.mod, or to move them
->> >> to logical independent modules. I see no problem with the later.
->> >
->> > Views can be separete. I don't deny this. But the scripting engine itself
->> > should stay in normal mode. What is wrong with this?
+>> Now if we map this to our situation:
 >>
->> The script engine is quite large, if we put them all in normal.mod,
->> it'd be messy.
->
-> Do you want to use GRUB without the scripting engine?
+>> - We are missing what we want to do (eg. roadmap, feature plan)
+>=20
+> This is somehow intentional, because I believe that volunteers do only =
+what=20
+> they want to do anyway. In fact, the TODO list in the wiki has several =
+high=20
+> priority items, but they have been pending for a long, long time (e.g.=20
+> writing a manual).
 
-The point is to support alternative script engine. Actually, I'm
-thinking about integrating clisp into grub2. But some people may not
-know about it, so they can still use the old bash engine.
+That item has been in my mind too as people complain that there ain't
+one, even the developer one would be useful. But even if there are items
+in TODO list, people hesitate what to do about it. Some questions that
+could arise: Who do they consult? is my contribution really wanted? Do I
+waste my time by doing this? I could be interested in this task, but
+there is a "task reservation name" there.
 
--- 
-Bean
+>> So perhaps it would be best to form some kind of organization that
+>> defines the goals and then defines responsibilities and backups for
+>> components and tries to drive targeting those goals. Those could be li=
+ke
+>> though like internal maintainers for specific components. It could be
+>> like bi-monthly meeting to tackle issues on horizon.
+>=20
+> So you like formalism. I myself like a loose development model. If you =
+have=20
+> many active developers, formalism works better, because they start to=20
+> conflict and consume most of the time for endless discussions, otherwis=
+e.=20
+> But, people appear and disappear frequently in GRUB. Do you really thin=
+k it=20
+> works with GRUB?
+
+Here is another example:
+
+Someone writes a large pile (or even a small change) of code that he/she
+would like to get into GRUB. He/she just sends a patch to mailing list
+(or to tracker) and feels happy that I have done something now. Even if
+there are several developers that could understand the code, they do not
+even look at that as it is not within their close interests, or they
+might not have time. Or they feel that there is someone else with more
+knowledge that should handle this. So no-one really makes any kind of
+response as there is no "pressure". Thus time the person has spent doing
+something is wasted. This again generates negative publicity...
+
+Another related issue is copyright assignment to FSF that seems to
+hinder also some people. But for that we can't really do much.
+
+> Some examples...
+>=20
+> I am involved with GRUB for 10 years, but I sometimes disappear complet=
+ely for=20
+> several months. Then, back again.
+>=20
+> I think Pavel is also working on GRUB for nearly as long as me, but he =
+works=20
+> from time to time. It looks nearly random to me.
+
+Those scenarios also map to myself.
+
+> Robert seems to be relatively constant these days, but he apparently do=
+es not=20
+> have time to comment on all patches.
+>=20
+> So, till now, "Do whatever you want to do when you feel that you want t=
+o" has=20
+> been the most practical, and legwork has been finished by official=20
+> maintainers who have some formal responsibility (actually, official=20
+> maintainers have responsibility only for endorsing the GNU philosophy, =
+but=20
+> they have done more than this).
+
+Right. But if there is no other responsibility for anyone, you cannot
+really ask people to follow any kind of design philosophy if there is
+no-one watching the progress. If you give free permission to do what
+ever you want, then you can pretty much expect that you get what ever
+gets there.
+
+I have from time to time though about projects that I have followed,
+what has failed those or what could be the problem why there is no real
+progress. In my opinion most of those have failed because there is no
+real guidance on what to do next. People just do and assume that other
+people will do something until they get enough frustrated and make the
+necessary change themselves. If this happens, then it certainly does not
+feel like fun.
+
+Projects with active leadership/management seem to flourish much better
+than on projects that where open sourcing means that here is the code,
+do what ever you like with it.
+
+So... to answer your question about formal development, yes, I feel that
+it could help here. A bit relaxed model perhaps would be best but there
+should always be tasks in horizon that needs to be done. Even some kind
+of dependency graph for those could be a good idea to concentrate task
+that needs to be done first. If tasks are somewhat defined then it is
+easy just to pick one and do that, it also helps on keeping track of the
+progress. It needs management but for that I would say that bi-monthly
+irc/skype/or whatever meeting would be useful for. Also if there are
+some design issues that might need multiple people to decide what to do
+(or they might even need a vote or alternative authority override).
+
 
 
