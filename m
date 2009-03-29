@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lo2Rx-0001ni-1x
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 17:21:49 -0400
+	id 1Lo4cq-0004zw-8m
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 19:41:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lo2Ru-0001nR-Vh
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 17:21:46 -0400
+	id 1Lo4co-0004zk-88
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 19:41:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lo2Rt-0001nF-K6
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 17:21:45 -0400
-Received: from [199.232.76.173] (port=52510 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lo2Rt-0001nC-Ev
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 17:21:45 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:54995)
+	id 1Lo4cn-0004zY-PL
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 19:41:09 -0400
+Received: from [199.232.76.173] (port=44064 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lo4cn-0004zV-Mz
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 19:41:09 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:8452)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lo2Rt-0005BI-4Q
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 17:21:45 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so232686fgb.7
-	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 14:21:44 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Lo4cn-0002fm-AS
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 19:41:09 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so249990fgb.7
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 16:41:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=EmQ5NyzTeuNOzjlxSDO9dTq20Y9dkf8A6n5t7M5VAlA=;
-	b=BSn08cqQjHoLjAeYECruSGmvLwmUKT43fhWmcbrEunDdXdb1O8Op84oYJujpGe2Ksm
-	zz+E/q+nGOx3oy3Wnhoti7eLpD/wmx77RKZeuarNWxak1iR1oM4998RbzEDE8ojjeh3E
-	kiTi/RtqRQufOLPY+XoPTMGUAvT9sBvUKe83s=
+	bh=4C9beA1r6DHtLw3rljeT4Y6b0jE8u+gK+9UfyMtS8To=;
+	b=q6Qz54qRQVDFtvBtHXoq0E2JYux1EVUA001RGp7df6Blfchl9LrA8AqV/q2nXoVSPe
+	QF+fO9lgOCcL3BEtSZ5sGG14qBdseJ4+t8++aUZjnl8o7gWK7ZOo4I+PBUlatUYsMmTZ
+	CiEJIpN68edA5K5Kiq/rDnEWeuUcCUS9s6+PQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=xzx683KQKDxFvgUU+qQzLSm/u+lPuDRwmPfbVyq/fLjMneLhMb6u40lfx3NDLMAd3k
-	haovjM+ZNjqQ52yyUdn4EEK9hLOhwYHmyfp2sZAYHU0LC9biU6UUh7KIBKrXWFENoqfA
-	7eqdtmErjOEFAUxoZMAQFKTwUHP8wmTlBv+uU=
-Received: by 10.86.68.1 with SMTP id q1mr1383787fga.62.1238361704376;
-	Sun, 29 Mar 2009 14:21:44 -0700 (PDT)
+	b=qnL6ps/x7dLUyhyP6ae6PD0mswv+VKjvCSPqddSIJQwCMKXxEVarD79X6CfiCGnRbz
+	NNPQF6CJifxhaZQcNXiQ7qW/w+KyLezj6MrRpV5XpByrdjMxhiRS8DLc4lXR5L5Be7e4
+	QBimyf++bZ97ve+mVLjIX60Hy76sSiDefb2yg=
+Received: by 10.86.79.12 with SMTP id c12mr3807998fgb.64.1238370067601;
+	Sun, 29 Mar 2009 16:41:07 -0700 (PDT)
 Received: from ?192.168.1.2? (107-205.0-85.cust.bluewin.ch [85.0.205.107])
-	by mx.google.com with ESMTPS id e11sm4656532fga.15.2009.03.29.14.21.43
-	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Mar 2009 14:21:43 -0700 (PDT)
-Message-ID: <49CFE64C.10402@gmail.com>
-Date: Sun, 29 Mar 2009 23:21:16 +0200
+	by mx.google.com with ESMTPS id 12sm3215377fgg.12.2009.03.29.16.41.06
+	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Mar 2009 16:41:07 -0700 (PDT)
+Message-ID: <49D006F7.5050908@gmail.com>
+Date: Mon, 30 Mar 2009 01:40:39 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49B52C12.5080105@gmail.com> <49C638A0.3060506@gmail.com>
-	<20090322134551.GA7324@thorin> <49C6429F.30604@gmail.com>
-In-Reply-To: <49C6429F.30604@gmail.com>
+References: <4992C121.4030501@gmail.com> <4993141D.20208@gmail.com>
+	<49BC445B.4000408@gmail.com>
+In-Reply-To: <49BC445B.4000408@gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Leak fixes
+Subject: Re: [PATCH] mtools-like FAT-label behaviour
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,27 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 21:21:47 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 23:41:10 -0000
 
-committed
+Bean already said on IRC that this patch is fine with him. If I don't 
+recieve any oppositions in 1 week I consider this patch ok for committment
 phcoder wrote:
-> Robert Millan wrote:
->> On Sun, Mar 22, 2009 at 02:09:52PM +0100, phcoder wrote:
->>>    -  grub_disk_cache_invalidate (dev_id, disk_id, sector);
->>> -     index = grub_disk_cache_get_index (dev_id, disk_id, sector);
->>>    cache = grub_disk_cache_table + index;
->>> + +  cache->lock = 1;
->>> +  grub_free (cache->data);
->>> +  cache->data = 0;
->>> +  cache->lock = 0;
+> Applies fine to last SVN
+> phcoder wrote:
+>> With this patch fat became case-sensitive which is probably wrong. 
+>> Corrected version of patch attached
+>> Sorry
+>> Vladimir 'phcoder' Serbinenko
+>> phcoder wrote:
+>>> Hello. Now the handling of FAT-labels keeps the trailing spaces and 
+>>> ignores VFAT label generated by mlabel tool. Here is the patch to 
+>>> correct this. Unfortunately m$ when user set a mixed case label only 
+>>> uppercase one is saved to FS, moreover m$ keeps the mixed case label 
+>>> in the registry fooling  the user. So no way to read these. To test 
+>>> mixed case labels be sure that mlabel reports it as mixed case.
+>>> Thanks
+>>> Vladimir 'phcoder' Serbinenko
+>>>
 >>
->> Does this imply grub_disk_cache_invalidate() is not working properly?  
->> Can it
->> be fixed instead?
->>
-> No it works fine. But it's used to say to cache subsystem "block number 
-> N on disk DISK" was updated. In this case when new block collides with 
-> old one old one has to be freed even if it's still valid
+> 
 > 
 
 
