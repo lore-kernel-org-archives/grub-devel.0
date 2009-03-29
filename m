@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lo15v-00015q-UU
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:59 -0400
+	id 1Lo1YT-0000Oi-7i
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 16:24:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lo15t-00015R-BY
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:57 -0400
+	id 1Lo1YS-0000OO-Cg
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 16:24:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lo15s-00015A-3l
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:56 -0400
-Received: from [199.232.76.173] (port=53077 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lo15r-000157-VS
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:56 -0400
-Received: from yw-out-1718.google.com ([74.125.46.156]:63409)
+	id 1Lo1YR-0000O4-VL
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 16:24:28 -0400
+Received: from [199.232.76.173] (port=41547 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lo1YR-0000Nx-NL
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 16:24:27 -0400
+Received: from [74.93.104.97] (port=54636 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mrsteveman1@gmail.com>) id 1Lo15r-0004ua-Jc
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 15:54:55 -0400
-Received: by yw-out-1718.google.com with SMTP id 9so1178159ywk.66
-	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 12:54:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=eFxDXo1RVjgXetGWsVpdOf8OANjmXzBRKjPggziCS+g=;
-	b=RUy6OdArmIOFsNQ6uK4HnDu0B9aD1Pkg9tcKnkBTpLOPcOMOHWshStLwIbh9S01H16
-	QWXzQB27m1ISppqBUTYJ3RmxXjPk4GSKKAL0kUXssW8g9Sf1V2lRE+pJyrNPjLrjEEMP
-	65s8BNRa9l8TsKDOr+FbS7iFpIxmR6PkCZLCM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=V/yVlZNiTH557bSkvwMNvSdaYHng1E8yaPRXhQA5LBA7JAgJw5w6MSSF7ckoBBsIZz
-	1yQDyVlWKSwRnClCs8UU7/NaeVIK5bY75iLvKppiGYJ8OBHp2vCmYHawkPqQIsplF21O
-	jo1AHm4OMWqP8Eumi8nDEBcl47hBikSOgRoHY=
-MIME-Version: 1.0
-Received: by 10.100.106.1 with SMTP id e1mr3351636anc.80.1238356494980; Sun, 
-	29 Mar 2009 12:54:54 -0700 (PDT)
-Date: Sun, 29 Mar 2009 15:54:54 -0400
-Message-ID: <4b0e68160903291254u26b4dd18g4f974116e97b70c7@mail.gmail.com>
-From: steve <mrsteveman1@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0016e64079c0fd16c80466475646
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Current state of grub2 encryption support
+	(envelope-from <davem@davemloft.net>) id 1Lo1YR-0000R8-5F
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 16:24:27 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 33FE4C8C0DD;
+	Sun, 29 Mar 2009 13:24:16 -0700 (PDT)
+Date: Sun, 29 Mar 2009 13:24:16 -0700 (PDT)
+Message-Id: <20090329.132416.79693875.davem@davemloft.net>
+To: grub-devel@gnu.org, okuji@enbug.org
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <200903292155.34578.okuji@enbug.org>
+References: <200903292029.26967.okuji@enbug.org>
+	<20090329.044017.240977477.davem@davemloft.net>
+	<200903292155.34578.okuji@enbug.org>
+X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,52 +44,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 19:54:58 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 20:24:28 -0000
 
---0016e64079c0fd16c80466475646
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Date: Sun, 29 Mar 2009 21:55:34 +0900
 
-Whatever is easier for you, though a repo would be easier for me.
+> On Sunday 29 March 2009 20:40:17 David Miller wrote:
+> > From: "Yoshinori K. Okuji" <okuji@enbug.org>
+> > Date: Sun, 29 Mar 2009 20:29:26 +0900
+> >
+> > > So if nobody else can, I would like to get it straight again myself,
+> > > although I am pretty busy (as I have a startup company, can you
+> > > imagine how tough it is?).
+> >
+> > Everybody is too busy to give this project the attention and time it
+> > deserves to be maintained properly.
+> >
+> > I honestly do not think the situation will change significantly until
+> > someone is able to devote real time as a maintainer and process all of
+> > the patches that get submitted each day.
+> 
+> This is ideal but not absolutely required. If you look at some popular 
+> projects, such as Linux and Firefox, you can find out that not all (actually, 
+> very few) patches are handled so quickly, but those projects are functioning 
+> so well.
 
-I have not used mailing lists before, so apologies if this message does not
-appear correctly in the thread.
+As a top-level maintainer in one of those projects, I beg to differ.
 
-Thanks,
-Steve
-Xerces Partners
+The only reason I have so many people underneath me actively working
+on the Linux networking stack is the simple fact that I process all
+new patches processed each and every day.  I sometimes apply 100 or
+more patches in a day, and that's critical for keeping the project
+healthy.
 
+And I do it using email because that is what's easiest for developers.
+It is so easy to track patches automatically, using email instead of
+some bug system, using a facility such as patchwork.
 
->
-> I still need to get round to sorting out my copyright assignment and
-> cleaning
+Otherwise I'd have the situation you guys have here, frustrated
+developers and slow progress.
 
-The code up a bit. In the meantime, I can publish a patch or hg repo if
-> you'd like.
->
-Michael
->
-
---0016e64079c0fd16c80466475646
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div>Whatever is easier for you, though a repo would be easier for me.<br><=
-br>I have not used mailing lists before, so apologies if this message does =
-not appear correctly in the thread.<br><br>Thanks,<br>Steve<br>Xerces Partn=
-ers<br>
-=A0</div>=A0<blockquote style=3D"border-left: 1px solid rgb(204, 204, 204);=
- margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote">I sti=
-ll need to get round to sorting out my copyright assignment and cleaning</b=
-lockquote>
-<blockquote style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt=
- 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote"><div>The code up =
-a bit. In the meantime, I can publish a patch or hg repo if you&#39;d like.=
-</div>
-</blockquote><blockquote style=3D"border-left: 1px solid rgb(204, 204, 204)=
-; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;" class=3D"gmail_quote"><div=
->Michael<br></div></blockquote>
-
---0016e64079c0fd16c80466475646--
+You can keep denying that this matters, but my practical experience
+of over 15 years disagrees with your's.
 
 
