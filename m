@@ -1,52 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lnuci-0004Zm-UE
-	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 09:00:25 -0400
+	id 1Lnumj-00025z-RP
+	for mharc-grub-devel@gnu.org; Sun, 29 Mar 2009 09:10:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lnuch-0004Y7-AN
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:00:23 -0400
+	id 1Lnumh-00025n-Pl
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:10:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lnucc-0004UL-Jo
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:00:22 -0400
-Received: from [199.232.76.173] (port=33587 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lnucc-0004UA-5j
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:00:18 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:25120)
+	id 1Lnumh-00025Z-8T
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:10:43 -0400
+Received: from [199.232.76.173] (port=53301 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lnumh-00025U-2h
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:10:43 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:41953 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lnucb-0003qZ-Nl
-	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:00:17 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so564219fgg.7
-	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 06:00:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=1FZ0fA3QbW+HpRsJ2Qc3DuSPtqSgQWemgusZ08citZg=;
-	b=inIs7Dggt0PtZZFhoqwD137+8lsyhkKevJ6NIMCJZpNPYLc7PcAbWhXrzqvrBS5WcI
-	LsK8rPE739rkkLP8ef6T6sEmM+4CG1BjY5A9AwE75ytX20ZcK1tW6IXvug4TipCKO95v
-	HcxLdRcwgV/6sUHv1DvMHxg5eNUWDW8jSIVv0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=l4Qp1A+hfW98wc/3pSTO3wsxB8E77dIzuOZut0X+jMEPOlb1f6FFF9iuZd366jVY6A
-	at0GrYen720CINpSy1rA0X42XpQYJLcQ7oD+qE/RsxNI4Tga+puPaV7yMtZByDS328vD
-	0eSPACknGzPQ4yZhDaC/BG4yGBgNbk2MUPSfA=
-Received: by 10.86.72.15 with SMTP id u15mr1842895fga.27.1238331616706;
-	Sun, 29 Mar 2009 06:00:16 -0700 (PDT)
-Received: from ?192.168.1.25? (242-90.62-81.cust.bluewin.ch [81.62.90.242])
-	by mx.google.com with ESMTPS id l12sm4175006fgb.26.2009.03.29.06.00.14
-	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Mar 2009 06:00:16 -0700 (PDT)
-Message-ID: <49CF70D5.7010008@gmail.com>
-Date: Sun, 29 Mar 2009 15:00:05 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1Lnumg-0004iy-Mm
+	for grub-devel@gnu.org; Sun, 29 Mar 2009 09:10:42 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id A26853D9F7
+	for <grub-devel@gnu.org>; Sun, 29 Mar 2009 15:10:40 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>	<49CF5318.2070607@nic.fi>
-	<49CF5C9C.20208@gmail.com> <200903292051.07210.okuji@enbug.org>
-In-Reply-To: <200903292051.07210.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Sun, 29 Mar 2009 22:10:34 +0900
+User-Agent: KMail/1.9.10
+References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
+	<200903292051.07210.okuji@enbug.org>
+	<ca0f59980903290509i9747a8q392c66edcfef3c9f@mail.gmail.com>
+In-Reply-To: <ca0f59980903290509i9747a8q392c66edcfef3c9f@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Disposition: inline
+Message-Id: <200903292210.34870.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,22 +46,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Mar 2009 13:00:23 -0000
+X-List-Received-Date: Sun, 29 Mar 2009 13:10:44 -0000
 
-Yes, it's perfect
-> For very small, trivial patches, I will fix the problem by giving the write 
-> permission to you.
-> 
-> For complex or big patches, I recommend that you use the bug tracker on 
-> Savannah. I know that not many people use it, but putting patches on the 
-> mailing list is not quite convenient when we have a huge backlog. The 
-> discussion can be still done in the mailing list, but I need an easy way to 
-> glance at a list of all pending patches.
-Savannah stuff is another point which needs to be fixed. E.g. we have 
-todos both on savannah and on the wiki. Both are outdated
--- 
+On Sunday 29 March 2009 21:09:05 Bean wrote:
+> Hi,
+>
+> Some of my consideration about splitting of normal mode.
+>
+> 1, In some environment, we have size limit of the boot image.
+> Normal.mod is too big, and rescue mode has too little functionality.
+> Using the split method, we could combine modules in anyway we wanted.
 
-Regards
-Vladimir 'phcoder' Serbinenko
+In my opinion, you are postponing the decision to the runtime too much. If you 
+have N modules, you have N! combinations, but we don't need to support that 
+many in reality. I bet that you know which portions of the normal mode you 
+would like to select for your own need. Surely, others might have different 
+needs, but the number of modules you added looks overkill to me.
+
+> 2, Speaking of linux, it's actually doing the same thing. The kernel
+> is in vmlinuz, while the initialization script is in initrd.img. We
+> don't want the user to enter those commands manually, a default
+> boot.cfg should be used by grub-mkimage.
+
+Mmh, I hardly agree on this. The purpose of initrd.img is, although it could 
+be abused, to bootstrap an OS environment for further work, which is 
+analogous to core.img in GRUB. For the rest of the work, ifplugd, udev, etc. 
+take care of loading appropriate modules on demand.
+
+> 3. Currently, the structure of normal.mod just mix things together to
+> a point that make modification difficult, if not impossible. For
+> example, the current bash script engine is not quite suitable for gui
+> interaction. With the split mode, we could develop a new parser
+> without interfere with existing function.
+
+I prefer that you replace the existing code with a better implementation in 
+this case. From my point of view, fancy menu support is a key feature in 
+GRUB, thus if the current engine is not good enough, we need to improve it 
+rather than to provide an alternative.
+
+Regards,
+Okuji
 
 
