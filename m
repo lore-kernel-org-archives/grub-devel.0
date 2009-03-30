@@ -1,35 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoKSb-000432-Dn
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 12:35:41 -0400
+	id 1LoKVn-0007wN-6P
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 12:38:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoKSa-00041z-Ge
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:35:40 -0400
+	id 1LoKVj-0007vz-Qp
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:38:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoKSV-0003vp-GL
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:35:39 -0400
-Received: from [199.232.76.173] (port=51555 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoKSV-0003vQ-44
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:35:35 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:38235 helo=kirsi1.inet.fi)
+	id 1LoKVe-0007t8-Ro
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:38:55 -0400
+Received: from [199.232.76.173] (port=51624 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoKVe-0007t5-NK
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:38:50 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:38713)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1LoKSU-0000LI-HN
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:35:34 -0400
-Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
-	id 49CA1E730035B5F4 for grub-devel@gnu.org;
-	Mon, 30 Mar 2009 19:35:30 +0300
-Message-ID: <49D0F4CA.9050008@nic.fi>
-Date: Mon, 30 Mar 2009 19:35:22 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
+	(envelope-from <bean123ch@gmail.com>) id 1LoKVe-0000yb-8G
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:38:50 -0400
+Received: by ti-out-0910.google.com with SMTP id y8so1407785tia.10
+	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 09:38:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=q8HEHZ1Ryb6UfDdUWIPPNmJsyxd9FKVBpkdzYHaSlvM=;
+	b=Iwytd9Yj9HcQ2bY5BogbE58Oem+VIwmT7SBPcU3U9+tyaaBXdqX0dm+J86kQi0s7dN
+	Az+I2uZRFP9XEzrA7CbTGCTf+A/URgGDz0nap+o00f7+PLwGClTIC2BHRoHd95xFkEFd
+	neBh3CGJmtCgBVb3E2122/lYcYNSoyJ58rvSk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=UvPg3HoSwmocxAhnpMXc0SJqqmxXoHe2bgFEcYtnaprAO0HFtFgMFebQSpSij0s5yc
+	om9eM3kowCIsRuUobsWDIfN/DTFak9EyPysnHd4zQ1VhlRABA4g068gHOBJqOzDSzDj/
+	7MBaB8uAUll4nzGWvjf0G2nKme5PsSZQCpGLg=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200903292029.26967.okuji@enbug.org>	<20090329.044017.240977477.davem@davemloft.net>	<200903292155.34578.okuji@enbug.org>	<20090329.132416.79693875.davem@davemloft.net>	<49CFDC60.3060706@gmail.com>
+Received: by 10.110.40.8 with SMTP id n8mr8724517tin.28.1238431128617; Mon, 30 
+	Mar 2009 09:38:48 -0700 (PDT)
+In-Reply-To: <200903310122.07638.okuji@enbug.org>
+References: <200903292029.26967.okuji@enbug.org> <49CFDC60.3060706@gmail.com>
 	<ca0f59980903300843k3bad3dc2h4dcb3a33bf08ac2f@mail.gmail.com>
-In-Reply-To: <ca0f59980903300843k3bad3dc2h4dcb3a33bf08ac2f@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
+	<200903310122.07638.okuji@enbug.org>
+Date: Tue, 31 Mar 2009 00:38:48 +0800
+Message-ID: <ca0f59980903300938h4cff86bu4dd59404bb82610@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,24 +57,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2009 16:35:41 -0000
+X-List-Received-Date: Mon, 30 Mar 2009 16:38:55 -0000
 
-Bean wrote:
-> Also, some thoughts about grub2 authority. I do understand the needs
-> to keep source clean and safe for a boot loader, but sometimes the
-> process just seems too slow. For example, Colin's graphic menu patch
-> has been pending for almost half a year. IMO, if a patch implement a
-> generally useful feature, have no serious design faults, and don't
-> conflict with other parts of grub2, then it's safe to commit. For
-> small issues, we could fix it later.
+On Tue, Mar 31, 2009 at 12:22 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Tuesday 31 March 2009 00:43:01 Bean wrote:
+>> Hi,
+>>
+>> I see the main objection here is about too many new modules, and the
+>> use of script to configure boot process.
+>
+> I don't object to the latter any longer. Did you read my message?
 
-Most of the patches has been already approved with minor changes. Colin
-has his commit rights to the repository. If he do not feel like
-committing the code in (no time to cleanup or what ever the reason is),
-who is anyone else having any say to commit them in?
+Hi,
 
-Of course there is really old version that needs some rewriting after
-GSoC there, but other than that it is in my opinion really Colin's
-responsibility to contribute/commit the code in.
+Oh sorry, I just saw your reply. It works for me, but perhaps we could
+split it a little bit more:
+
+normal.mod
+sh.mod
+textmenu.mod
+
+menu.mod
+misc.mod
+setjmp.mod
+
+menu.mod is for generic menu function, like menu_viewer registration, etc.
+
+misc.mod for misc function. For example, the function to read a line
+from file can be useful in other places, completion is used by menu
+viewers, etc. Also combine with old crc and hexdump in lib directory.
+
+setjmp.mod is for setjmp function. Now normal.mod don't need to use
+setjmp anymore. setjmp is platform dependent. By moving it out, we can
+include normal.mod in common.rmk.
+
+-- 
+Bean
 
 
