@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoNjE-0000o0-Oa
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 16:05:04 -0400
+	id 1LoPOG-00018l-Mg
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 17:51:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoNjD-0000nF-77
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 16:05:03 -0400
+	id 1LoPOF-000181-4X
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 17:51:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoNjB-0000mU-LP
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 16:05:02 -0400
-Received: from [199.232.76.173] (port=36575 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoNjA-0000mJ-W3
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 16:05:01 -0400
-Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102]:13723)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1LoNj9-0002f6-U5
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 16:05:00 -0400
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApoEAAfD0EnAqAJa/2dsb2JhbADLaYN6Bg
-X-IronPort-AV: E=Sophos;i="4.38,448,1233486000"; d="scan'208";a="120244664"
-Received: from smtp01.maxnet.net.nz ([123.100.71.110])
-	by ironport-smtp02.maxnet.net.nz with ESMTP; 31 Mar 2009 09:04:18 +1300
-Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
-	[121.73.135.210])
-	by smtp01.maxnet.net.nz (Postfix) with ESMTPA id 49BAAA3B6E
-	for <grub-devel@gnu.org>; Tue, 31 Mar 2009 09:04:18 +1300 (NZDT)
-From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+	id 1LoPOA-00015D-FY
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 17:51:30 -0400
+Received: from [199.232.76.173] (port=52740 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoPOA-000158-4P
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 17:51:26 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:51782)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LoPO9-00075K-OP
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 17:51:25 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 30 Mar 2009 17:51:24 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id CD7FB34C6A
+	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 17:52:10 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200903310106.25852.okuji@enbug.org>
+References: <20090306195735.GA9992@thorin> <1238419927.2868.6.camel@mj>
+	<49D0D8C8.4010801@gmail.com>  <200903310106.25852.okuji@enbug.org>
 Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Tue, 31 Mar 2009 09:04:19 +1300
-Message-Id: <1238443459.6969.106.camel@localhost.localdomain>
+Date: Mon, 30 Mar 2009 17:51:22 -0400
+Message-Id: <1238449882.6004.50.camel@mj>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Raid 5 on raw disk install is broken.
+Subject: Re: [PATCH] build 32-bit Linux loader as `linux', rename legacy
+ loader to `linux16'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,41 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2009 20:05:03 -0000
+X-List-Received-Date: Mon, 30 Mar 2009 21:51:31 -0000
 
-Hi,
+On Tue, 2009-03-31 at 01:06 +0900, Yoshinori K. Okuji wrote:
+> On Monday 30 March 2009 23:35:52 phcoder wrote:
+> > I confirm. I suppose that this check and message is bypassed with 32-bit
+> > loading mode. IMO grub2 should provide an equivlent of this check. We
+> > already have cpuid code. Does anyone know how to determine if kernel is
+> > i386 or amd64?
+> 
+> I don't know any reliable way. Some candidates:
+> 
+> - The ramdisk max value. On 32-bit, initrd may not be loaded onto over 2GB. 
+> This is hard to change in Linux, so we can expect that this will not change. 
 
-I have a raid array named /dev/md/d0
+If we are circumventing the standard Linux bootloader, perhaps we should
+communicate this to the Linux developers.
 
-The comand 
+To check architecture in GRUB, we need one bit of information, but that
+bit should be reliable.
 
-grub-setup -r "(md0,1)" "(md0)" fails with: 
-grub-setup: error: Can't open /dev/md0: No such file or directory.
+Also, it looks like Linux on x86_64 does an extra validation of the CPU
+in arch/x86/boot/compressed/head_64.S, but if the long mode is not
+supported, it hangs without printing an error message.
 
-I have traced this down to lines 68 - 70  in util/raid.c  a copy of the
-offending lines is:
-
-  devname = xmalloc (strlen (name) + 6);
-  strcpy (devname, "/dev/");
-  strcpy (devname+5, name);
-
-The problem is that it appears to sake the grub device id "md0" and
-simply append it to the string "/dev/" to get /dev/md0.  This will break
-any installation of grub on mdraid whole disk sets.
-
-Can I suggest a fix might be  a similar method used by util/hostdisk
-function opendisk: 
-(Line 311):    strcpy (dev, map[disk->id].device);
-
-Also,  can someone point me to the resources I need so I can build the
-debian package out of the svn tree?
-
-Thanks,
 -- 
-Daniel Reurich
-
-Centurion Computer Technology (2005) Limited.
-Ph: 021 797 722
-
+Regards,
+Pavel Roskin
 
 
