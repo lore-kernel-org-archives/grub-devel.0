@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoJtC-0003iO-N6
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 11:59:06 -0400
+	id 1LoK0T-00025X-GV
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoJtB-0003hS-N8
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 11:59:05 -0400
+	id 1LoK0R-00023u-70
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoJtA-0003gd-Q0
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 11:59:05 -0400
-Received: from [199.232.76.173] (port=40826 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoJtA-0003gQ-Go
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 11:59:04 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:62439)
+	id 1LoK0Q-00023E-PB
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
+Received: from [199.232.76.173] (port=56534 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoK0Q-000233-Cz
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:49631 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LoJtA-0004rl-5A
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 11:59:04 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so361164fgb.7
-	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 08:59:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=OTu2nYY70PqthRipQrFZ6KVZRaQGSscRFujPMuP3N68=;
-	b=hKuCbNE7GhW0JhgeOtTMM9gzwueierX8VbWnXZ5f1mt0dQcsSedfEyI/WsTmD9st4D
-	STlNeGqyFH0TBB5kpylPy+ZnsXrmpxdTjpU2sDaGn5skjzeMfH8GfLYnCvHa7h/nTYGP
-	3GUwjTwNyAkJk+3ZcryUzsQUIsmncJ3BmOmsY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=xTtAUBrlBQWMg0Bxs6ObmMZe5yz4xAWj+6e4YldDXcMvaZ13NAG2amh/jgS42xF4mC
-	cAqB84LknFOX6AIvTTaUhfUoyjwPiDOhZ/rooPKPNYFoTOSy9nBeZpuM954HDGVKMKng
-	4Xnxvvpa/30G3cpQwKCdRggSY6y732F8+BFTQ=
-Received: by 10.86.54.3 with SMTP id c3mr4341292fga.63.1238428742805;
-	Mon, 30 Mar 2009 08:59:02 -0700 (PDT)
-Received: from ?192.168.1.2? (51-96.3-85.cust.bluewin.ch [85.3.96.51])
-	by mx.google.com with ESMTPS id e11sm5635322fga.5.2009.03.30.08.59.02
-	(version=SSLv3 cipher=RC4-MD5); Mon, 30 Mar 2009 08:59:02 -0700 (PDT)
-Message-ID: <49D0EC45.6040603@gmail.com>
-Date: Mon, 30 Mar 2009 17:59:01 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1LoK0P-0001l9-Q2
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 078A13D9EF
+	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 18:06:31 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>	<49CFAAB7.3020807@gmail.com>
-	<49CFDB7C.7050008@gmail.com> <200903310049.36102.okuji@enbug.org>
-In-Reply-To: <200903310049.36102.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Tue, 31 Mar 2009 01:06:25 +0900
+User-Agent: KMail/1.9.10
+References: <20090306195735.GA9992@thorin> <1238419927.2868.6.camel@mj>
+	<49D0D8C8.4010801@gmail.com>
+In-Reply-To: <49D0D8C8.4010801@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Split of the normal mode
+Content-Disposition: inline
+Message-Id: <200903310106.25852.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] build 32-bit Linux loader as `linux',
+	rename legacy loader to `linux16'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,34 +46,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2009 15:59:06 -0000
+X-List-Received-Date: Mon, 30 Mar 2009 16:06:35 -0000
 
-Once I finish (not a lot remaining) I'll just put a notice in the head 
-that this page is preserved for historical purposes only and indications 
-to use savannah
-Yoshinori K. Okuji wrote:
-> On Monday 30 March 2009 05:35:08 phcoder wrote:
->> I moved todo to the svannah task track.
->> 3 pieces aren't moved yet
->> -PPC / Ultrasparc
->> -Command list
->> -Feature requests by users
-> 
-> Isn't it better to remove the tasks which you moved to Savannah from the wiki?
-> 
-> Regards,
-> Okuji
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+On Monday 30 March 2009 23:35:52 phcoder wrote:
+> Pavel Roskin wrote:
+> > On Sat, 2009-03-28 at 13:53 +0100, Robert Millan wrote:
+> >>> Here's a patch to rename `linux' to `linux16' and build the 32-bit
+> >>> loader as simply `linux'.
+> >>
+> >> Committed.
+> >
+> > Just for your information.  With the old loader, booting an x86_64
+> > kernel in qemu emulating i386 would result in a kernel message:
+> >
+> > "This kernel requires an x86-64 CPU but only detected an i686 CPU
+> > Unable to boot - please use a kernel appropriate for your CPU"
+> >
+> > With the new loader, the kernel hands without showing any messages.  It
+> > can be a kernel bug.  Linux 2.6.29, current GRUB.
+>
+> I confirm. I suppose that this check and message is bypassed with 32-bit
+> loading mode. IMO grub2 should provide an equivlent of this check. We
+> already have cpuid code. Does anyone know how to determine if kernel is
+> i386 or amd64?
 
+I don't know any reliable way. Some candidates:
 
--- 
+- The ramdisk max value. On 32-bit, initrd may not be loaded onto over 2GB. 
+This is hard to change in Linux, so we can expect that this will not change. 
+On 64-bit, currently, the max is 4GB-1. It is likely that this value will not 
+change, but who knows.
 
-Regards
-Vladimir 'phcoder' Serbinenko
+- The long mode panic message. This exists only for x86_64. But the message 
+might change some day.
+
+- Otherwise, we could probe some opcodes and see if 64-bit opcodes are used. 
+This would be error-prone.
+
+After all, the best way might be to just ask Linux developers to add a new 
+flag.
+
+Regards,
+Okuji
 
 
