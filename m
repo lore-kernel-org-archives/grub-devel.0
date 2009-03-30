@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoK0T-00025X-GV
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:37 -0400
+	id 1LoKFj-0000WC-6q
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 12:22:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoK0R-00023u-70
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:35 -0400
+	id 1LoKFh-0000VW-Jx
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:22:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoK0Q-00023E-PB
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
-Received: from [199.232.76.173] (port=56534 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoK0Q-000233-Cz
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
-Received: from mail.nexedi.com ([91.121.25.85]:49631 helo=nexedi.com)
+	id 1LoKFg-0000Uj-0D
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:22:20 -0400
+Received: from [199.232.76.173] (port=60511 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoKFf-0000Uc-PS
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:22:19 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:55022 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1LoK0P-0001l9-Q2
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:06:34 -0400
+	(envelope-from <okuji@enbug.org>) id 1LoKFf-00068O-DU
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 12:22:19 -0400
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 078A13D9EF
-	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 18:06:31 +0200 (CEST)
+	by nexedi.com (Postfix) with ESMTP id 0AF503D9EF
+	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 18:22:14 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 31 Mar 2009 01:06:25 +0900
+Date: Tue, 31 Mar 2009 01:22:07 +0900
 User-Agent: KMail/1.9.10
-References: <20090306195735.GA9992@thorin> <1238419927.2868.6.camel@mj>
-	<49D0D8C8.4010801@gmail.com>
-In-Reply-To: <49D0D8C8.4010801@gmail.com>
+References: <200903292029.26967.okuji@enbug.org> <49CFDC60.3060706@gmail.com>
+	<ca0f59980903300843k3bad3dc2h4dcb3a33bf08ac2f@mail.gmail.com>
+In-Reply-To: <ca0f59980903300843k3bad3dc2h4dcb3a33bf08ac2f@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200903310106.25852.okuji@enbug.org>
+Message-Id: <200903310122.07638.okuji@enbug.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] build 32-bit Linux loader as `linux',
-	rename legacy loader to `linux16'
+Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,45 +45,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2009 16:06:35 -0000
+X-List-Received-Date: Mon, 30 Mar 2009 16:22:22 -0000
 
-On Monday 30 March 2009 23:35:52 phcoder wrote:
-> Pavel Roskin wrote:
-> > On Sat, 2009-03-28 at 13:53 +0100, Robert Millan wrote:
-> >>> Here's a patch to rename `linux' to `linux16' and build the 32-bit
-> >>> loader as simply `linux'.
-> >>
-> >> Committed.
-> >
-> > Just for your information.  With the old loader, booting an x86_64
-> > kernel in qemu emulating i386 would result in a kernel message:
-> >
-> > "This kernel requires an x86-64 CPU but only detected an i686 CPU
-> > Unable to boot - please use a kernel appropriate for your CPU"
-> >
-> > With the new loader, the kernel hands without showing any messages.  It
-> > can be a kernel bug.  Linux 2.6.29, current GRUB.
+On Tuesday 31 March 2009 00:43:01 Bean wrote:
+> Hi,
 >
-> I confirm. I suppose that this check and message is bypassed with 32-bit
-> loading mode. IMO grub2 should provide an equivlent of this check. We
-> already have cpuid code. Does anyone know how to determine if kernel is
-> i386 or amd64?
+> I see the main objection here is about too many new modules, and the
+> use of script to configure boot process.
 
-I don't know any reliable way. Some candidates:
+I don't object to the latter any longer. Did you read my message?
 
-- The ramdisk max value. On 32-bit, initrd may not be loaded onto over 2GB. 
-This is hard to change in Linux, so we can expect that this will not change. 
-On 64-bit, currently, the max is 4GB-1. It is likely that this value will not 
-change, but who knows.
+> But how about the new 
+> parser/reader/menu_viewer model ?
 
-- The long mode panic message. This exists only for x86_64. But the message 
-might change some day.
+Nothing wrong. I have already proposed a similar idea for long:
 
-- Otherwise, we could probe some opcodes and see if 64-bit opcodes are used. 
-This would be error-prone.
+https://savannah.gnu.org/task/?7668
 
-After all, the best way might be to just ask Linux developers to add a new 
-flag.
+> If I put them back in one 
+> normal.mod, but keep the parts separated in source, would that be
+> acceptable ?
+>
+> Also, some thoughts about grub2 authority. I do understand the needs
+> to keep source clean and safe for a boot loader, but sometimes the
+> process just seems too slow. For example, Colin's graphic menu patch
+> has been pending for almost half a year. IMO, if a patch implement a
+> generally useful feature, have no serious design faults, and don't
+> conflict with other parts of grub2, then it's safe to commit. For
+> small issues, we could fix it later.
+>
+> Perhaps we can add a testing branch, in which developers have more
+> freedom to commit their work. The maintainer can review them
+> periodically and merge selected parts with the main branch. Many open
+> source project have more than one branches, perhaps it'd work with
+> grub2 as well.
+
+I just feel headache when you say "open source" in our project. Please stop.
+
+About Colin's patch, I have *no idea*. I am sorry but I have a limitation. I 
+can't do every thing suddenly.
+
+For branching, you can try. I had tried it in GRUB Legacy, but I concluded 
+that our resources were not sufficient to have multiple lines. This might 
+work if branches are used only for experimental purposes.
 
 Regards,
 Okuji
