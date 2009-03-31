@@ -1,52 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoXCD-0006V2-DA
-	for mharc-grub-devel@gnu.org; Tue, 31 Mar 2009 02:11:37 -0400
+	id 1LoYfo-0004Ym-5z
+	for mharc-grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoXCB-0006TR-IT
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 02:11:35 -0400
+	id 1LoYfl-0004Yh-Fv
+	for grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoXC6-0006Ne-Vs
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 02:11:35 -0400
-Received: from [199.232.76.173] (port=41166 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoXC6-0006NV-Rh
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 02:11:30 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:50661)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LoXC6-0001FD-9w
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 02:11:30 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1559222tia.10
-	for <grub-devel@gnu.org>; Mon, 30 Mar 2009 23:11:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=lsVC20IQZXVaHwmnN0GeNfWyZAf8GD6+H7nN8vbRO3c=;
-	b=AqEUFM210l1nvsqOa76Bs2BFG4UDBXJqZKJ/nkRI9v/EXQEPS/+Dr6SHd/CAfvhABX
-	GTTvaZ1sCB95t+c3Qr8ap34EGRO3UV0g1guRLHtk8XJTDErq9r0A1HGhGESFxLkFSe2w
-	+fGIwitWdkj6l3EpJ6HZet3/fwH3eBxJmM7n8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=tB2aL25NHNAVnMx85XE+V3p0QkFxF9jj2GWN02r1XwsqCGRKAXfp+GPFuyUv2ZPqev
-	c9FVbRDuiFwbFrXyfbmDrqSDc37nnmK098csJ/IkjqbEf4fYTJVdmPrW788r0tzVkKvu
-	DGRkYlaEiLyZmVJ2y5Nie5r3yRR58rAisxsb0=
-MIME-Version: 1.0
-Received: by 10.110.11.4 with SMTP id 4mr1458000tik.14.1238479888614; Mon, 30 
-	Mar 2009 23:11:28 -0700 (PDT)
-In-Reply-To: <20090330130422.00e24705@gibibit.com>
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
-	<200903292051.07210.okuji@enbug.org>
-	<ca0f59980903290509i9747a8q392c66edcfef3c9f@mail.gmail.com>
-	<200903292210.34870.okuji@enbug.org>
-	<20090330130422.00e24705@gibibit.com>
-Date: Tue, 31 Mar 2009 14:11:28 +0800
-Message-ID: <ca0f59980903302311u25c7b8c9kc1b7d0108a8a9fa9@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1LoYfi-0004YN-EY
+	for grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:12 -0400
+Received: from [199.232.76.173] (port=41151 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoYfi-0004YK-Ab
+	for grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:10 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:20306)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <michael@gorven.za.net>)
+	id 1LoYfh-0000oy-Qx
+	for grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:09 -0400
+Received: from mammon.mene.za.net ([78.46.253.195] helo=mail.mene.za.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1LoYfg-0001SN-QG
+	for grub-devel@gnu.org; Tue, 31 Mar 2009 03:46:09 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id 6BC8833A5E4
+	for <grub-devel@gnu.org>; Tue, 31 Mar 2009 07:46:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=TaTUZ1qkrtDoZ
+	JCs3UF6zSm/Qg0=; b=jr4bSOds67rKeWlV/EcIhWhEPfoSX81iqcbLkI99sqv7d
+	uIZSydyq+h5FwLVruo/g7rvvuRrYi3UggfCJfzd5kwvRIuvCOUTxd0XLT3bv613C
+	z/Z3oKSVlC1eUvrUlHV6lXSXtMZ9/61O0pjvZYzjx/uVFL2NrQy3BoMhQz3vqE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
+	:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=zqHmXx1
+	vDlkC0PVNgmq+OVgCPju5ZJReswtG0rvCwCt5Ad45fwQnE8a0UKycYcSmvW4H3Jl
+	4PZYO0+G5FE24Ih0EBSw40/HPlRDGBqQPMrv45I9dznl704y6AiwzQAoO3CI1Cz8
+	E+Ypl57EfocfrV9lO+9BsOfVcDkRcXLlbTlE=
+Received: from molech (bengueladev.com [196.33.159.117])
+	by mail.mene.za.net (Postfix) with ESMTPSA id 893AE33A5AE
+	for <grub-devel@gnu.org>; Tue, 31 Mar 2009 09:46:03 +0200 (CEST)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Split of the normal mode
+Date: Tue, 31 Mar 2009 09:45:48 +0200
+User-Agent: KMail/1.9.10
+References: <4b0e68160903291254u26b4dd18g4f974116e97b70c7@mail.gmail.com>
+	<200903301306.42256.michael@gorven.za.net>
+	<4b0e68160903301948o38e0b836q7a626dd9d3d6ac33@mail.gmail.com>
+In-Reply-To: <4b0e68160903301948o38e0b836q7a626dd9d3d6ac33@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart9529721.B2f7FVZmxz";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200903310945.56576.michael@gorven.za.net>
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Current state of grub2 encryption support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,37 +66,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Mar 2009 06:11:35 -0000
+X-List-Received-Date: Tue, 31 Mar 2009 07:46:14 -0000
 
-On Tue, Mar 31, 2009 at 4:04 AM, Colin D Bennett <colin@gibibit.com> wrote:
-> About the fancy menu support, I hope to pursue getting it finally
-> committed soon; I just need to synchronize my graphical menu patch set
-> with the current GRUB codebase. =A0I have just been extremely busy until
-> now, but I expect to get this done in the near future.
+--nextPart9529721.B2f7FVZmxz
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Oh, that would be nice.
+On Tuesday 31 March 2009 04:48:02 steve wrote:
+> Update, i was able to get the right modules to load into a core.img by
+> making the encrypted partition start at 1mb instead of 32.5kb, the modules
+> loaded into core.img were:
 
-> The current GRUB scripting engine is OK for basic configuration, and no
-> other scripting support is really required for the fancy menu.
->
-> However, I still like the idea of additionally supporting a tiny but
-> powerful general-purpose scripting language such as Lua (~100 KB),
-> Lisp/Scheme (? KB), or ECMAScript (? KB) to allow graphical menu
-> enhancements by themes.
->
-> For instance, in only a screenful of Lua code (and me never having
-> written Lua before) I created an animated background for the menu.
-> Certainly there are many other purposes as well that a general purpose
-> scripting language could support.
->
-> Perhaps later, after the graphical menu support is integrated into
-> GRUB, we can explore adding scripting language support.
+Nice! I briefly looked at getting everything into core.img, but it seemed=20
+impossible. That's a nice solution though.
 
-You're right, LUA is compact yet still powerful, it's quite suitable
-for our purpose. If it's fine with other developers, I can start
-working on it. Oh btw, is the license compatible ?
+> At boot, i issue the ls command which causes it to find the luks partition
+> and ask for the password, after that point i am able to have it read a
+> grub.cfg file from (lk0)/boot/grub/grub.cfg, which then loads the kernel.
 
---=20
-Bean
+I haven't gotten round to trying this, but ideally core.img should be=20
+configured to look for the config file on an encrypted partition so that it=
+=20
+automatically prompts for the password and then loads the menu.
+
+Michael
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID AAF09E0E
+
+--nextPart9529721.B2f7FVZmxz
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBJ0co0O9SWvWYS/oURAqZsAJ92Nqo9FOXgo5UAXdtOJymFntZ7sQCfXGoW
+SXQHqTSRtv6LcAx9oZOKpCk=
+=bu1I
+-----END PGP SIGNATURE-----
+
+--nextPart9529721.B2f7FVZmxz--
 
 
