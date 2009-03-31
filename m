@@ -1,38 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LoRoT-0000EO-Aa
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 20:26:45 -0400
+	id 1LoSI1-0004vq-TW
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2009 20:57:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LoRoR-0000CX-Mg
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:26:43 -0400
+	id 1LoSHz-0004tK-Mg
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:57:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LoRoN-0000Ai-0m
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:26:43 -0400
-Received: from [199.232.76.173] (port=47582 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LoRoM-0000Ad-Rk
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:26:38 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:41506)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LoRoM-0007Kg-Fg
-	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:26:38 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 30 Mar 2009 20:26:37 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 00CC234C6A;
-	Mon, 30 Mar 2009 20:27:23 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1LoSHu-0004t8-8r
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:57:14 -0400
+Received: from [199.232.76.173] (port=50850 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LoSHu-0004t5-2f
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:57:10 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:58887)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1LoSHt-0001KI-5s
+	for grub-devel@gnu.org; Mon, 30 Mar 2009 20:57:09 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 2CEE8A1D4F1B;
+	Tue, 31 Mar 2009 02:57:07 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024)
+	with ESMTP id PDwVxDZraci7; Tue, 31 Mar 2009 02:57:07 +0200 (CEST)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id E02B8A1D4F09;
+	Tue, 31 Mar 2009 02:57:06 +0200 (CEST)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 295073AFA34; Tue, 31 Mar 2009 02:57:06 +0200 (CEST)
+Date: Tue, 31 Mar 2009 02:57:06 +0200
+From: Jordi Mallach <jordi@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090328133838.GA26298@nubol.oskuro.net>
+Message-ID: <20090331005706.GA19887@nubol.oskuro.net>
 References: <1236620234.16943.20.camel@mj>
 	<20090323032339.GA27423@nubol.oskuro.net>
 	<1237822796.23341.11.camel@mj>
 	<20090328133838.GA26298@nubol.oskuro.net>
-Content-Type: text/plain; charset="ISO-8859-1"
-Date: Mon, 30 Mar 2009 20:26:35 -0400
-Message-Id: <1238459195.6004.56.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
-Content-Transfer-Encoding: 8bit
+	<1238459195.6004.56.camel@mj>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="Nq2Wo0NMKNjxTN9z"
+Content-Disposition: inline
+In-Reply-To: <1238459195.6004.56.camel@mj>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.29-1-686 i686)
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Cc: daenzer@debian.org
@@ -49,42 +61,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Mar 2009 00:26:44 -0000
+X-List-Received-Date: Tue, 31 Mar 2009 00:57:16 -0000
 
-On Sat, 2009-03-28 at 14:38 +0100, Jordi Mallach wrote:
-> Hi,
-> 
-> On Mon, Mar 23, 2009 at 11:39:56AM -0400, Pavel Roskin wrote:
-> > Please realize that the hfs fix is just a part of what needs to be done.
-> > 
-> > For GRUB to be a drop-in replacement for yaboot (at least on Fedora),
-> > the installation script should be able to understand the layout where
-> > only few files are located on the true boot partition (in hfs format,
-> > perhaps not mounted), whereas most GRUB files and kernels are placed on
-> > a "second boot partition" in ext2 format mounted under /boot.
-> 
-> I agree that grub-install and the other tools should know more about
-> /boot/grub being a separate partition in order to be able to mount it for a
-> correct install. Not so much on the two boostrap partitions, my tiny one
-> as generated by the Debian installer ages ago is good enough to hold a
-> copy of GRUB and a "just in case" copy of yaboot. But of course, this could
-> be an optional setup.
-> 
-> /dev/hda2             974K  697K  278K  72% /boot/grub
 
-It's OK for GRUB, but it's not big enough to hold kernels.  Also,
-distributions may be reluctant to break the assumption that the kernels
-are located on a filesystem with POSIX access control and three kinds of
-timestamps.
+--Nq2Wo0NMKNjxTN9z
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> See Michel Dänzer's post I just forwarded. Besides what you pointed out,
-> it seems there are other serious problems with the new HFS patch which
-> make it fail as before.
+On Mon, Mar 30, 2009 at 08:26:35PM -0400, Pavel Roskin wrote:
+> > I agree that grub-install and the other tools should know more about
+> > /boot/grub being a separate partition in order to be able to mount it f=
+or a
+> > correct install. Not so much on the two boostrap partitions, my tiny one
+> > as generated by the Debian installer ages ago is good enough to hold a
+> > copy of GRUB and a "just in case" copy of yaboot. But of course, this c=
+ould
+> > be an optional setup.
+> >=20
+> > /dev/hda2             974K  697K  278K  72% /boot/grub
+>=20
+> It's OK for GRUB, but it's not big enough to hold kernels.  Also,
+> distributions may be reluctant to break the assumption that the kernels
+> are located on a filesystem with POSIX access control and three kinds of
+> timestamps.
 
-My bad.  Fixed now.  Thank you!
+If you mean standard stuff people tend to boot (ie, Linux), every
+distribution out there installs them and expects them to be in /boot, not
+/boot/grub.
 
--- 
-Regards,
-Pavel Roskin
+My /boot partition is in this case part of the bigger / partition, but
+if it was separate it'd be big enough to hold quite a few kernels and so
+on.
+
+I really don't see what you mean here.
+
+> > See Michel D=E4nzer's post I just forwarded. Besides what you pointed o=
+ut,
+> > it seems there are other serious problems with the new HFS patch which
+> > make it fail as before.
+> My bad.  Fixed now.  Thank you!
+
+Great! Thanks Michel and Pavel! I've give it a go soonish.
+
+Jordi
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
+
+--Nq2Wo0NMKNjxTN9z
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAknRamEACgkQJYSUupF6Il7XHgCgrNuUCR1KGu6DUNfqxFLdIv9H
++BsAoKK4m6tfBPhxahYE3gtkHFRkWuM3
+=yUah
+-----END PGP SIGNATURE-----
+
+--Nq2Wo0NMKNjxTN9z--
 
 
