@@ -1,39 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lp1EU-0006G7-0q
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 10:15:58 -0400
+	id 1Lp1I7-00078w-Mq
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 10:19:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lp1ES-0006Fu-Jw
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:15:56 -0400
+	id 1Lp1I5-000784-37
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:19:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lp1ER-0006FM-PM
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:15:56 -0400
-Received: from [199.232.76.173] (port=57294 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp1ER-0006FG-Le
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:15:55 -0400
-Received: from mail.nexedi.com ([91.121.25.85]:46248 helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1Lp1ER-0005zo-BQ
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:15:55 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 646433D9F4
-	for <grub-devel@gnu.org>; Wed,  1 Apr 2009 16:15:52 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1Lp1Hz-00075f-Jn
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:19:39 -0400
+Received: from [199.232.76.173] (port=57450 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp1Hz-00075V-Gv
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:19:35 -0400
+Received: from aybabtu.com ([69.60.117.155]:60277)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp1Hz-0006hI-4Z
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 10:19:35 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Lp17i-0006yo-28
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 16:08:58 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Lp1Hw-0007VH-9z
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 16:19:32 +0200
+Date: Wed, 1 Apr 2009 16:19:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 1 Apr 2009 23:15:47 +0900
-User-Agent: KMail/1.9.10
-References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
-	<200903291909.56201.okuji@enbug.org>
-	<20090401131900.GD27958@thorin>
-In-Reply-To: <20090401131900.GD27958@thorin>
+Message-ID: <20090401141932.GA28777@thorin>
+References: <49C63395.9090304@gmail.com> <49D1DAB8.90703@gmail.com>
+	<200904012252.26655.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200904012315.47404.okuji@enbug.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Split of the normal mode
+In-Reply-To: <200904012252.26655.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Move loader.c out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,39 +51,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2009 14:15:56 -0000
+X-List-Received-Date: Wed, 01 Apr 2009 14:19:41 -0000
 
-On Wednesday 01 April 2009 22:19:00 Robert Millan wrote:
-> GRUB is in dire need of an active project lead.  I'm happy to see what you
-> plan to take back on that role.  Over the last few months, I tried to cover
-> up for some of the work you and Marco weren't doing, like processing the
-> patches nobody wanted to look at, or requesting copyright assignments. 
-> TBH, it wasn't a pleasant task, and if you'll be doing it from now on, it's
-> a relief for me.
+On Wed, Apr 01, 2009 at 10:52:26PM +0900, Yoshinori K. Okuji wrote:
+> On Tuesday 31 March 2009 17:56:24 phcoder wrote:
+> > With a new swing in normal.mod splitting I think we should reconsider
+> > this patch. It's useless to keep loader.c in kernel without boot
+> > command. IMO it should be moved either to a perate boot.mod (my
+> > preference) or to minicmd.mod (not a good option IMO)
+> 
+> As I said, rescue mode is not quite useful without any loader. So the loader 
+> interface should be built into the kernel, and the boot command should be as 
+> well naturally.
 
-Well, I don't like that so much, either. So I appreciate if you can continue 
-to do that. :p
+This presses for more space into core.img, which is highly constrained
+(specially in weird combinations like raid + lvm or crypto in the future).
 
-> As for reverting changes, I acknowledge you have the authority to do that,
-> but it would be very harmful to the project if all sort of things started
-> being reverted with no proper discussion.  When I say harmful, I mean that
-> some people might end up sticking with their own private trees, which later
-> can't easily be merged.  It's very important to build consensus on such
-> things.
->
-> So my suggestion is that you bring up discussion on which things you plan
-> to revert.  If we can't reach consensus, you have the authority to impose
-> your own view, but please try to find consensus, and be open to arguments
-> that might convince your POV.
->
-> To summarize, I approve of your decision, but I'd be very disappointed if
-> all this just happens so you can revert a bunch of stuff and inmediately
-> afterwards we're left with no active maintainer again.
+Why is a loader so important for rescue mode?  If the loader would work, it
+means you can read files, so it should be able to load the rest of modules
+as well.
 
-Thank you for your comment. I fully understand what you mean. I will take 
-care.
+When user is dumped to rescue mode, usually (at least for reports I dealt with
+in debian) it means GRUB has a bug or didn't setup itself properly, and the
+/boot/ directory can't be accessed.  A loader wouldn't help in these
+situations.
 
-Regards,
-Okuji
+Also, how do you determine which loaders belong in kernel?  There can be
+many specialized loaders like the linux one.  Or we could just put multiboot,
+but the Multiboot loader is quite complex already, and it still has room
+for growing.  Maybe the answer is to write a very simple Multiboot loader
+and put that in kernel?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
