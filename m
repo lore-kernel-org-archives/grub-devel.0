@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lp08v-0007Yx-Ir
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:10 -0400
+	id 1Lp0LY-0003Uv-D5
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 09:19:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lp08s-0007WD-Fj
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:06 -0400
+	id 1Lp0LV-0003Qv-97
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:19:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lp08n-0007UI-RZ
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:05 -0400
-Received: from [199.232.76.173] (port=42996 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp08n-0007U7-4G
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:01 -0400
-Received: from aybabtu.com ([69.60.117.155]:49385)
+	id 1Lp0LP-0003KE-WD
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:19:08 -0400
+Received: from [199.232.76.173] (port=36228 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp0LP-0003K6-QT
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:19:03 -0400
+Received: from aybabtu.com ([69.60.117.155]:43879)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp08m-0001On-NB
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:00 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp0LP-0003iv-E3
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:19:03 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LozyV-0006nB-Oh
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 14:55:24 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Lp0B8-0006oL-24
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 15:08:26 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Lp08j-0007K0-Nh
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 15:05:57 +0200
-Date: Wed, 1 Apr 2009 15:05:57 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Lp0LM-0007M7-1k
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 15:19:00 +0200
+Date: Wed, 1 Apr 2009 15:19:00 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090401130557.GC27958@thorin>
-References: <20090329023129.GA17926@thorin>
-	<200903291739.36753.okuji@enbug.org>
+Message-ID: <20090401131900.GD27958@thorin>
+References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>
+	<49CF4200.7010500@nic.fi> <200903291909.56201.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200903291739.36753.okuji@enbug.org>
+In-Reply-To: <200903291909.56201.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] GRUB_GFXMODE_LINUX user variable
+Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,25 +51,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2009 13:06:06 -0000
+X-List-Received-Date: Wed, 01 Apr 2009 13:19:09 -0000
 
-On Sun, Mar 29, 2009 at 05:39:36PM +0900, Yoshinori K. Okuji wrote:
-> On Sunday 29 March 2009 11:31:29 Robert Millan wrote:
-> > This patch adds GRUB_GFXMODE_LINUX user variable to make it easy for
-> > users to set graphical mode before booting Linux.
+On Sun, Mar 29, 2009 at 07:09:56PM +0900, Yoshinori K. Okuji wrote:
 > 
-> Is this really Linux-specific? It look somehow coincidental to me that this is 
-> used only for Linux. If other operating systems, such as FreeBSD, support 
-> that way of switching a video mode, I think you would want to reuse the same 
-> variable.
+> Indeed. I don't understand this tendency about splitting modules at all. What 
+> is the motivation behind? What is the real benefit for the user?
+> 
+> From my point of view, it is wrong to force the user to manually load modules, 
+> generally. This includes writing "insmod" in config files. Look at Linux. It 
+> is quite rare to execute insmod or modprobe directly. Most of the time, 
+> modules are loaded on demand. This is the user-friendliness.
 
-Agreed.  Also, perhaps we should define an env variable like gfxmode, so that
-loaders can switch mode themselves and "terminal_output gfxterm" doesn't have
-to be used.
+I agree with your point.  It should be noted, though, that in some of these
+situations grub-mkconfig compensates that by generating "insmod xxx" statements
+on-demand (a good example would be that "insmod lvm" can be generated by
+prepare_grub_to_access_device).
 
-I like the terms "payload" and "loadee" because they don't imply what we're
-loading is a kernel (Linux) or a standalone OS (invaders/memtest86).  How
-about using "gfxmode_payload=WIDTHxHEIGHT[xDEPTH]" ?
+> FYI, I am planning to make a full review of recent changes (i.e. all changes 
+> made after I stopped reviewing every patch), and trash/revert/rewrite/blame 
+> everything I don't like. Changes made for no good reason must be all 
+> reverted.
+> 
+> In brief, I take back the leadership of this project for general directions. 
+> For some subsystems (e.g. the coreboot support), I continue leaving the 
+> responsibility to those who know better or are more active. Once the current 
+> code is reviewed and fixed (at some degree), I will make a new release.
+> 
+> Any objection?
+
+GRUB is in dire need of an active project lead.  I'm happy to see what you
+plan to take back on that role.  Over the last few months, I tried to cover
+up for some of the work you and Marco weren't doing, like processing the
+patches nobody wanted to look at, or requesting copyright assignments.  TBH,
+it wasn't a pleasant task, and if you'll be doing it from now on, it's a
+relief for me.
+
+As for reverting changes, I acknowledge you have the authority to do that,
+but it would be very harmful to the project if all sort of things started
+being reverted with no proper discussion.  When I say harmful, I mean that
+some people might end up sticking with their own private trees, which later
+can't easily be merged.  It's very important to build consensus on such
+things.
+
+So my suggestion is that you bring up discussion on which things you plan
+to revert.  If we can't reach consensus, you have the authority to impose
+your own view, but please try to find consensus, and be open to arguments
+that might convince your POV.
+
+To summarize, I approve of your decision, but I'd be very disappointed if
+all this just happens so you can revert a bunch of stuff and inmediately
+afterwards we're left with no active maintainer again.
 
 -- 
 Robert Millan
