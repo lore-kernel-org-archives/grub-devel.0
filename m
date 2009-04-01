@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lp04R-0005qE-Oe
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 09:01:33 -0400
+	id 1Lp08v-0007Yx-Ir
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lp04L-0005ps-QP
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:01:27 -0400
+	id 1Lp08s-0007WD-Fj
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lp04D-0005op-LP
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:01:23 -0400
-Received: from [199.232.76.173] (port=39690 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp04B-0005oX-Su
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:01:15 -0400
-Received: from aybabtu.com ([69.60.117.155]:58438)
+	id 1Lp08n-0007UI-RZ
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:05 -0400
+Received: from [199.232.76.173] (port=42996 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp08n-0007U7-4G
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:01 -0400
+Received: from aybabtu.com ([69.60.117.155]:49385)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp04B-0008QP-Au
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:01:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp08m-0001On-NB
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 09:06:00 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Loztt-0006mw-Q6; Wed, 01 Apr 2009 14:50:38 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1LozyV-0006nB-Oh
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 14:55:24 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Lp047-0007Jk-MQ; Wed, 01 Apr 2009 15:01:11 +0200
-Date: Wed, 1 Apr 2009 15:01:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Lp08j-0007K0-Nh
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 15:05:57 +0200
+Date: Wed, 1 Apr 2009 15:05:57 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090401130111.GB27958@thorin>
-References: <20090325.211352.91562933.davem@davemloft.net>
-	<20090328133948.GE8493@thorin> <200903282334.25339.okuji@enbug.org>
-	<20090401.011740.248544906.davem@davemloft.net>
+Message-ID: <20090401130557.GC27958@thorin>
+References: <20090329023129.GA17926@thorin>
+	<200903291739.36753.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090401.011740.248544906.davem@davemloft.net>
+In-Reply-To: <200903291739.36753.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,9 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: okuji@enbug.org
-Subject: Re: [PATCH]: grub: Fix sparc64 setjmp implementation, update
-	grub_setjmp() attributes.
+Subject: Re: [PATCH] GRUB_GFXMODE_LINUX user variable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,25 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2009 13:01:28 -0000
+X-List-Received-Date: Wed, 01 Apr 2009 13:06:06 -0000
 
-On Wed, Apr 01, 2009 at 01:17:40AM -0700, David Miller wrote:
-> From: "Yoshinori K. Okuji" <okuji@enbug.org>
-> Date: Sat, 28 Mar 2009 23:34:25 +0900
+On Sun, Mar 29, 2009 at 05:39:36PM +0900, Yoshinori K. Okuji wrote:
+> On Sunday 29 March 2009 11:31:29 Robert Millan wrote:
+> > This patch adds GRUB_GFXMODE_LINUX user variable to make it easy for
+> > users to set graphical mode before booting Linux.
 > 
-> > On Saturday 28 March 2009 22:39:48 Robert Millan wrote:
-> > > Unless there's someone else in the list who is knowledgeable about sparc
-> > > assembly and is going to review this part of David's patch, I'm going to
-> > > assume it's fine and check it in.
-> > >
-> > > This also goes for future patches sent by David.  So if you will speak,
-> > > do it now :-)
-> > 
-> > I know a bit, but not that much. So I vote for that we just trust him. ;)
-> 
-> Ping?
+> Is this really Linux-specific? It look somehow coincidental to me that this is 
+> used only for Linux. If other operating systems, such as FreeBSD, support 
+> that way of switching a video mode, I think you would want to reuse the same 
+> variable.
 
-Committed.
+Agreed.  Also, perhaps we should define an env variable like gfxmode, so that
+loaders can switch mode themselves and "terminal_output gfxterm" doesn't have
+to be used.
+
+I like the terms "payload" and "loadee" because they don't imply what we're
+loading is a kernel (Linux) or a standalone OS (invaders/memtest86).  How
+about using "gfxmode_payload=WIDTHxHEIGHT[xDEPTH]" ?
 
 -- 
 Robert Millan
