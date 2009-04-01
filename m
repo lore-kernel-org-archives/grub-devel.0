@@ -1,42 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lon3E-0000ZT-Bk
-	for mharc-grub-devel@gnu.org; Tue, 31 Mar 2009 19:07:24 -0400
+	id 1Lov6M-0004UY-MV
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lon3C-0000ZE-VV
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 19:07:22 -0400
+	id 1Lov6K-0004TL-I7
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lon3A-0000Z1-Cc
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 19:07:21 -0400
-Received: from [199.232.76.173] (port=33906 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lon3A-0000Yx-7m
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 19:07:20 -0400
-Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102]:41934)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1Lon39-0003hj-Hf
-	for grub-devel@gnu.org; Tue, 31 Mar 2009 19:07:19 -0400
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApoEALY+0knAqAJa/2dsb2JhbADOUIN6Bg
-X-IronPort-AV: E=Sophos;i="4.39,304,1235905200"; d="scan'208";a="120419814"
-Received: from smtp01.maxnet.net.nz ([123.100.71.110])
-	by ironport-smtp02.maxnet.net.nz with ESMTP; 01 Apr 2009 12:07:13 +1300
-Received: from [192.168.2.90] (121-73-135-210.cable.telstraclear.net
-	[121.73.135.210])
-	by smtp01.maxnet.net.nz (Postfix) with ESMTPA id 6EE9DA3B87
-	for <grub-devel@gnu.org>; Wed,  1 Apr 2009 12:07:13 +1300 (NZDT)
-From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+	id 1Lov6H-0004QY-04
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:08 -0400
+Received: from [199.232.76.173] (port=60294 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lov6G-0004QS-QZ
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:04 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:48368)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1Lov6G-00005l-AU
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:04 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Lov6F-0004Xs-Ka
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 03:43:03 -0400
+Received: by fxm10 with SMTP id 10so2671881fxm.42
+	for <grub-devel@gnu.org>; Wed, 01 Apr 2009 00:43:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=4YiPMrz/rGx0A7PztDYghclghRkYyle9YzHjhHioxOM=;
+	b=xixKgaHIxApml/HdoHlEyQfA6DrFLBw70f3kWgqSZN57UyO7bLaSWGpjvPjAQe+hTS
+	Ho+0ezkTfPDuiY0LLNPC+v6OyI0XusFYAKbspFJ1P+u6NXwv48cGUoO0MJGcPyaR2yIp
+	O811z2IYSoWpFz3QCT3O9R7Vr369vCSSXvQTM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=s+Sta/Z1wVpJH/LtafJMDJvPXEJWmVu6tkD06DWZHj5wGX0Vimtv1BmYt44xwLh8mX
+	ztrf1CrfePXbbpP8xKSdYvcdnCe5VohwYcvm0DoyEvDwIp2lxZrCnio0bIs4eUky7Gag
+	sDFMrK5RApj2htPLgq2Lo6pQSzP6Y6o41YChk=
+Received: by 10.223.113.200 with SMTP id b8mr5859226faq.84.1238571782588;
+	Wed, 01 Apr 2009 00:43:02 -0700 (PDT)
+Received: from ?82.130.80.49? (hg-public-dock-49-dhcp.ethz.ch [82.130.80.49])
+	by mx.google.com with ESMTPS id 35sm3294929fkt.3.2009.04.01.00.43.01
+	(version=SSLv3 cipher=RC4-MD5); Wed, 01 Apr 2009 00:43:02 -0700 (PDT)
+Message-ID: <49D31B05.8000505@gmail.com>
+Date: Wed, 01 Apr 2009 09:43:01 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1238443459.6969.106.camel@localhost.localdomain>
-References: <1238443459.6969.106.camel@localhost.localdomain>
-Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Wed, 01 Apr 2009 12:07:12 +1300
-Message-Id: <1238540832.5551.14.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+References: <ca0f59980903290225u784b2421u5a50a9822ae27c7d@mail.gmail.com>	<49CFAAB7.3020807@gmail.com>
+	<49CFDB7C.7050008@gmail.com> <200903310049.36102.okuji@enbug.org>
+	<49D0EC45.6040603@gmail.com>
+In-Reply-To: <49D0EC45.6040603@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Raid 5 on raw disk install is broken.
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,48 +67,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Mar 2009 23:07:23 -0000
-
-On Tue, 2009-03-31 at 09:04 +1300, Centurion Computer Technology (2005)
-Ltd wrote:
-> Hi,
-> 
-> I have a raid array named /dev/md/d0
-> 
-> The comand 
-> 
-> grub-setup -r "(md0,1)" "(md0)" fails with: 
-> grub-setup: error: Can't open /dev/md0: No such file or directory.
-> 
-> I have traced this down to lines 68 - 70  in util/raid.c  a copy of the
-> offending lines is:
-> 
->   devname = xmalloc (strlen (name) + 6);
->   strcpy (devname, "/dev/");
->   strcpy (devname+5, name);
-> 
-> The problem is that it appears to sake the grub device id "md0" and
-> simply append it to the string "/dev/" to get /dev/md0.  This will break
-> any installation of grub on mdraid whole disk sets.
-Just to clarify this, The linux standard device name for a linux
-whole/partionable disk mdraid device is /dev/md/dN, and the old style
-naming scheme is /dev/md_dN
-
-I am still looking for a fix for this.  The only way I can see to sort
-this is to use the device.map to get the linux device name from the grub
-device name.  Can anybody point me to how to get this device name or an
-example of where this is already done?
-
-> Also,  can someone point me to the resources I need so I can build the
-> debian package out of the svn tree?
+X-List-Received-Date: Wed, 01 Apr 2009 07:43:09 -0000
 
 
-> Thanks,
+Move from todo on wiki is done except UltraSparc.
+David Miller: these todos seem to be very outdated by your work. If some 
+  of them or new tasks are applicable could you add them to task tracker?
+# Install on disk
+# Grub emu
+# Boot something
+# Write a grub-install script to install grub and configure OF variables 
+properly. This will be different from PPC because Sparc has openpromfs 
+and is missing sysfs "devspec" links into the device tree.
+phcoder wrote:
+> Once I finish (not a lot remaining) I'll just put a notice in the head 
+> that this page is preserved for historical purposes only and indications 
+> to use savannah
+> Yoshinori K. Okuji wrote:
+>> On Monday 30 March 2009 05:35:08 phcoder wrote:
+>>> I moved todo to the svannah task track.
+>>> 3 pieces aren't moved yet
+>>> -PPC / Ultrasparc
+>>> -Command list
+>>> -Feature requests by users
+>>
+>> Isn't it better to remove the tasks which you moved to Savannah from 
+>> the wiki?
+>>
+>> Regards,
+>> Okuji
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> 
+
+
 -- 
-Daniel Reurich
 
-Centurion Computer Technology (2005) Limited.
-Ph: 021 797 722
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
