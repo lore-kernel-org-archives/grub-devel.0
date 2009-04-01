@@ -1,54 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lowex-0002rR-SJ
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 05:22:59 -0400
+	id 1Lp019-0004kZ-Tv
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 08:58:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lowev-0002pK-49
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 05:22:57 -0400
+	id 1Lp017-0004ho-7o
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 08:58:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lowep-0002kA-Kg
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 05:22:56 -0400
-Received: from [199.232.76.173] (port=35604 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lowep-0002jz-DR
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 05:22:51 -0400
-Received: from mail-bw0-f167.google.com ([209.85.218.167]:52923)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Loweo-0006lQ-Vu
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 05:22:51 -0400
-Received: by bwz11 with SMTP id 11so2645242bwz.42
-	for <grub-devel@gnu.org>; Wed, 01 Apr 2009 02:22:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=qRPNqm3hhtStegBe7KZZ5aDkEHVDyRXAYkaOdM96TuU=;
-	b=PvnN/In6am30nsE4G1GARQiZ68HCWihmal/C7jg1GOj6o2mulJTLMEYQ2uFOXJ53fh
-	h7v/YUmvC//9IvJAa793bWMLrAdnVGYd12EnoKPQHqDEjdVhzSQCq5jeY2ytjLP30krT
-	udxjz8cSBreeiwABcIag0B2YLlwu+8WSW5NdY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=GET7lWNh2m7ymbHQ7rfnWahV/gKj1ynPziNjiCEOaCwmzLP/96I8J/T16Z9JhEFPFl
-	R06PT0hRzGoKfhsDDGa3lZeazL8wU2DK7Rya1NNERRCFZ2jG6WFOqs7OM8RgjhG1zzWu
-	nnfcXQ5E6maNQWKIDRIMnDsyeHffL45iUBgsM=
-Received: by 10.223.111.71 with SMTP id r7mr5962448fap.59.1238577769047;
-	Wed, 01 Apr 2009 02:22:49 -0700 (PDT)
-Received: from ?82.130.80.49? (hg-public-dock-49-dhcp.ethz.ch [82.130.80.49])
-	by mx.google.com with ESMTPS id e17sm3333715fke.8.2009.04.01.02.22.48
-	(version=SSLv3 cipher=RC4-MD5); Wed, 01 Apr 2009 02:22:48 -0700 (PDT)
-Message-ID: <49D33266.5050100@gmail.com>
-Date: Wed, 01 Apr 2009 11:22:46 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	id 1Lp012-0004bu-1j
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 08:58:04 -0400
+Received: from [199.232.76.173] (port=48962 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp011-0004bb-Mi
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 08:57:59 -0400
+Received: from aybabtu.com ([69.60.117.155]:38999)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Lp010-0006y3-R1
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 08:57:59 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Lozqj-0006mq-9L
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 14:47:21 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Lp00x-0007I6-19
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 14:57:55 +0200
+Date: Wed, 1 Apr 2009 14:57:55 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090401125754.GA27958@thorin>
+References: <49C780C3.4010403@gmail.com> <20090328131306.GB8493@thorin>
+	<200903282331.14645.okuji@enbug.org>
 MIME-Version: 1.0
-To: David Miller <davem@davemloft.net>
-References: <200903310049.36102.okuji@enbug.org>	<49D0EC45.6040603@gmail.com>	<49D31B05.8000505@gmail.com>
-	<20090401.010759.82733500.davem@davemloft.net>
-In-Reply-To: <20090401.010759.82733500.davem@davemloft.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Split of the normal mode
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200903282331.14645.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: multiboot on EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2009 09:22:57 -0000
+X-List-Received-Date: Wed, 01 Apr 2009 12:58:05 -0000
 
-David Miller wrote:
-> From: phcoder <phcoder@gmail.com>
-> Date: Wed, 01 Apr 2009 09:43:01 +0200
+On Sat, Mar 28, 2009 at 11:31:14PM +0900, Yoshinori K. Okuji wrote:
+> On Saturday 28 March 2009 22:13:06 Robert Millan wrote:
+> > Do we need the memory map to be sorted?  AFAIK loadees can cope with
+> > unsorted maps fine;  is there an exception?
 > 
->> Move from todo on wiki is done except UltraSparc.
->> David Miller: these todos seem to be very outdated by your work. If some of them or new tasks are applicable could you add them to task tracker?
->> # Install on disk
->> # Grub emu
->> # Boot something
->> # Write a grub-install script to install grub and configure OF variables properly. This will be different from PPC because Sparc has openpromfs and is missing sysfs "devspec" links into the device tree.
-> 
-> This should all just be deleted.  It's either going to be done by
-> my patches or is irrelevant.
-ok, thanks. Now everything is in savannah task tracker. As for command 
-list I added important missing commands to task tracker and skipped 
-not-so-useful ones. As there is some subjectivity involved if you don't 
-agree with my choice just say it. Similar situation is with user's 
-feature requests. I moved the ones that are out of scope of grub2 or 
-already done to "Invalid requests" section. As for other I see none 
-which are priority right now. If you disagree again just say.
-Also I'm currently adding patches which are pending for more then one week
+> As I wrote in the draft, a boot loader should sort the memory map. An OS image 
+> must deal with an unsorted memory map, because the wording is "should", but 
+> it is still user-friendly (especially for debugging).
+
+You mean the multiboot 2 draft?  Since this change is backward-compatible, is
+there any reason we want this in multiboot 2 but not in multiboot 1?
+
+I don't like that the two diverge so much, it makes the implementation so much
+harder to maintain.  Right now the multiboot 2 loader is a complete bitrot.
+
+Can we merge this and similar backward-compatible changes into multiboot 1?
 
 -- 
+Robert Millan
 
-Regards
-Vladimir 'phcoder' Serbinenko
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
