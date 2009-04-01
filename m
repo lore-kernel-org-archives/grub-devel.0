@@ -1,45 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lp320-0007od-LL
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 12:11:12 -0400
+	id 1Lp35A-0003PN-Ad
+	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 12:14:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lp31y-0007mV-Qo
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:11:10 -0400
+	id 1Lp358-0003N3-RM
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:14:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lp31u-0007gC-SN
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:11:10 -0400
-Received: from [199.232.76.173] (port=59032 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp31u-0007fx-Nh
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:11:06 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:16370)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Lp31t-0000Cr-Cn
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:11:06 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 01 Apr 2009 12:11:02 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 6B2F034C6A;
-	Wed,  1 Apr 2009 12:11:54 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: Jerone Young <jerone@gmail.com>
-In-Reply-To: <9f50a7a00901042309r710f7410j9c9f80af642ad4a4@mail.gmail.com>
-References: <1228150293.7686.9.camel@manoel-laptop>
-	<49341876.6070003@nic.fi> <1228152895.7686.18.camel@manoel-laptop>
-	<49356D02.4060201@nic.fi> <1228242857.32248.16.camel@dv>
-	<1228399716.7319.8.camel@manoel-laptop>
-	<9f50a7a00901042238o2a118b52p665b1ddf698b4da7@mail.gmail.com>
-	<20090105015359.74vpmmnh4c8kkcgk-cebfxv@webmail.spamcop.net>
-	<9f50a7a00901042309r710f7410j9c9f80af642ad4a4@mail.gmail.com>
-Content-Type: text/plain
-Date: Wed, 01 Apr 2009 12:11:00 -0400
-Message-Id: <1238602260.3194.14.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+	id 1Lp354-0003GU-1y
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:14:26 -0400
+Received: from [199.232.76.173] (port=48652 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lp353-0003GC-Rq
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:14:21 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:36317)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Lp353-0000gi-NH
+	for grub-devel@gnu.org; Wed, 01 Apr 2009 12:14:21 -0400
+Received: by fxm10 with SMTP id 10so105539fxm.42
+	for <grub-devel@gnu.org>; Wed, 01 Apr 2009 09:14:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=Ublnzj1vBandNmxP4OR2I0VYqop+wD9nX94LxN/ubXQ=;
+	b=bCr4u9jTXoTkubjWYa8WpxhBNS7oVIcJRAG4Otv1zr6hJM4SQ1nf2m9UBlHONZsn9H
+	qeCuRLdb5WCrJI//Ntkaew20RqrA3aSV9UkBEVM4aBfCr/0u7oDzQAGYTlmtJ88b+jCa
+	KhMI3j8vzMsM7GMhEyKkTbPFcFKlwcevM+01Y=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=kN3gJGY0xm9zikTJrbYHg+RCVWU3voG6UkrfO5J2tk9hCPM01SaVaOijloaehMi3bJ
+	H1Ng5ujQGaXCDcTfecz4c5CbPnBxnRz3mSPIF4rJA6mmZbbqX/vP3sZ2cauA/wLyNw/n
+	uBM4tlaBhUJFi4uFX5YGTK35inJuTMCmnMgG8=
+Received: by 10.223.110.144 with SMTP id n16mr6320291fap.63.1238602460724;
+	Wed, 01 Apr 2009 09:14:20 -0700 (PDT)
+Received: from ?82.130.80.14? (hg-public-dock-14-dhcp.ethz.ch [82.130.80.14])
+	by mx.google.com with ESMTPS id b17sm44989fka.4.2009.04.01.09.14.20
+	(version=SSLv3 cipher=RC4-MD5); Wed, 01 Apr 2009 09:14:20 -0700 (PDT)
+Message-ID: <49D392DC.70305@gmail.com>
+Date: Wed, 01 Apr 2009 18:14:20 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200903310049.36102.okuji@enbug.org>	<20090401.010759.82733500.davem@davemloft.net>	<49D33266.5050100@gmail.com>
+	<200904012310.37252.okuji@enbug.org>
+In-Reply-To: <200904012310.37252.okuji@enbug.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH] --build-id= none in newer ld versions PowerPC
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Split of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,17 +60,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2009 16:11:11 -0000
+X-List-Received-Date: Wed, 01 Apr 2009 16:14:27 -0000
 
-On Mon, 2009-01-05 at 01:09 -0600, Jerone Young wrote:
-> http://lists.gnu.org/archive/html/grub-devel/2008-12/msg00024.html
+Yoshinori K. Okuji wrote:
+> On Wednesday 01 April 2009 18:22:46 phcoder wrote:
+>> ok, thanks. Now everything is in savannah task tracker. As for command
+>> list I added important missing commands to task tracker and skipped
+>> not-so-useful ones. As there is some subjectivity involved if you don't
+>> agree with my choice just say it. Similar situation is with user's
+>> feature requests. I moved the ones that are out of scope of grub2 or
+>> already done to "Invalid requests" section. As for other I see none
+>> which are priority right now. If you disagree again just say.
 > 
-> It is the attachment.
+> Thank you so much. It's now so easy to look. :)
+You're welcome. Some pending patches are still not in the tracker. I 
+added only the ones sent after 25.01.2009 but I'll add more as time 
+permits. Also I omitted my own patches and I'll just ping to my threads 
+on the list.
+> 
+> Personally, I think "Add more loaders" and "Add more filesystems" should be 
+> removed, because they are not tasks but directions. They could be written at 
+> somewhere, but I don't think it is appropriate to put them into the "task 
+> manager". From my point of view, tasks must be possible to finish.
+> 
+I agree that these aren't appropriate for task manager. However I don't 
+want to create a separate document for just two lines because this 
+document will be either forgotten or misused. I always have this problem 
+when making order on my computer or in my room. Some stuff is also left 
+which passes to no box and then I have to choose which box to use
+> Regards,
+> Okuji
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Applied.
 
 -- 
-Regards,
-Pavel Roskin
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
