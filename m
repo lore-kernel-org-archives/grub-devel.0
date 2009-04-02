@@ -1,32 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LpAbW-0000uZ-RD
-	for mharc-grub-devel@gnu.org; Wed, 01 Apr 2009 20:16:22 -0400
+	id 1LpMPC-0005Fs-Jv
+	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2009 08:52:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LpAbV-0000sa-9q
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 20:16:21 -0400
+	id 1LpMPA-0005FR-2X
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 08:52:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LpAbT-0000pI-EQ
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 20:16:20 -0400
-Received: from [199.232.76.173] (port=39299 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LpAbT-0000or-2V
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 20:16:19 -0400
-Received: from [74.93.104.97] (port=58161 helo=sunset.davemloft.net)
+	id 1LpMP4-0005F6-Ii
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 08:52:22 -0400
+Received: from [199.232.76.173] (port=45576 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LpMP4-0005F3-Gl
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 08:52:18 -0400
+Received: from mail-bw0-f167.google.com ([209.85.218.167]:35866)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LpAbS-0004Vl-OV
-	for grub-devel@gnu.org; Wed, 01 Apr 2009 20:16:18 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 3B5CDC8D937
-	for <grub-devel@gnu.org>; Wed,  1 Apr 2009 17:16:08 -0700 (PDT)
-Date: Wed, 01 Apr 2009 17:16:08 -0700 (PDT)
-Message-Id: <20090401.171608.74763699.davem@davemloft.net>
-To: grub-devel@gnu.org
-From: David Miller <davem@davemloft.net>
-X-Mailer: Mew version 6.1 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: Add R_SPARC_OLO10 relocation support.
+	(envelope-from <phcoder@gmail.com>) id 1LpMP3-000429-VY
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 08:52:18 -0400
+Received: by bwz11 with SMTP id 11so480059bwz.42
+	for <grub-devel@gnu.org>; Thu, 02 Apr 2009 05:52:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=fqnB5yHyxj7r3qjwSmZFmYPuZXRysKajnEUCc0S3q+M=;
+	b=H5NPWLlfPcws3E80vPDM71af/+JSLWJDotLeGwjlFK3eyR1LdwJWSLXNIIwRWVgOLa
+	LTCwCfhaJnWqMS+Od/NnYUhSNThcA7/MQogmXvCqJvCiX8xQL0s526AeSgRQEvCOLooz
+	9CrxUbaMU7zU6ksAuFckdAEqsD992QgE3hTXA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=AlsXp103LJGzDoJy4NyDYztJfDdZhT26ZqJZ9RCcSVoLJohKzFH/z+IpGWqIs0WoW9
+	1fUvuvFvAb8qjeu/uJVosKW2gUZk1nXJR3EdUrQhWitjSgLqivLy28PV88ni6GDcpKoM
+	1LArYC3zKXh862LMItCQMGLbnryZm+gXwWxS4=
+Received: by 10.223.127.8 with SMTP id e8mr7202604fas.95.1238676735826;
+	Thu, 02 Apr 2009 05:52:15 -0700 (PDT)
+Received: from ?82.130.80.69? (hg-public-dock-69-dhcp.ethz.ch [82.130.80.69])
+	by mx.google.com with ESMTPS id y15sm442253fkd.12.2009.04.02.05.52.14
+	(version=SSLv3 cipher=RC4-MD5); Thu, 02 Apr 2009 05:52:15 -0700 (PDT)
+Message-ID: <49D4B4FE.2020806@gmail.com>
+Date: Thu, 02 Apr 2009 14:52:14 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------000008020706000008090603"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [BUGFIX]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,57 +55,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Apr 2009 00:16:21 -0000
+X-List-Received-Date: Thu, 02 Apr 2009 12:52:24 -0000
 
+This is a multi-part message in MIME format.
+--------------000008020706000008090603
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-2009-04-01  David S. Miller  <davem@davemloft.net>
-
-	* kern/sparc64/dl.c (grub_arch_dl_relocate_symbols): Add
-	support for R_SPARC_OLO10 relocations.  Fix compile warning for
-	R_SPARC_WDISP30 case.
----
- kern/sparc64/dl.c |   12 +++++++++---
- 1 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/kern/sparc64/dl.c b/kern/sparc64/dl.c
-index 28ea352..29b8c8a 100644
---- a/kern/sparc64/dl.c
-+++ b/kern/sparc64/dl.c
-@@ -95,7 +95,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
- 				     + entsize * ELF64_R_SYM (rel->r_info));
- 
- 		value = sym->st_value + rel->r_addend;
--		switch (ELF64_R_TYPE (rel->r_info))
-+		switch (ELF64_R_TYPE (rel->r_info) & 0xff)
- 		  {
-                   case R_SPARC_32: /* 3 V-word32 */
-                     if (value & 0xFFFFFFFF00000000)
-@@ -105,8 +105,8 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
-                     break;
-                   case R_SPARC_WDISP30: /* 7 V-disp30 */
-                     if (((value - (Elf64_Addr) addr) & 0xFFFFFFFF00000000) &&
--                        ((value - (Elf64_Addr) addr) & 0xFFFFFFFF00000000
--                        != 0xFFFFFFFF00000000))
-+                        (((value - (Elf64_Addr) addr) & 0xFFFFFFFF00000000)
-+			 != 0xFFFFFFFF00000000))
-                       return grub_error (GRUB_ERR_BAD_MODULE,
-                                          "Displacement out of 30 bits range");
-                     *addr = (*addr & 0xC0000000) |
-@@ -125,6 +125,12 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
-                   case R_SPARC_64: /* 32 V-xwords64 */
-                     *(Elf64_Xword *) addr = value;
-                     break;
-+		  case R_SPARC_OLO10:
-+		    *addr = (*addr & ~0x1fff)
-+		      | (((value & 0x3ff) +
-+			  (ELF64_R_TYPE (rel->r_info) >> 8))
-+			 & 0x1fff);
-+		    break;
- 		  default:
- 		    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 				       "This relocation (%d) is not implemented yet",
+Hello symbols from command.h aren't exported correctly. Here's a bugfix. 
+It compiles with it but I haven't checked yet if compiled binary works. 
+Can someone familiar with build system have a look at this?
 -- 
-1.6.2.1.222.g570cc
 
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--------------000008020706000008090603
+Content-Type: text/x-diff;
+ name="ppcfix.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="ppcfix.diff"
+
+diff --git a/conf/powerpc-ieee1275.rmk b/conf/powerpc-ieee1275.rmk
+index 437bf83..9ce1c9a 100644
+--- a/conf/powerpc-ieee1275.rmk
++++ b/conf/powerpc-ieee1275.rmk
+@@ -16,7 +16,8 @@ DEFSYMFILES += kernel_syms.lst
+ kernel_elf_HEADERS = boot.h cache.h device.h disk.h dl.h elf.h elfload.h \
+ 	env.h err.h file.h fs.h kernel.h misc.h mm.h net.h parser.h rescue.h \
+ 	symbol.h term.h time.h types.h powerpc/libgcc.h loader.h partition.h \
+-	pc_partition.h ieee1275/ieee1275.h machine/kernel.h handler.h
++	pc_partition.h ieee1275/ieee1275.h machine/kernel.h handler.h \
++	command.h list.h
+ 
+ symlist.c: $(addprefix include/grub/,$(kernel_elf_HEADERS)) config.h gensymlist.sh
+ 	/bin/sh gensymlist.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
+@@ -88,8 +89,7 @@ kernel_elf_SOURCES = kern/powerpc/ieee1275/startup.S kern/ieee1275/cmain.c \
+ 	kern/parser.c kern/partition.c kern/env.c kern/powerpc/dl.c 	\
+ 	kern/generic/millisleep.c kern/time.c                            \
+ 	symlist.c kern/powerpc/cache.S
+-kernel_elf_HEADERS = grub/powerpc/ieee1275/ieee1275.h list.h handler.h \
+-	command.h
++kernel_elf_HEADERS += grub/powerpc/ieee1275/ieee1275.h
+ kernel_elf_CFLAGS = $(COMMON_CFLAGS)
+ kernel_elf_ASFLAGS = $(COMMON_ASFLAGS)
+ kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
+
+--------------000008020706000008090603--
 
 
