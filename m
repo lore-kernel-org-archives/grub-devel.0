@@ -1,45 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LpOAw-0001Ct-E4
-	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2009 10:45:50 -0400
+	id 1LpODE-00050D-31
+	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2009 10:48:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LpOAv-00019w-2d
-	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:45:49 -0400
+	id 1LpODC-0004xa-E5
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:48:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LpOAq-0000zi-Pp
-	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:45:48 -0400
-Received: from [199.232.76.173] (port=41008 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LpOAq-0000zG-JG
-	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:45:44 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:61408)
+	id 1LpOD7-0004ok-Fd
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:48:09 -0400
+Received: from [199.232.76.173] (port=41075 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LpOD7-0004oA-5p
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:48:05 -0400
+Received: from fk-out-0910.google.com ([209.85.128.186]:13054)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LpOAq-0006jp-1s
-	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:45:44 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so492824tia.10
-	for <grub-devel@gnu.org>; Thu, 02 Apr 2009 07:45:41 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LpOD6-00075H-D2
+	for grub-devel@gnu.org; Thu, 02 Apr 2009 10:48:04 -0400
+Received: by fk-out-0910.google.com with SMTP id z23so234650fkz.10
+	for <grub-devel@gnu.org>; Thu, 02 Apr 2009 07:48:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=SMQ5WH7a09/DpjDLxqIw9kQf3hYDEhc2U9MXatHt1XI=;
-	b=oUSQDaN+Jcx+A6Uw2wXQ2i75KS6kwa+rXUpClTOycCXjQDyMfO1aA4pUcdfMzK4tit
-	FmWR5qKkTSs09tPSBHfEk95CUtt0tQUSWKUv9lhqjJPP7OdEQx0wC3SVsUl2J+y3nGow
-	P0546d35IwTMhB3JzH3FackoF1U3Dlcgz62Qo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=e8K058ygEVV7rknGNoDIdZJIZ4DL1qMzgy8/gi6j1cIbADVVp2+7WkjtBBmex8z5Ck
-	5uXYW2TK0BU4gxCM+xhpJd3gkl4kcZvPnZuF6dJ4GTx+6mg2zGut+o1Ca8614OLNoilc
-	i/UgwJAgquQ9R04eBhx2fnzBAxSzkf/Y/6g7o=
+	bh=MyHp3Iwhqi4EgT5l0zUx3uXdqANRjKJ7y/iawaPh+JA=;
+	b=b5CmZ6Y0/FGNPYIl1d57osPtjpCjX1TL4YeTCHxZ8ED/qeQXIufGTLQXRBabl80xf8
+	2llpRO/VQTTwso/Bt8mSUOACgF1RwdXYL364f8nSh+JYBZn99c/ubRlZ00G3j6Hb7KEz
+	D3gBIT/PdFnSSbayJrQOxjZP5UU+31sl5r/wQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=bQSWca7Q+soQCexNAn4W1ZyWwopPmahoqcmrZ2a1FSSQx+3JLy3MkcaDra2x1GQcAr
+	qyhlpLp4Oa9ywdhg5pXj6rR4IZmgHvI8B6Yr1mJscxHRgZh+y3gVQau7nfD1Pl4BMUxn
+	FUZYj587vQOKEsLAoKec+jfPS1Zd49LDCxKWQ=
+Received: by 10.223.112.202 with SMTP id x10mr78185fap.68.1238683683371;
+	Thu, 02 Apr 2009 07:48:03 -0700 (PDT)
+Received: from ?82.130.80.69? (hg-public-dock-69-dhcp.ethz.ch [82.130.80.69])
+	by mx.google.com with ESMTPS id y15sm480044fkd.12.2009.04.02.07.48.02
+	(version=SSLv3 cipher=RC4-MD5); Thu, 02 Apr 2009 07:48:02 -0700 (PDT)
+Message-ID: <49D4D023.7080902@gmail.com>
+Date: Thu, 02 Apr 2009 16:48:03 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.110.14.12 with SMTP id 12mr109191tin.17.1238683541191; Thu, 02 
-	Apr 2009 07:45:41 -0700 (PDT)
-In-Reply-To: <49D4B4FE.2020806@gmail.com>
-References: <49D4B4FE.2020806@gmail.com>
-Date: Thu, 2 Apr 2009 22:45:41 +0800
-Message-ID: <ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <49D4B4FE.2020806@gmail.com>
+	<ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>
+In-Reply-To: <ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [BUGFIX]
@@ -55,19 +60,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Apr 2009 14:45:49 -0000
+X-List-Received-Date: Thu, 02 Apr 2009 14:48:10 -0000
 
-On Thu, Apr 2, 2009 at 8:52 PM, phcoder <phcoder@gmail.com> wrote:
-> Hello symbols from command.h aren't exported correctly. Here's a bugfix. It
-> compiles with it but I haven't checked yet if compiled binary works. Can
-> someone familiar with build system have a look at this?
-
-Hi,
-
-It's a little wired, why would powerpc-ieee1275.rmk has two
-kernel_elf_HEADERS in the first place ?
+Bean wrote:
+> On Thu, Apr 2, 2009 at 8:52 PM, phcoder <phcoder@gmail.com> wrote:
+>> Hello symbols from command.h aren't exported correctly. Here's a bugfix. It
+>> compiles with it but I haven't checked yet if compiled binary works. Can
+>> someone familiar with build system have a look at this?
+> 
+> Hi,
+> 
+> It's a little wired, why would powerpc-ieee1275.rmk has two
+> kernel_elf_HEADERS in the first place ?
+> 
+I have no idea, I was hoping that someone more familiar with build 
+system could tell me why it's done so
 
 -- 
-Bean
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
