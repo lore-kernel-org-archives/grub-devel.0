@@ -1,53 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LprmV-0007IF-0I
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 18:22:35 -0400
+	id 1LpsPZ-0002C7-03
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LprmT-0007IA-Gc
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 18:22:33 -0400
+	id 1LpsPW-0002BW-Se
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LprmT-0007Hy-2q
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 18:22:33 -0400
-Received: from [199.232.76.173] (port=33261 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LprmS-0007Hs-VA
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 18:22:33 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:60200)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LprmS-0000o4-GH
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 18:22:32 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so546432fgg.7
-	for <grub-devel@gnu.org>; Fri, 03 Apr 2009 15:22:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=1331Dl/WB2uoxxeth4KxJg9vIekHpk477s2pMz4/n4s=;
-	b=oicHwiOf6v8rGhJqezYgLTJgm9IN2nurSmW4hij+cbz0Z22i2+RyHxq64JDnlfiqdy
-	Eo4uedQ5TTi+VfvJquuurm6ksvTM3D+y+h9lUX4aiKRgc1Z+ZAWtFKgmHDxVzyKdKpeT
-	X4apYq58/g3Spyr1VU614YmXU6lA+fE/pqzKs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=UIt3gbjQQfMB3Oc8YVfvOvd8U5JiWPMuH63sag2W0ig6ATeY7oOm/oZZ1c56eflc+h
-	Bockf8577pijxGw2qcPU1PDEDtcJhfRitwGsYak2JNNh+yxhcf/1hK13kw224A7ceWZh
-	B1lbuEaV1K0Df1r9Bmoocbgd9jVb0fUhLFOtI=
-Received: by 10.86.29.8 with SMTP id c8mr1401692fgc.7.1238797351551;
-	Fri, 03 Apr 2009 15:22:31 -0700 (PDT)
-Received: from ?192.168.1.2? (5-181.3-85.cust.bluewin.ch [85.3.181.5])
-	by mx.google.com with ESMTPS id e20sm9485013fga.14.2009.04.03.15.22.31
-	(version=SSLv3 cipher=RC4-MD5); Fri, 03 Apr 2009 15:22:31 -0700 (PDT)
-Message-ID: <49D68C28.9000200@gmail.com>
-Date: Sat, 04 Apr 2009 00:22:32 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	id 1LpsPS-0002AU-7X
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:54 -0400
+Received: from [199.232.76.173] (port=43647 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LpsPS-0002AR-18
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:50 -0400
+Received: from gateway09.websitewelcome.com ([67.18.14.9]:59983)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1LpsPR-0006Ug-EC
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:49 -0400
+Received: (qmail 17714 invoked from network); 3 Apr 2009 23:03:57 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway09.websitewelcome.com with SMTP; 3 Apr 2009 23:03:57 -0000
+Received: from [65.61.115.34] (port=40881 helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1LpsPO-0001wN-LQ; Fri, 03 Apr 2009 18:02:47 -0500
+Date: Fri, 3 Apr 2009 16:02:40 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200904040443.50628.okuji@enbug.org>	<ca0f59980904031256q5cb15912t5cf7ad49826a68f8@mail.gmail.com>
-	<200904040516.10598.okuji@enbug.org>
-In-Reply-To: <200904040516.10598.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: r2010
+Message-ID: <20090403160240.189e35cf@gibibit.com>
+In-Reply-To: <49D68B82.2080001@gmail.com>
+References: <ca0f59980903301041w3348c1bfw28403535258a4116@mail.gmail.com>
+	<200904040340.33570.okuji@enbug.org>
+	<ca0f59980904031249u15d82fc5mbe8b7e39d5d48cbf@mail.gmail.com>
+	<200904040512.15522.okuji@enbug.org> <49D68B82.2080001@gmail.com>
+X-Mailer: Claws Mail 3.7.1 (GTK+ 2.14.7; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/ziRgyW0h6kIQ.L6AMD8rseJ";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: phcoder@gmail.com
+Subject: Re: [PATCH] Split of normal mode (version 2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,31 +55,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2009 22:22:33 -0000
+X-List-Received-Date: Fri, 03 Apr 2009 23:02:55 -0000
 
-Yoshinori K. Okuji wrote:
-> On Saturday 04 April 2009 04:56:14 Bean wrote:
->> On Sat, Apr 4, 2009 at 3:43 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
->>> At r2010, Bean added fake_bios_data, and this function calls grub_printf.
->>> Why not grub_dprintf? Was there any reason to print a message on the
->>> screen?
->> Hi,
->>
->> Well, I'm actually planning to move fake_bios_data to a separate
->> module loadbios, so that linux loader would be cleaner.
-> 
-> I am afraid that you've got a disease of making more modules. This is a bad 
-> disease. I have seen some projects which failed in refactoring due to this 
-> disease (e.g. Zope3).
+--Sig_/ziRgyW0h6kIQ.L6AMD8rseJ
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-In this case I think that loadbios must be moved to a separate module. 
-Not for microkernel or something. Just loadbios will also be used to 
-boot multiboot kernels and perhaps bsd too. Also if EFI-related 
-functions are moved to a separate module then i386/efi/linux.c can be 
-merged to i386/linux.c (I'm also working on this)
--- 
+On Sat, 04 Apr 2009 00:19:46 +0200
+phcoder <phcoder@gmail.com> wrote:
 
-Regards
-Vladimir 'phcoder' Serbinenko
+> > setjmp is required for the switch between rescue mode and normal mode.=
+=20
+>=20
+> It isn't. You can just call the corresponding function. What's wrong=20
+> with such approach?
+
+So you could have something like
+
+-------------
+void grub_main ()
+{
+  //...
+  // Try to start up in normal mode
+  normal ();
+}
+
+void normal ()
+{
+  // do stuff
+  // User asked for rescue mode:
+  rescue ();
+}
+
+void rescue ()
+{
+  // do stuff
+  // User asked for normal mode:
+  normal ();
+}
+-------------
+
+What if you switch back and forth between normal and rescue mode
+many times in a row?  The stack will grow with each call and eventually
+the stack will overflow and Bad Things will happen.
+
+Granted, you'd have to switch many times to overflow the stack, but it
+is a sub-optimal situation.  You could have something like:
+
+-------------
+// In this context, grub_main acts as a dispatcher
+// so that normal and rescue mode can be switched without
+// unbounded growing of the stack.
+
+enum mode { RESCUE, NORMAL };
+
+void
+grub_main ()
+{
+  enum mode next_mode;
+  //...
+
+  // Try to start up in normal mode
+  next_mode =3D NORMAL;
+  while (1)
+  {
+    switch (next_mode)
+    {
+      case RESCUE:
+        next_mode =3D rescue ();
+        break;
+      case NORMAL:
+        next_mode =3D normal ();
+        break;
+      default:
+        // Panic!
+    }
+  }
+}
+
+enum mode
+normal ()
+{
+  // do stuff
+  // User asked for rescue mode:
+  return RESCUE;
+}
+
+enum mode
+rescue ()
+{
+  // do stuff
+  // User asked for normal mode:
+  return NORMAL;
+}
+-------------
+
+
+Now you could also return function pointers instead of using
+switch/case with enum constants, but it's the same concept.  Then
+setjmp is another similar way to do it without implementing a central
+dispatcher like grub_main above.
+
+At least that's how I think of it.
+
+Regards,
+Colin
+
+--Sig_/ziRgyW0h6kIQ.L6AMD8rseJ
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.11 (GNU/Linux)
+
+iEYEARECAAYFAknWlZIACgkQokx8fzcGbYeYRgCgiPBjDWU/W6AE2P4NsPjXX/+Q
+6EoAn0J8rTgi9ZmF2EKNYrkQ/yB4aCKU
+=PibV
+-----END PGP SIGNATURE-----
+
+--Sig_/ziRgyW0h6kIQ.L6AMD8rseJ--
 
 
