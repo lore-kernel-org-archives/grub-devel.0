@@ -1,51 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LpbcP-0002lQ-EY
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 01:07:05 -0400
+	id 1LpbmB-0005oc-7g
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 01:17:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LpbcN-0002lF-1B
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:07:03 -0400
+	id 1Lpbm9-0005mF-45
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:17:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LpbcI-0002kn-AJ
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:07:02 -0400
-Received: from [199.232.76.173] (port=35893 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LpbcI-0002kk-23
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:06:58 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:18518)
+	id 1Lpbm6-0005jf-AB
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:17:07 -0400
+Received: from [199.232.76.173] (port=53840 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lpbm6-0005jR-0K
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:17:06 -0400
+Received: from fg-out-1718.google.com ([72.14.220.156]:14087)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LpbcH-0004Gi-H9
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:06:57 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so747548tia.10
-	for <grub-devel@gnu.org>; Thu, 02 Apr 2009 22:06:55 -0700 (PDT)
+	(envelope-from <florian.idelberger@gmail.com>) id 1Lpbm5-00059P-M7
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 01:17:05 -0400
+Received: by fg-out-1718.google.com with SMTP id 19so434499fgg.7
+	for <grub-devel@gnu.org>; Thu, 02 Apr 2009 22:17:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=fU2UCbHXIw5V66VcRfVZUK+w7qVJMpuZwqJ4d+KKvaQ=;
-	b=d0InfPau0xteWchUyq+frvQXMX3lni7iStGqQ4ik8rqUvaLFMjQ4qn727HvcrJK/zK
-	B8GAdVD78vWMw/rm9xPtVffvsFb1/mZovVw68SOINmV7KGcmcdx+NY1A5wN2lv6O/Cao
-	nKzv3317eN50tQhynvZy/Whck9OSIVhQsZy24=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=D90ZjhIFtKnyx0swUdPOhr2aaJ6QUD0HnDWuxDplDdGZ/xFC9S3zMY7uGIiYTKU66b
-	ajmn4VQkKGsduDh30xDFRW6IR5TUmkJ04XaQbn/afL8xumY+1+daUcCHIYdAr7blAQj3
-	1jBtlXExPDBDfwtiolfkuzXz6G8KVGIm+90kw=
+	bh=8B1RYJ8WA5hrZ8BdS8nXPOSlfF5wgGuHtWqtwQskLeQ=;
+	b=Wo5MtAF2/G28iInywKcCaZbY1I+akymFyhxFgRN/tVNG1CU0xrXEQyZ4IpetMEsI4A
+	zos+pmqDwHmXix4hMs5r560NtQ3LfrphN0yaLQ72cwu5aHQu6TJusC6WzoESSk+wCpbj
+	BA7srayoLxf6P7IkgdCOJkfwj7ONK+OyJSGxI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=ABylOnTqpjnNNr4uKYHkpsdipVj1xjib1dniQ/ytlWDHjqZALxMLuY4d3tmRhMM9cH
+	gviIiZvSYGNPLxQR4X2DDdx9+4xTTjc8HD9FXmKVJZB3rzWQshRBgJWHutIQ70ma2mhD
+	SMYaLZMLyoeRHk4Q89fzue7OnPEymzXxwniPY=
 MIME-Version: 1.0
-Received: by 10.110.42.17 with SMTP id p17mr1128844tip.57.1238735215623; Thu, 
-	02 Apr 2009 22:06:55 -0700 (PDT)
-In-Reply-To: <49D501BD.4040903@gmail.com>
-References: <49D4B4FE.2020806@gmail.com>
-	<ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>
-	<49D4D023.7080902@gmail.com> <1238687734.3375.4.camel@localhost>
-	<49D501BD.4040903@gmail.com>
-Date: Fri, 3 Apr 2009 13:06:55 +0800
-Message-ID: <ca0f59980904022206m7eb8187cyffbd73b1e74cfd55@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Sender: florian.idelberger@gmail.com
+Received: by 10.86.89.20 with SMTP id m20mr656662fgb.71.1238735824296; Thu, 02 
+	Apr 2009 22:17:04 -0700 (PDT)
+In-Reply-To: <49D59588.30205@earthlink.net>
+References: <49D52767.4050603@earthlink.net> <1238710774.10732.16.camel@mj>
+	<49D59588.30205@earthlink.net>
+Date: Fri, 3 Apr 2009 07:17:04 +0200
+X-Google-Sender-Auth: 3f1a959a94b89679
+Message-ID: <acc911d90904022217u3490cdb0g9d3143e08f697ba5@mail.gmail.com>
+From: step21 <flo@terrorpop.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [BUGFIX]
+Subject: Re: Grub2 svn2059
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,19 +59,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2009 05:07:03 -0000
+X-List-Received-Date: Fri, 03 Apr 2009 05:17:09 -0000
 
-On Fri, Apr 3, 2009 at 2:19 AM, phcoder <phcoder@gmail.com> wrote:
-> Is kernel_elf_HEADERS used for anything else than symlist.c and
-> kernel-symlist,lst generation?
+Hey, just a wild guess, but I think boot.mod got dropped and the boot
+command is now included in minicmd.mod
+So maybe your build script needs to be adjusted for that, to copy that
+one to the right place? Not familiar with grub2 booting on i386/bios
+though anymore, so just a guess.
 
-Hi,
-
-I believe that kernel_elf_HEADERS is only used for symlist.c, so you
-should be able to remove the second kernel_elf_HEADERS and still
-compile properly.
-
--- 
-Bean
+On Fri, Apr 3, 2009 at 6:50 AM, BandiPat <magicpage91@earthlink.net> wrote:
+> Pavel Roskin wrote:
+>
+>>> What happened?
+>>
+>> GRUB cannot find some module, probably "minicmd". =A0Please post the
+>> output of "ls" and "set". =A0Perhaps "prefix" points to an undetected
+>> device.
+>
+> =3D=3D=3D=3D=3D=3D=3D
+> Just recompiled Grub2-svn2059 with some changes, I thought might have bee=
+n
+> causing my particular problem, but it still will not work. =A0Here are th=
+e
+> results of the above question.
+>
+> ls
+> (hd0) (hd0,1) (hd0,2) (hd0,3) (hd0,4) (fd0)
+>
+> set
+> root=3Dhd0,2
+>
+> lsmod
+> pc =A0 1
+> ext2 =A01 =A0 =A0 =A0 =A0fshelp
+> fshelp 2
+> biosdisk =A01
+>
+> Hope that helps. =A0Need any further info, hardware, etc. please let me k=
+now.
+>
+> Pat
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
