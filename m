@@ -1,54 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lq0vF-0003V1-Ds
-	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 04:08:13 -0400
+	id 1Lq24Q-0005jg-Fg
+	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 05:21:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lq0vC-0003UC-3t
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 04:08:10 -0400
+	id 1Lq24M-0005hh-W8
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:21:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lq0v7-0003TT-3L
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 04:08:09 -0400
-Received: from [199.232.76.173] (port=56005 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq0v6-0003TO-TG
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 04:08:04 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:34744)
+	id 1Lq24M-0005hG-4K
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:21:42 -0400
+Received: from [199.232.76.173] (port=35182 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq24L-0005h9-TU
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:21:41 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:14751)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lq0v6-0003Wz-AO
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 04:08:04 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1177828tia.10
-	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 01:08:02 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Lq24L-0004ss-Cp
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:21:41 -0400
+Received: by fg-out-1718.google.com with SMTP id 19so576479fgg.7
+	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 02:21:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=GVjkB+2P6E65uiQUFesV1cw9dcPzh4bi001VE6gylao=;
-	b=lpC7ef6oT21RXkWZKV7bPVFZHQQ85cTxxpY7J25PUXwX1Y6Rg7kj8IGxnAsKk3BAw4
-	2auSb51JC9kK9IQWXtIxVN191QP7Cv0mE9t1Tf0B8+SPrs+pm3XiGLpqdGcijflvmfF7
-	Z6i2l3uVcJ0TYGGNiua84ejoixvlXEFQNIWho=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=ku35+/4rF1wjl+j6PNihkja+5VBM84U8oJtblVcCN8gM4uxiSTOEe4HXtjaj5bJSro
-	TitZx6ztbsdAQBqcmqKrDwSH81L4cKxqJ9tn6xHYvh/GM19N70413G8PX1tOiQB8C4Zt
-	fWjq7B7J4KkjqQXpMMrnxcByVegK6Y4Jt1S+Y=
+	bh=w8QEDbh6JAJ49ibGAkjmOHumSrKTz25/EH2JAah3pZ0=;
+	b=KuoHXXEGF9kDX2UU1JBfyMqzcdRWa5WXJk85q8D7gZHSML2fjaXLkI9Npz8vOtUCo0
+	+H01+SQK01TnGVGVFRgcl2w2vjYpm5Swas+gVL5slLMEXyg9RhCIMDccjUB0x9bLWxxp
+	Yey2oRFas6/PU8Jq2bRKyRuxkHhcFYOh88Ekc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=SmSjk5irx4yI1bvGbVfQjD7yPmLsHEIEZkxwT7b8bdkgaUtSLjc6Mk4D8xYh6GKrTP
+	tTE4epc3y2FuGikYXM9clclT5kevg9iMm5ichTi51m3MdW+w0p0dL9Ykg0wKyrAvbmpb
+	LXrZyjhK/F85C+BWMlH0sFLSxSJB7cXvmuXHY=
+Received: by 10.86.1.1 with SMTP id 1mr1652404fga.0.1238836900341;
+	Sat, 04 Apr 2009 02:21:40 -0700 (PDT)
+Received: from ?192.168.1.2? (5-181.3-85.cust.bluewin.ch [85.3.181.5])
+	by mx.google.com with ESMTPS id e11sm4790298fga.15.2009.04.04.02.21.39
+	(version=SSLv3 cipher=RC4-MD5); Sat, 04 Apr 2009 02:21:39 -0700 (PDT)
+Message-ID: <49D726A4.9040207@gmail.com>
+Date: Sat, 04 Apr 2009 11:21:40 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.110.95.3 with SMTP id s3mr3075006tib.18.1238832482073; Sat, 04 
-	Apr 2009 01:08:02 -0700 (PDT)
-In-Reply-To: <ca0f59980903260921n37e73a65g56a0f2f32d7cc265@mail.gmail.com>
-References: <ca0f59980903210338t7e479dhf2ce69207c450c62@mail.gmail.com>
-	<48f46e890903240716x4aec7666i6c256865934dee6e@mail.gmail.com>
-	<ca0f59980903250842h658bde1ei15ae90de2c18193c@mail.gmail.com>
-	<ca0f59980903252356h38e34110tfb67603ee42a69bf@mail.gmail.com>
-	<acc911d90903260909v32628808q2ca057e520050d3@mail.gmail.com>
-	<ca0f59980903260921n37e73a65g56a0f2f32d7cc265@mail.gmail.com>
-Date: Sat, 4 Apr 2009 16:08:02 +0800
-Message-ID: <ca0f59980904040108m19672aa2w858eec954ad7c8ac@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <49AAB6E6.2080805@gmail.com> <20090313191030.GB17068@thorin>
+	<49BC4D2C.7010804@gmail.com>
+In-Reply-To: <49BC4D2C.7010804@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New frame buffer detection algorithm and loadrom
-	command for efi platform
+Subject: Re: [PATCH] FAT, UFS and mtime
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,29 +60,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Apr 2009 08:08:11 -0000
+X-List-Received-Date: Sat, 04 Apr 2009 09:21:43 -0000
 
-On Fri, Mar 27, 2009 at 12:21 AM, Bean <bean123ch@gmail.com> wrote:
-> On Fri, Mar 27, 2009 at 12:09 AM, step21 <flo@terrorpop.de> wrote:
->> hi,
->> why did you scrap ivt.bin loading ... seems much more complicated now.
->> I'm not sure if I remeber right, but I think ivt.bin worked best for me ...
->
-> Hi,
->
-> The latest patch support loading file again, but only int10.bin, not
-> the whole ivt. In fact, I add a shell script grub-dumpbios that does
-> the job:
->
-> sudo grub-dumpbios -o /boot/
->
-> It would then save vbios.bin and int10.bin to /boot/ directory, in grub2:
->
-> loadbios /boot/vbios.bin /boot/int10.bin
+Can someone review this patch?
+phcoder wrote:
+> mtime part
+> 2009-03-15  Vladimir Serbinenko  <phcoder@gmail.com>
+> 
+>     Support for mtime and further expandability of dir command
+> 
+>     * include/grub/lib/datetime.h: moved to ...
+>     * include/grub/datetime.h: ... moved here and added
+>     declaration of grub_unixtime2datetime. All users updated
+>     * include/grub/fs.h: new syntax for dir and mtime functionin
+>     struct grub_fs
+>     * include/grub/fshelp.h: new declarations of GRUB_FSHELP_TYPE_MASK
+>     and GRUB_FSHELP_FLAGS_MASK
+>     * commands/ls.c (grub_ls_list_files): Write mtime in long format
+>     * fs/ext2.c (grub_ext2_dir): use new dir syntax and supply mtime
+>     (grub_ext2_mtime): new function
+>     * fs/hfsplus.c (grub_hfsplus_dir): use new dir syntax and supply mtime
+>     (grub_hfsplus_mtime): new function
+>     * fs/ufs.c (GRUB_UFS_ATTR_TYPE): new definition
+>     (GRUB_UFS_ATTR_FILE): likewise
+>     (GRUB_UFS_ATTR_LNK): likewise
+>     (struct grub_ufs_sblock): new fields mtime
+>     (grub_ufs_read_inode): new parameter to read inode to a separate buffer
+>     all users updated
+>     (grub_ufs_dir): mtime support
+>     (grub_ufs_mtime): new function
+>     * fs/affs.c (grub_affs_dir): use new dir syntax
+>     * fs/afs.c (grub_afs_dir): likewise
+>     * fs/cpio.c (grub_cpio_dir): likewise
+>     * fs/fat.c (grub_fat_find_dir): likewise
+>     * fs/hfs.c (grub_hfs_dir): likewise
+>     * fs/iso9660.c (grub_iso9660_dir): likewise
+>     * fs/jfs.c (grub_jfs_dir): likewise
+>     * fs/minix.c (grub_minix_dir): likewise
+>     * fs/ntfs.c (grub_ntfs_dir): likewise
+>     * fs/reiserfs.c (grub_reiserfs_dir): likewise
+>     * fs/sfs.c (grub_sfs_dir): likewise
+>     * fs/xfs.c (grub_xfs_dir): likewise
+>     * util/hostfs.c (grub_hostfs_dir): likewise
+>     * lib/datetime.c: moved to ...
+>     * normal/datetime.c: ... moved here
+>     (grub_unixtime2datetime): new function
+>     * kern/rescue.c (grub_rescue_print_files): use new dir syntax
+>     * normal/completition.c (iterate_dir): use new dir syntax
+>     * normal/misc.c (grub_normal_print_device_info): tell the
+>     last modification time of a volume
+>     * kern/fs.c (grub_fs_probe): updated dummy function to use new syntax
+>     * conf/i386-coreboot.rmk: added normal/datetime.c to grub-emu
+>     and normal.mod. Removed lib/datetime.c from datetime.mod
+>     * conf/i386-efi.rmk: likewise
+>     * conf/i386-ieee1275.rmk: likewise   
+>     * conf/i386-pc.rmk: likewise
+>     * conf/powerpc-ieee1275.rmk: likewise
+>     * conf/sparc64-ieee1275.rmk: likewise   
+>     * conf/x86_64-efi.rmk: likewise   
+>     
+> 
+> Robert Millan wrote:
+>> On Sun, Mar 01, 2009 at 05:25:10PM +0100, phcoder wrote:
+>>> Hello all. It seems that gcc has trouble with -m32 when structure is  
+>>> passed as argument. So I replaced that part by a pointer. Also I 
+>>> made  some improvements to ufs code to support solaris branch of ufs. 
+>>> I tested  it also with freebsd and netbsd's branch and it works fine 
+>>> on it too.
+>>> As my 3 FS patches: mtime, FAT and UFS are interdependent I submit a  
+>>> patch with all 3 features. If it's really necessary I can split them 
+>>> but  it requires a lot of unnecessary work
+>>
+>> Please do.  It is definitely confusing to review patches that merge
+>> unrelated things.
+>>
+>> Also, please don't include the changelog entry in your patch, since those
+>> break too easily.  Just paste it at the top of your mail.
+>>
+> 
+> 
 
-Committed.
 
 -- 
-Bean
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
