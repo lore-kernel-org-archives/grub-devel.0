@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lq25N-00067P-6b
-	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 05:22:45 -0400
+	id 1Lq2D3-0008RQ-QP
+	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 05:30:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lq25J-00066b-IF
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:22:41 -0400
+	id 1Lq2D2-0008RJ-5F
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:30:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lq25I-00066A-TA
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:22:41 -0400
-Received: from [199.232.76.173] (port=35200 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq25I-000662-7y
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:22:40 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:61963)
+	id 1Lq2Cz-0008R5-Ej
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:30:38 -0400
+Received: from [199.232.76.173] (port=57505 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq2Cz-0008R2-7I
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:30:37 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:43161 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lq25H-0004zs-QV
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:22:40 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so576525fgg.7
-	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 02:22:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=yfnYjXKP/JBKawbqopHkBNIpO0nHz1M/diYTqKoKmMw=;
-	b=hf/Bxxp2hRLKc7jjMvKHQHcWbXMcndzuRshRA+jcAmRYts70b0plZ5s6NgfzleGxUP
-	O5y1XKJJ7zM2mGrNhhDXerAtmOKjC0xRXAtVuj1T0nA4BmOq6QC/9UAolgaQ/Lszoqfw
-	mUNnLlShvq/5lJdl/g4gx5bMtyQSD09h7X02k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=hz+8psaCIMkCgvGJjMyDJFJeDULlEzFrhvM8pfrSGP3QHhFF7ACqssxc8/K+iUQoM4
-	3UN7UvWh08kXWCu+3Ub8TYPFMqcB1r3fIzdiCXWItPys3joAanlW0KEbZ9uFr5DLPmOP
-	AyPzuevsjvFAIsBPe+7IvBwgAZuU8tDmUshSE=
-Received: by 10.86.78.13 with SMTP id a13mr1650904fgb.10.1238836958785;
-	Sat, 04 Apr 2009 02:22:38 -0700 (PDT)
-Received: from ?192.168.1.2? (5-181.3-85.cust.bluewin.ch [85.3.181.5])
-	by mx.google.com with ESMTPS id d6sm4757356fga.17.2009.04.04.02.22.38
-	(version=SSLv3 cipher=RC4-MD5); Sat, 04 Apr 2009 02:22:38 -0700 (PDT)
-Message-ID: <49D726DF.4010601@gmail.com>
-Date: Sat, 04 Apr 2009 11:22:39 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1Lq2Cy-0006En-IH
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 05:30:37 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 4AA573D9F2
+	for <grub-devel@gnu.org>; Sat,  4 Apr 2009 11:30:29 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49AEEF72.5050000@gmail.com> <49B6A727.7090201@gmail.com>
-	<49C3EF85.5080908@gmail.com>
-In-Reply-To: <49C3EF85.5080908@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Sat, 4 Apr 2009 18:30:26 +0900
+User-Agent: KMail/1.9.10
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] parttool
+Content-Disposition: inline
+Message-Id: <200904041830.27016.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: no commit allowed under discussion
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,27 +42,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Apr 2009 09:22:43 -0000
+X-List-Received-Date: Sat, 04 Apr 2009 09:30:40 -0000
 
-Can someone review this patch?
-phcoder wrote:
-> Update
-> phcoder wrote:
->> Sorry I forgot include/grub/parttool.h
->>
->> phcoder wrote:
->>> Hello here is the implementation of parttool with the syntax I 
->>> proposed earlier and equivalent of parttype, makeactive and hide/unhide
->>>
->>
->>
-> 
-> 
+I've undone r2063, since we're still discussing how to / not to split modules. 
+Bean, you must respect teamwork. If you are unable to follow such a 
+fundamental rule, I will have to disable your permission.
 
-
--- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
+Regards,
+Okuji
 
 
