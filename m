@@ -1,54 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lq51B-0003be-GM
-	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:37 -0400
+	id 1Lq5Kl-0005lC-2A
+	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lq519-0003aP-TC
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:35 -0400
+	id 1Lq5Ki-0005kw-QO
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lq515-0003WB-28
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:35 -0400
-Received: from [199.232.76.173] (port=50905 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq514-0003Vz-Nk
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:30 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:52022)
+	id 1Lq5Kd-0005kk-Ce
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:47 -0400
+Received: from [199.232.76.173] (port=42220 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq5Kd-0005kh-7m
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:43 -0400
+Received: from elasmtp-dupuy.atl.sa.earthlink.net ([209.86.89.62]:40005)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lq514-0003J6-7M
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:30 -0400
-Received: by fxm10 with SMTP id 10so1353862fxm.42
-	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=5u1WZAys0VFWAJt5irHUam9TqchvFBh+6ds/Tk2xS9c=;
-	b=mClN5m+vLyfEQ/I6dz4EipkSpFT6ktDIOYKGQC8sdABIsFQa0Gijya8hL/GaiuXABZ
-	TbpMa9OIm8o20AYn1E8DViZ9kjH3VsztX13QXZV1mTEw1E+TJs9S2e0D8S1CBNfvRHu9
-	b2bXYXoHjosjMLdZF0W+d6qprBBnkzfX/M6YE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=lJXtEIEVybHQXuYmnbkNphUm4Gm+ZkgR656hbxBq4jHuxxdTbnrZqcEXCF3TZST8R6
-	1ePoDUq/uXJbeeqNv4djgy/xZTn+WzbuqXtjmXxaPDf4zWSyueemJ2FAo/zOlRJKonEJ
-	y4L0tx6uHYIwIQOawMqFuwQGVi3jHTKmyYYSg=
-Received: by 10.86.61.13 with SMTP id j13mr1561053fga.65.1238848229327;
-	Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
-Received: from ?192.168.1.2? (5-181.3-85.cust.bluewin.ch [85.3.181.5])
-	by mx.google.com with ESMTPS id e20sm10047664fga.19.2009.04.04.05.30.28
-	(version=SSLv3 cipher=RC4-MD5); Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
-Message-ID: <49D752E6.2010700@gmail.com>
-Date: Sat, 04 Apr 2009 14:30:30 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	(envelope-from <magicpage91@earthlink.net>) id 1Lq5Kc-0005t9-R0
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:42 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-dupuy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1Lq5Kc-00078H-BE
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:50:42 -0400
+Message-ID: <49D757A1.4080808@earthlink.net>
+Date: Sat, 04 Apr 2009 08:50:41 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49D4B4FE.2020806@gmail.com>	<ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>	<49D4D023.7080902@gmail.com>
-	<1238687734.3375.4.camel@localhost>
-	<49D501BD.4040903@gmail.com> <49D621C5.10702@gmail.com>
-In-Reply-To: <49D621C5.10702@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+References: <49D52767.4050603@earthlink.net>	<200904040344.52848.okuji@enbug.org>	<49D65D3A.6040805@earthlink.net>	<200904040412.43072.okuji@enbug.org>	<49D6C15E.1010000@earthlink.net>
+	<49D73C0D.5080504@gmail.com>
+In-Reply-To: <49D73C0D.5080504@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [BUGFIX]
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48586470b44e79c18eca9edc4cd44ad8573396037c9e1b016b350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Grub2 svn2059
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,47 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Apr 2009 12:30:36 -0000
-
-Commited
+X-List-Received-Date: Sat, 04 Apr 2009 12:50:49 -0000
 
 phcoder wrote:
-> rgrep revealed no use for the second kernel_elf_HEADERS, so I propose to 
-> remove it altogether
-> Is everybody comfortable with this patch? If I hear no oppositions in 
-> couple of days I'll commit it.
-> phcoder wrote:
->> Is kernel_elf_HEADERS used for anything else than symlist.c and 
->> kernel-symlist,lst generation?
->> Manoel Rebelo Abranches wrote:
->>> symlist.c is generated by  gensymlist.sh script so only the patch for
->>> conf/powerpc-ieee1275.rmk is really necessary.
->>>
->>> On Thu, 2009-04-02 at 16:48 +0200, phcoder wrote:
->>>> Bean wrote:
->>>>> On Thu, Apr 2, 2009 at 8:52 PM, phcoder <phcoder@gmail.com> wrote:
->>>>>> Hello symbols from command.h aren't exported correctly. Here's a 
->>>>>> bugfix. It
->>>>>> compiles with it but I haven't checked yet if compiled binary 
->>>>>> works. Can
->>>>>> someone familiar with build system have a look at this?
->>>>> Hi,
->>>>>
->>>>> It's a little wired, why would powerpc-ieee1275.rmk has two
->>>>> kernel_elf_HEADERS in the first place ?
->>>>>
->>>> I have no idea, I was hoping that someone more familiar with build 
->>>> system could tell me why it's done so
->>>>
->>
->>
-> 
-> 
 
+> Have you re-run grub-setup?
+> 
+------
+No, I've never run grub-setup after an install, only grub-install & 
+grub-mkconfig.  What will that program do?  I tried to read the man 
+page, but it gave me an error.
+
+Pat
 
 -- 
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
 
-Regards
-Vladimir 'phcoder' Serbinenko
+
 
 
