@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lq3Uq-0004uE-1t
-	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 06:53:08 -0400
+	id 1Lq51B-0003be-GM
+	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lq3Un-0004s1-VD
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 06:53:06 -0400
+	id 1Lq519-0003aP-TC
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lq3Ul-0004qt-Pk
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 06:53:04 -0400
-Received: from [199.232.76.173] (port=56742 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq3Uk-0004qh-Jk
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 06:53:02 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:26786)
+	id 1Lq515-0003WB-28
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:35 -0400
+Received: from [199.232.76.173] (port=50905 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lq514-0003Vz-Nk
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:30 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:52022)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lq3Uk-0001sH-18
-	for grub-devel@gnu.org; Sat, 04 Apr 2009 06:53:02 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so582316fgg.7
-	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 03:53:00 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Lq514-0003J6-7M
+	for grub-devel@gnu.org; Sat, 04 Apr 2009 08:30:30 -0400
+Received: by fxm10 with SMTP id 10so1353862fxm.42
+	for <grub-devel@gnu.org>; Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=cf2JHdwt3SNRS4GI7AyfClAVdmKdsAGSWC9tShd+cN0=;
-	b=gxcZ0TZY/En+UtiJVXAKDtojczF14ESTOwNKfzKtMXeWnro0ISWwGQXnwziz+hcFj5
-	3B3Xo8Z+QChH/VVe/HtFi08mZyYqKECk0ggocAivzFsu8sttXcOGx2zRp7x1UzG+toUs
-	mhyOLuu1BEPro/bc7mSOoGu1W+L3bRYle7pHk=
+	bh=5u1WZAys0VFWAJt5irHUam9TqchvFBh+6ds/Tk2xS9c=;
+	b=mClN5m+vLyfEQ/I6dz4EipkSpFT6ktDIOYKGQC8sdABIsFQa0Gijya8hL/GaiuXABZ
+	TbpMa9OIm8o20AYn1E8DViZ9kjH3VsztX13QXZV1mTEw1E+TJs9S2e0D8S1CBNfvRHu9
+	b2bXYXoHjosjMLdZF0W+d6qprBBnkzfX/M6YE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=HYM9m9x67r+tPHylzqpBJr3nFEvnCJknS8BuBUWjsmRwybrmpSxNirjt0J5RwZNdO8
-	yOXuD90eiT32Ag+1SY0SMWuMpRUwLX+xrEZozFsYRyaUhL0JS9gDGlO3aX6Ot4+aME1q
-	JN9bjML5mIWPtXnbIoYvdDlnoYhQFqhFoY2F0=
-Received: by 10.86.27.19 with SMTP id a19mr1660200fga.29.1238842380616;
-	Sat, 04 Apr 2009 03:53:00 -0700 (PDT)
+	b=lJXtEIEVybHQXuYmnbkNphUm4Gm+ZkgR656hbxBq4jHuxxdTbnrZqcEXCF3TZST8R6
+	1ePoDUq/uXJbeeqNv4djgy/xZTn+WzbuqXtjmXxaPDf4zWSyueemJ2FAo/zOlRJKonEJ
+	y4L0tx6uHYIwIQOawMqFuwQGVi3jHTKmyYYSg=
+Received: by 10.86.61.13 with SMTP id j13mr1561053fga.65.1238848229327;
+	Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
 Received: from ?192.168.1.2? (5-181.3-85.cust.bluewin.ch [85.3.181.5])
-	by mx.google.com with ESMTPS id 3sm4832820fge.29.2009.04.04.03.53.00
-	(version=SSLv3 cipher=RC4-MD5); Sat, 04 Apr 2009 03:53:00 -0700 (PDT)
-Message-ID: <49D73C0D.5080504@gmail.com>
-Date: Sat, 04 Apr 2009 12:53:01 +0200
+	by mx.google.com with ESMTPS id e20sm10047664fga.19.2009.04.04.05.30.28
+	(version=SSLv3 cipher=RC4-MD5); Sat, 04 Apr 2009 05:30:29 -0700 (PDT)
+Message-ID: <49D752E6.2010700@gmail.com>
+Date: Sat, 04 Apr 2009 14:30:30 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49D52767.4050603@earthlink.net>	<200904040344.52848.okuji@enbug.org>	<49D65D3A.6040805@earthlink.net>	<200904040412.43072.okuji@enbug.org>
-	<49D6C15E.1010000@earthlink.net>
-In-Reply-To: <49D6C15E.1010000@earthlink.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <49D4B4FE.2020806@gmail.com>	<ca0f59980904020745o1fb60ba8x845f4591fea598bd@mail.gmail.com>	<49D4D023.7080902@gmail.com>
+	<1238687734.3375.4.camel@localhost>
+	<49D501BD.4040903@gmail.com> <49D621C5.10702@gmail.com>
+In-Reply-To: <49D621C5.10702@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub2 svn2059
+Subject: Re: [BUGFIX]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,49 +61,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Apr 2009 10:53:06 -0000
+X-List-Received-Date: Sat, 04 Apr 2009 12:30:36 -0000
 
-BandiPat wrote:
-> Yoshinori K. Okuji wrote:
->> On Saturday 04 April 2009 04:02:18 BandiPat wrote:
->>> Yoshinori K. Okuji wrote:
->>>> On Friday 03 April 2009 14:17:04 step21 wrote:
->>>>> Hey, just a wild guess, but I think boot.mod got dropped and the boot
->>>>> command is now included in minicmd.mod
->>>> Yes, it seems so. And, it is a mistake that boot and some other 
->>>> commands
->>>> are not built into the kernel. We must reduce modules, and let them 
->>>> back
->>>> to the kernel.
+Commited
+
+phcoder wrote:
+> rgrep revealed no use for the second kernel_elf_HEADERS, so I propose to 
+> remove it altogether
+> Is everybody comfortable with this patch? If I hear no oppositions in 
+> couple of days I'll commit it.
+> phcoder wrote:
+>> Is kernel_elf_HEADERS used for anything else than symlist.c and 
+>> kernel-symlist,lst generation?
+>> Manoel Rebelo Abranches wrote:
+>>> symlist.c is generated by  gensymlist.sh script so only the patch for
+>>> conf/powerpc-ieee1275.rmk is really necessary.
+>>>
+>>> On Thu, 2009-04-02 at 16:48 +0200, phcoder wrote:
+>>>> Bean wrote:
+>>>>> On Thu, Apr 2, 2009 at 8:52 PM, phcoder <phcoder@gmail.com> wrote:
+>>>>>> Hello symbols from command.h aren't exported correctly. Here's a 
+>>>>>> bugfix. It
+>>>>>> compiles with it but I haven't checked yet if compiled binary 
+>>>>>> works. Can
+>>>>>> someone familiar with build system have a look at this?
+>>>>> Hi,
+>>>>>
+>>>>> It's a little wired, why would powerpc-ieee1275.rmk has two
+>>>>> kernel_elf_HEADERS in the first place ?
+>>>>>
+>>>> I have no idea, I was hoping that someone more familiar with build 
+>>>> system could tell me why it's done so
 >>>>
->>>> Regards,
->>>> Okuji
->>> -----------
->>> In the meantime, how do we get the new svn to work then?  Is there some
->>> trick or something in the compile we need to do?  Presently I'm using
->>> svn2031 successfully.
 >>
->> I guess you just have some outdated files. As "make" depends on 
->> timestamps, checking out from any kind of version control system can 
->> confuse "make". Try "make clean all".
 >>
->> Regards,
->> Okuji
-> -------------
-> No, no outdated files.  I download svn fresh and build from the fresh 
-> download.  I build a package for Zenwalk, so it's easily installed or 
-> removed.  There is never any need to "make clean all" due to the fact 
-> I'm not using the same unarchived directory.
 > 
-> I normally remove grub from the system before installing the new, so 
-> that no old files are left behind.  From what I can see from testing, 
-> there is a bug in 2059.  What that is, I'm afraid I don't know, but am 
-> hoping you guys will clear it up soon.
 > 
-> thanks,
-> Pat
-> 
-Have you re-run grub-setup?
+
 
 -- 
 
