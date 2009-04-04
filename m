@@ -1,48 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LpsPZ-0002C7-03
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:57 -0400
+	id 1Lpv0O-0004pD-Fd
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2009 21:49:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LpsPW-0002BW-Se
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:54 -0400
+	id 1Lpv0L-0004o3-Sm
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 21:49:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LpsPS-0002AU-7X
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:54 -0400
-Received: from [199.232.76.173] (port=43647 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LpsPS-0002AR-18
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:50 -0400
-Received: from gateway09.websitewelcome.com ([67.18.14.9]:59983)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LpsPR-0006Ug-EC
-	for grub-devel@gnu.org; Fri, 03 Apr 2009 19:02:49 -0400
-Received: (qmail 17714 invoked from network); 3 Apr 2009 23:03:57 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway09.websitewelcome.com with SMTP; 3 Apr 2009 23:03:57 -0000
-Received: from [65.61.115.34] (port=40881 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LpsPO-0001wN-LQ; Fri, 03 Apr 2009 18:02:47 -0500
-Date: Fri, 3 Apr 2009 16:02:40 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090403160240.189e35cf@gibibit.com>
-In-Reply-To: <49D68B82.2080001@gmail.com>
-References: <ca0f59980903301041w3348c1bfw28403535258a4116@mail.gmail.com>
-	<200904040340.33570.okuji@enbug.org>
-	<ca0f59980904031249u15d82fc5mbe8b7e39d5d48cbf@mail.gmail.com>
-	<200904040512.15522.okuji@enbug.org> <49D68B82.2080001@gmail.com>
-X-Mailer: Claws Mail 3.7.1 (GTK+ 2.14.7; i686-pc-linux-gnu)
+	id 1Lpv0H-0004nc-LD
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 21:49:05 -0400
+Received: from [199.232.76.173] (port=47800 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lpv0H-0004nZ-H9
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 21:49:01 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:18465)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Lpv0H-00026r-0z
+	for grub-devel@gnu.org; Fri, 03 Apr 2009 21:49:01 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 03 Apr 2009 21:49:00 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id C274334C6D
+	for <grub-devel@gnu.org>; Fri,  3 Apr 2009 21:49:59 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Date: Fri, 03 Apr 2009 21:48:58 -0400
+Message-Id: <1238809738.30480.68.camel@mj>
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/ziRgyW0h6kIQ.L6AMD8rseJ";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: phcoder@gmail.com
-Subject: Re: [PATCH] Split of normal mode (version 2)
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: New linux loader doesn't like vga=1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,124 +43,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2009 23:02:55 -0000
+X-List-Received-Date: Sat, 04 Apr 2009 01:49:06 -0000
 
---Sig_/ziRgyW0h6kIQ.L6AMD8rseJ
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Hello!
 
-On Sat, 04 Apr 2009 00:19:46 +0200
-phcoder <phcoder@gmail.com> wrote:
+One of my test systems uses "vga=1" on the command line, which enables
+80x50 text mode.  After updating GRUB, I don't have that option anymore.
+I'm using text mode GRUB, and I would prefer not to be forced to use
+gfxterm.
 
-> > setjmp is required for the switch between rescue mode and normal mode.=
-=20
->=20
-> It isn't. You can just call the corresponding function. What's wrong=20
-> with such approach?
+If I add vga=1 to the kernel command line, I get:
 
-So you could have something like
+Unable to initialize requested video mode (vga=0x1)
+error: Can't locate valid adapter for mode
 
--------------
-void grub_main ()
-{
-  //...
-  // Try to start up in normal mode
-  normal ();
-}
+If I use "vga=ask", I get:
 
-void normal ()
-{
-  // do stuff
-  // User asked for rescue mode:
-  rescue ();
-}
+error: You need to load the kernel first.
 
-void rescue ()
-{
-  // do stuff
-  // User asked for normal mode:
-  normal ();
-}
--------------
+Totally unhelpful.  But if I even the entry to remove "vga=1" after
+having tried to boot with it, I get the same message as with it!  I
+believe grub_cmd_linux() should initialize the vid_mode variable every
+time, whether "vga=" is found or not.
 
-What if you switch back and forth between normal and rescue mode
-many times in a row?  The stack will grow with each call and eventually
-the stack will overflow and Bad Things will happen.
+And if I try "vga=ask" and remove it, the system reboots.  No idea why.
+I add those options at the end of the Linux command line.
 
-Granted, you'd have to switch many times to overflow the stack, but it
-is a sub-optimal situation.  You could have something like:
+In my opinion, GRUB should keep kernel options alone unless
 
--------------
-// In this context, grub_main acts as a dispatcher
-// so that normal and rescue mode can be switched without
-// unbounded growing of the stack.
+1) GRUB knows exactly what is requested
+2) GRUB can actually do something useful
 
-enum mode { RESCUE, NORMAL };
+In case of "vga=ask", GRUB doesn't know the option and it cannot help
+because it's in the text mode.
 
-void
-grub_main ()
-{
-  enum mode next_mode;
-  //...
-
-  // Try to start up in normal mode
-  next_mode =3D NORMAL;
-  while (1)
-  {
-    switch (next_mode)
-    {
-      case RESCUE:
-        next_mode =3D rescue ();
-        break;
-      case NORMAL:
-        next_mode =3D normal ();
-        break;
-      default:
-        // Panic!
-    }
-  }
-}
-
-enum mode
-normal ()
-{
-  // do stuff
-  // User asked for rescue mode:
-  return RESCUE;
-}
-
-enum mode
-rescue ()
-{
-  // do stuff
-  // User asked for normal mode:
-  return NORMAL;
-}
--------------
-
-
-Now you could also return function pointers instead of using
-switch/case with enum constants, but it's the same concept.  Then
-setjmp is another similar way to do it without implementing a central
-dispatcher like grub_main above.
-
-At least that's how I think of it.
-
+-- 
 Regards,
-Colin
-
---Sig_/ziRgyW0h6kIQ.L6AMD8rseJ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.11 (GNU/Linux)
-
-iEYEARECAAYFAknWlZIACgkQokx8fzcGbYeYRgCgiPBjDWU/W6AE2P4NsPjXX/+Q
-6EoAn0J8rTgi9ZmF2EKNYrkQ/yB4aCKU
-=PibV
------END PGP SIGNATURE-----
-
---Sig_/ziRgyW0h6kIQ.L6AMD8rseJ--
+Pavel Roskin
 
 
