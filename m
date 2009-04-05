@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LqTsN-0007dk-6A
-	for mharc-grub-devel@gnu.org; Sun, 05 Apr 2009 11:03:11 -0400
+	id 1LqU86-0004iQ-Gr
+	for mharc-grub-devel@gnu.org; Sun, 05 Apr 2009 11:19:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LqTsK-0007de-RZ
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:03:08 -0400
+	id 1LqU84-0004gt-Cb
+	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:19:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LqTsF-0007dS-CA
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:03:07 -0400
-Received: from [199.232.76.173] (port=40955 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LqTsF-0007dP-7W
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:03:03 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:49098)
+	id 1LqU7z-0004f7-Pl
+	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:19:24 -0400
+Received: from [199.232.76.173] (port=41704 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LqU7z-0004f4-Nj
+	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:19:19 -0400
+Received: from fg-out-1718.google.com ([72.14.220.156]:6502)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LqTsE-0003oK-8q
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:03:02 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1468123tia.10
-	for <grub-devel@gnu.org>; Sun, 05 Apr 2009 08:02:59 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LqU7z-0005Jt-93
+	for grub-devel@gnu.org; Sun, 05 Apr 2009 11:19:19 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so127775fgb.7
+	for <grub-devel@gnu.org>; Sun, 05 Apr 2009 08:19:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=j6G83uIJWQFF572OVDb+DjaX6+1iKP8u6/XLfnZdjrI=;
-	b=cyDmUvkEz7Wkh79MWgghuliJgHQuq9XVj2+sXACfR2c3M5jWm/kolZEtZcS4CLHfIy
-	0+5phPZV1Mp2zvfW0zXKygXy5Yl91IrwL/+JllJHbBlDvw/jd231CEGNVgdUj0rV5yA2
-	kKBIXDLT2pOFqJOt2MSVk9CH+Cj4mx6pijGNs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=hghyqqTZdrzOdGyHnQDhRWwfG9OKeYUylZJlMcj+YGS8J1HHijaPT1U5+oTw6Bhn51
-	57/TAbOVafDiGSvyo9QhpJ5wlcbcQwnWrIwUKl+fCWHgpsrFQD1MzOXxo91hsSOXELbF
-	wWqpabQ+Lr2f3e0ut/ZqrE7/o39fNvvymN2rU=
+	bh=jog3oV24i0HziAJJlCCswwSYfBzz5ZpZeraVw2GxFd8=;
+	b=uedX6/yb7nI1cc7XgJtbz6fYQuOk0KpFffBW/6dK0gHiobBmm83HJi30ukIz1NM6aC
+	IYGVwz/sdkHYWlf7ZjFKWRoG6tRF0Gewayolih8xcICERm+PDCoKk/u57xb5Mrcq3JX7
+	NNHYZgVUPJtkN+UloB4Ra3yKyiQSO5PzTRSdA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=jYQw177HW6eIAjtMquEVT/LIec8kfnPdWR7YOo2qs3ZcPrvqjl1kh2/p1aurc3iyXy
+	eVnYG5VdYoeXOVQ6MFTEQskdnfQqqu2y7y9rpOmIO38vP7d5+vC3Ty2Cm8eB1mMEJXwg
+	IdQdnqXt2n7URZjEpJNV444VVmF5aho8Yc6zo=
+Received: by 10.86.95.20 with SMTP id s20mr2366291fgb.77.1238944758164;
+	Sun, 05 Apr 2009 08:19:18 -0700 (PDT)
+Received: from ?192.168.1.25? (240-88.62-81.cust.bluewin.ch [81.62.88.240])
+	by mx.google.com with ESMTPS id d4sm5995465fga.18.2009.04.05.08.19.17
+	(version=SSLv3 cipher=RC4-MD5); Sun, 05 Apr 2009 08:19:17 -0700 (PDT)
+Message-ID: <49D8CBF7.2000705@gmail.com>
+Date: Sun, 05 Apr 2009 17:19:19 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.110.63.6 with SMTP id l6mr4998524tia.12.1238943779118; Sun, 05 
-	Apr 2009 08:02:59 -0700 (PDT)
-In-Reply-To: <200904052333.02794.okuji@enbug.org>
-References: <ca0f59980903301041w3348c1bfw28403535258a4116@mail.gmail.com>
-	<200904040512.15522.okuji@enbug.org>
-	<ca0f59980904032206r45587014g51fbec467edb85cb@mail.gmail.com>
-	<200904052333.02794.okuji@enbug.org>
-Date: Sun, 5 Apr 2009 23:02:59 +0800
-Message-ID: <ca0f59980904050802p6745c631q33667eb3202b8e44@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+References: <49C63395.9090304@gmail.com>	<200904012252.26655.okuji@enbug.org>	<20090401141932.GA28777@thorin>	<200904012342.22787.okuji@enbug.org>	<49D38446.6030302@gmail.com>
+	<49D38692.9080201@nic.fi> <49D38C4C.4000407@gmail.com>
+In-Reply-To: <49D38C4C.4000407@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Split of normal mode (version 2)
+Subject: Re: Move loader.c out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,57 +60,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Apr 2009 15:03:09 -0000
+X-List-Received-Date: Sun, 05 Apr 2009 15:19:24 -0000
 
-On Sun, Apr 5, 2009 at 10:33 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> On Saturday 04 April 2009 14:06:18 Bean wrote:
->> One of the problem for normal.mod dependency is its side effect. For
->> example, currently ls.mod depend on normal.mod just for
->> grub_normal_print_device_info. If we want to embed ls.mod in core.img,
->> we must embedded normal.mod as well, along with a lot of
->> initialization actions that we may not want.
->
-> Right, if we can completely merge the ls on rescue mode and that on normal
-> mode. For now, I am not sure if this is feasible, so I prefer to keep a poor
-> version of ls for rescue mode, which does not require functions in
-> normal.mod, until you prove that that is feasible.
->
-
-Hi,
-
-Currently, this is implemented using priority list. The commands has a
-field that indicate its priority. For normal command, the value is 0,
-for extended command, it's 1. So if two version of ls is loaded, the
-extended ls would be used. All commands are in a unify set, so you can
-run normal commads/extended commands in either rescue or normal mode.
-
->> We can generate a handler.lst by scanning source for
->> grub_parser_register, etc, just like commands.lst:
+On the IRC Yoshinori K. Okuji agreed that this move can be useful in 
+cases like lvm+raid and luks. Any further oppositions?
+phcoder wrote:
+> I was thinking about something more finished like the possibility of 
+> handling multiple preboot and to undo the operations in case of failed 
+> or returned boot. Potentially it could be moved to a separate module but 
+> it results in a reverse dependency and somewhat ugly code
+> Vesa Jääskeläinen wrote:
+>> phcoder wrote:
+>>> This usage case isn't the main target case. If you embed the loader
+>>> (which tend to be quite big) then you already have an overhead from
+>>> loader module. Why are you so concerned with overhead of boot.mod?
+>>> But on the other hand this forces all the people in other cases to have
+>>> boot code in core.img. I want to add preboot hooks and don't want
+>>> increment size of kernel. multiboot.mod currently increases the size by
+>>> around 11KB. And my patch doesn't restrict you from putting loader in
+>>> core.img in any way
 >>
->> parser.sh: sh
->> reader.normal: normal
->> menu.textmenu: textmenu
->> terminal_outout.gfxterm: gfxterm
+>> Even if you add the preboot hooks there, it should only cause size
+>> affect in couple of bytes for uncompressed image.
 >>
->> We can then read it in normal.mod and set the hooks for all handler
->> classes.
->
-> I like if you can merge all kinds of handlers this way, thus eliminating the
-> command.lst and the fs.lst.
->
-> But I still think that having commands for parsers and menus, since you can
-> do:
->
-> grub> sh /boot/grub/foo.sh
-> grub> textmenu
-> grub> gfxmenu
->
-> They won't be very useful for most people, but could be useful for
-> development.
+>> Like in following "sketch":
+>>
+>> ...
+>>
+>> preboot_handler_address: dd 0
+>>
+>> ...
+>>
+>> cmp [preboot_handler_address], 0
+>>
+>> je no_preboot_handler
+>>
+>> call [preboot_handler_address]
+>>
+>> no_preboot_handler:
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> 
 
-Yeah, that's possible. We can register a generic command to do the task.
 
 -- 
-Bean
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
