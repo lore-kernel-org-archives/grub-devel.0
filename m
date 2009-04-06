@@ -1,52 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LqsNq-0002m4-Gq
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:18 -0400
+	id 1LqsPn-0003HR-RN
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 13:15:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LqsNo-0002kb-KJ
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:16 -0400
+	id 1LqsPm-0003Gr-Dz
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:15:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LqsNm-0002j2-QV
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:15 -0400
-Received: from [199.232.76.173] (port=44471 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LqsNm-0002iy-N2
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:14 -0400
-Received: from fg-out-1718.google.com ([72.14.220.154]:17137)
+	id 1LqsPh-0003Ez-QI
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:15:18 -0400
+Received: from [199.232.76.173] (port=44519 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LqsPh-0003El-Fz
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:15:13 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:9104)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LqsNm-00023z-6L
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:14 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so256346fgb.7
-	for <grub-devel@gnu.org>; Mon, 06 Apr 2009 10:13:13 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1LqsPg-0002K7-VH
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:15:13 -0400
+Received: by ti-out-0910.google.com with SMTP id y8so1860048tia.10
+	for <grub-devel@gnu.org>; Mon, 06 Apr 2009 10:15:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=BPucpWYiyY4Tj/m6y1Lpl2tD8r1FMAjfwk5IMMbuJPA=;
-	b=XBEPXSHFTYzH2TROqqajG7DOQB6IYJNg2yXhqz+bRN99ZiUTE7dM1K1NvrGf4EKFej
-	eO47vwWZA/7B4G+LCtYHbKchnHEHVeep0xPVDUuZ/2WuG5KC3QQsr2b6P5E8WSGO9jHC
-	wriof2wKkr3O5y5geSJD+OmjtMEGXQcXxVklg=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=7o1jgt6wgdu5mX6WWUW3dR3rED8vGcDyOyl/8CnuLrQ=;
+	b=Yjr2D84hfS001yLhFyMMNf7pHmxLFHW60rmu7lj5XHB5ea6Ejpy/mRJ3PhtaCADnkt
+	hvJWcvLi1vMnP8QB17evurh1cbaFXfb6h79Bbnz3oPp6W2lHBNUhDvWYmEB/1I2KRjHx
+	hioWct0OQPab4dD7ZnTKc+WaVVm3u1wg9I1Ag=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=RQw6PbiIjRYzG1vuA8dqGXVGB7Jze2WadlRadsAgwtn842tATHewT0eWh0lyr7N469
-	dBxkQIsxzkSGhrxqbb0ppj73zLBlrwOZDdWj2FG040P2hOeO9gJQULfCCYDzWPmgMB3n
-	p8zFD74ejN+Qe8/nL8aYLhoJ/um6IfMGM3vHI=
-Received: by 10.86.36.17 with SMTP id j17mr2056491fgj.1.1239037993096;
-	Mon, 06 Apr 2009 10:13:13 -0700 (PDT)
-Received: from ?192.168.1.2? (153-81.3-85.cust.bluewin.ch [85.3.81.153])
-	by mx.google.com with ESMTPS id 4sm12467832fgg.0.2009.04.06.10.13.12
-	(version=SSLv3 cipher=RC4-MD5); Mon, 06 Apr 2009 10:13:12 -0700 (PDT)
-Message-ID: <49DA382A.3080608@gmail.com>
-Date: Mon, 06 Apr 2009 19:13:14 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=T40NunZ+C8xbINJwKJVUuOyISJgSYanVLHfUtGMS1dppWPp7qDhrRhXVmshyK1727k
+	dJeqwHUMjFPtdsmHHhHFSA8aPn3v2QlkGfpOJ9j6Bsh6To8EH8DfIce+/5S3zpjzdPLJ
+	aJiFnSxI+PkUmDXS57PfMh/+eija1pKvwstzI=
 MIME-Version: 1.0
+Received: by 10.110.84.7 with SMTP id h7mr6724809tib.59.1239038111183; Mon, 06 
+	Apr 2009 10:15:11 -0700 (PDT)
+In-Reply-To: <200904060255.46816.okuji@enbug.org>
+References: <200904060255.46816.okuji@enbug.org>
+Date: Tue, 7 Apr 2009 01:15:11 +0800
+Message-ID: <ca0f59980904061015p3230d610qe1dc7dbc50936193@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49D8A2E4.3030908@nic.fi> <49D8A8E6.4040300@gmail.com>
-In-Reply-To: <49D8A8E6.4040300@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: memory allocator enhancements...
+Subject: Re: on splitting modules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,73 +55,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2009 17:13:17 -0000
+X-List-Received-Date: Mon, 06 Apr 2009 17:15:18 -0000
 
-phcoder wrote:
-> Hello, one additional consideration is to let grub2 stay in memory even 
-> after OS loads. This way it would be possibly to expose any 
-> file/partition accessible through grub2 system as a virtual int13h disk. 
-> For this to be a it's very desirable to put all modules that may need to 
-> stay, the kernel and corresponding memory at the end of lowmem/uppermem. 
-> For OS loading memory at fixed address may be allocated by functions 
-> like grub_claimmap on ieee1275 (I have some code in this direction in my 
-> patch "multiboot on EFI")
+On Mon, Apr 6, 2009 at 1:55 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> Hello,
+>
+> I have written an article on the wiki right now:
+>
+> http://grub.enbug.org/OnSplittingModules
+>
+> This article is based on our discussion on the IRC. I think the disagreement
+> between Bean and me derived from that I didn't know his ultimate goal, and
+> actually I investigated the same idea as him a long time ago.
+>
+> Now, I am very excited with his work, and I hope he will succeed.
 
-IMO this code needs to integrate with normal mm. Also mm can have a 
-machine-dependent backend to allocate more pages or to do claimmap on 
-pages normally not supposed to be in mm
+Hi,
 
-> Another idea is to allocate invalidatable blocks like disk cache in the 
-> middle of the memory. It would decrease the memory fragmentation and if 
-> it conflicts with any other allocation it can be easily invalidated
-> Vesa Jääskeläinen wrote:
->> - Seems to be a bit tricky to patch relocation info properly (at least
->> this is what I was last debugging). Ideas are welcome. Perhaps my code
->> was not just modified properly...
-> In my efiemu patch I needed to do some similar things (virtual 
-> addressing code vs physical addressing code). You may look at my efiemu 
-> patch
->>
->> 2. Allocate memory for BIOS extensions in order to support BIOS drive
->> mapping and El Torito or what ever someone needs.
->> - Probably need to make hole to memory map that is passed to OS so
->> allocated memory needs to be at end of lowmem so no holes within low
->> memory are present
-> I propose to integrate this with grub_machine_mmap_iterate. It would be 
-> like
-> grub_mmap_iterate - similar to grub_machine_mmap_iterate but with holes 
-> created by grub itself
-> grub_mmap_register (start,length, type) - create a memory block of type 
-> TYPE. This way all loaders will pass "perforated" map to their kernels.
-> As for kernels using BIOS I would code int15 handler.
->> - Perhaps this should be only done at last step of boot process. Eg
->> allocate first memory to high mem and then when boot decision has been
->> made, then allocate to low mem and make necessary hooks
->>
-> The patch to do this "preboot hooks" is pending since september
->> Are there any other needs?
-> For xnu resume to work fine I need to allocate a huge chunk of memory 
-> for hibernate image (whole memory minus few MB). It can be anywhere but 
-> must be contiguous.
->>
->> So what does people feel about these changes. I am afraid if too much
->> freedom is given it will make it complex...
->>
->> Thanks,
->> Vesa Jääskeläinen
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> 
+Right, my goal is to provide smooth transition from rescue mode to
+normal mode, you can fine tune the process using modules.
 
+1, Command
+Now commands are unified, no distinction between rescue and normal
+mode. Commands has a priority value. For example, we can have two ls
+commands, one in kernel, the other in ls.mod. After normal.mod starts,
+command.lst is loaded so that it will choose the highest priority
+command automatically.
+
+Basic command don't use extra feature, their support is in the kernel.
+Extended command need to parse argument, for example, to translate
+--file to grub_arg_list structure. Extended command depends on
+extcmd.mod.
+Occasionally, command needs to use extra function. They can depend on
+misc.mod. misc.mod can be viewed as an extension to kern/misc.c, which
+provides common used function not suitable to be placed in kernel.
+
+2. Reader
+Kernel contains rescue reader. After switching to normal reader, we
+has command history and auto completion.
+
+3. Parser
+Kernel contains rescue parser. After switching to sh parser, we can
+parse sh-like scripts.
+
+4. Menu viewer
+Kernel don't have menu viewer. After loading a menu viewer, we can
+display menu items.
+
+5. normal.mod
+normal.mod runs the following process to switch to normal mode:
+
+loads dynamic commands from commands.lst
+loads auto fs modules from fs.lst
+register handler commands from handler.lst
+switch to normal reader
+execute parser.sh to start sh parser
+execute menu_viewer.text to start text menu viewer
+parse grub.cfg
 
 -- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
+Bean
 
 
