@@ -1,49 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lqotr-0001eh-AI
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 09:30:07 -0400
+	id 1Lqqpx-0006hP-Tt
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 11:34:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lqoto-0001dj-TL
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 09:30:04 -0400
+	id 1Lqqpw-0006gp-39
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 11:34:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lqotk-0001bq-6Y
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 09:30:04 -0400
-Received: from [199.232.76.173] (port=52958 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lqotj-0001bj-Oh
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 09:29:59 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:58109)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lqotj-0005XL-6E
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 09:29:59 -0400
-Received: by fxm10 with SMTP id 10so2119992fxm.42
-	for <grub-devel@gnu.org>; Mon, 06 Apr 2009 06:29:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=pzHJeamnpjrZGD7mYxdKkq/QRx1fnU3ND2FiT/wk3vw=;
-	b=ofsaVpqgHUs+u5kckjRK6v5ZeZRJANqJ5kJL0mjZF3m2InoJ34GaSTru2/pMp+3TZo
-	8Vp3xmKa1oF6iu0gTNaROsdEjTw+W5vhG3blDRqtaJmgc+giD4AKiwD3Njw6q6yMuuWn
-	fgy68X3t0BIZKxm5+hISwYLzvLKN9YMKurQO4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=f1b+EPfx6Hu6vmLdC94rWIC+0mcXtpq7O9TWQiK1ic8O3kLCghr+OKJnRYepmfnYNW
-	T0zi5+9w6Nak5V/3cf+NMWxHwAHRddofwppNWjqtQ1hZ6cX89SZo2ImnNf7LAWL7KPfV
-	WyeFYklaYYM9CgQbEJ3rSai8q6bBf527qIGL0=
-Received: by 10.86.89.20 with SMTP id m20mr3220923fgb.52.1239024596648;
-	Mon, 06 Apr 2009 06:29:56 -0700 (PDT)
-Received: from ?82.130.80.49? (hg-public-dock-49-dhcp.ethz.ch [82.130.80.49])
-	by mx.google.com with ESMTPS id
-	l19sm12208030fgb.21.2009.04.06.06.29.56
-	(version=SSLv3 cipher=RC4-MD5); Mon, 06 Apr 2009 06:29:56 -0700 (PDT)
-Message-ID: <49DA03D6.2020909@gmail.com>
-Date: Mon, 06 Apr 2009 15:29:58 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	id 1Lqqpr-0006ez-F8
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 11:34:11 -0400
+Received: from [199.232.76.173] (port=38101 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lqqpr-0006em-9F
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 11:34:07 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:34869)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Lqqpq-00027A-Qf
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 11:34:07 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 06 Apr 2009 11:34:05 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 8077934C6D
+	for <grub-devel@gnu.org>; Mon,  6 Apr 2009 11:35:13 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------020905070704070804000309"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: UFS fixes
+Content-Type: text/plain
+Date: Mon, 06 Apr 2009 11:34:03 -0400
+Message-Id: <1239032043.8986.27.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,162 +43,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2009 13:30:05 -0000
+X-List-Received-Date: Mon, 06 Apr 2009 15:34:12 -0000
 
-This is a multi-part message in MIME format.
---------------020905070704070804000309
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Hello!
 
-Here are the fixes for UFS. Basically it's a resubmit of my previous 
-patch. It works fine with both solaris UFS and recent BSD UFS2. Does it 
-break anything for anyone with ufs?
-2009-04-06  Vladimir Serbinenko  <phcoder@gmail.com>
+This is an attempt to fix all issues with the video mode handling in the
+new Linux loader.
 
-         UFS improvements
+First of all, free_page() doesn't belong to grub_linux_unload().  The
+later function is called after the new kernel has been loaded, just
+before the boot.  Thus it obliterates the data set up by the last
+"linux" command if the previous Linux boot failed.
 
-         * fs/ufs.c (INODE_NBLOCKS): new definition
-         (struct grub_ufs_dirent): added fields for non-BSD dirents
-         (grub_ufs_get_file_block): fixed double indirect handling
-	(grub_ufs_lookup_symlink): use more robust way to determine whether
-	symlink is inline
-         (grub_ufs_find_file): support for non-BSD dirents
-         (grub_ufs_dir): support for non-BSD dirents
+Instead, free_page() should be called from allocate_pages() to reset not
+only real_mode_mem and prot_mode_mem, but also initrd_mem.
+
+Next problem is that grub_linux_boot() can access linux_vesafb_modes
+with a wrong index.  I believe we should threat modes that don't fit the
+array as text modes.
+
+I introduced GRUB_LINUX_VID_MODE_VESA_START for the first VESA mode we
+support.  Also, I introduced a macro ARRAY_SIZE to calculate the array
+size.
+
+The default VGA mode is now GRUB_LINUX_VID_MODE_NORMAL, not the mode of
+the kernel we tried to load before.  Finally, "vga=ask" is now
+recognized.
+
+ChangeLog:
+
+        * include/grub/misc.h (ARRAY_SIZE): New macro.
+        * include/grub/i386/linux.h (GRUB_LINUX_VID_MODE_VESA_START):
+        New macro.
+        * loader/i386/linux.c (allocate_pages): Use free_pages().
+        (grub_linux_unload): Don't use free_pages().
+        (grub_linux_boot): Prevent accessing linux_vesafb_modes with a
+        wrong index.  Treat all other modes as text modes.
+        (grub_cmd_linux): Initialize vid_mode unconditionally to
+        GRUB_LINUX_VID_MODE_NORMAL.  Recognize and support "vga=ask".
 	
+Index: include/grub/misc.h
+===================================================================
+--- include/grub/misc.h	(revision 2068)
++++ include/grub/misc.h	(working copy)
+@@ -26,6 +26,7 @@
+ #include <grub/err.h>
+ 
+ #define ALIGN_UP(addr, align) (((grub_uint64_t)addr + align - 1) & ~(align - 1))
++#define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))
+ 
+ #define grub_dprintf(condition, fmt, args...) grub_real_dprintf(__FILE__, __LINE__, condition, fmt, ## args);
+ /* XXX: If grub_memmove is too slow, we must implement grub_memcpy.  */
+Index: include/grub/i386/linux.h
+===================================================================
+--- include/grub/i386/linux.h	(revision 2068)
++++ include/grub/i386/linux.h	(working copy)
+@@ -38,6 +38,7 @@
+ #define GRUB_LINUX_VID_MODE_NORMAL	0xFFFF
+ #define GRUB_LINUX_VID_MODE_EXTENDED	0xFFFE
+ #define GRUB_LINUX_VID_MODE_ASK		0xFFFD
++#define GRUB_LINUX_VID_MODE_VESA_START	0x0301
+ 
+ #define GRUB_LINUX_SETUP_MOVE_SIZE	0x9100
+ #define GRUB_LINUX_CL_MAGIC		0xA33F
+Index: loader/i386/linux.c
+===================================================================
+--- loader/i386/linux.c	(revision 2068)
++++ loader/i386/linux.c	(working copy)
+@@ -206,8 +206,7 @@ allocate_pages (grub_size_t prot_size)
+   prot_mode_pages = (prot_size >> 12);
+   
+   /* Initialize the memory pointers with NULL for convenience.  */
+-  real_mode_mem = 0;
+-  prot_mode_mem = 0;
++  free_pages();
+   
+   /* FIXME: Should request low memory from the heap when this feature is
+      implemented.  */
+@@ -332,7 +331,9 @@ grub_linux_boot (void)
+   
+   params = real_mode_mem;
+ 
+-  if (vid_mode == GRUB_LINUX_VID_MODE_NORMAL || vid_mode == GRUB_LINUX_VID_MODE_EXTENDED)
++  if (vid_mode < GRUB_LINUX_VID_MODE_VESA_START ||
++      vid_mode >= GRUB_LINUX_VID_MODE_VESA_START +
++		  ARRAY_SIZE (linux_vesafb_modes))
+     grub_video_restore ();
+   else if (vid_mode)
+     {
+@@ -340,7 +341,7 @@ grub_linux_boot (void)
+       int depth, flags;
+       
+       flags = 0;
+-      linux_mode = &linux_vesafb_modes[vid_mode - 0x301];
++      linux_mode = &linux_vesafb_modes[vid_mode - GRUB_LINUX_VID_MODE_VESA_START];
+       depth = linux_mode->depth;
+       
+       /* If we have 8 or less bits, then assume that it is indexed color mode.  */
+@@ -443,7 +444,6 @@ grub_linux_boot (void)
+ static grub_err_t
+ grub_linux_unload (void)
+ {
+-  free_pages ();
+   grub_dl_unref (my_mod);
+   loaded = 0;
+   return GRUB_ERR_NONE;
+@@ -570,6 +570,7 @@ grub_cmd_linux (grub_command_t cmd __att
+ 	       (unsigned) real_size, (unsigned) prot_size);
+ 
+   /* Detect explicitly specified memory size, if any.  */
++  vid_mode = GRUB_LINUX_VID_MODE_NORMAL;
+   linux_mem_size = 0;
+   for (i = 1; i < argc; i++)
+     if (grub_memcmp (argv[i], "vga=", 4) == 0)
+@@ -581,6 +582,8 @@ grub_cmd_linux (grub_command_t cmd __att
+ 	  vid_mode = GRUB_LINUX_VID_MODE_NORMAL;
+ 	else if (grub_strcmp (val, "ext") == 0)
+ 	  vid_mode = GRUB_LINUX_VID_MODE_EXTENDED;
++	else if (grub_strcmp (val, "ask") == 0)
++	  vid_mode = GRUB_LINUX_VID_MODE_ASK;
+ 	else
+ 	  vid_mode = (grub_uint16_t) grub_strtoul (val, 0, 0);
+ 
+
 
 -- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
-
---------------020905070704070804000309
-Content-Type: text/x-diff;
- name="ufs.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="ufs.diff"
-
-diff --git a/fs/ufs.c b/fs/ufs.c
-index e6eacd3..b799449 100644
---- a/fs/ufs.c
-+++ b/fs/ufs.c
-@@ -54,6 +54,8 @@
-                            grub_le_to_cpu##bits1 (data->inode.field) : \
-                            grub_le_to_cpu##bits2 (data->inode2.field))
- #define INODE_SIZE(data) INODE_ENDIAN (data,size,32,64)
-+#define INODE_NBLOCKS(data) INODE_ENDIAN (data,nblocks,32,64)
-+
- #define INODE_MODE(data) INODE_ENDIAN (data,mode,16,16)
- #define INODE_BLKSZ(data) (data->ufs_type == UFS1 ? 4 : 8)
- #define INODE_DIRBLOCKS(data,blk) INODE_ENDIAN \
-@@ -174,8 +176,15 @@ struct grub_ufs_dirent
- {
-   grub_uint32_t ino;
-   grub_uint16_t direntlen;
--  grub_uint8_t filetype;
--  grub_uint8_t namelen;
-+  union
-+  {
-+    grub_uint16_t namelen;
-+    struct
-+    {
-+      grub_uint8_t filetype_bsd;
-+      grub_uint8_t namelen_bsd;      
-+    };
-+  };
- } __attribute__ ((packed));
- 
- /* Information about a "mounted" ufs filesystem.  */
-@@ -234,15 +243,16 @@ grub_ufs_get_file_block (struct grub_ufs_data *data, unsigned int blk)
-   blk -= indirsz;
-   
-   /* Double indirect block.  */
--  if (blk < UFS_BLKSZ (sblock) / indirsz)
-+  if (blk < indirsz * indirsz)
-     {
-       grub_uint32_t indir[UFS_BLKSZ (sblock) >> 2];
-       
-       grub_disk_read (data->disk, INODE_INDIRBLOCKS (data, 1) << log2_blksz,
- 		      0, sizeof (indir), (char *) indir);
-       grub_disk_read (data->disk,
--      		      (data->ufs_type == UFS1) ?
--		      indir[blk / indirsz] : indir [(blk / indirsz) << 1],
-+      		      ((data->ufs_type == UFS1) ?
-+		      indir[blk / indirsz] : indir [(blk / indirsz) << 1]) 
-+		      << log2_blksz,
- 		      0, sizeof (indir), (char *) indir);
-       
-       return (data->ufs_type == UFS1) ?
-@@ -387,8 +397,7 @@ grub_ufs_lookup_symlink (struct grub_ufs_data *data, int ino)
-   if (++data->linknest > GRUB_UFS_MAX_SYMLNK_CNT)
-     return grub_error (GRUB_ERR_SYMLINK_LOOP, "too deep nesting of symlinks");
-   
--  if (INODE_SIZE (data) < (GRUB_UFS_DIRBLKS + GRUB_UFS_INDIRBLKS
--			  * INODE_BLKSZ (data)))
-+  if (INODE_NBLOCKS (data) == 0)
-     grub_strcpy (symlink, (char *) INODE (data, symlink));
-   else
-     {
-@@ -447,6 +456,7 @@ grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
-   do
-     {
-       struct grub_ufs_dirent dirent;
-+      int namelen;
-       
-       if (grub_strlen (name) == 0)
- 	return GRUB_ERR_NONE;
-@@ -454,15 +464,18 @@ grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
-       if (grub_ufs_read_file (data, 0, pos, sizeof (dirent),
- 			      (char *) &dirent) < 0)
- 	return grub_errno;
-+
-+      namelen = (data->ufs_type == UFS2)
-+	? dirent.namelen_bsd : grub_le_to_cpu16 (dirent.namelen);
-       
-       {
--	char filename[dirent.namelen + 1];
-+	char filename[namelen + 1];
- 
- 	if (grub_ufs_read_file (data, 0, pos + sizeof (dirent),
--				dirent.namelen, filename) < 0)
-+				namelen, filename) < 0)
- 	  return grub_errno;
- 	
--	filename[dirent.namelen] = '\0';
-+	filename[namelen] = '\0';
- 	
- 	if (!grub_strcmp (name, filename))
- 	  {
-@@ -595,21 +608,25 @@ grub_ufs_dir (grub_device_t device, const char *path,
-   while (pos < INODE_SIZE (data))
-     {
-       struct grub_ufs_dirent dirent;
-+      int namelen;
-       
-       if (grub_ufs_read_file (data, 0, pos, sizeof (dirent),
- 			      (char *) &dirent) < 0)
- 	break;
-+
-+      namelen = (data->ufs_type == UFS2)
-+	? dirent.namelen_bsd : grub_le_to_cpu16 (dirent.namelen);
-       
-       {
--	char filename[dirent.namelen + 1];
-+	char filename[namelen + 1];
- 	struct grub_dirhook_info info;
- 	grub_memset (&info, 0, sizeof (info));
- 	
- 	if (grub_ufs_read_file (data, 0, pos + sizeof (dirent),
--				dirent.namelen, filename) < 0)
-+				namelen, filename) < 0)
- 	  break;
- 	
--	filename[dirent.namelen] = '\0';
-+	filename[namelen] = '\0';
- 	if (data->ufs_type == UFS1)
- 	  {
- 	    struct grub_ufs_inode inode;
-
---------------020905070704070804000309--
+Regards,
+Pavel Roskin
 
 
