@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lqfx6-0002e8-Dm
-	for mharc-grub-devel@gnu.org; Sun, 05 Apr 2009 23:56:52 -0400
+	id 1Lqk21-0003Sn-5O
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 04:18:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lqfx4-0002dk-E1
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 23:56:50 -0400
+	id 1Lqk1y-0003SJ-01
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 04:18:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lqfx3-0002dY-E5
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 23:56:49 -0400
-Received: from [199.232.76.173] (port=52593 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lqfx3-0002dV-9E
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 23:56:49 -0400
-Received: from qw-out-1920.google.com ([74.125.92.148]:32541)
+	id 1Lqk1t-0003Rp-9E
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 04:18:09 -0400
+Received: from [199.232.76.173] (port=51517 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lqk1s-0003Rk-My
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 04:18:04 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:57561)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <dallas.a.clement@gmail.com>) id 1Lqfx2-00058y-UP
-	for grub-devel@gnu.org; Sun, 05 Apr 2009 23:56:49 -0400
-Received: by qw-out-1920.google.com with SMTP id 5so1408519qwf.24
-	for <grub-devel@gnu.org>; Sun, 05 Apr 2009 20:56:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=/ZiBe07w3A/Q8xSsCrJaG9tXjZJKRsN5q6vSXA2t6rA=;
-	b=cSDIdbGpLctOQRxnTl8LHkTsOv8rrUgBDbSSaFUZA5+YBHB37lEJjQMbpOFcqhyYsC
-	2Sp1BdCRiuKsm5+jKxtYrOH9ZaDssoSqcMZNppIMUaNp453IMQiUr48hU6bvNUf4YKDb
-	HQibg/4UjimS2+PPr+HhSvhpjDfvat1QYPTkY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=CDnze20IeSta0/rD/GB6MmvGxoCtfRSVC3LGDd46p0hCVuEru0tQsVSCfC0cJ7EnVz
-	fygw7G7YCD8r2jj9am6jTDCIRfPFy5qFxoivsIhOtsRzxVrqnvhQvGM89tugSjN2zFos
-	q54grBvZGVmarWeBIsBjzzVDrlfUCpujsRgHE=
-MIME-Version: 1.0
-Received: by 10.220.94.137 with SMTP id z9mr3226914vcm.52.1238990208335; Sun, 
-	05 Apr 2009 20:56:48 -0700 (PDT)
+	(envelope-from <fzielcke@z-51.de>) id 1Lqk1s-0008KL-4w
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 04:18:04 -0400
+Received: from [85.180.50.104] (e180050104.adsl.alicedsl.de [85.180.50.104])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1Lqk1p3W2i-0004ti; Mon, 06 Apr 2009 10:18:02 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <1238989953.32736.27.camel@mj>
 References: <801b48df0904052047w45f3de40u752f002c92b09e20@mail.gmail.com>
 	<1238989953.32736.27.camel@mj>
-Date: Sun, 5 Apr 2009 22:56:48 -0500
-Message-ID: <801b48df0904052056n37e19d99y3a57839eaa4042ff@mail.gmail.com>
-From: Dallas Clement <dallas.a.clement@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Type: text/plain
+Date: Mon, 06 Apr 2009 10:18:01 +0200
+Message-Id: <1239005881.3527.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18f9tPjL3HtMi34amfi0U0eMOcqCY2XD9wg/yO
+	Doh+0dVhLSFTvJVbFnyX3Qx55C6yT6e11P5PMzAOZCeYN/UezN
+	J66ot3CTHyb4ftjCYE2bvfWFKhYOWBY
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub2 and network boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,32 +46,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2009 03:56:50 -0000
+X-List-Received-Date: Mon, 06 Apr 2009 08:18:10 -0000
 
-Okay, Thank you for the speedy reply!
-
-On Sun, Apr 5, 2009 at 10:52 PM, Pavel Roskin <proski@gnu.org> wrote:
+Am Sonntag, den 05.04.2009, 23:52 -0400 schrieb Pavel Roskin:
 > On Sun, 2009-04-05 at 22:47 -0500, Dallas Clement wrote:
->> Hello All,
->>
->> Forgive me for asking a newb question, but could someone please tell
->> me how to configure grub2 to do either a TFTP or NFS boot? =A0I am
->> assuming this functionality exists in grub2.
->>
->> I'm working with a 686 processor and a Realtek 8169 PHY.
->
-> GRUB2 has no networking support yet. =A0It is planned, but the current
+> > Hello All,
+> > 
+> > Forgive me for asking a newb question, but could someone please tell
+> > me how to configure grub2 to do either a TFTP or NFS boot?  I am
+> > assuming this functionality exists in grub2.
+> > 
+> > I'm working with a 686 processor and a Realtek 8169 PHY.
+> 
+> GRUB2 has no networking support yet.  It is planned, but the current
 > status is "looking for members": http://grub.enbug.org/Subprojects
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 
+It supports though PXE so you can load grub2 via PXE and then load files
+from a tftp server.
+See the wiki at http://grub.enbug.org/PXEBOOT
+-- 
+Felix Zielcke
+
 
 
