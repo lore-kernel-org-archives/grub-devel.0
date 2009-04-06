@@ -1,49 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lqruw-0000KZ-Az
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 12:43:26 -0400
+	id 1LqsNq-0002m4-Gq
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lqruu-0000KA-3v
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 12:43:24 -0400
+	id 1LqsNo-0002kb-KJ
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lqruo-0000JP-Jc
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 12:43:22 -0400
-Received: from [199.232.76.173] (port=47601 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lqruo-0000JI-DA
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 12:43:18 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:13464)
+	id 1LqsNm-0002j2-QV
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:15 -0400
+Received: from [199.232.76.173] (port=44471 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LqsNm-0002iy-N2
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:14 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:17137)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lqrun-000663-Sn
-	for grub-devel@gnu.org; Mon, 06 Apr 2009 12:43:18 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1852143tia.10
-	for <grub-devel@gnu.org>; Mon, 06 Apr 2009 09:43:17 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LqsNm-00023z-6L
+	for grub-devel@gnu.org; Mon, 06 Apr 2009 13:13:14 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so256346fgb.7
+	for <grub-devel@gnu.org>; Mon, 06 Apr 2009 10:13:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Vw7C8+Ldml+ujz6KIKzeaz3o20IqYb86KiYc98Qvpn4=;
-	b=RaMGJdfWQBBESzasFhkV+eIuBcb5QIe1U5qJZZe/Q1XqOoDl0pim+WoORwh9hA51b4
-	mZDNFccssiAI3KiYlfdbBuiTYiM+Vb8inUFwhR6jOnaYmVow4zIVh+RHTIbErpg80gh6
-	KSTKPv6kPnvsbQ8m9zroGw702LjFE6udvrzxM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=B8hgfP9e53q7DQwSc1l0xDvqz1OXmWqFwiy7/19DqZ3bN1Ad5LtQasOU4cT7r15ULb
-	gB0sq3xBizgxtXtYrRtOAISJJDWIo2KWrTPIg0J1N/B8scN7hUcHNxBQ0MN71EbW+ubv
-	cIblLnXUP+1Wq1u3N+TcADDpSU/c5YnIPUty8=
+	bh=BPucpWYiyY4Tj/m6y1Lpl2tD8r1FMAjfwk5IMMbuJPA=;
+	b=XBEPXSHFTYzH2TROqqajG7DOQB6IYJNg2yXhqz+bRN99ZiUTE7dM1K1NvrGf4EKFej
+	eO47vwWZA/7B4G+LCtYHbKchnHEHVeep0xPVDUuZ/2WuG5KC3QQsr2b6P5E8WSGO9jHC
+	wriof2wKkr3O5y5geSJD+OmjtMEGXQcXxVklg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=RQw6PbiIjRYzG1vuA8dqGXVGB7Jze2WadlRadsAgwtn842tATHewT0eWh0lyr7N469
+	dBxkQIsxzkSGhrxqbb0ppj73zLBlrwOZDdWj2FG040P2hOeO9gJQULfCCYDzWPmgMB3n
+	p8zFD74ejN+Qe8/nL8aYLhoJ/um6IfMGM3vHI=
+Received: by 10.86.36.17 with SMTP id j17mr2056491fgj.1.1239037993096;
+	Mon, 06 Apr 2009 10:13:13 -0700 (PDT)
+Received: from ?192.168.1.2? (153-81.3-85.cust.bluewin.ch [85.3.81.153])
+	by mx.google.com with ESMTPS id 4sm12467832fgg.0.2009.04.06.10.13.12
+	(version=SSLv3 cipher=RC4-MD5); Mon, 06 Apr 2009 10:13:12 -0700 (PDT)
+Message-ID: <49DA382A.3080608@gmail.com>
+Date: Mon, 06 Apr 2009 19:13:14 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.110.93.8 with SMTP id q8mr6724712tib.21.1239036197278; Mon, 06 
-	Apr 2009 09:43:17 -0700 (PDT)
-In-Reply-To: <ca0f59980904040553l373bdd4blcec0379fd5af4de7@mail.gmail.com>
-References: <200904041830.27016.okuji@enbug.org>
-	<ca0f59980904040553l373bdd4blcec0379fd5af4de7@mail.gmail.com>
-Date: Tue, 7 Apr 2009 00:43:17 +0800
-Message-ID: <ca0f59980904060943v5a5dc23aj20086b88f653bb50@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+References: <49D8A2E4.3030908@nic.fi> <49D8A8E6.4040300@gmail.com>
+In-Reply-To: <49D8A8E6.4040300@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: no commit allowed under discussion
+Subject: Re: memory allocator enhancements...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,27 +59,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2009 16:43:24 -0000
+X-List-Received-Date: Mon, 06 Apr 2009 17:13:17 -0000
 
-On Sat, Apr 4, 2009 at 8:53 PM, Bean <bean123ch@gmail.com> wrote:
-> On Sat, Apr 4, 2009 at 5:30 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
->> I've undone r2063, since we're still discussing how to / not to split modules.
->> Bean, you must respect teamwork. If you are unable to follow such a
->> fundamental rule, I will have to disable your permission.
->
-> Hi,
->
-> I thought the previous mail is about replacing grub_printf with
-> grub_dprint, I'm ok with that. This patch has been in mail list for
-> sometime, it is essential to get a working display in intel macs.
+phcoder wrote:
+> Hello, one additional consideration is to let grub2 stay in memory even 
+> after OS loads. This way it would be possibly to expose any 
+> file/partition accessible through grub2 system as a virtual int13h disk. 
+> For this to be a it's very desirable to put all modules that may need to 
+> stay, the kernel and corresponding memory at the end of lowmem/uppermem. 
+> For OS loading memory at fixed address may be allocated by functions 
+> like grub_claimmap on ieee1275 (I have some code in this direction in my 
+> patch "multiboot on EFI")
 
-Hi,
+IMO this code needs to integrate with normal mm. Also mm can have a 
+machine-dependent backend to allocate more pages or to do claimmap on 
+pages normally not supposed to be in mm
 
-How about this patch ? The split is necessary as it introduces new
-command loadbios and fakebios that uses the fake_bios_data function,
-and it would be ugly to put them all inside linux.c.
+> Another idea is to allocate invalidatable blocks like disk cache in the 
+> middle of the memory. It would decrease the memory fragmentation and if 
+> it conflicts with any other allocation it can be easily invalidated
+> Vesa Jääskeläinen wrote:
+>> - Seems to be a bit tricky to patch relocation info properly (at least
+>> this is what I was last debugging). Ideas are welcome. Perhaps my code
+>> was not just modified properly...
+> In my efiemu patch I needed to do some similar things (virtual 
+> addressing code vs physical addressing code). You may look at my efiemu 
+> patch
+>>
+>> 2. Allocate memory for BIOS extensions in order to support BIOS drive
+>> mapping and El Torito or what ever someone needs.
+>> - Probably need to make hole to memory map that is passed to OS so
+>> allocated memory needs to be at end of lowmem so no holes within low
+>> memory are present
+> I propose to integrate this with grub_machine_mmap_iterate. It would be 
+> like
+> grub_mmap_iterate - similar to grub_machine_mmap_iterate but with holes 
+> created by grub itself
+> grub_mmap_register (start,length, type) - create a memory block of type 
+> TYPE. This way all loaders will pass "perforated" map to their kernels.
+> As for kernels using BIOS I would code int15 handler.
+>> - Perhaps this should be only done at last step of boot process. Eg
+>> allocate first memory to high mem and then when boot decision has been
+>> made, then allocate to low mem and make necessary hooks
+>>
+> The patch to do this "preboot hooks" is pending since september
+>> Are there any other needs?
+> For xnu resume to work fine I need to allocate a huge chunk of memory 
+> for hibernate image (whole memory minus few MB). It can be anywhere but 
+> must be contiguous.
+>>
+>> So what does people feel about these changes. I am afraid if too much
+>> freedom is given it will make it complex...
+>>
+>> Thanks,
+>> Vesa Jääskeläinen
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> 
+
 
 -- 
-Bean
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
