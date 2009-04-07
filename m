@@ -1,54 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrCLc-0000t0-3N
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 10:32:20 -0400
+	id 1LrD4h-0001VR-Ql
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 11:18:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrCLa-0000sh-AH
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 10:32:18 -0400
+	id 1LrD4g-0001UE-26
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 11:18:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrCLY-0000sG-VG
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 10:32:17 -0400
-Received: from [199.232.76.173] (port=53079 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrCLY-0000sD-Ou
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 10:32:16 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:44425)
+	id 1LrD4f-0001TK-6T
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 11:18:53 -0400
+Received: from [199.232.76.173] (port=36261 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrD4e-0001Sw-Ry
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 11:18:52 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:39240)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LrCLX-0004Xh-NX
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 10:32:16 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so911236fgg.7
-	for <grub-devel@gnu.org>; Tue, 07 Apr 2009 07:32:13 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LrD4e-00041v-1U
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 11:18:52 -0400
+Received: by fg-out-1718.google.com with SMTP id 19so917506fgg.7
+	for <grub-devel@gnu.org>; Tue, 07 Apr 2009 08:18:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=X4LBmVCIIW5NW6he06O1pzVY5SnLJp25+FsNy/RkXVM=;
-	b=ckK7Vm8HAfLs3mUjHg805vKzE3fg8I58cCDop3wHcKHdGxbcoQSUC3xHuLjLagp1z2
-	rgPCVZzCyGRGREy5DCjTsWNLq1nslT2Jt8T9+pk3PtHBNc0GzrNp03xjzczYzCU6opZd
-	bkmYp9ACKkaUiAjOLwad4ih3nRstwPilmEsEw=
+	bh=uljUbYAodWx6PtV7YK8Pbsny5d7k8JR13SeP3ay7yV8=;
+	b=wPPpN6XLh+Ua1q0KHS04jJ4Was1jZHf/JMgjw7zoSoTTyr22f1o81Cu9NZQxpPshXz
+	ryby9S7pHwECgr5AH7fMH/L/0+CAzGv6K5Ylh0zd1ghS3MuVeglE3QXG/QsamJNaD5Ha
+	wN+QcXyuiSigldGCG/ZTKAbE1Kj//VRoeo7oA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=VhSJmv6eeVqlyBqNdr1PUZrF8EAfiHoELrfpD++5SR4T2aoD5BEBDVVamTa3j2lnxC
-	P+P0o7jzgzMkJFyeK3wo3AgO4yMcYoPyJr8IFgOBVR6JkoZs0+FumTEsXMaLw6xJcgtk
-	QLKHt6BTcOW+TT9TBajBpDTpYSlVJygfqptII=
-Received: by 10.86.95.8 with SMTP id s8mr236873fgb.39.1239114733232;
-	Tue, 07 Apr 2009 07:32:13 -0700 (PDT)
+	b=G+51pRsEK+tIN4Rp7yU1rp/2TO/b98xpl++IqKNI6Y6+xIQqhyN7cwhCNGBdlqWd3G
+	Zro7agt+eVKeCpJ9hCA02FqLvN9qnWNYRgf06JacbpML6ixMw0KcJOThiASoCKCezhSh
+	T+IxxiWy2Zh8rzS1jf8sTb8PMqlkg8S4tx/DA=
+Received: by 10.86.80.5 with SMTP id d5mr250213fgb.59.1239117530369;
+	Tue, 07 Apr 2009 08:18:50 -0700 (PDT)
 Received: from ?192.168.1.2? (251-127.3-85.cust.bluewin.ch [85.3.127.251])
-	by mx.google.com with ESMTPS id l19sm914937fgb.1.2009.04.07.07.32.12
-	(version=SSLv3 cipher=RC4-MD5); Tue, 07 Apr 2009 07:32:12 -0700 (PDT)
-Message-ID: <49DB63EF.9010408@gmail.com>
-Date: Tue, 07 Apr 2009 16:32:15 +0200
+	by mx.google.com with ESMTPS id d6sm8661350fga.2.2009.04.07.08.18.49
+	(version=SSLv3 cipher=RC4-MD5); Tue, 07 Apr 2009 08:18:50 -0700 (PDT)
+Message-ID: <49DB6EDC.80900@gmail.com>
+Date: Tue, 07 Apr 2009 17:18:52 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <801b48df0904052047w45f3de40u752f002c92b09e20@mail.gmail.com>	<1238989953.32736.27.camel@mj>
-	<1239005881.3527.0.camel@fz.local>
-	<801b48df0904070557m3ed7371fk7f7ed8085a5d78bb@mail.gmail.com>
-In-Reply-To: <801b48df0904070557m3ed7371fk7f7ed8085a5d78bb@mail.gmail.com>
+References: <ca0f59980904070731q619d324fg5a3b50880fc3734e@mail.gmail.com>
+In-Reply-To: <ca0f59980904070731q619d324fg5a3b50880fc3734e@mail.gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub2 and network boot
+Subject: Re: [PATCH] LUA script engine for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,49 +59,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2009 14:32:18 -0000
+X-List-Received-Date: Tue, 07 Apr 2009 15:18:54 -0000
 
-Etherboot. Also I applied for a gsoc project for implementing complete 
-TCP/IP in grub2
-Dallas Clement wrote:
-> Unfortunately, my motherboard does not support PXE boot.  It's a Via
-> C7 (i686) mini-ITX board.  Grub2 was working really great for me, I
-> just need to be able to either TFTP or NFS boot to 1) ease development
-> 2) provide a firmware recovery mechanism
+Is it all from scratch? Wau. Very nice job. Unfortunately I don't know 
+any lua but I'll test this as time permits
+Bean wrote:
+> Hi,
 > 
-> Migrating to U-Boot seems like overkill.  Do you guys have any other
-> recommendations?
+> This patch integrate the LUA script engine to grub2. Before applying
+> this patch, you should apply the split module patch split_3.diff
+> first.
 > 
-> Thanks,
-> Dallas
+> BTW, I forget to add Makefile.in the previous split_3.diff, so that
+> handler.lst will not be generated, I include it in this one.
 > 
-> On Mon, Apr 6, 2009 at 3:18 AM, Felix Zielcke <fzielcke@z-51.de> wrote:
->> Am Sonntag, den 05.04.2009, 23:52 -0400 schrieb Pavel Roskin:
->>> On Sun, 2009-04-05 at 22:47 -0500, Dallas Clement wrote:
->>>> Hello All,
->>>>
->>>> Forgive me for asking a newb question, but could someone please tell
->>>> me how to configure grub2 to do either a TFTP or NFS boot?  I am
->>>> assuming this functionality exists in grub2.
->>>>
->>>> I'm working with a 686 processor and a Realtek 8169 PHY.
->>> GRUB2 has no networking support yet.  It is planned, but the current
->>> status is "looking for members": http://grub.enbug.org/Subprojects
->>>
->> It supports though PXE so you can load grub2 via PXE and then load files
->> from a tftp server.
->> See the wiki at http://grub.enbug.org/PXEBOOT
->> --
->> Felix Zielcke
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
+> To try the LUA engine, you can enter command line, and use:
 > 
+> parser.lua
+> 
+> Inside lua, you can use grub.run to execute grub commands, such as:
+> 
+> grub.run("ls", "-l")
+> 
+> To switch back to sh, you can run this command:
+> 
+> grub.run("parser.sh")
+> 
+> Here is a small lua program to solve the hanoi tower:
+> 
+> function hanoi(n,a,b,c)
+> if (n == 1) then
+>   print ("move from", a, "to", c)
+> else
+>   hanoi (n-1, a, c, b)
+>   hanoi (1, a, b, c)
+>   hanoi (n-1, b, a, c)
+> end
+> end
+> hanoi (3, 1, 2, 3)
+> 
+> 
+> 
+> 
+> 
+> ------------------------------------------------------------------------
 > 
 > _______________________________________________
 > Grub-devel mailing list
