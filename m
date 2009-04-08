@@ -1,33 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrLGW-00029G-CW
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:40 -0400
+	id 1LrNmX-0003wn-Np
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrLGU-000292-Ke
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:38 -0400
+	id 1LrNmU-0003vh-NZ
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrLGU-00028e-3H
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:38 -0400
-Received: from [199.232.76.173] (port=46359 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrLGT-00028b-S3
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:37 -0400
-Received: from [74.93.104.97] (port=34157 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LrLGT-0007Yj-CE
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:37 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id C75D6C8D936
-	for <grub-devel@gnu.org>; Tue,  7 Apr 2009 17:03:27 -0700 (PDT)
-Date: Tue, 07 Apr 2009 17:03:27 -0700 (PDT)
-Message-Id: <20090407.170327.247321919.davem@davemloft.net>
-To: grub-devel@gnu.org
-From: David Miller <davem@davemloft.net>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+	id 1LrNmP-0003vV-1g
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:49 -0400
+Received: from [199.232.76.173] (port=33623 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrNmO-0003vS-UX
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:44 -0400
+Received: from io.pong.be ([208.94.48.42]:53047)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <ward@gnu.org>) id 1LrNmO-0004Lu-Kj
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:44 -0400
+Received: from 207-172-212-131.c3-0.smr-ubr1.sbo-smr.ma.static.cable.rcn.com
+	([207.172.212.131]:51760 helo=countzero.vandewege.net)
+	by io.pong.be with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <ward@gnu.org>) id 1LrNmN-0000fa-In
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 22:44:43 -0400
+Date: Tue, 7 Apr 2009 22:44:45 -0400
+From: Ward Vandewege <ward@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090408024445.GA24748@localdomain>
+References: <20090407225959.GA15206@localdomain>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090407225959.GA15206@localdomain>
+X-URL: http://pong.be/
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by io.pong.be: Error: This connection is not (no
+	longer?) in the cache.
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: grub: Fix type of 'actual' size arguments to ieee1275
- interfaces.
+Subject: Re: grub2 can't boot Xen anymore
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,61 +46,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 00:03:38 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 02:44:51 -0000
 
+On Tue, Apr 07, 2009 at 06:59:59PM -0400, Ward Vandewege wrote:
+> I'm trying to boot Xen from grub2, and it's failing badly. This is the latest
+> grub2 tree (r2070). I'm using qemu to test. Here's the Xen boot log:
 
-The 'actual' argument to various ieee1275 functions is of type
-"grub_ssize_t" but several spots were erroneously using "int".
+I just re-built xen 3.3.1 from scratch to make sure I'm not doing something
+silly. Same result:
 
-This happens to work on powerpc but does not on sparc64.
+ __  __            _____  _____  _ 
+ \ \/ /___ _ __   |___ / |___ / / |
+  \  // _ \ '_ \    |_ \   |_ \ | |
+  /  \  __/ | | |  ___) | ___) || |
+ /_/\_\___|_| |_| |____(_)____(_)_|
+                                   
+(XEN) Xen version 3.3.1 (root@) (gcc version 4.2.4 (Ubuntu 4.2.4-1ubuntu3))
+Wed Apr  8 02:11:49 UTC 2009
+(XEN) Latest ChangeSet: unavailable
+(XEN) Command line: com1=115200,8n1 console=com1,vga
+(XEN) Video information:
+(XEN)  VGA is text mode 80x25, font 8x16
+(XEN) Disc information:
+(XEN)  Found 1 MBR signatures
+(XEN)  Found 1 EDD information structures
+(XEN) Xen-e820 RAM map:
+(XEN)  0000000000000000 - 000000000009fc00 (usable)
+(XEN)  000000000009fc00 - 00000000000a0000 (reserved)
+(XEN)  00000000000e8000 - 0000000000100000 (reserved)
+(XEN)  0000000000100000 - 000000003fff0000 (usable)
+(XEN)  000000003fff0000 - 0000000040000000 (ACPI data)
+(XEN)  00000000fffc0000 - 0000000100000000 (reserved)
+(XEN) Early fatal page fault at e008:ffff828c801f246b (cr2=ffff83003faa0744,
+ec=0000)
+(XEN) Stack dump: ffff828c801e40c1 0000000000000006 0000000000000000
+ffff828c801e34e0 ffff83000029500f ffff828c80240000 ffff828c801228c0
+0000000000000001 0000000000000000 000000000003fff0 0000000000000010
+0000000000000000 ffff83003faa0730 ffff83000029503c ffff83003faa0730
+0000000000000000 ffff828c801f246b 000000000000e008 0000000000000082
+ffff828c80247e48 0000000000000000 ffff828c801f2450 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 3faa073000000000
+0000000000000000 ffff83000029503c ffff83003faa0730 0000000800000000
+000000010000006e 0000000000000003 00000000000002f8 0000000000000000
+0000000000000000 000000003ff481fc 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 ffff828c801000b5 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 0000000000000000 0000000000000000 0000000000000000
+0000000000000000 00000000fffff000 
 
-2009-04-07  David S. Miller  <davem@davemloft.net>
-
-	* kern/ieee1275/init.c (grub_machine_init): Make 'actual' grub_ssize_t.
-	* kern/ieee1275/openfw.c (grub_children_iterate): Likewise.
-	(grub_devalias_iterate): Likewise.
----
- kern/ieee1275/init.c   |    2 +-
- kern/ieee1275/openfw.c |    4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/kern/ieee1275/init.c b/kern/ieee1275/init.c
-index d345ba2..27783cc 100644
---- a/kern/ieee1275/init.c
-+++ b/kern/ieee1275/init.c
-@@ -213,7 +213,7 @@ void
- grub_machine_init (void)
- {
-   char args[256];
--  int actual;
-+  grub_ssize_t actual;
- 
-   grub_ieee1275_init ();
- 
-diff --git a/kern/ieee1275/openfw.c b/kern/ieee1275/openfw.c
-index 4c8cc6a..d70c3ba 100644
---- a/kern/ieee1275/openfw.c
-+++ b/kern/ieee1275/openfw.c
-@@ -53,7 +53,7 @@ grub_children_iterate (char *devpath,
-       char childname[64];
-       char fullname[64];
-       struct grub_ieee1275_devalias alias;
--      int actual;
-+      grub_ssize_t actual;
- 
-       if (grub_ieee1275_get_property (child, "device_type", &childtype,
- 				      sizeof childtype, &actual))
-@@ -86,7 +86,7 @@ grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
- {
-   grub_ieee1275_phandle_t aliases;
-   char aliasname[32];
--  int actual;
-+  grub_ssize_t actual;
-   struct grub_ieee1275_devalias alias;
- 
-   if (grub_ieee1275_finddevice ("/aliases", &aliases))
--- 
-1.6.2.2
+Thanks,
+Ward.
 
 
 
