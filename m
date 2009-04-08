@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrdVf-0006n4-S4
-	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 15:32:31 -0400
+	id 1LreKD-0008IQ-Rq
+	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 16:24:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrdVe-0006mr-CI
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 15:32:30 -0400
+	id 1LreKD-0008IL-01
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 16:24:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrdVd-0006mf-LE
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 15:32:29 -0400
-Received: from [199.232.76.173] (port=37632 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrdVd-0006mc-H1
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 15:32:29 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:21145)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LrdVd-0004sm-2g
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 15:32:29 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so90230fgg.7
-	for <grub-devel@gnu.org>; Wed, 08 Apr 2009 12:32:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=pOgC2MZHtmQN3+E1/+wqqXa9T+/mv+T3NUPPwT9qKZk=;
-	b=QmE7FFTs5LYLpSmeVvJgMoGOAo6Q7IDc0BM8UeXkF4nHYUXlyysRr5URZ6uQgSQZHg
-	qa5Xcill8VRlj0Gch9uxB9L2Ijl41Hu2WUyHCkwuhvYbSmOOzk+PYZwttJLNLYdVDe4g
-	QIaHaY9l4yYXuh/uGn9pLb2VVmZiwKJnqO7iE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=bg53L4PBRVRuOPex2N881FG4cCiUrVYUY2M7MZ7PCra3t6Ir5k87yO7rSi66lu/8xA
-	1ZvryOFPZvHyN+6TWCDHPv5Vg321A7E4Y8w7N0n9CdYP4koPdIqKq2DzoCeIe5JccAFc
-	P8UWq9njg8GXur39n75gAHk2hzWm1zszwKJLE=
-Received: by 10.86.61.13 with SMTP id j13mr1301282fga.68.1239219148258;
-	Wed, 08 Apr 2009 12:32:28 -0700 (PDT)
-Received: from ?192.168.1.2? (174-112.78-83.cust.bluewin.ch [83.78.112.174])
-	by mx.google.com with ESMTPS id 3sm10616907fge.14.2009.04.08.12.32.27
-	(version=SSLv3 cipher=RC4-MD5); Wed, 08 Apr 2009 12:32:27 -0700 (PDT)
-Message-ID: <49DCFBCF.2080004@gmail.com>
-Date: Wed, 08 Apr 2009 21:32:31 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
-MIME-Version: 1.0
+	id 1LreK8-0008I9-Cq
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 16:24:44 -0400
+Received: from [199.232.76.173] (port=36688 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LreK8-0008I6-9N
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 16:24:40 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:27369)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LreK7-0002yD-Vf
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 16:24:40 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 08 Apr 2009 16:24:34 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 590D434C6D
+	for <grub-devel@gnu.org>; Wed,  8 Apr 2009 16:25:49 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49DCF533.6050809@linux.vnet.ibm.com>
-	<1239218477.4827.18.camel@fz.local>
-In-Reply-To: <1239218477.4827.18.camel@fz.local>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <49DC6FCC.2020909@gmail.com>
+References: <49AEEF72.5050000@gmail.com> <49C3EF85.5080908@gmail.com>
+	<49D726DF.4010601@gmail.com> <200904052348.15540.okuji@enbug.org>
+	<49D9D0E6.5090706@gmail.com> <1239033183.8986.30.camel@mj>
+	<49DA263E.7060803@gmail.com> <1239034857.8986.36.camel@mj>
+	<49DA2CEF.3050404@gmail.com> <1239035609.8986.42.camel@mj>
+	<49DC6FCC.2020909@gmail.com>
+Content-Type: text/plain
+Date: Wed, 08 Apr 2009 16:24:31 -0400
+Message-Id: <1239222271.2948.22.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] add clear screen command
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] parttool
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,38 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 19:32:30 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 20:24:45 -0000
 
-Perhaps putting it into normal.mod instead of separate module is a good idea
-Felix Zielcke wrote:
-> Am Mittwoch, den 08.04.2009, 16:04 -0300 schrieb Carlos Roberto do
-> Nascimento Costa:
->> Hello,
->>
->> This simple patch will add a new command to clear the terminal screen. Very
->> useful on the command-line.
->>
-> 
-> Hello,
-> 
-> + *  Copyright (C) 2003,2007  Free Software Foundation, Inc.
-> + *  Copyright (C) 2003  NIIBE Yutaka <gniibe@m17n.org>
-> 
-> This should be just `Copyright (C) 2009  Free Software Foundation, Inc.',
-> because it's a new file from this year.
-> 
-> +  (void)mod;                   /* To stop warning. */
-> +  cmd = grub_register_command ("clear", grub_cmd_clear,
-> +               0, "Clear the terminal screen.");
-> 
-> I think there shouldn't be a `0' but `GRUB_COMMAND_FLAG_CMDLINE'.
-> And please write a ChangeLog entry.
-> 
+On Wed, 2009-04-08 at 11:35 +0200, phcoder wrote:
+> Is this what you mean?
 
+Yes.
+
+> +static char helpmsg[] =
+> +  "perform COMMANDS on partition.\n"
+> +  "Use \"parttool PARTITION help\" for the list "
+> +  " of available commands";
+
+Please remove one space after "list".
+
+I've tested the command quickly.  A few notes.
+
+We need a command to list the partition table, as "ls" doesn't show the
+partition types.
+
+It would be nice to have some feedback, e.g.
+parttool (hd0,1) hidden+
+Setting partition type to 0x92
+
+"hidden" should work like "hidden+".  I prefer plus and minus before the
+word, not after, but it's a matter of taste.
+
+The "hidden" attribute doesn't apply to all partition types.  There is
+no such thing as a hidden Linux swap partition.
+
+"parttool PARTITION" should work like "parttool PARTITION help" or maybe
+it should give information about the partition.
+
+Modules for the partition (like "pcpart") should be loaded automatically
+for any commands including "help".  If that module is missing and cannot
+be loaded, all commands should report is, not just "help".
 
 -- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
+Regards,
+Pavel Roskin
 
 
