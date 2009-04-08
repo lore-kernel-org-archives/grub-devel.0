@@ -1,37 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrKGy-0000BF-Sv
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 19:00:04 -0400
+	id 1LrLGW-00029A-7d
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrKGw-0000B0-I6
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 19:00:02 -0400
+	id 1LrLGU-00028u-C9
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrKGt-0000Ad-31
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 19:00:02 -0400
-Received: from [199.232.76.173] (port=46880 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrKGs-0000AY-PP
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 18:59:58 -0400
-Received: from io.pong.be ([208.94.48.42]:50485)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <ward@gnu.org>) id 1LrKGs-0001gB-AM
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 18:59:58 -0400
-Received: from 207-172-212-131.c3-0.smr-ubr1.sbo-smr.ma.static.cable.rcn.com
-	([207.172.212.131]:45657 helo=countzero.vandewege.net)
-	by io.pong.be with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <ward@gnu.org>) id 1LrKGr-0005Fm-KW
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 18:59:57 -0400
-Date: Tue, 7 Apr 2009 18:59:59 -0400
-From: Ward Vandewege <ward@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090407225959.GA15206@localdomain>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-URL: http://pong.be/
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by io.pong.be: Error: This connection is not (no
-	longer?) in the cache.
+	id 1LrLGT-00028W-Jc
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:37 -0400
+Received: from [199.232.76.173] (port=46358 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrLGT-00028T-FS
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:37 -0400
+Received: from [74.93.104.97] (port=34155 helo=sunset.davemloft.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1LrLGS-0007Yd-KO
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 20:03:37 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id BB7B0C8D935
+	for <grub-devel@gnu.org>; Tue,  7 Apr 2009 17:03:26 -0700 (PDT)
+Date: Tue, 07 Apr 2009 17:03:26 -0700 (PDT)
+Message-Id: <20090407.170326.53300776.davem@davemloft.net>
+To: grub-devel@gnu.org
+From: David Miller <davem@davemloft.net>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: grub2 can't boot Xen anymore
+Subject: [PATCH]: grub: Fix ieee1275 call block typing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,84 +39,348 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2009 23:00:02 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 00:03:38 -0000
 
 
-Hi there,
+This fixes the use of various fundamental types involved in
+ieee1275 calls.
 
-I'm trying to boot Xen from grub2, and it's failing badly. This is the latest
-grub2 tree (r2070). I'm using qemu to test. Here's the Xen boot log:
+In ieee1275, the array of arguments and return values passed
+to the ieee1275 call handler is defined as an array of "cells".
+No ifs, ands, or buts.  They are all cells and must be of the
+size of a cell for a given platform.
 
- __  __            _____  _____  _ 
- \ \/ /___ _ __   |___ / |___ / / |
-  \  // _ \ '_ \    |_ \   |_ \ | |
-  /  \  __/ | | |  ___) | ___) || |
- /_/\_\___|_| |_| |____(_)____(_)_|
-                                   
-(XEN) Xen version 3.3.1 (root@) (gcc version 4.2.3 (Ubuntu 4.2.3-2ubuntu7))
-Wed Mar  4 19:14:31 UTC 2009
-(XEN) Latest ChangeSet: unavailable
-(XEN) Command line: com1=115200,8n1 console=com1,vga
-(XEN) Video information:
-(XEN)  VGA is text mode 80x25, font 8x16
-(XEN) Disc information:
-(XEN)  Found 1 MBR signatures
-(XEN)  Found 1 EDD information structures
-(XEN) Xen-e820 RAM map:
-(XEN)  0000000000000000 - 000000000009fc00 (usable)
-(XEN)  000000000009fc00 - 00000000000a0000 (reserved)
-(XEN)  00000000000e8000 - 0000000000100000 (reserved)
-(XEN)  0000000000100000 - 000000003fff0000 (usable)
-(XEN)  000000003fff0000 - 0000000040000000 (ACPI data)
-(XEN)  00000000fffc0000 - 0000000100000000 (reserved)
-(XEN) Early fatal page fault at e008:ffff828c801f246b (cr2=ffff83003fa11c94,
-ec=0000)
-(XEN) Stack dump: ffff828c801e40c1 0000000000000006 0000000000000000
-ffff828c801e34e0 ffff83000029500f ffff828c80240000 ffff828c801228c0
-0000000000000001 0000000000000000 000000000003fff0 0000000000000010
-0000000000000000 ffff83003fa11c80 ffff83000029503c ffff83003fa11c80
-0000000000000000 ffff828c801f246b 000000000000e008 0000000000000082
-ffff828c80247e48 0000000000000000 ffff828c801f2450 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 3fa11c8000000000
-0000000000000000 ffff83000029503c ffff83003fa11c80 0000000800000000
-000000010000006e 0000000000000003 00000000000002f8 0000000000000000
-0000000000000000 000000003ff4c0dc 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 ffff828c801000b5 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 0000000000000000 0000000000000000 0000000000000000
-0000000000000000 00000000fffff000 
+On powerpc the cell is currently 32-bits.  Since this matches
+the type of phandles and ihandles, the type usage ends up being
+arbitrary and things just work.
 
-My grub2 stanza is
+But on sparc64 a cell is 64-bits, whereas the phandles and ihandles
+are still 32-bits.  So it becomes important to get the types right.
 
-menuentry "Xen 3.3.1" {
-  set root=(hd0,1)
-  multiboot /boot/xen-3.gz com1=115200,8n1 console=com1,vga
-  module /boot/vmlinuz-2.6.18.8-xen root=/dev/hda1 ro xencons=ttyS0
-console=tty0 console=ttyS0,115200n8
-  module  /boot/initrd.img-2.6.18.8-xen
-}
+This patch does two things:
 
-I built my grub with
+1) Make all ieee1275 calls use grub_ieee1275_cell_t consistently
+   in all arg declarations.
 
-./grub-mkrescue --pkglibdir=`pwd` --grub-mkimage=`pwd`/grub-mkimage
---image-type=cdrom --overlay=../grub2-memdisk/ ../qemu-image/grub-rescue.img
+2) Makes grub_ieee1275_ihandle_t and grub_ieee1275_phandle_t defined
+   as 32-bit integers.
 
-I start qemu like this:
+With this the ieee1275 calls will work on both powerpc and sparc64.
 
-qemu -m 1024 -serial stdio -L qemu-cbv2-grub2/ -hda
-qemu-image/disk-i386-pristine.raw
+2009-04-07  David S. Miller  <davem@davemloft.net>
 
-And this is all i386, 32 bit.
+	* disk/ieee1275/nand.c (grub_nand_open): All ieee1275 call arg
+	slots are of type grub_ieee1275_cell_t.
+	(grub_nand_read): Likewise.
+	* kern/ieee1275/ieee1275.c (IEEE1275_PHANDLE_INVALID,
+	IEEE1275_IHANDLE_INVALID): Use grub_ieee1275_cell_t since these
+	macros are used to compare values in arg/ret block of the call.
+	(grub_ieee1275_finddevice, grub_ieee1275_get_property,
+	grub_ieee1275_next_property, grub_ieee1275_get_property_length,
+	grub_ieee1275_instance_to_package, grub_ieee1275_package_to_path,
+	grub_ieee1275_instance_to_path, grub_ieee1275_write,
+	grub_ieee1275_read, grub_ieee1275_seek, grub_ieee1275_peer,
+	grub_ieee1275_child, grub_ieee1275_parent, grub_ieee1275_open,
+	grub_ieee1275_close, grub_ieee1275_set_property,
+	grub_ieee1275_set_color): All ieee1275 call arg slots are of type
+	grub_ieee1275_cell_t.
+	* kern/ieee1275/openfw.c (grub_map): Likewise.
+	* include/grub/ieee1275/ieee1275.h (grub_ieee1275_ihandle_t,
+	grub_ieee1275_phandle_t): Define as grub_unit32_t type.
+---
+ disk/ieee1275/nand.c             |   14 +++++-----
+ include/grub/ieee1275/ieee1275.h |    4 +-
+ kern/ieee1275/ieee1275.c         |   50 +++++++++++++++++++-------------------
+ kern/ieee1275/openfw.c           |   16 ++++++------
+ 4 files changed, 42 insertions(+), 42 deletions(-)
 
-Suggestions?
+diff --git a/disk/ieee1275/nand.c b/disk/ieee1275/nand.c
+index ba79faa..ed50768 100644
+--- a/disk/ieee1275/nand.c
++++ b/disk/ieee1275/nand.c
+@@ -60,8 +60,8 @@ grub_nand_open (const char *name, grub_disk_t disk)
+   struct size_args
+     {
+       struct grub_ieee1275_common_hdr common;
+-      char *method;
+-      grub_ieee1275_ihandle_t ihandle;
++      grub_ieee1275_cell_t method;
++      grub_ieee1275_cell_t ihandle;
+       grub_ieee1275_cell_t result;
+       grub_ieee1275_cell_t size1;
+       grub_ieee1275_cell_t size2;
+@@ -84,7 +84,7 @@ grub_nand_open (const char *name, grub_disk_t disk)
+   data->handle = dev_ihandle;
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 2, 2);
+-  args.method = "block-size";
++  args.method = (grub_ieee1275_cell_t) "block-size";
+   args.ihandle = dev_ihandle;
+   args.result = 1;
+ 
+@@ -97,7 +97,7 @@ grub_nand_open (const char *name, grub_disk_t disk)
+   data->block_size = (args.size1 >> GRUB_DISK_SECTOR_BITS);
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 2, 3);
+-  args.method = "size";
++  args.method = (grub_ieee1275_cell_t) "size";
+   args.ihandle = dev_ihandle;
+   args.result = 1;
+ 
+@@ -143,8 +143,8 @@ grub_nand_read (grub_disk_t disk, grub_disk_addr_t sector,
+   struct read_args
+     {
+       struct grub_ieee1275_common_hdr common;
+-      char *method;
+-      grub_ieee1275_ihandle_t ihandle;
++      grub_ieee1275_cell_t method;
++      grub_ieee1275_cell_t ihandle;
+       grub_ieee1275_cell_t ofs;
+       grub_ieee1275_cell_t page;
+       grub_ieee1275_cell_t len;
+@@ -153,7 +153,7 @@ grub_nand_read (grub_disk_t disk, grub_disk_addr_t sector,
+     } args;
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 6, 1);
+-  args.method = "pio-read";
++  args.method = (grub_ieee1275_cell_t) "pio-read";
+   args.ihandle = data->handle;
+   args.buf = (grub_ieee1275_cell_t) buf;
+   args.page = (grub_ieee1275_cell_t) ((grub_size_t) sector / data->block_size);
+diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
+index 628d888..3b5139e 100644
+--- a/include/grub/ieee1275/ieee1275.h
++++ b/include/grub/ieee1275/ieee1275.h
+@@ -60,8 +60,8 @@ struct grub_ieee1275_common_hdr
+   (p)->nr_ins = (grub_ieee1275_cell_t) xins; \
+   (p)->nr_outs = (grub_ieee1275_cell_t) xouts
+ 
+-typedef grub_ieee1275_cell_t grub_ieee1275_ihandle_t;
+-typedef grub_ieee1275_cell_t grub_ieee1275_phandle_t;
++typedef grub_uint32_t grub_ieee1275_ihandle_t;
++typedef grub_uint32_t grub_ieee1275_phandle_t;
+ 
+ extern grub_ieee1275_phandle_t EXPORT_VAR(grub_ieee1275_chosen);
+ extern grub_ieee1275_ihandle_t EXPORT_VAR(grub_ieee1275_mmu);
+diff --git a/kern/ieee1275/ieee1275.c b/kern/ieee1275/ieee1275.c
+index aa48e20..f537b11 100644
+--- a/kern/ieee1275/ieee1275.c
++++ b/kern/ieee1275/ieee1275.c
+@@ -20,8 +20,8 @@
+ #include <grub/ieee1275/ieee1275.h>
+ #include <grub/types.h>
+ 
+-#define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_phandle_t) -1)
+-#define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_ihandle_t) 0)
++#define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_cell_t) -1)
++#define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_cell_t) 0)
+ #define IEEE1275_CELL_INVALID     ((grub_ieee1275_cell_t) -1)
+ 
+ 
+@@ -33,7 +33,7 @@ grub_ieee1275_finddevice (char *name, grub_ieee1275_phandle_t *phandlep)
+   {
+     struct grub_ieee1275_common_hdr common;
+     grub_ieee1275_cell_t device;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+   }
+   args;
+ 
+@@ -56,7 +56,7 @@ grub_ieee1275_get_property (grub_ieee1275_phandle_t phandle,
+   struct get_property_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+     grub_ieee1275_cell_t prop;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t buflen;
+@@ -106,7 +106,7 @@ grub_ieee1275_next_property (grub_ieee1275_phandle_t phandle, char *prev_prop,
+   struct get_property_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+     grub_ieee1275_cell_t prev_prop;
+     grub_ieee1275_cell_t next_prop;
+     grub_ieee1275_cell_t flags;
+@@ -131,7 +131,7 @@ grub_ieee1275_get_property_length (grub_ieee1275_phandle_t phandle,
+   struct get_property_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+     grub_ieee1275_cell_t prop;
+     grub_ieee1275_cell_t length;
+   }
+@@ -157,8 +157,8 @@ grub_ieee1275_instance_to_package (grub_ieee1275_ihandle_t ihandle,
+   struct instance_to_package_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t ihandle;
++    grub_ieee1275_cell_t phandle;
+   }
+   args;
+ 
+@@ -181,7 +181,7 @@ grub_ieee1275_package_to_path (grub_ieee1275_phandle_t phandle,
+   struct instance_to_package_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t buflen;
+     grub_ieee1275_cell_t actual;
+@@ -210,7 +210,7 @@ grub_ieee1275_instance_to_path (grub_ieee1275_ihandle_t ihandle,
+   struct instance_to_path_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t ihandle;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t buflen;
+     grub_ieee1275_cell_t actual;
+@@ -238,7 +238,7 @@ grub_ieee1275_write (grub_ieee1275_ihandle_t ihandle, void *buffer,
+   struct write_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t ihandle;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t len;
+     grub_ieee1275_cell_t actual;
+@@ -264,7 +264,7 @@ grub_ieee1275_read (grub_ieee1275_ihandle_t ihandle, void *buffer,
+   struct write_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t ihandle;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t len;
+     grub_ieee1275_cell_t actual;
+@@ -290,7 +290,7 @@ grub_ieee1275_seek (grub_ieee1275_ihandle_t ihandle, int pos_hi,
+   struct write_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t ihandle;
+     grub_ieee1275_cell_t pos_hi;
+     grub_ieee1275_cell_t pos_lo;
+     grub_ieee1275_cell_t result;
+@@ -317,8 +317,8 @@ grub_ieee1275_peer (grub_ieee1275_phandle_t node,
+   struct peer_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t node;
+-    grub_ieee1275_phandle_t result;
++    grub_ieee1275_cell_t node;
++    grub_ieee1275_cell_t result;
+   }
+   args;
+ 
+@@ -340,8 +340,8 @@ grub_ieee1275_child (grub_ieee1275_phandle_t node,
+   struct child_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t node;
+-    grub_ieee1275_phandle_t result;
++    grub_ieee1275_cell_t node;
++    grub_ieee1275_cell_t result;
+   }
+   args;
+ 
+@@ -364,8 +364,8 @@ grub_ieee1275_parent (grub_ieee1275_phandle_t node,
+   struct parent_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t node;
+-    grub_ieee1275_phandle_t result;
++    grub_ieee1275_cell_t node;
++    grub_ieee1275_cell_t result;
+   }
+   args;
+ 
+@@ -441,7 +441,7 @@ grub_ieee1275_open (const char *path, grub_ieee1275_ihandle_t *result)
+   {
+     struct grub_ieee1275_common_hdr common;
+     grub_ieee1275_cell_t path;
+-    grub_ieee1275_ihandle_t result;
++    grub_ieee1275_cell_t result;
+   }
+   args;
+ 
+@@ -462,7 +462,7 @@ grub_ieee1275_close (grub_ieee1275_ihandle_t ihandle)
+   struct close_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t ihandle;
+   }
+   args;
+ 
+@@ -531,7 +531,7 @@ grub_ieee1275_set_property (grub_ieee1275_phandle_t phandle,
+   struct set_property_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    grub_ieee1275_phandle_t phandle;
++    grub_ieee1275_cell_t phandle;
+     grub_ieee1275_cell_t propname;
+     grub_ieee1275_cell_t buf;
+     grub_ieee1275_cell_t size;
+@@ -560,8 +560,8 @@ grub_ieee1275_set_color (grub_ieee1275_ihandle_t ihandle,
+   struct set_color_args
+   {
+     struct grub_ieee1275_common_hdr common;
+-    char *method;
+-    grub_ieee1275_ihandle_t ihandle;
++    grub_ieee1275_cell_t method;
++    grub_ieee1275_cell_t ihandle;
+     grub_ieee1275_cell_t index;
+     grub_ieee1275_cell_t b;
+     grub_ieee1275_cell_t g;
+@@ -571,7 +571,7 @@ grub_ieee1275_set_color (grub_ieee1275_ihandle_t ihandle,
+   args;
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 6, 1);
+-  args.method = "color!";
++  args.method = (grub_ieee1275_cell_t) "color!";
+   args.ihandle = ihandle;
+   args.index = index;
+   args.r = r;
+diff --git a/kern/ieee1275/openfw.c b/kern/ieee1275/openfw.c
+index e88f3b3..4c8cc6a 100644
+--- a/kern/ieee1275/openfw.c
++++ b/kern/ieee1275/openfw.c
+@@ -154,17 +154,17 @@ grub_map (grub_addr_t phys, grub_addr_t virt, grub_uint32_t size,
+ {
+   struct map_args {
+     struct grub_ieee1275_common_hdr common;
+-    char *method;
+-    grub_ieee1275_ihandle_t ihandle;
+-    grub_uint32_t mode;
+-    grub_uint32_t size;
+-    grub_uint32_t virt;
+-    grub_uint32_t phys;
+-    int catch_result;
++    grub_ieee1275_cell_t method;
++    grub_ieee1275_cell_t ihandle;
++    grub_ieee1275_cell_t mode;
++    grub_ieee1275_cell_t size;
++    grub_ieee1275_cell_t virt;
++    grub_ieee1275_cell_t phys;
++    grub_ieee1275_cell_t catch_result;
+   } args;
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 6, 1);
+-  args.method = "map";
++  args.method = (grub_ieee1275_cell_t) "map";
+   args.ihandle = grub_ieee1275_mmu;
+   args.phys = phys;
+   args.virt = virt;
+-- 
+1.6.2.2
 
-Thanks,
-Ward.
 
 
