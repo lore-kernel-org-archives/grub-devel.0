@@ -1,44 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrOgE-0005D3-Ep
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:26 -0400
+	id 1LrP5T-00078i-2M
+	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 00:08:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrOgD-0005Cu-U1
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:25 -0400
+	id 1LrP5R-00077o-5I
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 00:08:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrOg9-0005CO-Ej
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:25 -0400
-Received: from [199.232.76.173] (port=47157 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrOg9-0005CL-BD
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:21 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:55311)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LrOg8-00007K-U4
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:21 -0400
-Received: from unknown (HELO webmail1) ([192.168.1.181])
-	by c60.cesmail.net with ESMTP; 07 Apr 2009 23:42:21 -0400
-Received: from pool-141-151-93-148.phlapa.east.verizon.net
-	(pool-141-151-93-148.phlapa.east.verizon.net [141.151.93.148]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Tue, 07 Apr 2009
-	23:42:19 -0400
-Message-ID: <20090407234219.t3wjl6buhsggsksk-cebfxv@webmail.spamcop.net>
-Date: Tue, 07 Apr 2009 23:42:19 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <20090407225959.GA15206@localdomain>
-	<20090408024445.GA24748@localdomain>
-	<20090407233708.eizyr4sy4ko8sogs-cebfxv@webmail.spamcop.net>
-In-Reply-To: <20090407233708.eizyr4sy4ko8sogs-cebfxv@webmail.spamcop.net>
+	id 1LrP5M-00073N-MP
+	for Grub-devel@gnu.org; Wed, 08 Apr 2009 00:08:28 -0400
+Received: from [199.232.76.173] (port=56962 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrP5M-00073K-JV
+	for Grub-devel@gnu.org; Wed, 08 Apr 2009 00:08:24 -0400
+Received: from wf-out-1314.google.com ([209.85.200.173]:53343)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <forumanarchy@gmail.com>) id 1LrP5M-0002Ns-8w
+	for Grub-devel@gnu.org; Wed, 08 Apr 2009 00:08:24 -0400
+Received: by wf-out-1314.google.com with SMTP id 23so2995400wfg.24
+	for <Grub-devel@gnu.org>; Tue, 07 Apr 2009 21:08:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=pcWeJD4axOhwjLPaPGYWim2Io0Rf4860lDgvQf54bsM=;
+	b=GmjOc9n2BlbgpccT04WP15UWbmyB0kO/SYkZUXZijKvFZVGstzrLtbd0VZzkHKVlxL
+	dBCqB3wEU+2+XHP1MXJQWa7pJIghqFLeyP5VUqUEHDpAr7NfEmKKkYazDZ3+0GXCeBOP
+	Su9seBWA3nrutpUAG30QZFR+806XUixscwy84=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=coDFHT8OLLmOrZs8XIMK3QH0jbGxvduyDUgHJYpt5zN389M/VvMWenHUMdVHBrvyrY
+	6og7Ugk4ChKZHvEMakqXqwcKl4CAL1Rk5K1S5/b145zBFxdhpf1Nv0Nu1bWY8BWftiRO
+	pcKw/MYzv0WomDA3R2xRrH0Tmo9m/Ak2+zfrI=
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+Received: by 10.142.154.9 with SMTP id b9mr270797wfe.327.1239163702403; Tue, 
+	07 Apr 2009 21:08:22 -0700 (PDT)
+Date: Wed, 8 Apr 2009 14:08:22 +1000
+Message-ID: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
+From: Chip Panarchy <forumanarchy@gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub2 can't boot Xen anymore
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: GRUB2 - Please add support for 64-bit FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,22 +53,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 03:42:26 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 04:08:29 -0000
 
-Quoting Pavel Roskin <proski@gnu.org>:
+Hello
 
-> If so, please replace "linux" with "linux16" and "initrd" with
-> "initrd16" in grub.cfg or in the grub commands you are using to load
-> the kernel and the initrd image (if any).
+I've been working out, with Djn (another member of the forum) how to
+install, then subsequently boot to Logical Partitions running FreeBSD.
 
-Never mind, sorry.  I should have read the whole thread before  
-replying.  I don't know anything about multiboot.
+http://forums.freebsd.org/showthread.php?t=3194&page=2
 
-Still, it would be great if you find (perhaps using bisection) which  
-revision introduced the problem.
+He has so far worked out that he can add FreeBSD 32-bit to the GRUB
+menu, but he can't seem to add 64-bit FreeBSD to GRUB.
 
--- 
-Regards,
-Pavel Roskin
+Please add support for 64-bit FreeBSD.
+
+Thanks in advance,
+
+Panarchy
 
 
