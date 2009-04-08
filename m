@@ -1,32 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrObH-00042d-Je
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 23:37:19 -0400
+	id 1LrOgE-0005D3-Ep
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrObF-00042W-9K
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:37:17 -0400
+	id 1LrOgD-0005Cu-U1
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrOb9-00042G-2L
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:37:15 -0400
-Received: from [199.232.76.173] (port=41523 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrOb8-00042D-Rz
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:37:10 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:23844)
+	id 1LrOg9-0005CO-Ej
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:25 -0400
+Received: from [199.232.76.173] (port=47157 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrOg9-0005CL-BD
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:21 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:55311)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LrOb8-0008DD-If
-	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:37:10 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LrOg8-00007K-U4
+	for grub-devel@gnu.org; Tue, 07 Apr 2009 23:42:21 -0400
 Received: from unknown (HELO webmail1) ([192.168.1.181])
-	by c60.cesmail.net with ESMTP; 07 Apr 2009 23:37:10 -0400
+	by c60.cesmail.net with ESMTP; 07 Apr 2009 23:42:21 -0400
 Received: from pool-141-151-93-148.phlapa.east.verizon.net
 	(pool-141-151-93-148.phlapa.east.verizon.net [141.151.93.148]) by
 	webmail.spamcop.net (Horde MIME library) with HTTP; Tue, 07 Apr 2009
-	23:37:08 -0400
-Message-ID: <20090407233708.eizyr4sy4ko8sogs-cebfxv@webmail.spamcop.net>
-Date: Tue, 07 Apr 2009 23:37:08 -0400
+	23:42:19 -0400
+Message-ID: <20090407234219.t3wjl6buhsggsksk-cebfxv@webmail.spamcop.net>
+Date: Tue, 07 Apr 2009 23:42:19 -0400
 From: Pavel Roskin <proski@gnu.org>
 To: grub-devel@gnu.org
 References: <20090407225959.GA15206@localdomain>
 	<20090408024445.GA24748@localdomain>
-In-Reply-To: <20090408024445.GA24748@localdomain>
+	<20090407233708.eizyr4sy4ko8sogs-cebfxv@webmail.spamcop.net>
+In-Reply-To: <20090407233708.eizyr4sy4ko8sogs-cebfxv@webmail.spamcop.net>
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset=ISO-8859-1;
@@ -50,26 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 03:37:17 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 03:42:26 -0000
 
-Quoting Ward Vandewege <ward@gnu.org>:
+Quoting Pavel Roskin <proski@gnu.org>:
 
-> On Tue, Apr 07, 2009 at 06:59:59PM -0400, Ward Vandewege wrote:
->> I'm trying to boot Xen from grub2, and it's failing badly. This is   
->> the latest
->> grub2 tree (r2070).
+> If so, please replace "linux" with "linux16" and "initrd" with
+> "initrd16" in grub.cfg or in the grub commands you are using to load
+> the kernel and the initrd image (if any).
 
-Please tell us which revision was working.
+Never mind, sorry.  I should have read the whole thread before  
+replying.  I don't know anything about multiboot.
 
-> (XEN) Early fatal page fault at e008:ffff828c801f246b (cr2=ffff83003faa0744,
-> ec=0000)
-
-Are you using the i386-pc target?  In other words, did you run  
-configure without arguments?
-
-If so, please replace "linux" with "linux16" and "initrd" with  
-"initrd16" in grub.cfg or in the grub commands you are using to load  
-the kernel and the initrd image (if any).
+Still, it would be great if you find (perhaps using bisection) which  
+revision introduced the problem.
 
 -- 
 Regards,
