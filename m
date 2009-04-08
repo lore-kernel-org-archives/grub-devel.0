@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrYx4-0003M9-6W
-	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 10:40:30 -0400
+	id 1Lrb4a-0007ic-R1
+	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 12:56:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrYx3-0003L4-2P
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 10:40:29 -0400
+	id 1Lrb4Y-0007iO-G7
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 12:56:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrYwy-0003F6-8m
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 10:40:28 -0400
-Received: from [199.232.76.173] (port=53615 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrYwy-0003Eq-2U
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 10:40:24 -0400
-Received: from gateway12.websitewelcome.com ([69.93.179.29]:40367)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1LrYwx-0007wW-Kk
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 10:40:23 -0400
-Received: (qmail 22116 invoked from network); 8 Apr 2009 14:41:47 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway12.websitewelcome.com with SMTP; 8 Apr 2009 14:41:47 -0000
-Received: from [67.185.177.95] (port=60304 helo=svelte.localnet)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1LrYwv-0005Rb-9E; Wed, 08 Apr 2009 09:40:21 -0500
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Date: Wed, 8 Apr 2009 07:40:16 -0700
-User-Agent: KMail/1.11.2 (Linux/2.6.28-11-generic; KDE/4.2.2; x86_64; ; )
-References: <ca0f59980904070731q619d324fg5a3b50880fc3734e@mail.gmail.com>
-	<49DB7C30.8080209@nic.fi>
-	<ca0f59980904071127u3ac910d0qe0e78c5f2501f2fe@mail.gmail.com>
-In-Reply-To: <ca0f59980904071127u3ac910d0qe0e78c5f2501f2fe@mail.gmail.com>
+	id 1Lrb4U-0007gY-M5
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 12:56:22 -0400
+Received: from [199.232.76.173] (port=57476 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lrb4U-0007gO-Gi
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 12:56:18 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:58039)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Lrb4T-0003OD-UO
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 12:56:18 -0400
+Received: by fxm10 with SMTP id 10so236770fxm.42
+	for <grub-devel@gnu.org>; Wed, 08 Apr 2009 09:56:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=KFSzg7vGpSof9bbvLRdxRlIUqupe/49tCU+6QcgtCuE=;
+	b=vg3IVEML+hAQvlrF8PEfG3ZB4x1yf4GZ1197NgnBJ0TF6U39itLnohMDycmKveFcJf
+	4a/RJQQ7z5ACtHen+J3Xhy8PIwgzXHiJboldcFt+HdN2al4DgJQ4L9S159dDHtZTv2vC
+	M1w53bIHVHE7djS7SFsD2bpn2G7726ICC62Tw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=h3gvihiIUcu808Rt7a5pfaATIqDmn7Bv6bIrN13q4JfjpUvopEA7Oo5XSZJmTUDQu7
+	sXmfk8CpW+Geey3DRebbsSjK0Jgo6xFgkDzkhccpPuBD7Ic15rzWPzlXu8/ks69Oyi47
+	dvnPyM8S6PEsyDjDfqFkSCb/efD7N6QVyDz9E=
+Received: by 10.103.169.18 with SMTP id w18mr685201muo.73.1239209776544;
+	Wed, 08 Apr 2009 09:56:16 -0700 (PDT)
+Received: from ?82.130.80.24? (hg-public-dock-24-dhcp.ethz.ch [82.130.80.24])
+	by mx.google.com with ESMTPS id
+	23sm14067223mum.37.2009.04.08.09.56.15
+	(version=SSLv3 cipher=RC4-MD5); Wed, 08 Apr 2009 09:56:16 -0700 (PDT)
+Message-ID: <49DCD729.8020707@gmail.com>
+Date: Wed, 08 Apr 2009 18:56:09 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart3811769.hiyiDcxxcx";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200904080740.19732.colin@gibibit.com>
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Bean <bean123ch@gmail.com>
-Subject: Re: [PATCH] LUA script engine for grub2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------050407030204070905040808"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] build binary tar.gz from source
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,60 +56,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 14:40:29 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 16:56:23 -0000
 
---nextPart3811769.hiyiDcxxcx
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+This is a multi-part message in MIME format.
+--------------050407030204070905040808
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Bean wrote:
-> 2009/4/8 Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi>:
-> > Bean wrote:
-> >> Hi,
-> >>
-> >> This patch integrate the LUA script engine to grub2
+Hello. Here is a patch to add new target distbin which creates a binary 
+tar.gz. The main purpose is for the possible nightly builds
+-- 
 
-Cool!
+Regards
+Vladimir 'phcoder' Serbinenko
 
-> I add a grub library to lua, now it only contain grub.run, but it
-> would be easy to add more function. I think it would be useful to add
-> function to interface with the video subsystem directly, so that lua
-> can be used to control the dynamic drawing of ui components.
+--------------050407030204070905040808
+Content-Type: text/x-diff;
+ name="tarbuild.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="tarbuild.diff"
 
-I actually did some preliminary work to make this possible.  I made a demo=
-=20
-where text is painted by a Lua script and it animates =E2=80=9Cflying by=E2=
-=80=9D on the=20
-screen.   (http://grub.gibibit.com/files/gfxmenu-lua-1.iso.gz for a demo IS=
-O.)
+diff --git a/ChangeLog b/ChangeLog
+index c679982..1fd827a 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,10 @@
++2009-04-08  Vladimir Serbinenko  <phcoder@gmail.com>
++	
++	Creating binary tar.gz from compile directory
++
++	* Makefile.in (distbin): new target
++	(grub2.tar.gz): likewise
++
+ 2009-04-07  David S. Miller  <davem@davemloft.net>
+ 
+ 	* kern/sparc64/dl.c (grub_arch_dl_relocate_symbols): Add
+diff --git a/Makefile.in b/Makefile.in
+index d6e55e7..a3c5d11 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -191,6 +191,81 @@ include_DATA += $(shell find $(srcdir)/include -name \*.h | sed -e "s,^$(srcdir)
+ 
+ all-local: $(PROGRAMS) $(PKGLIB) $(PKGDATA) $(SCRIPTS) $(MKFILES)
+ 
++distbin: grub2.tar.gz
++
++grub2.tar.gz: all
++	rm -rf tar
++	mkdir -p tar/$(includedir);
++	mkdir -p tar/$(pkglibdir);
++	mkdir -p tar/$(bindir);
++	mkdir -p tar/$(sbindir);
++	mkdir -p tar/$(pkgdatadir);
++	mkdir -p tar/$(mandir)/man1 ;
++	mkdir -p tar/$(mandir)/man8 ;
++	mkdir -p tar/$(sysconfdir)/grub.d;
++	@list='$(PKGLIB)'; \
++	for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,'`"; \
++	  cp -d $$dir$$file tar/$(pkglibdir)/$$dest; \
++	done
++	@list='$(include_DATA)'; \
++	for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,include/,,'`"; \
++	  destdir="`echo $$dest | sed 's,\(^\|/\)[^/]*$$,,g'`"; \
++	  mkdir -p tar/$(includedir)/$$destdir; \
++	  cp -d $$dir$$file tar/$(includedir)/$$dest; \
++	done
++	@list='$(PKGDATA)'; \
++	for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,'`"; \
++	  cp -d $$dir$$file tar/$(pkgdatadir)/$$dest; \
++	done
++	@list='$(bin_UTILITIES)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(bindir)/$$dest; \
++	  $(HELP2MAN) --section=1 $(builddir)/$$file > tar/$(mandir)/man1/$$dest.1; \
++	done
++	@list='$(sbin_UTILITIES)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(sbindir)/$$dest; \
++	  $(HELP2MAN) --section=8 $(builddir)/$$file > tar/$(mandir)/man1/$$dest.8; \
++	done
++	@list='$(bin_SCRIPTS)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(bindir)/$$dest; \
++	  $(HELP2MAN) --section=1 $(builddir)/$$file > tar/$(mandir)/man1/$$dest.1; \
++	done
++	@list='$(sbin_SCRIPTS)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(sbindir)/$$dest; \
++	  $(HELP2MAN) --section=8 $(builddir)/$$file > tar/$(mandir)/man1/$$dest.8; \
++	done
++	@list='$(grub-mkconfig_SCRIPTS)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(sysconfdir)/grub.d/$$dest; \
++	done
++	@list='$(grub-mkconfig_DATA)'; for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
++	  cp -d $$dir$$file tar/$(sysconfdir)/grub.d/$$dest; \
++	done
++	@list='$(lib_DATA)'; \
++	for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,'`"; \
++	  cp -d $$dir$$file tar/$(libdir)/grub/$$dest; \
++	done
++	tar -czf $@ --transform 's,^tar/,,' tar/*
++	rm -rf tar
++
+ install: install-local
+ 
+ install-local: all
 
-Besides making the GRUB video API accessible (partially, so far) to Lua, I=
-=20
-also made Lua able to implement GUI components in the graphical menu=20
-interface.  This is limited at this point and only paint() and destroy()=20
-methods can be implemented in Lua.  However, I think being able to implemen=
-t=20
-new GUI components in Lua would be really great.
-
-If my code would be any help to you, I can send it to you.
-
-Regards,
-Colin
-
---nextPart3811769.hiyiDcxxcx
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEABECAAYFAknct1AACgkQokx8fzcGbYdLaQCfQe10+F5QVT1uE5Xgemc/inUA
-8b0An0spgnQsdXLFWlvnOBafuFwZAp7K
-=+kZm
------END PGP SIGNATURE-----
-
---nextPart3811769.hiyiDcxxcx--
+--------------050407030204070905040808--
 
 
