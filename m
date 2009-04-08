@@ -1,53 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrRsj-0007JY-5M
-	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:33 -0400
+	id 1LrS1x-0001NE-Vf
+	for mharc-grub-devel@gnu.org; Wed, 08 Apr 2009 03:17:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LrRsg-0007JO-TW
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:30 -0400
+	id 1LrS1v-0001Mt-VJ
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:17:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LrRsb-0007J5-Hp
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:29 -0400
-Received: from [199.232.76.173] (port=50360 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LrRsb-0007J2-Ba
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:25 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:53730)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1LrRsa-0001fY-O6
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:24 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LrRsZ-0005ZW-1i
-	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:07:23 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so2439525tia.10
-	for <grub-devel@gnu.org>; Wed, 08 Apr 2009 00:07:19 -0700 (PDT)
+	id 1LrS1r-0001MA-Au
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:17:03 -0400
+Received: from [199.232.76.173] (port=59162 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LrS1r-0001M7-5d
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:16:59 -0400
+Received: from mu-out-0910.google.com ([209.85.134.186]:15903)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LrS1q-0002Si-QD
+	for grub-devel@gnu.org; Wed, 08 Apr 2009 03:16:59 -0400
+Received: by mu-out-0910.google.com with SMTP id i10so820402mue.6
+	for <grub-devel@gnu.org>; Wed, 08 Apr 2009 00:16:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=HLE75UcSDO4duYPLiLLRFiGECQO0llo7uWFHEJ+lXeo=;
-	b=klGHl/1Nbjac2KETpp/sAT5IYfNviyFdaiALn97INiwMDrDuZdUG42Cy4rqed8SNW2
-	JrSkd60OyNybicFTRmSdgZbDqDJgaBA0OBNGyHPkN9HJZofrVYLxM7qBLd3gHLr68PpE
-	yNjGcXVoHpRHVSrl9SZ0kUQ6VEI4QUpx7da2A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=yGMJjSuciA1wigx2FtABxhwn0Kt5RUFMVzZEbxQgUIVezSAWG2WLn51RncMGjC7tgz
-	plUYEeArd0WBcFtupzj1yo7x8eZj2XOQcq4XYufgtpgNCqY9YBhMOKqULltS4hsYuWM8
-	8d7W/o16EiL/kiivy+AJrOVkJEuvwYTDxtiuE=
+	bh=hFJbWf+y8rEu9QRhmkH1P0wYkAaVDrFUymYgYTB6TB0=;
+	b=ho/iJLizXYfeuQO7++uR92HmyRMU/tr/4Zd9zDGxP1Z7YtaPJhv2Elgwi23rr5QNiu
+	AWbr9THIqxIlRbiql/dwZk7C5TRQ8UW8zzAXGCZamWhigPCxyRGu2HkOUq0SnpNKwnuj
+	GzthwTwVBBFklN2QZITAO0LincaeUteK/doTU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=alTyyfoDU1w5y4xg8T1MP7gqBMlvTwVhxYenuqLu//l7mJNc0il61Y+k9d+qmKzHag
+	oaI5pZ/Z6Fo7zwcXu+S9BrBfo4dQaPqveuDClGBBmVqb1SnjCzRqXBkBhTxwWWKSRNHB
+	xUm0xrm84Dazmmseiu9l5RyWYQh5sEVIsvOSM=
+Received: by 10.103.222.1 with SMTP id z1mr382734muq.121.1239175016726;
+	Wed, 08 Apr 2009 00:16:56 -0700 (PDT)
+Received: from ?82.130.80.138? (hg-public-dock-138-dhcp.ethz.ch
+	[82.130.80.138])
+	by mx.google.com with ESMTPS id y2sm12376012mug.45.2009.04.08.00.16.55
+	(version=SSLv3 cipher=RC4-MD5); Wed, 08 Apr 2009 00:16:56 -0700 (PDT)
+Message-ID: <49DC4F6B.4080501@gmail.com>
+Date: Wed, 08 Apr 2009 09:16:59 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.110.28.15 with SMTP id b15mr1368780tib.4.1239174439224; Wed, 
-	08 Apr 2009 00:07:19 -0700 (PDT)
-In-Reply-To: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
-References: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
-Date: Wed, 8 Apr 2009 15:07:19 +0800
-Message-ID: <ca0f59980904080007mbf6559docdfea248309cad5c@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
+In-Reply-To: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: GRUB2 - Please add support for 64-bit FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,26 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Apr 2009 07:07:31 -0000
+X-List-Received-Date: Wed, 08 Apr 2009 07:17:04 -0000
 
-On Wed, Apr 8, 2009 at 12:08 PM, Chip Panarchy <forumanarchy@gmail.com> wrote:
+Hello, could you do a research and tell me which binary format does 
+bsd64 use, the handoff CPU and the arguments on the stack?
+Chip Panarchy wrote:
 > Hello
->
+> 
 > I've been working out, with Djn (another member of the forum) how to
 > install, then subsequently boot to Logical Partitions running FreeBSD.
->
+> 
 > http://forums.freebsd.org/showthread.php?t=3194&page=2
->
+> 
 > He has so far worked out that he can add FreeBSD 32-bit to the GRUB
 > menu, but he can't seem to add 64-bit FreeBSD to GRUB.
->
+> 
 > Please add support for 64-bit FreeBSD.
+> 
+> Thanks in advance,
+> 
+> Panarchy
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Hi,
-
-grub2 can also load the 4th btx loader, perhaps that's 32-bit ?
 
 -- 
-Bean
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
