@@ -1,39 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ls3dN-0007r8-7B
-	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:13 -0400
+	id 1Ls3hw-0001yo-1w
+	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 19:30:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ls3dL-0007qO-KG
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:11 -0400
+	id 1Ls3hu-0001y9-DC
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:30:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ls3dK-0007pz-SG
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:11 -0400
-Received: from [199.232.76.173] (port=44325 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ls3dK-0007ps-LN
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:10 -0400
-Received: from mail.nexedi.com ([91.121.25.85]:44929 helo=nexedi.com)
+	id 1Ls3hq-0001un-0Z
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:30:54 -0400
+Received: from [199.232.76.173] (port=58057 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ls3hp-0001ue-Kf
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:30:49 -0400
+Received: from fed1rmmtao103.cox.net ([68.230.241.43]:36066)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1Ls3dK-0005Qp-8M
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:10 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 211DD3D9EF
-	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 01:26:08 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	(envelope-from <joey+lists@kidfixit.com>) id 1Ls3hp-0005v6-4H
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:30:49 -0400
+Received: from fed1rmimpo02.cox.net ([70.169.32.72]) by fed1rmmtao103.cox.net
+	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP
+	id <20090409233037.YKXO4363.fed1rmmtao103.cox.net@fed1rmimpo02.cox.net>
+	for <grub-devel@gnu.org>; Thu, 9 Apr 2009 19:30:37 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo02.cox.net with bizsmtp
+	id dbWd1b00H1Wz6ty04bWeVo; Thu, 09 Apr 2009 19:30:38 -0400
+X-Authority-Analysis: v=1.0 c=1 a=jRZAZsOlORMA:10 a=h88OPwvWgeIA:10
+	a=6I5d2MoRAAAA:8 a=_NHZ9cllAONI-VukubsA:9 a=ZIqglu5kOQOcWiAv63cA:7
+	a=w-zya-K_lydPx9W0MD_jxWhmVg0A:4 a=gi0PWCVxevcA:10
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 8D41B806BA6F
+	for <grub-devel@gnu.org>; Thu,  9 Apr 2009 23:30:37 +0000 (UTC)
+References: <7abf96460904072108g4f682722xd441a8cffad4a8ad@mail.gmail.com>
+	<49DC4F6B.4080501@gmail.com>
+	<cone.1239318369.346408.3361.1000@toolshiner.phx1.kidfixit.com>
+	<49DE82BA.2080505@gmail.com>
+Message-ID: <cone.1239319837.96550.3361.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 10 Apr 2009 08:26:10 +0900
-User-Agent: KMail/1.9.10
-References: <200904041830.27016.okuji@enbug.org>
-	<200904070937.47193.okuji@enbug.org>
-	<ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
-In-Reply-To: <ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Date: Thu, 09 Apr 2009 16:30:37 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
 Content-Disposition: inline
-Message-Id: <200904100826.10820.okuji@enbug.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: no commit allowed under discussion
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: GRUB2 - Please add support for 64-bit FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,44 +57,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Apr 2009 23:26:11 -0000
+X-List-Received-Date: Thu, 09 Apr 2009 23:30:54 -0000
 
-On Tuesday 07 April 2009 14:25:53 Bean wrote:
-> On Tue, Apr 7, 2009 at 8:37 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> > On Tuesday 07 April 2009 01:43:17 Bean wrote:
-> >> On Sat, Apr 4, 2009 at 8:53 PM, Bean <bean123ch@gmail.com> wrote:
-> >> > On Sat, Apr 4, 2009 at 5:30 PM, Yoshinori K. Okuji <okuji@enbug.org>
-> >
-> > wrote:
-> >> >> I've undone r2063, since we're still discussing how to / not to split
-> >> >> modules. Bean, you must respect teamwork. If you are unable to follow
-> >> >> such a fundamental rule, I will have to disable your permission.
-> >> >
-> >> > Hi,
-> >> >
-> >> > I thought the previous mail is about replacing grub_printf with
-> >> > grub_dprint, I'm ok with that. This patch has been in mail list for
-> >> > sometime, it is essential to get a working display in intel macs.
-> >>
-> >> Hi,
-> >>
-> >> How about this patch ? The split is necessary as it introduces new
-> >> command loadbios and fakebios that uses the fake_bios_data function,
-> >> and it would be ugly to put them all inside linux.c.
-> >
-> > Do you have any strong reason to make loadbios and fakebios separate? I
-> > think the overhead is negligible.
->
-> Hi,
->
-> loadbios and fakebios are sort of like hacks for the efi platform, I
-> think they shouldn't be placed in the linux loader. Also, by moving
-> the platform dependent code out, we can merge it with i386 generic
-> loader loader/i386/linux.c.
+I can test any patches with FBSD6/7/i386/amd64/pxe/xen/etc. I don't have a 
+grub-gdb setup yet, but I probably should build one anyways.
 
-I reviewed your patch again, and I confirmed that it was good. Thanks.
+Building a git-svn mirror of fbsd-base would be resource intensive to say 
+the least ;-) (It has been done on a few private systems)
 
-Regards,
-Okuji
+joey
+
+  phcoder writes:
+
+> You can use git with svn backend.
+> Your info helps, I'll have a look at the issue. Depending on how much 
+> work is needed it may be desirable to copy the code from bsd loader. as 
+> it's under bsd-licence it's gpl-compatible. Could just the maintainers 
+> confirm that it's ok to include some chunks of this code? Alternatively 
+> it may be that actually it needs only minor adjustments to the load code
+> Joey Korkames wrote:
+>> phcoder writes:
+>> 
+>>> Hello, could you do a research and tell me which binary format does 
+>>> bsd64 use, the handoff CPU and the arguments on the stack?
+>> 
+>> *planes fly over my head*
+>> 
+>> Does this help?
+>> http://svn.freebsd.org/viewvc/base?view=revision&revision=114379
+>> 
+>> I got that from looking over the svn log for FBSD-HEAD:/boot/loader:
+>> http://svn.freebsd.org/viewvc/base/head/sys/boot/i386/loader/main.c?view=log 
+>> 
+>> Gosh, I wish there was a git mirror of freebsd-base...
+>> 
+
 
 
