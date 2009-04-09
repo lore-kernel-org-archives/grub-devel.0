@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ls3cg-0007Rk-Ny
-	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 19:25:30 -0400
+	id 1Ls3dN-0007r8-7B
+	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ls3ce-0007Qf-OA
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:25:28 -0400
+	id 1Ls3dL-0007qO-KG
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ls3cd-0007QL-TS
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:25:28 -0400
-Received: from [199.232.76.173] (port=44306 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ls3cd-0007QI-Or
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:25:27 -0400
-Received: from mail.nexedi.com ([91.121.25.85]:44896 helo=nexedi.com)
+	id 1Ls3dK-0007pz-SG
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:11 -0400
+Received: from [199.232.76.173] (port=44325 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ls3dK-0007ps-LN
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:10 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:44929 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1Ls3cd-0005Md-9a
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:25:27 -0400
+	(envelope-from <okuji@enbug.org>) id 1Ls3dK-0005Qp-8M
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 19:26:10 -0400
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 434263EBB6
-	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 01:25:22 +0200 (CEST)
+	by nexedi.com (Postfix) with ESMTP id 211DD3D9EF
+	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 01:26:08 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 10 Apr 2009 08:25:23 +0900
+Date: Fri, 10 Apr 2009 08:26:10 +0900
 User-Agent: KMail/1.9.10
-References: <49AD5B12.8090904@gmail.com> <200904070924.44083.okuji@enbug.org>
-	<49DAA9E6.2020909@gmail.com>
-In-Reply-To: <49DAA9E6.2020909@gmail.com>
+References: <200904041830.27016.okuji@enbug.org>
+	<200904070937.47193.okuji@enbug.org>
+	<ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
+In-Reply-To: <ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200904100825.23968.okuji@enbug.org>
+Message-Id: <200904100826.10820.okuji@enbug.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: multiboot2
+Subject: Re: no commit allowed under discussion
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,92 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Apr 2009 23:25:29 -0000
+X-List-Received-Date: Thu, 09 Apr 2009 23:26:11 -0000
 
-On Tuesday 07 April 2009 10:18:30 phcoder wrote:
-> Yoshinori K. Okuji wrote:
-> >>> 1) double the size of flags. 8 features per category seems to be few.
+On Tuesday 07 April 2009 14:25:53 Bean wrote:
+> On Tue, Apr 7, 2009 at 8:37 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> > On Tuesday 07 April 2009 01:43:17 Bean wrote:
+> >> On Sat, Apr 4, 2009 at 8:53 PM, Bean <bean123ch@gmail.com> wrote:
+> >> > On Sat, Apr 4, 2009 at 5:30 PM, Yoshinori K. Okuji <okuji@enbug.org>
 > >
-> > I do not agree on this. As you can see, most bits are still undefined
-> > after over 10-year usage of the Multiboot Specification. I do not want =
-to
-> > change it without any real issue.
+> > wrote:
+> >> >> I've undone r2063, since we're still discussing how to / not to split
+> >> >> modules. Bean, you must respect teamwork. If you are unable to follow
+> >> >> such a fundamental rule, I will have to disable your permission.
+> >> >
+> >> > Hi,
+> >> >
+> >> > I thought the previous mail is about replacing grub_printf with
+> >> > grub_dprint, I'm ok with that. This patch has been in mail list for
+> >> > sometime, it is essential to get a working display in intel macs.
+> >>
+> >> Hi,
+> >>
+> >> How about this patch ? The split is necessary as it introduces new
+> >> command loadbios and fakebios that uses the fake_bios_data function,
+> >> and it would be ugly to put them all inside linux.c.
+> >
+> > Do you have any strong reason to make loadbios and fakebios separate? I
+> > think the overhead is negligible.
 >
-> The difference is that multiboot2 is meant to be portable
-
-Yes, but so?
-
-> > There's a good reason to make it optional. If you see GRUB only, you wi=
-ll
-> > think that this behavior should be always implemented, but some boot
-> > loaders are more nervous about the code size, so they want to skip as
-> > many features as they can. In fact, AFAIK, Etherboot didn't implement
-> > sorting in its Multiboot support.
+> Hi,
 >
-> What I want is to avoid is the bitrot as with multiboot1 when due to
-> different issues some kernels boot only with some booters. Such a
-> situation defeats the purpose of the standard
+> loadbios and fakebios are sort of like hacks for the efi platform, I
+> think they shouldn't be placed in the linux loader. Also, by moving
+> the platform dependent code out, we can merge it with i386 generic
+> loader loader/i386/linux.c.
 
-Not really. Even with the most strict spec possible, it is always possible =
-to=20
-depend on implementation details which are not part of the spec. So, if an =
-OS=20
-image does boot only with some implementations, it is a fault in the OS=20
-image, and the OS image should be fixed.
-
-> >>> 6) memory map. "<!> Tags of this type should be omitted on
-> >>> architectures where the OS is able to retrieve this information from
-> >>> firmware. (Doing do will encourage OS portability across bootloaders,
-> >>> and simplify GRUB development and maintenance.) "
-> >>> This contradicts the goal of easier OS developement and may result in
-> >>> semi-compatible OS and bootloaders. Additionally I think that
-> >>> eliminating the necessity of use of firmware from OS is a good thing
-> >>> and allows easier porting between architectures differing only by
-> >>> firmware
-> >
-> > It is hard for me to say which is better.
-> >
-> > In reality, every OS needs to interact with underlying firmware more or
-> > less to be functional (power control, interrupt handling, etc.). So
-> > giving a memory map does not eliminate the necessity of interactions wi=
-th
-> > firmware anyway.
->
-> This isn't entirely true. Most of OS use their own firmware-independent
-> drivers for most devices.
-
-=46or device drivers, yes. For other things, not always. For instance, on A=
-lpha,=20
-you need to use the firmware to enter the privileged mode. AFAIK, no other=
-=20
-choice.
-
-=46rom my point of view, the conclusion should be based on whether a boot l=
-oader=20
-may want to provide a memory map different from what firmware thinks. If ye=
-s,=20
-we have a good reason to make it required. If no, not much.
-
-> > Seemingly, someone made a bad change on the draft, so the information is
-> > lost:
-> >
-> > http://grub.enbug.org/MultibootDraft?action=3Ddiff&rev2=3D23&rev1=3D22
-> >
-> > Hollis's idea was to use the same format as for modules to give
-> > information about an OS image. A part of this change must be reverted. =
-It
-> > is wrong to adopt the spec to the implementation.
->
-> It's ok with me. Quick look through the code suggests that probably
-> kernel tag is created with type MODULE and that it also has an
-> additional field type. I will check it tomorrow but it looks like a bug
-> somewhere
-
-Hmm.
-
-> And what about encoding?
-
-=46ine for me.
+I reviewed your patch again, and I confirmed that it was good. Thanks.
 
 Regards,
 Okuji
