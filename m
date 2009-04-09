@@ -1,52 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LrvA0-00046G-IX
-	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 10:23:20 -0400
+	id 1Ls1RF-0000HT-Np
+	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2009 17:05:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lrv9y-00043D-HW
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 10:23:18 -0400
+	id 1Ls1RC-0000Fm-QH
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 17:05:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lrv9t-0003vX-ID
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 10:23:17 -0400
-Received: from [199.232.76.173] (port=59140 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lrv9t-0003um-6d
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 10:23:13 -0400
-Received: from rv-out-0708.google.com ([209.85.198.244]:3164)
+	id 1Ls1RC-0000FE-6v
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 17:05:30 -0400
+Received: from [199.232.76.173] (port=59976 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ls1RB-0000F6-Ty
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 17:05:29 -0400
+Received: from [74.93.104.97] (port=37693 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1Lrv9s-0006lC-Oy
-	for grub-devel@gnu.org; Thu, 09 Apr 2009 10:23:12 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so743625rvb.6
-	for <grub-devel@gnu.org>; Thu, 09 Apr 2009 07:23:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=eErJe9y1YBNnKE0e//8Mbhr6oEo5KLefOJUHiWdmsxo=;
-	b=VBckmr0fknbX3SjJqTb9Hfh17DxIrWxWgo8IFa7Rp6JWCU6g85K6ojdhEZJ1u3M5qd
-	GD3fl2moyOQHLS9mso+EE65yNfk0Eccw6j+yr7MokpD/Fiy/sv5DmWkUaex4BK/ebbq8
-	gm0dZh8G5Xo/CQcyV2uVc3xtr0/qqAKClhFp4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=CjoAqKhFgfqfnfStJy7ITkxeOcd2NsTYYmi9eRprkhold3FCFhITbRQCMeoRFkOdw5
-	MGFAYYTEyLlF5gq4/2Yyuz14W4F2EHTLakAIlNZh+++eOk0wDSVPj01O7hgUjwMUumM5
-	dB1eFClbFkO9f/QsgoXZHXSw9SUfkUBWQZzB4=
-MIME-Version: 1.0
-Received: by 10.142.133.19 with SMTP id g19mr898383wfd.116.1239286990615; Thu, 
-	09 Apr 2009 07:23:10 -0700 (PDT)
-In-Reply-To: <ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
-References: <200904041830.27016.okuji@enbug.org>
-	<ca0f59980904040553l373bdd4blcec0379fd5af4de7@mail.gmail.com>
-	<ca0f59980904060943v5a5dc23aj20086b88f653bb50@mail.gmail.com>
-	<200904070937.47193.okuji@enbug.org>
-	<ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
-Date: Fri, 10 Apr 2009 00:23:10 +1000
-Message-ID: <48f46e890904090723p63dcf4cxedc7f3c347b9908@mail.gmail.com>
-From: Peter Cros <pxwpxw8@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <davem@davemloft.net>) id 1Ls1RB-0005iZ-C3
+	for grub-devel@gnu.org; Thu, 09 Apr 2009 17:05:29 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id B7CDC35C4AC
+	for <grub-devel@gnu.org>; Thu,  9 Apr 2009 14:05:18 -0700 (PDT)
+Date: Thu, 09 Apr 2009 14:05:18 -0700 (PDT)
+Message-Id: <20090409.140518.193806903.davem@davemloft.net>
+To: grub-devel@gnu.org
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <20090407.170326.53300776.davem@davemloft.net>
+References: <20090407.170326.53300776.davem@davemloft.net>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: no commit allowed under discussion
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH]: grub: Fix ieee1275 call block typing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,60 +41,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Apr 2009 14:23:19 -0000
+X-List-Received-Date: Thu, 09 Apr 2009 21:05:31 -0000
 
-Hi,
-It will be good to get this resolved and on SVN grub2 so people
-(ubuntuforums) can build for Apple efi with the latest 'hacks'
-(fakebios, loadbios etc) found necessary in testing. Particlarly
-Xserve which requires efi boot.
+From: David Miller <davem@davemloft.net>
+Date: Tue, 07 Apr 2009 17:03:26 -0700 (PDT)
 
+> 2009-04-07  David S. Miller  <davem@davemloft.net>
+> 
+> 	* disk/ieee1275/nand.c (grub_nand_open): All ieee1275 call arg
+> 	slots are of type grub_ieee1275_cell_t.
+> 	(grub_nand_read): Likewise.
+> 	* kern/ieee1275/ieee1275.c (IEEE1275_PHANDLE_INVALID,
+> 	IEEE1275_IHANDLE_INVALID): Use grub_ieee1275_cell_t since these
+> 	macros are used to compare values in arg/ret block of the call.
+> 	(grub_ieee1275_finddevice, grub_ieee1275_get_property,
+> 	grub_ieee1275_next_property, grub_ieee1275_get_property_length,
+> 	grub_ieee1275_instance_to_package, grub_ieee1275_package_to_path,
+> 	grub_ieee1275_instance_to_path, grub_ieee1275_write,
+> 	grub_ieee1275_read, grub_ieee1275_seek, grub_ieee1275_peer,
+> 	grub_ieee1275_child, grub_ieee1275_parent, grub_ieee1275_open,
+> 	grub_ieee1275_close, grub_ieee1275_set_property,
+> 	grub_ieee1275_set_color): All ieee1275 call arg slots are of type
+> 	grub_ieee1275_cell_t.
+> 	* kern/ieee1275/openfw.c (grub_map): Likewise.
+> 	* include/grub/ieee1275/ieee1275.h (grub_ieee1275_ihandle_t,
+> 	grub_ieee1275_phandle_t): Define as grub_unit32_t type.
 
-On 4/7/09, Bean <bean123ch@gmail.com> wrote:
-> On Tue, Apr 7, 2009 at 8:37 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
->> On Tuesday 07 April 2009 01:43:17 Bean wrote:
->>> On Sat, Apr 4, 2009 at 8:53 PM, Bean <bean123ch@gmail.com> wrote:
->>> > On Sat, Apr 4, 2009 at 5:30 PM, Yoshinori K. Okuji <okuji@enbug.org>
->> wrote:
->>> >> I've undone r2063, since we're still discussing how to / not to split
->>> >> modules. Bean, you must respect teamwork. If you are unable to follow
->>> >> such a fundamental rule, I will have to disable your permission.
->>> >
->>> > Hi,
->>> >
->>> > I thought the previous mail is about replacing grub_printf with
->>> > grub_dprint, I'm ok with that. This patch has been in mail list for
->>> > sometime, it is essential to get a working display in intel macs.
->>>
->>> Hi,
->>>
->>> How about this patch ? The split is necessary as it introduces new
->>> command loadbios and fakebios that uses the fake_bios_data function,
->>> and it would be ugly to put them all inside linux.c.
->>
->> Do you have any strong reason to make loadbios and fakebios separate? I
->> think
->> the overhead is negligible.
->
-> Hi,
->
-> loadbios and fakebios are sort of like hacks for the efi platform, I
-> think they shouldn't be placed in the linux loader. Also, by moving
-> the platform dependent code out, we can merge it with i386 generic
-> loader loader/i386/linux.c.
->
-> --
-> Bean
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
--- 
-Cros (pxw)
+Ping?  I'm touching non-sparc code so at least one review would
+be appreciated before I check this in.
 
 
