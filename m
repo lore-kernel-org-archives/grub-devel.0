@@ -1,56 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsQ0K-0007a8-JL
-	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:24 -0400
+	id 1LsQ6f-0001Vs-I6
+	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 19:25:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsQ0I-0007ZX-CH
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:22 -0400
+	id 1LsQ6d-0001Ux-B4
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:25:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsQ0D-0007Ye-VS
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:22 -0400
-Received: from [199.232.76.173] (port=50514 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsQ0D-0007Ya-OF
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:17 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:42859)
+	id 1LsQ6Y-0001Sg-0X
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:25:54 -0400
+Received: from [199.232.76.173] (port=45298 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsQ6X-0001SU-ON
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:25:49 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:16044)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LsQ0D-0007ek-5g
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:17 -0400
-Received: by fxm10 with SMTP id 10so1359860fxm.42
-	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 16:19:16 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LsQ6X-0008Pf-5B
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:25:49 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so94479fgb.7
+	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 16:25:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=sRknCCmbAzdfj7vjY+20rmTqDokFvZmwcgxIQWWBt3M=;
-	b=B1DElkCDkxhPawzrI9EbWrBQHZcYASXntozhGDxb2UVIRCrt4MuaHbbS4c+ULu7RUP
-	veHfwTG7HM7ablATSouyeXqqbybhVUx1cECdP86f6I/4V9EmNBfsqKH1oe4Z/UxN1Kq4
-	ZMha50+fFtOEDC23kABozRPCDFoaYf7OrnJeI=
+	bh=VezGcpoqut0T2YTsxQ6Le/kQ8oFNwbbI29vvmYQBNV0=;
+	b=qy2k2xHjUOXAV+sPHIbdk1TIxRY5NLAsqRAV/JlLZtvzq0jWxaFpNQDOZT6XcUhR3Y
+	FnROKG1H9YWNMsQQIzqrzJW3mTipt1Bar3RQT1EakIreOj2UnnC7AxZA3JwB7jSMZL/R
+	rB6yQAhrXIos6qij+SU0D3ex9uSZW78KIQRjM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=SXm4DzLWlUfUEmluz/8PE6CUlcuXFQF2z3mv+Qz8Kc1Awh2dD0Qp9a1efZ6jEURNOL
-	j+PQ1gBC/t0QjT6kiRb5C7kzrluhXNoTcqWX/t5JhNaaoAfPYaC3K//j/G4+WU5d4yyd
-	POPrLIKDg4G5zpFVyr7jtCiiMMAycaTDAVVL4=
-Received: by 10.86.53.11 with SMTP id b11mr985149fga.67.1239405556374;
-	Fri, 10 Apr 2009 16:19:16 -0700 (PDT)
+	b=DhNzcpti9U2cnB2/uOLCDHpdOKDiCe9QPzpMbFrNIEVkB0NS/Q6X/zR+WFUgFml03k
+	zqU8mG5Ujqg2rsP1Gcb4ohRQz6JTU9McNhXZnKj4fRGaKQrGR1dBM32FU8A7xelhFxKu
+	DHr5kKZqhK4UwsgKKgg8b9f2iCZqPnf1I345E=
+Received: by 10.86.95.20 with SMTP id s20mr2971613fgb.40.1239405948072;
+	Fri, 10 Apr 2009 16:25:48 -0700 (PDT)
 Received: from ?192.168.1.25? (16-189.62-81.cust.bluewin.ch [81.62.189.16])
-	by mx.google.com with ESMTPS id e20sm3163139fga.24.2009.04.10.16.19.15
-	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 16:19:15 -0700 (PDT)
-Message-ID: <49DFD3F2.6040800@gmail.com>
-Date: Sat, 11 Apr 2009 01:19:14 +0200
+	by mx.google.com with ESMTPS id 3sm2648984fge.14.2009.04.10.16.25.47
+	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 16:25:47 -0700 (PDT)
+Message-ID: <49DFD57E.9040905@gmail.com>
+Date: Sat, 11 Apr 2009 01:25:50 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20081101123229.GA14438@thorin>
-	<20081101190204.GB4639@thorin>	<49109AB8.4010509@nic.fi>
-	<20081104190751.GA25519@thorin>	<49109EE7.6050406@nic.fi>
-	<20081104193911.GA26419@thorin>	<491143E2.4040705@t-online.de>
-	<20081105094240.GA12201@thorin>
-In-Reply-To: <20081105094240.GA12201@thorin>
+References: <1232851143.23773.13.camel@localhost>
+In-Reply-To: <1232851143.23773.13.camel@localhost>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] framework for building modules externally
+Subject: Re: [PATCH] Build system improvement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,32 +59,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Apr 2009 23:19:22 -0000
+X-List-Received-Date: Fri, 10 Apr 2009 23:25:55 -0000
 
-Robert Millan wrote:
-> On Wed, Nov 05, 2008 at 07:57:38AM +0100, Christian Franke wrote:
->> Alternative: Export a symbol describing the ABI version in kernel 
->> ("grub_abi_3_14").
+I don't see any stoppers to merge this patch
+Javier Martín wrote:
+> This patch modifies several files in the build system (mainly common.rmk
+> and genmk.rb) to reduce the general verbosity of the build process to a
+> manageable, semi-informative level. Thus, what currently appears as
+> "gcc" calls, several lines long each is turned into lines like:
 > 
-> That requires more bytes than a 32-bit integer.
-You export grub_abi anyway. _3_14 is 4 bytes instead of 4 but saves. 
-grub_abi_* can be a fictive variable by adding something like
-       {"grub_abi_<..>", 0},
-to gensymlist.sh.in
-
+> [M xfs.mod] COMPILE ../src/fs/xfs.c ->
+> xfs_mod-fs_xfs.o                                                                                                                                  
+> [M xfs.mod] LINK xfs_mod-fs_xfs.o ->
+> pre-xfs.o                                                                                                                                           
+> [M xfs.mod] Looking for EXPORTED SYMBOL definitions: pre-xfs.o
 > 
->> Access this symbol in each module (this can be hidden 
->> in GRUB_MOD_INIT).
+> And so on. The change also makes warning-hunting marginally easier,
+> though not by much since the patch intentionally shows a line for nearly
+> every process that did so previously. This behavior could be simplified
+> further if needed - this post is more of an RFC than anything else.
+> Also, it is by no means thorough or complete - only the most common
+> processes have been addressed - as I'm a bit busy with exams.
 > 
-> And this adds code in every module, but for non-external modules we already
-> have reassurance that their abi is consistent (users should never bypass
-> grub-install;  if they do, it's likely going to break for them anyway).
+> The patch makes the new behavior the default one, so a new make-time
+> option is added: V (for "verbose"), which must have the value 1 in order
+> to get the behavior, as in "make V=1"
 > 
-> I understand there's a minor benefit for programmers of external modules,
-> but both things are at the expense of extra size to kernel and core.img
-> modules.  External modules will only provide non-essential functionality, so
-> it's not a problem they have to check the ABI IMHO.
 > 
+> ------------------------------------------------------------------------
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 -- 
