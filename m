@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsPVv-00006P-Te
-	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 18:47:59 -0400
+	id 1LsPmn-0007ny-PK
+	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsPVu-0008WT-5t
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 18:47:58 -0400
+	id 1LsPml-0007nd-Ds
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsPVp-0008Rb-Ic
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 18:47:57 -0400
-Received: from [199.232.76.173] (port=35069 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsPVp-0008RO-Cv
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 18:47:53 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:52216)
+	id 1LsPmf-0007n7-WA
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:22 -0400
+Received: from [199.232.76.173] (port=49435 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsPmf-0007n4-Qd
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:17 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:24291)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LsPVo-00048b-PI
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 18:47:53 -0400
-Received: by fxm10 with SMTP id 10so1353751fxm.42
-	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 15:47:51 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LsPmf-0006Ey-9g
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:17 -0400
+Received: by fg-out-1718.google.com with SMTP id 19so372924fgg.7
+	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=iKIP+wAbtvIWpQzmqQIlpH3g7rwAo/RoA7HaLWuBxWE=;
-	b=XOcJciegtdfhbOIjUW7kzr1eOw/52jiy/UXqSjf9C3bRbEd5cyseVcfwgNHssnSDqy
-	iEHAsAB5BYdJR26I6XoE8hhsLUx/qOq3ki49QXjPtmto2WirlPVXyo6MrCI/doCXjlrh
-	yW/k+o/2no2h50iU2e48AUEeKtS0N/wssay7A=
+	bh=EJbyLyBRnisJaC6fARijo0ly38Pgq6+VIaha6Y3eGg8=;
+	b=LdSq6EYmxowgGmU/Z3jWtiZ/zMDzEwqOT8EzgXzPudOgzjinkzhIYUJQV+oMTrCDx5
+	6I9JARd6B1ENdjTbt9CbgIRPx85Lgoj/Fxj8Kbs3w6vssvYHB4MCmbljXXKNBSev2r9D
+	TYtM8HJiZ20v/fMPO+pNsHaRCplCGEwLU3gn0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=sqMjGPNOGA/Hj19E0dRzSgC5WXCS1IZ/Jg9rCqpCYxX/8frfmYNbp17KkyAqB2I/f9
-	kWK/PUp9LPu68Th/BwHxgWHjy4mSO1vf2EWw8X9axe+4V0F0jGMDe8QnHwnuWwy3CRX+
-	4HgP6yJ/LqXvwqZ8GsnglkCukRF2VTP3aMH6c=
-Received: by 10.86.90.2 with SMTP id n2mr1984777fgb.39.1239403671372;
-	Fri, 10 Apr 2009 15:47:51 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=DY3vEkMqZrRlpDCF1vIlXeXCWdkPOF/p2lgTpZoqZKT5VCoT5TDWmgxMoAPy2kPiUQ
+	2DWIApbPCNJk8TcCaii3EGjJl26GmcyyFMOt/fOCnCQWEfa+QNQv9fFd3V/qE0hM1Hfb
+	bZ0qWt2d+k+uWu0gNeIve8nCfFA0kJRJhIRaA=
+Received: by 10.86.98.10 with SMTP id v10mr1360607fgb.36.1239404716574;
+	Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
 Received: from ?192.168.1.25? (16-189.62-81.cust.bluewin.ch [81.62.189.16])
-	by mx.google.com with ESMTPS id e11sm2622555fga.20.2009.04.10.15.47.50
-	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 15:47:50 -0700 (PDT)
-Message-ID: <49DFCC99.3020507@gmail.com>
-Date: Sat, 11 Apr 2009 00:47:53 +0200
+	by mx.google.com with ESMTPS id 3sm2634865fge.29.2009.04.10.16.05.15
+	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
+Message-ID: <49DFD0AF.2070803@gmail.com>
+Date: Sat, 11 Apr 2009 01:05:19 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090121211706.GA4175@pina.cat> <20090124142604.GB27695@pina.cat>
-In-Reply-To: <20090124142604.GB27695@pina.cat>
+References: <20090304163509.GA26106@riva.ucam.org>	<20090304211629.GJ31201@thorin>
+	<20090304212356.GL31201@thorin>
+In-Reply-To: <20090304212356.GL31201@thorin>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: carles@pina.cat
-Subject: Re: gettext patch (beta)
+Subject: Re: [PATCH] Support up to 256 SCSI disks on Linux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,88 +60,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Apr 2009 22:47:58 -0000
+X-List-Received-Date: Fri, 10 Apr 2009 23:05:24 -0000
 
-Hello, thanks for your work. It's a nice stuff, however it has some 
-minor problems
-Carles Pina i Estany wrote:
->> -Copy ca.mo to /usr/share/locale/ca/LC_MESSAGES/grub.mo
-Languages files should go to a subdir of $PREFIX. E.g. to 
-$PREFIX/langs/$LANG.mo
-linux directories may be inaccessible
->> CALL FOR HELP:
->> I need to write the Makefile.in (see po/TODO :-( ). I'm not used or
->> familiar to write Makefiles :-( if someone wants to help it would 
->> speed up the process quite much. It needs only to merge the files with
->> the new .pot, compile (msgfmt), and install to the correct directory.
-Use common.rmk, don't write directly to Makefile.
->>
->> I exactly know what has to do, so if someone knows about
->> installation/Makefiles and doesn't know about gettext it's not a
->> problem, contact me. Else I will try to implement soon.
-I can help you, I'm not a makefile expert but can be useful
->>
->> I would even invite to a couple of beers in Fosdem if someone does
->> this part :-)
->>
->> TODO:
->> -the Makefile.in
->> -and more testing about 00_header with gettext detection.
->> -Add _("") for mainly all strings (I would do in a separate patch)
->> -I have seen that Grub2 is not printing correctly the accents,
->> could be a problem in gettext or in some other layer
-Did you load unifont as your font? Are you in gfxterm mode? Plain pc 
-console can't output unicode characters because it uses fixed-width 
-8-bit font. Perhaps loading the characters most useful for current 
-languages to the upper 128 characters would be an option. OR we can just 
-tell everyone to use gfxterm
->> Index: conf/common.mk
->> ===================================================================
->> --- conf/common.mk	(revision 1952)
->> +++ conf/common.mk	(working copy)
-Don't include auto-generated files in your patch
->> Index: gettext/gettext.c
->> ===================================================================
->> --- gettext/gettext.c	(revision 0)
->> +++ gettext/gettext.c	(revision 0)
->> +static int
->> +grub_gettext_get_info (int offset)
->> +{
->> +  int buf;
-Use grub_uint32_t here. Also be aware of endianness. It should be
-static grub_uint32_t
-grub_gettext_get_info (int offset)
-{
-   grub_uint32_t buf;
-
-   grub_file_seek (fd_mo, offset);
-   grub_file_read (fd_mo, (char*) &buf, sizeof (buf));
-   buf = grub_cpu_to_le32 (buf);
-   return buf;
-}
-Same applies multiple times in different places.
-grub_gettext_translation_number is a bit a misnomer because this name 
-would suggest transforming translation into number
->> +  offsettranslation = grub_gettext_get_info (GETTEXT_OFFSET_TRANSLATION);
->> +
->> +  position=offsettranslation+i*8;
-Please respect GCS. This should be position = offsettranslation + i * 8;
->> +  ret = grub_malloc(grub_strlen(orig) + 1);
->> +  grub_strcpy(ret,orig);
->> +  return ret;
-This would fail if the string isn't present at all in .mo
->> +  if (magic != 0x950412de)
-A define instead of hardcoded number is suggested
->> +  locale_prefix = grub_env_get ("locale_prefix");
-You need to treat the case when no locale_prefix is defined. I suggest 
-to put a default $prefix/locale
->> +  grub_sprintf (mo_file, "%s/%s/LC_MESSAGES/grub.mo", locale_prefix, lang);
->> +  /* XXX: lang is written by the user, need to sanitaze the input?  */
-I suggest
-grub_sprintf (mo_file, "%s/%s.mo", locale_prefix, lang);
-because .mo need to reside together with grub so all LC_MESSAGE is just 
-unnecessary
-
+Robert Millan wrote:
+> On Wed, Mar 04, 2009 at 10:16:29PM +0100, Robert Millan wrote:
+>>>    else if (major == SCSI_DISK0_MAJOR)
+>>> -    sprintf (name, "/dev/sd%c", 'a' + minor / 16);
+>>> +    grub_util_getdiskname_scsi (name, 0, minor / 16);
+>>> +  else if (major == SCSI_DISK1_MAJOR)
+>>> +    grub_util_getdiskname_scsi (name, 1, minor / 16);
+>>> [...]
+>> Can this be factorized somehow?  Space in raid.mod is quite critical; when
+>> used it usually ends up in core.img, which needs to fit in the embed area.
+> 
+> Oh, I'm sorry.  I thought you were editting disk/raid.c.  util/raid.c has no
+> size issues.  A macro would still be nice though.
+> 
+What about making an array of SCSI_DISK?_MAJOR and then just go through it?
 
 -- 
 
