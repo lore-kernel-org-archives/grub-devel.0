@@ -1,53 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsPmn-0007ny-PK
-	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:25 -0400
+	id 1LsQ0K-0007a8-JL
+	for mharc-grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsPml-0007nd-Ds
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:23 -0400
+	id 1LsQ0I-0007ZX-CH
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsPmf-0007n7-WA
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:22 -0400
-Received: from [199.232.76.173] (port=49435 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsPmf-0007n4-Qd
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:17 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:24291)
+	id 1LsQ0D-0007Ye-VS
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:22 -0400
+Received: from [199.232.76.173] (port=50514 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsQ0D-0007Ya-OF
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:17 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:42859)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LsPmf-0006Ey-9g
-	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:05:17 -0400
-Received: by fg-out-1718.google.com with SMTP id 19so372924fgg.7
-	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LsQ0D-0007ek-5g
+	for grub-devel@gnu.org; Fri, 10 Apr 2009 19:19:17 -0400
+Received: by fxm10 with SMTP id 10so1359860fxm.42
+	for <grub-devel@gnu.org>; Fri, 10 Apr 2009 16:19:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=EJbyLyBRnisJaC6fARijo0ly38Pgq6+VIaha6Y3eGg8=;
-	b=LdSq6EYmxowgGmU/Z3jWtiZ/zMDzEwqOT8EzgXzPudOgzjinkzhIYUJQV+oMTrCDx5
-	6I9JARd6B1ENdjTbt9CbgIRPx85Lgoj/Fxj8Kbs3w6vssvYHB4MCmbljXXKNBSev2r9D
-	TYtM8HJiZ20v/fMPO+pNsHaRCplCGEwLU3gn0=
+	bh=sRknCCmbAzdfj7vjY+20rmTqDokFvZmwcgxIQWWBt3M=;
+	b=B1DElkCDkxhPawzrI9EbWrBQHZcYASXntozhGDxb2UVIRCrt4MuaHbbS4c+ULu7RUP
+	veHfwTG7HM7ablATSouyeXqqbybhVUx1cECdP86f6I/4V9EmNBfsqKH1oe4Z/UxN1Kq4
+	ZMha50+fFtOEDC23kABozRPCDFoaYf7OrnJeI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=DY3vEkMqZrRlpDCF1vIlXeXCWdkPOF/p2lgTpZoqZKT5VCoT5TDWmgxMoAPy2kPiUQ
-	2DWIApbPCNJk8TcCaii3EGjJl26GmcyyFMOt/fOCnCQWEfa+QNQv9fFd3V/qE0hM1Hfb
-	bZ0qWt2d+k+uWu0gNeIve8nCfFA0kJRJhIRaA=
-Received: by 10.86.98.10 with SMTP id v10mr1360607fgb.36.1239404716574;
-	Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
+	b=SXm4DzLWlUfUEmluz/8PE6CUlcuXFQF2z3mv+Qz8Kc1Awh2dD0Qp9a1efZ6jEURNOL
+	j+PQ1gBC/t0QjT6kiRb5C7kzrluhXNoTcqWX/t5JhNaaoAfPYaC3K//j/G4+WU5d4yyd
+	POPrLIKDg4G5zpFVyr7jtCiiMMAycaTDAVVL4=
+Received: by 10.86.53.11 with SMTP id b11mr985149fga.67.1239405556374;
+	Fri, 10 Apr 2009 16:19:16 -0700 (PDT)
 Received: from ?192.168.1.25? (16-189.62-81.cust.bluewin.ch [81.62.189.16])
-	by mx.google.com with ESMTPS id 3sm2634865fge.29.2009.04.10.16.05.15
-	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 16:05:16 -0700 (PDT)
-Message-ID: <49DFD0AF.2070803@gmail.com>
-Date: Sat, 11 Apr 2009 01:05:19 +0200
+	by mx.google.com with ESMTPS id e20sm3163139fga.24.2009.04.10.16.19.15
+	(version=SSLv3 cipher=RC4-MD5); Fri, 10 Apr 2009 16:19:15 -0700 (PDT)
+Message-ID: <49DFD3F2.6040800@gmail.com>
+Date: Sat, 11 Apr 2009 01:19:14 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090304163509.GA26106@riva.ucam.org>	<20090304211629.GJ31201@thorin>
-	<20090304212356.GL31201@thorin>
-In-Reply-To: <20090304212356.GL31201@thorin>
+References: <20081101123229.GA14438@thorin>
+	<20081101190204.GB4639@thorin>	<49109AB8.4010509@nic.fi>
+	<20081104190751.GA25519@thorin>	<49109EE7.6050406@nic.fi>
+	<20081104193911.GA26419@thorin>	<491143E2.4040705@t-online.de>
+	<20081105094240.GA12201@thorin>
+In-Reply-To: <20081105094240.GA12201@thorin>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Support up to 256 SCSI disks on Linux
+Subject: Re: [PATCH] framework for building modules externally
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,23 +63,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Apr 2009 23:05:24 -0000
+X-List-Received-Date: Fri, 10 Apr 2009 23:19:22 -0000
 
 Robert Millan wrote:
-> On Wed, Mar 04, 2009 at 10:16:29PM +0100, Robert Millan wrote:
->>>    else if (major == SCSI_DISK0_MAJOR)
->>> -    sprintf (name, "/dev/sd%c", 'a' + minor / 16);
->>> +    grub_util_getdiskname_scsi (name, 0, minor / 16);
->>> +  else if (major == SCSI_DISK1_MAJOR)
->>> +    grub_util_getdiskname_scsi (name, 1, minor / 16);
->>> [...]
->> Can this be factorized somehow?  Space in raid.mod is quite critical; when
->> used it usually ends up in core.img, which needs to fit in the embed area.
+> On Wed, Nov 05, 2008 at 07:57:38AM +0100, Christian Franke wrote:
+>> Alternative: Export a symbol describing the ABI version in kernel 
+>> ("grub_abi_3_14").
 > 
-> Oh, I'm sorry.  I thought you were editting disk/raid.c.  util/raid.c has no
-> size issues.  A macro would still be nice though.
+> That requires more bytes than a 32-bit integer.
+You export grub_abi anyway. _3_14 is 4 bytes instead of 4 but saves. 
+grub_abi_* can be a fictive variable by adding something like
+       {"grub_abi_<..>", 0},
+to gensymlist.sh.in
+
 > 
-What about making an array of SCSI_DISK?_MAJOR and then just go through it?
+>> Access this symbol in each module (this can be hidden 
+>> in GRUB_MOD_INIT).
+> 
+> And this adds code in every module, but for non-external modules we already
+> have reassurance that their abi is consistent (users should never bypass
+> grub-install;  if they do, it's likely going to break for them anyway).
+> 
+> I understand there's a minor benefit for programmers of external modules,
+> but both things are at the expense of extra size to kernel and core.img
+> modules.  External modules will only provide non-essential functionality, so
+> it's not a problem they have to check the ABI IMHO.
+> 
+
 
 -- 
 
