@@ -1,24 +1,24 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsYGc-0004GH-Bf
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:46 -0400
+	id 1LsYGZ-0004Di-9Y
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsYGa-0004Eq-G4
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:44 -0400
+	id 1LsYGX-0004CE-85
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsYGZ-0004Dd-7J
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:43 -0400
-Received: from [199.232.76.173] (port=58793 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsYGZ-0004DY-3o
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:43 -0400
-Received: from [74.93.104.97] (port=49123 helo=sunset.davemloft.net)
+	id 1LsYGW-0004Bw-Ps
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:40 -0400
+Received: from [199.232.76.173] (port=58791 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsYGW-0004Bo-N2
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:40 -0400
+Received: from [74.93.104.97] (port=49121 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LsYGY-0006z4-G7
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:42 -0400
+	(envelope-from <davem@davemloft.net>) id 1LsYGW-0006yi-A1
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 04:08:40 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 50F4C35C12A
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 01:08:33 -0700 (PDT)
-Date: Sat, 11 Apr 2009 01:08:33 -0700 (PDT)
-Message-Id: <20090411.010833.154152360.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 27FEC35C12A
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 01:08:31 -0700 (PDT)
+Date: Sat, 11 Apr 2009 01:08:31 -0700 (PDT)
+Message-Id: <20090411.010831.253612421.davem@davemloft.net>
 To: grub-devel@gnu.org
 From: David Miller <davem@davemloft.net>
 X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
@@ -26,7 +26,8 @@ Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: grub: Fix ofdisk disk cache corruption.
+Subject: [PATCH]: grub: Allow to control objcopy '-B' argument from foo.rmk
+ files.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,150 +40,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 08:08:44 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 08:08:41 -0000
 
 
-The ieee1275 ofdisk driver doesn't use a unique value for
-disk->id so it's really easy to get disk corruption.  I was
-able to see such corruption by simply booting grub from one
-disk and booting a Linux kernel from another, both of which
-were on the same disk controller.
+This patch allows a platform to specify the image file output
+format, it also adds the --strip-unneeded option to the objcopy
+invocation as well.
 
-The solution implemented here is to create a hash table of
-OF device paths openned, and use the address of the hash
-table entry as disk->id
+I've left the i386-pc.mk portion of this patch out of the posting,
+but rest assured I will check that part in once this gets an ACK :-)
 
 2009-04-11  David S. Miller  <davem@davemloft.net>
 
-	* disk/ieee1275/ofdisk.c (struct ofdisk_hash_ent): New struct.
-	(OFDISK_HASH_SZ): Define.
-	(ofdisk_hash): New hash table.
-	(ofdisk_hash_fn, ofdisk_hash_find, ofdisk_hash_add): New functions.
-	(grub_ofdisk_open): Use ofdisk_hash_ent address as disk->id
-	instead of device phandle which is not unique.
+	* genmk.rb: Add more flexible image type specification, also
+	pass --strip-unneeded to objcopy.
+	* conf/i386-pc.rmk: Use *_IMG_FMT.
+	* conf/i386-pc.mk: Rebuilt.
 ---
- disk/ieee1275/ofdisk.c |   70 +++++++++++++++++++++++++++++++++++++++++------
- 1 files changed, 61 insertions(+), 9 deletions(-)
+ conf/i386-pc.mk  |   18 ++++++++++++------
+ conf/i386-pc.rmk |    6 ++++++
+ genmk.rb         |    2 +-
+ 3 files changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/disk/ieee1275/ofdisk.c b/disk/ieee1275/ofdisk.c
-index fec56be..a56433d 100644
---- a/disk/ieee1275/ofdisk.c
-+++ b/disk/ieee1275/ofdisk.c
-@@ -23,6 +23,53 @@
- #include <grub/ieee1275/ieee1275.h>
- #include <grub/ieee1275/ofdisk.h>
+diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
+index 7dfb854..b4f1353 100644
+--- a/conf/i386-pc.rmk
++++ b/conf/i386-pc.rmk
+@@ -17,26 +17,31 @@ pkglib_IMAGES = boot.img diskboot.img kernel.img pxeboot.img lnxboot.img \
+ boot_img_SOURCES = boot/i386/pc/boot.S
+ boot_img_ASFLAGS = $(COMMON_ASFLAGS)
+ boot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
++boot_img_IMG_FMT = binary
  
-+struct ofdisk_hash_ent
-+{
-+  char *devpath;
-+  struct ofdisk_hash_ent *next;
-+};
-+
-+#define OFDISK_HASH_SZ	8
-+static struct ofdisk_hash_ent *ofdisk_hash[OFDISK_HASH_SZ];
-+
-+static int
-+ofdisk_hash_fn (const char *devpath)
-+{
-+  int hash = 0;
-+  while (*devpath)
-+    hash ^= *devpath++;
-+  return (hash & (OFDISK_HASH_SZ - 1));
-+}
-+
-+static struct ofdisk_hash_ent *
-+ofdisk_hash_find (const char *devpath)
-+{
-+  struct ofdisk_hash_ent *p = ofdisk_hash[ofdisk_hash_fn(devpath)];
-+
-+  while (p)
-+    {
-+      if (!grub_strcmp (p->devpath, devpath))
-+	break;
-+      p = p->next;
-+    }
-+  return p;
-+}
-+
-+static struct ofdisk_hash_ent *
-+ofdisk_hash_add (char *devpath)
-+{
-+  struct ofdisk_hash_ent **head = &ofdisk_hash[ofdisk_hash_fn(devpath)];
-+  struct ofdisk_hash_ent *p = grub_malloc(sizeof (*p));
-+
-+  if (p)
-+    {
-+      p->devpath = devpath;
-+      p->next = *head;
-+      *head = p;
-+    }
-+  return p;
-+}
-+
- static int
- grub_ofdisk_iterate (int (*hook) (const char *name))
- {
-@@ -76,6 +123,7 @@ grub_ofdisk_open (const char *name, grub_disk_t disk)
- {
-   grub_ieee1275_phandle_t dev;
-   grub_ieee1275_ihandle_t dev_ihandle = 0;
-+  struct ofdisk_hash_ent *op;
-   char *devpath;
-   /* XXX: This should be large enough for any possible case.  */
-   char prop[64];
-@@ -89,18 +137,26 @@ grub_ofdisk_open (const char *name, grub_disk_t disk)
-   if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PARTITION_0))
-     grub_strcat (devpath, ":0");
+ # For pxeboot.img
+ pxeboot_img_SOURCES = boot/i386/pc/pxeboot.S
+ pxeboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+ pxeboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
++pxeboot_img_IMG_FMT = binary
  
--  grub_dprintf ("disk", "Opening `%s'.\n", devpath);
-+  op = ofdisk_hash_find (devpath);
-+  if (!op)
-+    op = ofdisk_hash_add (devpath);
+ # For diskboot.img.
+ diskboot_img_SOURCES = boot/i386/pc/diskboot.S
+ diskboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+ diskboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,8000
++diskboot_img_IMG_FMT = binary
  
--  grub_ieee1275_open (devpath, &dev_ihandle);
-+  grub_free (devpath);
-+  if (!op)
-+    return grub_errno;
-+
-+  grub_dprintf ("disk", "Opening `%s'.\n", op->devpath);
-+
-+  grub_ieee1275_open (op->devpath, &dev_ihandle);
-   if (! dev_ihandle)
-     {
-       grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Can't open device");
-       goto fail;
-     }
+ # For lnxboot.img.
+ lnxboot_img_SOURCES = boot/i386/pc/lnxboot.S
+ lnxboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+ lnxboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,6000
++lnxboot_img_IMG_FMT = binary
  
--  grub_dprintf ("disk", "Opened `%s' as handle %p.\n", devpath, (void *) dev_ihandle);
-+  grub_dprintf ("disk", "Opened `%s' as handle %p.\n", op->devpath, (void *) dev_ihandle);
+ # For cdboot.img.
+ cdboot_img_SOURCES = boot/i386/pc/cdboot.S
+ cdboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+ cdboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
++cdboot_img_IMG_FMT = binary
  
--  if (grub_ieee1275_finddevice (devpath, &dev))
-+  if (grub_ieee1275_finddevice (op->devpath, &dev))
-     {
-       grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Can't read device properties");
-       goto fail;
-@@ -124,20 +180,16 @@ grub_ofdisk_open (const char *name, grub_disk_t disk)
-      is possible to use seek for this.  */
-   disk->total_sectors = 0xFFFFFFFFUL;
+ # For kernel.img.
+ kernel_img_SOURCES = kern/i386/pc/startup.S kern/main.c kern/device.c \
+@@ -60,6 +65,7 @@ kernel_img_HEADERS = boot.h cache.h device.h disk.h dl.h elf.h elfload.h \
+ kernel_img_CFLAGS = $(COMMON_CFLAGS)
+ kernel_img_ASFLAGS = $(COMMON_ASFLAGS)
+ kernel_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,$(GRUB_MEMORY_MACHINE_LINK_ADDR) $(COMMON_CFLAGS)
++kernel_img_IMG_FMT = binary
  
--  /* XXX: Is it ok to use this?  Perhaps it is better to use the path
--     or some property.  */
--  disk->id = dev;
-+  disk->id = (unsigned long) op;
+ MOSTLYCLEANFILES += symlist.c kernel_syms.lst
+ DEFSYMFILES += kernel_syms.lst
+diff --git a/genmk.rb b/genmk.rb
+index 62e5066..c7264db 100644
+--- a/genmk.rb
++++ b/genmk.rb
+@@ -57,7 +57,7 @@ class Image
+ MOSTLYCLEANFILES += #{deps_str}
  
-   /* XXX: Read this, somehow.  */
-   disk->has_partitions = 1;
-   disk->data = (void *) dev_ihandle;
--  grub_free (devpath);
-   return 0;
+ #{@name}: #{exe}
+-	$(OBJCOPY) -O binary -R .note -R .comment -R .note.gnu.build-id $< $@
++	$(OBJCOPY) -O $(#{prefix}_IMG_FMT) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $< $@
  
-  fail:
-   if (dev_ihandle)
-     grub_ieee1275_close (dev_ihandle);
--  grub_free (devpath);
-   return grub_errno;
- }
- 
+ #{exe}: #{objs_str}
+ 	$(TARGET_CC) -o $@ $^ $(TARGET_LDFLAGS) $(#{prefix}_LDFLAGS)
 -- 
 1.6.2.2
 
