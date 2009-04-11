@@ -1,53 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LslDD-0000DC-VL
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 17:58:08 -0400
+	id 1LsmsW-0005p1-OI
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 19:44:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LslDC-0000D7-1p
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 17:58:06 -0400
+	id 1LsmsU-0005nb-Cm
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:44:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LslDA-0000C4-FC
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 17:58:04 -0400
-Received: from [199.232.76.173] (port=59920 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LslDA-0000C0-9o
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 17:58:04 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:35035)
+	id 1LsmsP-0005j1-Kt
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:44:49 -0400
+Received: from [199.232.76.173] (port=45969 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsmsP-0005iq-Ax
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:44:45 -0400
+Received: from rv-out-0708.google.com ([209.85.198.242]:20130)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LslD9-0002uM-J2
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 17:58:03 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so189243fgb.7
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 14:58:01 -0700 (PDT)
+	(envelope-from <forumanarchy@gmail.com>) id 1LsmsO-0007zK-Q3
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:44:45 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so1295741rvb.2
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 16:44:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=D0+01I7WteOuFdfR3rCpnlF0//w4QLcoGqtUiFEWe4I=;
-	b=r0/AH8gtA3j0H0tJN3jpekvmexgYK4x0ax+Y1Lwro0qbiN/4qwgvRiQ4S205wSi21y
-	e0undykm0B1zPsIaoNBl91tu0eKjEtfiO/28HKj30WXpY8TuRs1r5zcscB10sCeOOV60
-	JJTzqzwLBfGH5Tw6YMhjsjDSbtR7DKbi0PnKk=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=SESHWMoGdCC4ELRWZlfxXe4TROdlceWirKgtoHs4gmI=;
+	b=kHepSkVRrckFHMbFsUf0WALYBsvZINXdXG8T4n0BXESZAG9+WC75EMqwlMvDft2GBP
+	3KD56DmICqxhglWDolAbhFvR08y8eByB/8Qub0AveIQsS6Nvkqs+8OZowio1/bAhbw3T
+	hLgDOcU4L2TrG3DeRsuOZ/q8vaNk92UdObMU0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Mdd6vl7M8KXBtdV0XwPH+PhyjPwTQxluLb1O6hzLoDTz291XqEh+t5BKmG91UjOyiO
-	75I/VIHMe+PH5apA/XTN5iAQTZVEykthgF/DdZRGW3PUO0jcNVLEnvpak/zVJFVi4ZKK
-	GrsaMuSmI+tp46bRoOZiSz18A2XJ2qH0991YU=
-Received: by 10.86.96.18 with SMTP id t18mr3624680fgb.25.1239487081549;
-	Sat, 11 Apr 2009 14:58:01 -0700 (PDT)
-Received: from ?192.168.1.25? (122-34.1-85.cust.bluewin.ch [85.1.34.122])
-	by mx.google.com with ESMTPS id 4sm4653089fge.8.2009.04.11.14.58.00
-	(version=SSLv3 cipher=RC4-MD5); Sat, 11 Apr 2009 14:58:01 -0700 (PDT)
-Message-ID: <49E1126D.4050604@gmail.com>
-Date: Sat, 11 Apr 2009 23:58:05 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=YjqBvm8zGNsUj+uulYobf3mkL98Epv8VQaWrJ5huhjGvaWWQDXoZwXxb8OXyNdYwCS
+	UZTRTS/BznOOpfPGN3SdkJIVU8HEz0TugMKZMC1uwMfTll37fU92+t5BV6ppS+8TgmIG
+	LdRbZxC+yxv9TcZXNBERQunbzqGxO37BqkNaM=
 MIME-Version: 1.0
+Received: by 10.143.35.4 with SMTP id n4mr1958033wfj.133.1239493483887; Sat, 
+	11 Apr 2009 16:44:43 -0700 (PDT)
+In-Reply-To: <49E08411.70306@gmail.com>
+References: <f8b073790904101454k27ff78b1nc415c70194d8e159@mail.gmail.com>
+	<ca0f59980904110037y304075b7n87184e1b702bb73c@mail.gmail.com>
+	<49E08411.70306@gmail.com>
+Date: Sun, 12 Apr 2009 09:44:43 +1000
+Message-ID: <7abf96460904111644l2bc12bacl9b949bf1b1ec9918@mail.gmail.com>
+From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49B28BA6.3030109@gmail.com> <20090307153815.GA15220@thorin>
-	<49B29AEE.4000409@gmail.com>
-In-Reply-To: <49B29AEE.4000409@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Design] nested partitions: Unify grub_partition and grub_disk
+Subject: Re: GRUB2 - Please add support for 64-bit FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,44 +57,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 21:58:06 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 23:44:50 -0000
 
-Ping. Is it ok for me to implement it this way?
-phcoder wrote:
-> I forgot to speak about another question: partition naming. I see 2 
-> possibilities
-> 1) purely numeric unified naming scheme. It means that
-> (hd0,1,a) becomes (hd0,1,1)
-> On one hand mixed number-letter scheme is similar to what freebsd uses 
-> but on the other hand numerical scheme is versatile and allows unlimited 
-> nestedness. And I don't see why we would use a scheme specific to one of 
-> many supported OSes.
-> 2) Every partition map is allowed to pick the name that it likes as long 
-> as it contains no comma. In this way we would need to keep 
-> partition-name parsing functions in partitition map modules. It means 
-> that this code would be duplicated. But this scheme is better in the 
-> cases when partition map has no numbering scheme but instead has labels 
-> attached to partitions. But in this case IMO search command should be 
-> used find the partition
-> 
-> I personally would prefer the first way
->> Also an interesting question is how would "has_partitions" field be
->> handled in this scheme.
-> 
-> Just ignored. It's actually used only to optimise some code out based on 
-> the assumption that some media has no partitions. Performance gain is 
-> negligible but if this assumption doesn't hold true grub won't be able 
-> to access the partitions which are really here. Famous example is a 
-> cdrom. Most people would assume that cdrom has no partitions. But on 
-> powerpc bootable cdroms use APM
-> 
-> 
-> 
+Hello
 
+Okay, well I'm not really that well versed to understand what you are saying.
 
--- 
+However, I'd be eternally grateful if you were able to 'port' 32-bit
+FreeBSD for GRUB to 64-bit FreeBSD (for GRUB).
 
-Regards
-Vladimir 'phcoder' Serbinenko
+Thanks in advance,
+
+Panarchy
+
+On Sat, Apr 11, 2009 at 9:50 PM, phcoder <phcoder@gmail.com> wrote:
+> I haven't looked in depth yet, but it's a bit more. the loader switches to
+> amd64 and sets preliminary page translation
+> Bean wrote:
+>>
+>> On Sat, Apr 11, 2009 at 5:54 AM, Daniel Nebdal <dnebdal@gmail.com> wrote:
+>>>
+>>> Bean wrote:
+>>>>
+>>>> Hi,
+>>>>
+>>>> Please try the btx loader in /boot/loader, which I believe to be
+>>>> 32-bit even in amd64 freebsd. The btx loader is an a.out executable,
+>>>> grurb2 has supported for it already.
+>>>
+>>> Ah, just noticed I replied to this before subscribing, so the copy to
+>>> the list bounced.
+>>> Let's try again.
+>>>
+>>> The BTX loader starts, yes - but the reason I'm using GRUB2 in the
+>>> first place is to skip it,
+>>> since it doesn't seem to support logical partitions.
+>>
+>> Hi,
+>>
+>> Oh, thanks for the information. The 32-bit bsd kernel is basically an
+>> elf image that needs a little address translation:
+>>
+>> physical address = virtual address & 0xFFFFFF
+>>
+>> I think the principle can be applied to 64-bit kernel as well, it
+>> shouldn't be difficult to add support for it.
+>>
+>
+>
+> --
+>
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
