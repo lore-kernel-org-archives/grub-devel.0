@@ -1,53 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lsbnk-0003Kt-VI
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 07:55:12 -0400
+	id 1Lsc08-0001UC-1V
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 08:08:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lsbnj-0003Il-AJ
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 07:55:11 -0400
+	id 1Lsc06-0001T3-P9
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lsbne-00039I-LS
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 07:55:10 -0400
-Received: from [199.232.76.173] (port=40959 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lsbne-000393-G9
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 07:55:06 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:62839)
+	id 1Lsc02-0001Na-1W
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:58 -0400
+Received: from [199.232.76.173] (port=43271 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lsc01-0001NV-VR
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:53 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:11291)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Lsbnd-00058q-VT
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 07:55:06 -0400
-Received: by fxm10 with SMTP id 10so1524266fxm.42
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 04:55:04 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Lsc01-0008Jj-E9
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:53 -0400
+Received: by ti-out-0910.google.com with SMTP id y8so1030297tia.10
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 05:07:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=mQHDocIWGg4uFpdzP2N/yXu456j2Zi94j2c4z+UcBtE=;
-	b=uSjqbShbjUt+hB4zG1RlpbzIm4jSsCAawgL0wbXtzgPdmfHDasFNIaBFCatJoq5PMx
-	gERMTbSO556rTautM5CPdS6uc0rKRvnKQDOBN/fZJ3ek/IoxRk9buM4THiEzvy0AzipK
-	VjOmyNi2mN7i9vt/iG1XieWKx9F6Di0/9RiVE=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=Nv61lq6jby4/2fZl9/tpUVU9NQ8LSWX3lg3Wb2lnH9k=;
+	b=dbyWRr2KhFCyTBISaNtkzgDbXAg2VZv15BvLbp8wxs5TDk90QEkD/mq+anByCgt9hO
+	Hu/6rA0N4PEbkPNM+hBh1pODJ80jRbAL2XHl963x5Gpitg/1wt+s1RQYHH7S1TRx1GJz
+	ONWqaPpYJ7JqvLQaYDv39dC9ZnwF2z2zkLkUM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=hXT/jMSK7kHXRnLDRNZxGkgSZJcqdJko+/NE9/14pHqlNhrqk7GQGjZkJPZAOtdbPV
-	HFXKawljNJ95na+/ksTFdLkAh87U+YUf6jnhhfzTIogzwb6Gv8jT4MQcFdtmM81FdalM
-	OHQhLW4860V4DvhOJ5vpWlXoPpJyv0Ok9RTbI=
-Received: by 10.86.92.9 with SMTP id p9mr3369791fgb.15.1239450904939;
-	Sat, 11 Apr 2009 04:55:04 -0700 (PDT)
-Received: from ?192.168.1.25? (16-189.62-81.cust.bluewin.ch [81.62.189.16])
-	by mx.google.com with ESMTPS id l19sm3930899fgb.1.2009.04.11.04.55.04
-	(version=SSLv3 cipher=RC4-MD5); Sat, 11 Apr 2009 04:55:04 -0700 (PDT)
-Message-ID: <49E0851C.2050500@gmail.com>
-Date: Sat, 11 Apr 2009 13:55:08 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=uuuLdYd7FJCrv7qAB2DkIVLgV4aUUupFFUVVfE4QdJ9u6/V7CgCytfcdzaM+i9i1l4
+	5qSRFO/CbaofoymiTMgLSNlb4vGJpsd7U6S8egvafWryfRCy0hCf9SbW/5INtiwazh+j
+	yyNKLaNvdyF4bHjG9DapsmOLNPARrUTGA5wdk=
 MIME-Version: 1.0
+Received: by 10.110.42.17 with SMTP id p17mr5086121tip.16.1239451671708; Sat, 
+	11 Apr 2009 05:07:51 -0700 (PDT)
+In-Reply-To: <200904111924.53978.okuji@enbug.org>
+References: <ca0f59980904110229n2301562dpc1ccf04194002478@mail.gmail.com>
+	<200904111924.53978.okuji@enbug.org>
+Date: Sat, 11 Apr 2009 20:07:51 +0800
+Message-ID: <ca0f59980904110507l41e1bea9n2d0db72fdb9c236c@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1232851143.23773.13.camel@localhost> <49DFD57E.9040905@gmail.com>
-	<200904111909.48927.okuji@enbug.org>
-In-Reply-To: <200904111909.48927.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Build system improvement
+Subject: Re: [PATCH] bug fix for grub-pe2elf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,62 +56,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 11:55:11 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 12:07:59 -0000
 
-The problem is that build system creates a lot of output on progress and 
-so the warnings are often not very visible
-Yoshinori K. Okuji wrote:
-> On Saturday 11 April 2009 08:25:50 phcoder wrote:
->> I don't see any stoppers to merge this patch
-> 
-> Personally, I don't like this so much. Is it so useful?
-> 
-> Regards,
-> Okuji
-> 
->> Javier Martín wrote:
->>> This patch modifies several files in the build system (mainly common.rmk
->>> and genmk.rb) to reduce the general verbosity of the build process to a
->>> manageable, semi-informative level. Thus, what currently appears as
->>> "gcc" calls, several lines long each is turned into lines like:
->>>
->>> [M xfs.mod] COMPILE ../src/fs/xfs.c ->
->>> xfs_mod-fs_xfs.o
->>> [M xfs.mod] LINK xfs_mod-fs_xfs.o ->
->>> pre-xfs.o
->>> [M xfs.mod] Looking for EXPORTED SYMBOL definitions: pre-xfs.o
->>>
->>> And so on. The change also makes warning-hunting marginally easier,
->>> though not by much since the patch intentionally shows a line for nearly
->>> every process that did so previously. This behavior could be simplified
->>> further if needed - this post is more of an RFC than anything else.
->>> Also, it is by no means thorough or complete - only the most common
->>> processes have been addressed - as I'm a bit busy with exams.
->>>
->>> The patch makes the new behavior the default one, so a new make-time
->>> option is added: V (for "verbose"), which must have the value 1 in order
->>> to get the behavior, as in "make V=1"
->>>
->>>
->>> ------------------------------------------------------------------------
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+On Sat, Apr 11, 2009 at 6:24 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Saturday 11 April 2009 18:29:00 Bean wrote:
+>> Hi,
+>>
+>> When symbol name is 8 or less, pe store it as short name, which is not
+>> necessary null-terminated.
+>
+> Oh, I didn't know that. Where is it documented?
 
+Hi,
+
+Recently, I found some wired symbol not found error in modules
+generated by mingw. After examining the binary image, it seems that PE
+would use short name even for symbol whose length is 8, therefore no
+null character at the end. grub-pe2elf assume the name is
+null-terminated, which could result in extra characters in the
+symbols.
 
 -- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
+Bean
 
 
