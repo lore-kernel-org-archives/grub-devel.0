@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsaMs-0002wv-MV
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 06:23:22 -0400
+	id 1LsaOJ-0003NH-UI
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 06:24:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsaMq-0002we-Gl
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:23:20 -0400
+	id 1LsaOI-0003Mz-8o
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:24:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsaMp-0002wE-Ou
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:23:19 -0400
-Received: from [199.232.76.173] (port=46354 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsaMp-0002wB-KV
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:23:19 -0400
-Received: from mail.nexedi.com ([91.121.25.85]:43281 helo=nexedi.com)
+	id 1LsaOH-0003MQ-FS
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:24:49 -0400
+Received: from [199.232.76.173] (port=46400 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsaOH-0003MF-7O
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:24:49 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:43340 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1LsaMp-00025z-BB
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:23:19 -0400
+	(envelope-from <okuji@enbug.org>) id 1LsaOG-0002SN-UN
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 06:24:49 -0400
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id E3E593D9FA
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 12:23:17 +0200 (CEST)
+	by nexedi.com (Postfix) with ESMTP id 8D4BA3D9FA
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 12:24:47 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 11 Apr 2009 19:23:23 +0900
+Date: Sat, 11 Apr 2009 19:24:53 +0900
 User-Agent: KMail/1.9.10
-References: <20090411.010831.253612421.davem@davemloft.net>
-In-Reply-To: <20090411.010831.253612421.davem@davemloft.net>
+References: <ca0f59980904110229n2301562dpc1ccf04194002478@mail.gmail.com>
+In-Reply-To: <ca0f59980904110229n2301562dpc1ccf04194002478@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200904111923.23652.okuji@enbug.org>
+Message-Id: <200904111924.53978.okuji@enbug.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH]: grub: Allow to control objcopy '-B' argument from
-	foo.rmk files.
+Subject: Re: [PATCH] bug fix for grub-pe2elf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,20 +44,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 10:23:21 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 10:24:50 -0000
 
-On Saturday 11 April 2009 17:08:31 David Miller wrote:
-> This patch allows a platform to specify the image file output
-> format, it also adds the --strip-unneeded option to the objcopy
-> invocation as well.
+On Saturday 11 April 2009 18:29:00 Bean wrote:
+> Hi,
+>
+> When symbol name is 8 or less, pe store it as short name, which is not
+> necessary null-terminated.
 
-IIRC, --strip-unneeded was dangerous.
-
-> I've left the i386-pc.mk portion of this patch out of the posting,
-> but rest assured I will check that part in once this gets an ACK :-)
-
-I don't like "IMG_FMT". How about "FORMAT"? If too ambiguous, "IMAGE_FORMAT". 
-I prefer not to use uncommon abbrevs.
+Oh, I didn't know that. Where is it documented?
 
 Regards,
 Okuji
