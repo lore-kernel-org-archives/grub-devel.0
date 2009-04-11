@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lsc08-0001UC-1V
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 08:08:00 -0400
+	id 1Lsd56-0000Ut-Lc
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 09:17:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lsc06-0001T3-P9
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:58 -0400
+	id 1Lsd53-0000Tg-1Z
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 09:17:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lsc02-0001Na-1W
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:58 -0400
-Received: from [199.232.76.173] (port=43271 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lsc01-0001NV-VR
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:53 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:11291)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lsc01-0008Jj-E9
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 08:07:53 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so1030297tia.10
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 05:07:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Nv61lq6jby4/2fZl9/tpUVU9NQ8LSWX3lg3Wb2lnH9k=;
-	b=dbyWRr2KhFCyTBISaNtkzgDbXAg2VZv15BvLbp8wxs5TDk90QEkD/mq+anByCgt9hO
-	Hu/6rA0N4PEbkPNM+hBh1pODJ80jRbAL2XHl963x5Gpitg/1wt+s1RQYHH7S1TRx1GJz
-	ONWqaPpYJ7JqvLQaYDv39dC9ZnwF2z2zkLkUM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=uuuLdYd7FJCrv7qAB2DkIVLgV4aUUupFFUVVfE4QdJ9u6/V7CgCytfcdzaM+i9i1l4
-	5qSRFO/CbaofoymiTMgLSNlb4vGJpsd7U6S8egvafWryfRCy0hCf9SbW/5INtiwazh+j
-	yyNKLaNvdyF4bHjG9DapsmOLNPARrUTGA5wdk=
+	id 1Lsd4x-0000RT-4O
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 09:17:07 -0400
+Received: from [199.232.76.173] (port=41404 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lsd4w-0000RQ-Tw
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 09:17:03 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:11318)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Lsd4w-0005p1-5h
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 09:17:02 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 11 Apr 2009 09:16:59 -0400
+Received: from pool-141-151-93-148.phlapa.east.verizon.net
+	(pool-141-151-93-148.phlapa.east.verizon.net [141.151.93.148]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Sat, 11 Apr 2009
+	09:16:58 -0400
+Message-ID: <20090411091658.bv4254n00sk00000-cebfxv@webmail.spamcop.net>
+Date: Sat, 11 Apr 2009 09:16:58 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, "Yoshinori K. Okuji"
+	<okuji@enbug.org>
+References: <20090411005826.oahebrl8ys0w0o0k-cebfxv@webmail.spamcop.net>
+	<200904111919.22519.okuji@enbug.org>
+In-Reply-To: <200904111919.22519.okuji@enbug.org>
 MIME-Version: 1.0
-Received: by 10.110.42.17 with SMTP id p17mr5086121tip.16.1239451671708; Sat, 
-	11 Apr 2009 05:07:51 -0700 (PDT)
-In-Reply-To: <200904111924.53978.okuji@enbug.org>
-References: <ca0f59980904110229n2301562dpc1ccf04194002478@mail.gmail.com>
-	<200904111924.53978.okuji@enbug.org>
-Date: Sat, 11 Apr 2009 20:07:51 +0800
-Message-ID: <ca0f59980904110507l41e1bea9n2d0db72fdb9c236c@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] bug fix for grub-pe2elf
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Re: [PATCH] Fix target tool check logic
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,27 +52,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 12:07:59 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 13:17:09 -0000
 
-On Sat, Apr 11, 2009 at 6:24 PM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> On Saturday 11 April 2009 18:29:00 Bean wrote:
->> Hi,
->>
->> When symbol name is 8 or less, pe store it as short name, which is not
->> necessary null-terminated.
->
-> Oh, I didn't know that. Where is it documented?
+Quoting "Yoshinori K. Okuji" <okuji@enbug.org>:
 
-Hi,
+> "test -n" should be avoided. Maybe this is not necessary nowadays, but my old
+> lesson was to use "test x$target_alias != x" instead for portability.
+> Well, "!=" was not very portable, either, maybe.
 
-Recently, I found some wired symbol not found error in modules
-generated by mingw. After examining the binary image, it seems that PE
-would use short name even for symbol whose length is 8, therefore no
-null character at the end. grub-pe2elf assume the name is
-null-terminated, which could result in extra characters in the
-symbols.
+I believe both "-n" and "!=" are found in Autoconf sources that are  
+turned into  configure scripts.  Anyway, I'll use the syntax you want.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
