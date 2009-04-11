@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsZWQ-00058C-Px
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 05:29:10 -0400
+	id 1LsZqv-0004Yq-EC
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 05:50:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsZWO-00056t-Qq
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:29:09 -0400
+	id 1LsZqt-0004Yl-GO
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:50:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LsZWJ-00051Y-Jz
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:29:07 -0400
-Received: from [199.232.76.173] (port=60367 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LsZWJ-00051K-6E
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:29:03 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:49343)
+	id 1LsZqq-0004YZ-Da
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:50:19 -0400
+Received: from [199.232.76.173] (port=56673 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsZqq-0004YW-4V
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:50:16 -0400
+Received: from mail.nexedi.com ([91.121.25.85]:36594 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LsZWI-0000o0-O6
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:29:03 -0400
-Received: by ti-out-0910.google.com with SMTP id y8so994023tia.10
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 02:29:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=+N8awkh8QJbH/74DLH1g21lzrol9GK9wSY4iZl4PdRc=;
-	b=ozPZuzBbl8HitMDPdz3fz4dusAlZQveWEEFETkj3sJEo1uvQTcVBK9FU8c0odH4kRH
-	ioCTKLDz3xl/ia0ijwrNQhO09NgHFe4vnHuaWfSmq7Gap/4NDPXAtKcyYY10Habfcdnt
-	i/4z+QT8VVLu1BoNheucpu246qAb2ZdRRmXwg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=Vjvnw/PD6EaF2lQVGuoo7UDC1GPQHlq9sCcOTmrDUC4BD/PJFFd3L5E2NBi6iDQ2//
-	wrIkdQwobSoVWylZGw3jo0cXKlVP8MdvoAYLQvttvFyuNtq2TSUWuqWksd2owGnZTeOy
-	1rH6AXS5Eo9XtbKLiRivHZ4eaZ57khNzF/bnw=
-MIME-Version: 1.0
-Received: by 10.110.40.8 with SMTP id n8mr6109423tin.28.1239442140866; Sat, 11 
-	Apr 2009 02:29:00 -0700 (PDT)
-Date: Sat, 11 Apr 2009 17:29:00 +0800
-Message-ID: <ca0f59980904110229n2301562dpc1ccf04194002478@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <okuji@enbug.org>) id 1LsZqp-0004E0-MF
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 05:50:15 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 009383D9FA
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 11:50:09 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Sat, 11 Apr 2009 18:50:14 +0900
+User-Agent: KMail/1.9.10
+References: <ca0f59980903301041w3348c1bfw28403535258a4116@mail.gmail.com>
+	<ca0f59980904092217p19f8ba4by2cc681f2e2971bc4@mail.gmail.com>
+	<ca0f59980904101317u1d7e8775kb325610d72b92e4c@mail.gmail.com>
+In-Reply-To: <ca0f59980904101317u1d7e8775kb325610d72b92e4c@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] bug fix for grub-pe2elf
+Content-Disposition: inline
+Message-Id: <200904111850.14993.okuji@enbug.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Split of normal mode (version 2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,41 +46,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 09:29:09 -0000
+X-List-Received-Date: Sat, 11 Apr 2009 09:50:20 -0000
 
-Hi,
+On Saturday 11 April 2009 05:17:43 Bean wrote:
+> Hi,
+>
+> Another update for the patch:
+>
+> sync with svn r2074
+> misc bug fixes
+> change build script for i386-efi, i386-coreboot, i386-ieee1275 and
+> x86_64-efi as well as i386-pc, grub-emu now builds properly for
+> i386-pc.
+> support the use of #! in the script file. It would switch to the
+> selected parser, read the file, then restore to the original parser
+> before returning.
+> configfile/source now back to previous syntax, as there is no need to
+> change parser in here anymore.
 
-When symbol name is 8 or less, pe store it as short name, which is not
-necessary null-terminated. This patch take that into account and
-append a null character at the end.
+I am afraid that this patch is getting too big to review. Honestly, I would 
+like you to check in some parts quickly, and the rest still requires more 
+discussion. Anyway, I think it is a good practice to check in one thing at 
+one time, so splitting the patch is a good thing. For example:
 
-diff --git a/util/grub-pe2elf.c b/util/grub-pe2elf.c
-index d703d33..a2504d2 100644
---- a/util/grub-pe2elf.c
-+++ b/util/grub-pe2elf.c
-@@ -344,10 +344,17 @@ write_symbol_table (FILE* fp, char *image,
-         }
-       else
-         {
-+	  char short_name[9];
-           char *name;
+- handler unification -> one patch
+- config embedding -> one patch
+- parser separation -> one patch
+- viewer separation -> one patch
+- misc module -> one patch
+- etc.
 
--          name = ((pe_symtab->long_name[0]) ? pe_symtab->short_name :
--                  pe_strtab + pe_symtab->long_name[1]);
-+	  if (pe_symtab->long_name[0])
-+	    {
-+	      strncpy (short_name, pe_symtab->short_name, 8);
-+	      short_name[8] = 0;
-+	      name = short_name;
-+	    }
-+	  else
-+	    name = pe_strtab + pe_symtab->long_name[1];
+Due to the volume, I am not certain if I have really read everything. :(
 
-           if ((strcmp (name, "_grub_mod_init")) &&
-               (strcmp (name, "_grub_mod_fini")) &&
-
-
--- 
-Bean
+Regards,
+Okuji
 
 
