@@ -1,49 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LsmtC-0006HO-7K
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 19:45:34 -0400
+	id 1LsqGU-0000bL-N7
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2009 23:21:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LsmtA-0006Gp-Jz
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:45:32 -0400
+	id 1LsqGS-0000ZK-S3
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 23:21:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lsmt5-0006F7-VE
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:45:32 -0400
-Received: from [199.232.76.173] (port=45984 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lsmt5-0006F1-QU
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:45:27 -0400
-Received: from rv-out-0708.google.com ([209.85.198.245]:32551)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1Lsmt5-00087w-Cy
-	for grub-devel@gnu.org; Sat, 11 Apr 2009 19:45:27 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1818416rvb.6
-	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 16:45:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=aA4u3/gtZc6G6f4rjiAphBr6leDaGD9xeuagc9v7R8M=;
-	b=t7WNfZWpkHJ5p8z69ApgxDMAKNFERdaJWiNhjx8F1Tys81Bcu+xOpjA8s35AQrFSmZ
-	lVu420Eu3Gi8NhmOUKMZRabYakyCyfzjEi3oQcaUtXbVn6gHxTGsaYkM0AZ3Mj2im++X
-	JCOfS4uCviLlqcgYMaogArpdRWAYsZ3CzdY6s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=GToXrdcTvalAbSAvTfUgVOPnMDGNQxtg3bTMrHZEFkTvcJNrSIZYPatIO2wskZe8Pt
-	OIfyQ7rQZpCsbbOdRuMhe5aa/pTCV+JxpWXmETJJpgF5cu/zawDM5fmcFeE7VPjbuG0D
-	bLvzjbfVSy2f8i3B8lH7KoSsCE1xaitrPb6Hg=
-MIME-Version: 1.0
-Received: by 10.142.185.21 with SMTP id i21mr1952879wff.311.1239493526416; 
-	Sat, 11 Apr 2009 16:45:26 -0700 (PDT)
-In-Reply-To: <1239486733.3685.3.camel@fz.local>
-References: <1239486733.3685.3.camel@fz.local>
-Date: Sun, 12 Apr 2009 09:45:26 +1000
-Message-ID: <7abf96460904111645l6580df86g6de72eb71f291258@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
+	id 1LsqGN-0000WT-HE
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 23:21:47 -0400
+Received: from [199.232.76.173] (port=42927 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LsqGN-0000WK-Dw
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 23:21:43 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:49553)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LsqGN-00015K-44
+	for grub-devel@gnu.org; Sat, 11 Apr 2009 23:21:43 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 11 Apr 2009 23:21:42 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 08D0D34C6A
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2009 23:23:07 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <49E0EB22.4070308@gmail.com>
+References: <20090411.010829.45951849.davem@davemloft.net>
+	<200904111919.49761.okuji@enbug.org>
+	<20090411.044848.183598331.davem@davemloft.net>
+	<49E0EB22.4070308@gmail.com>
+Content-Type: text/plain
+Date: Sat, 11 Apr 2009 23:21:39 -0400
+Message-Id: <1239506499.4007.10.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] remove BSD partition number from
-	install_drive/grub_drive in grub-install
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH]: grub: Fix handling of long printf arguments on 64-bit.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,29 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2009 23:45:33 -0000
+X-List-Received-Date: Sun, 12 Apr 2009 03:21:49 -0000
 
-Which BSD?
+On Sat, 2009-04-11 at 21:10 +0200, phcoder wrote:
+> I do not agree with having separate grub_itoa/grub_ltoa/grub_lltoa in 
+> kernel where the size is critical.
 
-On Sun, Apr 12, 2009 at 7:52 AM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Hi,
->
-> on BSD grub-install thinks that you're wanting to do a cross-install
-> when in fact you won't.
-> The problem is that in install_drive the BSD partition number isn't
-> removed before doing the cross-install check.
-> I'm not sure if the regexp is okay so or if it could be better, but at
-> least it works for me.
-> Though then grub-install still fails with `grub-setup: error: cannot
-> open `/dev/da0' in open_device()'
-> --
-> Felix Zielcke
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Nice catch!
+
+>  We should have only lltoa and use it 
+> in all contexts. I know because of divmod64 it's slower than ltoa or 
+> itoa but it's used only for output so speed isn't so important
+
+I agree.
+
+-- 
+Regards,
+Pavel Roskin
 
 
