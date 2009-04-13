@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtFiA-0000ez-Uk
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 02:32:06 -0400
+	id 1LtFtk-0003br-Ju
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtFi9-0000dS-7O
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:32:05 -0400
+	id 1LtFtj-0003bN-LU
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtFi7-0000cv-Iz
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:32:04 -0400
-Received: from [199.232.76.173] (port=44641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtFi7-0000cm-GI
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:32:03 -0400
-Received: from [74.93.104.97] (port=51633 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LtFi7-00008R-4g
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:32:03 -0400
+	id 1LtFti-0003bB-9A
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:02 -0400
+Received: from [199.232.76.173] (port=40637 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtFti-0003b8-3V
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:02 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:14769)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <davem@davemloft.net>) id 1LtFth-0001Bd-LH
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:01 -0400
+Received: from [74.93.104.97] (helo=sunset.davemloft.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1LtFth-0006ad-2b
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 02:44:01 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 1450635C4AC
-	for <grub-devel@gnu.org>; Sun, 12 Apr 2009 23:31:54 -0700 (PDT)
-Date: Sun, 12 Apr 2009 23:31:53 -0700 (PDT)
-Message-Id: <20090412.233153.239743519.davem@davemloft.net>
-To: grub-devel@gnu.org
+	by sunset.davemloft.net (Postfix) with ESMTP id 45D9735C4AC;
+	Sun, 12 Apr 2009 23:38:50 -0700 (PDT)
+Date: Sun, 12 Apr 2009 23:38:50 -0700 (PDT)
+Message-Id: <20090412.233850.213733465.davem@davemloft.net>
+To: grub-devel@gnu.org, okuji@enbug.org
 From: David Miller <davem@davemloft.net>
-In-Reply-To: <1239599209.4166.12.camel@ct>
-References: <1239571182.14481.20.camel@ct>
-	<20090412.180539.96121757.davem@davemloft.net>
-	<1239599209.4166.12.camel@ct>
+In-Reply-To: <20090411.044644.82196010.davem@davemloft.net>
+References: <20090411.010831.253612421.davem@davemloft.net>
+	<200904111923.23652.okuji@enbug.org>
+	<20090411.044644.82196010.davem@davemloft.net>
 X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH]: Fix fs modules on sparc64 build with newer gcc
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: 
+Subject: Re: [PATCH]: grub: Allow to control objcopy '-B' argument from
+ foo.rmk files.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,21 +51,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 06:32:05 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 06:44:03 -0000
 
-From: Pavel Roskin <proski@gnu.org>
-Date: Mon, 13 Apr 2009 01:06:49 -0400
+From: David Miller <davem@davemloft.net>
+Date: Sat, 11 Apr 2009 04:46:44 -0700 (PDT)
 
-> On Sun, 2009-04-12 at 18:05 -0700, David Miller wrote:
+> From: "Yoshinori K. Okuji" <okuji@enbug.org>
+> Date: Sat, 11 Apr 2009 19:23:23 +0900
 > 
->> > By the way, the checks for those functions should be done with the
->> > target compiler, that is after the second occurrence of CC="$TARGET_CC"
->> > in configure.ac.
+>> On Saturday 11 April 2009 17:08:31 David Miller wrote:
+>>> This patch allows a platform to specify the image file output
+>>> format, it also adds the --strip-unneeded option to the objcopy
+>>> invocation as well.
 >> 
->> Sure, I can fix that.
+>> IIRC, --strip-unneeded was dangerous.
 > 
-> Thanks!
+> I would like to have information about this :-)
+ ...
+>>> I've left the i386-pc.mk portion of this patch out of the posting,
+>>> but rest assured I will check that part in once this gets an ACK :-)
+>> 
+>> I don't like "IMG_FMT". How about "FORMAT"? If too ambiguous, "IMAGE_FORMAT". 
+>> I prefer not to use uncommon abbrevs.
+> 
+> That's fine with me, I'll update the patch once the strip issue
+> is resolved.
 
-I've committed this fix.
+In the name of progress I've commited these changes, with the
+recommended use of *_FORMAT instead of *_IMG_FMT.
+
+If this stripping of the resulting image is found to cause a
+real problem, we can revert that part of the change and work
+out a solution.
+
+Thanks.
 
 
