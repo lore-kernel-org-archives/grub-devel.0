@@ -1,53 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtIhu-0000Up-BP
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 05:44:02 -0400
+	id 1LtIk4-0001pB-SO
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 05:46:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtIhq-0000Sy-Qd
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:43:58 -0400
+	id 1LtIk3-0001nS-4N
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:46:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtIhl-0000Q7-7M
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:43:57 -0400
-Received: from [199.232.76.173] (port=34700 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtIhk-0000Py-Pc
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:43:52 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:34671)
+	id 1LtIjy-0001it-DF
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:46:14 -0400
+Received: from [199.232.76.173] (port=34741 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtIjx-0001iT-TN
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:46:09 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:43889)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LtIhj-0005nS-QU
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:43:52 -0400
-Received: by fxm10 with SMTP id 10so2130286fxm.42
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 02:43:51 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LtIjx-0006bK-AL
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:46:09 -0400
+Received: by fxm10 with SMTP id 10so2130967fxm.42
+	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 02:46:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=LKa8YAnA/lzYRj9iUoASmLSGyxc0CPdgoM8HvOkWhCg=;
-	b=upOxGu+8KHZRvfG7IdlNKGyMM+fV1UGHj0qUFE6736OsHOrbW+YIsJlpRKoKxhR6vm
-	RdBdoLdrFIWSwhwWKwQZ4RpCnpiuis2OnnQH4GbAykMd71aPTYTrqsDQr5CuLw2l8AZW
-	rcqj6WoD8cg3ETROuxDGl05mrnW+E080CA7UE=
+	:user-agent:mime-version:to:subject:content-type;
+	bh=/+tSBA3OSMzcpHaXoD5HrXeh9zcXhO2YOljm5n7P+KA=;
+	b=OQZyIgoflzUuYJ5XwtxcwsPO9ATjjnPDbp7s75B5sjEyQey3Vq5bap5GT1LGeRQBwx
+	im9aZfj0B28RCsx3wLRX5JeVQY8YxiPVFVhmQMwZkJF7MdL0NHn9dHHfTZIlSHqJF4PE
+	IWh1khvABMSSmU/dtmo2DUd7wUJa0FMQnSL0U=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=poavKQF9auRcsAZXB37jm0+fMfPIsEJSQeT+vC7S0PgV1bAG/GdZZEb8FraiXzU+DA
-	9rvIpAfOUhZjdXmW4CLYc8kzzFs9+UH/rgIAMACVsdpYo2RPn1WcZi0V8kD4SOxstG/u
-	ZaMLD/2HCqd7/gyFnUMIx4O40Z7Gk9jq5a3cY=
-Received: by 10.86.92.9 with SMTP id p9mr4681423fgb.15.1239615830931;
-	Mon, 13 Apr 2009 02:43:50 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=t77cImMHROTi2AlV2gy7iZZ5P+W6zCskXYzeLZ937VdkbUBEp8VPqInbQFipiZMSpA
+	jD5U5lNkkYyAN+eAY57uPLUSo7axz1BOeX04euf7MhxJ4FXVrqIUFVQlcrCb+ji2/E27
+	rcPId5CmUm6oZlPA8LRSzu2Je9/INkSi9m40Q=
+Received: by 10.86.95.20 with SMTP id s20mr4653294fgb.40.1239615968385;
+	Mon, 13 Apr 2009 02:46:08 -0700 (PDT)
 Received: from ?192.168.1.25? (116-145.62-81.cust.bluewin.ch [81.62.145.116])
-	by mx.google.com with ESMTPS id d4sm6389285fga.8.2009.04.13.02.43.49
-	(version=SSLv3 cipher=RC4-MD5); Mon, 13 Apr 2009 02:43:50 -0700 (PDT)
-Message-ID: <49E3095B.3040108@gmail.com>
-Date: Mon, 13 Apr 2009 11:43:55 +0200
+	by mx.google.com with ESMTPS id 4sm6874865fgg.25.2009.04.13.02.46.07
+	(version=SSLv3 cipher=RC4-MD5); Mon, 13 Apr 2009 02:46:07 -0700 (PDT)
+Message-ID: <49E309E4.4040507@gmail.com>
+Date: Mon, 13 Apr 2009 11:46:12 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980904121219j4a883257l1394ee0762f076a5@mail.gmail.com>	<49E29515.1090804@gmail.com>	<cone.1239600839.900402.3361.1000@toolshiner.phx1.kidfixit.com>	<cone.1239612694.790649.3361.1000@toolshiner.phx1.kidfixit.com>	<cone.1239613847.117036.3361.1000@toolshiner.phx1.kidfixit.com>	<49E303EB.9060005@gmail.com>
-	<cone.1239615444.845141.3361.1000@toolshiner.phx1.kidfixit.com>
-In-Reply-To: <cone.1239615444.845141.3361.1000@toolshiner.phx1.kidfixit.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="------------050605040805020408090004"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] FreeBSD 64-bit kernel support
+Subject: Nightly build script
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,257 +55,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 09:43:59 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 09:46:15 -0000
 
-Hello, I know where you problem comes from I'll try to fix it now.
-Joey Korkames wrote:
-> phcoder writes:
-> 
->> Joey Korkames wrote:
->>> Hmm, FreeBSD seems to choke when trying to load the grub-bootstrapped 
->>> mfsroot.gz (as the root device - haven't tried loading without 
->>> rooting from it)...
-> 
->> Thank you for the testing. Can you define "choke" more exactly?
->>>
-> 
-> Hmm, did my log attachment not make it? I'll inline it below.
-> 
-> "md0: Preloaded image <mfsroot.gz> 11771904 bytes at 0x7380afd000"
-> I gunzipped the mfsroot.gz on my PXE server, this reported size matches 
-> the uncompressed mfsroot file.
-> 
->>>
->> Just run commands I gave you. You also need ruby to regenerate all 
->> these autogenerated files.
-> 
-> All things Ruby (including the *.rmk files) purposefully try to escape 
-> my attention ;-)
-> adding maintainer-clean before autogen in my build scripts fixed the 
-> issue -thanks.
-> 
-> 
-> "Choking":
-> 
-> Copyright (c) 1992-2009 The FreeBSD Project.
-> Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994
->        The Regents of the University of California. All rights reserved.
-> FreeBSD is a registered trademark of The FreeBSD Foundation.
-> FreeBSD 7.1-RELEASE #0: Thu Jan  1 08:58:24 UTC 2009
->    root@driscoll.cse.buffalo.edu:/usr/obj/usr/src/sys/GENERIC
-> Timecounter "i8254" frequency 1193182 Hz quality 0
-> CPU: Intel(R) Xeon(R) CPU            5140  @ 2.33GHz (2333.35-MHz 
-> K8-class CPU)
->  Origin = "GenuineIntel"  Id = 0x6f6  Stepping = 6
->  Features=0xbfebfbff<FPU,VME,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CLFLUSH,DTS,ACPI,MMX,FXSR,SSE,SSE2,SS,HTT,TM,PBE> 
-> 
->  Features2=0x4e3bd<SSE3,RSVD2,MON,DS_CPL,VMX,EST,TM2,SSSE3,CX16,xTPR,PDCM,DCA> 
-> 
->  AMD Features=0x20000800<SYSCALL,LM>
->  AMD Features2=0x1<LAHF>
->  Cores per package: 2
-> usable memory = 17155354624 (16360 MB)
-> avail memory  = 16608129024 (15838 MB)
-> ACPI APIC Table: <PTLTD          APIC  >
-> FreeBSD/SMP: Multiprocessor System Detected: 2 CPUs
-> cpu0 (BSP): APIC ID:  0
-> cpu1 (AP): APIC ID:  1
-> ioapic0 <Version 2.0> irqs 0-23 on motherboard
-> ioapic1 <Version 2.0> irqs 24-47 on motherboard
-> kbd1 at kbdmux0
-> ath_hal: 0.9.20.3 (AR5210, AR5211, AR5212, RF5111, RF5112, RF2413, RF5413)
-> acpi0: <PTLTD   RSDT> on motherboard
-> acpi0: [ITHREAD]
-> acpi0: Power Button (fixed)
-> Timecounter "ACPI-safe" frequency 3579545 Hz quality 850
-> acpi_timer0: <24-bit timer at 3.579545MHz> port 0x1008-0x100b on acpi0
-> pcib0: <ACPI Host-PCI bridge> port 0xcf8-0xcff on acpi0
-> pci0: <ACPI PCI bus> on pcib0
-> pcib1: <ACPI PCI-PCI bridge> at device 2.0 on pci0
-> pci1: <ACPI PCI bus> on pcib1
-> pcib2: <ACPI PCI-PCI bridge> irq 16 at device 0.0 on pci1
-> pci2: <ACPI PCI bus> on pcib2
-> pcib3: <ACPI PCI-PCI bridge> irq 16 at device 0.0 on pci2
-> pci3: <ACPI PCI bus> on pcib3
-> pcib4: <ACPI PCI-PCI bridge> at device 0.0 on pci3
-> pci4: <ACPI PCI bus> on pcib4
-> ahd0: <Adaptec AIC7902 Ultra320 SCSI adapter> port 
-> 0x2400-0x24ff,0x2000-0x20ff mem 0xc8200000-0xc8201fff irq 16 at device 
-> 2.0 on pci4
-> ahd0: [ITHREAD]
-> aic7902: Ultra320 Wide Channel A, SCSI Id=7, PCI-X 67-100Mhz, 512 SCBs
-> ahd1: <Adaptec AIC7902 Ultra320 SCSI adapter> port 
-> 0x2c00-0x2cff,0x2800-0x28ff mem 0xc8202000-0xc8203fff irq 17 at device 
-> 2.1 on pci4
-> ahd1: [ITHREAD]
-> aic7902: Ultra320 Wide Channel B, SCSI Id=7, PCI-X 67-100Mhz, 512 SCBs
-> pcib5: <ACPI PCI-PCI bridge> at device 0.2 on pci3
-> pci5: <ACPI PCI bus> on pcib5
-> pcib6: <ACPI PCI-PCI bridge> irq 18 at device 2.0 on pci2
-> pci6: <ACPI PCI bus> on pcib6
-> em0: <Intel(R) PRO/1000 Network Connection 6.9.6> port 0x3000-0x301f mem 
-> 0xc8300000-0xc831ffff irq 18 at device 0.0 on pci6
-> em0: Using MSI interrupt
-> em0: [FILTER]
-> em0: Ethernet address: 00:30:48:31:6b:10
-> em1: <Intel(R) PRO/1000 Network Connection 6.9.6> port 0x3020-0x303f mem 
-> 0xc8320000-0xc833ffff irq 19 at device 0.1 on pci6
-> em1: Using MSI interrupt
-> em1: [FILTER]
-> em1: Ethernet address: 00:30:48:31:6b:11
-> pcib7: <ACPI PCI-PCI bridge> at device 0.3 on pci1
-> pci7: <ACPI PCI bus> on pcib7
-> mpt0: <LSILogic SAS/SATA Adapter> port 0x4000-0x40ff mem 
-> 0xc8410000-0xc8413fff,0xc8400000-0xc840ffff irq 24 at device 1.0 on pci7
-> mpt0: [ITHREAD]
-> mpt0: MPI Version=1.5.13.0
-> mpt0: Capabilities: ( RAID-0 RAID-1E RAID-1 )
-> mpt0: 0 Active Volumes (2 Max)
-> mpt0: 0 Hidden Drive Members (10 Max)
-> pcib8: <ACPI PCI-PCI bridge> at device 4.0 on pci0
-> pci8: <ACPI PCI bus> on pcib8
-> pcib9: <ACPI PCI-PCI bridge> at device 6.0 on pci0
-> pci9: <ACPI PCI bus> on pcib9
-> pci0: <base peripheral> at device 8.0 (no driver attached)
-> pcib10: <ACPI PCI-PCI bridge> irq 17 at device 28.0 on pci0
-> pci10: <ACPI PCI bus> on pcib10
-> uhci0: <Intel 631XESB/632XESB/3100 USB controller USB-1> port 
-> 0x1800-0x181f irq 17 at device 29.0 on pci0
-> uhci0: [GIANT-LOCKED]
-> uhci0: [ITHREAD]
-> usb0: <Intel 631XESB/632XESB/3100 USB controller USB-1> on uhci0
-> usb0: USB revision 1.0
-> uhub0: <Intel UHCI root hub, class 9/0, rev 1.00/1.00, addr 1> on usb0
-> uhub0: 2 ports with 2 removable, self powered
-> uhci1: <Intel 631XESB/632XESB/3100 USB controller USB-2> port 
-> 0x1820-0x183f irq 19 at device 29.1 on pci0
-> uhci1: [GIANT-LOCKED]
-> uhci1: [ITHREAD]
-> usb1: <Intel 631XESB/632XESB/3100 USB controller USB-2> on uhci1
-> usb1: USB revision 1.0
-> uhub1: <Intel UHCI root hub, class 9/0, rev 1.00/1.00, addr 1> on usb1
-> uhub1: 2 ports with 2 removable, self powered
-> uhci2: <Intel 631XESB/632XESB/3100 USB controller USB-3> port 
-> 0x1840-0x185f irq 18 at device 29.2 on pci0
-> uhci2: [GIANT-LOCKED]
-> uhci2: [ITHREAD]
-> usb2: <Intel 631XESB/632XESB/3100 USB controller USB-3> on uhci2
-> usb2: USB revision 1.0
-> uhub2: <Intel UHCI root hub, class 9/0, rev 1.00/1.00, addr 1> on usb2
-> uhub2: 2 ports with 2 removable, self powered
-> ehci0: <Intel 63XXESB USB 2.0 controller> mem 0xc8000000-0xc80003ff irq 
-> 17 at device 29.7 on pci0
-> ehci0: [GIANT-LOCKED]
-> ehci0: [ITHREAD]
-> usb3: EHCI version 1.0
-> usb3: companion controllers, 2 ports each: usb0 usb1 usb2
-> usb3: <Intel 63XXESB USB 2.0 controller> on ehci0
-> usb3: USB revision 2.0
-> uhub3: <Intel EHCI root hub, class 9/0, rev 2.00/1.00, addr 1> on usb3
-> uhub3: 6 ports with 6 removable, self powered
-> pcib11: <ACPI PCI-PCI bridge> at device 30.0 on pci0
-> pci11: <ACPI PCI bus> on pcib11
-> vgapci0: <VGA-compatible display> port 0x5000-0x50ff mem 
-> 0xd0000000-0xd7ffffff,0xc8500000-0xc850ffff irq 18 at device 1.0 on pci11
-> isab0: <PCI-ISA bridge> at device 31.0 on pci0
-> isa0: <ISA bus> on isab0
-> atapci0: <Intel 63XXESB2 UDMA100 controller> port 
-> 0x1f0-0x1f7,0x3f6,0x170-0x177,0x376,0x1860-0x186f at device 31.1 on pci0
-> ata0: <ATA channel 0> on atapci0
-> ata0: [ITHREAD]
-> ata1: <ATA channel 1> on atapci0
-> ata1: [ITHREAD]
-> pci0: <serial bus, SMBus> at device 31.3 (no driver attached)
-> acpi_button0: <Power Button> on acpi0
-> atkbdc0: <Keyboard controller (i8042)> port 0x60,0x64 irq 1 on acpi0
-> atkbd0: <AT Keyboard> irq 1 on atkbdc0
-> kbd0 at atkbd0
-> atkbd0: [GIANT-LOCKED]
-> atkbd0: [ITHREAD]
-> sio0: configured irq 4 not in bitmap of probed irqs 0
-> sio0: port may not be enabled
-> sio0: configured irq 4 not in bitmap of probed irqs 0
-> sio0: port may not be enabled
-> sio0: <16550A-compatible COM port> port 0x3f8-0x3ff irq 4 flags 0x10 on 
-> acpi0
-> sio0: type 16550A, console
-> sio0: [FILTER]
-> sio1: configured irq 3 not in bitmap of probed irqs 0
-> sio1: port may not be enabled
-> sio1: configured irq 3 not in bitmap of probed irqs 0
-> sio1: port may not be enabled
-> sio1: <16550A-compatible COM port> port 0x2f8-0x2ff irq 3 on acpi0
-> sio1: type 16550A
-> sio1: [FILTER]
-> fdc0: <floppy drive controller> port 0x3f0-0x3f5,0x3f7 irq 6 drq 2 on acpi0
-> fdc0: [FILTER]
-> ppc0: <Parallel port> port 0x378-0x37f,0x778-0x77f irq 7 drq 3 on acpi0
-> ppc0: SMC-like chipset (ECP/EPP/PS2/NIBBLE) in COMPATIBLE mode
-> ppc0: FIFO with 16/16/9 bytes threshold
-> ppbus0: <Parallel port bus> on ppc0
-> ppbus0: [ITHREAD]
-> plip0: <PLIP network interface> on ppbus0
-> plip0: WARNING: using obsoleted IFF_NEEDSGIANT flag
-> lpt0: <Printer> on ppbus0
-> lpt0: Interrupt-driven port
-> ppi0: <Parallel I/O> on ppbus0
-> ppc0: [GIANT-LOCKED]
-> ppc0: [ITHREAD]
-> cpu0: <ACPI CPU> on acpi0
-> est0: <Enhanced SpeedStep Frequency Control> on cpu0
-> est: CPU supports Enhanced Speedstep, but is not recognized.
-> est: cpu_vendor GenuineIntel, msr 728072806000728
-> device_attach: est0 attach returned 6
-> p4tcc0: <CPU Frequency Thermal Control> on cpu0
-> cpu1: <ACPI CPU> on acpi0
-> est1: <Enhanced SpeedStep Frequency Control> on cpu1
-> est: CPU supports Enhanced Speedstep, but is not recognized.
-> est: cpu_vendor GenuineIntel, msr 728072806000728
-> device_attach: est1 attach returned 6
-> p4tcc1: <CPU Frequency Thermal Control> on cpu1
-> orm0: <ISA Option ROMs> at iomem 
-> 0xc0000-0xcafff,0xcb000-0xcbfff,0xcc000-0xcc7ff on isa0
-> sc0: <System console> at flags 0x100 on isa0
-> sc0: VGA <16 virtual consoles, flags=0x300>
-> vga0: <Generic ISA VGA> at port 0x3c0-0x3df iomem 0xa0000-0xbffff on isa0
-> Timecounters tick every 1.000 msec
-> md0: Preloaded image <mfsroot.gz> 11771904 bytes at 0x7380afd000
-> 
-> 
-> Fatal trap 12: page fault while in kernel mode
-> cpuid = 0; apic id = 00
-> fault virtual address   = 0x7380afd000
-> fault code              = supervisor read data, page not present
-> instruction pointer     = 0x8:0xffffffff80789636
-> stack pointer           = 0x10:0xffffffffaeee2bd0
-> frame pointer           = 0x10:0xffffff000420a800
-> code segment            = base 0x0, limit 0xfffff, type 0x1b
->                        = DPL 0, pres 1, long 1, def32 0, gran 1
-> processor eflags        = interrupt enabled, resume, IOPL = 0
-> current process         = 47 (md0)
-> trap number             = 12
-> panic: page fault
-> cpuid = 0
-> Uptime: 1s
-> Cannot dump. No dump device defined.
-> Automatic reboot in 15 seconds - press a key on the console to abort
-> --> Press a key on the console to reboot,
-> --> or switch off the system now.
-> 
-> 
-> 
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+This is a multi-part message in MIME format.
+--------------050605040805020408090004
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
+Hello, here is a first proposition of a script for nightly builds. On 
+IRC Yoshinori K. Okuji said that grub.enbug.org could be used to host 
+these files. Can this server do the builds too? If not can someone setup 
+build factory?
 -- 
 
 Regards
 Vladimir 'phcoder' Serbinenko
+
+--------------050605040805020408090004
+Content-Type: application/x-sh;
+ name="autocompile.sh"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="autocompile.sh"
+
+#!/bin/bash
+
+function compile () {
+    rm -rf $1-build;
+    mkdir -p $1-build;
+    rm -rf $1-install;
+    mkdir -p $1-install;
+    cd $1-build;
+    ../source/configure $2;
+    make
+    DESTDIR=$PWD/../$1-install make install
+    cd -;
+    tar czf grub2-$1-`date --utc +%Y%m%d%H%M`.tar.gz --transform "s,$1-install/,," $1-install/*
+}
+
+cd source
+./autogen.sh
+cd -
+
+tar czf grub2-src-`date --utc +%Y%m%d%H%M`.tar.gz --transform "s,source/,," source/*
+
+compile i386-pc "--target=i386 --with-platform=pc"
+compile i386-coreboot "--target=i386 --with-platform=coreboot"
+compile i386-ieee1275 "--target=i386 --with-platform=ieee1275"
+compile i386-efi "--target=i386 --with-platform=efi"
+compile x86_64-efi "--target=x86_64 --with-platform=efi"
+
+
+
+
+--------------050605040805020408090004--
 
 
