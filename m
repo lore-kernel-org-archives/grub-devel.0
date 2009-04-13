@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtLdd-0000w0-WB
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:50 -0400
+	id 1LtMGh-0000YJ-Jw
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 09:32:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtLda-0000uq-L1
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:46 -0400
+	id 1LtMGe-0000XC-VL
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 09:32:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtLdV-0000sY-4d
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:45 -0400
-Received: from [199.232.76.173] (port=43340 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtLdU-0000sS-W3
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:41 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:43016)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LtLdU-0006ya-EG
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:40 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 13 Apr 2009 08:51:37 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 69D5434C6A
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 08:53:09 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1LtMGZ-0000VD-BJ
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 09:32:07 -0400
+Received: from [199.232.76.173] (port=60674 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtMGY-0000Uw-JX
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 09:32:02 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:63842)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LtMGX-0006S9-UG
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 09:32:02 -0400
+Received: from [85.180.44.158] (e180044158.adsl.alicedsl.de [85.180.44.158])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MKuxg-1LtMGX076p-0001KO; Mon, 13 Apr 2009 15:32:01 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090412.235354.211857775.davem@davemloft.net>
-References: <20090412.235354.211857775.davem@davemloft.net>
 Content-Type: text/plain
-Date: Mon, 13 Apr 2009 08:51:36 -0400
-Message-Id: <1239627096.1593.0.camel@mj>
+Date: Mon, 13 Apr 2009 15:32:00 +0200
+Message-Id: <1239629520.3747.28.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+X-Mailer: Evolution 2.24.5 
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+2xVkRtbRl+Es7Vw6r4UJuTl59qA98rMokLxd
+	zU/gXTLxwsTTp+wMijZ0zQ3Pjs1sCdFyGzUs5OTjjRZXWJ309v
+	Cx9HGMh4fUfaeUpDffffw==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH]: grub: Add Sun partition support to grub-probe and
- grub-fstest.
+Subject: [PATCH] fix grub-setup on kfreebsd by adding 0x10 to the sysctl
+ ("kern.geom.debugflags") flags
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,16 +44,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 12:51:47 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 13:32:09 -0000
 
-On Sun, 2009-04-12 at 23:53 -0700, David Miller wrote:
-> Should be self-explanatory, these tools will be used on sparc64 just
-> like they are on i386-pc
-
-Fine with me.
+Here's a patch to fix grub-setup on Debian GNU/kFreeBSD.
+Without it, it fails always with `grub-setup: error: cannot open
+`/dev/da0' in open_device()'
+With it, it works fine.
 
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+
 
 
