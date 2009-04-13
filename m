@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtMyF-00029p-2x
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:11 -0400
+	id 1LtMyI-0002BV-22
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtMyA-00026V-6O
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:06 -0400
+	id 1LtMyE-00029l-HQ
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtMy5-0001yN-4E
+	id 1LtMy9-00025D-M0
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:09 -0400
+Received: from [199.232.76.173] (port=50897 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtMy9-00024z-DB
 	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:05 -0400
-Received: from [199.232.76.173] (port=50894 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtMy4-0001y5-Qv
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:00 -0400
-Received: from aybabtu.com ([69.60.117.155]:57593)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LtMy4-0003xl-Et
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:00 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LtMmd-0002n1-Bl
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 16:05:11 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LtMy1-0005ht-Lh
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 16:16:57 +0200
-Date: Mon, 13 Apr 2009 16:16:57 +0200
-From: Robert Millan <rmh@aybabtu.com>
+Received: from moutng.kundenserver.de ([212.227.126.177]:53070)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1LtMy8-0003yv-RZ
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 10:17:05 -0400
+Received: from [85.180.44.158] (e180044158.adsl.alicedsl.de [85.180.44.158])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1LtMy809pa-00013K; Mon, 13 Apr 2009 16:17:04 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090413141657.GE12170@thorin>
-References: <1239032043.8986.27.camel@mj>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1239032043.8986.27.camel@mj>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <20090413135723.GB12170@thorin>
+References: <20090208134953.00aef328@gibibit.com>
+	<49DFD8C9.1060307@gmail.com>  <20090413135723.GB12170@thorin>
+Content-Type: text/plain
+Date: Mon, 13 Apr 2009 16:17:03 +0200
+Message-Id: <1239632223.3747.31.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18lmr6o6hI2iKLavaKqOhNK7X4Id5rvhcggzHz
+	gD5RkLFx6QW9GbHqACXp1StlFQRWCW6kHi5I6x4qzVQLg8t0pW
+	zjD2R0b/DGWeusil2avyQ==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Video mode fixes in linux loader
+Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,62 +46,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 14:17:06 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 14:17:11 -0000
 
-
-Hi Pavel,
-
-On Mon, Apr 06, 2009 at 11:34:03AM -0400, Pavel Roskin wrote:
-> Hello!
+Am Montag, den 13.04.2009, 15:57 +0200 schrieb Robert Millan:
+> On Sat, Apr 11, 2009 at 01:39:53AM +0200, phcoder wrote:
+> > Any reason not to merge this patch?
 > 
-> This is an attempt to fix all issues with the video mode handling in the
-> new Linux loader.
+> Probably not.  Btw does Colin need/have an account?
 
-Please, in general, when you modify code that has been actively worked on
-by someone, try to get that person involved.  If I'm to busy to check the
-list at a given time, feel free to CC me or msg me on IRC.  Some things
-in your patch were not right.
-
-> First of all, free_page() doesn't belong to grub_linux_unload().  The
-> later function is called after the new kernel has been loaded, just
-> before the boot.  Thus it obliterates the data set up by the last
-> "linux" command if the previous Linux boot failed.
-> 
-> Instead, free_page() should be called from allocate_pages() to reset not
-> only real_mode_mem and prot_mode_mem, but also initrd_mem.
-
-Ok.
-
-> Next problem is that grub_linux_boot() can access linux_vesafb_modes
-> with a wrong index.  I believe we should threat modes that don't fit the
-> array as text modes.
-> 
-> I introduced GRUB_LINUX_VID_MODE_VESA_START for the first VESA mode we
-> support.  Also, I introduced a macro ARRAY_SIZE to calculate the array
-> size.
-
-Ok.
-
-> The default VGA mode is now GRUB_LINUX_VID_MODE_NORMAL, not the mode of
-> the kernel we tried to load before.
-
-Ok, BUT if we're already in vesa mode, and we know it works (since we're using
-it), there's no point in wasting time only to get a worse mode.
-
-We should just make sure subsequent calls to "linux" command override the
-previous one.
-
-> Finally, "vga=ask" is now recognized.
-
-With the new loader, Linux' 16-bit entry code is no longer responsible for
-setting vesa modes, therefore vga=ask can't work.  There's no point in
-recognizing it (except to warn the user).
-
+Colin has an account and already commit access.
 -- 
-Robert Millan
+Felix Zielcke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
