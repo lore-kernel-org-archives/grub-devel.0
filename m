@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtAZ3-00061e-8S
-	for mharc-grub-devel@gnu.org; Sun, 12 Apr 2009 21:02:21 -0400
+	id 1LtAba-0007p2-Mk
+	for mharc-grub-devel@gnu.org; Sun, 12 Apr 2009 21:04:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtAZ1-00061F-Aq
-	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:02:19 -0400
+	id 1LtAbY-0007kl-Gn
+	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:04:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtAZ0-00060l-6R
-	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:02:18 -0400
-Received: from [199.232.76.173] (port=42984 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtAZ0-00060d-2X
-	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:02:18 -0400
-Received: from [74.93.104.97] (port=41569 helo=sunset.davemloft.net)
+	id 1LtAbX-0007ig-MX
+	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:04:55 -0400
+Received: from [199.232.76.173] (port=43035 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtAbX-0007iV-EF
+	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:04:55 -0400
+Received: from [74.93.104.97] (port=41571 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LtAYz-0001nu-FA
-	for grub-devel@gnu.org; Sun, 12 Apr 2009 21:02:17 -0400
+	(envelope-from <davem@davemloft.net>)
+	id 1LtAbW-00024K-4h; Sun, 12 Apr 2009 21:04:54 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 2E4F7C8C0DD;
-	Sun, 12 Apr 2009 18:02:08 -0700 (PDT)
-Date: Sun, 12 Apr 2009 18:02:08 -0700 (PDT)
-Message-Id: <20090412.180208.121488309.davem@davemloft.net>
-To: grub-devel@gnu.org, phcoder@gmail.com
+	by sunset.davemloft.net (Postfix) with ESMTP id 2C578C8C0DD;
+	Sun, 12 Apr 2009 18:04:45 -0700 (PDT)
+Date: Sun, 12 Apr 2009 18:04:44 -0700 (PDT)
+Message-Id: <20090412.180444.21302590.davem@davemloft.net>
+To: grub-devel@gnu.org, proski@gnu.org
 From: David Miller <davem@davemloft.net>
-In-Reply-To: <49E1C5FA.7080808@gmail.com>
+In-Reply-To: <1239570067.14481.14.camel@ct>
 References: <1239517755.3887.24.camel@mj>
 	<20090412.010121.183222401.davem@davemloft.net>
-	<49E1C5FA.7080808@gmail.com>
+	<1239570067.14481.14.camel@ct>
 X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
@@ -44,43 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 01:02:19 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 01:04:56 -0000
 
-From: phcoder <phcoder@gmail.com>
-Date: Sun, 12 Apr 2009 12:44:10 +0200
+From: Pavel Roskin <proski@gnu.org>
+Date: Sun, 12 Apr 2009 17:01:07 -0400
 
-> David Miller wrote:
->> From: Pavel Roskin <proski@gnu.org>
->> Date: Sun, 12 Apr 2009 02:29:15 -0400
->> 
->>> On Sat, 2009-04-11 at 01:08 -0700, David Miller wrote:
->> I think fixing disk cache corruption is more important than
->> arguing over the distribution properties of the hash function
->> I have choosen.
->> 
-> Yes, but weak hash has exactly the same problem, just on other systems
+> It's not just about distribution properties.  My impression is that your
+> code misuses hashes as indices in a table.  Let's make the hash 32-bit.
+> That would make it harder to misuse.
 
-Nobody has even shown that the hash is actually weak or
-not effective in any particular case, theoretical or otherwise.
+They aren't indices in the traditional sense, they are simply
+unique ID's just like the filesystem UUIDs grub also supports.
 
-That's why it frustrates me that we're discussing this at all.
+Their only purpose it to indicate uniqueness, nothing more.
 
-"That hash might not be good, only 3 bits of entropy" meanwhile
-we have a disk cache corrupt bug still unfixed.
+Since we have to allocate in-memory objects to remember the
+previously used paths anyways, it is just the most convenient
+thing to do to use the address of the object.
 
-Can't we bicker about these kinds of issues after the bug is
-fixed?  And also, after some proof is given that the hash
-matters at all.
-
-Priorities are definitely wrong here.
-
->>> If you can save the device names, then there is no point in using
->>> hashes.  You can use (long)devpath.
->> Sure we need the hash, to find path entries we've saved beforehand.
-> You can maintain a table of devpathes in cache and use the index in
-> this table as id. This way is the safest
-
-Ummm, that's essentially what my code does, except that the "index"
-is the address of the cached path entry itself.
+Other disk drivers do this too, I'm not inventing anything
+nor doing anything strange here.
 
 
