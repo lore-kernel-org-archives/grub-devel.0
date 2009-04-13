@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtHzg-0005in-Ln
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 04:58:20 -0400
+	id 1LtI4o-00073s-Sx
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 05:03:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtHzd-0005iJ-0X
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 04:58:17 -0400
+	id 1LtI4m-00073k-7F
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:03:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtHzX-0005hh-Va
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 04:58:16 -0400
-Received: from [199.232.76.173] (port=47341 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtHzX-0005hX-OK
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 04:58:11 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:17156)
+	id 1LtI4g-00073N-DL
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:03:34 -0400
+Received: from [199.232.76.173] (port=39641 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtI4g-00073K-84
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:03:30 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:17853)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LtHzW-0000dN-RV
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 04:58:11 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so303487fgb.7
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 01:58:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LtI4f-00023P-E7
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 05:03:29 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so303991fgb.7
+	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 02:03:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=E0b6HjN+3SV2TyYAo9K/dEFgPv5x7MyF/DAOpOK8NMg=;
-	b=SNhpwBrZ5ZrqIY71E2rARfJuEURZTBf030UcJ9JvGeJ/syCmaQ9fZ1xaIvpgcaQ54q
-	zyV8MGSdHaDgwSEkF1nHrQ0VVfUK4uiAS0zgdKm7blKBGqcDsFO+V6ABN3PxCD0/ys5X
-	Nl+ayV1C3K+DTsLyP1SYRjogmbaaaH4o0t9YE=
+	bh=vKkB9INobYlklFxDAU7XNCj0FKTvsh+fJ27d/99nYdc=;
+	b=BNVUAsBQo6X6hluGjjVwcfmt4xEGO75lhxQTwtihLH7ZgLxkpQ50EIukUtGOoKXj2j
+	sE3MnKK3ksB6Gqvlx7tstRM5HHqGjyKuTQHiYwtkWM/qWX/AoYzpgnHJXm6D0+7MEE/9
+	OHbrBNe1mtfFxDykQiLXSKheutsBEKseNyVFE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=Vmc3QJU5unrQ1nAw7hLtcYDb6rVB/KEkdnYAyEAx3nZle/zhUrOwZpmaedWee2rXOF
-	g5stkNK5ByHsN1TBqsxpcMc7e60hfa79m1kQ2lHWAiuygILIxcNoxBh+eV7aleryTS7I
-	8JjqM+xOrE2JML3chsz078rqlp4C6Fg/3fgHE=
-Received: by 10.86.87.13 with SMTP id k13mr1318049fgb.45.1239613089795;
-	Mon, 13 Apr 2009 01:58:09 -0700 (PDT)
+	b=J+XJ4yjnlABeww4ay08ta8JCXu5GNgUGuoHd4mSVPa8mg8Q7AjlqNy6sCQzUKTVI1J
+	nSynPNjZP7eERFYkn6BMMIbCw7y7aO6WxZsEDU+PfjEHDk/rBtpgI/r6jPBme2zqG+2g
+	az5UD0mQoMfxfHrR746yBBUtVDyLhg9QiaqFw=
+Received: by 10.86.36.17 with SMTP id j17mr3028037fgj.31.1239613408522;
+	Mon, 13 Apr 2009 02:03:28 -0700 (PDT)
 Received: from ?192.168.1.25? (116-145.62-81.cust.bluewin.ch [81.62.145.116])
-	by mx.google.com with ESMTPS id
-	l19sm6849162fgb.21.2009.04.13.01.58.08
-	(version=SSLv3 cipher=RC4-MD5); Mon, 13 Apr 2009 01:58:09 -0700 (PDT)
-Message-ID: <49E2FEA5.5070501@gmail.com>
-Date: Mon, 13 Apr 2009 10:58:13 +0200
+	by mx.google.com with ESMTPS id d4sm6046239fga.13.2009.04.13.02.03.27
+	(version=SSLv3 cipher=RC4-MD5); Mon, 13 Apr 2009 02:03:28 -0700 (PDT)
+Message-ID: <49E2FFE5.7020901@gmail.com>
+Date: Mon, 13 Apr 2009 11:03:33 +0200
 From: phcoder <phcoder@gmail.com>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090413.000804.228953610.davem@davemloft.net>
-In-Reply-To: <20090413.000804.228953610.davem@davemloft.net>
+References: <ca0f59980904121219j4a883257l1394ee0762f076a5@mail.gmail.com>	<49E29515.1090804@gmail.com>	<cone.1239600839.900402.3361.1000@toolshiner.phx1.kidfixit.com>
+	<cone.1239612694.790649.3361.1000@toolshiner.phx1.kidfixit.com>
+In-Reply-To: <cone.1239612694.790649.3361.1000@toolshiner.phx1.kidfixit.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH]: grub: Add sparc64 Linux kernel loader support.
+Subject: Re: [PATCH] FreeBSD 64-bit kernel support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,652 +60,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 08:58:17 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 09:03:36 -0000
 
-Really nice. I have no way of testing it but if it works it means that 
-sparc64 port now has real life. We could even proclaim April, the 13th 
-the annual GRUB2 SPARC64 day
-David Miller wrote:
-> This adds the sparc64 loader for Linux kernels.
+It seems that your build system wasn't up-to-date. The possible fix is:
+make maintainer-clean
+./autogen.sh
+<recompile>
+Joey Korkames wrote:
+> Figured it out, 
+> s/multiboot_mod-loader_i386_multiboot_helper/bsd_mod-loader_i386_bsd_helper/ 
+> and bingo!
 > 
-> Committed.
+> Worked ion both Xen HVM and on a real amd64 box (over PXE)
 > 
-> 2009-04-13 David S. Miller <davem@davemloft.net>
+> Yay GRUB2 and its devs!
+> -joey
 > 
-> 	* include/grub/sparc64/ieee1275/loader.h: New file.
-> 	* include/grub/sparc64/ieee1275/memory.h: Likewise.
-> 	* include/grub/sparc64/kernel.h: Likewise.
-> 	* loader/sparc64/ieee1275/linux.c: Likewise.
-> ---
->  include/grub/sparc64/ieee1275/loader.h |   27 ++
->  include/grub/sparc64/ieee1275/memory.h |   24 ++
->  include/grub/sparc64/kernel.h          |   30 ++
->  loader/sparc64/ieee1275/linux.c        |  514 ++++++++++++++++++++++++++++++++
->  4 files changed, 595 insertions(+), 0 deletions(-)
->  create mode 100644 include/grub/sparc64/ieee1275/loader.h
->  create mode 100644 include/grub/sparc64/ieee1275/memory.h
->  create mode 100644 include/grub/sparc64/kernel.h
->  create mode 100644 loader/sparc64/ieee1275/linux.c
+> Joey Korkames writes:
 > 
-> diff --git a/include/grub/sparc64/ieee1275/loader.h b/include/grub/sparc64/ieee1275/loader.h
-> new file mode 100644
-> index 0000000..12bb2a6
-> --- /dev/null
-> +++ b/include/grub/sparc64/ieee1275/loader.h
-> @@ -0,0 +1,27 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2009  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_LOADER_MACHINE_HEADER
-> +#define GRUB_LOADER_MACHINE_HEADER	1
-> +
-> +/* The symbol shared between the normal mode and rescue mode
-> +   loader.  */
-> +void grub_rescue_cmd_linux (int argc, char *argv[]);
-> +void grub_rescue_cmd_initrd (int argc, char *argv[]);
-> +
-> +#endif /* ! GRUB_LOADER_MACHINE_HEADER */
-> diff --git a/include/grub/sparc64/ieee1275/memory.h b/include/grub/sparc64/ieee1275/memory.h
-> new file mode 100644
-> index 0000000..c997f66
-> --- /dev/null
-> +++ b/include/grub/sparc64/ieee1275/memory.h
-> @@ -0,0 +1,24 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2009 Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_MEMORY_MACHINE_HEADER
-> +#define GRUB_MEMORY_MACHINE_HEADER	1
-> +
-> +#define GRUB_MACHINE_MEMORY_AVAILABLE		1
-> +
-> +#endif
-> diff --git a/include/grub/sparc64/kernel.h b/include/grub/sparc64/kernel.h
-> new file mode 100644
-> index 0000000..9f404b0
-> --- /dev/null
-> +++ b/include/grub/sparc64/kernel.h
-> @@ -0,0 +1,30 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2005,2006,2007,2008  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_KERNEL_CPU_HEADER
-> +#define GRUB_KERNEL_CPU_HEADER	1
-> +
-> +#define GRUB_MOD_ALIGN 0x2000
-> +
-> +/* Non-zero value is only needed for PowerMacs.  */
-> +#define GRUB_MOD_GAP 0x0
-> +
-> +#define GRUB_KERNEL_CPU_PREFIX	0x2
-> +#define GRUB_KERNEL_CPU_DATA_END	0x42
-> +
-> +#endif
-> diff --git a/loader/sparc64/ieee1275/linux.c b/loader/sparc64/ieee1275/linux.c
-> new file mode 100644
-> index 0000000..4912b97
-> --- /dev/null
-> +++ b/loader/sparc64/ieee1275/linux.c
-> @@ -0,0 +1,514 @@
-> +/* linux.c - boot Linux */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2003, 2004, 2005, 2007, 2009  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/elf.h>
-> +#include <grub/elfload.h>
-> +#include <grub/loader.h>
-> +#include <grub/dl.h>
-> +#include <grub/mm.h>
-> +#include <grub/rescue.h>
-> +#include <grub/misc.h>
-> +#include <grub/ieee1275/ieee1275.h>
-> +#include <grub/machine/loader.h>
-> +#include <grub/gzio.h>
-> +
-> +static grub_dl_t my_mod;
-> +
-> +static int loaded;
-> +
-> +/* /virtual-memory/translations property layout  */
-> +struct grub_ieee1275_translation {
-> +  grub_uint64_t vaddr;
-> +  grub_uint64_t size;
-> +  grub_uint64_t data;
-> +};
-> +
-> +static struct grub_ieee1275_translation *of_trans;
-> +static int of_num_trans;
-> +
-> +static grub_addr_t phys_base;
-> +static grub_addr_t grub_phys_start;
-> +static grub_addr_t grub_phys_end;
-> +
-> +static grub_addr_t initrd_addr;
-> +static grub_addr_t initrd_paddr;
-> +static grub_size_t initrd_size;
-> +
-> +static Elf64_Addr linux_entry;
-> +static grub_addr_t linux_addr;
-> +static grub_addr_t linux_paddr;
-> +static grub_size_t linux_size;
-> +
-> +static char *linux_args;
-> +
-> +typedef void (*kernel_entry_t) (unsigned long, unsigned long,
-> +				unsigned long, unsigned long, int (void *));
-> +
-> +struct linux_bootstr_info {
-> +	int len, valid;
-> +	char buf[];
-> +};
-> +
-> +struct linux_hdrs {
-> +	/* All HdrS versions support these fields.  */
-> +	unsigned int start_insns[2];
-> +	char magic[4]; /* "HdrS" */
-> +	unsigned int linux_kernel_version; /* LINUX_VERSION_CODE */
-> +	unsigned short hdrs_version;
-> +	unsigned short root_flags;
-> +	unsigned short root_dev;
-> +	unsigned short ram_flags;
-> +	unsigned int __deprecated_ramdisk_image;
-> +	unsigned int ramdisk_size;
-> +
-> +	/* HdrS versions 0x0201 and higher only */
-> +	char *reboot_command;
-> +
-> +	/* HdrS versions 0x0202 and higher only */
-> +	struct linux_bootstr_info *bootstr_info;
-> +
-> +	/* HdrS versions 0x0301 and higher only */
-> +	unsigned long ramdisk_image;
-> +};
-> +
-> +static grub_err_t
-> +grub_linux_boot (void)
-> +{
-> +  struct linux_bootstr_info *bp;
-> +  kernel_entry_t linuxmain;
-> +  struct linux_hdrs *hp;
-> +  grub_addr_t addr;
-> +
-> +  hp = (struct linux_hdrs *) linux_addr;
-> +
-> +  /* Any pointer we derefence in the kernel image must be relocated
-> +     to where we actually loaded the kernel.  */
-> +  addr = (grub_addr_t) hp->bootstr_info;
-> +  addr += (linux_addr - linux_entry);
-> +  bp = (struct linux_bootstr_info *) addr;
-> +
-> +  /* Set the command line arguments, unless the kernel has been
-> +     built with a fixed CONFIG_CMDLINE.  */
-> +  if (!bp->valid)
-> +    {
-> +      int len = grub_strlen (linux_args) + 1;
-> +      if (bp->len < len)
-> +	len = bp->len;
-> +      memcpy(bp->buf, linux_args, len);
-> +      bp->buf[len-1] = '\0';
-> +      bp->valid = 1;
-> +    }
-> +
-> +  if (initrd_addr)
-> +    {
-> +      /* The kernel expects the physical address, adjusted relative
-> +	 to the lowest address advertised in "/memory"'s available
-> +	 property.
-> +
-> +	 The history of this is that back when the kernel only supported
-> +	 specifying a 32-bit ramdisk address, this was the way to still
-> +	 be able to specify the ramdisk physical address even if memory
-> +	 started at some place above 4GB.
-> +
-> +	 The magic 0x400000 is KERNBASE, I have no idea why SILO adds
-> +	 that term into the address, but it does and thus we have to do
-> +	 it too as this is what the kernel expects.  */
-> +      hp->ramdisk_image = initrd_paddr - phys_base + 0x400000;
-> +      hp->ramdisk_size = initrd_size;
-> +    }
-> +
-> +  grub_dprintf ("loader", "Entry point: 0x%lx\n", linux_addr);
-> +  grub_dprintf ("loader", "Initrd at: 0x%lx, size 0x%lx\n", initrd_addr,
-> +		initrd_size);
-> +  grub_dprintf ("loader", "Boot arguments: %s\n", linux_args);
-> +  grub_dprintf ("loader", "Jumping to Linux...\n");
-> +
-> +  /* Boot the kernel.  */
-> +  linuxmain = (kernel_entry_t) linux_addr;
-> +  linuxmain (0, 0, 0, 0, grub_ieee1275_entry_fn);
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_release_mem (void)
-> +{
-> +  grub_free (linux_args);
-> +  linux_args = 0;
-> +  linux_addr = 0;
-> +  initrd_addr = 0;
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_unload (void)
-> +{
-> +  grub_err_t err;
-> +
-> +  err = grub_linux_release_mem ();
-> +  grub_dl_unref (my_mod);
-> +
-> +  loaded = 0;
-> +
-> +  return err;
-> +}
-> +
-> +#define FOUR_MB	(4 * 1024 * 1024)
-> +
-> +static grub_addr_t
-> +align_addr(grub_addr_t val, grub_addr_t align)
-> +{
-> +  return (val + (align - 1)) & ~(align - 1);
-> +}
-> +
-> +static grub_addr_t
-> +alloc_phys (grub_addr_t size)
-> +{
-> +  grub_addr_t ret = (grub_addr_t) -1;
-> +
-> +  auto int NESTED_FUNC_ATTR choose (grub_uint64_t addr, grub_uint64_t len __attribute__((unused)), grub_uint32_t type);
-> +  int NESTED_FUNC_ATTR choose (grub_uint64_t addr, grub_uint64_t len __attribute__((unused)), grub_uint32_t type)
-> +  {
-> +    grub_addr_t end = addr + len;
-> +
-> +    if (type != 1)
-> +      return 0;
-> +
-> +    addr = align_addr (addr, FOUR_MB);
-> +    if (addr >= end)
-> +      return 0;
-> +
-> +    if (addr >= grub_phys_start && addr < grub_phys_end)
-> +      {
-> +	addr = align_addr (grub_phys_end, FOUR_MB);
-> +	if (addr >= end)
-> +	  return 0;
-> +      }
-> +    if ((addr + size) >= grub_phys_start
-> +	&& (addr + size) < grub_phys_end)
-> +      {
-> +	addr = align_addr (grub_phys_end, FOUR_MB);
-> +	if (addr >= end)
-> +	  return 0;
-> +      }
-> +
-> +    if (loaded)
-> +      {
-> +	grub_addr_t linux_end = align_addr (linux_paddr + linux_size, FOUR_MB);
-> +
-> +	if (addr >= linux_paddr && addr < linux_end)
-> +	  {
-> +	    addr = linux_end;
-> +	    if (addr >= end)
-> +	      return 0;
-> +	  }
-> +	if ((addr + size) >= linux_paddr
-> +	    && (addr + size) < linux_end)
-> +	  {
-> +	    addr = linux_end;
-> +	    if (addr >= end)
-> +	      return 0;
-> +	  }
-> +      }
-> +
-> +    ret = addr;
-> +    return 1;
-> +  }
-> +
-> +  grub_machine_mmap_iterate (choose);
-> +
-> +  return ret;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_load64 (grub_elf_t elf)
-> +{
-> +  grub_addr_t off, paddr, base;
-> +  int ret;
-> +
-> +  linux_entry = elf->ehdr.ehdr64.e_entry;
-> +  linux_addr = 0x40004000;
-> +  off = 0x4000;
-> +  linux_size = grub_elf64_size (elf);
-> +  if (linux_size == 0)
-> +    return grub_errno;
-> +
-> +  grub_dprintf ("loader", "Attempting to claim at 0x%lx, size 0x%lx.\n",
-> +		linux_addr, linux_size);
-> +
-> +  paddr = alloc_phys (linux_size + off);
-> +  if (paddr == (grub_addr_t) -1)
-> +    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-> +		       "Could not allocate physical memory.");
-> +  ret = grub_ieee1275_map_physical (paddr, linux_addr - off,
-> +				    linux_size + off, IEEE1275_MAP_DEFAULT);
-> +  if (ret)
-> +    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-> +		       "Could not map physical memory.");
-> +
-> +  grub_dprintf ("loader", "Loading linux at vaddr 0x%lx, paddr 0x%lx, size 0x%lx\n",
-> +		linux_addr, paddr, linux_size);
-> +
-> +  linux_paddr = paddr;
-> +
-> +  base = linux_entry - off;
-> +
-> +  /* Now load the segments into the area we claimed.  */
-> +  auto grub_err_t offset_phdr (Elf64_Phdr *phdr, grub_addr_t *addr);
-> +  grub_err_t offset_phdr (Elf64_Phdr *phdr, grub_addr_t *addr)
-> +    {
-> +      /* Adjust the program load address to linux_addr.  */
-> +      *addr = (phdr->p_paddr - base) + (linux_addr - off);
-> +      return 0;
-> +    }
-> +  return grub_elf64_load (elf, offset_phdr, 0, 0);
-> +}
-> +
-> +void
-> +grub_rescue_cmd_linux (int argc, char *argv[])
-> +{
-> +  grub_file_t file = 0;
-> +  grub_elf_t elf = 0;
-> +  int i;
-> +  int size;
-> +  char *dest;
-> +
-> +  grub_dl_ref (my_mod);
-> +
-> +  if (argc == 0)
-> +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, "no kernel specified");
-> +      goto out;
-> +    }
-> +
-> +  file = grub_gzfile_open (argv[0], 1);
-> +  if (!file)
-> +    goto out;
-> +
-> +  elf = grub_elf_file (file);
-> +  if (! elf)
-> +    goto out;
-> +
-> +  if (elf->ehdr.ehdr32.e_type != ET_EXEC)
-> +    {
-> +      grub_error (GRUB_ERR_UNKNOWN_OS,
-> +		  "This ELF file is not of the right type\n");
-> +      goto out;
-> +    }
-> +
-> +  /* Release the previously used memory.  */
-> +  grub_loader_unset ();
-> +
-> +  if (grub_elf_is_elf64 (elf))
-> +    grub_linux_load64 (elf);
-> +  else
-> +    {
-> +      grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unknown ELF class");
-> +      goto out;
-> +    }
-> +
-> +  size = sizeof ("BOOT_IMAGE=") + grub_strlen (argv[0]);
-> +  for (i = 0; i < argc; i++)
-> +    size += grub_strlen (argv[i]) + 1;
-> +
-> +  linux_args = grub_malloc (size);
-> +  if (! linux_args)
-> +    goto out;
-> +
-> +  /* Specify the boot file.  */
-> +  dest = grub_stpcpy (linux_args, "BOOT_IMAGE=");
-> +  dest = grub_stpcpy (dest, argv[0]);
-> +
-> +  for (i = 1; i < argc; i++)
-> +    {
-> +      *dest++ = ' ';
-> +      dest = grub_stpcpy (dest, argv[i]);
-> +    }
-> +
-> +out:
-> +  if (elf)
-> +    grub_elf_close (elf);
-> +  else if (file)
-> +    grub_file_close (file);
-> +
-> +  if (grub_errno != GRUB_ERR_NONE)
-> +    {
-> +      grub_linux_release_mem ();
-> +      grub_dl_unref (my_mod);
-> +      loaded = 0;
-> +    }
-> +  else
-> +    {
-> +      grub_loader_set (grub_linux_boot, grub_linux_unload, 1);
-> +      initrd_addr = 0;
-> +      loaded = 1;
-> +    }
-> +}
-> +
-> +void
-> +grub_rescue_cmd_initrd (int argc, char *argv[])
-> +{
-> +  grub_file_t file = 0;
-> +  grub_ssize_t size;
-> +  grub_addr_t paddr;
-> +  grub_addr_t addr;
-> +  int ret;
-> +
-> +  if (argc == 0)
-> +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, "no initrd specified");
-> +      goto fail;
-> +    }
-> +
-> +  if (!loaded)
-> +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, "You need to load the kernel first.");
-> +      goto fail;
-> +    }
-> +
-> +  file = grub_file_open (argv[0]);
-> +  if (! file)
-> +    goto fail;
-> +
-> +  addr = 0x60000000;
-> +  size = grub_file_size (file);
-> +
-> +  paddr = alloc_phys (size);
-> +  if (paddr == (grub_addr_t) -1)
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_MEMORY,
-> +		  "Could not allocate physical memory.");
-> +      goto fail;
-> +    }
-> +  ret = grub_ieee1275_map_physical (paddr, addr, size, IEEE1275_MAP_DEFAULT);
-> +  if (ret)
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_MEMORY,
-> +		  "Could not map physical memory.");
-> +      goto fail;
-> +    }
-> +
-> +  grub_dprintf ("loader", "Loading initrd at vaddr 0x%lx, paddr 0x%lx, size 0x%lx\n",
-> +		addr, paddr, size);
-> +
-> +  if (grub_file_read (file, (void *) addr, size) != size)
-> +    {
-> +      grub_error (GRUB_ERR_FILE_READ_ERROR, "Couldn't read file");
-> +      goto fail;
-> +    }
-> +
-> +  initrd_addr = addr;
-> +  initrd_paddr = paddr;
-> +  initrd_size = size;
-> +
-> + fail:
-> +  if (file)
-> +    grub_file_close (file);
-> +}
-> +
-> +static void
-> +determine_phys_base (void)
-> +{
-> +  auto int NESTED_FUNC_ATTR get_physbase (grub_uint64_t addr, grub_uint64_t len __attribute__((unused)), grub_uint32_t type);
-> +  int NESTED_FUNC_ATTR get_physbase (grub_uint64_t addr, grub_uint64_t len __attribute__((unused)), grub_uint32_t type)
-> +  {
-> +    if (type != 1)
-> +      return 0;
-> +    if (addr < phys_base)
-> +      phys_base = addr;
-> +    return 0;
-> +  }
-> +
-> +  phys_base = ~(grub_uint64_t) 0;
-> +  grub_machine_mmap_iterate (get_physbase);
-> +}
-> +
-> +static void
-> +fetch_translations (void)
-> +{
-> +  grub_ieee1275_phandle_t node;
-> +  grub_ssize_t actual;
-> +  int i;
-> +
-> +  if (grub_ieee1275_finddevice ("/virtual-memory", &node))
-> +    {
-> +      grub_printf ("Cannot find /virtual-memory node.\n");
-> +      return;
-> +    }
-> +
-> +  if (grub_ieee1275_get_property_length (node, "translations", &actual))
-> +    {
-> +      grub_printf ("Cannot find /virtual-memory/translations size.\n");
-> +      return;
-> +    }
-> +
-> +  of_trans = grub_malloc (actual);
-> +  if (!of_trans)
-> +    {
-> +      grub_printf ("Cannot allocate translations buffer.\n");
-> +      return;
-> +    }
-> +
-> +  if (grub_ieee1275_get_property (node, "translations", of_trans, actual, &actual))
-> +    {
-> +      grub_printf ("Cannot fetch /vritual-memory/translations property.\n");
-> +      return;
-> +    }
-> +
-> +  of_num_trans = actual / sizeof(struct grub_ieee1275_translation);
-> +
-> +  for (i = 0; i < of_num_trans; i++)
-> +    {
-> +      struct grub_ieee1275_translation *p = &of_trans[i];
-> +
-> +      if (p->vaddr == 0x2000)
-> +	{
-> +	  grub_addr_t phys, tte = p->data;
-> +
-> +	  phys = tte & ~(0xff00000000001fffULL);
-> +
-> +	  grub_phys_start = phys;
-> +	  grub_phys_end = grub_phys_start + p->size;
-> +	  grub_dprintf ("loader", "Grub lives at phys_start[%lx] phys_end[%lx]\n",
-> +			(unsigned long) grub_phys_start,
-> +			(unsigned long) grub_phys_end);
-> +	  break;
-> +	}
-> +    }
-> +}
-> +
-> +
-> +GRUB_MOD_INIT(linux)
-> +{
-> +  determine_phys_base ();
-> +  fetch_translations ();
-> +
-> +  grub_rescue_register_command ("linux", grub_rescue_cmd_linux,
-> +				"load a linux kernel");
-> +  grub_rescue_register_command ("initrd", grub_rescue_cmd_initrd,
-> +				"load an initrd");
-> +  my_mod = mod;
-> +}
-> +
-> +GRUB_MOD_FINI(linux)
-> +{
-> +  grub_rescue_unregister_command ("linux");
-> +  grub_rescue_unregister_command ("initrd");
-> +}
+>> I can't make grub2 build with phcoder's bsd64.diff. My guess it is 
+>> beacuse conf/i386.mk is missing stuff related to 
+>> loader/i386/bsd_helper.S $(loader/i386/bsd_helper.S_DEPENDENCIES)?, 
+>> but I wouldn't how or where to add it in.
+>>
+>>  
+>> phcoder writes:
+>>
+>>> Bean kindly allowed me to mess with this patch. So here comes an 
+>>> improved version. I moved helpers out of the kernels. Because of how 
+>>> FreeBSD expects the initial virtual memory mapping only first GB of 
+>>> physical memory is accessible so it was required to use of trampoline 
+>>> technique.
+> 
+> 
+> ------------------------------------------------------------------------
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 -- 
