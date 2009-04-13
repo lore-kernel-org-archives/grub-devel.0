@@ -1,32 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtNuI-0002Xh-RY
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:10 -0400
+	id 1LtOI6-0005wZ-5d
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 11:41:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtNuF-0002Ur-JS
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:07 -0400
+	id 1LtOI4-0005wM-Vn
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:41:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtNuB-0002TI-0K
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:07 -0400
-Received: from [199.232.76.173] (port=51048 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtNuA-0002TE-Rj
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:02 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:52616)
+	id 1LtOI0-0005vJ-3k
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:41:44 -0400
+Received: from [199.232.76.173] (port=51116 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtOHz-0005vF-Up
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:41:39 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:31207)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LtNuA-0007yC-I5
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:02 -0400
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 13 Apr 2009 11:16:48 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LtOHy-000517-Rz
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:41:39 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 13 Apr 2009 11:41:37 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 5C08034C69
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 11:16:51 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id EAF6034C6A
+	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 11:43:08 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090413141657.GE12170@thorin>
-References: <1239032043.8986.27.camel@mj>  <20090413141657.GE12170@thorin>
+In-Reply-To: <20090413144558.GA22165@thorin>
+References: <1239032043.8986.27.camel@mj> <20090413141657.GE12170@thorin>
+	<20090413144558.GA22165@thorin>
 Content-Type: text/plain
-Date: Mon, 13 Apr 2009 11:16:46 -0400
-Message-Id: <1239635806.18804.8.camel@mj>
+Date: Mon, 13 Apr 2009 11:41:36 -0400
+Message-Id: <1239637296.3549.9.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
@@ -45,46 +46,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 15:17:07 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 15:41:45 -0000
 
-On Mon, 2009-04-13 at 16:16 +0200, Robert Millan wrote:
-> Hi Pavel,
-> 
-> On Mon, Apr 06, 2009 at 11:34:03AM -0400, Pavel Roskin wrote:
-> > Hello!
+On Mon, 2009-04-13 at 16:45 +0200, Robert Millan wrote:
+> On Mon, Apr 13, 2009 at 04:16:57PM +0200, Robert Millan wrote:
+> > > The default VGA mode is now GRUB_LINUX_VID_MODE_NORMAL, not the mode of
+> > > the kernel we tried to load before.
 > > 
-> > This is an attempt to fix all issues with the video mode handling in the
-> > new Linux loader.
+> > Ok, BUT if we're already in vesa mode, and we know it works (since we're using
+> > it), there's no point in wasting time only to get a worse mode.
+> > 
+> > We should just make sure subsequent calls to "linux" command override the
+> > previous one.
 > 
-> Please, in general, when you modify code that has been actively worked on
-> by someone, try to get that person involved.
+> I think this should do it.  Can you confirm this works for you?
 
-I tried, but probably not hard enough.  Sorry.
+I actually installed GRUB with gfxterm on a laptop that has Intel
+framebuffer support.  Now the kernel starts in VESA mode and then the
+screen goes blank because intelfb cannot deal with it.  Sure, intelfb
+should be fixed, but we should be liberal in what we accept.  Some
+kernels may not support VESA modes at all.
 
-> > The default VGA mode is now GRUB_LINUX_VID_MODE_NORMAL, not the mode of
-> > the kernel we tried to load before.
-> 
-> Ok, BUT if we're already in vesa mode, and we know it works (since we're using
-> it), there's no point in wasting time only to get a worse mode.
+Adding vga=0 to the kernel command line didn't fix it.  That's bad.
+"vga=0" means text mode 80x25.  Adding "vga=1" fixed the problem.  The
+text mode was 80x25, not 80x50, so that's another issue.
 
-Maybe we should introduce another macro, e.g.
-GRUB_LINUX_VID_MODE_CURRENT, recognize it in the loader and default to
-it.
-
-> We should just make sure subsequent calls to "linux" command override the
-> previous one.
-
-Yes, failed loading of one kernel should not affect loading of another
-kernel.  That was the most annoying bug, and I hope it's fixed now.
-
-> > Finally, "vga=ask" is now recognized.
-> 
-> With the new loader, Linux' 16-bit entry code is no longer responsible for
-> setting vesa modes, therefore vga=ask can't work.  There's no point in
-> recognizing it (except to warn the user).
-
-I agree.  Generally, "vga=random_string" causes an error now.  Perhaps
-any unrecognized values of "vga" should cause a warning, not an error.
+"vga=ask" is not a warning now.  It causes "error: You need to load the
+kernel first", apparently from initrd.  In other words, the "linux"
+command fails and there is no visible warning.
 
 -- 
 Regards,
