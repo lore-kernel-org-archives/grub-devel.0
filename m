@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtNoY-0008TY-TU
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 11:11:14 -0400
+	id 1LtNuI-0002Xh-RY
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtNoW-0008Q5-9F
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:11:12 -0400
+	id 1LtNuF-0002Ur-JS
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtNoR-0008LR-H4
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:11:11 -0400
-Received: from [199.232.76.173] (port=47195 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtNoR-0008LI-DA
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:11:07 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:50281)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1LtNoQ-0006iY-S4
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:11:07 -0400
-Received: from [85.180.44.158] (e180044158.adsl.alicedsl.de [85.180.44.158])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1LtNoP1h1Z-0000qD; Mon, 13 Apr 2009 17:11:05 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1LtNuB-0002TI-0K
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:07 -0400
+Received: from [199.232.76.173] (port=51048 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtNuA-0002TE-Rj
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:02 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:52616)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LtNuA-0007yC-I5
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 11:17:02 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 13 Apr 2009 11:16:48 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 5C08034C69
+	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 11:16:51 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090413144902.GB22165@thorin>
-References: <1239629520.3747.28.camel@fz.local>
-	<1239632779.3747.32.camel@fz.local>  <20090413144902.GB22165@thorin>
-Content-Type: multipart/mixed; boundary="=-NK5+EGuSNjntSYSC7KqH"
-Date: Mon, 13 Apr 2009 17:11:04 +0200
-Message-Id: <1239635464.3747.42.camel@fz.local>
+In-Reply-To: <20090413141657.GE12170@thorin>
+References: <1239032043.8986.27.camel@mj>  <20090413141657.GE12170@thorin>
+Content-Type: text/plain
+Date: Mon, 13 Apr 2009 11:16:46 -0400
+Message-Id: <1239635806.18804.8.camel@mj>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 
-X-Provags-ID: V01U2FsdGVkX184jeEBa6WOd5O5Ubt8dRu1KFRBqOgIy48DpCC
-	jDY48XFvOq6XQbCIhUMNEz4Q6P5WFs+YjD43nRhTmJkH+ll8OP
-	5E2Z3LZPRpjbJlhR9tEJA==
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] fix grub-setup on kfreebsd by adding 0x10 to the
- sysctl ("kern.geom.debugflags") flags
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,104 +45,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 15:11:12 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 15:17:07 -0000
 
-
---=-NK5+EGuSNjntSYSC7KqH
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Montag, den 13.04.2009, 16:49 +0200 schrieb Robert Millan:
-
-Thanks for reviewing.
-
-> On Mon, Apr 13, 2009 at 04:26:19PM +0200, Felix Zielcke wrote:
-> > +#ifdef __FreeBSD_kernel__
+On Mon, 2009-04-13 at 16:16 +0200, Robert Millan wrote:
+> Hi Pavel,
 > 
-> Unfortunately FreeBSD doesn't define __FreeBSD_kernel__, so we need
-> to check for both macros.
-
-Oh right.
-
-> > +#if defined __FreeBSD_kernel__
-> > +  int sysctl_flags, sysctl_oldflags;
-> > +  size_t sysctl_size = sizeof (sysctl_flags);
+> On Mon, Apr 06, 2009 at 11:34:03AM -0400, Pavel Roskin wrote:
+> > Hello!
+> > 
+> > This is an attempt to fix all issues with the video mode handling in the
+> > new Linux loader.
 > 
-> You can add a `const' on this one.
+> Please, in general, when you modify code that has been actively worked on
+> by someone, try to get that person involved.
+
+I tried, but probably not hard enough.  Sorry.
+
+> > The default VGA mode is now GRUB_LINUX_VID_MODE_NORMAL, not the mode of
+> > the kernel we tried to load before.
 > 
-> > +  sysctl_flags = sysctl_oldflags |= 0x10;
+> Ok, BUT if we're already in vesa mode, and we know it works (since we're using
+> it), there's no point in wasting time only to get a worse mode.
+
+Maybe we should introduce another macro, e.g.
+GRUB_LINUX_VID_MODE_CURRENT, recognize it in the loader and default to
+it.
+
+> We should just make sure subsequent calls to "linux" command override the
+> previous one.
+
+Yes, failed loading of one kernel should not affect loading of another
+kernel.  That was the most annoying bug, and I hope it's fixed now.
+
+> > Finally, "vga=ask" is now recognized.
 > 
-> Shouldn't this be "sysctl_oldflags | 0x10" ?
+> With the new loader, Linux' 16-bit entry code is no longer responsible for
+> setting vesa modes, therefore vga=ask can't work.  There's no point in
+> recognizing it (except to warn the user).
 
-Yes.
-> Btw you can avoid the two subsequent calls if sysctl_flags == sysctl_oldflags.
-
-Right and actually it can be even avoided if 0x10 is already set.
-
-Is it correct that I used now `[__FreeBSD__]: Likewise.' in the
-Changelog?
-The GCS unfortunately doestn't tell anything about the case that a
-change applies to 2 or more marcros and I couldn't find an example in
-the existing Changelog for this.
+I agree.  Generally, "vga=random_string" causes an error now.  Perhaps
+any unrecognized values of "vga" should cause a warning, not an error.
 
 -- 
-Felix Zielcke
-
---=-NK5+EGuSNjntSYSC7KqH
-Content-Disposition: attachment; filename="kfreebsd.patch.2"
-Content-Type: text/plain; name="kfreebsd.patch.2"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-04-13  Felix Zielcke  <fzielcke@z-51.de>
-
-	util/hostdisk.c [__FreeBSD_kernel]: Include <sys/param.h> and
-	<sys/sysctl.h>.
-	[__FreeBSD__]: Likewise.
-	(open_device) [__FreeBSD_kernel_]: Use sysctlgetbyname() to add 0x10 to
-	`kern.geom.debugflags' if it's not already set, before opening the
-	device and reset them afterwards.
-	[__FreeBSD__]: Likewise.
-
-Index: util/hostdisk.c
-===================================================================
---- util/hostdisk.c	(revision 2094)
-+++ util/hostdisk.c	(working copy)
-@@ -88,6 +88,8 @@ struct hd_geometry
- 
- #if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
- # include <sys/disk.h> /* DIOCGMEDIASIZE */
-+# include <sys/param.h>
-+# include <sys/sysctl.h>
- #endif
- 
- struct
-@@ -340,7 +342,24 @@ open_device (const grub_disk_t disk, gru
-       sector -= disk->partition->start;
-   }
- #else /* ! __linux__ */
-+#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+  int sysctl_flags, sysctl_oldflags;
-+  const size_t sysctl_size = sizeof (sysctl_flags);
-+
-+  if (sysctlbyname ("kern.geom.debugflags", &sysctl_oldflags, &sysctl_size, NULL, 0))
-+    grub_util_error ("cannot get current flags of sysctl kern.geom.debugflags");
-+  sysctl_flags = sysctl_oldflags | 0x10;
-+  if (! sysctl_oldflags & 0x10 && sysctlbyname ("kern.geom.debugflags", NULL , 0, &sysctl_flags, sysctl_size))
-+    grub_util_error ("cannot set flags of sysctl kern.geom.debugflags");
-+#endif
-+
-   fd = open (map[disk->id].device, flags);
-+
-+#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+  if (! sysctl_oldflags & 0x10 && sysctlbyname ("kern.geom.debugflags", NULL , 0, &sysctl_oldflags, sysctl_size))
-+    grub_util_error ("cannot set flags back to the old value for sysctl kern.geom.debugflags");
-+#endif
-+
-   if (fd < 0)
-     {
-       grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' in open_device()", map[disk->id].device);
-
---=-NK5+EGuSNjntSYSC7KqH--
-
+Regards,
+Pavel Roskin
 
 
