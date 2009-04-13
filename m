@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtKaj-0007zg-BU
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 07:44:45 -0400
+	id 1LtLdd-0000w0-WB
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtKah-0007z8-Nt
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 07:44:43 -0400
+	id 1LtLda-0000uq-L1
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtKad-0007x0-2z
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 07:44:43 -0400
-Received: from [199.232.76.173] (port=38502 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtKac-0007wu-TN
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 07:44:38 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:62643)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1LtKac-0006js-5q
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 07:44:38 -0400
-Received: from [85.180.44.158] (e180044158.adsl.alicedsl.de [85.180.44.158])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1LtKaa3ru7-000jiS; Mon, 13 Apr 2009 13:44:37 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1LtLdV-0000sY-4d
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:45 -0400
+Received: from [199.232.76.173] (port=43340 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtLdU-0000sS-W3
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:41 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:43016)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LtLdU-0006ya-EG
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 08:51:40 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 13 Apr 2009 08:51:37 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 69D5434C6A
+	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 08:53:09 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1239486733.3685.3.camel@fz.local>
-References: <1239486733.3685.3.camel@fz.local>
+In-Reply-To: <20090412.235354.211857775.davem@davemloft.net>
+References: <20090412.235354.211857775.davem@davemloft.net>
 Content-Type: text/plain
-Date: Mon, 13 Apr 2009 13:44:35 +0200
-Message-Id: <1239623075.3747.16.camel@fz.local>
+Date: Mon, 13 Apr 2009 08:51:36 -0400
+Message-Id: <1239627096.1593.0.camel@mj>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19OcRKNuWuj9afYT4N7/fKTHsNgFw1f9kx9gbk
-	oaWGKEouajhOFwh8YxC+2vJBDQsWKnXfG38t7WJKou0v5rsiBt
-	o6zfht7oCqTZrJTwJZqtg==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] remove BSD partition number from
- install_drive/grub_drive in grub-install
+Subject: Re: [PATCH]: grub: Add Sun partition support to grub-probe and
+ grub-fstest.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,22 +46,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 11:44:44 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 12:51:47 -0000
 
-Am Samstag, den 11.04.2009, 23:52 +0200 schrieb Felix Zielcke:
-> Hi,
-> 
-> on BSD grub-install thinks that you're wanting to do a cross-install
-> when in fact you won't.
-> The problem is that in install_drive the BSD partition number isn't
-> removed before doing the cross-install check.
-> I'm not sure if the regexp is okay so or if it could be better, but at
-> least it works for me.
+On Sun, 2009-04-12 at 23:53 -0700, David Miller wrote:
+> Should be self-explanatory, these tools will be used on sparc64 just
+> like they are on i386-pc
 
-I commited this now.
-All other variants of the regexp I tried didn't work except that one.
+Fine with me.
+
 -- 
-Felix Zielcke
-
+Regards,
+Pavel Roskin
 
 
