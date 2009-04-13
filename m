@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtRNp-0007SW-GM
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 14:59:53 -0400
+	id 1LtRTg-000074-8W
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 15:05:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtRNn-0007S7-4R
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 14:59:51 -0400
+	id 1LtRTf-00006c-00
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 15:05:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtRNh-0007Rn-O0
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 14:59:49 -0400
-Received: from [199.232.76.173] (port=33027 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtRNh-0007Rk-I8
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 14:59:45 -0400
-Received: from aybabtu.com ([69.60.117.155]:56205)
+	id 1LtRTa-0008WP-An
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 15:05:54 -0400
+Received: from [199.232.76.173] (port=58204 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtRTa-0008WK-19
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 15:05:50 -0400
+Received: from aybabtu.com ([69.60.117.155]:48861)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LtRNh-0002KK-5x
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 14:59:45 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1LtRTZ-00031A-Bs
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 15:05:49 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LtRCE-0007Yv-Ll
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:47:55 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1LtRI6-0007ZM-Uy
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:53:59 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1LtRNe-0006Gf-4e
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:59:42 +0200
-Date: Mon, 13 Apr 2009 20:59:42 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1LtRTW-0006Ht-7i
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 21:05:46 +0200
+Date: Mon, 13 Apr 2009 21:05:46 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090413185942.GA24072@thorin>
+Message-ID: <20090413190546.GB24072@thorin>
 References: <1239032043.8986.27.camel@mj> <20090413141657.GE12170@thorin>
-	<1239635806.18804.8.camel@mj>
+	<20090413144558.GA22165@thorin> <1239637296.3549.9.camel@mj>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1239635806.18804.8.camel@mj>
+In-Reply-To: <1239637296.3549.9.camel@mj>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -51,45 +51,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2009 18:59:51 -0000
+X-List-Received-Date: Mon, 13 Apr 2009 19:05:55 -0000
 
-On Mon, Apr 13, 2009 at 11:16:46AM -0400, Pavel Roskin wrote:
-> On Mon, 2009-04-13 at 16:16 +0200, Robert Millan wrote:
-> > Please, in general, when you modify code that has been actively worked on
-> > by someone, try to get that person involved.
-> 
-> I tried, but probably not hard enough.  Sorry.
+On Mon, Apr 13, 2009 at 11:41:36AM -0400, Pavel Roskin wrote:
+> I actually installed GRUB with gfxterm on a laptop that has Intel
+> framebuffer support.  Now the kernel starts in VESA mode and then the
+> screen goes blank because intelfb cannot deal with it.  Sure, intelfb
+> should be fixed, but we should be liberal in what we accept.
 
-No problem :-)
+We could detect this situation by checking video= parameter, and setting
+text mode if intelfb is found.  But then again do we want to prevent
+future versions of intelfb from gracefuly transitioning from vesa mode
+without screen glitch?
 
-> > Ok, BUT if we're already in vesa mode, and we know it works (since we're using
-> > it), there's no point in wasting time only to get a worse mode.
-> 
-> Maybe we should introduce another macro, e.g.
-> GRUB_LINUX_VID_MODE_CURRENT, recognize it in the loader and default to
-> it.
+> Some
+> kernels may not support VESA modes at all.
 
-If we're going to get creative and add new options that weren't present in
-the legacy interface, then I'd really prefer if we design a new one, and
-better a kernel-independant one like an env variable (we discussed this in
-another thread, but didn't agree on which name to use yet).
+I don't think this is applicable;  all modern versions of Linux include
+vesa modesetting in its 16-bit entry code, and older versions are already
+detected by the new loader (user is prompted to use linux16).
 
-> Yes, failed loading of one kernel should not affect loading of another
-> kernel.  That was the most annoying bug, and I hope it's fixed now.
+> Adding vga=0 to the kernel command line didn't fix it.  That's bad.
+> "vga=0" means text mode 80x25.  Adding "vga=1" fixed the problem.  The
+> text mode was 80x25, not 80x50, so that's another issue.
 
-Yeah I don't see anything wrong with this situation now, but I could be
-missing something, since there are many ways to "fail".
+Shouldn't be hard to fix.  Do you know how to switch to 80x50 mode?
 
-> > > Finally, "vga=ask" is now recognized.
-> > 
-> > With the new loader, Linux' 16-bit entry code is no longer responsible for
-> > setting vesa modes, therefore vga=ask can't work.  There's no point in
-> > recognizing it (except to warn the user).
-> 
-> I agree.  Generally, "vga=random_string" causes an error now.  Perhaps
-> any unrecognized values of "vga" should cause a warning, not an error.
+> "vga=ask" is not a warning now.  It causes "error: You need to load the
+> kernel first", apparently from initrd.  In other words, the "linux"
+> command fails and there is no visible warning.
 
-Probably better when it comes to headless machines, yes...
+Sounds like my error code is wrong, but we could turn it into a warning
+like you suggested.
 
 -- 
 Robert Millan
