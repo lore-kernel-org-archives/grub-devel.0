@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtblH-0007rP-4M
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 02:04:47 -0400
+	id 1Ltcen-0002O7-PY
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 03:02:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtblE-0007rD-QB
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 02:04:44 -0400
+	id 1Ltcel-0002MY-Jb
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 03:02:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtblA-0007pH-2v
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 02:04:44 -0400
-Received: from [199.232.76.173] (port=47714 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ltbl9-0007p9-Vn
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 02:04:40 -0400
-Received: from smtp102.vzn.mail.re1.yahoo.com ([69.147.103.189]:45078)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <jpsinthemix@verizon.net>) id 1Ltbl9-0006Mq-FM
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 02:04:39 -0400
-Received: (qmail 22024 invoked from network); 14 Apr 2009 06:04:38 -0000
-Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@68.239.115.78 with
-	plain)
-	by smtp102.vzn.mail.re1.yahoo.com with SMTP; 14 Apr 2009 06:04:38 -0000
-X-YMail-OSG: aV6drL4VM1kLg4djUMgU6vlkFKrvDJbnNJeiW4p4K9G_D1bNeFZGz4ZiYvLYt_Y0hjFLukCyKi3A.RnKZ52W7bAqEkJf8AS6LTKQX.flN3oBdZmfbLBetSUq2lcZtPar7l_8VfT0.jmP1g2qsUcAtBjHDJ_e_RBd1iVIHtdSGWAtozqwEc_YUEzeZKj3A__T6I1WSEpWGnPBUUt6fbqeqtpAoHi6PNFuQzZrPLST_89dtAeTssOs8BfJ8WIsflFAnvBt2awo6N3_CjA-
-X-Yahoo-Newman-Property: ymail-3
-Message-ID: <49E4358A.2070006@verizon.net>
-Date: Tue, 14 Apr 2009 03:04:42 -0400
-From: John Stanley <jpsinthemix@verizon.net>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
-MIME-Version: 1.0
+	id 1Ltcef-0002KY-Eq
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 03:02:06 -0400
+Received: from [199.232.76.173] (port=60937 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ltcef-0002KV-9l
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 03:02:01 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:25457)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1Ltcee-0002u9-Cb
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 03:02:00 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Ltced-0005Ko-8G
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 03:01:59 -0400
+Received: from [85.180.9.135] (e180009135.adsl.alicedsl.de [85.180.9.135])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1Ltcea0YHH-0001R4; Tue, 14 Apr 2009 09:01:56 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49E3E185.3040609@verizon.net> <1239674082.14603.6.camel@mj>
-In-Reply-To: <1239674082.14603.6.camel@mj>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <20090413191132.GC24072@thorin>
+References: <1239629520.3747.28.camel@fz.local>
+	<1239632779.3747.32.camel@fz.local> <20090413144902.GB22165@thorin>
+	<1239635464.3747.42.camel@fz.local>  <20090413191132.GC24072@thorin>
+Content-Type: text/plain
+Date: Tue, 14 Apr 2009 09:01:55 +0200
+Message-Id: <1239692515.3718.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: grub-fstest build issue in grub2-r2071 +
+X-Provags-ID: V01U2FsdGVkX1/sYYQgyHh4fgDKr9Ho0copITlsPlbXZ/OGcxK
+	NGhTFhEENZJ+0h5ufbz4JiKiekzw9+/DOnLTqCvSvv9ifREmBv
+	+ISEjn8scWqn98nAr8LjXHwU/tCyA1d
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] fix grub-setup on kfreebsd by adding 0x10 to the
+ sysctl ("kern.geom.debugflags") flags
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,74 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 06:04:45 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 07:02:07 -0000
 
-Hi Again,
-Thanks, r2104 builds with --enable-grub-fstest now, but a new problem, 
-not present in r2101 has surfaced: the command grub-probe now aborts on 
-my system with xfs filesystems. Therefore, I cannot run grub-install 
-(even  with  --modules=xfs). With rev's 2101, 2087, 2077, 2071, and 2065 
-grub-probe ran without error. Here's my hd config:
+Am Montag, den 13.04.2009, 21:11 +0200 schrieb Robert Millan:
 
-#device         mount-point     fs type options         dump    fsck
-/dev/hda1       swap            swap    defaults        0       0
-/dev/hda2       /               xfs     defaults        1       1
+> How about [__FreeBSD__ || __FreeBSD_kernel__] ?
 
+Ok.
 
-and here's the output of grub-probe (r2104):
+> > +  if (sysctlbyname ("kern.geom.debugflags", &sysctl_oldflags, &sysctl_size, NULL, 0))
+> > +    grub_util_error ("cannot get current flags of sysctl kern.geom.debugflags");
+> 
+> I'd just return grub_error instead.  Otherwise we abort the program even if
+> failure to read a drive is not critical (e.g. lvm.mod scannning all drives,
+> grub-emu, etc).
 
-# grub-probe -v --target=fs --device /dev/hda2
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: /dev/hda2 starts from 2056320
-grub-probe: info: opening the device hd0
-grub-probe: info: the size of hd0 is 156301488
-Aborted
+Ok.
 
-thanks again,
-John
+> > +  if (! sysctl_oldflags & 0x10 && sysctlbyname ("kern.geom.debugflags", NULL , 0, &sysctl_flags, sysctl_size))
+> > +    grub_util_error ("cannot set flags of sysctl kern.geom.debugflags");
+> 
+> Just a matter of taste, I'd suggest nested ifs to make it more readable.
 
+Changed too.
+I commited this now.
+-- 
+Felix Zielcke
 
-Pavel Roskin wrote:
-> On Mon, 2009-04-13 at 21:06 -0400, John Stanley wrote:
->   
->> Hi all,
->>
->> I have built grub2-r2065 and it works nicely for me so far for linux 
->> boots (love the graphics!!). However, beginning with r2071, I am unable 
->> to build it with the "--enable-grub-fstest" option  due to several 
->> undefined refs:
->>     
->
-> It started in r2067.
->
->   
->> To handle this (I'm now building r2101), I add normal/datetime to the 
->> grub-fstest build specs,
->>     
->
-> Fixed in subversion.  Thank you!
->
->   
 
 
