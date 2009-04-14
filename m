@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtduZ-0004BG-1e
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:31 -0400
+	id 1Ltdvk-0004Zp-FO
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:23:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtduW-0004B9-AO
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:28 -0400
+	id 1Ltdvi-0004ZF-J0
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:23:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtduQ-0004AU-Sa
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:27 -0400
-Received: from [199.232.76.173] (port=42201 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtduQ-0004AP-Gh
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:22 -0400
-Received: from asmtpout017.mac.com ([17.148.16.92]:34247)
+	id 1Ltdvd-0004XC-MO
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:23:41 -0400
+Received: from [199.232.76.173] (port=42229 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ltdvd-0004X8-IQ
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:23:37 -0400
+Received: from asmtpout011.mac.com ([17.148.16.86]:50541)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <drewsta@mac.com>) id 1LtduQ-0003LP-6I
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:22 -0400
+	(envelope-from <drewsta@mac.com>) id 1Ltdvd-0003UI-8P
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:23:37 -0400
 MIME-version: 1.0
 Content-transfer-encoding: 7BIT
 Content-type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
 Received: from drewsta.home ([98.112.63.147])
-	by asmtp017.mac.com (Sun Java(tm) System Messaging Server 6.3-8.01
+	by asmtp011.mac.com (Sun Java(tm) System Messaging Server 6.3-8.01
 	(built Dec
-	16 2008; 32bit)) with ESMTPSA id <0KI3009F60L66H50@asmtp017.mac.com> for
-	grub-devel@gnu.org; Tue, 14 Apr 2009 01:22:19 -0700 (PDT)
-Message-id: <63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
+	16 2008; 32bit)) with ESMTPSA id <0KI300F360N7B770@asmtp011.mac.com> for
+	grub-devel@gnu.org; Tue, 14 Apr 2009 01:23:31 -0700 (PDT)
+Message-id: <9C597192-9E40-4894-9354-58047308B32F@mac.com>
 From: Drew Rosen <drewsta@mac.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-reply-to: <fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
-Date: Tue, 14 Apr 2009 01:22:18 -0700
-References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
-	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
+In-reply-to: <48f46e890904090723p63dcf4cxedc7f3c347b9908@mail.gmail.com>
+Date: Tue, 14 Apr 2009 01:23:31 -0700
+References: <200904041830.27016.okuji@enbug.org>
+	<ca0f59980904040553l373bdd4blcec0379fd5af4de7@mail.gmail.com>
+	<ca0f59980904060943v5a5dc23aj20086b88f653bb50@mail.gmail.com>
+	<200904070937.47193.okuji@enbug.org>
+	<ca0f59980904062225o392401f0sf77a59c7a796bcfe@mail.gmail.com>
+	<48f46e890904090723p63dcf4cxedc7f3c347b9908@mail.gmail.com>
 X-Mailer: Apple Mail (2.930.3)
 X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (1203?)
-Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386
+Subject: Re: no commit allowed under discussion
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,47 +48,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 08:22:28 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 08:23:42 -0000
 
-Hi Uzer Cheg.
+Hi Peter Cros,
 
-Any progress on the Xserve?
+If you need anyone to run tests on the Xserve, I have a score of  
+machines that we want to use on Linux...
 
 
-On Mar 18, 2009, at 6:22 AM, uzer cheg wrote:
 
-> Dear all,
+On Apr 9, 2009, at 7:23 AM, Peter Cros wrote:
+
+> Hi,
+> It will be good to get this resolved and on SVN grub2 so people
+> (ubuntuforums) can build for Apple efi with the latest 'hacks'
+> (fakebios, loadbios etc) found necessary in testing. Particlarly
+> Xserve which requires efi boot.
 >
-> I'm trying to run Xen Dom0 kernel on my Xserve.
-> As I see I need Grub's entry like this:
 >
-> menuentry "Xen 3.3 unstable -i386
-> {
->   search --set /boot/xen-3.3.gz
->   multiboot /boot/xen-3.3.gz
->   module /boot/vmlinuz-2.6.29-rc8-tip root=LABEL=/ ro console=tty0
->   module /boot/initrd-2.6.29-rc8-tip.img
-> }
+> On 4/7/09, Bean <bean123ch@gmail.com> wrote:
+>> On Tue, Apr 7, 2009 at 8:37 AM, Yoshinori K. Okuji  
+>> <okuji@enbug.org> wrote:
+>>> On Tuesday 07 April 2009 01:43:17 Bean wrote:
+>>>> On Sat, Apr 4, 2009 at 8:53 PM, Bean <bean123ch@gmail.com> wrote:
+>>>>> On Sat, Apr 4, 2009 at 5:30 PM, Yoshinori K. Okuji <okuji@enbug.org 
+>>>>> >
+>>> wrote:
+>>>>>> I've undone r2063, since we're still discussing how to / not to  
+>>>>>> split
+>>>>>> modules. Bean, you must respect teamwork. If you are unable to  
+>>>>>> follow
+>>>>>> such a fundamental rule, I will have to disable your permission.
+>>>>>
+>>>>> Hi,
+>>>>>
+>>>>> I thought the previous mail is about replacing grub_printf with
+>>>>> grub_dprint, I'm ok with that. This patch has been in mail list  
+>>>>> for
+>>>>> sometime, it is essential to get a working display in intel macs.
+>>>>
+>>>> Hi,
+>>>>
+>>>> How about this patch ? The split is necessary as it introduces new
+>>>> command loadbios and fakebios that uses the fake_bios_data  
+>>>> function,
+>>>> and it would be ugly to put them all inside linux.c.
+>>>
+>>> Do you have any strong reason to make loadbios and fakebios  
+>>> separate? I
+>>> think
+>>> the overhead is negligible.
+>>
+>> Hi,
+>>
+>> loadbios and fakebios are sort of like hacks for the efi platform, I
+>> think they shouldn't be placed in the linux loader. Also, by moving
+>> the platform dependent code out, we can merge it with i386 generic
+>> loader loader/i386/linux.c.
+>>
+>> --
+>> Bean
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >
-> I just downloaded from svn latest grub2 (revision 2032) and tried to  
-> build it.
-> # cd grub2
-> # ./configure --with-platform=efi --target=i386
-> # make
-> # ./grub-mkimage -d . -o grub.efi apple appleldr boot cat chain
-> configfile cpio date ext2 echo fat gpt help hexdump hfs hfsplus
-> iso9660 linux ls normal pc reboot reiserfs scsi search sleep xfs
-> multiboot module
 >
-> I got error message
-> # grub-mkimage: error: cannot stat ./multiboot.mod
->
-> I think that make did not build multiboot.mod for efi.
-> Help me please.
-> Tell me please how to enable multiboot and module support in efi  
-> grub2?
->
-> Thank you in advance.
+> -- 
+> Cros (pxw)
 >
 >
 > _______________________________________________
