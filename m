@@ -1,55 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtW70-00038w-OD
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 20:02:50 -0400
+	id 1LtW87-0004U0-4P
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2009 20:03:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtW6z-00038H-3v
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:02:49 -0400
+	id 1LtW85-0004TN-Qh
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:03:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtW6u-00035j-IX
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:02:48 -0400
-Received: from [199.232.76.173] (port=53102 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtW6u-00035b-Fc
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:02:44 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:58224)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LtW6t-0006u1-S4
-	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:02:44 -0400
-Received: by fxm10 with SMTP id 10so2439503fxm.42
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2009 17:02:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=xN8z+DuulhdbaDMSdLUkGn+HwHtaxMGl3hAcyZV2ks4=;
-	b=anENOGRjGY5ujhQ18KaYmJRMMiIC5tgPGKOpICNa0A6gOgVJSmqcpIFEWOlo2nn6bp
-	sKMW7heB5gUuxXPZkuDl1eJjz9n/t1/JBv3roydLo/+Qs8r55kDAeLrGvHdIur9tolWc
-	Cc18aDpQGQxIhk6VOj9Se6Arr2Kjx0SNGpVrY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=JthMmEZjVrF3MR4nsXzW1ntSPQp+sX41z7crE1WGqKR3uSIIwS/7z0SB5hgR9wXbRB
-	JNy3YgEwjrYRX4ihbvbZ59V0tSDLiEHnrJbxP9pVkCEZi1PCcWWPMsWN8dG3zNGA3nq7
-	qNuNyk+bKHciIlbRBFfijxoqKJfHTun//zko8=
-Received: by 10.86.36.11 with SMTP id j11mr2211770fgj.28.1239667361824;
-	Mon, 13 Apr 2009 17:02:41 -0700 (PDT)
-Received: from ?192.168.1.25? (116-145.62-81.cust.bluewin.ch [81.62.145.116])
-	by mx.google.com with ESMTPS id e11sm7710679fga.0.2009.04.13.17.02.41
-	(version=SSLv3 cipher=RC4-MD5); Mon, 13 Apr 2009 17:02:41 -0700 (PDT)
-Message-ID: <49E3D2A6.3080503@gmail.com>
-Date: Tue, 14 Apr 2009 02:02:46 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	id 1LtW81-0004RH-BC
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:03:57 -0400
+Received: from [199.232.76.173] (port=53116 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtW80-0004R3-T0
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:03:52 -0400
+Received: from smtp101.vzn.mail.re1.yahoo.com ([69.147.103.188]:36906)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <jpsinthemix@verizon.net>) id 1LtW80-0006yg-Bt
+	for grub-devel@gnu.org; Mon, 13 Apr 2009 20:03:52 -0400
+Received: (qmail 4482 invoked from network); 14 Apr 2009 00:03:52 -0000
+Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@68.239.115.78 with
+	plain)
+	by smtp101.vzn.mail.re1.yahoo.com with SMTP; 14 Apr 2009 00:03:51 -0000
+X-YMail-OSG: PMuveqUVM1lwP1vPKNZHvCnX4jKkJ7uUiWdAbNLKYVhWfNkjoB3_CJDCGHyyIYaTlfZm9zfWF2mszDrrh_oI2rbpjQCcAMWgZT9sd2WpsaTc0FktcQAnqB42unOrZ57Iqy7mWh4LR3o0MNmsrmkd6kquZiRl8ERUhywKRkmAsmC8rPrdy1DC.emFoT_YhMX9GnI72tgDQiQpeRDnek6oJW9zaGVQpWksLAa8rD41OPyHGILB9D2spy1LN9mG_PalHubqCitto5ke2PU-
+X-Yahoo-Newman-Property: ymail-3
+Message-ID: <49E3E0FB.1070907@verizon.net>
+Date: Mon, 13 Apr 2009 21:03:55 -0400
+From: John Stanley <jpsinthemix@verizon.net>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1239032043.8986.27.camel@mj>
-	<20090413141657.GE12170@thorin>	<20090413144558.GA22165@thorin>
-	<1239637296.3549.9.camel@mj>	<20090413190546.GB24072@thorin>
-	<1239664820.13208.50.camel@mj>
-In-Reply-To: <1239664820.13208.50.camel@mj>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Video mode fixes in linux loader
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,41 +42,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 00:02:49 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 00:03:58 -0000
 
 
-Pavel Roskin wrote:
-> On Mon, 2009-04-13 at 21:05 +0200, Robert Millan wrote:
->> On Mon, Apr 13, 2009 at 11:41:36AM -0400, Pavel Roskin wrote:
->>> I actually installed GRUB with gfxterm on a laptop that has Intel
->>> framebuffer support.  Now the kernel starts in VESA mode and then the
->>> screen goes blank because intelfb cannot deal with it.  Sure, intelfb
->>> should be fixed, but we should be liberal in what we accept.
->> We could detect this situation by checking video= parameter, and setting
->> text mode if intelfb is found.  But then again do we want to prevent
->> future versions of intelfb from gracefuly transitioning from vesa mode
->> without screen glitch?
-> 
-> No, that would be bad.  It's even possible that intelfb would work
-> correctly in other configurations.  The laptop has resolution 1440x900
-> that doesn't match any VESA mode.
-> 
-With proposed autodetections bootloader becomes overzealous. I think it 
-should be configirable but in a more modern way. I think gfxpayload with 
-the same syntax as gfxmode plus additional platform-specific keywords 
-like text80x25 and text80x50 should be fine. If to gfxpayload variable 
-set, then use current mode.
-I object against a solution of just using current mode because of the 
-current state on EFI: code to retrieve framebuffer address isn't yet 
-used for gfxterm. If this is fixed then I could agree with "last mode" 
-solution.
+Hi all,
+I was wondering what the current status of a grub2 port of the grub-0.97 
+"map" and "rootnoverify" commands is?  I have found some work done to 
+this end in the "drivemap.patch" work, but I find nothing more recent 
+than drivemap.patch.8 dated around Aug 2008.
 
-vga= option could be deleted altogether and replaced by warning if 
-someone passes it. If we do so it's better to do before debian switches
+I have taken drivemap.patch.8 and made a few updates so that it builds 
+and works, at least partially, in grub2-r2101. I build "homebrew" linux 
+systems for my laptops (thinkpads) and desktops and on several of them I 
+have a 2nd hd installed in the cd-bay with Windows XP. For dual booting, 
+I've been using grub legasy w/o problems using:
 
--- 
+title   Windows XP
+    rootnoverify (hd1,0)
+    map (hd1) (hd0)
+    map (hd0) (hd1)
+    chainloader +1
 
-Regards
-Vladimir 'phcoder' Serbinenko
+For grub2-r2101, I use:
+
+### BEGIN /etc/grub.d/40_custom ###
+# This file is an example on how to add custom entries
+menuentry "Microsoft Windows XP" {
+       drivemap (hd0) (hd1)
+       set root=(hd1,1)
+       chainloader --force +1
+}
+
+When I use drivemap as above, on booting Windows I get the message:
+
+unaligned pointer 0x76697264
+Aborted. Press any key to exit
+
+I then simply hit "enter," and Windows begins to boot. So, the mapping 
+works, I do have dual-booting with Windows not on the (bios) first 
+drive,  but mm.c complains about an unaligned pointer.
+
+Could anyone give me any pointers/direction on what might be happening 
+here? Could it be that the "norootverify"-functionality of grub-legasy 
+is lacking here? Or, perhaps, that the "--force" option is not being 
+honored ?
+
+Any help/suggestions/related-info would be greatly appreciated.
+
+Thus far, I have not been able to get a Windows boot using the "-s" 
+switch of drivemap , e.g., "drivemap -s (hd0) (hd1)" as this results in 
+a grub Abort, followed by a reboot.
+
+John
 
 
