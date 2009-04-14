@@ -1,37 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ltdq7-0002zk-UT
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:17:55 -0400
+	id 1LtdtP-0003uH-B6
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ltdq6-0002zR-Am
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:17:54 -0400
+	id 1LtdtN-0003tW-AA
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ltdq1-0002yc-4b
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:17:53 -0400
-Received: from [199.232.76.173] (port=44809 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ltdq0-0002yZ-UC
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:17:49 -0400
-Received: from smtp103.vzn.mail.re1.yahoo.com ([69.147.103.190]:24720)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <jpsinthemix@verizon.net>) id 1Ltdq0-0002rT-Lr
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:17:48 -0400
-Received: (qmail 57446 invoked from network); 14 Apr 2009 08:17:48 -0000
-Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@68.239.115.78 with
-	plain)
-	by smtp103.vzn.mail.re1.yahoo.com with SMTP; 14 Apr 2009 08:17:46 -0000
-X-YMail-OSG: z1z2l.kVM1mqdcsF1uRiBisHCRXcsO2GfPYFq7VtTS9qfrPtwj9CV3oLW_aWPDwlRR6OPS3iV7r8R1kl.7MruZh70SSmQqn93R3CMyUfCckV76ybfLhfxpxYCuwBgGfWn187L8ear9VmQA_KHauvXe4WaV2FoI._n7wQvLhOPWPJj7hefBVi7x0C4Gg9RNimeNMKIHoIkEbVN1HtPRJpT0GQho4Yo7B_Q2jUKxm71LwZf9a5fDCDH2_xvNYi3a52OQUAt7kw3sIBB.RhV2IuQ8YUIfbMU_kERUNfpMndfFYN2w--
-X-Yahoo-Newman-Property: ymail-3
-Message-ID: <49E454B8.7060800@verizon.net>
-Date: Tue, 14 Apr 2009 05:17:44 -0400
-From: John Stanley <jpsinthemix@verizon.net>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
+	id 1LtdtI-0003rr-Iu
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:16 -0400
+Received: from [199.232.76.173] (port=42183 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtdtI-0003rn-FC
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:12 -0400
+Received: from wf-out-1314.google.com ([209.85.200.169]:2951)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <forumanarchy@gmail.com>) id 1LtdtI-0003FB-5X
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:12 -0400
+Received: by wf-out-1314.google.com with SMTP id 23so2415205wfg.24
+	for <grub-devel@gnu.org>; Tue, 14 Apr 2009 01:21:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=6CT+3D0PiX89/aPKNeu6hEi5532w7b+3/R/fiwecFxE=;
+	b=oY/oYyjFcgb6hTunNS+Ta2eX49PNiRbaZv/nDEyFLt1xUsb5lJNSQnHb9S5lzDdG0W
+	fsYVkOTHNnl3M+Wox+a2enK1Ohuq5mscQGz6cQhYtzVbTIwPhzlPRBgls0bAjbEFjW9z
+	6cFoIHOwC+t0dzWazy4aixdAk433AaM0+4xVY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=RogXD6HlUycsmOQyrxPaCzLaVmirqdUlg3KeLmsNlsjvS7vWbZSaMCctZuUwmDKE1T
+	6pFkkEvxvSLDuUP4fs7FB+XYp5fZN3C2vlB3yzIdw311SrbsQzlyEiiljSm4ydjSn5t6
+	y6pNp6sL3tvywfKStGgN3xxPxe2Bi7oEtupXk=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <49E3E185.3040609@verizon.net> <1239674082.14603.6.camel@mj>
-In-Reply-To: <1239674082.14603.6.camel@mj>
-Content-Type: multipart/mixed; boundary="------------020100050704080502020903"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: grub-fstest build issue in grub2-r2071 +
+Received: by 10.142.157.9 with SMTP id f9mr3000939wfe.341.1239697271110; Tue, 
+	14 Apr 2009 01:21:11 -0700 (PDT)
+In-Reply-To: <1239623075.3747.16.camel@fz.local>
+References: <1239486733.3685.3.camel@fz.local>
+	<1239623075.3747.16.camel@fz.local>
+Date: Tue, 14 Apr 2009 18:21:11 +1000
+Message-ID: <7abf96460904140121v309ae45dj9ee782221b3c2a77@mail.gmail.com>
+From: Chip Panarchy <forumanarchy@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] remove BSD partition number from
+	install_drive/grub_drive in grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,143 +57,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 08:17:54 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 08:21:17 -0000
 
-This is a multi-part message in MIME format.
---------------020100050704080502020903
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Awesome.
 
-An update: I looked at the change between r2077 and r2104 and it looks 
-like the relevant code is util/hostdisk.c; I've attached a patch that 
-appears to fix the problem.
+BTW: How do these update to GRUB2 work, I mean to the patches, once
+proven automatically get integrated into GRUB2 (and released to the
+official website)?
 
-John
-
-
-
-
-
-Hi Again,
-Thanks, r2104 builds with --enable-grub-fstest now, but a new problem,
-not present in r2101 has surfaced: the command grub-probe now aborts on
-my system with xfs filesystems. Therefore, I cannot run grub-install
-(even  with  --modules=xfs). With rev's 2101, 2087, 2077, 2071, and 2065
-grub-probe ran without error. Here's my hd config:
-
-#device         mount-point     fs type options         dump    fsck
-/dev/hda1       swap            swap    defaults        0       0
-/dev/hda2       /               xfs     defaults        1       1
-
-
-and here's the output of grub-probe (r2104):
-
-# grub-probe -v --target=fs --device /dev/hda2
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd0 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: the size of hd1 is 156301488
-grub-probe: info: /dev/hda2 starts from 2056320
-grub-probe: info: opening the device hd0
-grub-probe: info: the size of hd0 is 156301488
-Aborted
-
-thanks again,
-John
-
-
-Pavel Roskin wrote:
-> On Mon, 2009-04-13 at 21:06 -0400, John Stanley wrote:
->   
->> Hi all,
+On Mon, Apr 13, 2009 at 9:44 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+> Am Samstag, den 11.04.2009, 23:52 +0200 schrieb Felix Zielcke:
+>> Hi,
 >>
->> I have built grub2-r2065 and it works nicely for me so far for linux 
->> boots (love the graphics!!). However, beginning with r2071, I am unable 
->> to build it with the "--enable-grub-fstest" option  due to several 
->> undefined refs:
->>     
+>> on BSD grub-install thinks that you're wanting to do a cross-install
+>> when in fact you won't.
+>> The problem is that in install_drive the BSD partition number isn't
+>> removed before doing the cross-install check.
+>> I'm not sure if the regexp is okay so or if it could be better, but at
+>> least it works for me.
 >
-> It started in r2067.
+> I commited this now.
+> All other variants of the regexp I tried didn't work except that one.
+> --
+> Felix Zielcke
 >
->   
->> To handle this (I'm now building r2101), I add normal/datetime to the 
->> grub-fstest build specs,
->>     
 >
-> Fixed in subversion.  Thank you!
 >
->   
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
---------------020100050704080502020903
-Content-Type: text/plain;
- name="grub2-r2104-util_hostdisk.c.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-r2104-util_hostdisk.c.diff"
-
-*** grub2-r2104.orig/util/hostdisk.c	2009-04-13 23:06:08.000000000 -0400
---- grub2-r2104/util/hostdisk.c	2009-04-14 04:57:48.736246452 -0400
-***************
-*** 625,636 ****
-    int len = strlen(map[drive].drive);
-    char *p;
-  
-!   if (dos_part >= 0)
-!     len += 1 + ((dos_part + 1) / 10);
-    if (bsd_part >= 0)
-      len += 2;
-  
-!   p = xmalloc (len);
-    sprintf (p, "%s", map[drive].drive);
-    
-    if (dos_part >= 0)
---- 625,644 ----
-    int len = strlen(map[drive].drive);
-    char *p;
-  
-!   if (dos_part >= 0) {
-!     // Add in char length of dos_part+1
-!     int tmp = dos_part + 1;
-!     ++len;
-!     while ( (tmp /= 10) ) len++;
-!   }
-    if (bsd_part >= 0)
-      len += 2;
-  
-!   // Length to alloc is: char length of map[drive].drive, plus
-!   //                     char length of (dos_part+1) or of bsd_part, plus
-!   //                     2 for the comma and a null/end of string (\0)
-!   p = xmalloc (len+2);
-! 
-    sprintf (p, "%s", map[drive].drive);
-    
-    if (dos_part >= 0)
-
---------------020100050704080502020903--
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
