@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtpIE-0003We-9u
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 16:31:42 -0400
+	id 1LtqBI-0002b5-Mg
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 17:28:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtpIC-0003WH-8o
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 16:31:40 -0400
+	id 1LtqBG-0002aj-H3
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 17:28:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtpI7-0003Vp-Fg
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 16:31:39 -0400
-Received: from [199.232.76.173] (port=52678 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtpI7-0003Vm-BI
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 16:31:35 -0400
-Received: from mail-fx0-f166.google.com ([209.85.220.166]:47401)
+	id 1LtqBB-0002aL-Bs
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 17:28:33 -0400
+Received: from [199.232.76.173] (port=45692 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LtqBB-0002aI-5j
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 17:28:29 -0400
+Received: from fed1rmmtao104.cox.net ([68.230.241.42]:44814)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <usercheg@gmail.com>) id 1LtpI6-0006qm-Fg
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 16:31:34 -0400
-Received: by fxm10 with SMTP id 10so2886254fxm.42
-	for <grub-devel@gnu.org>; Tue, 14 Apr 2009 13:31:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=CPpd97YtbYX6XDBIsmbtCdQaWZ9MYpZ3NFPxrYgkEow=;
-	b=wxaT8UOkHCLJ3AZHi3nswLETMdJfqdHpcD35t4U6XoC1lQXPzzZqWDzB/rls+cDi8H
-	eqUq9u2kgnDR1jj9ROan09uWFU+/sbR0eHffRASrc+1UC1F+P6yKh6iswC7gJ+fqGEsf
-	wNR9FS+TEYqEnfPl7QUex8WJnDPTeilBY+gdY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=IhdmGFBhrhNSKZw9qiaxvF/IvNLDiWKQ8vaTzdknlYq8umGdVBtrtG0BOs3hTWQvP5
-	M0yfg6X4UcBLJ13QReuJcZmakIVe+APJgQVA97c2jjGPN6AwYDnV0s+/HRwH3H2Pa2Be
-	jqL/P7NPQWxdveapH2zT4wy2U9bFSQ33HpEj4=
-MIME-Version: 1.0
-Received: by 10.223.105.75 with SMTP id s11mr2173446fao.4.1239741092633; Tue, 
-	14 Apr 2009 13:31:32 -0700 (PDT)
-In-Reply-To: <63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
-References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
-	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
-	<63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
-Date: Tue, 14 Apr 2009 23:31:32 +0300
-Message-ID: <fd8d61830904141331v34b2853av64b52ec92949935f@mail.gmail.com>
-From: uzer cheg <usercheg@gmail.com>
+	(envelope-from <joey+lists@kidfixit.com>) id 1LtqBA-0006Xk-LW
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 17:28:28 -0400
+Received: from fed1rmimpo03.cox.net ([70.169.32.75]) by fed1rmmtao104.cox.net
+	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
+	<20090414212823.NUZD16134.fed1rmmtao104.cox.net@fed1rmimpo03.cox.net>
+	for <grub-devel@gnu.org>; Tue, 14 Apr 2009 17:28:23 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo03.cox.net with bizsmtp
+	id fZUN1b0041Wz6ty04ZUNpF; Tue, 14 Apr 2009 17:28:22 -0400
+X-Authority-Analysis: v=1.0 c=1 a=VwQbUJbxAAAA:8 a=F8hYwJOlAAAA:8
+	a=Z4Rwk6OoAAAA:8 a=Vt2AcnKqAAAA:8 a=VFWSMWWkcTG7IJDmg7kA:9
+	a=QFrKiFBfZ-uu2WyA8r8A:7 a=Ca5_apHfs776Bhupfb3M8qsXKwYA:4
+	a=-ZQhYGXY2L8A:10
+	a=Z45Nz9a7-SRhuroD:21 a=ctli9K5T1GDj0qM5:21
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 14F4C806BA72
+	for <grub-devel@gnu.org>; Tue, 14 Apr 2009 21:28:22 +0000 (UTC)
+References: <49E4C9EE.1030507@gmail.com>
+Message-ID: <cone.1239744501.891500.3361.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e6d27ed1709c8c046789b7ca
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386
+Date: Tue, 14 Apr 2009 14:28:21 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Kexec loading grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,33 +56,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 20:31:40 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 21:28:34 -0000
 
---0016e6d27ed1709c8c046789b7ca
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+For a number of weird reasons, I would find the ability to kexec into grub2 from a running linux system useful.
 
-Hi,dear folks, unfortunately I have a tough working schedule last time.
+In looking at the current code out there, there seems to be two ways to make 
+grub2 able to support this:
 
-It still not tested.
-Hope to do it  in a few weeks.
+1)  Add a 32-bit load segment to boot/i386/pc/lnxboot.S as described by
+ http://git.kernel.org/?p=linux/kernel/git/torvalds/linux-2.6.git;a=blob;f=Documentation/x86/boot.txt (at the bottom)
 
-phcoder, I will report results.
+  grub4dos (which is kexec'able) implements this in startup_32: @ http://svn.gna.org/viewcvs/grub4dos/trunk/stage2/dosstart.S?view=markup
 
---0016e6d27ed1709c8c046789b7ca
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 
-Hi,<div>dear folks, unfortunately I have a tough working schedule last time=
-.</div><div><br></div><div>It still not tested.</div><div>Hope to do it =A0=
-in a few weeks.<br><br><div class=3D"gmail_quote"><span class=3D"Apple-styl=
-e-span" style=3D"border-collapse: collapse; white-space: nowrap; -webkit-bo=
-rder-horizontal-spacing: 2px; -webkit-border-vertical-spacing: 2px; "><h3 c=
-lass=3D"gD" style=3D"color: rgb(121, 6, 25); font-size: 100%; font-weight: =
-bold; white-space: nowrap; display: inline; vertical-align: top; ">
-<span style=3D"position: relative; top: -4px; ">phcoder,</span></h3>=A0I wi=
-ll report results.=A0</span></div></div>
+2) Adjust the ELF images made by grub-mkimage (for coreboot) to be loaded by kexec-tools's ELF loader (or vice-versa).
+  
+  I figure this is the best route to go about adding kexec boot ability to grub2
+  since the BIOS-services-less kexec environment may be similar to coreboot's environment.
 
---0016e6d27ed1709c8c046789b7ca--
+  Currently, loading this image:
+
+    grub-mkelfimage --directory=/usr/lib/grub/i386-coreboot --prefix="/boot/grub" --output=grub2.elf --memdisk=memdisk.cpio memdisk cpio
+
+    #readelf -l grub2.elf 
+    > 
+    > Elf file type is EXEC (Executable file)
+    > Entry point 0x8200
+    > There are 3 program headers, starting at offset 52
+    > 
+    > Program Headers:
+    >   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+    >   LOAD           0x000094 0x00008200 0x00008200 0x06fd8 0x0e86c RWE 0x20
+    >   GNU_STACK      0x00706c 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+    >   LOAD           0x00706c 0x00017000 0x00017000 0x73fb0 0x73fb0 RWE 0x4
+    > 
+
+    #file -k grub2.elf 
+    > grub2.elf: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), statically linked, stripped
+  
+  like so:
+  (using latest git://git.kernel.org/pub/scm/linux/kernel/git/horms/kexec-tools.git)
+  # kexec --type multiboot-x86 --load grub2.elf
+  
+  issues this error:
+  > Base address: 8200 is not page aligned
+  
+  The original kexec kernel patch maintainer had these things to say about that:
+  https://lists.linux-foundation.org/pipermail/fastboot/2005-August/008743.html
+  http://www.mail-archive.com/fastboot@lists.linux-foundation.org/msg00249.html
+
+  I noticed this line in the grub2 src:
+   ./conf/i386-coreboot.rmk:36:kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-S,-Ttext,0x8200,-Bstatic
+  but I'm sure there's gonna be more involved than just changing that to 0x8000.
+  
+  kexec_test is an example of a kexec-loadable elf:
+   (http://git.kernel.org/?p=linux/kernel/git/horms/kexec-tools.git;a=tree;f=kexec_test;hb=HEAD)
+   #file -k kexec-tools.git/build/lib/kexec-tools/kexec_test
+   > kexec_test: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), statically linked, not stripped
+
+   #readelf -l /tmp/kexec-tools/build/lib/kexec-tools/kexec
+   > 
+   > Elf file type is EXEC (Executable file)
+   > Entry point 0x109c4
+   > There are 2 program headers, starting at offset 52
+   > 
+   > Program Headers:
+   >   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+   >   LOAD           0x001000 0x00010000 0x00010000 0x00e40 0x00e40 R E 0x1000
+   >   LOAD           0x002000 0x00011000 0x00011000 0x00000 0x0102c RW  0x1000
+   > 
+   >  Section to Segment mapping:
+   >   Segment Sections...
+   >    00     .text 
+   >    01     .bss
+   
+
+I don't have the know-how currently to implement either route but I may be able to
+learn with a little guidance. I'm asking about it here so as not to repeat any work-in-progress.
+
+Thanks
+-joey
 
 
