@@ -1,50 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LtdtP-0003uH-B6
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:19 -0400
+	id 1Ltdu8-00049V-3g
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LtdtN-0003tW-AA
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:17 -0400
+	id 1Ltdu6-00049Q-B0
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LtdtI-0003rr-Iu
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:16 -0400
-Received: from [199.232.76.173] (port=42183 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LtdtI-0003rn-FC
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:12 -0400
-Received: from wf-out-1314.google.com ([209.85.200.169]:2951)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1LtdtI-0003FB-5X
-	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:12 -0400
-Received: by wf-out-1314.google.com with SMTP id 23so2415205wfg.24
-	for <grub-devel@gnu.org>; Tue, 14 Apr 2009 01:21:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=6CT+3D0PiX89/aPKNeu6hEi5532w7b+3/R/fiwecFxE=;
-	b=oY/oYyjFcgb6hTunNS+Ta2eX49PNiRbaZv/nDEyFLt1xUsb5lJNSQnHb9S5lzDdG0W
-	fsYVkOTHNnl3M+Wox+a2enK1Ohuq5mscQGz6cQhYtzVbTIwPhzlPRBgls0bAjbEFjW9z
-	6cFoIHOwC+t0dzWazy4aixdAk433AaM0+4xVY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=RogXD6HlUycsmOQyrxPaCzLaVmirqdUlg3KeLmsNlsjvS7vWbZSaMCctZuUwmDKE1T
-	6pFkkEvxvSLDuUP4fs7FB+XYp5fZN3C2vlB3yzIdw311SrbsQzlyEiiljSm4ydjSn5t6
-	y6pNp6sL3tvywfKStGgN3xxPxe2Bi7oEtupXk=
+	id 1Ltdu1-00048p-Ku
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:22:01 -0400
+Received: from [199.232.76.173] (port=42195 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ltdu1-00048h-DQ
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:57 -0400
+Received: from smtp102.vzn.mail.re1.yahoo.com ([69.147.103.189]:48560)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <jpsinthemix@verizon.net>) id 1Ltdu1-0003JH-4R
+	for grub-devel@gnu.org; Tue, 14 Apr 2009 04:21:57 -0400
+Received: (qmail 58965 invoked from network); 14 Apr 2009 08:21:56 -0000
+Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@68.239.115.78 with
+	plain)
+	by smtp102.vzn.mail.re1.yahoo.com with SMTP; 14 Apr 2009 08:21:56 -0000
+X-YMail-OSG: 3jnMr40VM1kR7ZXUgIMZ8IclFyDRAKR7I82Ctnw7UDR2ZwyVgBSklAkvpCShyo1bD_r_8eECf5PRCyby67Zwq7d4U2fiVx0rNU0U2479UUDHDi3FSCfQBMHdDaociSt2vM.XniIFCZyzI20zu2VwUdCYFD15pijfj7U4EJX8lcGksv4xZTsoxCuCYLVpyVw_GDqoObf.SD01Q1yLjpvmusGQkSILldfSEh6UFpWdUOzKvWNdpQgXLqMsxd8LCcmkBq7QP0e0U7sMcKc-
+X-Yahoo-Newman-Property: ymail-3
+Message-ID: <49E455B7.5040402@verizon.net>
+Date: Tue, 14 Apr 2009 05:21:59 -0400
+From: John Stanley <jpsinthemix@verizon.net>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
-Received: by 10.142.157.9 with SMTP id f9mr3000939wfe.341.1239697271110; Tue, 
-	14 Apr 2009 01:21:11 -0700 (PDT)
-In-Reply-To: <1239623075.3747.16.camel@fz.local>
-References: <1239486733.3685.3.camel@fz.local>
-	<1239623075.3747.16.camel@fz.local>
-Date: Tue, 14 Apr 2009 18:21:11 +1000
-Message-ID: <7abf96460904140121v309ae45dj9ee782221b3c2a77@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <49E3E0FB.1070907@verizon.net> <1239694395.3718.5.camel@fz.local>
+In-Reply-To: <1239694395.3718.5.camel@fz.local>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] remove BSD partition number from
-	install_drive/grub_drive in grub-install
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,36 +44,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2009 08:21:17 -0000
+X-List-Received-Date: Tue, 14 Apr 2009 08:22:02 -0000
 
-Awesome.
+Thanks Felix,
 
-BTW: How do these update to GRUB2 work, I mean to the patches, once
-proven automatically get integrated into GRUB2 (and released to the
-official website)?
+Hurm.. Well, if anyone is interested, I have just made a couple of 
+additional updates to the drivemap.path.8 code,
+and now with r2104 the "unaligned pointer" issue is gone, and it is 
+working great on my systems. I can post the patch if you or anyone else 
+is interested.
+John
 
-On Mon, Apr 13, 2009 at 9:44 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Samstag, den 11.04.2009, 23:52 +0200 schrieb Felix Zielcke:
->> Hi,
->>
->> on BSD grub-install thinks that you're wanting to do a cross-install
->> when in fact you won't.
->> The problem is that in install_drive the BSD partition number isn't
->> removed before doing the cross-install check.
->> I'm not sure if the regexp is okay so or if it could be better, but at
->> least it works for me.
+
+Felix Zielcke wrote:
+> Am Montag, den 13.04.2009, 21:03 -0400 schrieb John Stanley:
+>   
+>> Hi all,
+>> I was wondering what the current status of a grub2 port of the grub-0.97 
+>> "map" and "rootnoverify" commands is?  I have found some work done to 
+>> this end in the "drivemap.patch" work, but I find nothing more recent 
+>> than drivemap.patch.8 dated around Aug 2008.
+>>     
 >
-> I commited this now.
-> All other variants of the regexp I tried didn't work except that one.
-> --
-> Felix Zielcke
+> The current status of it are exactly what you found out.
+> I don't know if that'll ever change.
 >
 >
+>   
+>> Could anyone give me any pointers/direction on what might be happening 
+>> here? Could it be that the "norootverify"-functionality of grub-legasy 
+>> is lacking here? Or, perhaps, that the "--force" option is not being 
+>> honored ?
+>>     
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> rootnoverify isn't needed anymore, because root is now just a variable
+> and not anymore a command which tried to verify it. So basically
+> rootnoverify is default now.
+> chainloader --force just skips the check for 0xaa55, normally it
+> shouldn't be needed with a valid windows bootsector.
+>   
 
 
