@@ -1,42 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lu7u1-0006J7-VY
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 12:23:58 -0400
+	id 1Lu7vd-00076K-ED
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 12:25:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lu7tz-0006I3-FZ
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:23:55 -0400
+	id 1Lu7vb-00075o-Ju
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:25:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lu7tu-0006H1-RO
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:23:55 -0400
-Received: from [199.232.76.173] (port=60144 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu7tu-0006Gt-Gh
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:23:50 -0400
-Received: from asmtpout016.mac.com ([17.148.16.91]:51958)
+	id 1Lu7vX-00074c-PV
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:25:35 -0400
+Received: from [199.232.76.173] (port=60202 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu7vX-00074Y-Jq
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:25:31 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:38325)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <drewsta@mac.com>) id 1Lu7tu-0005G1-5E
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:23:50 -0400
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
-Received: from [192.168.1.29]
-	(rrcs-64-183-49-25.west.biz.rr.com [64.183.49.25]) by asmtp016.mac.com
-	(Sun Java(tm) System Messaging Server 6.3-8.01 (built Dec 16 2008;
-	32bit)) with ESMTPSA id <0KI500KN0HJB8050@asmtp016.mac.com> for
-	grub-devel@gnu.org; Wed, 15 Apr 2009 09:23:38 -0700 (PDT)
-Message-id: <8D5A091E-984A-435F-9D64-316BB7FF87D9@mac.com>
-From: Drew Rosen <drewsta@mac.com>
+	(envelope-from <phcoder@gmail.com>) id 1Lu7vX-0005YM-4U
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 12:25:31 -0400
+Received: by fxm10 with SMTP id 10so3299102fxm.42
+	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 09:25:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=gf53Y0JcMbJBQGdE0X14tKRB4Js3TBKtGRk5ohG3dDw=;
+	b=EfKCn7oPmbd1vO9naigv1j4psLWz3DRV1WrLAjn7LwXT/15KjcbY+7/GWiS6+JhJsS
+	v8k+piHmstw3KGyc/6FHaY8yypvcucQded/cCKjYIJgH0OR8iAim82S4UuV6df6iQZbr
+	HdHihKg0IKWHFJ18mtk9CWjG1+Bf13kqq6Slo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=Fj1zSIr77E7Yq01Q4OQJDefb4azdqMuI5IO/QnvTgataUyjo9V6LGi1v5ijAn4Wmc1
+	S7HmsgrAOmPMCrRgzC1X9WQYWPVvlVBoKG7QQJy0IeQ95zODB4BJ6ggoM4quBteCHV79
+	pJFWKGb2BjYxfWNRL9mp/DghAH4Ub1G/qbR7I=
+Received: by 10.86.51.10 with SMTP id y10mr296114fgy.51.1239812729409;
+	Wed, 15 Apr 2009 09:25:29 -0700 (PDT)
+Received: from ?192.168.1.100? (121.88.202.62.cust.bluewin.ch [62.202.88.121])
+	by mx.google.com with ESMTPS id
+	12sm11456767fgg.22.2009.04.15.09.25.28
+	(version=SSLv3 cipher=RC4-MD5); Wed, 15 Apr 2009 09:25:29 -0700 (PDT)
+Message-ID: <49E60A77.7030800@gmail.com>
+Date: Wed, 15 Apr 2009 18:25:27 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090409)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-reply-to: <ca0f59980904150824n77e47ca7t184cec684cc34917@mail.gmail.com>
-Date: Wed, 15 Apr 2009 09:23:34 -0700
-References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
-	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
-	<63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
-	<49E45389.8040301@gmail.com>
-	<3DCAF722-1A21-4614-B511-D7DA787F8C39@mac.com>
-	<ca0f59980904150824n77e47ca7t184cec684cc34917@mail.gmail.com>
-X-Mailer: Apple Mail (2.930.3)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (1203?)
-Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386 -
- TestingOnXserve
+References: <20090415185854.25415b00@debian>
+In-Reply-To: <20090415185854.25415b00@debian>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: truecrypt support in grub ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,62 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 16:23:55 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 16:25:36 -0000
 
-Thanks Bean. Totally appreciate your help with this.
-
-I'm not familiar with the x86_64 support, and these notes were created  
-6 months ago, but I thought they would be a good place to start...  
-Don't hesitate to remove anything you think is misleading. I'm going  
-to try to update it with better info as soon as possible.
-
-Also, please be clear, we are not talking about Xserver. I'm trying to  
-run 64 Bit Linux on an Apple MacIntel Xserve.
-
-The systems I have are 2 x 2.66 Dual-Core Intel Xeon.
-
-Thanks!
-
-
-
-On Apr 15, 2009, at 8:24 AM, Bean wrote:
-
-> Hi,
->
-> From the wiki page you put up, you're obvious not familiar with
-> grub2's efi support. x86_64-efi have been in grub2 for a long time,
-> you just need to know how to build it, take a look at this page:
->
-> http://grub.enbug.org/TestingOnMacbook
->
-> Also, you can check out this post at ubuntu forum:
->
-> http://ubuntuforums.org/showthread.php?t=995704
->
-> D4T have successfully booted both 32-bit and 64-bit linux with Xserver
-> 1.1 and 1.2.
->
-> BTW, please don't put anything you're not sure of to the wiki page,
-> it's misleading for other users.
->
-> On Wed, Apr 15, 2009 at 9:58 PM, Drew Rosen <drewsta@mac.com> wrote:
->> We're interested, I've got 30 Xserves that will be paper weights  
->> pretty soon
->> if we don't get a 64 bit linux OS on them... rendering for 3d fx in  
->> movies.
->>
->> I'll try to start a http://grub.enbug.org/TestingOnXserve page  
->> shortly to
->> combine all the info we've gathered so far.
->
-> -- 
-> Bean
->
->
+Michael Gorven has already implemented LUKS support for grub2. Using 
+truecrypt with linux partitions is a bad idea - this encryption isn't 
+native to it in any way and also truecrypt is under GPL-incompatible 
+licence which means it's unlikely to be incorporated to grub (you need 
+to figure out the on-disk layout of truecrypt and then reimplement it 
+from scratch (but you can reuse ciphers from luks implementation)). If 
+all you want is boot windows installed on truecrypt partition then the 
+best way is to chainload truecrypt booter. I haven't yet looked in it 
+myself but it seems that truecrypt booter uses mbr gap too which 
+conflicts with grub. However it can be workarounded by dumping contents 
+of mbr gap created by truecrypt and replicating the action of tc-mbr 
+(can't be difficult)
+J. Bakshi wrote:
+> Hello list,
+> 
+> GRUB2 is a robust boot loader. Is it possible to have truecrypt encryption support dirctly in GRUB2 ? Then we can have truecrypt encrypted partition with linux installed and GRUB2 just decrypt it and load the kernel. 
+> 
+> Thanks
+> 
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
+
+-- 
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
