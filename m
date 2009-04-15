@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lu0g1-0006fI-6i
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 04:41:01 -0400
+	id 1Lu0uC-0002b0-L2
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 04:55:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lu0fz-0006f5-9t
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:40:59 -0400
+	id 1Lu0uA-0002ad-MI
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:55:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lu0fu-0006eX-Hx
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:40:58 -0400
-Received: from [199.232.76.173] (port=52949 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu0ft-0006eS-LZ
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:40:53 -0400
-Received: from smtp101.vzn.mail.re1.yahoo.com ([69.147.103.188]:23778)
+	id 1Lu0u7-0002Zh-1S
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:55:38 -0400
+Received: from [199.232.76.173] (port=38500 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu0u6-0002Zd-Pn
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:55:34 -0400
+Received: from smtp103.vzn.mail.re1.yahoo.com ([69.147.103.190]:25568)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <jpsinthemix@verizon.net>) id 1Lu0fs-0005dd-Vh
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:40:53 -0400
-Received: (qmail 56421 invoked from network); 15 Apr 2009 08:40:47 -0000
+	(envelope-from <jpsinthemix@verizon.net>) id 1Lu0u6-0007bt-82
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 04:55:34 -0400
+Received: (qmail 29500 invoked from network); 15 Apr 2009 08:55:33 -0000
 Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@68.239.115.78 with
 	plain)
-	by smtp101.vzn.mail.re1.yahoo.com with SMTP; 15 Apr 2009 08:40:47 -0000
-X-YMail-OSG: IMuixVAVM1mh8Q5g2CjjXuuAHmkukZP_.C3IXZFiCPRMZUf8n.sTvtyNpFpZRNDz2qfJ1V_9yE.taRpEPtQT_rc6B0BN.0qc9P91OOjGPiFSbIvFWF3AXiETQUIhKulicQw5W0fdNViTtngu3wzd2qtJlDODcOs2nAq8_3N5AxxhYQ.1H_YVE4xEX2n0xse51HGshqtnZyEM7J7MIam8QKxeMt0Gs2Uqr8Ao_a4F56zAVUfoXjG7Ezo1oV.Uzf1dnvlZrQPqpLaI8Y00F8qtn51LtgzbV7RfxRNknWaVG8ROiQ--
+	by smtp103.vzn.mail.re1.yahoo.com with SMTP; 15 Apr 2009 08:55:33 -0000
+X-YMail-OSG: nqPXctUVM1kB1DDfjqGNoVM3.g4vPx6F3lwe58aG5MKNniejmaXytYfnInBawd7fNzcyynkbfZRV4s115eHP9K6fYO0HI8i8vP7.QVXYC_tmlhgTJPPMfy.tzjl977p3C73vQgFAUxkNxYl3VbYdKbZGOo3_aDdx.wY0AC8FWwHr6fLNLNfI7AMKeMs5UMaFjd3CeLvnol2MOb4hhSIqYGHmCqe4ekvOhaMkgg00Qv53YKTrvSGSOekqgyhB7o2EPfnUbaXgUM9xGnUpORz_LHnQ.1iKr4jYobLJSvVVOuozPw--
 X-Yahoo-Newman-Property: ymail-3
-Message-ID: <49E59D8D.7050500@verizon.net>
-Date: Wed, 15 Apr 2009 04:40:45 -0400
+Message-ID: <49E5A102.40701@verizon.net>
+Date: Wed, 15 Apr 2009 04:55:30 -0400
 From: John Stanley <jpsinthemix@verizon.net>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49DFDAB7.1080009@gmail.com>	<49E0BAC7.2030503@gmail.com>	<49E2228B.7040600@gmail.com>	<200904142342.52968.okuji@enbug.org>
-	<49E5998C.7030200@gmail.com>
-In-Reply-To: <49E5998C.7030200@gmail.com>
+References: <49E3E0FB.1070907@verizon.net>
+	<1239694395.3718.5.camel@fz.local>	<49E455B7.5040402@verizon.net>
+	<49E4518D.1090301@gmail.com>
+In-Reply-To: <49E4518D.1090301@gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: [PATCH] Preboot support
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +46,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 08:40:59 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 08:55:39 -0000
 
-The way it looks to me is that preboot_func is the function to be 
-executed  a preboot time, whereas preboot_rest_func is a cleanup 
-function to be called to "restore" things to the pre-preboot_func state. 
-Something like this anyway.. its not yet real clear to me either.
+I have your preboot hooks patch incorporated into grub-r2106 along with 
+a suitably updated version of drivemap, which remains flawlessly working 
+with  2nd-harddisk Windows XP boots (grub being installed on the 1st 
+harddisk along with Linux). Had to make a few minor changes to the 
+preboot hooks patch to get it to build in r2106.
+
+I have also incorporated  your mmap services patch as well (again with  
+minor mods to build in r2106). My question at this point, is how best to 
+incorporate mmap services into drivemap. I see that in 
+mmap/i386/pc/mmap.c there is some sort of support for int12 and int15 
+services. Should I incorporate the drivemap int13 handler here ? Looks 
+relatively straightforward -- just insert the asm handler into 
+mmap/i386/pc/mmap_helper.S and update mmap/i386/pc/mmap.c -- (except for 
+how I place the mapped drives table), or, should I use the mmap.c code 
+as a template for the drivemap int13 handler plus mapped drives table ?
+
+thanks for any help/suggestions,
+John
 
 phcoder wrote:
-> Yoshinori K. Okuji wrote:
->
->> - I don't understand how preboot_func and preboot_rest_func are 
->> different. At least, not obvious. Can you elaborate on them?
-> preboot_rest_func is a function which should undo any action taken by 
-> preboot_func. It's used if either loader aborts due to an error or 
-> returns (which is possible on some platforms)
+> I haven't yet looked in depth in drivemap patch but it has some 
+> problems. It uses preboot hook interface for which I proposed an 
+> update in my recent patch "preboot hooks". Also it doesn't update 
+> memorymap correctly. For this it should use my "mmap services" interface
+> John Stanley wrote:
+>> Thanks Felix,
+>>
+>> Hurm.. Well, if anyone is interested, I have just made a couple of 
+>> additional updates to the drivemap.path.8 code,
+>> and now with r2104 the "unaligned pointer" issue is gone, and it is 
+>> working great on my systems. I can post the patch if you or anyone 
+>> else is interested.
+>> John
+>>
+>>
+>> Felix Zielcke wrote:
+>>> Am Montag, den 13.04.2009, 21:03 -0400 schrieb John Stanley:
+>>>  
+>>>> Hi all,
+>>>> I was wondering what the current status of a grub2 port of the 
+>>>> grub-0.97 "map" and "rootnoverify" commands is?  I have found some 
+>>>> work done to this end in the "drivemap.patch" work, but I find 
+>>>> nothing more recent than drivemap.patch.8 dated around Aug 2008.
+>>>>     
+>>>
+>>> The current status of it are exactly what you found out.
+>>> I don't know if that'll ever change.
+>>>
+>>>
+>>>  
+>>>> Could anyone give me any pointers/direction on what might be 
+>>>> happening here? Could it be that the "norootverify"-functionality 
+>>>> of grub-legasy is lacking here? Or, perhaps, that the "--force" 
+>>>> option is not being honored ?
+>>>>     
+>>>
+>>> rootnoverify isn't needed anymore, because root is now just a variable
+>>> and not anymore a command which tried to verify it. So basically
+>>> rootnoverify is default now.
+>>> chainloader --force just skips the check for 0xaa55, normally it
+>>> shouldn't be needed with a valid windows bootsector.
+>>>   
+>>
 >>
 >> _______________________________________________
 >> Grub-devel mailing list
@@ -67,11 +118,5 @@ phcoder wrote:
 >> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 >
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
