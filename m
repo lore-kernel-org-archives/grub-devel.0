@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LuCkT-0000s4-01
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:25 -0400
+	id 1LuD0O-0000OA-21
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 17:50:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LuCkQ-0000oK-QB
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:22 -0400
+	id 1LuD0N-0000O5-72
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:50:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LuCkL-0000hQ-O3
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:21 -0400
-Received: from [199.232.76.173] (port=45557 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LuCkL-0000h7-Fp
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:17 -0400
-Received: from io.pong.be ([208.94.48.42]:39867)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <ward@gnu.org>) id 1LuCkL-0007f5-6n
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:17 -0400
-Received: from terminus-est.gnu.org ([66.92.78.210]:57771
-	helo=countzero.vandewege.net)
-	by io.pong.be with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <ward@gnu.org>) id 1LuCkK-0002jJ-HR
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:34:16 -0400
-Date: Wed, 15 Apr 2009 17:34:16 -0400
-From: Ward Vandewege <ward@gnu.org>
+	id 1LuD0H-0000Nq-RU
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:50:49 -0400
+Received: from [199.232.76.173] (port=34735 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuD0H-0000Nn-LD
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:50:45 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:50368)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LuD0H-0002f4-4p
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 17:50:45 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 15 Apr 2009 17:50:43 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 3D67434C6A
+	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 17:52:22 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090415213416.GA27790@localdomain>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-URL: http://pong.be/
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by io.pong.be: Error: This connection is not (no
-	longer?) in the cache.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: r2074 broke ata module
+In-Reply-To: <20090415213416.GA27790@localdomain>
+References: <20090415213416.GA27790@localdomain>
+Content-Type: text/plain
+Date: Wed, 15 Apr 2009 17:50:42 -0400
+Message-Id: <1239832242.8204.3.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: r2074 broke ata module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,45 +45,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 21:34:23 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 21:50:51 -0000
 
-Hi there,
+On Wed, 2009-04-15 at 17:34 -0400, Ward Vandewege wrote:
+> Hi there,
+> 
+> I tried to use the ata module today in combination with grub2's coreboot
+> code, but found that it broke in r2074, specifically by this hunk:
 
-I tried to use the ata module today in combination with grub2's coreboot
-code, but found that it broke in r2074, specifically by this hunk:
+Actually, I was looking at the warnings, and it looks like the warnings
+about grub_pci_iterate() are directly related to this problem.
 
-------------------------------------------------------------------------
---- include/grub/pci.h	(revision 2073)
-+++ include/grub/pci.h	(working copy)
-@@ -36,8 +36,8 @@
- #define  GRUB_PCI_ADDR_IO_MASK		~0x03
+This patch should help.
+
+Index: disk/ata.c
+===================================================================
+--- disk/ata.c	(revision 2120)
++++ disk/ata.c	(working copy)
+@@ -375,7 +375,7 @@
+   return 0;
+ }
  
- typedef grub_uint32_t grub_pci_id_t;
--typedef int (*grub_pci_iteratefunc_t) (int bus, int device, int func,
--				       grub_pci_id_t pciid);
-+typedef int NESTED_FUNC_ATTR (*grub_pci_iteratefunc_t)
-+     (int bus, int device, int func, grub_pci_id_t pciid);
- typedef grub_uint32_t grub_pci_address_t;
+-static int
++static int NESTED_FUNC_ATTR
+ grub_ata_pciinit (int bus, int device, int func,
+ 		  grub_pci_id_t pciid __attribute__((unused)))
+ {
+Index: bus/usb/ohci.c
+===================================================================
+--- bus/usb/ohci.c	(revision 2120)
++++ bus/usb/ohci.c	(working copy)
+@@ -112,8 +112,9 @@
  
- grub_pci_address_t EXPORT_FUNC(grub_pci_make_address) (int bus, int device,
-------------------------------------------------------------------------
+ /* Iterate over all PCI devices.  Determine if a device is an OHCI
+    controller.  If this is the case, initialize it.  */
+-static int grub_ohci_pci_iter (int bus, int device, int func,
+-			       grub_pci_id_t pciid __attribute__((unused)))
++static int NESTED_FUNC_ATTR
++grub_ohci_pci_iter (int bus, int device, int func,
++		    grub_pci_id_t pciid __attribute__((unused)))
+ {
+   grub_uint32_t class;
+   grub_uint32_t subclass;
+Index: bus/usb/uhci.c
+===================================================================
+--- bus/usb/uhci.c	(revision 2120)
++++ bus/usb/uhci.c	(working copy)
+@@ -137,8 +137,9 @@
+ 
+ /* Iterate over all PCI devices.  Determine if a device is an UHCI
+    controller.  If this is the case, initialize it.  */
+-static int grub_uhci_pci_iter (int bus, int device, int func,
+-			       grub_pci_id_t pciid __attribute__((unused)))
++static int NESTED_FUNC_ATTR
++grub_uhci_pci_iter (int bus, int device, int func,
++		    grub_pci_id_t pciid __attribute__((unused)))
+ {
+   grub_uint32_t class;
+   grub_uint32_t subclass;
+Index: commands/lspci.c
+===================================================================
+--- commands/lspci.c	(revision 2120)
++++ commands/lspci.c	(working copy)
+@@ -114,7 +114,7 @@
+   return 0;
+ }
+ 
+-static int
++static int NESTED_FUNC_ATTR
+ grub_lspci_iter (int bus, int dev, int func, grub_pci_id_t pciid)
+ {
+   grub_uint32_t class;
 
-Reverting that hunk fixes ata for me. The symptom of a broken ata module is
-that it does not see any ATA disks.
 
-I'm testing on qemu, and start qemu like this:
-
-  qemu -m 1024 -serial stdio -L qemu-cbv2-grub2/ -hda path-to-image
-
-Up to r2073, that image shows up as ata0, from r2074 it's simply not
-detected.
-
-Thoughts?
-
-Thanks,
-Ward.
-
-
-
+-- 
+Regards,
+Pavel Roskin
 
 
