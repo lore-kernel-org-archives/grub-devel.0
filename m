@@ -1,48 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lu5xZ-0004Jj-Ra
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 10:19:29 -0400
+	id 1Lu6yJ-0005Tm-7r
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 11:24:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lu5xY-0004JM-4i
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 10:19:28 -0400
+	id 1Lu6yH-0005Rm-J4
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 11:24:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lu5xT-0004I7-7g
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 10:19:27 -0400
-Received: from [199.232.76.173] (port=39295 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu5xT-0004I0-4L
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 10:19:23 -0400
-Received: from wf-out-1314.google.com ([209.85.200.175]:65005)
+	id 1Lu6yD-0005Mk-Sd
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 11:24:17 -0400
+Received: from [199.232.76.173] (port=33268 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu6yD-0005MV-ER
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 11:24:13 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189]:16955)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1Lu5xS-0005bM-NC
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 10:19:23 -0400
-Received: by wf-out-1314.google.com with SMTP id 23so2983638wfg.24
-	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 07:19:21 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Lu6yC-0002rH-V9
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 11:24:13 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so230663tic.10
+	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 08:24:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=0Q38DqtYsZUEk1A6Wxes2DBn+3larqOU5GIdacDkD3I=;
-	b=PfnoKOQ5iRpA8Stn6GBWmXydTeMpjbrCjnYViXdG6IDbzSC8Sajwp4un3mpRwyQbwW
-	GQm1DN0bTEfwQgGWcdrQkJCJVn1YFWCZ966wt1+6WCG3HFtZ+wpp2U8MVJM735hp/MTd
-	fw4DeCfs5ltzS5LI/lF5J3wbqTUEiGeZMlGyc=
+	bh=gJXg4WXA6A8wZRvx++1wbdm+JLY2aC00wDOyasVs7fk=;
+	b=JxqBj0t3rGu8p/8Ym0GfAPAgIiisHpry7ogya0AuMGFOakQabZTpbdD1Rt6H0pR214
+	tToomCUHLMfn1N9110R+3032Bo6pwBq2Rd1jFHYSrQOfCV+HffCDhAsAehYCSw5RuHFb
+	xR0dPz0Frlw1Nc1f7jXqxms7mHfio7A+NKXQI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=qeZSlSCCwOc//b4MtG/70Z/c2aiGI/b5Fx1e74J9alu2CD66l2UAuzMCc7ssZamF63
-	7so4OW7FyhKANnrx+R60pR0b8t3xs0RPvX128dNpmlChSxb9Oa2jzX+Fz7j5/QYeDP1y
-	sv7LkVamQTBSa2EBhqVvcVa6f9SfKvY7kfUGA=
+	b=UzG3pj3hhYcPiHj4cFCrdFjerDvRQ6oGQFmE0tv4kAzECVOBjvuKO9xgaYKOUcpG45
+	lfCS62CfK11MiOTMDzwhs9j4ZrEkcOrzOtb94TCrMQW/OEibLXNe2lfbD/PrdsLqZkWL
+	WxjByeOn1nNrgR/wPfkYFH0wH1rqiVYMEu9mA=
 MIME-Version: 1.0
-Received: by 10.142.135.13 with SMTP id i13mr372512wfd.217.1239805161573; Wed, 
-	15 Apr 2009 07:19:21 -0700 (PDT)
-In-Reply-To: <20090415185854.25415b00@debian>
-References: <20090415185854.25415b00@debian>
-Date: Thu, 16 Apr 2009 00:19:21 +1000
-Message-ID: <7abf96460904150719p66e96414me044f84a9d83fd34@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
+Received: by 10.110.68.10 with SMTP id q10mr309173tia.30.1239809051120; Wed, 
+	15 Apr 2009 08:24:11 -0700 (PDT)
+In-Reply-To: <3DCAF722-1A21-4614-B511-D7DA787F8C39@mac.com>
+References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
+	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
+	<63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
+	<49E45389.8040301@gmail.com>
+	<3DCAF722-1A21-4614-B511-D7DA787F8C39@mac.com>
+Date: Wed, 15 Apr 2009 23:24:11 +0800
+Message-ID: <ca0f59980904150824n77e47ca7t184cec684cc34917@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: truecrypt support in grub ?
+Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,33 +59,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 14:19:28 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 15:24:17 -0000
 
-Hello
+Hi,
 
-If this is possible (and there isn't already an implementation of it)
-then I would also like this feature!
+From the wiki page you put up, you're obvious not familiar with
+grub2's efi support. x86_64-efi have been in grub2 for a long time,
+you just need to know how to build it, take a look at this page:
 
-:D
+http://grub.enbug.org/TestingOnMacbook
 
-Good suggestion!
+Also, you can check out this post at ubuntu forum:
 
-:P
+http://ubuntuforums.org/showthread.php?t=995704
 
-Panarchy
+D4T have successfully booted both 32-bit and 64-bit linux with Xserver
+1.1 and 1.2.
 
-On Wed, Apr 15, 2009 at 11:28 PM, J. Bakshi <bakshi12@gmail.com> wrote:
-> Hello list,
+BTW, please don't put anything you're not sure of to the wiki page,
+it's misleading for other users.
+
+On Wed, Apr 15, 2009 at 9:58 PM, Drew Rosen <drewsta@mac.com> wrote:
+> We're interested, I've got 30 Xserves that will be paper weights pretty soon
+> if we don't get a 64 bit linux OS on them... rendering for 3d fx in movies.
 >
-> GRUB2 is a robust boot loader. Is it possible to have truecrypt encryption support dirctly in GRUB2 ? Then we can have truecrypt encrypted partition with linux installed and GRUB2 just decrypt it and load the kernel.
->
-> Thanks
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> I'll try to start a http://grub.enbug.org/TestingOnXserve page shortly to
+> combine all the info we've gathered so far.
+
+-- 
+Bean
 
 
