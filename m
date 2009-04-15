@@ -1,52 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lu2k4-0006zY-G1
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 06:53:20 -0400
+	id 1Lu4VO-00037M-Ru
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 08:46:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lu2k2-0006zE-Re
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 06:53:18 -0400
+	id 1Lu4VK-00036G-OY
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 08:46:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lu2jy-0006yy-Cv
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 06:53:18 -0400
-Received: from [199.232.76.173] (port=57632 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu2jy-0006yv-9E
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 06:53:14 -0400
-Received: from wf-out-1314.google.com ([209.85.200.170]:41146)
+	id 1Lu4VE-00034q-Oh
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 08:46:13 -0400
+Received: from [199.232.76.173] (port=60984 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu4VE-00034a-C1
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 08:46:08 -0400
+Received: from mail-fx0-f166.google.com ([209.85.220.166]:46710)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1Lu2jx-0007yN-S4
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 06:53:14 -0400
-Received: by wf-out-1314.google.com with SMTP id 23so2924719wfg.24
-	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 03:53:12 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Lu4VD-0001dy-AP
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 08:46:07 -0400
+Received: by fxm10 with SMTP id 10so3184774fxm.42
+	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 05:46:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=70PJhlw1G4MW5rMD+L+YFRqP7v/DDELD3CcqvOLWeOM=;
-	b=ntVQ600YpBtYzIdltJOrsV0xh+NxspG0FrhtwwmXzfsANRtJKmFmdih4Exym8TzZBl
-	DURJtwcI2t13hYBslHPnNUhzrGOumhjcrflBDegye4clcLvFAQ/YsJgY1RmPaf3rHdiW
-	ncdI9eGHV1kBfj1JrpOyZw3a59U7gdVlTfFl4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=oYDH8osu3+s63jYu24ITF/1oXGGhO8vuymMqCzbMEsVaFMije2cFLiCQPudrMuUFKf
-	jaA/r6Pmo61Kq94di+guAPEM7Abfbf1E/hpxIk8tIQEcZ5dXo64bCi0wdcW0shy+TVck
-	SUEgLAZxqrvVT+NY7DrdgLfLfv+IPxY3pyWzU=
+	bh=e28YjnugQ2lk3qjM0B1kyO5sNsJPi2lzBMUs35ESPeo=;
+	b=Kd5YsXfPIUnE32GlRbxW5sThESNwC3xh7PYobmO+49IbIOPpbnfjuK7aeI2dYubfge
+	rpwA15aYP8l+gnm7kAA2O2o+RUwiQGZvX6+SO+clgdFS/4TlTKUM8cZQySSfeEPO7Q4d
+	S/DKW22QodQUEd89/DpTGj65+jFsXecX2+i9k=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=o5N4qkGyvSVnSQQU9ZTM5qgUNis+8P6bkTLcJozzFZOKzA+Qr/qmDlikcgepKVjQP3
+	CJ1hOOpWXSQnVwztQ8uX7xoX2IvSGx6RGKomIsNLtIgyABI6SRaYqAUC7S+y5QiGtmmB
+	BCOPC3t68JzQTw7o4oSOR22gqaSKK9OmGEOaI=
+Received: by 10.86.81.15 with SMTP id e15mr156575fgb.2.1239799566202;
+	Wed, 15 Apr 2009 05:46:06 -0700 (PDT)
+Received: from ?192.168.1.100? (121.88.202.62.cust.bluewin.ch [62.202.88.121])
+	by mx.google.com with ESMTPS id
+	l12sm9958963fgb.21.2009.04.15.05.46.04
+	(version=SSLv3 cipher=RC4-MD5); Wed, 15 Apr 2009 05:46:05 -0700 (PDT)
+Message-ID: <49E5D70B.5030801@gmail.com>
+Date: Wed, 15 Apr 2009 14:46:03 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090409)
 MIME-Version: 1.0
-Received: by 10.142.14.18 with SMTP id 18mr82901wfn.304.1239792792238; Wed, 15 
-	Apr 2009 03:53:12 -0700 (PDT)
-In-Reply-To: <cone.1239745250.835145.3361.1000@toolshiner.phx1.kidfixit.com>
-References: <1239486733.3685.3.camel@fz.local>
-	<1239623075.3747.16.camel@fz.local>
-	<7abf96460904140121v309ae45dj9ee782221b3c2a77@mail.gmail.com>
-	<cone.1239745250.835145.3361.1000@toolshiner.phx1.kidfixit.com>
-Date: Wed, 15 Apr 2009 20:53:12 +1000
-Message-ID: <7abf96460904150353r32092614l9324f63690b0c555@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+References: <49C63395.9090304@gmail.com>	<200904012252.26655.okuji@enbug.org>	<20090401141932.GA28777@thorin>	<200904012342.22787.okuji@enbug.org>	<49D38446.6030302@gmail.com>
+	<49D38692.9080201@nic.fi> <49D38C4C.4000407@gmail.com>
+	<49D8CBF7.2000705@gmail.com>
+In-Reply-To: <49D8CBF7.2000705@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] remove BSD partition number from
-	install_drive/grub_drive in grub-install
+Subject: Re: Move loader.c out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,38 +62,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 10:53:19 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 12:46:15 -0000
 
-Hello
-
-Great, thanks.
-
-On Wed, Apr 15, 2009 at 7:40 AM, Joey Korkames <joey+lists@kidfixit.com> wrote:
-> You can checkout the code via:
-> svn co svn://svn.savannah.gnu.org/grub/trunk/grub2
-> Then use the autocompile.sh script that was posted earlier to make builds of
-> grub2 or you can wait for the nightly autobuilder to be set-up and just
-> download its results (from wherever they will be announced).
->
-> GRUB2 is not making frequent stable releases yet.
->
-> -joey
->
-> Chip Panarchy writes:
->
->> Awesome.
+Commited
+phcoder wrote:
+> On the IRC Yoshinori K. Okuji agreed that this move can be useful in 
+> cases like lvm+raid and luks. Any further oppositions?
+> phcoder wrote:
+>> I was thinking about something more finished like the possibility of 
+>> handling multiple preboot and to undo the operations in case of failed 
+>> or returned boot. Potentially it could be moved to a separate module 
+>> but it results in a reverse dependency and somewhat ugly code
+>> Vesa Jääskeläinen wrote:
+>>> phcoder wrote:
+>>>> This usage case isn't the main target case. If you embed the loader
+>>>> (which tend to be quite big) then you already have an overhead from
+>>>> loader module. Why are you so concerned with overhead of boot.mod?
+>>>> But on the other hand this forces all the people in other cases to have
+>>>> boot code in core.img. I want to add preboot hooks and don't want
+>>>> increment size of kernel. multiboot.mod currently increases the size by
+>>>> around 11KB. And my patch doesn't restrict you from putting loader in
+>>>> core.img in any way
+>>>
+>>> Even if you add the preboot hooks there, it should only cause size
+>>> affect in couple of bytes for uncompressed image.
+>>>
+>>> Like in following "sketch":
+>>>
+>>> ...
+>>>
+>>> preboot_handler_address: dd 0
+>>>
+>>> ...
+>>>
+>>> cmp [preboot_handler_address], 0
+>>>
+>>> je no_preboot_handler
+>>>
+>>> call [preboot_handler_address]
+>>>
+>>> no_preboot_handler:
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
 >>
->> BTW: How do these update to GRUB2 work, I mean to the patches, once
->> proven automatically get integrated into GRUB2 (and released to the
->> official website)?
 >>
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 
+> 
+
+
+-- 
+
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
