@@ -1,55 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lu8iP-0004qf-LW
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 13:16:01 -0400
+	id 1LuBiT-0006Qb-N0
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2009 16:28:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lu8iN-0004pn-5i
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 13:15:59 -0400
+	id 1LuBiS-0006Q5-Bz
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 16:28:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lu8iI-0004nM-CO
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 13:15:58 -0400
-Received: from [199.232.76.173] (port=34784 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lu8iI-0004nC-4i
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 13:15:54 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:29510)
+	id 1LuBiN-0006O8-8v
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 16:28:15 -0400
+Received: from [199.232.76.173] (port=58141 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuBiN-0006O1-16
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 16:28:11 -0400
+Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65]:52823)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Lu8iH-00062t-Kh
-	for grub-devel@gnu.org; Wed, 15 Apr 2009 13:15:54 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so179tic.10
-	for <grub-devel@gnu.org>; Wed, 15 Apr 2009 10:15:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=5twkoXsGVRhFRN556KqDo8YvFIN5q8raotbS9gUQeOQ=;
-	b=hYZtcGLH2n3IAUxkKzbt1C3U4W8n6t6n+oFF+N3iySnlotCgr1mYWsupWmIpHz+RlK
-	1tkmkaJ46SInYdzL/CvTkobQBhUfgkpXR5Meo2OK9CjHfmnaQbKlR8Fk56REiDaWt9/t
-	D4MYhohpLnfOmtRxNbPnyqmOtIBVqQQc34+yg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=HU1EwXISVSzNfNTYSp/QSNgRDvP8AiMZeEtvK45G8laacSokSDEzYtrbmSNu0cKshK
-	YgNyiu9CcfQtpz/vHYq6BlD/yRzM2fT91VCX+cy37BykTqFfmFO/a6KZwzb0zfJty5rq
-	IrDYDU/Yod5zEC9OiQkYwC3zcnKhBOIbH4Qss=
+	(envelope-from <magicpage91@earthlink.net>) id 1LuBiM-0005BZ-Ns
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 16:28:10 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-kukur.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1LuBhQ-0006LN-UV
+	for grub-devel@gnu.org; Wed, 15 Apr 2009 16:27:13 -0400
+Message-ID: <49E64336.6060309@earthlink.net>
+Date: Wed, 15 Apr 2009 16:27:34 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
-Received: by 10.110.84.3 with SMTP id h3mr396184tib.22.1239815750226; Wed, 15 
-	Apr 2009 10:15:50 -0700 (PDT)
-In-Reply-To: <8D5A091E-984A-435F-9D64-316BB7FF87D9@mac.com>
-References: <fd8d61830903180608l2ad4b32ag8122fbc748c64515@mail.gmail.com>
-	<fd8d61830903180622w622c5892wf92ad2d7de73ad00@mail.gmail.com>
-	<63BFAF74-73DE-4AB9-9243-FB54293863C8@mac.com>
-	<49E45389.8040301@gmail.com>
-	<3DCAF722-1A21-4614-B511-D7DA787F8C39@mac.com>
-	<ca0f59980904150824n77e47ca7t184cec684cc34917@mail.gmail.com>
-	<8D5A091E-984A-435F-9D64-316BB7FF87D9@mac.com>
-Date: Thu, 16 Apr 2009 01:15:50 +0800
-Message-ID: <ca0f59980904151015m3df9ccedne1434fd9b184125@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <49D7744B.4040708@googlemail.com>
+	<49D77664.5000409@googlemail.com>	<49D7B682.3050008@earthlink.net>
+	<49D8B875.4090604@googlemail.com>
+In-Reply-To: <49D8B875.4090604@googlemail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: multiboot module in grub2 --with-platform=efi --target=i386 - 
-	TestingOnXserve
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4816e8eb3a41b46def1fdc6230d56aa7ed32896555ed3a2240350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: Grub2 svn2059
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,85 +47,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2009 17:15:59 -0000
+X-List-Received-Date: Wed, 15 Apr 2009 20:28:16 -0000
 
-Hi,
+Andreas Born wrote:
+> BandiPat schrieb:
+>> Thanks Andreas, I just figured that out as well when testing on 
+>> another machine just now.  If you still have the file I sent you for 
+>> svn2059, would you mind testing it on your machine as well.  I'm 
+>> tempted to send you the svn2059 or 2065 to compile on your current 
+>> machine, to see if it behaves differently than the one I built.  Be 
+>> prepared though, as I'm sure you'll need to re-install svn2031 back 
+>> after 2059 fails to boot. Keep your LiveCD available to reboot!  :-)
+> I tested the svn2059-60.1 build on my current Zenwalk installation. It 
+> would boot here, but I have it installed to superblock of my ext3 
+> partition, so that might be the difference. Therefore I installed grub2 
+> to the MBR, but like that it would work too.
+> But I noticed two other problems:
+> 
+>    * If I drop to console with 'c' from the menu and then reload the
+>      menu with 'configfile (hd0,3)/boot/grub/grub.cfg', 'prefix' is
+>      unset and I can't boot. If I drop then back to console I can set
+>      'prefix' properly to '(hd0,3)/boot/grub' and boot from console,
+>      but configfile won't work.
+>    * With the 'linux' loader as opposed to the 'linux16' loader, I
+>      would always get a verbose splash, although I force a silent one
+>      with 'splash=silent'. My assumption was that the kernel parameters
+>      are ignored at all, but passing a wrong root resulted in a error.
+>      So either only 'splash=silent' is ignored or its something
+>      completely different. I think the problem is related to the one
+>      described in "New linux loader doesn't like vga=1".
+> 
+> 
+> Andreas
+_______________________________________________
 
-On Thu, Apr 16, 2009 at 12:23 AM, Drew Rosen <drewsta@mac.com> wrote:
-> Thanks Bean. Totally appreciate your help with this.
->
-> I'm not familiar with the x86_64 support, and these notes were created 6
-> months ago, but I thought they would be a good place to start... Don't
-> hesitate to remove anything you think is misleading. I'm going to try to
-> update it with better info as soon as possible.
->
+Don't know if anyone is still interested in this problem or not, but I 
+believe I have found the problem, as I have svn2070 working now on all 4 
+of my machines.  What I found.  Upon testing on my main machine, I found 
+during my investigations, that it didn't seem that the newer Grub2 was 
+overwriting the info in the MBR.  My drive had the system on hd0,1, but 
+listing the root set at the rescue prompt showed hd0,2 for some reason, 
+which was from a previous setup.  I manually cleared out the MBR, 
+installed the newer version, from svn2031 that had been working, then 
+ran grub-install again.  To my delight, it worked without problems, 
+after rebooting!
 
-Oh never mind, it would be nice if you can get it working, then there
-is another efi platform supported by grub2.
+Since I normally get weekly svn files to test, I wondered if doing 
+grub-install so often caused this breakdown in overwriting the MBR?  I 
+have tested this fix on 4 different machines now and after clearing out 
+the MBR, grub-install works correctly.  So my question to you guys is 
+this:  is this a bug in Grub2 that causes it not to overwrite the MBR 
+with new info or something else?
 
-> Also, please be clear, we are not talking about Xserver. I'm trying to run
-> 64 Bit Linux on an Apple MacIntel Xserve.
->
-> The systems I have are 2 x 2.66 Dual-Core Intel Xeon.
->
+I also concur with Andreas above about the "vga" problem, which I've 
+noticed you guys discussing often here.  Presently if I use 
+splash=silent vga=794, the splash will not show.  I get the correct 
+resolution set, but still see the scrolling text.  From the emails I've 
+read here, this problem still seems to be present in the latest svn?  Is 
+there something extra that ./configure needs now to make this work 
+correctly?
 
-I don't know they're different, but I guess the efi firmware is more
-or less the same.
-
-> Thanks!
->
->
->
-> On Apr 15, 2009, at 8:24 AM, Bean wrote:
->
->> Hi,
->>
->> From the wiki page you put up, you're obvious not familiar with
->> grub2's efi support. x86_64-efi have been in grub2 for a long time,
->> you just need to know how to build it, take a look at this page:
->>
->> http://grub.enbug.org/TestingOnMacbook
->>
->> Also, you can check out this post at ubuntu forum:
->>
->> http://ubuntuforums.org/showthread.php?t=995704
->>
->> D4T have successfully booted both 32-bit and 64-bit linux with Xserver
->> 1.1 and 1.2.
->>
->> BTW, please don't put anything you're not sure of to the wiki page,
->> it's misleading for other users.
->>
->> On Wed, Apr 15, 2009 at 9:58 PM, Drew Rosen <drewsta@mac.com> wrote:
->>>
->>> We're interested, I've got 30 Xserves that will be paper weights pretty
->>> soon
->>> if we don't get a 64 bit linux OS on them... rendering for 3d fx in
->>> movies.
->>>
->>> I'll try to start a http://grub.enbug.org/TestingOnXserve page shortly to
->>> combine all the info we've gathered so far.
->>
->> --
->> Bean
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
-
--- 
-Bean
+Thanks,
+Pat
 
 
