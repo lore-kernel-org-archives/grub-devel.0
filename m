@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LuRRd-0007uJ-QI
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2009 09:15:57 -0400
+	id 1LuTmR-0006Xy-GL
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2009 11:45:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LuRRb-0007tB-Qx
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 09:15:55 -0400
+	id 1LuTmP-0006WJ-8L
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 11:45:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LuRRX-0007sN-Mt
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 09:15:55 -0400
-Received: from [199.232.76.173] (port=53556 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LuRRX-0007sB-Be
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 09:15:51 -0400
-Received: from fk-out-0910.google.com ([209.85.128.189]:51277)
+	id 1LuTmK-0006VA-Qm
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 11:45:32 -0400
+Received: from [199.232.76.173] (port=49960 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuTmK-0006V7-Kf
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 11:45:28 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:35214)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LuRRW-0000ek-Ls
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 09:15:51 -0400
-Received: by fk-out-0910.google.com with SMTP id z23so178599fkz.10
-	for <grub-devel@gnu.org>; Thu, 16 Apr 2009 06:15:47 -0700 (PDT)
+	(envelope-from <bakshi12@gmail.com>) id 1LuTmK-0000Gl-4n
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 11:45:28 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so299232tic.10
+	for <grub-devel@gnu.org>; Thu, 16 Apr 2009 08:45:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=IxOFRZvHUkEvi0H2mA82+ABzwfNhCAvqJ3Mdv57tbk4=;
-	b=Eo7lu/isafS7EB+0OvA8FgbeqTZ3SPOUkGB8INlNlpCiOw7avJIi2NzhPvQicFeY0T
-	3ylZK5qLNUWbvfme+20PLkauVaujZQEDnBX+fieUzxIGRnofBRN5TQOUEBNT1wboBv2v
-	GTn8F0MKlyRwzmIG1URamx1BqK9U/+Gbi1G8M=
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
+	:content-type:content-transfer-encoding;
+	bh=zvKS3j/1R5FhMfB17Yhgn9Xp0ve/hfZ4H0RMLhvgc/g=;
+	b=XYzRjktCa6kjXVVUCj4LeboGVoHYevu6eoeZ5qy/SdG6VzNpFN2Rnwxjjvx0jiPGh5
+	tj/p10eBbRXBba+OG6TxYdvWx8ddZQSegEbqVXCvwAeugIxVK1EIUG0UzkT5ywENLm2b
+	P33ESUhpfO5B130LazdQ9ML3ybQ/aWwA+DC00=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=J4WJ2DVFu3cx83IlN0aGUPf52K52NegjWFHdfSvB0dtaocmnPSYyVXwrNS9EGIRraD
-	qZjAxUs6uCt1Pi1jkVpoPOT3mhzLAr4WVA3ce2djJpy3pfAMDnNNhstf9I/PcrbLYn/q
-	AzgTI8uldp9z94IgrzuAsf39De0GSWwCm2X7s=
-Received: by 10.103.160.9 with SMTP id m9mr747259muo.96.1239887747787;
-	Thu, 16 Apr 2009 06:15:47 -0700 (PDT)
-Received: from ?192.168.1.100? (213-190.203-62.cust.bluewin.ch
-	[62.203.190.213])
-	by mx.google.com with ESMTPS id y6sm2474253mug.25.2009.04.16.06.15.46
-	(version=SSLv3 cipher=RC4-MD5); Thu, 16 Apr 2009 06:15:46 -0700 (PDT)
-Message-ID: <49E72F81.5000808@gmail.com>
-Date: Thu, 16 Apr 2009 15:15:45 +0200
-From: phcoder <phcoder@gmail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090409)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49955BD7.2070206@gmail.com>
-	<200904111907.08977.okuji@enbug.org>	<49E0B331.4010305@gmail.com>
-	<200904150055.36476.okuji@enbug.org>
-In-Reply-To: <200904150055.36476.okuji@enbug.org>
-Content-Type: multipart/mixed; boundary="------------060402070008080204010701"
+	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=TAjozICnliUaHK4Nakv4PtoodkP4E0AFnIcyFFGGoB4WU1dAVMc5glF4BgBdwCnaw2
+	ZhTH9a4bRTZbEFy4wqtcX97wzxQT1AJoR9FMvm4GhwIsMQPJbR6a2yOful8jBr/WyXiF
+	AC03PeZFi0+iHXQQqnQ6r+VmKmfwU56J9H1mg=
+Received: by 10.110.3.15 with SMTP id 15mr1691645tic.0.1239896725003;
+	Thu, 16 Apr 2009 08:45:25 -0700 (PDT)
+Received: from debian ([115.187.40.188])
+	by mx.google.com with ESMTPS id d4sm873525tib.28.2009.04.16.08.45.21
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 16 Apr 2009 08:45:23 -0700 (PDT)
+Date: Thu, 16 Apr 2009 21:12:05 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
+To: grub-devel@gnu.org
+Message-ID: <20090416211205.7b715cf8@debian>
+In-Reply-To: <49E60A77.7030800@gmail.com>
+References: <20090415185854.25415b00@debian>
+	<49E60A77.7030800@gmail.com>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Test command
+Subject: Re: truecrypt support in grub ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,458 +61,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2009 13:15:56 -0000
+X-List-Received-Date: Thu, 16 Apr 2009 15:45:33 -0000
 
-This is a multi-part message in MIME format.
---------------060402070008080204010701
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+On Wed, 15 Apr 2009 18:25:27 +0200
+phcoder <phcoder@gmail.com> wrote:
 
-> BTW, I think you can simplify test_parse. For example, you write "if (*argn + 
-> 2 < argc ...)" many times, but it should be possible to test this condition 
-> only once per loop.
-Optimised. Perhaps compiler optimised this anyway but it made code more 
-readable
+> Michael Gorven has already implemented LUKS support for grub2. 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+really nice to know. But does it still required /boot partition as un-encrypted ?
+
+
+>Using 
+> truecrypt with linux partitions is a bad idea - this encryption isn't 
+> native to it in any way and also truecrypt is under GPL-incompatible 
+> licence which means it's unlikely to be incorporated to grub (you
+> need to figure out the on-disk layout of truecrypt and then
+> reimplement it from scratch (but you can reuse ciphers from luks
+> implementation)). If all you want is boot windows installed on
+> truecrypt partition then the best way is to chainload truecrypt
+> booter. I haven't yet looked in it myself but it seems that truecrypt
+> booter uses mbr gap too which conflicts with grub. However it can be
+> workarounded by dumping contents of mbr gap created by truecrypt and
+> replicating the action of tc-mbr (can't be difficult)
+
+eagerly waiting to see that grub2 support that 
+
+Thanks
+
+> J. Bakshi wrote:
+> > Hello list,
+> > 
+> > GRUB2 is a robust boot loader. Is it possible to have truecrypt
+> > encryption support dirctly in GRUB2 ? Then we can have truecrypt
+> > encrypted partition with linux installed and GRUB2 just decrypt it
+> > and load the kernel. 
+> > 
+> > Thanks
+> > 
+> > 
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
 > 
-> Regards,
-> Okuji
 > 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
--- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
-
---------------060402070008080204010701
-Content-Type: text/x-diff;
- name="test.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="test.diff"
-
-diff --git a/commands/test.c b/commands/test.c
-index a9c8281..8a15d39 100644
---- a/commands/test.c
-+++ b/commands/test.c
-@@ -21,33 +21,390 @@
- #include <grub/misc.h>
- #include <grub/mm.h>
- #include <grub/env.h>
-+#include <grub/fs.h>
-+#include <grub/device.h>
-+#include <grub/file.h>
- #include <grub/command.h>
- 
-+/* A simple implementation for signed numbers. */
-+static int
-+grub_strtosl (char *arg, char **end, int base)
-+{
-+  if (arg[0] == '-')
-+    return -grub_strtoul (arg + 1, end, base);
-+  return grub_strtoul (arg, end, base);
-+}
-+
-+/* Parse a test expression startion from *argn. */
-+static int
-+test_parse (char **args, int *argn, int argc)
-+{
-+  int ret = 0, discard = 0, invert = 0;
-+  int file_exists;
-+  struct grub_dirhook_info file_info;
-+
-+  auto void update_val (int val);
-+  auto void get_fileinfo (char *pathname);
-+
-+  /* Take care of discarding and inverting. */
-+  void update_val (int val)
-+  {
-+    if (! discard)
-+      ret = invert ? ! val : val;
-+    invert = discard = 0;
-+  }
-+
-+  /* Check if file exists and fetch its information. */
-+  void get_fileinfo (char *pathname)
-+  {
-+    char *filename, *path;
-+    char *device_name;
-+    grub_fs_t fs;
-+    grub_device_t dev;
-+
-+    /* A hook for iterating directories. */
-+    auto int find_file (const char *cur_filename, 
-+			struct grub_dirhook_info info);
-+    int find_file (const char *cur_filename, struct grub_dirhook_info info)
-+    {
-+      if ((info.case_insensitive ? grub_strcasecmp (cur_filename, filename)
-+	   : grub_strcmp (cur_filename, filename)) == 0)
-+	{
-+	  file_info = info;
-+	  file_exists = 1;
-+	  return 1;
-+	}
-+      return 0;
-+    }
-+    
-+    file_exists = 0;
-+    device_name = grub_file_get_device_name (pathname);
-+    dev = grub_device_open (device_name);
-+    if (! dev)
-+      {
-+	grub_free (device_name);
-+	return;
-+      }
-+
-+    fs = grub_fs_probe (dev);
-+    path = grub_strchr (pathname, ')');
-+    if (! path)
-+      path = pathname;
-+    else
-+      path++;
-+    
-+    /* Remove trailing '/'. */
-+    while (*pathname && pathname[grub_strlen (pathname) - 1] == '/')
-+      pathname[grub_strlen (pathname) - 1] = 0;
-+
-+    /* Split into path and filename. */
-+    filename = grub_strrchr (pathname, '/');
-+    if (! filename)
-+      {
-+	path = grub_strdup ("/");
-+	filename = pathname;
-+      }
-+    else
-+      {
-+	filename++;
-+	path = grub_strdup (pathname);
-+	path[filename - pathname] = 0;
-+      }
-+
-+    /* It's the whole device. */
-+    if (! *pathname)
-+      {
-+	file_exists = 1;
-+	grub_memset (&file_info, 0, sizeof (file_info));
-+	/* Root is always a directory. */
-+	file_info.dir = 1;
-+
-+	/* Fetch writing time. */
-+	file_info.mtimeset = 0;
-+	if (fs->mtime)
-+	  {
-+	    if (! fs->mtime (dev, &file_info.mtime))
-+	      file_info.mtimeset = 1;
-+	    grub_errno = GRUB_ERR_NONE;
-+	  }
-+      }
-+    else
-+      (fs->dir) (dev, path, find_file);
-+
-+    grub_device_close (dev); 
-+    grub_free (path);
-+    grub_free (device_name);
-+  }
-+
-+  /* Here we have the real parsing. */
-+  while (*argn < argc)
-+    {
-+      /* First try 3 argument tests. */
-+      if (*argn + 2 < argc)
-+	{
-+	  /* String tests. */
-+	  if (grub_strcmp (args[*argn + 1], "=") == 0
-+	      || grub_strcmp (args[*argn + 1], "==") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) == 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  if (grub_strcmp (args[*argn + 1], "!=") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) != 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  /* GRUB extension: lexicographical sorting. */
-+	  if (grub_strcmp (args[*argn + 1], "<") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) < 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], "<=") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) <= 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], ">") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) > 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], ">=") == 0)
-+	    {
-+	      update_val (grub_strcmp (args[*argn], args[*argn + 2]) >= 0);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  /* Number tests. */
-+	  if (grub_strcmp (args[*argn + 1], "-eq") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+			  == grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  if (grub_strcmp (args[*argn + 1], "-ge") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+			  >= grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], "-gt") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+			  > grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  if (grub_strcmp (args[*argn + 1], "-le") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+		      <= grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], "-lt") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+			  < grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn + 1], "-ne") == 0)
-+	    {
-+	      update_val (grub_strtosl (args[*argn], 0, 0) 
-+			  != grub_strtosl (args[*argn + 2], 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  /* GRUB extension: compare numbers skipping prefixes. 
-+	     Useful for comparing versions. E.g. vmlinuz-2 -plt vmlinuz-11. */
-+	  if (grub_strcmp (args[*argn + 1], "-pgt") == 0
-+	      || grub_strcmp (args[*argn + 1], "-plt") == 0)
-+	    {
-+	      int i;
-+	      /* Skip common prefix. */
-+	      for (i = 0; args[*argn][i] == args[*argn + 2][i] 
-+		     && args[*argn][i]; i++);
-+	      
-+	      /* Go the digits back. */
-+	      i--;
-+	      while (grub_isdigit (args[*argn][i]) && i > 0)
-+		i--;
-+	      i++;
-+	      
-+	      if (grub_strcmp (args[*argn + 1], "-pgt") == 0)
-+		update_val (grub_strtoul (args[*argn] + i, 0, 0) 
-+			    > grub_strtoul (args[*argn + 2] + i, 0, 0));
-+	      else
-+		update_val (grub_strtoul (args[*argn] + i, 0, 0) 
-+			    < grub_strtoul (args[*argn + 2] + i, 0, 0));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+	  /* -nt and -ot tests. GRUB extension: when doing -?t<bias> bias 
-+	     will be added to the first mtime. */
-+	  if (grub_memcmp (args[*argn + 1], "-nt", 3) == 0
-+	      || grub_memcmp (args[*argn + 1], "-ot", 3) == 0)
-+	    {
-+	      struct grub_dirhook_info file1;
-+	      int file1exists;
-+	      int bias = 0;
-+	      
-+	      /* Fetch fileinfo. */
-+	      get_fileinfo (args[*argn]);
-+	      file1 = file_info;
-+	      file1exists = file_exists;
-+	      get_fileinfo (args[*argn + 2]);
-+	      
-+	      if (args[*argn + 1][3])
-+		bias = grub_strtosl (args[*argn + 1] + 3, 0, 0);
-+	      
-+	      if (grub_memcmp (args[*argn + 1], "-nt", 3) == 0)
-+		update_val ((file1exists && ! file_exists)
-+			    || (file1.mtimeset && file_info.mtimeset
-+				&& file1.mtime + bias > file_info.mtime));
-+	      else
-+		update_val ((! file1exists && file_exists)
-+			    || (file1.mtimeset && file_info.mtimeset
-+				&& file1.mtime + bias < file_info.mtime));
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+	}
-+
-+      /* Two-argument tests. */
-+      if (*argn + 1 < argc)
-+	{
-+	  /* File tests. */
-+	  if (grub_strcmp (args[*argn], "-d") == 0)
-+	    {
-+	      get_fileinfo (args[*argn + 1]);
-+	      update_val (file_exists && file_info.dir);
-+	      (*argn) += 2;
-+	      return ret;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn], "-e") == 0)
-+	    {
-+	      get_fileinfo (args[*argn + 1]);
-+	      update_val (file_exists);
-+	      (*argn) += 2;
-+	      return ret;
-+	    }
-+
-+	  if (grub_strcmp (args[*argn], "-f") == 0)
-+	    {
-+	      get_fileinfo (args[*argn + 1]);
-+	      /* FIXME: check for other types. */
-+	      update_val (file_exists && ! file_info.dir);
-+	      (*argn) += 2;
-+	      return ret;
-+	    }
-+	  
-+	  if (grub_strcmp (args[*argn], "-s") == 0)
-+	    {
-+	      grub_file_t file;
-+	      file = grub_file_open (args[*argn + 1]);
-+	      update_val (file && (grub_file_size (file) != 0));
-+	      if (file)
-+		grub_file_close (file);
-+	      grub_errno = GRUB_ERR_NONE;
-+	      (*argn) += 2;
-+	      return ret;
-+	    }
-+	  
-+	  /* String tests. */
-+	  if (grub_strcmp (args[*argn], "-n") == 0)
-+	    {
-+	      update_val (args[*argn + 1][0]);
-+	      
-+	      (*argn) += 2;
-+	      continue;
-+	    }
-+	  if (grub_strcmp (args[*argn], "-z") == 0)
-+	    {
-+	      update_val (! args[*argn + 1][0]);
-+	      (*argn) += 2;
-+	      continue;
-+	    }
-+	}
-+
-+      /* Special modifiers. */
-+      
-+      /* End of expression. return to parent. */
-+      if (grub_strcmp (args[*argn], ")") == 0)
-+	{
-+	  (*argn)++;
-+	  return ret;
-+	}
-+      /* Recursively invoke if parenthesis. */
-+      if (grub_strcmp (args[*argn], "(") == 0)
-+	{
-+	  (*argn)++;
-+	  update_val (test_parse (args, argn, argc));
-+	  continue;
-+	}
-+      
-+      if (grub_strcmp (args[*argn], "!") == 0)
-+	{
-+	  invert = ! invert;
-+	  (*argn)++;
-+	  continue;
-+	}
-+      if (grub_strcmp (args[*argn], "-a") == 0)
-+	{
-+	  /* If current value is 0 second value is to be discarded. */
-+	  discard = ! ret;
-+	  (*argn)++;
-+	  continue;
-+	}
-+      if (grub_strcmp (args[*argn], "-o") == 0)
-+	{
-+	  /* If current value is 1 second value is to be discarded. */
-+	  discard = ret;
-+	  (*argn)++;
-+	  continue;
-+	}
-+
-+      /* No test found. Interpret if as just a string. */
-+      update_val (args[*argn][0]);
-+      (*argn)++;
-+    }
-+  return ret;
-+}
-+
- static grub_err_t
- grub_cmd_test (grub_command_t cmd __attribute__ ((unused)),
- 	       int argc, char **args)
- {
--  char *eq;
--  char *eqis;
--
--  /* XXX: No fancy expression evaluation yet.  */
--  
--  if (argc == 0)
--    return 0;
--  
--  eq = grub_strdup (args[0]);
--  eqis = grub_strchr (eq, '=');
--  if (! eqis)
--    return 0;
--
--  *eqis = '\0';
--  eqis++;
--  /* Check an expression in the form `A=B'.  */
--  if (grub_strcmp (eq, eqis))
--    grub_error (GRUB_ERR_TEST_FAILURE, "false");
--  grub_free (eq);
--
--  return grub_errno;
-+  int argn = 0;
-+
-+  if (argc >= 1 && grub_strcmp (args[argc - 1], "]") == 0)
-+    argc--;
-+
-+  return test_parse (args, &argn, argc) ? GRUB_ERR_NONE 
-+    : grub_error (GRUB_ERR_TEST_FAILURE, "false");
- }
- 
- static grub_command_t cmd_1, cmd_2;
-
---------------060402070008080204010701--
 
 
