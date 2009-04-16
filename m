@@ -1,51 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LuVFx-0003g1-Bf
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2009 13:20:09 -0400
+	id 1LuWGo-0001B1-84
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2009 14:25:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LuVFu-0003cC-Sq
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 13:20:06 -0400
+	id 1LuWGm-0001Ac-NJ
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 14:25:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LuVFt-0003bS-0m
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 13:20:06 -0400
-Received: from [199.232.76.173] (port=54352 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LuVFs-0003bP-SO
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 13:20:04 -0400
-Received: from mammon.mene.za.net ([78.46.253.195]:49824 helo=mail.mene.za.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <michael@gorven.za.net>) id 1LuVFs-0000kt-F7
-	for grub-devel@gnu.org; Thu, 16 Apr 2009 13:20:04 -0400
-Received: from mail.mene.za.net (localhost [127.0.0.1])
-	by mail.mene.za.net (Postfix) with ESMTP id E965233A5E7
-	for <grub-devel@gnu.org>; Thu, 16 Apr 2009 17:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
-	:subject:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; s=alpha; bh=jTQq2DqeqJ/ID
-	ne64Kjn35aigyI=; b=UbNNatDt2kQPVLQQpu23KlPgm42iGnsSrjYdbV+cdNnyY
-	tMzrw4y4c06V76br9qMpN8MdpVQd1/ITi2mGycq38t8+VgcdH0Uz7hSPqnzY/762
-	o5UcgjuA/NPl1HzdrZSoXO9YqoLLVY+6wmNsijtPV8XL9twDIzlsUIgI/2F3H0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
-	:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; q=dns; s=alpha; b=dBSYmN3
-	Dm1TukzljKlIuyNz1A0M0eRqCtsNj9aWibF4Cbdcb+ZQI7CnaxGWhchxjis+TlAN
-	0ePlqwkDoYAHIOfpjelvsWhv5Y4sLDQrBHUjkgpVqFMJxFFVft15HrSdpQBHKhnW
-	oO4HDUVaxCHRmGg+N1t5fU8sFROzhf3o1wfU=
-Received: from molech (bengueladev.com [196.33.159.117])
-	by mail.mene.za.net (Postfix) with ESMTPSA id C7C6133A5AC
-	for <grub-devel@gnu.org>; Thu, 16 Apr 2009 17:19:57 +0000 (UTC)
-From: Michael Gorven <michael@gorven.za.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 16 Apr 2009 19:19:47 +0200
-User-Agent: KMail/1.9.10
-References: <20090415185854.25415b00@debian> <20090416211205.7b715cf8@debian>
-	<49E75C75.40706@gmail.com>
-In-Reply-To: <49E75C75.40706@gmail.com>
+	id 1LuWGi-0001A1-0l
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 14:25:04 -0400
+Received: from [199.232.76.173] (port=49473 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuWGh-00019y-R3
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 14:24:59 -0400
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:37972)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1LuWGh-0005ye-BF
+	for grub-devel@gnu.org; Thu, 16 Apr 2009 14:24:59 -0400
+Received: by bwz11 with SMTP id 11so584613bwz.42
+	for <grub-devel@gnu.org>; Thu, 16 Apr 2009 11:24:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=Fzy3mOl/q1BXYlnoeB0nRDNekuVJVZ9EP3DKgVr5W64=;
+	b=Jj/2JSopQpRkHeeVADqeHL6vaG3VghR8itQl4YadzbaE+Iq0SKsPXpSOcaeO5X2voF
+	qai74ZNNn4r/dwoBC4y/sx16ffesytl8SQNlKDMy5NZrfhK3U5d8UUx7snVYRIJgT1fi
+	en4XOazSAUvHtVUvkSvnBlFzAOi1e5Z/7oOto=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=hkObzf5dGucxnu1JGlJFwZN7X+edsjA/4GtM48alEsi+ODjPu0tEnZvPJhOwKwd6de
+	rTRO2wDZQP65k2EK700clsvsW0h/dc1rX9Sx7297AnObi1DymkT5PTsTB6K4lVt6C0Us
+	K5nJ+lBYMYqBJ5WCYtzfFNVCJkN6AtpLakJkM=
+Received: by 10.103.214.13 with SMTP id r13mr897271muq.37.1239906298330;
+	Thu, 16 Apr 2009 11:24:58 -0700 (PDT)
+Received: from ?192.168.1.100? (213-190.203-62.cust.bluewin.ch
+	[62.203.190.213])
+	by mx.google.com with ESMTPS id e8sm3233468muf.18.2009.04.16.11.24.57
+	(version=SSLv3 cipher=RC4-MD5); Thu, 16 Apr 2009 11:24:58 -0700 (PDT)
+Message-ID: <49E777F7.5080805@gmail.com>
+Date: Thu, 16 Apr 2009 20:24:55 +0200
+From: phcoder <phcoder@gmail.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090409)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart4635475.GGDEVyuALN";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090415185854.25415b00@debian>
+	<20090416211205.7b715cf8@debian>	<49E75C75.40706@gmail.com>
+	<200904161919.55035.michael@gorven.za.net>
+In-Reply-To: <200904161919.55035.michael@gorven.za.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <200904161919.55035.michael@gorven.za.net>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: truecrypt support in grub ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,45 +62,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2009 17:20:07 -0000
+X-List-Received-Date: Thu, 16 Apr 2009 18:25:04 -0000
 
---nextPart4635475.GGDEVyuALN
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Is there any info about the truecrypt booting process too? This is more 
+important than being able to read truecrypted files because I don't 
+think that anyone wants to boot linux from truecrypt when luks is 
+faster, better integrated and provides similar set of features
+I don't see it on the link you provided. Whirlpool is based on tweaked 
+rijndael which is already a part of your patch. And LRW and xts are used 
+(and recommended) for luks too.
+Michael Gorven wrote:
+> On Thursday 16 April 2009 18:27:33 phcoder wrote:
+>> Why don't you help us with that? Install truecrypt, dump mbr and mbr
+>> gap. Disassemble mbr and send an explanation of what it does in plain
+>> english here
+> 
+> There seems to be a decent specification[1] of the TrueCrypt format on their 
+> website. It would probably need an additional hash (Whirlpool) and cipher 
+> modes (XTS and LRW).
+> 
+> Michael
+> 
+> [1] http://www.truecrypt.org/docs/technical-details
+> 
+> 
+> 
+> ------------------------------------------------------------------------
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-On Thursday 16 April 2009 18:27:33 phcoder wrote:
-> Why don't you help us with that? Install truecrypt, dump mbr and mbr
-> gap. Disassemble mbr and send an explanation of what it does in plain
-> english here
 
-There seems to be a decent specification[1] of the TrueCrypt format on thei=
-r=20
-website. It would probably need an additional hash (Whirlpool) and cipher=20
-modes (XTS and LRW).
+-- 
 
-Michael
-
-[1] http://www.truecrypt.org/docs/technical-details
-
-=2D-=20
-http://michael.gorven.za.net
-PGP Key ID 6612FE85
-S/MIME Key ID AAF09E0E
-
---nextPart4635475.GGDEVyuALN
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBJ52i6O9SWvWYS/oURAhKEAJ9lfB7O79XDWhxo8ReR8VcZtLM4xACgpKjH
-KyP5vD67p0PJJ1dU3s+u9PA=
-=ne/j
------END PGP SIGNATURE-----
-
---nextPart4635475.GGDEVyuALN--
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
