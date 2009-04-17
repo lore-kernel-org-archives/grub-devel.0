@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Luw3j-0000cz-QE
-	for mharc-grub-devel@gnu.org; Fri, 17 Apr 2009 17:57:19 -0400
+	id 1LuxEN-0003IQ-Lk
+	for mharc-grub-devel@gnu.org; Fri, 17 Apr 2009 19:12:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Luw3f-0000c3-9Z
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 17:57:15 -0400
+	id 1LuxEM-0003IL-1p
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 19:12:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Luw3a-0000bA-Qr
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 17:57:15 -0400
-Received: from [199.232.76.173] (port=51102 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Luw3a-0000b7-Mg
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 17:57:10 -0400
-Received: from mailout11.t-online.de ([194.25.134.85]:55137)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Luw3a-00089P-1X
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 17:57:10 -0400
-Received: from fwd02.aul.t-online.de by mailout11.sul.t-online.de with smtp 
-	id 1Luw3X-00023O-05; Fri, 17 Apr 2009 23:57:07 +0200
-Received: from [10.3.2.2]
-	(XNaYzgZZrhgM95Qh4lUX2VgnwCF5COluK-yeIYWjK5yXJru6qbvL2E4D+dLTY0pgwn@[217.235.220.245])
-	by fwd02.aul.t-online.de
-	with esmtp id 1Luw3S-1vbivw0; Fri, 17 Apr 2009 23:57:02 +0200
-Message-ID: <49E8FB2E.1080001@t-online.de>
-Date: Fri, 17 Apr 2009 23:57:02 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
+	id 1LuxEG-0003I9-FI
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 19:12:20 -0400
+Received: from [199.232.76.173] (port=38336 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuxEG-0003I6-AX
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 19:12:16 -0400
+Received: from smtp104.vzn.mail.re1.yahoo.com ([69.147.103.191]:44230)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <jpsinthemix@verizon.net>) id 1LuxEF-0002RA-Vf
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 19:12:16 -0400
+Received: (qmail 41817 invoked from network); 17 Apr 2009 23:12:15 -0000
+Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@151.200.143.223 with
+	plain)
+	by smtp104.vzn.mail.re1.yahoo.com with SMTP; 17 Apr 2009 23:12:14 -0000
+X-YMail-OSG: Q6qIbMAVM1mViZ0TFQVVfaruLiDg6Tm_bB7B1CrE2rz3L61FmigW05OE09eD36tX_lOlWOAmVFtYJxFP3PuhxzlgVzWNf.AXc7nhVEYSHeyu9.6ufokeoCOeQyiHE1JKfDv1jPimmToS8M30Az_xYbKUMfek5KJlyzdxFUI0AsHWIbW3xHjNDVlWecPlUFznexLXVb7sNlEJGnnEFKx_vdFlCWkxg33Hk.ENkP5Em7L6nTLuiPX5VvTMikYr_c6WUJduk_m4Szg8KR5psD5wIipCcQybxh61QjpLi1qW_OepIO2l
+X-Yahoo-Newman-Property: ymail-3
+Message-ID: <49E90CCD.90207@verizon.net>
+Date: Fri, 17 Apr 2009 19:12:13 -0400
+From: John Stanley <jpsinthemix@verizon.net>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1239983697.4383.15.camel@mj>
-In-Reply-To: <1239983697.4383.15.camel@mj>
+References: <49E3E0FB.1070907@verizon.net>	<1239694395.3718.5.camel@fz.local>	<49E455B7.5040402@verizon.net>	<49E4518D.1090301@gmail.com>	<49E5A102.40701@verizon.net>	<49E5A394.8050108@gmail.com>
+	<49E5A91C.3000109@verizon.net>	<49E5AA2F.1060305@gmail.com>
+	<1240003243.6449.7.camel@localhost>
+In-Reply-To: <1240003243.6449.7.camel@localhost>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: XNaYzgZZrhgM95Qh4lUX2VgnwCF5COluK-yeIYWjK5yXJru6qbvL2E4D+dLTY0pgwn
-X-TOI-MSGID: 557237ed-01e9-442c-bd62-1002677e220d
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Eliminating nested functions
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,40 +46,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Apr 2009 21:57:15 -0000
+X-List-Received-Date: Fri, 17 Apr 2009 23:12:22 -0000
 
-Pavel Roskin wrote:
-> I suggest that we eliminate all nested functions.  The reasons are:
+Hi Javier and all,
+I could probably have a version of the drivemap completed this weekend 
+as well, but since I've basically simply adapted your drivempa.patch.8 
+to r2106, with little change, I'd be more comfortable going with your 
+new patch since you know the code much better.
+
+In addition, in the last several days,  have started leaning away from 
+it altogether -- because of the use  of an int13 intercept TSR. When I 
+started looking at the drivemap patch about a week ago, I assumed it 
+simply did some sort of bios (internal) table swapping only. I'm not 
+really comfortable with the int13 handler redirect. I worry about 
+(possibly rare) problems downstream while running Windows. On the other 
+hand, I know it "does work," as I and many others have been using map 
+with grub-legasy for several years now. Nevertheless, I'm now a bit 
+apprehensive.
+
+For me, for the time-being, as my laptops are all Thinkpads, which have 
+bios supplied "boot device table"  functionality (via f12 on poweron), I 
+can live without drivemap for those occasions when I need to come down 
+from the hilltop to work on Windows.
+
+What I'd like to do with drivemap, is to do boot device swapping by 
+changing in the bios which device is to be treated as the "first" boot 
+device, which is the second, etc. I know this is doable in principle, 
+but it may not be practical, or wise-- I'm not sure.  It would also have 
+to be done in a way which does not "pull the rug out on grub" insofar as 
+boot device enumeration is concerned.
+ 
+
+Javier Martín wrote:
+> Hello there. I am the original author of the drivemap command. I was
+> told by a friend that it was being discussed again on the GRUB list, so
+> I came back and examined the two new enabling functionalities, preboot
+> hooks and mmap. I've adapted drivemap to use them both, and I'm
+> polishing some rough edges. I might send a new version of the patch this
+> weekend. Should people, however, prefer John's version, I'd be glad to
+> assist.
 >
-> 1) They make the code less readable, as they make the parent functions
-> longer.
->
-> 2) They have problems with some popular compilers, as recent as gcc-4.0
-> when regparm(3) is used.
->
-> 3) We failed to implement a reliable test for such problems.  We are
-> using regparm(1) for all compilers.
->
-> 4) The existing test is one of the obstacles making it impossible to
-> compile without having libc for the target (x86_64->i386 would be really
-> nice), as we need to run the compiled test executable.
->
-> 5) Non-i386 architectures define NESTED_FUNC_ATTR as an empty symbol, so
-> developers on such architectures don't see if they use it correctly.
->
-> 6) NESTED_FUNC_ATTR tends to proliferate to the file scope functions, as
-> it happened with grub_pci_iterate().  It only takes one caller using a
-> nested function to force NESTED_FUNC_ATTR on all functions used as an
-> argument to the same function.
+> El mié, 15-04-2009 a las 11:34 +0200, phcoder escribió:
+>   
+>> Yes it is. Also it's better to use grub_mmap_iterate instead of basing 
+>> the location on 0x413 value. How to do it look at mmap/i386/pc/mmap.c
+>>     
+> The preboot hooks patch works beautifully. However, mmap causes some
+> sort of glitch that makes FreeDOS (one of my three drivemap tests,
+> together with ReactOS and XP) triple-fault. I've been trying to debug it
+> with GDB-over-QEMU, but it is a real PITA. I haven't found any sort of
+> bug in the mmap code, so I'm quite dumbfounded right now. Nevertheless,
+> I'm proceeding to the XP test, which would likely be the most common use
+> case for drivemap.
 >
 >   
-
-7) The grub utils may not run on some 'security hardened' platform which 
-does not allow to enable stack execution.
-
-
--- 
-Christian Franke
-
+> ------------------------------------------------------------------------
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>   
 
 
