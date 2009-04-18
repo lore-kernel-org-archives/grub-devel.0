@@ -1,42 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Luy9U-0002QK-5c
-	for mharc-grub-devel@gnu.org; Fri, 17 Apr 2009 20:11:24 -0400
+	id 1LuywS-00041K-48
+	for mharc-grub-devel@gnu.org; Fri, 17 Apr 2009 21:02:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Luy9S-0002Pj-4M
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 20:11:22 -0400
+	id 1LuywQ-000416-U8
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 21:01:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Luy9N-0002PL-Fb
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 20:11:21 -0400
-Received: from [199.232.76.173] (port=36373 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Luy9N-0002PI-Cb
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 20:11:17 -0400
-Received: from smtp103.vzn.mail.re1.yahoo.com ([69.147.103.190]:41263)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <jpsinthemix@verizon.net>) id 1Luy9N-0004Uw-4A
-	for grub-devel@gnu.org; Fri, 17 Apr 2009 20:11:17 -0400
-Received: (qmail 83828 invoked from network); 18 Apr 2009 00:01:39 -0000
-Received: from unknown (HELO ?192.168.2.5?) (jpsinthemix@151.200.143.223 with
-	plain)
-	by smtp103.vzn.mail.re1.yahoo.com with SMTP; 18 Apr 2009 00:01:39 -0000
-X-Yahoo-Newman-Property: ymail-3
-Message-ID: <49E91862.9090103@verizon.net>
-Date: Fri, 17 Apr 2009 20:01:38 -0400
-From: John Stanley <jpsinthemix@verizon.net>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
-MIME-Version: 1.0
+	id 1LuywK-00040u-Us
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 21:01:57 -0400
+Received: from [199.232.76.173] (port=59515 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LuywK-00040r-Rx
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 21:01:52 -0400
+Received: from fed1rmmtao101.cox.net ([68.230.241.45]:62986)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <joey+lists@kidfixit.com>) id 1LuywK-0003ik-4l
+	for grub-devel@gnu.org; Fri, 17 Apr 2009 21:01:52 -0400
+Received: from fed1rmimpo01.cox.net ([70.169.32.71]) by fed1rmmtao101.cox.net
+	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
+	<20090418010151.HCKX27308.fed1rmmtao101.cox.net@fed1rmimpo01.cox.net>
+	for <grub-devel@gnu.org>; Fri, 17 Apr 2009 21:01:51 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo01.cox.net with bizsmtp
+	id gp1q1b0081Wz6ty03p1qYY; Fri, 17 Apr 2009 21:01:51 -0400
+X-Authority-Analysis: v=1.0 c=1 a=2gE2PFwcAAAA:8 a=Jo9QcJk9abPKO4WV-pYA:9
+	a=Ujd5s_i7iXH_IBvf-pAaKJN9l_QA:4
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 7B6DF806BA72
+	for <grub-devel@gnu.org>; Sat, 18 Apr 2009 01:01:50 +0000 (UTC)
+References: <49E51246.8070606@gmail.com>
+	<cone.1240010570.620934.3361.1000@toolshiner.phx1.kidfixit.com>
+	<d7ead6de0904171640g1175c0aka4146647a0f056b1@mail.gmail.com>
+Message-ID: <cone.1240016510.68173.3361.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49E3E0FB.1070907@verizon.net>
-	<1239694395.3718.5.camel@fz.local>	<49E455B7.5040402@verizon.net>
-	<49E4518D.1090301@gmail.com>	<49E5A102.40701@verizon.net>
-	<49E5A394.8050108@gmail.com>	<49E5A91C.3000109@verizon.net>
-	<49E5AA2F.1060305@gmail.com>	<1240003243.6449.7.camel@localhost>
-	<49E90CCD.90207@verizon.net>
-	<d7ead6de0904171646w5e8f7f0dia8cf80ab1158157b@mail.gmail.com>
-In-Reply-To: <d7ead6de0904171646w5e8f7f0dia8cf80ab1158157b@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: status grub2 port of grub-legasy map command
+Date: Fri, 17 Apr 2009 18:01:50 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: [PATCH] xnu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,124 +55,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Apr 2009 00:11:22 -0000
+X-List-Received-Date: Sat, 18 Apr 2009 01:01:59 -0000
 
+Thanks for the comments. After reading those and peeking around your code, I 
+have a much better config that allos xnu.mod to give proper panic text:
 
-Ok, that sounds good... I feel better about it then. I didn't mean 
-directly modifying bios data, but through doc'd bios ints of course. It 
-been a long, long time since I've looked at (or dealt with) bios code, 
-so I was was simply wondering if boot device naming  could be modified  
-in  a  documented way nowadays-- after all, the functionality has been 
-available in the bios setup in pcs for at least 10 years or so.
+#http://grub.enbug.org/gfxterm 
+loadfont /osstore/STAGE1a/grub2/unifont.pf2 
+set gfxmode="800x600x32" 
+set vbe_mode=0x115 
+terminal_output gfxterm 
 
-Vladimir Serbinenko wrote:
->
->
-> On Sat, Apr 18, 2009 at 1:12 AM, John Stanley <jpsinthemix@verizon.net 
-> <mailto:jpsinthemix@verizon.net>> wrote:
->
->     Hi Javier and all,
->     I could probably have a version of the drivemap completed this
->     weekend as well, but since I've basically simply adapted your
->     drivempa.patch.8 to r2106, with little change, I'd be more
->     comfortable going with your new patch since you know the code much
->     better.
->
->     In addition, in the last several days,  have started leaning away
->     from it altogether -- because of the use  of an int13 intercept
->     TSR. When I started looking at the drivemap patch about a week
->     ago, I assumed it simply did some sort of bios (internal) table
->     swapping only. I'm not really comfort able with the int13 handler
->     redirect. I worry about (possibly rare) problems downstream while
->     running Windows. On the other hand, I know it "does work," as I
->     and many others have been using map with grub-legasy for several
->     years now. Nevertheless, I'm now a bit apprehensive.
->
-> Modifying internal bios tables isn't practicable because they may be 
-> anywhere and in any format. Windows follows the memory map supplied by 
-> int12/int15/bda which says that the ranges used by hook are unusable. 
-> Also even if windows overwrites int13 handle it doesn't matter at all 
-> because windows switches to its own disk drivers after initial start
->
->
->     For me, for the time-being, as my laptops are all Thinkpads, which
->     have bios supplied "boot device table"  functionality (via f12 on
->     poweron), I can live without drivemap for those occasions when I
->     need to come down from the hilltop to work on Windows.
->
->     What I'd like to do with drivemap, is to do boot device swapping
->     by changing in the bios which device is to be treated as the
->     "first" boot device, which is the second, etc. I know this is
->     doable in principle, but it may not be practical, or wise-- I'm
->     not sure. 
->
-> There is no public API to do so. So you need to reverse engineer BIOS 
-> which is impractical to do for every possible mobo.
->
->      It would also have to be done in a way which does not "pull the
->     rug out on grub" insofar as boot device enumeration is concerned.
->
->
->     Javier Martín wrote:
->
->         Hello there. I am the original author of the drivemap command.
->         I was
->         told by a friend that it was being discussed again on the GRUB
->         list, so
->         I came back and examined the two new enabling functionalities,
->         preboot
->         hooks and mmap. I've adapted drivemap to use them both, and I'm
->         polishing some rough edges. I might send a new version of the
->         patch this
->         weekend. Should people, however, prefer John's version, I'd be
->         glad to
->         assist.
->
->         El mié, 15-04-2009 a las 11:34 +0200, phcoder escribió:
->          
->
->             Yes it is. Also it's better to use grub_mmap_iterate
->             instead of basing the location on 0x413 value. How to do
->             it look at mmap/i386/pc/mmap.c
->                
->
->         The preboot hooks patch works beautifully. However, mmap
->         causes some
->         sort of glitch that makes FreeDOS (one of my three drivemap tests,
->         together with ReactOS and XP) triple-fault. I've been trying
->         to debug it
->         with GDB-over-QEMU, but it is a real PITA. I haven't found any
->         sort of
->         bug in the mmap code, so I'm quite dumbfounded right now.
->         Nevertheless,
->         I'm proceeding to the XP test, which would likely be the most
->         common use
->         case for drivemap.
->
->          ------------------------------------------------------------------------
->
->
->
->         _______________________________________________
->         Grub-devel mailing list
->         Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->         http://lists.gnu.org/mailman/listinfo/grub-devel
->          
->
->
->
->     _______________________________________________
->     Grub-devel mailing list
->     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
+thanks
+-joey
+ 
 
 
