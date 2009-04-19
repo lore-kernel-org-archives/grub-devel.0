@@ -1,50 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvQfg-00089u-H8
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 02:38:32 -0400
+	id 1LvSl3-00058q-6S
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 04:52:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvQfe-00089p-Sn
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 02:38:30 -0400
+	id 1LvSl1-00058R-5B
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 04:52:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvQfZ-00085R-8P
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 02:38:29 -0400
-Received: from [199.232.76.173] (port=47303 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvQfZ-00085J-2Q
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 02:38:25 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:62127)
+	id 1LvSl0-00058D-Gh
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 04:52:10 -0400
+Received: from [199.232.76.173] (port=39291 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LvSl0-000589-Bx
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 04:52:10 -0400
+Received: from [74.93.104.97] (port=44903 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LvQfY-0005QD-Bx
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 02:38:24 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so920593tic.10
-	for <grub-devel@gnu.org>; Sat, 18 Apr 2009 23:38:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=WHGcJqC2/BISNHrVwb6SseBbMEFCoQAaDObrbdcNga0=;
-	b=Cz7OVC1BC9cA0Xd4vGfMM3/fQLBNGy/2EHljFLUBihKptenkNYXmNQDoSsiP/XHP4F
-	16ujn02blEhXhPWN0iccSiD8AUN+WHjMlOHFY8ZeXUci/GxYqI9nw4gHxGsZADRh0vwL
-	neu9I+r98ohxboFLuFaT4GjU4TgVu21s4ZxwI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=tRKpEqZYj6qzlcCAiDnIcPqzdG3UBVRTTckRYok3/YcIJQn+TztwNeTrMY32bNEE3P
-	LS8yMKZ9uj+CkbrBiSLoHifZw5avM81eSqzYEIIYji6W+DPxkcXSv1sQaO4AAi27uurB
-	CkwRySUxsKMZMj5b6lFajKFpj/YmYTzRPYw6M=
-MIME-Version: 1.0
-Received: by 10.110.28.15 with SMTP id b15mr4848030tib.4.1240123100228; Sat, 
-	18 Apr 2009 23:38:20 -0700 (PDT)
-In-Reply-To: <1240004288.9057.5.camel@mj>
-References: <1239983697.4383.15.camel@mj>
-	<ca0f59980904171233y55697d2bxe17c2ab9714bf292@mail.gmail.com>
-	<1240004288.9057.5.camel@mj>
-Date: Sun, 19 Apr 2009 14:38:20 +0800
-Message-ID: <ca0f59980904182338i700ba084ld1a1aceec10b5f9@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Eliminating nested functions
+	(envelope-from <davem@davemloft.net>) id 1LvSkz-00041X-RA
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 04:52:10 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id DF50D35C12C
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 01:51:57 -0700 (PDT)
+Date: Sun, 19 Apr 2009 01:51:57 -0700 (PDT)
+Message-Id: <20090419.015157.47061650.davem@davemloft.net>
+To: grub-devel@gnu.org
+From: David Miller <davem@davemloft.net>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH]: Fix sparc64 linux loader command registry.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,58 +39,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2009 06:38:31 -0000
-
-Hi,
-
-Yeah, I agree with you. The conversion will take some effort, but it
-could payoff in the long run. Perhaps we can achieve this in two
-steps:
-
-1, Change nested function definition to accept only one parameter. For
-function with multiple parameters, place them in a structure and pass
-the pointer. This would eliminate NESTED_FUNC_ATTR, as the regparm
-issue won't occur in function with only one parameter.
-
-2. Eliminate nested function. This would be easier after step 1. As we
-now pass parameters in a structure, we can append extra variables at
-the end, and cast it to the required type. Inside the callback
-function, we cast it back to use the extra fields.
-
-On Sat, Apr 18, 2009 at 5:38 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Sat, 2009-04-18 at 03:33 +0800, Bean wrote:
->> Hi,
->>
->> One of the advantage of nested function is to use local variables.
->> Without it, we would need to pass them as global variable, or add
->> custom data pointer in many of the iterate function, which would make
->> the code a lot uglier IMO.
->
-> Indeed, I tried to get rid on nested functions in fs/ext2.c, and it
-> requires more changes than I expected.
->
-> However, my impression is that everything can be written nicely with
-> more effort. =A0Some arguments could be put into the structures we need t=
-o
-> pass, so the number of arguments doesn't increase.
->
-> We should probably try to avoid adding new nested functions in the
-> meantime.
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Sun, 19 Apr 2009 08:52:11 -0000
 
 
+This code needed to be updated to deal with the fact that
+the whole rescue thing is not being used any more.
 
---=20
-Bean
+Committed.
+
+2009-04-19  David S. Miller  <davem@davemloft.net>
+
+	* loader/sparc64/ieee1275/linux.c: Include grub/command.h
+	(grub_rescue_cmd_linux): Rename to...
+	(grub_cmd_linux): and fix prototype.
+	(grub_rescue_cmd_initrd): Rename to...
+	(grub_cmd_initrd): and fix prototype.
+	(cmd_linux, cmd_initrd): New.
+	(GRUB_MOD_INIT(linux)): Use grub_register_command().
+	(GRUB_MOD_FINI(linux): Use grub_unregister_command().
+
+diff --git a/loader/sparc64/ieee1275/linux.c b/loader/sparc64/ieee1275/linux.c
+index 4912b97..4f5b3ce 100644
+--- a/loader/sparc64/ieee1275/linux.c
++++ b/loader/sparc64/ieee1275/linux.c
+@@ -27,6 +27,7 @@
+ #include <grub/ieee1275/ieee1275.h>
+ #include <grub/machine/loader.h>
+ #include <grub/gzio.h>
++#include <grub/command.h>
+ 
+ static grub_dl_t my_mod;
+ 
+@@ -281,8 +282,9 @@ grub_linux_load64 (grub_elf_t elf)
+   return grub_elf64_load (elf, offset_phdr, 0, 0);
+ }
+ 
+-void
+-grub_rescue_cmd_linux (int argc, char *argv[])
++static grub_err_t
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
++		int argc, char *argv[])
+ {
+   grub_file_t file = 0;
+   grub_elf_t elf = 0;
+@@ -360,10 +362,13 @@ out:
+       initrd_addr = 0;
+       loaded = 1;
+     }
++
++  return grub_errno;
+ }
+ 
+-void
+-grub_rescue_cmd_initrd (int argc, char *argv[])
++static grub_err_t
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
++		 int argc, char *argv[])
+ {
+   grub_file_t file = 0;
+   grub_ssize_t size;
+@@ -421,6 +426,8 @@ grub_rescue_cmd_initrd (int argc, char *argv[])
+  fail:
+   if (file)
+     grub_file_close (file);
++
++  return grub_errno;
+ }
+ 
+ static void
+@@ -495,20 +502,22 @@ fetch_translations (void)
+ }
+ 
+ 
++static grub_command_t cmd_linux, cmd_initrd;
++
+ GRUB_MOD_INIT(linux)
+ {
+   determine_phys_base ();
+   fetch_translations ();
+ 
+-  grub_rescue_register_command ("linux", grub_rescue_cmd_linux,
+-				"load a linux kernel");
+-  grub_rescue_register_command ("initrd", grub_rescue_cmd_initrd,
+-				"load an initrd");
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux,
++				     0, "load a linux kernel");
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
++				      0, "load an initrd");
+   my_mod = mod;
+ }
+ 
+ GRUB_MOD_FINI(linux)
+ {
+-  grub_rescue_unregister_command ("linux");
+-  grub_rescue_unregister_command ("initrd");
++  grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_initrd);
+ }
 
 
