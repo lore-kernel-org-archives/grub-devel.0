@@ -1,51 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvdGg-0007Fo-4d
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:34 -0400
+	id 1LvgGD-0002BG-Sq
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 19:17:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvdGe-0007FB-I5
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:32 -0400
+	id 1LvgGA-00029g-TG
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 19:17:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvdGZ-0007Cw-L9
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:31 -0400
-Received: from [199.232.76.173] (port=57280 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvdGZ-0007Ct-HK
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:27 -0400
-Received: from mail-ew0-f160.google.com ([209.85.219.160]:62239)
+	id 1LvgG6-00027n-4T
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 19:17:14 -0400
+Received: from [199.232.76.173] (port=50111 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LvgG6-00027k-0a
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 19:17:10 -0400
+Received: from mail-ew0-f160.google.com ([209.85.219.160]:61949)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LvdGY-0004lJ-Nl
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:27 -0400
-Received: by ewy4 with SMTP id 4so1562458ewy.42
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 13:05:25 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LvgG5-0006Qk-Ay
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 19:17:09 -0400
+Received: by ewy4 with SMTP id 4so1600795ewy.42
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 16:17:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=NxZYxFg3o0L3q4roBr76UFOBEN8RB641NI9wCYogS+8=;
-	b=I47adYQBKfiMWCwJ/O6okXrSDcgh+m2sOzn/nWNVIVw3JgFW5s99ZejZ76OOXzeAnY
-	h0svmKV03872KGTpTJ1lO8uGtQMCLnRamMNTyhEvWJd2LRQww4JB0ZCxN58kMsy+7v3G
-	P7gYFTHKIKs4cclzfSF1p5hOZzMpoDX8RLvjw=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=sHhyFHmDmX+wff7oFvAY5H65KUMMpUoJw0IC15ZTeO8=;
+	b=b9nPuQJ36w/Mi4GWY6rySkBUcZ3jzAznS/cpmR8NMpsKd/9At7WM2be+5ekaqnWbPo
+	uPjrxDQJee94wgghEWtfo5XiIG4yTlyRk1n/t9olsyv/Xe2pfvMwsJrSDS7NSzzZsbua
+	qQT6Q5koNd16TiComdj1BbDv/jKhwvJrXZsm4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=IZKCtp8n+04/T4NTJLviuHQOJBLEl53ckuVVOfcBaMUisKnG9UEz4CnUAZtc01aG8r
-	phIKZ8BhSVzrFqyHxj/1ujjGR3Iuwvuv+tmyg6+Gl2l4tncQ+kN69HSN5SJmdSKrJVe9
-	Qu8w4oZWUA56aNodRN4sfaUAJfudh98r1+Wfw=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=vsnGkQhSrK5crvgHlVNhUVxKAleNLs4GXFvSb2mkvzmAt5aduMKRqbb2ypkilALzgz
+	yFnEHShlCSdoxkZUAgvYJjJij1AChuJUOqIDW0jiUVeIPXdqnqFsrApjI9sTZOgoyMC0
+	USgpQPHi9853fsNFRN69igZ7Y6NxE3zZLWkqo=
 MIME-Version: 1.0
-Received: by 10.210.137.17 with SMTP id k17mr4016341ebd.83.1240171525888; Sun, 
-	19 Apr 2009 13:05:25 -0700 (PDT)
-In-Reply-To: <48f46e890904190830m3d23f7dqdbdf0227a9f580cf@mail.gmail.com>
-References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
-	<48f46e890904182151t55ad5e29sd7a280c62574ba40@mail.gmail.com>
-	<d7ead6de0904190350k385a507al76d5211fed3db832@mail.gmail.com>
-	<48f46e890904190626l78773fdbp17f4ddd18566cdec@mail.gmail.com>
-	<d7ead6de0904190714n67079392g4b4e7b085d393f8d@mail.gmail.com>
-	<48f46e890904190830m3d23f7dqdbdf0227a9f580cf@mail.gmail.com>
-Date: Sun, 19 Apr 2009 22:05:25 +0200
-Message-ID: <d7ead6de0904191305v102f05e2td359c9e33f2a307e@mail.gmail.com>
+Received: by 10.210.22.16 with SMTP id 16mr3044169ebv.74.1240183028324; Sun, 
+	19 Apr 2009 16:17:08 -0700 (PDT)
+Date: Mon, 20 Apr 2009 01:17:08 +0200
+Message-ID: <d7ead6de0904191617w28002ccex6397fccec305f182@mail.gmail.com>
 From: Vladimir Serbinenko <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015174c141642da490467edef38
+Content-Type: multipart/mixed; boundary=0015174be0d0dc19aa0467f09c70
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] bless command
+Subject: [PATCH] gptsync
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,196 +50,217 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2009 20:05:32 -0000
+X-List-Received-Date: Sun, 19 Apr 2009 23:17:15 -0000
 
---0015174c141642da490467edef38
+--0015174be0d0dc19aa0467f09c70
+Content-Type: multipart/alternative; boundary=0015174be0d0dc19950467f09c6e
+
+--0015174be0d0dc19950467f09c6e
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
-Hello
+Hello, this is a common way to boot non GPT-aware OS on GPT systems. For
+this protective MBR is replaced by a so-called hybrid mbr where first
+partition entry is a protective entry and the rest contains legal
+partitions. So here is the syntax:
+gptsync DISK [PARTITIONSPEC1] [PARTITIONSPEC2] [PARTITIONSPEC3]
+PARTITIONSPEC says which partitions have to be shown to legacy OS. It always
+begins with the partition number. Then optionally goes one of the following:
+nothing. Autodetect partition type, not active partition
+"+". Like preceding but make partition active
+"-TYPE". Use TYPE type as MBR partition type
+"+TYPE". Like preceding but make partition active
 
-> Do you mean run grub-emu as part of a linux installation to bless grub.ef?
-> It seems to leave the problem of booting the linux installer, which is easy
-> to do from grub.efi - if it is blessed.
-> At present we install grub.efi manually, using only grub-mkimage to build
-> grub.efi, without using other grub utilities, and mostly just use preloaded
-> modules.
->
-You can use the bootable CD of your favourite distro. I hope that grub2.efi
-will become a default bootloader to install on efi system for major linux
-distributions
-
->
->
-> Here is some more info for the intel mac -
->
-> Further checking shows that Apple EFI will detect and boot an unblessed
-> file named boot.efi but only if the enclosing folder is blessed.
-> Will not boot unblessed grub.efi in the same folder.
->
-> im81:~ pxw$ bless --info /Volumes/hfsp
-> finderinfo[0]:   7891 => Blessed System Folder is /Volumes/hfsp/efi/test
-> finderinfo[1]:      0 => No Blessed System File
-> finderinfo[2]:      0 => Open-folder linked list empty
-> finderinfo[3]:      0 => No OS 9 + X blessed 9 folder
-> finderinfo[4]:      0 => Unused field unset
-> finderinfo[5]:   7891 => OS X blessed folder is /Volumes/hfsp/efi/test
-> 64-bit VSDB volume id:  0x0F87F7680B9C5211
->
-> im81:~ pxw$ ls /Volumes/hfsp/efi/test
-> boot.efi grub.cfg grub523.efi grub523.icns grub64.icns
-> im81:~ pxw$
-> That boots boot.efi using the Option key.
->
-Could you determine the priority? E.g. if you have both blessed file and
-boot.efi in blessed directory which one is loaded?
-
-
->
-> For OSX boot.efi -
-> im81:~ pxw$ bless --info /
-> finderinfo[0]:    149 => Blessed System Folder is
-> /System/Library/CoreServices
-> finderinfo[1]: 297081 => Blessed System File is
-> /System/Library/CoreServices/boot.efi
-> finderinfo[2]:      0 => Open-folder linked list empty
-> finderinfo[3]:      0 => No OS 9 + X blessed 9 folder
-> finderinfo[4]:      0 => Unused field unset
-> finderinfo[5]:    149 => OS X blessed folder is
-> /System/Library/CoreServices
-> 64-bit VSDB volume id:  0x0F8CB2A6A4C456E8
->
->>
->>>>>
->>> --
->>> Cros (pxw)
->>>
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->
->
-> --
-> Cros (pxw)
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
---0015174c141642da490467edef38
+--0015174be0d0dc19950467f09c6e
 Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-Hello<br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
-=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
-adding-left: 1ex;"><div class=3D"gmail_quote"><div><div>Do you mean run gru=
-b-emu as part of a linux installation to bless grub.ef?</div>
+Hello, this is a common way to boot non GPT-aware OS on GPT systems. For this protective MBR is replaced by a so-called hybrid mbr where first partition entry is a protective entry and the rest contains legal partitions. So here is the syntax:<br>
+gptsync DISK [PARTITIONSPEC1] [PARTITIONSPEC2] [PARTITIONSPEC3]<br>PARTITIONSPEC says which partitions have to be shown to legacy OS. It always begins with the partition number. Then optionally goes one of the following:<br>
+nothing. Autodetect partition type, not active partition<br>&quot;+&quot;. Like preceding but make partition active<br>&quot;-TYPE&quot;. Use TYPE type as MBR partition type<br>&quot;+TYPE&quot;. Like preceding but make partition active<br>
+<br><br>
 
-<div>It seems to leave the problem of booting the linux installer, which is=
- easy to do from grub.efi - if it is blessed.</div><div>At present we insta=
-ll grub.efi manually, using only grub-mkimage to build grub.efi, without us=
-ing other grub utilities, and mostly just use preloaded modules.</div>
+--0015174be0d0dc19950467f09c6e--
+--0015174be0d0dc19aa0467f09c70
+Content-Type: text/x-diff; charset=US-ASCII; name="gptsync.diff"
+Content-Disposition: attachment; filename="gptsync.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ftqcxgf70
 
-<div></div></div></div></blockquote><div>You can use the bootable CD of you=
-r favourite distro. I hope that grub2.efi will become a default bootloader =
-to install on efi system for major linux distributions <br></div><blockquot=
-e class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204);=
- margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<div class=3D"gmail_quote"><div><div><br></div><div><br></div><div><div>Her=
-e is some more info for the intel mac -</div><div><br></div><div>Further ch=
-ecking shows that Apple EFI will detect and boot an unblessed file named bo=
-ot.efi but only if the enclosing folder is blessed.</div>
-
-<div>Will not boot unblessed grub.efi in the same folder.</div><div class=
-=3D"im"><div><br></div><div>im81:~ pxw$ bless --info /Volumes/hfsp=A0</div>=
-</div><div>finderinfo[0]: =A0 7891 =3D&gt; Blessed System Folder is /Volume=
-s/hfsp/efi/test</div>
-<div class=3D"im"><div>finderinfo[1]: =A0 =A0 =A00 =3D&gt; No Blessed Syste=
-m File</div>
-<div>finderinfo[2]: =A0 =A0 =A00 =3D&gt; Open-folder linked list empty</div=
-><div>finderinfo[3]: =A0 =A0 =A00 =3D&gt; No OS 9 + X blessed 9 folder</div=
-><div>finderinfo[4]: =A0 =A0 =A00 =3D&gt; Unused field unset</div></div><di=
-v>finderinfo[5]: =A0 7891 =3D&gt; OS X blessed folder is /Volumes/hfsp/efi/=
-test</div>
-<div class=3D"im">
-<div>64-bit VSDB volume id: =A00x0F87F7680B9C5211</div><div><br></div></div=
-><div>im81:~ pxw$ ls /Volumes/hfsp/efi/test=A0</div><div>boot.efi<span styl=
-e=3D"white-space: pre;">	</span>grub.cfg<span style=3D"white-space: pre;">	=
-</span>grub523.efi<span style=3D"white-space: pre;">	</span>grub523.icns<sp=
-an style=3D"white-space: pre;">	</span>grub64.icns</div>
-
-<div>im81:~ pxw$=A0</div><div>That boots boot.efi using the Option key.=A0<=
-/div><div></div></div></div></div></blockquote><div>Could you determine the=
- priority? E.g. if you have both blessed
-file and boot.efi in blessed directory which one is loaded?<br>=A0</div><bl=
-ockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204=
-, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><div class=3D"gmail_=
-quote">
-<div><div><div><br></div><div>For OSX boot.efi -</div><div>im81:~ pxw$ bles=
-s --info /</div><div>finderinfo[0]: =A0 =A0149 =3D&gt; Blessed System Folde=
-r is /System/Library/CoreServices</div>
-<div>finderinfo[1]: 297081 =3D&gt; Blessed System File is /System/Library/C=
-oreServices/boot.efi</div><div class=3D"im"><div>finderinfo[2]: =A0 =A0 =A0=
-0 =3D&gt; Open-folder linked list empty</div><div>finderinfo[3]: =A0 =A0 =
-=A00 =3D&gt; No OS 9 + X blessed 9 folder</div>
-
-<div>finderinfo[4]: =A0 =A0 =A00 =3D&gt; Unused field unset</div></div><div=
->finderinfo[5]: =A0 =A0149 =3D&gt; OS X blessed folder is /System/Library/C=
-oreServices</div><div>64-bit VSDB volume id: =A00x0F8CB2A6A4C456E8</div></d=
-iv></div><div class=3D"im">
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<div class=3D"gmail_quote"><div><div><blockquote class=3D"gmail_quote" styl=
-e=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; =
-padding-left: 1ex;"><div><div><div class=3D"gmail_quote"><blockquote class=
-=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin=
-: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-
-<div><div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" styl=
-e=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; =
-padding-left: 1ex;"><font color=3D"#888888"><br></font></blockquote></div><=
-/div>
-</div>
-</blockquote></div><br>-- <br>Cros (pxw)<br><br><br>
-</div></div><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div></div></div><br>
-<br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div></div><font color=3D"#888888"><br><br clear=3D"all">=
-<br>-- <br>Cros (pxw)<br><br><br>
-</font><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
-
---0015174c141642da490467edef38--
+ZGlmZiAtLWdpdCBhL2NvbW1hbmRzL2dwdHN5bmMuYyBiL2NvbW1hbmRzL2dwdHN5bmMuYwpuZXcg
+ZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwLi5jOGIxNDM3Ci0tLSAvZGV2L251bGwKKysr
+IGIvY29tbWFuZHMvZ3B0c3luYy5jCkBAIC0wLDAgKzEsMjQwIEBACisvKiBncHRzeW5jLmMgLSBm
+aWxsIHRoZSBtYnIgYmFzZWQgb24gZ3B0IGVudHJpZXMgICovCisvKgorICogIEdSVUIgIC0tICBH
+UmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKKyAqICBDb3B5cmlnaHQgKEMpIDIwMDMsMjAwNSwyMDA3
+LDIwMDggIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgorICoKKyAqICBHUlVCIGlzIGZy
+ZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnkKKyAqICBp
+dCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1
+Ymxpc2hlZCBieQorICogIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJz
+aW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisgKiAgKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIg
+dmVyc2lvbi4KKyAqCisgKiAgR1JVQiBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0
+IHdpbGwgYmUgdXNlZnVsLAorICogIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBl
+dmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mCisgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5F
+U1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQorICogIEdOVSBHZW5lcmFsIFB1
+YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuCisgKgorICogIFlvdSBzaG91bGQgaGF2ZSBy
+ZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCisgKiAgYWxv
+bmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+
+LgorICovCisKKyNpbmNsdWRlIDxncnViL2NvbW1hbmQuaD4KKyNpbmNsdWRlIDxncnViL2RsLmg+
+CisjaW5jbHVkZSA8Z3J1Yi9kZXZpY2UuaD4KKyNpbmNsdWRlIDxncnViL2Rpc2suaD4KKyNpbmNs
+dWRlIDxncnViL3BjX3BhcnRpdGlvbi5oPgorI2luY2x1ZGUgPGdydWIvcGFydGl0aW9uLmg+Cisj
+aW5jbHVkZSA8Z3J1Yi9taXNjLmg+CisjaW5jbHVkZSA8Z3J1Yi9tbS5oPgorI2luY2x1ZGUgPGdy
+dWIvZnMuaD4KKworLyogQ29udmVydCBhIExCQSBhZGRyZXNzIHRvIGEgQ0hTIGFkZHJlc3MgaW4g
+dGhlIElOVCAxMyBmb3JtYXQuICAqLworLyogVGFrZW4gZnJvbSBncnViMS4gKi8KKy8qIFhYWDog
+dXNlIGhhcmRjb2RlZCBnZW9tZXRyeSBvZiBDID0gMTAyNCwgSCA9IDI1NSwgUyA9IDYzLiAKKyAg
+IElzIGl0IGEgcHJvYmxlbT8KKyovCitzdGF0aWMgdm9pZCAKK2xiYV90b19jaHMgKGdydWJfZGlz
+a19hZGRyX3QgbGJhLCBncnViX3VpbnQ4X3QgKmNsLCBncnViX3VpbnQ4X3QgKmNoLCAKKwkgICAg
+Z3J1Yl91aW50OF90ICpkaCkKK3sKKyAgaW50IGN5bGluZGVyLCBoZWFkLCBzZWN0b3I7CisgIGlu
+dCBzZWN0b3JzID0gNjMsIGhlYWRzID0gMjU1LCBjeWxpbmRlcnMgPSAxMDI0OworICAKKyAgc2Vj
+dG9yID0gbGJhICUgc2VjdG9ycyArIDE7CisgIGhlYWQgPSAobGJhIC8gc2VjdG9ycykgJSBoZWFk
+czsKKyAgY3lsaW5kZXIgPSBsYmEgLyAoc2VjdG9ycyAqIGhlYWRzKTsKKyAgCisgIGlmIChjeWxp
+bmRlciA+PSBjeWxpbmRlcnMpCisgICAgeworICAgICAgKmNsID0gKmNoID0gKmRoID0gMHhmZjsK
+KyAgICAgIHJldHVybjsKKyAgICB9CisgIAorICAqY2wgPSBzZWN0b3IgfCAoKGN5bGluZGVyICYg
+MHgzMDApID4+IDIpOworICAqY2ggPSBjeWxpbmRlciAmIDB4RkY7CisgICpkaCA9IGhlYWQ7Cit9
+CisKKworc3RhdGljIGdydWJfZXJyX3QKK2dydWJfY21kX2dwdHN5bmMgKGdydWJfY29tbWFuZF90
+IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksIAorCQkgIGludCBhcmdjLCBjaGFyICoqYXJn
+cykKK3sKKyAgZ3J1Yl9kZXZpY2VfdCBkZXY7CisgIHN0cnVjdCBncnViX3BjX3BhcnRpdGlvbl9t
+YnIgbWJyOworICBzdHJ1Y3QgZ3J1Yl9wYXJ0aXRpb24gKnBhcnRpdGlvbjsKKyAgZ3J1Yl9kaXNr
+X2FkZHJfdCBmaXJzdF9zZWN0b3I7CisgIGludCBudW1hY3RpdmUgPSAwOworCisgIGlmIChhcmdj
+IDwgMSkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAiZGV2
+aWNlIG5hbWUgcmVxdWlyZWQiKTsKKyAgaWYgKGFyZ2MgPiA0KQorICAgIHJldHVybiBncnViX2Vy
+cm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsICJvbmx5IDMgcGFydGl0aW9ucyBjYW4gYmUgIgor
+CQkgICAgICAgImluIGh5YnJpZCBNQlIiKTsKKworICBpZiAoYXJnc1swXVswXSA9PSAnKCcgJiYg
+YXJnc1swXVtncnViX3N0cmxlbiAoYXJnc1swXSkgLSAxXSA9PSAnKScpCisgICAgeworICAgICAg
+YXJnc1swXVtncnViX3N0cmxlbiAoYXJnc1swXSkgLSAxXSA9IDA7CisgICAgICBkZXYgPSBncnVi
+X2RldmljZV9vcGVuIChhcmdzWzBdICsgMSk7IAorICAgICAgYXJnc1swXVtncnViX3N0cmxlbiAo
+YXJnc1swXSkgLSAxXSA9ICcpJzsKKyAgICB9CisgIGVsc2UKKyAgICBkZXYgPSBncnViX2Rldmlj
+ZV9vcGVuIChhcmdzWzBdKTsgCisKKyAgaWYgKCEgZGV2KQorICAgIHJldHVybiBncnViX2Vycm5v
+OworCisgIGlmICghIGRldi0+ZGlzaykKKyAgICB7CisgICAgICBncnViX2RldmljZV9jbG9zZSAo
+ZGV2KTsKKyAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsICJu
+b3QgYSBkaXNrIik7CisgICAgfQorCisgIC8qIFJlYWQgdGhlIHByb3RlY3RpdmUgTUJSLiAgKi8K
+KyAgaWYgKGdydWJfZGlza19yZWFkIChkZXYtPmRpc2ssIDAsIDAsIHNpemVvZiAobWJyKSwgKGNo
+YXIgKikgJm1icikpCisgICAgeworICAgICAgZ3J1Yl9kZXZpY2VfY2xvc2UgKGRldik7CisgICAg
+ICByZXR1cm4gZ3J1Yl9lcnJubzsKKyAgICB9CisKKyAgLyogQ2hlY2sgaWYgaXQgaXMgdmFsaWQu
+ICAqLworICBpZiAobWJyLnNpZ25hdHVyZSAhPSBncnViX2NwdV90b19sZTE2IChHUlVCX1BDX1BB
+UlRJVElPTl9TSUdOQVRVUkUpKQorICAgIHsKKyAgICAgIGdydWJfZGV2aWNlX2Nsb3NlIChkZXYp
+OyAgICAKKyAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfUEFSVF9UQUJMRSwg
+Im5vIHNpZ25hdHVyZSIpOworICAgIH0KKworICAvKiBNYWtlIHN1cmUgdGhlIE1CUiBpcyBhIHBy
+b3RlY3RpdmUgTUJSIGFuZCBub3QgYSBub3JtYWwgTUJSLiAgKi8KKyAgaWYgKG1ici5lbnRyaWVz
+WzBdLnR5cGUgIT0gR1JVQl9QQ19QQVJUSVRJT05fVFlQRV9HUFRfRElTSykKKyAgICB7CisgICAg
+ICBncnViX2RldmljZV9jbG9zZSAoZGV2KTsKKyAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVC
+X0VSUl9CQURfUEFSVF9UQUJMRSwgIm5vIEdQVCBwYXJ0aXRpb24gbWFwIGZvdW5kIik7CisgICAg
+fQorICAKKyAgaW50IGk7CisgIGZpcnN0X3NlY3RvciA9IGRldi0+ZGlzay0+dG90YWxfc2VjdG9y
+czsKKyAgZm9yIChpID0gMTsgaSA8IGFyZ2M7IGkrKykKKyAgICB7CisgICAgICBjaGFyICpzZXBh
+cmF0b3IsIGNzZXAgPSAwOworICAgICAgZ3J1Yl91aW50OF90IHR5cGU7CisgICAgICBzZXBhcmF0
+b3IgPSBncnViX3N0cmNociAoYXJnc1tpXSwgJysnKTsKKyAgICAgIGlmICghIHNlcGFyYXRvcikK
+KwlzZXBhcmF0b3IgPSBncnViX3N0cmNociAoYXJnc1tpXSwgJy0nKTsKKyAgICAgIGlmIChzZXBh
+cmF0b3IpCisJeworCSAgY3NlcCA9ICpzZXBhcmF0b3I7CisJICAqc2VwYXJhdG9yID0gMDsKKwl9
+CisgICAgICBwYXJ0aXRpb24gPSBncnViX3BhcnRpdGlvbl9wcm9iZSAoZGV2LT5kaXNrLCBhcmdz
+W2ldKTsKKyAgICAgIGlmIChzZXBhcmF0b3IpCisJKnNlcGFyYXRvciA9IGNzZXA7CisgICAgICBp
+ZiAoISBwYXJ0aXRpb24pCisJeworCSAgCisJICBncnViX2RldmljZV9jbG9zZSAoZGV2KTsKKwkg
+IHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX0RFVklDRSwgIm5vIHN1Y2ggcGFy
+dGl0aW9uIik7CisJfQorCisgICAgICBpZiAoZmlyc3Rfc2VjdG9yID4gcGFydGl0aW9uLT5zdGFy
+dCAtIDEpCisJZmlyc3Rfc2VjdG9yID0gcGFydGl0aW9uLT5zdGFydCAtIDE7CisKKyAgICAgIGlm
+IChzZXBhcmF0b3IgJiYgKihzZXBhcmF0b3IgKyAxKSkKKwl0eXBlID0gZ3J1Yl9zdHJ0b3VsIChz
+ZXBhcmF0b3IgKyAxLCAwLCAwKTsKKyAgICAgIGVsc2UKKwl7CisJICBncnViX2ZzX3QgZnMgPSAw
+OworCSAgZGV2LT5kaXNrLT5wYXJ0aXRpb24gPSBwYXJ0aXRpb247CisJICBmcyA9IGdydWJfZnNf
+cHJvYmUgKGRldik7CisKKwkgIC8qIFVua25vd24gZmlsZXN5c3RlbSBpc24ndCBmYXRhbC4gKi8K
+KwkgIGlmIChncnViX2Vycm5vID09IEdSVUJfRVJSX1VOS05PV05fRlMpCisJICAgIHsKKwkgICAg
+ICBmcyA9IDA7CisJICAgICAgZ3J1Yl9lcnJubyA9IEdSVUJfRVJSX05PTkU7CisJICAgIH0KKwor
+CSAgaWYgKGZzICYmIGdydWJfc3RyY21wIChmcy0+bmFtZSwgIm50ZnMiKSA9PSAwKQorCSAgICB0
+eXBlID0gR1JVQl9QQ19QQVJUSVRJT05fVFlQRV9OVEZTOworCSAgZWxzZSBpZiAoZnMgJiYgZ3J1
+Yl9zdHJjbXAgKGZzLT5uYW1lLCAiZmF0IikgPT0gMCkKKwkgICAgLyogRklYTUU6IGRldGVjdCBG
+QVQxNi4gKi8KKwkgICAgdHlwZSA9IEdSVUJfUENfUEFSVElUSU9OX1RZUEVfRkFUMzJfTEJBOwor
+CSAgZWxzZQorCSAgICAvKiBGSVhNRTogZGV0ZWN0IG1vcmUgdHlwZXMuICovCisJICAgIHR5cGUg
+PSBHUlVCX1BDX1BBUlRJVElPTl9UWVBFX0VYVDJGUzsKKworCSAgZGV2LT5kaXNrLT5wYXJ0aXRp
+b24gPSAwOworCX0KKworICAgICAgbWJyLmVudHJpZXNbaV0uZmxhZyA9IChjc2VwID09ICcrJykg
+PyAweDgwIDogMDsKKyAgICAgIGlmIChjc2VwID09ICcrJykKKwl7CisJICBudW1hY3RpdmUrKzsK
+KwkgIGlmIChudW1hY3RpdmUgPT0gMikKKwkgICAgeworCSAgICAgIGdydWJfZGV2aWNlX2Nsb3Nl
+IChkZXYpOworCSAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQs
+IAorCQkJCSAib25seSBvbmUgcGFydGl0aW9uIGNhbiBiZSBhY3RpdmUiKTsKKwkgICAgfQorCX0K
+KyAgICAgIG1ici5lbnRyaWVzW2ldLnR5cGUgPSB0eXBlOworICAgICAgbWJyLmVudHJpZXNbaV0u
+c3RhcnQgPSBncnViX2NwdV90b19sZTMyIChwYXJ0aXRpb24tPnN0YXJ0KTsKKyAgICAgIGxiYV90
+b19jaHMgKHBhcnRpdGlvbi0+c3RhcnQsIAorCQkgICYobWJyLmVudHJpZXNbaV0uc3RhcnRfc2Vj
+dG9yKSwKKwkJICAmKG1ici5lbnRyaWVzW2ldLnN0YXJ0X2N5bGluZGVyKSwKKwkJICAmKG1ici5l
+bnRyaWVzW2ldLnN0YXJ0X2hlYWQpKTsKKyAgICAgIGxiYV90b19jaHMgKHBhcnRpdGlvbi0+c3Rh
+cnQgKyBwYXJ0aXRpb24tPmxlbiwgCisJCSAgJihtYnIuZW50cmllc1tpXS5lbmRfc2VjdG9yKSwK
+KwkJICAmKG1ici5lbnRyaWVzW2ldLmVuZF9jeWxpbmRlciksCisJCSAgJihtYnIuZW50cmllc1tp
+XS5lbmRfaGVhZCkpOworICAgICAgbWJyLmVudHJpZXNbaV0ubGVuZ3RoID0gZ3J1Yl9jcHVfdG9f
+bGUzMiAocGFydGl0aW9uLT5sZW4pOworICAgICAgZ3J1Yl9mcmVlIChwYXJ0aXRpb24pOworICAg
+IH0KKyAgZm9yICg7IGkgPCA0OyBpKyspCisgICAgZ3J1Yl9tZW1zZXQgKCYobWJyLmVudHJpZXNb
+aV0pLCAwLCBzaXplb2YgKG1ici5lbnRyaWVzW2ldKSk7CisKKyAgLyogVGhlIHByb3RlY3RpdmUg
+cGFydGl0aW9uLiAqLworICBtYnIuZW50cmllc1swXS5mbGFnID0gMDsKKyAgbWJyLmVudHJpZXNb
+MF0udHlwZSA9IEdSVUJfUENfUEFSVElUSU9OX1RZUEVfR1BUX0RJU0s7CisgIG1ici5lbnRyaWVz
+WzBdLnN0YXJ0ID0gZ3J1Yl9jcHVfdG9fbGUzMiAoMSk7CisgIGxiYV90b19jaHMgKDEsIAorCSAg
+ICAgICYobWJyLmVudHJpZXNbMF0uc3RhcnRfc2VjdG9yKSwKKwkgICAgICAmKG1ici5lbnRyaWVz
+WzBdLnN0YXJ0X2N5bGluZGVyKSwKKwkgICAgICAmKG1ici5lbnRyaWVzWzBdLnN0YXJ0X2hlYWQp
+KTsKKyAgbGJhX3RvX2NocyAoZmlyc3Rfc2VjdG9yLCAKKwkgICAgICAmKG1ici5lbnRyaWVzWzBd
+LmVuZF9zZWN0b3IpLAorCSAgICAgICYobWJyLmVudHJpZXNbMF0uZW5kX2N5bGluZGVyKSwKKwkg
+ICAgICAmKG1ici5lbnRyaWVzWzBdLmVuZF9oZWFkKSk7CisgIG1ici5lbnRyaWVzWzBdLmxlbmd0
+aCA9IGdydWJfY3B1X3RvX2xlMzIgKGZpcnN0X3NlY3Rvcik7CisKKyAgbWJyLnNpZ25hdHVyZSA9
+IGdydWJfY3B1X3RvX2xlMTYgKEdSVUJfUENfUEFSVElUSU9OX1NJR05BVFVSRSk7CisKKyAgaWYg
+KGdydWJfZGlza193cml0ZSAoZGV2LT5kaXNrLCAwLCAwLCBzaXplb2YgKG1iciksIChjaGFyICop
+ICZtYnIpKQorICAgIHsKKyAgICAgIGdydWJfZGV2aWNlX2Nsb3NlIChkZXYpOworICAgICAgcmV0
+dXJuIGdydWJfZXJybm87CisgICAgfQorCisgIGdydWJfcHJpbnRmICgiTmV3IE1CUiBpcyB3cml0
+dGVuIHRvICclcydcbiIsIGFyZ3NbMF0pOworCisgIHJldHVybiBHUlVCX0VSUl9OT05FOworfQor
+CisKK3N0YXRpYyBncnViX2NvbW1hbmRfdCBjbWQ7CisMCitHUlVCX01PRF9JTklUKGdwdHN5bmMp
+Cit7CisgICh2b2lkKSBtb2Q7CQkJLyogVG8gc3RvcCB3YXJuaW5nLiAqLworICBjbWQgPSBncnVi
+X3JlZ2lzdGVyX2NvbW1hbmQgKCJncHRzeW5jIiwgZ3J1Yl9jbWRfZ3B0c3luYywgCisJCQkgICAg
+ICAgImdwdHN5bmMgREVWSUNFIFtQQVJUSVRJT05bKy8tW1RZUEVdXV0gLi4uIiwgCisJCQkgICAg
+ICAgIkZpbGwgaHlicmlkIE1CUiBvZiBHUFQgZHJpdmUgREVWSUNFLiAiCisJCQkgICAgICAgInNw
+ZWNpZmllZCBwYXJ0aXRpb25zIHdpbGwgYmUgYSBwYXJ0ICIKKwkJCSAgICAgICAib2YgaHlicmlk
+IG1ici4gVXAgdG8gMyBwYXJ0aXRpb25zIGFyZSAiCisJCQkgICAgICAgImFsbG93ZWQuIFRZUEUg
+aXMgYW4gTUJSIHR5cGUuICIKKwkJCSAgICAgICAiKyBtZWFucyB0aGF0IHBhcnRpdGlvbiBpcyBh
+Y3RpdmUuICIKKwkJCSAgICAgICAiT25seSBvbmUgcGFydGl0aW9uIGNhbiBiZSBhY3RpdmUiKTsK
+K30KKworR1JVQl9NT0RfRklOSShncHRzeW5jKQoreworICBncnViX3VucmVnaXN0ZXJfY29tbWFu
+ZCAoY21kKTsKK30KZGlmZiAtLWdpdCBhL2NvbmYvaTM4Ni1jb3JlYm9vdC5ybWsgYi9jb25mL2kz
+ODYtY29yZWJvb3Qucm1rCmluZGV4IGY3Y2I1OGQuLmY4OTlmMmMgMTAwNjQ0Ci0tLSBhL2NvbmYv
+aTM4Ni1jb3JlYm9vdC5ybWsKKysrIGIvY29uZi9pMzg2LWNvcmVib290LnJtawpAQCAtNTksNiAr
+NTksNyBAQCBncnViX2VtdV9TT1VSQ0VTID0gY29tbWFuZHMvbWluaWNtZC5jIGNvbW1hbmRzL2Nh
+dC5jIGNvbW1hbmRzL2NtcC5jCVwKIAljb21tYW5kcy9jb25maWdmaWxlLmMgY29tbWFuZHMvZWNo
+by5jIGNvbW1hbmRzL2hlbHAuYwkJXAogCWNvbW1hbmRzL2hhbmRsZXIuYyBjb21tYW5kcy9scy5j
+IGNvbW1hbmRzL3Rlc3QuYyAJCVwKIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5kcy9ibG9ja2xp
+c3QuYyBjb21tYW5kcy9oZXhkdW1wLmMJXAorCWNvbW1hbmRzL2dwdHN5bmMuYwkJCQkJCVwKIAls
+aWIvaGV4ZHVtcC5jIGNvbW1hbmRzL2kzODYvY3B1aWQuYwkJCQlcCiAJZGlzay9ob3N0LmMgZGlz
+ay9sb29wYmFjay5jCQkJCQlcCiAJXApkaWZmIC0tZ2l0IGEvY29uZi9pMzg2LWllZWUxMjc1LnJt
+ayBiL2NvbmYvaTM4Ni1pZWVlMTI3NS5ybWsKaW5kZXggY2I0MWNjZS4uZmI1MGM2NiAxMDA2NDQK
+LS0tIGEvY29uZi9pMzg2LWllZWUxMjc1LnJtaworKysgYi9jb25mL2kzODYtaWVlZTEyNzUucm1r
+CkBAIC01OSw3ICs1OSw3IEBAIGdydWJfZW11X1NPVVJDRVMgPSBjb21tYW5kcy9taW5pY21kLmMg
+Y29tbWFuZHMvY2F0LmMgY29tbWFuZHMvY21wLmMJXAogCWNvbW1hbmRzL2hhbmRsZXIuYyBjb21t
+YW5kcy9scy5jIGNvbW1hbmRzL3Rlc3QuYyAJCVwKIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5k
+cy9ibG9ja2xpc3QuYyBjb21tYW5kcy9oZXhkdW1wLmMJXAogCWxpYi9oZXhkdW1wLmMgY29tbWFu
+ZHMvaGFsdC5jIGNvbW1hbmRzL3JlYm9vdC5jCQkJXAotCWNvbW1hbmRzL2kzODYvY3B1aWQuYwkJ
+CQkJCVwKKwljb21tYW5kcy9ncHRzeW5jLmMgY29tbWFuZHMvaTM4Ni9jcHVpZC5jCQkJXAogCWRp
+c2svaG9zdC5jIGRpc2svbG9vcGJhY2suYwkJCQkJXAogCVwKIAlmcy9hZmZzLmMgZnMvY3Bpby5j
+IGZzL2ZhdC5jIGZzL2V4dDIuYyBmcy9oZnMuYwkJCVwKZGlmZiAtLWdpdCBhL2NvbmYvaTM4Ni1w
+Yy5ybWsgYi9jb25mL2kzODYtcGMucm1rCmluZGV4IDI2NWIyNTAuLmFiMDZkNTkgMTAwNjQ0Ci0t
+LSBhL2NvbmYvaTM4Ni1wYy5ybWsKKysrIGIvY29uZi9pMzg2LXBjLnJtawpAQCAtMTIzLDcgKzEy
+Myw3IEBAIGdydWJfZW11X1NPVVJDRVMgPSBjb21tYW5kcy9taW5pY21kLmMgY29tbWFuZHMvY2F0
+LmMgY29tbWFuZHMvY21wLmMJXAogCWNvbW1hbmRzL2hhbmRsZXIuYyBjb21tYW5kcy9scy5jIGNv
+bW1hbmRzL3Rlc3QuYyAJCVwKIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5kcy9ibG9ja2xpc3Qu
+YyBjb21tYW5kcy9oZXhkdW1wLmMJXAogCWxpYi9oZXhkdW1wLmMgY29tbWFuZHMvaTM4Ni9wYy9o
+YWx0LmMgY29tbWFuZHMvcmVib290LmMJCVwKLQljb21tYW5kcy9pMzg2L2NwdWlkLmMJCQkJCQlc
+CisJY29tbWFuZHMvZ3B0c3luYy5jIGNvbW1hbmRzL2kzODYvY3B1aWQuYwkJCVwKIAlkaXNrL2hv
+c3QuYyBkaXNrL2xvb3BiYWNrLmMgZGlzay9zY3NpLmMJCQkJXAogCWZzL2ZzaGVscC5jIAlcCiAJ
+XApkaWZmIC0tZ2l0IGEvY29uZi9wb3dlcnBjLWllZWUxMjc1LnJtayBiL2NvbmYvcG93ZXJwYy1p
+ZWVlMTI3NS5ybWsKaW5kZXggZDhkMzVkNS4uOWQwYzEzNyAxMDA2NDQKLS0tIGEvY29uZi9wb3dl
+cnBjLWllZWUxMjc1LnJtaworKysgYi9jb25mL3Bvd2VycGMtaWVlZTEyNzUucm1rCkBAIC00Myw3
+ICs0Myw4IEBAIGdydWJfZW11X1NPVVJDRVMgPSBjb21tYW5kcy9taW5pY21kLmMgY29tbWFuZHMv
+Y2F0LmMgY29tbWFuZHMvY21wLmMgCVwKIAljb21tYW5kcy9jb25maWdmaWxlLmMgY29tbWFuZHMv
+aGVscC5jCQkJCVwKIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5kcy9oYW5kbGVyLmMgY29tbWFu
+ZHMvdGVzdC5jIAkJXAogCWNvbW1hbmRzL2xzLmMgY29tbWFuZHMvYmxvY2tsaXN0LmMgY29tbWFu
+ZHMvaGV4ZHVtcC5jCQlcCi0JbGliL2hleGR1bXAuYyBjb21tYW5kcy9oYWx0LmMgY29tbWFuZHMv
+cmVib290LmMJCQlcCisJbGliL2hleGR1bXAuYyBjb21tYW5kcy9oYWx0LmMgY29tbWFuZHMvcmVi
+b290LmMgCQlcCisJY29tbWFuZHMvZ3B0c3luYy5jIAkJCVwKIAlkaXNrL2xvb3BiYWNrLmMJCQkJ
+CQkJXAogCVwKIAlmcy9hZmZzLmMgZnMvY3Bpby5jIGZzL2ZhdC5jIGZzL2V4dDIuYyBmcy9oZnMu
+YwkJCVwKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9wY19wYXJ0aXRpb24uaCBiL2luY2x1ZGUv
+Z3J1Yi9wY19wYXJ0aXRpb24uaAppbmRleCA2YTgxNWMzLi5kNGFiYzUxIDEwMDY0NAotLS0gYS9p
+bmNsdWRlL2dydWIvcGNfcGFydGl0aW9uLmgKKysrIGIvaW5jbHVkZS9ncnViL3BjX3BhcnRpdGlv
+bi5oCkBAIC0zNSw2ICszNSw3IEBACiAjZGVmaW5lIEdSVUJfUENfUEFSVElUSU9OX1RZUEVfRkFU
+MTZfTFQzMk0JNAogI2RlZmluZSBHUlVCX1BDX1BBUlRJVElPTl9UWVBFX0VYVEVOREVECQk1CiAj
+ZGVmaW5lIEdSVUJfUENfUEFSVElUSU9OX1RZUEVfRkFUMTZfR1QzMk0JNgorI2RlZmluZSBHUlVC
+X1BDX1BBUlRJVElPTl9UWVBFX05URlMJICAgICAgICA3CiAjZGVmaW5lIEdSVUJfUENfUEFSVElU
+SU9OX1RZUEVfRkFUMzIJCTB4YgogI2RlZmluZSBHUlVCX1BDX1BBUlRJVElPTl9UWVBFX0ZBVDMy
+X0xCQQkweGMKICNkZWZpbmUgR1JVQl9QQ19QQVJUSVRJT05fVFlQRV9GQVQxNl9MQkEJMHhlCg==
+--0015174be0d0dc19aa0467f09c70--
 
 
