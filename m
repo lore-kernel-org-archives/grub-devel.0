@@ -1,46 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvZDE-0005TH-A7
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 11:45:44 -0400
+	id 1LvaFi-0003fk-6u
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvZDD-0005Rz-2c
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 11:45:43 -0400
+	id 1LvaFg-0003eZ-Mt
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvZD8-0005K4-Ea
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 11:45:42 -0400
-Received: from [199.232.76.173] (port=34616 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvZD8-0005K1-89
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 11:45:38 -0400
-Received: from mail-ew0-f160.google.com ([209.85.219.160]:41123)
+	id 1LvaFb-0003dB-LY
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:19 -0400
+Received: from [199.232.76.173] (port=59633 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LvaFb-0003d8-Ir
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:15 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:53941)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1LvZD7-0005Zg-LJ
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 11:45:38 -0400
-Received: by ewy4 with SMTP id 4so1507522ewy.42
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 08:45:36 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1LvaFa-0000KR-T9
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:15 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so1009291tic.10
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 09:52:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=zBxW3djnuPlg+xBlt0lpRXyKVYXzo1EnyqnQvGoDeTM=;
-	b=U9NdbFJBpqVWDVYXDOZbtqOyRCKYc2XWg6J32W8jPnhB1OtVTlYN0RbYcH5K3qgx1L
-	3YRqCTRMmbpzgbG5F8j78FvVFe/s4eH5K06c3B+VO6PRnDaFof0pn6X6pA+Kg6a61wU0
-	Vsdr+iHDM1J1ro9kCqkSyg8tR2z8RN+1XXOAU=
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=DIw25UXGFn8e0uZep9c+b3VDNe5CL/zwJkctdSdzNqE=;
+	b=sis9jm2Le9xvqNAZhMDvesablVknILX+iqezdFetjjo+6u2vD/9MjRlqS/sX2gs3Ek
+	DlQR1r7Q3XYlHHuyPf1XI3732kW7ySgpJciPksy4ulfZYWLYirYWR0Xt8hcxFlpadlJV
+	V/2lI1GpOLQfHCl2/EnBZDM4VwyHVkE18/3PA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=YirxMiKQnwTMN9BC2chbzV9o9sjcFNNjE4c/UCmFXrB0LLeqsKvqyGj/DOxfKew+52
-	u1DhFy5E8iYgWBtbBj90GzVFhcarZ797xwdI9RhnBhwc+EAIwUd8HdAaW5EatMm+OSHP
-	TmBBRTvzvykmkLu3glUNu5DhiXU+0m30lpvQE=
+	:content-type:content-transfer-encoding;
+	b=m7YvaFFFRySo0zxNXHHF71Fk/1hB7+hoLsFjTmm6gm5RFl25S/aT64JJTJfqYZG6nh
+	xPQL9hR4MpiU+IWeXOH9ddlnwC21GWFwbbANZlDMMCU9xpxLjgAkbVIVwo9sSofPc0dG
+	fvSveAx1kp175Gx7gD5aCENjGIL3s4T96zKSc=
 MIME-Version: 1.0
-Received: by 10.210.27.20 with SMTP id a20mr3914956eba.78.1240155936708; Sun, 
-	19 Apr 2009 08:45:36 -0700 (PDT)
-In-Reply-To: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
-References: <ca0f59980808290415t38abcb1n5f068e68853161f4@mail.gmail.com>
-Date: Sun, 19 Apr 2009 17:45:36 +0200
-Message-ID: <d7ead6de0904190845v695fededy175f2632cf127e7@mail.gmail.com>
-From: Vladimir Serbinenko <phcoder@gmail.com>
+Received: by 10.110.61.16 with SMTP id j16mr5240463tia.23.1240159933075; Sun, 
+	19 Apr 2009 09:52:13 -0700 (PDT)
+In-Reply-To: <d7ead6de0904190751h6291f455l7ef647634406c600@mail.gmail.com>
+References: <1239983697.4383.15.camel@mj>
+	<ca0f59980904171233y55697d2bxe17c2ab9714bf292@mail.gmail.com>
+	<1240004288.9057.5.camel@mj>
+	<ca0f59980904182338i700ba084ld1a1aceec10b5f9@mail.gmail.com>
+	<20090419102958.tfy97u7lc8400c4c-cebfxv@webmail.spamcop.net>
+	<d7ead6de0904190751h6291f455l7ef647634406c600@mail.gmail.com>
+Date: Mon, 20 Apr 2009 00:52:12 +0800
+Message-ID: <ca0f59980904190952w7e87c9dcy3e20fc27f11c72da@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015174c0df012d7260467ea4ea2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Idea: Move kernel to upper memory
+Subject: Re: Eliminating nested functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,42 +60,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2009 15:45:43 -0000
+X-List-Received-Date: Sun, 19 Apr 2009 16:52:21 -0000
 
---0015174c0df012d7260467ea4ea2
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Hi,
 
-Hello, I resurrect this thread because of the recent developement in
-preboot, mmap and drivemap this subject becomes very actual
+Right, we can wrap the local variables in void* and pass them in a
+custom pointer, but I still think it's advantageous to put them in a
+structure rather than use multiple parameters:
 
-On Fri, Aug 29, 2008 at 1:15 PM, Bean <bean123ch@gmail.com> wrote:
+1, We can still use nested function. Sometimes it may seem tedious to
+use external function for simple callback function. IMO, nested
+function is not that bad, we just have to use it safely.
 
-> Hi,
+2. It's extensible. For example, we may need to add new information
+for the hook function (such as adding modification time for dir hook).
+With the structure pointer, we just need to add a new field, old code
+that doesn' t use this information doesn't need to change. With
+parameters, we need to change the definition of all callback function,
+and the numerous __attribute__ ((unused)) is not pretty either.
+
+On Sun, Apr 19, 2009 at 10:51 PM, Vladimir Serbinenko <phcoder@gmail.com> w=
+rote:
+> In my opinion a far better way would be to add an additional void * argum=
+ent
+> which is passed unchanged to the hook. Like:
 >
-> The traditional memory is quite small, and is used by real mode apps.
-> By moving grub2 kernel to upper memory, it's possible to keep it after
-> dos started, and we can invoke grub2 service using interrupts. One
-> important usage is to provide disk related function to dos via int 13,
-> for example, loopback device, ata/usb disk or linux software raid. It
-> would also be possible to reenter grub2 at any time.
+> struct local
+> {
+> =A0=A0 ...
+> };
 >
-> I have thought of a method to implement this. First, we put kernel
-> code in a module kernel.mod. The platform initialization code is
-> separated and placed in startup.img. Startup.img would do things like
-> getting memory map, relocate real mode trunk and save the information
-> in a platform dependent structure. It then pass it to the first
-> module, which would be kernel.mod. kernel.mod relocates itself and
-> other embedded modules to upper memory, then calls the entry point for
-> further tasks.
+> main_func ()
+> {
+> struct local locvars;
 >
-> One advantage of this scheme is that symlist.c is not longer needed.
-> Kernel is a module, other module can use its exported function. And
-> platform dependent data and function, such as efi system table, x86
-> interrupt call, etc, can be passed using a structure.
+> grub_*_iterate (arg1,arg2,arg3, &locvars);
+> }
 >
-> --
-> Bean
+> hook (arg1, arg2, arg3, voidparg)
+> {
+> struct local *locvars =3D (struct local *) voidparg;
+>
+> }
+>
+> On Sun, Apr 19, 2009 at 4:29 PM, Pavel Roskin <proski@gnu.org> wrote:
+>>
+>> Quoting Bean <bean123ch@gmail.com>:
+>>
+>>> Yeah, I agree with you. The conversion will take some effort, but it
+>>> could payoff in the long run. Perhaps we can achieve this in two
+>>> steps:
+>>>
+>>> 1, Change nested function definition to accept only one parameter. For
+>>> function with multiple parameters, place them in a structure and pass
+>>> the pointer. This would eliminate NESTED_FUNC_ATTR, as the regparm
+>>> issue won't occur in function with only one parameter.
+>>>
+>>> 2. Eliminate nested function. This would be easier after step 1. As we
+>>> now pass parameters in a structure, we can append extra variables at
+>>> the end, and cast it to the required type. Inside the callback
+>>> function, we cast it back to use the extra fields.
+>>
+>> That's an excellent plan! =A0Thank you!
+>>
+>> Considering the amount of changes, it may be a good idea to use the git
+>> mirror with stgit, so that several patches can be made and everything is
+>> well tested together before applying.
+>>
+>> --
+>> Regards,
+>> Pavel Roskin
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 >
 > _______________________________________________
@@ -96,52 +143,11 @@ On Fri, Aug 29, 2008 at 1:15 PM, Bean <bean123ch@gmail.com> wrote:
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
+>
 
---0015174c0df012d7260467ea4ea2
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 
-Hello, I resurrect this thread because of the recent developement in preboo=
-t, mmap and drivemap this subject becomes very actual<br><br><div class=3D"=
-gmail_quote">On Fri, Aug 29, 2008 at 1:15 PM, Bean <span dir=3D"ltr">&lt;<a=
- href=3D"mailto:bean123ch@gmail.com">bean123ch@gmail.com</a>&gt;</span> wro=
-te:<br>
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Hi,<br>
-<br>
-The traditional memory is quite small, and is used by real mode apps.<br>
-By moving grub2 kernel to upper memory, it&#39;s possible to keep it after<=
-br>
-dos started, and we can invoke grub2 service using interrupts. One<br>
-important usage is to provide disk related function to dos via int 13,<br>
-for example, loopback device, ata/usb disk or linux software raid. It<br>
-would also be possible to reenter grub2 at any time.<br>
-<br>
-I have thought of a method to implement this. First, we put kernel<br>
-code in a module kernel.mod. The platform initialization code is<br>
-separated and placed in startup.img. Startup.img would do things like<br>
-getting memory map, relocate real mode trunk and save the information<br>
-in a platform dependent structure. It then pass it to the first<br>
-module, which would be kernel.mod. kernel.mod relocates itself and<br>
-other embedded modules to upper memory, then calls the entry point for<br>
-further tasks.<br>
-<br>
-One advantage of this scheme is that symlist.c is not longer needed.<br>
-Kernel is a module, other module can use its exported function. And<br>
-platform dependent data and function, such as efi system table, x86<br>
-interrupt call, etc, can be passed using a structure.<br>
-<font color=3D"#888888"><br>
---<br>
-Bean<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</font></blockquote></div><br>
 
---0015174c0df012d7260467ea4ea2--
+--=20
+Bean
 
 
