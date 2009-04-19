@@ -1,55 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvG86-0002zr-GJ
-	for mharc-grub-devel@gnu.org; Sat, 18 Apr 2009 15:23:10 -0400
+	id 1LvO5X-0007K0-BU
+	for mharc-grub-devel@gnu.org; Sat, 18 Apr 2009 23:53:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvG83-0002zA-Gr
-	for grub-devel@gnu.org; Sat, 18 Apr 2009 15:23:07 -0400
+	id 1LvO5W-0007JM-2X
+	for grub-devel@gnu.org; Sat, 18 Apr 2009 23:53:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvG7y-0002wX-Ux
-	for grub-devel@gnu.org; Sat, 18 Apr 2009 15:23:06 -0400
-Received: from [199.232.76.173] (port=33132 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvG7y-0002wU-OU
-	for grub-devel@gnu.org; Sat, 18 Apr 2009 15:23:02 -0400
-Received: from arnold.marlboro.edu ([206.192.68.78]:43641)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1LvG7y-00039L-ET
-	for grub-devel@gnu.org; Sat, 18 Apr 2009 15:23:02 -0400
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by arnold.marlboro.edu (Postfix) with ESMTP id 9DFCB178061;
-	Sat, 18 Apr 2009 15:22:18 -0400 (EDT)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id 94B6411E55D;
-	Sat, 18 Apr 2009 15:22:18 -0400 (EDT)
-Received: from east.localnet (mdhcp105.marlboro.edu [10.1.4.105])
-	by xyz.marlboro.edu (Postfix) with ESMTP id DC53B3AC444;
-	Sat, 18 Apr 2009 15:22:14 -0400 (EDT)
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-To: grub-devel@gnu.org
-Date: Sat, 18 Apr 2009 15:22:13 -0400
-User-Agent: KMail/1.10.4 (Linux/2.6.27-11-generic; KDE/4.1.4; x86_64; ; )
-References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
-In-Reply-To: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
+	id 1LvO5U-0007IB-BC
+	for grub-devel@gnu.org; Sat, 18 Apr 2009 23:53:01 -0400
+Received: from [199.232.76.173] (port=35270 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LvO5U-0007I5-6O
+	for grub-devel@gnu.org; Sat, 18 Apr 2009 23:53:00 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:45699)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <davem@davemloft.net>) id 1LvO5T-0004s8-Le
+	for grub-devel@gnu.org; Sat, 18 Apr 2009 23:52:59 -0400
+Received: from [74.93.104.97] (helo=sunset.davemloft.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1LvO5R-0000Bh-Uj
+	for grub-devel@gnu.org; Sat, 18 Apr 2009 23:52:58 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 790A335C523;
+	Sat, 18 Apr 2009 20:52:48 -0700 (PDT)
+Date: Sat, 18 Apr 2009 20:52:48 -0700 (PDT)
+Message-Id: <20090418.205248.172548789.davem@davemloft.net>
+To: grub-devel@gnu.org, colin@gibibit.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <200904180857.33301.colin@gibibit.com>
+References: <1239983697.4383.15.camel@mj>
+	<20090417.161700.16185907.davem@davemloft.net>
+	<200904180857.33301.colin@gibibit.com>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200904181522.14097.ml@isaac.cedarswampstudios.org>
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: 9DFCB178061.E13A2
-X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
-	score=-4.399, required 6, autolearn=disabled, ALL_TRUSTED -1.80,
-	BAYES_00 -2.60)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1240687341.42351@Mhw7Mv6OVO60hvPtAByNJg
+X-detected-kernel: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Cc: Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] bless command
+Cc: 
+Subject: Re: Eliminating nested functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,19 +50,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Apr 2009 19:23:07 -0000
+X-List-Received-Date: Sun, 19 Apr 2009 03:53:02 -0000
 
-Vladimir Serbinenko wrote:
-> Syntax:
-> hfspbless <DIRECTORY>
-> It works only on HFS+ volumes.
+From: Colin D Bennett <colin@gibibit.com>
+Date: Sat, 18 Apr 2009 08:57:33 -0700
 
-Could it be named 'hfsplusbless' (or possibly 'hfs+bless') (I guess our 
-current naming style involves no underscores or other word-separation)?  For 
-example, Linux `mount` calls the filesystem `hfsplus`, and I like naming-
-consistency.  But feel free to mention counterexamples too!
+> Probably passing a pointer to a local structure is the easiest way
+> to do it in most cases if the iteration function needs to access
+> some state, right?
 
--Isaac
- 
+Right.
+
+The biggest surprise for me, easily, when reading the grub2 sources
+for the first time was seeing all of this masterbation with nested
+functions.
 
 
