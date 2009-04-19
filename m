@@ -1,53 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvaFi-0003fk-6u
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:22 -0400
+	id 1LvdGg-0007Fo-4d
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvaFg-0003eZ-Mt
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:20 -0400
+	id 1LvdGe-0007FB-I5
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvaFb-0003dB-LY
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:19 -0400
-Received: from [199.232.76.173] (port=59633 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvaFb-0003d8-Ir
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:15 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:53941)
+	id 1LvdGZ-0007Cw-L9
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:31 -0400
+Received: from [199.232.76.173] (port=57280 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LvdGZ-0007Ct-HK
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:27 -0400
+Received: from mail-ew0-f160.google.com ([209.85.219.160]:62239)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LvaFa-0000KR-T9
-	for grub-devel@gnu.org; Sun, 19 Apr 2009 12:52:15 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so1009291tic.10
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 09:52:13 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1LvdGY-0004lJ-Nl
+	for grub-devel@gnu.org; Sun, 19 Apr 2009 16:05:27 -0400
+Received: by ewy4 with SMTP id 4so1562458ewy.42
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2009 13:05:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=DIw25UXGFn8e0uZep9c+b3VDNe5CL/zwJkctdSdzNqE=;
-	b=sis9jm2Le9xvqNAZhMDvesablVknILX+iqezdFetjjo+6u2vD/9MjRlqS/sX2gs3Ek
-	DlQR1r7Q3XYlHHuyPf1XI3732kW7ySgpJciPksy4ulfZYWLYirYWR0Xt8hcxFlpadlJV
-	V/2lI1GpOLQfHCl2/EnBZDM4VwyHVkE18/3PA=
+	:date:message-id:subject:from:to:content-type;
+	bh=NxZYxFg3o0L3q4roBr76UFOBEN8RB641NI9wCYogS+8=;
+	b=I47adYQBKfiMWCwJ/O6okXrSDcgh+m2sOzn/nWNVIVw3JgFW5s99ZejZ76OOXzeAnY
+	h0svmKV03872KGTpTJ1lO8uGtQMCLnRamMNTyhEvWJd2LRQww4JB0ZCxN58kMsy+7v3G
+	P7gYFTHKIKs4cclzfSF1p5hOZzMpoDX8RLvjw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=m7YvaFFFRySo0zxNXHHF71Fk/1hB7+hoLsFjTmm6gm5RFl25S/aT64JJTJfqYZG6nh
-	xPQL9hR4MpiU+IWeXOH9ddlnwC21GWFwbbANZlDMMCU9xpxLjgAkbVIVwo9sSofPc0dG
-	fvSveAx1kp175Gx7gD5aCENjGIL3s4T96zKSc=
+	:content-type;
+	b=IZKCtp8n+04/T4NTJLviuHQOJBLEl53ckuVVOfcBaMUisKnG9UEz4CnUAZtc01aG8r
+	phIKZ8BhSVzrFqyHxj/1ujjGR3Iuwvuv+tmyg6+Gl2l4tncQ+kN69HSN5SJmdSKrJVe9
+	Qu8w4oZWUA56aNodRN4sfaUAJfudh98r1+Wfw=
 MIME-Version: 1.0
-Received: by 10.110.61.16 with SMTP id j16mr5240463tia.23.1240159933075; Sun, 
-	19 Apr 2009 09:52:13 -0700 (PDT)
-In-Reply-To: <d7ead6de0904190751h6291f455l7ef647634406c600@mail.gmail.com>
-References: <1239983697.4383.15.camel@mj>
-	<ca0f59980904171233y55697d2bxe17c2ab9714bf292@mail.gmail.com>
-	<1240004288.9057.5.camel@mj>
-	<ca0f59980904182338i700ba084ld1a1aceec10b5f9@mail.gmail.com>
-	<20090419102958.tfy97u7lc8400c4c-cebfxv@webmail.spamcop.net>
-	<d7ead6de0904190751h6291f455l7ef647634406c600@mail.gmail.com>
-Date: Mon, 20 Apr 2009 00:52:12 +0800
-Message-ID: <ca0f59980904190952w7e87c9dcy3e20fc27f11c72da@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.210.137.17 with SMTP id k17mr4016341ebd.83.1240171525888; Sun, 
+	19 Apr 2009 13:05:25 -0700 (PDT)
+In-Reply-To: <48f46e890904190830m3d23f7dqdbdf0227a9f580cf@mail.gmail.com>
+References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
+	<48f46e890904182151t55ad5e29sd7a280c62574ba40@mail.gmail.com>
+	<d7ead6de0904190350k385a507al76d5211fed3db832@mail.gmail.com>
+	<48f46e890904190626l78773fdbp17f4ddd18566cdec@mail.gmail.com>
+	<d7ead6de0904190714n67079392g4b4e7b085d393f8d@mail.gmail.com>
+	<48f46e890904190830m3d23f7dqdbdf0227a9f580cf@mail.gmail.com>
+Date: Sun, 19 Apr 2009 22:05:25 +0200
+Message-ID: <d7ead6de0904191305v102f05e2td359c9e33f2a307e@mail.gmail.com>
+From: Vladimir Serbinenko <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/alternative; boundary=0015174c141642da490467edef38
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Eliminating nested functions
+Subject: Re: [PATCH] bless command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,82 +58,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2009 16:52:21 -0000
+X-List-Received-Date: Sun, 19 Apr 2009 20:05:32 -0000
 
-Hi,
+--0015174c141642da490467edef38
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Right, we can wrap the local variables in void* and pass them in a
-custom pointer, but I still think it's advantageous to put them in a
-structure rather than use multiple parameters:
+Hello
 
-1, We can still use nested function. Sometimes it may seem tedious to
-use external function for simple callback function. IMO, nested
-function is not that bad, we just have to use it safely.
+> Do you mean run grub-emu as part of a linux installation to bless grub.ef?
+> It seems to leave the problem of booting the linux installer, which is easy
+> to do from grub.efi - if it is blessed.
+> At present we install grub.efi manually, using only grub-mkimage to build
+> grub.efi, without using other grub utilities, and mostly just use preloaded
+> modules.
+>
+You can use the bootable CD of your favourite distro. I hope that grub2.efi
+will become a default bootloader to install on efi system for major linux
+distributions
 
-2. It's extensible. For example, we may need to add new information
-for the hook function (such as adding modification time for dir hook).
-With the structure pointer, we just need to add a new field, old code
-that doesn' t use this information doesn't need to change. With
-parameters, we need to change the definition of all callback function,
-and the numerous __attribute__ ((unused)) is not pretty either.
+>
+>
+> Here is some more info for the intel mac -
+>
+> Further checking shows that Apple EFI will detect and boot an unblessed
+> file named boot.efi but only if the enclosing folder is blessed.
+> Will not boot unblessed grub.efi in the same folder.
+>
+> im81:~ pxw$ bless --info /Volumes/hfsp
+> finderinfo[0]:   7891 => Blessed System Folder is /Volumes/hfsp/efi/test
+> finderinfo[1]:      0 => No Blessed System File
+> finderinfo[2]:      0 => Open-folder linked list empty
+> finderinfo[3]:      0 => No OS 9 + X blessed 9 folder
+> finderinfo[4]:      0 => Unused field unset
+> finderinfo[5]:   7891 => OS X blessed folder is /Volumes/hfsp/efi/test
+> 64-bit VSDB volume id:  0x0F87F7680B9C5211
+>
+> im81:~ pxw$ ls /Volumes/hfsp/efi/test
+> boot.efi grub.cfg grub523.efi grub523.icns grub64.icns
+> im81:~ pxw$
+> That boots boot.efi using the Option key.
+>
+Could you determine the priority? E.g. if you have both blessed file and
+boot.efi in blessed directory which one is loaded?
 
-On Sun, Apr 19, 2009 at 10:51 PM, Vladimir Serbinenko <phcoder@gmail.com> w=
-rote:
-> In my opinion a far better way would be to add an additional void * argum=
-ent
-> which is passed unchanged to the hook. Like:
+
 >
-> struct local
-> {
-> =A0=A0 ...
-> };
+> For OSX boot.efi -
+> im81:~ pxw$ bless --info /
+> finderinfo[0]:    149 => Blessed System Folder is
+> /System/Library/CoreServices
+> finderinfo[1]: 297081 => Blessed System File is
+> /System/Library/CoreServices/boot.efi
+> finderinfo[2]:      0 => Open-folder linked list empty
+> finderinfo[3]:      0 => No OS 9 + X blessed 9 folder
+> finderinfo[4]:      0 => Unused field unset
+> finderinfo[5]:    149 => OS X blessed folder is
+> /System/Library/CoreServices
+> 64-bit VSDB volume id:  0x0F8CB2A6A4C456E8
 >
-> main_func ()
-> {
-> struct local locvars;
->
-> grub_*_iterate (arg1,arg2,arg3, &locvars);
-> }
->
-> hook (arg1, arg2, arg3, voidparg)
-> {
-> struct local *locvars =3D (struct local *) voidparg;
->
-> }
->
-> On Sun, Apr 19, 2009 at 4:29 PM, Pavel Roskin <proski@gnu.org> wrote:
 >>
->> Quoting Bean <bean123ch@gmail.com>:
->>
->>> Yeah, I agree with you. The conversion will take some effort, but it
->>> could payoff in the long run. Perhaps we can achieve this in two
->>> steps:
+>>>>>
+>>> --
+>>> Cros (pxw)
 >>>
->>> 1, Change nested function definition to accept only one parameter. For
->>> function with multiple parameters, place them in a structure and pass
->>> the pointer. This would eliminate NESTED_FUNC_ATTR, as the regparm
->>> issue won't occur in function with only one parameter.
 >>>
->>> 2. Eliminate nested function. This would be easier after step 1. As we
->>> now pass parameters in a structure, we can append extra variables at
->>> the end, and cast it to the required type. Inside the callback
->>> function, we cast it back to use the extra fields.
->>
->> That's an excellent plan! =A0Thank you!
->>
->> Considering the amount of changes, it may be a good idea to use the git
->> mirror with stgit, so that several patches can be made and everything is
->> well tested together before applying.
->>
->> --
->> Regards,
->> Pavel Roskin
->>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>>
 >>
 >> _______________________________________________
 >> Grub-devel mailing list
 >> Grub-devel@gnu.org
 >> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>
+>
+> --
+> Cros (pxw)
+>
 >
 >
 > _______________________________________________
@@ -145,9 +151,103 @@ ent
 >
 >
 
+--0015174c141642da490467edef38
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
+Hello<br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
+=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
+adding-left: 1ex;"><div class=3D"gmail_quote"><div><div>Do you mean run gru=
+b-emu as part of a linux installation to bless grub.ef?</div>
 
---=20
-Bean
+<div>It seems to leave the problem of booting the linux installer, which is=
+ easy to do from grub.efi - if it is blessed.</div><div>At present we insta=
+ll grub.efi manually, using only grub-mkimage to build grub.efi, without us=
+ing other grub utilities, and mostly just use preloaded modules.</div>
+
+<div></div></div></div></blockquote><div>You can use the bootable CD of you=
+r favourite distro. I hope that grub2.efi will become a default bootloader =
+to install on efi system for major linux distributions <br></div><blockquot=
+e class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204);=
+ margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<div class=3D"gmail_quote"><div><div><br></div><div><br></div><div><div>Her=
+e is some more info for the intel mac -</div><div><br></div><div>Further ch=
+ecking shows that Apple EFI will detect and boot an unblessed file named bo=
+ot.efi but only if the enclosing folder is blessed.</div>
+
+<div>Will not boot unblessed grub.efi in the same folder.</div><div class=
+=3D"im"><div><br></div><div>im81:~ pxw$ bless --info /Volumes/hfsp=A0</div>=
+</div><div>finderinfo[0]: =A0 7891 =3D&gt; Blessed System Folder is /Volume=
+s/hfsp/efi/test</div>
+<div class=3D"im"><div>finderinfo[1]: =A0 =A0 =A00 =3D&gt; No Blessed Syste=
+m File</div>
+<div>finderinfo[2]: =A0 =A0 =A00 =3D&gt; Open-folder linked list empty</div=
+><div>finderinfo[3]: =A0 =A0 =A00 =3D&gt; No OS 9 + X blessed 9 folder</div=
+><div>finderinfo[4]: =A0 =A0 =A00 =3D&gt; Unused field unset</div></div><di=
+v>finderinfo[5]: =A0 7891 =3D&gt; OS X blessed folder is /Volumes/hfsp/efi/=
+test</div>
+<div class=3D"im">
+<div>64-bit VSDB volume id: =A00x0F87F7680B9C5211</div><div><br></div></div=
+><div>im81:~ pxw$ ls /Volumes/hfsp/efi/test=A0</div><div>boot.efi<span styl=
+e=3D"white-space: pre;">	</span>grub.cfg<span style=3D"white-space: pre;">	=
+</span>grub523.efi<span style=3D"white-space: pre;">	</span>grub523.icns<sp=
+an style=3D"white-space: pre;">	</span>grub64.icns</div>
+
+<div>im81:~ pxw$=A0</div><div>That boots boot.efi using the Option key.=A0<=
+/div><div></div></div></div></div></blockquote><div>Could you determine the=
+ priority? E.g. if you have both blessed
+file and boot.efi in blessed directory which one is loaded?<br>=A0</div><bl=
+ockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204=
+, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><div class=3D"gmail_=
+quote">
+<div><div><div><br></div><div>For OSX boot.efi -</div><div>im81:~ pxw$ bles=
+s --info /</div><div>finderinfo[0]: =A0 =A0149 =3D&gt; Blessed System Folde=
+r is /System/Library/CoreServices</div>
+<div>finderinfo[1]: 297081 =3D&gt; Blessed System File is /System/Library/C=
+oreServices/boot.efi</div><div class=3D"im"><div>finderinfo[2]: =A0 =A0 =A0=
+0 =3D&gt; Open-folder linked list empty</div><div>finderinfo[3]: =A0 =A0 =
+=A00 =3D&gt; No OS 9 + X blessed 9 folder</div>
+
+<div>finderinfo[4]: =A0 =A0 =A00 =3D&gt; Unused field unset</div></div><div=
+>finderinfo[5]: =A0 =A0149 =3D&gt; OS X blessed folder is /System/Library/C=
+oreServices</div><div>64-bit VSDB volume id: =A00x0F8CB2A6A4C456E8</div></d=
+iv></div><div class=3D"im">
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<div class=3D"gmail_quote"><div><div><blockquote class=3D"gmail_quote" styl=
+e=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; =
+padding-left: 1ex;"><div><div><div class=3D"gmail_quote"><blockquote class=
+=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin=
+: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+
+<div><div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" styl=
+e=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; =
+padding-left: 1ex;"><font color=3D"#888888"><br></font></blockquote></div><=
+/div>
+</div>
+</blockquote></div><br>-- <br>Cros (pxw)<br><br><br>
+</div></div><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div></div></div><br>
+<br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div></div><font color=3D"#888888"><br><br clear=3D"all">=
+<br>-- <br>Cros (pxw)<br><br><br>
+</font><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br>
+
+--0015174c141642da490467edef38--
 
 
