@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Lw1Vq-0005aT-Rt
-	for mharc-grub-devel@gnu.org; Mon, 20 Apr 2009 17:58:50 -0400
+	id 1Lw2C0-0007lI-2l
+	for mharc-grub-devel@gnu.org; Mon, 20 Apr 2009 18:42:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Lw1Vo-0005aF-Nq
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 17:58:48 -0400
+	id 1Lw2Bx-0007jm-O0
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 18:42:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Lw1Vk-0005Ze-6P
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 17:58:48 -0400
-Received: from [199.232.76.173] (port=44354 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Lw1Vj-0005Zb-Vp
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 17:58:44 -0400
-Received: from cicero2.cybercity.dk ([212.242.40.53]:58087)
+	id 1Lw2Bx-0007jO-AC
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 18:42:21 -0400
+Received: from [199.232.76.173] (port=35657 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lw2Bx-0007jK-1d
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 18:42:21 -0400
+Received: from ey-out-1920.google.com ([74.125.78.149]:59430)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <stephan-grub2@asklandd.dk>) id 1Lw1Vj-0004v6-GC
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 17:58:43 -0400
-Received: from asklandd.dk (port572.ds1-arc.adsl.cybercity.dk
-	[212.242.235.139])
-	by cicero2.cybercity.dk (Postfix) with ESMTP id B774119E086
-	for <grub-devel@gnu.org>; Mon, 20 Apr 2009 23:58:40 +0200 (CEST)
-Received: from giana.sputnik.lan ([10.0.0.10])
-	by asklandd.dk with esmtpa (Exim 4.62)
-	(envelope-from <stephan-grub2@asklandd.dk>) id 1Lw1Z3-0004yc-3K
-	for grub-devel@gnu.org; Tue, 21 Apr 2009 00:02:09 +0200
-Message-ID: <49ECF00D.4040000@asklandd.dk>
-Date: Mon, 20 Apr 2009 23:58:37 +0200
-From: Stephan Henningsen <stephan-grub2@asklandd.dk>
-Organization: Asklandd
-User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
+	(envelope-from <phcoder@gmail.com>) id 1Lw2Bw-0002XQ-Gw
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 18:42:20 -0400
+Received: by ey-out-1920.google.com with SMTP id 13so371793eye.24
+	for <grub-devel@gnu.org>; Mon, 20 Apr 2009 15:42:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:cc:content-type;
+	bh=KF4Qrd9GCet1hEfIIIOltSb0UuDRa/xHmgzpdgs7KW4=;
+	b=C7qumoQI/rmo9Q8TN9mkktNiuAIbJpRmU7S9Uk2UX2S9+7qVUEb6s7dq9d3HEBXaz6
+	jTuO6j6tGZdM/FwDc6lw8BdscRkcoKHSE2Gsi6RacNrwvZaO4rlJ6PQBfRcLLA5I299t
+	TNsMN7+PZ7badDkg3R0nVTUlEVD3a9oUle+Q8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:cc:content-type;
+	b=XGyQnZJCVeO8K5v4VTcRDPVOLqhHYPGjiTA6XR7pkB+WHVOb0+lyUaAcchodHYToYg
+	ftjbLOG+JHyjKMJbiQ5d9Z4F8KK1F4tsmLEhUBgAwrbPZgayhsbP0r1sbvVHvWDWCtH5
+	3VfXM1Y1UiWIwUYVBwcmgaG2wOpSMmhc5FeYI=
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Trouble booting CF card in PCMCIA port from GRUB2
+Received: by 10.210.58.17 with SMTP id g17mr6341943eba.47.1240267339244; Mon, 
+	20 Apr 2009 15:42:19 -0700 (PDT)
+Date: Tue, 21 Apr 2009 00:42:19 +0200
+Message-ID: <d7ead6de0904201542v694557d0kdb0931949bf3ef2c@mail.gmail.com>
+From: Vladimir Serbinenko <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0015174c0eca2ea6910468043e7b
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: Framebuffer/vbe separation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,86 +51,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Apr 2009 21:58:49 -0000
+X-List-Received-Date: Mon, 20 Apr 2009 22:42:22 -0000
 
-Hi,
+--0015174c0eca2ea6910468043e7b
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-My goal is to make my old laptop boot a live Linux dist from the CF card
-inserted into an adapter in the PCMCIA port.  After booting a GRUB2
-image, the laptop's hard disk drive can be put to sleep and I'll have a
- silent netbook.
+Hello, currently vbe module contains all the framebuffer functions which are
+actually adapter-independent and I think more adapters can be implementing
+by providing a function which sets mode and framebuffer. Additionally it
+provides an interface to retrieve framebuffer address for loaders: check
+that current mode is framebuffer based and if it is, take the address. May I
+do it that way?
 
-I'm experimenting with this rather simple problem, but on a somewhat
-strange setup.  Please don't bother suggesting a different setup, unless
-it is absolutely necessary and conforms to my requirements mentioned below
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Surely this experiment can be reproduced with just one laptop, but I'm
-using two.  My normal (host) laptop runs Ubuntu 8.10 and is used for
-everyday usage, including compiling.  My old (target) laptop has no
-cdrom drive, no floppy drive, no working USB flash or PCMCIA CF boot
-support from BIOS, is running an old and obsolete Ubuntu.  Still, both
-laptops work, and while experimenting I don't want to replace their
-existing legacy GRUB replaced by GRUB2 or otherwise contaminate them
-with experimental files.
+--0015174c0eca2ea6910468043e7b
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
+Hello, currently vbe module contains all the framebuffer functions which ar=
+e actually adapter-independent and I think more adapters can be implementin=
+g by providing a function which sets mode and framebuffer. Additionally it =
+provides an interface to retrieve framebuffer address for loaders: check th=
+at current mode is framebuffer based and if it is, take the address. May I =
+do it that way?<br>
+<br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br>
 
-
-On the host laptop I've built a svn checkout of GRUB2 and installed it
-into an isolated directory under /opt:
-
-mkdir -p /opt/grub2
-cd /opt/grub2
-svn co svn://svn.sv.gnu.org/grub/trunk/grub2 ./src
-cd src
-./autogen.sh
-./configure --prefix=/opt/grub
-make  &&  make install
-
-This is not important for this issue, but included for completeness: I
-have this weird/magic opt-setup that automatically sets up the proper
-paths it /opt to something like this:
-
-export PATH=$PATH:/opt/grub2/sbin:/opt/grub2/bin
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/grub2/lib
-export MANPATH=$MANPATH:/opt/grub2/share/man
-
-
-
-I've build a GRUB2 image on the host for the target.  Keeping things in
-one single image file helps to keep things simple and reduces the number
-of files to manage to a minimum:
-
-/opt/grub2/bin/grub-mkimage -o grub2.img \
-	pc ata ext2 linux \
-	normal help minicmd ls cat search tar memdisk
-
-
-
-Then I copied the grub2.imb to the target laptop's /boot/ dir.  I added
-this entry in the /boot/grub/menu.lst of the legacy GRUB:
-
-title	GRUB2 Image
-root	(hd0,0)
-kernel	/boot/grub2.img
-
-
-When I boot the target laptop, it first hits legacy GRUB.  Here I select
-to boot the "GRUB2 Image", and now I have the "grub>" prompt of GRUB2.
-
-grub> ls
-(ata0) (ata0,1) (ata0,2) (ata0,3)
-
-As you see, only ata0 is shown, which is the target laptop's harddrive.
- The PCMCIA slot or the card in it isn't shown!
-
-
-
-Am I doing something wrong?  Is this a known issue?  What now?  I'd like
-to help if I can =)
-
-
--- 
-Stephan
-
+--0015174c0eca2ea6910468043e7b--
 
 
