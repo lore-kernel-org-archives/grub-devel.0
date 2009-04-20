@@ -1,56 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LvzCs-0003O5-Ln
-	for mharc-grub-devel@gnu.org; Mon, 20 Apr 2009 15:31:06 -0400
+	id 1Lw0Tg-0005a4-ED
+	for mharc-grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LvzCr-0003O0-Il
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 15:31:05 -0400
+	id 1Lw0Tf-0005Zp-8y
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LvzCq-0003Nn-Od
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 15:31:04 -0400
-Received: from [199.232.76.173] (port=56575 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LvzCq-0003Nk-H8
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 15:31:04 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:53694)
+	id 1Lw0Ta-0005Yi-O6
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:31 -0400
+Received: from [199.232.76.173] (port=53201 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Lw0Ta-0005Yf-LK
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:26 -0400
+Received: from elasmtp-masked.atl.sa.earthlink.net ([209.86.89.68]:35466)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <florian.idelberger@gmail.com>) id 1LvzCp-0007pa-NV
-	for grub-devel@gnu.org; Mon, 20 Apr 2009 15:31:04 -0400
-Received: by fg-out-1718.google.com with SMTP id e12so306203fga.7
-	for <grub-devel@gnu.org>; Mon, 20 Apr 2009 12:31:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=TFC0+qFNEvt3OoEc+qxWNzlo+uavgT1LChqxg0BPuWg=;
-	b=rwVCf4yDGlAY5tlJQfE8CBWuBOt7ohPliTxpwd6K+teiPnFMWR6S+/a3YUA5XV+GoP
-	roEycq9bnfYPfvsM+ehWsioHR/6giKCDhfOfMhyDPw9pJjQ4QQic5u9JyKvCL3eFwGQR
-	4qb3yxeSHcXlPwyBHU4VkiYrgTuJjbs51avoo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=egKUt+AFz+RwRbrpo/fxAHp+CdMHEWTQKCQZF5VhM85fh0bWQVL1pazn9R0SpcgSqc
-	N14KeaL+ZYuxmLvYEJSKlUnTM6mwZ4r8c+Rgz8e7rQur6oXqRUA89kv2d+n+oGIVwQ6p
-	JWnhKVM2mUL1lj1oZT3C/5hZuel7/XB6RO9Rg=
+	(envelope-from <magicpage91@earthlink.net>) id 1Lw0TZ-00017l-JN
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:25 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-masked.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1Lw0TY-0006g7-L5
+	for grub-devel@gnu.org; Mon, 20 Apr 2009 16:52:24 -0400
+Message-ID: <49ECE0BA.9080306@earthlink.net>
+Date: Mon, 20 Apr 2009 16:53:14 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
-Sender: florian.idelberger@gmail.com
-Received: by 10.86.59.18 with SMTP id h18mr3351821fga.44.1240255862681; Mon, 
-	20 Apr 2009 12:31:02 -0700 (PDT)
-In-Reply-To: <acc911d90904201230q5eb79052lf7d559dcc9206e39@mail.gmail.com>
-References: <7abf96460904200533x61c4f8c3le1473ce0b5048584@mail.gmail.com>
-	<d7ead6de0904200952h538a6ff9le68eec386578083d@mail.gmail.com>
-	<acc911d90904201214x6c3a7b89hd1f214e2efc474c1@mail.gmail.com>
-	<d7ead6de0904201227u46b0e8b0yc27837c6bc4432c7@mail.gmail.com>
-	<acc911d90904201230q5eb79052lf7d559dcc9206e39@mail.gmail.com>
-Date: Mon, 20 Apr 2009 21:31:02 +0200
-X-Google-Sender-Auth: da57b746500f0d0f
-Message-ID: <acc911d90904201231y104db4b1ubed4d76eae9359b2@mail.gmail.com>
-From: step21 <flo@terrorpop.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+To: Grub2 Development <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Booting to .iso? - Possible with GRUB4DOS - Please add this 
-	support to GRUB2
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48a58b9a28464059f46699d2116eb3ad625bff31af8927e75a350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Getting the silent=splash to work?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,83 +43,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Apr 2009 19:31:05 -0000
+X-List-Received-Date: Mon, 20 Apr 2009 20:52:31 -0000
 
-also kernel will fail if it can't access/write to loopback (hfs+ comes
-to mind, or kernel which does not support ntfs)
+Ok, grub2 devs, I can't figure this out.  The splash screen that covers 
+the scrolling text when booting up, no longer works!  I've tried several 
+different things, but have not run across a solution yet.  What's the 
+trick?  Another user mentioned I should use linux16 rather than linux, 
+but that gives me an error when I try it.  Grub2 tells me I need to load 
+a kernel first.  I am running a 32-bit Linux on a 64-bit machine.  When 
+I tried to run the memory test, it gave me an error that I had to use 
+linux16 for it, which indeed did work!
 
-On Mon, Apr 20, 2009 at 9:30 PM, step21 <flo@terrorpop.de> wrote:
-> I didn't mean you need an additional grub command ... but w/e
->
-> On Mon, Apr 20, 2009 at 9:27 PM, Vladimir Serbinenko <phcoder@gmail.com> wrote:
->>
->>
->> On Mon, Apr 20, 2009 at 9:14 PM, step21 <flo@terrorpop.de> wrote:
->>>
->>> Or maybe this makes it more clear: With wubi (which uses grub4dos) for
->>> example this only works, because the ubuntu installer and lateron the
->>> installed system provide additional software that enables the system
->>> to do so. (lupin/caspar)
->>
->> on this system you don't need any additional command. Just load kernel from
->> loopback
->>>
->>> This only works if specifically supported by
->>> some iso, it will not work to boot isos in general.
->>>
->>> On Mon, Apr 20, 2009 at 6:52 PM, Vladimir Serbinenko <phcoder@gmail.com>
->>> wrote:
->>> > Usefulness of this is limited to situation where payload uses bios calls
->>> > which are quite few (dos and dos based tools, some booters). You can't
->>> > boot
->>> > a modern OS this way: it will fail the millisecond OS switches to its
->>> > own
->>> > drivers. Additionally to do such thing you need to leave kernel in
->>> > memory.
->>> > Leaving kernel in memory can be useful in some situations but needs
->>> > memory
->>> > restructuring. Follow parallel thread on moving kernel to high memory
->>> >
->>> > On Mon, Apr 20, 2009 at 2:33 PM, Chip Panarchy <forumanarchy@gmail.com>
->>> > wrote:
->>> >>
->>> >> Hello
->>> >>
->>> >> Please add support for booting to a .iso into GRUB2.
->>> >>
->>> >> More info: http://www.boot-land.net/forums/index.php?showtopic=5041
->>> >>
->>> >> Thanks in advance,
->>> >>
->>> >> Panarchy
->>> >>
->>> >>
->>> >> _______________________________________________
->>> >> Grub-devel mailing list
->>> >> Grub-devel@gnu.org
->>> >> http://lists.gnu.org/mailman/listinfo/grub-devel
->>> >
->>> >
->>> > _______________________________________________
->>> > Grub-devel mailing list
->>> > Grub-devel@gnu.org
->>> > http://lists.gnu.org/mailman/listinfo/grub-devel
->>> >
->>> >
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->
+Here is a section from my grub.cfg:
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Zenwalk 6.0 GNU/Linux" {
+	set root=(hd0,1)
+	search --fs-uuid --set 82d81803-e0a2-487d-9c83-ec6d8d35cf2a
+	linux	/boot/vmlinuz root=/dev/sda1 ro resume=/dev/sda4 splash=silent 
+vga=794 (this is all one line, the email wrapped it)
+	initrd	/boot/initrd.splash
+}
+
+The vga=794 seems to be working to give me the correct resolution, but 
+with the scrolling text, not the silent splash.  Any help with this 
+small anomaly would be greatly appreciated.  I am using svn2130, but 
+this problem started after svn2031.
+
+Thanks,
+Pat
+
+
+-- 
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
+
+
 
 
