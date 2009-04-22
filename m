@@ -1,36 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LwYzc-0007E1-WB
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:49 -0400
+	id 1LwZAH-0001ch-3K
+	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LwYza-0007Dm-2U
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:46 -0400
+	id 1LwZAD-0001bo-67
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LwYzY-0007DZ-7u
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:45 -0400
-Received: from [199.232.76.173] (port=57224 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LwYzY-0007DW-2K
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:44 -0400
-Received: from [74.93.104.97] (port=40463 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LwYzX-0007do-L4
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:43 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id B1A4CC8C1B0;
-	Wed, 22 Apr 2009 02:43:34 -0700 (PDT)
-Date: Wed, 22 Apr 2009 02:43:34 -0700 (PDT)
-Message-Id: <20090422.024334.30991975.davem@davemloft.net>
-To: grub-devel@gnu.org, phcoder@gmail.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <d7ead6de0904200953u68a9d364x3556f35294530c66@mail.gmail.com>
-References: <20090419.173031.143347517.davem@davemloft.net>
-	<d7ead6de0904200953u68a9d364x3556f35294530c66@mail.gmail.com>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: [PATCH]: grub: Partitions can start at zero.
+	id 1LwZA8-0001Xx-Ba
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:44 -0400
+Received: from [199.232.76.173] (port=43900 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LwZA8-0001Xi-5e
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:40 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:24264)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <urjaman@gmail.com>) id 1LwZA7-0004D9-OC
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:39 -0400
+Received: from wf-out-1314.google.com ([209.85.200.168])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <urjaman@gmail.com>) id 1LwZA6-0008BI-8n
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:54:38 -0400
+Received: by wf-out-1314.google.com with SMTP id 23so2576583wfg.24
+	for <grub-devel@gnu.org>; Wed, 22 Apr 2009 02:54:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=wOxiGUYV3/+TuPWvEdrd/MaSuhoZ9L22gLTXn8dlVF0=;
+	b=ZSr+YgS35DSKs8oxA36vKUvv5FCISbeBd5RCtKa5AKFTqxaBGu/6j3Jctu+/AQ5S7e
+	vv9vJah92nApjXc76H8esYQqnR4XZyMcnIjfeQ5906T8y0rI8degZvEVUBdSwnrnUbLn
+	u6/vi3Dd/mPAn6bTfC3fhF5aVB9Vx2/Zp3D5s=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=LNV9NsYv1/KTUkKJGOc8vWclKZFggLhjcP4tCPLcQwqTCrxx6dePvf49IfIhtwLHEK
+	klPCYGDqkjzSAO3YGcIpQSET1BH+KnWnnZd4oVNVCjrGAue52ZreV/MYs/nsM//7Aii+
+	j5CKX9XnuFS5z+N3oAjegJfGGC2aOSPNSEtj8=
+MIME-Version: 1.0
+Received: by 10.142.180.10 with SMTP id c10mr1890042wff.12.1240394075736; Wed, 
+	22 Apr 2009 02:54:35 -0700 (PDT)
+In-Reply-To: <49ECF00D.4040000@asklandd.dk>
+References: <49ECF00D.4040000@asklandd.dk>
+Date: Wed, 22 Apr 2009 12:54:35 +0300
+Message-ID: <460f92b70904220254g16bc0028vc0c85e0e659788f2@mail.gmail.com>
+From: Urja Rannikko <urjaman@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Trouble booting CF card in PCMCIA port from GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,32 +61,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2009 09:43:46 -0000
+X-List-Received-Date: Wed, 22 Apr 2009 09:54:46 -0000
 
-From: Vladimir Serbinenko <phcoder@gmail.com>
-Date: Mon, 20 Apr 2009 18:53:35 +0200
+Hi,
 
-> On Mon, Apr 20, 2009 at 2:30 AM, David Miller <davem@davemloft.net> wrote:
-> 
->>
->> With Sun partitions, individual partitions can start at disk
->> address zero.  That's right, zero.
->>
->> This works because UFS and EXT{2,3,4} superblocks are offset
->> far enough into the partition that it won't overwrite the
->> disk label nor the boot block.
->>
->> I added an, arguably hackish, heuristic to handle this properly.
->> Basically if the OS device name does not end in a digit we'll believe
->> that a zero hdg.start value can be a partition.
->>
->> If anyone has a better way to handle this, let me know :-)
->>
-> What about the way I proposed in thread on implementing nested partitions?
+> grub> ls
+> (ata0) (ata0,1) (ata0,2) (ata0,3)
+>
+> As you see, only ata0 is shown, which is the target laptop's harddrive.
+> =C2=A0The PCMCIA slot or the card in it isn't shown!
 
-Yes it seems that it should be able to handle this situation.
-
-I cannot say %100 for sure until I see the code you end up
-writing, of course :)
+The problem is that grub2 would need a driver for the PCMCIA host
+controller - that would enable the PCMCIA CF-card to be seen by the
+ata driver (AFAIK).
+I'm thinking that you have 3 options:
+- boy a laptop IDE<->CF adapter and put the CF card to where the
+laptop's main hard disk is (install grub2 on the CF)
+- use linux+kexec (as already said)
+- or wait for somebody to write (or write it yourself) a PCMCIA
+subsystem for grub2
 
 
