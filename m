@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LwVgb-0006oc-3N
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2009 02:11:57 -0400
+	id 1LwYzc-0007E1-WB
+	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LwVgY-0006o7-EA
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 02:11:54 -0400
+	id 1LwYza-0007Dm-2U
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LwVgT-0006nf-Nq
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 02:11:53 -0400
-Received: from [199.232.76.173] (port=47274 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LwVgT-0006nc-IA
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 02:11:49 -0400
-Received: from drak.ucw.cz ([212.71.128.78]:47503)
+	id 1LwYzY-0007DZ-7u
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:45 -0400
+Received: from [199.232.76.173] (port=57224 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LwYzY-0007DW-2K
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:44 -0400
+Received: from [74.93.104.97] (port=40463 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ebik@drak.ucw.cz>) id 1LwVgT-0007cs-1N
-	for grub-devel@gnu.org; Wed, 22 Apr 2009 02:11:49 -0400
-Received: from Logran.cub (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id C32665F
-	for <grub-devel@gnu.org>; Wed, 22 Apr 2009 08:11:46 +0200 (CEST)
-Date: Wed, 22 Apr 2009 08:11:44 +0200
-From: ebik <ebik@drak.ucw.cz>
-To: grub-devel@gnu.org
-Message-ID: <20090422081144.17fdb638@Logran.cub>
-In-Reply-To: <49ECF00D.4040000@asklandd.dk>
-References: <49ECF00D.4040000@asklandd.dk>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i486-pc-linux-gnu)
+	(envelope-from <davem@davemloft.net>) id 1LwYzX-0007do-L4
+	for grub-devel@gnu.org; Wed, 22 Apr 2009 05:43:43 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id B1A4CC8C1B0;
+	Wed, 22 Apr 2009 02:43:34 -0700 (PDT)
+Date: Wed, 22 Apr 2009 02:43:34 -0700 (PDT)
+Message-Id: <20090422.024334.30991975.davem@davemloft.net>
+To: grub-devel@gnu.org, phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <d7ead6de0904200953u68a9d364x3556f35294530c66@mail.gmail.com>
+References: <20090419.173031.143347517.davem@davemloft.net>
+	<d7ead6de0904200953u68a9d364x3556f35294530c66@mail.gmail.com>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Trouble booting CF card in PCMCIA port from GRUB2
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH]: grub: Partitions can start at zero.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,25 +43,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2009 06:11:54 -0000
+X-List-Received-Date: Wed, 22 Apr 2009 09:43:46 -0000
 
-On Mon, 20 Apr 2009 23:58:37 +0200
-Stephan Henningsen <stephan-grub2@asklandd.dk> wrote:
+From: Vladimir Serbinenko <phcoder@gmail.com>
+Date: Mon, 20 Apr 2009 18:53:35 +0200
 
->[...]
-> no working USB flash or PCMCIA CF boot support from BIOS,
->[...]
-> The PCMCIA slot or the card in it isn't shown!
+> On Mon, Apr 20, 2009 at 2:30 AM, David Miller <davem@davemloft.net> wrote:
+> 
+>>
+>> With Sun partitions, individual partitions can start at disk
+>> address zero.  That's right, zero.
+>>
+>> This works because UFS and EXT{2,3,4} superblocks are offset
+>> far enough into the partition that it won't overwrite the
+>> disk label nor the boot block.
+>>
+>> I added an, arguably hackish, heuristic to handle this properly.
+>> Basically if the OS device name does not end in a digit we'll believe
+>> that a zero hdg.start value can be a partition.
+>>
+>> If anyone has a better way to handle this, let me know :-)
+>>
+> What about the way I proposed in thread on implementing nested partitions?
 
-This coincides, the PCMCIA slot can be shown only if BIOS has support
-for it, because AFAIK grub2 does not (yet?) include PCMCIA drivers.
+Yes it seems that it should be able to handle this situation.
 
-Maybe using linux+kexec as bootloader may help you.
-
---=20
-                                 Tom=C3=A1=C5=A1 'eb=C3=ADk' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2009.30503599061
-
+I cannot say %100 for sure until I see the code you end up
+writing, of course :)
 
 
