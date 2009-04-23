@@ -1,33 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LwwFH-0002Te-Sm
-	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2009 06:33:31 -0400
+	id 1LwwL5-0006Oe-Dw
+	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2009 06:39:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LwwFF-0002SP-BT
-	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:33:29 -0400
+	id 1LwwL3-0006MA-B0
+	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:39:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LwwFE-0002Rc-6S
-	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:33:28 -0400
-Received: from [199.232.76.173] (port=33476 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LwwFD-0002RM-M8
-	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:33:27 -0400
-Received: from [74.93.104.97] (port=36507 helo=sunset.davemloft.net)
+	id 1LwwL2-0006Kk-AS
+	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:39:28 -0400
+Received: from [199.232.76.173] (port=56079 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LwwL2-0006KV-1S
+	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:39:28 -0400
+Received: from ey-out-1920.google.com ([74.125.78.148]:55256)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1LwwFD-0003yd-0i
-	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:33:27 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 4CDD535C00A
-	for <grub-devel@gnu.org>; Thu, 23 Apr 2009 03:33:19 -0700 (PDT)
-Date: Thu, 23 Apr 2009 03:33:18 -0700 (PDT)
-Message-Id: <20090423.033318.128983507.davem@davemloft.net>
-To: grub-devel@gnu.org
-From: David Miller <davem@davemloft.net>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH]: grub: Fix ieee1275 iteraters to stop when hook() returns
- non-zero.
+	(envelope-from <phcoder@gmail.com>) id 1LwwKx-00057H-M2
+	for grub-devel@gnu.org; Thu, 23 Apr 2009 06:39:24 -0400
+Received: by ey-out-1920.google.com with SMTP id 13so92391eye.24
+	for <grub-devel@gnu.org>; Thu, 23 Apr 2009 03:39:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=WOYiyUGLhlaybk+FO81HM6viggBP30H9Lm7+IubpU2g=;
+	b=otOrNf2PxWQErDW19nP3fbHQvqVuZa8fT2Q+Q641+08lT0RSWlhKpJ9cbsN9VLqGnp
+	wFMJOo0Eljfi9sb1hvq8vpvmRuik0cS99YUUuQLfvF+kcWMKM8qhB+ywFs21Ws6RzvFD
+	4lY+vQ//4dZJEAy1DT0Mgh2mz2WtXAgsqvulI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=CzZHvX02hw/gBXHUcgMjWip//dCxHkAoiz606LVLjBVOC3GtpfMjagW+l6RC+vUJWw
+	v17hgj0KN4YCW2wv16NbVNyScHS3sPU3xWk/hzw1zcx5GULnrjbSetISFDdVN1tEdOnw
+	CZK9WGhNaYV/4GBHQMKD4z3hWifLY0cUoAQxE=
+MIME-Version: 1.0
+Received: by 10.210.43.10 with SMTP id q10mr837511ebq.70.1240483158421; Thu, 
+	23 Apr 2009 03:39:18 -0700 (PDT)
+In-Reply-To: <49F03D55.5060800@own-hero.net>
+References: <49F039BC.6090207@own-hero.net>
+	<7abf96460904230256t1aed7201jb5ac82643ccd3546@mail.gmail.com>
+	<49F03D55.5060800@own-hero.net>
+Date: Thu, 23 Apr 2009 12:39:18 +0200
+Message-ID: <d7ead6de0904230339h29fefc68o5f1a949e00d7bd17@mail.gmail.com>
+From: Vladimir Serbinenko <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=0015174c114601f2cf0468367ec5
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Grub2 SVN on 64bit Xserve 2,1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,244 +55,406 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Apr 2009 10:33:30 -0000
+X-List-Received-Date: Thu, 23 Apr 2009 10:39:29 -0000
 
+--0015174c114601f2cf0468367ec5
+Content-Type: multipart/alternative; boundary=0015174c114601f2b90468367ec3
 
-This is the third part of fixing FS_UUID on sparc64.
+--0015174c114601f2b90468367ec3
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-The IEEE1275 devalias and child iterators were not like true grub2
-iterators, even though their users expected as such.
+You need to transform the code which switches to i386 into a trampoline in
+i386/efi/linux.c and i386/linux.c. I have no time to do it now. However I
+attach 2 patches with this mail which should help you. Apply only one of
+them (each of them tries a quick hack in a different way).
 
-Instead of stopping on the first non-zero hook return, they gave
-instead error codes and walked the entire list of objects
-unconditionally, invoking hook on all of them.
+On Thu, Apr 23, 2009 at 12:05 PM, decoder <decoder@own-hero.net> wrote:
 
-This severely broke things like FS_UUID.  I very strongly doubt that
-any powerpc user tried successfully using FS_UUID in grub2 due to this
-issue.
+> Hi,
+>
+>
+> yes I am compiling grub on a 64 bit kernel and with x86_64 as target
+> (--with-platform=efi --target=x86_64)
+>
+> Compiling on a 32 bit machine does not succeed because the Xserve 2,1 does
+> not accept 32 bit EFI images.
+>
+> Best regards,
+>
+>
+>
+> Chris
+>
+>
+>
+> Chip Panarchy wrote:
+>
+>> Hello
+>>
+>> I don't know much about this.
+>>
+>> However, you're compiling it on a 64-bit kernel, right?
+>>
+>> The limitation you are talking about is the 32-bit 2 64-bit
+>> limitation. 32-bit only supports up to 3.25GB of RAM.
+>>
+>> Have you tried compiling it on 32-bit os? That may (for some reason)
+>> fix the problem.
+>>
+>> Give it a go.
+>>
+>> Panarchy
+>>
+>>
+>> ---------- Forwarded message ----------
+>> From: decoder <decoder@own-hero.net>
+>> Date: Thu, Apr 23, 2009 at 7:49 PM
+>> Subject: Grub2 SVN on 64bit Xserve 2,1
+>> To: grub-devel@gnu.org
+>> Cc: st_admin@st.cs.uni-saarland.de
+>>
+>>
+>> Hello all,
+>>
+>>
+>> recently, we tried to use Grub2 SVN on a 64bit Apple Xserve (Model
+>> 2,1) using EFI and after Bean solved some Xserve specific problems
+>> that were discussed on the Ubuntu forums
+>> (http://ubuntuforums.org/showthread.php?t=995704) someone else finally
+>> managed to boot his Xserve 2,1 model with Grub2.
+>>
+>> Ours however, did not boot and we isolated the problem to be a memory
+>> problem: When we plug in 4 GB or more, Grub2 fails (when you finally
+>> type "boot" on the command line, the machine instantly reboots). If we
+>> remove all but 2 GB of RAM, it works and we managed to boot a Debian
+>> kernel. So this seems to be a bug which only appears on this type of
+>> machine with >= 4GB of RAM.
+>>
+>>
+>> Unfortunately, I haven't found a way yet to get any debug output for
+>> you from the machine (serial console doesn't seem to be supported in
+>> EFI). If there is anything we can do to get this bug solved, please
+>> let us know.
+>>
+>> If this is the wrong list for this discussion, I'm sorry, I wasn't
+>> sure which list discusses Grub2 SVN bugs/problems :)
+>>
+>>
+>>
+>> Thanks in advance,
+>>
+>>
+>>
+>> Christian Holler
+>> System Administrator
+>>
+>> Saarland University
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>>
+>>
+>> On Thu, Apr 23, 2009 at 7:49 PM, decoder <decoder@own-hero.net> wrote:
+>>
+>>
+>>> Hello all,
+>>>
+>>>
+>>> recently, we tried to use Grub2 SVN on a 64bit Apple Xserve (Model 2,1)
+>>> using EFI and after Bean solved some Xserve specific problems that were
+>>> discussed on the Ubuntu forums
+>>> (http://ubuntuforums.org/showthread.php?t=995704) someone else finally
+>>> managed to boot his Xserve 2,1 model with Grub2.
+>>>
+>>> Ours however, did not boot and we isolated the problem to be a memory
+>>> problem: When we plug in 4 GB or more, Grub2 fails (when you finally type
+>>> "boot" on the command line, the machine instantly reboots). If we remove
+>>> all
+>>> but 2 GB of RAM, it works and we managed to boot a Debian kernel. So this
+>>> seems to be a bug which only appears on this type of machine with >= 4GB
+>>> of
+>>> RAM.
+>>>
+>>>
+>>> Unfortunately, I haven't found a way yet to get any debug output for you
+>>> from the machine (serial console doesn't seem to be supported in EFI). If
+>>> there is anything we can do to get this bug solved, please let us know.
+>>>
+>>> If this is the wrong list for this discussion, I'm sorry, I wasn't sure
+>>> which list discusses Grub2 SVN bugs/problems :)
+>>>
+>>>
+>>>
+>>> Thanks in advance,
+>>>
+>>>
+>>>
+>>> Christian Holler
+>>> System Administrator
+>>>
+>>> Saarland University
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>>
+>>>
+>>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-2009-04-23  David S. Miller  <davem@davemloft.net>
+--0015174c114601f2b90468367ec3
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-	* disk/ieee1275/nand.c (grub_nand_iterate): Return
-	grub_devalias_iterate() result instead of unconditional 0.
-	* disk/ieee1275/ofdisk.c (grub_ofdisk_iterate): Likewise.
-	Also, capture hook return value, either directly or via
-	grub_children_iterate(), and propagate to caller.
-	* include/grub/ieee1275/ieee1275.h (grub_devalias_iterate,
-	grub_children_iterate): Return value is now 'int' instead of
-	'grub_err_t'.
-	* kern/ieee1275/openfw.c (grub_children_iterate): Fix to behave
-	like a proper iterator, stopping when hooks return non-zero.
-	(grub_devalias_iterate): Likewise.
----
- disk/ieee1275/nand.c             |    3 +-
- disk/ieee1275/ofdisk.c           |   11 +++++----
- include/grub/ieee1275/ieee1275.h |    4 +-
- kern/ieee1275/openfw.c           |   40 +++++++++++++++++++++----------------
- 4 files changed, 32 insertions(+), 26 deletions(-)
+You need to transform the code which switches to i386 into a trampoline in =
+i386/efi/linux.c and i386/linux.c. I have no time to do it now. However I a=
+ttach 2 patches with this mail which should help you. Apply only one of the=
+m (each of them tries a quick hack in a different way). <br>
+<br><div class=3D"gmail_quote">On Thu, Apr 23, 2009 at 12:05 PM, decoder <s=
+pan dir=3D"ltr">&lt;<a href=3D"mailto:decoder@own-hero.net">decoder@own-her=
+o.net</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"b=
+order-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; paddin=
+g-left: 1ex;">
+Hi,<br>
+<br>
+<br>
+yes I am compiling grub on a 64 bit kernel and with x86_64 as target (--wit=
+h-platform=3Defi --target=3Dx86_64)<br>
+<br>
+Compiling on a 32 bit machine does not succeed because the Xserve 2,1 does =
+not accept 32 bit EFI images.<br>
+<br>
+Best regards,<br>
+<br>
+<br>
+<br>
+Chris<div><div></div><div class=3D"h5"><br>
+<br>
+<br>
+Chip Panarchy wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hello<br>
+<br>
+I don&#39;t know much about this.<br>
+<br>
+However, you&#39;re compiling it on a 64-bit kernel, right?<br>
+<br>
+The limitation you are talking about is the 32-bit 2 64-bit<br>
+limitation. 32-bit only supports up to 3.25GB of RAM.<br>
+<br>
+Have you tried compiling it on 32-bit os? That may (for some reason)<br>
+fix the problem.<br>
+<br>
+Give it a go.<br>
+<br>
+Panarchy<br>
+<br>
+<br>
+---------- Forwarded message ----------<br>
+From: decoder &lt;<a href=3D"mailto:decoder@own-hero.net" target=3D"_blank"=
+>decoder@own-hero.net</a>&gt;<br>
+Date: Thu, Apr 23, 2009 at 7:49 PM<br>
+Subject: Grub2 SVN on 64bit Xserve 2,1<br>
+To: <a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.=
+org</a><br>
+Cc: <a href=3D"mailto:st_admin@st.cs.uni-saarland.de" target=3D"_blank">st_=
+admin@st.cs.uni-saarland.de</a><br>
+<br>
+<br>
+Hello all,<br>
+<br>
+<br>
+recently, we tried to use Grub2 SVN on a 64bit Apple Xserve (Model<br>
+2,1) using EFI and after Bean solved some Xserve specific problems<br>
+that were discussed on the Ubuntu forums<br>
+(<a href=3D"http://ubuntuforums.org/showthread.php?t=3D995704" target=3D"_b=
+lank">http://ubuntuforums.org/showthread.php?t=3D995704</a>) someone else f=
+inally<br>
+managed to boot his Xserve 2,1 model with Grub2.<br>
+<br>
+Ours however, did not boot and we isolated the problem to be a memory<br>
+problem: When we plug in 4 GB or more, Grub2 fails (when you finally<br>
+type &quot;boot&quot; on the command line, the machine instantly reboots). =
+If we<br>
+remove all but 2 GB of RAM, it works and we managed to boot a Debian<br>
+kernel. So this seems to be a bug which only appears on this type of<br>
+machine with &gt;=3D 4GB of RAM.<br>
+<br>
+<br>
+Unfortunately, I haven&#39;t found a way yet to get any debug output for<br=
+>
+you from the machine (serial console doesn&#39;t seem to be supported in<br=
+>
+EFI). If there is anything we can do to get this bug solved, please<br>
+let us know.<br>
+<br>
+If this is the wrong list for this discussion, I&#39;m sorry, I wasn&#39;t<=
+br>
+sure which list discusses Grub2 SVN bugs/problems :)<br>
+<br>
+<br>
+<br>
+Thanks in advance,<br>
+<br>
+<br>
+<br>
+Christian Holler<br>
+System Administrator<br>
+<br>
+Saarland University<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br>
+<br>
+<br>
+<br>
+On Thu, Apr 23, 2009 at 7:49 PM, decoder &lt;<a href=3D"mailto:decoder@own-=
+hero.net" target=3D"_blank">decoder@own-hero.net</a>&gt; wrote:<br>
+ =A0<br>
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hello all,<br>
+<br>
+<br>
+recently, we tried to use Grub2 SVN on a 64bit Apple Xserve (Model 2,1)<br>
+using EFI and after Bean solved some Xserve specific problems that were<br>
+discussed on the Ubuntu forums<br>
+(<a href=3D"http://ubuntuforums.org/showthread.php?t=3D995704" target=3D"_b=
+lank">http://ubuntuforums.org/showthread.php?t=3D995704</a>) someone else f=
+inally<br>
+managed to boot his Xserve 2,1 model with Grub2.<br>
+<br>
+Ours however, did not boot and we isolated the problem to be a memory<br>
+problem: When we plug in 4 GB or more, Grub2 fails (when you finally type<b=
+r>
+&quot;boot&quot; on the command line, the machine instantly reboots). If we=
+ remove all<br>
+but 2 GB of RAM, it works and we managed to boot a Debian kernel. So this<b=
+r>
+seems to be a bug which only appears on this type of machine with &gt;=3D 4=
+GB of<br>
+RAM.<br>
+<br>
+<br>
+Unfortunately, I haven&#39;t found a way yet to get any debug output for yo=
+u<br>
+from the machine (serial console doesn&#39;t seem to be supported in EFI). =
+If<br>
+there is anything we can do to get this bug solved, please let us know.<br>
+<br>
+If this is the wrong list for this discussion, I&#39;m sorry, I wasn&#39;t =
+sure<br>
+which list discusses Grub2 SVN bugs/problems :)<br>
+<br>
+<br>
+<br>
+Thanks in advance,<br>
+<br>
+<br>
+<br>
+Christian Holler<br>
+System Administrator<br>
+<br>
+Saarland University<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br>
+<br>
+ =A0 =A0<br>
+</blockquote>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+ =A0<br>
+</blockquote>
+<br>
+</div></div><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br>
 
-diff --git a/disk/ieee1275/nand.c b/disk/ieee1275/nand.c
-index ed50768..37427f8 100644
---- a/disk/ieee1275/nand.c
-+++ b/disk/ieee1275/nand.c
-@@ -44,8 +44,7 @@ grub_nand_iterate (int (*hook) (const char *name))
-       return 0;
-     }
- 
--  grub_devalias_iterate (dev_iterate);
--  return 0;
-+  return grub_devalias_iterate (dev_iterate);
- }
- 
- static grub_err_t
-diff --git a/disk/ieee1275/ofdisk.c b/disk/ieee1275/ofdisk.c
-index a56433d..202be24 100644
---- a/disk/ieee1275/ofdisk.c
-+++ b/disk/ieee1275/ofdisk.c
-@@ -77,6 +77,8 @@ grub_ofdisk_iterate (int (*hook) (const char *name))
- 
-   int dev_iterate (struct grub_ieee1275_devalias *alias)
-     {
-+      int ret = 0;
-+
-       grub_dprintf ("disk", "disk name = %s\n", alias->name);
- 
-       if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_OFDISK_SDCARD_ONLY))
-@@ -105,17 +107,16 @@ grub_ofdisk_iterate (int (*hook) (const char *name))
- 	}
- 
-       if (! grub_strcmp (alias->type, "block"))
--	hook (alias->name);
-+	ret = hook (alias->name);
-       else if ((! grub_strcmp (alias->type, "scsi"))
- 	       || (! grub_strcmp (alias->type, "ide"))
- 	       || (! grub_strcmp (alias->type, "ata")))
- 	/* Search for block-type children of these bus controllers.  */
--	grub_children_iterate (alias->name, dev_iterate);
--      return 0;
-+	ret = grub_children_iterate (alias->name, dev_iterate);
-+      return ret;
-     }
- 
--  grub_devalias_iterate (dev_iterate);
--  return 0;
-+  return grub_devalias_iterate (dev_iterate);
- }
- 
- static grub_err_t
-diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index ed02f52..751055f 100644
---- a/include/grub/ieee1275/ieee1275.h
-+++ b/include/grub/ieee1275/ieee1275.h
-@@ -166,9 +166,9 @@ int EXPORT_FUNC(grub_ieee1275_set_color) (grub_ieee1275_ihandle_t ihandle,
- int EXPORT_FUNC(grub_ieee1275_milliseconds) (grub_uint32_t *msecs);
- 
- 
--grub_err_t EXPORT_FUNC(grub_devalias_iterate)
-+int EXPORT_FUNC(grub_devalias_iterate)
-      (int (*hook) (struct grub_ieee1275_devalias *alias));
--grub_err_t EXPORT_FUNC(grub_children_iterate) (char *devpath,
-+int EXPORT_FUNC(grub_children_iterate) (char *devpath,
-      int (*hook) (struct grub_ieee1275_devalias *alias));
- grub_err_t EXPORT_FUNC(grub_machine_mmap_iterate)
-      (int NESTED_FUNC_ATTR (*hook) (grub_uint64_t, grub_uint64_t, grub_uint32_t));
-diff --git a/kern/ieee1275/openfw.c b/kern/ieee1275/openfw.c
-index 83bac65..b23149e 100644
---- a/kern/ieee1275/openfw.c
-+++ b/kern/ieee1275/openfw.c
-@@ -32,36 +32,37 @@ enum grub_ieee1275_parse_type
- };
- 
- /* Walk children of 'devpath', calling hook for each.  */
--grub_err_t
-+int
- grub_children_iterate (char *devpath,
--		  int (*hook) (struct grub_ieee1275_devalias *alias))
-+		       int (*hook) (struct grub_ieee1275_devalias *alias))
- {
-   grub_ieee1275_phandle_t dev;
-   grub_ieee1275_phandle_t child;
-   char *childtype, *childpath;
-   char *childname, *fullname;
-+  int ret = 0;
- 
-   if (grub_ieee1275_finddevice (devpath, &dev))
--    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown device");
-+    return 0;
- 
-   if (grub_ieee1275_child (dev, &child))
--    return grub_error (GRUB_ERR_BAD_DEVICE, "Device has no children");
-+    return 0;
- 
-   childtype = grub_malloc (IEEE1275_MAX_PROP_LEN);
-   if (!childtype)
--    return grub_errno;
-+    return 0;
-   childpath = grub_malloc (IEEE1275_MAX_PATH_LEN);
-   if (!childpath)
-     {
-       grub_free (childtype);
--      return grub_errno;
-+      return 0;
-     }
-   childname = grub_malloc (IEEE1275_MAX_PROP_LEN);
-   if (!childname)
-     {
-       grub_free (childpath);
-       grub_free (childtype);
--      return grub_errno;
-+      return 0;
-     }
-   fullname = grub_malloc (IEEE1275_MAX_PATH_LEN);
-   if (!fullname)
-@@ -69,7 +70,7 @@ grub_children_iterate (char *devpath,
-       grub_free (childname);
-       grub_free (childpath);
-       grub_free (childtype);
--      return grub_errno;
-+      return 0;
-     }
- 
-   do
-@@ -94,7 +95,9 @@ grub_children_iterate (char *devpath,
-       alias.type = childtype;
-       alias.path = childpath;
-       alias.name = fullname;
--      hook (&alias);
-+      ret = hook (&alias);
-+      if (ret)
-+	break;
-     }
-   while (grub_ieee1275_peer (child, &child));
- 
-@@ -103,30 +106,31 @@ grub_children_iterate (char *devpath,
-   grub_free (childpath);
-   grub_free (childtype);
- 
--  return 0;
-+  return ret;
- }
- 
- /* Iterate through all device aliases.  This function can be used to
-    find a device of a specific type.  */
--grub_err_t
-+int
- grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
- {
-   grub_ieee1275_phandle_t aliases;
-   char *aliasname, *devtype;
-   grub_ssize_t actual;
-   struct grub_ieee1275_devalias alias;
-+  int ret = 0;
- 
-   if (grub_ieee1275_finddevice ("/aliases", &aliases))
--    return -1;
-+    return 0;
- 
-   aliasname = grub_malloc (IEEE1275_MAX_PROP_LEN);
-   if (!aliasname)
--    return grub_errno;
-+    return 0;
-   devtype = grub_malloc (IEEE1275_MAX_PROP_LEN);
-   if (!devtype)
-     {
-       grub_free (aliasname);
--      return grub_errno;
-+      return 0;
-     }
- 
-   /* Find the first property.  */
-@@ -155,7 +159,7 @@ grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
- 	{
- 	  grub_free (devtype);
- 	  grub_free (aliasname);
--	  return grub_errno;
-+	  return 0;
- 	}
- 
-       if (grub_ieee1275_get_property (aliases, aliasname, devpath, pathlen,
-@@ -182,15 +186,17 @@ grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
-       alias.name = aliasname;
-       alias.path = devpath;
-       alias.type = devtype;
--      hook (&alias);
-+      ret = hook (&alias);
- 
- nextprop:
-       grub_free (devpath);
-+      if (ret)
-+	break;
-     }
- 
-   grub_free (devtype);
-   grub_free (aliasname);
--  return 0;
-+  return ret;
- }
- 
- /* Call the "map" method of /chosen/mmu.  */
--- 
-1.6.2.4
+--0015174c114601f2b90468367ec3--
+--0015174c114601f2cf0468367ec5
+Content-Type: text/x-patch; charset=US-ASCII; name="l64t.diff"
+Content-Disposition: attachment; filename="l64t.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ftvbmzy31
 
+ZGlmZiAtLWdpdCBhL2xvYWRlci9pMzg2L2VmaS9saW51eC5jIGIvbG9hZGVyL2kzODYvZWZpL2xp
+bnV4LmMKaW5kZXggMTAwYjI2OC4uY2NmNDk2MCAxMDA2NDQKLS0tIGEvbG9hZGVyL2kzODYvZWZp
+L2xpbnV4LmMKKysrIGIvbG9hZGVyL2kzODYvZWZpL2xpbnV4LmMKQEAgLTQxOCw5ICs0MTgsNiBA
+QCBncnViX2xpbnV4X2Jvb3QgKHZvaWQpCiAgIC8qIEhhcmR3YXJlIGludGVycnVwdHMgYXJlIG5v
+dCBzYWZlIGFueSBsb25nZXIuICAqLwogICBhc20gdm9sYXRpbGUgKCJjbGkiIDogOiApOwogICAK
+LSAgLyogTG9hZCB0aGUgSURUIGFuZCB0aGUgR0RUIGZvciB0aGUgYm9vdHN0cmFwLiAgKi8KLSAg
+YXNtIHZvbGF0aWxlICgibGlkdCAlMCIgOiA6ICJtIiAoaWR0X2Rlc2MpKTsKLSAgYXNtIHZvbGF0
+aWxlICgibGdkdCAlMCIgOiA6ICJtIiAoZ2R0X2Rlc2MpKTsKIAogI2lmZGVmIF9feDg2XzY0X18K
+IApAQCAtNDMwLDEwICs0MjcsMTkgQEAgZ3J1Yl9saW51eF9ib290ICh2b2lkKQogICBhc20gdm9s
+YXRpbGUgKCAibW92ICUwLCAlJXJieCIgOiA6ICJtIiAocGFyYW1zLT5jb2RlMzJfc3RhcnQpKTsK
+ICAgYXNtIHZvbGF0aWxlICggIm1vdiAlMCwgJSVyc2kiIDogOiAibSIgKHJlYWxfbW9kZV9tZW0p
+KTsKIAorICAvKiBMb2FkIHRoZSBJRFQgYW5kIHRoZSBHRFQgZm9yIHRoZSBib290c3RyYXAuICAq
+LworICBhc20gdm9sYXRpbGUgKCJsaWR0ICUwIiA6IDogIm0iIChpZHRfZGVzYykpOworICBhc20g
+dm9sYXRpbGUgKCJsZ2R0ICUwIiA6IDogIm0iIChnZHRfZGVzYykpOworCiAgIGFzbSB2b2xhdGls
+ZSAoICJsam1wIColMCIgOiA6ICJtIiAoanVtcHZlY3RvcikpOwogCiAjZWxzZQogCisgIC8qIExv
+YWQgdGhlIElEVCBhbmQgdGhlIEdEVCBmb3IgdGhlIGJvb3RzdHJhcC4gICovCisgIGFzbSB2b2xh
+dGlsZSAoImxpZHQgJTAiIDogOiAibSIgKGlkdF9kZXNjKSk7CisgIGFzbSB2b2xhdGlsZSAoImxn
+ZHQgJTAiIDogOiAibSIgKGdkdF9kZXNjKSk7CisKKwogICAvKiBQYXNzIHBhcmFtZXRlcnMuICAq
+LwogICBhc20gdm9sYXRpbGUgKCJtb3ZsICUwLCAlJWVjeCIgOiA6ICJtIiAocGFyYW1zLT5jb2Rl
+MzJfc3RhcnQpKTsKICAgYXNtIHZvbGF0aWxlICgibW92bCAlMCwgJSVlc2kiIDogOiAibSIgKHJl
+YWxfbW9kZV9tZW0pKTsK
+--0015174c114601f2cf0468367ec5
+Content-Type: text/x-patch; charset=US-ASCII; name="l64t2.diff"
+Content-Disposition: attachment; filename="l64t2.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ftvbn5092
+
+ZGlmZiAtLWdpdCBhL2tlcm4vZWZpL21tLmMgYi9rZXJuL2VmaS9tbS5jCmluZGV4IDM1YjEyYWIu
+LmQ4NDVlYzMgMTAwNjQ0Ci0tLSBhL2tlcm4vZWZpL21tLmMKKysrIGIva2Vybi9lZmkvbW0uYwpA
+QCAtNzMsNyArNzMsMTAgQEAgZ3J1Yl9lZmlfYWxsb2NhdGVfcGFnZXMgKGdydWJfZWZpX3BoeXNp
+Y2FsX2FkZHJlc3NfdCBhZGRyZXNzLAogICAgIHR5cGUgPSBHUlVCX0VGSV9BTExPQ0FURV9BRERS
+RVNTOwogI2Vsc2UKICAgaWYgKGFkZHJlc3MgPT0gMCkKLSAgICB0eXBlID0gR1JVQl9FRklfQUxM
+T0NBVEVfQU5ZX1BBR0VTOworICAgIHsKKyAgICAgIHR5cGUgPSBHUlVCX0VGSV9BTExPQ0FURV9N
+QVhfQUREUkVTUzsKKyAgICAgIGFkZHJlc3MgPSAweGZmZmZmZmZmOworICAgIH0KICAgZWxzZQog
+ICAgIHR5cGUgPSBHUlVCX0VGSV9BTExPQ0FURV9BRERSRVNTOwogI2VuZGlmCg==
+--0015174c114601f2cf0468367ec5--
 
 
