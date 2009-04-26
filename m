@@ -1,51 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LxyOH-0003KR-3H
-	for mharc-grub-devel@gnu.org; Sun, 26 Apr 2009 03:03:05 -0400
+	id 1Ly00M-00019C-21
+	for mharc-grub-devel@gnu.org; Sun, 26 Apr 2009 04:46:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LxyOF-0003KB-M6
-	for grub-devel@gnu.org; Sun, 26 Apr 2009 03:03:03 -0400
+	id 1Ly00J-00017q-Oj
+	for grub-devel@gnu.org; Sun, 26 Apr 2009 04:46:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LxyOB-0003Jl-AG
-	for grub-devel@gnu.org; Sun, 26 Apr 2009 03:03:03 -0400
-Received: from [199.232.76.173] (port=55620 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LxyOB-0003Ji-4K
-	for grub-devel@gnu.org; Sun, 26 Apr 2009 03:02:59 -0400
-Received: from wf-out-1314.google.com ([209.85.200.174]:33537)
+	id 1Ly00J-00017d-73
+	for grub-devel@gnu.org; Sun, 26 Apr 2009 04:46:27 -0400
+Received: from [199.232.76.173] (port=41231 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ly00I-00017R-PE
+	for grub-devel@gnu.org; Sun, 26 Apr 2009 04:46:26 -0400
+Received: from [74.93.104.97] (port=39140 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1LxyOA-0005d5-Cf
-	for grub-devel@gnu.org; Sun, 26 Apr 2009 03:02:58 -0400
-Received: by wf-out-1314.google.com with SMTP id 23so1360843wfg.24
-	for <grub-devel@gnu.org>; Sun, 26 Apr 2009 00:02:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=xFgzUkgpdTo0lsXftjJp0b89Hm1pcLMIKpT9grektGY=;
-	b=TH5IAv5Qk4ofNgbUANr0P4XGVA355kVyuGgahzRYf5XLARwIwnYUodxG3uj/1y9uGm
-	hxjavAMXjDWMq9vMHAHgrVGPmoDMe8y+obOUIugPiwVRXwRd4aEZlGqIE/GdUd1I7APT
-	0ftiTEaf2Oq9OBFOkj3qB1UrhP72U5swhB4gE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=R26rukn0Ye1NrKvcNIieROilu+21IxOxjlcbQWRU1eZiFTwEghLfgTmpjxggp69sy6
-	VPG41YWqLPtCm2dl8GyurJqWZK2gm1REYArazfuSs2QTUhvgpNjaUyLWhNOztJwWbay9
-	daGCw/AipkGViEhUlwEh7w4qMASb77KWhilwA=
-MIME-Version: 1.0
-Received: by 10.142.230.11 with SMTP id c11mr1042241wfh.246.1240729377623; 
-	Sun, 26 Apr 2009 00:02:57 -0700 (PDT)
-In-Reply-To: <20090425.181750.36636902.davem@davemloft.net>
-References: <d7ead6de0904250914nbe4d29fx35f6a65e0fd4f0b2@mail.gmail.com>
-	<7abf96460904251650m5c395dcy8a2b086a5827ef9e@mail.gmail.com>
-	<20090426005847.GA18482@nubol.oskuro.net>
-	<20090425.181750.36636902.davem@davemloft.net>
-Date: Sun, 26 Apr 2009 17:02:57 +1000
-Message-ID: <7abf96460904260002h51394554x2a2a4551da4eb258@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <davem@davemloft.net>) id 1Ly00I-0001ew-6c
+	for grub-devel@gnu.org; Sun, 26 Apr 2009 04:46:26 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 9B2E7C8C181;
+	Sun, 26 Apr 2009 01:46:18 -0700 (PDT)
+Date: Sun, 26 Apr 2009 01:46:18 -0700 (PDT)
+Message-Id: <20090426.014618.36764800.davem@davemloft.net>
+To: grub-devel@gnu.org, magicpage91@earthlink.net
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <49F36487.3030103@earthlink.net>
+References: <49F347E2.6060903@earthlink.net> <49F36487.3030103@earthlink.net>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: zfs preview
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: Faulty grub-mkdevicemap file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,27 +42,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Apr 2009 07:03:03 -0000
+X-List-Received-Date: Sun, 26 Apr 2009 08:46:28 -0000
 
-Hahahaha, no wonder I'm confused!
+From: BandiPat <magicpage91@earthlink.net>
+Date: Sat, 25 Apr 2009 15:29:11 -0400
 
-On Sun, Apr 26, 2009 at 11:17 AM, David Miller <davem@davemloft.net> wrote:
-> From: Jordi Mallach <jordi@gnu.org>
-> Date: Sun, 26 Apr 2009 02:58:47 +0200
->
->> He surely will, yes... if you take into account that phcoder /is/ Vladimir.
->
-> This reminds me that I've had some serious trouble
-> finding posting in the archives because his postings
-> show up under more than one name :-/
->
-> Unfortunately, email is certainly not his forte'
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Here is the error when running grub-install:
+
+I just checked in the following patch which will fix this
+bug.
+
+2009-04-26  David S. Miller  <davem@davemloft.net>
+
+	* util/grub-mkdevicemap.c (make_device_map): Add missing
+	NESTED_FUNC_ATTR to process_device().
+
+diff --git a/util/grub-mkdevicemap.c b/util/grub-mkdevicemap.c
+index 4f544f8..ac8a390 100644
+--- a/util/grub-mkdevicemap.c
++++ b/util/grub-mkdevicemap.c
+@@ -42,9 +42,9 @@ make_device_map (const char *device_map, int floppy_disks)
+   int num_fd = 0;
+   FILE *fp;
+ 
+-  auto int process_device (const char *name, int is_floppy);
++  auto int NESTED_FUNC_ATTR process_device (const char *name, int is_floppy);
+ 
+-  int process_device (const char *name, int is_floppy)
++  int NESTED_FUNC_ATTR process_device (const char *name, int is_floppy)
+   {
+     grub_util_emit_devicemap_entry (fp, (char *) name,
+ 				    is_floppy, &num_fd, &num_hd);
 
 
