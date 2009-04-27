@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LyIpS-0002L8-GE
-	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2009 00:52:30 -0400
+	id 1LyJLg-0001CN-3J
+	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2009 01:25:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LyIpQ-0002L1-0D
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 00:52:28 -0400
+	id 1LyJLd-0001BT-5P
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 01:25:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LyIpK-0002Kb-7q
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 00:52:26 -0400
-Received: from [199.232.76.173] (port=54160 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LyIpJ-0002KX-VC
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 00:52:22 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:54812)
+	id 1LyJLY-00019U-5c
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 01:25:44 -0400
+Received: from [199.232.76.173] (port=36210 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LyJLX-00019M-SM
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 01:25:39 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:10282)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LyIpJ-0006GO-Fx
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 00:52:21 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1LyJLX-0001Cy-0R
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 01:25:39 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 27 Apr 2009 00:52:20 -0400
+	by c60.cesmail.net with ESMTP; 27 Apr 2009 01:25:38 -0400
 Received: from [192.168.1.220] (c-69-141-194-35.hsd1.pa.comcast.net
 	[69.141.194.35])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id EF4B134C6A
-	for <grub-devel@gnu.org>; Mon, 27 Apr 2009 00:50:01 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id C809134C6A;
+	Mon, 27 Apr 2009 01:23:19 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
+To: grub-devel@gnu.org, "David S. Miller" <davem@davemloft.net>
 Content-Type: text/plain
-Date: Mon, 27 Apr 2009 00:52:19 -0400
-Message-Id: <1240807939.4158.35.camel@ct>
+Date: Mon, 27 Apr 2009 01:25:37 -0400
+Message-Id: <1240809937.4158.50.camel@ct>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Commands not executed in the else branch
+Cc: 
+Subject: Revision 2136 breaks two-disk configuarion
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,28 +44,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Apr 2009 04:52:28 -0000
+X-List-Received-Date: Mon, 27 Apr 2009 05:25:45 -0000
 
 Hello!
 
-While testing the new "test" command, I have found that the "else"
-branch is not executed in some cases.  "echo" and "set" are executed,
-but other commands are not.  Even "hello" is not working.  The problem
-is not specific to the "test" command.  I can do it with "search" as
-well:
+Since the revision 2136, I'm getting a non-fatal error message:
 
-grub> if search -f /; then echo 0; else hello; fi
-error: no such device
-grub> if search -f /; then echo 0; else echo Hello World; fi
-Hello World
-error: no such device
-grub> if search -f /; then echo 0; else echo 1; hello; echo 2; fi
-1
-2
-error: no such device
-grub>
+GRUB loading.
+Welcome to GRUB!
 
-The problem disappears after there is a true condition in the "if" part.
+alloc magic is broken at 0x7fdaf20
+Aborted. Press any key to exit.
+
+After pressing enter, the menu appears and I can boot from it.  The
+description of the revision is:
+
+       * disk/fs_uuid.c (grub_fs_uuid_close): Call grub_disk_close()
+       on disk->data.
+
+The patch looks wrong to me.  There are no calls to grub_disk_open() in
+disk/fs_uuid.c.  Other callers to grub_disk_close() call
+grub_disk_open() as well.
+
+# cat /boot/grub/device.map 
+(hd0)   /dev/sda
+(hd1)   /dev/sdb
+
+The root is on /dev/sdb1.  GRUB is installed on /dev/sda.  Having two
+disks is needed to reproduce the problem.
 
 -- 
 Regards,
