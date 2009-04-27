@@ -1,48 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LyKOu-0002jc-KE
-	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2009 02:33:12 -0400
+	id 1LyKyZ-00054B-Fm
+	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2009 03:10:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LyKOt-0002ha-1L
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 02:33:11 -0400
+	id 1LyKyW-00050p-7m
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 03:10:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LyKOo-0002cm-95
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 02:33:10 -0400
-Received: from [199.232.76.173] (port=38041 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LyKOo-0002cU-5F
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 02:33:06 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:19290)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1LyKOn-0008ID-O5
-	for grub-devel@gnu.org; Mon, 27 Apr 2009 02:33:06 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so262605tic.10
-	for <grub-devel@gnu.org>; Sun, 26 Apr 2009 23:33:04 -0700 (PDT)
+	id 1LyKyQ-0004yL-MR
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 03:09:59 -0400
+Received: from [199.232.76.173] (port=33017 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LyKyQ-0004yI-F4
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 03:09:54 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:59186)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1LyKyP-0002ZL-Rn
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 03:09:54 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1LyKyO-0003f6-8L
+	for grub-devel@gnu.org; Mon, 27 Apr 2009 03:09:53 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so265613tic.10
+	for <grub-devel@gnu.org>; Mon, 27 Apr 2009 00:09:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=xNYlCC5rlftew6emTFkB1MPGXzqPFMPLwRAElQEAcmg=;
-	b=x/2Qs9CRbZjXP5oW+MneThacweWWjNqSeUDRCBT3kIO6uwJsJ6CbeU1EuWI/jb6S5a
-	S0YfW/RqullSETwx1ldqc5bAO+z06ffprG+zOiWZJtJo9157LfbEZULdky8GDx3Z7j3j
-	egprAaOOT1WaPYUXFVHgwh2RvyML9z7S2sVTA=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=fwRK/VMgslaaZ+G87RJAvzPotNJm/mpCQdRaasq813E=;
+	b=Jq9yNnrfCCAbED7+uCenj4PxF+xL7IEexkDxVL/MFaXWPqnQOi4VN9cmhAf/twlWJP
+	gMmPlvxK2YO29ZfDbDn/TWce892a/YwF7zBwkQ92cF/MwQyeaDZaAPLptpGXMgcg2WEW
+	b0ARxjZ6vN1X1VGfBdKg93xGOF/gOjH+Znyf0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=tII37NR/Ujz2Z29PW4ansmniBZtI5gEGUCKsuG4YAkZxCo+gDkniPeN0VpRvcTZGWs
-	ZODdvaxUXSbFbgSBG6YFJAVOzERM8eCk1MTjMX16evqLCNSC00T5ll6vQK6KPsxAs3+i
-	QypM/mLRML4+tOQbnWA7cEKk6VYT8qfJNpvLE=
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=eDucWjMoMiSDpF/pHHg6T8utvY05jWIapRrpR3b1xWUgzKsRiEB0XubJW8KzBcoP1J
+	hQjQ/IZAj7vh73zd9+9lRdWf3LIBwqSqBX539KTVHMqa+vFetVX2Z0jUvpKDynfXZkbW
+	GaA23WHDbik8/U9P/i9ZBJAY1LmwOE7BvSv4c=
 MIME-Version: 1.0
-Received: by 10.110.105.5 with SMTP id d5mr312857tic.6.1240813983920; Sun, 26 
-	Apr 2009 23:33:03 -0700 (PDT)
-In-Reply-To: <ca0f59980904201411s199f15d9x2de2d9f4436e9ff2@mail.gmail.com>
-References: <ca0f59980904201411s199f15d9x2de2d9f4436e9ff2@mail.gmail.com>
-Date: Mon, 27 Apr 2009 14:33:03 +0800
-Message-ID: <ca0f59980904262333i615b332du8bdb915fdb541897@mail.gmail.com>
+Received: by 10.110.7.5 with SMTP id 5mr383157tig.46.1240816187789; Mon, 27 
+	Apr 2009 00:09:47 -0700 (PDT)
+Date: Mon, 27 Apr 2009 15:09:47 +0800
+Message-ID: <ca0f59980904270009h6bbeff76wc1b1d8fa2a13f3a@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Use symbol database to maintain module dependence
+X-detected-kernel: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: idea: adjust conf file layout
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,26 +58,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Apr 2009 06:33:11 -0000
+X-List-Received-Date: Mon, 27 Apr 2009 07:10:00 -0000
 
 Hi,
 
-ping ?
+Currently, the organization of conf files are not optimal. There are a
+lot of duplication in *.rmk files. For example, i386-efi.rmk and
+x86_64-efi.rmk are basically the same, and grub-emu appears in every
+rmk, but there is only minor difference between each one. Also,
+related item are scattered around, which make it more likely for
+casual mistakes, like forgeting to add files in grub_emu_SOURCES, etc.
+Here are some of my thoughts:
 
-On Tue, Apr 21, 2009 at 5:11 AM, Bean <bean123ch@gmail.com> wrote:
-> Hi,
->
-> This patch add a new tool grub-symdb to manage symbol database and
-> update module dependence as required. The build process is greatly
-> simplified, moddep.lst, def-*.lst, und-*.lst are not generated
-> anymore. grub-symdb will read the module files and update modsym.lst
-> and moddep.lst automatically.
->
-> --
-> Bean
->
+1, Fine tune rmk layout
+rmk are split into different blocks accordding to function, such as
+common, commands, fs and partmap. Each block consists of generic and
+platform dependent parts. For example, for i386-efi, the full set of
+makefiles to be included is:
 
+common-i386-efi.rmk
+common-efi.rmk
+common-i386.rmk
+common.rmk
+commands-i386-efi.rmk
+commands-efi.rmk
+commands-i386.rmk
+commands.rmk
+fs-i386-efi.rmk
+fs-efi.rmk
+fs-i386.rmk
+fs.rmk
+partmap-i386-efi.rmk
+partmap-efi.rmk
+partmap-i386.rmk
+partmap.rmk
 
+Of course, not all of them needs to be present, we can use -include to
+add them to the main makefile.
+
+2, Group related items together
+
+For example, for the fat module, we could write it like this:
+
+# For fat.mod.
+fat_mod_SOURCES = fs/fat.c
+fat_mod_CFLAGS = $(COMMON_CFLAGS)
+fat_mod_LDFLAGS = $(COMMON_LDFLAGS)
+pkglib_MODULES += fat.mod
+grub_probe_SOURCES += fs/fat.c
+grub_fstest_SOURCES += fs/fat.c
+grub_emu_SOURCES += fs/fat.c
 
 -- 
 Bean
