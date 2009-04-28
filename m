@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1LyiZV-0001CA-44
-	for mharc-grub-devel@gnu.org; Tue, 28 Apr 2009 04:21:45 -0400
+	id 1LyjAG-0004rB-5U
+	for mharc-grub-devel@gnu.org; Tue, 28 Apr 2009 04:59:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1LyiZS-0001Bw-I2
-	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:21:42 -0400
+	id 1LyjAD-0004qI-Ve
+	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:59:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1LyiZR-0001Bc-EN
-	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:21:42 -0400
-Received: from [199.232.76.173] (port=39653 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1LyiZR-0001BZ-9p
-	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:21:41 -0400
-Received: from ironport-smtp01.maxnet.net.nz ([123.100.71.100]:54054)
+	id 1LyjAC-0004pn-VS
+	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:59:41 -0400
+Received: from [199.232.76.173] (port=55467 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1LyjAC-0004ph-S9
+	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:59:40 -0400
+Received: from [74.93.104.97] (port=53365 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1LyiZQ-0003JJ-Qk
-	for grub-devel@gnu.org; Tue, 28 Apr 2009 04:21:41 -0400
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApoEAMRZ9knAqAK+/2dsb2JhbADOWYNzBQ
-X-IronPort-AV: E=Sophos;i="4.40,259,1238932800"; d="scan'208";a="119369824"
-Received: from smtp01.maxnet.net.nz ([123.100.71.110])
-	by ironport-smtp01.maxnet.net.nz with ESMTP; 28 Apr 2009 20:21:34 +1200
-Received: from [192.168.2.190] (121-73-135-210.cable.telstraclear.net
-	[121.73.135.210])
-	by smtp01.maxnet.net.nz (Postfix) with ESMTPA id E30A0A3B7C
-	for <grub-devel@gnu.org>; Tue, 28 Apr 2009 20:21:34 +1200 (NZST)
-From: Daniel Reurich <daniel@centurion.net.nz>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1240899898.24914.10.camel@mj>
-References: <1240531791.4507.236.camel@ezra>  <1240899898.24914.10.camel@mj>
-Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Tue, 28 Apr 2009 20:21:33 +1200
-Message-Id: <1240906893.8040.829.camel@ezra>
+	(envelope-from <davem@davemloft.net>)
+	id 1LyjA9-00018k-OB; Tue, 28 Apr 2009 04:59:37 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 9B43835C184;
+	Tue, 28 Apr 2009 01:59:29 -0700 (PDT)
+Date: Tue, 28 Apr 2009 01:59:29 -0700 (PDT)
+Message-Id: <20090428.015929.115521917.davem@davemloft.net>
+To: grub-devel@gnu.org, proski@gnu.org
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <1240890645.29799.99.camel@mj>
+References: <1240882672.29799.10.camel@mj>
+	<20090427.184533.105744402.davem@davemloft.net>
+	<1240890645.29799.99.camel@mj>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.24.5 
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-mkconfig for combined serial and console
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH] Re: Revision 2136 breaks two-disk configuarion
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,37 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Apr 2009 08:21:42 -0000
+X-List-Received-Date: Tue, 28 Apr 2009 08:59:42 -0000
 
-On Tue, 2009-04-28 at 02:24 -0400, Pavel Roskin wrote:
-> On Fri, 2009-04-24 at 12:09 +1200, Daniel Reurich wrote:
-> > Hi
-> > 
-> > I'd like to be able to define terminal --timeout=5 serial console in a
-> > way that grub-mkconfig will automatically set that when updating the
-> > grub.cfg file.
-> > 
-> > Is there an easy way to do this (and disable the use of gfxterm).
+From: Pavel Roskin <proski@gnu.org>
+Date: Mon, 27 Apr 2009 23:50:45 -0400
+
+> On Mon, 2009-04-27 at 18:45 -0700, David Miller wrote:
 > 
-> See 00_header file (it's installed to /usr/local/etc/grub.d by default).
-> Try variables found in that file, such as GRUB_TERMINAL_INPUT,
-> GRUB_TIMEOUT, GRUB_SERIAL_COMMAND and others.
+>> Thanks for fixing this Pavel.  I suspect this bug is why the close was
+>> left as a NOP function all of this time.
+> 
+> Maybe.
+> 
+>> Please commit this as it seems you haven't already :-)
+> 
+> I was about to commit it when I realized that the same could be done
+> using a reference counter in struct grub_partition.  It may be an
+> overkill for this purpose, but maybe there will be more users of the
+> partition table in the future.  Besides, this patch could set an
+> example.  Please have a cursory look to make sure it's a good example.
 
-I did before I posted.  grub-mkconfig seems to have been designed around
-the (false) assumption that one would only ever want a single terminal
-interface rather than the option to choose at boot time, and thus only
-allows either console or serial but not both.
+I think it's overkill at the moment.
 
-I believe GRUB_TIMEOUT has nothing to do with the --timeout option of
-the terminal module.
+> +/* Return partition to be freed if it can be freed.  */
+> +static inline grub_partition_t
+> +grub_partition_unref (const grub_partition_t p)
+> +{
+> +  if (p && p->refcount-- <= 0)
+> +    return p;
 
-Thanks,
-
--- 
-Daniel Reurich
-
-Centurion Computer Technology (2005) Ltd
-Ph 021 797 722
-
+If the reference count dips below zero, that should trigger
+an assertion rather than giving the pointer to the caller
+again which will potentially double-free memory or whatever.
 
 
