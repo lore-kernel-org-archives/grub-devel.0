@@ -1,33 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0KLM-0001Jx-7i
-	for mharc-grub-devel@gnu.org; Sat, 02 May 2009 14:53:48 -0400
+	id 1M0LEC-0004p2-Hq
+	for mharc-grub-devel@gnu.org; Sat, 02 May 2009 15:50:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0KLJ-0001Gc-Ln
-	for grub-devel@gnu.org; Sat, 02 May 2009 14:53:45 -0400
+	id 1M0LE9-0004mg-50
+	for grub-devel@gnu.org; Sat, 02 May 2009 15:50:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0KLC-0001Az-Cw
-	for grub-devel@gnu.org; Sat, 02 May 2009 14:53:44 -0400
-Received: from [199.232.76.173] (port=51696 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0KLC-0001Aw-9z
-	for grub-devel@gnu.org; Sat, 02 May 2009 14:53:38 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:51522 helo=kirsi1.inet.fi)
+	id 1M0LE4-0004mG-J0
+	for grub-devel@gnu.org; Sat, 02 May 2009 15:50:24 -0400
+Received: from [199.232.76.173] (port=42954 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0LE4-0004mD-CN
+	for grub-devel@gnu.org; Sat, 02 May 2009 15:50:20 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:65356)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1M0KLB-0007hu-Ns
-	for grub-devel@gnu.org; Sat, 02 May 2009 14:53:38 -0400
-Received: from [192.168.1.102] (84.248.105.254) by kirsi1.inet.fi (8.5.014)
-	id 49F6055A0030EDC1 for grub-devel@gnu.org;
-	Sat, 2 May 2009 21:53:31 +0300
-Message-ID: <49FC96A1.1050504@nic.fi>
-Date: Sat, 02 May 2009 21:53:21 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
+	(envelope-from <bean123ch@gmail.com>) id 1M0LE3-0003ZP-Gn
+	for grub-devel@gnu.org; Sat, 02 May 2009 15:50:20 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so318449tic.10
+	for <grub-devel@gnu.org>; Sat, 02 May 2009 12:50:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=JiyZmTnvlnZtDa9BAJpBx6L4AeQWHt033P4GAxw6f54=;
+	b=NNZYkGSrfqqOI1eSAGRDqF3CZosFdGgrfy/OHFBbtrb9OLXDDmM3oUlza0EbanHs4l
+	2jyfovSa998YZOL9s+Yz9cEBQOZEhfTbbPklSGWJEo7+3g9Z6XJh8J/Djf/Y9mxxLWSo
+	cloBPUDsDf38dc37XQiagASvhohNCLNwrgsB0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=xgCP6xFxj7yND9ZsXJPRIeAAKywS5I+s/hGjul+dNpNhZbHk3vIKS0jWAC7F+abH7N
+	LRFZb9Kj6MAtfeRKyQ5ez/r9Qw2jBx7qCWuhOkQiJZD9KDHM6HKU9SNb7DxYoeID8oEl
+	dD6hbcxRpuJl4YB1YhcqUj3U5JI3X7NmeApLM=
 MIME-Version: 1.0
+Received: by 10.110.39.20 with SMTP id m20mr313103tim.42.1241293814923; Sat, 
+	02 May 2009 12:50:14 -0700 (PDT)
+In-Reply-To: <d7ead6de0905011515y2aa5759y673a7bd79f7400b@mail.gmail.com>
+References: <ca0f59980904110936p13b63ceeh4594201cfdc73878@mail.gmail.com>
+	<d7ead6de0904260850k35090c26j611537be65c6bbf0@mail.gmail.com>
+	<ca0f59980904262251h2927f314ydc9f323668146a13@mail.gmail.com>
+	<d7ead6de0904271117v64170cb7va9a1ef71b18cb43e@mail.gmail.com>
+	<d7ead6de0905011515y2aa5759y673a7bd79f7400b@mail.gmail.com>
+Date: Sun, 3 May 2009 03:50:14 +0800
+Message-ID: <ca0f59980905021250led0b0d8hf14583a9ec51cf1e@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: absence notice...
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Split #2: parser/reader separation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,47 +59,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 May 2009 18:53:46 -0000
+X-List-Received-Date: Sat, 02 May 2009 19:50:25 -0000
 
-Hi All,
+Hi,
 
-I will be absence from the project related work for a while... So please
-feel free to continue or replace the work that I may have got pending.
+Thanks for the review, commit it now.
 
-Some tasks that could be done:
+On Sat, May 2, 2009 at 6:15 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Patch looks fine for me. I think you can commit it
+> As for lua put the origin clearly and put the original copyright notice
+> below grub's one. Tomorrow I'll do the same for freebsd64 patch and will
+> merge it
+>>>
+>>> Oh, I think it is quite compact already, have you got any suggestion
+>>> to reduce its size ?
+>
+> The only possibility I've seen is to move grub_parser_execute out of kern=
+el.
+> However I don't=A0 think it's practicable.
+>>
+>>>
+>>> > Also it would be good to write the current parser in "grub>" prompt
+>>> > (not
+>>> > necessary for rescue prompt)
+>>>
+>>> Good point.
+>>>
+>>> --
+>>> Bean
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>>
+>> --
+>> Regards
+>> Vladimir 'phcoder' Serbinenko
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-- Video API: save/restore mode. Use "anonymous" data structure that only
-device driver itself understands. Having one common block that video
-subsystem understands and can choose proper video driver. Idea is to
-save mode and then execute something in different mode (Eg. test
-videomode) and then restore back to working one if it does not work.
 
-struct
-{
-	// common part
-	char *driver_name/id;
 
-	// driver specific data
-	char driver_specific[0];
-};
-
-- MM: improve allocation strategy to allocate from start or end of area.
-Add more memory areas to MM. Needed at least on x86 with Real Mode
-possibility (eg. PCBIOS in use). Need to have difference between lowmem
-(< 1MiB) vs. highmem. GRUB normal code/data should go to highmem. BIOS
-access data need to go to lowmem. OS kernel code probably should be
-loaded at begining on highmem.
-
-Colin: Please feel free to integrate graphical menu change without my
-approval. If you feel unsure, please ask in mailing list.
-
-Can't remember anything else for this occasion what important would have
-been under the work.
-
-I might read this mailing list occasionally, but don't be suppriced if I
-do not notice questions addressed to me.
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+--=20
+Bean
 
 
