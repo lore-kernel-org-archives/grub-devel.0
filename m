@@ -1,49 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0NKM-0000Gr-9s
-	for mharc-grub-devel@gnu.org; Sat, 02 May 2009 18:04:58 -0400
+	id 1M0OVB-0005Ca-T7
+	for mharc-grub-devel@gnu.org; Sat, 02 May 2009 19:20:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0NKL-0000FU-3I
-	for grub-devel@gnu.org; Sat, 02 May 2009 18:04:57 -0400
+	id 1M0OVB-0005CV-3b
+	for grub-devel@gnu.org; Sat, 02 May 2009 19:20:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0NKG-0000BT-Ix
-	for grub-devel@gnu.org; Sat, 02 May 2009 18:04:56 -0400
-Received: from [199.232.76.173] (port=35791 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0NKG-0000BM-Cr
-	for grub-devel@gnu.org; Sat, 02 May 2009 18:04:52 -0400
-Received: from fed1rmmtao102.cox.net ([68.230.241.44]:50477)
+	id 1M0OV5-00059m-KU
+	for grub-devel@gnu.org; Sat, 02 May 2009 19:20:11 -0400
+Received: from [199.232.76.173] (port=51989 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0OV5-00059j-FQ
+	for grub-devel@gnu.org; Sat, 02 May 2009 19:20:07 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:56779)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <joey+lists@kidfixit.com>) id 1M0NKF-0007lD-Qx
-	for grub-devel@gnu.org; Sat, 02 May 2009 18:04:52 -0400
-Received: from fed1rmimpo02.cox.net ([70.169.32.72]) by fed1rmmtao102.cox.net
-	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
-	<20090502220448.OKFV20976.fed1rmmtao102.cox.net@fed1rmimpo02.cox.net>
-	for <grub-devel@gnu.org>; Sat, 2 May 2009 18:04:48 -0400
-Received: from mail.phx1.kidfixit.com ([70.176.72.70])
-	by fed1rmimpo02.cox.net with bizsmtp
-	id mm4p1b0041Wz6ty04m4pxc; Sat, 02 May 2009 18:04:49 -0400
-X-Authority-Analysis: v=1.0 c=1 a=7IWYJo9MUKSg1D74O6AA:9
-	a=wBdHXdpa_p4tSQfJ62jk1SffzW8A:4 a=sbYl8IS1ED2V2bCk:21
-	a=ZXDIuVeg83IOnse4:21
-X-CM-Score: 0.00
-Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
-	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mail.phx1.kidfixit.com (Postfix) with ESMTP id BA746806DE79
-	for <grub-devel@gnu.org>; Sat,  2 May 2009 22:04:48 +0000 (UTC)
-References: <49E4C9EE.1030507@gmail.com>
-	<cone.1239744501.891500.3361.1000@toolshiner.phx1.kidfixit.com>
-	<20090502114515.GF28362@thorin>
-Message-ID: <cone.1241301887.843802.17161.1000@toolshiner.phx1.kidfixit.com>
-X-Mailer: http://www.courier-mta.org/cone/
-From: Joey Korkames <joey+lists@kidfixit.com>
+	(envelope-from <phcoder@gmail.com>) id 1M0OV4-0008DZ-V4
+	for grub-devel@gnu.org; Sat, 02 May 2009 19:20:07 -0400
+Received: by ewy6 with SMTP id 6so3178964ewy.42
+	for <grub-devel@gnu.org>; Sat, 02 May 2009 16:20:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=liVgQ8WOEJIlYGkO8HcpzlhFlJbzrXByOOvYKt+8gX4=;
+	b=IK+Ow+ErS2hqk4SVGhwI8dCxL9dIKWdlKi2nSRPvucZv9QvRfPLHYuzKRcPpJvc2Wj
+	St0scgrdBHi7rLwcbiKbvNlSPjTL4kibiPw9Y1EfVVhVeI8i5kjAl49IHcf2TWcpCv1Z
+	5kyxroROYsxaZDWMs8418qAdpkqE+ojp1hIAM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=U3PVmZ5qUPZJ9a8TjPtmV2diUy7JWS661Tz/vRMLvPxWdPo8CySVWT2fRreBqWk/9Y
+	EojrmARTN1SBz2+AGORqdS2yb0feEWBr6E3haQIIec2I8pqTvH/fOf4PTP/2vhZ21S5i
+	G112ahs1OFJr+JzdXgmrir6MY3n9O1LTJ8zuM=
+MIME-Version: 1.0
+Received: by 10.210.78.16 with SMTP id a16mr4454976ebb.74.1241306405147; Sat, 
+	02 May 2009 16:20:05 -0700 (PDT)
+In-Reply-To: <d7ead6de0904271237g60e0839cj9cc61d5dbea27620@mail.gmail.com>
+References: <49E10653.70705@gmail.com>
+	<d7ead6de0904271237g60e0839cj9cc61d5dbea27620@mail.gmail.com>
+Date: Sun, 3 May 2009 01:20:05 +0200
+Message-ID: <d7ead6de0905021620m55edd839s2f3c4452f34cd2e0@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 02 May 2009 15:04:47 -0700
-Mime-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="US-ASCII"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Kexec loading grub2
+Content-Type: multipart/alternative; boundary=000e0cd1eb705613750468f62bca
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] ACPI spoofing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,32 +54,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 May 2009 22:04:57 -0000
+X-List-Received-Date: Sat, 02 May 2009 23:20:13 -0000
 
-> Please use Multiboot.  It's about time we start standarising on boot
-> protocols...
-> 
->>  # kexec --type multiboot-x86 --load grub2.elf
->>   issues this error:
->>  > Base address: 8200 is not page aligned
-> 
-> Multiboot doesn't require that load addresses are page aligned, but I think you
-> can change the link address without much trouble.
-> 
+--000e0cd1eb705613750468f62bca
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-I'll try changing the load address in the .rmk and 
-see where that goes with --type multiboot-x86.
+commited
+On Mon, Apr 27, 2009 at 9:37 PM, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> wrote:
 
-> If you use 0x100000, though, the Linux loader will probably stop working.
+> Should work on EFI now
+>
+> On Sat, Apr 11, 2009 at 11:06 PM, phcoder <phcoder@gmail.com> wrote:
+>
+>> Hello, here is the patch to spoof ACPI tables. It's useful for
+>> developement and debugging but also for the end-users. Unfortunately many
+>> manufacturers ship ACPI tables that work well only with win. Fortunately now
+>> linux has an interpreter which workarounds most known bugs and has an
+>> ability to put dsdt on ramdisk. But it's not the case for all OS. Hence this
+>> patch
+>>  --
+>>
+>> Regards
+>> Vladimir 'phcoder' Serbinenko
+>>
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
 
-I'm not too worried about breaking the linux loader since kexec can load linux 
-directly...as long as it can load some other OS's (multiboot - kexec can only multiboot Xen, *BSD)
-or chainloader, I'll be happy.
-
-Thanks for the response!
-
--joey
 
 
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--000e0cd1eb705613750468f62bca
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br>commited<br><div class=3D"gmail_quote">On Mon, Apr 27, 2009 at 9:37 PM,=
+ Vladimir &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mai=
+lto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span> wrote:<br><blockquo=
+te class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204)=
+; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Should work on EFI now <br><div><div></div><div class=3D"h5"><br><div class=
+=3D"gmail_quote">On Sat, Apr 11, 2009 at 11:06 PM, phcoder <span dir=3D"ltr=
+">&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.=
+com</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hello, here is the patch to spoof ACPI tables. It&#39;s useful for develope=
+ment and debugging but also for the end-users. Unfortunately many manufactu=
+rers ship ACPI tables that work well only with win. Fortunately now linux h=
+as an interpreter which workarounds most known bugs and has an ability to p=
+ut dsdt on ramdisk. But it&#39;s not the case for all OS. Hence this patch<=
+br>
+
+<font color=3D"#888888">
+-- <br>
+<br>
+Regards<br>
+Vladimir &#39;phcoder&#39; Serbinenko<br>
+</font></blockquote></div><br><br clear=3D"all"><br></div></div><font color=
+=3D"#888888">-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br>
+</font></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>Vladi=
+mir &#39;phcoder&#39; Serbinenko<br>
+
+--000e0cd1eb705613750468f62bca--
 
 
