@@ -1,56 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0VWH-00057W-Ul
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 02:49:50 -0400
+	id 1M0Wzm-0007zE-Hj
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 04:24:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0VWG-00057F-Ls
-	for grub-devel@gnu.org; Sun, 03 May 2009 02:49:48 -0400
+	id 1M0Wzk-0007vG-0A
+	for grub-devel@gnu.org; Sun, 03 May 2009 04:24:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0VWA-00056Y-Va
-	for grub-devel@gnu.org; Sun, 03 May 2009 02:49:47 -0400
-Received: from [199.232.76.173] (port=41146 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0VWA-00056V-TI
-	for grub-devel@gnu.org; Sun, 03 May 2009 02:49:42 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:6033)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1M0VWA-00029C-Bh
-	for grub-devel@gnu.org; Sun, 03 May 2009 02:49:42 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1M0VW9-000178-Jz
-	for grub-devel@gnu.org; Sun, 03 May 2009 02:49:41 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so345187tic.10
-	for <grub-devel@gnu.org>; Sat, 02 May 2009 23:49:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=iFDldBYTNMfmtS21YMRu4SlIF4JaT6lCskcmK4fAZh8=;
-	b=mAwBxs6W4rcrJGofOF0crIgtUmN2BbmeR75O9WNCRBNIBVVb6aRegAs0L5F92x0SqB
-	a+Xf54Ikj1Mp4NEIJgPk+DPEJ025nBae5YnJ69+Fb142LN6a0dq0ZHUCnqaQeLfCC+JH
-	fLLLo0POIIwgd0XVjIKok5Mob9cGs8Ab/fXtU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=k2zIasBKwvk1zJAgQidC+ynZum5CSEinDcIHBo9rUfjINYXcmgjvVI+5/dGAo3U4tP
-	WXESNyZ63/xyTfxGjdVVTAkAG1LfuBP7HVauS2N8PuGCOrc5kD++JSOcrgq8lApVCRq7
-	d+Be/6Tz+7FK0GdWA24lhTCaHlmBuVzTyL+wI=
-MIME-Version: 1.0
-Received: by 10.110.42.17 with SMTP id p17mr327781tip.47.1241333378899; Sat, 
-	02 May 2009 23:49:38 -0700 (PDT)
-In-Reply-To: <20090427101003.182klb9t5w48wkko-cebfxv@webmail.spamcop.net>
-References: <1240807939.4158.35.camel@ct>
-	<ca0f59980904262315y7d443055tb5780ae8ede0998a@mail.gmail.com>
-	<20090427101003.182klb9t5w48wkko-cebfxv@webmail.spamcop.net>
-Date: Sun, 3 May 2009 14:49:38 +0800
-Message-ID: <ca0f59980905022349g5a7c3128u8aa3eb6b212cab99@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1M0Wzf-0007o7-Bk
+	for grub-devel@gnu.org; Sun, 03 May 2009 04:24:19 -0400
+Received: from [199.232.76.173] (port=45297 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0Wzf-0007nv-3g
+	for grub-devel@gnu.org; Sun, 03 May 2009 04:24:15 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:53918)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1M0Wze-0001sc-Kn
+	for grub-devel@gnu.org; Sun, 03 May 2009 04:24:15 -0400
+Received: from [85.180.29.153] (e180029153.adsl.alicedsl.de [85.180.29.153])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1M0Wzc08ZE-0001Fo; Sun, 03 May 2009 10:24:12 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Commands not executed in the else branch
+In-Reply-To: <7abf96460905021929l28a15f55g769a99abb0f644e6@mail.gmail.com>
+References: <7abf96460905021929l28a15f55g769a99abb0f644e6@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 03 May 2009 10:24:11 +0200
+Message-Id: <1241339051.3750.5.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+X8Jzzb5aYpKp3DU9OM3mhKvtqumk7BrSArMX
+	D0Xo7OBGvbaBGfH7gFnoDN8oK8+plrw5AdZIQWbPgaIeCDjeIH
+	6qccozaVWVfVin7D12H/A==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: REQUEST: Tutorial on how to add a patch to GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,51 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 06:49:48 -0000
+X-List-Received-Date: Sun, 03 May 2009 08:24:20 -0000
 
-Hi,
+Am Sonntag, den 03.05.2009, 12:29 +1000 schrieb Chip Panarchy:
+> Hello
+> 
+> Can someone please provide me with a tutorial on how to add a patch to GRUB2?
+> 
+> Thanks in advance,
+> 
+> Panarchy
+> 
+> PS: The patch I want to add is the 64-bit FreeBSD one.
+> 
 
-Committed.
+Why do you need a tutorial for this?
+Just checkout the source code and then apply the patch with `cd grub2;patch -p1 < patchfile'.
 
-On Mon, Apr 27, 2009 at 10:10 PM, Pavel Roskin <proski@gnu.org> wrote:
-> Quoting Bean <bean123ch@gmail.com>:
->
->> Hi,
->>
->> It's caused by the propagation of grub_errno value. This patch should fi=
-x
->> it.
->>
->> diff --git a/normal/execute.c b/normal/execute.c
->> index 8bf6d17..aec4589 100644
->> --- a/normal/execute.c
->> +++ b/normal/execute.c
->> @@ -177,6 +177,7 @@ grub_script_execute_cmdif (struct grub_script_cmd
->> *cmd)
->> =A0 =A0 =A0read from the env variable `?'. =A0*/
->> =A0 grub_script_execute_cmd (cmdif->exec_to_evaluate);
->> =A0 result =3D grub_env_get ("?");
->> + =A0grub_errno =3D 0;
->>
->> =A0 /* Execute the `if' or the `else' part depending on the value of
->> =A0 =A0 =A0`?'. =A0*/
->
-> Thanks, it's working fine!
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-- 
+Felix Zielcke
 
-
-
---=20
-Bean
 
 
