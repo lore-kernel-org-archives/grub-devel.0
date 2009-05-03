@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0dxz-0005e9-RQ
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 11:50:59 -0400
+	id 1M0e12-0006N5-G8
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 11:54:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0dxy-0005do-3Z
-	for grub-devel@gnu.org; Sun, 03 May 2009 11:50:58 -0400
+	id 1M0e10-0006MX-I4
+	for grub-devel@gnu.org; Sun, 03 May 2009 11:54:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0dxs-0005dK-Oc
-	for grub-devel@gnu.org; Sun, 03 May 2009 11:50:57 -0400
-Received: from [199.232.76.173] (port=35968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0dxs-0005dH-JE
-	for grub-devel@gnu.org; Sun, 03 May 2009 11:50:52 -0400
-Received: from aybabtu.com ([69.60.117.155]:41466)
+	id 1M0e0w-0006Jj-TZ
+	for grub-devel@gnu.org; Sun, 03 May 2009 11:54:06 -0400
+Received: from [199.232.76.173] (port=40791 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0e0w-0006JX-Nm
+	for grub-devel@gnu.org; Sun, 03 May 2009 11:54:02 -0400
+Received: from aybabtu.com ([69.60.117.155]:59997)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M0dxs-0006kK-0k
-	for grub-devel@gnu.org; Sun, 03 May 2009 11:50:52 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M0e0w-0007Gq-9x
+	for grub-devel@gnu.org; Sun, 03 May 2009 11:54:02 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0dkN-0003Rm-On
-	for grub-devel@gnu.org; Sun, 03 May 2009 17:36:56 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M0dnZ-0003S5-3d
+	for grub-devel@gnu.org; Sun, 03 May 2009 17:40:13 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0dxh-0005dY-On
-	for grub-devel@gnu.org; Sun, 03 May 2009 17:50:41 +0200
-Date: Sun, 3 May 2009 17:50:41 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M0e0t-0005ej-5C
+	for grub-devel@gnu.org; Sun, 03 May 2009 17:53:59 +0200
+Date: Sun, 3 May 2009 17:53:59 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090503155041.GA21659@thorin>
-References: <1239032043.8986.27.camel@mj> <1239664820.13208.50.camel@mj>
-	<20090502113114.GA28362@thorin>
-	<200905030918.02859.ml@isaac.cedarswampstudios.org>
+Message-ID: <20090503155359.GB21659@thorin>
+References: <1239032043.8986.27.camel@mj> <20090413141657.GE12170@thorin>
+	<20090413144558.GA22165@thorin> <1239637296.3549.9.camel@mj>
+	<20090413190546.GB24072@thorin> <1239664820.13208.50.camel@mj>
+	<20090502113114.GA28362@thorin> <20090502153201.GI28362@thorin>
+	<49FCDF4B.6050100@earthlink.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200905030918.02859.ml@isaac.cedarswampstudios.org>
+In-Reply-To: <49FCDF4B.6050100@earthlink.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -52,36 +54,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 15:50:58 -0000
+X-List-Received-Date: Sun, 03 May 2009 15:54:06 -0000
 
-On Sun, May 03, 2009 at 09:18:02AM -0400, Isaac Dupree wrote:
-> Robert Millan wrote:
-> > > > > Some
-> > > > > kernels may not support VESA modes at all.
-> > > >
-> > > > I don't think this is applicable;  all modern versions of Linux include
-> > > > vesa modesetting in its 16-bit entry code, and older versions are
-> > > > already detected by the new loader (user is prompted to use linux16).
-> > >
-> > > I can disable CONFIG_FB, and then the screen remains blank until X
-> > > starts.  It's entirely possible that some distros don't enable CONFIG_FB
-> > > to save memory, and I don't always enable it in the kernels I configure
-> > > myself.
-> >
-> > Makes sense for official GRUB.
-> >
-> > However, I'd still like to add a macro check that can be enabled on distros
-> > that ship Linux builds with CONFIG_FB and want to enable seamless mode
-> > transition (this will be the case for e.g. Debian).
-> 
-> Can we have GRUB2 not be distro-dependent,
+On Sat, May 02, 2009 at 08:03:23PM -0400, BandiPat wrote:
+> 	linux16	/boot/vmlinuz root=/dev/sda1 ro resume=/dev/sda4 splash=silent  
+> vga=794
 
-We aren't talking about making GRUB distro-dependant, only about what is the
-default behaviour when user didn't specify any.
+This means vga=0x31a, aka 16-bit 1280x1024.  Does 24-bit (vga=0x31b) work?
 
-Official GRUB, as discussed, will default to text mode.  I don't see why
-downstream distributors would need to do the same, since it's so easy to
-override in case a user needs that.
+I suspect there's some fuzzy matching here.
 
 -- 
 Robert Millan
