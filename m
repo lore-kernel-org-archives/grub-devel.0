@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0eYw-0005VR-9p
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 12:29:10 -0400
+	id 1M0ebL-000636-TQ
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 12:31:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0eYv-0005VL-4M
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:29:09 -0400
+	id 1M0ebK-00062f-3i
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0eYp-0005Uz-O0
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:29:07 -0400
-Received: from [199.232.76.173] (port=42703 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0eYp-0005Us-Fo
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:29:03 -0400
-Received: from aybabtu.com ([69.60.117.155]:50973)
+	id 1M0ebD-0005xv-VD
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:36 -0400
+Received: from [199.232.76.173] (port=35992 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0ebD-0005xq-Py
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:31 -0400
+Received: from aybabtu.com ([69.60.117.155]:50978)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M0eYp-0004go-5J
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:29:03 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M0ebD-00050z-E0
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:31 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0eLQ-0003U2-J6
-	for grub-devel@gnu.org; Sun, 03 May 2009 18:15:14 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M0eNm-0003am-HN
+	for grub-devel@gnu.org; Sun, 03 May 2009 18:17:42 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0eYi-0005kH-CQ
-	for grub-devel@gnu.org; Sun, 03 May 2009 18:28:56 +0200
-Date: Sun, 3 May 2009 18:28:56 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M0eb3-0005kO-4X
+	for grub-devel@gnu.org; Sun, 03 May 2009 18:31:21 +0200
+Date: Sun, 3 May 2009 18:31:21 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090503162856.GA22078@thorin>
-References: <20090415185854.25415b00@debian> <20090502114058.GD28362@thorin>
-	<7abf96460905021747g53730073m39daf797e9c5b98@mail.gmail.com>
+Message-ID: <20090503163121.GB22078@thorin>
+References: <ca0f59980904270009h6bbeff76wc1b1d8fa2a13f3a@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <7abf96460905021747g53730073m39daf797e9c5b98@mail.gmail.com>
+In-Reply-To: <ca0f59980904270009h6bbeff76wc1b1d8fa2a13f3a@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: truecrypt support in grub ?
+Subject: Re: idea: adjust conf file layout
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,14 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 16:29:09 -0000
+X-List-Received-Date: Sun, 03 May 2009 16:31:38 -0000
 
-On Sun, May 03, 2009 at 10:47:00AM +1000, Chip Panarchy wrote:
-> ^Ah.
+On Mon, Apr 27, 2009 at 03:09:47PM +0800, Bean wrote:
+> 2, Group related items together
 > 
-> What would you suggest instead, for a free full-drive encryption?
+> For example, for the fat module, we could write it like this:
+> 
+> # For fat.mod.
+> fat_mod_SOURCES = fs/fat.c
+> fat_mod_CFLAGS = $(COMMON_CFLAGS)
+> fat_mod_LDFLAGS = $(COMMON_LDFLAGS)
+> pkglib_MODULES += fat.mod
+> grub_probe_SOURCES += fs/fat.c
+> grub_fstest_SOURCES += fs/fat.c
+> grub_emu_SOURCES += fs/fat.c
 
-LUKS
+Or even:
+
+FILESYSTEMS = .... fs/fat.c ....
+grub_emu_SOURCES = ... $(FILESYSTEMS) ...
+
+but be careful when doing untested stuff with make variables, they're not
+parsed only by make, and the ruby scripts are quite picky in some things.
 
 -- 
 Robert Millan
