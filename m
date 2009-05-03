@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0YQf-0007ot-KS
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 05:56:14 -0400
+	id 1M0YRc-00087D-50
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 05:57:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0YQZ-0007nZ-RK
-	for grub-devel@gnu.org; Sun, 03 May 2009 05:56:08 -0400
+	id 1M0YRZ-00086I-Ek
+	for grub-devel@gnu.org; Sun, 03 May 2009 05:57:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0YQU-0007lI-BR
-	for grub-devel@gnu.org; Sun, 03 May 2009 05:56:06 -0400
-Received: from [199.232.76.173] (port=57740 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0YQT-0007kv-IJ
-	for grub-devel@gnu.org; Sun, 03 May 2009 05:56:01 -0400
-Received: from mail-qy0-f116.google.com ([209.85.221.116]:60503)
+	id 1M0YRY-00085f-33
+	for grub-devel@gnu.org; Sun, 03 May 2009 05:57:08 -0400
+Received: from [199.232.76.173] (port=57760 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0YRX-00085U-DC
+	for grub-devel@gnu.org; Sun, 03 May 2009 05:57:07 -0400
+Received: from qw-out-1920.google.com ([74.125.92.150]:35507)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1M0YQT-0001qr-8P
-	for grub-devel@gnu.org; Sun, 03 May 2009 05:56:01 -0400
-Received: by qyk14 with SMTP id 14so6021909qyk.14
-	for <grub-devel@gnu.org>; Sun, 03 May 2009 02:55:57 -0700 (PDT)
+	(envelope-from <forumanarchy@gmail.com>) id 1M0YRX-0001yS-3Y
+	for grub-devel@gnu.org; Sun, 03 May 2009 05:57:07 -0400
+Received: by qw-out-1920.google.com with SMTP id 4so2449866qwk.24
+	for <grub-devel@gnu.org>; Sun, 03 May 2009 02:57:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=IJiWdxITJr2NCeTa/vfA3xLTCjIMR/ZqXJDMJ3k1Fd8=;
-	b=KFaPCi9FBWKiHHooIP05nUvXX1GVMRM5hAMKTxYWJMVJyWbSB/qW/g8MHbBghulSVU
-	DQkuVBYHzLhbdkySkLuzLh3lQFYNPt/iHYLgbiQsbSZ9Ji/10r1NYxiI3IWelBJCakzL
-	kTCzjc3DT2GMWGWpJ9BafnLgggfMYCnCrxwzU=
+	bh=GpMOH51sSOZFIjEt+RQiUuBYlrYqFd3n4BOR5b2k++4=;
+	b=asb3O8JvvR+v16KpJF7XCobm2g0w429UVaKYf2uhG1QFvuQoN4A5U2O/oZh16BNRKU
+	Apx6K9VZ7v4vQtGzpRaNw/xF2OrQMgM7xtXo9xtc1GQRQWa7wFD7wKGfp9+zmFElCWED
+	Ona5Qo8A7NTi98sFw5+uyZ84t9I4QokeJAyWY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=gNVC27WZCluWQHhEpOAYJEhq7k1uUvvqb0XqyOMr6WB0UNzCr4LjoBasCLls436ZcH
-	EqY5ih7XVfF0NHGWk6Jh/O9mV7bCmBu7lVGX+nxhPu0ks4qjMzDLz3qkO2TzSdqt634w
-	ruX0GH/aZXVTJa/iy38J2OZgAhTYn4wsKDkAI=
+	b=JEf/06VRDDmoT/9Nw9xVpR1kUztRt5ThFcA341C6dh5e4Rfbbj1OtbMaTzZNqsB5YA
+	nEm8UQ4JMSep749wmTValRlKqT7lU/pvs8/h/wduDrh8+hh2wx+tHnIoITA3vNCMcfqL
+	FOSYtaD2jsFsSxrXVfY2qf6u8vGU1MsyBMurE=
 MIME-Version: 1.0
-Received: by 10.220.97.137 with SMTP id l9mr7122642vcn.98.1241344557517; Sun, 
-	03 May 2009 02:55:57 -0700 (PDT)
-In-Reply-To: <d7ead6de0905030213v28a80ee8qcd311e12c6aaa15b@mail.gmail.com>
-References: <ca0f59980904121219j4a883257l1394ee0762f076a5@mail.gmail.com>
-	<d7ead6de0905030213v28a80ee8qcd311e12c6aaa15b@mail.gmail.com>
-Date: Sun, 3 May 2009 19:55:57 +1000
-Message-ID: <7abf96460905030255xf46f05fkdb5829405a8ce2f3@mail.gmail.com>
+Received: by 10.220.73.203 with SMTP id r11mr7470282vcj.61.1241344626405; Sun, 
+	03 May 2009 02:57:06 -0700 (PDT)
+In-Reply-To: <1241339051.3750.5.camel@fz.local>
+References: <7abf96460905021929l28a15f55g769a99abb0f644e6@mail.gmail.com>
+	<1241339051.3750.5.camel@fz.local>
+Date: Sun, 3 May 2009 19:57:06 +1000
+Message-ID: <7abf96460905030257r1fe6b2a3i9718bd8be8d9cde2@mail.gmail.com>
 From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] FreeBSD 64-bit kernel support
+Subject: Re: REQUEST: Tutorial on how to add a patch to GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,56 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 09:56:09 -0000
+X-List-Received-Date: Sun, 03 May 2009 09:57:10 -0000
 
-Beautiful!
+Well, I didn't know that command.
 
-Thanks a heap for all your help phcoder & Bean! (& Joey for working
-out some bugs)
+Thanks, you've just given me an accurate tutorial!
 
-Thanks once again guys,
-
-Chip D. Panarchy
-
-On Sun, May 3, 2009 at 7:13 PM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> Added code for mmap services and commited
->
-> On Sun, Apr 12, 2009 at 9:19 PM, Bean <bean123ch@gmail.com> wrote:
+On Sun, May 3, 2009 at 6:24 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+> Am Sonntag, den 03.05.2009, 12:29 +1000 schrieb Chip Panarchy:
+>> Hello
 >>
->> Hi,
+>> Can someone please provide me with a tutorial on how to add a patch to GRUB2?
 >>
->> This patch allows you to load amd64 freebsd kernel directly, here is an
->> example:
+>> Thanks in advance,
 >>
->> set root=(hd0,1,a)
->> freebsd /boot/kernel/kernel
->> freebsd_loadenv /boot/device.hints
->> set FreeBSD.vfs.root.mountfrom=ufs:/dev/ad0s1a
->> boot
+>> Panarchy
 >>
->> Test successfully on FreeBSD 7.1 amd64.
->>
->> --
->> Bean
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
+>> PS: The patch I want to add is the 64-bit FreeBSD one.
 >>
 >
->
+> Why do you need a tutorial for this?
+> Just checkout the source code and then apply the patch with `cd grub2;patch -p1 < patchfile'.
 >
 > --
-> Regards
-> Vladimir 'phcoder' Serbinenko
+> Felix Zielcke
+>
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
 >
 
 
