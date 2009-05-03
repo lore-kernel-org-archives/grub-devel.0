@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0ebL-000636-TQ
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 12:31:39 -0400
+	id 1M0eyg-00021q-2P
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 12:55:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0ebK-00062f-3i
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:38 -0400
+	id 1M0eye-00021l-Uw
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:55:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0ebD-0005xv-VD
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:36 -0400
-Received: from [199.232.76.173] (port=35992 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0ebD-0005xq-Py
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:31 -0400
-Received: from aybabtu.com ([69.60.117.155]:50978)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M0ebD-00050z-E0
-	for grub-devel@gnu.org; Sun, 03 May 2009 12:31:31 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0eNm-0003am-HN
-	for grub-devel@gnu.org; Sun, 03 May 2009 18:17:42 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M0eb3-0005kO-4X
-	for grub-devel@gnu.org; Sun, 03 May 2009 18:31:21 +0200
-Date: Sun, 3 May 2009 18:31:21 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1M0eya-00021Z-Db
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:55:44 -0400
+Received: from [199.232.76.173] (port=36316 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0eya-00021W-5f
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:55:40 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:12026)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M0eyZ-0000fF-Px
+	for grub-devel@gnu.org; Sun, 03 May 2009 12:55:39 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 03 May 2009 12:55:38 -0400
+Received: from [192.168.1.104] (c-69-141-194-35.hsd1.pa.comcast.net
+	[69.141.194.35])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id B757734C6D
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 12:54:18 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090503163121.GB22078@thorin>
-References: <ca0f59980904270009h6bbeff76wc1b1d8fa2a13f3a@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980904270009h6bbeff76wc1b1d8fa2a13f3a@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <d7ead6de0905030342s1c4b2ca6q56ef130c8f4e48e9@mail.gmail.com>
+References: <d7ead6de0905030342s1c4b2ca6q56ef130c8f4e48e9@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 03 May 2009 12:55:32 -0400
+Message-Id: <1241369732.4472.27.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: idea: adjust conf file layout
+Subject: Re: [PATCH] hfs+ uuid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,35 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 16:31:38 -0000
+X-List-Received-Date: Sun, 03 May 2009 16:55:45 -0000
 
-On Mon, Apr 27, 2009 at 03:09:47PM +0800, Bean wrote:
-> 2, Group related items together
-> 
-> For example, for the fat module, we could write it like this:
-> 
-> # For fat.mod.
-> fat_mod_SOURCES = fs/fat.c
-> fat_mod_CFLAGS = $(COMMON_CFLAGS)
-> fat_mod_LDFLAGS = $(COMMON_LDFLAGS)
-> pkglib_MODULES += fat.mod
-> grub_probe_SOURCES += fs/fat.c
-> grub_fstest_SOURCES += fs/fat.c
-> grub_emu_SOURCES += fs/fat.c
+On Sun, 2009-05-03 at 12:42 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> This is a patch to support UUIDs on HFS+. MD5 code is copied from
+> Michael Gorven's patch which is copied from libgcrypt nearly verbatim.
+> Thanks for Cris for the info about how xnu expects UUID to be
 
-Or even:
+I suggest that you run all new code through GNU indent.  Spacing in
+"32-(n)" will probably need to be fixed manually, as it's a preprocessor
+directive.
 
-FILESYSTEMS = .... fs/fat.c ....
-grub_emu_SOURCES = ... $(FILESYSTEMS) ...
+Commented out call to to _gcry_burn_stack() should probably be removed.
+I would prefer that we don't use #undef.  Instead, the preprocessor
+defines should use unique names that never need to be redefined.
 
-but be careful when doing untested stuff with make variables, they're not
-parsed only by make, and the ruby scripts are quite picky in some things.
+Setting two environment variables is undocumented.  I think rd_string
+should not be needed.  If you need it due to the script engine problems,
+it's better to fix the script engine.  At least please mark that hack as
+a hack.
+
+Perhaps we should consider adding %X support to grub_printf().  I
+realize that it will increase the core slightly, but if it's just a few
+bytes, we could accept it.  Other modules may use it.  Or maybe we could
+have grub_toupper(), perhaps an inline function?
+
+Another thing to consider is whether md5 support should be in a separate
+file.  It would make it possible to reuse md5 for other commands.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
