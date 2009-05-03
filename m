@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0TYz-000659-Tn
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 00:44:29 -0400
+	id 1M0TiA-0000Bm-KH
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 00:53:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0TYx-000654-Uw
-	for grub-devel@gnu.org; Sun, 03 May 2009 00:44:28 -0400
+	id 1M0Ti8-0000BF-Qw
+	for grub-devel@gnu.org; Sun, 03 May 2009 00:53:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0TYs-00064q-Dm
-	for grub-devel@gnu.org; Sun, 03 May 2009 00:44:26 -0400
-Received: from [199.232.76.173] (port=56908 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0TYs-00064n-7Y
-	for grub-devel@gnu.org; Sun, 03 May 2009 00:44:22 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:23386)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1M0TYr-0000IW-NO
-	for grub-devel@gnu.org; Sun, 03 May 2009 00:44:22 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so338203tic.10
-	for <grub-devel@gnu.org>; Sat, 02 May 2009 21:44:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=8vC4sGEXsnEOhrGMekiS7X/iZpU5mfWSasqeTCXEpic=;
-	b=qWF4OvEHCpWgxPJ32+4GHjpOOfeEeSNoz23xJh0DzKq2eFeVsUHvMd83aIa221SHiL
-	mx5beSpfaV5gAzzhB+VhWzk9N/PeKxj/Cb8k6A4T9HMqfVRRgD8xlo6suUKOE963v+Hd
-	OGCpNxGSWk/b2i7GHkjHA1kKs/UlXjopUwgTU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=BQ22oKuC1OGON3TCOa2WaoAMdLimacPn+MSlTiNU/QZa3fMtZ2Eclh5uLejp2LG8a5
-	Il9ZxoetpfOyFX5PpirkB40ko+d1zVQFEYLJJ73/JVfH6gi2GK3+7rPZN6dQ2c3jWvqM
-	+gOaSRA/8Ky/9V6ugdXXBnRecQqYhMcyq4R/0=
-MIME-Version: 1.0
-Received: by 10.110.90.9 with SMTP id n9mr332312tib.40.1241325859863; Sat, 02 
-	May 2009 21:44:19 -0700 (PDT)
-In-Reply-To: <200905022138.17194.colin@gibibit.com>
-References: <49FC96A1.1050504@nic.fi> <200905022138.17194.colin@gibibit.com>
-Date: Sun, 3 May 2009 12:44:19 +0800
-Message-ID: <ca0f59980905022144t6094a82aqaf81a53c1ac831c2@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1M0Ti3-0000B1-8X
+	for grub-devel@gnu.org; Sun, 03 May 2009 00:53:55 -0400
+Received: from [199.232.76.173] (port=42697 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0Ti3-0000Ay-5Y
+	for grub-devel@gnu.org; Sun, 03 May 2009 00:53:51 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:37487)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M0Ti2-000111-Q7
+	for grub-devel@gnu.org; Sun, 03 May 2009 00:53:50 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 03 May 2009 00:53:50 -0400
+Received: from [192.168.1.104] (c-69-141-194-35.hsd1.pa.comcast.net
+	[69.141.194.35])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id C4F8634C6D
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 00:52:25 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: absence notice...
+In-Reply-To: <20090502114155.GE28362@thorin>
+References: <1239833453.8204.18.camel@mj>  <20090502114155.GE28362@thorin>
+Content-Type: text/plain
+Date: Sun, 03 May 2009 00:53:49 -0400
+Message-Id: <1241326429.8745.45.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 (2.24.5-1.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Code quality
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,44 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 04:44:28 -0000
+X-List-Received-Date: Sun, 03 May 2009 04:53:57 -0000
 
-Hi Colin,
+On Sat, 2009-05-02 at 13:41 +0200, Robert Millan wrote:
 
-Thanks for the effort. If you're really busy, you can just send the
-remaining patch to the list, I can resolve conflict and merge it in.
+> Can we start using -Werror ?  If we can't do it globally, at least for
+> individual modules.  This way we gradually prevent regressions in more
+> areas, and (hopefully) at some point get rid of them.
 
-On Sun, May 3, 2009 at 12:38 PM, Colin D Bennett <colin@gibibit.com> wrote:
-> Vesa J=E4=E4skel=E4inen wrote on Saturday 02 May 2009:
->> Hi All,
->>
->> I will be absence from the project related work for a while... So please
->> feel free to continue or replace the work that I may have got pending.
->>...
->> Colin: Please feel free to integrate graphical menu change without my
->> approval. If you feel unsure, please ask in mailing list.
->
-> I hope to have a chance to finish up integrating the graphical menu chang=
-es
-> with the current GRUB codebase soon (I have to resolve some merge conflic=
-ts
-> first). =A0Having newborn twins means that =93sleep=94 and =93free time=
-=94 are
-> nonexistent for me right now, but hopefully that will change soon! =A0:-)
->
-> Regards,
-> Colin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+We should fix the warnings first.  We have some warnings where we cast a
+64-bit address to a 32-bit address without doing any validation.
+Turning those warnings into errors increases the risk that somebody will
+add casts mindlessly instead of adding sanity checks.
 
+Also, gcc 4.4.0 adds a bunch of warnings about aliasing.
 
+It would be better to make the build less verbose by default to make the
+warnings more visible.
 
---=20
-Bean
+-- 
+Regards,
+Pavel Roskin
 
 
