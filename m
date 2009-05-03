@@ -1,52 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0bBn-0006en-Ik
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 08:53:03 -0400
+	id 1M0bas-0002lN-Oe
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 09:18:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0bBl-0006eh-FG
-	for grub-devel@gnu.org; Sun, 03 May 2009 08:53:01 -0400
+	id 1M0bar-0002iy-0h
+	for grub-devel@gnu.org; Sun, 03 May 2009 09:18:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0bBh-0006dW-Nq
-	for grub-devel@gnu.org; Sun, 03 May 2009 08:53:01 -0400
-Received: from [199.232.76.173] (port=53657 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0bBh-0006dP-KS
-	for grub-devel@gnu.org; Sun, 03 May 2009 08:52:57 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:50386)
+	id 1M0bal-0002aR-Cq
+	for grub-devel@gnu.org; Sun, 03 May 2009 09:18:55 -0400
+Received: from [199.232.76.173] (port=38104 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0bal-0002aJ-9Z
+	for grub-devel@gnu.org; Sun, 03 May 2009 09:18:51 -0400
+Received: from arnold.marlboro.edu ([206.192.68.78]:56711)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1M0bBh-0006Fr-3X
-	for grub-devel@gnu.org; Sun, 03 May 2009 08:52:57 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so354276tic.10
-	for <grub-devel@gnu.org>; Sun, 03 May 2009 05:52:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=zYTl4S7bUZzQQ5lakhJQqiIuZmQyRJPZ5E0mK26J9xA=;
-	b=GzIKPiUROr6NfjpwDjR6F/KZqIzM4tloy59xkXQ5wC8goEaQ3Jo6DYxtmbI+NoVvhl
-	xZJMoU/FGvhy/z4V5i5aN8TLI+hgjTf3aVJy9iVZaArcQsVheZgzI1VIKy/Ahuswzevb
-	A0y9ZNmBQmV9fuiwui1RaZp4aWu4y4Ng0OlSk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=YFSjZm95Ps4b9EwGZE42bOmWm7QWRwgZ+2P2IwCnnphe8brBUJVsZWR9e56qdC+lPk
-	Q9bdJo00/UuwHkqVDwQ1Zl1TnuoxyI2mW9FWc2HQ3rbGlq4Qjb3XbOr50Bny7xclpAUb
-	v0/ELvvehlaN5iNbPSVii1DD8koky/qY6UREE=
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1M0bal-0002d7-0Q
+	for grub-devel@gnu.org; Sun, 03 May 2009 09:18:51 -0400
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by arnold.marlboro.edu (Postfix) with ESMTP id F30AA1787BF
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 09:18:07 -0400 (EDT)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id E42B211E55B
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 09:18:07 -0400 (EDT)
+Received: from east.localnet (mdhcp5-34.marlboro.edu [10.1.5.34])
+	by xyz.marlboro.edu (Postfix) with ESMTP id 0AB6F3AC3D2
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 09:18:07 -0400 (EDT)
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+To: grub-devel@gnu.org
+Date: Sun, 3 May 2009 09:18:02 -0400
+User-Agent: KMail/1.10.4 (Linux/2.6.27-11-generic; KDE/4.1.4; x86_64; ; )
+References: <1239032043.8986.27.camel@mj> <1239664820.13208.50.camel@mj>
+	<20090502113114.GA28362@thorin>
+In-Reply-To: <20090502113114.GA28362@thorin>
 MIME-Version: 1.0
-Received: by 10.110.62.4 with SMTP id k4mr350705tia.18.1241355175033; Sun, 03 
-	May 2009 05:52:55 -0700 (PDT)
-In-Reply-To: <d7ead6de0905030539w1586eac1j837f3be335e01929@mail.gmail.com>
-References: <d7ead6de0905020502v7dada423m1b89619cb6419e59@mail.gmail.com>
-	<ca0f59980905020708u7da52e8ctf23be22aa40f6f83@mail.gmail.com>
-	<d7ead6de0905030212he843ebw95f39adeca7a85c4@mail.gmail.com>
-	<ca0f59980905030537k2784d522g52119049034adca7@mail.gmail.com>
-	<d7ead6de0905030539w1586eac1j837f3be335e01929@mail.gmail.com>
-Date: Sun, 3 May 2009 20:52:54 +0800
-Message-ID: <ca0f59980905030552g617ac936oa25977ff11d2ddb@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [BUGFIX] lexer waits for space to terminate the varname
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200905030918.02859.ml@isaac.cedarswampstudios.org>
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: F30AA1787BF.425EE
+X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
+	score=-4.399, required 6, autolearn=disabled, ALL_TRUSTED -1.80,
+	BAYES_00 -2.60)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1241961488.18876@psr8W7GqXvkOCllsQK55Rw
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,73 +62,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2009 12:53:02 -0000
+X-List-Received-Date: Sun, 03 May 2009 13:18:57 -0000
 
-On Sun, May 3, 2009 at 8:39 PM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
+Robert Millan wrote:
+> > > > Some
+> > > > kernels may not support VESA modes at all.
+> > >
+> > > I don't think this is applicable;  all modern versions of Linux include
+> > > vesa modesetting in its 16-bit entry code, and older versions are
+> > > already detected by the new loader (user is prompted to use linux16).
+> >
+> > I can disable CONFIG_FB, and then the screen remains blank until X
+> > starts.  It's entirely possible that some distros don't enable CONFIG_FB
+> > to save memory, and I don't always enable it in the kernels I configure
+> > myself.
 >
+> Makes sense for official GRUB.
 >
-> On Sun, May 3, 2009 at 2:37 PM, Bean <bean123ch@gmail.com> wrote:
->>
->> Hi,
->>
->> On Sun, May 3, 2009 at 5:12 PM, Vladimir 'phcoder' Serbinenko
->> <phcoder@gmail.com> wrote:
->> > Hello
->> >
->> > On Sat, May 2, 2009 at 4:08 PM, Bean <bean123ch@gmail.com> wrote:
->> >>
->> >> Hi,
->> >>
->> >> I think there is problem with this patch. Consider ${aa}, the closing
->> >> character "}" would be left out.
->> >>
->> >> Although you can remedy this by swapping:
->> >>
->> >> =A0{ GRUB_PARSER_STATE_VARNAME, GRUB_PARSER_STATE_TEXT, ' ', 1},
->> >> =A0{ GRUB_PARSER_STATE_VARNAME2, GRUB_PARSER_STATE_TEXT, '}', 0},
->> >
->> > It's not the same starting state. However similar issue exists with ' =
-'
->> > and
->> > '\"'
->>
->> Oh right, I copy the wrong sample.
->>
->> >>
->> >> so that '}' would be handled before ' ', but it's still not a good
->> >> practice, as you have added a logic in code that would depend on the
->> >> order of state_transitions, which is not apparent for casual code
->> >> viewer.
->> >
->> > Perhaps we should switch to just ordering the transition rules instead
->> > of
->> > separate code for default value
->> >>
->> >> Also, ' ' might be used for other transition in the future,
->> >> this code could break that. I suggest you use {} to enclose the
->> >> variable that doesn't terminated with space,
->> >
->> > It can be a workaround=A0 but the bug is still here. The following pie=
-ces
->> > of
->> > code fail:
->> > 1) echo $hello;
->> > 2) echo $hello
->> >
->>
->> Yeah, and there are other varieties as well, such as -. Perhaps it'd
->> be simpler to use your fix for now, but you should add some comment in
->> the source code to indicate its purpose.
->
-> What about making it rely on order of rules? It should make it more compa=
-ct
+> However, I'd still like to add a macro check that can be enabled on distros
+> that ship Linux builds with CONFIG_FB and want to enable seamless mode
+> transition (this will be the case for e.g. Debian).
 
-Hi,
+Can we have GRUB2 not be distro-dependent, because I often depend on it to 
+launch multiple different distros (and I'd rather not worry too much about 
+which distro installed my grub2)?  It [i.e., whether to use seamless mode 
+transition] can be a setting in the grub.cfg if necessary.
 
-I'm sorry I don't quite follow, could you give an example ?
+-Isaac
 
---=20
-Bean
 
 
