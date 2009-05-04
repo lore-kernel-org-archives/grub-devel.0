@@ -1,41 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M13pD-0007pj-Et
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 15:27:39 -0400
+	id 1M145d-0007EG-2Q
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 15:44:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M13pA-0007oo-V7
-	for grub-devel@gnu.org; Mon, 04 May 2009 15:27:37 -0400
+	id 1M145c-0007Dd-3L
+	for grub-devel@gnu.org; Mon, 04 May 2009 15:44:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M13p4-0007lm-2i
-	for grub-devel@gnu.org; Mon, 04 May 2009 15:27:35 -0400
-Received: from [199.232.76.173] (port=47252 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M13p2-0007lh-QM
-	for grub-devel@gnu.org; Mon, 04 May 2009 15:27:28 -0400
-Received: from aybabtu.com ([69.60.117.155]:33248)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M13p2-0001Mu-8s
-	for grub-devel@gnu.org; Mon, 04 May 2009 15:27:28 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M13bY-0000Z4-Dq
-	for grub-devel@gnu.org; Mon, 04 May 2009 21:13:32 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M13oz-00054w-DQ
-	for grub-devel@gnu.org; Mon, 04 May 2009 21:27:25 +0200
-Date: Mon, 4 May 2009 21:27:25 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090504192725.GA19518@thorin>
+	id 1M145X-0007B0-Ft
+	for grub-devel@gnu.org; Mon, 04 May 2009 15:44:35 -0400
+Received: from [199.232.76.173] (port=47401 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M145W-0007Ao-TW
+	for grub-devel@gnu.org; Mon, 04 May 2009 15:44:30 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:32457)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1M145V-0003zl-LD
+	for grub-devel@gnu.org; Mon, 04 May 2009 15:44:30 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so446026tic.10
+	for <grub-devel@gnu.org>; Mon, 04 May 2009 12:44:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=0fFGtBIreykP5fFGKg0Sds5UXNESrwRg5wDNhZatyxs=;
+	b=lNZOsWC2vNbj0G9THFhzBT1hIP/vQp4KLcXwT61FtxmhQS+IbgdQpg/ThLvfLhcH3V
+	Lhq6CRjM9BEXD16sfHJbioTL+jkNQmVXcfSwHgAPk7D0y2571RjHjAYmNDE0bra+zwJM
+	5cXZf+ykFCmTKZHJsL/A6Z2qIj4rMOs7AO3oE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=kBfORtjh2dVcId/NF4/VEM+9/27si0And4LbzhO/CWBf5KoWLSSEYXaWgZEGUqhb9A
+	15e6+zcAkF4sidweChQcZ/wQraBTpKcWvX5XJBjBcIvuAVHZtEGqWANqqgOdgYb5jGRi
+	vDJBpvPepSiMUs/EHxFI9fKicbPa33PjrmyXY=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: grub-dumpbios
+Received: by 10.110.42.17 with SMTP id p17mr448331tip.47.1241466267760; Mon, 
+	04 May 2009 12:44:27 -0700 (PDT)
+In-Reply-To: <ca0f59980905041215i5c6fcf9ele2e286dc1bd932a3@mail.gmail.com>
+References: <20090504161048.GA16967@thorin>
+	<ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
+	<d7ead6de0905041052m5fbd128bn75547f4a15f0fb08@mail.gmail.com>
+	<20090504180015.GB18301@thorin>
+	<ca0f59980905041200y35757cdeob8fb47a855a74c1a@mail.gmail.com>
+	<ca0f59980905041215i5c6fcf9ele2e286dc1bd932a3@mail.gmail.com>
+Date: Tue, 5 May 2009 03:44:27 +0800
+Message-ID: <ca0f59980905041244u67cbe22avb221e67f55ff1484@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: base64
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Copyright lines not being updated!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,26 +60,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 19:27:37 -0000
+X-List-Received-Date: Mon, 04 May 2009 19:44:36 -0000
 
-
-Hi,
-
-Do we really need to ship a specific utility just to run two commands?
-
-  dd if=/dev/mem of=${output_dir}vbios.bin bs=65536 skip=12 count=1
-  dd if=/dev/mem of=${output_dir}int10.bin bs=4 skip=16 count=1
-
-Sounds like user will need to read some documentation in order to figure
-out what grub-dumpbios is good for, and what to do with those files, so
-why not just document the commands there instead?  (e.g. in the wiki or
-so)
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+SGksCgpnaXQgdXNlcnMgY2FuIGFkZCB0aGlzIGF0IHRoZSBiZWdpbm5pbmcgb2YgLmdpdC9ob29r
+cy9wcmUtY29tbWl0IHRvCnJ1biB0aGUgY29weXJpZ2h0IHVwZGF0ZSB0ZXN0IGJlZm9yZSBjb21t
+aXR0aW5nOgoKTDE9YGdpdCBkaWZmIC0tY2FjaGVkIC0tc3RhdCAyPi9kZXYvbnVsbCB8IGdhd2sg
+J3sgaWYgKCgkMiA9PSAifCIpICYmCigkMyA+IDUpKSBwcmludCAkMX0nYApMMj1gZ3JlcCAtbGll
+ICJDb3B5cmlnaHQgKEMpLipcKDE5OVswLTldXHwyMDBbXjldXCkgKkZyZWUiICRMMSAyPi9kZXYv
+bnVsbGAKCmlmIHRlc3QgISAteiAkTDIgOyB0aGVuCiAJZWNobyBZb3Ugc2hvdWxkIHVwZGF0ZSBj
+b3B5cmlnaHQgaW5mb3JtYXRpb24gZm9yIHRoZSBmb2xsb3dpbmcgZmlsZXM6CglnaXQgZGlmZiAt
+LWNhY2hlZCAtLXN0YXQgJEwyIDI+L2Rldi9udWxsCglleGl0IDEKZmkKCk9uIFR1ZSwgTWF5IDUs
+IDIwMDkgYXQgMzoxNSBBTSwgQmVhbiA8YmVhbjEyM2NoQGdtYWlsLmNvbT4gd3JvdGU6Cj4gSGks
+Cj4KPiBUaGlzIG5ldyBzY3JpcHQgbGlzdCBtb3JlIGluZm9ybWF0aW9uLCBpdCBoZWxwcyB0byBk
+ZWNpZGUgd2hldGhlciBpdAo+IG5lZWQgdXBkYXRlLgo+Cj4gTDE9YGdpdCBkaWZmIC0tc3RhdCBA
+ezIwMDktMDEtMDF9Li5IRUFEIDI+L2Rldi9udWxsIHwgZ2F3ayAneyBpZiAoKCQyCj4gPT0gInwi
+KSAmJiAoJDMgPiA1KSkgcHJpbnQgJDF9J2AKPiBMMj1gZ3JlcCAtbGllICJDb3B5cmlnaHQgKEMp
+LipcKDE5OVswLTldXHwyMDBbXjldXCkgKkZyZWUiICRMMSAyPi9kZXYvbnVsbGAKPgo+IGdpdCBk
+aWZmIC0tc3RhdCBAezIwMDktMDEtMDF9Li5IRUFEICRMMiAyPi9kZXYvbnVsbAo+Cj4gcmVzdWx0
+Ogo+IKBNYWtlZmlsZS5pbiCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCA0OCArLQo+
+IKBidXMvdXNiL29oY2kuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoDYwOSArKwo+IKBi
+dXMvdXNiL3VoY2kuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoDY3NiArKysKPiCgYnVz
+L3VzYi91c2IuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAyNjMgKwo+IKBidXMvdXNi
+L3VzYmh1Yi5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoDE5MyArCj4goGJ1cy91c2IvdXNi
+dHJhbnMuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgMjEyICsKPiCgY29tbWFuZHMvYmxvY2ts
+aXN0LmMgoCCgIKAgoCCgIKAgoCCgIKAgoCB8IKAgMTQgKy0KPiCgY29tbWFuZHMvY2F0LmMgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgIKAgoCB8IKAgMTIgKy0KPiCgY29tbWFuZHMvY21wLmMgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCB8IKAgMTIgKy0KPiCgY29tbWFuZHMvY3JjLmMgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCB8IKAgMTQgKy0KPiCgY29tbWFuZHMvZGF0ZS5jIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKB8IKAgMTkgKy0KPiCgY29tbWFuZHMvZWNoby5jIKAgoCCgIKAgoCCgIKAg
+oCCgIKAgoCCgIKB8IKAgMTYgKy0KPiCgY29tbWFuZHMvaGFsdC5jIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKB8IKAgMTMgKy0KPiCgY29tbWFuZHMvaGVscC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+oCCgIKB8IKAgNjAgKy0KPiCgY29tbWFuZHMvaGV4ZHVtcC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+oCB8IKAgMTkgKy0KPiCgY29tbWFuZHMvaTM4Ni9jcHVpZC5jIKAgoCCgIKAgoCCgIKAgoCCgIKB8
+IKAgMTkgKy0KPiCgY29tbWFuZHMvaTM4Ni9wYy9oYWx0LmMgoCCgIKAgoCCgIKAgoCCgIKB8IKAg
+MTcgKy0KPiCgY29tbWFuZHMvaTM4Ni9wYy9wbGF5LmMgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMTIg
+Ky0KPiCgY29tbWFuZHMvaTM4Ni9wYy9weGVjbWQuYyCgIKAgoCCgIKAgoCCgIKB8IKAgMTcgKy0K
+PiCgY29tbWFuZHMvaTM4Ni9wYy92YmVpbmZvLmMgoCCgIKAgoCCgIKAgoCB8IKAgMjQgKy0KPiCg
+Y29tbWFuZHMvaTM4Ni9wYy92YmV0ZXN0LmMgoCCgIKAgoCCgIKAgoCB8IKAgMTUgKy0KPiCgY29t
+bWFuZHMvaWVlZTEyNzUvc3VzcGVuZC5jIKAgoCCgIKAgoCCgIKB8IKAgMTEgKy0KPiCgY29tbWFu
+ZHMvbHMuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgNjQgKy0KPiCgY29tbWFuZHMv
+bHNtbWFwLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMTcgKy0KPiCgY29tbWFuZHMvcmVh
+ZC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMTMgKy0KPiCgY29tbWFuZHMvcmVib290
+LmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMTEgKy0KPiCgY29tbWFuZHMvc2VhcmNoLmMg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMzIgKy0KPiCgY29tbWFuZHMvc2xlZXAuYyCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCB8IKAgMTQgKy0KPiCgY29tbWFuZHMvdGVzdC5jIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKB8IKA0MjAgKystCj4goGNvbW1hbmRzL3VzYnRlc3QuYyCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgfCCgMTYyICsKPiCgY29uZmlndXJlIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+oCCgIKAgoCCgIKB8IDk2MTIgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCj4goGRpc2sv
+ZnNfdXVpZC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDI2ICstCj4goGRpc2svaWVl
+ZTEyNzUvbmFuZC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDE3ICstCj4goGRpc2svaWVlZTEy
+NzUvb2ZkaXNrLmMgoCCgIKAgoCCgIKAgoCCgIKAgfCCgMTAyICstCj4goGRpc2svbG9vcGJhY2su
+YyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDE4ICstCj4goGRpc2svbHZtLmMgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIKA5ICstCj4goGRpc2svcmFpZC5jIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDE1ICstCj4goGRpc2svc2NzaS5jIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgfCCgIDQ2ICstCj4goGRpc2svdXNibXMuYyCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgfCCgMzkzICsrCj4goGZzL2FmZnMuYyCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgfCCgIDE0ICstCj4goGZzL2Fmcy5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgfCCgIDE0ICstCj4goGZzL2NwaW8uYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoCCgfCCgIDU2ICstCj4goGZzL2V4dDIuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+oCCgfCCgMTIzICstCj4goGZzL2hmcy5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+fCCgMjY1ICstCj4goGZzL2hmc3BsdXMuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCg
+IDYzICstCj4goGZzL2kzODYvcGMvcHhlLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDEw
+ICstCj4goGZzL2lzbzk2NjAuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDE2ICst
+Cj4goGZzL2pmcy5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDE0ICstCj4g
+oGZzL21pbml4LmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDEzICstCj4goGZz
+L250ZnMuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDE2ICstCj4goGZzL3Jl
+aXNlcmZzLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDEyICstCj4goGZzL3Nmcy5j
+IKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDI2ICstCj4goGZzL3VkZi5jIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDE2ICstCj4goGZzL3Vmcy5jIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgMTYxICstCj4goGZzL3hmcy5jIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDE0ICstCj4goGdlbm1rLnJiIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDI1ICstCj4goGhlbGxvL2hlbGxvLmMgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgfCCgIDEyICstCj4goGluY2x1ZGUvZ3J1Yi9kYXRldGltZS5oIKAg
+oCCgIKAgoCCgIKAgoCCgfCCgIDQ4ICsKPiCgaW5jbHVkZS9ncnViL2Rpc2suaCCgIKAgoCCgIKAg
+oCCgIKAgoCCgIKB8IKAgMTMgKy0KPiCgaW5jbHVkZS9ncnViL2VmaS9hcGkuaCCgIKAgoCCgIKAg
+oCCgIKAgoCB8IKAgODIgKy0KPiCgaW5jbHVkZS9ncnViL2VmaS9wZTMyLmggoCCgIKAgoCCgIKAg
+oCCgIKB8IKAgMTEgKy0KPiCgaW5jbHVkZS9ncnViL2ZzLmggoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKB8IKAgMTQgKy0KPiCgaW5jbHVkZS9ncnViL2kzODYvYnNkLmggoCCgIKAgoCCgIKAgoCCgIKB8
+IKAgoDkgKy0KPiCgaW5jbHVkZS9ncnViL2kzODYvcGMvbWVtb3J5LmggoCCgIKAgoCCgIKB8IKAg
+NDAgKy0KPiCgaW5jbHVkZS9ncnViL2kzODYvcGNpLmggoCCgIKAgoCCgIKAgoCCgIKB8IKAgMzUg
+Kwo+IKBpbmNsdWRlL2dydWIvaWVlZTEyNzUvaWVlZTEyNzUuaCCgIKAgoCCgIHwgoCAxMSArLQo+
+IKBpbmNsdWRlL2dydWIvbGliL2FyZy5oIKAgoCCgIKAgoCCgIKAgoCCgIHwgoCA3MiArCj4goGlu
+Y2x1ZGUvZ3J1Yi9tZW1vcnkuaCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDUyICsKPiCgaW5jbHVk
+ZS9ncnViL21pc2MuaCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgoDYgKy0KPiCgaW5jbHVkZS9n
+cnViL3NwYXJjNjQvaWVlZTEyNzUvaWVlZTEyNzUuaCB8IKAgMjIgKwo+IKBpbmNsdWRlL2dydWIv
+c3BhcmM2NC9rZXJuZWwuaCCgIKAgoCCgIKAgoHwgoCAzMCArCj4goGluY2x1ZGUvZ3J1Yi9zcGFy
+YzY0L2xpYmdjYy5oIKAgoCCgIKAgoCCgfCCgIDEyICsKPiCgaW5jbHVkZS9ncnViL3Rlcm0uaCCg
+IKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgNzggKy0KPiCgaW5jbHVkZS9ncnViL3R5cGVzLmggoCCg
+IKAgoCCgIKAgoCCgIKAgoCB8IKAgMjIgKy0KPiCgaW5jbHVkZS9ncnViL3VzYi5oIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoCB8IKAyMDcgKwo+IKBpbmNsdWRlL2dydWIvdXNiZGVzYy5oIKAgoCCgIKAg
+oCCgIKAgoCCgIHwgoDExOSArCj4goGluY2x1ZGUvZ3J1Yi91c2J0cmFucy5oIKAgoCCgIKAgoCCg
+IKAgoCCgfCCgMTA3ICsKPiCga2Vybi9kZXZpY2UuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKB8IKAgNTggKy0KPiCga2Vybi9kaXNrLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8
+IKAgMTEgKy0KPiCga2Vybi9kbC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAg
+MzAgKy0KPiCga2Vybi9lZmkvZWZpLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCB8IKAgMjMg
+Kwo+IKBrZXJuL2kzODYvY29yZWJvb3QvaW5pdC5jIKAgoCCgIKAgoCCgIKAgoHwgoCAxNyArLQo+
+IKBrZXJuL2kzODYvZWZpL3N0YXJ0dXAuUyCgIKAgoCCgIKAgoCCgIKAgoHwgoCCgNiArLQo+IKBr
+ZXJuL2kzODYvbG9hZGVyLlMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoDEwMyArLQo+IKBrZXJu
+L2kzODYvcGMvaW5pdC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCCgOSArLQo+IKBrZXJuL2kz
+ODYvcGMvc3RhcnR1cC5TIKAgoCCgIKAgoCCgIKAgoCCgIHwgoCAxOCArLQo+IKBrZXJuL2llZWUx
+Mjc1L2llZWUxMjc1LmMgoCCgIKAgoCCgIKAgoCCgIHwgoCA1MCArLQo+IKBrZXJuL2llZWUxMjc1
+L29wZW5mdy5jIKAgoCCgIKAgoCCgIKAgoCCgIHwgoDExMyArLQo+IKBrZXJuL21haW4uYyCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCAxNiArLQo+IKBrZXJuL21tLmMgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCA5OSArLQo+IKBrZXJuL3NwYXJjNjQvZGwuYyCgIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoHwgoCAxMiArLQo+IKBrZXJuL3g4Nl82NC9kbC5jIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoCCgIHwgoCCgNiArLQo+IKBsaWIvYXJnLmMgoCCgIKAgoCCgIKAgoCCgIKAg
+oCCgIKAgoCCgIKAgoHwgoDQxOCArKwo+IKBsaWIvaGV4ZHVtcC5jIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoHwgoCAxNiArCj4goGxvYWRlci9lZmkvYXBwbGVsb2FkZXIuYyCgIKAgoCCgIKAg
+oCCgIKAgfCCgIDI2ICstCj4goGxvYWRlci9lZmkvY2hhaW5sb2FkZXIuYyCgIKAgoCCgIKAgoCCg
+IKAgfCCgIDI4ICstCj4goGxvYWRlci9pMzg2L2JzZC5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+fCCgMTQ4ICstCj4goGxvYWRlci9pMzg2L2llZWUxMjc1L2xpbnV4LmMgoCCgIKAgoCCgIKAgfCCg
+IDM0ICstCj4goGxvYWRlci9pMzg2L3BjL2NoYWlubG9hZGVyLmMgoCCgIKAgoCCgIKAgfCCgIDIy
+ICstCj4goGxvYWRlci9pMzg2L3BjL2xpbnV4LmMgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDUwICst
+Cj4goGxvYWRlci9tdWx0aWJvb3RfbG9hZGVyLmMgoCCgIKAgoCCgIKAgoCCgfCCgIDU4ICstCj4g
+oGxvYWRlci9wb3dlcnBjL2llZWUxMjc1L2xpbnV4LmMgoCCgIKAgoCCgfCCgIDMwICstCj4goG5v
+cm1hbC9jbWRsaW5lLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgIDMxIC0KPiCgbm9ybWFs
+L2NvbXBsZXRpb24uYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAgMjIgKy0KPiCgbm9ybWFsL2Rh
+dGV0aW1lLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKB8IKAxMDAgKwo+IKBub3JtYWwvbWVudV9l
+bnRyeS5jIKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCAyMyArLQo+IKBub3JtYWwvbWlzYy5jIKAg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoHwgoCAyMCArLQo+IKB0ZXJtL2VmaS9jb25zb2xlLmMg
+oCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoCCgNiArLQo+IKB0ZXJtL2kzODYvcGMvc2VyaWFsLmMg
+oCCgIKAgoCCgIKAgoCCgIKAgoHwgoCAyMyArLQo+IKB0ZXJtL3Rlcm1pbmZvLmMgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIKAgoHwgoCAxNCArLQo+IKB1dGlsL2NvbnNvbGUuYyCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoCCgIHwgoCCgNiArLQo+IKB1dGlsL2RldmljZWl0ZXIuYyCgIKAgoCCgIKAgoCCg
+IKAgoCCgIKAgoHwgoDYyMSArKwo+IKB1dGlsL2VsZi9ncnViLW1raW1hZ2UuYyCgIKAgoCCgIKAg
+oCCgIKAgoHwgoCAxMiArLQo+IKB1dGlsL2dydWItZW11LmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCg
+IKAgoHwgoCCgOSArCj4goHV0aWwvZ3J1Yi1mc3Rlc3QuYyCgIKAgoCCgIKAgoCCgIKAgoCCgIKAg
+fCCgIDkyICstCj4goHV0aWwvZ3J1Yi1ta2RldmljZW1hcC5jIKAgoCCgIKAgoCCgIKAgoCCgfCCg
+NTg5ICstLQo+IKB1dGlsL2dydWItcGUyZWxmLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIHwgoCAx
+MSArLQo+IKB1dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4goCCgIKAgoCCgIKAgoHwgoCA1MiAr
+Cj4goHV0aWwvaG9zdGZzLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgfCCgIDEzICstCj4g
+oHV0aWwvaTM4Ni9wYy9ncnViLWluc3RhbGwuaW4goCCgIKAgoCCgIKAgfCCgIKA4ICstCj4goHV0
+aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMgoCCgIKAgoCCgIKAgoCCgfCCgIDE1ICstCj4goHV0aWwv
+dXNiLmMgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgoCCgIKAgfCCgMTkxICsKPiCgMTIyIGZpbGVz
+IGNoYW5nZWQsIDcwMDQgaW5zZXJ0aW9ucygrKSwgMTEzODEgZGVsZXRpb25zKC0pCj4KPiAtLQo+
+IEJlYW4KPgoKCgotLSAKQmVhbgo=
 
 
