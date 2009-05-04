@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M14wc-0006uw-U9
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 16:39:22 -0400
+	id 1M15TY-00079c-4k
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 17:13:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M14wa-0006uE-Qp
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:39:20 -0400
+	id 1M15TW-00078K-3y
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M14wW-0006tg-8A
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:39:20 -0400
-Received: from [199.232.76.173] (port=57588 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M14wW-0006td-2p
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:39:16 -0400
-Received: from aybabtu.com ([69.60.117.155]:38331)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M14wV-0004z2-0Q
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:39:15 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M14j0-0000rD-C4
-	for grub-devel@gnu.org; Mon, 04 May 2009 22:25:18 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M14wR-0001l0-MS
-	for grub-devel@gnu.org; Mon, 04 May 2009 22:39:11 +0200
-Date: Mon, 4 May 2009 22:39:11 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1M15TR-00075H-NJ
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:21 -0400
+Received: from [199.232.76.173] (port=59265 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M15TR-00075A-D2
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:17 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:50713)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M15TR-0002xF-0o
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:17 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 04 May 2009 17:13:11 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id D275E34C6D
+	for <grub-devel@gnu.org>; Mon,  4 May 2009 17:12:06 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090504203911.GC6649@thorin>
-References: <20090504192725.GA19518@thorin>
-	<ca0f59980905041257g19b56822i594a87fddd94e1ad@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980905041257g19b56822i594a87fddd94e1ad@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <49FF1BBE.4090001@googlemail.com>
+References: <49FB60BE.7090806@googlemail.com> <1241411539.26483.42.camel@mj>
+	<49FF1BBE.4090001@googlemail.com>
+Content-Type: text/plain
+Date: Mon, 04 May 2009 17:13:14 -0400
+Message-Id: <1241471594.9047.28.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-dumpbios
+Subject: Re: [PATCH] prevent duplicated entries due to symlinks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,42 +46,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 20:39:21 -0000
+X-List-Received-Date: Mon, 04 May 2009 21:13:22 -0000
 
-On Tue, May 05, 2009 at 03:57:17AM +0800, Bean wrote:
-> Hi,
+On Mon, 2009-05-04 at 18:45 +0200, Andreas wrote:
+> Pavel Roskin schrieb:
+> > The result will be that we would have an entry without version instead
+> > of an entry with a version.  That's hardly an improvement.  Can you give
+> > an example where it would be useful?
+> >   
+> You have a symlink named /boot/vmlinuz which points at the current 
+> kernel version. Now you could of course find out which kernel version 
+> it's pointing at but that version could change anytime.
+
+I see, you want to support loading the "default" kernel, i.e. the one
+pointed to by the symlink.  This way, re-running grub-mkconfig won't be
+necessary if a new kernel is installed.
+
+>  /boot/vmlinu[zx] 
+> and /vmlinu[zx] (there should only exist one of them) are the only cases 
+> I can think of which have no version in their name. So you always know 
+> that the version-free entry always boots the kernel pointed at by 
+> /boot/vmlinuz, which is always the current kernel if your distro 
+> maintains the symlink. I see no regression there.
+
+Suppose I have Linux 2.6.29 and 2.6.28.  Your script makes entries for
+"Linux default" and "Linux 2.6.28".  Then I install Linux 2.6.30 and
+don't run grub-mkconfig.  Then I can boot Linux 2.6.30 and 2.6.28 form
+the menu, but not 2.6.29.
+
+Even if I run grub-mkconfig, there is still something I lose.  By
+selecting "Linux default" I still don't know it it's Linux 2.6.30 or
+something else.
+
+For me, the convenience of not having to rerun grub-mkconfig doesn't
+outweigh the convenience of knowing what I'm loading.
+
+I know, it's have to argue about preferences, but if you want you
+changes to be accepted, you need to present a good case.
+
+I would consider placing the kernel pointed to by the vmlinuz link to
+the first position of the Linux kernels.  Another approach would be to
+have an entry for the link without suppressing any versioned entries.
+
+> > Please specify where those names are used.  Can you give the
+> > distribution name and version where such names are used?
+> >   
+> Zenwalk, Slackware for example. I think more Slackware derivates are 
+> using it too.
+
+Let's add support for more versioned names first.  That should be rather
+non-controversial.
+
+> > What is initrd.splash?  Why does it need to be handled like initrd and
+> > why is it always version independent?  Again, where is it used?
+> >
+> >   
+> initrd.splash is used by Zenwalk (others too) it contains only the data 
+> of one or multiple bootsplashes as returned by the "splash" command. 
+> It's used by bootsplash and doesn't contain any files, modules, etc.
+> The version independence is quite self-explaining now, I think. Unless 
+> bootsplash support was removed it works for any kernel version. And even 
+> if bootsplash support is removed it does no harm to load it.
 > 
-> Perhaps we could incorporate them in grub-update/grub-install, I guess
-> there should be no harm adding two files in /boot/grub.
+> Is it understandable now?
 
-Please don't.  This is really corner case;  I at least wouldn't want GRUB
-to install non-free blobs in /boot/grub automagically.
-
-(Those blobs were already in the hardware, so GRUB is not responsible for
-them, but still...)
-
-Is this use case documented somewhere (e.g. in the wiki)?  Then users who
-need it can learn about the procedure from the same place.  Also ...
-
-On Mon, May 04, 2009 at 10:28:52PM +0200, Stefan Reinauer wrote:
-> As a side note: On many machines dumping the VGA option rom like that
-> does not produce good option rom images. Many option roms are
-> self-modifying and the above method only dumps the modified variants of
-> the ROMs that are normally not good for "POSTing" a graphics card
-> anymore. They're still good for other purposes though I guess.
-
-... as Stefan points out (thanks Stefan) this may not be so
-straightforwarded.  I don't think this kind of tweaking is suitable
-for a setup that "Joe user" will get by default.
-
-Btw, if the video rom can be obtained directly from memory, why doesn't
-GRUB read it in runtime instead?
+It's quite strange that some distro would use the initrd functionality
+purely for eye candy.  But if that's true, I'm fine with using
+initrd.splash as the last resort if no other initrd image is found.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
