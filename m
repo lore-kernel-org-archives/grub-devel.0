@@ -1,54 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M11In-000108-67
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 12:46:01 -0400
+	id 1M129E-0005gS-IT
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 13:40:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M11Il-0000yB-G4
-	for grub-devel@gnu.org; Mon, 04 May 2009 12:45:59 -0400
+	id 1M129D-0005fk-Ev
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:40:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M11Ig-0000qx-Jd
-	for grub-devel@gnu.org; Mon, 04 May 2009 12:45:59 -0400
-Received: from [199.232.76.173] (port=45254 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M11Ig-0000qh-E6
-	for grub-devel@gnu.org; Mon, 04 May 2009 12:45:54 -0400
-Received: from mail-fx0-f169.google.com ([209.85.220.169]:40899)
+	id 1M1298-0005bb-EC
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:40:10 -0400
+Received: from [199.232.76.173] (port=60269 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M1298-0005bJ-8i
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:40:06 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189]:14261)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <futur.andy@googlemail.com>) id 1M11If-0007oZ-RC
-	for grub-devel@gnu.org; Mon, 04 May 2009 12:45:54 -0400
-Received: by fxm17 with SMTP id 17so4202403fxm.42
-	for <grub-devel@gnu.org>; Mon, 04 May 2009 09:45:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
+	(envelope-from <bean123ch@gmail.com>) id 1M1297-0001EM-8E
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:40:05 -0400
+Received: by ti-out-0910.google.com with SMTP id b6so443151tic.10
+	for <grub-devel@gnu.org>; Mon, 04 May 2009 10:40:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=mG74rh1F8cgA6uJLNBCGe1c1LJSZvlMGjEXnrCybP0g=;
+	b=TWBkIT0Z3iLVToPNPCnrH7S+mG8lSBAzXY+2F8ZTgMV8fG0Z/qLV+i9jP3LDEuVVoy
+	SojtFfJJRygaG1m9f0fzv8NapPiiQv9oGTDJroCNMyE072zgeka4CHgFIA/p9S01MLUL
+	rNybfCEjugUIN4rwe61YJ2t/+drfmj9Pngz20=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=/9mDL8BPza6Ttluj/+RlkHKHX4vrbDpsue97pHde3T0=;
-	b=u/rfJfO+b4VK9SMwhZjLOFVw+U0EZokCEkrJUPyTfDHnxkLnfakJkhXpHc0AnZoYqd
-	E/0Iu3p8pJcILxoVQ5cQLdzO/4beEu4+JUS6Dm0T54lUfrj7D0MSzPTpAn47dBxWKZ+x
-	T0kpYsW6iDrJwxxezM6xmGAFQ5RRTU6SBW4ns=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Z9SlV/CiP10RmZOGBy4LRkZPaZk1nTA60Nx5KhSa4S7U6krkZ8Pm/gOhaR3Jdcu6/T
-	7aWWpeELpFcVC/SQ6eVRZWrgUYVIyXDL6Wflsoqj2TT9QwcBHZ1/mlXgcOJVvNPQ4far
-	NgkQbeyMdlaqeN6ms8FL4UGnProYQWZMFsfdE=
-Received: by 10.223.126.1 with SMTP id a1mr2350227fas.52.1241455551967;
-	Mon, 04 May 2009 09:45:51 -0700 (PDT)
-Received: from ?192.168.178.30? (p5B0CF74E.dip.t-dialin.net [91.12.247.78])
-	by mx.google.com with ESMTPS id 8sm5875337fxm.11.2009.05.04.09.45.51
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 04 May 2009 09:45:51 -0700 (PDT)
-Message-ID: <49FF1BBE.4090001@googlemail.com>
-Date: Mon, 04 May 2009 18:45:50 +0200
-From: Andreas <futur.andy@googlemail.com>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090325)
+	b=rFYUTaoaLDqVH8vydKg00jef4Fkd5xfc2WBCgeW52g5qAE/Y5gLnYPg1BYsqrvjTJ9
+	8cc6c8mAVLhYtcY4KN6cdhvdzAUwVN6KuEYiY5dxNQKgt29oOsTYA4p0myrDsMtvU8EQ
+	NNKd60vKvkN4Qm1Z+Zwx/Lro3uY5aI4S2aXYI=
 MIME-Version: 1.0
+Received: by 10.110.42.17 with SMTP id p17mr441469tip.47.1241458802742; Mon, 
+	04 May 2009 10:40:02 -0700 (PDT)
+In-Reply-To: <20090504161048.GA16967@thorin>
+References: <20090504161048.GA16967@thorin>
+Date: Tue, 5 May 2009 01:40:02 +0800
+Message-ID: <ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <49FB60BE.7090806@googlemail.com> <1241411539.26483.42.camel@mj>
-In-Reply-To: <1241411539.26483.42.camel@mj>
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] prevent duplicated entries due to symlinks
+Subject: Re: Copyright lines not being updated!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,77 +55,223 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 16:45:59 -0000
+X-List-Received-Date: Mon, 04 May 2009 17:40:11 -0000
 
-Pavel Roskin schrieb:
-> On Fri, 2009-05-01 at 22:51 +0200, Andreas Born wrote:
->   
->> If there's both a symlink and a kernel at which the symlink is pointing 
->> in the list of detected kernels of 10_linux, two entries are created for 
->> actually the same kernel. This patch checks for this condition and only 
->> uses the symlink (usually the wanted behaviour), in case the target of 
->> the symlink doesn't exist, it uses neither.
->>
->> Furthermore there may be kernel images named e.g. /boot/vmlinuz, so to 
->> detect those the patch doesn't require a hyphen in the kernel name.
->> In this case the sed used to determine the kernel version, won't return 
->> as expected an empty string. Therefore I replaced it by another one with 
->> the wanted behaviour.
->> If the kernel version can be empty we don't want to have a "GNU/Linux, 
->> linux " menuentry. Accordingly this patch adds a check for empty kernel 
->> version, so that only "GNU/Linux" will be displayed.
->>     
+Hi,
+
+Well, I just write a small script to detect files that needs updating.
+BTW, I use git to access the svn repository:
+
+grep -lie "Copyright (C).*\(199[0-9]\|200[^9]\) *Free" `git diff
+--stat @{2009-01-01}..HEAD 2>/dev/null | grep '|' | cut -d\  -f2`
+2>/dev/null
+
+Here are the result:
+Makefile.in
+boot/i386/pc/boot.S
+bus/usb/ohci.c
+bus/usb/uhci.c
+bus/usb/usb.c
+bus/usb/usbhub.c
+bus/usb/usbtrans.c
+commands/blocklist.c
+commands/cat.c
+commands/cmp.c
+commands/crc.c
+commands/date.c
+commands/echo.c
+commands/halt.c
+commands/help.c
+commands/hexdump.c
+commands/i386/cpuid.c
+commands/i386/pc/halt.c
+commands/i386/pc/play.c
+commands/i386/pc/pxecmd.c
+commands/i386/pc/vbeinfo.c
+commands/i386/pc/vbetest.c
+commands/ieee1275/suspend.c
+commands/ls.c
+commands/lsmmap.c
+commands/read.c
+commands/reboot.c
+commands/search.c
+commands/sleep.c
+commands/test.c
+commands/usbtest.c
+configure
+disk/efi/efidisk.c
+disk/fs_uuid.c
+disk/i386/pc/biosdisk.c
+disk/ieee1275/nand.c
+disk/ieee1275/ofdisk.c
+disk/loopback.c
+disk/lvm.c
+disk/raid.c
+disk/scsi.c
+disk/usbms.c
+fs/affs.c
+fs/afs.c
+fs/cpio.c
+fs/ext2.c
+fs/fshelp.c
+fs/hfs.c
+fs/hfsplus.c
+fs/i386/pc/pxe.c
+fs/iso9660.c
+fs/jfs.c
+fs/minix.c
+fs/ntfs.c
+fs/reiserfs.c
+fs/sfs.c
+fs/udf.c
+fs/ufs.c
+fs/xfs.c
+gencmdlist.sh
+genfslist.sh
+genkernsyms.sh.in
+genmk.rb
+gensymlist.sh.in
+hello/hello.c
+hook/datehook.c
+include/grub/datetime.h
+include/grub/disk.h
+include/grub/dl.h
+include/grub/efi/api.h
+include/grub/efi/efi.h
+include/grub/efi/pe32.h
+include/grub/elf.h
+include/grub/err.h
+include/grub/fs.h
+include/grub/fshelp.h
+include/grub/gpt_partition.h
+include/grub/i386/bsd.h
+include/grub/i386/efi/loader.h
+include/grub/i386/ieee1275/loader.h
+include/grub/i386/linux.h
+include/grub/i386/pc/biosdisk.h
+include/grub/i386/pc/chainloader.h
+include/grub/i386/pc/init.h
+include/grub/i386/pc/memory.h
+include/grub/i386/pci.h
+include/grub/i386/pit.h
+include/grub/ieee1275/ieee1275.h
+include/grub/lib/arg.h
+include/grub/memory.h
+include/grub/misc.h
+include/grub/pci.h
+include/grub/powerpc/ieee1275/memory.h
+include/grub/sparc64/ieee1275/ieee1275.h
+include/grub/sparc64/kernel.h
+include/grub/sparc64/libgcc.h
+include/grub/symbol.h
+include/grub/term.h
+include/grub/types.h
+include/grub/usb.h
+include/grub/usbdesc.h
+include/grub/usbtrans.h
+include/grub/util/misc.h
+include/grub/x86_64/efi/loader.h
+kern/device.c
+kern/disk.c
+kern/dl.c
+kern/efi/efi.c
+kern/efi/mm.c
+kern/fs.c
+kern/i386/coreboot/init.c
+kern/i386/coreboot/startup.S
+kern/i386/efi/startup.S
+kern/i386/ieee1275/startup.S
+kern/i386/loader.S
+kern/i386/pc/init.c
+kern/i386/pc/startup.S
+kern/ieee1275/ieee1275.c
+kern/ieee1275/init.c
+kern/ieee1275/mmap.c
+kern/ieee1275/openfw.c
+kern/main.c
+kern/mm.c
+kern/powerpc/ieee1275/startup.S
+kern/sparc64/dl.c
+kern/x86_64/dl.c
+lib/arg.c
+lib/efi/datetime.c
+lib/hexdump.c
+lib/i386/datetime.c
+loader/efi/appleloader.c
+loader/efi/chainloader.c
+loader/i386/bsd.c
+loader/i386/ieee1275/linux.c
+loader/i386/pc/chainloader.c
+loader/i386/pc/linux.c
+loader/i386/pc/multiboot2.c
+loader/multiboot2.c
+loader/multiboot_loader.c
+loader/powerpc/ieee1275/linux.c
+normal/cmdline.c
+normal/completion.c
+normal/datetime.c
+normal/menu_entry.c
+normal/misc.c
+term/efi/console.c
+term/i386/pc/at_keyboard.c
+term/i386/pc/console.c
+term/i386/pc/serial.c
+term/i386/pc/vga_text.c
+term/ieee1275/ofconsole.c
+term/terminfo.c
+util/console.c
+util/deviceiter.c
+util/elf/grub-mkimage.c
+util/grub-emu.c
+util/grub-fstest.c
+util/grub-mkconfig.in
+util/grub-mkdevicemap.c
+util/grub-pe2elf.c
+util/grub.d/30_os-prober.in
+util/hostfs.c
+util/i386/pc/grub-install.in
+util/i386/pc/grub-mkrescue.in
+util/i386/pc/grub-setup.c
+util/lvm.c
+util/raid.c
+util/usb.c
+video/readers/jpeg.c
+video/readers/png.c
+video/readers/tga.c
+
+
+On Tue, May 5, 2009 at 12:10 AM, Robert Millan <rmh@aybabtu.com> wrote:
 >
-> The result will be that we would have an entry without version instead
-> of an entry with a version.  That's hardly an improvement.  Can you give
-> an example where it would be useful?
->   
-You have a symlink named /boot/vmlinuz which points at the current 
-kernel version. Now you could of course find out which kernel version 
-it's pointing at but that version could change anytime. /boot/vmlinu[zx] 
-and /vmlinu[zx] (there should only exist one of them) are the only cases 
-I can think of which have no version in their name. So you always know 
-that the version-free entry always boots the kernel pointed at by 
-/boot/vmlinuz, which is always the current kernel if your distro 
-maintains the symlink. I see no regression there.
-This is for example my Zenwalk boot entry:
-'menuentry "Zenwalk GNU/Linux" {
-    set root=(hd0,3)
-    search --fs-uuid --set 408e3e53-d766-4592-bb12-31233bd415c0
-    linux16    /boot/vmlinuz root=/dev/sda3 ro  splash=silent 
-resume=/dev/sda7 vga=794
-    initrd16    /boot/initrd.splash
-}'
-That's the symlink: /boot/vmlinuz -> vmlinuz-2.6.29.2
-
-
->   
->> Finally there's quite a bunch of other names for initrds. This patch 
->> adds support for initrd.gz and initrd.splash. Both initrd.img and 
->> initrd.gz become or were yet supported with two different version 
->> positions and without version at all. For initrd.splash this isn't 
->> needed because it's not kernel version dependent.
->>     
+> Hi all,
 >
-> Please specify where those names are used.  Can you give the
-> distribution name and version where such names are used?
->   
-Zenwalk, Slackware for example. I think more Slackware derivates are 
-using it too.
-> What is initrd.splash?  Why does it need to be handled like initrd and
-> why is it always version independent?  Again, where is it used?
+> Please remember to update copyright lines in files when you commit
+> copyright significant changes. =A0As a general rule of thumb, if your
+> commit modifies/adds more than 10 lines of code it's likely going to
+> be copyright-significant. =A0And if in doubt, it's better to err on the
+> safe side and update it anyway.
 >
->   
-initrd.splash is used by Zenwalk (others too) it contains only the data 
-of one or multiple bootsplashes as returned by the "splash" command. 
-It's used by bootsplash and doesn't contain any files, modules, etc.
-The version independence is quite self-explaining now, I think. Unless 
-bootsplash support was removed it works for any kernel version. And even 
-if bootsplash support is removed it does no harm to load it.
+> It becomes a PITA at the end of each year when the full list of modified
+> files needs to be checked manually.
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Is it understandable now?
 
-Andreas
 
+--=20
+Bean
 
 
