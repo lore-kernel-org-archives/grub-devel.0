@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M10Sf-0000lv-Bj
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 11:52:09 -0400
+	id 1M10be-0004m6-LZ
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 12:01:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M10Sd-0000lR-A8
-	for grub-devel@gnu.org; Mon, 04 May 2009 11:52:07 -0400
+	id 1M10bc-0004jv-O2
+	for grub-devel@gnu.org; Mon, 04 May 2009 12:01:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M10SY-0000kI-OT
-	for grub-devel@gnu.org; Mon, 04 May 2009 11:52:06 -0400
-Received: from [199.232.76.173] (port=48657 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M10SY-0000kB-9v
-	for grub-devel@gnu.org; Mon, 04 May 2009 11:52:02 -0400
-Received: from mail-ew0-f162.google.com ([209.85.219.162]:49705)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M10SX-0005KM-Os
-	for grub-devel@gnu.org; Mon, 04 May 2009 11:52:02 -0400
-Received: by ewy6 with SMTP id 6so4184541ewy.42
-	for <grub-devel@gnu.org>; Mon, 04 May 2009 08:52:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=Us2Es7LIw89FFcIJtq+GQiHpHKDF3EdsRotph6JdE4o=;
-	b=Zl8WyHq6ica0fhKmb3PuhDKo3XfjU33ZA+nwRqVmVnudmMQ5gEpe9APcAQvkxwBQPC
-	oy7Bu9RHq4r8TVs0W9JdX8ibAQ9ndi4fKdlUTyK3tEkWX3U9u4cZxHKzHWSKF/PJCWcf
-	8A9AvLnmQNbYzNcBVWGg/pUULBV9fWf9Hs9zI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=dsvA8TAa6LztW+jms8YaRMevisplZohtbSHpD5PPC/GAz2nN89UtEqSCHPjMxgq86i
-	WhiQeUD26jKFCmLMtCe2U3/DULZp5vD9RqvUzhhQm8XI+t/r7bQE9geAmmiI08TJ11iY
-	kSBGa3s6CwnS/c3I5wr5mfPRBxTru0aOW71es=
-MIME-Version: 1.0
-Received: by 10.210.119.5 with SMTP id r5mr6325450ebc.30.1241452320953; Mon, 
-	04 May 2009 08:52:00 -0700 (PDT)
-In-Reply-To: <1241443377.6307.3.camel@mj>
-References: <d7ead6de0905030342s1c4b2ca6q56ef130c8f4e48e9@mail.gmail.com>
-	<1241369732.4472.27.camel@ct>
-	<d7ead6de0905040608x15928bb5w7b289a7a587c536a@mail.gmail.com>
-	<1241443377.6307.3.camel@mj>
-Date: Mon, 4 May 2009 17:52:00 +0200
-Message-ID: <d7ead6de0905040852n67379f07obf4f168a8bce1d89@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1M10bX-0004gr-Km
+	for grub-devel@gnu.org; Mon, 04 May 2009 12:01:23 -0400
+Received: from [199.232.76.173] (port=54440 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M10bW-0004gf-An
+	for grub-devel@gnu.org; Mon, 04 May 2009 12:01:19 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:42393)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M10bV-0007mH-Rz
+	for grub-devel@gnu.org; Mon, 04 May 2009 12:01:17 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1M10bU-0007iq-GV
+	for grub-devel@gnu.org; Mon, 04 May 2009 12:01:16 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1M10Np-0007Ue-VI
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:47:10 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1M10bG-0003wm-Aa
+	for grub-devel@gnu.org; Mon, 04 May 2009 18:01:02 +0200
+Date: Mon, 4 May 2009 18:01:02 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=000e0cd1fab69896c104691824bd
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] hfs+ uuid
+Message-ID: <20090504160102.GA15112@thorin>
+References: <20090413141657.GE12170@thorin> <20090413144558.GA22165@thorin>
+	<1239637296.3549.9.camel@mj> <20090413190546.GB24072@thorin>
+	<1239664820.13208.50.camel@mj> <20090502113114.GA28362@thorin>
+	<20090502153201.GI28362@thorin> <49FCDF4B.6050100@earthlink.net>
+	<20090503155359.GB21659@thorin> <49FF0681.30108@earthlink.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <49FF0681.30108@earthlink.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,88 +60,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 15:52:07 -0000
+X-List-Received-Date: Mon, 04 May 2009 16:01:25 -0000
 
---000e0cd1fab69896c104691824bd
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Mon, May 04, 2009 at 11:15:13AM -0400, BandiPat wrote:
+> Robert Millan wrote:
+>> On Sat, May 02, 2009 at 08:03:23PM -0400, BandiPat wrote:
+>>> 	linux16	/boot/vmlinuz root=/dev/sda1 ro resume=/dev/sda4 
+>>> splash=silent  vga=794
+>>
+>> This means vga=0x31a, aka 16-bit 1280x1024.  Does 24-bit (vga=0x31b) work?
+>>
+>> I suspect there's some fuzzy matching here.
+>>
+> =======
+> Thanks Robert for the suggestion.  I had renewed hopes this might work,  
+> but it would not.  After editing the menuentry to use either the  
+> vga=0x31b or vga=795, the machine booted to a blinking cursor.  It would  
+> not go beyond that.
 
-commited
+What suitable modes does "vbeinfo" list?
 
-On Mon, May 4, 2009 at 3:22 PM, Pavel Roskin <proski@gnu.org> wrote:
+> Does that help in determining where maybe the problem lies?  Also, I  
+> thought both linux16 and vga were deprecated, no longer to be used?
 
-> On Mon, 2009-05-04 at 15:08 +0200, Vladimir 'phcoder' Serbinenko wrote:
->
-> >         Setting two environment variables is undocumented.  I think
-> >         rd_string
-> >         should not be needed.  If you need it due to the script engine
-> >         problems,
-> >         it's better to fix the script engine.
-> > I'm looking how to do it. The corresponding part to support foo=$bar
-> > is here but commented out.
->
-> The changes to fs/hfsplus.c look rather uncontroversial.  Maybe you
-> could apply that part first?  And then we could deal with the xnu
-> related stuff separately.
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+"vga" is deprecated, but we don't have a replacement for it yet.
 
-
+"linux16" will eventually become completely obsolete, but some users
+(e.g. you) still need to rely on it, which is why we didn't remove it.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
---000e0cd1fab69896c104691824bd
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-commited<br><br><div class=3D"gmail_quote">On Mon, May 4, 2009 at 3:22 PM, =
-Pavel Roskin <span dir=3D"ltr">&lt;<a href=3D"mailto:proski@gnu.org">proski=
-@gnu.org</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=
-=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
-adding-left: 1ex;">
-<div class=3D"im">On Mon, 2009-05-04 at 15:08 +0200, Vladimir &#39;phcoder&=
-#39; Serbinenko wrote:<br>
-<br>
-&gt; =A0 =A0 =A0 =A0 Setting two environment variables is undocumented. =A0=
-I think<br>
-&gt; =A0 =A0 =A0 =A0 rd_string<br>
-&gt; =A0 =A0 =A0 =A0 should not be needed. =A0If you need it due to the scr=
-ipt engine<br>
-&gt; =A0 =A0 =A0 =A0 problems,<br>
-&gt; =A0 =A0 =A0 =A0 it&#39;s better to fix the script engine.<br>
-&gt; I&#39;m looking how to do it. The corresponding part to support foo=3D=
-$bar<br>
-&gt; is here but commented out.<br>
-<br>
-</div>The changes to fs/hfsplus.c look rather uncontroversial. =A0Maybe you=
-<br>
-could apply that part first? =A0And then we could deal with the xnu<br>
-related stuff separately.<br>
-<font color=3D"#888888"><br>
---<br>
-</font><div><div></div><div class=3D"h5">Regards,<br>
-Pavel Roskin<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>=
-Vladimir &#39;phcoder&#39; Serbinenko<br>
-
---000e0cd1fab69896c104691824bd--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
