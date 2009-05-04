@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M12Sr-00053d-Vp
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 14:00:30 -0400
+	id 1M12Wp-0001xo-3C
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 14:04:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M12Sr-00051K-2L
-	for grub-devel@gnu.org; Mon, 04 May 2009 14:00:29 -0400
+	id 1M12Wn-0001wX-PL
+	for grub-devel@gnu.org; Mon, 04 May 2009 14:04:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M12Sm-0004qg-B7
-	for grub-devel@gnu.org; Mon, 04 May 2009 14:00:28 -0400
-Received: from [199.232.76.173] (port=57484 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M12Sm-0004qQ-77
-	for grub-devel@gnu.org; Mon, 04 May 2009 14:00:24 -0400
-Received: from aybabtu.com ([69.60.117.155]:46050)
+	id 1M12Wi-0001sW-RW
+	for grub-devel@gnu.org; Mon, 04 May 2009 14:04:33 -0400
+Received: from [199.232.76.173] (port=51338 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M12Wi-0001sM-Mi
+	for grub-devel@gnu.org; Mon, 04 May 2009 14:04:28 -0400
+Received: from aybabtu.com ([69.60.117.155]:35448)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M12Sk-0003xP-OO
-	for grub-devel@gnu.org; Mon, 04 May 2009 14:00:23 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M12Wh-0004Z5-Uu
+	for grub-devel@gnu.org; Mon, 04 May 2009 14:04:28 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M12FC-0000NI-OS
-	for grub-devel@gnu.org; Mon, 04 May 2009 19:46:23 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M12JE-0000Ne-9Q
+	for grub-devel@gnu.org; Mon, 04 May 2009 19:50:32 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M12Sd-0004lr-G0
-	for grub-devel@gnu.org; Mon, 04 May 2009 20:00:15 +0200
-Date: Mon, 4 May 2009 20:00:15 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M12We-0004nZ-Oe
+	for grub-devel@gnu.org; Mon, 04 May 2009 20:04:24 +0200
+Date: Mon, 4 May 2009 20:04:24 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090504180015.GB18301@thorin>
-References: <20090504161048.GA16967@thorin>
-	<ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
-	<d7ead6de0905041052m5fbd128bn75547f4a15f0fb08@mail.gmail.com>
+Message-ID: <20090504180424.GC18301@thorin>
+References: <1239032043.8986.27.camel@mj> <20090413141657.GE12170@thorin>
+	<20090413144558.GA22165@thorin> <1239637296.3549.9.camel@mj>
+	<20090413190546.GB24072@thorin> <1239664820.13208.50.camel@mj>
+	<20090502113114.GA28362@thorin> <20090502153201.GI28362@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0905041052m5fbd128bn75547f4a15f0fb08@mail.gmail.com>
+In-Reply-To: <20090502153201.GI28362@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Copyright lines not being updated!
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,28 +53,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 18:00:29 -0000
+X-List-Received-Date: Mon, 04 May 2009 18:04:34 -0000
 
-On Mon, May 04, 2009 at 07:52:39PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Mon, May 4, 2009 at 7:40 PM, Bean <bean123ch@gmail.com> wrote:
+On Sat, May 02, 2009 at 05:32:01PM +0200, Robert Millan wrote:
 > 
-> > Hi,
-> >
-> > Well, I just write a small script to detect files that needs updating.
-> > BTW, I use git to access the svn repository:
-> >
-> With the following script :
-> sed "s/  Free/,2009  Free/g;" < $1 > ./tmp
-> cp ./tmp $1
+> See also this new patch.  It restructures the checks so that
+> "vid_mode == 0" indicates lack of "vga=" parameter.  For user requesting
+> text mode (vga=normal or vga=0) we already have GRUB_LINUX_VID_MODE_NORMAL
+> so there's no need to handle both values in GRUB.
 > 
-> xargs and this list I generated a patch to update all these files
+> It also introduces the GRUB_ASSUME_LINUX_HAS_FB_SUPPORT macro, which allows
+> easy override of the "fallback to text mode" setting.
 
-Unfortunately they can't be automagically updated.  Technically it has to
-be done only when we check-in copyright-significant changes, and there's no
-automated way to test that.
-
-It's not such a big deal, but it's good to send a reminder from time to time,
-so people (me included! ;-)) keep it in mind.
+Committed.
 
 -- 
 Robert Millan
