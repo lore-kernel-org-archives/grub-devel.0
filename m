@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M15TY-00079c-4k
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 17:13:24 -0400
+	id 1M169J-0003dY-4T
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 17:56:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M15TW-00078K-3y
-	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:22 -0400
+	id 1M169H-0003bE-GY
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:56:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M15TR-00075H-NJ
-	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:21 -0400
-Received: from [199.232.76.173] (port=59265 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M15TR-00075A-D2
-	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:17 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:50713)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M15TR-0002xF-0o
-	for grub-devel@gnu.org; Mon, 04 May 2009 17:13:17 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 04 May 2009 17:13:11 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id D275E34C6D
-	for <grub-devel@gnu.org>; Mon,  4 May 2009 17:12:06 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1M169C-0003Wf-20
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:56:30 -0400
+Received: from [199.232.76.173] (port=51891 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M169B-0003WV-Rg
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:56:25 -0400
+Received: from elasmtp-banded.atl.sa.earthlink.net ([209.86.89.70]:36802)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <magicpage91@earthlink.net>) id 1M169B-0005OO-FR
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:56:25 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-banded.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1M1698-0005Cy-Ch
+	for grub-devel@gnu.org; Mon, 04 May 2009 17:56:22 -0400
+Message-ID: <49FF652F.2070703@earthlink.net>
+Date: Mon, 04 May 2009 17:59:11 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <49FF1BBE.4090001@googlemail.com>
-References: <49FB60BE.7090806@googlemail.com> <1241411539.26483.42.camel@mj>
-	<49FF1BBE.4090001@googlemail.com>
-Content-Type: text/plain
-Date: Mon, 04 May 2009 17:13:14 -0400
-Message-Id: <1241471594.9047.28.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+References: <1239032043.8986.27.camel@mj>
+	<20090413141657.GE12170@thorin>	<20090413144558.GA22165@thorin>
+	<1239637296.3549.9.camel@mj>	<20090413190546.GB24072@thorin>
+	<1239664820.13208.50.camel@mj>	<20090502113114.GA28362@thorin>
+	<20090502153201.GI28362@thorin>	<49FCDF4B.6050100@earthlink.net>
+	<20090503155359.GB21659@thorin> <20090504203021.GA6649@thorin>
+In-Reply-To: <20090504203021.GA6649@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] prevent duplicated entries due to symlinks
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4812fab47a41583b6c75e864489d41e81f8858d97c050d2b86350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,76 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 21:13:22 -0000
+X-List-Received-Date: Mon, 04 May 2009 21:56:31 -0000
 
-On Mon, 2009-05-04 at 18:45 +0200, Andreas wrote:
-> Pavel Roskin schrieb:
-> > The result will be that we would have an entry without version instead
-> > of an entry with a version.  That's hardly an improvement.  Can you give
-> > an example where it would be useful?
-> >   
-> You have a symlink named /boot/vmlinuz which points at the current 
-> kernel version. Now you could of course find out which kernel version 
-> it's pointing at but that version could change anytime.
-
-I see, you want to support loading the "default" kernel, i.e. the one
-pointed to by the symlink.  This way, re-running grub-mkconfig won't be
-necessary if a new kernel is installed.
-
->  /boot/vmlinu[zx] 
-> and /vmlinu[zx] (there should only exist one of them) are the only cases 
-> I can think of which have no version in their name. So you always know 
-> that the version-free entry always boots the kernel pointed at by 
-> /boot/vmlinuz, which is always the current kernel if your distro 
-> maintains the symlink. I see no regression there.
-
-Suppose I have Linux 2.6.29 and 2.6.28.  Your script makes entries for
-"Linux default" and "Linux 2.6.28".  Then I install Linux 2.6.30 and
-don't run grub-mkconfig.  Then I can boot Linux 2.6.30 and 2.6.28 form
-the menu, but not 2.6.29.
-
-Even if I run grub-mkconfig, there is still something I lose.  By
-selecting "Linux default" I still don't know it it's Linux 2.6.30 or
-something else.
-
-For me, the convenience of not having to rerun grub-mkconfig doesn't
-outweigh the convenience of knowing what I'm loading.
-
-I know, it's have to argue about preferences, but if you want you
-changes to be accepted, you need to present a good case.
-
-I would consider placing the kernel pointed to by the vmlinuz link to
-the first position of the Linux kernels.  Another approach would be to
-have an entry for the link without suppressing any versioned entries.
-
-> > Please specify where those names are used.  Can you give the
-> > distribution name and version where such names are used?
-> >   
-> Zenwalk, Slackware for example. I think more Slackware derivates are 
-> using it too.
-
-Let's add support for more versioned names first.  That should be rather
-non-controversial.
-
-> > What is initrd.splash?  Why does it need to be handled like initrd and
-> > why is it always version independent?  Again, where is it used?
-> >
-> >   
-> initrd.splash is used by Zenwalk (others too) it contains only the data 
-> of one or multiple bootsplashes as returned by the "splash" command. 
-> It's used by bootsplash and doesn't contain any files, modules, etc.
-> The version independence is quite self-explaining now, I think. Unless 
-> bootsplash support was removed it works for any kernel version. And even 
-> if bootsplash support is removed it does no harm to load it.
+Robert Millan wrote:
+> Btw, I increased the mode list considerably (using documented modes from
+> Wikipedia).  Chances that your ultra-weird mode of choice is supported are
+> much greater now.
 > 
-> Is it understandable now?
+> There's still no fuzzy matching, though.  I'm not sure if we'd want to do
+> that at all for vga= modes, since we already do it properly in our video
+> subsystem.
+> 
+=========
+I'll give them a look as soon as I can get something new built.  I'll 
+have to admit, I didn't expect you guys to go to so much trouble, since 
+the vga= will be going away anyhow.  We can all live with the "fuzzy 
+matching" for now, until you get the new video subsystem operating 
+properly.  Don't put a lot of time into something that won't be used 
+much longer, as we can live with things as they are for the moment.
 
-It's quite strange that some distro would use the initrd functionality
-purely for eye candy.  But if that's true, I'm fine with using
-initrd.splash as the last resort if no other initrd image is found.
+Thanks for everything.
+Pat
+
 
 -- 
-Regards,
-Pavel Roskin
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
+
+
 
 
