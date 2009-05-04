@@ -1,43 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M14md-0003op-Uc
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 16:29:03 -0400
+	id 1M14o3-0004Xs-My
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 16:30:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M14mc-0003oB-Fk
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:29:02 -0400
+	id 1M14o2-0004XC-8F
+	for grub-devel@gnu.org; Mon, 04 May 2009 16:30:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M14mX-0003lx-MR
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:29:01 -0400
-Received: from [199.232.76.173] (port=36219 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M14mX-0003lt-FK
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:28:57 -0400
-Received: from ra.coresystems.de ([80.81.252.129]:43531)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <stepan@coresystems.de>) id 1M14mX-00031W-0R
-	for grub-devel@gnu.org; Mon, 04 May 2009 16:28:57 -0400
-Received: from dslb-088-064-182-041.pools.arcor-ip.net ([88.64.182.41]
-	helo=MacPro.fritz.box)
-	by ra.coresystems.de with esmtpsa (TLSv1:CAMELLIA256-SHA:256)
-	(Exim 4.69) (envelope-from <stepan@coresystems.de>)
-	id 1M14mT-0002EZ-5D
-	for grub-devel@gnu.org; Mon, 04 May 2009 22:28:53 +0200
-Message-ID: <49FF5004.9020307@coresystems.de>
-Date: Mon, 04 May 2009 22:28:52 +0200
-From: Stefan Reinauer <stepan@coresystems.de>
-Organization: coresystems GmbH
-User-Agent: Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10.5; en-US;
-	rv:1.9.1b3pre) Gecko/20090223 Thunderbird/3.0b2
-MIME-Version: 1.0
+	id 1M14nx-0004Tq-Dn
+	for grub-devel@gnu.org; Mon, 04 May 2009 16:30:29 -0400
+Received: from [199.232.76.173] (port=36249 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M14nx-0004Tk-9g
+	for grub-devel@gnu.org; Mon, 04 May 2009 16:30:25 -0400
+Received: from aybabtu.com ([69.60.117.155]:44104)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M14nw-0003C8-OS
+	for grub-devel@gnu.org; Mon, 04 May 2009 16:30:25 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1M14aS-0000k7-Lo
+	for grub-devel@gnu.org; Mon, 04 May 2009 22:16:29 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1M14nt-0001jQ-NU
+	for grub-devel@gnu.org; Mon, 04 May 2009 22:30:21 +0200
+Date: Mon, 4 May 2009 22:30:21 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090504192725.GA19518@thorin>
-In-Reply-To: <20090504192725.GA19518@thorin>
-X-Enigmail-Version: 0.96a
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
-	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-dumpbios
+Message-ID: <20090504203021.GA6649@thorin>
+References: <1239032043.8986.27.camel@mj> <20090413141657.GE12170@thorin>
+	<20090413144558.GA22165@thorin> <1239637296.3549.9.camel@mj>
+	<20090413190546.GB24072@thorin> <1239664820.13208.50.camel@mj>
+	<20090502113114.GA28362@thorin> <20090502153201.GI28362@thorin>
+	<49FCDF4B.6050100@earthlink.net> <20090503155359.GB21659@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090503155359.GB21659@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Video mode fixes in linux loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,36 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 20:29:02 -0000
+X-List-Received-Date: Mon, 04 May 2009 20:30:30 -0000
 
-On 04.05.2009 21:27 Uhr, Robert Millan wrote:
-> Hi,
->
-> Do we really need to ship a specific utility just to run two commands?
->
->   dd if=/dev/mem of=${output_dir}vbios.bin bs=65536 skip=12 count=1
->   dd if=/dev/mem of=${output_dir}int10.bin bs=4 skip=16 count=1
->
-> Sounds like user will need to read some documentation in order to figure
-> out what grub-dumpbios is good for, and what to do with those files, so
-> why not just document the commands there instead?  (e.g. in the wiki or
-> so)
->
->   
-As a side note: On many machines dumping the VGA option rom like that
-does not produce good option rom images. Many option roms are
-self-modifying and the above method only dumps the modified variants of
-the ROMs that are normally not good for "POSTing" a graphics card
-anymore. They're still good for other purposes though I guess.
 
-Stefan
+Btw, I increased the mode list considerably (using documented modes from
+Wikipedia).  Chances that your ultra-weird mode of choice is supported are
+much greater now.
+
+There's still no fuzzy matching, though.  I'm not sure if we'd want to do
+that at all for vga= modes, since we already do it properly in our video
+subsystem.
 
 -- 
-coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
-      Tel.: +49 761 7668825 • Fax: +49 761 7664613
-Email: info@coresystems.de  • http://www.coresystems.de/
-Registergericht: Amtsgericht Freiburg • HRB 7656
-Geschäftsführer: Stefan Reinauer • Ust-IdNr.: DE245674866
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
