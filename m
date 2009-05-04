@@ -1,52 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0rYJ-0008Mb-QB
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 02:21:23 -0400
+	id 1M0xGn-0002yz-BM
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 08:27:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0rYI-0008MV-3t
-	for grub-devel@gnu.org; Mon, 04 May 2009 02:21:22 -0400
+	id 1M0xGl-0002xG-LZ
+	for grub-devel@gnu.org; Mon, 04 May 2009 08:27:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0rYD-0008MJ-Kg
-	for grub-devel@gnu.org; Mon, 04 May 2009 02:21:21 -0400
-Received: from [199.232.76.173] (port=51132 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0rYD-0008MG-CD
-	for grub-devel@gnu.org; Mon, 04 May 2009 02:21:17 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:33800)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1M0rYC-0008NW-Rp
-	for grub-devel@gnu.org; Mon, 04 May 2009 02:21:17 -0400
-Received: by ti-out-0910.google.com with SMTP id b6so385611tic.10
-	for <grub-devel@gnu.org>; Sun, 03 May 2009 23:21:13 -0700 (PDT)
+	id 1M0xGl-0002wP-0k
+	for grub-devel@gnu.org; Mon, 04 May 2009 08:27:39 -0400
+Received: from [199.232.76.173] (port=56622 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0xGk-0002wC-MU
+	for grub-devel@gnu.org; Mon, 04 May 2009 08:27:38 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:29105)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <forumanarchy@gmail.com>)
+	id 1M0xGk-0006cu-AY
+	for grub-devel@gnu.org; Mon, 04 May 2009 08:27:38 -0400
+Received: from qw-out-1920.google.com ([74.125.92.148])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <forumanarchy@gmail.com>) id 1M0xGj-0004as-AF
+	for grub-devel@gnu.org; Mon, 04 May 2009 08:27:37 -0400
+Received: by qw-out-1920.google.com with SMTP id 4so2841519qwk.24
+	for <grub-devel@gnu.org>; Mon, 04 May 2009 05:27:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=f+XZ4MKNEzXZfVrcFfUz7tUay0ToXXdf9SIFWuPmqsw=;
-	b=aBd2RFYGWLm4RvL2+GinP044h21/iw1oN1YPwmDFOjTWYy6Lgc7YkP//Z+C8BvLSAr
-	KYfS7quLmiI85Yxy6tqx0zDnpjz53mQN02HqMoFDPqvl+H5bo3tycU2doEcTUZ8l4gPg
-	mbvtAtpgyP4izJQMWjbXT5bPOJmR08PIwKjM4=
+	bh=+BBOCPDRJC1MnNLSYHNVl6E2iKxGSTAwwqly52tq6mE=;
+	b=Eh6n5+EtiKKKCmNRLX3TcjoVYMDdr1DzEswSUVEiAAw308Okc8hg6knMFGk+hUjNei
+	x3H6WzBciYWDiLzHqRQYOdpohrXSfoqSs5HNGrpM9u46rHh0BwdZu0N9C4Do3YFMUKzM
+	G9soWWV14a3TH6zRs4Bp58pqZ+uBlWi0skG9c=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=g75Z/llgVvjT4wn9Do/odSF24TvxB/1BBtloXRNEAsZS6IXpgT4engkiIL6vcPXSX2
-	L8avkwNwMoKTTCh0SK9NM21lBoQEz/U/Eus9Z1srJAF5VmBR9qli6cv3w4jJcXQeNLtY
-	meyYSqwzYjyOkf312YTOnoz4ll4dV12L+DiyY=
+	b=rGe4cRVUvXYzMZAT77iq4IxJHsJGQXJgng4UhQmZeaQbLXqqG0dlBqIFtBbx4U0Ah4
+	1m25EXSvtF8n+1IXWod7nfeecKFfDMXagUZn730wr5ocQH0u6W5eErHwFDrdfao2S/M3
+	PGB+HxcRcR9uZnmQO+PJYkM+JN0JUNbDmSVBM=
 MIME-Version: 1.0
-Received: by 10.110.39.20 with SMTP id m20mr414076tim.42.1241418072995; Sun, 
-	03 May 2009 23:21:12 -0700 (PDT)
-In-Reply-To: <d7ead6de0905031718s512cbc60m2919f23d3e252420@mail.gmail.com>
-References: <ca0f59980904201411s199f15d9x2de2d9f4436e9ff2@mail.gmail.com>
-	<ca0f59980904262333i615b332du8bdb915fdb541897@mail.gmail.com>
-	<d7ead6de0904271113i68b4cfabl33479107fa0068f7@mail.gmail.com>
-	<ca0f59980904271258t3b9c9c15wce91911f8201018c@mail.gmail.com>
-	<d7ead6de0905031718s512cbc60m2919f23d3e252420@mail.gmail.com>
-Date: Mon, 4 May 2009 14:21:12 +0800
-Message-ID: <ca0f59980905032321i71177807r662d9ceba2635967@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.220.73.203 with SMTP id r11mr9180206vcj.61.1241440053399; Mon, 
+	04 May 2009 05:27:33 -0700 (PDT)
+In-Reply-To: <20090503162856.GA22078@thorin>
+References: <20090415185854.25415b00@debian> <20090502114058.GD28362@thorin>
+	<7abf96460905021747g53730073m39daf797e9c5b98@mail.gmail.com>
+	<20090503162856.GA22078@thorin>
+Date: Mon, 4 May 2009 22:27:33 +1000
+Message-ID: <7abf96460905040527v137c12f9q828704a32dc5b028@mail.gmail.com>
+From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Use symbol database to maintain module dependence
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: truecrypt support in grub ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,77 +64,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 06:21:22 -0000
+X-List-Received-Date: Mon, 04 May 2009 12:27:40 -0000
 
-On Mon, May 4, 2009 at 8:18 AM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
+So I've got to use LUKS & FreeOTFE?
+
+Seems a little hard... seeing as the different file-systems I need to
+encrypt, including;
+
+Ext3, HFS+, Ext4, NTFS, UFS2 & ZFS
+
+Any other drive encryption tools you'd like to suggest, or should I
+stick to TrueCrypt (will start using it once all my OSs are working
+together)
+
+On Mon, May 4, 2009 at 2:28 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sun, May 03, 2009 at 10:47:00AM +1000, Chip Panarchy wrote:
+>> ^Ah.
+>>
+>> What would you suggest instead, for a free full-drive encryption?
 >
->
-> On Mon, Apr 27, 2009 at 9:58 PM, Bean <bean123ch@gmail.com> wrote:
->>
->> On Tue, Apr 28, 2009 at 2:13 AM, Vladimir 'phcoder' Serbinenko
->> <phcoder@gmail.com> wrote:
->> > symdb code seems to duplicate your list code. Perhaps you could reuse
->> > the
->> > file from kernel thus making maintaining easier
->>
->> Hi,
->>
->> I'm planning to use kern/list.c at first, but there is some issue.
->> list.c uses grub_strcmp, which means we need to add kern/misc.c as
->> well. But kern/misc.c uses environment and terminal output, etc. I end
->> up adding a lot of unrelated stuff just to satisfy the dependence. So
->> perhaps it'd be better to keep it simple for now.
->
-> why not just do
-> int
-> grub_strcmp (....)
-> {
-> =A0 return strcmp(...);
-> }
-> like it's done it other utils?
->>
->>
-
-Hi,
-
-Or perhaps just define macro in header files:
-
-#ifdef GRUB_UTIL
-#define grub_strcmp strcmp
-#endif
-
-I remember grub legacy used to do this.
-
->> A better solution is to move the string function to a separate source
->> file, such as kern/string.c. But this is the subject of another patch.
->
-> Also now I'm looking into compiling of grub2 with Apple's gcc and binutil=
-s
-> and this patch makes this easier. Was it done in perspective of compiling
-> with Apple's tools? Do you work on this? If you do we could share the eff=
-ort
-
-My original plan for this patch is to lay the foundation for external
-module support. I haven't try the apple build tools yet. In fact, I
-scratched osx in testing sometime ago, and having find the time to
-reinstall it yet.
-
+> LUKS
 >
 > --
-> Regards
-> Vladimir 'phcoder' Serbinenko
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
->
-
-
-
---=20
-Bean
 
 
