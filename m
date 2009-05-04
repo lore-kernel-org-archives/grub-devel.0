@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M0ltF-0001Ua-Ds
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 20:18:37 -0400
+	id 1M0pIu-0003Mp-2p
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2009 23:57:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M0ltD-0001UU-P8
-	for grub-devel@gnu.org; Sun, 03 May 2009 20:18:35 -0400
+	id 1M0pIs-0003L8-L6
+	for grub-devel@gnu.org; Sun, 03 May 2009 23:57:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M0lt7-0001UC-UQ
-	for grub-devel@gnu.org; Sun, 03 May 2009 20:18:34 -0400
-Received: from [199.232.76.173] (port=59935 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M0lt7-0001U9-QQ
-	for grub-devel@gnu.org; Sun, 03 May 2009 20:18:29 -0400
-Received: from mail-ew0-f162.google.com ([209.85.219.162]:59584)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M0lt7-0006na-Cy
-	for grub-devel@gnu.org; Sun, 03 May 2009 20:18:29 -0400
-Received: by ewy6 with SMTP id 6so3669050ewy.42
-	for <grub-devel@gnu.org>; Sun, 03 May 2009 17:18:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=kamnZjhv4qWDCQk1M6jp8YafuOTEWzreoX/hpqkzeQo=;
-	b=OQvDozNeVkLR4m5a8AlXQyL1FoVZ4Un72ELgQqQmjAs+yafX/9AErFnUs8lLCVtzoY
-	zt1N0y6JyFXkeFE7tfwwf0cANX4tic5vKsJMGhnyTePjZqDe8UyUgPxFCXIZ+/C8e1Kf
-	eZCwvghNjdI7zpWPZoJbV89JvVqABNrQUHfGA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=V5RyoEiYHc8kuzNV0VNLnRDZGHUR2JQb+St6dtvwwODgjhIhY0vbN6nPiphPL0VpR8
-	NtBZHv89ZWB9itYDQMGaR8KioV4kosjty87RaAd9DM1q4Q/4AdYiRDN+hPBa9qpPCfnG
-	ZUFxBh8N/ljZOor0r6A9xhpKznvKMQnPbW/FE=
-MIME-Version: 1.0
-Received: by 10.210.105.8 with SMTP id d8mr2083802ebc.92.1241396307803; Sun, 
-	03 May 2009 17:18:27 -0700 (PDT)
-In-Reply-To: <ca0f59980904271258t3b9c9c15wce91911f8201018c@mail.gmail.com>
-References: <ca0f59980904201411s199f15d9x2de2d9f4436e9ff2@mail.gmail.com>
-	<ca0f59980904262333i615b332du8bdb915fdb541897@mail.gmail.com>
-	<d7ead6de0904271113i68b4cfabl33479107fa0068f7@mail.gmail.com>
-	<ca0f59980904271258t3b9c9c15wce91911f8201018c@mail.gmail.com>
-Date: Mon, 4 May 2009 02:18:27 +0200
-Message-ID: <d7ead6de0905031718s512cbc60m2919f23d3e252420@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1M0pIo-0003Ja-Hl
+	for grub-devel@gnu.org; Sun, 03 May 2009 23:57:18 -0400
+Received: from [199.232.76.173] (port=53013 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M0pIo-0003JN-CV
+	for grub-devel@gnu.org; Sun, 03 May 2009 23:57:14 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:28708)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M0pIn-0007ej-S7
+	for grub-devel@gnu.org; Sun, 03 May 2009 23:57:14 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 03 May 2009 23:57:12 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id EBEEB34C6D
+	for <grub-devel@gnu.org>; Sun,  3 May 2009 23:55:56 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015174beee4f3bef504690b1979
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Use symbol database to maintain module dependence
+In-Reply-To: <1241393832.6586.35.camel@accesodirecto.casa>
+References: <49E3E0FB.1070907@verizon.net> <49E5A102.40701@verizon.net>
+	<49E5A394.8050108@gmail.com> <49E5A91C.3000109@verizon.net>
+	<49E5AA2F.1060305@gmail.com> <1240003243.6449.7.camel@localhost>
+	<49E90CCD.90207@verizon.net>
+	<d7ead6de0904171646w5e8f7f0dia8cf80ab1158157b@mail.gmail.com>
+	<49E91862.9090103@verizon.net>
+	<1240021094.19677.29.camel@accesodirecto.casa>
+	<d7ead6de0904171936s12bf8b65h2e8dec77513eee2e@mail.gmail.com>
+	<1241308934.4290.79.camel@accesodirecto.casa>
+	<1241384352.2442.133.camel@ct>
+	<1241393832.6586.35.camel@accesodirecto.casa>
+Content-Type: text/plain; charset="ISO-8859-1"
+Date: Sun, 03 May 2009 23:57:11 -0400
+Message-Id: <1241409431.26483.33.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,87 +55,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 00:18:36 -0000
+X-List-Received-Date: Mon, 04 May 2009 03:57:19 -0000
 
---0015174beee4f3bef504690b1979
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Mon, 2009-05-04 at 01:37 +0200, Javier Martín wrote:
 
-On Mon, Apr 27, 2009 at 9:58 PM, Bean <bean123ch@gmail.com> wrote:
+> > The patch adds many trailing spaces.  I suggest that you run GNU indent
+> > on drivemap.c.  It will take care of most of the trailing spaces.
+> > Comments will still need to be fixed.
+> > 
+> > Assembler files use different formatting in GRUB.  Also, it's better to
+> > use meaningful names for the labels.  Label 4 is unused.
+> Where can I find those assembly formatting conventions? From what I see
+> in your version of the patch, the gist is that asm instructions start at
+> the 8th column (not after a \t). This carries an unpleasant
+> FORTRAN-esque smell that I would rather avoid.
 
-> On Tue, Apr 28, 2009 at 2:13 AM, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
-> > symdb code seems to duplicate your list code. Perhaps you could reuse the
-> > file from kernel thus making maintaining easier
->
-> Hi,
->
-> I'm planning to use kern/list.c at first, but there is some issue.
-> list.c uses grub_strcmp, which means we need to add kern/misc.c as
-> well. But kern/misc.c uses environment and terminal output, etc. I end
-> up adding a lot of unrelated stuff just to satisfy the dependence. So
-> perhaps it'd be better to keep it simple for now.
+I don't know if it's documented anywhere, but it's sufficient to looks
+at other *.S files in GRUB or another GNU project, such as GCC.
 
-why not just do
-int
-grub_strcmp (....)
-{
-  return strcmp(...);
-}
-like it's done it other utils?
+> > Some comments are excessive or unnecessary.  "These functions defined in
+> > this file may be called from C" - irrelevant, we have no such functions.
+> > Complaints that the processor is not in 64-bit mode are also useless.  I
+> > don't understand what "bundle" means in the comments.
+> Sorry, I copied the initial comment from another .S file in GRUB2 as a
+> kind-of-boilerplate. In this context, "bundle" means the whole "int13
+> handler" package that is deployed to the reserved memory address,
+> consisting of the old IVT pointer, the actual int13h handler code and
+> the entry map.
 
->
->
-> A better solution is to move the string function to a separate source
-> file, such as kern/string.c. But this is the subject of another patch.
->
+It would be great if you change the comments to avoid the word "bundle"
+unless it's explained.
 
-Also now I'm looking into compiling of grub2 with Apple's gcc and binutils
-and this patch makes this easier. Was it done in perspective of compiling
-with Apple's tools? Do you work on this? If you do we could share the effort
+> > What is "(void) mod;"?  It doesn't prevent any warnings for me.
+> Once again, boilerplate code copied from hello.c long ago. I suspect
+> this stopped being required when the command framework was revamped.
+
+Correct.  We are using gcc attributes to suppress warnings in
+GRUB_MOD_INIT.  I've committed a patch that removes all that stuff.
+
+> > grub_symbol_t is already used in kern/dl.c with a different meaning.
+> > Why not just use void?
+> The reason to avoid using a plain "void" is that it might be a slightly
+> confusing sight, so a future coder might have an idea-of-the-moment and
+> change it to a "meaningful type" like void*. The presence of an explicit
+> type with a big comment is supposed to at least make people think twice
+> before changing it.
+
+You can leave the comment but use void.  I don't think anyone (of the
+reasonable people allowed to touch GRUB code) would change the type if
+the code is working.
+
+> > Improved patch is attached.
+> Thanks. I will read it thoroughly tomorrow when I'm back from uni. I
+> think that drivemap.h could be scrapped, its contents incorporated into
+> drivemap.c so as to reduce clutter and bitrot potential, and would
+> reduce the impact of the declaration of grub_symbol_t even more.
+
+That's a good idea.  Still, I would prefer that we don't use
+grub_symbol_t where void is be sufficient.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
---0015174beee4f3bef504690b1979
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<br><br><div class=3D"gmail_quote">On Mon, Apr 27, 2009 at 9:58 PM, Bean <s=
-pan dir=3D"ltr">&lt;<a href=3D"mailto:bean123ch@gmail.com">bean123ch@gmail.=
-com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"bor=
-der-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-=
-left: 1ex;">
-<div class=3D"im">On Tue, Apr 28, 2009 at 2:13 AM, Vladimir &#39;phcoder&#3=
-9; Serbinenko<br>
-&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; wrote:<b=
-r>
-&gt; symdb code seems to duplicate your list code. Perhaps you could reuse =
-the<br>
-&gt; file from kernel thus making maintaining easier<br>
-<br>
-</div>Hi,<br>
-<br>
-I&#39;m planning to use kern/list.c at first, but there is some issue.<br>
-list.c uses grub_strcmp, which means we need to add kern/misc.c as<br>
-well. But kern/misc.c uses environment and terminal output, etc. I end<br>
-up adding a lot of unrelated stuff just to satisfy the dependence. So<br>
-perhaps it&#39;d be better to keep it simple for now.</blockquote><div>why =
-not just do<br>int<br>grub_strcmp (....)<br>{<br>=A0 return strcmp(...);<br=
->}<br>like it&#39;s done it other utils? <br></div><blockquote class=3D"gma=
-il_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0=
-pt 0pt 0.8ex; padding-left: 1ex;">
-<br>
-<br>
-A better solution is to move the string function to a separate source<br>
-file, such as kern/string.c. But this is the subject of another patch.<br><=
-/blockquote></div><br>Also now I&#39;m looking into compiling of grub2 with=
- Apple&#39;s gcc and binutils and this patch makes this easier. Was it done=
- in perspective of compiling with Apple&#39;s tools? Do you work on this? I=
-f you do we could share the effort<br clear=3D"all">
-<br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br>
-
---0015174beee4f3bef504690b1979--
+Regards,
+Pavel Roskin
 
 
