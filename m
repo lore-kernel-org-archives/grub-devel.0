@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M12Qf-0001of-DX
-	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 13:58:13 -0400
+	id 1M12RJ-0002Pm-T8
+	for mharc-grub-devel@gnu.org; Mon, 04 May 2009 13:58:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M12Qd-0001oV-53
-	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:11 -0400
+	id 1M12RG-0002MN-R0
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M12QY-0001mK-NY
-	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:10 -0400
-Received: from [199.232.76.173] (port=57429 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M12QY-0001m4-GL
-	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:06 -0400
-Received: from aybabtu.com ([69.60.117.155]:46049)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M12QY-0003ft-2a
-	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:06 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M12D4-0000My-Eu
-	for grub-devel@gnu.org; Mon, 04 May 2009 19:44:10 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M12QV-0004li-9Q
-	for grub-devel@gnu.org; Mon, 04 May 2009 19:58:03 +0200
-Date: Mon, 4 May 2009 19:58:03 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1M12RA-0002Ez-Iv
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:48 -0400
+Received: from [199.232.76.173] (port=57447 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M12RA-0002Er-DJ
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:44 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:58331)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1M12R9-0003m1-Pt
+	for grub-devel@gnu.org; Mon, 04 May 2009 13:58:44 -0400
+Received: from [85.180.50.225] (e180050225.adsl.alicedsl.de [85.180.50.225])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MKuxg-1M12R82upM-0000uP; Mon, 04 May 2009 19:58:42 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090504175803.GA18301@thorin>
+In-Reply-To: <ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
 References: <20090504161048.GA16967@thorin>
 	<ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980905041040y5dc9ca70h1482a1d70124a091@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+Content-Type: text/plain
+Date: Mon, 04 May 2009 19:58:41 +0200
+Message-Id: <1241459921.3759.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1999TO/q9J1Hh5FMMXIqdXCMpANw/S9Yqp3Nad
+	kYvw/BjXUF5WjYCUwaavn8pAEbqATwhaKH796vQK75TCk1HYOF
+	tEPCDGarlfwbxXb4Jwqlw==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: Copyright lines not being updated!
@@ -51,30 +46,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2009 17:58:11 -0000
+X-List-Received-Date: Mon, 04 May 2009 17:58:52 -0000
 
-On Tue, May 05, 2009 at 01:40:02AM +0800, Bean wrote:
-> Hi,
-> 
-> Well, I just write a small script to detect files that needs updating.
-> BTW, I use git to access the svn repository:
-> 
-> grep -lie "Copyright (C).*\(199[0-9]\|200[^9]\) *Free" `git diff
-> --stat @{2009-01-01}..HEAD 2>/dev/null | grep '|' | cut -d\  -f2`
-> 2>/dev/null
-> 
+Am Dienstag, den 05.05.2009, 01:40 +0800 schrieb Bean:
+
 > Here are the result:
-> [...]
+> Makefile.in
 
-Scary... well, unless someone wants to review all of them, I suggest we
-just try to keep this in mind.  Hopefully by the end of the year the list
-will be shorter :-)
+Makefile.in had curiously 2008,2009,2008.
+I just fixed this.
 
 -- 
-Robert Millan
+Felix Zielcke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
