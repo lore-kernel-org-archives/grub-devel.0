@@ -1,52 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M2QDB-0004B8-3g
-	for mharc-grub-devel@gnu.org; Fri, 08 May 2009 09:34:01 -0400
+	id 1M2UFl-00017t-LU
+	for mharc-grub-devel@gnu.org; Fri, 08 May 2009 13:52:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M2QD8-00048L-Mh
-	for grub-devel@gnu.org; Fri, 08 May 2009 09:33:58 -0400
+	id 1M2UFk-00016A-Gr
+	for grub-devel@gnu.org; Fri, 08 May 2009 13:52:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M2QD3-00041z-15
-	for grub-devel@gnu.org; Fri, 08 May 2009 09:33:57 -0400
-Received: from [199.232.76.173] (port=47109 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M2QD2-00041j-Ll
-	for grub-devel@gnu.org; Fri, 08 May 2009 09:33:52 -0400
-Received: from mail-fx0-f169.google.com ([209.85.220.169]:49871)
+	id 1M2UFf-0000xJ-PG
+	for grub-devel@gnu.org; Fri, 08 May 2009 13:52:56 -0400
+Received: from [199.232.76.173] (port=33353 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M2UFf-0000xA-LF
+	for grub-devel@gnu.org; Fri, 08 May 2009 13:52:51 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:34452)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1M2QD2-00033p-2S
-	for grub-devel@gnu.org; Fri, 08 May 2009 09:33:52 -0400
-Received: by fxm17 with SMTP id 17so1471204fxm.42
-	for <grub-devel@gnu.org>; Fri, 08 May 2009 06:33:50 -0700 (PDT)
+	(envelope-from <umphress@gmail.com>) id 1M2UFf-0006Lw-84
+	for grub-devel@gnu.org; Fri, 08 May 2009 13:52:51 -0400
+Received: by ewy6 with SMTP id 6so2117847ewy.42
+	for <grub-devel@gnu.org>; Fri, 08 May 2009 10:52:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=2QBJfD4U6KflmHNguV/ZPje37bzSz1iT7COrxPU1SXs=;
-	b=SNYuxzT0nyeGNKd1rUICilVV3AzjpP9EqXAlroHizXOOgemuTAPc7bqQfdyMcjUbet
-	CXrRdB0PTIqxWIQ3ALidZCkI+DpesL1DAsIlsMQWxcKcQOKpxZrkKQnVkGTw/5ah2e7p
-	v5O/AZ1ZA2t+Y0Ih3Fpaa7UZxUemmKaLo5nM8=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=gu/0RPYUQ820jI+icjOuCyr3JyB9twYCaEUrhyNKWDY=;
+	b=vi+w3q4qh9w8TxyoVALeaoav5yDDErUESM37fdqPEWluUMNOWema1QYwFaI4gZPU0q
+	TTNyuw5YQr2jkeRJUZqw5lm884RAQwC//CCh8EL3UUBi5E4wZkE5CVk2Myrbz8ugUZ6x
+	ELHq/7H1erFjH4IgNcm4Vci1RZvMZ261pqBQ0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=oQ/Gt5tw3PqoSNC8z2ZHlR/OqU8LXOJD1kc6RZU2GvcuyFgB0sUWhk7a5PPWLwdka/
-	9akSTVdyHnaqkU39kOfzh98KYDxl3NU9TScdWeWIgoaNzT5Kr/drV33IRN+fzZ5iWEad
-	+8J4OmWhj34KghMmPrPdoH6Jke1cTz8yE6vRs=
-Received: by 10.103.24.17 with SMTP id b17mr2347856muj.21.1241789630407;
-	Fri, 08 May 2009 06:33:50 -0700 (PDT)
-Received: from ?192.168.1.104? (213.37.226.100.dyn.user.ono.com
-	[213.37.226.100])
-	by mx.google.com with ESMTPS id e10sm575330muf.14.2009.05.08.06.33.49
-	(version=SSLv3 cipher=RC4-MD5); Fri, 08 May 2009 06:33:49 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0905080416l59eb6f32y67d2a90f72064b5a@mail.gmail.com>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=Q3bOMeHaVXaEgU6R7LV0L+kktjkkCzT7wqwr7s1oVGalXTqmLtBUQnT+l7P+OBGYIA
+	zKUNNIToxv7/vfX/njMWtoCVgGSy0Wh0gT628rqYMZhrYTuGzVNFHViqDFBPt8kz98Fd
+	ie0ahPga0+aE/OMO0o7i8o6XTBhi5S1aK+o6E=
+MIME-Version: 1.0
+Received: by 10.210.130.13 with SMTP id c13mr1075867ebd.9.1241805170068; Fri, 
+	08 May 2009 10:52:50 -0700 (PDT)
+In-Reply-To: <200905080930.55237.ml@isaac.cedarswampstudios.org>
 References: <1f29b8940905080048i24f0b441w151f915ce81ed8aa@mail.gmail.com>
-	<d7ead6de0905080416l59eb6f32y67d2a90f72064b5a@mail.gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-mrpf2qG/7+MIH0N7MEAU"
-Date: Fri, 08 May 2009 15:33:54 +0200
-Message-Id: <1241789634.14156.5.camel@accesodirecto.casa>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 
+	<200905080930.55237.ml@isaac.cedarswampstudios.org>
+Date: Fri, 8 May 2009 12:52:50 -0500
+Message-ID: <1f29b8940905081052o2dfe4973hf2eb671d4e72c95e@mail.gmail.com>
+From: Chris Umphress <umphress@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Grub Scripting
 X-BeenThere: grub-devel@gnu.org
@@ -61,75 +56,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 May 2009 13:33:59 -0000
+X-List-Received-Date: Fri, 08 May 2009 17:52:56 -0000
 
+On Fri, May 8, 2009 at 8:30 AM, Isaac Dupree
+<ml@isaac.cedarswampstudios.org> wrote:
+> I can think of a couple ways to do what you say:
+>
+> - if there is a date/time command in GRUB, have the `grub.cfg` check the date
+> and refuse to offer any booting options after that date (where I suppose the
+> hardware-clock supplies that date)
 
---=-mrpf2qG/7+MIH0N7MEAU
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I was told by Mr. Gerards that he thought support for querying the
+date/time from the system BIOS was already implemented for scripting
+purposes. Even if it weren't, I have queried information directly
+before -- back when QuickBASIC was in wider use.
 
-El vie, 08-05-2009 a las 13:16 +0200, Vladimir 'phcoder' Serbinenko
-escribi=C3=B3:
->=20
->=20
-> On Fri, May 8, 2009 at 9:48 AM, Chris Umphress <umphress@gmail.com>
-> wrote:
->         Hey,
->        =20
->         We have some computers that need a boot loader to
->         self-destruct at the
->         end of a school year. In order to accomplish this we would
->         like to use
->         Grub scripting. From what I have been able to find, the
->         support is
->         incomplete and we would have to write the code to
->         self-destruct
->         somehow.
-> Why do you need this? Remember that destroying bootloader leaves all
-> the data intact. Furthermore it looks like that your goal is to
-> restrict a legitimate freedom. I can't be sure of it since I don't
-> know more details but don't expect us to help you to restrict
-> freedom.=20
-It does not only leave all the data intact, but also most computers
-nowadays allow selecting the boot device with a key press on boot, plus
-booting from USB drives and/or memory cards. Put those things together
-and your scheme becomes useless. I think it's way simpler to just lock
-the computer room at the end of the school year.
+> - alternatively to "not booting", you could have it boot DBAN which will erase
+> everything on all disks :-)
 
-The opposite extreme would be to implement an actual hard drive nuking
-at the end of the school year (with DBAN for example, www.dban.org),
-which would not be that much of a problem if your computers are similar
-enough to keep just a handful of disk images handy to restore them to
-life next September. However, implementing a self-destruct scheme would,
-even if possible, be risky - just suppose that the BIOS date gets
-somehow changed: bang! you're dead.
+We don't want to destroy the entire system but are considering the
+destruction of the partition table (after creating a backup). Slightly
+complicated, yes, but we do need the data on these systems to be
+accessible for us to recover.
 
---=20
--- Lazy, Oblivious, Recurrent Disaster -- Habbit
+> Or have a human manually boot the self-destruct option (which should require
+> an administrator password probably)
+>
+> (how do you expect to re-use these computers, if they have a nonfunctional
+> boot-loader, by the way?)
 
---=-mrpf2qG/7+MIH0N7MEAU
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Esto es una parte de mensaje firmado digitalmente
+We'll overwrite the boot loader and restore the partition table if it
+was destroyed. That would be handled from a custom, bootable live-CD
+or thumbdrive. This is going to be used on laptops that are lent out
+and it is one more way that we can try to force people to return them
+without sending the police out. This is why we need it automated.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
+If they do something silly to their system clock, we'll have to have
+them bring it in. It might be possible to lock the system BIOS,
+depending on what others decide the users need to be able to do.
 
-iQIcBAABAgAGBQJKBDS/AAoJEKSl+Fbdeo723NEP/2kJlFDNneMdsbxG+pvomyKC
-8c+uwaSvDhFmXIWjj1H6Lrofxts71RtZERU5FW8RTx3V+uxqbfPTnhwtzIQ+JZ0J
-CzpoVv9SxBBvJVDOaPHxm9gfaI7OHofgYFyMVu1bmg3O/PG3iSZOHmlqx20C/vdi
-4fCiBDJq7Raac+fVqZGuYYa6D4sjMIMuKqX2PC08elpgBDG6epQfqgwZTOqFsplT
-NAebtO0jbIyWG/q9f3X6++ve2RMpfWrpOV1Y7pmBW4ZmgI6bBqVz4C1InQV/EDqt
-TvZj7HoEc4hbOb352z5QuurgV/uEl0TN+wWKtL5n0FLXhi1RbjHgdA7+UEAVaDlU
-hkqQ6MrvbJKXKSuzwlTuLwjBxWtiTYMAzIRlQiu3Bywc2br8/9r+WG1Ooy0hoZta
-JH9SAhTkCrprB+2pi+yoko05z3gL41KVY4XYktxmWBbHyP5cRFdbgQBWGAm6h2ZV
-KW+jrjaxswv4dPlG0yGyJubsEYbecHeeFWUyTSO0Lmph1qKR06WbzuXXeAGX50jf
-GEj8dqdYB2W+JlBoIIdidAJrdD0SYSBwZnyTnAQfd72OdFQkpSsZaP9XUjeiRhmd
-MVhuMbjardRZsJQkRlava6o87BCS37cqCVBl0gBVIpzIXNfXl4vOyAYPMCyBdLYC
-ttH9AWcelWN56TK4aBLE
-=yAlJ
------END PGP SIGNATURE-----
+Yes, we are relying on the inexperience of most of the students. We
+intend to have a backup method in Windows to restore the boot loader
+should it be changed.
 
---=-mrpf2qG/7+MIH0N7MEAU--
+Hopefully this explains our reasoning a little better.
 
+> -Isaac
+
+-- 
+Chris Umphress <http://www.epicvoyage.org>
 
 
