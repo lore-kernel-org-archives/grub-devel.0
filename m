@@ -1,55 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M2ih4-00078d-W6
-	for mharc-grub-devel@gnu.org; Sat, 09 May 2009 05:18:07 -0400
+	id 1M2j2c-0002hW-TZ
+	for mharc-grub-devel@gnu.org; Sat, 09 May 2009 05:40:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M2ih1-00078N-Rj
-	for grub-devel@gnu.org; Sat, 09 May 2009 05:18:03 -0400
+	id 1M2j2a-0002gI-3R
+	for grub-devel@gnu.org; Sat, 09 May 2009 05:40:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M2igw-00077v-F8
-	for grub-devel@gnu.org; Sat, 09 May 2009 05:18:02 -0400
-Received: from [199.232.76.173] (port=34522 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M2igw-00077q-9p
-	for grub-devel@gnu.org; Sat, 09 May 2009 05:17:58 -0400
-Received: from mail-ew0-f162.google.com ([209.85.219.162]:51011)
+	id 1M2j2V-0002dt-JV
+	for grub-devel@gnu.org; Sat, 09 May 2009 05:40:19 -0400
+Received: from [199.232.76.173] (port=60400 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M2j2V-0002dd-Ad
+	for grub-devel@gnu.org; Sat, 09 May 2009 05:40:15 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:39856)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M2igv-0004wk-Ng
-	for grub-devel@gnu.org; Sat, 09 May 2009 05:17:58 -0400
-Received: by ewy6 with SMTP id 6so2474884ewy.42
-	for <grub-devel@gnu.org>; Sat, 09 May 2009 02:17:56 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1M2j2U-00080Q-Ks
+	for grub-devel@gnu.org; Sat, 09 May 2009 05:40:15 -0400
+Received: by ewy6 with SMTP id 6so2484893ewy.42
+	for <grub-devel@gnu.org>; Sat, 09 May 2009 02:40:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=ozbNNi95OtpVbxtrTCcO0bW1qRmnBjRgEJkxBsrrCto=;
-	b=oOFo6+A+c8lBElAmCJ0heF2iuRHq2xW43m6jk3lBATb9546jnvsS96Xvk83d3ITawk
-	Fc94VlB3l9QGDPOPhougHy3EAwA7yaUMlD/3AHHxCbwP1Inoj7FuakYPWAAsZ1U1dbYh
-	SQWS2HRxTj0RWgt3Wa+ECDRecrvrQFAvHHMU4=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=Q4ab/kQzdgPE/IMnFvXYfH4Ry2IXML0aksdF/BtuFbU=;
+	b=mmmaKT9lRy6VUl19HscGm89mfzpUcaVCviYLMu7qdyprjgsHMldoGqxT4Pfgx7pWZZ
+	JhHFvu0RDKd1HHDMQHFtm50VhzUyZBYbxIcjlIbEbO6q20JfsaNN56BV8siuDdnVNRyQ
+	SBYUzU1r351q7c3x+4tJo6JO6RXHx6qMoYKTE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=q5dTkwwdH9cTLtDSZCnUmO+34OpubE2Y2pQVUv4bNYI1UBdIPzZRevQOClVMS6lh7e
-	AIQB8qKjQY36hyVSdfzBItZdXA7FkT6TlkfgYRsNlK7tTweh/kHl+3kBrzgHcDQLsOBv
-	y3A4NnjYI8pJn1sN4UxE8jQH9i9kcB/geUJUY=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=i/ZTka8m3miqaoP+AVmNSS2R2kAlWvzdejw7oaSwhMU87Iikyr1RlJGy1WmhQRqVkr
+	AY760mpvGqKuMu/4d6s7GqABX9N29pKvpyk4PNnDqjuA/k/KbBT4ask1AqJJHevIAVZy
+	OQ6qZ0Ww7VN0cAsP/psVyqVKiRx5tW9AUH5Hk=
 MIME-Version: 1.0
-Received: by 10.210.127.13 with SMTP id z13mr5669107ebc.98.1241860676295; Sat, 
-	09 May 2009 02:17:56 -0700 (PDT)
-In-Reply-To: <1241635288.4535.6.camel@accesodirecto.casa>
-References: <49E3E0FB.1070907@verizon.net>
-	<d7ead6de0904171646w5e8f7f0dia8cf80ab1158157b@mail.gmail.com>
-	<49E91862.9090103@verizon.net>
-	<1240021094.19677.29.camel@accesodirecto.casa>
-	<d7ead6de0904171936s12bf8b65h2e8dec77513eee2e@mail.gmail.com>
-	<1241308934.4290.79.camel@accesodirecto.casa>
-	<1241384352.2442.133.camel@ct>
-	<1241393832.6586.35.camel@accesodirecto.casa>
-	<1241409431.26483.33.camel@mj>
-	<1241635288.4535.6.camel@accesodirecto.casa>
-Date: Sat, 9 May 2009 11:17:56 +0200
-Message-ID: <d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
+Received: by 10.211.195.13 with SMTP id x13mr2032410ebp.74.1241862013828; Sat, 
+	09 May 2009 02:40:13 -0700 (PDT)
+Date: Sat, 9 May 2009 11:40:13 +0200
+Message-ID: <d7ead6de0905090240x3fdb4729x22b78aca7604c061@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015174c10a0789c50046977383c
+Content-Type: multipart/mixed; boundary=0015174bee7031bdc70469778810
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: status grub2 port of grub-legasy map command
+Subject: [PATCH] trampoline for linux on 64-bit systems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,246 +50,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 May 2009 09:18:04 -0000
+X-List-Received-Date: Sat, 09 May 2009 09:40:20 -0000
 
---0015174c10a0789c50046977383c
+--0015174bee7031bdc70469778810
+Content-Type: multipart/alternative; boundary=0015174bee7031bdbb046977880e
+
+--0015174bee7031bdbb046977880e
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-+/* Realmode far ptr (2 * 16b) to the previous INT13h handler.  */
-+extern grub_uint32_t grub_drivemap_int13_oldhandler;
-I prefer it to be 2 variables because of the way they interract so nobody
-would do something like (char *) grub_drivemap_int13_oldhandler;
-+/* The type "void" is used for imported assembly labels, takes no storage
-and
-+   serves just to take the address with &label.  Do NOT put void* here.  *=
-/
+Hello. On 64-bit systems the code may be loaded above 4GiB. When grub tries
+to switch to 32-bit mode before launching linux it causes the reboot. Here
+is a patch to make this part of code into a trampoline
 
-+/* Start of the handler bundle.  */
-+extern void grub_drivemap_int13_handler_base;
-The common practice is to use declarations like
-extern char grub_drivemap_int13_handler_base[];
-it makes pointer arithmetics easy
-+typedef struct drivemap_node
-+{
-+  grub_uint8_t newdrive;
-+  grub_uint8_t redirto;
-+  struct drivemap_node *next;
-+} drivemap_node_t;
-Here you could reuse Bean's list functions
-+      if (!mapping)
-Put a space after !. I know GCS can be PITA but grub has chosen to follow
-it. Not my decision
-+      else            /* Entry was head of list.  */
-+    map_head =3D mapping->next;
-put the comment on a separate line
-+  if (!name || *name =3D=3D 0)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name empty");
-This check is unnecessary since your function is static and calling functio=
-n
-already ensured that name isn't empty
-+  /* Skip the first ( in (hd0) - disk_open wants just the name.  */
-+  if (*name =3D=3D '(')
-+    name++;
-AFAIK you need to remove ')' as well
-It's not necessary to try to open the disk actually because for some reason
-biosdisk module may be not loaded (e.g. grub may use ata) and loading it ma=
-y
-cause nasty effects (e.g. conflict between ata and biosdisk)
-Same applies for revparse_biosdisk. And if user wants to map to unexistant
-disk it's ok. So just use tryparse_diskstring
-+  if ((str[0] =3D=3D 'f' || str[0] =3D=3D 'h') && str[1] =3D=3D 'd')
-change this to something like
-if (! ((str[0] =3D=3D 'f' || str[0] =3D=3D 'h') && str[1] =3D=3D 'd'))
-   return ...
-It makes code nicer by avoiding unnecessary long else
-+      grub_errno =3D GRUB_ERR_NONE;
-No need to set grub_errno explicitely unless you want to ignore an error
-+      unsigned long drivenum =3D grub_strtoul (str + 2, 0, 0);
-+      if (grub_errno !=3D GRUB_ERR_NONE || drivenum > 127)
-I think it's enough to just check the range
-+    {
-+      /* N not a number or out of range.  */
-+      goto fail;
-Since at fail you have just a return, just put a return here with
-informative error message
-+    }
-+      else
-else is unnecessary, just continue with the code
-+  if (cmd->state[OPTIDX_LIST].set || 0 =3D=3D argc)
-argc =3D=3D 0 sounds better. Also moving list function to a separate functi=
-on is
-a good idea
-+        return grub_error (err, "invalid mapping: non-existent disk"
-+                   "or not managed by the BIOS");
-If you change error message change error number too. Use either
-return err;
-or
-return grub_error (GRUB_ERR_..., message);
-+      map_head =3D 0;
-+    }
-+  else
-Use return rather then else
-+      return GRUB_ERR_NONE;
-+    }
-+  else
-no need for "else"
-+      for (i =3D 0; i < entries && curentry; ++i, curentry =3D curentry->n=
-ext)
-You don't need to test for both conditions since theirequivalencyis ensured
-by preceding code
-+  if (0 !=3D grub_drivemap_int13_oldhandler)
-Better swap the parts
-+                    MODNAME
-+                    " -l | -r | [-s] grubdev biosdisk",
-Here MODNAME doesn't save any space and makes code less readable. Just writ=
-e
-the command name explicitely
-+       push    %bp
-+       mov     %sp, %bp
-You don't need to change bp. Just use sp. In this case it makes code easier
-+       lcall
-*%cs:GRUB_DRIVEMAP_INT13H_OFFSET(grub_drivemap_int13_oldhandler)
-+       pop     %bp /* The pushed flags were removed by iret.  */
-Use rather:
-pushf
-lcall   *%cs:GRUB_DRIVEMAP_INT13H_OFFSET(grub_drivemap_int13_oldhandler)
-Also remember to restore original %dl after the call
-I'm looking forward for your improved patch
-Thank you for your effort
-Could you also prepare a changelog entry for it?
-2009/5/6 Javier Mart=EDn <lordhabbit@gmail.com>
-
-> Here is a new version of the patch. As you suggested, "grub_symbol_t"
-> was replaced with "void". Also, drivemap.h no longer exists, its little
-> content integrated into drivemap.c. Last but not least, I've mostly
-> adopted your version of the assembly file (indenting, labels, etc.)
->
-> --
-> -- Lazy, Oblivious, Recurrent Disaster -- Habbit
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
-
---=20
+-- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
---0015174c10a0789c50046977383c
+--0015174bee7031bdbb046977880e
 Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-+/* Realmode far ptr (2 * 16b) to the previous INT13h handler.=A0 */
-<br>+extern grub_uint32_t grub_drivemap_int13_oldhandler;<br>I prefer it to=
- be 2 variables because of the way they interract so nobody would do someth=
-ing like (char *) grub_drivemap_int13_oldhandler;<br>+/* The type &quot;voi=
-d&quot; is used for imported assembly labels, takes no storage and
-<br>+=A0=A0 serves just to take the address with &amp;label.=A0 Do NOT put =
-void* here.=A0 */
-<br>+/* Start of the handler bundle.=A0 */
-<br>+extern void grub_drivemap_int13_handler_base;<br>The common practice i=
-s to use declarations like<br>extern char grub_drivemap_int13_handler_base[=
-];<br>it makes pointer arithmetics easy<br>+typedef struct drivemap_node
-<br>+{
-<br>+=A0 grub_uint8_t newdrive;
-<br>+=A0 grub_uint8_t redirto;
-<br>+=A0 struct drivemap_node *next;
-<br>+} drivemap_node_t;
-<br>Here you could reuse Bean&#39;s list functions<br>+=A0=A0=A0=A0=A0 if (=
-!mapping)<br>Put a space after !. I know GCS can be PITA but grub has chose=
-n to follow it. Not my decision<br>+=A0=A0=A0=A0=A0 else=A0=A0 =A0=A0=A0 =
-=A0=A0=A0 =A0/* Entry was head of list.=A0 */ <br>
-+=A0=A0 =A0map_head =3D mapping-&gt;next; <br>put the comment on a separate=
- line <br>+=A0 if (!name || *name =3D=3D 0)
-<br>+=A0=A0=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT, &quot;device name =
-empty&quot;);<br>This check is unnecessary since your function is static an=
-d calling function already ensured that name isn&#39;t empty<br>+=A0 /* Ski=
-p the first ( in (hd0) - disk_open wants just the name.=A0 */
-<br>+=A0 if (*name =3D=3D &#39;(&#39;)
-<br>+=A0=A0=A0 name++;<br>AFAIK you need to remove &#39;)&#39; as well<br>I=
-t&#39;s not necessary to try to open the disk actually because for some rea=
-son biosdisk module may be not loaded (e.g. grub may use ata) and loading i=
-t may cause nasty effects (e.g. conflict between ata and biosdisk)<br>
-Same applies for revparse_biosdisk. And if user wants to map to unexistant =
-disk it&#39;s ok. So just use tryparse_diskstring<br>+=A0 if ((str[0] =3D=
-=3D &#39;f&#39; || str[0] =3D=3D &#39;h&#39;) &amp;&amp; str[1] =3D=3D &#39=
-;d&#39;)
-<br>change this to something like<br>if (! ((str[0] =3D=3D &#39;f&#39; || s=
-tr[0] =3D=3D &#39;h&#39;) &amp;&amp; str[1] =3D=3D &#39;d&#39;))<br>=A0=A0 =
-return ...<br>It makes code nicer by avoiding unnecessary long else<br>+=A0=
-=A0=A0=A0=A0 grub_errno =3D GRUB_ERR_NONE;
-<br>No need to set grub_errno explicitely unless you want to ignore an erro=
-r<br>+=A0=A0=A0=A0=A0 unsigned long drivenum =3D grub_strtoul (str + 2, 0, =
-0);
-<br>+=A0=A0=A0=A0=A0 if (grub_errno !=3D GRUB_ERR_NONE || drivenum &gt; 127=
-)
-<br>I think it&#39;s enough to just check the range<br>+=A0=A0 =A0{ <br>+=
-=A0=A0 =A0=A0 /* N not a number or out of range.=A0 */ <br>+=A0=A0 =A0=A0 g=
-oto fail; <br>Since at fail you have just a return, just put a return here =
-with informative error message<br>
-+=A0=A0 =A0} <br>+=A0=A0=A0=A0=A0 else
-<br>else is unnecessary, just continue with the code<br>+=A0 if (cmd-&gt;st=
-ate[OPTIDX_LIST].set || 0 =3D=3D argc)
-<br>argc =3D=3D 0 sounds better. Also moving list function to a separate fu=
-nction is a good idea<br>+=A0=A0=A0 =A0=A0=A0 return grub_error (err, &quot=
-;invalid mapping: non-existent disk&quot;
-<br>+=A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0 &quot;or not managed by=
- the BIOS&quot;);<br>If you change error message change error number too. U=
-se either<br>return err;<br>or <br>return grub_error (GRUB_ERR_..., message=
-);<br>+=A0=A0=A0=A0=A0 map_head =3D 0;
-<br>+=A0=A0=A0 }
-<br>+=A0 else<br>Use return rather then else<br>+=A0=A0=A0=A0=A0 return GRU=
-B_ERR_NONE;
-<br>+=A0=A0=A0 }
-<br>+=A0 else
-<br>no need for &quot;else&quot;<br>+=A0=A0=A0=A0=A0 for (i =3D 0; i &lt; e=
-ntries &amp;&amp; curentry; ++i, curentry =3D curentry-&gt;next)<br>You don=
-&#39;t need to test for both conditions since theirequivalencyis ensured by=
- preceding code<br>
-+=A0 if (0 !=3D grub_drivemap_int13_oldhandler)<br>Better swap the parts<br=
->+=A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0=A0 MODNAME
-<br>+=A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0=A0 =A0=A0=A0 &quot; -l | -r | [-s=
-] grubdev biosdisk&quot;,
-<br>Here MODNAME doesn&#39;t save any space and makes code less readable. J=
-ust write the command name explicitely <br>+=A0=A0=A0=A0=A0=A0 push=A0=A0=
-=A0 %bp
-<br>+=A0=A0=A0=A0=A0=A0 mov=A0=A0=A0=A0 %sp, %bp
-<br>You don&#39;t need to change bp. Just use sp. In this case it makes cod=
-e easier<br>+=A0=A0=A0=A0=A0=A0 lcall=A0=A0 *%cs:GRUB_DRIVEMAP_INT13H_OFFSE=
-T(grub_drivemap_int13_oldhandler)
-<br>+=A0=A0=A0=A0=A0=A0 pop=A0=A0=A0=A0 %bp /* The pushed flags were remove=
-d by iret.=A0 */
-<br>Use rather:<br>pushf<br><div class=3D"gmail_quote">lcall =A0 *%cs:GRUB_=
-DRIVEMAP_INT13H_OFFSET(grub_drivemap_int13_oldhandler)
-<br>
-Also remember to restore original %dl after the call<br>I&#39;m looking for=
-ward for your improved patch<br>Thank you for your effort<br>Could you also=
- prepare a changelog entry for it?<br>2009/5/6 Javier Mart=EDn <span dir=3D=
-"ltr">&lt;<a href=3D"mailto:lordhabbit@gmail.com">lordhabbit@gmail.com</a>&=
-gt;</span><br>
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Here is a new ver=
-sion of the patch. As you suggested, &quot;grub_symbol_t&quot;<br>
-was replaced with &quot;void&quot;. Also, drivemap.h no longer exists, its =
-little<br>
-content integrated into drivemap.c. Last but not least, I&#39;ve mostly<br>
-adopted your version of the assembly file (indenting, labels, etc.)<br>
-<div><div></div><div class=3D"h5"><br>
---<br>
--- Lazy, Oblivious, Recurrent Disaster -- Habbit<br>
-</div></div><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>Vladimir=
- &#39;phcoder&#39; Serbinenko<br>
+Hello. On 64-bit systems the code may be loaded above 4GiB. When grub tries to switch to 32-bit mode before launching linux it causes the reboot. Here is a patch to make this part of code into a trampoline<br clear="all"><br>
+-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br>
 
---0015174c10a0789c50046977383c--
+--0015174bee7031bdbb046977880e--
+--0015174bee7031bdc70469778810
+Content-Type: text/x-patch; charset=US-ASCII; name="linux64.diff"
+Content-Disposition: attachment; filename="linux64.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fui4kgwr0
+
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBjMzA3YWJlLi42YmMwNDNh
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMjAgQEAK
+KzIwMDktMDUtMDkgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
+CXRyYW1wb2xpbmUgZm9yIGxpbnV4IG9uIDY0LWJpdCBwbGF0Zm9ybQorCisJKiBjb25mL3g4Nl82
+NC1lZmkucm1rIChsaW51eF9tb2RfU09VUkNFUyk6IGFkZGVkIAorCWxvYWRlci9pMzg2L2VmaS9s
+aW51eF90cmFtcG9saW5lLlMgCisJKiBpbmNsdWRlL2dydWIveDg2XzY0L2VmaS9sb2FkZXIuaCAo
+Z3J1Yl9saW51eF9yZWFsX2Jvb3QpOiByZW1vdmVkIAorCWRlY2xyYXRpb24KKwkqIGtlcm4veDg2
+XzY0L2VmaS9zdGFydHVwLlMgKGdydWJfbGludXhfcmVhbF9ib290KTogbW92ZWQgZnJvbSBoZXJl
+CisJKiBsb2FkZXIvaTM4Ni9lZmkvbGludXhfdHJhbXBvbGluZS5TOiBtb3ZlZCBoZXJlCisJKiBs
+b2FkZXIvaTM4Ni9lZmkvbGludXguYyAoYWxsb2NhdGVfcGFnZXMpOiByZXNlcnZlIHNwYWNlIGZv
+ciB0cmFtcG9saW5lCisJKGp1bXB2ZWN0b3IpOiByZW1vdmVkCisJKGdydWJfbGludXhfdHJhbXBv
+bGluZV9zdGFydCk6IG5ldyBkZWNsYXJhdGlvbgorCShncnViX2xpbnV4X3RyYW1wb2xpbmVfZW5k
+KTogbGlrZXdpc2UKKwkoZ3J1Yl9saW51eF9ib290KTogdXNlIHRyYW1wb2xpbmUgd2hlbiBvbiA2
+NC1iaXQgcGxhdGZvcm0KKwkqIGxvYWRlci9pMzg2L2xpbnV4LmM6IGxpa2V3aXNlCisKIDIwMDkt
+MDUtMDggIFJvYmVydCBNaWxsYW4gIDxybWguZ3J1YkBheWJhYnR1LmNvbT4KIAogCSogdXRpbC9p
+Mzg2L3BjL2dydWItc2V0dXAuYyAoc2V0dXApOiBGYWN0b3JpemUgZmluZF91c2FibGVfcmVnaW9u
+KCksCmRpZmYgLS1naXQgYS9jb25mL3g4Nl82NC1lZmkucm1rIGIvY29uZi94ODZfNjQtZWZpLnJt
+awppbmRleCA5MmFkOWY3Li40NWU4NTI3IDEwMDY0NAotLS0gYS9jb25mL3g4Nl82NC1lZmkucm1r
+CisrKyBiL2NvbmYveDg2XzY0LWVmaS5ybWsKQEAgLTEzNyw3ICsxMzcsNyBAQCBhcHBsZWxkcl9t
+b2RfQ0ZMQUdTID0gJChDT01NT05fQ0ZMQUdTKQogYXBwbGVsZHJfbW9kX0xERkxBR1MgPSAkKENP
+TU1PTl9MREZMQUdTKQogCiAjIEZvciBsaW51eC5tb2QuCi1saW51eF9tb2RfU09VUkNFUyA9IGxv
+YWRlci9pMzg2L2VmaS9saW51eC5jCitsaW51eF9tb2RfU09VUkNFUyA9IGxvYWRlci9pMzg2L2Vm
+aS9saW51eC5jIGxvYWRlci9pMzg2L2VmaS9saW51eF90cmFtcG9saW5lLlMKIGxpbnV4X21vZF9D
+RkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCiBsaW51eF9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xE
+RkxBR1MpCiAKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi94ODZfNjQvZWZpL2xvYWRlci5oIGIv
+aW5jbHVkZS9ncnViL3g4Nl82NC9lZmkvbG9hZGVyLmgKaW5kZXggZmFjNjc0Ni4uN2MzMDJlOCAx
+MDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL3g4Nl82NC9lZmkvbG9hZGVyLmgKKysrIGIvaW5jbHVk
+ZS9ncnViL3g4Nl82NC9lZmkvbG9hZGVyLmgKQEAgLTIyLDYgKzIyLDUgQEAKICNpbmNsdWRlIDxn
+cnViL3R5cGVzLmg+CiAjaW5jbHVkZSA8Z3J1Yi9zeW1ib2wuaD4KIAotdm9pZCBFWFBPUlRfRlVO
+QyhncnViX2xpbnV4X3JlYWxfYm9vdCkgKHZvaWQpOwogCiAjZW5kaWYgLyogISBHUlVCX0xPQURF
+Ul9NQUNISU5FX0hFQURFUiAqLwpkaWZmIC0tZ2l0IGEva2Vybi94ODZfNjQvZWZpL3N0YXJ0dXAu
+UyBiL2tlcm4veDg2XzY0L2VmaS9zdGFydHVwLlMKaW5kZXggMmNiMWZkNC4uZmI0ZmM3YiAxMDA2
+NDQKLS0tIGEva2Vybi94ODZfNjQvZWZpL3N0YXJ0dXAuUworKysgYi9rZXJuL3g4Nl82NC9lZmkv
+c3RhcnR1cC5TCkBAIC02MSwyNiArNjEsMyBAQCBjb2Rlc3RhcnQ6CiAJY2FsbAlFWFRfQyhncnVi
+X21haW4pCiAJcmV0CiAKLQkuY29kZTMyCi0KLUZVTkNUSU9OKGdydWJfbGludXhfcmVhbF9ib290
+KQotICAgICAgICAvKiBUdXJuIG9mZiBQRyBiaXQgaW4gQ1IwIGFuZCBzZXQgQ1IzIHRvIHplcm8u
+ICAqLwotICAgICAgICBtb3ZsICAgICVjcjAsICVlYXgKLSAgICAgICAgYW5kbCAgICAkMHg3RkZG
+RkZGRiwgJWVheAotICAgICAgICBtb3ZsICAgICVlYXgsICVjcjAKLQotICAgICAgICAvKiBTZXR1
+cCBFRkVSIChFeHRlbmRlZCBGZWF0dXJlIEVuYWJsZSBSZWdpc3RlcikuICAqLwotICAgICAgICBt
+b3ZsICAgICQweGMwMDAwMDgwLCAlZWN4Ci0gICAgICAgIHJkbXNyCi0KLSAgICAgICAgLyogRGlz
+YWJsZSBMb25nIE1vZGUuICAqLwotICAgICAgICBhbmRsICAgICQweEZGRkZGRUZGLCAlZWF4Ci0K
+LSAgICAgICAgLyogTWFrZSBjaGFuZ2VzIGVmZmVjdGl2ZS4gICovCi0gICAgICAgIHdybXNyCi0K
+LSAgICAgICAgLyogRGlzYWJsZSBQQUUuICAqLwotICAgICAgICB4b3JsICAgICVlYXgsICVlYXgK
+LSAgICAgICAgbW92bCAgICAlZWF4LCAlY3I0Ci0KLSAgICAgICAgam1wICAgICAqJWVieApkaWZm
+IC0tZ2l0IGEvbG9hZGVyL2kzODYvZWZpL2xpbnV4LmMgYi9sb2FkZXIvaTM4Ni9lZmkvbGludXgu
+YwppbmRleCA5YmU4OGFhLi4wOWI4ZDgyIDEwMDY0NAotLS0gYS9sb2FkZXIvaTM4Ni9lZmkvbGlu
+dXguYworKysgYi9sb2FkZXIvaTM4Ni9lZmkvbGludXguYwpAQCAtMjQxLDcgKzI0MSw3IEBAIGFs
+bG9jYXRlX3BhZ2VzIChncnViX3NpemVfdCBwcm90X3NpemUpCiAJICAgICAgCiAgIC8qIE5leHQs
+IGZpbmQgZnJlZSBwYWdlcyBmb3IgdGhlIHByb3RlY3RlZCBtb2RlIGNvZGUuICAqLwogICAvKiBY
+WFggd2hhdCBoYXBwZW5zIGlmIGFueXRoaW5nIGlzIHVzaW5nIHRoaXMgYWRkcmVzcz8gICovCi0g
+IHByb3RfbW9kZV9tZW0gPSBncnViX2VmaV9hbGxvY2F0ZV9wYWdlcyAoMHgxMDAwMDAsIHByb3Rf
+bW9kZV9wYWdlcyk7CisgIHByb3RfbW9kZV9tZW0gPSBncnViX2VmaV9hbGxvY2F0ZV9wYWdlcyAo
+MHgxMDAwMDAsIHByb3RfbW9kZV9wYWdlcyArIDEpOwogICBpZiAoISBwcm90X21vZGVfbWVtKQog
+ICAgIHsKICAgICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlksCkBAIC0yODYs
+MTEgKzI4Niw4IEBAIGdydWJfZTgyMF9hZGRfcmVnaW9uIChzdHJ1Y3QgZ3J1Yl9lODIwX21tYXAg
+KmU4MjBfbWFwLCBpbnQgKmU4MjBfbnVtLAogfQogCiAjaWZkZWYgX194ODZfNjRfXwotc3RydWN0
+Ci17Ci0gIGdydWJfdWludDMyX3Qga2VybmVsX2VudHJ5OwotICBncnViX3VpbnQzMl90IGtlcm5l
+bF9jczsKLX0ganVtcHZlY3RvcjsKK2V4dGVybiBncnViX3VpbnQ4X3QgZ3J1Yl9saW51eF90cmFt
+cG9saW5lX3N0YXJ0W107CitleHRlcm4gZ3J1Yl91aW50OF90IGdydWJfbGludXhfdHJhbXBvbGlu
+ZV9lbmRbXTsKICNlbmRpZgogCiBzdGF0aWMgZ3J1Yl9lcnJfdApAQCAtMzg0LDYgKzM4MSw4IEBA
+IGdydWJfbGludXhfYm9vdCAodm9pZCkKICAgICAgIHBhcmFtcy0+djAyMDQuZWZpX21tYXBfc2l6
+ZSA9IG1tYXBfc2l6ZTsKICAgICB9CiAKKyNlbHNlCisKICAgLyogSGFyZHdhcmUgaW50ZXJydXB0
+cyBhcmUgbm90IHNhZmUgYW55IGxvbmdlci4gICovCiAgIGFzbSB2b2xhdGlsZSAoImNsaSIgOiA6
+ICk7CiAgIApAQCAtMzkxLDE4ICszOTAsNiBAQCBncnViX2xpbnV4X2Jvb3QgKHZvaWQpCiAgIGFz
+bSB2b2xhdGlsZSAoImxpZHQgJTAiIDogOiAibSIgKGlkdF9kZXNjKSk7CiAgIGFzbSB2b2xhdGls
+ZSAoImxnZHQgJTAiIDogOiAibSIgKGdkdF9kZXNjKSk7CiAKLSNpZmRlZiBfX3g4Nl82NF9fCi0K
+LSAganVtcHZlY3Rvci5rZXJuZWxfZW50cnkgPSAoZ3J1Yl91aW50NjRfdCkgZ3J1Yl9saW51eF9y
+ZWFsX2Jvb3Q7Ci0gIGp1bXB2ZWN0b3Iua2VybmVsX2NzID0gMHgxMDsKLQotICBhc20gdm9sYXRp
+bGUgKCAibW92ICUwLCAlJXJieCIgOiA6ICJtIiAocGFyYW1zLT5jb2RlMzJfc3RhcnQpKTsKLSAg
+YXNtIHZvbGF0aWxlICggIm1vdiAlMCwgJSVyc2kiIDogOiAibSIgKHJlYWxfbW9kZV9tZW0pKTsK
+LQotICBhc20gdm9sYXRpbGUgKCAibGptcCAqJTAiIDogOiAibSIgKGp1bXB2ZWN0b3IpKTsKLQot
+I2Vsc2UKLQogICAvKiBQYXNzIHBhcmFtZXRlcnMuICAqLwogICBhc20gdm9sYXRpbGUgKCJtb3Zs
+ICUwLCAlJWVjeCIgOiA6ICJtIiAocGFyYW1zLT5jb2RlMzJfc3RhcnQpKTsKICAgYXNtIHZvbGF0
+aWxlICgibW92bCAlMCwgJSVlc2kiIDogOiAibSIgKHJlYWxfbW9kZV9tZW0pKTsKZGlmZiAtLWdp
+dCBhL2xvYWRlci9pMzg2L2VmaS9saW51eF90cmFtcG9saW5lLlMgYi9sb2FkZXIvaTM4Ni9lZmkv
+bGludXhfdHJhbXBvbGluZS5TCm5ldyBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAuLjM5
+ODIxZTEKLS0tIC9kZXYvbnVsbAorKysgYi9sb2FkZXIvaTM4Ni9lZmkvbGludXhfdHJhbXBvbGlu
+ZS5TCkBAIC0wLDAgKzEsMTEyIEBACisvKgorICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJv
+b3Rsb2FkZXIKKyAqICBDb3B5cmlnaHQgKEMpIDIwMDkgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlv
+biwgSW5jLgorICoKKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmli
+dXRlIGl0IGFuZC9vciBtb2RpZnkKKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBH
+ZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogIHRoZSBGcmVlIFNvZnR3
+YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisgKiAg
+KGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KKyAqCisgKiAgR1JVQiBpcyBkaXN0
+cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAorICogIGJ1dCBXSVRI
+T1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mCisg
+KiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAg
+U2VlIHRoZQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMu
+CisgKgorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5l
+cmFsIFB1YmxpYyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0
+dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+LgorICovCisKKyNpbmNsdWRlIDxncnViL3N5bWJv
+bC5oPgorCQorCisJLnAyYWxpZ24JNAkvKiBmb3JjZSAxNi1ieXRlIGFsaWdubWVudCAqLworVkFS
+SUFCTEUoZ3J1Yl9saW51eF90cmFtcG9saW5lX3N0YXJ0KQorCWNsaQorCS8qICVyZGkgY29udGFp
+bnMgcHJvdGVjdGVkIG1lbW9yeSBzdGFydCBhbmQgJXJzaQorCWNvbnRhaW5zIHJlYWwgbWVtb3J5
+IHN0YXJ0LiAqLworCisJbW92ICVyc2ksICVyYngKKwkKKwljYWxsIGJhc2UKK2Jhc2U6CQorCXBv
+cCAlcnNpCisJCisJbGVhIChjb250MS1iYXNlKSglcnNpLCAxKSwgJXJheAorCW1vdiAlZWF4LCAo
+anVtcF92ZWN0b3ItYmFzZSkoJXJzaSwxKQorCisJbGVhIChnZHQtYmFzZSkoJXJzaSwgMSksICVy
+YXgKKwltb3YgJXJheCwgKGdkdGFkZHItYmFzZSkoJXJzaSwxKQorCQorCS8qIFN3aXRjaCB0byBj
+b21wYXRpYmlsaXR5IG1vZGUuICovCisKKwlsaWR0IChpZHRkZXNjLWJhc2UpKCVyc2ksMSkKKwls
+Z2R0IChnZHRkZXNjLWJhc2UpKCVyc2ksMSkKKwkKKwkvKiBVcGRhdGUgJWNzLiBUaGFua3MgdG8g
+RGF2aWQgTWlsbGVyIGZvciBwb2ludGluZyB0aGlzIG1pc3Rha2Ugb3V0LiAqLworCWxqbXAgKihq
+dW1wX3ZlY3Rvci1iYXNlKSglcnNpLDEpCitjb250MToKKwkuY29kZTMyCisKKwkvKiBVcGRhdGUg
+b3RoZXIgcmVnaXN0ZXJzLiAqLworCW1vdiAkMHgxOCwgJWVheAorCW1vdiAlZWF4LCAlZHMgCisJ
+bW92ICVlYXgsICVlcworCW1vdiAlZWF4LCAlZnMKKwltb3YgJWVheCwgJWdzCisJbW92ICVlYXgs
+ICVzcworCisJLyogRGlzYWJsZSBwYWdpbmcuICovCisJbW92ICVjcjAsICVlYXgKKwlhbmQgJDB4
+N2ZmZmZmZmYsICVlYXgKKwltb3YgJWVheCwgJWNyMAorCisJLyogRGlzYWJsZSBhbWQ2NC4gKi8K
+Kwltb3YgJDB4YzAwMDAwODAsICVlY3gKKwlyZG1zcgorCWFuZCAkMHhmZmZmZmVmZiwgJWVheAor
+CXdybXNyCisKKwkvKiBUdXJuIG9mZiBQQUUuICovCisJbW92bCAlY3I0LCAlZWF4CisJYW5kICQw
+eGZmZmZmZmNmLCAlZWF4CisJbW92ICVlYXgsICVjcjQKKworCWptcCBjb250MgorY29udDI6CQor
+CS5jb2RlMzIKKwkKKwltb3YgJWVieCwgJWVzaQorCisJam1wIColZWRpCisKKwkvKiBHRFQuICov
+CisJLnAyYWxpZ24gNAorZ2R0OgkKKwkvKiBOVUxMLiAgKi8KKwkuYnl0ZSAweDAwLCAweDAwLCAw
+eDAwLCAweDAwLCAweDAwLCAweDAwLCAweDAwLCAweDAwCisJCisJLyogUmVzZXJ2ZWQuICAqLwor
+CS5ieXRlIDB4MDAsIDB4MDAsIDB4MDAsIDB4MDAsIDB4MDAsIDB4MDAsIDB4MDAsIDB4MDAKKwkK
+KwkvKiBDb2RlIHNlZ21lbnQuICAqLworCS5ieXRlIDB4RkYsIDB4RkYsIDB4MDAsIDB4MDAsIDB4
+MDAsIDB4OUEsIDB4Q0YsIDB4MDAKKwkKKwkvKiBEYXRhIHNlZ21lbnQuICAqLworCS5ieXRlIDB4
+RkYsIDB4RkYsIDB4MDAsIDB4MDAsIDB4MDAsIDB4OTIsIDB4Q0YsIDB4MDAKKworZ2R0ZGVzYzoJ
+CisJLndvcmQgMzEKK2dkdGFkZHI6CQorCS5xdWFkIGdkdAorCitpZHRkZXNjOgkKKwkud29yZCAw
+CitpZHRhZGRyOgkKKwkucXVhZCAwCisKKwkucDJhbGlnbiA0CitqdW1wX3ZlY3RvcjoKKwkvKiBK
+dW1wIGxvY2F0aW9uLiBJcyBmaWxsZWQgYnkgdGhlIGNvZGUgKi8KKwkubG9uZyAwCisJLmxvbmcg
+MHgxMAkKK1ZBUklBQkxFKGdydWJfbGludXhfdHJhbXBvbGluZV9lbmQpCmRpZmYgLS1naXQgYS9s
+b2FkZXIvaTM4Ni9saW51eC5jIGIvbG9hZGVyL2kzODYvbGludXguYwppbmRleCBkNjdhNWY4Li4w
+N2ZkYjk5IDEwMDY0NAotLS0gYS9sb2FkZXIvaTM4Ni9saW51eC5jCisrKyBiL2xvYWRlci9pMzg2
+L2xpbnV4LmMKQEAgLTQzMiwxMSArNDMyLDggQEAgZ3J1Yl9saW51eF9zZXR1cF92aWRlbyAoc3Ry
+dWN0IGxpbnV4X2tlcm5lbF9wYXJhbXMgKnBhcmFtcykKIH0KIAogI2lmZGVmIF9feDg2XzY0X18K
+LXN0cnVjdAotewotICBncnViX3VpbnQzMl90IGtlcm5lbF9lbnRyeTsKLSAgZ3J1Yl91aW50MzJf
+dCBrZXJuZWxfY3M7Ci19IGp1bXB2ZWN0b3I7CitleHRlcm4gZ3J1Yl91aW50OF90IGdydWJfbGlu
+dXhfdHJhbXBvbGluZV9zdGFydFtdOworZXh0ZXJuIGdydWJfdWludDhfdCBncnViX2xpbnV4X3Ry
+YW1wb2xpbmVfZW5kW107CiAjZW5kaWYKIAogc3RhdGljIGdydWJfZXJyX3QKQEAgLTU0OCw2ICs1
+NDUsMTYgQEAgZ3J1Yl9saW51eF9ib290ICh2b2lkKQogICBncnViX21tYXBfaXRlcmF0ZSAoaG9v
+ayk7CiAgIHBhcmFtcy0+bW1hcF9zaXplID0gZTgyMF9udW07CiAKKyNpZmRlZiBfX3g4Nl82NF9f
+CisKKyAgZ3J1Yl9tZW1jcHkgKChjaGFyICopIHByb3RfbW9kZV9tZW0gKyAocHJvdF9tb2RlX3Bh
+Z2VzIDw8IDEyKSwgCisJICAgICAgIGdydWJfbGludXhfdHJhbXBvbGluZV9zdGFydCwgCisJICAg
+ICAgIGdydWJfbGludXhfdHJhbXBvbGluZV9lbmQgLSBncnViX2xpbnV4X3RyYW1wb2xpbmVfc3Rh
+cnQpOworICAKKyAgKCh2b2lkICgqKSAodm9pZCAqLCB1bnNpZ25lZCBsb25nKSkgKChjaGFyICop
+IHByb3RfbW9kZV9tZW0gCisJCQkJICAgICAgICsgKHByb3RfbW9kZV9wYWdlcyA8PCAxMikpKQor
+ICAgIChwYXJhbXMtPmNvZGUzMl9zdGFydCwgcmVhbF9tb2RlX21lbSk7CisjZWxzZQogCiAgIC8q
+IEhhcmR3YXJlIGludGVycnVwdHMgYXJlIG5vdCBzYWZlIGFueSBsb25nZXIuICAqLwogICBhc20g
+dm9sYXRpbGUgKCJjbGkiIDogOiApOwpAQCAtNTU2LDE4ICs1NjMsNiBAQCBncnViX2xpbnV4X2Jv
+b3QgKHZvaWQpCiAgIGFzbSB2b2xhdGlsZSAoImxpZHQgJTAiIDogOiAibSIgKGlkdF9kZXNjKSk7
+CiAgIGFzbSB2b2xhdGlsZSAoImxnZHQgJTAiIDogOiAibSIgKGdkdF9kZXNjKSk7CiAKLSNpZmRl
+ZiBfX3g4Nl82NF9fCi0KLSAganVtcHZlY3Rvci5rZXJuZWxfZW50cnkgPSAoZ3J1Yl91aW50NjRf
+dCkgZ3J1Yl9saW51eF9yZWFsX2Jvb3Q7Ci0gIGp1bXB2ZWN0b3Iua2VybmVsX2NzID0gMHgxMDsK
+LQotICBhc20gdm9sYXRpbGUgKCAibW92ICUwLCAlJXJieCIgOiA6ICJtIiAocGFyYW1zLT5jb2Rl
+MzJfc3RhcnQpKTsKLSAgYXNtIHZvbGF0aWxlICggIm1vdiAlMCwgJSVyc2kiIDogOiAibSIgKHJl
+YWxfbW9kZV9tZW0pKTsKLQotICBhc20gdm9sYXRpbGUgKCAibGptcCAqJTAiIDogOiAibSIgKGp1
+bXB2ZWN0b3IpKTsKLQotI2Vsc2UKLQogICAvKiBQYXNzIHBhcmFtZXRlcnMuICAqLwogICBhc20g
+dm9sYXRpbGUgKCJtb3ZsICUwLCAlJWVjeCIgOiA6ICJtIiAocGFyYW1zLT5jb2RlMzJfc3RhcnQp
+KTsKICAgYXNtIHZvbGF0aWxlICgibW92bCAlMCwgJSVlc2kiIDogOiAibSIgKHJlYWxfbW9kZV9t
+ZW0pKTsK
+--0015174bee7031bdc70469778810--
 
 
