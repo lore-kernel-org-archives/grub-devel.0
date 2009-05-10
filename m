@@ -1,41 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M35d9-0000Ik-DF
-	for mharc-grub-devel@gnu.org; Sun, 10 May 2009 05:47:35 -0400
+	id 1M37VS-00033E-De
+	for mharc-grub-devel@gnu.org; Sun, 10 May 2009 07:47:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M35d6-0000Hh-V4
-	for grub-devel@gnu.org; Sun, 10 May 2009 05:47:33 -0400
+	id 1M37VQ-000339-Ej
+	for grub-devel@gnu.org; Sun, 10 May 2009 07:47:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M35d2-0000GT-Px
-	for grub-devel@gnu.org; Sun, 10 May 2009 05:47:32 -0400
-Received: from [199.232.76.173] (port=53414 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M35d2-0000GN-Da
-	for grub-devel@gnu.org; Sun, 10 May 2009 05:47:28 -0400
-Received: from aybabtu.com ([69.60.117.155]:59189)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M35d2-000078-0B
-	for grub-devel@gnu.org; Sun, 10 May 2009 05:47:28 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M35Oz-0004cN-5J
-	for grub-devel@gnu.org; Sun, 10 May 2009 11:32:57 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M35cx-000847-7n
-	for grub-devel@gnu.org; Sun, 10 May 2009 11:47:23 +0200
-Date: Sun, 10 May 2009 11:47:23 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090510094723.GA30969@thorin>
+	id 1M37VL-00032x-Ub
+	for grub-devel@gnu.org; Sun, 10 May 2009 07:47:43 -0400
+Received: from [199.232.76.173] (port=51714 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M37VL-00032u-OX
+	for grub-devel@gnu.org; Sun, 10 May 2009 07:47:39 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:52707)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1M37VL-0001hL-3r
+	for grub-devel@gnu.org; Sun, 10 May 2009 07:47:39 -0400
+Received: by ewy6 with SMTP id 6so3005430ewy.42
+	for <grub-devel@gnu.org>; Sun, 10 May 2009 04:47:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=PDrmaPr+KskgBUi3FFEgvGGI2N7XIWua0fuiioUpKuU=;
+	b=aeVdkCrhZ1GT70Fd37ecJxaM60k01WIPfY7t6NWyXNoAbEDCX8dHXywOw3ELe1spLm
+	LqHY9nmn2RlJGb3aBRyIp+F+SdKv1JuKuejKD6xYZYjiKa1Z8EhBdGuLQ9zgUeTjYThS
+	s2E/qlGqT/ZA7zmd7Uy3BycvEJ/DHO+Dxkh1s=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=DIzeiSUqCLSbRD9e5yg+vANr0ScUuLbqq0KljHuWDrIMAZWZazhUZjubd8XzDvx1Wi
+	5C1o3KNI958xE6ZaMSFg/QsN646cXH1vZTrYh1MhqC1B/vqMNscoO1tpethzB5deBx9c
+	6KqEZLi+O2tgQQ4cMDpekuME9IM96/KtAxPoE=
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="a8Wt8u1KmwUX3Y2C"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] restructure code flow in grub-setup / setup()
+Received: by 10.210.63.2 with SMTP id l2mr7305863eba.67.1241956058279; Sun, 10 
+	May 2009 04:47:38 -0700 (PDT)
+In-Reply-To: <1241883761.22837.97.camel@accesodirecto.casa>
+References: <49E3E0FB.1070907@verizon.net>
+	<1241308934.4290.79.camel@accesodirecto.casa>
+	<1241384352.2442.133.camel@ct>
+	<1241393832.6586.35.camel@accesodirecto.casa>
+	<1241409431.26483.33.camel@mj>
+	<1241635288.4535.6.camel@accesodirecto.casa>
+	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
+	<1241875621.22837.24.camel@accesodirecto.casa>
+	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
+	<1241883761.22837.97.camel@accesodirecto.casa>
+Date: Sun, 10 May 2009 13:47:38 +0200
+Message-ID: <d7ead6de0905100447w2cfe6c1ah2cecffba7dc61def@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0015174c3e88ae2e5604698d6d0f
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,130 +62,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 May 2009 09:47:33 -0000
+X-List-Received-Date: Sun, 10 May 2009 11:47:44 -0000
 
+--0015174c3e88ae2e5604698d6d0f
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
---a8Wt8u1KmwUX3Y2C
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Hello. Sorry for the delay, I was kept busy by making grub2 compile with
+apples compiler. It already works just needs some testing and cleanup and
+then I'll post a patch
 
+> I don't see the advantage, particularly taking into account that the
+> current code is very happy to treat it as a black box that is taken from
+> the IVT and not touch it. However, if you insist, I'll change it.
+>
+No, it was more a suggestion
 
-This restructures code flow in the setup() function to make it easier to
-work with.  The current layout is really confusing;  instead, I propose
-a "try-fail" approach, like:
+> I guess you were trying to say that the casts are _not_ needed if I
+> declared it as such. What I'm trying to say is that in its only _direct_
+> use (in memcpy), its "const void" signature is perfectly fine for the
+> callee. All other uses are hidden within a nasty macro "INT13_OFFSET",
+> which would still be used with your proposed change. Thus, nothing is
+> gained, but a way to modify the int13h handler code on memory opens,
+> without requiring a cast. Thus, I think such a change would be for the
+> worse.
+>
+I see your reasoning. I personally prefer char[] and considering grub2 works
+with different compilers I prefer to avoid constructs which might be absent
+in some C dialects. I think we need a third opinion on this
 
-  if (problem1)
-    {
-      grub_util_warn ("warning1");
-      goto unable_to_embed;
-    }
+> AfaIr, most operating systems only implement very basic support for BIOS
+> disks (because they switch to their own drivers as soon as possible).
+> Many, among them Linux iIrc, just probe them sequentially and stop when
+> they find the first non-existant drive, while others probe hd0 thru hd7
+> and ignore the rest of them. In the first kind of OSes, mapping hd0=hd6
+> when you have no hd6 will make hd1 disappear along with hd0, which may
+> be very confusing to the user. Also, making a BIOS disk disappear will
+> not banish it from being detected by the OS normal drivers, so the
+> utility of this is pretty much restricted to DOS-like systems.
+>
+Of course it's not much additional benefit however I don't see any real
+reason not to let the user do it
 
-  if (problem2)
-    {
-      grub_util_warn ("warning2");
-      goto unable_to_embed;
-    }
+>
+> Well, I don't like to put things like this, but then biosdisk and ata
+> should be fixed to avoid these kind of bugs.
+>
+It's more difficult then this. The bugs can be in BIOS. Again I think we
+need a third opinion
 
-  [...]
+>
+>
 
-To make my patch more readable I intentionally omitted indentation changes
-from it (which I'll add when committing, of course).
 
 -- 
-Robert Millan
+Regards
+Vladimir 'phcoder' Serbinenko
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--0015174c3e88ae2e5604698d6d0f
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
---a8Wt8u1KmwUX3Y2C
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub_setup_flow.diff"
+Hello. Sorry for the delay, I was kept busy by making grub2 compile with ap=
+ples compiler. It already works just needs some testing and cleanup and the=
+n I&#39;ll post a patch<br><div class=3D"gmail_quote"><blockquote class=3D"=
+gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0p=
+t 0pt 0pt 0.8ex; padding-left: 1ex;">
+I don&#39;t see the advantage, particularly taking into account that the<br=
+>
+current code is very happy to treat it as a black box that is taken from<br=
+>
+the IVT and not touch it. However, if you insist, I&#39;ll change it.<br>
+<div><div></div><div class=3D"h5"></div></div></blockquote><div>No, it was =
+more a suggestion <br></div><blockquote class=3D"gmail_quote" style=3D"bord=
+er-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-l=
+eft: 1ex;">
+I guess you were trying to say that the casts are _not_ needed if I<br>
+declared it as such. What I&#39;m trying to say is that in its only _direct=
+_<br>
+use (in memcpy), its &quot;const void&quot; signature is perfectly fine for=
+ the<br>
+callee. All other uses are hidden within a nasty macro &quot;INT13_OFFSET&q=
+uot;,<br>
+which would still be used with your proposed change. Thus, nothing is<br>
+gained, but a way to modify the int13h handler code on memory opens,<br>
+without requiring a cast. Thus, I think such a change would be for the<br>
+worse.<br>
+<div><div></div><div class=3D"h5"></div></div></blockquote><div>I see your =
+reasoning. I personally prefer char[] and considering grub2 works with diff=
+erent compilers I prefer to avoid constructs which might be absent in some =
+C dialects. I think we need a third opinion on this<br>
+</div><blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb=
+(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">AfaIr, most=
+ operating systems only implement very basic support for BIOS<br>
+disks (because they switch to their own drivers as soon as possible).<br>
+Many, among them Linux iIrc, just probe them sequentially and stop when<br>
+they find the first non-existant drive, while others probe hd0 thru hd7<br>
+and ignore the rest of them. In the first kind of OSes, mapping hd0=3Dhd6<b=
+r>
+when you have no hd6 will make hd1 disappear along with hd0, which may<br>
+be very confusing to the user. Also, making a BIOS disk disappear will<br>
+not banish it from being detected by the OS normal drivers, so the<br>
+utility of this is pretty much restricted to DOS-like systems.<br>
+<div class=3D"im"></div></blockquote><div>Of course it&#39;s not much addit=
+ional benefit however I don&#39;t see any real reason not to let the user d=
+o it <br></div><blockquote class=3D"gmail_quote" style=3D"border-left: 1px =
+solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<div class=3D"im"><br>
+</div>Well, I don&#39;t like to put things like this, but then biosdisk and=
+ ata<br>
+should be fixed to avoid these kind of bugs.<br>
+<div class=3D"im"></div></blockquote><div>It&#39;s more difficult then this=
+. The bugs can be in BIOS. Again I think we need a third opinion <br></div>=
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>Vladimir=
+ &#39;phcoder&#39; Serbinenko<br>
 
-2009-05-10  Robert Millan  <rmh.grub@aybabtu.com>
-
-	* util/i386/pc/grub-setup.c (setup): Restructure code flow to make
-	it easier to understand / work with.
-
-Index: util/i386/pc/grub-setup.c
-===================================================================
---- util/i386/pc/grub-setup.c	(revision 2199)
-+++ util/i386/pc/grub-setup.c	(working copy)
-@@ -310,17 +310,19 @@
- 		  dos_part, bsd_part);
- 
-   if (! dest_dev->disk->has_partitions)
-+    {
-     grub_util_warn ("Attempting to install GRUB to a partitionless disk.  This is a BAD idea.");
-+      goto unable_to_embed;
-+    }
- 
-   if (dest_dev->disk->partition)
-+    {
-     grub_util_warn ("Attempting to install GRUB to a partition instead of the MBR.  This is a BAD idea.");
-+      goto unable_to_embed;
-+    }
-   
--  /* If the destination device can have partitions and it is the MBR,
--     try to embed the core image into after the MBR.  */
--  if (dest_dev->disk->has_partitions && ! dest_dev->disk->partition)
--    {
-       /* Unlike root_dev, with dest_dev we're interested in the partition map even
--	 if dest_dev itself is a whole disk.  */
-+         if dest_dev itself is a whole disk.  */
-       auto int NESTED_FUNC_ATTR identify_partmap (grub_disk_t disk,
- 						  const grub_partition_t p);
-       int NESTED_FUNC_ATTR identify_partmap (grub_disk_t disk __attribute__ ((unused)),
-@@ -330,16 +332,22 @@
- 	  return 1;
- 	}
-       grub_partition_iterate (dest_dev->disk, identify_partmap);
--
-+      
-       grub_partition_iterate (dest_dev->disk, (strcmp (dest_partmap, "pc_partition_map") ?
- 					       find_usable_region_gpt : find_usable_region_msdos));
--      
--      if (embed_region.end != embed_region.start)
--	embedding_area_exists = 1;
--      
--      /* If there is enough space...  */
--      if ((unsigned long) core_sectors <= embed_region.end - embed_region.start)
--	{
-+  if (embed_region.end == embed_region.start)
-+    {
-+      grub_util_warn ("Embedding area is not present at all!");
-+      goto unable_to_embed;
-+    }
-+
-+  if ((unsigned long) core_sectors > embed_region.end - embed_region.start)
-+    {
-+      grub_util_warn ("Embedding area is too small for core.img.");
-+      goto unable_to_embed;
-+    }
-+
-+
- 	  grub_util_info ("will embed the core image at sector 0x%llx", embed_region.start);
- 
- 	  *install_dos_part = grub_cpu_to_le32 (dos_part);
-@@ -374,16 +382,9 @@
- 	    grub_util_error ("%s", grub_errmsg);
- 
- 	  goto finish;
--	}
--    }
-   
--  /* If we reached this point, it means we were unable to embed.  */
-+unable_to_embed:
-   
--  if (embedding_area_exists)
--    grub_util_warn ("Embedding area is too small for core.img.");
--  else
--    grub_util_warn ("Embedding area is not present at all!");
--  
-   if (must_embed)
-     grub_util_error ("Embedding is not possible, but this is required when "
- 		     "the root device is on a RAID array or LVM volume.");
-
---a8Wt8u1KmwUX3Y2C--
+--0015174c3e88ae2e5604698d6d0f--
 
 
