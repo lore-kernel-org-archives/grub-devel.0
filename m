@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4LMb-00065h-HE
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2009 16:47:41 -0400
+	id 1M4LOj-0006qq-Pl
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2009 16:49:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4LMZ-00064C-2p
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:47:39 -0400
+	id 1M4LOh-0006pT-SI
+	for grub-devel@gnu.org; Wed, 13 May 2009 16:49:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4LMU-00062M-FI
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:47:38 -0400
-Received: from [199.232.76.173] (port=56964 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4LMU-000625-8O
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:47:34 -0400
-Received: from aybabtu.com ([69.60.117.155]:51993)
+	id 1M4LOd-0006mY-E4
+	for grub-devel@gnu.org; Wed, 13 May 2009 16:49:51 -0400
+Received: from [199.232.76.173] (port=40006 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4LOd-0006mV-9s
+	for grub-devel@gnu.org; Wed, 13 May 2009 16:49:47 -0400
+Received: from aybabtu.com ([69.60.117.155]:44208)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M4LMT-0005mv-Qi
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:47:34 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M4LOc-0006Sq-LU
+	for grub-devel@gnu.org; Wed, 13 May 2009 16:49:46 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M4L83-0001S7-KJ
-	for grub-devel@gnu.org; Wed, 13 May 2009 22:32:42 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M4LAE-0001SJ-76
+	for grub-devel@gnu.org; Wed, 13 May 2009 22:34:57 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M4LMF-00039J-50
-	for grub-devel@gnu.org; Wed, 13 May 2009 22:47:19 +0200
-Date: Wed, 13 May 2009 22:47:19 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1M4LOL-00039T-TX
+	for grub-devel@gnu.org; Wed, 13 May 2009 22:49:29 +0200
+Date: Wed, 13 May 2009 22:49:29 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090513204719.GA12098@thorin>
-References: <20090413144558.GA22165@thorin> <1239637296.3549.9.camel@mj>
-	<20090413190546.GB24072@thorin> <1239664820.13208.50.camel@mj>
-	<20090502113114.GA28362@thorin> <20090502153201.GI28362@thorin>
-	<49FCDF4B.6050100@earthlink.net>
-	<20090503155359.GB21659@thorin> <20090504203021.GA6649@thorin>
-	<49FF652F.2070703@earthlink.net>
+Message-ID: <20090513204929.GB12098@thorin>
+References: <49E4C9EE.1030507@gmail.com>
+	<cone.1239744501.891500.3361.1000@toolshiner.phx1.kidfixit.com>
+	<20090502114515.GF28362@thorin>
+	<cone.1241301887.843802.17161.1000@toolshiner.phx1.kidfixit.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <49FF652F.2070703@earthlink.net>
+In-Reply-To: <cone.1241301887.843802.17161.1000@toolshiner.phx1.kidfixit.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Video mode fixes in linux loader
+Subject: Re: Kexec loading grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,30 +53,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2009 20:47:39 -0000
+X-List-Received-Date: Wed, 13 May 2009 20:49:52 -0000
 
-On Mon, May 04, 2009 at 05:59:11PM -0400, BandiPat wrote:
-> Robert Millan wrote:
->> Btw, I increased the mode list considerably (using documented modes from
->> Wikipedia).  Chances that your ultra-weird mode of choice is supported are
->> much greater now.
->>
->> There's still no fuzzy matching, though.  I'm not sure if we'd want to do
->> that at all for vga= modes, since we already do it properly in our video
->> subsystem.
->>
-> =========
-> I'll give them a look as soon as I can get something new built.  I'll  
-> have to admit, I didn't expect you guys to go to so much trouble, since  
-> the vga= will be going away anyhow.  We can all live with the "fuzzy  
-> matching" for now, until you get the new video subsystem operating  
-> properly.  Don't put a lot of time into something that won't be used  
-> much longer, as we can live with things as they are for the moment.
+On Sat, May 02, 2009 at 03:04:47PM -0700, Joey Korkames wrote:
+>> If you use 0x100000, though, the Linux loader will probably stop working.
+>
+> I'm not too worried about breaking the linux loader since kexec can load 
+> linux directly...as long as it can load some other OS's (multiboot - 
+> kexec can only multiboot Xen, *BSD)
+> or chainloader, I'll be happy.
 
-Maybe you're right :-/
-
-Hopefuly this will be less of a problem when we can set it from a variable
-using a sane interface...
+Our multiboot loader is very flexible, it can load _anywhere_, including
+its own heap, stack, code or data segments.  However, not all payloads are
+prepared to accept any load address.
 
 -- 
 Robert Millan
