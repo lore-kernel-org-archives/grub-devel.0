@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4LUX-0000mb-Ts
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2009 16:55:53 -0400
+	id 1M4Q7D-0001r9-Tw
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2009 21:52:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4LUW-0000lP-20
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:55:52 -0400
+	id 1M4Q7B-0001qy-RE
+	for grub-devel@gnu.org; Wed, 13 May 2009 21:52:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4LUR-0000jc-GH
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:55:51 -0400
-Received: from [199.232.76.173] (port=48766 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4LUR-0000jX-CJ
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:55:47 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:12690)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1M4LUQ-0008W1-Ud
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:55:47 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1M4LUQ-0003cW-B1
-	for grub-devel@gnu.org; Wed, 13 May 2009 16:55:46 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M4LG2-0001T1-Sh
-	for grub-devel@gnu.org; Wed, 13 May 2009 22:40:57 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1M4LUE-0003A9-LJ
-	for grub-devel@gnu.org; Wed, 13 May 2009 22:55:34 +0200
-Date: Wed, 13 May 2009 22:55:34 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1M4Q77-0001qK-UJ
+	for grub-devel@gnu.org; Wed, 13 May 2009 21:52:05 -0400
+Received: from [199.232.76.173] (port=38319 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4Q77-0001qH-RV
+	for grub-devel@gnu.org; Wed, 13 May 2009 21:52:01 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:28860)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M4Q77-00080H-Fy
+	for grub-devel@gnu.org; Wed, 13 May 2009 21:52:01 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 13 May 2009 21:52:00 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 03B2C34C6A
+	for <grub-devel@gnu.org>; Wed, 13 May 2009 21:52:13 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090513205534.GD12098@thorin>
-References: <d7ead6de0905090240x3fdb4729x22b78aca7604c061@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0905090240x3fdb4729x22b78aca7604c061@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+In-Reply-To: <1241883761.22837.97.camel@accesodirecto.casa>
+References: <49E3E0FB.1070907@verizon.net>
+	<1240021094.19677.29.camel@accesodirecto.casa>
+	<d7ead6de0904171936s12bf8b65h2e8dec77513eee2e@mail.gmail.com>
+	<1241308934.4290.79.camel@accesodirecto.casa>
+	<1241384352.2442.133.camel@ct>
+	<1241393832.6586.35.camel@accesodirecto.casa>
+	<1241409431.26483.33.camel@mj>
+	<1241635288.4535.6.camel@accesodirecto.casa>
+	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
+	<1241875621.22837.24.camel@accesodirecto.casa>
+	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
+	<1241883761.22837.97.camel@accesodirecto.casa>
+Content-Type: text/plain; charset="ISO-8859-1"
+Date: Wed, 13 May 2009 21:51:58 -0400
+Message-Id: <1242265918.21129.27.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] trampoline for linux on 64-bit systems
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,21 +56,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2009 20:55:52 -0000
+X-List-Received-Date: Thu, 14 May 2009 01:52:06 -0000
 
-On Sat, May 09, 2009 at 11:40:13AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Hello. On 64-bit systems the code may be loaded above 4GiB. When grub tries
-> to switch to 32-bit mode before launching linux it causes the reboot.
+On Sat, 2009-05-09 at 17:42 +0200, Javier Martín wrote:
 
-Btw, I assume the problem happens with more than 4 GiB of physical memory?
+> OK, I have a good feeling about this version of the patch. Most
+> importantly, it still works!!
 
-Does it affect the legacy loader as well?
+I have committed your patch after a cleanup.  My changes were following:
+
+grub_drivemap_int13_handler_base and grub_drivemap_int13_handler have
+been merged.
+
+grub_drivemap_int13_oldhandler points directly to the ljmp argument
+(other GRUB sources do it too, jump look for 0xea).
+
+%si is not used anymore.
+
+Tabs are used consistently in drivemap_int13h.S
+
+Many variables have been renamed.
+
+Constants have been brought to the top level and marked as such.
+
+Logic in uninstall_int13_handler() has been fixed.
+
+Some messages have been clarified.  In particularly, biosdisk is called
+osdisk now, as it's what the OS sees.  I was thinking of "payload" or
+"loadee" as more generic terms, but it can be confusing to the users.
+
+My check for drivemap with no arguments was wrong, fixed now.
+
+Added missing line ends in all outputs.
+
+Removed INT13H_REBASE and INT13H_TONEWADDR, as they were used only once.
+
+Comments have been improved.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
