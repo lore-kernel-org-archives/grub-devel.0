@@ -1,62 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4Uoc-0002IO-H7
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 02:53:14 -0400
+	id 1M4aBP-0003Dc-J5
+	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 08:37:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4Uoa-0002I3-Se
-	for grub-devel@gnu.org; Thu, 14 May 2009 02:53:12 -0400
+	id 1M4aBJ-0003C2-Lg
+	for grub-devel@gnu.org; Thu, 14 May 2009 08:37:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4Uoa-0002Hr-DZ
-	for grub-devel@gnu.org; Thu, 14 May 2009 02:53:12 -0400
-Received: from [199.232.76.173] (port=33415 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4Uoa-0002Ho-Bc
-	for grub-devel@gnu.org; Thu, 14 May 2009 02:53:12 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:45518)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1M4UoZ-0001yL-Pk
-	for grub-devel@gnu.org; Thu, 14 May 2009 02:53:11 -0400
-Received: from ey-out-1920.google.com ([74.125.78.146])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M4UoZ-0005ES-5L
-	for grub-devel@gnu.org; Thu, 14 May 2009 02:53:11 -0400
-Received: by ey-out-1920.google.com with SMTP id 13so260340eye.24
-	for <grub-devel@gnu.org>; Wed, 13 May 2009 23:53:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=FKUkrLq3IUnfaaCGLqLzJBSLmRO63KayLfPuxnF/Mtk=;
-	b=DntPOasCfvHbhImlw5Qx0/iAUYAW2KxJH6c1N/wtMgg32cQb4UlzpnZ3IgLy7NowF9
-	JzJ3DYCti/c14ddcMLFxUOZn5flQzfdm7Ji6ciK7eBk2TwteBQmYZDM56D4asZJ+5zi3
-	mDaFrbM6Gn9hRsEtWJidD4csbyWgi9N5GQK24=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=vH46XYXVONwB4ALkGO3KlZ4wuTHWGq9JW1MzncdA0rqxPMU+knI1T3kAwx3cwNlkWF
-	/tKsdzV4SfeJSOF8UJs1+JWWAgo0/ccUJoZW6rW9HlIpA7EHm3uuPVeEIXSEBvBudGDi
-	6K4u8s9iGstsvjZDqMzRTAnpsBh1kJ7ul99zo=
+	id 1M4aBD-00039c-D5
+	for grub-devel@gnu.org; Thu, 14 May 2009 08:37:00 -0400
+Received: from [199.232.76.173] (port=50214 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4aBC-00039D-B9
+	for grub-devel@gnu.org; Thu, 14 May 2009 08:36:54 -0400
+Received: from odin2.bull.net ([129.184.85.11]:38472)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <serge.noiraud@bull.net>) id 1M4aBC-0007dF-16
+	for grub-devel@gnu.org; Thu, 14 May 2009 08:36:54 -0400
+Received: from clbull.frcl.bull.fr (clbull [129.184.87.28])
+	by odin2.bull.net (Bull S.A.) with ESMTP id 6E88C182B3
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 14:34:10 +0200 (CEST)
+Received: from brehat.frna.bull.fr (brehat.frna.bull.fr [129.181.49.81])
+	by clbull.frcl.bull.fr (Bull S.A.) with ESMTP id 3AACC1866
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 14:36:47 +0200 (CEST)
+Received: from [172.23.58.1] ([129.181.49.96]) by brehat.frna.bull.fr
+	(Netscape Messaging Server 3.01)  with ESMTP id AAA4AE8
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 14:36:42 +0200
+Message-ID: <4A0C1058.3090009@bull.net>
+Date: Thu, 14 May 2009 14:36:40 +0200
+From: "Serge Noiraud" <serge.noiraud@bull.net>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090318)
 MIME-Version: 1.0
-Received: by 10.210.20.17 with SMTP id 17mr2306303ebt.38.1242283989661; Wed, 
-	13 May 2009 23:53:09 -0700 (PDT)
-In-Reply-To: <1242265918.21129.27.camel@mj>
-References: <49E3E0FB.1070907@verizon.net> <1241384352.2442.133.camel@ct>
-	<1241393832.6586.35.camel@accesodirecto.casa>
-	<1241409431.26483.33.camel@mj>
-	<1241635288.4535.6.camel@accesodirecto.casa>
-	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
-	<1241875621.22837.24.camel@accesodirecto.casa>
-	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
-	<1241883761.22837.97.camel@accesodirecto.casa>
-	<1242265918.21129.27.camel@mj>
-Date: Thu, 14 May 2009 08:53:09 +0200
-Message-ID: <d7ead6de0905132353g6cf38dc7qdc7851c71863c5f6@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: status grub2 port of grub-legasy map command
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: How to boot a USB drive from a CD ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -69,64 +45,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 May 2009 06:53:13 -0000
+X-List-Received-Date: Thu, 14 May 2009 12:37:03 -0000
 
-On Thu, May 14, 2009 at 3:51 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Sat, 2009-05-09 at 17:42 +0200, Javier Mart=EDn wrote:
->
->> OK, I have a good feeling about this version of the patch. Most
->> importantly, it still works!!
->
-> I have committed your patch after a cleanup. =A0My changes were following=
-:
->
-> grub_drivemap_int13_handler_base and grub_drivemap_int13_handler have
-> been merged.
->
-> grub_drivemap_int13_oldhandler points directly to the ljmp argument
-> (other GRUB sources do it too, jump look for 0xea).
->
-> %si is not used anymore.
->
-> Tabs are used consistently in drivemap_int13h.S
->
-> Many variables have been renamed.
->
-> Constants have been brought to the top level and marked as such.
->
-> Logic in uninstall_int13_handler() has been fixed.
->
-> Some messages have been clarified. =A0In particularly, biosdisk is called
-> osdisk now, as it's what the OS sees. =A0I was thinking of "payload" or
-> "loadee" as more generic terms, but it can be confusing to the users.
-osdisk isn't less confusing than biosdisk. I already can see the users
-doing things like
-drivemap ata1 C:
-and asking why it fails. mapfrom and mapto are much better
->
-> My check for drivemap with no arguments was wrong, fixed now.
->
-> Added missing line ends in all outputs.
->
-> Removed INT13H_REBASE and INT13H_TONEWADDR, as they were used only once.
->
-> Comments have been improved.
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hi,
 
+My problem is exactly like below :
 
+I plug a usb device on a bootable usb machine.
+The BIOS see 4 disks on the usb drive ( LUNs )
+The first one is a linux distribution.
+The second one is another linux distribution.
+The third is a XP and the fourth is Vista.
+
+When I select one of them with the F8 key at boot, it works.
+
+When I am on a machine without usb boot possibility, I would like to boot=
+ from a CD.
+
+I tried many things, but impossible to do that.
+
+For example, if I have :
+
+LUN 1 : 2008
+rootnoverify (hd1,1)
+configfile (hd1,1)/grub/menu.lst
+
+This doesn't work.
+I load menu.lst but all references in menu.lst are from hd0.
+I am on hd1, so I can't boot.
+
+If I use ( I would like to use this ) :
+
+LUN 1 : 2008 with mapping
+rootnoverify (hd1,1)
+map (hd0) (hd1)
+map (hd1) (hd0)
+chainloader +1
+
+In this case, I get : GRUB Loading stage2...
+I'm always waiting for my menu.lst
+
+So I'm looking for one solution which could be :
+really map hdx to hd0 for grub to works correctly.
+or a method to really hide hd0.
+
+Is this possible ? with grub ? with grub2 ?
+Do you have one solution ?
+
+I never saw one solution for this on google.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Serge Noiraud
+
+Linux, c'est mieux. Firefox, c'est mieux. OpenOffice, c'est mieux.
+
+D=E9veloppeur projet : http://www.gramps-project.org/
+
+
 
 
