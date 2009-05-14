@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4hzl-0000HQ-7H
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 16:57:37 -0400
+	id 1M4iGg-0000p8-4c
+	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 17:15:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4hzk-0000H6-0X
-	for grub-devel@gnu.org; Thu, 14 May 2009 16:57:36 -0400
+	id 1M4iGd-0000nt-MK
+	for grub-devel@gnu.org; Thu, 14 May 2009 17:15:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4hzi-0000GB-EG
-	for grub-devel@gnu.org; Thu, 14 May 2009 16:57:35 -0400
-Received: from [199.232.76.173] (port=41278 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4hzi-0000G8-99
-	for grub-devel@gnu.org; Thu, 14 May 2009 16:57:34 -0400
-Received: from mindfields.own-hero.net ([85.214.113.156]:39962)
+	id 1M4iGd-0000nQ-7S
+	for grub-devel@gnu.org; Thu, 14 May 2009 17:15:03 -0400
+Received: from [199.232.76.173] (port=39250 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4iGc-0000nH-Ss
+	for grub-devel@gnu.org; Thu, 14 May 2009 17:15:02 -0400
+Received: from mindfields.own-hero.net ([85.214.113.156]:57531)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <decoder@own-hero.net>) id 1M4hzh-0007En-Jj
-	for grub-devel@gnu.org; Thu, 14 May 2009 16:57:34 -0400
+	(envelope-from <decoder@own-hero.net>) id 1M4iGb-0001aq-Pm
+	for grub-devel@gnu.org; Thu, 14 May 2009 17:15:02 -0400
 Received: by mindfields.own-hero.net (Postfix, from userid 500)
-	id 4485670108; Thu, 14 May 2009 22:57:30 +0200 (CEST)
+	id D982370108; Thu, 14 May 2009 23:14:59 +0200 (CEST)
 Received: from [192.168.1.33] (051-211-018-212.ip-addr.teresto.net
 	[212.18.211.51])
-	by mindfields.own-hero.net (Postfix) with ESMTP id AD14D70081
-	for <grub-devel@gnu.org>; Thu, 14 May 2009 22:57:27 +0200 (CEST)
-Message-ID: <4A0C85C9.9060705@own-hero.net>
-Date: Thu, 14 May 2009 22:57:45 +0200
+	by mindfields.own-hero.net (Postfix) with ESMTP id 039A77008B
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 23:14:58 +0200 (CEST)
+Message-ID: <4A0C89E7.5020400@own-hero.net>
+Date: Thu, 14 May 2009 23:15:19 +0200
 From: decoder <decoder@own-hero.net>
 User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <478149E9-22E0-4BB3-BA66-EA580A330B71@mac.com>
-In-Reply-To: <478149E9-22E0-4BB3-BA66-EA580A330B71@mac.com>
+	<4A0C85C9.9060705@own-hero.net>
+In-Reply-To: <4A0C85C9.9060705@own-hero.net>
 X-Enigmail-Version: 0.95.6
 Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
-	micalg=sha1; boundary="------------ms030503040803050305070009"
-X-Hashcash: 1:22:090514:grub-devel@gnu.org::UTz2G7MjY59hxS1d:0000000000000000000
-	000000000000000000000000BPYc
+	micalg=sha1; boundary="------------ms040206060105020701060309"
+X-Hashcash: 1:22:090514:grub-devel@gnu.org::8Fa8WiCE4InjxJC2:0000000000000000000
+	0000000000000000000000001gFX
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: latest grub for xserve tests
 X-BeenThere: grub-devel@gnu.org
@@ -48,23 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 May 2009 20:57:36 -0000
+X-List-Received-Date: Thu, 14 May 2009 21:15:04 -0000
 
 This is a cryptographically signed message in MIME format.
 
---------------ms030503040803050305070009
+--------------ms040206060105020701060309
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-You need to provide more information as to what Xserve you run (Model, 
-e.g. Xserve 2,1   you see this in the system information stuff when you 
-boot the OSX cd) and how much memory you have.
+decoder wrote:
+> I've got an Xserve 2,1 to run with grub + a patch that phcoder wrote 
+> for me. I think it is in the SVN now though :)
 
-Various info can be found in this thread: 
-http://ubuntuforums.org/showthread.php?t=995704&page=60
+I have to correct this: as phcoder just told me on IRC, the patch isn't 
+in SVN yet, but I can provide you the patch: 
+http://users.own-hero.net/~decoder/xserve21.patch
 
-I've got an Xserve 2,1 to run with grub + a patch that phcoder wrote for 
-me. I think it is in the SVN now though :)
+Apply it against SVN revision 2194 then it should be working. Use a grub 
+config as described in the ubuntu thread, if it doesn't work, I can give 
+you mine as soon as I have access to it again :)
 
 
 Regards,
@@ -73,24 +76,35 @@ Regards,
 Chris
 
 
-
-Drew Rosen wrote:
-> Hi Everybody.
 >
-> Can someone give a newbie grub person some instructions / links for 
-> the latest/best grub to use in an attempt to get a linux OS running 
-> well on the Apple Xserve Server MacIntel.
 >
-> Thanks!
 >
+>
+> Drew Rosen wrote:
+>> Hi Everybody.
+>>
+>> Can someone give a newbie grub person some instructions / links for 
+>> the latest/best grub to use in an attempt to get a linux OS running 
+>> well on the Apple Xserve Server MacIntel.
+>>
+>> Thanks!
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+> ------------------------------------------------------------------------
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>   
 
 
---------------ms030503040803050305070009
+--------------ms040206060105020701060309
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -147,20 +161,20 @@ WkHcR9pZqB2rVVA2gRyzvdJeTA29+A7ff30j0KxryIAAEIq0WWfIryq4gtG03wafWKOFmYb0
 8DGCA2QwggNgAgEBMHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0
 aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1
 aW5nIENBAhB/+JKnvdBUupK5VoAjDqjFMAkGBSsOAwIaBQCgggHDMBgGCSqGSIb3DQEJAzEL
-BgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTA5MDUxNDIwNTc0NVowIwYJKoZIhvcNAQkE
-MRYEFP1x3RTxhEgSCUYToAjW4m6W0dmSMFIGCSqGSIb3DQEJDzFFMEMwCgYIKoZIhvcNAwcw
+BgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTA5MDUxNDIxMTUxOVowIwYJKoZIhvcNAQkE
+MRYEFIOVEK4m3ajZNEkeZZyiQOVA/kwFMFIGCSqGSIb3DQEJDzFFMEMwCgYIKoZIhvcNAwcw
 DgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcGBSsOAwIHMA0GCCqGSIb3DQMCAgEo
 MIGFBgkrBgEEAYI3EAQxeDB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
 c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
 SXNzdWluZyBDQQIQf/iSp73QVLqSuVaAIw6oxTCBhwYLKoZIhvcNAQkQAgsxeKB2MGIxCzAJ
 BgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYD
 VQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQQIQf/iSp73QVLqSuVaA
-Iw6oxTANBgkqhkiG9w0BAQEFAASCAQDC0H+mI1raZLd7Vs/alqylpVPvuHisPVhYuXW6C8DB
-ICKXQ54IrJRzcgqfl7Moicyn1DegfxB0Kw+aMQYj3kKIurmqN/g2ah3SwER3xD18IE2clDnf
-dJJ0tvFlfgDoZDpgTxJ5sI/SQg18rTE2uVy6wfPZa0KZ1nuQSB6LiIiDuuhoPii8IqxXrwbc
-F1qcNOp2VUpux6HzyhELXc1I9DqZewIJWvFaD/HovmGdeLm84czdNTOdtlLHAqIUOhACdf6q
-8TOrMl2EvgzqImP6zIZXbSkJds/BbVwpmDFqzrZoegI5LiHkIZTjFH5Bd3uT5WjY/romXGIh
-sy5HWNIr8jaHAAAAAAAA
---------------ms030503040803050305070009--
+Iw6oxTANBgkqhkiG9w0BAQEFAASCAQBb2GHoaYLu+v/0JmyI3UeXi9/116msz1WwQVGu16a7
+k6XmcMn8PI7Oy/veh4pg6PtH11q4Srtmw++4gtFjqYLNxsuP3PwovwB0TqF/Xlhhm44u10Op
+p9HFfSHvZr9nKjnwM5Go2I/QJtmSb3Lr4GGMOhcFUCCx9hxmqp/tbO2UYwPmtYqMxP4A8M3a
+O408DwbzzjLUult6/uHgxzjaWtZ3w1R4KSvvulg8g419wQanVZ1b/RhCfFCi/o9MlrJQteTV
+7tgkGE46YqxyR8Q+mdy0PPyewcxn+nSoh4+Mp7Ssd0McVgT9KoSlaoTHLzOhS8n3hVwNgfjq
+SKc/fhyvyFbrAAAAAAAA
+--------------ms040206060105020701060309--
 
 
