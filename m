@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4Sbn-0000aM-0u
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 00:31:51 -0400
+	id 1M4Tdt-0004MZ-8a
+	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 01:38:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4Sbl-0000a9-4w
-	for grub-devel@gnu.org; Thu, 14 May 2009 00:31:49 -0400
+	id 1M4Tdp-0004M7-Ha
+	for grub-devel@gnu.org; Thu, 14 May 2009 01:38:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4Sbk-0000Zq-HA
-	for grub-devel@gnu.org; Thu, 14 May 2009 00:31:48 -0400
-Received: from [199.232.76.173] (port=52961 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4Sbk-0000Zn-AG
-	for grub-devel@gnu.org; Thu, 14 May 2009 00:31:48 -0400
-Received: from qw-out-1920.google.com ([74.125.92.146]:25808)
+	id 1M4Tdk-0004LV-FR
+	for grub-devel@gnu.org; Thu, 14 May 2009 01:38:00 -0400
+Received: from [199.232.76.173] (port=34061 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4Tdk-0004LQ-5d
+	for grub-devel@gnu.org; Thu, 14 May 2009 01:37:56 -0400
+Received: from nougat.ucs.ed.ac.uk ([129.215.13.205]:62111)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1M4Sbj-0000lH-VF
-	for grub-devel@gnu.org; Thu, 14 May 2009 00:31:48 -0400
-Received: by qw-out-1920.google.com with SMTP id 4so758598qwk.24
-	for <grub-devel@gnu.org>; Wed, 13 May 2009 21:31:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=YNnAHG74OpTs/K1/Um3Ap435A4VNZOOp+t4pukQLPzU=;
-	b=lNjqM32FdEu+65VRNnJoyPgr3D7lEBkrE9Iqcz5uucf0WZ/KPEMcuEA8rRRgK4ZOii
-	Knrm2Dh0E6zFaebgBPqXUmfdhF0X0M7gDN7XvUs2uNg/1UOa4FTJdKV26j7XF9N867TG
-	B4cnUQ485ccCaBcewQgU6irLpLAvzTUP6GNTs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=tkHapNHTiTvkdUIboojyiSSLRnafRGEFYJxreC3QgHojYHxvkZglndH/PFeD3MtTY0
-	TIX0WRD64iiwFTkh7wtISlWp6L0jGhlxnqFEaTk4oNOmSegZsvwZ2cTECGL9odrfhBJl
-	ilaiVVt93uGnurXGRNxzinfQCpGlXyR0XEmSY=
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1M4Tdj-0007qX-KA
+	for grub-devel@gnu.org; Thu, 14 May 2009 01:37:55 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n4E5bnNS017810
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 06:37:53 +0100 (BST)
+Received: from [127.0.0.1] (jamesjarvis.resnet.ed.ac.uk [10.36.0.18])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n4E5bka4004244
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 06:37:46 +0100 (BST)
+Message-ID: <4A0BAE32.9020000@ed.ac.uk>
+Date: Thu, 14 May 2009 06:37:54 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.21 (Windows/20090302)
 MIME-Version: 1.0
-Received: by 10.220.73.9 with SMTP id o9mr2564894vcj.41.1242275506853; Wed, 13 
-	May 2009 21:31:46 -0700 (PDT)
-In-Reply-To: <4A0AE8BE.9010103@ed.ac.uk>
-References: <4A0AE8BE.9010103@ed.ac.uk>
-Date: Thu, 14 May 2009 14:31:46 +1000
-Message-ID: <48f46e890905132131j6f963fb5ifd4a0e8b4419585b@mail.gmail.com>
-From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001636284e684c9a800469d7ce36
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+References: <4A0AE8BE.9010103@ed.ac.uk>
+	<48f46e890905132131j6f963fb5ifd4a0e8b4419585b@mail.gmail.com>
+In-Reply-To: <48f46e890905132131j6f963fb5ifd4a0e8b4419585b@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: grub2 and fat efi files on latest Apples
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,166 +50,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 May 2009 04:31:49 -0000
+X-List-Received-Date: Thu, 14 May 2009 05:38:02 -0000
 
---001636284e684c9a800469d7ce36
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Good to hear it is not just me finding it useful - certainly handy for 
+portable rescue media.
 
-Hi,
+I take it there is no workaround (on Macs) for having a blessed hfsplus 
+filesystem with a blessed grub.efi - that is, on removable media 
+(usb/cd) for booting in efi mode (I know isolinux works fine in legacy 
+boot mode).
 
-Thanks for the idea, here fat grub.efi tested ok on imac8,1 (64) and
-MacBook2,1 (32), using working grub32.efi and grub64.efi with their
-preloaded modules.
+James
 
- ./fatglue.py grub2202f.efi grub2202-32.efi grub2202-64.efi
-
-compile and fatglue were all done in OSX10.5.6.
-
-Debian sid 2.6.29.1-amd64 boots for me on imac8,1 using
-
-menuentry "sid amd64 fbdev sda9" {
-fakebios
-root=hd0,9
-linux /vmlinuz root=/dev/sda9 video=efifb noefi
-initrd /initrd.img
-}
-
-
-On Thu, May 14, 2009 at 1:35 AM, James Jarvis <James.Jarvis@ed.ac.uk> wrote:
-
-> Newbie post but hopefully I will be providing some useful data rather than
-> merely questions...
+Peter Cros wrote:
+> Hi,
 >
-> I have been using the svn trunk over the last few days with some success
-> compiling 32 and 64 bit EFI grub and creating a dual architecture grub.efi
-> from the results that seems to work on hard disk on newer and older Apple
-> Intel Macs. I use the fatglue.py python script from refit to make the fat
-> grub.efi. Not sure if anyone else is doing anything similar...
+> Thanks for the idea, here fat grub.efi tested ok on imac8,1 (64) and 
+> MacBook2,1 (32), using working grub32.efi and grub64.efi with their 
+> preloaded modules.
 >
-> I have observed that fat modules don't work - need to use grub-mkimage to
-> insert all the required modules.
+>  ./fatglue.py grub2202f.efi grub2202-32.efi grub2202-64.efi
 >
-> Another interesting observation (not really grub but maybe worth comment)
-> is that using a Linux 2.6.29.2 kernel and initrd on the newer macs in efi
-> mode boot (uses framebuffer console) works up until the insertion of
-> modules. It appears that some modules do insert and other don't. The same
-> kernel and initrd booted in "legacy mode" (after a call to fakebios) boots
-> fine.
+> compile and fatglue were all done in OSX10.5.6.
 >
-> Finally, the reboot call from linux on the iMac 9,1 hangs - possibly an
-> issue with fakebios??? If the output of grub-dumpbios is any use let me
-> know...
+> Debian sid 2.6.29.1-amd64 boots for me on imac8,1 using
 >
-> Models tested (all intel)
->
-> macmini
-> iMac 4,1 requires ia32 or "fat"  grub.efi
-> iMac 8,1 requires x86_64 or "fat"  grub.efi
-> iMac 9,1 requires x86_64 or "fat"  grub.efi
->
-> James
+> menuentry "sid amd64 fbdev sda9" {
+> fakebios
+> root=hd0,9
+> linux /vmlinuz root=/dev/sda9 video=efifb noefi
+> initrd /initrd.img
+> }
 >
 >
+> On Thu, May 14, 2009 at 1:35 AM, James Jarvis <James.Jarvis@ed.ac.uk 
+> <mailto:James.Jarvis@ed.ac.uk>> wrote:
+>
+>     Newbie post but hopefully I will be providing some useful data
+>     rather than merely questions...
+>
+>     I have been using the svn trunk over the last few days with some
+>     success compiling 32 and 64 bit EFI grub and creating a dual
+>     architecture grub.efi from the results that seems to work on hard
+>     disk on newer and older Apple Intel Macs. I use the fatglue.py
+>     python script from refit to make the fat grub.efi. Not sure if
+>     anyone else is doing anything similar...
+>
+>     I have observed that fat modules don't work - need to use
+>     grub-mkimage to insert all the required modules.
+>
+>     Another interesting observation (not really grub but maybe worth
+>     comment) is that using a Linux 2.6.29.2 kernel and initrd on the
+>     newer macs in efi mode boot (uses framebuffer console) works up
+>     until the insertion of modules. It appears that some modules do
+>     insert and other don't. The same kernel and initrd booted in
+>     "legacy mode" (after a call to fakebios) boots fine.
+>
+>     Finally, the reboot call from linux on the iMac 9,1 hangs -
+>     possibly an issue with fakebios??? If the output of grub-dumpbios
+>     is any use let me know...
+>
+>     Models tested (all intel)
+>
+>     macmini
+>     iMac 4,1 requires ia32 or "fat"  grub.efi
+>     iMac 8,1 requires x86_64 or "fat"  grub.efi
+>     iMac 9,1 requires x86_64 or "fat"  grub.efi
+>
+>     James
 >
 >
 >
 >
 >
 >
-> --
-> The University of Edinburgh is a charitable body, registered in
-> Scotland, with registration number SC005336.
 >
 >
+>     -- 
+>     The University of Edinburgh is a charitable body, registered in
+>     Scotland, with registration number SC005336.
+>
+>
+>
+>     _______________________________________________
+>     Grub-devel mailing list
+>     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+>     http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+>
+> -- 
+> Cros (pxw)
+>
+>
+> ------------------------------------------------------------------------
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
+>   
 
 
 -- 
-Cros (pxw)
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
 
---001636284e684c9a800469d7ce36
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div>Hi,</div><div><br></div><div>Thanks for the idea, here fat grub.efi te=
-sted ok on imac8,1 (64) and MacBook2,1 (32), using working grub32.efi and g=
-rub64.efi with their preloaded modules.</div><div><br></div><div>=A0./fatgl=
-ue.py grub2202f.efi grub2202-32.efi grub2202-64.efi</div>
-<div><br></div><div>compile and fatglue were all done in OSX10.5.6.</div><d=
-iv><br></div><div>Debian sid 2.6.29.1-amd64 boots for me on imac8,1 using</=
-div><div><br></div><div>menuentry &quot;sid amd64 fbdev sda9&quot; {</div>
-<div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>fakeb=
-ios</div><div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	</s=
-pan>root=3Dhd0,9</div><div><span class=3D"Apple-tab-span" style=3D"white-sp=
-ace:pre">	</span>linux /vmlinuz root=3D/dev/sda9 video=3Defifb noefi</div>
-<div><span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>initr=
-d /initrd.img</div><div>}</div><div><br></div><br><div class=3D"gmail_quote=
-">On Thu, May 14, 2009 at 1:35 AM, James Jarvis <span dir=3D"ltr">&lt;<a hr=
-ef=3D"mailto:James.Jarvis@ed.ac.uk">James.Jarvis@ed.ac.uk</a>&gt;</span> wr=
-ote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex;">Newbie post but hopefully I will be providi=
-ng some useful data rather than merely questions...<br>
-<br>
-I have been using the svn trunk over the last few days with some success co=
-mpiling 32 and 64 bit EFI grub and creating a dual architecture grub.efi fr=
-om the results that seems to work on hard disk on newer and older Apple Int=
-el Macs. I use the fatglue.py python script from refit to make the fat grub=
-.efi. Not sure if anyone else is doing anything similar...<br>
-
-<br>
-I have observed that fat modules don&#39;t work - need to use grub-mkimage =
-to insert all the required modules.<br>
-<br>
-Another interesting observation (not really grub but maybe worth comment) i=
-s that using a Linux 2.6.29.2 kernel and initrd on the newer macs in efi mo=
-de boot (uses framebuffer console) works up until the insertion of modules.=
- It appears that some modules do insert and other don&#39;t. The same kerne=
-l and initrd booted in &quot;legacy mode&quot; (after a call to fakebios) b=
-oots fine.<br>
-
-<br>
-Finally, the reboot call from linux on the iMac 9,1 hangs - possibly an iss=
-ue with fakebios??? If the output of grub-dumpbios is any use let me know..=
-.<br>
-<br>
-Models tested (all intel)<br>
-<br>
-macmini<br>
-iMac 4,1 requires ia32 or &quot;fat&quot; =A0grub.efi<br>
-iMac 8,1 requires x86_64 or &quot;fat&quot; =A0grub.efi<br>
-iMac 9,1 requires x86_64 or &quot;fat&quot; =A0grub.efi<br>
-<br>
-James<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
--- <br>
-The University of Edinburgh is a charitable body, registered in<br>
-Scotland, with registration number SC005336.<br>
-<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<br><br><br>
-
---001636284e684c9a800469d7ce36--
 
 
