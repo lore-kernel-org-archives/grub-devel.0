@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4iRr-0004Jz-MT
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 17:26:39 -0400
+	id 1M4mm6-0003c0-1W
+	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 22:03:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4iRo-0004Iw-D5
-	for grub-devel@gnu.org; Thu, 14 May 2009 17:26:36 -0400
+	id 1M4mm4-0003bb-1G
+	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4iRl-0004IE-0Q
-	for grub-devel@gnu.org; Thu, 14 May 2009 17:26:36 -0400
-Received: from [199.232.76.173] (port=58164 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4iRk-0004IB-QL
-	for grub-devel@gnu.org; Thu, 14 May 2009 17:26:32 -0400
-Received: from mail-qy0-f116.google.com ([209.85.221.116]:36185)
+	id 1M4mlz-0003bI-6Z
+	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:47 -0400
+Received: from [199.232.76.173] (port=50602 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4mly-0003bE-VI
+	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:43 -0400
+Received: from fed1rmmtao103.cox.net ([68.230.241.43]:36232)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1M4iRj-0003C3-Pk
-	for grub-devel@gnu.org; Thu, 14 May 2009 17:26:32 -0400
-Received: by qyk14 with SMTP id 14so3072268qyk.14
-	for <grub-devel@gnu.org>; Thu, 14 May 2009 14:26:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=IH783hfHDvXSPQJXiRAGVAXZSMMdIRk1Nules7b9/44=;
-	b=w3AkZtCMLRTBdyccOvt4opXFI6kFMzQo7c+nWOettja7nhXO7btXfTgeQR+pGmnNkq
-	fgKqKjmVn7FfiTCDqeZAbptQG/WvUi8mUsM73YzLYai7KfJOJWy49EnfGVpOiNHwG1X6
-	jeat6G0XmJMSVtGo/ywoJ83ohCZn53pURlbQs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=T0MrIIsW9jFzvcK8K/MfHrc6brrg98l+BEM6s/TLetIlbRm2Ci04DhbDdnVM5CG9Zz
-	NLmfXEK6GV/iqHrjM7WCZjCgcP/SPN3bvDDMNHe30ybeDWhCXtZFREy4admGZ7An0oz3
-	volr1zGg2Let1XR+E9vcmpqrBrZAeDbpKLLwU=
-MIME-Version: 1.0
-Received: by 10.220.71.6 with SMTP id f6mr4344707vcj.99.1242336388100; Thu, 14 
-	May 2009 14:26:28 -0700 (PDT)
-In-Reply-To: <BD208C5A-C407-4955-881D-F0B5B611ED33@mac.com>
-References: <3497C1B2-D191-48B1-9364-1882648F0C7E@mac.com>
-	<7abf96460905141418p694b3dc9qb90ef3f2a500c0d6@mail.gmail.com>
-	<BD208C5A-C407-4955-881D-F0B5B611ED33@mac.com>
-Date: Fri, 15 May 2009 07:26:28 +1000
-Message-ID: <7abf96460905141426s3a56c238o1ac16c16968984d2@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
+	(envelope-from <joey+lists@kidfixit.com>) id 1M4mly-0005PG-Aa
+	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:42 -0400
+Received: from fed1rmimpo02.cox.net ([70.169.32.72]) by fed1rmmtao103.cox.net
+	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP
+	id <20090515020329.VMUJ2915.fed1rmmtao103.cox.net@fed1rmimpo02.cox.net>
+	for <grub-devel@gnu.org>; Thu, 14 May 2009 22:03:29 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo02.cox.net with bizsmtp
+	id re3V1b0081Wz6ty04e3VDU; Thu, 14 May 2009 22:03:29 -0400
+X-Authority-Analysis: v=1.0 c=1 a=_9h49IHzQGQA:10 a=5tMPAm-dHYkA:10
+	a=Vt2AcnKqAAAA:8 a=mDV3o1hIAAAA:8 a=F8hYwJOlAAAA:8 a=up-X0YpDAAAA:8
+	a=gJCwXocM_CQoSy_D2TkA:9 a=8J6vxqm8uKx_OGrG78xTwN9q_mUA:4
+	a=ii61gXl28gQA:10
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 45B0380824E1
+	for <grub-devel@gnu.org>; Fri, 15 May 2009 02:03:24 +0000 (UTC)
+References: <7abf96460905100214p5fcfee46i26fe7e7dcfc1b306@mail.gmail.com>
+Message-ID: <cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Xserve specs
+Date: Thu, 14 May 2009 19:03:23 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: [REQUEST]: GRUB2 - As replacement for the Windows BootLoader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,143 +55,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 May 2009 21:26:36 -0000
+X-List-Received-Date: Fri, 15 May 2009 02:03:48 -0000
 
-Indeed I have...
+Chip Panarchy writes:
 
-Sorry guys, back on topic now.
+> If not, can we please work on a [PATCH] for GRUB2 to add support for
+> the Windows kernel?
 
-On Fri, May 15, 2009 at 7:20 AM, Drew Rosen <drewsta@mac.com> wrote:
->
-> I think you've been swindled by Apple's marketing prowess...
->
->
->
->
-> On May 14, 2009, at 2:18 PM, Chip Panarchy wrote:
->
->> That's it?
->>
->> I though that the Xserve's were meant to be really powerful...
->>
->> On Fri, May 15, 2009 at 7:17 AM, Drew Rosen <drewsta@mac.com> wrote:
->>>
->>> Hi Guys.
->>> Here's our machines... Let us know if you have any more
->>> recommendations...
->>> THANK U.
->>>
->>>
->>> Hardware Overview:
->>> =A0Model Name: Xserve
->>> =A0Model Identifier: Xserve1,1
->>> =A0Processor Name: Dual-Core Intel Xeon
->>> =A0Processor Speed: 2.66 GHz
->>> =A0Number Of Processors: 2
->>> =A0Total Number Of Cores: 4
->>> =A0L2 Cache (per processor): 4 MB
->>> =A0Memory: 4 GB
->>> =A0Bus Speed: 1.33 GHz
->>> =A0Boot ROM Version: XS11.0080.B00
->>> =A0SMC Version: 1.11f5
->>> =A0LOM Revision: 1.2.1
->>> =A0Serial Number: G8652097V2Q
->>>
->>> Begin forwarded message:
->>>
->>> From: decoder <decoder@own-hero.net>
->>> Date: May 14, 2009 2:15:19 PM PDT
->>> To: The development of GRUB 2 <grub-devel@gnu.org>
->>> Subject: Re: latest grub for xserve tests
->>> Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
->>> decoder wrote:
->>>
->>> I've got an Xserve 2,1 to run with grub + a patch that phcoder wrote fo=
-r
->>> me.
->>> I think it is in the SVN now though :)
->>>
->>> I have to correct this: as phcoder just told me on IRC, the patch isn't
->>> in
->>> SVN yet, but I can provide you the patch:
->>> http://users.own-hero.net/~decoder/xserve21.patch
->>>
->>> Apply it against SVN revision 2194 then it should be working. Use a gru=
-b
->>> config as described in the ubuntu thread, if it doesn't work, I can giv=
-e
->>> you
->>> mine as soon as I have access to it again :)
->>>
->>>
->>> Regards,
->>>
->>>
->>> Chris
->>>
->>>
->>>
->>>
->>>
->>>
->>> Drew Rosen wrote:
->>>
->>> Hi Everybody.
->>>
->>> Can someone give a newbie grub person some instructions / links for the
->>> latest/best grub to use in an attempt to get a linux OS running well on
->>> the
->>> Apple Xserve Server MacIntel.
->>>
->>> Thanks!
->>>
->>>
->>> _______________________________________________
->>>
->>> Grub-devel mailing list
->>>
->>> Grub-devel@gnu.org
->>>
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>> -----------------------------------------------------------------------=
--
->>>
->>> _______________________________________________
->>>
->>> Grub-devel mailing list
->>>
->>> Grub-devel@gnu.org
->>>
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Does this work?
+
+   insmod ntfs
+   set root=(hd0,1)
+   chainloader bootmgr
+
+I don't have Vista/2008 so I can't test . . .
+
+Perhaps bean's "loadbin" could be extended to support wrapping bootmgr: 
+http://www.mail-archive.com/grub-devel@gnu.org/msg03902.html
+http://svn.gna.org/viewcvs/grubutil/
+
+P.S: You might get more interest from the ReactOS crew (but NT5, not NT6, is 
+their target right now) 
+http://svn.reactos.org/svn/reactos/trunk/reactos/boot/freeldr/
+
+-joey
 
 
