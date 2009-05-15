@@ -1,47 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4mm6-0003c0-1W
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2009 22:03:50 -0400
+	id 1M4vLn-0003IC-Ah
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 07:13:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4mm4-0003bb-1G
-	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:48 -0400
+	id 1M4vLk-0003HU-Vo
+	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4mlz-0003bI-6Z
-	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:47 -0400
-Received: from [199.232.76.173] (port=50602 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4mly-0003bE-VI
-	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:43 -0400
-Received: from fed1rmmtao103.cox.net ([68.230.241.43]:36232)
+	id 1M4vLf-0003Fg-Jp
+	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:11 -0400
+Received: from [199.232.76.173] (port=42827 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M4vLf-0003Fd-Cn
+	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:07 -0400
+Received: from mail-qy0-f116.google.com ([209.85.221.116]:59952)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <joey+lists@kidfixit.com>) id 1M4mly-0005PG-Aa
-	for grub-devel@gnu.org; Thu, 14 May 2009 22:03:42 -0400
-Received: from fed1rmimpo02.cox.net ([70.169.32.72]) by fed1rmmtao103.cox.net
-	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP
-	id <20090515020329.VMUJ2915.fed1rmmtao103.cox.net@fed1rmimpo02.cox.net>
-	for <grub-devel@gnu.org>; Thu, 14 May 2009 22:03:29 -0400
-Received: from mail.phx1.kidfixit.com ([70.176.72.70])
-	by fed1rmimpo02.cox.net with bizsmtp
-	id re3V1b0081Wz6ty04e3VDU; Thu, 14 May 2009 22:03:29 -0400
-X-Authority-Analysis: v=1.0 c=1 a=_9h49IHzQGQA:10 a=5tMPAm-dHYkA:10
-	a=Vt2AcnKqAAAA:8 a=mDV3o1hIAAAA:8 a=F8hYwJOlAAAA:8 a=up-X0YpDAAAA:8
-	a=gJCwXocM_CQoSy_D2TkA:9 a=8J6vxqm8uKx_OGrG78xTwN9q_mUA:4
-	a=ii61gXl28gQA:10
-X-CM-Score: 0.00
-Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
-	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 45B0380824E1
-	for <grub-devel@gnu.org>; Fri, 15 May 2009 02:03:24 +0000 (UTC)
+	(envelope-from <forumanarchy@gmail.com>) id 1M4vLf-0002ZZ-3L
+	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:07 -0400
+Received: by qyk14 with SMTP id 14so3575596qyk.14
+	for <grub-devel@gnu.org>; Fri, 15 May 2009 04:13:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=EbH425EWQxiUEWFs0yuk6zV0vC/Rof5Lh1Mi8dGrIz8=;
+	b=Os4AyVlfGAuFYbgHT3IJPxoY7T8VjOFaIOPFIr7+3KTppFu89Y3tV8njdpLY3uqFzv
+	HBHkUxewWXASNYvq1a9aE5YPm4T9m/uFZpC2LP5Mivz1VOEK7NynhpQIE9+rTXLb4pB4
+	MZBol9WiB5JJ0+kRvfX6435a2opopZvFTaPIM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=wH7/XnUpPcDt6/cT20A9s1mcDT2ZTRxjuSE5XYWmJK8I4Y/7Uhx9iDxAwo+EJy0A19
+	3cgAlUQxL/3+2dyJJfopEX/SgQ1w29KUAnTxWftmeuSKKg46bAXMumugndWHmAzSA7Fn
+	jvL0PKTz2CboOyTL1MLGqTGRYmasgbImqkrvc=
+MIME-Version: 1.0
+Received: by 10.220.46.142 with SMTP id j14mr4351697vcf.96.1242385986363; Fri, 
+	15 May 2009 04:13:06 -0700 (PDT)
+In-Reply-To: <cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
 References: <7abf96460905100214p5fcfee46i26fe7e7dcfc1b306@mail.gmail.com>
-Message-ID: <cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
-X-Mailer: http://www.courier-mta.org/cone/
-From: Joey Korkames <joey+lists@kidfixit.com>
+	<cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
+Date: Fri, 15 May 2009 21:13:06 +1000
+Message-ID: <7abf96460905150413i6bbca3dfq9f4b728c5c1d41f9@mail.gmail.com>
+From: Chip Panarchy <forumanarchy@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 14 May 2009 19:03:23 -0700
-Mime-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="US-ASCII"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [REQUEST]: GRUB2 - As replacement for the Windows BootLoader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,29 +56,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2009 02:03:48 -0000
+X-List-Received-Date: Fri, 15 May 2009 11:13:13 -0000
 
-Chip Panarchy writes:
+Thanks
 
-> If not, can we please work on a [PATCH] for GRUB2 to add support for
-> the Windows kernel?
+Tomorrow, when I boot into Linux, I'll add that line to my menu.lst.
+Then I'll tell you if it works or not.
 
-Does this work?
+I was already suggested to request on ReactOS, so I did;
+http://www.reactos.org/forum/viewtopic.php?t=3D6889
 
-   insmod ntfs
-   set root=(hd0,1)
-   chainloader bootmgr
+Thanks again for replying, if there's any more advice you'd like to
+give, I'd appreciate it.
 
-I don't have Vista/2008 so I can't test . . .
+Thanks in advance,
 
-Perhaps bean's "loadbin" could be extended to support wrapping bootmgr: 
-http://www.mail-archive.com/grub-devel@gnu.org/msg03902.html
-http://svn.gna.org/viewcvs/grubutil/
+Panarchy
 
-P.S: You might get more interest from the ReactOS crew (but NT5, not NT6, is 
-their target right now) 
-http://svn.reactos.org/svn/reactos/trunk/reactos/boot/freeldr/
-
--joey
+On Fri, May 15, 2009 at 12:03 PM, Joey Korkames <joey+lists@kidfixit.com> w=
+rote:
+> Chip Panarchy writes:
+>
+>> If not, can we please work on a [PATCH] for GRUB2 to add support for
+>> the Windows kernel?
+>
+> Does this work?
+>
+> =A0insmod ntfs
+> =A0set root=3D(hd0,1)
+> =A0chainloader bootmgr
+>
+> I don't have Vista/2008 so I can't test . . .
+>
+> Perhaps bean's "loadbin" could be extended to support wrapping bootmgr:
+> http://www.mail-archive.com/grub-devel@gnu.org/msg03902.html
+> http://svn.gna.org/viewcvs/grubutil/
+>
+> P.S: You might get more interest from the ReactOS crew (but NT5, not NT6,=
+ is
+> their target right now)
+> http://svn.reactos.org/svn/reactos/trunk/reactos/boot/freeldr/
+>
+> -joey
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
