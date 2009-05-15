@@ -1,40 +1,63 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M53RL-0007J6-0t
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 15:51:31 -0400
+	id 1M56Aq-0006ej-88
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 18:46:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M53RJ-0007Id-K6
-	for grub-devel@gnu.org; Fri, 15 May 2009 15:51:29 -0400
+	id 1M56Ao-0006dm-Jo
+	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M53RF-0007HY-5Y
-	for grub-devel@gnu.org; Fri, 15 May 2009 15:51:29 -0400
-Received: from [199.232.76.173] (port=50649 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M53RF-0007HQ-2U
-	for grub-devel@gnu.org; Fri, 15 May 2009 15:51:25 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:35425)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M53RE-0005sg-EY
-	for grub-devel@gnu.org; Fri, 15 May 2009 15:51:24 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 15 May 2009 15:51:23 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id C686F34C6D
-	for <grub-devel@gnu.org>; Fri, 15 May 2009 15:51:52 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1M56Aj-0006bl-8s
+	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:37 -0400
+Received: from [199.232.76.173] (port=35944 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M56Aj-0006bi-2Y
+	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:33 -0400
+Received: from mail-ew0-f210.google.com ([209.85.219.210]:56932)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1M56Ai-0007nA-GB
+	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:32 -0400
+Received: by ewy6 with SMTP id 6so2912129ewy.42
+	for <grub-devel@gnu.org>; Fri, 15 May 2009 15:46:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=myeuL1viHvq72MQTgby4tSEYXEMycPvPeqFuQ+izU+o=;
+	b=ccJ9JFywBKpTrac2eddcB6EbDPsSMN48D8WvpI6D0s9flBcmWuf9XIfPN7C5vokb7E
+	tLPdY5MwO1RlaiWV0joRF26HFVVOCcpKF+zYw0OzH6eDg52O0rHYw/WT0pJI9g5lOIls
+	nIqWbOpzCErj5jg5af+/jBT0/tQ0tVXCLdnlc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=Bd9YkCGdZ7ZKsNhGE4Te3XtwtA5sJdASojdklF2d9772b+iUzkVkkpkU/VzOsenBx5
+	4IjZiJ8QGtQXCKZBo5NgvdkjQNqN3vNWBo3+vMuMxdkRvpbSsHQY3KoeEi6vEB73ZWol
+	NaGgbu93kso2D1hjWi8ypqZg9UQ+wzMNEmzZE=
+Received: by 10.210.128.10 with SMTP id a10mr4676645ebd.45.1242427590700;
+	Fri, 15 May 2009 15:46:30 -0700 (PDT)
+Received: from ?192.168.1.104? (213.37.226.100.dyn.user.ono.com
+	[213.37.226.100])
+	by mx.google.com with ESMTPS id 7sm2341810eyg.47.2009.05.15.15.46.28
+	(version=SSLv3 cipher=RC4-MD5); Fri, 15 May 2009 15:46:28 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A0DC0AD.4080003@t-online.de>
-References: <E1M4yhN-0000p7-5G@cvs.savannah.gnu.org>
-	<4A0DC0AD.4080003@t-online.de>
-Content-Type: text/plain
-Date: Fri, 15 May 2009 15:50:49 -0400
-Message-Id: <1242417049.15548.22.camel@mj>
+In-Reply-To: <d7ead6de0905141138i7ffa86d0ja6de460803ce79ff@mail.gmail.com>
+References: <49E3E0FB.1070907@verizon.net>
+	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
+	<1241875621.22837.24.camel@accesodirecto.casa>
+	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
+	<1241883761.22837.97.camel@accesodirecto.casa>
+	<1242265918.21129.27.camel@mj>
+	<d7ead6de0905132349g3fcee9e1ja0e432e6a7be5252@mail.gmail.com>
+	<1242309828.12546.15.camel@mj>
+	<d7ead6de0905140801k6e2b1715yd7c3b6a3cfa93217@mail.gmail.com>
+	<1242325022.6056.7.camel@mj>
+	<d7ead6de0905141138i7ffa86d0ja6de460803ce79ff@mail.gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-dd7SjL/47tlZVprWYv4k"
+Date: Sat, 16 May 2009 00:46:27 +0200
+Message-Id: <1242427587.4281.6.camel@accesodirecto.casa>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [2216] Remove incorrect comment that the code must be position
- independent.
+X-Mailer: Evolution 2.26.1 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,42 +70,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2009 19:51:29 -0000
+X-List-Received-Date: Fri, 15 May 2009 22:46:38 -0000
 
-On Fri, 2009-05-15 at 21:21 +0200, Christian Franke wrote:
-> Pavel Roskin wrote:
-> > Revision: 2216
-> >           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=2216
-> > Author:   proski
-> > Date:     2009-05-15 14:47:44 +0000 (Fri, 15 May 2009)
-> > Log Message:
-> > -----------
-> > Remove incorrect comment that the code must be position independent.
+
+--=-dd7SjL/47tlZVprWYv4k
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+El jue, 14-05-2009 a las 20:38 +0200, Vladimir 'phcoder' Serbinenko
+escribi=C3=B3:
+> >> > I'm fine with the change from "const void" to "const char", but we n=
+eed
+> >> > to remove a preceding comment about void labels.
+> >> It's not that I'm opposed to void in principle. Just using the same
+> >> constructions to do the same things in different files makes code
+> >> easier to learn and port
 > >
-> > Modified Paths:
-> > --------------
-> >     trunk/grub2/commands/i386/pc/drivemap_int13h.S
-> >
-> >   
-> 
-> Function drivemap.c:install_int13_handler() copies the 
-> grub_drivemap_handler code to some low memory allocated by 
-> grub_mmap_malign_and_register(). No relocation is done. IMO the code 
-> must be position independent.
+> > I wonder if we can go the other way and use void for all labels without
+> > storage.  Indeed, it's too easy to misuse a char variable by forgetting
+> > the ampersand before it.
+> If you define it as char [] (as done everywhere in grub2), not char,
+> you need no ampersand.
+Indeed, but I think you are creating a tempest in a teapot. Your
+proposal only "saves" the ampersand in the code, while using "void" (or
+better, some grub_asmlabel_t typedef'ed to "void" with a comment
+explaining why) requires the ampersand - which is not illogic, since you
+are taking the address of the label - but protects against accidental
+modifications or the surprise factor of "why is mymod_interrupthandler a
+char array?".
 
-Only the segment is variable, but the offset is always 0.  Otherwise,
-this would be wrong:
+PS "for the audience": Sorry for being away from the list the days the
+patch was finally committed. I'm a bit tied up right now with finals
+preparation.
 
-movw    $INT13H_OFFSET(EXT_C(grub_drivemap_mapstart)), %bx
+--=20
+-- Lazy, Oblivious, Recurrent Disaster -- Habbit
 
-We would need to get the instruction pointer and add the necessary
-offset to it, either in the handler or at the install time.
+--=-dd7SjL/47tlZVprWYv4k
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esto es una parte de mensaje firmado digitalmente
 
-Thanks for fixing the Cygwin problem!  And by the way, it's a good thing
-to know that somebody is looking at the commits!
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
 
--- 
-Regards,
-Pavel Roskin
+iQIcBAABAgAGBQJKDfC9AAoJEKSl+Fbdeo72o90QAIROjJVaKLHyrzgZSy1soRh9
+z9Z+hZ+liaoWPHXLEmzi3feVJyLMv3R9MYtyrrNuZZKHPNJIylmXRfmIXPLRDoYh
+9N5CoCNzot0z6Ljcgrvf7Ell0a/kqMwwfSPmSBwkRvtw+YPruy+0qoLPNMZXg42d
+rDhNO1ZRruS3AY+qnFPe/7/1RnAUPrvlD6it+8pHch7vnybSxR7rI5as5yxsvwe9
+C/fwDxz0F6V4q47OMvvKsOjp6ktFe5LzFKM/e17r8+axaj2TXYIGAd+rFD/IefrZ
+CcN/EaYQgoUcDaHdVS5LlXOLucsaSdFxZfebOVGdxgB2rsOH8ak2M+tp+jqsfo/m
+NyH9Hzs+bGnDI164EwO0fMJGv9VVgGZvYwmXh+B2PXHLyozbZfxUti1MUyBpmH1m
+ngM+r7qcbe3296JAQz/e/UzmV/P05M6h+4+QnR+U5mCB7v9jkqp82JRF2ndUIVoZ
+munlrEoJ0KTB+YdiHNzfpndFgjBpGLX5L32qlcEG3frAiJnDg6pTeL2H8PwujvYT
+Z9V/3HhTGKwVc6X+0IlDI4Yw1H4iBjN8wyISoqx8uwqSvNoxifs8RLsKbW20FcTJ
+zIc4QliA1ItKI+7y+0UTEpWSXxfgy3jLgxIqQ/nj57FhX0a4VEshIjDBgBEOAqiM
+8HDJGz9vzIZx/d3vXMzA
+=ULsI
+-----END PGP SIGNATURE-----
+
+--=-dd7SjL/47tlZVprWYv4k--
+
 
 
