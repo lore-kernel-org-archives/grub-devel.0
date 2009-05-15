@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M4vLn-0003IC-Ah
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 07:13:15 -0400
+	id 1M52yL-00054A-64
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 15:21:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M4vLk-0003HU-Vo
-	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:13 -0400
+	id 1M52yJ-000545-3h
+	for grub-devel@gnu.org; Fri, 15 May 2009 15:21:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M4vLf-0003Fg-Jp
-	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:11 -0400
-Received: from [199.232.76.173] (port=42827 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M4vLf-0003Fd-Cn
-	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:07 -0400
-Received: from mail-qy0-f116.google.com ([209.85.221.116]:59952)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <forumanarchy@gmail.com>) id 1M4vLf-0002ZZ-3L
-	for grub-devel@gnu.org; Fri, 15 May 2009 07:13:07 -0400
-Received: by qyk14 with SMTP id 14so3575596qyk.14
-	for <grub-devel@gnu.org>; Fri, 15 May 2009 04:13:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=EbH425EWQxiUEWFs0yuk6zV0vC/Rof5Lh1Mi8dGrIz8=;
-	b=Os4AyVlfGAuFYbgHT3IJPxoY7T8VjOFaIOPFIr7+3KTppFu89Y3tV8njdpLY3uqFzv
-	HBHkUxewWXASNYvq1a9aE5YPm4T9m/uFZpC2LP5Mivz1VOEK7NynhpQIE9+rTXLb4pB4
-	MZBol9WiB5JJ0+kRvfX6435a2opopZvFTaPIM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=wH7/XnUpPcDt6/cT20A9s1mcDT2ZTRxjuSE5XYWmJK8I4Y/7Uhx9iDxAwo+EJy0A19
-	3cgAlUQxL/3+2dyJJfopEX/SgQ1w29KUAnTxWftmeuSKKg46bAXMumugndWHmAzSA7Fn
-	jvL0PKTz2CboOyTL1MLGqTGRYmasgbImqkrvc=
+	id 1M52yD-00053t-MO
+	for grub-devel@gnu.org; Fri, 15 May 2009 15:21:29 -0400
+Received: from [199.232.76.173] (port=35324 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M52yD-00053q-G5
+	for grub-devel@gnu.org; Fri, 15 May 2009 15:21:25 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:34774)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <Christian.Franke@t-online.de>)
+	id 1M52yD-0007tS-2M
+	for grub-devel@gnu.org; Fri, 15 May 2009 15:21:25 -0400
+Received: from mailout03.t-online.de ([194.25.134.81])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1M52yB-00082S-3G
+	for grub-devel@gnu.org; Fri, 15 May 2009 15:21:23 -0400
+Received: from fwd10.aul.t-online.de by mailout03.sul.t-online.de with smtp 
+	id 1M52y7-00055r-05; Fri, 15 May 2009 21:21:19 +0200
+Received: from [10.3.2.2]
+	(bRLGNZZDZh-LEq0pQXTLMUE2XYZETfRwyFrLM8gqsk4eR4aZ9EdmXqxxO28FBG2QL4@[217.235.199.107])
+	by fwd10.aul.t-online.de
+	with esmtp id 1M52y4-218cvA0; Fri, 15 May 2009 21:21:16 +0200
+Message-ID: <4A0DC0AD.4080003@t-online.de>
+Date: Fri, 15 May 2009 21:21:17 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
 MIME-Version: 1.0
-Received: by 10.220.46.142 with SMTP id j14mr4351697vcf.96.1242385986363; Fri, 
-	15 May 2009 04:13:06 -0700 (PDT)
-In-Reply-To: <cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
-References: <7abf96460905100214p5fcfee46i26fe7e7dcfc1b306@mail.gmail.com>
-	<cone.1242353003.622559.26809.1000@toolshiner.phx1.kidfixit.com>
-Date: Fri, 15 May 2009 21:13:06 +1000
-Message-ID: <7abf96460905150413i6bbca3dfq9f4b728c5c1d41f9@mail.gmail.com>
-From: Chip Panarchy <forumanarchy@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [REQUEST]: GRUB2 - As replacement for the Windows BootLoader
+To: grub-devel@gnu.org
+References: <E1M4yhN-0000p7-5G@cvs.savannah.gnu.org>
+In-Reply-To: <E1M4yhN-0000p7-5G@cvs.savannah.gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: bRLGNZZDZh-LEq0pQXTLMUE2XYZETfRwyFrLM8gqsk4eR4aZ9EdmXqxxO28FBG2QL4
+X-TOI-MSGID: 88f3f9da-236b-44f4-9891-4fd2596dc42c
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [2216] Remove incorrect comment that the code must be position
+ independent.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,54 +55,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2009 11:13:13 -0000
+X-List-Received-Date: Fri, 15 May 2009 19:21:31 -0000
 
-Thanks
+Pavel Roskin wrote:
+> Revision: 2216
+>           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=2216
+> Author:   proski
+> Date:     2009-05-15 14:47:44 +0000 (Fri, 15 May 2009)
+> Log Message:
+> -----------
+> Remove incorrect comment that the code must be position independent.
+>
+> Modified Paths:
+> --------------
+>     trunk/grub2/commands/i386/pc/drivemap_int13h.S
+>
+>   
 
-Tomorrow, when I boot into Linux, I'll add that line to my menu.lst.
-Then I'll tell you if it works or not.
+Function drivemap.c:install_int13_handler() copies the 
+grub_drivemap_handler code to some low memory allocated by 
+grub_mmap_malign_and_register(). No relocation is done. IMO the code 
+must be position independent.
 
-I was already suggested to request on ReactOS, so I did;
-http://www.reactos.org/forum/viewtopic.php?t=3D6889
+-- 
+Christian Franke
 
-Thanks again for replying, if there's any more advice you'd like to
-give, I'd appreciate it.
-
-Thanks in advance,
-
-Panarchy
-
-On Fri, May 15, 2009 at 12:03 PM, Joey Korkames <joey+lists@kidfixit.com> w=
-rote:
-> Chip Panarchy writes:
->
->> If not, can we please work on a [PATCH] for GRUB2 to add support for
->> the Windows kernel?
->
-> Does this work?
->
-> =A0insmod ntfs
-> =A0set root=3D(hd0,1)
-> =A0chainloader bootmgr
->
-> I don't have Vista/2008 so I can't test . . .
->
-> Perhaps bean's "loadbin" could be extended to support wrapping bootmgr:
-> http://www.mail-archive.com/grub-devel@gnu.org/msg03902.html
-> http://svn.gna.org/viewcvs/grubutil/
->
-> P.S: You might get more interest from the ReactOS crew (but NT5, not NT6,=
- is
-> their target right now)
-> http://svn.reactos.org/svn/reactos/trunk/reactos/boot/freeldr/
->
-> -joey
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
 
 
