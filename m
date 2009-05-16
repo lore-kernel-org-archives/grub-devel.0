@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M5M6S-0006ME-DI
-	for mharc-grub-devel@gnu.org; Sat, 16 May 2009 11:47:12 -0400
+	id 1M5MfV-0003YJ-5f
+	for mharc-grub-devel@gnu.org; Sat, 16 May 2009 12:23:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M5M6R-0006Lk-8j
-	for grub-devel@gnu.org; Sat, 16 May 2009 11:47:11 -0400
+	id 1M5MfS-0003We-Rd
+	for grub-devel@gnu.org; Sat, 16 May 2009 12:23:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M5M6M-0006J6-K3
-	for grub-devel@gnu.org; Sat, 16 May 2009 11:47:10 -0400
-Received: from [199.232.76.173] (port=41302 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M5M6M-0006J3-Fy
-	for grub-devel@gnu.org; Sat, 16 May 2009 11:47:06 -0400
-Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67]:37114)
+	id 1M5MfO-0003Vo-Cs
+	for grub-devel@gnu.org; Sat, 16 May 2009 12:23:22 -0400
+Received: from [199.232.76.173] (port=56125 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M5MfO-0003Vl-6y
+	for grub-devel@gnu.org; Sat, 16 May 2009 12:23:18 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:50597)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1M5M6M-0007Yw-6z
-	for grub-devel@gnu.org; Sat, 16 May 2009 11:47:06 -0400
-Received: from [24.148.247.152] (helo=[192.168.0.199])
-	by elasmtp-scoter.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1M5M6L-0005Eg-D3
-	for grub-devel@gnu.org; Sat, 16 May 2009 11:47:05 -0400
-Message-ID: <4A0EE0E9.2070702@earthlink.net>
-Date: Sat, 16 May 2009 11:51:05 -0400
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
-MIME-Version: 1.0
-To: Grub2 Development <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	(envelope-from <fzielcke@z-51.de>) id 1M5MfN-0002ij-Lw
+	for grub-devel@gnu.org; Sat, 16 May 2009 12:23:18 -0400
+Received: from [85.180.37.101] (e180037101.adsl.alicedsl.de [85.180.37.101])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1M5MfM1oF2-000jjq; Sat, 16 May 2009 18:23:16 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain
+Date: Sat, 16 May 2009 18:23:15 +0200
+Message-Id: <1242490995.3701.3.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1.1 
 Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48e0f8550e2784039b103f70744d19898186936b69e59fefa2350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.152
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Is this bad?  :-)
+X-Provags-ID: V01U2FsdGVkX18+jCOtJZ81n8F6UPu5rf6yrngf/lEWX6COjfr
+	ScENoV81vcxTMCocuYYAJGdzAh3TN2O4IAXhg/VIRC6kIklh59
+	bDvZLg/070LG+2bYFzRzw==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: can't compile r220 because of setjmp.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,19 +43,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 May 2009 15:47:11 -0000
+X-List-Received-Date: Sat, 16 May 2009 16:23:23 -0000
 
-Just built svn2220 to try, but it seems there might be a problem.  Can 
-you guys enlighten or confirm?  Here is the resulting error when running 
-grub-install.
+Hi list,
 
-# grub-install /dev/sda
-/usr/sbin/grub-install:  line 307:  679 Segmentation fault  $grub_setup 
-${setup_verbose} ${setup_force} --directory=${grubdir} 
---device-map=${device_map} ${install_device}
+r2220 on amd64 fails for me with:
 
-This happened between svn2141 & svn2220
-Thanks,
-Pat
+cc -Ilib/i386 -I/tmp/buildd/grub2-1.96+20090516/lib/i386 -I. -I./include -I/tmp/buildd/grub2-1.96+20090516/include -Wall -W -DASM_FILE=1   -MD -c -o setjmp_mod-lib_i386_setjmp.o /tmp/buildd/grub2-1.96+20090516/lib/i386/setjmp.S
+setjmp.S: Assembler messages:
+setjmp.S:33: Error: suffix or operands invalid for `pop'
+setjmp.S:37: Error: suffix or operands invalid for `jmp'
+setjmp.S:55: Error: suffix or operands invalid for `jmp'
+
+Both with binutils from Debian sid and experimental
+GNU assembler version 2.19.1 (x86_64-linux-gnu) using BFD version (GNU Binutils for Debian) 2.19.1
+GNU assembler version 2.19.51 (x86_64-linux-gnu) using BFD version (GNU Binutils for Debian) 2.19.51.20090508
+
+I don't know any ASM at all so I can't fix this.
+--
+Felix Zielcke
+
 
 
