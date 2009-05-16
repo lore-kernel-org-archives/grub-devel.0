@@ -1,63 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M56Aq-0006ej-88
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2009 18:46:40 -0400
+	id 1M5FMU-0003Gv-69
+	for mharc-grub-devel@gnu.org; Sat, 16 May 2009 04:35:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M56Ao-0006dm-Jo
-	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:38 -0400
+	id 1M5FMS-0003Go-Mb
+	for grub-devel@gnu.org; Sat, 16 May 2009 04:35:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M56Aj-0006bl-8s
-	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:37 -0400
-Received: from [199.232.76.173] (port=35944 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M56Aj-0006bi-2Y
-	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:33 -0400
-Received: from mail-ew0-f210.google.com ([209.85.219.210]:56932)
+	id 1M5FMQ-0003GV-V1
+	for grub-devel@gnu.org; Sat, 16 May 2009 04:35:16 -0400
+Received: from [199.232.76.173] (port=49109 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M5FMQ-0003GS-IN
+	for grub-devel@gnu.org; Sat, 16 May 2009 04:35:14 -0400
+Received: from ey-out-1920.google.com ([74.125.78.148]:17361)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1M56Ai-0007nA-GB
-	for grub-devel@gnu.org; Fri, 15 May 2009 18:46:32 -0400
-Received: by ewy6 with SMTP id 6so2912129ewy.42
-	for <grub-devel@gnu.org>; Fri, 15 May 2009 15:46:31 -0700 (PDT)
+	(envelope-from <usercheg@gmail.com>) id 1M5FMP-00030V-GS
+	for grub-devel@gnu.org; Sat, 16 May 2009 04:35:13 -0400
+Received: by ey-out-1920.google.com with SMTP id 13so553772eye.24
+	for <grub-devel@gnu.org>; Sat, 16 May 2009 01:35:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=myeuL1viHvq72MQTgby4tSEYXEMycPvPeqFuQ+izU+o=;
-	b=ccJ9JFywBKpTrac2eddcB6EbDPsSMN48D8WvpI6D0s9flBcmWuf9XIfPN7C5vokb7E
-	tLPdY5MwO1RlaiWV0joRF26HFVVOCcpKF+zYw0OzH6eDg52O0rHYw/WT0pJI9g5lOIls
-	nIqWbOpzCErj5jg5af+/jBT0/tQ0tVXCLdnlc=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=kBcqCzyK7qb0kI+49v9cYmS9xhqKWWEnzGsBzwOE+zY=;
+	b=P0Gt3/tiz1NB8uc+Cdf+M/Js8sZ1Dn18nVZfPlgI8Fd8cJvbdglp9yY9R0fMy6OAXt
+	qCzURlN6ZE/cCPwDkPBu+KZ5KFB2uAf1YMErQFZ1BUrNcbIPGh5Xyd2pzto6VSuYIYDq
+	PAKz7AD+9yk9Uq524RyLJ7oCbK1QFzRHOfud0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=Bd9YkCGdZ7ZKsNhGE4Te3XtwtA5sJdASojdklF2d9772b+iUzkVkkpkU/VzOsenBx5
-	4IjZiJ8QGtQXCKZBo5NgvdkjQNqN3vNWBo3+vMuMxdkRvpbSsHQY3KoeEi6vEB73ZWol
-	NaGgbu93kso2D1hjWi8ypqZg9UQ+wzMNEmzZE=
-Received: by 10.210.128.10 with SMTP id a10mr4676645ebd.45.1242427590700;
-	Fri, 15 May 2009 15:46:30 -0700 (PDT)
-Received: from ?192.168.1.104? (213.37.226.100.dyn.user.ono.com
-	[213.37.226.100])
-	by mx.google.com with ESMTPS id 7sm2341810eyg.47.2009.05.15.15.46.28
-	(version=SSLv3 cipher=RC4-MD5); Fri, 15 May 2009 15:46:28 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=iFRBh+9L9LKQHxWIp9WS84bV+2BrAL5r7ue3oTsVvS2baBJqx0MCJWW6LKgrFqlSJu
+	3l+TwEogPnNXxedAXvtpDUQdgILiX5Q9CSBHBUDwvVeHZGGc3it1MNzUARbocxiLbdc4
+	vOXff8rwjE673W0ewO9MashCi5knYwhC+N/bY=
+MIME-Version: 1.0
+Received: by 10.216.6.198 with SMTP id 48mr1466713wen.200.1242462911777; Sat, 
+	16 May 2009 01:35:11 -0700 (PDT)
+In-Reply-To: <4A0C8BF3.7090503@own-hero.net>
+References: <3497C1B2-D191-48B1-9364-1882648F0C7E@mac.com>
+	<4A0C8BF3.7090503@own-hero.net>
+Date: Sat, 16 May 2009 11:35:11 +0300
+Message-ID: <fd8d61830905160135s73ccb06wa4014866acd64d0f@mail.gmail.com>
+From: uzer cheg <usercheg@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0905141138i7ffa86d0ja6de460803ce79ff@mail.gmail.com>
-References: <49E3E0FB.1070907@verizon.net>
-	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
-	<1241875621.22837.24.camel@accesodirecto.casa>
-	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
-	<1241883761.22837.97.camel@accesodirecto.casa>
-	<1242265918.21129.27.camel@mj>
-	<d7ead6de0905132349g3fcee9e1ja0e432e6a7be5252@mail.gmail.com>
-	<1242309828.12546.15.camel@mj>
-	<d7ead6de0905140801k6e2b1715yd7c3b6a3cfa93217@mail.gmail.com>
-	<1242325022.6056.7.camel@mj>
-	<d7ead6de0905141138i7ffa86d0ja6de460803ce79ff@mail.gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-dd7SjL/47tlZVprWYv4k"
-Date: Sat, 16 May 2009 00:46:27 +0200
-Message-Id: <1242427587.4281.6.camel@accesodirecto.casa>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 
+Content-Type: multipart/alternative; boundary=0016364d1d9180cb66046a037092
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: status grub2 port of grub-legasy map command
+Subject: Re: Xserve specs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -70,65 +54,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2009 22:46:38 -0000
+X-List-Received-Date: Sat, 16 May 2009 08:35:17 -0000
 
+--0016364d1d9180cb66046a037092
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
---=-dd7SjL/47tlZVprWYv4k
-Content-Type: text/plain; charset="UTF-8"
+On Fri, May 15, 2009 at 12:24 AM, decoder <decoder@own-hero.net> wrote:
+>
+>
+> D4T from the thread on the Ubuntu forum reported grub svn revision 2063 to
+> work with Xserve 1,1 without problems, using fakebios and the proper kernel
+> options.
+>
+
+Just note that you have to build grub2 in i386 mode.
+
+Just tested on lates build (do not remember exact revision number). It
+works.
+
+I done it this way:
+
+./autogen.sh
+./configure --with-platform=efi --target=i386
+make
+/grub-mkimage -p /efi/grub -d . -o grub.efi  appleldr cat cmp chain
+configfile crc date echo ext2 fixvideo fat fs_uuid gpt halt help hexdump hfs
+hfsplus iso9660 linux loopback loadbios lspci ls minicmd memrw ntfs pc pci
+reboot reiserfs read scsi sleep search video videotest xfs fixvideo loadbios
+ date datehook lsmmap
+
+mkdir efi_2202 ; cp grub.efi *.mod fs.lst command.lst  ./efi_2202
+
+menuentry "2.6.28 x86_64 " {
+
+  fakebios
+
+  search --set /vmlinuz
+
+  linux /vmlinuz video=efiifb noefi
+
+  initrd /initrd.gz
+
+}
+
+--0016364d1d9180cb66046a037092
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-El jue, 14-05-2009 a las 20:38 +0200, Vladimir 'phcoder' Serbinenko
-escribi=C3=B3:
-> >> > I'm fine with the change from "const void" to "const char", but we n=
-eed
-> >> > to remove a preceding comment about void labels.
-> >> It's not that I'm opposed to void in principle. Just using the same
-> >> constructions to do the same things in different files makes code
-> >> easier to learn and port
-> >
-> > I wonder if we can go the other way and use void for all labels without
-> > storage.  Indeed, it's too easy to misuse a char variable by forgetting
-> > the ampersand before it.
-> If you define it as char [] (as done everywhere in grub2), not char,
-> you need no ampersand.
-Indeed, but I think you are creating a tempest in a teapot. Your
-proposal only "saves" the ampersand in the code, while using "void" (or
-better, some grub_asmlabel_t typedef'ed to "void" with a comment
-explaining why) requires the ampersand - which is not illogic, since you
-are taking the address of the label - but protects against accidental
-modifications or the surprise factor of "why is mymod_interrupthandler a
-char array?".
+<br><br><div class=3D"gmail_quote">On Fri, May 15, 2009 at 12:24 AM, decode=
+r <span dir=3D"ltr">&lt;<a href=3D"mailto:decoder@own-hero.net">decoder@own=
+-hero.net</a>&gt;</span> wrote:<blockquote class=3D"gmail_quote" style=3D"m=
+argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
 
-PS "for the audience": Sorry for being away from the list the days the
-patch was finally committed. I'm a bit tied up right now with finals
-preparation.
+<br>
+D4T from the thread on the Ubuntu forum reported grub svn revision 2063 to =
+work with Xserve 1,1 without problems, using fakebios and the proper kernel=
+ options.<br></blockquote><div>=A0</div><div>Just note that you have to bui=
+ld grub2 in i386 mode.</div>
+<div><br></div><div>Just tested on lates build (do not remember exact revis=
+ion number). It works.</div><div><br></div><div>I done it this way:</div><d=
+iv><br></div><div><span class=3D"Apple-style-span" style=3D"font-family: He=
+lvetica; font-size: 12px; "><div>
+./autogen.sh</div><div>./configure --with-platform=3Defi --target=3Di386</d=
+iv><div>make</div><div>/grub-mkimage -p /efi/grub -d . -o grub.efi=A0 apple=
+ldr cat cmp chain configfile crc date echo ext2 fixvideo fat fs_uuid gpt ha=
+lt help hexdump hfs hfsplus iso9660 linux loopback loadbios lspci ls minicm=
+d memrw ntfs pc pci reboot reiserfs read scsi sleep search video videotest =
+xfs fixvideo loadbios =A0date=A0datehook=A0lsmmap=A0<br>
+</div><div><br></div><div><div><div><div>mkdir efi_2202 ; cp grub.efi *.mod=
+ fs.lst command.lst =A0./efi_2202</div><div><br></div><pre><font class=3D"A=
+pple-style-span" face=3D"Helvetica" size=3D"3"><span class=3D"Apple-style-s=
+pan" style=3D"font-size: 12px; white-space: normal; ">menuentry &quot;2.6.2=
+8 x86_64 &quot;=A0{=A0</span></font></pre>
+<pre><font class=3D"Apple-style-span" face=3D"Helvetica" size=3D"3"><span c=
+lass=3D"Apple-style-span" style=3D"font-size: 12px; white-space: normal; ">=
+=A0=A0fakebios=A0</span></font></pre><pre><font class=3D"Apple-style-span" =
+face=3D"Helvetica" size=3D"3"><span class=3D"Apple-style-span" style=3D"fon=
+t-size: 12px; white-space: normal; ">=A0=A0search --set /vmlinuz=A0</span><=
+/font></pre>
+<pre><font class=3D"Apple-style-span" face=3D"Helvetica" size=3D"3"><span c=
+lass=3D"Apple-style-span" style=3D"font-size: 12px; white-space: normal; ">=
+=A0=A0linux /vmlinuz video=3Defiifb noefi=A0</span></font></pre><pre><font =
+class=3D"Apple-style-span" face=3D"Helvetica" size=3D"3"><span class=3D"App=
+le-style-span" style=3D"font-size: 12px; white-space: normal; ">=A0=A0initr=
+d /initrd.gz=A0</span></font></pre>
+<pre><font class=3D"Apple-style-span" face=3D"Helvetica" size=3D"3"><span c=
+lass=3D"Apple-style-span" style=3D"font-size: 12px; white-space: normal; ">=
+}</span></font></pre><div>=A0</div><div><br></div></div></div></div></span>=
+</div></div>
 
---=20
--- Lazy, Oblivious, Recurrent Disaster -- Habbit
-
---=-dd7SjL/47tlZVprWYv4k
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Esto es una parte de mensaje firmado digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQIcBAABAgAGBQJKDfC9AAoJEKSl+Fbdeo72o90QAIROjJVaKLHyrzgZSy1soRh9
-z9Z+hZ+liaoWPHXLEmzi3feVJyLMv3R9MYtyrrNuZZKHPNJIylmXRfmIXPLRDoYh
-9N5CoCNzot0z6Ljcgrvf7Ell0a/kqMwwfSPmSBwkRvtw+YPruy+0qoLPNMZXg42d
-rDhNO1ZRruS3AY+qnFPe/7/1RnAUPrvlD6it+8pHch7vnybSxR7rI5as5yxsvwe9
-C/fwDxz0F6V4q47OMvvKsOjp6ktFe5LzFKM/e17r8+axaj2TXYIGAd+rFD/IefrZ
-CcN/EaYQgoUcDaHdVS5LlXOLucsaSdFxZfebOVGdxgB2rsOH8ak2M+tp+jqsfo/m
-NyH9Hzs+bGnDI164EwO0fMJGv9VVgGZvYwmXh+B2PXHLyozbZfxUti1MUyBpmH1m
-ngM+r7qcbe3296JAQz/e/UzmV/P05M6h+4+QnR+U5mCB7v9jkqp82JRF2ndUIVoZ
-munlrEoJ0KTB+YdiHNzfpndFgjBpGLX5L32qlcEG3frAiJnDg6pTeL2H8PwujvYT
-Z9V/3HhTGKwVc6X+0IlDI4Yw1H4iBjN8wyISoqx8uwqSvNoxifs8RLsKbW20FcTJ
-zIc4QliA1ItKI+7y+0UTEpWSXxfgy3jLgxIqQ/nj57FhX0a4VEshIjDBgBEOAqiM
-8HDJGz9vzIZx/d3vXMzA
-=ULsI
------END PGP SIGNATURE-----
-
---=-dd7SjL/47tlZVprWYv4k--
-
+--0016364d1d9180cb66046a037092--
 
 
