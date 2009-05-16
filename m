@@ -1,48 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M5Nkp-0004AJ-7B
-	for mharc-grub-devel@gnu.org; Sat, 16 May 2009 13:32:59 -0400
+	id 1M5Nkv-0004GF-FD
+	for mharc-grub-devel@gnu.org; Sat, 16 May 2009 13:33:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M5Nkn-00048Z-TM
-	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:57 -0400
+	id 1M5Nkt-0004EV-Dg
+	for grub-devel@gnu.org; Sat, 16 May 2009 13:33:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M5Nkj-000432-K4
-	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:57 -0400
-Received: from [199.232.76.173] (port=38427 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M5Nkj-00042c-EH
-	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:53 -0400
-Received: from mail-ew0-f162.google.com ([209.85.219.162]:42797)
+	id 1M5Nko-00048x-9B
+	for grub-devel@gnu.org; Sat, 16 May 2009 13:33:02 -0400
+Received: from [199.232.76.173] (port=38429 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M5Nko-00048o-5d
+	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:58 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:62592)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <dnebdal@gmail.com>) id 1M5Nkj-0006E6-2h
-	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:53 -0400
-Received: by ewy6 with SMTP id 6so3263227ewy.42
-	for <grub-devel@gnu.org>; Sat, 16 May 2009 10:32:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=cDRKSjGEtje6j42MOr1Ij8VaZ+B20HR7/7takVu5e3Y=;
-	b=jrDb8i7haO/iV/FRxcIrBeEVBEJ8QXUBjh3UDXWnNyuf4343zYZpqa9U/ZYz2dSaMk
-	FzFxk4H3yu9sv2ZuViQ6gmn+ofCABGst4jkuF8TCicGruM0URJo9e9wKq6pNgnDqyJHr
-	xuir27XSHhgg1cTdRYlNqKGdaZNCQGLOzuI5E=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=kohzE3Z3GVOkHsnw8fGgk+7F1rYX7pHsQlN6paXeVNutXMbivudd2BwXEdFD6HxzXd
-	RTKaSAH+vh3rt4KpG1BrJkQ+GX4pvIx62S9HbRbLhOpn63YpY5ZkaeGejt3NQBstM3QG
-	zgWJunQEyFSL0U17CnaJ0KOo1z7W+Qj/hj4qY=
-MIME-Version: 1.0
-Received: by 10.216.47.201 with SMTP id t51mr1572916web.198.1242495170096; 
-	Sat, 16 May 2009 10:32:50 -0700 (PDT)
-In-Reply-To: <1242491212.3701.5.camel@fz.local>
-References: <4A0EE0E9.2070702@earthlink.net> <1242491212.3701.5.camel@fz.local>
-Date: Sat, 16 May 2009 19:32:50 +0200
-Message-ID: <f8b073790905161032m24dc11bfjdcc8d847bc713a5e@mail.gmail.com>
-From: Daniel Nebdal <dnebdal@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1M5Nkn-0006Ez-JK
+	for grub-devel@gnu.org; Sat, 16 May 2009 13:32:57 -0400
+Received: from [85.180.37.101] (e180037101.adsl.alicedsl.de [85.180.37.101])
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1M5Nkm3Eyk-0001WT; Sat, 16 May 2009 19:32:56 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <d7ead6de0905161027j7e49b3c7r1a814ced67e9ee9a@mail.gmail.com>
+References: <1242490995.3701.3.camel@fz.local>
+	<d7ead6de0905160934y78a897e6oe36fec51f942c371@mail.gmail.com>
+	<1242492751.3701.7.camel@fz.local> <1242494549.3701.8.camel@fz.local>
+	<1242494724.4711.1.camel@accesodirecto.casa>
+	<d7ead6de0905161027j7e49b3c7r1a814ced67e9ee9a@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 16 May 2009 19:32:45 +0200
+Message-Id: <1242495165.3701.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1.1 
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Is this bad? :-)
+X-Provags-ID: V01U2FsdGVkX18bIHxY9DHswTRddvQtdGzFrip4TYT7k0fjD9I
+	Wh/7fjfOryGgO4nGMjfwbCionW2z/6JvydFEFFwFh/FltZoXwL
+	RFysdqufdg4/69IbQoeBIUbeo4Q2q05
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: can't compile r220 because of setjmp.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,57 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 May 2009 17:32:58 -0000
+X-List-Received-Date: Sat, 16 May 2009 17:33:03 -0000
 
-On Sat, May 16, 2009 at 6:26 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Samstag, den 16.05.2009, 11:51 -0400 schrieb BandiPat:
->> Just built svn2220 to try, but it seems there might be a problem. =A0Can
->> you guys enlighten or confirm? =A0Here is the resulting error when runni=
-ng
->> grub-install.
->>
->> # grub-install /dev/sda
->> /usr/sbin/grub-install: =A0line 307: =A0679 Segmentation fault =A0$grub_=
-setup
->> ${setup_verbose} ${setup_force} --directory=3D${grubdir}
->> --device-map=3D${device_map} ${install_device}
->>
->> This happened between svn2141 & svn2220
->
-> Compile with `CFLAGS=3D"-O0 -g3" ./configure'
-> then run `ulimit -c unlimited' before running grub-install and you
-> should get a core dump
-> Then `gdb /usr/sbin/grub-setup core' and inside of gdb type `bt' to get
-> a backtrace.
-> This should tell where exactly it crashed.
+Am Samstag, den 16.05.2009, 19:27 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> 2009/5/16 Javier Mart=C3=ADn <lordhabbit@gmail.com>:
+> > El s=C3=A1b, 16-05-2009 a las 19:22 +0200, Felix Zielcke escribi=C3=B3:
+> >> Am Samstag, den 16.05.2009, 18:52 +0200 schrieb Felix Zielcke:
+> >>
+> >> > As said on IRC, it seems like the -m32 was missing there, even thoug=
+h it
+> >> > should be set through the COMMON_CSFLAGS in i386-pc.rmk.
+> >> > But that did the trick in i386.rmk:
+> >> >
+> >> > -setjmp_mod_CFLAGS =3D $(COMMON_CFLAGS)
+> >> > +setjmp_mod_ASFLAGS =3D $(COMMON_ASFLAGS)
+> >>
+> >> Commited this change as Acked-by Vladimir on IRC.
+> > You only changed it in i386. Given that a .S file is always "compiled"
+> > by the assembler, shouldn't the change be applied to all other platform=
+s
+> > too?
+> >
+> True. I didn't see it was the same mistake in other arches as well. Nice =
+catch
 
-I have the same problem, in ubuntu/x86, using a SVN checkout form a
-few hours ago.
-The backtrace looks like this:
-
-Program terminated with signal 11, Segmentation fault.
-[New process 14357]
-#0  0x08049ecc in identify_partmap (disk=3D0xbfb62248, p=3D0x8e374c0) at
-util/i386/pc/grub-setup.c:330
-330	      dest_partmap =3D p->partmap->name;
-(gdb) bt
-#0  0x08049ecc in identify_partmap (disk=3D0xbfb62248, p=3D0x8e374c0) at
-util/i386/pc/grub-setup.c:330
-#1  0x0806bd00 in pc_partition_map_iterate (disk=3D0x8e374c0,
-hook=3D0xbfb62248) at partmap/pc.c:151
-#2  0x08050dc3 in grub_partition_iterate (hook=3D0xbfb62248) at
-kern/partition.c:124
-#3  0x080496d9 in setup (dir=3D0x8e35008 "/boot/grub",
-boot_file=3D0x807043c "boot.img", core_file=3D0x8070433 "core.img",
-    root=3D0x8e35110 "hd0,6", dest=3D0x8e350a8 "hd0", must_embed=3D0,
-force=3D0) at util/i386/pc/grub-setup.c:333
-#4  0x0804a85f in main (argc=3D4, argv=3D0xbfb623b4) at
-util/i386/pc/grub-setup.c:771
-(gdb)
-
-I hope that can be of some use?
-
+Changed now for the other arches too.
 --=20
-Daniel Nebdal
+Felix Zielcke
+
 
 
