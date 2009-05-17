@@ -1,36 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M5Z0R-0003g6-BL
-	for mharc-grub-devel@gnu.org; Sun, 17 May 2009 01:33:51 -0400
+	id 1M5dNV-00072C-Qg
+	for mharc-grub-devel@gnu.org; Sun, 17 May 2009 06:13:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M5Z0O-0003fY-9o
-	for grub-devel@gnu.org; Sun, 17 May 2009 01:33:48 -0400
+	id 1M5dNR-000717-L0
+	for grub-devel@gnu.org; Sun, 17 May 2009 06:13:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M5Z0I-0003fM-PV
-	for grub-devel@gnu.org; Sun, 17 May 2009 01:33:47 -0400
-Received: from [199.232.76.173] (port=40365 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M5Z0I-0003fJ-EB
-	for grub-devel@gnu.org; Sun, 17 May 2009 01:33:42 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:24613)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M5Z0H-00045A-RI
-	for grub-devel@gnu.org; Sun, 17 May 2009 01:33:42 -0400
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 17 May 2009 01:33:40 -0400
-Received: from ct.roinet.com (c-69-141-194-35.hsd1.pa.comcast.net
-	[69.141.194.35])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 88CCE34C6D
-	for <grub-devel@gnu.org>; Sun, 17 May 2009 01:33:39 -0400 (EDT)
-To: grub-devel@gnu.org
-From: Pavel Roskin <proski@gnu.org>
-Date: Sun, 17 May 2009 01:33:38 -0400
-Message-ID: <20090517053338.32177.43678.stgit@ct.roinet.com>
-User-Agent: StGit/0.14.3.347.g594a
+	id 1M5dNK-0006wt-WD
+	for grub-devel@gnu.org; Sun, 17 May 2009 06:13:51 -0400
+Received: from [199.232.76.173] (port=55838 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M5dNK-0006wV-Oy
+	for grub-devel@gnu.org; Sun, 17 May 2009 06:13:46 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:33163)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1M5dNK-0001rE-EL
+	for grub-devel@gnu.org; Sun, 17 May 2009 06:13:46 -0400
+Received: by ewy6 with SMTP id 6so3526159ewy.42
+	for <grub-devel@gnu.org>; Sun, 17 May 2009 03:13:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=r3vOZvaXF5WbBNlwuf37Vb7vSOOo9rdFrW49tNM6HtI=;
+	b=BJmaM1eAJx3rgZ11dvwGoGAxT2C8hdxO/RCj2MwpElwtj7GpiOGdhMumGjLb+zJ4C2
+	rHaIDqLDhAHmNnTkT95IPL4PwEGwPXlBzPUHjVz6WbLH0uRWhLI81rGS3iLw2WUye1i4
+	74r0TX3fcIIqms+j5nBi/aAlMVef3jVwdEdq4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ZdMKk4Rhjqx+Dpmi/dhVK2qFmVOU0aEmcbTtaQV/bPVQOHPfINxUpAWjm0kfw+Zd/H
+	o2sgAStzUeJeSwJaIX92LCeani14j68w4rQU4jvEBkeRdzpfJcO8J719CmFJmKHvvcg7
+	O7q0W/W3gH7x7LfvJCOR6uwvsdF1NagJhFThs=
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] Use common linker script for all i386-pc systems
+Received: by 10.210.11.17 with SMTP id 17mr3038445ebk.84.1242555225402; Sun, 
+	17 May 2009 03:13:45 -0700 (PDT)
+In-Reply-To: <20090517053338.32177.43678.stgit@ct.roinet.com>
+References: <20090517053338.32177.43678.stgit@ct.roinet.com>
+Date: Sun, 17 May 2009 12:13:45 +0200
+Message-ID: <d7ead6de0905170313n52cc457cr47897be47db68b19@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Use common linker script for all i386-pc systems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,302 +55,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 May 2009 05:33:49 -0000
+X-List-Received-Date: Sun, 17 May 2009 10:13:54 -0000
 
-This allows us to remove checks for the linker symbols for the beginning
-and the end of the .bss section.  Instead, we use the names from the
-linker script.  Another benefit is a better unification of the build
-system.
+Hello.
 
-ChangeLog:
-	* aclocal.m4: Remove grub_CHECK_BSS_START_SYMBOL and
-	grub_CHECK_END_SYMBOL.
-	* configure.ac: Don't call grub_CHECK_BSS_START_SYMBOL and
-	grub_CHECK_END_SYMBOL.  Check for ${target_cpu}-${platform}.lds
-	as the linker script.
-	* conf/i386-pc-cygwin-img-ld.sc: Rename to ...
-	* conf/i386-pc.lds: ... this.
-	* kern/i386/pc/startup.S: Use __bss_start__ and __bss_end__
-	instead of BSS_START_SYMBOL and END_SYMBOL.
----
- aclocal.m4                    |   77 -----------------------------------------
- conf/i386-pc-cygwin-img-ld.sc |   53 ----------------------------
- conf/i386-pc.lds              |   53 ++++++++++++++++++++++++++++
- configure.ac                  |   10 ++---
- kern/i386/pc/startup.S        |    8 ++--
- 5 files changed, 60 insertions(+), 141 deletions(-)
- delete mode 100644 conf/i386-pc-cygwin-img-ld.sc
- create mode 100644 conf/i386-pc.lds
+On Sun, May 17, 2009 at 7:33 AM, Pavel Roskin <proski@gnu.org> wrote:
+> This allows us to remove checks for the linker symbols for the beginning
+> and the end of the .bss section. =A0Instead, we use the names from the
+> linker script. =A0Another benefit is a better unification of the build
+> system.
+>
+I have nothing against this patch. However it modifies similar parts
+of build system as my Apple's CC patch. Could we perhaps get my patch
+in first? Also Apple's LD has no support for  linker scripts so
+unification will not be complete.
+> diff --git a/conf/i386-pc.lds b/conf/i386-pc.lds
+> new file mode 100644
+> index 0000000..a41cac7
+> --- /dev/null
+> +++ b/conf/i386-pc.lds
+> @@ -0,0 +1,53 @@
+> +/* Linker script to create grub .img files on Cygwin. =A0*/
+This comment is out of sync
+> =A0VARIABLE(grub_end_addr)
+> - =A0 =A0 =A0 .long =A0 END_SYMBOL
+> + =A0 =A0 =A0 .long =A0 __bss_end__
+This variable isn't used at all. In my Apple's CC patch I just remove it
 
-diff --git a/aclocal.m4 b/aclocal.m4
-index 779df3d..9a073b5 100644
---- a/aclocal.m4
-+++ b/aclocal.m4
-@@ -224,83 +224,6 @@ fi
- AC_MSG_RESULT([$grub_cv_i386_asm_absolute_without_asterisk])])
- 
- 
--dnl Check what symbol is defined as a bss start symbol.
--dnl Written by Michael Hohmoth and Yoshinori K. Okuji.
--AC_DEFUN(grub_CHECK_BSS_START_SYMBOL,
--[AC_REQUIRE([AC_PROG_CC])
--AC_MSG_CHECKING([if __bss_start is defined by the compiler])
--AC_CACHE_VAL(grub_cv_check_uscore_uscore_bss_start_symbol,
--[AC_LINK_IFELSE([AC_LANG_PROGRAM([[]],
--		[[asm ("incl __bss_start")]])],
--		[grub_cv_check_uscore_uscore_bss_start_symbol=yes],
--		[grub_cv_check_uscore_uscore_bss_start_symbol=no])])
--
--AC_MSG_RESULT([$grub_cv_check_uscore_uscore_bss_start_symbol])
--
--AC_MSG_CHECKING([if edata is defined by the compiler])
--AC_CACHE_VAL(grub_cv_check_edata_symbol,
--[AC_LINK_IFELSE([AC_LANG_PROGRAM([[]],
--		[[asm ("incl edata")]])],
--		[grub_cv_check_edata_symbol=yes],
--		[grub_cv_check_edata_symbol=no])])
--
--AC_MSG_RESULT([$grub_cv_check_edata_symbol])
--
--AC_MSG_CHECKING([if _edata is defined by the compiler])
--AC_CACHE_VAL(grub_cv_check_uscore_edata_symbol,
--[AC_LINK_IFELSE([AC_LANG_PROGRAM([[]],
--		[[asm ("incl _edata")]])],
--		[grub_cv_check_uscore_edata_symbol=yes],
--		[grub_cv_check_uscore_edata_symbol=no])])
--
--AC_MSG_RESULT([$grub_cv_check_uscore_edata_symbol])
--
--AH_TEMPLATE([BSS_START_SYMBOL], [Define it to one of __bss_start, edata and _edata])
--
--if test "x$grub_cv_check_uscore_uscore_bss_start_symbol" = xyes; then
--  AC_DEFINE([BSS_START_SYMBOL], [__bss_start])
--elif test "x$grub_cv_check_edata_symbol" = xyes; then
--  AC_DEFINE([BSS_START_SYMBOL], [edata])
--elif test "x$grub_cv_check_uscore_edata_symbol" = xyes; then
--  AC_DEFINE([BSS_START_SYMBOL], [_edata])
--else
--  AC_MSG_ERROR([none of __bss_start, edata or _edata is defined])
--fi
--])
--
--dnl Check what symbol is defined as an end symbol.
--dnl Written by Yoshinori K. Okuji.
--AC_DEFUN(grub_CHECK_END_SYMBOL,
--[AC_REQUIRE([AC_PROG_CC])
--AC_MSG_CHECKING([if end is defined by the compiler])
--AC_CACHE_VAL(grub_cv_check_end_symbol,
--[AC_LINK_IFELSE([AC_LANG_PROGRAM([[]],
--		[[asm ("incl end")]])],
--		[grub_cv_check_end_symbol=yes],
--		[grub_cv_check_end_symbol=no])])
--
--AC_MSG_RESULT([$grub_cv_check_end_symbol])
--
--AC_MSG_CHECKING([if _end is defined by the compiler])
--AC_CACHE_VAL(grub_cv_check_uscore_end_symbol,
--[AC_LINK_IFELSE([AC_LANG_PROGRAM([[]],
--		[[asm ("incl _end")]])],
--		[grub_cv_check_uscore_end_symbol=yes],
--		[grub_cv_check_uscore_end_symbol=no])])
--
--AC_MSG_RESULT([$grub_cv_check_uscore_end_symbol])
--
--AH_TEMPLATE([END_SYMBOL], [Define it to either end or _end])
--
--if test "x$grub_cv_check_end_symbol" = xyes; then
--  AC_DEFINE([END_SYMBOL], [end])
--elif test "x$grub_cv_check_uscore_end_symbol" = xyes; then
--  AC_DEFINE([END_SYMBOL], [_end])
--else
--  AC_MSG_ERROR([neither end nor _end is defined])
--fi
--])
--
- dnl Check if the C compiler has a bug while using nested functions when
- dnl mregparm is used on the i386.  Some gcc versions do not pass the third
- dnl parameter correctly to the nested function.
-diff --git a/conf/i386-pc-cygwin-img-ld.sc b/conf/i386-pc-cygwin-img-ld.sc
-deleted file mode 100644
-index a41cac7..0000000
---- a/conf/i386-pc-cygwin-img-ld.sc
-+++ /dev/null
-@@ -1,53 +0,0 @@
--/* Linker script to create grub .img files on Cygwin.  */
--
--SECTIONS
--{
--  .text :
--  {
--    start = . ;
--    *(.text)
--    etext = . ;
--  }
--  .data :
--  {
--    __data_start__ = . ;
--    *(.data)
--    __data_end__ = . ;
--  }
--  .rdata :
--  {
--    __rdata_start__ = . ;
--    *(.rdata)
--    __rdata_end__ = . ;
--  }
--  .pdata :
--  {
--    *(.pdata)
--    edata = . ;
--  }
--  .bss :
--  {
--    __bss_start__ = . ;
--    *(.bss)
--    __common_start__ = . ;
--    *(COMMON)
--    __bss_end__ = . ;
--  }
--  .edata :
--  {
--    *(.edata)
--    end = . ;
--  }
--  .stab :
--  {
--    *(.stab)
--  }
--  .stabstr :
--  {
--    *(.stabstr)
--  }
--}
--
--ASSERT("__rdata_end__"=="edata", ".pdata not empty")
--ASSERT("__bss_end__"  =="end"  , ".edata not empty")
--
-diff --git a/conf/i386-pc.lds b/conf/i386-pc.lds
-new file mode 100644
-index 0000000..a41cac7
---- /dev/null
-+++ b/conf/i386-pc.lds
-@@ -0,0 +1,53 @@
-+/* Linker script to create grub .img files on Cygwin.  */
-+
-+SECTIONS
-+{
-+  .text :
-+  {
-+    start = . ;
-+    *(.text)
-+    etext = . ;
-+  }
-+  .data :
-+  {
-+    __data_start__ = . ;
-+    *(.data)
-+    __data_end__ = . ;
-+  }
-+  .rdata :
-+  {
-+    __rdata_start__ = . ;
-+    *(.rdata)
-+    __rdata_end__ = . ;
-+  }
-+  .pdata :
-+  {
-+    *(.pdata)
-+    edata = . ;
-+  }
-+  .bss :
-+  {
-+    __bss_start__ = . ;
-+    *(.bss)
-+    __common_start__ = . ;
-+    *(COMMON)
-+    __bss_end__ = . ;
-+  }
-+  .edata :
-+  {
-+    *(.edata)
-+    end = . ;
-+  }
-+  .stab :
-+  {
-+    *(.stab)
-+  }
-+  .stabstr :
-+  {
-+    *(.stabstr)
-+  }
-+}
-+
-+ASSERT("__rdata_end__"=="edata", ".pdata not empty")
-+ASSERT("__bss_end__"  =="end"  , ".edata not empty")
-+
-diff --git a/configure.ac b/configure.ac
-index d84e2b6..a048828 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -209,10 +209,10 @@ AC_CHECK_FUNCS(posix_memalign memalign asprintf)
- 
- # Use linker script if present, otherwise use builtin -N script.
- AC_MSG_CHECKING([for option to link raw image])
--if test -f "${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"; then
--  TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
-+if test -f "${srcdir}/conf/${target_cpu}-${platform}.lds"; then
-+  TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}.lds"
-   TARGET_IMG_LDFLAGS="-Wl,-T${TARGET_IMG_LDSCRIPT}"
--  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
-+  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}.lds"
- else
-   TARGET_IMG_LDSCRIPT=
-   TARGET_IMG_LDFLAGS='-Wl,-N'
-@@ -383,10 +383,6 @@ if test "x$target_cpu" = xi386; then
-     # Check symbols provided by linker script.
-     CFLAGS="$TARGET_CFLAGS -nostdlib $TARGET_IMG_LDFLAGS_AC -Wl,-Ttext,8000,--defsym,___main=0x8100"
-   fi
--  if test "x$platform" = xpc; then
--    grub_CHECK_BSS_START_SYMBOL
--    grub_CHECK_END_SYMBOL
--  fi
-   CFLAGS="$TARGET_CFLAGS"
-   grub_I386_ASM_PREFIX_REQUIREMENT
-   grub_I386_ASM_ADDR32
-diff --git a/kern/i386/pc/startup.S b/kern/i386/pc/startup.S
-index 8e8b661..471a8d3 100644
---- a/kern/i386/pc/startup.S
-+++ b/kern/i386/pc/startup.S
-@@ -241,7 +241,7 @@ codestart:
- 	addl	%ecx, %esi
- 	addl	$_start, %esi
- 	decl	%esi
--	movl	$END_SYMBOL, %edi
-+	movl	$__bss_end__, %edi
- 	addl	%ecx, %edi
- 	decl	%edi
- 	std
-@@ -250,10 +250,10 @@ codestart:
- #endif
- 	
- 	/* clean out the bss */
--	movl	$BSS_START_SYMBOL, %edi
-+	movl	$__bss_start__, %edi
- 
- 	/* compute the bss length */
--	movl	$END_SYMBOL, %ecx
-+	movl	$__bss_end__, %ecx
- 	subl	%edi, %ecx
- 			
- 	/* clean out */
-@@ -285,7 +285,7 @@ VARIABLE(grub_start_addr)
- 	.long	_start
- 
- VARIABLE(grub_end_addr)
--	.long	END_SYMBOL
-+	.long	__bss_end__
- 	
- VARIABLE(grub_apm_bios_info)
- 	.word	0	/* version */
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
