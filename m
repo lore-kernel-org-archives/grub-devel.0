@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M68dC-0005BN-1o
-	for mharc-grub-devel@gnu.org; Mon, 18 May 2009 15:36:14 -0400
+	id 1M6A9f-0003E3-LD
+	for mharc-grub-devel@gnu.org; Mon, 18 May 2009 17:13:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M68dA-0005Aw-PB
-	for grub-devel@gnu.org; Mon, 18 May 2009 15:36:12 -0400
+	id 1M6A9d-0003Dk-O6
+	for grub-devel@gnu.org; Mon, 18 May 2009 17:13:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M68d5-00059R-VK
-	for grub-devel@gnu.org; Mon, 18 May 2009 15:36:12 -0400
-Received: from [199.232.76.173] (port=51549 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M68d5-00059H-Ig
-	for grub-devel@gnu.org; Mon, 18 May 2009 15:36:07 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:64185)
+	id 1M6A9Z-0003CA-1U
+	for grub-devel@gnu.org; Mon, 18 May 2009 17:13:49 -0400
+Received: from [199.232.76.173] (port=60550 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M6A9Y-0003C7-Sr
+	for grub-devel@gnu.org; Mon, 18 May 2009 17:13:44 -0400
+Received: from mailout09.t-online.de ([194.25.134.84]:33339)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M68d5-0005lj-4b
-	for grub-devel@gnu.org; Mon, 18 May 2009 15:36:07 -0400
-Received: by bwz5 with SMTP id 5so3592371bwz.42
-	for <grub-devel@gnu.org>; Mon, 18 May 2009 12:36:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=NAZhnqcqUt1P1ODH/q30oX0r9cG1G1elm9WKUKL5SlA=;
-	b=Ot8E0LYmjuX5Y3u5SNyrKsZl5UTXdBMso164LkAVtU4fbKkhSjZ29aXgOjKSNleDEZ
-	sge3rNTBtK2DFgH9LhN3BqGSuQsgT1lWXO0tRLE6gMkJVBTdURj7KNlzyjEi0ndNJRZo
-	r3nqZ33dFPbRoWh34FLQQcEQOf27iBI4q6F14=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=ObDG/DLAiBd/UMAWgMz7CrsyYjGQD/pkG4EMRu4hSddcS3oZhLun+LbKj378dQDAZM
-	qqI0qoghIwbLiUxFZUv6vDGNRLEF9cQDuv7xoiw4w6TsWXr4U3eA45079M6N8ORGmOp/
-	Eo2wYtyDpNO5gKjW5wM7tlocKv7JdDUejYiGY=
+	(envelope-from <Christian.Franke@t-online.de>) id 1M6A9Y-0002gA-Bx
+	for grub-devel@gnu.org; Mon, 18 May 2009 17:13:44 -0400
+Received: from fwd07.aul.t-online.de by mailout09.sul.t-online.de with smtp 
+	id 1M6A9V-0001iA-01; Mon, 18 May 2009 23:13:41 +0200
+Received: from [10.3.2.2]
+	(Sx+2z8ZVghi2ZjrJMDCKAFSwK2hADkMit6JfkmAkopogg42MaD5kcVgAXagF1uMQNW@[217.235.238.137])
+	by fwd07.aul.t-online.de
+	with esmtp id 1M6A9L-1nCdFo0; Mon, 18 May 2009 23:13:31 +0200
+Message-ID: <4A11CF7C.8090303@t-online.de>
+Date: Mon, 18 May 2009 23:13:32 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
 MIME-Version: 1.0
-Received: by 10.204.66.195 with SMTP id o3mr7089765bki.201.1242675366142; Mon, 
-	18 May 2009 12:36:06 -0700 (PDT)
-In-Reply-To: <87ab5ap7wr.fsf@tac.ki.iif.hu>
-References: <87ab5ap7wr.fsf@tac.ki.iif.hu>
-Date: Mon, 18 May 2009 21:36:06 +0200
-Message-ID: <d7ead6de0905181236wf533e40l860506e79c8b765c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: porting Grub to Xen
+References: <20090517053338.32177.43678.stgit@ct.roinet.com>
+	<d7ead6de0905170313n52cc457cr47897be47db68b19@mail.gmail.com>
+In-Reply-To: <d7ead6de0905170313n52cc457cr47897be47db68b19@mail.gmail.com>
+Content-Type: multipart/mixed; boundary="------------000808020809000900050209"
+X-ID: Sx+2z8ZVghi2ZjrJMDCKAFSwK2hADkMit6JfkmAkopogg42MaD5kcVgAXagF1uMQNW
+X-TOI-MSGID: 7a4b0583-21e6-4074-b4cb-e8ccb5be343e
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Use common linker script for all i386-pc systems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,61 +47,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 May 2009 19:36:13 -0000
+X-List-Received-Date: Mon, 18 May 2009 21:13:49 -0000
 
-Hello
+This is a multi-part message in MIME format.
+--------------000808020809000900050209
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, May 18, 2009 at 8:45 PM, Ferenc Wagner <wferi@niif.hu> wrote:
-> Hi,
+Vladimir 'phcoder' Serbinenko wrote:
+> Hello.
 >
-> Last week we had a very interesting chat on #grub, discussing various
-> possibilities to run Grub in a Xen paravirtual domain. =A0You showed
-> some interest in properly porting Grub to this architecture instead of
-> my misguided attempts to go through grub-emu and kexec. =A0You asked for
-> the interface docs to be able to assess the task. =A0Please find it under
+> On Sun, May 17, 2009 at 7:33 AM, Pavel Roskin <...> wrote:
+>   
+>> This allows us to remove checks for the linker symbols for the beginning
+>> and the end of the .bss section.  Instead, we use the names from the
+>> linker script.  Another benefit is a better unification of the build
+>> system.
+>>
+>>     
 >
-> http://www.cl.cam.ac.uk/research/srg/netos/xen/documentation.html
+>   
+
+Good idea. Patch works on Cygwin. Does it work on Linux, FreeBSD, ... ?
+
+The variable TARGET_IMG_LDFLAGS_AC can also be removed, see attached patch.
+
+The linker script is actually identical to the script from my first 
+Cygwin patch. It can be further simplified if desired.
+
+>> @@ -0,0 +1,53 @@
+>> +/* Linker script to create grub .img files on Cygwin.  */
+>>     
+> This comment is out of sync
+>   
+>>  VARIABLE(grub_end_addr)
+>> -       .long   END_SYMBOL
+>> +       .long   __bss_end__
+>>     
+> This variable isn't used at all. In my Apple's CC patch I just remove it
 >
-> referenced as "Developer Manual" in HTML and PDF. =A0I put online the
-> current MiniOS source at http://apt.niif.hu/minios.tgz,
-Xen is under GPLv2. Unless otherwise stated minios is under GPLv2 too.
-In quick look I haven't found a separate license for minios. grub2 is
-under GPLv3+ which makes it incompatible with gplv2. So this code
-can't be used by grub2. If you really need a reference implementation
-I suggest taking a look at freebsd. Ensure however that it's under new
-BSD license before taking any code from it. If it contains the
-advertising clause (old BSD license) then it's not GPLv3+-compatible.
-Normally whole BSD is under new BSD license but check it. Also when
-you borrow any code put borrowed code into separate files and clearly
-indicate the origin and the original license. Also it's much better in
-licensing and technical point of view to do it from scratch: it
-usually results in a much cleaner code and it's not encumbered by
-additional clauses
-> which is
-> bundled with Xen, and provides a running example of the interface
-> specification. =A0Porting could mean taking the necessary parts or this,
-> and adding the Grub interface. =A0Please find attached my current disk
-> interface, which works under grub-emu (under MiniOS).
->
-> So, what do you think about this? =A0I'm afraid I don't have the
-> necessary low-level knowledge to be of much help starting, but at
-> least have a definite need, so I'll try my best.
->
-> Thanks,
-> Feri.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>   
+
+'grub_start_addr' and '.globl start, _start' are also not used.
 
 
+-- 
+Christian Franke
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+
+--------------000808020809000900050209
+Content-Type: text/plain;
+ name="patch.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="patch.txt"
+
+diff --git a/configure.ac b/configure.ac
+index a048828..e799a79 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -212,15 +212,13 @@ AC_MSG_CHECKING([for option to link raw image])
+ if test -f "${srcdir}/conf/${target_cpu}-${platform}.lds"; then
+   TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}.lds"
+   TARGET_IMG_LDFLAGS="-Wl,-T${TARGET_IMG_LDSCRIPT}"
+-  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}.lds"
+ else
+   TARGET_IMG_LDSCRIPT=
+   TARGET_IMG_LDFLAGS='-Wl,-N'
+-  TARGET_IMG_LDFLAGS_AC='-Wl,-N'
+ fi
+ AC_SUBST(TARGET_IMG_LDSCRIPT)
+ AC_SUBST(TARGET_IMG_LDFLAGS)
+-AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
++AC_MSG_RESULT([$TARGET_IMG_LDFLAGS])
+ 
+ # For platforms where ELF is not the default link format.
+ AC_MSG_CHECKING([for command to convert module to ELF format])
+@@ -379,11 +377,6 @@ grub_PROG_OBJCOPY_ABSOLUTE
+ grub_PROG_LD_BUILD_ID_NONE
+ grub_ASM_USCORE
+ if test "x$target_cpu" = xi386; then
+-  if test ! -z "$TARGET_IMG_LDSCRIPT"; then
+-    # Check symbols provided by linker script.
+-    CFLAGS="$TARGET_CFLAGS -nostdlib $TARGET_IMG_LDFLAGS_AC -Wl,-Ttext,8000,--defsym,___main=0x8100"
+-  fi
+-  CFLAGS="$TARGET_CFLAGS"
+   grub_I386_ASM_PREFIX_REQUIREMENT
+   grub_I386_ASM_ADDR32
+   grub_I386_ASM_ABSOLUTE_WITHOUT_ASTERISK
+
+--------------000808020809000900050209--
 
 
