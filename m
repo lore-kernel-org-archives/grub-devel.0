@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M5nxW-000321-LS
-	for mharc-grub-devel@gnu.org; Sun, 17 May 2009 17:31:50 -0400
+	id 1M5rYE-0004iC-4A
+	for mharc-grub-devel@gnu.org; Sun, 17 May 2009 21:21:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M5nxV-000319-SP
-	for grub-devel@gnu.org; Sun, 17 May 2009 17:31:49 -0400
+	id 1M5rYC-0004i6-1k
+	for grub-devel@gnu.org; Sun, 17 May 2009 21:21:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M5nxQ-0002zE-F1
-	for grub-devel@gnu.org; Sun, 17 May 2009 17:31:48 -0400
-Received: from [199.232.76.173] (port=45283 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M5nxQ-0002z6-8D
-	for grub-devel@gnu.org; Sun, 17 May 2009 17:31:44 -0400
-Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67]:34992)
+	id 1M5rY6-0004hq-Kr
+	for grub-devel@gnu.org; Sun, 17 May 2009 21:21:54 -0400
+Received: from [199.232.76.173] (port=37243 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M5rY6-0004hn-Fa
+	for grub-devel@gnu.org; Sun, 17 May 2009 21:21:50 -0400
+Received: from mail-gx0-f176.google.com ([209.85.217.176]:53666)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1M5nxP-00021X-RY
-	for grub-devel@gnu.org; Sun, 17 May 2009 17:31:43 -0400
-Received: from [24.148.247.152] (helo=[192.168.0.199])
-	by elasmtp-scoter.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1M5nxP-000493-At
-	for grub-devel@gnu.org; Sun, 17 May 2009 17:31:43 -0400
-Message-ID: <4A108338.9000302@earthlink.net>
-Date: Sun, 17 May 2009 17:35:52 -0400
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1M5rY6-0001ie-8G
+	for grub-devel@gnu.org; Sun, 17 May 2009 21:21:50 -0400
+Received: by gxk24 with SMTP id 24so6315513gxk.18
+	for <grub-devel@gnu.org>; Sun, 17 May 2009 18:21:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=746J1GveZcrSkSBDC5LpJXX8OyK1BOw1dl70r+4vkS0=;
+	b=bD/kznGqhMJWavmJ/B6sCiGcrUMDBMV8aFjdoncclR//HxrEgO77S+lrPiXTi+1nYP
+	5vzWM8k9/7Gj17yDh9uto6w4mAHPmkWYaMGX0Ra0K80ZkzAMy52INP0iAzzWWlf7hwN7
+	U6Z3AR2jFYFAANuIXydnhBBQv0n8133kCzPyA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=PaGh3cps8HfFRc0KZ8zdu7ic4yXvwRxyseCS7LfEcFfbcsqtEjpgnu0KE6v2yjvDAw
+	jxnM0aEmG2V1tQxpcoGzZJqVRdqpSF3IQ/LoUWCj1fAbAkf7wQcfq9Qv4S2HE7kyZOpT
+	7vqnpXp6xZYEdjUs+jkZ5z/B+jaWvzJcNq2yQ=
 MIME-Version: 1.0
+Received: by 10.90.113.11 with SMTP id l11mr5376061agc.117.1242609709410; Sun, 
+	17 May 2009 18:21:49 -0700 (PDT)
+In-Reply-To: <4A108338.9000302@earthlink.net>
+References: <4A107F87.2020009@earthlink.net> <4A108338.9000302@earthlink.net>
+Date: Mon, 18 May 2009 09:21:49 +0800
+Message-ID: <b6a2187b0905171821v5d3dcd59h54ee5867901efe17@mail.gmail.com>
+From: Jeff Chua <jeff.chua.linux@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4A107F87.2020009@earthlink.net>
-In-Reply-To: <4A107F87.2020009@earthlink.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4851c4ffa132964a528a40edf64a92ee729072ae4777b98cc8350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.152
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Still getting segmentation fault!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,30 +55,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 May 2009 21:31:50 -0000
+X-List-Received-Date: Mon, 18 May 2009 01:21:56 -0000
 
-BandiPat wrote:
-> root[Y]# grub-install /dev/sda --recheck
-> 
-> /usr/sbin/grub-install: line 307:   478 Segmentation fault $grub_setup 
-> ${setup_verbose} ${setup_force} --directory=${grubdir} 
-> --device-map=${device_map} ${install_device}
-> 
-> 
-> Daniel provided a backtrace earlier in the "Is this bad?" topic, so do 
-> you need more to run down the problem?
-> 
-> Thanks,
-> Pat
-> 
-========
-Sorry, replying to my own email, but didn't know if this might be 
-significant as well.  Thinking maybe the only thing that didn't complete 
-was the MBR writing, I tried rebooting to see if I got any errors.  I 
-did get a rescue prompt, but couldn't do anything from it.  Here is the 
-error:  grub_parser_execute not found
+On Mon, May 18, 2009 at 5:35 AM, BandiPat <magicpage91@earthlink.net> wrote=
+:
+> BandiPat wrote:
+>>
+>> root[Y]# grub-install /dev/sda --recheck
+>>
+>> /usr/sbin/grub-install: line 307: =A0 478 Segmentation fault $grub_setup
+>> ${setup_verbose} ${setup_force} --directory=3D${grubdir}
+>> --device-map=3D${device_map} ${install_device}
 
-Hopefully helpful,
-Pat
+Same error here. Reverting back to git prior to May 05 fixes the issue.
+
+Thanks,
+Jeff.
 
 
