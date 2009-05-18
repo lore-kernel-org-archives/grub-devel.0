@@ -1,47 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M67Ht-0001eL-GJ
-	for mharc-grub-devel@gnu.org; Mon, 18 May 2009 14:10:09 -0400
+	id 1M67pt-0004Bh-NU
+	for mharc-grub-devel@gnu.org; Mon, 18 May 2009 14:45:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M67Hr-0001db-Qa
-	for grub-devel@gnu.org; Mon, 18 May 2009 14:10:07 -0400
+	id 1M67ps-00049I-3s
+	for grub-devel@gnu.org; Mon, 18 May 2009 14:45:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M67Hn-0001cP-K1
-	for grub-devel@gnu.org; Mon, 18 May 2009 14:10:07 -0400
-Received: from [199.232.76.173] (port=47908 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M67Hn-0001cM-He
-	for grub-devel@gnu.org; Mon, 18 May 2009 14:10:03 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:50688)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1M67Hn-0006wd-0C
-	for grub-devel@gnu.org; Mon, 18 May 2009 14:10:03 -0400
-Received: by bwz5 with SMTP id 5so3544911bwz.42
-	for <grub-devel@gnu.org>; Mon, 18 May 2009 11:10:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=AYtanyK4mVj+Hx+QxB9iB3fhLGXzhQrvm9Q8v61yuAE=;
-	b=Or5JoUpStr6dYTSFcENmMNSrjS9ztzmnmWWXW/pyanHDqstjx7L+DUw6r6qX7Z83en
-	XT0X+6oNTXxs2Nvbe9ClVgT30ySI4c+5KG1KrZNch4lkV+JvrVPQXbY5AiBKsHMj73bK
-	iM4ss+Qe1UMROddtMWmTX4/VnVzJzbs0PxQLI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=sG439CGeZCtiNLFToq0nRLrnjxFFDZ97J/qG54hPuCBf89Ekcup0MIptf4Yj8LR8gB
-	cz1F+FbT02heCPmUBOwo53KrYOhLzcXl59WksAORDeX+DtlNq0ni6WdN1vDq6da0oeYI
-	IiP/p6TVAtwvPpe6DuK9a4+2+mSK2LaFq2Zb8=
+	id 1M67pn-00040C-F8
+	for grub-devel@gnu.org; Mon, 18 May 2009 14:45:15 -0400
+Received: from [199.232.76.173] (port=58181 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M67pn-0003zp-7q
+	for grub-devel@gnu.org; Mon, 18 May 2009 14:45:11 -0400
+Received: from tac.ki.iif.hu ([193.6.222.43]:39069)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <wferi@niif.hu>) id 1M67pm-0004vc-I8
+	for grub-devel@gnu.org; Mon, 18 May 2009 14:45:11 -0400
+Received: from wferi by tac.ki.iif.hu with local (Exim 4.69)
+	(envelope-from <wferi@niif.hu>) id 1M67pk-00055O-KZ
+	for grub-devel@gnu.org; Mon, 18 May 2009 20:45:08 +0200
+From: Ferenc Wagner <wferi@niif.hu>
+To: grub-devel@gnu.org
+Date: Mon, 18 May 2009 20:45:08 +0200
+Message-ID: <87ab5ap7wr.fsf@tac.ki.iif.hu>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Received: by 10.204.103.203 with SMTP id l11mr7076394bko.71.1242669851249; 
-	Mon, 18 May 2009 11:04:11 -0700 (PDT)
-In-Reply-To: <d7ead6de0905181059m39d37f65kb6506a1336ba7437@mail.gmail.com>
-References: <d7ead6de0905181059i52f33c0fs40c48fb08e13f23b@mail.gmail.com>
-	<d7ead6de0905181059m39d37f65kb6506a1336ba7437@mail.gmail.com>
-Date: Mon, 18 May 2009 20:04:11 +0200
-Message-ID: <d7ead6de0905181104pca0dc43y656348070447d977@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0016e6d7dff40e8b6f046a339f19
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ata.mod under qemu
+Content-Type: multipart/mixed; boundary="=-=-="
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: porting Grub to Xen
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,78 +38,178 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 May 2009 18:10:08 -0000
+X-List-Received-Date: Mon, 18 May 2009 18:45:16 -0000
 
---0016e6d7dff40e8b6f046a339f19
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+--=-=-=
 
-On Mon, May 18, 2009 at 7:59 PM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On Mon, May 18, 2009 at 7:59 PM, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
->> Hello. While experimenting with ata.mod on qemu I noticed it doesn't
->> see the CD when it wasn't already initialised by bios. Just putting
->> the status check after identify check solves the problem. However I'm
->> not familiar with ata so I would like someone to have a look at it
-> Forgotten attachement
-File was empty and mailer was rejecting it. I haven't forgotten it
-actually. Anyway here you go
->>
->> --
->> Regards
->> Vladimir 'phcoder' Serbinenko
->>
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
+Hi,
+
+Last week we had a very interesting chat on #grub, discussing various
+possibilities to run Grub in a Xen paravirtual domain.  You showed
+some interest in properly porting Grub to this architecture instead of
+my misguided attempts to go through grub-emu and kexec.  You asked for
+the interface docs to be able to assess the task.  Please find it under
+
+http://www.cl.cam.ac.uk/research/srg/netos/xen/documentation.html
+
+referenced as "Developer Manual" in HTML and PDF.  I put online the
+current MiniOS source at http://apt.niif.hu/minios.tgz, which is
+bundled with Xen, and provides a running example of the interface
+specification.  Porting could mean taking the necessary parts or this,
+and adding the Grub interface.  Please find attached my current disk
+interface, which works under grub-emu (under MiniOS).
+
+So, what do you think about this?  I'm afraid I don't have the
+necessary low-level knowledge to be of much help starting, but at
+least have a definite need, so I'll try my best.
+
+Thanks,
+Feri.
 
 
+--=-=-=
+Content-Type: text/x-csrc
+Content-Disposition: inline; filename=xendisk.c
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+#include <grub/disk.h>
 
---0016e6d7dff40e8b6f046a339f19
-Content-Type: text/x-diff; charset=US-ASCII; name="ata.diff"
-Content-Disposition: attachment; filename="ata.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fuvhg4xl0
+#include <grub/util/xendisk.h>
 
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBmNWJjMjhiLi40ZGVjMTRk
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMTAgQEAK
-KzIwMDktMDUtMTggIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
-CUZpeCBhIGZhbHNlIG5lZ2F0aXZlIGZvciBhdGEgZGlza3MKKworCSogZGlzay9hdGEuYyAoZ3J1
-Yl9hdGFfZGV2aWNlX2luaXRpYWxpemUpOiBjaGVjayBmb3Igc3RhdHVzIGFmdGVyIAorCWlkZW50
-aWZ5CisJCiAyMDA5LTA1LTE3ICBWbGFkaW1pciBTZXJiaW5lbmtvICA8cGhjb2RlckBnbWFpbC5j
-b20+CiAKIAlOb3QgZmFpbCBpZiB1bmFibGUgdG8gcmV0cmlldmUgQy9IL1Mgb24gTEJBIGRpc2tz
-CmRpZmYgLS1naXQgYS9kaXNrL2F0YS5jIGIvZGlzay9hdGEuYwppbmRleCBlYTQyZDU5Li4zMmEz
-MTRiIDEwMDY0NAotLS0gYS9kaXNrL2F0YS5jCisrKyBiL2Rpc2svYXRhLmMKQEAgLTMzNCwxNiAr
-MzM0LDYgQEAgZ3J1Yl9hdGFfZGV2aWNlX2luaXRpYWxpemUgKGludCBwb3J0LCBpbnQgZGV2aWNl
-LCBpbnQgYWRkciwgaW50IGFkZHIyKQogICBncnViX2F0YV9yZWdzZXQgKGRldiwgR1JVQl9BVEFf
-UkVHX0RJU0ssIGRldi0+ZGV2aWNlIDw8IDQpOwogICBncnViX2F0YV93YWl0ICgpOwogCi0gIC8q
-IElmIHN0YXR1cyBpcyAweDAwLCBpdCBpcyBzYWZlIHRvIGFzc3VtZSB0aGF0IHRoZXJlCi0gICAg
-IGlzIG5vIGRldmljZSAob3Igb25seSBhICFSRUFEWSkgZGV2aWNlIGNvbm5lY3RlZC4gICovCi0g
-IGdydWJfaW50OF90IHN0cyA9IGdydWJfYXRhX3JlZ2dldCAoZGV2LCBHUlVCX0FUQV9SRUdfU1RB
-VFVTKTsKLSAgZ3J1Yl9kcHJpbnRmICgiYXRhIiwgInN0YXR1cz0weCV4XG4iLCBzdHMpOwotICBp
-ZiAoc3RzID09IDB4MDApCi0gICAgewotICAgICAgZ3J1Yl9mcmVlKGRldik7Ci0gICAgICByZXR1
-cm4gMDsKLSAgICB9Ci0KICAgLyogVHJ5IHRvIGRldGVjdCBpZiB0aGUgcG9ydCBpcyBpbiB1c2Ug
-Ynkgd3JpdGluZyB0byBpdCwKICAgICAgd2FpdGluZyBmb3IgYSB3aGlsZSBhbmQgcmVhZGluZyBp
-dCBhZ2Fpbi4gIElmIHRoZSB2YWx1ZQogICAgICB3YXMgcHJlc2VydmVkLCB0aGVyZSBpcyBhIGRl
-dmljZSBjb25uZWN0ZWQuCkBAIC0zNjUsNiArMzU1LDE3IEBAIGdydWJfYXRhX2RldmljZV9pbml0
-aWFsaXplIChpbnQgcG9ydCwgaW50IGRldmljZSwgaW50IGFkZHIsIGludCBhZGRyMikKICAgaWYg
-KGdydWJfYXRhX2lkZW50aWZ5IChkZXYpKQogICAgIHsKICAgICAgIGdydWJfZnJlZSAoZGV2KTsK
-KyAgICAgIGdydWJfZXJybm8gPSBHUlVCX0VSUl9OT05FOworICAgICAgcmV0dXJuIDA7CisgICAg
-fQorCisgIC8qIElmIHN0YXR1cyBpcyAweDAwLCBpdCBpcyBzYWZlIHRvIGFzc3VtZSB0aGF0IHRo
-ZXJlCisgICAgIGlzIG5vIGRldmljZSAob3Igb25seSBhICFSRUFEWSkgZGV2aWNlIGNvbm5lY3Rl
-ZC4gICovCisgIGdydWJfaW50OF90IHN0cyA9IGdydWJfYXRhX3JlZ2dldCAoZGV2LCBHUlVCX0FU
-QV9SRUdfU1RBVFVTKTsKKyAgZ3J1Yl9kcHJpbnRmICgiYXRhIiwgInN0YXR1cz0weCV4XG4iLCBz
-dHMpOworICBpZiAoc3RzID09IDB4MDApCisgICAgeworICAgICAgZ3J1Yl9mcmVlKGRldik7CiAg
-ICAgICByZXR1cm4gMDsKICAgICB9CiAK
---0016e6d7dff40e8b6f046a339f19--
+/* Parts stolen from stubdom/grub/mini-os.c */
+
+#include <stdlib.h>
+#include <malloc.h>
+#include <string.h>
+#include <assert.h>
+
+#include <hypervisor.h>
+#include <blkfront.h>
+
+unsigned int blk_nb;
+struct blkfront_dev **blk_dev;
+struct blkfront_info *blk_info;
+
+static int vbdcmp(const void *_vbd1, const void *_vbd2) {
+    char *vbd1 = *(char **)_vbd1;
+    char *vbd2 = *(char **)_vbd2;
+    int vbdn1 = atoi(vbd1);
+    int vbdn2 = atoi(vbd2);
+    return vbdn1 - vbdn2;
+}
+
+static unsigned int
+init_disk (void)
+{
+    char **list;
+    char *msg;
+    unsigned int i;
+    char *path;
+
+    msg = xenbus_ls(XBT_NIL, "device/vbd", &list);
+    if (msg) {
+        printk("Error %s while reading list of disks\n", msg);
+        free(msg);
+        return 0;
+    }
+    blk_nb = 0;
+    while (list[blk_nb])
+        blk_nb++;
+    blk_dev = malloc(blk_nb * sizeof(*blk_dev));
+    blk_info = malloc(blk_nb * sizeof(*blk_info));
+
+    qsort(list, blk_nb, sizeof(*list), vbdcmp);
+
+    for (i = 0; i < blk_nb; i++) {
+        printk("vbd %s is hd%d\n", list[i], i);
+        asprintf(&path, "device/vbd/%s", list[i]);
+        blk_dev[i] = init_blkfront(path, &blk_info[i]);
+        free(path);
+        free(list[i]);
+    }
+    return blk_nb;
+}
+
+static grub_err_t
+read_sectors (unsigned int drive, void *data, size_t count, off_t from)
+{
+	struct blkfront_aiocb aio;
+
+	if (drive >= blk_nb) return GRUB_ERR_UNKNOWN_DEVICE;
+
+	aio.aio_dev = blk_dev[drive];
+	aio.aio_buf = data;
+	aio.aio_nbytes = count * blk_info[drive].sector_size;
+	aio.aio_offset =  from * blk_info[drive].sector_size;
+	aio.aio_cb = NULL;
+	blkfront_read (&aio);
+	return GRUB_ERR_NONE; /* FIXME report error */
+}
+
+
+/* Grub interface */
+
+static int
+grub_util_xendisk_iterate (int (*hook) (const char *name))
+{
+    unsigned int i;
+    char buf[10];
+
+    for (i = 0; i < blk_nb; i++) {
+        int ret;
+
+        snprintf (buf, sizeof buf, "%d", i);
+        ret = hook (buf);
+        if (ret) return 1;
+    }
+    return 0;
+}
+
+static grub_err_t
+grub_util_xendisk_open (const char *name, grub_disk_t disk)
+{
+    unsigned int drive = atoi (name);
+
+    if (drive >= blk_nb) return GRUB_ERR_UNKNOWN_DEVICE;
+    disk->has_partitions = 0;
+    disk->id = drive;
+    disk->total_sectors = blk_info[drive].sectors;
+    return GRUB_ERR_NONE;
+}
+
+char buffer[GRUB_DISK_SECTOR_SIZE] __attribute__((aligned(PAGE_SIZE)));
+
+static grub_err_t
+grub_util_xendisk_read (grub_disk_t disk, grub_disk_addr_t sector,
+                        grub_size_t count, char *buf)
+{
+    grub_size_t i;
+
+    for (i=0; i<count; i++) {
+        if (read_sectors (disk->id, buffer, 1, sector+i))
+            return GRUB_ERR_READ_ERROR;
+        memcpy (buf+i*GRUB_DISK_SECTOR_SIZE, buffer, GRUB_DISK_SECTOR_SIZE);
+    }
+    return GRUB_ERR_NONE;
+
+}
+
+static struct grub_disk_dev grub_util_xendisk_dev = {
+    .name = "xendisk",
+    .id = GRUB_DISK_DEVICE_XEN_ID,
+    .iterate = grub_util_xendisk_iterate,
+    .open = grub_util_xendisk_open,
+    .close = 0,
+    .read = grub_util_xendisk_read,
+    .write = 0,
+    .next = 0
+  };
+
+void
+grub_util_xendisk_init ()
+{
+    grub_disk_dev_register (&grub_util_xendisk_dev);
+}
+
+--=-=-=--
 
 
