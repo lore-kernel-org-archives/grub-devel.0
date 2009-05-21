@@ -1,42 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M6u2A-0002YT-Rr
-	for mharc-grub-devel@gnu.org; Wed, 20 May 2009 18:13:10 -0400
+	id 1M6yX6-0005LD-Ca
+	for mharc-grub-devel@gnu.org; Wed, 20 May 2009 23:01:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M6u28-0002Wf-Qw
-	for grub-devel@gnu.org; Wed, 20 May 2009 18:13:08 -0400
+	id 1M6yX4-0005J1-Rx
+	for grub-devel@gnu.org; Wed, 20 May 2009 23:01:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M6u23-0002VM-OC
-	for grub-devel@gnu.org; Wed, 20 May 2009 18:13:08 -0400
-Received: from [199.232.76.173] (port=50394 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M6u23-0002VJ-Kq
-	for grub-devel@gnu.org; Wed, 20 May 2009 18:13:03 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:38890)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M6u23-0006Qt-4r
-	for grub-devel@gnu.org; Wed, 20 May 2009 18:13:03 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 20 May 2009 18:13:01 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 42D7534C6D
-	for <grub-devel@gnu.org>; Wed, 20 May 2009 18:14:17 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1M6yX0-0005EO-HD
+	for grub-devel@gnu.org; Wed, 20 May 2009 23:01:22 -0400
+Received: from [199.232.76.173] (port=41967 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M6yX0-0005EE-5X
+	for grub-devel@gnu.org; Wed, 20 May 2009 23:01:18 -0400
+Received: from mail-px0-f179.google.com ([209.85.216.179]:42998)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1M6yWz-0005Xo-NO
+	for grub-devel@gnu.org; Wed, 20 May 2009 23:01:17 -0400
+Received: by pxi9 with SMTP id 9so874791pxi.14
+	for <grub-devel@gnu.org>; Wed, 20 May 2009 20:01:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=olZldJKfTh4kPikHedYvvHacSHR/gxTHbEA+JTIAo7w=;
+	b=REJTd+1VOzycEfTmwS6osG2lCSz3xHuGXRDmfUJCvsigpvezW9NQYDMkvmi9tdao85
+	JoaIXs+h9fPqydYjufYIQ/BMw9LQ47HIZaUZG4jCsZ9OAo0ulIesrKrpOW9my2qjmB89
+	17YHgDb1n7bCne2/czZdRT4ZJ0+LCeuMakBDg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=XoHPC5faZAhJMYnT+2OOhSLYbLpLnSf11vNdNR4QlWiMuAZIx2D3RfxpyCfFgAZjJt
+	pw59VKDZiZzvSPA8H3QO4gaJrK1T5IhwaAPe3r2j4KeXsmSxz0QgIQJHZFHYenW8GH+5
+	iS3fH0pJxxX8vRNtpiuowc8UoeFehTbLYZM+o=
+MIME-Version: 1.0
+Received: by 10.110.17.6 with SMTP id 6mr43617tiq.28.1242874874032; Wed, 20 
+	May 2009 20:01:14 -0700 (PDT)
+In-Reply-To: <1f29b8940905201436n2b1400b7w102fda6d59a0a4da@mail.gmail.com>
+References: <1f29b8940905200743j4f8da5a8rf43fa7348878dc3a@mail.gmail.com>
+	<1242833706.3392.1.camel@fz.local>
+	<1f29b8940905201436n2b1400b7w102fda6d59a0a4da@mail.gmail.com>
+Date: Thu, 21 May 2009 11:01:14 +0800
+Message-ID: <ca0f59980905202001l7eedb362t5c752d84d5fd312a@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A1478C1.5000906@t-online.de>
-References: <d7ead6de0905181059i52f33c0fs40c48fb08e13f23b@mail.gmail.com>
-	<d7ead6de0905181059m39d37f65kb6506a1336ba7437@mail.gmail.com>
-	<d7ead6de0905181104pca0dc43y656348070447d977@mail.gmail.com>
-	<1242689772.16522.1.camel@mj> <1242692278.26306.3.camel@mj>
-	<1M6P7a-0SfD5U0@fwd04.aul.t-online.de> <4A1478C1.5000906@t-online.de>
-Content-Type: text/plain
-Date: Wed, 20 May 2009 18:13:00 -0400
-Message-Id: <1242857580.2555.2.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] ata.mod under qemu
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Datecheck command (date comparison)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,31 +57,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 May 2009 22:13:09 -0000
+X-List-Received-Date: Thu, 21 May 2009 03:01:23 -0000
 
-On Wed, 2009-05-20 at 23:40 +0200, Christian Franke wrote: 
-> The attached patch should fix this. It should also prevents misleading 
-> error messages if a device does not exist.
-> 
-> 2009-05-20  Christian Franke  <franke@computer.org>
-> 
-> 	* disk/ata.c: (grub_ata_wait_not_busy): Add debug output of status
-> 	register.
-> 	(grub_ata_identify): Suppress error message if status register
-> 	is 0x00 after command failure.
-> 	(grub_device_initialize): Remove unsafe status register check.
-> 	Thanks to 'phcoder' for problem report and patch.
-> 	Prevent sign extension in debug message.
+Hi,
 
-It helps detect CD-ROM under qemu.  But on the real hardware, it
-introduces ghost drives.
+Have you forgotten "insmod datehook" ?
 
-Without the patch, I have (ata7) for the SATA hard drive.  With the
-patch, I have (ata7) for the SATA hard drive, (ata6) for the SATA DVD-RW
-and two bogus unreadable drives (ata0) and (ata1).
+On Thu, May 21, 2009 at 5:36 AM, Chris Umphress <umphress@gmail.com> wrote:
+> On Wed, May 20, 2009 at 10:35 AM, Felix Zielcke <fzielcke@z-51.de> wrote:
+>> can't this just be done with the variables Bean introduced with his
+>> datehook stuff[0]? $YEAR, $MONTH, $DAY, $HOUR, $MINUTE, $SECOND and
+>> $WEEKDAY.
+>> Though I never used this myself.
+>>
+>> [0] http://lists.gnu.org/archive/html/grub-devel/2008-08/msg00274.html
+>
+> Hmm, it would have been nice to know about this before. I haven't
+> succeeded in getting these variables to work so far today though. The
+> "set" command doesn't reflect that they exist, "echo $WEEKDAY" just
+> shows a blank line, and an if statement utilizing the variables always
+> returns "error: false"
+>
+> Am I missing something?
+>
+> --
+> Chris Umphress <http://www.epicvoyage.org>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
