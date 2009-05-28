@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M9cnI-0005VW-SX
-	for mharc-grub-devel@gnu.org; Thu, 28 May 2009 06:25:04 -0400
+	id 1M9k1L-0003dW-Ga
+	for mharc-grub-devel@gnu.org; Thu, 28 May 2009 14:08:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M9cnH-0005VQ-1Y
-	for grub-devel@gnu.org; Thu, 28 May 2009 06:25:03 -0400
+	id 1M9k1J-0003cd-Kq
+	for grub-devel@gnu.org; Thu, 28 May 2009 14:08:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M9cnB-0005UP-HZ
-	for grub-devel@gnu.org; Thu, 28 May 2009 06:25:01 -0400
-Received: from [199.232.76.173] (port=47226 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M9cnB-0005UF-5i
-	for grub-devel@gnu.org; Thu, 28 May 2009 06:24:57 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:17783)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <mgerards@xs4all.nl>) id 1M9cnA-0001bn-Ok
-	for grub-devel@gnu.org; Thu, 28 May 2009 06:24:56 -0400
-Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1M9cn6-00032J-9D
-	for grub-devel@gnu.org; Thu, 28 May 2009 06:24:52 -0400
-Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id n4SAOlYw076135
-	for <grub-devel@gnu.org>; Thu, 28 May 2009 12:24:48 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB <grub-devel@gnu.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 28 May 2009 12:24:47 +0200
-Message-ID: <87fxepy174.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-Detected-Operating-System: by mx20.gnu.org: FreeBSD 4.6-4.9
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Absence
+	id 1M9k1F-0003az-Vx
+	for grub-devel@gnu.org; Thu, 28 May 2009 14:08:01 -0400
+Received: from [199.232.76.173] (port=59359 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M9k1F-0003aw-Ra
+	for grub-devel@gnu.org; Thu, 28 May 2009 14:07:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:51774)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M9k1F-0007Bl-6M
+	for grub-devel@gnu.org; Thu, 28 May 2009 14:07:57 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 28 May 2009 14:07:56 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 0D59134C6A
+	for <grub-devel@gnu.org>; Thu, 28 May 2009 14:10:21 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <4A1D48C7.5090407@ed.ac.uk>
+References: <4A1D48C7.5090407@ed.ac.uk>
+Content-Type: text/plain
+Date: Thu, 28 May 2009 14:07:54 -0400
+Message-Id: <1243534074.21408.9.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: More trials with grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,18 +45,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 May 2009 10:25:03 -0000
+X-List-Received-Date: Thu, 28 May 2009 18:08:02 -0000
 
-Hi,
+On Wed, 2009-05-27 at 15:05 +0100, James Jarvis wrote:
+> Conscious that I am not a developer but it is useful to get feedback on 
+> the project I have outlined progress mad so far with * to indicate 
+> questions/discussion points.
+> 
+> I have been building a fat grub2 (using the fatglue.py script from rEFIT 
+> project) to use on Intel Macs (mac mini; iMac 8,1; iMac 9,1 etc). This 
+> works on both 32 and 64 bits architectures. Because the modules don't 
+> work as fat files I tend to use a monolithic grub image. (FWIW, the idea 
+> is to have a utility boot CD to pass out to our field operators.)
+> 
+> * Is there mileage in having the modules (when insertion is attempted to 
+> not only try to insert <modpath>/name.mod but also <modpath>/name.<arch>.mod
 
-Many of you might have noticed that I have not been very active
-lately.  This is mainly caused by my new study, work and personal
-circumstances.  To be honest, I have no idea when this will change.
+It would be better to use different directories for different modules an
+adjust prefix accordingly.
 
-When I have some spare time, I will be here.
+> Incidentally I have checked that I can insert the non-fat modules from 
+> the fat grub2 monolithic image.
+> 
+> I have managed to have it boot from CD but it always chokes when trying 
+> to find the grub.cfg on the CD - even though I have the required 
+> filesystems in the monolithic grub image.
 
---
-Marco
+I believe it was caused by a bug in hfs filesystem that I have just
+fixed.  With prefix ending with a slash, GRUB would add "/grub.cfg" and
+the double slash would confuse hfs.
 
+-- 
+Regards,
+Pavel Roskin
 
 
