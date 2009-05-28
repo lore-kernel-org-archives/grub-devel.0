@@ -1,40 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M9Jmb-0005El-7S
-	for mharc-grub-devel@gnu.org; Wed, 27 May 2009 10:07:05 -0400
+	id 1M9TMo-0007Cg-6o
+	for mharc-grub-devel@gnu.org; Wed, 27 May 2009 20:21:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M9JmY-0005B1-9r
-	for grub-devel@gnu.org; Wed, 27 May 2009 10:07:02 -0400
+	id 1M9TMm-0007CO-GE
+	for grub-devel@gnu.org; Wed, 27 May 2009 20:21:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M9JmS-00054N-UW
-	for grub-devel@gnu.org; Wed, 27 May 2009 10:07:01 -0400
-Received: from [199.232.76.173] (port=41007 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M9JmS-00053l-KC
-	for grub-devel@gnu.org; Wed, 27 May 2009 10:06:56 -0400
-Received: from treacle.ucs.ed.ac.uk ([129.215.16.102]:60133)
+	id 1M9TMi-0007C0-Vx
+	for grub-devel@gnu.org; Wed, 27 May 2009 20:21:04 -0400
+Received: from [199.232.76.173] (port=51086 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1M9TMi-0007Bv-PO
+	for grub-devel@gnu.org; Wed, 27 May 2009 20:21:00 -0400
+Received: from fed1rmmtao101.cox.net ([68.230.241.45]:60789)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <James.Jarvis@ed.ac.uk>) id 1M9JmR-0006pX-TT
-	for grub-devel@gnu.org; Wed, 27 May 2009 10:06:56 -0400
-Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
-	by treacle.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n4RE64JV001513
-	for <grub-devel@gnu.org>; Wed, 27 May 2009 15:06:09 +0100 (BST)
-Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
-	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n4RE5xfv016692
-	for <grub-devel@gnu.org>; Wed, 27 May 2009 15:06:04 +0100 (BST)
-Message-ID: <4A1D48C7.5090407@ed.ac.uk>
-Date: Wed, 27 May 2009 15:05:59 +0100
-From: James Jarvis <James.Jarvis@ed.ac.uk>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Edinburgh-Scanned: at treacle.ucs.ed.ac.uk
-	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
-X-Scanned-By: MIMEDefang 2.60 on 129.215.16.102
-X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+	(envelope-from <joey+lists@kidfixit.com>) id 1M9TMi-000800-6S
+	for grub-devel@gnu.org; Wed, 27 May 2009 20:21:00 -0400
+Received: from fed1rmimpo02.cox.net ([70.169.32.72]) by fed1rmmtao101.cox.net
+	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
+	<20090528002058.NURU17670.fed1rmmtao101.cox.net@fed1rmimpo02.cox.net>
+	for <grub-devel@gnu.org>; Wed, 27 May 2009 20:20:58 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo02.cox.net with bizsmtp
+	id woLx1b00A1Wz6ty04oLxvc; Wed, 27 May 2009 20:20:58 -0400
+X-Authority-Analysis: v=1.0 c=1 a=lr75EiYG7KsA:10 a=K_ZfvlqoycoA:10
+	a=oGMlB6cnAAAA:8 a=oR5vteYACYkzEigSedwA:9 a=-Qd9GZE6p447hYd2wzgA:7
+	a=0mmj20NRgDrbm21bWTrIvr6jFzMA:4
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 7BDC7806BA83
+	for <grub-devel@gnu.org>; Thu, 28 May 2009 00:20:57 +0000 (UTC)
+References: <4A134342.6000808@gmail.com>
+Message-ID: <cone.1243470057.207017.26809.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 27 May 2009 17:20:57 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
 Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: More trials with grub
+Subject: Re: pxegrub not loading on broadcom undi pxe-2.1 v9.4.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,37 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 May 2009 14:07:03 -0000
+X-List-Received-Date: Thu, 28 May 2009 00:21:04 -0000
 
-Conscious that I am not a developer but it is useful to get feedback on 
-the project I have outlined progress mad so far with * to indicate 
-questions/discussion points.
+Joe McDonagh writes:
 
-I have been building a fat grub2 (using the fatglue.py script from rEFIT 
-project) to use on Intel Macs (mac mini; iMac 8,1; iMac 9,1 etc). This 
-works on both 32 and 64 bits architectures. Because the modules don't 
-work as fat files I tend to use a monolithic grub image. (FWIW, the idea 
-is to have a utility boot CD to pass out to our field operators.)
+> Hi all, I am having a rough time getting pxegrub to boot on a silicon 
+> mechanics whitebox. I compiled the source from grub-1.96, and tried the 
+> svn version, both with the same results. I haven't yet tested any other 
+> systems, however this is what I see from tcpdump on the server (there is 
+> only one client on this specific network):
+> 
+8% snip %8
+> 
+> 
+> The PXE client at this point is just sitting there doing nothing. Does 
+> this look familiar to anyone? Not sure if the bad checksums have 
+> anything to do with it. It might be worth nothing that the PXE server is 
+> a virtual machine bridged to a NIC on the host.
 
-* Is there mileage in having the modules (when insertion is attempted to 
-not only try to insert <modpath>/name.mod but also <modpath>/name.<arch>.mod
+Broadcom & NVIDIA PXE Roms are the worst in my experience - slow and buggy.
+I've had to upgrade ROMs on motherboards with these before.
 
-Incidentally I have checked that I can insert the non-fat modules from 
-the fat grub2 monolithic image.
+I'd start by making sure you're using the latest tftpd-hpa server. Then test booting 
+the latest pxelinux.0 from syslinux.zytor.com.
+If that works, then your grub2 build process might need a look-see.
 
-I have managed to have it boot from CD but it always chokes when trying 
-to find the grub.cfg on the CD - even though I have the required 
-filesystems in the monolithic grub image. I see in the README CD support 
-is not there yet however if someone has that working, tips would be 
-appreciated.
+MODULES="pxe pxecmd help reboot serial multiboot pc configfile
+normal linux bsd chain echo ls sleep elf aout terminfo handler boot efiemu
+efiemu_pnvram acpi mmap xnu vbe vbetest vbeinfo font gfxterm biosdisk ufs"
 
-Thanks for a great product,
+grub-mkimage --output=core.img --prefix="(pxe)/defaulttftprootdir/grub2" $MODULES
+cat /usr/lib/grub/i386-pc/pxeboot.img core.img > pxegrub2
 
-James
-
--- 
-The University of Edinburgh is a charitable body, registered in
-Scotland, with registration number SC005336.
 
 
 
