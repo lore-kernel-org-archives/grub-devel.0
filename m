@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1M9k1L-0003dW-Ga
-	for mharc-grub-devel@gnu.org; Thu, 28 May 2009 14:08:03 -0400
+	id 1MA0qX-0003Is-2k
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2009 08:06:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1M9k1J-0003cd-Kq
-	for grub-devel@gnu.org; Thu, 28 May 2009 14:08:01 -0400
+	id 1MA0qV-0003IZ-6w
+	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1M9k1F-0003az-Vx
-	for grub-devel@gnu.org; Thu, 28 May 2009 14:08:01 -0400
-Received: from [199.232.76.173] (port=59359 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1M9k1F-0003aw-Ra
-	for grub-devel@gnu.org; Thu, 28 May 2009 14:07:57 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:51774)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1M9k1F-0007Bl-6M
-	for grub-devel@gnu.org; Thu, 28 May 2009 14:07:57 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 28 May 2009 14:07:56 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 0D59134C6A
-	for <grub-devel@gnu.org>; Thu, 28 May 2009 14:10:21 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MA0qP-0003Hk-U3
+	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:58 -0400
+Received: from [199.232.76.173] (port=43692 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MA0qP-0003Hh-RX
+	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:53 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:65053)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MA0qP-0004XF-0D
+	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:53 -0400
+Received: from [85.180.39.36] (e180039036.adsl.alicedsl.de [85.180.39.36])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MA0qM3frY-0000oq; Fri, 29 May 2009 14:05:51 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A1D48C7.5090407@ed.ac.uk>
-References: <4A1D48C7.5090407@ed.ac.uk>
 Content-Type: text/plain
-Date: Thu, 28 May 2009 14:07:54 -0400
-Message-Id: <1243534074.21408.9.camel@mj>
+Date: Fri, 29 May 2009 14:05:50 +0200
+Message-Id: <1243598750.3544.9.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
+X-Mailer: Evolution 2.26.2 
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/nUTB+BgD9XVeD9Ai6sWqeUmykdvgBkX1C8mp
+	mtS8DJr1pAkoKcKs8UWEt3pRmoo/R7vqmT4GFrpLtDb5ZCmEtC
+	sZIsnw9sChFKiGB1b2zLg==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: More trials with grub
+Subject: making the --no-floopy option of grub-install more descriptive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,38 +43,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 May 2009 18:08:02 -0000
+X-List-Received-Date: Fri, 29 May 2009 12:05:59 -0000
 
-On Wed, 2009-05-27 at 15:05 +0100, James Jarvis wrote:
-> Conscious that I am not a developer but it is useful to get feedback on 
-> the project I have outlined progress mad so far with * to indicate 
-> questions/discussion points.
-> 
-> I have been building a fat grub2 (using the fatglue.py script from rEFIT 
-> project) to use on Intel Macs (mac mini; iMac 8,1; iMac 9,1 etc). This 
-> works on both 32 and 64 bits architectures. Because the modules don't 
-> work as fat files I tend to use a monolithic grub image. (FWIW, the idea 
-> is to have a utility boot CD to pass out to our field operators.)
-> 
-> * Is there mileage in having the modules (when insertion is attempted to 
-> not only try to insert <modpath>/name.mod but also <modpath>/name.<arch>.mod
+Hi,
 
-It would be better to use different directories for different modules an
-adjust prefix accordingly.
+on a Debian bug report [0] someone complained that the --no-floppy
+option should be better documented in the man page, because it only
+works if device.map doestn't exist or --recheck is given and he was
+confused of this.
+But it's generated from the --help output and I'm not that sure to make
+it longer.
+Or would something like this be okay?
 
-> Incidentally I have checked that I can insert the non-fat modules from 
-> the fat grub2 monolithic image.
-> 
-> I have managed to have it boot from CD but it always chokes when trying 
-> to find the grub.cfg on the CD - even though I have the required 
-> filesystems in the monolithic grub image.
+Index: util/i386/pc/grub-install.in
+===================================================================
+--- util/i386/pc/grub-install.in	(revision 2237)
++++ util/i386/pc/grub-install.in	(working copy)
+@@ -65,7 +65,8 @@ Install GRUB on your drive.
+   --grub-mkimage=FILE     use FILE as grub-mkimage
+   --grub-mkdevicemap=FILE use FILE as grub-mkdevicemap
+   --grub-probe=FILE       use FILE as grub-probe
+-  --no-floppy             do not probe any floppy drive
++  --no-floppy             do not probe any floppy drive. Works only if
++                          device.map doestn't exit or --recheck is
+given
+   --recheck               probe a device map even if it already exists
+   --force                 install even if problems are detected
 
-I believe it was caused by a bug in hfs filesystem that I have just
-fixed.  With prefix ending with a slash, GRUB would add "/grub.cfg" and
-the double slash would confuse hfs.
 
+[0] http://bugs.debian.org/530848
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+
 
 
