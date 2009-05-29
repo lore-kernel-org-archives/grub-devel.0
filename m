@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MA0qX-0003Is-2k
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2009 08:06:01 -0400
+	id 1MA4w4-0004as-2i
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2009 12:28:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MA0qV-0003IZ-6w
-	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:59 -0400
+	id 1MA4w2-0004aZ-TE
+	for grub-devel@gnu.org; Fri, 29 May 2009 12:27:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MA0qP-0003Hk-U3
-	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:58 -0400
-Received: from [199.232.76.173] (port=43692 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MA0qP-0003Hh-RX
-	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:53 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:65053)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MA0qP-0004XF-0D
-	for grub-devel@gnu.org; Fri, 29 May 2009 08:05:53 -0400
-Received: from [85.180.39.36] (e180039036.adsl.alicedsl.de [85.180.39.36])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MA0qM3frY-0000oq; Fri, 29 May 2009 14:05:51 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MA4vy-0004Yd-4Q
+	for grub-devel@gnu.org; Fri, 29 May 2009 12:27:58 -0400
+Received: from [199.232.76.173] (port=60006 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MA4vx-0004YZ-UN
+	for grub-devel@gnu.org; Fri, 29 May 2009 12:27:53 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:23625)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MA4vx-0004op-IT
+	for grub-devel@gnu.org; Fri, 29 May 2009 12:27:53 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 29 May 2009 12:27:46 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 39BB134C6D
+	for <grub-devel@gnu.org>; Fri, 29 May 2009 12:30:20 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1243598750.3544.9.camel@fz.local>
+References: <1243598750.3544.9.camel@fz.local>
 Content-Type: text/plain
-Date: Fri, 29 May 2009 14:05:50 +0200
-Message-Id: <1243598750.3544.9.camel@fz.local>
+Date: Fri, 29 May 2009 12:27:45 -0400
+Message-Id: <1243614465.12433.21.camel@mj>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
+X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/nUTB+BgD9XVeD9Ai6sWqeUmykdvgBkX1C8mp
-	mtS8DJr1pAkoKcKs8UWEt3pRmoo/R7vqmT4GFrpLtDb5ZCmEtC
-	sZIsnw9sChFKiGB1b2zLg==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: making the --no-floopy option of grub-install more descriptive
+Subject: Re: making the --no-floopy option of grub-install more descriptive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,37 +45,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2009 12:05:59 -0000
+X-List-Received-Date: Fri, 29 May 2009 16:27:59 -0000
 
-Hi,
+On Fri, 2009-05-29 at 14:05 +0200, Felix Zielcke wrote:
+> Hi,
+> 
+> on a Debian bug report [0] someone complained that the --no-floppy
+> option should be better documented in the man page, because it only
+> works if device.map doestn't exist or --recheck is given and he was
+> confused of this.
 
-on a Debian bug report [0] someone complained that the --no-floppy
-option should be better documented in the man page, because it only
-works if device.map doestn't exist or --recheck is given and he was
-confused of this.
-But it's generated from the --help output and I'm not that sure to make
-it longer.
-Or would something like this be okay?
+For --no-floppy not to work, grub-install would have to probe the floppy
+when --no-floppy is used.  I don't see the evidence of it happening.
 
-Index: util/i386/pc/grub-install.in
-===================================================================
---- util/i386/pc/grub-install.in	(revision 2237)
-+++ util/i386/pc/grub-install.in	(working copy)
-@@ -65,7 +65,8 @@ Install GRUB on your drive.
-   --grub-mkimage=FILE     use FILE as grub-mkimage
-   --grub-mkdevicemap=FILE use FILE as grub-mkdevicemap
-   --grub-probe=FILE       use FILE as grub-probe
--  --no-floppy             do not probe any floppy drive
-+  --no-floppy             do not probe any floppy drive. Works only if
-+                          device.map doestn't exit or --recheck is
-given
-   --recheck               probe a device map even if it already exists
-   --force                 install even if problems are detected
+> But it's generated from the --help output and I'm not that sure to make
+> it longer.
+> Or would something like this be okay?
+> 
+> Index: util/i386/pc/grub-install.in
+> ===================================================================
+> --- util/i386/pc/grub-install.in	(revision 2237)
+> +++ util/i386/pc/grub-install.in	(working copy)
+> @@ -65,7 +65,8 @@ Install GRUB on your drive.
+>    --grub-mkimage=FILE     use FILE as grub-mkimage
+>    --grub-mkdevicemap=FILE use FILE as grub-mkdevicemap
+>    --grub-probe=FILE       use FILE as grub-probe
+> -  --no-floppy             do not probe any floppy drive
+> +  --no-floppy             do not probe any floppy drive. Works only if
+> +                          device.map doestn't exit or --recheck is
+> given
 
+First of all, please check spelling of your patches.
 
-[0] http://bugs.debian.org/530848
+Many options in many programs have effect only if some other options are
+used or not used.  It's a minor technical detail.  Such details may
+belong to manuals, but perhaps not at this stage of development.  In my
+opinion, the whole idea of probing all hardware in the system is broken.
+grub-install cannot predict how BIOS would see the devices.  So
+"--no-floppy" can go away before the next stable release.
+
+We could reverse the logic and not probe floppies by default.  But I'm
+not sure it's worth the trouble.
+
+We really need to support installation on non-probed devices.  Then we
+can limit the probing to the cases when it's explicitly requested.
+
 -- 
-Felix Zielcke
-
+Regards,
+Pavel Roskin
 
 
