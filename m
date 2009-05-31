@@ -1,49 +1,62 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MAhXr-0008DB-PZ
-	for mharc-grub-devel@gnu.org; Sun, 31 May 2009 05:41:35 -0400
+	id 1MAhrB-0003Hx-QX
+	for mharc-grub-devel@gnu.org; Sun, 31 May 2009 06:01:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MAhXn-0008Ax-JA
-	for grub-devel@gnu.org; Sun, 31 May 2009 05:41:31 -0400
+	id 1MAhr7-0003Aw-JC
+	for grub-devel@gnu.org; Sun, 31 May 2009 06:01:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MAhXk-00087P-0E
-	for grub-devel@gnu.org; Sun, 31 May 2009 05:41:31 -0400
-Received: from [199.232.76.173] (port=34719 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MAhXj-00086t-Eq
-	for grub-devel@gnu.org; Sun, 31 May 2009 05:41:27 -0400
-Received: from mail-fx0-f169.google.com ([209.85.220.169]:36788)
+	id 1MAhr0-000374-Ig
+	for grub-devel@gnu.org; Sun, 31 May 2009 06:01:27 -0400
+Received: from [199.232.76.173] (port=56074 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MAhr0-00036k-BQ
+	for grub-devel@gnu.org; Sun, 31 May 2009 06:01:22 -0400
+Received: from mail-ew0-f162.google.com ([209.85.219.162]:46542)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MAhXj-0008PF-2g
-	for grub-devel@gnu.org; Sun, 31 May 2009 05:41:27 -0400
-Received: by fxm17 with SMTP id 17so7752016fxm.42
-	for <grub-devel@gnu.org>; Sun, 31 May 2009 02:41:26 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1MAhqz-0003bC-K7
+	for grub-devel@gnu.org; Sun, 31 May 2009 06:01:21 -0400
+Received: by ewy6 with SMTP id 6so8874263ewy.42
+	for <grub-devel@gnu.org>; Sun, 31 May 2009 03:01:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=alE3QoCjOU8VafBCnZNjCJK0721Zg5IjVKU+4NCfWZI=;
-	b=vaYoo0OJaj2V9/SbO86sJ+Wt/p2BIRLnRjPlb6weGeXHajlG4BbAq8e8XB+ikZEzol
-	g6ghCymjIFcr+kQ/6sbWlM7xyRIFyivsovWaBl68NBpG18G9p5f6zftRgwTSrJqXiOgP
-	AqdchT566ZambVXzqswRFv6HWABH32LGBk96E=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=MTARZ92nEmlGe88XJuMz96c37H39NkMYU+uYNVnZmHY=;
+	b=si+NRrWoyEjq7ZbSaFHl7Cs+mHoPSEzXGABn278Ropfr1KB/tRBNnzd7Zy+7qVRmmE
+	xlB/Ie4ynZMZW3VstGvZ8SHwx3nZCzS68wuyK1q65YMbtmXDqxPzZLVE6ZofoYDbephN
+	G2JXt72AUTU0IJbbF6vDvgqD0waP3hG92S0Nc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=joke2pa9bzWwTP3qHofzEbBZKjvPM7ESwmPWLap/4STkZx94brlh+Dz0ixYvUMuXhO
-	efP80h5/QCY8bX/VIdB7b6/202RzcqaBHg0VVV9+1OefL/9UlXUNGNKqHa7SDXvYdHTO
-	0619RPi33ZxSi66L4Z2ncKXKjRU4E2f58oq44=
-MIME-Version: 1.0
-Received: by 10.204.116.69 with SMTP id l5mr4404229bkq.102.1243762886151; Sun, 
-	31 May 2009 02:41:26 -0700 (PDT)
-In-Reply-To: <20090208134953.00aef328@gibibit.com>
-References: <20090208134953.00aef328@gibibit.com>
-Date: Sun, 31 May 2009 11:41:26 +0200
-Message-ID: <d7ead6de0905310241q718f3b81p464c57e24568dc3d@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=FePLYC/X5gcu48WCGUyYC7EHWsFt7snXr8E/kELNtGClOnr1a+eHssx7Rx4zVhbwVR
+	93jpEYe+z2R6MYgbMrvDojMrwNS20HeP4BfgYdQPaCb5RtcIo5bU4vmqYNCWpcLXY91T
+	QUto9yzM/wVegfb4Jnc5f5JjX+8Z4R9rTm/hA=
+Received: by 10.210.37.11 with SMTP id k11mr4864565ebk.62.1243764079942;
+	Sun, 31 May 2009 03:01:19 -0700 (PDT)
+Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
+	by mx.google.com with ESMTPS id 5sm5608065eyf.58.2009.05.31.03.01.17
+	(version=SSLv3 cipher=RC4-MD5); Sun, 31 May 2009 03:01:18 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <d7ead6de0905300828i4d7bdff7m132d6213a0c89eca@mail.gmail.com>
+References: <49E3E0FB.1070907@verizon.net>
+	<d7ead6de0905090217v4f25719dqb3adeec8a0e21e30@mail.gmail.com>
+	<1241875621.22837.24.camel@accesodirecto.casa>
+	<d7ead6de0905090704r6ecf8901xdd25ed6d22cab60c@mail.gmail.com>
+	<1241883761.22837.97.camel@accesodirecto.casa>
+	<1242265918.21129.27.camel@mj>
+	<d7ead6de0905132349g3fcee9e1ja0e432e6a7be5252@mail.gmail.com>
+	<1242309828.12546.15.camel@mj>
+	<d7ead6de0905140801k6e2b1715yd7c3b6a3cfa93217@mail.gmail.com>
+	<1242325022.6056.7.camel@mj>
+	<d7ead6de0905300828i4d7bdff7m132d6213a0c89eca@mail.gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-HlId7+uphOtbJcQHyLLl"
+Date: Sun, 31 May 2009 12:01:18 +0200
+Message-Id: <1243764078.22342.10.camel@accesodirecto.casa>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Colin D Bennett <colin@gibibit.com>
-Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
+Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,43 +69,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 May 2009 09:41:31 -0000
-
-On Sun, Feb 8, 2009 at 11:49 PM, Colin D Bennett <colin@gibibit.com> wrote:
-> This patch greatly=97*tremendously*, even, if higher-numbered Unicode
-> characters are used=97speeds up retrieving a glyph for a particular
-> Unicode character. =A0This makes text rendering in general much faster.
->
-> My text benchmark shows the new text rendering speed is somewhere from
-> 2.6x to 31x of the previous speed. =A0Basically, PFF2 font files are now
-> required to have the character index ordered in ascending order of code
-> point.
->
-> Fonts created by 'grub-mkfont' already satisfy this requirement. =A0Fonts
-> created by my old Java 'fonttool' do not, and cannot be used any longer.
->
-> The font loader verifies that fonts fulfill the character ordering
-> requirement, refusing to load invalid fonts, but the primary change is
-> in the 'find_glyph()' function, which now uses a binary search rather
-> than a linear search to find the glyph.
-There were no oppositions to this patch and it still applies cleanly
-(except Changelog). If it's ok with you I'll commit this patch
->
-> Regards,
-> Colin
-
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+X-List-Received-Date: Sun, 31 May 2009 10:01:30 -0000
 
 
+--=-HlId7+uphOtbJcQHyLLl
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+El s=C3=A1b, 30-05-2009 a las 17:28 +0200, Vladimir 'phcoder' Serbinenko
+escribi=C3=B3:
+> >> > I'm fine with the change from "const void" to "const char", but we n=
+eed
+> >> > to remove a preceding comment about void labels.
+> >> It's not that I'm opposed to void in principle. Just using the same
+> >> constructions to do the same things in different files makes code
+> >> easier to learn and port
+> >
+> > I wonder if we can go the other way and use void for all labels without
+> > storage.  Indeed, it's too easy to misuse a char variable by forgetting
+> > the ampersand before it.
+> Not  char []
+What if someone sees the code and thinks it's truly a char array? I
+insist: you are stirring a tempest in a teapot. Even without taking into
+account that "const void label" is more "elegant" and logical for a
+simple label than using a char array, the only argument you give is
+consistency with the rest of GRUB code. This is an important plus for a
+decision, but consistency should never be an argument in and of itself.
+
+Furthermore, a distinct C type for labels like "const void", or even
+better, "grub_asm_label_t" would help a programmer identify them all
+with a simple "find in files" command, while char arrays may abound and
+be tricky to tell apart.
+> >
+> >> > As for the parse_biosdisk() change, I'd like to see an explanation.
+> >> The explanation is that if user uses ata or usbms code and code calls
+> >> biosdisk, BIOS may issue a command which may conflict with ata/usbms.
+> >> Unfortunately it's not a scenario we're able to circumvent (BIOS is
+> >> headache) so I prefer to err on a safe side
+> >
+> > I agree that we should avoid touching the hardware.  Besides, after
+> > loading ata we may not see some drives that BIOS can see.
+> >
+> > Validation of user input is good, but only if it's implemented
+> > correctly.
+> >
+> > Another approach may be to use biosdisk calls only if biosdisk is
+> > active.  Otherwise, trust the user and turn off validation.
+> >
+> I've checked and seen that ata disables biosdisk. This mean that we
+> need to disable this validation. As for calling biosdisk only if it's
+> active: "active" isn't well-defined with grub2 and it will add
+> unnecessary complexity
+Put it that way, I agree with your change. To the scrapper with
+parse_biosdisk then! I think the new behaviour should be mentioned in
+the drivemap --help command, though I'm too tangled up with finals to be
+of any utility right now.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+-- Lazy, Oblivious, Recurrent Disaster -- Habbit
+
+--=-HlId7+uphOtbJcQHyLLl
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esto es una parte de mensaje firmado digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAABAgAGBQJKIlVoAAoJEKSl+Fbdeo72YGMQAJh8KCb8Bt3NxQAVlOMC4GYM
+sRAxt9/PCjYmmkunX6oe92uu+9q+YFoeSCzCza1nALljW0dZBCzAdZrK82e+/G3q
+dlDRzYVxHM8j3taAAj2SREAFcy73nnEn9u7bo/Ye0ZlMO1uZEZupzaRQTalSbvAN
+bhgUtI+Razf2NlPEzunYGdnLT9ej9AVTHaQH0aC/Pl1ilymUShHiX7O+NuYwUjju
+j7jBNerE/9a5VAzMsKn7lS5gBWXUj9gS17lcOB9tioKZQIImg/bGAJP7G6C9fYux
+wABxnwzO8RAQ95+RREUIiw5A9/JDiuyKdWP1J6U84DmweVuLN0dlsBtn1A/aVsRQ
+EbnGfZzZLN8+hpCvpo0P3uxxI4mUxWLTfqu1VypztAhx00CqNZ+eljTkFEBVCK5r
+nW52jCzeNSODIyBnmwYPT8TuIMYJlHPg/MCSAoTkmrzM6MZz2rl+zWcBavz15oTG
+ByQTsBHlwhr7xs3ql9tV2TXjaJml6A1GpUcTnkg7J6619WLpBc2kkcc2Tv7sdluU
+ijfMfuEc+qxkBKLG+jOyEQ2eSPidHw2tEdAx5p9+7vmP6wYzOZDcwqBpRlj9u/CN
+PA8vRmLoSu3ICAH80jDJkjIhehcl3+7o4y2/NMD6T1dZRAXMupwivDy4tAjmEgPt
+W13qGjuYWSTbA3EzsuTT
+=lazj
+-----END PGP SIGNATURE-----
+
+--=-HlId7+uphOtbJcQHyLLl--
+
 
 
