@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MB8YN-000222-88
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:55 -0400
+	id 1MB8ox-0003m8-6C
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 10:49:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MB8YL-00021f-0s
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:53 -0400
+	id 1MB8ov-0003jk-4C
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:49:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MB8YG-000213-M3
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:52 -0400
-Received: from [199.232.76.173] (port=39854 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MB8YG-000210-Gf
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:48 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:7954)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MB8YF-0004w7-7s
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:47 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 01 Jun 2009 10:31:45 -0400
-Received: from static-72-92-88-10.phlapa.fios.verizon.net
-	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 01 Jun 2009
-	10:31:45 -0400
-Message-ID: <20090601103145.rppnthrkgccsoc40-cebfxv@webmail.spamcop.net>
-Date: Mon, 01 Jun 2009 10:31:45 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <1243863443.11160.10.camel@mj> <4A23DF11.9020505@ed.ac.uk>
-In-Reply-To: <4A23DF11.9020505@ed.ac.uk>
+	id 1MB8oq-0003hz-Q3
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:49:00 -0400
+Received: from [199.232.76.173] (port=48745 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MB8oq-0003hp-El
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:48:56 -0400
+Received: from nougat.ucs.ed.ac.uk ([129.215.13.205]:62367)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MB8op-0000gx-QV
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:48:56 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n51EmdDn005503
+	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 15:48:44 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n51EmYCc026403
+	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 15:48:39 +0100 (BST)
+Message-ID: <4A23EA42.9080103@ed.ac.uk>
+Date: Mon, 01 Jun 2009 15:48:34 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Data loss at savannah.gnu.org
+X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: background image support in for efi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,18 +47,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 14:31:53 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 14:49:01 -0000
 
-Quoting James Jarvis <James.Jarvis@ed.ac.uk>:
+I note that the vbe module is not created when compiling for efi platform.
 
-> Hi Pavel,
->
-> If needed (unlikely) I have a checkout of Rev 2238 (2009-05-27).
+Am I right to assume then that splash images are not supported on the 
+EFI platform (i386 and x86_64).
 
-The git repository ends at the revision 2240, which is newer.
+If adding it is a short/simple task I may consider it but knowing 
+whether it is worthwhile would be a useful start.
+
+James
 
 -- 
-Regards,
-Pavel Roskin
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
+
 
 
