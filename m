@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MB922-0003Fu-Vm
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:35 -0400
+	id 1MBAdS-0008HQ-8d
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MB921-0003FA-H7
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:33 -0400
+	id 1MBAdQ-0008ER-SB
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MB91w-0003Dz-D4
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:33 -0400
-Received: from [199.232.76.173] (port=56241 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MB91w-0003Dt-5O
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:28 -0400
-Received: from treacle.ucs.ed.ac.uk ([129.215.16.102]:60980)
+	id 1MBAdP-0008CP-IX
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
+Received: from [199.232.76.173] (port=43566 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MBAdP-0008CA-FL
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
+Received: from yx-out-1718.google.com ([74.125.44.157]:8778)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MB91v-0004aE-FW
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:27 -0400
-Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
-	by treacle.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n51F2Qlv020130
-	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 16:02:26 +0100 (BST)
-Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
-	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n51F2KCc011380
-	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 16:02:26 +0100 (BST)
-Message-ID: <4A23ED7C.1060204@ed.ac.uk>
-Date: Mon, 01 Jun 2009 16:02:20 +0100
-From: James Jarvis <James.Jarvis@ed.ac.uk>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
+	(envelope-from <bbenson@gmail.com>) id 1MBAdP-0006nl-1N
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
+Received: by yx-out-1718.google.com with SMTP id 3so3995518yxi.66
+	for <grub-devel@gnu.org>; Mon, 01 Jun 2009 09:45:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=VK3SO5yOJOXsM2+O6E8KRP+zGjXO0SaCKl/7GC56MmU=;
+	b=AaXeGzfY8O4Y09dUNrTnZ6q6UGsGLHsGBFWmGIlVRpPBF0Jpu37sk3oRry8tsKaRTU
+	+o6o5zuo0p78sr+//nnujY4PDXKOWhXgOK8ndG0vCT+jSiG0+pjGeM19ruSdtzqs6fIM
+	M4FNF29ILiP1GOqDSeU0MVLywYDFugxSTbCCw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=O8dRpaEw683POqV2t+qbd6hBA5aBTUsbWjV6z3l8lEYMJKuyDwJPJu8JIjRMTjs4S4
+	5G/cmjTO3Pf1JLalt63XCOCV1eZCaKQqtN4z7ri1O6vZrFtGRkz6AmktrhdGursR78+U
+	CyiBuje7nyeAGh+6gmocbJSsKzOnt9NCbUzCE=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4A23EA42.9080103@ed.ac.uk>
-	<d7ead6de0906010754j47b45724i145d6ddc994413fe@mail.gmail.com>
-In-Reply-To: <d7ead6de0906010754j47b45724i145d6ddc994413fe@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Edinburgh-Scanned: at treacle.ucs.ed.ac.uk
-	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
-X-Scanned-By: MIMEDefang 2.60 on 129.215.16.102
-X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
-Content-Disposition: inline
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: background image support in for efi
+Received: by 10.100.153.12 with SMTP id a12mr4865351ane.191.1243874712833; 
+	Mon, 01 Jun 2009 09:45:12 -0700 (PDT)
+In-Reply-To: <d7ead6de0906010759o254ca14fu5b3c1678f7cf1748@mail.gmail.com>
+References: <1243863443.11160.10.camel@mj>
+	<d7ead6de0906010722r77ccc56fw9931ccc6e234fbba@mail.gmail.com>
+	<200906011650.42413.michael@gorven.za.net>
+	<d7ead6de0906010759o254ca14fu5b3c1678f7cf1748@mail.gmail.com>
+Date: Mon, 1 Jun 2009 12:45:12 -0400
+Message-ID: <ea1996ba0906010945h533cac0cnda7bca6f399fd6a@mail.gmail.com>
+From: "Bruce O. Benson" <bbenson@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016e6434aae674de3046b4c26f9
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Data loss at savannah.gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,29 +57,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 15:02:33 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 16:45:17 -0000
 
-Vladimir 'phcoder' Serbinenko wrote:
-> On Mon, Jun 1, 2009 at 4:48 PM, James Jarvis <James.Jarvis@ed.ac.uk> wrote:
->   
->> I note that the vbe module is not created when compiling for efi platform.
->>
->> Am I right to assume then that splash images are not supported on the EFI
->> platform (i386 and x86_64).
->>
->> If adding it is a short/simple task I may consider it but knowing whether it
->> is worthwhile would be a useful start.
->>     
-> This is authomatic once I complete vbe/framebuffer split (now I have
-> time for it at last)
->   
-Thank-you - I'll wait and happily test...
+--0016e6434aae674de3046b4c26f9
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-James
+On Mon, Jun 1, 2009 at 10:59 AM, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> wrote:
+
+> git has advantage of being supported on savannah
+> >
+>
+
+Git is nice.
+Also, any SCCS that has a secondary http method of access helps when
+checkouts come from behind corporate firewalls.
+
 
 -- 
-The University of Edinburgh is a charitable body, registered in
-Scotland, with registration number SC005336.
+Bruce O. Benson, mailto:bbenson@gmail.com | http://www.tux.org
+Donating spare CPU to science: Folding@home Team Debian (#2019)
 
+--0016e6434aae674de3046b4c26f9
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote">On Mon, Jun 1, 2009 at 10:59 AM, Vladimi=
+r &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phco=
+der@gmail.com">phcoder@gmail.com</a>&gt;</span> wrote:<br><blockquote class=
+=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin=
+: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+git has advantage of being supported on savannah<br>
+<div class=3D"im">&gt;</div></blockquote><div><br>Git is nice.<br>Also, any=
+ SCCS that has a secondary http method of access helps when checkouts come =
+from behind corporate firewalls.<br><br>=A0</div></div>-- <br>Bruce O. Bens=
+on, mailto:<a href=3D"mailto:bbenson@gmail.com">bbenson@gmail.com</a> | <a =
+href=3D"http://www.tux.org">http://www.tux.org</a><br>
+Donating spare CPU to science: Folding@home Team Debian (#2019)<br><br>
+
+--0016e6434aae674de3046b4c26f9--
 
 
