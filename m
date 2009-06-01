@@ -1,50 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MB8Rd-0004sT-6v
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 10:24:57 -0400
+	id 1MB8YN-000222-88
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MB8Rb-0004sF-Ir
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:24:55 -0400
+	id 1MB8YL-00021f-0s
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MB8RX-0004rn-6T
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:24:55 -0400
-Received: from [199.232.76.173] (port=33203 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MB8RX-0004rk-06
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:24:51 -0400
-Received: from mail-fx0-f169.google.com ([209.85.220.169]:47712)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MB8RW-0002ne-Ka
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:24:50 -0400
-Received: by fxm17 with SMTP id 17so8432798fxm.42
-	for <grub-devel@gnu.org>; Mon, 01 Jun 2009 07:24:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=0c9UvbfuUwk3CWrqnKHr209ErzLXNmhNmlMqMhvoxk4=;
-	b=hIzJS/WhcbY/aBFzLLiyvopgSb5EaUnHa8/g9HhKaS7B8Rc3BiAhc7Sxy6joby4SGc
-	DaDzjKTHeROnY6yojjLRbFQnP+btHfBMH2VZ29mDY5I2y9oN5fQQk/xsfIZa04sRWjIC
-	PsZ7tMvy49D2l9IAvGFtDjjrcJ05ylVDouRDE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=rd6eTah3xB+1LDFUfwmxHTvDO4QjvXMNUwrmmprWWkWv9jd9AKzL163UyJGA6nDTe/
-	v3VRfNAdR7bnJ+TEzZ56/nVYXzGMnjEhXPmkb0uPCwMam7fu/76OB7aLAosr3JzX1xKl
-	Jz5WQzSkU/m394O8U+Q+qEHIV/QAzjtT7w41U=
+	id 1MB8YG-000213-M3
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:52 -0400
+Received: from [199.232.76.173] (port=39854 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MB8YG-000210-Gf
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:48 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:7954)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MB8YF-0004w7-7s
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:31:47 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 01 Jun 2009 10:31:45 -0400
+Received: from static-72-92-88-10.phlapa.fios.verizon.net
+	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 01 Jun 2009
+	10:31:45 -0400
+Message-ID: <20090601103145.rppnthrkgccsoc40-cebfxv@webmail.spamcop.net>
+Date: Mon, 01 Jun 2009 10:31:45 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+References: <1243863443.11160.10.camel@mj> <4A23DF11.9020505@ed.ac.uk>
+In-Reply-To: <4A23DF11.9020505@ed.ac.uk>
 MIME-Version: 1.0
-Received: by 10.204.116.69 with SMTP id l5mr5757176bkq.102.1243866287527; Mon, 
-	01 Jun 2009 07:24:47 -0700 (PDT)
-In-Reply-To: <1243865933.3417.2.camel@fz.local>
-References: <1243426603.3425.2.camel@fz.local>
-	<d7ead6de0905300814l74dda76bwdabe2373df567b8a@mail.gmail.com>
-	<1243865933.3417.2.camel@fz.local>
-Date: Mon, 1 Jun 2009 16:24:47 +0200
-Message-ID: <d7ead6de0906010724n30a2dcd3rb1b9c5d3553494e5@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] add true and false commands
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Data loss at savannah.gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,41 +49,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 14:24:56 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 14:31:53 -0000
 
-On Mon, Jun 1, 2009 at 4:18 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Samstag, den 30.05.2009, 17:14 +0200 schrieb Vladimir 'phcoder'
-> Serbinenko:
->> On Wed, May 27, 2009 at 2:16 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
->> > Hi,
->> >
->> > here's a simple patch which adds a `true' and a `false' command.
->> > `true' is actually needed by the compatibility code generated by
->> > grub-mkconfig for the terminal.
->> As far as I understand they are useful only in normal mode. Perhaps
->> putting them into normal.mod or sh.mod would make more sense?
->
-> Ok here's a new patch which places them into normal.mod.
-> Does a `false' command actually make sense in grub?
-It does since we make bash-similar scripting. However convention for
-creating false is:
-  return grub_error (GRUB_ERR_TEST_FAILURE, "false");
-and not
-  return 1;
-> --
-> Felix Zielcke
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Quoting James Jarvis <James.Jarvis@ed.ac.uk>:
 
+> Hi Pavel,
+>
+> If needed (unlikely) I have a checkout of Rev 2238 (2009-05-27).
 
+The git repository ends at the revision 2240, which is newer.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Regards,
+Pavel Roskin
 
 
