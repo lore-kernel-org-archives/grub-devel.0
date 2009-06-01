@@ -1,50 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MBAdS-0008HQ-8d
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:18 -0400
+	id 1MBDM7-0001xJ-HL
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 15:39:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MBAdQ-0008ER-SB
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:16 -0400
+	id 1MBDM6-0001wl-1k
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 15:39:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MBAdP-0008CP-IX
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
-Received: from [199.232.76.173] (port=43566 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MBAdP-0008CA-FL
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
-Received: from yx-out-1718.google.com ([74.125.44.157]:8778)
+	id 1MBDM1-0001vd-FU
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 15:39:33 -0400
+Received: from [199.232.76.173] (port=39074 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MBDM1-0001va-B1
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 15:39:29 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:50062)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bbenson@gmail.com>) id 1MBAdP-0006nl-1N
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 12:45:15 -0400
-Received: by yx-out-1718.google.com with SMTP id 3so3995518yxi.66
-	for <grub-devel@gnu.org>; Mon, 01 Jun 2009 09:45:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=VK3SO5yOJOXsM2+O6E8KRP+zGjXO0SaCKl/7GC56MmU=;
-	b=AaXeGzfY8O4Y09dUNrTnZ6q6UGsGLHsGBFWmGIlVRpPBF0Jpu37sk3oRry8tsKaRTU
-	+o6o5zuo0p78sr+//nnujY4PDXKOWhXgOK8ndG0vCT+jSiG0+pjGeM19ruSdtzqs6fIM
-	M4FNF29ILiP1GOqDSeU0MVLywYDFugxSTbCCw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=O8dRpaEw683POqV2t+qbd6hBA5aBTUsbWjV6z3l8lEYMJKuyDwJPJu8JIjRMTjs4S4
-	5G/cmjTO3Pf1JLalt63XCOCV1eZCaKQqtN4z7ri1O6vZrFtGRkz6AmktrhdGursR78+U
-	CyiBuje7nyeAGh+6gmocbJSsKzOnt9NCbUzCE=
-MIME-Version: 1.0
-Received: by 10.100.153.12 with SMTP id a12mr4865351ane.191.1243874712833; 
-	Mon, 01 Jun 2009 09:45:12 -0700 (PDT)
-In-Reply-To: <d7ead6de0906010759o254ca14fu5b3c1678f7cf1748@mail.gmail.com>
-References: <1243863443.11160.10.camel@mj>
-	<d7ead6de0906010722r77ccc56fw9931ccc6e234fbba@mail.gmail.com>
-	<200906011650.42413.michael@gorven.za.net>
-	<d7ead6de0906010759o254ca14fu5b3c1678f7cf1748@mail.gmail.com>
-Date: Mon, 1 Jun 2009 12:45:12 -0400
-Message-ID: <ea1996ba0906010945h533cac0cnda7bca6f399fd6a@mail.gmail.com>
-From: "Bruce O. Benson" <bbenson@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0016e6434aae674de3046b4c26f9
+	(envelope-from <fzielcke@z-51.de>) id 1MBDM0-0000MC-ME
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 15:39:29 -0400
+Received: from [85.180.7.157] (e180007157.adsl.alicedsl.de [85.180.7.157])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MKt2u-1MBDLz2W3h-000558; Mon, 01 Jun 2009 21:39:27 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <d7ead6de0905060812n3a5ff52fj26d8339a8166eb37@mail.gmail.com>
+References: <1241620317.3746.8.camel@fz.local>
+	<d7ead6de0905060812n3a5ff52fj26d8339a8166eb37@mail.gmail.com>
+Content-Type: multipart/mixed; boundary="=-rLiMc2UOhRjvvHUG6JZu"
+Date: Mon, 01 Jun 2009 21:39:26 +0200
+Message-Id: <1243885166.3417.11.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
+X-Provags-ID: V01U2FsdGVkX18ylR4sywtWisbLF87/jDb37gshXPS//+2zqQ5
+	iZgu0fJ81Z02EdbGN2SnFl2P7NRFoIrtGtDy/22MscF7yBMIpj
+	g5AAHyQ4+3NgomGa8GZm8Pq98IDyPei
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Data loss at savannah.gnu.org
+Subject: Re: grub-install --root-directory=/mnt /dev/sda1 fails
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,45 +45,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 16:45:17 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 19:39:34 -0000
 
---0016e6434aae674de3046b4c26f9
-Content-Type: text/plain; charset=ISO-8859-1
+
+--=-rLiMc2UOhRjvvHUG6JZu
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Mon, Jun 1, 2009 at 10:59 AM, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
+Am Mittwoch, den 06.05.2009, 17:12 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> Don't we already have a function which transforms host directory into
+> grub
+> directory? AFAIR we have.
 
-> git has advantage of being supported on savannah
-> >
->
-
-Git is nice.
-Also, any SCCS that has a secondary http method of access helps when
-checkouts come from behind corporate firewalls.
-
-
+There's just the shell function in grub-mkconfig_lib.in
+Here's now a patch wich implements it in util/hostdisk.c and gets used
+for core_path_dev in setup ().
+But it doestn't work with symlinks.
+readlink () can only be used if the file pointed to is a symlink, not if
+a symlink is somewhere in between.
+coreutils where the readlink binary is from is GPL 3+ but the function
+for it uses hash tables and it seems like it would be too much code to
+copy just for this.
 -- 
-Bruce O. Benson, mailto:bbenson@gmail.com | http://www.tux.org
-Donating spare CPU to science: Folding@home Team Debian (#2019)
+Felix Zielcke
 
---0016e6434aae674de3046b4c26f9
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+--=-rLiMc2UOhRjvvHUG6JZu
+Content-Disposition: attachment; filename="make_sys_path_relative.patch"
+Content-Type: text/x-patch; name="make_sys_path_relative.patch"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-<br><br><div class=3D"gmail_quote">On Mon, Jun 1, 2009 at 10:59 AM, Vladimi=
-r &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phco=
-der@gmail.com">phcoder@gmail.com</a>&gt;</span> wrote:<br><blockquote class=
-=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin=
-: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-git has advantage of being supported on savannah<br>
-<div class=3D"im">&gt;</div></blockquote><div><br>Git is nice.<br>Also, any=
- SCCS that has a secondary http method of access helps when checkouts come =
-from behind corporate firewalls.<br><br>=A0</div></div>-- <br>Bruce O. Bens=
-on, mailto:<a href=3D"mailto:bbenson@gmail.com">bbenson@gmail.com</a> | <a =
-href=3D"http://www.tux.org">http://www.tux.org</a><br>
-Donating spare CPU to science: Folding@home Team Debian (#2019)<br><br>
+2009-06-01  Felix Zielcke  <fzielcke@z-51.de>
 
---0016e6434aae674de3046b4c26f9--
+	    * include/grub/util/hostdisk.c
+	    (grub_make_system_path_relative_to_its_root): New function
+	    prototype.
+	    * util/hostdisk.c (grub_make_system_path_relative_to_its_root): 
+	    New function.
+	    * util/i386/pc/grub-setup.c (setup): Use 
+	    grub_make_system_path_relative_to_its_root to make core_path_dev
+	    relative to the partition.
+
+diff --git a/include/grub/util/hostdisk.h b/include/grub/util/hostdisk.h
+index 21efb0d..0fb0219 100644
+--- a/include/grub/util/hostdisk.h
++++ b/include/grub/util/hostdisk.h
+@@ -23,5 +23,7 @@
+ void grub_util_biosdisk_init (const char *dev_map);
+ void grub_util_biosdisk_fini (void);
+ char *grub_util_biosdisk_get_grub_dev (const char *os_dev);
++char *grub_make_system_path_relative_to_its_root (char *path);
++
+ 
+ #endif /* ! GRUB_BIOSDISK_MACHINE_UTIL_HEADER */
+diff --git a/util/hostdisk.c b/util/hostdisk.c
+index eaccb73..2b80b48 100644
+--- a/util/hostdisk.c
++++ b/util/hostdisk.c
+@@ -1072,3 +1072,39 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+   return make_device_name (drive, -1, -1);
+ #endif
+ }
++
++char *grub_make_system_path_relative_to_its_root (char *path)
++{
++
++  struct stat st;
++  char buf[500], buf2[500];
++  dev_t num;
++  char *p;
++
++  if (stat (path, &st) < 0)
++    return path;
++
++  num = st.st_dev;
++  memset (buf, 0 , sizeof (buf));
++  strncpy (buf, path, 500);
++  strcpy (buf2, buf);
++  while (1)
++    {
++      p = strrchr (buf, '/');
++      if (p != buf)
++	*p = 0;
++      else *++p = 0;
++
++      if (stat (buf, &st) < 0)
++	return path;
++
++      if (st.st_dev != num)
++	break;
++      strcpy(buf2,buf);
++      if (p - 1 == buf)
++	return path;
++    }
++  for (p = buf2; *p != 0; p++)
++    path++;
++  return path;
++}
+diff --git a/util/i386/pc/grub-setup.c b/util/i386/pc/grub-setup.c
+index 997811b..57f49d4 100644
+--- a/util/i386/pc/grub-setup.c
++++ b/util/i386/pc/grub-setup.c
+@@ -405,6 +405,7 @@ unable_to_embed:
+   /* Make sure that GRUB reads the identical image as the OS.  */
+   tmp_img = xmalloc (core_size);
+   core_path_dev = grub_util_get_path (dir, core_file);
++  core_path_dev = grub_make_system_path_relative_to_its_root (core_path_dev);
+   
+   /* It is a Good Thing to sync two times.  */
+   sync ();
+
+--=-rLiMc2UOhRjvvHUG6JZu--
+
 
 
