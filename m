@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MB8yq-0002IA-Lr
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 10:59:16 -0400
+	id 1MB922-0003Fu-Vm
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MB8yn-0002Hh-OU
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:59:13 -0400
+	id 1MB921-0003FA-H7
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MB8yi-0002Gi-0N
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:59:12 -0400
-Received: from [199.232.76.173] (port=56165 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MB8yh-0002Ga-Lw
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:59:07 -0400
-Received: from mail-bw0-f161.google.com ([209.85.218.161]:58609)
+	id 1MB91w-0003Dz-D4
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:33 -0400
+Received: from [199.232.76.173] (port=56241 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MB91w-0003Dt-5O
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:28 -0400
+Received: from treacle.ucs.ed.ac.uk ([129.215.16.102]:60980)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MB8yh-0003sc-1k
-	for grub-devel@gnu.org; Mon, 01 Jun 2009 10:59:07 -0400
-Received: by bwz5 with SMTP id 5so8348681bwz.42
-	for <grub-devel@gnu.org>; Mon, 01 Jun 2009 07:59:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=wDrrraapzlxt7BYY9uJ0A1grNYyymNMPX8tSy0882lg=;
-	b=Vp0Wx4FGoGU8NgDWnorMlBZtEVxTBhifteSxPEkg1hmu45p1dJEgNs6jpqfdgh8T6l
-	5Caw0cb/2riIkUy4fQlwggXQX+D0RX2E3ZeRDwAiw5rreqIEYajDXllVC1F9srVhBAgm
-	igXpFJ9zP+xcXdt3iwIqGbIXQEmXdcGIBluOQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=KC1zAbt9AdKjr0JhPLdGQ5Ilwe+HO0UpgLa14rkksqkXC9CZuFLwFUglDxCvWJvq2n
-	5eYuZUnSlF4XZh+mld03AeTdGZBzO1IzgtEPLw2ohQlFmwlmj1zXz8msHIOAdTCN3M+D
-	6oDKg9ZpbIIDcmzzpUcBUg/KDfiYrMkEV9Lr0=
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MB91v-0004aE-FW
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 11:02:27 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by treacle.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n51F2Qlv020130
+	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 16:02:26 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n51F2KCc011380
+	for <grub-devel@gnu.org>; Mon, 1 Jun 2009 16:02:26 +0100 (BST)
+Message-ID: <4A23ED7C.1060204@ed.ac.uk>
+Date: Mon, 01 Jun 2009 16:02:20 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
 MIME-Version: 1.0
-Received: by 10.204.120.193 with SMTP id e1mr5801327bkr.147.1243868346062; 
-	Mon, 01 Jun 2009 07:59:06 -0700 (PDT)
-In-Reply-To: <200906011650.42413.michael@gorven.za.net>
-References: <1243863443.11160.10.camel@mj>
-	<d7ead6de0906010722r77ccc56fw9931ccc6e234fbba@mail.gmail.com>
-	<200906011650.42413.michael@gorven.za.net>
-Date: Mon, 1 Jun 2009 16:59:05 +0200
-Message-ID: <d7ead6de0906010759o254ca14fu5b3c1678f7cf1748@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <4A23EA42.9080103@ed.ac.uk>
+	<d7ead6de0906010754j47b45724i145d6ddc994413fe@mail.gmail.com>
+In-Reply-To: <d7ead6de0906010754j47b45724i145d6ddc994413fe@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Data loss at savannah.gnu.org
+X-Edinburgh-Scanned: at treacle.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.16.102
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: background image support in for efi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,40 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 14:59:14 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 15:02:33 -0000
 
-On Mon, Jun 1, 2009 at 4:50 PM, Michael Gorven <michael@gorven.za.net> wrote:
-> On Monday 01 June 2009 16:22:12 Vladimir 'phcoder' Serbinenko wrote:
->> I say we should go for git. It would safeguard us from possible future
->> problems with savannah as we can easily switch between different git
->> mirrors. Additionally the main argument not to switch to git was that
->> it doesn't give much benefit considering the effort. Now when it's
->> more effort to have a complete svn rather than git I think git is
->> better solution
->
-> I've found Bazaar the nicest to work with out of the major DVCSs. I also think
-> that it has the lowest learning curve from Subversion (e.g. bound branches
-> basically behave like SVN checkouts).
-git has advantage of being supported on savannah
->
-> Michael
->
-> --
-> http://michael.gorven.za.net
-> PGP Key ID 6612FE85
-> S/MIME Key ID AAF09E0E
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Vladimir 'phcoder' Serbinenko wrote:
+> On Mon, Jun 1, 2009 at 4:48 PM, James Jarvis <James.Jarvis@ed.ac.uk> wrote:
+>   
+>> I note that the vbe module is not created when compiling for efi platform.
+>>
+>> Am I right to assume then that splash images are not supported on the EFI
+>> platform (i386 and x86_64).
+>>
+>> If adding it is a short/simple task I may consider it but knowing whether it
+>> is worthwhile would be a useful start.
+>>     
+> This is authomatic once I complete vbe/framebuffer split (now I have
+> time for it at last)
+>   
+Thank-you - I'll wait and happily test...
 
-
+James
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
+
 
 
