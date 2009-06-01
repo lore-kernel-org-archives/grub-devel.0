@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MArPw-0000LN-NO
-	for mharc-grub-devel@gnu.org; Sun, 31 May 2009 16:14:04 -0400
+	id 1MB4DM-0002oK-7R
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2009 05:53:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MArPv-0000JI-15
-	for grub-devel@gnu.org; Sun, 31 May 2009 16:14:03 -0400
+	id 1MB4DK-0002m2-Dp
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 05:53:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MArPl-000050-U1
-	for grub-devel@gnu.org; Sun, 31 May 2009 16:14:01 -0400
-Received: from [199.232.76.173] (port=57256 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MArPl-00004u-RF
-	for grub-devel@gnu.org; Sun, 31 May 2009 16:13:53 -0400
-Received: from mail-ew0-f162.google.com ([209.85.219.162]:47330)
+	id 1MB4DF-0002hv-07
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 05:53:53 -0400
+Received: from [199.232.76.173] (port=44260 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MB4DE-0002hs-Rv
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 05:53:48 -0400
+Received: from mail-bw0-f161.google.com ([209.85.218.161]:43377)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1MArPl-0005W0-Cf
-	for grub-devel@gnu.org; Sun, 31 May 2009 16:13:53 -0400
-Received: by ewy6 with SMTP id 6so9149626ewy.42
-	for <grub-devel@gnu.org>; Sun, 31 May 2009 13:13:52 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MB4DD-0007mf-VV
+	for grub-devel@gnu.org; Mon, 01 Jun 2009 05:53:48 -0400
+Received: by bwz5 with SMTP id 5so8159523bwz.42
+	for <grub-devel@gnu.org>; Mon, 01 Jun 2009 02:53:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=jm/pZgR1X/WeuUMUvEvwbnOI7Yx+8PcrgtkzVANy+xI=;
-	b=E9l9isGc+6JqtYdUvZVOlVP9hB+fbP/PX/Yu0sJxeyXwHh1sf0a7Gx3xOEaHJYAw+T
-	pdd3tFpdzgKXDIPFlShldnT9aFv/UIj6ID49OlPj+EwxybhCXJ9pf6kz/Ae2Li9YpjY0
-	stbODlXUqw7cS46kw8eUdTd6CuyJe+nFJTi5s=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=9281x0x7hSTn6b74BMvu4AXFibwr9J4Wqu0HVzWsIxA=;
+	b=Iui6kWaCOF9mQgWEB2CyloOT6TJtz4I7135ie5Hr+8RNR7/rcKgXFG/PNoAeK2hILQ
+	BdAbzBdJwcbDW9DfzAVa0dXwym6psMHSRjsbzhD9fr0wiXda/aXBctq3vJjetm8eH/6K
+	Udk5U3hElpbHysdFSOCvteKF+i1lr4wmwYboM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=WgqLV0NeYOwH4X2neO60RGF+W6SJMyuX0kKzUOE4D87PkA3lzPXwHGwLZMLC+QkaBb
-	5Md/gXXcMtaJhMjKhcTH4NF4w23WY+R6rwmts2kJCYYBi1moCUeJ1WgevXpIeFDXKf7M
-	2b7gHbq8MBTj2hnRiA6X0xIjUjorXu7hPBYso=
-Received: by 10.210.136.10 with SMTP id j10mr3156435ebd.13.1243800831697;
-	Sun, 31 May 2009 13:13:51 -0700 (PDT)
-Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
-	by mx.google.com with ESMTPS id 28sm6349925eyg.24.2009.05.31.13.13.50
-	(version=SSLv3 cipher=RC4-MD5); Sun, 31 May 2009 13:13:51 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A22DC18.7000709@t-online.de>
-References: <49E3E0FB.1070907@verizon.net> <1242265918.21129.27.camel@mj>
-	<d7ead6de0905132349g3fcee9e1ja0e432e6a7be5252@mail.gmail.com>
-	<1242309828.12546.15.camel@mj>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=GLn12N+lLZynEDAonr7n1reS/f9K7hbqxa/frky9dxeL/yU6QqRX6dglxM1MLC3FQs
+	jBYrkzpzMmXzmVPn9K70/mEXEkCJ6v3SL5rpZQ6zbFDBeDAWVbqpEI4PvaCIuLoOnOcN
+	6izFfvhTA56n6be9weo21Gxo9TcVrT7LKzHNU=
+MIME-Version: 1.0
+Received: by 10.204.102.14 with SMTP id e14mr5510119bko.209.1243850026592; 
+	Mon, 01 Jun 2009 02:53:46 -0700 (PDT)
+In-Reply-To: <1243800832.8044.80.camel@accesodirecto.casa>
+References: <49E3E0FB.1070907@verizon.net>
 	<d7ead6de0905140801k6e2b1715yd7c3b6a3cfa93217@mail.gmail.com>
 	<1242325022.6056.7.camel@mj>
 	<d7ead6de0905300828i4d7bdff7m132d6213a0c89eca@mail.gmail.com>
@@ -48,13 +42,12 @@ References: <49E3E0FB.1070907@verizon.net> <1242265918.21129.27.camel@mj>
 	<1243774114.8044.2.camel@accesodirecto.casa>
 	<d7ead6de0905310900k4c59b0ddq102cc4d2fccfa5d2@mail.gmail.com>
 	<4A22DC18.7000709@t-online.de>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-QqT5qwJ9LOxFncmcU8oV"
-Date: Sun, 31 May 2009 22:13:52 +0200
-Message-Id: <1243800832.8044.80.camel@accesodirecto.casa>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.1 
+	<1243800832.8044.80.camel@accesodirecto.casa>
+Date: Mon, 1 Jun 2009 11:53:46 +0200
+Message-ID: <d7ead6de0906010253s11fd3a00jdd5d5623db71615f@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=00163662e5c6fd286b046b4666a9
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: status grub2 port of grub-legasy map command
 X-BeenThere: grub-devel@gnu.org
@@ -69,89 +62,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 May 2009 20:14:03 -0000
+X-List-Received-Date: Mon, 01 Jun 2009 09:53:54 -0000
 
-
---=-QqT5qwJ9LOxFncmcU8oV
-Content-Type: text/plain; charset="UTF-8"
+--00163662e5c6fd286b046b4666a9
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-El dom, 31-05-2009 a las 21:35 +0200, Christian Franke escribi=C3=B3:
-> Vladimir 'phcoder' Serbinenko wrote:
-> >>
-> >> Do not do this. Some BIOS functions (like ah=3D08h) return data in dl.
-> >> Clients should not expect data in registers to be preserved across
-> >> interrupt calls. I don't know if there is something like a 8086/PC-BIO=
-S
-> >> ABI document that we can find to confirm the non-preservation of dl, b=
-ut
-> >> the FreeDOS MBR should be fixed then.
-> >>    =20
-> > Thank you for pointing ah=3D8 function
-> > AFAIK there is no normative reference. The source which was mainly
-> > used for long years is helppc and it states following:
-> > 	- registers DS, BX, CX and DX are preserved
-> > (http://heim.ifi.uio.no/~stanisls/helppc/int_13.html)
-> > But now this reference is terribly outdated.
-> > SeaBIOS preserves %dl too
-> >  =20
->=20
-> T13 EDD provides a probably more up to date documentation of int13.
->=20
-> There was no requirement to preserve registers is in EDD (2000) and=20
-> EDD-2 (2002). It appeared in EDD-3 (2004) and is still in first EDD-4=20
-> draft (2009):
->=20
-> "The values in all registers that are not explicitly defined in the=20
-> following sections shall be preserved at the completion of each function=20
-> call"
->  From Section 8 of: BIOS Enhanced Disk Drive Services - 3 (T13/1572D=20
-> Revision 3)
->=20
-> Fortunately, T13 docs are (unlike T10 and SATA-IO) still publicly availab=
-le:
-> http://www.t13.org/Documents/MinutesDefault.aspx?DocumentType=3D4&Documen=
-tStage=3D2
->=20
+> Hmm... from those docs, and accepting that we ignore TSRs, we need to
+> save %ah and %dl at handler entry, then check the saved %ah at exit,
+> like the old handler from GRUB Legacy did - by the way, when writing the
+> new handler, I asked what that code did and noone was able to tell me =AC=
+=AC
+I've the check before calling original handler. Let's hope it makes
+code more readable.
+>
+> The only functions in the standard that return in %dl are 08h and 15h,
+> so the check should be simple. If we want to be even more extensible, we
+> could have a 32-byte bitmap, one bit per %ah function, and restore %dl
+> depending on the value of the particular bit. However, I think that
+> would be going too far.
+>
+> --
+> -- Lazy, Oblivious, Recurrent Disaster -- Habbit
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-Hmm... from those docs, and accepting that we ignore TSRs, we need to
-save %ah and %dl at handler entry, then check the saved %ah at exit,
-like the old handler from GRUB Legacy did - by the way, when writing the
-new handler, I asked what that code did and noone was able to tell me =C2=
-=AC=C2=AC
 
-The only functions in the standard that return in %dl are 08h and 15h,
-so the check should be simple. If we want to be even more extensible, we
-could have a 32-byte bitmap, one bit per %ah function, and restore %dl
-depending on the value of the particular bit. However, I think that
-would be going too far.
 
 --=20
--- Lazy, Oblivious, Recurrent Disaster -- Habbit
+Regards
+Vladimir 'phcoder' Serbinenko
 
---=-QqT5qwJ9LOxFncmcU8oV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Esto es una parte de mensaje firmado digitalmente
+--00163662e5c6fd286b046b4666a9
+Content-Type: text/x-diff; charset=US-ASCII; name="drivemap.diff"
+Content-Disposition: attachment; filename="drivemap.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fvf05ote1
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQIcBAABAgAGBQJKIuT6AAoJEKSl+Fbdeo72bg0P/3X2D2hbw93GDDPsFZmLfp1z
-Gt+uVRLb4ajuDVBKnRXE0MAHT+HM7wRJbw7f4I6ZPWFtmKu0RFaxlTxxBxBtbCYM
-NvaQWBMS1Mn7Bs3+OIxc6vlCCNvPdqEioO5PzLp06RthozefUEuPUX1dP5aZIgb1
-gzxdK61B+ZXWY6XTLuMl15Vj7boHa5I4PcXxp1FsC81VCzPGqE+0i+Tglw217ayj
-/6VQjPbA5XeJRf+7V4rQJ3eaHYvEx+or25bNYPBdfS/+JJFq0DHXfzsHgw1d9ny3
-vY/b51J8VUjQSuLueilIGyJaCVKLXtaDBn7KV2eafa4Ec2CjMC2E4mZfrJUe8iee
-4KC3V9ukF46p8zEFp5So21eID656F+b7N8Y5PnX3h9KbxzJLRU9i8tnQnvnbUjd1
-lUvgQQ9qtyqZG6or6yBdH5aViq2vWj1Lu/2CY1pSzP5MDfGKQzoxx95VZsErIbSD
-RB5g6ldE3RoPInbmep+kOpbC28kBHIUN7z62ARJgXg6qedwgvb5av8plVHCZQSoo
-PxnFXbPfCqEgfEFIXT5WUCQDdm505nS9Fwl7/79FK8Eb+GfdKVjlVY4g8wrbv616
-UDOj2aay6kuGOWpTxWacUH3qJUY09LsEeksYZi70UBmlxDCChjG+jdJZDI3fu7YA
-y+9Kt35SR9ThNKnPzJb6
-=BL5e
------END PGP SIGNATURE-----
-
---=-QqT5qwJ9LOxFncmcU8oV--
-
+ZGlmZiAtLWdpdCBhL2NvbW1hbmRzL2kzODYvcGMvZHJpdmVtYXAuYyBiL2NvbW1hbmRzL2kzODYv
+cGMvZHJpdmVtYXAuYwppbmRleCA5OGY0Mzc4Li44OThmYjUxIDEwMDY0NAotLS0gYS9jb21tYW5k
+cy9pMzg2L3BjL2RyaXZlbWFwLmMKKysrIGIvY29tbWFuZHMvaTM4Ni9wYy9kcml2ZW1hcC5jCkBA
+IC0xNDMsNjIgKzE0Myw2IEBAIGRyaXZlbWFwX3JlbW92ZSAoZ3J1Yl91aW50OF90IG5ld2RyaXZl
+KQogICAgIH0KIH0KIAotLyogR2l2ZW4gYSBkZXZpY2UgbmFtZSwgcmVzb2x2ZXMgaXRzIEJJT1Mg
+ZGlzayBudW1iZXIgYW5kIHN0b3JlcyBpdCBpbiB0aGUKLSAgIHBhc3NlZCBsb2NhdGlvbiwgd2hp
+Y2ggc2hvdWxkIG9ubHkgYmUgdHJ1c3RlZCBpZiBFUlJfTk9ORSBpcyByZXR1cm5lZC4gICovCi1z
+dGF0aWMgZ3J1Yl9lcnJfdAotcGFyc2VfYmlvc2Rpc2sgKGNvbnN0IGNoYXIgKm5hbWUsIGdydWJf
+dWludDhfdCAqZGlza251bSkKLXsKLSAgZ3J1Yl9kaXNrX3QgZGlzazsKLSAgLyogU2tpcCB0aGUg
+Zmlyc3QgKCBpbiAoaGQwKSAtIGRpc2tfb3BlbiB3YW50cyBqdXN0IHRoZSBuYW1lLiAgKi8KLSAg
+aWYgKCpuYW1lID09ICcoJykKLSAgICBuYW1lKys7Ci0KLSAgZGlzayA9IGdydWJfZGlza19vcGVu
+IChuYW1lKTsKLSAgaWYgKCEgZGlzaykKLSAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+VU5LTk9XTl9ERVZJQ0UsICJ1bmtub3duIGRldmljZSBcIiVzXCIiLAotCQkgICAgICAgbmFtZSk7
+Ci0gIGNvbnN0IGVudW0gZ3J1Yl9kaXNrX2Rldl9pZCBpZCA9IGRpc2stPmRldi0+aWQ7Ci0gIC8q
+IFRoZSBmb2xsb3dpbmcgYXNzaWdubWVudCBpcyBvbmx5IHNvdW5kIGlmIHRoZSBkZXZpY2UgaXMg
+aW5kZWVkIGEKLSAgICAgYmlvc2Rpc2suICBUaGUgY2FsbGVyIG11c3QgY2hlY2sgdGhlIHJldHVy
+biB2YWx1ZS4gICovCi0gIGlmIChkaXNrbnVtKQotICAgICpkaXNrbnVtID0gZGlzay0+aWQ7Ci0g
+IGdydWJfZGlza19jbG9zZSAoZGlzayk7Ci0gIGlmIChpZCAhPSBHUlVCX0RJU0tfREVWSUNFX0JJ
+T1NESVNLX0lEKQotICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfREVWSUNFLCAi
+JXMgaXMgbm90IGEgQklPUyBkaXNrIiwgbmFtZSk7Ci0gIHJldHVybiBHUlVCX0VSUl9OT05FOwot
+fQotCi0vKiBHaXZlbiBhIEJJT1MgZGlzayBudW1iZXIsIHJldHVybnMgaXRzIEdSVUIgZGV2aWNl
+IG5hbWUgaWYgaXQgZXhpc3RzLgotICAgSWYgdGhlIGNhbGwgc3VjY2VlZHMsIHRoZSByZXN1bHRp
+bmcgZGV2aWNlIHN0cmluZyBtdXN0IGJlIGZyZWVkLgotICAgRm9yIG5vbmV4aXN0aW5nIEJJT1Mg
+ZGlzayBudW1iZXJzLCB0aGlzIGZ1bmN0aW9uIHJldHVybnMKLSAgIEdSVUJfRVJSX1VOS05PV05f
+REVWSUNFLiAgKi8KLXN0YXRpYyBncnViX2Vycl90Ci1yZXZwYXJzZV9iaW9zZGlzayAoY29uc3Qg
+Z3J1Yl91aW50OF90IGRudW0sIGNvbnN0IGNoYXIgKipvdXRwdXQpCi17Ci0gIGludCBmb3VuZCA9
+IDA7Ci0gIGF1dG8gaW50IGZpbmQgKGNvbnN0IGNoYXIgKm5hbWUpOwotICBpbnQgZmluZCAoY29u
+c3QgY2hhciAqbmFtZSkKLSAgewotICAgIGNvbnN0IGdydWJfZGlza190IGRpc2sgPSBncnViX2Rp
+c2tfb3BlbiAobmFtZSk7Ci0gICAgaWYgKCEgZGlzaykKLSAgICAgIHJldHVybiAwOwotICAgIGlm
+IChkaXNrLT5pZCA9PSBkbnVtICYmIGRpc2stPmRldi0+aWQgPT0gR1JVQl9ESVNLX0RFVklDRV9C
+SU9TRElTS19JRCkKLSAgICAgIHsKLQlmb3VuZCA9IDE7Ci0JaWYgKG91dHB1dCkKLQkgICpvdXRw
+dXQgPSBncnViX3N0cmR1cCAobmFtZSk7Ci0gICAgICB9Ci0gICAgZ3J1Yl9kaXNrX2Nsb3NlIChk
+aXNrKTsKLSAgICByZXR1cm4gZm91bmQ7Ci0gIH0KLQotICBncnViX2Rpc2tfZGV2X2l0ZXJhdGUg
+KGZpbmQpOwotICBpZiAoZm91bmQpCi0gICAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Ci0gIHJldHVy
+biBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX0RFVklDRSwgIkJJT1MgZGlzayAlMDJ4IG5v
+dCBmb3VuZCIsCi0JCSAgICAgZG51bSk7Ci19Ci0KIC8qIEdpdmVuIGEgR1JVQi1saWtlIGRldmlj
+ZSBuYW1lIGFuZCBhIGNvbnZlbmllbnQgbG9jYXRpb24sIHN0b3JlcyB0aGUKICAgIHJlbGF0ZWQg
+QklPUyBkaXNrIG51bWJlci4gIEFjY2VwdHMgZGV2aWNlcyBsaWtlIFwoKGZ8aClkTlwpLCB3aXRo
+CiAgICAwIDw9IE4gPCAxMjguICAqLwpAQCAtMjM4LDE1ICsxODIsMTMgQEAgbGlzdF9tYXBwaW5n
+cyAodm9pZCkKICAgZHJpdmVtYXBfbm9kZV90ICpjdXJub2RlID0gbWFwX2hlYWQ7CiAgIHdoaWxl
+IChjdXJub2RlKQogICAgIHsKLSAgICAgIGNvbnN0IGNoYXIgKmRuYW1lID0gMDsKLSAgICAgIGdy
+dWJfZXJyX3QgZXJyID0gcmV2cGFyc2VfYmlvc2Rpc2sgKGN1cm5vZGUtPnJlZGlydG8sICZkbmFt
+ZSk7Ci0gICAgICBpZiAoZXJyICE9IEdSVUJfRVJSX05PTkUpCi0JcmV0dXJuIGVycjsKLSAgICAg
+IGdydWJfcHJpbnRmICgiJWNEICMlLTN1ICgweCUwMngpICAgICAgICVzXG4iLAorICAgICAgZ3J1
+Yl9wcmludGYgKCIlY0QgIyUtM3UgKDB4JTAyeCkgICAgICAgJWNkJWRcbiIsCiAJCSAgIChjdXJu
+b2RlLT5uZXdkcml2ZSAmIDB4ODApID8gJ0gnIDogJ0YnLAotCQkgICBjdXJub2RlLT5uZXdkcml2
+ZSAmIDB4N0YsIGN1cm5vZGUtPm5ld2RyaXZlLCBkbmFtZSk7CisJCSAgIGN1cm5vZGUtPm5ld2Ry
+aXZlICYgMHg3RiwgY3Vybm9kZS0+bmV3ZHJpdmUsIAorCQkgICAoY3Vybm9kZS0+cmVkaXJ0byAm
+IDB4ODApID8gJ2gnIDogJ2YnLAorCQkgICBjdXJub2RlLT5yZWRpcnRvICYgMHg3RgorCQkgICAp
+OwogICAgICAgY3Vybm9kZSA9IGN1cm5vZGUtPm5leHQ7Ci0gICAgICBncnViX2ZyZWUgKChjaGFy
+ICopIGRuYW1lKTsKICAgICB9CiAgIHJldHVybiBHUlVCX0VSUl9OT05FOwogfQpAQCAtMjg2LDE3
+ICsyMjgsMTEgQEAgZ3J1Yl9jbWRfZHJpdmVtYXAgKHN0cnVjdCBncnViX2V4dGNtZCAqY21kLCBp
+bnQgYXJnYywgY2hhciAqKmFyZ3MpCiAgIGlmIChhcmdjICE9IDIpCiAgICAgcmV0dXJuIGdydWJf
+ZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgInR3byBhcmd1bWVudHMgcmVxdWlyZWQiKTsK
+IAotICBlcnIgPSBwYXJzZV9iaW9zZGlzayAoYXJnc1swXSwgJm1hcGZyb20pOworICBlcnIgPSB0
+cnlwYXJzZV9kaXNrc3RyaW5nIChhcmdzWzBdLCAmbWFwZnJvbSk7CiAgIGlmIChlcnIgIT0gR1JV
+Ql9FUlJfTk9ORSkKICAgICByZXR1cm4gZXJyOwogCi0gIC8qIFdoZW4gc3dhcHBpbmcgd2UgcmVx
+dWlyZSBib3RoIGRldmljZXMgdG8gYmUgQklPUyBkaXNrcywgYnV0IHdoZW4KLSAgICAgcGVyZm9y
+bWluZyBkaXJlY3QgbWFwcGluZ3Mgd2Ugb25seSByZXF1aXJlIHRoZSAybmQgYXJndW1lbnQgdG8g
+bG9vawotICAgICBsaWtlIGEgQklPUyBkaXNrIGluIG9yZGVyIHRvIHJlc29sdmUgaXQgaW50byBh
+IEJJT1MgZGlzayBudW1iZXIuICAqLwotICBpZiAoY21kLT5zdGF0ZVtPUFRJRFhfU1dBUF0uc2V0
+KQotICAgIGVyciA9IHBhcnNlX2Jpb3NkaXNrIChhcmdzWzFdLCAmbWFwdG8pOwotICBlbHNlCi0g
+ICAgZXJyID0gdHJ5cGFyc2VfZGlza3N0cmluZyAoYXJnc1sxXSwgJm1hcHRvKTsKKyAgZXJyID0g
+dHJ5cGFyc2VfZGlza3N0cmluZyAoYXJnc1sxXSwgJm1hcHRvKTsKICAgaWYgKGVyciAhPSBHUlVC
+X0VSUl9OT05FKQogICAgIHJldHVybiBlcnI7CiAKZGlmZiAtLWdpdCBhL2NvbW1hbmRzL2kzODYv
+cGMvZHJpdmVtYXBfaW50MTNoLlMgYi9jb21tYW5kcy9pMzg2L3BjL2RyaXZlbWFwX2ludDEzaC5T
+CmluZGV4IDIzYjczMDIuLjExYTVmZTEgMTAwNjQ0Ci0tLSBhL2NvbW1hbmRzL2kzODYvcGMvZHJp
+dmVtYXBfaW50MTNoLlMKKysrIGIvY29tbWFuZHMvaTM4Ni9wYy9kcml2ZW1hcF9pbnQxM2guUwpA
+QCAtMjcsNiArMjcsMTEgQEAKIAogLyogVGhlIHJlcGxhY2VtZW50IGludDEzIGhhbmRsZXIuICAg
+UHJlc2VydmUgYWxsIHJlZ2lzdGVycy4gICovCiBGVU5DVElPTihncnViX2RyaXZlbWFwX2hhbmRs
+ZXIpCisJLyogU2F2ZSAlZHggZm9yIGZ1dHVyZSByZXN0b3JlLiAqLworCXB1c2ggCSVkeAorCS8q
+IFB1c2ggZmxhZ3MuIFVzZWQgdG8gc2ltdWxhdGUgaW50ZXJydXB0IHdpdGggb3JpZ2luYWwgZmxh
+Z3MuICovCisJcHVzaGYKKwogCS8qIE1hcCB0aGUgZHJpdmUgbnVtYmVyIChhbHdheXMgaW4gREwp
+LiAgKi8KIAlwdXNoCSVheAogCXB1c2gJJWJ4CkBAIC00NiwxMCArNTEsNTMgQEAgbm90X2ZvdW5k
+OgogCXBvcAklYngKIAlwb3AJJWF4CiAKLQkvKiBVcG9uIGFycml2YWwgdG8gdGhpcyBwb2ludCB0
+aGUgc3RhY2sgbXVzdCBiZSBleGFjdGx5IGxpa2UgYXQgZW50cnkuCi0JICAgVGhpcyBsb25nIGp1
+bXAgd2lsbCB0cmFuc2ZlciB0aGUgY2FsbGVyJ3Mgc3RhY2sgdG8gdGhlIG9sZCBJTlQxMwotCSAg
+IGhhbmRsZXIsIHRodXMgbWFraW5nIGl0IHJldHVybiBkaXJlY3RseSB0byB0aGUgb3JpZ2luYWwg
+Y2FsbGVyLiAgKi8KLQkuYnl0ZQkweGVhCisJY21wYiAJJDB4OCwgJWFoCisJanoJbm9yZXN0b3Jl
+CisJY21wYiAJJDB4MTUsICVhaAorCWp6CW5vcmVzdG9yZQorCisJLyogUmVzdG9yZSBmbGFncy4g
+ICovCisJcG9wZgorCXB1c2hmCisKKwlsY2FsbCAqJWNzOklOVDEzSF9PRkZTRVQgKEVYVF9DIChn
+cnViX2RyaXZlbWFwX29sZGhhbmRsZXIpKQorCisJcHVzaCAJJWJwCisJbW92IAklc3AsICVicAor
+CQorCXB1c2hmCisJcG9wIAklZHgKKwltb3YgCSVkeCwgOCglYnApCisKKwlwb3AJJWJwCisJCisJ
+LyogUmVzdG9yZSAlZHguICAqLworCXBvcCAJJWR4CisJaXJldAorCitub3Jlc3RvcmU6CisKKwkv
+KiBSZXN0b3JlIGZsYWdzLiAgKi8KKwlwb3BmCisJcHVzaGYKKworCWxjYWxsIColY3M6SU5UMTNI
+X09GRlNFVCAoRVhUX0MgKGdydWJfZHJpdmVtYXBfb2xkaGFuZGxlcikpCisKKwlwdXNoIAklYnAK
+Kwltb3YgCSVzcCwgJWJwCisJCisJLyogU2F2ZSAlZHguICAqLworCW1vdiAJJWR4LCAyKCVicCkK
+KwkKKwlwdXNoZgorCXBvcCAJJWR4CisJbW92IAklZHgsIDgoJWJwKQorCisJcG9wCSVicAorCisJ
+LyogUmVzdG9yZSAlZHguICAqLworCXBvcCAJJWR4CisJaXJldAogCiAvKiBGYXIgcG9pbnRlciB0
+byB0aGUgb2xkIGhhbmRsZXIuICBTdG9yZWQgYXMgYSBDUzpJUCBpbiB0aGUgc3R5bGUgb2YgcmVh
+bC1tb2RlCiAgICBJVlQgZW50cmllcyAodGh1cyBQSTpTQyBpbiBtZW0pLiAgKi8K
+--00163662e5c6fd286b046b4666a9--
 
 
