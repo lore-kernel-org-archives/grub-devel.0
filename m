@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MBxV2-0002Fe-4d
-	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2009 16:55:52 -0400
+	id 1MBxvV-00089v-I6
+	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2009 17:23:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MBxUz-0002Df-EA
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 16:55:49 -0400
+	id 1MBxvT-00086l-JQ
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 17:23:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MBxUu-0002AU-OT
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 16:55:48 -0400
-Received: from [199.232.76.173] (port=45968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MBxUu-0002AR-Is
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 16:55:44 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:16972)
+	id 1MBxvQ-00080d-1r
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 17:23:11 -0400
+Received: from [199.232.76.173] (port=35070 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MBxvP-00080F-MH
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 17:23:07 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:1587)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MBxUu-0005hM-2r
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 16:55:44 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MBxvP-0003Gy-7T
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 17:23:07 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 03 Jun 2009 16:55:42 -0400
+	by c60.cesmail.net with ESMTP; 03 Jun 2009 17:23:06 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id CA38634C6D
-	for <grub-devel@gnu.org>; Wed,  3 Jun 2009 16:59:02 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id ABED934C6D
+	for <grub-devel@gnu.org>; Wed,  3 Jun 2009 17:26:26 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1244022215.3429.17.camel@fz.local>
-References: <1244022215.3429.17.camel@fz.local>
-Content-Type: text/plain; charset="ISO-8859-1"
-Date: Wed, 03 Jun 2009 16:55:40 -0400
-Message-Id: <1244062540.20653.11.camel@mj>
+In-Reply-To: <1244026488.5031.2.camel@akroma.ephaone.org>
+References: <98CCCF83-70FB-4EC3-A27C-D184D14AB95D@mandriva.org>
+	<20090207210244.GL988@thorin>
+	<7A5F880B-2772-4E4F-AD16-BC861AACC216@mandriva.org>
+	<d7ead6de0906010311i7163f9e7n3b5f0ba5d3d450e4@mail.gmail.com>
+	<1244015775.2297.46.camel@akroma.ephaone.org>
+	<d7ead6de0906030226p5b7683c3n49816dec95424624@mail.gmail.com>
+	<1244026488.5031.2.camel@akroma.ephaone.org>
+Content-Type: text/plain
+Date: Wed, 03 Jun 2009 17:23:05 -0400
+Message-Id: <1244064185.20653.37.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.1 (2.26.1-2.fc11) 
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
+Subject: Re: [PATCH] support of hfsx ( case comparaison )
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,33 +51,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Jun 2009 20:55:50 -0000
+X-List-Received-Date: Wed, 03 Jun 2009 21:23:11 -0000
 
-On Wed, 2009-06-03 at 11:43 +0200, Felix Zielcke wrote:
-> I wonder why nobody on this list noticed this yet.
-> Jordi reported this already on Debian a while ago [0]
-> 
-> It fails with `No suitable backend could be found for gfxterm.'
-> The problem is that gfxterm is used when nothing is explicitly specified
-> and the fonts were compiled, but the fails because vbe.mod only gets
-> compiled for i386-pc whereas gfxterm.mod gets compiled for every arches.
+Hello!
 
-It looks like a conflict between grub-mkconfig and 00_header.
-grub-mkconfig sets GRUB_TERMINAL_OUTPUT to gfxterm because gfxterm.mod
-is present, but 00_header refuses to use it because vbe.mod is absent.
+I think the ChangeLog needs to be improved.  It's immodest to claim
+"complete" support for something.  It's a very strong statement.  It's
+better to say "improve".  Or better yet, let's be specific.  Also please
+spell check the entry.  "insensitive" and "insentive" is not the same.
+You want the former.   Please end sentences with a period.  I would
+write the ChangeLog entry as:
 
-Or maybe Debian sets GRUB_TERMINAL_OUTPUT to gfxterm somewhere.
+	* fs/hfsplus.c: Use case sensitive comparison for hfsx when
+	required by the filesystem settings.
 
-> I suggest as Jordi to just change the `exit 1' to ´exit 0' and telling
-> the user that it falls back to native terminal:
+Actually, it would be better to list the functions involved.  I just
+want to show how long descriptions can be improved.
 
-I believe it's a wrong fix, as it would not prevent adding the gfxterm
-code to grub.cfg.
+I also prefer not to use any negative logic, and it's easier to get it
+wrong.  Humans are notoriously bad at logic.  Let's have
+grub_hfsplus_is_case_sensitive().  I would write it like this:
 
-I believe the fix belongs to grub-mkconfig (if it's not a Debian
-specific issue).  Setting defaults in grub-mkconfig should be done very
-carefully, as the numbered scripts treat those defaults as explicit
-requests by the user.
+static inline int
+grub_hfsplus_is_case_sensitive (struct grub_hfsplus_data *data)
+{
+  if ((grub_be_to_cpu16 (data->volheader.magic) == GRUB_HFSPLUSX_MAGIC)
+      && (data->catalog_cmp_key == GRUB_HFSPLUSX_BINARYCOMPARE))
+    return 1;
+  else
+    return 0;
+}
+
+No need to handle unknown magic numbers.
+
+We may need to use a comparison table as in hfs.c, as least for the
+first 256 Unicode characters, but it's a separate issue.
 
 -- 
 Regards,
