@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MBznf-000465-La
-	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2009 19:23:15 -0400
+	id 1MBzqJ-0004tM-AQ
+	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MBzne-000460-8e
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:23:14 -0400
+	id 1MBzqG-0004t3-WA
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MBznY-00042T-HA
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:23:12 -0400
-Received: from [199.232.76.173] (port=51939 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MBznY-00042K-Dh
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:23:08 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:37732)
+	id 1MBzqC-0004sT-FD
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:56 -0400
+Received: from [199.232.76.173] (port=51991 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MBzqC-0004sQ-9c
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:52 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217]:41904)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MBznY-0002G8-38
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:23:08 -0400
-Received: by bwz5 with SMTP id 5so384974bwz.42
-	for <grub-devel@gnu.org>; Wed, 03 Jun 2009 16:23:07 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MBzqB-0002ox-TW
+	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:52 -0400
+Received: by fxm17 with SMTP id 17so384743fxm.42
+	for <grub-devel@gnu.org>; Wed, 03 Jun 2009 16:25:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=rnLy/7XmIKdw3N8tgcwDr/p0Jpou3GmkKkGsmgyXHwQ=;
-	b=YluG+Jw5/x8p9PIQ0++SULbI6NSBD3vd/kwawtZA12i/Kq9bE4OvN4w5u5DosFsgQZ
-	b6t8Gr88yIJnoofiaFMpcV4rHUUDwghib1crSvz1s5VjGNfv6JLJS4C6YBzio6kMCrA5
-	MbPyQcMoHXgCClSywR0jyMtKu1TK5C/qOO5Vc=
+	bh=ulbjthTScC9ZqohOwAL9Zmm0hMCRQ0649awHeh8McPw=;
+	b=NJ7lmYRNAKx2bvyMGSvnAhPfZQ+2XXxUacnGfVy65FpL9TcJH0wCi4mh0w2Lzjjmco
+	v0ivm2yqmpmg1e88MnYpqkNF0OgGw0IHPHXDN0E3pq3yzgvZ/T7SlyGuUEaoCKLTy8ml
+	KwRclBzJfPtMdZqHft8zYWRKvYr5bPu7aIU5Q=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=fCq0eZ9enNyJgRekpH/9TGsQFziHTJI6R/2mcZD3Aga5ANIVlupfJAVIkyjeyt2E7G
-	gzZ3dZq9ZspGwUl2ux5ji9rbbxC2XHmNa/cQdwIJ2+ae5Du2tVD+qitNzeombqcQFiH6
-	9udr7rJdibdJMRjWcDiPWEVhHNTrqlxj2OiMk=
+	b=n2bUUMr+X9veAtMZvsCme+abEdKhggpfUCz9zISrIL3T/SNGfJjN31e4R6UbWSjVx+
+	OBHnm1uUN/HZEJ9KQksskz6TgQidMYaurvVRsayYrhWezbRGMlNPP91z3a/6hY1+zGZp
+	DwzdxRDTdfKgXA8atQRIZ7A2R+Z34vivxWy/o=
 MIME-Version: 1.0
-Received: by 10.204.117.141 with SMTP id r13mr1352582bkq.207.1244071386682; 
-	Wed, 03 Jun 2009 16:23:06 -0700 (PDT)
-In-Reply-To: <1244064732.3407.20.camel@fz.local>
-References: <1244064732.3407.20.camel@fz.local>
-Date: Thu, 4 Jun 2009 01:23:06 +0200
-Message-ID: <d7ead6de0906031623o14f2beb9sdb7951cfeec62a13@mail.gmail.com>
+Received: by 10.204.55.15 with SMTP id s15mr1420477bkg.53.1244071550913; Wed, 
+	03 Jun 2009 16:25:50 -0700 (PDT)
+In-Reply-To: <1244065981.3407.40.camel@fz.local>
+References: <1244065981.3407.40.camel@fz.local>
+Date: Thu, 4 Jun 2009 01:25:50 +0200
+Message-ID: <d7ead6de0906031625p10fc8c26r12b2119c4ea04386@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: EFI and 32bit vs. 64bit
+Subject: Re: Homepage outdated
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,26 +55,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Jun 2009 23:23:14 -0000
+X-List-Received-Date: Wed, 03 Jun 2009 23:25:57 -0000
 
-On Wed, Jun 3, 2009 at 11:32 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Hello,
+On Wed, Jun 3, 2009 at 11:53 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+> (CCing Okuji so he hopefully reads this)
 >
-> just talked with a guy from the debian-boot people about using grub-efi
-> for the Intel Mac Users.
-> Is there any way avaible in Linux to detect somehow if the EFI is 64bit
-> or 32bit?
-If you EFI-boot linux then its architecture is also the one of efi
-(afaik linux doesn't support efi64 with i386 kernel or otherway round)
-If it's not the only reasonable way is to use dmidecode's output
-(especially ProductName)
-> Maybe some list of CPUs which could be grep'ed from /proc/cpuinfo or so?
-> I read on refit page that Apple introducted fat binaries, which would
-> work on both, but can they actually be created outside of MacOSX?
-fat binary is just a concateneting of 2 binaries with an extra header.
-So it's quite easy to create one
-> Or is there maybe another solution to solve this problem?
+> The homepage still says grub2 is under development and the FAQ says:
+> It is usable, but we are still making incompatible changes from time to
+> time. Stabilizing the features is planned in November, 2008
 >
+> November 2008 has already been past.
+> So what are the plans now?
+> Would it be okay if I would just remove that we're still doing
+> incomatible changes and that part about stabilizing the features?
+> I don't think that there will be any incompatible changes in the near
+> future or am I wrong?
+I proposed an incompatible change into bsd partition numbering (purely
+numerical) and nobody opposed. I'll implement it asap (week at most)
+>
+> Okuji somewhere said that he want's to make a release after reviewing
+> all recent changes but I failed to find it in the archives.
+>
+> Vesa once brought up the ReleasePlanning page on Wiki but that topic
+> died very fast [0].
+>
+> [0] http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00169.html
 > --
 > Felix Zielcke
 >
