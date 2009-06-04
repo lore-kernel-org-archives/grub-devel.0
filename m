@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MBzqJ-0004tM-AQ
-	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:59 -0400
+	id 1MC7V9-0000Td-HV
+	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MBzqG-0004t3-WA
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:57 -0400
+	id 1MC7V7-0000SG-GX
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MBzqC-0004sT-FD
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:56 -0400
-Received: from [199.232.76.173] (port=51991 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MBzqC-0004sQ-9c
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:52 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:41904)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MBzqB-0002ox-TW
-	for grub-devel@gnu.org; Wed, 03 Jun 2009 19:25:52 -0400
-Received: by fxm17 with SMTP id 17so384743fxm.42
-	for <grub-devel@gnu.org>; Wed, 03 Jun 2009 16:25:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ulbjthTScC9ZqohOwAL9Zmm0hMCRQ0649awHeh8McPw=;
-	b=NJ7lmYRNAKx2bvyMGSvnAhPfZQ+2XXxUacnGfVy65FpL9TcJH0wCi4mh0w2Lzjjmco
-	v0ivm2yqmpmg1e88MnYpqkNF0OgGw0IHPHXDN0E3pq3yzgvZ/T7SlyGuUEaoCKLTy8ml
-	KwRclBzJfPtMdZqHft8zYWRKvYr5bPu7aIU5Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=n2bUUMr+X9veAtMZvsCme+abEdKhggpfUCz9zISrIL3T/SNGfJjN31e4R6UbWSjVx+
-	OBHnm1uUN/HZEJ9KQksskz6TgQidMYaurvVRsayYrhWezbRGMlNPP91z3a/6hY1+zGZp
-	DwzdxRDTdfKgXA8atQRIZ7A2R+Z34vivxWy/o=
+	id 1MC7V2-0000N7-JQ
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:37 -0400
+Received: from [199.232.76.173] (port=45553 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MC7V2-0000N4-D6
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:32 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:60227)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <James.Jarvis@ed.ac.uk>)
+	id 1MC7V1-0005gH-KP
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:31 -0400
+Received: from nougat.ucs.ed.ac.uk ([129.215.13.205])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MC7Ut-000169-OK
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 03:36:24 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n547ZviR016939
+	for <grub-devel@gnu.org>; Thu, 4 Jun 2009 08:36:02 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n547Zq3i004881
+	for <grub-devel@gnu.org>; Thu, 4 Jun 2009 08:35:57 +0100 (BST)
+Message-ID: <4A277958.70706@ed.ac.uk>
+Date: Thu, 04 Jun 2009 08:35:52 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
 MIME-Version: 1.0
-Received: by 10.204.55.15 with SMTP id s15mr1420477bkg.53.1244071550913; Wed, 
-	03 Jun 2009 16:25:50 -0700 (PDT)
-In-Reply-To: <1244065981.3407.40.camel@fz.local>
-References: <1244065981.3407.40.camel@fz.local>
-Date: Thu, 4 Jun 2009 01:25:50 +0200
-Message-ID: <d7ead6de0906031625p10fc8c26r12b2119c4ea04386@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <1244064732.3407.20.camel@fz.local>
+	<d7ead6de0906031623o14f2beb9sdb7951cfeec62a13@mail.gmail.com>
+In-Reply-To: <d7ead6de0906031623o14f2beb9sdb7951cfeec62a13@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Homepage outdated
+X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-Detected-Operating-System: by mx20.gnu.org: Solaris 10 (beta)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: EFI and 32bit vs. 64bit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,46 +57,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Jun 2009 23:25:57 -0000
+X-List-Received-Date: Thu, 04 Jun 2009 07:36:37 -0000
 
-On Wed, Jun 3, 2009 at 11:53 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> (CCing Okuji so he hopefully reads this)
->
-> The homepage still says grub2 is under development and the FAQ says:
-> It is usable, but we are still making incompatible changes from time to
-> time. Stabilizing the features is planned in November, 2008
->
-> November 2008 has already been past.
-> So what are the plans now?
-> Would it be okay if I would just remove that we're still doing
-> incomatible changes and that part about stabilizing the features?
-> I don't think that there will be any incompatible changes in the near
-> future or am I wrong?
-I proposed an incompatible change into bsd partition numbering (purely
-numerical) and nobody opposed. I'll implement it asap (week at most)
->
-> Okuji somewhere said that he want's to make a release after reviewing
-> all recent changes but I failed to find it in the archives.
->
-> Vesa once brought up the ReleasePlanning page on Wiki but that topic
-> died very fast [0].
->
-> [0] http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00169.html
-> --
-> Felix Zielcke
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Vladimir 'phcoder' Serbinenko wrote:
+> On Wed, Jun 3, 2009 at 11:32 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+>   
+>> Hello,
+>>
+>> just talked with a guy from the debian-boot people about using grub-efi
+>> for the Intel Mac Users.
+>> Is there any way avaible in Linux to detect somehow if the EFI is 64bit
+>> or 32bit?
+>>     
+> If you EFI-boot linux then its architecture is also the one of efi
+> (afaik linux doesn't support efi64 with i386 kernel or otherway round)
+> If it's not the only reasonable way is to use dmidecode's output
+> (especially ProductName)
+>   
+I have a 2.6.29.2 i386 linux kernel boot on a 64bit computer (Apple iMac 
+8,1). With fakebios it all works fine (although one cannot access 
+efivars). When I boot the i386 kernel (and initrd and root in memory) in 
+EFI mode on 64 bit it boots but not all modules insert. It loads and can 
+start the init script. That suggests that Felix is right the assumption 
+may not be absolute.
 
+Also, will the results of dmidecode be reliable if using fakebios???
+>> Maybe some list of CPUs which could be grep'ed from /proc/cpuinfo or so?
+>> I read on refit page that Apple introducted fat binaries, which would
+>> work on both, but can they actually be created outside of MacOSX?
+>>     
+> fat binary is just a concateneting of 2 binaries with an extra header.
+> So it's quite easy to create one
+>   
+I have already done this using the fatglue.py python script from refit. 
+It works for grub.efi but not for modules. Another solution would be at 
+module insertion that the process tries <name>.<arch>.mod first before 
+<name>.mod. This means i386 and x86_64 modules could coexist in the same 
+directory and be inserted accordingly.
 
+James
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
+
 
 
