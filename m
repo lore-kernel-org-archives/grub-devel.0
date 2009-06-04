@@ -1,37 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MCNCc-00082u-VF
-	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:34 -0400
+	id 1MCNJG-0003Wy-Ar
+	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 20:29:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MCNCa-00081M-Pj
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:32 -0400
+	id 1MCNJE-0003W3-Lr
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:29:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MCNCW-0007y3-8R
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:32 -0400
+	id 1MCNJA-0003Se-5r
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:29:24 -0400
 Received: from [199.232.76.173] (port=52855 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MCMQt-0006jX-NV
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 19:33:16 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:52343)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MCMRi-0006jX-Ln
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 19:34:06 -0400
+Received: from mail-bw0-f209.google.com ([209.85.218.209]:57466)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MCKAA-0005qc-47
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 17:07:50 -0400
-Received: from [85.180.13.174] (e180013174.adsl.alicedsl.de [85.180.13.174])
-	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
-	id 0ML21M-1MCKA80esJ-0002EE; Thu, 04 Jun 2009 23:07:48 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1MCI4v-0000dO-Jb
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 14:54:17 -0400
+Received: by bwz5 with SMTP id 5so1064845bwz.42
+	for <grub-devel@gnu.org>; Thu, 04 Jun 2009 11:54:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=HCh7nFaMKtL1JWmPRVavD51+sDuvit8sNanpkvWfVB0=;
+	b=AQ9m15a2BKluKUYVlGpUEW+ecd9OaikIrmgvA7L7tLfUGb8uA/kIGQGXTPcByS9O+E
+	IARawnaZqSBgagM7BHFfJH2iUZ7crEllP/IVyaQ8AHboxP1Z8EcoTDQWz3ByKSQbAbtH
+	ZgX3/c4+62mMPulApVdG9AQP7n3Npez8d3PNo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=sztlHckndG04Rx5+QjEjkT4w216gl5yXbXmj/EoZj3RScg3jyggASulowosQTyBn7Z
+	CgU7QJfoHWQr8Vjj9BbV3pMqw6I60nwfZT4jEcWqkjYxTXKF3Q9EWIMJH9Y1sAGY/AYi
+	NlwYfkZTjUKpDkIRBaE+r2YKCWYhhCpq7mo/U=
+MIME-Version: 1.0
+Received: by 10.204.57.67 with SMTP id b3mr2322922bkh.99.1244141653593; Thu, 
+	04 Jun 2009 11:54:13 -0700 (PDT)
+In-Reply-To: <d7ead6de0905301505t5c200833ye38b3d9cd8f84c42@mail.gmail.com>
+References: <d7ead6de0905301443n5e66d8c2lac83a7f3915c10a5@mail.gmail.com>
+	<1243720207.26819.4.camel@mj>
+	<d7ead6de0905301505t5c200833ye38b3d9cd8f84c42@mail.gmail.com>
+Date: Thu, 4 Jun 2009 20:54:13 +0200
+Message-ID: <d7ead6de0906041154r646eb44bo37c976d84f06fd9b@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1244141869.3397.11.camel@fz.local>
-References: <1244141869.3397.11.camel@fz.local>
-Content-Type: multipart/mixed; boundary="=-XqHmT/EnhYSR3MFNHdBs"
-Date: Thu, 04 Jun 2009 23:07:47 +0200
-Message-Id: <1244149667.3397.12.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
-X-Provags-ID: V01U2FsdGVkX1/EzBfmRZStyLbLbv5vGKsT3ErLobbglUizxFS
-	NC5vA1a3La0yZwThsdlzRYNqbr4tVhSCL+qgTV3w5WQNIcmrK6
-	2bTZp0uhxkZ7AKW3i8iRn9U7NuyJCIN
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] add a --disk-module option to grub-install
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] fix scripting problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,98 +57,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2009 00:22:33 -0000
+X-List-Received-Date: Fri, 05 Jun 2009 00:29:24 -0000
+
+Commited
+
+On Sun, May 31, 2009 at 12:05 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On Sat, May 30, 2009 at 11:50 PM, Pavel Roskin <proski@gnu.org> wrote:
+>> On Sat, 2009-05-30 at 23:43 +0200, Vladimir 'phcoder' Serbinenko wrote:
+>>> Hello. This patch fixes a bunch of bugs in scripting engine
+>>
+>> Please give a detailed description of the changes.
+> It fixes the following bugs:
+> -lexer failing if variable isn't terminated by space
+> Lexer changed as discussed previously
+> -arguments like foo${bar}baz were handled as foo ${bar} baz. Now the
+> constructions like ($drive)/file work
+> Added additional parsing to lexer ("yet another parser" suggested by
+> comment) which now gives tokens of type arg instead of NAME/VAR
+> -parser not exiting after an error (it continued prompting for new line)
+> lexer doesn't ask for continuing line after syntax error
+>>
+>> --
+>> Regards,
+>> Pavel Roskin
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
 
 
---=-XqHmT/EnhYSR3MFNHdBs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Am Donnerstag, den 04.06.2009, 20:57 +0200 schrieb Felix Zielcke:
-> Here's a patch which adds --disk-module to grub-install for i386-pc to
-> make it easier for users to try out ata mod instead of biosdisk.
-
-Args I forgot the actual parsing of the option.
 -- 
-Felix Zielcke
-
---=-XqHmT/EnhYSR3MFNHdBs
-Content-Disposition: attachment; filename="disk_module.patch.2"
-Content-Type: text/x-patch; name="disk_module.patch.2"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-diff --git a/util/i386/pc/grub-install.in b/util/i386/pc/grub-install.in
-index 468a72e..5f6e556 100644
---- a/util/i386/pc/grub-install.in
-+++ b/util/i386/pc/grub-install.in
-@@ -49,6 +49,12 @@ force_lba=
- recheck=no
- debug=no
- 
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+    disk_module=biosdisk
-+else
-+    disk_module=ata
-+fi
-+
- # Usage: usage
- # Print the usage.
- usage () {
-@@ -68,6 +74,13 @@ Install GRUB on your drive.
-   --no-floppy             do not probe any floppy drive
-   --recheck               probe a device map even if it already exists
-   --force                 install even if problems are detected
-+EOF
-+if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+    cat <<EOF
-+  --disk-module=MODULE    disk module to use
-+EOF
-+fi
-+    cat <<EOF
- 
- INSTALL_DEVICE can be a GRUB device name or a system device filename.
- 
-@@ -104,6 +117,10 @@ for option in "$@"; do
- 	no_floppy="--no-floppy" ;;
-     --recheck)
- 	recheck=yes ;;
-+    --disk-module=*)
-+	if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
-+           disk_module=`echo "$option" | sed 's/--disk-module//'`
-+        fi ;;
-     # This is an undocumented feature...
-     --debug)
- 	debug=yes ;;
-@@ -250,11 +267,7 @@ partmap_module=`$grub_probe --target=partmap --device ${grub_device} 2> /dev/nul
- devabstraction_module=`$grub_probe --target=abstraction --device ${grub_device}`
- 
- # The order in this list is critical.  Be careful when modifying it.
--if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
--    modules="$modules biosdisk"
--else
--    modules="$modules ata"
--fi
-+modules="$modules $disk_module"
- modules="$modules $fs_module $partmap_module $devabstraction_module"
- 
- prefix_drive=
-@@ -269,11 +282,11 @@ if [ "x${devabstraction_module}" = "x" ] ; then
-     # Strip partition number
-     install_drive="`echo ${install_drive} | sed -e s/,[0-9]*[a-z]*//g`"
-     grub_drive="`echo ${grub_drive} | sed -e s/,[0-9]*[a-z]*//g`"
--    if [ "${target_cpu}-${platform}" != "i386-pc" ] ; then
--        # generic method (used on coreboot)
-+    if [ "$disk_module" = ata ] ; then
-+        # generic method (used on coreboot and ata mod)
-         uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
-         if [ "x${uuid}" = "x" ] ; then
--          echo "UUID needed on this platform, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
-+          echo "UUID needed on this platform and with ata mod, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
-           exit 1
-         fi
-         prefix_drive="(UUID=${uuid})"
-
---=-XqHmT/EnhYSR3MFNHdBs--
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
