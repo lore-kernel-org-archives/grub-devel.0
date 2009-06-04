@@ -1,53 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MCMts-0005ue-D0
-	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 20:03:12 -0400
+	id 1MCNCc-00082u-VF
+	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MCMtp-0005ry-Dd
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:03:09 -0400
+	id 1MCNCa-00081M-Pj
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MCMtm-0005oi-1q
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:03:07 -0400
+	id 1MCNCW-0007y3-8R
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:22:32 -0400
 Received: from [199.232.76.173] (port=52855 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MCMRO-0006jX-H8
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 19:33:46 -0400
-Received: from relay1.mail.masterhost.ru ([83.222.23.61]:17980)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <dron@osrc.info>) id 1MCJDi-0006g6-P5
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 16:07:27 -0400
-Received: from [UNAVAILABLE] ([91.77.126.33] helo=mdf4.localnet)
-	by relay1.mail.masterhost.ru with esmtp 
-	envelope from <dron@osrc.info> authenticated with dron@osrc.info
-	message id 1MCJDd-000Otz-7u
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 00:07:21 +0400
-From: Andrey Valyaev <dron@osrc.info>
-Organization: Infosec
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MCMQt-0006jX-NV
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 19:33:16 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:52343)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MCKAA-0005qc-47
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 17:07:50 -0400
+Received: from [85.180.13.174] (e180013174.adsl.alicedsl.de [85.180.13.174])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1MCKA80esJ-0002EE; Thu, 04 Jun 2009 23:07:48 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 5 Jun 2009 00:07:06 +0400
-User-Agent: KMail/1.11.3 (Linux/2.6.27-gentoo-r8; KDE/4.2.3; i686; ; )
-References: <200906032352.51827.dron@osrc.info>
-	<d7ead6de0906031618w56856794pdabc24012964de00@mail.gmail.com>
-In-Reply-To: <d7ead6de0906031618w56856794pdabc24012964de00@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200906050007.20241.dron@osrc.info>
-X-SpamTest-Envelope-From: dron@osrc.info
-X-SpamTest-Group-ID: 00000000
-X-SpamTest-Info: Profiles 8638 [Jun 04 2009]
-X-SpamTest-Info: helo_type=3
-X-SpamTest-Info: {UDS BL}
-X-SpamTest-Info: {DNSBL Rate: low}
-X-SpamTest-Method: none
-X-SpamTest-Rate: 30
-X-SpamTest-Status: Not detected
-X-SpamTest-Status-Extended: not_detected
-X-SpamTest-Version: SMTP-Filter Version 3.0.0 [0284], KAS30/Release
+In-Reply-To: <1244141869.3397.11.camel@fz.local>
+References: <1244141869.3397.11.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-XqHmT/EnhYSR3MFNHdBs"
+Date: Thu, 04 Jun 2009 23:07:47 +0200
+Message-Id: <1244149667.3397.12.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
+X-Provags-ID: V01U2FsdGVkX1/EzBfmRZStyLbLbv5vGKsT3ErLobbglUizxFS
+	NC5vA1a3La0yZwThsdlzRYNqbr4tVhSCL+qgTV3w5WQNIcmrK6
+	2bTZp0uhxkZ7AKW3i8iRn9U7NuyJCIN
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: multiboot take partial mmap
+Subject: Re: [PATCH] add a --disk-module option to grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,51 +44,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2009 00:03:11 -0000
+X-List-Received-Date: Fri, 05 Jun 2009 00:22:33 -0000
 
-On =D0=A7=D0=B5=D1=82=D0=B2=D0=B5=D1=80=D0=B3 04 =D0=B8=D1=8E=D0=BD=D1=8F 2=
-009 03:18:15 Vladimir 'phcoder' Serbinenko wrote:
-> > My kernel worked fine with grub-legacy.
-> > But encounter problem.
-> > kernel receive mmap up to 1meg...
-> Be sure to use latest svn and post your exact config
-> since I didn't have such a problem in my tests
 
-Sorry, it's my bug...
-grub2 place modules to upper pages, but grub-legasy place modules after=20
-kernel.
+--=-XqHmT/EnhYSR3MFNHdBs
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-I wrong check the modules location for searching temporary kernel memory.
+Am Donnerstag, den 04.06.2009, 20:57 +0200 schrieb Felix Zielcke:
+> Here's a patch which adds --disk-module to grub-install for i386-pc to
+> make it easier for users to try out ata mod instead of biosdisk.
 
-mmap work.
+Args I forgot the actual parsing of the option.
+-- 
+Felix Zielcke
 
-Some question. Module mmap need only for command badram? my loader worked=20
-without mmap module.
+--=-XqHmT/EnhYSR3MFNHdBs
+Content-Disposition: attachment; filename="disk_module.patch.2"
+Content-Type: text/x-patch; name="disk_module.patch.2"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-PS: latest svn revision (from 2243) failed with message:
+diff --git a/util/i386/pc/grub-install.in b/util/i386/pc/grub-install.in
+index 468a72e..5f6e556 100644
+--- a/util/i386/pc/grub-install.in
++++ b/util/i386/pc/grub-install.in
+@@ -49,6 +49,12 @@ force_lba=
+ recheck=no
+ debug=no
+ 
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++    disk_module=biosdisk
++else
++    disk_module=ata
++fi
++
+ # Usage: usage
+ # Print the usage.
+ usage () {
+@@ -68,6 +74,13 @@ Install GRUB on your drive.
+   --no-floppy             do not probe any floppy drive
+   --recheck               probe a device map even if it already exists
+   --force                 install even if problems are detected
++EOF
++if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++    cat <<EOF
++  --disk-module=MODULE    disk module to use
++EOF
++fi
++    cat <<EOF
+ 
+ INSTALL_DEVICE can be a GRUB device name or a system device filename.
+ 
+@@ -104,6 +117,10 @@ for option in "$@"; do
+ 	no_floppy="--no-floppy" ;;
+     --recheck)
+ 	recheck=yes ;;
++    --disk-module=*)
++	if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
++           disk_module=`echo "$option" | sed 's/--disk-module//'`
++        fi ;;
+     # This is an undocumented feature...
+     --debug)
+ 	debug=yes ;;
+@@ -250,11 +267,7 @@ partmap_module=`$grub_probe --target=partmap --device ${grub_device} 2> /dev/nul
+ devabstraction_module=`$grub_probe --target=abstraction --device ${grub_device}`
+ 
+ # The order in this list is critical.  Be careful when modifying it.
+-if [ "${target_cpu}-${platform}" = "i386-pc" ] ; then
+-    modules="$modules biosdisk"
+-else
+-    modules="$modules ata"
+-fi
++modules="$modules $disk_module"
+ modules="$modules $fs_module $partmap_module $devabstraction_module"
+ 
+ prefix_drive=
+@@ -269,11 +282,11 @@ if [ "x${devabstraction_module}" = "x" ] ; then
+     # Strip partition number
+     install_drive="`echo ${install_drive} | sed -e s/,[0-9]*[a-z]*//g`"
+     grub_drive="`echo ${grub_drive} | sed -e s/,[0-9]*[a-z]*//g`"
+-    if [ "${target_cpu}-${platform}" != "i386-pc" ] ; then
+-        # generic method (used on coreboot)
++    if [ "$disk_module" = ata ] ; then
++        # generic method (used on coreboot and ata mod)
+         uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
+         if [ "x${uuid}" = "x" ] ; then
+-          echo "UUID needed on this platform, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
++          echo "UUID needed on this platform and with ata mod, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
+           exit 1
+         fi
+         prefix_drive="(UUID=${uuid})"
 
-gcc -Icommands -I./commands -I. -I./include -I./include -Wall -W  -Wall -W -
-Wshadow -Wpointer-arith -Wmissing-prototypes                  -Wundef -
-Wstrict-prototypes -g -Os -falign-jumps=3D1 -falign-loops=3D1 -falign-funct=
-ions=3D1=20
-=2Dm32 -fno-stack-protector -mno-stack-arg-probe -fno-builtin -mrtd -mregpa=
-rm=3D3=20
-=2Dm32 -Werror -Wall -MD -c -o search_mod-commands_search.o commands/search=
-=2Ec
-cc1: warnings being treated as errors
-commands/search.c: In function 'search_fs':
-commands/search.c:42: error: generating trampoline in object (requires=20
-executable stack)
-commands/search.c: In function 'grub_cmd_search':
-commands/search.c:105: error: generating trampoline in object (requires=20
-executable stack)
-make[1]: *** [search_mod-commands_search.o] Error 1
+--=-XqHmT/EnhYSR3MFNHdBs--
 
-$ gcc --version
-gcc (Gentoo 4.3.3-r2 p1.1, pie-10.1.5) 4.3.3
-
-=2D-=20
-Andrey Valyaev
-http://mdf-i.blogspot.com
 
 
