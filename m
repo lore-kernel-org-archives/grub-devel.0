@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MCNRJ-00010Q-S8
-	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 20:37:45 -0400
+	id 1MCOAR-0006Dt-J1
+	for mharc-grub-devel@gnu.org; Thu, 04 Jun 2009 21:24:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MCNRI-0000zQ-LO
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:37:44 -0400
+	id 1MCOAP-0006Cn-Lz
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 21:24:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MCNRE-0000wJ-1z
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 20:37:44 -0400
-Received: from [199.232.76.173] (port=48138 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MCMUj-0008FZ-Pk
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 19:37:14 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:56756)
+	id 1MCOAL-0006AW-56
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 21:24:21 -0400
+Received: from [199.232.76.173] (port=42521 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MCOAK-0006AQ-Tz
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 21:24:16 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217]:44743)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MCA0u-000143-1D
-	for grub-devel@gnu.org; Thu, 04 Jun 2009 06:17:36 -0400
-Received: from [85.180.13.174] (e180013174.adsl.alicedsl.de [85.180.13.174])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0MKuxg-1MCA0l0Skj-000c6r; Thu, 04 Jun 2009 12:17:27 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1MCOAK-0005pm-8X
+	for grub-devel@gnu.org; Thu, 04 Jun 2009 21:24:16 -0400
+Received: by fxm17 with SMTP id 17so1272309fxm.42
+	for <grub-devel@gnu.org>; Thu, 04 Jun 2009 18:24:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=/k72v7c8PaBzj9YXsVJehGHzVHJLbp4w6i6unicPb/U=;
+	b=U4QUTJHNzbEXerGX8Zm0UznolBvQ0Hr8ULpS+fQIhSOz44jG8TYuwwcPn6PJ3f6OHA
+	o6hklAGtnnklSlyMW3aQK0Xbn0TzSXZbBGDW5bqseOyOps/x2lAX9soGekceDoNlnm1q
+	soIH+8+6v11v//9Ug1/KT6YSto4pVnUT/pnPI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=Vc7+Jerud7RX7AyhWs77JkzyMwxk3xrdOayvGgXEsPeZBjCny5k/MWBGorVjfuVA4p
+	buDWQ2rfWymmkOyJx2BWslGn0euBnNVKBSVm+NVWICaqGO39yp6JGbSscXQcElFg7CRn
+	9e3v161oWcz7GQG777OVHVda0JaLPMwdlUR6Q=
+MIME-Version: 1.0
+Received: by 10.204.31.77 with SMTP id x13mr2658362bkc.6.1244165049238; Thu, 
+	04 Jun 2009 18:24:09 -0700 (PDT)
+In-Reply-To: <200906050007.20241.dron@osrc.info>
+References: <200906032352.51827.dron@osrc.info>
+	<d7ead6de0906031618w56856794pdabc24012964de00@mail.gmail.com>
+	<200906050007.20241.dron@osrc.info>
+Date: Fri, 5 Jun 2009 03:24:09 +0200
+Message-ID: <d7ead6de0906041824i3dfc7e50p180cf73a9747b2fe@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0906031623o14f2beb9sdb7951cfeec62a13@mail.gmail.com>
-References: <1244064732.3407.20.camel@fz.local>
-	<d7ead6de0906031623o14f2beb9sdb7951cfeec62a13@mail.gmail.com>
-Content-Type: text/plain
-Date: Thu, 04 Jun 2009 12:17:26 +0200
-Message-Id: <1244110646.3397.10.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19Y+SMZgubu1HBDtBMtSqu2IQP3OyANpGmsPbx
-	sIxNkkPVme3reNv+16Y19F0Vc2OU+bODAXJ92WtzycF33upX8t
-	n1/NWSmzKLpLiYPRkNt6w==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: EFI and 32bit vs. 64bit
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: Robert Millan <rmh@aybabtu.com>
+Subject: Re: multiboot take partial mmap
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,46 +58,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2009 00:37:45 -0000
+X-List-Received-Date: Fri, 05 Jun 2009 01:24:21 -0000
 
-Am Donnerstag, den 04.06.2009, 01:23 +0200 schrieb Vladimir 'phcoder'
-Serbinenko:
-> On Wed, Jun 3, 2009 at 11:32 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> > Hello,
-> >
-> > just talked with a guy from the debian-boot people about using grub-efi
-> > for the Intel Mac Users.
-> > Is there any way avaible in Linux to detect somehow if the EFI is 64bit
-> > or 32bit?
-> If you EFI-boot linux then its architecture is also the one of efi
-> (afaik linux doesn't support efi64 with i386 kernel or otherway round)
-> If it's not the only reasonable way is to use dmidecode's output
-> (especially ProductName)
+On Thu, Jun 4, 2009 at 10:07 PM, Andrey Valyaev<dron@osrc.info> wrote:
+> On =FE=C5=D4=D7=C5=D2=C7 04 =C9=C0=CE=D1 2009 03:18:15 Vladimir 'phcoder'=
+ Serbinenko wrote:
+>> > My kernel worked fine with grub-legacy.
+>> > But encounter problem.
+>> > kernel receive mmap up to 1meg...
+>> Be sure to use latest svn and post your exact config
+>> since I didn't have such a problem in my tests
+>
+> Sorry, it's my bug...
+> grub2 place modules to upper pages, but grub-legasy place modules after
+> kernel.
+>
+> I wrong check the modules location for searching temporary kernel memory.
+>
+> mmap work.
+Do you mean that memory map as passed by mainstream grub is ok?
+>
+> Some question. Module mmap need only for command badram?
+No. It's needed for drivemap and ACPI spoofing too
+> my loader worked
+> without mmap module.
+Do you mean that you replaced grub_memory_mmap_iterate with
+grub_machine_memory_mmap_iterate? As I already said it's NOT correct.
+Can you give me more details in a personal mail in Russian so language
+wouldn't be a problem for you?
+>
+> PS: latest svn revision (from 2243) failed with message:
+>
+> gcc -Icommands -I./commands -I. -I./include -I./include -Wall -W =9A-Wall=
+ -W -
+> Wshadow -Wpointer-arith -Wmissing-prototypes =9A =9A =9A =9A =9A =9A =9A =
+=9A =9A-Wundef -
+> Wstrict-prototypes -g -Os -falign-jumps=3D1 -falign-loops=3D1 -falign-fun=
+ctions=3D1
+> -m32 -fno-stack-protector -mno-stack-arg-probe -fno-builtin -mrtd -mregpa=
+rm=3D3
+> -m32 -Werror -Wall -MD -c -o search_mod-commands_search.o commands/search=
+.c
+> cc1: warnings being treated as errors
+> commands/search.c: In function 'search_fs':
+> commands/search.c:42: error: generating trampoline in object (requires
+> executable stack)
+> commands/search.c: In function 'grub_cmd_search':
+> commands/search.c:105: error: generating trampoline in object (requires
+> executable stack)
+> make[1]: *** [search_mod-commands_search.o] Error 1
+>
+> $ gcc --version
+> gcc (Gentoo 4.3.3-r2 p1.1, pie-10.1.5) 4.3.3
+>
+This is because of commit 2243 by Robert Millan. The commit was about
+floppy probing but also added -Wall -Werror to search.mod
+I myself stepped on this mine once with adding -Wall -Werror to my xnu modu=
+le.
+I'll revert this change (only -Werror, not the rest of commit) as it
+causes build error for all gentoo users. Sorry, Robert, but we can't
+enable -Werror and still have nested functions. I don't think we
+should use -Werror at all because different compilers, versions or
+modifications of same compiler cause different warnings and imho
+maintaintaining cost is too high and breaks are too frequent. Or
+perhaps we can enable -Werror only on some compilers? Or perhaps
+anyone has a better idea
+> --
+> Andrey Valyaev
+> http://mdf-i.blogspot.com
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Hm but ProductName is for me the motherboard name.
-So it looks like we'll have to maintain a list?
-Bah why is EFI so stupid that it can be a different bit size then the
-CPU uses.
 
-> > Maybe some list of CPUs which could be grep'ed from /proc/cpuinfo or so?
-> > I read on refit page that Apple introducted fat binaries, which would
-> > work on both, but can they actually be created outside of MacOSX?
-> fat binary is just a concateneting of 2 binaries with an extra header.
-> So it's quite easy to create one
 
-On refit homepage stands that they're Apple specific, so I don't think
-it would be a good solution for longterm.
-Seems like more and more adopt EFI now [0]
-
-Otavio thought this would be grub's business not grub-installer's but I
-start to think this just can't be properly solved in grub.
-And as James said that efivars won't work if you boot the wrong kernel,
-we even can't use that to detect EFI properly.
-
-[0]
-http://en.wikipedia.org/wiki/Extensible_Firmware_Interface#Platforms_that_use_UEFI_or_the_Framework
--- 
-Felix Zielcke
-
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
