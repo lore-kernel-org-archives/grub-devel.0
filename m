@@ -1,37 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MCfER-0005Vh-Rh
-	for mharc-grub-devel@gnu.org; Fri, 05 Jun 2009 15:37:39 -0400
+	id 1MCfNF-0003FC-P1
+	for mharc-grub-devel@gnu.org; Fri, 05 Jun 2009 15:46:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MCfEP-0005UV-4M
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:37:37 -0400
+	id 1MCfNE-0003Ez-1X
+	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:46:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MCfEI-0005Ps-Vj
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:37:35 -0400
-Received: from [199.232.76.173] (port=41462 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MCfEI-0005Pg-Q2
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:37:30 -0400
-Received: from tac.ki.iif.hu ([193.6.222.43]:45417)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <wferi@niif.hu>) id 1MCfEI-0000Yi-Dn
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:37:30 -0400
-Received: from wferi by tac.ki.iif.hu with local (Exim 4.69)
-	(envelope-from <wferi@niif.hu>) id 1MCfE3-0003Ks-RG
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 21:37:15 +0200
-From: Ferenc Wagner <wferi@niif.hu>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87ab5ap7wr.fsf@tac.ki.iif.hu>
-	<d7ead6de0905181236wf533e40l860506e79c8b765c@mail.gmail.com>
-	<87zld9l1il.fsf@tac.ki.iif.hu>
-	<d7ead6de0906030233s33354e8esbe8bb0a2bbe73a34@mail.gmail.com>
-Date: Fri, 05 Jun 2009 21:37:15 +0200
-In-Reply-To: <d7ead6de0906030233s33354e8esbe8bb0a2bbe73a34@mail.gmail.com>
-	(Vladimir Serbinenko's message of "Wed, 3 Jun 2009 11:33:55 +0200")
-Message-ID: <87prdibhg4.fsf@tac.ki.iif.hu>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	id 1MCfN9-0003Ed-L1
+	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:46:43 -0400
+Received: from [199.232.76.173] (port=47682 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MCfN9-0003Ea-Ft
+	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:46:39 -0400
+Received: from mail-bw0-f211.google.com ([209.85.218.211]:39076)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MCfN9-0002eb-0Z
+	for grub-devel@gnu.org; Fri, 05 Jun 2009 15:46:39 -0400
+Received: by bwz7 with SMTP id 7so409813bwz.42
+	for <grub-devel@gnu.org>; Fri, 05 Jun 2009 12:46:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=9jnRuQyDz1UdvSGxXrg3CNfM+j5KghIWa1vdmKs6Bb0=;
+	b=BJeZec1HQA+gOJIxOELHIEA5ZSjFq+BZCvK+Q9v4nepLCX0Y2+wnNix+enjTZwwmUg
+	kAfVqmulCRzHNnQaUKSllzfpHA9aEEOvXE0Mgu/JtQNKiZ0TV030FRkqI/CTDyF4jVHU
+	UQtdtI1Rnp7JClyGZhW6qsRlNeU1ByTYc92yg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=mr+XeONtQUeCubzWhlpGbh6+/yPBMv7jh8AbmgarsuugF/jaMwyVmJXg/3xiQd/Twc
+	yDK/mRyAAGO7jvcYH21eDBfIMRdzoehTcUItwwQOM+HVXePXvVeeG2tYhVvyK0cOFHy0
+	s4W1rW+r3BQxaxyF3NUkg6GuLo2PPkkscENvk=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: porting Grub to Xen
+Received: by 10.204.117.201 with SMTP id s9mr3575625bkq.36.1244231197857; Fri, 
+	05 Jun 2009 12:46:37 -0700 (PDT)
+In-Reply-To: <1244229804.4857.154.camel@akroma.ephaone.org>
+References: <98CCCF83-70FB-4EC3-A27C-D184D14AB95D@mandriva.org>
+	<20090207210244.GL988@thorin>
+	<7A5F880B-2772-4E4F-AD16-BC861AACC216@mandriva.org>
+	<d7ead6de0906010311i7163f9e7n3b5f0ba5d3d450e4@mail.gmail.com>
+	<1244015775.2297.46.camel@akroma.ephaone.org>
+	<d7ead6de0906030226p5b7683c3n49816dec95424624@mail.gmail.com>
+	<1244026488.5031.2.camel@akroma.ephaone.org>
+	<1244064185.20653.37.camel@mj>
+	<1244229804.4857.154.camel@akroma.ephaone.org>
+Date: Fri, 5 Jun 2009 21:46:37 +0200
+Message-ID: <d7ead6de0906051246g59f61088ne9509073d9f30e95@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] support of hfsx ( case comparaison )
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,34 +63,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2009 19:37:37 -0000
+X-List-Received-Date: Fri, 05 Jun 2009 19:46:44 -0000
 
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> writes:
-
->> Neither have I, but xen-devel says MiniOS is BSD, and should be
->> acceptable for Grub.
+On Fri, Jun 5, 2009 at 9:23 PM, Michael Scherer<misc@mandriva.org> wrote:
 >
-> If it's under MIT or new BSD license it is. However no code with
-> unclear licensing can be used in grub2
-
-The mini-os code has been reviewed and gained an explicit BSD license
-just now to clear this issue up.
-
->> Actually, I wonder if Grub could do any better booting paravirtual
->> domains: you said Grub already knows how to boot Linux, it's even
->> multiboot compliant, but I'm not sure that really helps much in this
->> situation, where it has to replace a PV image with another.
+>>
+>> We may need to use a comparison table as in hfs.c, as least for the
+>> first 256 Unicode characters, but it's a separate issue.
 >
-> It really depends on how much xen is similar to normal environment.
-> Unfortunately I have no deep knowledge of xen
+> That a little bit too complex for me, I have just patched grub for the
+> simplest case, and for the issue I faced on my own computer.
+It's actually a problem with grub_strcasecmp since it doesn't take
+utf8 into account. HFS+ unlike HFS uses Unicode (UTF-16 normalisation
+form d to be exact) so no need for special handling here. Improving
+strcasecmp is possible and may even be compact. Even if unicode counts
+a lot of alphabets only few are bicameral. AFAIK main ones are Latin,
+Greek, Cyrillic and Armenian. I hope that in most cases the lowercase
+conversion can be done with some simple arithmetic operations
+>
+> --
+> Michael Scherer
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-Neither have I, but I'm willing to dig up info on this, just provide
-some explicit questions, please.  Anyway, I've got the IRC logs of nyu
-promising to get Grub going on Xen for me. :)  On the other hand, Grub
-0.97 has been ported to Xen already, the code is available in the Xen
-tree under stubdom/grub{.patches}, if you are willing to take a look.
+
+
 -- 
-Regards,
-Feri.
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
