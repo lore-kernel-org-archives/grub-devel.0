@@ -1,49 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MCgvY-0003z0-0c
-	for mharc-grub-devel@gnu.org; Fri, 05 Jun 2009 17:26:16 -0400
+	id 1MCt5v-0007ns-LF
+	for mharc-grub-devel@gnu.org; Sat, 06 Jun 2009 06:25:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MCgvV-0003yp-Gm
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 17:26:13 -0400
+	id 1MCt5q-0007me-8o
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 06:25:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MCgvR-0003yd-5Z
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 17:26:13 -0400
-Received: from [199.232.76.173] (port=40419 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MCgvQ-0003ya-Ux
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 17:26:08 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:44525)
+	id 1MCt5k-0007kM-PZ
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 06:25:41 -0400
+Received: from [199.232.76.173] (port=53628 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MCt5j-0007kB-R2
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 06:25:36 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:60723)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MCgvQ-0003kJ-MI
-	for grub-devel@gnu.org; Fri, 05 Jun 2009 17:26:08 -0400
-Received: by fxm17 with SMTP id 17so1954393fxm.42
-	for <grub-devel@gnu.org>; Fri, 05 Jun 2009 14:26:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=WVidmPPquEp6hEXeoo/QvUi+iBnYetDNoEzpDo+zEYg=;
-	b=br9KmZjwNgqXOdL1QMOEBcNel8l0Dijkqg2JGEgDTa/QLenDWAQUaZ7f6qvmPjpwkU
-	BsHWsG00QQFfTJXS5elt7pSkS5Y9i2wt8QzNxt72NI+2vdZcBUiuiWyubpW7ZKRlde8F
-	Gc6IlSiOUChM+2NpfupLjMSei4kkEdljkPzK4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=s/Yq/3kTVhS5DAHKZFPnXyRmwWVzDxct8KtVxr+o9ODvAfONduHASG5v2R8UbfXfrF
-	liUs8bOxNQiK2qSdTXxWtlAANFHDBnsz02+sV7EoEIW//orr4c5Gfv5VWW6+Tf0iKOY6
-	9xamGO57V3+032BiwDivLUeHUFURjVdjDxBPc=
-MIME-Version: 1.0
-Received: by 10.204.117.16 with SMTP id o16mr3003229bkq.100.1244237167571; 
-	Fri, 05 Jun 2009 14:26:07 -0700 (PDT)
-In-Reply-To: <1244149667.3397.12.camel@fz.local>
-References: <1244141869.3397.11.camel@fz.local>
-	<1244149667.3397.12.camel@fz.local>
-Date: Fri, 5 Jun 2009 23:26:07 +0200
-Message-ID: <d7ead6de0906051426i7d0005cbv790e16bee66aab45@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MCt5j-0002Is-7W
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 06:25:35 -0400
+Received: from [85.180.3.52] (e180003052.adsl.alicedsl.de [85.180.3.52])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MCt5f3VVp-0001am; Sat, 06 Jun 2009 12:25:32 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain
+Date: Sat, 06 Jun 2009 12:25:31 +0200
+Message-Id: <1244283931.3418.7.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] add a --disk-module option to grub-install
+X-Provags-ID: V01U2FsdGVkX18ZJ1q8NZQqqVMkv9zMntsUEkPYf7fdrB0IPS4
+	N3yxzl/AmejV6Jo5DqB23rS22GUmqxd41fJSW62AXM++J7rFmw
+	8Ee/rr1yeX9KDfA4PGXcA==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: 2273 lines in 170 files consists of only space and tabulators
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,39 +43,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2009 21:26:14 -0000
+X-List-Received-Date: Sat, 06 Jun 2009 10:25:42 -0000
 
--        # generic method (used on coreboot)
-+    if [ "$disk_module" = ata ] ; then
-+        # generic method (used on coreboot and ata mod)
-         uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
-         if [ "x${uuid}" = "x" ] ; then
--          echo "UUID needed on this platform, but the filesystem
-containing ${grubdir} does not support UUIDs." 1>&2
-+          echo "UUID needed on this platform and with ata mod, but
-the filesystem containing ${grubdir} does not support UUIDs." 1>&2
-IMO it would be better to remove "on this platform" part.
-Otherwise patch looks ok, I will test it tomorrow
-On Thu, Jun 4, 2009 at 11:07 PM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> Am Donnerstag, den 04.06.2009, 20:57 +0200 schrieb Felix Zielcke:
->> Here's a patch which adds --disk-module to grub-install for i386-pc to
->> make it easier for users to try out ata mod instead of biosdisk.
->
-> Args I forgot the actual parsing of the option.
-> --
-> Felix Zielcke
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
+2273
+fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
+170
 
+Anyone wants me to do 
+find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
+or does someone object?
+[:blank:] doestn't contain these ^L chars.
 
-
+By the way `git diff --color' shows if you introduce such a line with
+red, but strangely not when you remove one.
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Felix Zielcke
+
 
 
