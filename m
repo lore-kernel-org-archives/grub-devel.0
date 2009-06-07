@@ -1,48 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MD7Uc-0006XR-Rt
-	for mharc-grub-devel@gnu.org; Sat, 06 Jun 2009 21:48:14 -0400
+	id 1MD7ZV-0002PH-AV
+	for mharc-grub-devel@gnu.org; Sat, 06 Jun 2009 21:53:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MD7Ua-0006Ur-Ah
-	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:48:12 -0400
+	id 1MD7ZT-0002Ni-QB
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:53:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MD7UW-0006Ta-VR
-	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:48:12 -0400
-Received: from [199.232.76.173] (port=39934 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MD7UW-0006TX-PJ
-	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:48:08 -0400
-Received: from mail-bw0-f212.google.com ([209.85.218.212]:46720)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MD7UW-0008EY-4c
-	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:48:08 -0400
-Received: by bwz8 with SMTP id 8so472825bwz.42
-	for <grub-devel@gnu.org>; Sat, 06 Jun 2009 18:48:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ZP39GJG1dhAnR/Gwp5m9G2CvG3CawMETiOrxgcEz0yM=;
-	b=SVHgP3BbljdSbNDZskSsUDm+nEemIKnqXf+2yMdolyMn+XGwMXCxjBlVP9ANPi4JaS
-	XbEui6pNJyQNDJPSrh1ui6p4SLiI7lXRy9EnyHRg6Tp9mwXmAPg0F9XrA9BwJ+1tJaWt
-	tzIMdjD3laZxTly9xI8zxv4yzTEbLhq+KUFMY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=N83SVeYy3ry2nDivT0Xfb7osnOlzqpFBSfLnmAGTVJ9CYTJBZwGmxOxwxI4KmtOsiY
-	CXgpVJ7XYNYpNFVWZKKtNsnulY6bUuOnwr2x7Pxa5yw/N+IuHEqYgGWKG4ncrcg93qTO
-	qEbywKyo0XfCYq99mvRjfQLIGTjV8HHpFXQZo=
-MIME-Version: 1.0
-Received: by 10.204.69.66 with SMTP id y2mr4958341bki.49.1244339285813; Sat, 
-	06 Jun 2009 18:48:05 -0700 (PDT)
-In-Reply-To: <1244295788.3418.9.camel@fz.local>
-References: <1244283931.3418.7.camel@fz.local>
-	<1244295788.3418.9.camel@fz.local>
-Date: Sun, 7 Jun 2009 03:48:05 +0200
-Message-ID: <d7ead6de0906061848w3298cb52j50b2c04b09fbc875@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MD7ZP-0002Eh-AQ
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:53:15 -0400
+Received: from [199.232.76.173] (port=47976 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MD7ZP-0002ER-6p
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:53:11 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:11118)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MD7ZO-0000d8-Ai
+	for grub-devel@gnu.org; Sat, 06 Jun 2009 21:53:10 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 06 Jun 2009 21:53:09 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 32C9E34C6A
+	for <grub-devel@gnu.org>; Sat,  6 Jun 2009 21:56:58 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <1244283931.3418.7.camel@fz.local>
+References: <1244283931.3418.7.camel@fz.local>
+Content-Type: text/plain
+Date: Sat, 06 Jun 2009 21:53:07 -0400
+Message-Id: <1244339587.18630.8.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: 2273 lines in 170 files consists of only space and tabulators
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,43 +45,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Jun 2009 01:48:12 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 01:53:16 -0000
 
-Hello
+On Sat, 2009-06-06 at 12:25 +0200, Felix Zielcke wrote:
+> fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
+> 2273
+> fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
+> 170
+> 
+> Anyone wants me to do 
+> find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
+> or does someone object?
+> [:blank:] doestn't contain these ^L chars.
+> 
+> By the way `git diff --color' shows if you introduce such a line with
+> red, but strangely not when you remove one.
 
-On Sat, Jun 6, 2009 at 3:43 PM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> Am Samstag, den 06.06.2009, 12:25 +0200 schrieb Felix Zielcke:
->> fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
->> 2273
->> fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
->> 170
->
-> Seems like the regexp isn't clear for everyone, at least Vladimir.
-> This matches only lines with have at least one space or one tab, not
-> totally empty lines.
-> And the sed would only change them to true empty lines, not remove them completely.
->
-As was discussed on IRC and confirmed by looking at GCS it doesn't
-specify explicitely whether empty lines whould contain spaces. We can
-use either way as long as we use it consistently. I haven't yet found
-how to install ident on gentoo. If ident removes these spaces too I
-think we should remove them too as it's easier to maintain if style is
-the same as from ident
->>
->> Felix Zielcke
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Since we have linear development, it shouldn't be a problem for merging
+patches.  Besides, "patch" can be told to ignore whitespace differences.
 
+However, I would prefer that we remove all trailing whitespace, not just
+that on empty lines.  That is, remove "^" from the sed expression.
 
+As for the script, make sure that it's not run on any special files used
+by Subversion or git.  Maybe use DISTLIST.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Regards,
+Pavel Roskin
 
 
