@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDJQU-0007bQ-UI
-	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 10:32:46 -0400
+	id 1MDJib-0008WF-FD
+	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 10:51:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDJQS-0007bL-He
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:32:44 -0400
+	id 1MDJia-0008Vv-0C
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:51:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDJQN-0007b5-UD
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:32:43 -0400
-Received: from [199.232.76.173] (port=45272 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDJQN-0007b2-Ol
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:32:39 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:56431)
+	id 1MDJiV-0008TP-BP
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:51:27 -0400
+Received: from [199.232.76.173] (port=57621 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDJiV-0008TM-5W
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:51:23 -0400
+Received: from mail-bw0-f212.google.com ([209.85.218.212]:44836)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MDJQN-000663-6f
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:32:39 -0400
-Received: from [85.180.41.14] (e180041014.adsl.alicedsl.de [85.180.41.14])
-	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
-	id 0MKxQS-1MDJQK0m3o-0002Ks; Sun, 07 Jun 2009 16:32:36 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1MDJiU-00025y-O7
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 10:51:22 -0400
+Received: by bwz8 with SMTP id 8so710630bwz.42
+	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 07:51:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ermwCJDRs0g1gjeNZ4FYHIKei+u7XUoinxFi0V1Uxgw=;
+	b=JRZieCHXw9vV80a/xsh9XMC/tOWPRc2j6EEdlMaXfH7nrjc/yxOcjeZTHS5GNlxTAg
+	J6GbtTELDbzjonxdJXRD3iDm1D7YOM9XwNoYzyugJVwJNADOzj2rdRwz+FMFGzyrzCx6
+	cMpY4uarYJwGUmicgUNvDNSeUku+m7CX6QG4o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ByvE6gQCVAoybOJ8CRP7QvkS+f4BT7SPuiH/89TZKoYAfyvY5VDCkiyWeBhd1IL9yp
+	iREN9azFFs2MrhqEteH4V5Pa9O/Vx3FkyXQtN8WVt18dqcmNb1sOtL8b2157dfH1Vrjd
+	9Ed4wVzbNSUIFNW2YrwRMchBOUTAEvF8Bu8Wg=
+MIME-Version: 1.0
+Received: by 10.204.113.12 with SMTP id y12mr5515101bkp.214.1244386280830; 
+	Sun, 07 Jun 2009 07:51:20 -0700 (PDT)
+In-Reply-To: <ca0f59980906070235m35aa714ei8560b93d4e6b7181@mail.gmail.com>
+References: <d7ead6de0906010348n404e046o207766ba3554ac1f@mail.gmail.com>
+	<ca0f59980906070235m35aa714ei8560b93d4e6b7181@mail.gmail.com>
+Date: Sun, 7 Jun 2009 16:51:20 +0200
+Message-ID: <d7ead6de0906070751j4559925ak4dd15f4946fbf86f@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1244339968.18630.14.camel@mj>
-References: <1244283931.3418.7.camel@fz.local>
-	<1244295788.3418.9.camel@fz.local>
-	<d7ead6de0906061848w3298cb52j50b2c04b09fbc875@mail.gmail.com>
-	<1244339968.18630.14.camel@mj>
-Content-Type: text/plain
-Date: Sun, 07 Jun 2009 16:32:35 +0200
-Message-Id: <1244385155.3791.2.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19yDs0IctVFVLoJUToaHTJ7l9orZ8uoQBvWOGs
-	R/vxo6VKXjdS9Y486x+EWIfeDBinKvYs9OnWRUhrXDgycCtY2/
-	ypVCg0EHxlj4tosU7srr+JIDXmN8R/E
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: 2273 lines in 170 files consists of only space and tabulators
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] savedefault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,21 +56,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Jun 2009 14:32:44 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 14:51:28 -0000
 
-Am Samstag, den 06.06.2009, 21:59 -0400 schrieb Pavel Roskin:
-> By the way, our style is slightly different from that used by GNU
-> indent.  GRUB uses space after "!", whereas GNU indent doesn't.  Also,
-> some GRUB sources use one space before labels, and GNU indent starts
-> labels from the first column.
+Hello. Welcome back
 
-I just noticed that emacs indents util/grub.d/30_os-prober different
-then it was written.
-And the coding style isn't always that consistent.
-For example sometimes `if (! pointer)' is used and sometimes
-`if (pointer == NULL)'
+On Sun, Jun 7, 2009 at 11:35 AM, Bean<bean123ch@gmail.com> wrote:
+> Hi,
+>
+> Actually, I'm thinking about a more generic method to implement this
+> feature with events. The menu viewer fire events at certain
+> circumstance, and we can configure the commands to execute. For
+> example, we could have a menu.select event fire when a menu item is
+> selected, and use something like this in grub.cfg:
+>
+> event add menu.select save_env saved_entry
+>
+> Command "save_env saved_entry" would be run automatically, no need to
+> patch up the menu items.
+Often user doesn't want some entries to be saved as default. E.g.
+"single user" entries. I know that it's easy to revert to other method
+but if nearly everyone does your work will be effort for nothing
+>
+> One advantage with the event model is that it can handle password at
+> the same time, for example, we could write something like this:
+>
+> event add menu.select_check password
+> event add menu.commandline_check password
+>
+> password command is run when user tries to select the menu item or
+> enter command line.
+>
+> On Mon, Jun 1, 2009 at 6:48 PM, Vladimir 'phcoder'
+> Serbinenko<phcoder@gmail.com> wrote:
+>> Hello. Here is a long-awaited savedefault patch. Works correctly only
+>> if my scripting fix is applied
+>>
+>> --
+>> Regards
+>> Vladimir 'phcoder' Serbinenko
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>
+>
+>
+> --
+> Bean
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+
 -- 
-Felix Zielcke
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
