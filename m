@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDMMa-0001BF-1Y
-	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 13:40:56 -0400
+	id 1MDN5k-00081X-Mv
+	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDMMY-0001Al-Ra
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 13:40:54 -0400
+	id 1MDN5j-0007zd-6c
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDMMU-00018d-8Q
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 13:40:54 -0400
-Received: from [199.232.76.173] (port=50801 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDMMU-00018a-5s
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 13:40:50 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:61060)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MDMMT-0003ko-OI
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 13:40:49 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 07 Jun 2009 13:40:45 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 2B24C34C6A
-	for <grub-devel@gnu.org>; Sun,  7 Jun 2009 13:44:40 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0906070210t1ecfc9f1o64b201df258c0940@mail.gmail.com>
-References: <98CCCF83-70FB-4EC3-A27C-D184D14AB95D@mandriva.org>
-	<7A5F880B-2772-4E4F-AD16-BC861AACC216@mandriva.org>
-	<d7ead6de0906010311i7163f9e7n3b5f0ba5d3d450e4@mail.gmail.com>
-	<1244015775.2297.46.camel@akroma.ephaone.org>
-	<d7ead6de0906030226p5b7683c3n49816dec95424624@mail.gmail.com>
-	<1244026488.5031.2.camel@akroma.ephaone.org>
-	<1244064185.20653.37.camel@mj>
-	<1244229804.4857.154.camel@akroma.ephaone.org>
-	<d7ead6de0906051246g59f61088ne9509073d9f30e95@mail.gmail.com>
-	<1244341120.18630.29.camel@mj>
-	<d7ead6de0906070210t1ecfc9f1o64b201df258c0940@mail.gmail.com>
-Content-Type: text/plain
-Date: Sun, 07 Jun 2009 13:40:44 -0400
-Message-Id: <1244396444.27559.17.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+	id 1MDN5e-0007u2-DI
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:34 -0400
+Received: from [199.232.76.173] (port=49701 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDN5e-0007tz-61
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:30 -0400
+Received: from mail-ew0-f210.google.com ([209.85.219.210]:48247)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <oliver.henshaw@gmail.com>) id 1MDN5d-0003va-R8
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:30 -0400
+Received: by ewy6 with SMTP id 6so5556998ewy.42
+	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 11:27:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=3v+T1VBSuheplP9av5XHzLwy5uzf7GfWRqHXXlO6O1s=;
+	b=hmfn1mlblZOAQnUigLQ/1nlVOr2INCcq4Jlp2aZlrULUwfUsx/Q27vNsVz8qWzIKJ/
+	DoI/NCl+7h3fqPO4x661PviwHJUgMPxCu0N+AHUORuObuxk1IVE2s+865o/AfD5BrgNd
+	hU62g+VG3hFK0THXkdSdkUY3pvbXLL9Ub6SNM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=WhqLYC2LrcbhScMT/7r97d3aLhjn5FNd/G8okpCZSdeeX4s3CFvHa4maPTwbN1J6Ck
+	UyER4IdxNzMhEph0/efmjo0EUxkn6NcVPIOuNDUcG4TEeNbU3xKT/n44pTme23fBh8fo
+	F9VMoneKK7Lb/JgsvjytkanmBNHHUYtb+K1t8=
+MIME-Version: 1.0
+Received: by 10.216.10.72 with SMTP id 50mr2017218weu.127.1244399248971; Sun, 
+	07 Jun 2009 11:27:28 -0700 (PDT)
+Date: Sun, 7 Jun 2009 19:27:28 +0100
+Message-ID: <6d6c12960906071127l4f73e145s38b8f0937eef8f40@mail.gmail.com>
+From: Oliver Henshaw <oliver.henshaw@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] support of hfsx ( case comparaison )
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Grub needs to check the programming interface for usb controllers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,44 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Jun 2009 17:40:55 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 18:27:35 -0000
 
-On Sun, 2009-06-07 at 11:10 +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Jun 7, 2009 at 4:18 AM, Pavel Roskin<proski@gnu.org> wrote:
-> >>  Improving
-> >> strcasecmp is possible and may even be compact. Even if unicode counts
-> >> a lot of alphabets only few are bicameral. AFAIK main ones are Latin,
-> >> Greek, Cyrillic and Armenian. I hope that in most cases the lowercase
-> >> conversion can be done with some simple arithmetic operations
-> >
-> > We are using grub_strcasecmp() on data in other encodings in some cases.
-> > I think short names on the FAT filesystem are never in UTF-8.
-> Normally not but fat code passes short filenames to grub without any
-> encoding conversion. In other words fat code assumes short filenames
-> are in utf8. A problem in both hfs and fat is that it uses local
-> encoding and at least in case of fat it's impossible to know which one
-> from filesystem alone. We would need something like mount option to
-> get this right. It could be sth like
-> hd0_0_codepage=437
+Grub needs to check that the usb programming interface is of the
+correct type. Otherwise, hilarity ensues when e.g. bus/usb/ohci.c
+attempts to initialise an uhci controller. This can easily be
+reproduced by typing 'insmod ohci' in the grub rescue disk in qemu,
+with usb enabled.
 
-Fortunately, it would only matter if the user tries to access a file
-with non-ASCII characters using a capitalization different from the one
-used by the filesystem.
+Additionally, the usb interface (which was defined but not used in
+bus/usb/ohci.c) was set to the wrong value.
 
-> > Also,
-> > case comparison depends on the locale.  That's too much complexity for
-> > the code GRUB.  I would prefer the case comparison for hfsplus to be in
-> > the hfsplus module if we decide to implement it correctly.
-> I agree with you. I see no reason for users to have unicode characters
-> in kernel names. And so getting it right is too much work for an
-> almost zero benefit
+I've split this into a patch series bookended by more cosmetic
+patches. The first patch consists of minor fixes: removing some
+doubled lines (which look like a pasto, but I could be wrong),
+changing an int to a grub_uint32_t (to match the types of all other
+similar variables) and I've added some whitespace fixes. The final
+patch is purely cosmetic: it defines the pci Class, Subclass and
+Programming Interface fields in terms of the Class Code register, so
+that the code better reflects the spec.
 
-I case of hfsplus, there is a chance to miss a file in the binary tree
-if there are non-ASCII files in the same directory.  But I agree, it's
-not worth the trouble at this point.
+This last patch may seem minor, but the (previously unused) usb
+interface was set to the wrong value in bus/usb/ohci.c up to now -
+this means that the code now better reflects the structure of the
+Class Code register, and better documents the specification.
 
--- 
-Regards,
-Pavel Roskin
+The patch series has been tested on on real hardware, and each patch
+has been tested with qemu and a grub rescue image. Both ohci and uhci
+cases have been tested (qemu has a virtual ohci controller, but the
+option to enable it must be patched in).
+
+
+Thanks,
+Oliver
 
 
