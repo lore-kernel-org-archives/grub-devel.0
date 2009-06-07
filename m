@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDESk-0002RM-O6
-	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 05:14:46 -0400
+	id 1MDEmU-0005pz-1H
+	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 05:35:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDESi-0002Px-HT
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:14:44 -0400
+	id 1MDEmS-0005oN-7d
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:35:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDESd-0002NB-Ao
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:14:43 -0400
-Received: from [199.232.76.173] (port=43266 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDESc-0002N5-NX
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:14:39 -0400
-Received: from mail-bw0-f212.google.com ([209.85.218.212]:39272)
+	id 1MDEmN-0005kR-9y
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:35:07 -0400
+Received: from [199.232.76.173] (port=55332 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDEmM-0005kC-VU
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:35:02 -0400
+Received: from mail-gx0-f218.google.com ([209.85.217.218]:59745)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MDESc-0007TU-Ce
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:14:38 -0400
-Received: by bwz8 with SMTP id 8so586878bwz.42
-	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 02:14:37 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MDEmM-0002IK-Io
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 05:35:02 -0400
+Received: by gxk18 with SMTP id 18so624238gxk.18
+	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 02:35:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=J1p7CR0LI9moFeHLHhSvrMStbaw6Hpzqfk82kv+C8Lo=;
-	b=o6fCqmOdjnipW2yi98s8I53S+diaOMPehyJXJE7UrptT18nElX+n0ozdmDqgWvmvWS
-	zx0E0AAej/qWjWErWDQd03J26p2L0wx1+ZGVlyVjRBaEJaPJK3m7f2yFu9v0TF6Cmokv
-	EdIX7xiYNkyn26DVGdJyeJqOfBi/6gff1RDD4=
+	bh=OjkfpSZA+c8rVax3+UUndkUnvqtzWHSuXXPRduB4NvE=;
+	b=CEiBcw9LCDd5+hq86S7yu0tJyk7/vb11w9PJZHOyTTQQEWcMdxK1KxMd4yGX+18/Fj
+	uHS1rhAoH2OdW0j08qH5SA0raPZKdoNGLYyf0TB85w5eJYZQdQvgB1G0WppdnA8Dw1la
+	tzXz4zmzLl/v+dRFM7bA/xpEA6SjT5lFUTdao=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=qckRsk40IHgOsyFS2C58EUFYumYcAm0c7LZjty/jlSdVT8KibBrqQYlQ6CO9cVlndw
-	4U7cNFFzNShVNor5Vvzn5RQEsAVbTA2wOuQQ7kmTkDT/W7CBNX7GqxwARf2vyQAz/fab
-	RRioIJZ+siWi7eVNYMHSKUq/kXBP7UuEGXhGs=
+	b=kBgMmLJU50sFXwTm9ZrVULofacvNzAoK/HbPCA41SWUpWRIqSCTyhnhzYVlAoeKgWx
+	VksTSdeKgskKwZTDGxOgUCznR6UfQ1WaX3ot8fwOQsqTj7kB7ME9uDa3q7zO/VzK+wVE
+	u2nGFVbEGN2VPGHy0zlDs3s3pquPTkLCnZJ4g=
 MIME-Version: 1.0
-Received: by 10.204.31.196 with SMTP id z4mr5260965bkc.73.1244366077467; Sun, 
-	07 Jun 2009 02:14:37 -0700 (PDT)
-In-Reply-To: <1244361006.3520.0.camel@fz.local>
+Received: by 10.90.66.14 with SMTP id o14mr4662848aga.73.1244367301070; Sun, 
+	07 Jun 2009 02:35:01 -0700 (PDT)
+In-Reply-To: <d7ead6de0906010348n404e046o207766ba3554ac1f@mail.gmail.com>
 References: <d7ead6de0906010348n404e046o207766ba3554ac1f@mail.gmail.com>
-	<1244361006.3520.0.camel@fz.local>
-Date: Sun, 7 Jun 2009 11:14:37 +0200
-Message-ID: <d7ead6de0906070214t1a627eceu478e0f9434d99793@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sun, 7 Jun 2009 17:35:01 +0800
+Message-ID: <ca0f59980906070235m35aa714ei8560b93d4e6b7181@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
@@ -56,36 +55,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Jun 2009 09:14:44 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 09:35:08 -0000
 
-On Sun, Jun 7, 2009 at 9:50 AM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> Am Montag, den 01.06.2009, 12:48 +0200 schrieb Vladimir 'phcoder'
-> Serbinenko:
->> Hello. Here is a long-awaited savedefault patch. Works correctly only
->> if my scripting fix is applied
+Hi,
+
+Actually, I'm thinking about a more generic method to implement this
+feature with events. The menu viewer fire events at certain
+circumstance, and we can configure the commands to execute. For
+example, we could have a menu.select event fire when a menu item is
+selected, and use something like this in grub.cfg:
+
+event add menu.select save_env saved_entry
+
+Command "save_env saved_entry" would be run automatically, no need to
+patch up the menu items.
+
+One advantage with the event model is that it can handle password at
+the same time, for example, we could write something like this:
+
+event add menu.select_check password
+event add menu.commandline_check password
+
+password command is run when user tries to select the menu item or
+enter command line.
+
+On Mon, Jun 1, 2009 at 6:48 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+> Hello. Here is a long-awaited savedefault patch. Works correctly only
+> if my scripting fix is applied
 >
-> What happens if this is used on RAID?
-Then writing is handled by raid module which always return
-GRUB_ERR_NOT_IMPLEMENTED_YET which would make save_env fail. If users
-circumvent raid module they do a faulty install and it's their fault
-if their RAID gets desynchronised
-> Especially when the grubenv file is wrapped by the chunksize?
-> We should consider this if we use saven_env by default.
 > --
-> Felix Zielcke
->
->
+> Regards
+> Vladimir 'phcoder' Serbinenko
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
+>
 
 
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Bean
 
 
