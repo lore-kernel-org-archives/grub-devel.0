@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDN5k-00081X-Mv
-	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:36 -0400
+	id 1MDN9M-00013Z-A2
+	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2009 14:31:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDN5j-0007zd-6c
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:35 -0400
+	id 1MDN9K-000111-KI
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:31:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDN5e-0007u2-DI
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:34 -0400
-Received: from [199.232.76.173] (port=49701 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDN5e-0007tz-61
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:30 -0400
-Received: from mail-ew0-f210.google.com ([209.85.219.210]:48247)
+	id 1MDN9G-0000vX-5P
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:31:18 -0400
+Received: from [199.232.76.173] (port=49761 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDN9F-0000vU-Vs
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:31:14 -0400
+Received: from mail-ew0-f210.google.com ([209.85.219.210]:33267)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oliver.henshaw@gmail.com>) id 1MDN5d-0003va-R8
-	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:27:30 -0400
-Received: by ewy6 with SMTP id 6so5556998ewy.42
-	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 11:27:29 -0700 (PDT)
+	(envelope-from <oliver.henshaw@gmail.com>) id 1MDN9F-0004XC-IA
+	for grub-devel@gnu.org; Sun, 07 Jun 2009 14:31:13 -0400
+Received: by ewy6 with SMTP id 6so5559564ewy.42
+	for <grub-devel@gnu.org>; Sun, 07 Jun 2009 11:31:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=3v+T1VBSuheplP9av5XHzLwy5uzf7GfWRqHXXlO6O1s=;
-	b=hmfn1mlblZOAQnUigLQ/1nlVOr2INCcq4Jlp2aZlrULUwfUsx/Q27vNsVz8qWzIKJ/
-	DoI/NCl+7h3fqPO4x661PviwHJUgMPxCu0N+AHUORuObuxk1IVE2s+865o/AfD5BrgNd
-	hU62g+VG3hFK0THXkdSdkUY3pvbXLL9Ub6SNM=
+	:from:to:content-type;
+	bh=yrZIzmcXITvF+AyVLBtvp0ui8jCd6/ovBFLTJlyZOvU=;
+	b=B30O68PolrStqXE+u9Jt+iTxVluiNYL7sL5bFFQPPIN/tiJxW5Hpe3cYSbkSd1E2ps
+	9QfiCS/gSPTiGweuA5uulfN1fRkUD/jhuw5OlTZFz/mYRqA4JaUqWqHpM3HYnsdRMrma
+	BAlYW8jTOKG5/JPzvvwNhvUnpjtOOgOt/NYP8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=WhqLYC2LrcbhScMT/7r97d3aLhjn5FNd/G8okpCZSdeeX4s3CFvHa4maPTwbN1J6Ck
-	UyER4IdxNzMhEph0/efmjo0EUxkn6NcVPIOuNDUcG4TEeNbU3xKT/n44pTme23fBh8fo
-	F9VMoneKK7Lb/JgsvjytkanmBNHHUYtb+K1t8=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=QM46N6XdlxdN5/zoxBI0/ZN87Y5/j2WHg6PjW+RilC1TUyLgYXKlLw0MExHcccv2C6
+	mNUVf8IewPlOYo179KYCeI6PJKMvNSr5XiAiSCbIzJqS+o1M7573WIT296sUBkoyOc1L
+	DX65+/fJhtn386eNFC2YU7VpvdtvIyeQs+RWc=
 MIME-Version: 1.0
-Received: by 10.216.10.72 with SMTP id 50mr2017218weu.127.1244399248971; Sun, 
-	07 Jun 2009 11:27:28 -0700 (PDT)
-Date: Sun, 7 Jun 2009 19:27:28 +0100
-Message-ID: <6d6c12960906071127l4f73e145s38b8f0937eef8f40@mail.gmail.com>
+Received: by 10.216.29.66 with SMTP id h44mr1997225wea.136.1244399472484; Sun, 
+	07 Jun 2009 11:31:12 -0700 (PDT)
+Date: Sun, 7 Jun 2009 19:31:12 +0100
+Message-ID: <6d6c12960906071131q5bd533a6i3043a1f2fa05f183@mail.gmail.com>
 From: Oliver Henshaw <oliver.henshaw@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary=0016e6de0119842275046bc65493
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Grub needs to check the programming interface for usb controllers
+Subject: [PATCH 1/4] bus/usb minor cleanups
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,38 +50,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Jun 2009 18:27:35 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 18:31:18 -0000
 
-Grub needs to check that the usb programming interface is of the
-correct type. Otherwise, hilarity ensues when e.g. bus/usb/ohci.c
-attempts to initialise an uhci controller. This can easily be
-reproduced by typing 'insmod ohci' in the grub rescue disk in qemu,
-with usb enabled.
-
-Additionally, the usb interface (which was defined but not used in
-bus/usb/ohci.c) was set to the wrong value.
-
-I've split this into a patch series bookended by more cosmetic
-patches. The first patch consists of minor fixes: removing some
-doubled lines (which look like a pasto, but I could be wrong),
-changing an int to a grub_uint32_t (to match the types of all other
-similar variables) and I've added some whitespace fixes. The final
-patch is purely cosmetic: it defines the pci Class, Subclass and
-Programming Interface fields in terms of the Class Code register, so
-that the code better reflects the spec.
-
-This last patch may seem minor, but the (previously unused) usb
-interface was set to the wrong value in bus/usb/ohci.c up to now -
-this means that the code now better reflects the structure of the
-Class Code register, and better documents the specification.
-
-The patch series has been tested on on real hardware, and each patch
-has been tested with qemu and a grub rescue image. Both ohci and uhci
-cases have been tested (qemu has a virtual ohci controller, but the
-option to enable it must be patched in).
+--0016e6de0119842275046bc65493
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
 
-Thanks,
-Oliver
+
+--0016e6de0119842275046bc65493
+Content-Type: application/octet-stream; name=usb-minor-cleanup
+Content-Disposition: attachment; filename=usb-minor-cleanup
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fvo3a5me0
+
+Q2hhbmdlbG9nOgoJKiBidXMvdXNiL3VoY2kuYzogUmVtb3ZlIHVuLW5lZWRlZCBkb3VibGVkIGxp
+bmVzLiBXaGl0ZXNwYWNlIGZpeGVzLgoJKiBidXMvdXNiL29oY2kuYzogTGlrZXdpc2UuCgkJCSAg
+Q2hhbmdlIGludGVyZiB0byBncnViX3VpbnQzMl90LgotLS0KIGJ1cy91c2Ivb2hjaS5jIHwgICAx
+NyArKysrKysrLS0tLS0tLS0tLQogYnVzL3VzYi91aGNpLmMgfCAgICA0ICstLS0KIDIgZmlsZXMg
+Y2hhbmdlZCwgOCBpbnNlcnRpb25zKCspLCAxMyBkZWxldGlvbnMoLSkKCkluZGV4OiBncnViMi9i
+dXMvdXNiL29oY2kuYwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09Ci0tLSBncnViMi5vcmlnL2J1cy91c2Ivb2hjaS5jCisr
+KyBncnViMi9idXMvdXNiL29oY2kuYwpAQCAtMTE4LDcgKzExOCw3IEBAIGdydWJfb2hjaV9wY2lf
+aXRlciAoaW50IGJ1cywgaW50IGRldmljZSwKIHsKICAgZ3J1Yl91aW50MzJfdCBjbGFzczsKICAg
+Z3J1Yl91aW50MzJfdCBzdWJjbGFzczsKLSAgaW50IGludGVyZjsKKyAgZ3J1Yl91aW50MzJfdCBp
+bnRlcmY7CiAgIGdydWJfdWludDMyX3QgYmFzZTsKICAgZ3J1Yl9wY2lfYWRkcmVzc190IGFkZHI7
+CiAgIHN0cnVjdCBncnViX29oY2kgKm87CkBAIC0xMjcsOCArMTI3LDYgQEAgZ3J1Yl9vaGNpX3Bj
+aV9pdGVyIChpbnQgYnVzLCBpbnQgZGV2aWNlLAogCiAgIGFkZHIgPSBncnViX3BjaV9tYWtlX2Fk
+ZHJlc3MgKGJ1cywgZGV2aWNlLCBmdW5jLCAyKTsKICAgY2xhc3MgPSBncnViX3BjaV9yZWFkIChh
+ZGRyKTsKLSAgYWRkciA9IGdydWJfcGNpX21ha2VfYWRkcmVzcyAoYnVzLCBkZXZpY2UsIGZ1bmMs
+IDIpOwotICBjbGFzcyA9IGdydWJfcGNpX3JlYWQgKGFkZHIpOwogCiAgIGludGVyZiA9IGNsYXNz
+ICYgMHhGRjsKICAgc3ViY2xhc3MgPSAoY2xhc3MgPj4gMTYpICYgMHhGRjsKQEAgLTE3MSw4ICsx
+NjksNyBAQCBncnViX29oY2lfcGNpX2l0ZXIgKGludCBidXMsIGludCBkZXZpY2UsCiAgIGZyYW1l
+X2ludGVydmFsID0gZ3J1Yl9vaGNpX3JlYWRyZWczMiAobywgR1JVQl9PSENJX1JFR19GUkFNRV9J
+TlRFUlZBTCk7CiAKICAgLyogU3VzcGVuZCB0aGUgT0hDSSBieSBpc3N1aW5nIGEgcmVzZXQuICAq
+LwotICBncnViX29oY2lfd3JpdGVyZWczMiAobywgR1JVQl9PSENJX1JFR19DTURTVEFUVVMsIDEp
+OyAvKiBYWFg6IE1hZ2ljLgotCQkJCQkJCSAgKi8KKyAgZ3J1Yl9vaGNpX3dyaXRlcmVnMzIgKG8s
+IEdSVUJfT0hDSV9SRUdfQ01EU1RBVFVTLCAxKTsgLyogWFhYOiBNYWdpYy4gICovCiAgIGdydWJf
+bWlsbGlzbGVlcCAoMSk7CiAgIGdydWJfZHByaW50ZiAoIm9oY2kiLCAiT0hDSSByZXNldFxuIik7
+CiAKQEAgLTE4MiwxMyArMTc5LDEzIEBAIGdydWJfb2hjaV9wY2lfaXRlciAoaW50IGJ1cywgaW50
+IGRldmljZSwKICAgLyogU2V0dXAgdGhlIEhDQ0EuICAqLwogICBncnViX29oY2lfd3JpdGVyZWcz
+MiAobywgR1JVQl9PSENJX1JFR19IQ0NBLCAoZ3J1Yl91aW50MzJfdCkgby0+aGNjYSk7CiAgIGdy
+dWJfZHByaW50ZiAoIm9oY2kiLCAiT0hDSSBIQ0NBXG4iKTsKLSAKKwogICAvKiBFbmFibGUgdGhl
+IE9IQ0kuICAqLwogICBncnViX29oY2lfd3JpdGVyZWczMiAobywgR1JVQl9PSENJX1JFR19DT05U
+Uk9MLAogCQkJKDIgPDwgNikpOwogICBncnViX2RwcmludGYgKCJvaGNpIiwgIk9IQ0kgZW5hYmxl
+OiAweCUwMnhcbiIsCiAJCShncnViX29oY2lfcmVhZHJlZzMyIChvLCBHUlVCX09IQ0lfUkVHX0NP
+TlRST0wpID4+IDYpICYgMyk7Ci0gCisKICAgcmV0dXJuIDA7CiAKICBmYWlsOgpAQCAtMjI1LDcg
+KzIyMiw3IEBAIGdydWJfb2hjaV9pdGVyYXRlIChpbnQgKCpob29rKSAoZ3J1Yl91c2IKIH0KIAog
+c3RhdGljIHZvaWQKLWdydWJfb2hjaV90cmFuc2FjdGlvbiAoZ3J1Yl9vaGNpX3RkX3QgdGQsIAor
+Z3J1Yl9vaGNpX3RyYW5zYWN0aW9uIChncnViX29oY2lfdGRfdCB0ZCwKIAkJICAgICAgIGdydWJf
+dHJhbnNmZXJfdHlwZV90IHR5cGUsIHVuc2lnbmVkIGludCB0b2dnbGUsCiAJCSAgICAgICBncnVi
+X3NpemVfdCBzaXplLCBjaGFyICpkYXRhKQogewpAQCAtMzAzLDcgKzMwMCw3IEBAIGdydWJfb2hj
+aV90cmFuc2ZlciAoZ3J1Yl91c2JfY29udHJvbGxlcl8KICAgICAgIGdydWJfdXNiX3RyYW5zYWN0
+aW9uX3QgdHIgPSAmdHJhbnNmZXItPnRyYW5zYWN0aW9uc1tpXTsKIAogICAgICAgZ3J1Yl9vaGNp
+X3RyYW5zYWN0aW9uICgmdGRfbGlzdFtpXSwgdHItPnBpZCwgdHItPnRvZ2dsZSwKLQkJCSAgICAg
+dHItPnNpemUsIHRyLT5kYXRhKTsgCisJCQkgICAgIHRyLT5zaXplLCB0ci0+ZGF0YSk7CiAKICAg
+ICAgIHRkX2xpc3RbaV0ubmV4dF90ZCA9IGdydWJfY3B1X3RvX2xlMzIgKCZ0ZF9saXN0W2kgKyAx
+XSk7CiAgICAgfQpAQCAtNjA1LDUgKzYwMiw1IEBAIEdSVUJfTU9EX0lOSVQob2hjaSkKIAogR1JV
+Ql9NT0RfRklOSShvaGNpKQogewotICBncnViX3VzYl9jb250cm9sbGVyX2Rldl91bnJlZ2lzdGVy
+ICgmdXNiX2NvbnRyb2xsZXIpOyAgCisgIGdydWJfdXNiX2NvbnRyb2xsZXJfZGV2X3VucmVnaXN0
+ZXIgKCZ1c2JfY29udHJvbGxlcik7CiB9CkluZGV4OiBncnViMi9idXMvdXNiL3VoY2kuYwo9PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09Ci0tLSBncnViMi5vcmlnL2J1cy91c2IvdWhjaS5jCisrKyBncnViMi9idXMvdXNiL3Vo
+Y2kuYwpAQCAtMTUxLDggKzE1MSw2IEBAIGdydWJfdWhjaV9wY2lfaXRlciAoaW50IGJ1cywgaW50
+IGRldmljZSwKIAogICBhZGRyID0gZ3J1Yl9wY2lfbWFrZV9hZGRyZXNzIChidXMsIGRldmljZSwg
+ZnVuYywgMik7CiAgIGNsYXNzID0gZ3J1Yl9wY2lfcmVhZCAoYWRkcik7Ci0gIGFkZHIgPSBncnVi
+X3BjaV9tYWtlX2FkZHJlc3MgKGJ1cywgZGV2aWNlLCBmdW5jLCAyKTsKLSAgY2xhc3MgPSBncnVi
+X3BjaV9yZWFkIChhZGRyKTsKIAogICBzdWJjbGFzcyA9IChjbGFzcyA+PiAxNikgJiAweEZGOwog
+ICBjbGFzcyA+Pj0gMjQ7CkBAIC01MTQsNyArNTEyLDcgQEAgZ3J1Yl91aGNpX3RyYW5zZmVyIChn
+cnViX3VzYl9jb250cm9sbGVyXwogCSAgLyogQ2hlY2sgaWYgYSBiYWJibGUgZXJyb3Igb2NjdXJy
+ZWQuICAqLwogCSAgaWYgKGVycnRkLT5jdHJsX3N0YXR1cyAmICgxIDw8IDIwKSkKIAkgICAgZXJy
+ID0gR1JVQl9VU0JfRVJSX0JBQkJMRTsKLSAKKwogCSAgLyogQ2hlY2sgaWYgYSBOQUsgb2NjdXJy
+ZWQuICAqLwogCSAgaWYgKGVycnRkLT5jdHJsX3N0YXR1cyAmICgxIDw8IDE5KSkKIAkgICAgZXJy
+ID0gR1JVQl9VU0JfRVJSX05BSzsK
+--0016e6de0119842275046bc65493--
 
 
