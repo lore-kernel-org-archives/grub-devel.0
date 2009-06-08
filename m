@@ -1,51 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDiv3-00012n-H1
-	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 13:46:01 -0400
+	id 1MDlUt-0005Tz-28
+	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 16:31:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDiv0-0000zn-52
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 13:45:58 -0400
+	id 1MDlUq-0005Qp-Ly
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 16:31:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDiuu-0000um-1n
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 13:45:55 -0400
-Received: from [199.232.76.173] (port=49903 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDiut-0000ua-53
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 13:45:51 -0400
-Received: from mail-ew0-f163.google.com ([209.85.219.163]:64751)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oliver.henshaw@gmail.com>) id 1MDius-0005PH-JG
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 13:45:50 -0400
-Received: by ewy7 with SMTP id 7so6984ewy.18
-	for <grub-devel@gnu.org>; Mon, 08 Jun 2009 10:45:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:user-agent:date
-	:from:to:subject:references:content-disposition;
-	bh=xPDVdudBW07OY0tBX0r2FfeAjscViH3ajhVvablJ1vo=;
-	b=UacxWeQ7a5xRLCo+lbZMvTfXRWyvcohH2kedrEAA7jMIaPcEcxY9YFWuNq6F1kA5DQ
-	u5tB/q9ff2kp3jGFCTG0V4ETEA5U/wA5C62QVaDqd/ZL/hw5/01i5WiJvBQF+j+fZCXg
-	E7Qa1i9QndRU17apjQKYaT54HMUJHD1zBeraw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:user-agent:date:from:to:subject:references
-	:content-disposition;
-	b=WzkdjdGTYYkqSQVpnmpoX8mVJ3nKmI/SRNwcSE2t21TeahwuBDOi7bdifktovpOdCz
-	QuoWKAxKBIbZYLq9gnmN65UlEKVC18b1ENXNrBmQ+SsWo89LEAz6hAsanY9VWjf5rQC/
-	L349oA/yqXpLWrHbNtZr/2xst/dDol+U/5G/8=
-Received: by 10.210.136.15 with SMTP id j15mr1559826ebd.48.1244483149774;
-	Mon, 08 Jun 2009 10:45:49 -0700 (PDT)
-Received: from localhost (host86-171-7-124.range86-171.btcentralplus.com
-	[86.171.7.124])
-	by mx.google.com with ESMTPS id 5sm267454eyf.28.2009.06.08.10.45.48
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 08 Jun 2009 10:45:49 -0700 (PDT)
-Message-Id: <20090608174546.741998458@gmail.com>
-User-Agent: quilt/0.47-1
-Date: Mon, 08 Jun 2009 18:45:19 +0100
-From: oliver.henshaw@gmail.com
-To: grub-devel@gnu.org
+	id 1MDlUl-0005NV-Ap
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 16:31:07 -0400
+Received: from [199.232.76.173] (port=45326 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDlUl-0005NK-8D
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 16:31:03 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:20210)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MDlUk-0004Lr-Qp
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 16:31:03 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 08 Jun 2009 16:31:00 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 2EF8134C6A
+	for <grub-devel@gnu.org>; Mon,  8 Jun 2009 16:35:06 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090608174515.881183682@gmail.com>
 References: <6d6c12960906071127l4f73e145s38b8f0937eef8f40@mail.gmail.com>
 	<20090608174515.881183682@gmail.com>
-Content-Disposition: inline; filename=usb-change-to-class_code
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH 4/4] Define fields in terms of the Class Code register
+Content-Type: text/plain
+Date: Mon, 08 Jun 2009 16:30:59 -0400
+Message-Id: <1244493059.2536.16.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH 0/4] Re: Grub needs to check the programming interface
+ for usb controllers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,73 +47,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Jun 2009 17:45:59 -0000
+X-List-Received-Date: Mon, 08 Jun 2009 20:31:09 -0000
 
-Changelog:
-	* bus/usb/ohci.c: Define the Class, Subclass and Programming Interface fields in 
-			  terms of the 3 byte Class Code register.
-	* bus/usb/uhci.c: Likewise.
----
- bus/usb/ohci.c |    9 +++++----
- bus/usb/uhci.c |    9 +++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+On Mon, 2009-06-08 at 18:45 +0100, oliver.henshaw@gmail.com wrote:
 
-Index: grub2/bus/usb/ohci.c
-===================================================================
---- grub2.orig/bus/usb/ohci.c
-+++ grub2/bus/usb/ohci.c
-@@ -116,6 +116,7 @@ static int NESTED_FUNC_ATTR
- grub_ohci_pci_iter (int bus, int device, int func,
- 		    grub_pci_id_t pciid __attribute__((unused)))
- {
-+  grub_uint32_t class_code;
-   grub_uint32_t class;
-   grub_uint32_t subclass;
-   grub_uint32_t interf;
-@@ -126,11 +127,11 @@ grub_ohci_pci_iter (int bus, int device,
-   grub_uint32_t frame_interval;
- 
-   addr = grub_pci_make_address (bus, device, func, 2);
--  class = grub_pci_read (addr);
-+  class_code = grub_pci_read (addr) >> 8;
- 
--  interf = (class >> 8) & 0xFF;
--  subclass = (class >> 16) & 0xFF;
--  class >>= 24;
-+  interf = class_code & 0xFF;
-+  subclass = (class_code >> 8) & 0xFF;
-+  class = class_code >> 16;
- 
-   /* If this is not an OHCI controller, just return.  */
-   if (class != 0x0c || subclass != 0x03 || interf != 0x10)
-Index: grub2/bus/usb/uhci.c
-===================================================================
---- grub2.orig/bus/usb/uhci.c
-+++ grub2/bus/usb/uhci.c
-@@ -141,6 +141,7 @@ static int NESTED_FUNC_ATTR
- grub_uhci_pci_iter (int bus, int device, int func,
- 		    grub_pci_id_t pciid __attribute__((unused)))
- {
-+  grub_uint32_t class_code;
-   grub_uint32_t class;
-   grub_uint32_t subclass;
-   grub_uint32_t interf;
-@@ -151,11 +152,11 @@ grub_uhci_pci_iter (int bus, int device,
-   int i;
- 
-   addr = grub_pci_make_address (bus, device, func, 2);
--  class = grub_pci_read (addr);
-+  class_code = grub_pci_read (addr) >> 8;
- 
--  interf = (class >> 8) & 0xFF;
--  subclass = (class >> 16) & 0xFF;
--  class >>= 24;
-+  interf = class_code & 0xFF;
-+  subclass = (class_code >> 8) & 0xFF;
-+  class = class_code >> 16;
- 
-   /* If this is not an UHCI controller, just return.  */
-   if (class != 0x0c || subclass != 0x03 || interf != 0x00)
+> Here's a second try. I used quilt to manage the patch series but
+> mailed them by hand instead of exporting to a mailbox, and didn't
+> realise that they weren't named as *.patch (otherwise I think the
+> content type would have been fine). I should probably move on to git,
+> but I was a little intimidated by the idea of re-writing history -
+> manipulating a patch series seemed more natural to me. But onwards and
+> upwards.
 
+STGit manipulates the patches.  It was inspired by quilt.  It should be
+really easy to learn for someone who knows git.
+
+> I've removed all changes to trailing whitespace, as requested. There
+> is still a whitespace change in side a comment, something I noticed
+> with syntax highlighting.
+
+I've applied your patches.  The third patch in the series introduced a
+compile warning due to iobase being a pointer on OHCI.  I fixed that.
+
+Please note that the ChangeLog is wrapped at the column 72.  All
+non-empty lines except the author's name start with one tab.  Please
+specify thew functions affected by your changes unless the changes are
+in the top-level code or all over the place.
+
+-- 
+Regards,
+Pavel Roskin
 
 
