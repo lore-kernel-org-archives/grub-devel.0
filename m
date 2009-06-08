@@ -1,45 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDZLa-0003im-I7
-	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 03:32:46 -0400
+	id 1MDZQQ-0006JM-CW
+	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 03:37:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDZLX-0003hq-Uh
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:32:43 -0400
+	id 1MDZQO-0006FG-AD
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:37:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDZLT-0003fY-2X
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:32:43 -0400
-Received: from [199.232.76.173] (port=56933 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDZLS-0003fP-5a
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:32:38 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:62170)
+	id 1MDZQJ-00065b-PW
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:37:44 -0400
+Received: from [199.232.76.173] (port=59308 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDZQJ-00065V-Mv
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:37:39 -0400
+Received: from mail-px0-f172.google.com ([209.85.216.172]:57557)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MDZLR-00027R-I0
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:32:37 -0400
-Received: from [85.180.54.13] (e180054013.adsl.alicedsl.de [85.180.54.13])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0MKt2u-1MDZLQ2QZz-0006D8; Mon, 08 Jun 2009 09:32:36 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1MDZQJ-0002zW-By
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 03:37:39 -0400
+Received: by pxi2 with SMTP id 2so9110pxi.14
+	for <grub-devel@gnu.org>; Mon, 08 Jun 2009 00:37:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=py4mEzlu8Wzric3RXklqmbUZ2N+VzWViuHcD7fqUQNM=;
+	b=q0XGSoovOLt7WFzOvZ+jiubjUdkdzHcGXIMEreuT5d7ngm31PuJ2dt9t310p0Xf9Bv
+	qQwYIbFDxEdmbayrU3lWEyiyeQwcsVE1rkczmYvQsEXbhiHco/38znF8hgR6PA8Lju9R
+	r0WS13PCmH7xXhE+Z5Dq/Z9nKJVDuAU9Hcafg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=PYtfnGn6xyzttKaJ7xHfOu7KHjaRAH7aB/nCp3earb1pqSwNfl9PRengEZNO8g+0rl
+	IIj9cPJw/ouqvxZL3DGenNCgVTZtADHJogr8kiRdwPEnrqhqA4HRy0dMiJNAiGlZKTDK
+	boCbNKkQ7myxTF6CNP/6G7JTB01UkRv8UtjJw=
+MIME-Version: 1.0
+Received: by 10.115.14.15 with SMTP id r15mr10895648wai.107.1244446658242; 
+	Mon, 08 Jun 2009 00:37:38 -0700 (PDT)
+In-Reply-To: <d7ead6de0906070751j4559925ak4dd15f4946fbf86f@mail.gmail.com>
+References: <d7ead6de0906010348n404e046o207766ba3554ac1f@mail.gmail.com>
+	<ca0f59980906070235m35aa714ei8560b93d4e6b7181@mail.gmail.com>
+	<d7ead6de0906070751j4559925ak4dd15f4946fbf86f@mail.gmail.com>
+Date: Mon, 8 Jun 2009 15:37:38 +0800
+Message-ID: <ca0f59980906080037p183921d0t610e22f77c1a6f0d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1244207062.3416.45.camel@fz.local>
-References: <1243426603.3425.2.camel@fz.local>
-	<d7ead6de0905300814l74dda76bwdabe2373df567b8a@mail.gmail.com>
-	<1243865933.3417.2.camel@fz.local>
-	<d7ead6de0906010724n30a2dcd3rb1b9c5d3553494e5@mail.gmail.com>
-	<1244043954.3407.4.camel@fz.local> <874ouwcst9.fsf@xs4all.nl>
-	<1244191623.3416.1.camel@fz.local> <874ouvxao0.fsf@xs4all.nl>
-	<1244197962.3416.13.camel@fz.local>  <87zlcmx3ws.fsf@xs4all.nl>
-	<1244207062.3416.45.camel@fz.local>
-Content-Type: text/plain
-Date: Mon, 08 Jun 2009 09:32:35 +0200
-Message-Id: <1244446355.3833.0.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/YXTSAK1FxTmBkowdtxlb8LMUCRteNA/85ChR
-	4x/jtTmSKeUr2xYK7hfb9wmai33mKm+lMk37HHShj4ssN6XMDq
-	8i9ce+cMhmJDyG/GxdU0FXv+9vBxoQt
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] add true and false commands
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] savedefault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +57,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Jun 2009 07:32:44 -0000
+X-List-Received-Date: Mon, 08 Jun 2009 07:37:44 -0000
 
-Am Freitag, den 05.06.2009, 15:04 +0200 schrieb Felix Zielcke:
-> Am Freitag, den 05.06.2009, 14:26 +0200 schrieb Marco Gerards:
-> > Felix Zielcke <fzielcke@z-51.de> writes:
-> 
-> > > So what should I do now?
-> > > Placing it in normal.mod or minicmd.mod where it's included in rescue
-> > > mode or placing it into a true.mod where the size increase would be
-> > > bigger?
-> > 
-> > minicmd.mod is not a very descriptive name.  Better call is
-> > truefalse.mod or something like that.
-> 
-> minicmd.mod already exists, see commands/minicmd.c (or my first patch).
-> That's where I put it in the first patch.
-> Anyway here's a new one which adds true.mod which gets 1264 bytes big.
-> 
-> Thanks Marco that you take the time for it.
+On Sun, Jun 7, 2009 at 10:51 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+> Hello. Welcome back
+>
+> On Sun, Jun 7, 2009 at 11:35 AM, Bean<bean123ch@gmail.com> wrote:
+>> Hi,
+>>
+>> Actually, I'm thinking about a more generic method to implement this
+>> feature with events. The menu viewer fire events at certain
+>> circumstance, and we can configure the commands to execute. For
+>> example, we could have a menu.select event fire when a menu item is
+>> selected, and use something like this in grub.cfg:
+>>
+>> event add menu.select save_env saved_entry
+>>
+>> Command "save_env saved_entry" would be run automatically, no need to
+>> patch up the menu items.
+> Often user doesn't want some entries to be saved as default. E.g.
+> "single user" entries. I know that it's easy to revert to other method
+> but if nearly everyone does your work will be effort for nothing
 
-Commited that one.
+Hi,
+
+Now the menuitem support attributes, perhaps we could utilize it to
+store parameters for the event handler, for example, "save/nosave" for
+savedefault, "lock/unlock" for password, etc.
+
+>>
+>> One advantage with the event model is that it can handle password at
+>> the same time, for example, we could write something like this:
+>>
+>> event add menu.select_check password
+>> event add menu.commandline_check password
+>>
+>> password command is run when user tries to select the menu item or
+>> enter command line.
+>>
+>> On Mon, Jun 1, 2009 at 6:48 PM, Vladimir 'phcoder'
+>> Serbinenko<phcoder@gmail.com> wrote:
+>>> Hello. Here is a long-awaited savedefault patch. Works correctly only
+>>> if my scripting fix is applied
+>>>
+>>> --
+>>> Regards
+>>> Vladimir 'phcoder' Serbinenko
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>>
+>>
+>>
+>>
+>> --
+>> Bean
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+
 -- 
-Felix Zielcke
-
+Bean
 
 
