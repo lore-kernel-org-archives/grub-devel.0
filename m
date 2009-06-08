@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MDcV4-0000CH-KJ
-	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 06:54:47 -0400
+	id 1MDd8T-00008t-VE
+	for mharc-grub-devel@gnu.org; Mon, 08 Jun 2009 07:35:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MDcV2-0000Az-Oh
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 06:54:44 -0400
+	id 1MDd8R-00008e-UZ
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 07:35:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MDcUx-00007V-M7
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 06:54:44 -0400
-Received: from [199.232.76.173] (port=44848 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MDcUx-00007M-Ih
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 06:54:39 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:55842)
+	id 1MDd8M-00007I-Nl
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 07:35:26 -0400
+Received: from [199.232.76.173] (port=48648 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MDd8M-00007F-Hh
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 07:35:22 -0400
+Received: from nougat.ucs.ed.ac.uk ([129.215.13.205]:61751)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MDcUv-0006ik-S1
-	for grub-devel@gnu.org; Mon, 08 Jun 2009 06:54:39 -0400
-Received: by fxm17 with SMTP id 17so719671fxm.42
-	for <grub-devel@gnu.org>; Mon, 08 Jun 2009 03:54:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=u9nH59cXkQVMkMIQsxJzI6izi2h76Qh39EuodgnTjm0=;
-	b=nR+2wc114J5threwvObWMqkzxoZTLxUXx0ZH3kbBuUkxAXWY6DcKelyJEHD/49JqnH
-	gevr9pOqtxy6El3i7X+2JdQKujp5ExEN+K3UOlIYWOLLmUUhtzOJ0qm0NwPlbF2jsqf8
-	gxf17K8xHdNX1zZjmZCMp7hQ5kjD9E1i0xspY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=wbtzpuKOWGsF/5t0pdGGOqAuNCoUQucrtGilIfAQM01dqT0Y9qSCbXjVKq8lUFUR+l
-	hnHldallfLZd6hADKWL23SKInGcltK/p+IxVpdsP3VNNafLXsLP06Z5GnJLEmnl2RSt0
-	2FlEgHDneBqNPVYvIeYwttLTKuSMoq3eQ2Wqs=
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MDd8M-0007Em-2m
+	for grub-devel@gnu.org; Mon, 08 Jun 2009 07:35:22 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n58BYx6F013419
+	for <grub-devel@gnu.org>; Mon, 8 Jun 2009 12:35:04 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n58BYxso021087
+	for <grub-devel@gnu.org>; Mon, 8 Jun 2009 12:34:59 +0100 (BST)
+Message-ID: <4A2CF763.50105@ed.ac.uk>
+Date: Mon, 08 Jun 2009 12:34:59 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
 MIME-Version: 1.0
-Received: by 10.204.97.204 with SMTP id m12mr6517638bkn.185.1244458475330; 
-	Mon, 08 Jun 2009 03:54:35 -0700 (PDT)
-In-Reply-To: <1244390152.27559.13.camel@mj>
-References: <1244389079.3791.7.camel@fz.local> <1244390152.27559.13.camel@mj>
-Date: Mon, 8 Jun 2009 12:54:35 +0200
-Message-ID: <d7ead6de0906080354p77f7fa5fka998379c8bfa9cb0@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] add drivemap support to 30_os-prober.in and use UUIDs
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: echo and hello bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,53 +47,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Jun 2009 10:54:45 -0000
+X-List-Received-Date: Mon, 08 Jun 2009 11:35:28 -0000
 
-On Sun, Jun 7, 2009 at 5:55 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Sun, 2009-06-07 at 17:37 +0200, Felix Zielcke wrote:
->> Attached patch uses `prepare_grub_to_access_device' to set the root in
->> the generated entrys.
->> And it adds drivemap to the chainload ones, if root isn't (hd0).
->>
->> The Debian grub-installer adds map only with Dos and Windows, should I
->> do the same or is it okay to do it for all?
->
-> Perhaps it would be better to avoid it when it's not needed. =A0But it ma=
-y
-> be tricky to determine what bootloader we are using.
->
-> Let's do it always and eliminate the cases where it's harmful or
-> definitely useless.
-Drivemapping isn't good per se. It's more like unfortunate need.
-However it should always be safe to drivemap because AFAIK no OS
-relies on particular drive ordering except 0x80 being booting drive.
-However this entry will fail unless my drivemap fix is incorporated
->
->> -# update-grub helper script.
->> +# grub-mkconfig helper script.
->> Does this needs to be mentioned in ChangeLog?
->
-> The standard says:
->
-> 'When you change just comments or doc strings, it is enough to write
-> an entry for the file, without mentioning the functions. =A0Just "Doc
-> fixes" is enough for the change log.'
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I have submitted a bug in to the bugzilla at
+
+https://savannah.gnu.org/bugs/?26744
+
+in which hello just hangs.
+
+I have tried a few tests around this to see if I can get any output via 
+hello from the command line (from menu pressing C) but I cannot. The 
+problem also occurs if I use echo. Any suggestions on how I might try to 
+fix this (I am happy to test it)?
+
+The fact that both hello and echo seem to exhibit the same problem 
+suggests it is not the input as the former is set as a string in the code.
+
+James
 
 
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+-- 
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
+
 
 
