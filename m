@@ -1,42 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ME2Yv-0003uD-J7
-	for mharc-grub-devel@gnu.org; Tue, 09 Jun 2009 10:44:29 -0400
+	id 1ME2po-0006rL-S2
+	for mharc-grub-devel@gnu.org; Tue, 09 Jun 2009 11:01:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ME2Yt-0003u8-Nj
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 10:44:27 -0400
+	id 1ME2pm-0006qW-Ku
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 11:01:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ME2Yp-0003t7-8c
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 10:44:27 -0400
-Received: from [199.232.76.173] (port=43469 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ME2Yp-0003t4-2f
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 10:44:23 -0400
-Received: from nougat.ucs.ed.ac.uk ([129.215.13.205]:46433)
+	id 1ME2pi-0006p1-VV
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 11:01:54 -0400
+Received: from [199.232.76.173] (port=36076 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ME2pi-0006or-Ms
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 11:01:50 -0400
+Received: from mail-bw0-f212.google.com ([209.85.218.212]:61220)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <James.Jarvis@ed.ac.uk>) id 1ME2Yo-0006YT-F5
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 10:44:22 -0400
-Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
-	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n59EhmfF003543
-	for <grub-devel@gnu.org>; Tue, 9 Jun 2009 15:43:53 +0100 (BST)
-Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
-	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n59EhhEx017356
-	for <grub-devel@gnu.org>; Tue, 9 Jun 2009 15:43:48 +0100 (BST)
-Message-ID: <4A2E751F.5090905@ed.ac.uk>
-Date: Tue, 09 Jun 2009 15:43:43 +0100
-From: James Jarvis <James.Jarvis@ed.ac.uk>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
+	(envelope-from <phcoder@gmail.com>) id 1ME2ph-0001o4-V4
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 11:01:50 -0400
+Received: by bwz8 with SMTP id 8so40370bwz.42
+	for <grub-devel@gnu.org>; Tue, 09 Jun 2009 08:01:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=2ldqGfsY9oRN8jn3f7u6Aj04PlncvTMouVqpFF3E/mg=;
+	b=noeK8OLlAzw2B+HhP5wt2GbZyCFjEY04J6oe33AH/jgU3czvqefcXyzxQ4Vwf6lI38
+	Ar3qNleRzGx8pO65R88U8VzLnPWpejdkfRKeNmYacPJpQ6Q3wEoV9mtFNHybS8QIkG8f
+	ogPoVhrbgJB8TAT8Z2L9QtPtNbBvShjiP+SGc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=HqWLlXwqtn4JV40HhIkD9n8q4fZhv5J2tHKYfnVrgm6d+FQGpeFtR2zto5ob37R/ZZ
+	EA06WEkEmMVDEekAYgZVji8iYLZDjCC+DLmKvXaSylm0EHZbgPMsTEz255eBVotljnfk
+	Z44EITMgm3Tj2nPWoMB8obUFTnG6xTRcJeLjE=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4A2CF763.50105@ed.ac.uk>	<d7ead6de0906080442l4ab463ebr1f38275892bda4d7@mail.gmail.com>	<4A2D14A7.4040405@ed.ac.uk>
+Received: by 10.204.97.204 with SMTP id m12mr170422bkn.185.1244559707548; Tue, 
+	09 Jun 2009 08:01:47 -0700 (PDT)
+In-Reply-To: <4A2E751F.5090905@ed.ac.uk>
+References: <4A2CF763.50105@ed.ac.uk>
+	<d7ead6de0906080442l4ab463ebr1f38275892bda4d7@mail.gmail.com>
+	<4A2D14A7.4040405@ed.ac.uk>
 	<48f46e890906082047j51afd316gf2bd1566c45875f8@mail.gmail.com>
-In-Reply-To: <48f46e890906082047j51afd316gf2bd1566c45875f8@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<4A2E751F.5090905@ed.ac.uk>
+Date: Tue, 9 Jun 2009 17:01:47 +0200
+Message-ID: <d7ead6de0906090801l60bdce24sc113eb0d9af08c42@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
-	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
-X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
-X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
-Content-Disposition: inline
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: echo and hello bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,137 +59,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jun 2009 14:44:28 -0000
+X-List-Received-Date: Tue, 09 Jun 2009 15:01:55 -0000
 
-Peter Cros wrote:
-> May be of interest -
->
-> This is the module subset I am using with fat grub efi rev 2202 for 
-> 64/32bit efi on
-> Imac81, MacBookPro41, MacBook21.
->
-> (  ./fatglue.py grub2202fat.efi grub2202-32.efi grub2202-64.efi )
->
-Thanks Peter. I do something similar in the script
-> I dont use hello, but echo works.
->
-> appleldr boot cat cmp chain configfile crc date echo ext2 fixvideo fat 
-> fs_uuid gpt gptsync halt help hexdump hfs  hfsplus iso9660 linux 
-> loopback loadbios lspci ls minicmd memrw ntfs pc pci reboot reiserfs 
-> read scsi sleep search sh video videotest xfs.
->
->
-tried this module list in grub-mkimage on 2282 but it hung!
-
-I had a few local mods so I am retrying. If that fails I may go back to 
-2202 to see if I can replicate it working as you indicate.
-
-James
->
-> On Mon, Jun 8, 2009 at 11:39 PM, James Jarvis <James.Jarvis@ed.ac.uk 
-> <mailto:James.Jarvis@ed.ac.uk>> wrote:
->
->     Vladimir 'phcoder' Serbinenko wrote:
->
->         On Mon, Jun 8, 2009 at 1:34 PM, James
->         Jarvis<James.Jarvis@ed.ac.uk <mailto:James.Jarvis@ed.ac.uk>>
->         wrote:
->          
->
->             I have submitted a bug in to the bugzilla at
->
->             https://savannah.gnu.org/bugs/?26744
->
->             in which hello just hangs.
->
->             I have tried a few tests around this to see if I can get
->             any output via
->             hello from the command line (from menu pressing C) but I
->             cannot. The problem
->             also occurs if I use echo. Any suggestions on how I might
->             try to fix this (I
->             am happy to test it)?
->
->             The fact that both hello and echo seem to exhibit the same
->             problem suggests
->             it is not the input as the former is set as a string in
->             the code.
->                
->
->         What is your build environment?
->          
->
->     I build on Ubuntu 9.04 SMP x86_64 on the iMac 9,1
->
->     I tend to use a fat binary  using - the dev is towards a grub
->     image to work on both 32 and 64 bit macs however I have tested
->     just as 64 bit and it has the same error. As the bug report says I
->     compile and build for efi platform. In OSX  the efi.tar.gz is
->     unpacked to MacOSX root (hd0,1)/ and bless the
->     (hd0,1)/efi/grub/grub.efi there.
->
->     Menus work. Appleloader works.
->
->     I have attached the script I use to build it.
->
->     James
->
->
->
->             James
->
->
->
->             --
->             The University of Edinburgh is a charitable body,
->             registered in
->             Scotland, with registration number SC005336.
->
->
->
->             _______________________________________________
->             Grub-devel mailing list
->             Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->             http://lists.gnu.org/mailman/listinfo/grub-devel
->
->                
->
->
->
->
->          
->
->
->
->     -- 
->     The University of Edinburgh is a charitable body, registered in
->     Scotland, with registration number SC005336.
->
->
->     _______________________________________________
->     Grub-devel mailing list
->     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
->
-> -- 
-> Cros (pxw)
->
->
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
-
-
+> tried this module list in grub-mkimage on 2282 but it hung!
+I think you have a problem with you building system. If you want ping
+me (phcoder) on IRC and I'll compile for you
 -- 
-The University of Edinburgh is a charitable body, registered in
-Scotland, with registration number SC005336.
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
