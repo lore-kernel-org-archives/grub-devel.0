@@ -1,51 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ME9Ef-0000PO-Mz
-	for mharc-grub-devel@gnu.org; Tue, 09 Jun 2009 17:52:01 -0400
+	id 1ME9YB-0007E4-MU
+	for mharc-grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ME9Ee-0000Ng-IM
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 17:52:00 -0400
+	id 1ME9YA-000797-1l
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ME9EZ-0000Ee-JH
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 17:52:00 -0400
-Received: from [199.232.76.173] (port=54378 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ME9EZ-0000EK-DN
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 17:51:55 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:41819)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1ME9EY-0006z3-Q8
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 17:51:55 -0400
-Received: by fxm17 with SMTP id 17so401958fxm.42
-	for <grub-devel@gnu.org>; Tue, 09 Jun 2009 14:51:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=eZUQ5FxJ9w5G2hlnzbSJJ4dnSS7zSEPkQSk5dxrsrQo=;
-	b=TKHzbXzLfuDh+SZDKn4MFTXHDQpSlPUVRGa+SbLeTACU7l5zBuV3/+fCz1JxRthEmV
-	iEcOzfH3mmM4EKUSg3+gMzZj4npJ1+5FdoQ9aW5/bJF2V6vDfdduMLjoaEo0m1qKM1rn
-	1dM7yM5fEwTwqriOnoHIopANjgtpvhRjfwcRk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=xlTVzVgCHpMVMbj+A0Q2rLIeERuFEt2Ke7JPwGjLZOoZXN7fT6tuHFLeETEF1DcEp6
-	WjwwVsUBfxd8Eqzfm/dbf0hPYtnyGdkv5cV3qA8G5ZqtWL8rppCCsjo0G7COir4sUNYB
-	Vkus901TwMBnF1+dIPmNy1JPdvAFXBxQmaNX8=
+	id 1ME9Y5-0006uS-Ts
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:09 -0400
+Received: from [199.232.76.173] (port=51415 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ME9Y5-0006u9-KM
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:05 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:47979)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1ME9Y5-0002BG-9E
+	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:05 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 09 Jun 2009 18:12:04 -0400
+Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 15AE834C6A
+	for <grub-devel@gnu.org>; Tue,  9 Jun 2009 18:16:19 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+Date: Tue, 09 Jun 2009 18:12:03 -0400
+Message-ID: <20090609221203.30586.29218.stgit@mj.roinet.com>
+User-Agent: StGIT/0.14.3
 MIME-Version: 1.0
-Received: by 10.204.61.209 with SMTP id u17mr551258bkh.86.1244584313582; Tue, 
-	09 Jun 2009 14:51:53 -0700 (PDT)
-In-Reply-To: <1244496026.3833.37.camel@fz.local>
-References: <1241620317.3746.8.camel@fz.local>
-	<d7ead6de0905060812n3a5ff52fj26d8339a8166eb37@mail.gmail.com>
-	<1243885166.3417.11.camel@fz.local>
-	<1244496026.3833.37.camel@fz.local>
-Date: Tue, 9 Jun 2009 23:51:53 +0200
-Message-ID: <d7ead6de0906091451i41e55a48udbce528698a82390@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Re: grub-install --root-directory=/mnt /dev/sda1 fails
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH 1/2] Don't use AC_CHECK_FUNCS for the target,
+	it requires target libc headers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,76 +44,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jun 2009 21:52:00 -0000
+X-List-Received-Date: Tue, 09 Jun 2009 22:12:10 -0000
 
-2009-06-08  Felix Zielcke  <fzielcke@z-51.de>
+ChangeLog:
+	configure.ac: Remove check for __bswapsi2 and __bswapdi2.
+	include/grub/powerpc/libgcc.h: Use weak attribute for all
+	exports.
+	include/grub/sparc64/libgcc.h: Likewise.  Don't use preprocessor
+	conditionals.
+---
 
-	    * include/grub/util/hostdisk.c
-	    (grub_make_system_path_relative_to_its_root): New function
-	    prototype.
-	    * util/hostdisk.c (grub_make_system_path_relative_to_its_root):
-	    New function.
-	    * util/i386/pc/grub-setup.c (setup): Use
-	    grub_make_system_path_relative_to_its_root to make core_path_dev
-	    relative to the partition.
+ configure.ac                  |    3 ---
+ include/grub/powerpc/libgcc.h |   10 +++++-----
+ include/grub/sparc64/libgcc.h |    8 ++------
+ 3 files changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/util/hostdisk.c b/util/hostdisk.c
-index a7262dd..0a786ba 100644
---- a/util/hostdisk.c
-+++ b/util/hostdisk.c
-@@ -1076,3 +1076,39 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-   return make_device_name (drive, -1, -1);
- #endif
- }
-+
-+char *grub_make_system_path_relative_to_its_root (char *path)
-+{
-+
-+  struct stat st;
-+  char buf[500], buf2[500];
-Use malloc instead of static allocation
-+      p = strrchr (buf, '/');
-+      if (p != buf)
-+	*p = 0;
-+      else *++p = 0;
-You assume path starts with /. You have to check this. Otherwise you
-may get sigsegv
-+      strcpy(buf2,buf);
-Just save (p - buf) instead of copying buf to buf2
-
-On Mon, Jun 8, 2009 at 11:20 PM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> Am Montag, den 01.06.2009, 21:39 +0200 schrieb Felix Zielcke:
->> Am Mittwoch, den 06.05.2009, 17:12 +0200 schrieb Vladimir 'phcoder'
->> Serbinenko:
->> > Don't we already have a function which transforms host directory into
->> > grub
->> > directory? AFAIR we have.
->>
->> There's just the shell function in grub-mkconfig_lib.in
->> Here's now a patch wich implements it in util/hostdisk.c and gets used
->> for core_path_dev in setup ().
->> But it doestn't work with symlinks.
->> readlink () can only be used if the file pointed to is a symlink, not if
->> a symlink is somewhere in between.
->> coreutils where the readlink binary is from is GPL 3+ but the function
->> for it uses hash tables and it seems like it would be too much code to
->> copy just for this.
->
-> Here's a new patch which prints out an error if stat () fails.
-> --
-> Felix Zielcke
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
-
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+diff --git a/configure.ac b/configure.ac
+index e448c2f..8ece359 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -409,9 +409,6 @@ CFLAGS="$TARGET_CFLAGS"
+ CPPFLAGS="$TARGET_CPPFLAGS"
+ LDFLAGS="$TARGET_LDFLAGS"
+ 
+-# Check for target functions.
+-AC_CHECK_FUNCS(__bswapsi2 __bswapdi2)
+-
+ # Defined in aclocal.m4.
+ grub_PROG_TARGET_CC
+ if test "x$TARGET_APPLE_CC" != x1 ; then
+diff --git a/include/grub/powerpc/libgcc.h b/include/grub/powerpc/libgcc.h
+index acdd146..bed9377 100644
+--- a/include/grub/powerpc/libgcc.h
++++ b/include/grub/powerpc/libgcc.h
+@@ -16,8 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+-void EXPORT_FUNC (memset) (void);
+-void EXPORT_FUNC (__ashldi3) (void);
+-void EXPORT_FUNC (__lshrdi3) (void);
+-void EXPORT_FUNC (__trampoline_setup) (void);
+-void EXPORT_FUNC (__ucmpdi2) (void);
++void EXPORT_FUNC (memset) (void) __attribute__ ((weak));
++void EXPORT_FUNC (__ashldi3) (void) __attribute__ ((weak));
++void EXPORT_FUNC (__lshrdi3) (void) __attribute__ ((weak));
++void EXPORT_FUNC (__trampoline_setup) (void) __attribute__ ((weak));
++void EXPORT_FUNC (__ucmpdi2) (void) __attribute__ ((weak));
+diff --git a/include/grub/sparc64/libgcc.h b/include/grub/sparc64/libgcc.h
+index 4a6b619..5d18c5c 100644
+--- a/include/grub/sparc64/libgcc.h
++++ b/include/grub/sparc64/libgcc.h
+@@ -20,12 +20,8 @@
+ 
+ void EXPORT_FUNC (memset) (void);
+ 
+-#ifdef HAVE___BSWAPSI2
+ typedef int SItype __attribute__ ((mode (SI)));
+-SItype EXPORT_FUNC (__bswapsi2) (SItype);
+-#endif
++SItype EXPORT_FUNC (__bswapsi2) (SItype) __attribute__ ((weak));
+ 
+-#ifdef HAVE___BSWAPDI2
+ typedef int DItype __attribute__ ((mode (DI)));
+-DItype EXPORT_FUNC (__bswapdi2) (DItype);
+-#endif
++DItype EXPORT_FUNC (__bswapdi2) (DItype) __attribute__ ((weak));
 
 
