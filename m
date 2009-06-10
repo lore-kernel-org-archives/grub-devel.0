@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ME9YI-0007Pw-TH
-	for mharc-grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:18 -0400
+	id 1MEIz8-0004jY-DS
+	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2009 04:16:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ME9YG-0007Lh-E3
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:16 -0400
+	id 1MEIz6-0004hh-Kn
+	for grub-devel@gnu.org; Wed, 10 Jun 2009 04:16:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ME9YB-0007Cq-A9
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:15 -0400
-Received: from [199.232.76.173] (port=51422 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ME9YB-0007Bv-2l
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:11 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:47979)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1ME9YA-0002BG-MB
-	for grub-devel@gnu.org; Tue, 09 Jun 2009 18:12:10 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 09 Jun 2009 18:12:11 -0400
-Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 2386734C6A
-	for <grub-devel@gnu.org>; Tue,  9 Jun 2009 18:16:25 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-Date: Tue, 09 Jun 2009 18:12:09 -0400
-Message-ID: <20090609221209.30586.59241.stgit@mj.roinet.com>
-In-Reply-To: <20090609221203.30586.29218.stgit@mj.roinet.com>
-References: <20090609221203.30586.29218.stgit@mj.roinet.com>
-User-Agent: StGIT/0.14.3
+	id 1MEIz2-0004fF-RK
+	for grub-devel@gnu.org; Wed, 10 Jun 2009 04:16:36 -0400
+Received: from [199.232.76.173] (port=49406 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MEIz2-0004fA-Nf
+	for grub-devel@gnu.org; Wed, 10 Jun 2009 04:16:32 -0400
+Received: from mail-bw0-f209.google.com ([209.85.218.209]:54864)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MEItt-0007uu-QL
+	for grub-devel@gnu.org; Wed, 10 Jun 2009 04:11:14 -0400
+Received: by bwz5 with SMTP id 5so126732bwz.42
+	for <grub-devel@gnu.org>; Wed, 10 Jun 2009 01:11:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=SxNazsY4YGLOQ/BpdgQ/4HokbQJvDzW6AstgOatIZxw=;
+	b=bTe8NV/3RPB9hBHvXqNqDrNfLhXMjZdmn4MHQGA4+3xTgXYkAwJ9gELoC6d6NodXC0
+	IANXkqdkVo55/7hJG5089i0KEKiwD9x74PFRiJiNnNiZPk3JRKTJc/UMicKVx8cG9oDc
+	IOy+GT3bfS2D12NIJ0kqd2aWq0U8ZBQYITXss=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=xNa5IxUL0Dfke+KJvFjJF/OmP02aJwzuhqfCgYxR76Tt6oCLEe39VjwwqDFukvHOpI
+	/mc/K44otXdVt2gckRSfYBMLRUtH1Dzf0n3whlR2CHM74ZN++m1I2VVmcKciD1vCLA+i
+	t7CklPHTZ9uJOl9tC+qAwARRNBnDnqckBGUTQ=
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH 2/2] Allow compilation without having target libc installed
+Received: by 10.204.67.66 with SMTP id q2mr1028839bki.166.1244621469699; Wed, 
+	10 Jun 2009 01:11:09 -0700 (PDT)
+In-Reply-To: <1244584096.3467.4.camel@mj>
+References: <d7ead6de0906091123j5a1269b4h395cd212e5e2213a@mail.gmail.com>
+	<1244575428.4408.26.camel@mj>
+	<d7ead6de0906091355u30034578g1fa5e14df27e035@mail.gmail.com>
+	<1244584096.3467.4.camel@mj>
+Date: Wed, 10 Jun 2009 10:11:09 +0200
+Message-ID: <d7ead6de0906100111l1ac7854an72b3f5ab9ce03cdc@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] probe command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,133 +58,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jun 2009 22:12:17 -0000
+X-List-Received-Date: Wed, 10 Jun 2009 08:16:36 -0000
 
-ChangeLog:
-	* configure.ac: Use -nostdlib when probing for the target.
-	* include/grub/multiboot2.h: Provide compatibility defines for
-	multiboot.h.
-	* include/multiboot2.h: Don't include stdint.h.  It's the
-	responsibility of the code that includes that header.
-	* loader/i386/pc/multiboot2.c: Include multiboot2.h after
-	grub/multiboot2.h.
-	* loader/ieee1275/multiboot2.c: Likewise.
-	* loader/multiboot2.c: Likewise.
-	* loader/multiboot_loader.c: Likewise.
----
+On Tue, Jun 9, 2009 at 11:48 PM, Pavel Roskin<proski@gnu.org> wrote:
+> On Tue, 2009-06-09 at 22:55 +0200, Vladimir 'phcoder' Serbinenko wrote:
+>
+>> > --target=3Dpartmap doesn't work on whole disks.
+>> It was the intent. I'm norking on nested partitions and consider the
+>> following situation:
+>> hd0 is subdivided by pc partmap into
+>> hd0,1 - linux
+>> hd0,2 - solaris which is subdivided by sun partmap into
+>> hd0,2,1 - root
+>> hd0,2,2 - swap
+>> Then
+>> probe -p hd0 gives "none"
+>> probe -p hd0,2 gives "pc"
+>> probe -p hd0,2,2 gives "sun"
+>> another possibility would be
+>> probe -p hd0 gives "pc"
+>> probe -p hd0,2 gives "sun"
+>> probe -p hd0,2,2 gives "none"
+>> I don't have strong preference for one or other option but it can't
+>> say "pc" on both hd0 and hd0,1
+>
+> I think it the concept is not obvious to the user, maybe we could omit
+> that functionality? =A0Are you going to use it anywhere?
+The idea was to give the scriptwriters more possibilities for
+autoconfig. There is normally no reason for an end user to use this
+functionality at all but it may be useful in writing automated scripts
+for usage on e.g. rescue CD
+>
+>> P.S. could you improve & commit your target libc patch?
+>
+> I'm looking at it now, but it will take some time. =A0I've just noticed
+> that I didn't post another patch that is required for correct
+> implementation (AC_CHECK_FUNCS doesn't work if the target headers are
+> missing). =A0Also, I want to eliminate GRUB_SOURCE, at least from the
+> configuration scripts.
+>
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
- configure.ac                 |    2 +-
- include/grub/multiboot2.h    |    5 +++++
- include/multiboot2.h         |    2 --
- loader/i386/pc/multiboot2.c  |    2 +-
- loader/ieee1275/multiboot2.c |    2 +-
- loader/multiboot2.c          |    2 +-
- loader/multiboot_loader.c    |    2 +-
- 7 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 8ece359..e29495a 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -405,7 +405,7 @@ AC_SUBST(TARGET_LDFLAGS)
- 
- # Set them to their new values for the tests below.
- CC="$TARGET_CC"
--CFLAGS="$TARGET_CFLAGS"
-+CFLAGS="$TARGET_CFLAGS -nostdlib"
- CPPFLAGS="$TARGET_CPPFLAGS"
- LDFLAGS="$TARGET_LDFLAGS"
- 
-diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
-index bfbffcc..6d7f19d 100644
---- a/include/grub/multiboot2.h
-+++ b/include/grub/multiboot2.h
-@@ -24,6 +24,11 @@
- #include <grub/err.h>
- #include <grub/elf.h>
- 
-+#ifndef GRUB_UTIL
-+typedef grub_uint32_t uint32_t;
-+#define __WORDSIZE (8 * GRUB_TARGET_SIZEOF_VOID_P)
-+#endif
-+
- struct multiboot_tag_header;
- 
- grub_err_t
-diff --git a/include/multiboot2.h b/include/multiboot2.h
-index 0f2b0cf..7270075 100644
---- a/include/multiboot2.h
-+++ b/include/multiboot2.h
-@@ -34,8 +34,6 @@
- 
- #ifndef ASM_FILE
- 
--#include "stdint.h"
--
- /* XXX not portable? */
- #if __WORDSIZE == 64
- typedef uint64_t multiboot_word;
-diff --git a/loader/i386/pc/multiboot2.c b/loader/i386/pc/multiboot2.c
-index 2c14ee2..7d7c685 100644
---- a/loader/i386/pc/multiboot2.c
-+++ b/loader/i386/pc/multiboot2.c
-@@ -17,8 +17,8 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#include <multiboot2.h>
- #include <grub/multiboot2.h>
-+#include <multiboot2.h>
- #include <grub/elf.h>
- #include <grub/err.h>
- #include <grub/machine/loader.h>
-diff --git a/loader/ieee1275/multiboot2.c b/loader/ieee1275/multiboot2.c
-index c253fc9..61f21b0 100644
---- a/loader/ieee1275/multiboot2.c
-+++ b/loader/ieee1275/multiboot2.c
-@@ -17,10 +17,10 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#include <multiboot2.h>
- #include <grub/loader.h>
- #include <grub/ieee1275/ieee1275.h>
- #include <grub/multiboot2.h>
-+#include <multiboot2.h>
- #include <grub/err.h>
- #include <grub/elf.h>
- #include <grub/misc.h>
-diff --git a/loader/multiboot2.c b/loader/multiboot2.c
-index fd82828..6f8a679 100644
---- a/loader/multiboot2.c
-+++ b/loader/multiboot2.c
-@@ -17,10 +17,10 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#include <multiboot2.h>
- #include <grub/loader.h>
- #include <grub/machine/loader.h>
- #include <grub/multiboot2.h>
-+#include <multiboot2.h>
- #include <grub/elfload.h>
- #include <grub/file.h>
- #include <grub/err.h>
-diff --git a/loader/multiboot_loader.c b/loader/multiboot_loader.c
-index 11ba666..707f55e 100644
---- a/loader/multiboot_loader.c
-+++ b/loader/multiboot_loader.c
-@@ -17,10 +17,10 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#include <multiboot2.h>
- #include <grub/machine/machine.h>
- #include <grub/multiboot.h>
- #include <grub/multiboot2.h>
-+#include <multiboot2.h>
- #include <grub/elf.h>
- #include <grub/file.h>
- #include <grub/err.h>
+
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
