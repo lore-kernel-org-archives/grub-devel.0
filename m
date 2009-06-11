@@ -1,40 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MEqPc-0005q3-DT
-	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2009 15:58:12 -0400
+	id 1MEqWx-00010N-Cn
+	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2009 16:05:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MEqPa-0005nC-Cd
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 15:58:10 -0400
+	id 1MEqWw-000101-1Y
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 16:05:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MEqPV-0005fd-Mb
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 15:58:10 -0400
-Received: from [199.232.76.173] (port=60877 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MEqPV-0005fR-Jo
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 15:58:05 -0400
-Received: from mailout10.t-online.de ([194.25.134.21]:46163)
+	id 1MEqWr-0000zS-8T
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 16:05:45 -0400
+Received: from [199.232.76.173] (port=40656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MEqWr-0000zP-4U
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 16:05:41 -0400
+Received: from mail-bw0-f211.google.com ([209.85.218.211]:42131)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MEqPV-0001ra-3S
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 15:58:05 -0400
-Received: from fwd10.aul.t-online.de by mailout10.t-online.de with smtp 
-	id 1MEqPU-0003i9-01; Thu, 11 Jun 2009 21:58:04 +0200
-Received: from [10.3.2.2]
-	(SUQ2XZZCYh+9QCDogfg4IMv0NjYta6QNFzjcSfXZzA4GC90nreiCxsKQBiqHmMMwjr@[217.235.210.109])
-	by fwd10.aul.t-online.de
-	with esmtp id 1MEqPO-1HFvyS0; Thu, 11 Jun 2009 21:57:58 +0200
-Message-ID: <4A3161C6.3040405@t-online.de>
-Date: Thu, 11 Jun 2009 21:57:58 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
+	(envelope-from <phcoder@gmail.com>) id 1MEqWq-00031D-LZ
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 16:05:40 -0400
+Received: by bwz7 with SMTP id 7so105466bwz.42
+	for <grub-devel@gnu.org>; Thu, 11 Jun 2009 13:05:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=1USfcCR1cfxd8bXeeHu135r+5Y+8r0NpDFQf1mIbSY0=;
+	b=LB6yHiEPwK+Nq4aQztxwcJwHdW7077Yj9L/fi/0fQYXZ7eVs7vututBsRilcRf8TG0
+	+ZxX54BCqEqz883XKFqawUdtNbX3ewGjkWpiamQXOfzHwxmRNUcT1ohfPEG0w2wDFEEX
+	1HCQRv9M0GvHKUdv/OhM1snloCs3VM/SjgvGo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=jD3WQOWOs8/carADLrQ54oYYyfJwevlQ/FTuS7GG8KAWxlwyTbWL7vTc8gtEwLqOLv
+	FgvALmoMGIeWCYIHJHqImkZFJLRENFYuq9iQUN6rHLHcAQrEUCtuC+crWucF+CNMhfif
+	75NUFEZThxL+kc8gFljq0XjH2OWRJX6MA9MAI=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <E1MESar-000663-Ax@cvs.savannah.gnu.org>	<4A315D61.8060705@t-online.de>
+Received: by 10.204.120.201 with SMTP id e9mr2828509bkr.187.1244750738230; 
+	Thu, 11 Jun 2009 13:05:38 -0700 (PDT)
+In-Reply-To: <4A3161C6.3040405@t-online.de>
+References: <E1MESar-000663-Ax@cvs.savannah.gnu.org>
+	<4A315D61.8060705@t-online.de>
 	<d7ead6de0906111245l94e612gb7d5182f99db10a7@mail.gmail.com>
-In-Reply-To: <d7ead6de0906111245l94e612gb7d5182f99db10a7@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<4A3161C6.3040405@t-online.de>
+Date: Thu, 11 Jun 2009 22:05:38 +0200
+Message-ID: <d7ead6de0906111305o60d443e5ha81496e9091e5847@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-ID: SUQ2XZZCYh+9QCDogfg4IMv0NjYta6QNFzjcSfXZzA4GC90nreiCxsKQBiqHmMMwjr
-X-TOI-MSGID: 5ca5b1ee-d329-4bab-a805-f38ad1f75373
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [2290] 2009-06-10 Pavel Roskin <proski@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,30 +58,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jun 2009 19:58:11 -0000
+X-List-Received-Date: Thu, 11 Jun 2009 20:05:46 -0000
 
-Vladimir 'phcoder' Serbinenko wrote:
+On Thu, Jun 11, 2009 at 9:57 PM, Christian
+Franke<Christian.Franke@t-online.de> wrote:
+> Vladimir 'phcoder' Serbinenko wrote:
+>>>
+>>> The link test in grub_PROG_TARGET_CC fails due to missing '__main' symbol
+>>> from libgcc. According to gcc 4.3.2 man page, '-nostdlib' usually
+>>> requires
+>>> '-lgcc'.
+>>>
 >>
->> The link test in grub_PROG_TARGET_CC fails due to missing '__main' symbol
->> from libgcc. According to gcc 4.3.2 man page, '-nostdlib' usually requires
->> '-lgcc'.
->>     
-> Try compiling but not linking using -c option. If it works you can
-> commit it since we never do complete linking for target
->   
+>> Try compiling but not linking using -c option. If it works you can
+>> commit it since we never do complete linking for target
+>>
+>
+> Complete linking is not used during build but during configure. The
+> following tests rely on it:
+>
+> grub_PROG_LD_BUILD_ID_NONE
+> grub_CHECK_BSS_START_SYMBOL
+> grub_CHECK_END_SYMBOL
 
-Complete linking is not used during build but during configure. The 
-following tests rely on it:
+>
+> I would suggest to undo commit 2290 for now.
+I think we should commit Pavel's patch on using same ld everywhere.
+>
+> --
+> Regards,
+> Christian Franke
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-grub_PROG_LD_BUILD_ID_NONE
-grub_CHECK_BSS_START_SYMBOL
-grub_CHECK_END_SYMBOL
 
-I would suggest to undo commit 2290 for now.
 
 -- 
-Regards,
-Christian Franke
-
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
