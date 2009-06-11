@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MEWmT-000084-N6
-	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2009 19:00:29 -0400
+	id 1MEhWZ-0006jL-77
+	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2009 06:28:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MEWmS-00007n-FC
-	for grub-devel@gnu.org; Wed, 10 Jun 2009 19:00:28 -0400
+	id 1MEhWV-0006fY-Qa
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 06:28:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MEWmO-00007N-Va
-	for grub-devel@gnu.org; Wed, 10 Jun 2009 19:00:28 -0400
-Received: from [199.232.76.173] (port=51250 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MEWmO-00007J-PX
-	for grub-devel@gnu.org; Wed, 10 Jun 2009 19:00:24 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:54508)
+	id 1MEhWR-0006VR-1A
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 06:28:43 -0400
+Received: from [199.232.76.173] (port=51744 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MEhWQ-0006VB-OF
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 06:28:38 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:63895)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MEWmO-0006hg-1c
-	for grub-devel@gnu.org; Wed, 10 Jun 2009 19:00:24 -0400
-Received: from [85.180.31.40] (e180031040.adsl.alicedsl.de [85.180.31.40])
+	(envelope-from <fzielcke@z-51.de>) id 1MEhWP-0000DL-U2
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 06:28:38 -0400
+Received: from [85.180.28.41] (e180028041.adsl.alicedsl.de [85.180.28.41])
 	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MEWmM2jrh-000e00; Thu, 11 Jun 2009 01:00:22 +0200
+	id 0MKsym-1MEhWO1GdY-000cyr; Thu, 11 Jun 2009 12:28:36 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0906091451i41e55a48udbce528698a82390@mail.gmail.com>
-References: <1241620317.3746.8.camel@fz.local>
-	<d7ead6de0905060812n3a5ff52fj26d8339a8166eb37@mail.gmail.com>
-	<1243885166.3417.11.camel@fz.local> <1244496026.3833.37.camel@fz.local>
-	<d7ead6de0906091451i41e55a48udbce528698a82390@mail.gmail.com>
-Content-Type: multipart/mixed; boundary="=-HzxWDAG/TjI1j/sBCSso"
-Date: Thu, 11 Jun 2009 01:00:21 +0200
-Message-Id: <1244674821.8525.23.camel@fz.local>
+In-Reply-To: <20090209082425.3d5ff676@gibibit.com>
+References: <20090208134953.00aef328@gibibit.com>
+	<20090209141116.GD4394@thorin>  <20090209082425.3d5ff676@gibibit.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 11 Jun 2009 12:28:35 +0200
+Message-Id: <1244716115.3552.0.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.2 
-X-Provags-ID: V01U2FsdGVkX1+nYzY3jWPmWc7rJfRncbJ2o6JJVO05ntvXPAS
-	zeqt8Q76vSH0W+mvhQlefn3ijNeGH0PcTjJW4fMTHQIbqSt9OJ
-	kj4QxZ/p74CVUgssCeMtpGrRQv3y886
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1+6CAr+vBCNZ24otRI2os8Sl5xqtknnVpO3xRI
+	Whs2JuWQTsK3XMR0+vjDbZnuffc6aLgJ3rNirz6CMIkv3PXX9z
+	7yFVhTBpJnqjL3Q53+hOfY2fPs53/GB
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Re: grub-install --root-directory=/mnt /dev/sda1 fails
+Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,226 +46,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Jun 2009 23:00:28 -0000
+X-List-Received-Date: Thu, 11 Jun 2009 10:28:44 -0000
 
+Am Montag, den 09.02.2009, 08:24 -0800 schrieb Colin D Bennett:
+> On Mon, 9 Feb 2009 15:11:16 +0100
+> Robert Millan <rmh@aybabtu.com> wrote:
+>=20
+> > On Sun, Feb 08, 2009 at 01:49:53PM -0800, Colin D Bennett wrote:
+> > > This patch greatly=E2=80=94*tremendously*, even, if higher-numbered U=
+nicode
+> > > characters are used=E2=80=94speeds up retrieving a glyph for a partic=
+ular
+> > > Unicode character.  This makes text rendering in general much faster.
+> > >=20
+> > > My text benchmark shows the new text rendering speed is somewhere fro=
+m
+> > > 2.6x to 31x of the previous speed.  Basically, PFF2 font files are no=
+w
+> > > required to have the character index ordered in ascending order of co=
+de
+> > > point.
+> > >=20
+> > > Fonts created by 'grub-mkfont' already satisfy this requirement.  Fon=
+ts
+> > > created by my old Java 'fonttool' do not, and cannot be used any long=
+er.
+> > >=20
+> > > The font loader verifies that fonts fulfill the character ordering
+> > > requirement, refusing to load invalid fonts, but the primary change i=
+s
+> > > in the 'find_glyph()' function, which now uses a binary search rather
+> > > than a linear search to find the glyph.
+> >=20
+> > Very nice!
+> >=20
+> > With this patch, how does retrieving glyphs from the complete unicode f=
+ont
+> > compare to retrieving glyphs (without the patch) from the ascii ascii o=
+ne?
+>=20
+> Here is the result of my benchmark with two kinds of text:
+> (1) 104 characters of ASCII English text, and
+> (2) 104 Unicode characters randomly selected from the characters in
+>     unifont, uniformly distributed over all 61050 characters in the
+>     font.
+>=20
+> Also, I ran the tests with both the 'ascii.pf2' and 'unicode.pf2' font
+> files generated by GRUB's Makefile.  Here are the results:
+>=20
+> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+> 9 February 2009 videotest bench, text rendering
+> benchmark 640x480 resolution                     =20
+>                               ASCII Text  Unicode Text
+> Algorithm       Unifont used   (Chars/s)   (Chars/s)
+> --------------- ------------- ----------  ------------
+> Linear search   ASCII Font      255113       12098 [1]
+> Linear search   Unicode Font    250874       23068 [2]
+> Binary search   ASCII Font      255746       96231 [1]
+> Binary search   Unicode Font    255113      194741 [2]
+>=20
+> [1] Note that using the ASCII font for Unicode text results in a
+>     performance hit because the grub_font_draw_string() function will
+>     use font fallback to search for the missing glyphs in another
+>     font.  I had other fonts loaded while running the benchmark, so
+>     GRUB had to scan them for the missing characters.
+>=20
+> [2] These numbers, for full Unicode text with the full unifont, show
+>     the improvement in worst-case performance when using the binary
+>     search versus linear search.
+> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+>=20
+> Note that most of the time is now spent actually rendering the bitmaps
+> on screen (instead of retrieving glyphs from the font), which actually
+> takes longer for the Unicode text because many of the glyphs are wider
+> than the English ASCII characters.
+>=20
+> (BTW, is there any way to run GRUB in a profiler?  I'd like to know
+> where the graphics performance bottlenecks are.)
+>=20
+> > Can we make unicode font the default now?
+>=20
+> I think so.  Using the full Unicode font does not seem to have a
+> significant effect on rendering speed now.  I will commit the patch if
+> it looks OK to you.
+>=20
 
---=-HzxWDAG/TjI1j/sBCSso
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Dienstag, den 09.06.2009, 23:51 +0200 schrieb Vladimir 'phcoder'
-Serbinenko:
-
-> +
-> +char *grub_make_system_path_relative_to_its_root (char *path)
-> +{
-> +
-> +  struct stat st;
-> +  char buf[500], buf2[500];
-> Use malloc instead of static allocation
-
-Changed.
-
-> +      p = strrchr (buf, '/');
-> +      if (p != buf)
-> +	*p = 0;
-> +      else *++p = 0;
-> You assume path starts with /. You have to check this. Otherwise you
-> may get sigsegv
-
-Changed.
-> +      strcpy(buf2,buf);
-> Just save (p - buf) instead of copying buf to buf2
-
-I did this now if realpath () isn't avaible.
-Now realpath is used in case it's avaible. POSIX specifies it and
-readlink is actually using it if it's avaible. I didn't read the source
-correctly.
-The problem is just Cygwin. It has it but it returns the cygwin path.
-So C:\\Windows would get /cygdrive/c/windows, which is easy to handle.
-But realpath ("/boot/grub") would return /boot/grub which isn't true
-from Windows/GRUB point of view.
-Maybe Christian and Bean can say something about it.
-MingW doestn't have it and I don't know what Windows would have, so the
-MingW users would still use my own way.
-
--- 
+Now that Vladimir finally commited this, should we make it now the
+default or not?
+--=20
 Felix Zielcke
-
---=-HzxWDAG/TjI1j/sBCSso
-Content-Disposition: attachment; filename="make_sys_path_relative.patch.3"
-Content-Type: text/plain; name="make_sys_path_relative.patch.3"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-06-11  Felix Zielcke  <fzielcke@z-51.de>
-
-	* configure.ac (AC_CHECK_FUNCS): Add realpath.
-	* include/grub/util/hostdisk.c
-	(grub_make_system_path_relative_to_its_root): New function
-	prototype.
-	* util/hostdisk.c: Include <stdint.h>.
-	(grub_make_system_path_relative_to_its_root): New function.
-	* util/i386/pc/grub-setup.c (setup): Use
-	grub_make_system_path_relative_to_its_root to make core_path_dev
-	relative to the partition.
-
-diff --git a/configure.ac b/configure.ac
-index e448c2f..9e923a6 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -205,7 +205,7 @@ if test "$target_cpu"-"$platform" = i386-pc; then
- fi
- 
- # Check for functions.
--AC_CHECK_FUNCS(posix_memalign memalign asprintf)
-+AC_CHECK_FUNCS(posix_memalign memalign asprintf realpath)
- 
- #
- # Check for target programs.
-diff --git a/include/grub/util/hostdisk.h b/include/grub/util/hostdisk.h
-index 21efb0d..a1ecf59 100644
---- a/include/grub/util/hostdisk.h
-+++ b/include/grub/util/hostdisk.h
-@@ -23,5 +23,6 @@
- void grub_util_biosdisk_init (const char *dev_map);
- void grub_util_biosdisk_fini (void);
- char *grub_util_biosdisk_get_grub_dev (const char *os_dev);
-+char *grub_make_system_path_relative_to_its_root (char *path)
- 
- #endif /* ! GRUB_BIOSDISK_MACHINE_UTIL_HEADER */
-diff --git a/util/hostdisk.c b/util/hostdisk.c
-index a7262dd..bce1b95 100644
---- a/util/hostdisk.c
-+++ b/util/hostdisk.c
-@@ -27,6 +27,7 @@
- #include <grub/misc.h>
- 
- #include <stdio.h>
-+#include <stdint.h>
- #include <stdlib.h>
- #include <string.h>
- #include <ctype.h>
-@@ -1076,3 +1077,94 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-   return make_device_name (drive, -1, -1);
- #endif
- }
-+
-+char *
-+grub_make_system_path_relative_to_its_root (char *path)
-+{
-+  struct stat st;
-+  char *buf, *buf2;
-+  uintptr_t offset = 0;
-+  dev_t num;
-+  long path_max;
-+#ifdef HAVE_REALPATH
-+  char *p;
-+#endif
-+
-+
-+#ifdef HAVE_REALPATH
-+# ifdef PATH_MAX
-+  path_max = PATH_MAX
-+# else
-+  path_max = pathconf (path, _PC_PATH_MAX);
-+  if (path_max <= 0)
-+    /* 1024 is taken from glibc-2.10.  */
-+    path_max = 1024;
-+# endif
-+  p = xmalloc (path_max);
-+  p = realpath (path, p);
-+  if (p == NULL)
-+    grub_util_error ("failed to get realpath of %s", path);
-+
-+#ifdef __CYGWIN__
-+  if (strncmp (p,"/cygdrive/") == 0)
-+    {
-+      p += sizeof "/cygdrive/c" - 1;
-+    }
-+  else
-+    grub_util_error "path not under /cygdrive/ aborting.";
-+#endif
-+  buf = xmalloc (path_max);
-+  buf2 = xmalloc (path_max);
-+  strcpy (buf, p);
-+  free (p);
-+#else /* ! HAVE_REALPATH */
-+# warning "The function `grub_make_system_path_relative_to_its_root' might not work on your OS correctly."
-+  path_max = 1024;
-+  buf = xmalloc (path_max);
-+  buf2 = xmalloc (path_max);
-+  memset (buf, 0, sizeof (buf));
-+  if (*path != '/')
-+    {
-+      size_t len = strlen (path);
-+
-+      if (getcwd (buf, 1024 - len) == NULL)
-+	grub_util_error ("can not get current working directory");
-+
-+      strcat (buf, "/");
-+      strcat (buf, path);
-+    }
-+  else
-+    {
-+      if (strlen (path) > 1024)
-+	grub_util_error ("path too long");
-+      strncpy (buf, path, 1024);
-+    }
-+#endif /* ! HAVE_REALPATH */
-+
-+  strcpy (buf2, buf);
-+  if (stat (buf, &st) < 0)
-+    grub_util_error ("can not stat %s", p);
-+
-+  num = st.st_dev;
-+  while (1)
-+    {
-+      p = strrchr (buf, '/');
-+      if (p == NULL)
-+	grub_util_error ("FIXME no / in p");
-+      if (p != buf)
-+	*p = 0;
-+      else
-+	*++p = 0;
-+
-+      if (stat (buf, &st) < 0)
-+	grub_util_error ("can not stat %s", buf);
-+
-+      if (st.st_dev != num)
-+	break;
-+
-+      offset = p - buf;
-+      if (offset == 1)
-+	return buf2;
-+    }
-+  return buf2 + offset;
-+}
-diff --git a/util/i386/pc/grub-setup.c b/util/i386/pc/grub-setup.c
-index 997811b..7fb0273 100644
---- a/util/i386/pc/grub-setup.c
-+++ b/util/i386/pc/grub-setup.c
-@@ -89,7 +89,7 @@ setup (const char *dir,
-        const char *root, const char *dest, int must_embed, int force)
- {
-   char *boot_path, *core_path, *core_path_dev;
--  char *boot_img, *core_img;
-+  char *boot_img, *core_img, *p;
-   size_t boot_size, core_size;
-   grub_uint16_t core_sectors;
-   grub_device_t root_dev, dest_dev;
-@@ -404,7 +404,9 @@ unable_to_embed:
-   
-   /* Make sure that GRUB reads the identical image as the OS.  */
-   tmp_img = xmalloc (core_size);
--  core_path_dev = grub_util_get_path (dir, core_file);
-+  p = grub_util_get_path (dir, core_file);
-+  core_path_dev = grub_make_system_path_relative_to_its_root (p);
-+  free (p);
-   
-   /* It is a Good Thing to sync two times.  */
-   sync ();
-
---=-HzxWDAG/TjI1j/sBCSso--
 
 
 
