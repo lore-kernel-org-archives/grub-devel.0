@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MErhQ-00040H-67
-	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2009 17:20:40 -0400
+	id 1MErry-0000yc-2x
+	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2009 17:31:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MErhP-0003yh-0L
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:20:39 -0400
+	id 1MErrw-0000wg-HM
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:31:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MErhK-0003qI-CP
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:20:38 -0400
-Received: from [199.232.76.173] (port=43456 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MErhK-0003q9-9U
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:20:34 -0400
-Received: from mailout08.t-online.de ([194.25.134.20]:55584)
+	id 1MErrr-0000vx-Bo
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:31:31 -0400
+Received: from [199.232.76.173] (port=46707 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MErrr-0000vu-2e
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:31:27 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217]:37784)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MErhJ-0001X3-IY
-	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:20:33 -0400
-Received: from fwd11.aul.t-online.de by mailout08.t-online.de with smtp 
-	id 1MErhI-0005Dq-01; Thu, 11 Jun 2009 23:20:32 +0200
-Received: from [10.3.2.2]
-	(T5PNvOZfZhA0auNLOXCXjWp1mlnTtFWRLkh4eEc38rabRRJks3ZNj7gDTnmt2u4QTK@[217.235.174.93])
-	by fwd11.aul.t-online.de
-	with esmtp id 1MErh7-0LeSlU0; Thu, 11 Jun 2009 23:20:21 +0200
-Message-ID: <4A317515.3050203@t-online.de>
-Date: Thu, 11 Jun 2009 23:20:21 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
+	(envelope-from <phcoder@gmail.com>) id 1MErrq-0004el-F7
+	for grub-devel@gnu.org; Thu, 11 Jun 2009 17:31:26 -0400
+Received: by fxm17 with SMTP id 17so2509970fxm.42
+	for <grub-devel@gnu.org>; Thu, 11 Jun 2009 14:31:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=PrJUz7kbSN4yvD+IIIR7mMQCi9DlwcefO6McCt56fjM=;
+	b=BrzlQlGNgDrCk8CoC+aujeAOdh5vPZrhbOpgEIUfl9NjO5nU2kV8IOsxyc5+lG6dVU
+	iG0A/ZXhfdVYUn1YijUh+bqq7PpKUpxK98alTOCdonLAy7IquUhnGhi+LgnTvVw9g+Kw
+	brRLZ+yOLHu0gzPWpZ7k07R+KgqoO0BZc/BpM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=w90q0itRyZ+NtJjoYtw4nC1RRhx3sEkdBST9qc4hLb/zqug4Q292qNtReblin14zKK
+	D20Wq+f2tbcV29TcVzT5OasBEMhR4MmL7RNfLzWwvGhim5bdbefMpDB1LoKxy0HamA7J
+	AlGmdboXu2JRvZ4yN3ViTpGmUPVBddsEFhxi4=
 MIME-Version: 1.0
+Received: by 10.204.112.11 with SMTP id u11mr2917328bkp.134.1244755885199; 
+	Thu, 11 Jun 2009 14:31:25 -0700 (PDT)
+In-Reply-To: <1244716115.3552.0.camel@fz.local>
+References: <20090208134953.00aef328@gibibit.com>
+	<20090209141116.GD4394@thorin> <20090209082425.3d5ff676@gibibit.com>
+	<1244716115.3552.0.camel@fz.local>
+Date: Thu, 11 Jun 2009 23:31:25 +0200
+Message-ID: <d7ead6de0906111431w18074b9fg682bc2e62d6fdd38@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <E1MESar-000663-Ax@cvs.savannah.gnu.org>	<4A315D61.8060705@t-online.de>	<d7ead6de0906111245l94e612gb7d5182f99db10a7@mail.gmail.com>	<4A3161C6.3040405@t-online.de>	<d7ead6de0906111305o60d443e5ha81496e9091e5847@mail.gmail.com>	<1244751636.9926.6.camel@mj>	<d7ead6de0906111327k9e52c78g6237792c8b85fda5@mail.gmail.com>
-	<1244752459.9926.10.camel@mj>
-In-Reply-To: <1244752459.9926.10.camel@mj>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: T5PNvOZfZhA0auNLOXCXjWp1mlnTtFWRLkh4eEc38rabRRJks3ZNj7gDTnmt2u4QTK
-X-TOI-MSGID: 88d64dc2-08af-444e-849d-36571b0d4117
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [2290] 2009-06-10 Pavel Roskin <proski@gnu.org>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,18 +57,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jun 2009 21:20:39 -0000
+X-List-Received-Date: Thu, 11 Jun 2009 21:31:32 -0000
 
-Pavel Roskin wrote:
-> We can use -Wl,--defsym,___main=0x8100 as it's done elsewhere in
-> configure.ac.  Let me just check it doesn't break anything.
+On Thu, Jun 11, 2009 at 12:28 PM, Felix Zielcke<fzielcke@z-51.de> wrote:
+> Am Montag, den 09.02.2009, 08:24 -0800 schrieb Colin D Bennett:
+>> On Mon, 9 Feb 2009 15:11:16 +0100
+>> Robert Millan <rmh@aybabtu.com> wrote:
+>>
+>> > On Sun, Feb 08, 2009 at 01:49:53PM -0800, Colin D Bennett wrote:
+>> > > This patch greatly=97*tremendously*, even, if higher-numbered Unicod=
+e
+>> > > characters are used=97speeds up retrieving a glyph for a particular
+>> > > Unicode character. =A0This makes text rendering in general much fast=
+er.
+>> > >
+>> > > My text benchmark shows the new text rendering speed is somewhere fr=
+om
+>> > > 2.6x to 31x of the previous speed. =A0Basically, PFF2 font files are=
+ now
+>> > > required to have the character index ordered in ascending order of c=
+ode
+>> > > point.
+>> > >
+>> > > Fonts created by 'grub-mkfont' already satisfy this requirement. =A0=
+Fonts
+>> > > created by my old Java 'fonttool' do not, and cannot be used any lon=
+ger.
+>> > >
+>> > > The font loader verifies that fonts fulfill the character ordering
+>> > > requirement, refusing to load invalid fonts, but the primary change =
+is
+>> > > in the 'find_glyph()' function, which now uses a binary search rathe=
+r
+>> > > than a linear search to find the glyph.
+>> >
+>> > Very nice!
+>> >
+>> > With this patch, how does retrieving glyphs from the complete unicode =
+font
+>> > compare to retrieving glyphs (without the patch) from the ascii ascii =
+one?
+>>
+>> Here is the result of my benchmark with two kinds of text:
+>> (1) 104 characters of ASCII English text, and
+>> (2) 104 Unicode characters randomly selected from the characters in
+>> =A0 =A0 unifont, uniformly distributed over all 61050 characters in the
+>> =A0 =A0 font.
+>>
+>> Also, I ran the tests with both the 'ascii.pf2' and 'unicode.pf2' font
+>> files generated by GRUB's Makefile. =A0Here are the results:
+>>
+>> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+>> 9 February 2009 videotest bench, text rendering
+>> benchmark 640x480 resolution
+>> =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 ASCII Text =
+=A0Unicode Text
+>> Algorithm =A0 =A0 =A0 Unifont used =A0 (Chars/s) =A0 (Chars/s)
+>> --------------- ------------- ---------- =A0------------
+>> Linear search =A0 ASCII Font =A0 =A0 =A0255113 =A0 =A0 =A0 12098 [1]
+>> Linear search =A0 Unicode Font =A0 =A0250874 =A0 =A0 =A0 23068 [2]
+>> Binary search =A0 ASCII Font =A0 =A0 =A0255746 =A0 =A0 =A0 96231 [1]
+>> Binary search =A0 Unicode Font =A0 =A0255113 =A0 =A0 =A0194741 [2]
+>>
+>> [1] Note that using the ASCII font for Unicode text results in a
+>> =A0 =A0 performance hit because the grub_font_draw_string() function wil=
+l
+>> =A0 =A0 use font fallback to search for the missing glyphs in another
+>> =A0 =A0 font. =A0I had other fonts loaded while running the benchmark, s=
+o
+>> =A0 =A0 GRUB had to scan them for the missing characters.
+>>
+>> [2] These numbers, for full Unicode text with the full unifont, show
+>> =A0 =A0 the improvement in worst-case performance when using the binary
+>> =A0 =A0 search versus linear search.
+>> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+>>
+>> Note that most of the time is now spent actually rendering the bitmaps
+>> on screen (instead of retrieving glyphs from the font), which actually
+>> takes longer for the Unicode text because many of the glyphs are wider
+>> than the English ASCII characters.
+>>
+>> (BTW, is there any way to run GRUB in a profiler? =A0I'd like to know
+>> where the graphics performance bottlenecks are.)
+>>
+>> > Can we make unicode font the default now?
+>>
+>> I think so. =A0Using the full Unicode font does not seem to have a
+>> significant effect on rendering speed now. =A0I will commit the patch if
+>> it looks OK to you.
+>>
 >
->   
-This (r2310) works on Cygwin, thanks.
+> Now that Vladimir finally commited this, should we make it now the
+> default or not?
+I think we can make unicode fonts default now. Don't get too
+overexcited though: we still lack ligatures. I don't know if composing
+accents work and no bidi.But this subset is already enough to support
+all European languages, Chinese, Korean and Japanese as long
+characters are precomposed
+> --
+> Felix Zielcke
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
--- 
-Regards,
-Christian Franke
 
+
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
