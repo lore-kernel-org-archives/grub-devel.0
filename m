@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MFCnc-00022M-W5
-	for mharc-grub-devel@gnu.org; Fri, 12 Jun 2009 15:52:29 -0400
+	id 1MFCqQ-0002XH-6A
+	for mharc-grub-devel@gnu.org; Fri, 12 Jun 2009 15:55:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MFCnb-000229-JC
-	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:52:27 -0400
+	id 1MFCqM-0002W2-9j
+	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:55:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MFCnV-00021S-UI
-	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:52:26 -0400
-Received: from [199.232.76.173] (port=55268 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MFCnV-00021P-Rk
-	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:52:21 -0400
-Received: from web90307.mail.mud.yahoo.com ([216.252.100.144]:27254)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <sky_knight02@yahoo.com>) id 1MFCnU-0007aU-SO
-	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:52:21 -0400
-Received: (qmail 930 invoked by uid 60001); 12 Jun 2009 19:52:17 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1244836337; bh=F/CQqxlVDQSLDFVFNxcfh0ttzT3Za6Sx9DM7CdEA/64=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=ElqMVXRXFxvchGrb5dxsmrxbbjFhgehWjMHbW2byUgiqMxo7/PepMLFTNI5p53IW9sZrCz33hqEks5nYeAG1GKdofQ1kBcXfAVZSKBT8J++wt092zW+pvwpSLvnlywsKc4dMKlNRQf4xX+tutZ0v5+GMW5cjmuC3bzbkSvLT1UY=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=CX8F8nOdIItq0zmkh3//sW8wdaEMNaWE2pg5aEX5erKsGofVm7vviUWJxRab3Uq3OlPUFiI5Ycyz0eo7DxoR3XjldspbeZqQms4TZKl2vb6H4ZPDOGvtNKMCbgG5QyTuIgFbgzKkRVmcvuCYyxxkLFh3WGnTiB+PgmWA8lVlJWU=;
-Message-ID: <679289.98270.qm@web90307.mail.mud.yahoo.com>
-X-YMail-OSG: 7Zp0GAgVM1nYUrzSkhluMxoLHgbXa6muo_uxviOUmt_ln1rH1XuHAB4Ox.a8uAJtEHuqLpBubRMRlXB3LT1vmDtZg3G4wDGyy0AKiKYvE.g7vqcQtUiqL8pwqlqRx93Eqp5HU5bhXKWbngRY70SQOoLaU8cIW3QvRh6HxqHHYjidddzqWGLlQbWQyjqPfQDGzHnZW39bQhmsfhob..2a.RkwI4v0b9MUl_LLvM1sK2hE1yYXvu0Q8lfT1WKE5HVq7OqF3stedc7QGEla258-
-Received: from [116.75.192.161] by web90307.mail.mud.yahoo.com via HTTP;
-	Fri, 12 Jun 2009 12:52:17 PDT
-X-Mailer: YahooMailClassic/5.4.12 YahooMailWebService/0.7.289.15
-Date: Fri, 12 Jun 2009 12:52:17 -0700 (PDT)
-From: sky knight <sky_knight02@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1MFCqH-0002UH-NZ
+	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:55:17 -0400
+Received: from [199.232.76.173] (port=55335 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MFCqH-0002UC-Dd
+	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:55:13 -0400
+Received: from mail-bw0-f216.google.com ([209.85.218.216]:49151)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MFCqG-0008Mt-Gf
+	for grub-devel@gnu.org; Fri, 12 Jun 2009 15:55:12 -0400
+Received: by bwz12 with SMTP id 12so25711bwz.42
+	for <grub-devel@gnu.org>; Fri, 12 Jun 2009 12:55:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=OZCbvWHi9rJn4A8CVIxl3RIqPNOsezhjHTb2EiQaP7s=;
+	b=JfRJfiODGAQN9CFADdRj/NciRdIntWIoBUMrMrr3lwzBXQRII6i3JhDoWj7jmH1SZJ
+	A793dlybaa2RVEwnVwlvgyE/V3AmvNF/xu1SeVlgZ1XGpdrf1KtSNyt0mXJYEWzB2D+h
+	Rla3o/v4F3JK3YlIwJp4m3CrtheaDYhRoCCKE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=F9yyZBbxsO8tLfcYXziow0S/FakNVgG89yOHthiwXhwdBTQprNjMgUqdlB/HbVbiPM
+	FImf5JHHsHBqjpuXcskUUuaQk42eHrGFEKM3CnnWEoMo9lDMXRcSsSvr6Kv1lO05kFXX
+	9E5TIdZloGB3LPKIqXXGlC3pqA71DDwlKUoGY=
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-1039181685-1244836337=:98270"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: Require information in Grub-0.97
+Received: by 10.204.59.145 with SMTP id l17mr4011146bkh.28.1244836504491; Fri, 
+	12 Jun 2009 12:55:04 -0700 (PDT)
+In-Reply-To: <1244830778.28710.5.camel@mj>
+References: <200906120945.14990.colin@gibibit.com>
+	<1244830778.28710.5.camel@mj>
+Date: Fri, 12 Jun 2009 21:55:03 +0200
+Message-ID: <d7ead6de0906121255j41c4d77bxd1715b533391ece9@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Customizable text menu appearance/themeable text interface
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,32 +56,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Jun 2009 19:52:27 -0000
+X-List-Received-Date: Fri, 12 Jun 2009 19:55:19 -0000
+
+On Fri, Jun 12, 2009 at 8:19 PM, Pavel Roskin<proski@gnu.org> wrote:
+> On Fri, 2009-06-12 at 09:45 -0700, Colin D Bennett wrote:
+>> User pelle.k on the Ubuntu forums had an interesting (and to me, appeali=
+ng)
+>> idea to provide customization of the GRUB text menu appearance to make i=
+t
+>> cleaner and more elegant (obviously this may vary with personal taste). =
+=A0I
+>> have seen other questions on the GRUB list here about removing or changi=
+ng
+>> certain text on the GRUB text menu as well.
+>>
+>> Even when the graphical menu is polished and working perfectly, the text=
+ menu
+>> is still highly desirable in a number of situations. =A0Some users will =
+still
+>> prefer it.
+>
+> Yes, it looks nice. =A0Also, on some terminals (serial, open firmware) th=
+e
+> borders cannot be drawn, at least in a nice and reliable way.
+I think it's a good idea too. Grub can acquire an interface completely
+loadable from a file.
+The format of theme description fileis to be discussed. One possiblity
+would be a plain ascii screen dump with special markers to indicate
+where to put menu. This format has however the problem of depending on
+resolution and not working nice if resolution changes. Can you propose
+an easy-to-use and resolution-independent format? Also grub2 must stay
+usable even if no theme file is present on the system
+>
+> The help text could be reduced to "Press 'h' for help", and pressing 'h'
+> would lead to a more detailed help page.
+>
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
---0-1039181685-1244836337=:98270
-Content-Type: text/plain; charset=us-ascii
 
-
-Hiding output is not a good thing. It doesn't make boot any longer but
-greatly helps to diagnose a problem if any arises. If you distribute
-any version with reduced output please change e-mail for bug reporting
-to your own and inform that we shouldn't be disturbed with bugs in
-your version
-
-Ya ill inform to my mentor regarding this. Thank you.
-
-Alagunambi Welkin
-
-
-
-      
---0-1039181685-1244836337=:98270
-Content-Type: text/html; charset=us-ascii
-
-<table cellspacing="0" cellpadding="0" border="0" ><tr><td valign="top" style="font: inherit;"><blockquote style="border-left: 2px solid rgb(16, 16, 255); margin-left: 5px; padding-left: 5px;"><div class="plainMail"><br>Hiding output is not a good thing. It doesn't make boot any longer but<br>greatly helps to diagnose a problem if any arises. If you distribute<br>any version with reduced output please change e-mail for bug reporting<br>to your own and inform that we shouldn't be disturbed with bugs in<br>your version<br><br></div></blockquote><div class="plainMail">Ya ill inform to my mentor regarding this. Thank you.<br><br>Alagunambi Welkin<br></div></td></tr></table><br>
-
-      
---0-1039181685-1244836337=:98270--
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
 
