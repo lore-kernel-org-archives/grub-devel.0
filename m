@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MFs4b-0005dc-5v
-	for mharc-grub-devel@gnu.org; Sun, 14 Jun 2009 11:56:45 -0400
+	id 1MFsVv-0000ic-IZ
+	for mharc-grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MFs4Z-0005dH-By
-	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:56:43 -0400
+	id 1MFsVu-0000iX-A2
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MFs4V-0005cr-Vy
-	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:56:43 -0400
-Received: from [199.232.76.173] (port=56797 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MFs4V-0005co-QU
-	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:56:39 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:63737)
+	id 1MFsVp-0000iL-Rw
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:57 -0400
+Received: from [199.232.76.173] (port=36680 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MFsVp-0000iI-N9
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:53 -0400
+Received: from elasmtp-spurfowl.atl.sa.earthlink.net ([209.86.89.66]:42049)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MFs4V-0001XZ-6N
-	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:56:39 -0400
-Received: from [85.180.46.131] (e180046131.adsl.alicedsl.de [85.180.46.131])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MFs4T0cOn-000d7v; Sun, 14 Jun 2009 17:56:37 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <magicpage91@earthlink.net>) id 1MFsVp-0007ZL-FF
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:53 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-spurfowl.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1MFsVo-0001U7-LL
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 12:24:52 -0400
+Message-ID: <4A35260A.3070901@earthlink.net>
+Date: Sun, 14 Jun 2009 12:32:10 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090614210910.548f1e13@debian>
 References: <20090614210910.548f1e13@debian>
-Content-Type: text/plain
-Date: Sun, 14 Jun 2009 17:56:36 +0200
-Message-Id: <1244994996.3492.16.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
+In-Reply-To: <20090614210910.548f1e13@debian>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19+q2m8G7fyLkwvUEwafGDPC6TO3Ncm+6JN4T7
-	Cp3T5NQYFp+6EknzTYAtFCjJPyx9cj96zMBHcDZVd84opv+/WG
-	fAW/d9u0hUohFWoXdWwDvF2VR64Juos
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd483483109848ccb598dec6cda6d1cc4e8c93caf27dac41a8fd350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
 Subject: Re: what is the present stage of grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,31 +45,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Jun 2009 15:56:43 -0000
+X-List-Received-Date: Sun, 14 Jun 2009 16:24:58 -0000
 
-Am Sonntag, den 14.06.2009, 21:09 +0530 schrieb J. Bakshi:
+J. Bakshi wrote:
 > Hello List,
 > 
 > What is the present stage of grub2 ? Is it still in the development stage as stated in the official site ?
-
-I recently brought the homepage up here, but nobody really cared, though
-I forgot to mention this sentence in my mail, i.e. that it's still in
-development.
-Anyway if you use SVN trunk then it should be working fine for you.
-Password and savedefault are AFAIK the only missing features from
-grub-legacy.
-grub2 is still actively developed but not more in development like the
-homepage says.
-IMO it can be used by more people.
-
 > I am also interested to know about the graphics. I have seen google summer code project regarding the graphical part. Is it now included in the grub2 or is it simply possible to have the graphical part workable ?
+> 
+> please let me know.
+> 
+> Thanks
+> 
+> 
+> _______________________________________________
 
-No it isn't yet included.
-I don't know in which state Colin's bazaar branch is.
-For now you have to get his stuff yourself from his page
-http://grub.gibibit.com/
+Although many people prefer to use or have a solid version number to be 
+assured of a stable program, it's not a problem.  Grub2 has been solid 
+with SVN for a very long time and is quite usable.  There are many 
+programs being used while in active development, so it shouldn't be a 
+worry for you to use the SVN.  Many different distributions are 
+presently using Grub2 or getting ready to move to it, as it's very stable.
+
+It will be nice to have the graphical themes ready for inclusion, but 
+after reading Felix's email, it appears it's possible to add it now. 
+Grub2 is being actively development by a good group of devs, so if you 
+have any problems or concerns, be sure to stop by here or the IRC for help!
+
+Regards,
+Pat
+
 -- 
-Felix Zielcke
+        ---Zenwalk v6.0--Linux 2.6.28---
+         Registered Linux User #225206
+"Ever tried Zen computing?"  http://www.zenwalk.org
+
 
 
 
