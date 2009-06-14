@@ -1,40 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MFZdn-0007nV-8H
-	for mharc-grub-devel@gnu.org; Sat, 13 Jun 2009 16:15:51 -0400
+	id 1MFrrw-0008BK-Ms
+	for mharc-grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MFZdl-0007nI-Fa
-	for grub-devel@gnu.org; Sat, 13 Jun 2009 16:15:49 -0400
+	id 1MFrru-00089V-KR
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MFZdg-0007n2-3X
-	for grub-devel@gnu.org; Sat, 13 Jun 2009 16:15:48 -0400
-Received: from [199.232.76.173] (port=54474 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MFZdf-0007mz-VP
-	for grub-devel@gnu.org; Sat, 13 Jun 2009 16:15:43 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:27318)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MFZdf-0004P3-Iw
-	for grub-devel@gnu.org; Sat, 13 Jun 2009 16:15:43 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 13 Jun 2009 16:15:42 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id F152534C6D
-	for <grub-devel@gnu.org>; Sat, 13 Jun 2009 16:20:30 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MFrro-00085Z-SD
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:37 -0400
+Received: from [199.232.76.173] (port=48695 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MFrro-00085O-M2
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:32 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:64962)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bakshi12@gmail.com>) id 1MFrro-0004xH-Bf
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:32 -0400
+Received: from wa-out-1112.google.com ([209.85.146.180])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bakshi12@gmail.com>) id 1MFrrn-00024g-3z
+	for grub-devel@gnu.org; Sun, 14 Jun 2009 11:43:31 -0400
+Received: by wa-out-1112.google.com with SMTP id m34so848095wag.26
+	for <grub-devel@gnu.org>; Sun, 14 Jun 2009 08:43:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=YEp6i/EOWrMBLp6Zo7fmwdFX0MzH4AlKxS2oUdh1u1U=;
+	b=vDgglLduWym1ZSiO8VyjemXdK9rW9Qp2onDqEJJqdz0SzrpO9DL2mk9UypcrhgL7Td
+	C9w7BgOO9Eitzt2E4no4kq9m5aHSLBSJRz6oDU3DpfoeYQnQAjj//EPM2YU08v/OnqFI
+	F8QzvNTwkiFDpQw2Z0mxoakFHOIbLzjRThSeQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	b=oYpUqk1DF23s5HRlSQ4AGlBuWJyZR387P2BMngGpEg6rqFuv/1qELccmVjDOVOZlZv
+	XAh0CUvGP+0tihvjdYyleCyMSevmx2n5YnWl5Lrf/3Y2GpFU5qHDjYF0gzMuCXpz1RaE
+	7XL+ssZxq1w1WKbM1cCszta07jeUlMUb4Ah/I=
+Received: by 10.114.234.13 with SMTP id g13mr10311071wah.52.1244994206981;
+	Sun, 14 Jun 2009 08:43:26 -0700 (PDT)
+Received: from debian ([115.187.37.38])
+	by mx.google.com with ESMTPS id j39sm4677147waf.10.2009.06.14.08.43.24
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 14 Jun 2009 08:43:26 -0700 (PDT)
+Date: Sun, 14 Jun 2009 21:09:10 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0906121534u49183cafg17aa5646cf138c42@mail.gmail.com>
-References: <d7ead6de0906100352v2d2a43e1y5e4fb4671b72cf51@mail.gmail.com>
-	<1244844600.15336.11.camel@mj>
-	<d7ead6de0906121534u49183cafg17aa5646cf138c42@mail.gmail.com>
-Content-Type: text/plain
-Date: Sat, 13 Jun 2009 16:15:39 -0400
-Message-Id: <1244924139.10218.6.camel@mj>
+Message-ID: <20090614210910.548f1e13@debian>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.12; i486-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] more scripting fixes
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: what is the present stage of grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +65,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Jun 2009 20:15:49 -0000
+X-List-Received-Date: Sun, 14 Jun 2009 15:43:39 -0000
 
-On Sat, 2009-06-13 at 00:34 +0200, Vladimir 'phcoder' Serbinenko wrote:
+Hello List,
 
-> > It looks like \" cancels quoting for the subsequent characters, but it
-> > shouldn't.
-> Actually the problem is different: escaping in quoting isn't parsed at
-> all. For first step lexer uses rescue mode parser which isn't that
-> easy to extend compactly. I think that we should leave rescue mode
-> parser as it is now and put a better first-step parser in sh.mod. I'll
-> do it when my todo list scrols to this point
+What is the present stage of grub2 ? Is it still in the development stage as stated in the official site ?
+I am also interested to know about the graphics. I have seen google summer code project regarding the graphical part. Is it now included in the grub2 or is it simply possible to have the graphical part workable ?
 
-I see.
+please let me know.
 
-I have no objections against your patch, but it would be better if you
-split it into logical pieces.  Parsing is hard to get right and easy to
-break, and we don't have a testsuite to catch breakage.
-
-Some changes are trivial, such as replacing
-
-while (!state->script || ! grub_strlen (state->script))
-
-with
-
-while (! state->script || ! *state->script)
-
-Other changes actually change the behavior.  If you can split the fix
-for escaped quotes from the fix for quoted newlines, it would be good.
-This way, if any breakage is found, it could be traced to a smaller
-change.
-
--- 
-Regards,
-Pavel Roskin
+Thanks
 
 
