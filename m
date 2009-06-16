@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGaze-0006cu-6R
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 11:54:38 -0400
+	id 1MGbC3-0003YJ-5y
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 12:07:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGazc-0006by-9y
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:54:36 -0400
+	id 1MGbC1-0003Wm-Gs
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 12:07:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGazX-0006bb-Qq
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:54:36 -0400
-Received: from [199.232.76.173] (port=40955 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGazX-0006bY-Kb
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:54:31 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:59528)
+	id 1MGbBw-0003TV-K9
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 12:07:24 -0400
+Received: from [199.232.76.173] (port=53658 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGbBw-0003TK-Eo
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 12:07:20 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:53745)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MGazW-0006Ks-Pc
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:54:31 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1MGbBu-0004fD-IU
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 12:07:20 -0400
 Received: from [85.180.13.222] (e180013222.adsl.alicedsl.de [85.180.13.222])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MGazT2WRz-000dyC; Tue, 16 Jun 2009 17:54:27 +0200
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MGbBt08II-0000lS; Tue, 16 Jun 2009 18:07:17 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A37B7CE.7070109@earthlink.net>
-References: <4A37B7CE.7070109@earthlink.net>
+In-Reply-To: <4A37A79C.4020106@ed.ac.uk>
+References: <4A2CF763.50105@ed.ac.uk>
+	<d7ead6de0906080442l4ab463ebr1f38275892bda4d7@mail.gmail.com>
+	<4A2D14A7.4040405@ed.ac.uk>
+	<48f46e890906082047j51afd316gf2bd1566c45875f8@mail.gmail.com>
+	<4A2E751F.5090905@ed.ac.uk>
+	<d7ead6de0906090801l60bdce24sc113eb0d9af08c42@mail.gmail.com>
+	<4A37A79C.4020106@ed.ac.uk>
 Content-Type: text/plain
-Date: Tue, 16 Jun 2009 17:54:26 +0200
-Message-Id: <1245167666.3489.5.camel@fz.local>
+Date: Tue, 16 Jun 2009 18:07:16 +0200
+Message-Id: <1245168436.3489.6.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.2 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19ZIzDqQQQrB27gaAtkTFT3YDSfZHVvFlrK7FM
-	H6HqfKytjBDX53CVNbKg5tlPzRybGfIefQN6q+ayf2A2ryDqzZ
-	FYPsLgkZ9qXxbmDIt50US4rNRnMi0L2
+X-Provags-ID: V01U2FsdGVkX1/y6TQp6zbEL4tALbZf9oZLgAeLQhCVm2oRzTk
+	fFt4kiI1WMWVmjDts8JhiUAYdqk6bUizx8xi8TW4huDxrR6VN8
+	41KsQGxmuCbiu0o58XWGA==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Extra Screen?
+Subject: Re: echo and hello bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +51,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2009 15:54:36 -0000
+X-List-Received-Date: Tue, 16 Jun 2009 16:07:25 -0000
 
-Am Dienstag, den 16.06.2009, 11:18 -0400 schrieb BandiPat:
-> Hi all,
-> An odd screen started to show up from build svn2235 that I had not seen 
-> before when starting my computers.  Just after the Loading Grub2 & 
-> Welcome to Grub2 comments, there appears a 4 or 5 line text screen 
-> mentioning something about Bash.   It only appears for a brief few 
-> seconds, then goes to the menu/bootloader screen, but I had not seen 
-> that before 2235.  I'm using 2322 now with the same thing.
+Am Dienstag, den 16.06.2009, 15:09 +0100 schrieb James Jarvis:
+> Anyway, whilst looking through the code I did spot a semantic error,
+> fix 
+> shown in this patch:
 
-r2235 just renamed one function and changed a bit the header files. I
-doubt it's the reason for it.
-I just paid attention to this in VMware and get the same behaviour.
-But I can't remember if that was always the case or not.
-
->  From what I can gather, because it appears so briefly, is that it's 
-> describing that you can use this to edit or something else about bash? 
-> Like I said, it's too brief to catch much of it.  I get the feeling this 
-> has been there for a long time, but normally passed by so quickly going 
-> to the bootloader screen, nobody saw it?
-
-Just press `c' to go to command line and you can see more clearly what
-it says.
-
-> Can someone enlighten me?  Should it appear or not or?
-
-I don't know if it's possible (well without changing the code much) to
-not display it when there's a valid menuenetry in the config.
+Thanks, just commited it.
 -- 
 Felix Zielcke
 
