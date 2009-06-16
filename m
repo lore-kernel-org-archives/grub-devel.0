@@ -1,43 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGZMZ-0004Br-UK
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 10:10:11 -0400
+	id 1MGaJh-0004qD-Jc
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGZMV-0004Bh-UA
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 10:10:07 -0400
+	id 1MGaJg-0004og-4C
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGZMR-0004BV-HO
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 10:10:07 -0400
-Received: from [199.232.76.173] (port=54817 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGZMR-0004BS-C0
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 10:10:03 -0400
-Received: from nougat.ucs.ed.ac.uk ([129.215.13.205]:56368)
+	id 1MGaJa-0004ic-UW
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:15 -0400
+Received: from [199.232.76.173] (port=38612 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGaJa-0004iT-N2
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:10 -0400
+Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65]:49489)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MGZMQ-0004Tg-Mx
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 10:10:03 -0400
-Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
-	by nougat.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n5GE9WpB002898
-	for <grub-devel@gnu.org>; Tue, 16 Jun 2009 15:09:32 +0100 (BST)
-Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
-	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n5GE9WNG028487
-	for <grub-devel@gnu.org>; Tue, 16 Jun 2009 15:09:32 +0100 (BST)
-Message-ID: <4A37A79C.4020106@ed.ac.uk>
-Date: Tue, 16 Jun 2009 15:09:32 +0100
-From: James Jarvis <James.Jarvis@ed.ac.uk>
-User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
+	(envelope-from <magicpage91@earthlink.net>) id 1MGaJa-000092-JT
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:10 -0400
+Received: from [24.148.247.152] (helo=[192.168.0.199])
+	by elasmtp-kukur.atl.sa.earthlink.net with esmtpa (Exim 4.67)
+	(envelope-from <magicpage91@earthlink.net>) id 1MGaJZ-0007Yr-5I
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 11:11:09 -0400
+Message-ID: <4A37B7CE.7070109@earthlink.net>
+Date: Tue, 16 Jun 2009 11:18:38 -0400
+From: BandiPat <magicpage91@earthlink.net>
+Organization: Magic Page Products
+User-Agent: Thunderbird 2.0.0.21 (X11/20090302)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4A2CF763.50105@ed.ac.uk>	<d7ead6de0906080442l4ab463ebr1f38275892bda4d7@mail.gmail.com>	<4A2D14A7.4040405@ed.ac.uk>	<48f46e890906082047j51afd316gf2bd1566c45875f8@mail.gmail.com>	<4A2E751F.5090905@ed.ac.uk>
-	<d7ead6de0906090801l60bdce24sc113eb0d9af08c42@mail.gmail.com>
-In-Reply-To: <d7ead6de0906090801l60bdce24sc113eb0d9af08c42@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+To: Grub2 Development <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Edinburgh-Scanned: at nougat.ucs.ed.ac.uk
-	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
-X-Scanned-By: MIMEDefang 2.60 on 129.215.13.205
-X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
-Content-Disposition: inline
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: echo and hello bug
+X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd48979dc013c7f03b1eb04be10629b80c0772fee374a2a11089350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.148.247.152
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: Extra Screen?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,42 +43,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2009 14:10:08 -0000
+X-List-Received-Date: Tue, 16 Jun 2009 15:11:16 -0000
 
-Vladimir 'phcoder' Serbinenko wrote:
->> tried this module list in grub-mkimage on 2282 but it hung!
->>     
-> I think you have a problem with you building system. If you want ping
-> me (phcoder) on IRC and I'll compile for you
->   
-Shamed me into looking deeper! I discover that by listing hello and echo 
-first in the grub-mkimage command they both work as expected. Not sure 
-why this occurs - is there a file detailing module dependencies one can 
-look at?
+Hi all,
+An odd screen started to show up from build svn2235 that I had not seen 
+before when starting my computers.  Just after the Loading Grub2 & 
+Welcome to Grub2 comments, there appears a 4 or 5 line text screen 
+mentioning something about Bash.   It only appears for a brief few 
+seconds, then goes to the menu/bootloader screen, but I had not seen 
+that before 2235.  I'm using 2322 now with the same thing.
 
-Anyway, whilst looking through the code I did spot a semantic error, fix 
-shown in this patch:
-Index: echo.c
-===================================================================
---- echo.c      (revision 2331)
-+++ echo.c      (working copy)
-@@ -113,7 +113,7 @@
- GRUB_MOD_INIT(echo)
- {
-   cmd = grub_register_extcmd ("echo", grub_cmd_echo, 
-GRUB_COMMAND_FLAG_BOTH,
--                             "echo [-e|-n] FILE", "Display a line of 
-text.",
-+                             "echo [-e|-n] STRING", "Display a line of 
-text.",
-                              options);
- }
+ From what I can gather, because it appears so briefly, is that it's 
+describing that you can use this to edit or something else about bash? 
+Like I said, it's too brief to catch much of it.  I get the feeling this 
+has been there for a long time, but normally passed by so quickly going 
+to the bootloader screen, nobody saw it?
 
-James
+Can someone enlighten me?  Should it appear or not or?
 
--- 
-The University of Edinburgh is a charitable body, registered in
-Scotland, with registration number SC005336.
+Thanks,
+Pat
+
 
 
 
