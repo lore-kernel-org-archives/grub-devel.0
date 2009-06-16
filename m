@@ -1,46 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGeku-0002kt-M3
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:40 -0400
+	id 1MGfsp-0007yz-PH
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2009 17:07:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGekt-0002jg-Ft
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:39 -0400
+	id 1MGfso-0007yH-JI
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 17:07:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGeko-0002dE-Ps
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:38 -0400
-Received: from [199.232.76.173] (port=44369 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGeko-0002cq-Hj
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:34 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:53427)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MGekn-00084k-QS
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:34 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MGekm-00036w-Eh
-	for grub-devel@gnu.org; Tue, 16 Jun 2009 15:55:32 -0400
-Received: from [85.180.13.222] (e180013222.adsl.alicedsl.de [85.180.13.222])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0MKt2u-1MGekj0Vxz-0005r3; Tue, 16 Jun 2009 21:55:29 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MGfsj-0007tk-V5
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 17:07:54 -0400
+Received: from [199.232.76.173] (port=46268 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGfsj-0007td-MZ
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 17:07:49 -0400
+Received: from mail-ew0-f210.google.com ([209.85.219.210]:42438)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <usercheg@gmail.com>) id 1MGfsj-0001QK-6d
+	for grub-devel@gnu.org; Tue, 16 Jun 2009 17:07:49 -0400
+Received: by ewy6 with SMTP id 6so636398ewy.42
+	for <grub-devel@gnu.org>; Tue, 16 Jun 2009 14:07:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=feZt9IvhnHGRyqn+79U3qFaiNWjgA2DZyJvLasmKcOA=;
+	b=rkw0I2hvD1auNJoIhmEeqAWO0KyGgg89L9kDpgutuTJ09ruHGCgIkc9giU2CtOXBuT
+	TcWqQAcU2veN+6yHiKnNfxs1/IxMkjOGR06KNblnA3tnPlO7cXDYZxeiasTTiCsJ6+n+
+	nUo18tcEgm/d5UPO3+bjPrTFwxTUfxPkjhXqA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=hVVy0PYkaInH91QOwu6u6Ng9rt7p7MgYR7/wchMXzOEa2i4ugNUTUPTUarYD33IGa5
+	CuI0BVlV16Xf7qKu86Q+slvw03hfqnlGGwIPaNAOst9msD9WEUrqjiLgPyz9AH0A1doX
+	2vy94MrQNLcRGkSeXbhYzHcu6jvzCXSUzEW24=
+MIME-Version: 1.0
+Received: by 10.210.125.7 with SMTP id x7mr10412593ebc.45.1245186467945; Tue, 
+	16 Jun 2009 14:07:47 -0700 (PDT)
+In-Reply-To: <1245106283.10970.51.camel@mj>
+References: <fd8d61830906151241n64598813me2aad1eb3b5a6408@mail.gmail.com>
+	<d7ead6de0906151305l17f8c0c1rabb62f6680a3f522@mail.gmail.com>
+	<fd8d61830906151444g7a5a860eyc5e62b22f80f1488@mail.gmail.com>
+	<d7ead6de0906151501rb12a392p322c8683f260812b@mail.gmail.com>
+	<1245106283.10970.51.camel@mj>
+Date: Wed, 17 Jun 2009 00:07:47 +0300
+Message-ID: <fd8d61830906161407s26ad574bh4dcc96022d628c07@mail.gmail.com>
+From: uzer cheg <usercheg@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A37F9BB.1030301@earthlink.net>
-References: <4A37E264.4060501@cox.net> <4A37F4D1.5030502@earthlink.net>
-	<d7ead6de0906161241of34d2dam9bc22d1ad0ccb4c4@mail.gmail.com>
-	<4A37F9BB.1030301@earthlink.net>
-Content-Type: text/plain
-Date: Tue, 16 Jun 2009 21:55:28 +0200
-Message-Id: <1245182128.3489.13.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19bdqsY1qVjTsmu9bpoQPSXQvzyLWPWQzIznMj
-	ViaLZr5/WXyj1d3J9epytxS3hhxuw4DSkans6pC0gyO6EmaD6T
-	Vx8MuBzhg3OkCR2teDI2XIBBXEt1H7X
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
-	recognized.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: A strange occurrence
+Content-Type: multipart/alternative; boundary=0015174c0f2019e39a046c7d917e
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: how to boot Xen Dom0 in Grub2 SVN trunk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,34 +57,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2009 19:55:39 -0000
+X-List-Received-Date: Tue, 16 Jun 2009 21:07:55 -0000
 
-Am Dienstag, den 16.06.2009, 15:59 -0400 schrieb BandiPat:
-> Vladimir 'phcoder' Serbinenko wrote:
-> 
-> >     Here's what you do from a root shell:
-> >     dd if=/dev/zero of=/dev/sdx bs=446 count=1
-> >     (the "x" is the letter of your installed drive, "a" "b" )
-> >     Also, for the "bs" number, never use more than "446" as anything
-> >     larger will overwrite your partition table of the drive, pretty much
-> >     rendering it useless without any partitions.
-> > 
-> > 440, not 446, otherwise you destroy serial number of the drive
-> ============
-> Thanks phcoder,
-> Each time I find info about doing this, I also find more info about how 
-> much to write.  I used 512 the first time I did it, quickly learning I 
-> cleared out my partition table, then I found the 446 after I had to 
-> rebuild my drive from scratch.  :-\
-> 
-> I had not found anything about the 440, but it's good to know so as not 
-> to remove any pertinent drive data.
-> 
+--0015174c0f2019e39a046c7d917e
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-You'd only need to look at the wikipedia MBR page for this:
-http://en.wikipedia.org/wiki/Master_boot_record
--- 
-Felix Zielcke
+Pavel, patched Grub2 i386 loads Xen Dom0.
+Honestly speaking it loads partially.
+Now I got new error message
+(XEN) elf_init: not an EL binary
+...
+Panic on CPU 0
 
+I tried Xen 3.2.1 and Xen 3.4.
+
+Unfortunately I do not have right CPU on my testing PC.
+I think it's old Pentium without VT support.
+Hope to find in google related advices and will try it.
+
+Also I will try to find something more modern than my old PC to make full
+test.
+
+Anyway I have to say that previously reported error message (Early fatal
+page fault) gone in i386.
+Thank you.
+
+--0015174c0f2019e39a046c7d917e
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Pavel, patched Grub2 i386 loads Xen Dom0.=A0<div><div><br></div><div>Honest=
+ly speaking it loads partially.</div><div>Now I got new error message=A0</d=
+iv><div>(XEN) elf_init: not an EL binary</div><div>...</div><div>Panic on C=
+PU 0</div>
+<div><br></div><div>I tried Xen 3.2.1 and Xen 3.4.</div><div><br></div><div=
+><div>Unfortunately I do not have right CPU on my testing PC.<br></div><div=
+>I think it&#39;s old Pentium without VT support.</div><div>Hope to find in=
+ google related advices and will try it.</div>
+<div><br></div></div><div>Also I will try to find something more modern tha=
+n my old PC to make full test.<br></div><div><br></div><div>Anyway I have t=
+o say that previously reported error message (<span class=3D"Apple-style-sp=
+an" style=3D"border-collapse: collapse; ">Early fatal page fault<span class=
+=3D"Apple-style-span" style=3D"border-collapse: separate; ">) gone in i386.=
+</span></span></div>
+<div>Thank you.</div><div><br><div class=3D"gmail_quote"><br></div></div></=
+div>
+
+--0015174c0f2019e39a046c7d917e--
 
 
