@@ -1,35 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGvoZ-00013P-DX
-	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:35 -0400
+	id 1MGx0r-0000gz-7J
+	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 11:25:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGvoY-00011e-1a
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:34 -0400
+	id 1MGx0o-0000gP-Q7
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 11:25:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGvoT-0000vr-Ib
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:33 -0400
-Received: from [199.232.76.173] (port=51939 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGvoT-0000vj-8I
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:29 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:50609)
+	id 1MGx0k-0000eN-4f
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 11:25:18 -0400
+Received: from [199.232.76.173] (port=37158 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGx0k-0000eF-1a
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 11:25:14 -0400
+Received: from treacle.ucs.ed.ac.uk ([129.215.16.102]:62603)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MGvoS-0001wt-Gl
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:28 -0400
-Received: from [85.180.6.96] (e180006096.adsl.alicedsl.de [85.180.6.96])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MGvoQ3Rlz-000djP; Wed, 17 Jun 2009 16:08:27 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MGx0j-0002yx-Ik
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 11:25:13 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by treacle.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n5HFOd01004269
+	for <grub-devel@gnu.org>; Wed, 17 Jun 2009 16:24:44 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n5HFOdm0012215
+	for <grub-devel@gnu.org>; Wed, 17 Jun 2009 16:24:39 +0100 (BST)
+Message-ID: <4A390AB7.5070609@ed.ac.uk>
+Date: Wed, 17 Jun 2009 16:24:39 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-FvTvRd7eiTyCzb2gILTb"
-Date: Wed, 17 Jun 2009 16:08:25 +0200
-Message-Id: <1245247706.3497.44.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
-X-Provags-ID: V01U2FsdGVkX19yqA84AJURfHNp6QIavfyrBA1mxZsRDhfPhhe
-	4SmbE2/f062hcSBmC8HWf/JqleJv4ZdP6f+dtnD6v8bIQirmzB
-	VEZkBMYnZKfqoKH+jxV5ovTQLuAL9VF
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] add support for dmraid devices
+References: <4A2CF763.50105@ed.ac.uk>	<d7ead6de0906080442l4ab463ebr1f38275892bda4d7@mail.gmail.com>	<4A2D14A7.4040405@ed.ac.uk>	<48f46e890906082047j51afd316gf2bd1566c45875f8@mail.gmail.com>	<4A2E751F.5090905@ed.ac.uk>	<d7ead6de0906090801l60bdce24sc113eb0d9af08c42@mail.gmail.com>	<4A37A79C.4020106@ed.ac.uk>
+	<d7ead6de0906160934r6172026t532b9f1cbcb4643a@mail.gmail.com>
+In-Reply-To: <d7ead6de0906160934r6172026t532b9f1cbcb4643a@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Edinburgh-Scanned: at treacle.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.16.102
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: echo and hello bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,237 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Jun 2009 14:08:34 -0000
+X-List-Received-Date: Wed, 17 Jun 2009 15:25:18 -0000
+
+Vladimir 'phcoder' Serbinenko wrote:
+>
+>
+> On Tue, Jun 16, 2009 at 4:09 PM, James Jarvis <James.Jarvis@ed.ac.uk 
+> <mailto:James.Jarvis@ed.ac.uk>> wrote:
+>
+>     Vladimir 'phcoder' Serbinenko wrote:
+>
+>             tried this module list in grub-mkimage on 2282 but it hung!
+>                
+>
+>         I think you have a problem with you building system. If you
+>         want ping
+>         me (phcoder) on IRC and I'll compile for you
+>          
+>
+>     Shamed me into looking deeper! I discover that by listing hello
+>     and echo first in the grub-mkimage command they both work as
+>     expected. Not sure why this occurs - is there a file detailing
+>     module dependencies one can look at?
+>
+> You have probably hit a memory access bug in a secondary module. Post 
+> the list of modules you integrate and try removing some of these modules
+It appears that if the "echo" and "hello" modules are in the efi image 
+before the "kernel" module they work but if after they don't.
+
+Moving "kernel" to the end means that "echo" "hello" and "ls" work 
+correctly. I need kernel so I just need to remember to put it as the 
+last module. Presumably I am not the first to come across this problem 
+but it was not one that came up easily in searches. I'll add to the bug 
+report.
+
+James
 
 
---=-FvTvRd7eiTyCzb2gILTb
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Here's a patch which let grub-probe work with /dev/mapper/nvidia_ dmraid
-devices. The other ones that dmraid supports are for now just not
-anymore treated as LVM but hostdisk.c doestn't yet support them.
-
-The find_partition_by_uuid is needed, because on my dmraid the
-HDIO_GETGEO ioctl returns just zeros for all fields. So there is no way
-to get the start of the partition which the normal find_partition needs.
-Currently it uses the output of blkid to get the UUID of the device and
-then compares it with all grub devices like search --fs-uuid does.
-
-BSD partitions aren't currently supported, but Vladimir wants to change
-them so they're numbers instead of letters which would make it easier
-for me.
 -- 
-Felix Zielcke
-
---=-FvTvRd7eiTyCzb2gILTb
-Content-Disposition: attachment; filename="dmraid.patch"
-Content-Type: text/x-patch; name="dmraid.patch"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
-
-	* util/getroot.c (grub_util_is_dmraid): New function.
-	(grub_util_get_dev_abstraction): Use it to not treat dmraid
-	devices as LVM.
-	* util/hostdisc.c: Include <grub/file.h>.
-	(convert_system_partition_to_system_disk): Add support for
-	nvidia dmraid devices.
-	(grub_util_biosdisk_get_grub_dev): Use new nested function
-	find_partition_by_uuid in the case that the HD_GETGEO ioctl
-	returns 0 for the sectors counti, to get the value of dos_part.
-
-diff --git a/util/getroot.c b/util/getroot.c
-index b50979d..0777a67 100644
---- a/util/getroot.c
-+++ b/util/getroot.c
-@@ -396,13 +396,38 @@ grub_guess_root_device (const char *dir)
- 
-   return os_dev;
- }
-+int
-+grub_util_is_dmraid (const char *os_dev)
-+{
-+  if (! strncmp (os_dev, "/dev/mapper/nvidia_", 19))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/isw_", 16))
-+    return 1; 12
-+  else if (! strncmp (os_dev, "/dev/mapper/hpt37x_", 19))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/hpt45x_", 19))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/via_", 16))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/lsi_", 16))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/pdc_", 16))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/jmicron_", 20))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/asr_", 16))
-+    return 1;
-+  else if (! strncmp (os_dev, "/dev/mapper/sil_", 16))
-+    return 1;
- 
-+  return 0;
-+}
- int
- grub_util_get_dev_abstraction (const char *os_dev UNUSED)
- {
- #ifdef __linux__
-   /* Check for LVM.  */
--  if (!strncmp (os_dev, "/dev/mapper/", 12))
-+  if (!strncmp (os_dev, "/dev/mapper/", 12) && ! grub_util_is_dmraid (os_dev))
-     return GRUB_DEV_ABSTRACTION_LVM;
- 
-   /* Check for RAID.  */
-diff --git a/util/hostdisk.c b/util/hostdisk.c
-index 1844a7e..2629fbf 100644
---- a/util/hostdisk.c
-+++ b/util/hostdisk.c
-@@ -25,6 +25,7 @@
- #include <grub/util/misc.h>
- #include <grub/util/hostdisk.h>
- #include <grub/misc.h>
-+#include <grub/file.h>
- 
- #include <stdio.h>
- #include <stdlib.h>
-@@ -791,6 +792,12 @@ convert_system_partition_to_system_disk (const char *os_dev)
- 	  p[4] = '\0';
- 	  return path;
- 	}
-+      /* If this is a Nvidia fake raid.  */
-+      if (strncmp ("mapper/nvidia_", p, 14) == 0 && p[22] >= '0' && p[22] <= '9')
-+	{
-+	  p[sizeof ("mapper/nvidia_cediideh") - 1] = '\0';
-+	  return path;
-+	}
-     }
- 
-   return path;
-@@ -905,7 +912,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-      does not count the extended partition and missing primary
-      partitions.  Use same method as on Linux here.  */
-   {
--    char *name;
-+    char *name, *os_dev_uuid;
-     grub_disk_t disk;
-     int fd;
-     struct hd_geometry hdg;
-@@ -955,7 +962,46 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
- 
- 	return 0;
-       }
-+    auto int find_partition_by_uuid (const char *name);
-+
-+    int find_partition_by_uuid (const char *name)
-+    {
-+      grub_device_t dev;
-+ 
-+      if (name[0] == 'f' && name[1] == 'd'
-+	  && name[2] >= '0' && name[2] <= '9')
-+	return 0;
- 
-+      dev = grub_device_open (name);
-+      if (dev)
-+	{
-+	  grub_fs_t fs;
-+
-+	  fs = grub_fs_probe (dev);
-+
-+	  if (fs && fs->uuid)
-+	    {
-+	      char *uuid, *p;
-+
-+	      (fs->uuid) (dev, &uuid);
-+	      if (grub_errno == GRUB_ERR_NONE && uuid)
-+		{
-+		  if (grub_strcasecmp (uuid, os_dev_uuid) == 0)
-+		    {
-+		      p = strchr (name, ',');
-+		      dos_part = atoi (p);
-+		      if (strchr (p, ','))
-+			grub_util_error ("BSD partitions not yet supported");
-+		      free (uuid);
-+		      return 1;
-+		    }
-+		  free (uuid);
-+		}
-+	    }
-+	  grub_device_close (dev);
-+	}
-+      return 0;
-+    }
-     name = make_device_name (drive, -1, -1);
- 
-     if (MAJOR (st.st_rdev) == FLOPPY_MAJOR)
-@@ -985,20 +1031,53 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-     if (hdg.start == 0 && device_is_wholedisk (os_dev))
-       return name;
- 
--    grub_util_info ("opening the device %s", name);
--    disk = grub_disk_open (name);
--    free (name);
- 
--    if (! disk)
--      return 0;
--
--    grub_partition_iterate (disk, find_partition);
--    if (grub_errno != GRUB_ERR_NONE)
-+    if (hdg.sectors == 0)
-       {
--	grub_disk_close (disk);
--	return 0;
-+	FILE *fp;
-+	char *free_ptr, *p, *q;
-+	int len = 512;
-+
-+	p = xmalloc (strlen (os_dev) + strlen ("blkid ") + 1);
-+	strcpy (p, "blkid ");
-+	strcat (p, os_dev);
-+	fp = popen (p, "r");
-+	free (p);
-+	do {
-+	  p = xmalloc (len);
-+	  p = fgets (p, len, fp);
-+	  if (! p)
-+	    return 0;
-+	  len *= 2;
-+	} while (! strchr (p, '\n'));
-+	free_ptr = p;
-+	p = strstr (p , "UUID=");
-+	if (! p)
-+	  return 0;
-+	p += strlen ("UUID=\"");
-+	q = strchr (p, '\"');
-+	if (q)
-+	  *q = '\0';
-+	os_dev_uuid = p;
-+	pclose (fp);
-+	grub_device_iterate (find_partition_by_uuid);
-+	free (free_ptr);
-       }
-+    else
-+      {
-+	grub_util_info ("opening the device %s", name);
-+	disk = grub_disk_open (name);
-+	free (name);
- 
-+	if (! disk)
-+	  return 0;
-+	grub_partition_iterate (disk, find_partition);
-+	if (grub_errno != GRUB_ERR_NONE)
-+	  {
-+	    grub_disk_close (disk);
-+	    return 0;
-+	  }
-+      }
-     if (dos_part < 0)
-       {
- 	grub_disk_close (disk);
-
---=-FvTvRd7eiTyCzb2gILTb--
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
 
 
 
