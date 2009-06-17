@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGtEt-0006xr-F4
-	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 07:23:35 -0400
+	id 1MGtS6-0005vv-4v
+	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 07:37:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGtEo-0006wV-Gx
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:23:30 -0400
+	id 1MGtS2-0005tq-Fd
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:37:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGtEj-0006vt-Eb
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:23:29 -0400
-Received: from [199.232.76.173] (port=51733 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGtEj-0006vq-8i
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:23:25 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:46590)
+	id 1MGtRx-0005qS-Hh
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:37:09 -0400
+Received: from [199.232.76.173] (port=41318 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGtRw-0005qD-HE
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:37:04 -0400
+Received: from mail-bw0-f213.google.com ([209.85.218.213]:49641)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MGtEi-000832-Ru
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:23:25 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MGtEh-0005cv-W8
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 11:23:24 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MGtEh-00026f-00; Wed, 17 Jun 2009 12:23:23 +0100
-Date: Wed, 17 Jun 2009 12:23:23 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090617112323.GZ7367@riva.ucam.org>
+	(envelope-from <phcoder@gmail.com>) id 1MGtRv-0001bM-Ro
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 07:37:04 -0400
+Received: by bwz9 with SMTP id 9so406967bwz.42
+	for <grub-devel@gnu.org>; Wed, 17 Jun 2009 04:37:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=G4O5DYfGYsgeHm/jYwwObTdGJ6IjyukUZ0lumv8YMMo=;
+	b=e/miW1G0VvPYAiwPhOeCZkLBU0ujsY85Yki0IeIVMze9VJLs2kg2QveSwilr8M8UnN
+	5zcx3ldLVliXzqzqAN2jg6eleoUazzlfX00oyjTDY6dqlZxRyGjJQfjQYsEhQaqMW1/d
+	AfuGBdLOQTkkNF9WosBkyMhePtzzj479l8Ebc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=YDQ3Nz4eZ/Le1RtBeA1Za5/jTj8cL2F2XDUnx5pS3Ywf3aCj1TIGygnATso7bxaebg
+	M3PqBiDD3b1tsCInwJ2qc7rjnCB7oowPXQ3y/EhFeoDkv+AB+kDMpz4Brgnb5ZgfFPo7
+	Y6mxQsCvIYQGKyURm49s9weKX5JzKvpASECys=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Support GRUB_DISABLE_LINUX_RECOVERY
+Received: by 10.204.61.137 with SMTP id t9mr18287bkh.204.1245238622738; Wed, 
+	17 Jun 2009 04:37:02 -0700 (PDT)
+In-Reply-To: <20090616214709.GA31314@pina.cat>
+References: <20090616214709.GA31314@pina.cat>
+Date: Wed, 17 Jun 2009 13:37:02 +0200
+Message-ID: <d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0016e6dee96ec4d8bd046c89b56b
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,60 +53,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Jun 2009 11:23:30 -0000
+X-List-Received-Date: Wed, 17 Jun 2009 11:37:12 -0000
 
-This patch fixes
-https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/190207.
+--0016e6dee96ec4d8bd046c89b56b
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Index: ChangeLog
-===================================================================
---- ChangeLog	(revision 2335)
-+++ ChangeLog	(working copy)
-@@ -1,5 +1,10 @@
-+2009-06-17  Colin Watson  <cjwatson@ubuntu.com>
-+
-+	* util/grub-mkconfig.in (GRUB_DISABLE_LINUX_RECOVERY): Export
-+	variable.
-+	* util/grub.d/10_linux.in: If GRUB_DISABLE_LINUX_RECOVERY is true,
-+	don't write a menu entry for recovery mode.
-+
- 2009-06-17  Colin Watson  <cjwatson@ubuntu.com>
- 
- 	* util/elf/grub-mkimage.c (usage): Prefix each option line with two
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2335)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -173,7 +173,7 @@
- export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_FS GRUB_FONT_PATH GRUB_PRELOAD_MODULES
- 
- # These are optional, user-defined variables.
--export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_GFXMODE
-+export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_DISABLE_LINUX_RECOVERY GRUB_GFXMODE
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f ${grub_cfg}.new
-Index: util/grub.d/10_linux.in
-===================================================================
---- util/grub.d/10_linux.in	(revision 2335)
-+++ util/grub.d/10_linux.in	(working copy)
-@@ -143,8 +143,10 @@
- 
-   linux_entry "${OS}, Linux ${version}" \
-       "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
--  linux_entry "${OS}, Linux ${version} (recovery mode)" \
--      "single ${GRUB_CMDLINE_LINUX}"
-+  if [ "x${GRUB_DISABLE_LINUX_RECOVERY}" != "xtrue" ]; then
-+    linux_entry "${OS}, Linux ${version} (recovery mode)" \
-+	"single ${GRUB_CMDLINE_LINUX}"
-+  fi
- 
-   list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
- done
+Hello
 
-Thanks,
+
+> Comments for next steps to commit the patch are welcomed.
+
+Quick look revealed that you haven't taken into account my comments exposed
+here:  http://lists.gnu.org/archive/html/grub-devel/2009-04/msg00181.html
+
+>
+> (maybe I need to setup the "path" to access to /usr/share/locale in the
+> Grub installation script in grub.cfg -e.g. search --fs-uuid ...- or we
+> can do it afterwards?)
+>
+> Thanks,
+>
+> PS: any Grub developer living/working in London?
+>
+> --
+> Carles Pina i Estany
+>        http://pinux.info
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--0016e6dee96ec4d8bd046c89b56b
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hello<br><br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" s=
+tyle=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8e=
+x; padding-left: 1ex;"><br>
+Comments for next steps to commit the patch are welcomed.</blockquote><div>=
+Quick look revealed that you haven&#39;t taken into account my comments exp=
+osed here:=A0 <a href=3D"http://lists.gnu.org/archive/html/grub-devel/2009-=
+04/msg00181.html">http://lists.gnu.org/archive/html/grub-devel/2009-04/msg0=
+0181.html</a><br>
+</div><blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb=
+(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><br>
+(maybe I need to setup the &quot;path&quot; to access to /usr/share/locale =
+in the<br>
+Grub installation script in grub.cfg -e.g. search --fs-uuid ...- or we<br>
+can do it afterwards?)<br>
+<br>
+Thanks,<br>
+<br>
+PS: any Grub developer living/working in London?<br>
+<font color=3D"#888888"><br>
+--<br>
+Carles Pina i Estany<br>
+ =A0 =A0 =A0 =A0<a href=3D"http://pinux.info" target=3D"_blank">http://pinu=
+x.info</a><br>
+</font><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>Vladimir=
+ &#39;phcoder&#39; Serbinenko<br>
+
+--0016e6dee96ec4d8bd046c89b56b--
 
 
