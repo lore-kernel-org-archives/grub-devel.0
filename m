@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MGvHO-0008Eo-Ox
-	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 09:34:18 -0400
+	id 1MGvoZ-00013P-DX
+	for mharc-grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MGvHM-0008DW-UY
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 09:34:17 -0400
+	id 1MGvoY-00011e-1a
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MGvHH-00089t-Ob
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 09:34:16 -0400
-Received: from [199.232.76.173] (port=58192 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MGvHH-00089h-Hn
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 09:34:11 -0400
-Received: from mail-fx0-f224.google.com ([209.85.220.224]:35813)
+	id 1MGvoT-0000vr-Ib
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:33 -0400
+Received: from [199.232.76.173] (port=51939 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MGvoT-0000vj-8I
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:29 -0400
+Received: from moutng.kundenserver.de ([212.227.17.10]:50609)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MGvHG-0003Qa-OB
-	for grub-devel@gnu.org; Wed, 17 Jun 2009 09:34:11 -0400
-Received: by fxm24 with SMTP id 24so522503fxm.42
-	for <grub-devel@gnu.org>; Wed, 17 Jun 2009 06:34:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=ITyf0LaAhJR7NXRUVulFrBIHkpTnnrMMnLV4dUPAk1A=;
-	b=Js0RaVzSyK5Dv4DSi8aUQ/5mxazwHyU9iKA4eAdkXysMBhZ4a/uW1dNqBw3/DcdQk7
-	b1fAzZ9Yf6lyg/d+dxmWYE3l/aY38EjOs8Us0NHCuAjpn1W4g83yCxEKfu5rzJQK3MCJ
-	ogYA5pxGeLktz1MF+aVqU2k81vt0zAgRfibss=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=cSt2cXAlZrZyovbcSIRHdtMcQRcMgK2ZfyaKvZi+bNGnzM7O0DaAdOr/boU+/iaxeI
-	jeQQgP2rrNQiHl44OJAUKdIfZVgrOh7GZ0+5ENrDIVt3RmGpcKXnLhxozQVQ0qe8RAj6
-	/JV+86qz3mmYd2oPF11F8uvNpvsp/J1utQkjI=
-MIME-Version: 1.0
-Received: by 10.204.55.199 with SMTP id v7mr133775bkg.141.1245245648467; Wed, 
-	17 Jun 2009 06:34:08 -0700 (PDT)
-Date: Wed, 17 Jun 2009 15:34:08 +0200
-Message-ID: <d7ead6de0906170634kdac6775h6f8c1c9322c8da0c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MGvoS-0001wt-Gl
+	for grub-devel@gnu.org; Wed, 17 Jun 2009 10:08:28 -0400
+Received: from [85.180.6.96] (e180006096.adsl.alicedsl.de [85.180.6.96])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1MGvoQ3Rlz-000djP; Wed, 17 Jun 2009 16:08:27 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636c5a90c88f6c0046c8b58f0
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] enable buildable targets by default
+Content-Type: multipart/mixed; boundary="=-FvTvRd7eiTyCzb2gILTb"
+Date: Wed, 17 Jun 2009 16:08:25 +0200
+Message-Id: <1245247706.3497.44.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
+X-Provags-ID: V01U2FsdGVkX19yqA84AJURfHNp6QIavfyrBA1mxZsRDhfPhhe
+	4SmbE2/f062hcSBmC8HWf/JqleJv4ZdP6f+dtnD6v8bIQirmzB
+	VEZkBMYnZKfqoKH+jxV5ovTQLuAL9VF
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] add support for dmraid devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,173 +42,237 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Jun 2009 13:34:17 -0000
+X-List-Received-Date: Wed, 17 Jun 2009 14:08:34 -0000
 
---001636c5a90c88f6c0046c8b58f0
-Content-Type: text/plain; charset=ISO-8859-1
+
+--=-FvTvRd7eiTyCzb2gILTb
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hello. We often faced breakages of components which aren't enabled by
-default. So Robert Millan proposed to enable all buildable tagets by
-default. Here is an implementation. Additionally at the end of output
-it writes how exactly grub will be built for easier overview
+Here's a patch which let grub-probe work with /dev/mapper/nvidia_ dmraid
+devices. The other ones that dmraid supports are for now just not
+anymore treated as LVM but hostdisk.c doestn't yet support them.
 
+The find_partition_by_uuid is needed, because on my dmraid the
+HDIO_GETGEO ioctl returns just zeros for all fields. So there is no way
+to get the start of the partition which the normal find_partition needs.
+Currently it uses the output of blkid to get the UUID of the device and
+then compares it with all grub devices like search --fs-uuid does.
+
+BSD partitions aren't currently supported, but Vladimir wants to change
+them so they're numbers instead of letters which would make it easier
+for me.
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Felix Zielcke
 
---001636c5a90c88f6c0046c8b58f0
-Content-Type: text/x-diff; charset=US-ASCII; name="newconf.diff"
-Content-Disposition: attachment; filename="newconf.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fw233qtl0
+--=-FvTvRd7eiTyCzb2gILTb
+Content-Disposition: attachment; filename="dmraid.patch"
+Content-Type: text/x-patch; name="dmraid.patch"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBmM2U2MzFjLi5mNTZhMTE5
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMTAgQEAK
-KzIwMDktMDYtMTcgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
-CUVuYWJsZSBhbGwgdGFyZ2V0cyB0aGF0IGNhbiBiZSBidWlsdCBieSBkZWZhdWx0CisKKwkqIGNv
-bmZpZ3VyZS5jOiBlbmFibGUgZWZpZW11IHJ1bnRpbWUsIGdydWItZW11LCBncnViLWVtdS11c2Is
-CisJZ3J1Yi1ta2ZvbnQgYW5kIGdydWItZnN0ZXN0IGlmIHRoZXkgY2FuIGJlIGJ1aWx0CisKIDIw
-MDktMDYtMTYgIEphbWVzIEphcnZpcyAgPEphbWVzLkphcnZpc0BlZC5hYy51az4KIAogCSogY29t
-bWFuZHMvaGVscC5jIEdSVUJfTU9EX0lOSVQoZWNobyk6IEZpeCB0aGUgaGVscCBvdXRwdXQgb2YK
-ZGlmZiAtLWdpdCBhL2NvbmZpZ3VyZS5hYyBiL2NvbmZpZ3VyZS5hYwppbmRleCAzNzFjMzJkLi44
-Yjc4Y2RlIDEwMDY0NAotLS0gYS9jb25maWd1cmUuYWMKKysrIGIvY29uZmlndXJlLmFjCkBAIC00
-MzAsNiArNDMwLDM0IEBAIEFIX0JPVFRPTShbI2lmIGRlZmluZWQoX19pMzg2X18pICYmICFkZWZp
-bmVkKEdSVUJfVVRJTCkKICNkZWZpbmUgTkVTVEVEX0ZVTkNfQVRUUgogI2VuZGlmXSkKIAorQUNf
-QVJHX0VOQUJMRShbZWZpZW11XSwKKwkgICAgICBbQVNfSEVMUF9TVFJJTkcoWy0tZW5hYmxlLWVm
-aWVtdV0sCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFtidWlsZCBhbmQgaW5zdGFsbCB0
-aGUgZWZpZW11IHJ1bnRpbWVzIChkZWZhdWx0PWd1ZXNzZWQpXSldKQoraWYgdGVzdCB4IiRlbmFi
-bGVfZWZpZW11IiA9IHhubyA7IHRoZW4KKyAgZWZpZW11X2V4Y3VzZT0iZXhwbGljaXRlbHkgZGlz
-YWJsZWQiCitmaQoraWYgdGVzdCB4IiRlZmllbXVfZXhjdXNlIiA9IHggOyB0aGVuCisgIEFDX0NB
-Q0hFX0NIRUNLKFt3aGV0aGVyIG9wdGlvbnMgcmVxdWlyZWQgZm9yIGVmaWVtdSB3b3JrXSwgZ3J1
-Yl9jdl9jY19ub19yZWRfem9uZSwgWworICAgIENGTEFHUz0iJENGTEFHUyAtbTY0IC1tY21vZGVs
-PWxhcmdlIC1tbm8tcmVkLXpvbmUgLW5vc3RkbGliIC1jIgorICAgIEFDX0NPTVBJTEVfSUZFTFNF
-KFtBQ19MQU5HX1BST0dSQU0oW1tdXSwgW1tdXSldLAorCQkgICAgICBbZ3J1Yl9jdl9jY19lZmll
-bXU9eWVzXSwKKwkJICAgICAgW2dydWJfY3ZfY2NfZWZpZW11PW5vXSkKKyAgXSkKKyAgaWYgdGVz
-dCB4JGdydWJfY3ZfY2NfZWZpZW11ID0geCRubzsgdGhlbgorICAgICBlZmllbXVfZXhjdXNlPSJj
-b21waWxlciBkb2Vzbid0IHN1cHBvcnQgY29tcGlsaW5nIHdpdGggLW02NCAtbWNtb2RlbD1sYXJn
-ZSAtbW5vLXJlZC16b25lIC1ub3N0ZGxpYiAtYyIKKyAgZmkKK2ZpCitpZiB0ZXN0IHgiJGVuYWJs
-ZV9lZmllbXUiID0geHllcyAmJiB0ZXN0IHgiJGVmaWVtdV9leGN1c2UiICE9IHggOyB0aGVuCisg
-IEFDX01TR19FUlJPUihbZWZpZW11IHJ1bnRpbWUgd2FzIGV4cGxpY2l0ZWx5IHJlcXVlc3RlZCBi
-dXQgY2FuJ3QgYmUgY29tcGlsZWRdKQorZmkKK2lmIHRlc3QgeCIkZWZpZW11X2V4Y3VzZSIgPSB4
-IDsgdGhlbgorZW5hYmxlX2VmaWVtdT15ZXMKK2Vsc2UKK2VuYWJsZV9lZmllbXU9bm8KK2ZpCitB
-Q19TVUJTVChbZW5hYmxlX2VmaWVtdV0pCisKKwogIyBSZXN0b3JlIHRoZSBmbGFncy4KIENDPSIk
-dG1wX0NDIgogQ0ZMQUdTPSIkdG1wX0NGTEFHUyIKQEAgLTQ1MCw0MCArNDc4LDc1IEBAIEFDX0FS
-R19FTkFCTEUoW21tLWRlYnVnXSwKIAogQUNfQVJHX0VOQUJMRShbZ3J1Yi1lbXVdLAogCSAgICAg
-IFtBU19IRUxQX1NUUklORyhbLS1lbmFibGUtZ3J1Yi1lbXVdLAotICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICBbYnVpbGQgYW5kIGluc3RhbGwgdGhlIGBncnViLWVtdScgZGVidWdnaW5nIHV0
-aWxpdHldKV0pCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFtidWlsZCBhbmQgaW5zdGFs
-bCB0aGUgYGdydWItZW11JyBkZWJ1Z2dpbmcgdXRpbGl0eSAoZGVmYXVsdD1ndWVzc2VkKV0pXSkK
-IEFDX0FSR19FTkFCTEUoW2dydWItZW11LXVzYl0sCiAJICAgICAgW0FTX0hFTFBfU1RSSU5HKFst
-LWVuYWJsZS1ncnViLWVtdS11c2JdLAotICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbYnVp
-bGQgYW5kIGluc3RhbGwgdGhlIGBncnViLWVtdScgZGVidWdnaW5nIHV0aWxpdHkgd2l0aCBVU0Ig
-c3VwcG9ydF0pXSkKLVtpZiBbIHgiJGVuYWJsZV9ncnViX2VtdSIgPSB4eWVzIF07IHRoZW4KLSAg
-IyBDaGVjayBmb3IgY3Vyc2VzIGxpYnJhcmllcy5dCisgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIFtidWlsZCBhbmQgaW5zdGFsbCB0aGUgYGdydWItZW11JyBkZWJ1Z2dpbmcgdXRpbGl0eSB3
-aXRoIFVTQiBzdXBwb3J0IChkZWZhdWx0PWd1ZXNzZWQpXSldKQoraWYgdGVzdCB4IiRlbmFibGVf
-Z3J1Yl9lbXUiID0geG5vIDsgdGhlbgorICBncnViX2VtdV9leGN1c2U9ImV4cGxpY2l0ZWx5IGRp
-c2FibGVkIgorZmkKKworICBbIyBDaGVjayBmb3IgY3Vyc2VzIGxpYnJhcmllcy5dCitbaWYgWyB4
-IiRncnViX2VtdV9leGN1c2UiID0geCBdOyB0aGVuIF0KICAgQUNfQ0hFQ0tfTElCKFtuY3Vyc2Vz
-XSwgW3dnZXRjaF0sIFtMSUJDVVJTRVM9Ii1sbmN1cnNlcyJdLAogICAgIFtBQ19DSEVDS19MSUIo
-W2N1cnNlc10sIFt3Z2V0Y2hdLCBbTElCQ1VSU0VTPSItbGN1cnNlcyJdLAotICAgICAgW0FDX01T
-R19FUlJPUihbKG4pY3Vyc2VzIGxpYnJhcmllcyBhcmUgcmVxdWlyZWQgdG8gYnVpbGQgYGdydWIt
-ZW11J10pXSldKQorICAgICAgW2dydWJfZW11X2V4Y3VzZT1bIihuKWN1cnNlcyBsaWJyYXJpZXMg
-YXJlIHJlcXVpcmVkIHRvIGJ1aWxkIFxgZ3J1Yi1lbXUnIl1dKV0pCiAgIEFDX1NVQlNUKFtMSUJD
-VVJTRVNdKQotCitbZmldCitbaWYgWyB4IiRncnViX2VtdV9leGN1c2UiID0geCBdOyB0aGVuIF0K
-ICAgWyMgQ2hlY2sgZm9yIGhlYWRlcnMuXQogICBBQ19DSEVDS19IRUFERVJTKFtuY3Vyc2VzL2N1
-cnNlcy5oXSwgW10sCiAgICAgW0FDX0NIRUNLX0hFQURFUlMoW25jdXJzZXMuaF0sIFtdLAogICAg
-ICAgW0FDX0NIRUNLX0hFQURFUlMoW2N1cnNlcy5oXSwgW10sCi0JW0FDX01TR19FUlJPUihbKG4p
-Y3Vyc2VzIGhlYWRlciBmaWxlcyBhcmUgcmVxdWlyZWQgdG8gYnVpbGQgYGdydWItZW11J10pXSld
-KV0pCisJW2dydWJfZW11X2V4Y3VzZT1bIihuKWN1cnNlcyBoZWFkZXIgZmlsZXMgYXJlIHJlcXVp
-cmVkIHRvIGJ1aWxkIFxgZ3J1Yi1lbXUnIl1dKV0pXSkKK1tmaV0KIAotICBbaWYgWyB4IiRlbmFi
-bGVfZ3J1Yl9lbXVfdXNiIiA9IHh5ZXMgXTsgdGhlbgoraWYgdGVzdCB4IiRlbmFibGVfZ3J1Yl9l
-bXUiID0geHllcyAmJiB0ZXN0IHgiJGdydWJfZW11X2V4Y3VzZSIgIT0geCA7IHRoZW4KKyAgQUNf
-TVNHX0VSUk9SKFtncnViLWVtdSB3YXMgZXhwbGljaXRlbHkgcmVxdWVzdGVkIGJ1dCBjYW4ndCBi
-ZSBjb21waWxlZF0pCitmaQoraWYgdGVzdCB4IiRncnViX2VtdV9leGN1c2UiID0geCA7IHRoZW4K
-K2VuYWJsZV9ncnViX2VtdT15ZXMKK2Vsc2UKK2VuYWJsZV9ncnViX2VtdT1ubworZ3J1Yl9lbXVf
-dXNiX2V4Y3VzZT0iZ3J1Yi1lbXUgaXNuJ3QgYnVpbHQiCitmaQoraWYgdGVzdCB4IiRlbmFibGVf
-Z3J1Yl9lbXVfdXNiIiA9IHhubyA7IHRoZW4KKyAgZ3J1Yl9lbXVfdXNiX2V4Y3VzZT0iZXhwbGlj
-aXRlbHkgZGlzYWJsZWQiCitmaQorW2lmIFsgeCIkZ3J1Yl9lbXVfdXNiX2V4Y3VzZSIgPSB4IF07
-IHRoZW4KICAgICAjIENoZWNrIGZvciBsaWJ1c2IgbGlicmFyaWVzLl0KLSAgICBBQ19DSEVDS19M
-SUIoW3VzYl0sIFt1c2JfY2xhaW1faW50ZXJmYWNlXSwgW0xJQlVTQj0iLWx1c2IiXSwKLSAgICAg
-IFtBQ19NU0dfRVJST1IoW2xpYnVzYiBsaWJyYXJpZXMgYXJlIHJlcXVpcmVkIHRvIGJ1aWxkIGBn
-cnViLWVtdScgd2l0aCBVU0Igc3VwcG9ydF0pXSkKK0FDX0NIRUNLX0xJQihbdXNiXSwgW3VzYl9j
-bGFpbV9pbnRlcmZhY2VdLCBbTElCVVNCPSItbHVzYiJdLAorICAgIFtncnViX2VtdV91c2JfZXhj
-dXNlPVsibGlidXNiIGxpYnJhcmllcyBhcmUgcmVxdWlyZWQgdG8gYnVpbGQgXGBncnViLWVtdScg
-d2l0aCBVU0Igc3VwcG9ydCJdXSkKICAgICBBQ19TVUJTVChbTElCVVNCXSkKLQotICAgIFsjIENo
-ZWNrIGZvciBoZWFkZXJzLl0KK1tmaV0KK1tpZiBbIHgiJGdydWJfZW11X3VzYl9leGN1c2UiID0g
-eCBdOyB0aGVuCisgICAgIyBDaGVjayBmb3IgaGVhZGVycy5dCiAgICAgQUNfQ0hFQ0tfSEVBREVS
-UyhbdXNiLmhdLCBbXSwKLSAgICAgIFtBQ19NU0dfRVJST1IoW2xpYnVzYiBoZWFkZXIgZmlsZSBp
-cyByZXF1aXJlZCB0byBidWlsZCBgZ3J1Yi1lbXUnIHdpdGggVVNCIHN1cHBvcnRdKV0pCi0gIFtm
-aV0KKyAgICAgIFtncnViX2VtdV91c2JfZXhjdXNlPVsibGlidXNiIGhlYWRlciBmaWxlIGlzIHJl
-cXVpcmVkIHRvIGJ1aWxkIFxgZ3J1Yi1lbXUnIHdpdGggVVNCIHN1cHBvcnQiXV0pCiBbZmldCitp
-ZiB0ZXN0IHgiZW5hYmxlX2dydWJfZW11X3VzYiIgPSB4eWVzICYmIHRlc3QgeCIkZ3J1Yl9lbXVf
-dXNiX2V4Y3VzZSIgIT0geCA7IHRoZW4KKyAgQUNfTVNHX0VSUk9SKFtVU0Igc3VwcG9ydCBmb3Ig
-Z3J1Yi1lbXUgd2FzIGV4cGxpY2l0ZWx5IHJlcXVlc3RlZCBidXQgY2FuJ3QgYmUgY29tcGlsZWRd
-KQorZmkKK2lmIHRlc3QgeCIkZ3J1Yl9lbXVfdXNiX2V4Y3VzZSIgPSB4IDsgdGhlbgorZW5hYmxl
-X2dydWJfZW11X3VzYj15ZXMKK2Vsc2UKK2VuYWJsZV9ncnViX2VtdV91c2I9bm8KK2ZpCisKIEFD
-X1NVQlNUKFtlbmFibGVfZ3J1Yl9lbXVdKQogQUNfU1VCU1QoW2VuYWJsZV9ncnViX2VtdV91c2Jd
-KQogCiBBQ19BUkdfRU5BQkxFKFtncnViLWZzdGVzdF0sCiAJICAgICAgW0FTX0hFTFBfU1RSSU5H
-KFstLWVuYWJsZS1ncnViLWZzdGVzdF0sCi0gICAgICAgICAgICAgICAgICAgICAgICAgICAgIFti
-dWlsZCBhbmQgaW5zdGFsbCB0aGUgYGdydWItZnN0ZXN0JyBkZWJ1Z2dpbmcgdXRpbGl0eV0pXSkK
-KyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgW2J1aWxkIGFuZCBpbnN0YWxsIHRoZSBgZ3J1
-Yi1mc3Rlc3QnIGRlYnVnZ2luZyB1dGlsaXR5IChkZWZhdWx0PWd1ZXNzZWQpXSldKQoraWYgdGVz
-dCB4IiRlbmFibGVfZ3J1Yl9mc3Rlc3QiID0geG5vIDsgdGhlbgorICBncnViX2ZzdGVzdF9leGN1
-c2U9ImV4cGxpY2l0ZWx5IGRpc2FibGVkIgorZmkKK2lmIHRlc3QgeCIkZ3J1Yl9mc3Rlc3RfZXhj
-dXNlIiA9IHggOyB0aGVuCitlbmFibGVfZ3J1Yl9mc3Rlc3Q9eWVzCitlbHNlCitlbmFibGVfZ3J1
-Yl9mc3Rlc3Q9bm8KK2ZpCiBBQ19TVUJTVChbZW5hYmxlX2dydWJfZnN0ZXN0XSkKIAogQUNfQVJH
-X0VOQUJMRShbZ3J1Yi1wZTJlbGZdLApAQCAtNDkzLDI0ICs1NTYsMzIgQEAgQUNfU1VCU1QoW2Vu
-YWJsZV9ncnViX3BlMmVsZl0pCiAKIEFDX0FSR19FTkFCTEUoW2dydWItbWtmb250XSwKIAkgICAg
-ICBbQVNfSEVMUF9TVFJJTkcoWy0tZW5hYmxlLWdydWItbWtmb250XSwKLSAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgW2J1aWxkIGFuZCBpbnN0YWxsIHRoZSBgZ3J1Yi1ta2ZvbnQnIHV0aWxp
-dHldKV0pCi1pZiB0ZXN0IHgiJGVuYWJsZV9ncnViX21rZm9udCIgPSB4eWVzIDsgdGhlbgorICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBbYnVpbGQgYW5kIGluc3RhbGwgdGhlIGBncnViLW1r
-Zm9udCcgdXRpbGl0eSAoZGVmYXVsdD1ndWVzc2VkKV0pXSkKK2lmIHRlc3QgeCIkZW5hYmxlX2dy
-dWJfbWtmb250IiA9IHhubyA7IHRoZW4KKyAgZ3J1Yl9ta2ZvbnRfZXhjdXNlPSJleHBsaWNpdGVs
-eSBkaXNhYmxlZCIKK2ZpCisKK2lmIHRlc3QgeCIkZ3J1Yl9ta2ZvbnRfZXhjdXNlIiA9IHggOyB0
-aGVuCiAgICMgQ2hlY2sgZm9yIGZyZWV0eXBlIGxpYnJhcmllcy4KICAgQUNfQ0hFQ0tfUFJPR1Mo
-W0ZSRUVUWVBFXSwgW2ZyZWV0eXBlLWNvbmZpZ10pCiAgIGlmIHRlc3QgIngkRlJFRVRZUEUiID0g
-eCA7IHRoZW4KLSAgICBBQ19NU0dfRVJST1IoW2ZyZWV0eXBlMiBsaWJyYXJpZXMgYXJlIHJlcXVp
-cmVkIHRvIGJ1aWxkIGBncnViLW1rZm9udCddKQorICAgIGdydWJfbWtmb250X2V4Y3VzZT1bImZy
-ZWV0eXBlMiBsaWJyYXJpZXMgYXJlIHJlcXVpcmVkIHRvIGJ1aWxkIFxgZ3J1Yi1ta2ZvbnQnIl0K
-ICAgZmkKICAgZnJlZXR5cGVfY2ZsYWdzPWBmcmVldHlwZS1jb25maWcgLS1jZmxhZ3NgCiAgIGZy
-ZWV0eXBlX2xpYnM9YGZyZWV0eXBlLWNvbmZpZyAtLWxpYnNgCiBmaQoraWYgdGVzdCB4IiRlbmFi
-bGVfZ3J1Yl9ta2ZvbnQiID0geHllcyAmJiB0ZXN0IHgiJGdydWJfbWtmb250X2V4Y3VzZSIgIT0g
-eCA7IHRoZW4KKyAgQUNfTVNHX0VSUk9SKFtncnViLW1rZm9udCB3YXMgZXhwbGljaXRlbHkgcmVx
-dWVzdGVkIGJ1dCBjYW4ndCBiZSBjb21waWxlZF0pCitmaQoraWYgdGVzdCB4IiRncnViX21rZm9u
-dF9leGN1c2UiID0geCA7IHRoZW4KK2VuYWJsZV9ncnViX21rZm9udD15ZXMKK2Vsc2UKK2VuYWJs
-ZV9ncnViX21rZm9udD1ubworZmkKIEFDX1NVQlNUKFtlbmFibGVfZ3J1Yl9ta2ZvbnRdKQogQUNf
-U1VCU1QoW2ZyZWV0eXBlX2NmbGFnc10pCiBBQ19TVUJTVChbZnJlZXR5cGVfbGlic10pCiAKLUFD
-X0FSR19FTkFCTEUoW2VmaWVtdV0sCi0JICAgICAgW0FTX0hFTFBfU1RSSU5HKFstLWVuYWJsZS1l
-ZmllbXVdLAotICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbYnVpbGQgYW5kIGluc3RhbGwg
-dGhlIGVmaWVtdSBydW50aW1lc10pXSkKLUFDX1NVQlNUKFtlbmFibGVfZWZpZW11XSkKIEFDX1NV
-QlNUKEFTRkxBR1MpCiAKICMgT3V0cHV0IGZpbGVzLgpAQCAtNTI4LDMgKzU5OSw1MyBAQCBmaQog
-QUNfQ09ORklHX0ZJTEVTKFtNYWtlZmlsZSBnZW5zeW1saXN0LnNoIGdlbmtlcm5zeW1zLnNoXSkK
-IEFDX0NPTkZJR19GSUxFUyhbc3RhbXAtaF0sIFtlY2hvIHRpbWVzdGFtcCA+IHN0YW1wLWhdKQog
-QUNfT1VUUFVUCitbCitlY2hvICIqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioqKioqIgorZWNobyBHUlVCMiB3aWxsIGJlIGNvbXBpbGVkIHdpdGggZm9s
-bG93aW5nIGNvbXBvbmVudHM6CitlY2hvIFBsYXRmb3JtOiAiJHRhcmdldF9jcHUiLSIkcGxhdGZv
-cm0iCitpZiB0ZXN0ICIkdGFyZ2V0X2NwdSItIiRwbGF0Zm9ybSIgPSBpMzg2LXBjOyB0aGVuCitp
-ZiBbIHgiJGVuYWJsZV9sem8iID0geHllcyBdOyB0aGVuCitlY2hvIENvbXByZXNzaW9uOiBMWk8K
-K2Vsc2UKK2VjaG8gQ29tcHJlc3Npb246IExaTUEKK2ZpCitmaQoraWYgWyB4IiRncnViX2VtdV9l
-eGN1c2UiID0geCBdOyB0aGVuCitlY2hvIGdydWItZW11OiBZZXMKK2Vsc2UKK2VjaG8gZ3J1Yi1l
-bXU6IE5vICIoJGdydWJfZW11X2V4Y3VzZSkiCitmaQoraWYgWyB4IiRncnViX2VtdV91c2JfZXhj
-dXNlIiA9IHggXTsgdGhlbgorZWNobyBVU0Igc3VwcG9ydCBmb3IgZ3J1Yi1lbXU6IFllcworZWxz
-ZQorZWNobyBVU0Igc3VwcG9ydCBmb3IgZ3J1Yi1lbXU6IE5vICIoJGdydWJfZW11X3VzYl9leGN1
-c2UpIgorZmkKK2lmIFsgeCIkZW5hYmxlX21tX2RlYnVnIiA9IHh5ZXMgXTsgdGhlbgorZWNobyBX
-aXRoIG1lbW9yeSBkZWJ1Z2dpbmc6IFllcworZWxzZQorZWNobyBXaXRoIG1lbW9yeSBkZWJ1Z2dp
-bmc6IE5vCitmaQoraWYgWyB4IiRlbmFibGVfZ3J1Yl9wZTJlbGYiID0geHllcyBdOyB0aGVuCitl
-Y2hvIGdydWItcGUyZWxmIHdpbGwgYmUgYnVpbHQgYW5kIGluc3RhbGxlZAorZWxpZiBbIHgkVEFS
-R0VUX09CSjJFTEYgPSB4Z3J1Yi1wZTJlbGYgXTsgdGhlbgorZWNobyBncnViLXBlMmVsZiB3aWxs
-IGJlIGJ1aWx0IGJ1dCBub3QgaW5zdGFsbGVkCitlbHNlCitlY2hvIGdydWItcGUyZWxmIHdpbGwg
-bm90IGJlIGJ1aWx0CitmaQoraWYgWyB4IiRlZmllbXVfZXhjdXNlIiA9IHggXTsgdGhlbgorZWNo
-byBlZmllbXUgcnVudGltZTogWWVzCitlbHNlCitlY2hvIGVmaWVtdSBydW50aW1lOiBObyAiKCRl
-ZmllbXVfZXhjdXNlKSIKK2ZpCitpZiBbIHgiJGdydWJfZnN0ZXN0X2V4Y3VzZSIgPSB4IF07IHRo
-ZW4KK2VjaG8gZ3J1Yi1mc3Rlc3Q6IFllcworZWxzZQorZWNobyBncnViLWZzdGVzdDogTm8gIigk
-Z3J1Yl9mc3Rlc3RfZXhjdXNlKSIKK2ZpCitpZiBbIHgiJGdydWJfbWtmb250X2V4Y3VzZSIgPSB4
-IF07IHRoZW4KK2VjaG8gZ3J1Yi1ta2ZvbnQ6IFllcworZWxzZQorZWNobyBncnViLW1rZm9udDog
-Tm8gIigkZ3J1Yl9ta2ZvbnRfZXhjdXNlKSIKK2ZpCitlY2hvICIqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqIgorXQo=
---001636c5a90c88f6c0046c8b58f0--
+2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
+
+	* util/getroot.c (grub_util_is_dmraid): New function.
+	(grub_util_get_dev_abstraction): Use it to not treat dmraid
+	devices as LVM.
+	* util/hostdisc.c: Include <grub/file.h>.
+	(convert_system_partition_to_system_disk): Add support for
+	nvidia dmraid devices.
+	(grub_util_biosdisk_get_grub_dev): Use new nested function
+	find_partition_by_uuid in the case that the HD_GETGEO ioctl
+	returns 0 for the sectors counti, to get the value of dos_part.
+
+diff --git a/util/getroot.c b/util/getroot.c
+index b50979d..0777a67 100644
+--- a/util/getroot.c
++++ b/util/getroot.c
+@@ -396,13 +396,38 @@ grub_guess_root_device (const char *dir)
+ 
+   return os_dev;
+ }
++int
++grub_util_is_dmraid (const char *os_dev)
++{
++  if (! strncmp (os_dev, "/dev/mapper/nvidia_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/isw_", 16))
++    return 1; 12
++  else if (! strncmp (os_dev, "/dev/mapper/hpt37x_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/hpt45x_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/via_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/lsi_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/pdc_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/jmicron_", 20))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/asr_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/sil_", 16))
++    return 1;
+ 
++  return 0;
++}
+ int
+ grub_util_get_dev_abstraction (const char *os_dev UNUSED)
+ {
+ #ifdef __linux__
+   /* Check for LVM.  */
+-  if (!strncmp (os_dev, "/dev/mapper/", 12))
++  if (!strncmp (os_dev, "/dev/mapper/", 12) && ! grub_util_is_dmraid (os_dev))
+     return GRUB_DEV_ABSTRACTION_LVM;
+ 
+   /* Check for RAID.  */
+diff --git a/util/hostdisk.c b/util/hostdisk.c
+index 1844a7e..2629fbf 100644
+--- a/util/hostdisk.c
++++ b/util/hostdisk.c
+@@ -25,6 +25,7 @@
+ #include <grub/util/misc.h>
+ #include <grub/util/hostdisk.h>
+ #include <grub/misc.h>
++#include <grub/file.h>
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -791,6 +792,12 @@ convert_system_partition_to_system_disk (const char *os_dev)
+ 	  p[4] = '\0';
+ 	  return path;
+ 	}
++      /* If this is a Nvidia fake raid.  */
++      if (strncmp ("mapper/nvidia_", p, 14) == 0 && p[22] >= '0' && p[22] <= '9')
++	{
++	  p[sizeof ("mapper/nvidia_cediideh") - 1] = '\0';
++	  return path;
++	}
+     }
+ 
+   return path;
+@@ -905,7 +912,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+      does not count the extended partition and missing primary
+      partitions.  Use same method as on Linux here.  */
+   {
+-    char *name;
++    char *name, *os_dev_uuid;
+     grub_disk_t disk;
+     int fd;
+     struct hd_geometry hdg;
+@@ -955,7 +962,46 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+ 
+ 	return 0;
+       }
++    auto int find_partition_by_uuid (const char *name);
++
++    int find_partition_by_uuid (const char *name)
++    {
++      grub_device_t dev;
++ 
++      if (name[0] == 'f' && name[1] == 'd'
++	  && name[2] >= '0' && name[2] <= '9')
++	return 0;
+ 
++      dev = grub_device_open (name);
++      if (dev)
++	{
++	  grub_fs_t fs;
++
++	  fs = grub_fs_probe (dev);
++
++	  if (fs && fs->uuid)
++	    {
++	      char *uuid, *p;
++
++	      (fs->uuid) (dev, &uuid);
++	      if (grub_errno == GRUB_ERR_NONE && uuid)
++		{
++		  if (grub_strcasecmp (uuid, os_dev_uuid) == 0)
++		    {
++		      p = strchr (name, ',');
++		      dos_part = atoi (p);
++		      if (strchr (p, ','))
++			grub_util_error ("BSD partitions not yet supported");
++		      free (uuid);
++		      return 1;
++		    }
++		  free (uuid);
++		}
++	    }
++	  grub_device_close (dev);
++	}
++      return 0;
++    }
+     name = make_device_name (drive, -1, -1);
+ 
+     if (MAJOR (st.st_rdev) == FLOPPY_MAJOR)
+@@ -985,20 +1031,53 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+     if (hdg.start == 0 && device_is_wholedisk (os_dev))
+       return name;
+ 
+-    grub_util_info ("opening the device %s", name);
+-    disk = grub_disk_open (name);
+-    free (name);
+ 
+-    if (! disk)
+-      return 0;
+-
+-    grub_partition_iterate (disk, find_partition);
+-    if (grub_errno != GRUB_ERR_NONE)
++    if (hdg.sectors == 0)
+       {
+-	grub_disk_close (disk);
+-	return 0;
++	FILE *fp;
++	char *free_ptr, *p, *q;
++	int len = 512;
++
++	p = xmalloc (strlen (os_dev) + strlen ("blkid ") + 1);
++	strcpy (p, "blkid ");
++	strcat (p, os_dev);
++	fp = popen (p, "r");
++	free (p);
++	do {
++	  p = xmalloc (len);
++	  p = fgets (p, len, fp);
++	  if (! p)
++	    return 0;
++	  len *= 2;
++	} while (! strchr (p, '\n'));
++	free_ptr = p;
++	p = strstr (p , "UUID=");
++	if (! p)
++	  return 0;
++	p += strlen ("UUID=\"");
++	q = strchr (p, '\"');
++	if (q)
++	  *q = '\0';
++	os_dev_uuid = p;
++	pclose (fp);
++	grub_device_iterate (find_partition_by_uuid);
++	free (free_ptr);
+       }
++    else
++      {
++	grub_util_info ("opening the device %s", name);
++	disk = grub_disk_open (name);
++	free (name);
+ 
++	if (! disk)
++	  return 0;
++	grub_partition_iterate (disk, find_partition);
++	if (grub_errno != GRUB_ERR_NONE)
++	  {
++	    grub_disk_close (disk);
++	    return 0;
++	  }
++      }
+     if (dos_part < 0)
+       {
+ 	grub_disk_close (disk);
+
+--=-FvTvRd7eiTyCzb2gILTb--
+
 
 
