@@ -1,47 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MH9kA-00073n-Qn
-	for mharc-grub-devel@gnu.org; Thu, 18 Jun 2009 01:00:59 -0400
+	id 1MHHpD-0007a5-1L
+	for mharc-grub-devel@gnu.org; Thu, 18 Jun 2009 09:38:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MH9k7-0006yL-6P
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 01:00:55 -0400
+	id 1MHHpA-0007Wu-5g
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 09:38:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MH9k0-0006mV-WA
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 01:00:53 -0400
-Received: from [199.232.76.173] (port=49081 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MH9k0-0006lo-Mn
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 01:00:48 -0400
-Received: from arnold.marlboro.edu ([206.192.68.78]:46282)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1MH9k0-0005qH-8i
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 01:00:48 -0400
-Received: from [192.168.0.103] (71-10-231-36.dhcp.oxfr.ma.charter.com
-	[71.10.231.36])
-	by arnold.marlboro.edu (Postfix) with ESMTP id 47AE934651C;
-	Thu, 18 Jun 2009 01:00:13 -0400 (EDT)
-Message-ID: <4A39C9DC.3050207@isaac.cedarswampstudios.org>
-Date: Thu, 18 Jun 2009 01:00:12 -0400
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.21 (X11/20090409)
-MIME-Version: 1.0
+	id 1MHHp5-0007SK-CU
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 09:38:39 -0400
+Received: from [199.232.76.173] (port=41132 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHHp5-0007Rq-2I
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 09:38:35 -0400
+Received: from aybabtu.com ([69.60.117.155]:58217)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MHHp4-0007WA-Jt
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 09:38:34 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MHGmP-0001aR-16; Thu, 18 Jun 2009 14:31:45 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MHHoy-0005Ec-7P; Thu, 18 Jun 2009 15:38:28 +0200
+Date: Thu, 18 Jun 2009 15:38:28 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1245275268.32616.62.camel@mj>
-	<d7ead6de0906171725h19b47948w88c93c6665e1254c@mail.gmail.com>
-In-Reply-To: <d7ead6de0906171725h19b47948w88c93c6665e1254c@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: 47AE934651C.A7D43
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=2.081,
-	required 6, autolearn=disabled, BANG_GUAR 0.94, BAYES_20 -0.74,
-	RCVD_IN_PBL 0.91, RCVD_IN_SORBS_DUL 0.88, RDNS_DYNAMIC 0.10)
-X-Marlboro-SpamScore: ss
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1245906014.29894@FP4/JWDh0OmTqMBBAM/maQ
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Warning free build achieved, coreboot documentation updated
+Message-ID: <20090618133828.GA20069@thorin>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090617202913.GA4085@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090617202913.GA4085@pina.cat>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Cc: david.planella@ubuntu.com
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,31 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jun 2009 05:00:55 -0000
+X-List-Received-Date: Thu, 18 Jun 2009 13:38:40 -0000
 
-Vladimir 'phcoder' Serbinenko wrote:
-> The remaining is
-> util/hostdisk.c:1061: comparison between signed and unsigned
-> The problem comes from the following declaration
-> # define GRUB_LONG_MIN -2147483648UL
-> As you see we declare a negative number with UL. This works correctly on
-> i386 but what about other architectures? Can this warning be just silenced
-> with a cast or do we have a real problem here?
+On Wed, Jun 17, 2009 at 09:29:13PM +0100, Carles Pina i Estany wrote:
+> 
+> Hi,
+> 
+> On Jun/17/2009, Vladimir 'phcoder' Serbinenko wrote:
+> > Hello
+> > 
+> > 
+> > > Comments for next steps to commit the patch are welcomed.
+> > 
+> > Quick look revealed that you haven't taken into account my comments exposed
+> > here:  http://lists.gnu.org/archive/html/grub-devel/2009-04/msg00181.html
+> 
+> Right, I will do that improvements soon and send the patch again. I
+> think that I saw it on April and after that I forgot it (it was when I
+> didn't have time...)
 
-it is portable since C standard defines unsigned numbers to have modular 
-arithmetic.  However it therefore can't be silenced with a cast to a 
-signed number (which doesn't have that guarantee!)  Note that casts 
-between signed/unsigned of the same size are guaranteed to work as expected.
+Hi Carles,
 
-this should work without warnings I guess?:
-# define GRUB_LONG_MIN (0UL - 2147483648UL)
-do you want it to be of a signed type, though? then cast that to (long) 
-afterwards.
-(-1L - 2147483647L) would work too.
+Could you give an estimate?  Ubuntu folks are very interested in this
+feature (if it'll take too long, I might be able to help sorting out
+the issues).
 
-it's annoying isn't it that C doesn't actually have negative numeric 
-literals :-)
+P.S: Please keep David on CC
 
--Isaac
+Thanks!
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
