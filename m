@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHNJU-00072f-Qr
-	for mharc-grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:20 -0400
+	id 1MHOFn-0002qf-SV
+	for mharc-grub-devel@gnu.org; Thu, 18 Jun 2009 16:30:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHNJS-000724-DX
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:18 -0400
+	id 1MHOFm-0002pR-9u
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 16:30:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHNJN-00071s-EA
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:18 -0400
-Received: from [199.232.76.173] (port=60668 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHNJN-00071p-B0
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:13 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:49068)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <carles@pina.cat>) id 1MHNJL-0006xT-Mb
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:12 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]
-	helo=mail.pina.cat) by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1MHNJH-0004JL-3O
-	for grub-devel@gnu.org; Thu, 18 Jun 2009 15:30:07 -0400
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 01C90288FBA13;
-	Thu, 18 Jun 2009 21:30:03 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 5B25924887; Thu, 18 Jun 2009 20:30:03 +0100 (BST)
-Date: Thu, 18 Jun 2009 20:30:03 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1MHOFh-0002iZ-QR
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 16:30:33 -0400
+Received: from [199.232.76.173] (port=55443 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHOFh-0002iI-H1
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 16:30:29 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:15357)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MHOFh-00038j-0c
+	for grub-devel@gnu.org; Thu, 18 Jun 2009 16:30:29 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 18 Jun 2009 16:30:27 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 7B38834C6D
+	for <grub-devel@gnu.org>; Thu, 18 Jun 2009 16:36:01 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090618193003.GA5946@pina.cat>
-References: <20090616214709.GA31314@pina.cat>
-	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
-	<20090617202913.GA4085@pina.cat> <20090618133828.GA20069@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090618133828.GA20069@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Greylist: delayed 165154 seconds by postgrey-1.27 at nadesico;
-	Thu, 18 Jun 2009 15:30:05 EDT
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Cc: david.planella@ubuntu.com
-Subject: Re: Fw: gettext support
+In-Reply-To: <d7ead6de0906180957tebe207fxe1d9f7496cf035ae@mail.gmail.com>
+References: <20090612204549.12859.42374.stgit@mj.roinet.com>
+	<d7ead6de0906151641u1bac2db0m8c46e85894ba1c67@mail.gmail.com>
+	<1245111326.11728.27.camel@mj>
+	<d7ead6de0906160330q69ae8582o97531fb023288607@mail.gmail.com>
+	<1245175778.1926.17.camel@mj>
+	<d7ead6de0906180957tebe207fxe1d9f7496cf035ae@mail.gmail.com>
+Content-Type: text/plain
+Date: Thu, 18 Jun 2009 16:30:25 -0400
+Message-Id: <1245357025.27523.1.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Remove root drive support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,47 +50,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jun 2009 19:30:19 -0000
+X-List-Received-Date: Thu, 18 Jun 2009 20:30:34 -0000
 
+On Thu, 2009-06-18 at 18:57 +0200, Vladimir 'phcoder' Serbinenko wrote:
 
-Hi,
+> Update copyright year.
 
-On Jun/18/2009, Robert Millan wrote:
-> On Wed, Jun 17, 2009 at 09:29:13PM +0100, Carles Pina i Estany wrote:
-> > 
-> > Hi,
-> > 
-> > On Jun/17/2009, Vladimir 'phcoder' Serbinenko wrote:
-> > > Hello
-> > > 
-> > > 
-> > > > Comments for next steps to commit the patch are welcomed.
-> > > 
-> > > Quick look revealed that you haven't taken into account my comments exposed
-> > > here:  http://lists.gnu.org/archive/html/grub-devel/2009-04/msg00181.html
-> > 
-> > Right, I will do that improvements soon and send the patch again. I
-> > think that I saw it on April and after that I forgot it (it was when I
-> > didn't have time...)
-> 
-> Hi Carles,
-> 
-> Could you give an estimate?  Ubuntu folks are very interested in this
-> feature (if it'll take too long, I might be able to help sorting out
-> the issues).
+Done.
 
-My plan is that next days/weeks I will be quite available and I can
-dedicate many hours to it. So if Vladimir and others helps with the
-building system, and already having a working implementation from last
-January, it should not take more than some weeks to have it. I hope, at
-least.
+> I suggest putting new id in grub_disk_dev_id to the end.
 
-> P.S: Please keep David on CC
+Done.  Actually, using modules compiled from different sources is asking
+for trouble, but it's not like this list is well sorted now.
 
-done :)
+> You also forgot to add it to grub-emu.
+
+Actually, I didn't add it because fs_uuid.c is not compiled for
+grub-emu.  If you want, you can add them both.
+
+> Under qemu it worked well except that it wasn't autoloaded but I
+> looked and seen that we have no module autoloading for device drivers,
+> perhaps because some of them don't coexist well.
+
+We'll need a list of drive names with corresponding modules, something
+like:
+
+hd: biosdisk
+fd: biosdisk
+FILE=: fs_file
+UUID=: fs_uuid
+ata: ata
+
+It's true that autoloading of ata may break biosdisk.  But nobody is
+forces to use ata devices on the command line.  but it is becomes an
+issue, ata could be excluded from that list.
+
+> Except issues mentioned patch looks fine and I think you can commit it
+> even if we don't have userspace part yet 
+
+Committed.
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Regards,
+Pavel Roskin
 
 
