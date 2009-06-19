@@ -1,45 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHd38-0007Db-Ha
-	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 08:18:30 -0400
+	id 1MHevU-0007MJ-Pu
+	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 10:18:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHd36-0007Bp-S3
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 08:18:28 -0400
+	id 1MHevT-0007Lx-JZ
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 10:18:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHd31-0007BQ-Aa
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 08:18:27 -0400
-Received: from [199.232.76.173] (port=41249 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHd31-0007BN-8K
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 08:18:23 -0400
-Received: from mail-fx0-f224.google.com ([209.85.220.224]:47948)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MHd30-0001vR-On
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 08:18:22 -0400
-Received: by fxm24 with SMTP id 24so2383011fxm.42
-	for <grub-devel@gnu.org>; Fri, 19 Jun 2009 05:18:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=wcKzxkXHv5YIdou8ih0bkXYHjzA3RK2xrciYjULRRy8=;
-	b=aKhjyTEuARILHlOGWbJbB0JIciNSk0zBjPLI3m9CadxcAfmhkcINfcEv4uX0P01AQZ
-	x2xhkvJGpJKWs38hK1MJV3E+K/j5p6gq8WdMZtuhCQR8aEjMly43/gn2yzbwR3qoGKoQ
-	uZUZshDv+6Z46TcMF+EdRO3SCIblQEio1Aljo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=plTkWphKv81QIZ370b20MsiriWL+XTGhYbmmlqnKdsRcc8rK12YcaxgxyyDu2dzEFc
-	98NlT10rnqonkB8+9kWbmK47WHoG45n0cJ+5j7/ccYH63oIV4tD7UDLEn/9MNbToB9aG
-	Rta9L/UVyRfFDqZASDiS2mG2ceUfJ8DXrQtnc=
-MIME-Version: 1.0
-Received: by 10.204.66.69 with SMTP id m5mr2471597bki.174.1245413901665; Fri, 
-	19 Jun 2009 05:18:21 -0700 (PDT)
-Date: Fri, 19 Jun 2009 14:18:21 +0200
-Message-ID: <d7ead6de0906190518v4aa6b15dy8d5a831df47238ed@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MHevP-0007K8-1G
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 10:18:43 -0400
+Received: from [199.232.76.173] (port=60642 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHevO-0007Js-RY
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 10:18:38 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:59742)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1MHevO-0007fB-28
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 10:18:38 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id EC3FAA04C175
+	for <grub-devel@gnu.org>; Fri, 19 Jun 2009 16:18:34 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id ZsmfUf37NZWf for <grub-devel@gnu.org>;
+	Fri, 19 Jun 2009 16:18:34 +0200 (CEST)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id 76F38A005D1E
+	for <grub-devel@gnu.org>; Fri, 19 Jun 2009 15:55:50 +0200 (CEST)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 62DBD3AE525; Fri, 19 Jun 2009 15:55:48 +0200 (CEST)
+Date: Fri, 19 Jun 2009 15:55:48 +0200
+From: Jordi Mallach <jordi@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [RFC] Memory management
+Message-ID: <20090619135548.GB12537@nubol.oskuro.net>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20090619103747.GC19777@thorin>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.29-2-686 i686)
+User-Agent: Mutt/1.5.19 (2009-01-05)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,47 +57,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jun 2009 12:18:29 -0000
+X-List-Received-Date: Fri, 19 Jun 2009 14:18:43 -0000
 
-Hello. As appeared multiple times grub2's memory management can't
-handle some problems.
-1) First of all it manages grub_malloc and os_area separately which
-forces initialisation code to split memory into two parts. Let's take
-a case of initrd for linux and solaris both having size of 270 MiB.
-And also a machine with 512 MiB memory. Linux loader puts initrd in
-os_area but multiboot allocates memory with grub_malloc. So in this
-configuration only one will work. One solution is to make multiboot
-loader use os_area but then non-loaders may need big amounts of memory
-too (e.g. graphics)
-2) Cross-firmware. Currently every loader uses firmware functions to
-claim memory ranges. These functions need to be abstracted and work
-for systems where either grub (e.g. on BIOS) or firmware (e.g. on EFI)
-is owner of memory
-3) Hibernation. At least one loader (xnu) needs to supply a
-hibernation image to the kernel. This is particularly nasty because it
-has to be in one chunk and can be up to 100-epsilon percent of RAM.
-So I propose the following adjustments:
-1) When doing grub_memalign (); caller can optionally specify an
-allocation policy. On BIOS there would be 3 allocation policies:
-DEFAULT, KERNEL and LOWMEM.
-DEFAULT will allocate starting at the end of memory, KERNEL starting
-from the start of memory and ignoring everything upper than 4 GiB.
-This decision is to make big allocation containing kernel and modules
-needed for loader to be easily expandable when adding modules.
-2) grub_request_cells will allow asking for a specified range to be
-unmanaged by memory system. This would allow e.g. to load kernel at
-1MiB mark
-grub_request_cells can only request ranges aligned on cell boundaries.
-A separate function grub_request available from a module will allow
-sub-cell requests by maintaining a linked list of partialy allocated
-cells.
-You can see my current progress on
-http://repo.or.cz/w/grub2/phcoder.git branch mm. Currently
-grub_request is mapped to grub_request_cells. Everything compiles only
-on bios and I haven't launched it at all yet. In other words you
-shouldn't boot with it yet unless in vm you don't care about
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+On Fri, Jun 19, 2009 at 12:37:47PM +0200, Robert Millan wrote:
+> > Now the gettext module will search in $prefix/locale/lang.mo, where l=
+ang
+> > is the variable that the user will setup in grub.cfg (e.g. ca for
+> > catalan) and $prefix is usually /boot/grub
+> Uhm I'm not sure I agree on this one.  Sure, they may be inaccessible, =
+but
+> only in very rare setups.  On the other hand, we _still_ need a .mo in =
+the
+> standard directory, because some strings in grub-mkconfig are critical
+> (they generate text that populates menu entry titles).  So that would m=
+ean
+> installing two .mo files.  Is it really worth the hassle?
+
+I agree with Robert. These should be in /usr/share/locale; if you can't f=
+ind
+it (due to a separate partition, or problems to read it), I think you sho=
+uld
+either:
+
+ - lose, and get the C locale messages
+ - try to set it up using the correct grub device that contains the local=
+es.
+   Probably grub.d/ could make that configurable somehow.
+
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
