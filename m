@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHbM8-0005iX-3q
-	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 06:30:00 -0400
+	id 1MHbOM-0006o9-VB
+	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 06:32:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHbM5-0005iF-GI
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:29:57 -0400
+	id 1MHbOK-0006nH-TE
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:32:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHbLz-0005hN-OU
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:29:56 -0400
-Received: from [199.232.76.173] (port=49530 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHbLz-0005h9-A4
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:29:51 -0400
-Received: from aybabtu.com ([69.60.117.155]:58124)
+	id 1MHbOG-0006mh-TB
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:32:16 -0400
+Received: from [199.232.76.173] (port=49586 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHbOG-0006mZ-Gt
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:32:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:58125)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MHbLy-0005h8-DN
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:29:50 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MHbOF-0006MT-3x
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 06:32:11 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MHaJE-00055t-J3
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 11:22:59 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MHaLX-000563-CL; Fri, 19 Jun 2009 11:25:19 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MHbLn-00059Q-Eu
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 12:29:39 +0200
-Date: Fri, 19 Jun 2009 12:29:39 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MHbOC-00059Y-1h; Fri, 19 Jun 2009 12:32:08 +0200
+Date: Fri, 19 Jun 2009 12:32:08 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090619102939.GA19777@thorin>
-References: <20090612204549.12859.42374.stgit@mj.roinet.com>
-	<d7ead6de0906151641u1bac2db0m8c46e85894ba1c67@mail.gmail.com>
+Message-ID: <20090619103208.GB19777@thorin>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090617202913.GA4085@pina.cat> <20090618133828.GA20069@thorin>
+	<d7ead6de0906180745j8349ce5idd0d5aefeb84acc8@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0906151641u1bac2db0m8c46e85894ba1c67@mail.gmail.com>
+In-Reply-To: <d7ead6de0906180745j8349ce5idd0d5aefeb84acc8@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] Remove root drive support
+X-detected-operating-system: by monty-python.gnu.org: Error: [-] ERROR:
+	/var/run/p0f.sock: Connection refused
+Cc: david.planella@ubuntu.com
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +54,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jun 2009 10:29:57 -0000
+X-List-Received-Date: Fri, 19 Jun 2009 10:32:17 -0000
 
-On Tue, Jun 16, 2009 at 01:41:18AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Fri, Jun 12, 2009 at 10:45 PM, Pavel Roskin<proski@gnu.org> wrote:
-> > Root drive support is not actually used by the installer.  Root drive is
-> > superseded by grub_prefix with UUID, which is much more flexible, is
-> > already used by grub-setup for cross-drive installs and doesn't require
-> > a single byte in the boot sector.
-> I successfully tested this patch in qemu with both grub-mkrescue and
-> multiboot load grub2-by-grub2. As I see root drive was always set to
-> 0xFF and so this field is useless and as it's in size-critical part.
-> However reading grub-install revealed that cross-drive install would
-> fail if target filesystem has no UUIDs or if UUIDs are unsupported by
-> grub. Currently it includes following filesystems:
-> affs,afs,cpio/tar,hfs,jfs,minix,sfs, udf, ufs
-> As you can see it includes even important filesystems like ufs. Now
-> the question to discuss is whether we want to implement UUIDs for this
-> fileystems, let it be like it is or have a cross-drive install w/o
-> UUIDs. Even if we choose the last option I think root field still has
-> to be removed and we can just use non-UUID drive name for prefix
+On Thu, Jun 18, 2009 at 04:45:38PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> If you want I'll add compilation po to mo to build system.
 
-Cross-drive installs are not that important;  I removed support for them
-on non-UUID filesystems quite a while ago, and so far nobody has complained.
+That would be very nice.  The build system part looks like the part that
+would be easiest, but TBH I'm totally clueless on what would be the proper
+way to do it.  Running the msg* commands by hand is the only solution I
+could think of :-(
 
-In case a user with one of these filesystems wants to go cross-drive (which
-isn't really a good idea anyway), implementing UUID support wouldn't be
-too hard.
+Btw, note that even without the gettext patch, translating grub-mkconfig
+output already lets us fix some of the most visible strings (menu entry
+titles).
 
 -- 
 Robert Millan
