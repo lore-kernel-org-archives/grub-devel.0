@@ -1,51 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHm4D-0006Fu-58
-	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 17:56:13 -0400
+	id 1MHnCc-0005u9-7j
+	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHm4C-0006Fd-1A
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:56:12 -0400
+	id 1MHnCa-0005s9-T1
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHm46-0006CJ-GO
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:56:10 -0400
-Received: from [199.232.76.173] (port=45036 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHm46-0006C6-Ck
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:56:06 -0400
-Received: from mail-bw0-f228.google.com ([209.85.218.228]:42604)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MHm45-0001N9-Q5
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:56:06 -0400
-Received: by bwz28 with SMTP id 28so2237816bwz.26
-	for <grub-devel@gnu.org>; Fri, 19 Jun 2009 14:56:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=8ICzjMfbXsDlQaAfS/6wuZSIVVGK084duSY1qO+QMnA=;
-	b=fv1fCPLeIAvgB4M7vNHsn6v3EFfTy2gqhW0/cqZ0ihHXjlajXoDVogOny4PnNafFpS
-	Ens2cB9v6aaN0AaB1gxWVszObrCSpVbfqOblfzSEq/1wf/JxKjYfYqcypzLICckpU/cT
-	x8q6nDATulgcT89YVwZYL56STdMNnmdesnVZ8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=bjC5jVYp9ZizqzsFcqajqmfnnYfw8E4f45NGJNyASMH34gZmiHUmuNudpDJP4TJ/i6
-	cl967zEX3fkRS0s7erN0AG1x+fc6d1SIRgTAVEVVFpOD2ZgfDEuQmZ4bx3Ms09GRvosH
-	kKGKrRKTpYQk4iaX9aEu1XO2wWzkwiky5QU+k=
-MIME-Version: 1.0
-Received: by 10.204.102.14 with SMTP id e14mr2989414bko.183.1245448564740; 
-	Fri, 19 Jun 2009 14:56:04 -0700 (PDT)
-In-Reply-To: <1245448066.672.19.camel@mj>
-References: <d7ead6de0906190758l35021d68v6843251a42f1e0d2@mail.gmail.com>
-	<1245424852.3431.30.camel@mj>
-	<d7ead6de0906190854p318610s969e23f4f63d1400@mail.gmail.com>
-	<1245430369.28417.46.camel@mj>
-	<d7ead6de0906191144p4fe95cc3r8b6d8087e71d1740@mail.gmail.com>
-	<1245448066.672.19.camel@mj>
-Date: Fri, 19 Jun 2009 23:56:04 +0200
-Message-ID: <d7ead6de0906191456s6d1356e9r13a70f1ccfa5fb60@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MHnCW-0005pj-FJ
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:56 -0400
+Received: from [199.232.76.173] (port=54537 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHnCW-0005pg-9d
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:52 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:55465)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <carles@pina.cat>) id 1MHnCV-0004Wj-Vq
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:52 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]
+	helo=mail.pina.cat) by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1MHnCT-0001mu-Gj
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:49 -0400
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 9E5F9288F2FA1
+	for <grub-devel@gnu.org>; Sat, 20 Jun 2009 01:08:45 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id AC4317D4E5; Sat, 20 Jun 2009 00:08:44 +0100 (BST)
+Date: Sat, 20 Jun 2009 00:08:44 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=00163662e5c6499475046cba9767
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix SigSegV and hang with grub-emu-usb
+Message-ID: <20090619230844.GB7064@pina.cat>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090619103747.GC19777@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,112 +52,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jun 2009 21:56:12 -0000
-
---00163662e5c6499475046cba9767
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-On Fri, Jun 19, 2009 at 11:47 PM, Pavel Roskin <proski@gnu.org> wrote:
-
-> On Fri, 2009-06-19 at 20:44 +0200, Vladimir 'phcoder' Serbinenko wrote:
->
-> >         I see the standard is grub_error().  Let's do it for SCSI as
-> >         well.
-> >
-> > I don't understand what do you mean. grub_error () which don't come
-> > from previous function
->
-> You fixed some code in one place, but it's present in more than one
-> place in the same function.  Please either do it consistently or explain
-> why it's needed only in one place.
->
-Yes I know, I just haven't paid  enough attention. Sorry for this
-
->
-> Also, I see that .open functions in files under /disk use grub_error()
-> to communicate errors to the caller.  Please explain why you want to do
-> it differently in scsi.c.
->
-return err is used if err is an error code recieved from another function
-which has already called grub_error (). It's the same in whole grub
-
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Fri, 19 Jun 2009 23:08:57 -0000
 
 
+Hi,
+
+On Jun/19/2009, Robert Millan wrote:
+> On Thu, Jun 18, 2009 at 09:56:07PM +0100, Carles Pina i Estany wrote:
+> > > >         -Copy ca.mo to /usr/share/locale/ca/LC_MESSAGES/grub.mo 
+> > > 
+> > > Languages files should go to a subdir of $PREFIX. E.g. to
+> > > $PREFIX/langs/$LANG.mo linux directories may be inaccessible 
+> > 
+> > Now the gettext module will search in $prefix/locale/lang.mo, where lang
+> > is the variable that the user will setup in grub.cfg (e.g. ca for
+> > catalan) and $prefix is usually /boot/grub
+> 
+> Uhm I'm not sure I agree on this one.  Sure, they may be inaccessible,
+> but only in very rare setups.  On the other hand, we _still_ need a
+> .mo in the standard directory, because some strings in grub-mkconfig
+> are critical (they generate text that populates menu entry titles).
+> So that would mean installing two .mo files.  Is it really worth the
+> hassle?
+
+Two things:
+
+a) I afraid that having the .mo files in /usr/share/... makes Grub
+quite much tight to GNU/Linux. In my opinion, boot loaders should be as
+much as operating system agnostic as could be. 
+
+b) grub-mkconfig needs a path to search the .mo file. This can be
+/usr/share/locale or /boot/grub/locale, it's not a big difference
+
+Regards,
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---00163662e5c6499475046cba9767
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<br><br><div class=3D"gmail_quote">On Fri, Jun 19, 2009 at 11:47 PM, Pavel =
-Roskin <span dir=3D"ltr">&lt;<a href=3D"mailto:proski@gnu.org">proski@gnu.o=
-rg</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"bord=
-er-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-l=
-eft: 1ex;">
-<div class=3D"im">On Fri, 2009-06-19 at 20:44 +0200, Vladimir &#39;phcoder&=
-#39; Serbinenko wrote:<br>
-<br>
-&gt; =A0 =A0 =A0 =A0 I see the standard is grub_error(). =A0Let&#39;s do it=
- for SCSI as<br>
-&gt; =A0 =A0 =A0 =A0 well.<br>
-&gt;<br>
-&gt; I don&#39;t understand what do you mean. grub_error () which don&#39;t=
- come<br>
-&gt; from previous function<br>
-<br>
-</div>You fixed some code in one place, but it&#39;s present in more than o=
-ne<br>
-place in the same function. =A0Please either do it consistently or explain<=
-br>
-why it&#39;s needed only in one place.<br>
-</blockquote><div>Yes I know, I just haven&#39;t paid=A0 enough attention. =
-Sorry for this<br></div><blockquote class=3D"gmail_quote" style=3D"border-l=
-eft: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left:=
- 1ex;">
-<br>
-Also, I see that .open functions in files under /disk use grub_error()<br>
-to communicate errors to the caller. =A0Please explain why you want to do<b=
-r>
-it differently in scsi.c.<br>
-</blockquote><div>return err is used if err is an error code recieved from =
-another function which has already called grub_error (). It&#39;s the same =
-in whole grub<br></div><blockquote class=3D"gmail_quote" style=3D"border-le=
-ft: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: =
-1ex;">
-<font color=3D"#888888"><br>
---<br>
-</font><div><div></div><div class=3D"h5">Regards,<br>
-Pavel Roskin<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>=
-Vladimir &#39;phcoder&#39; Serbinenko<br><br>Personal git repository: <a hr=
-ef=3D"http://repo.or.cz/w/grub2/phcoder.git">http://repo.or.cz/w/grub2/phco=
-der.git</a><br>
-
-
---00163662e5c6499475046cba9767--
+Carles Pina i Estany
+	http://pinux.info
 
 
