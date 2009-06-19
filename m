@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHkKu-0004Zk-CR
-	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 16:05:20 -0400
+	id 1MHli6-00024e-1s
+	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 17:33:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHkKs-0004ZD-Fe
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 16:05:18 -0400
+	id 1MHli4-00024C-Mz
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:33:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHkKo-0004YH-Ve
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 16:05:18 -0400
-Received: from [199.232.76.173] (port=41763 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHkKo-0004YE-Qd
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 16:05:14 -0400
-Received: from mailout04.t-online.de ([194.25.134.18]:51932)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MHkKo-0000rS-E2
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 16:05:14 -0400
-Received: from fwd09.aul.t-online.de by mailout04.t-online.de with smtp 
-	id 1MHkKl-0006qE-0A; Fri, 19 Jun 2009 22:05:11 +0200
-Received: from [10.3.2.2]
-	(VUjp+eZvwhadOzMbvuTHN+pVW8eIIrgEYVTv7XmyDi5spkcMfJjqTn+Lrg+Mgz6wab@[217.235.222.244])
-	by fwd09.aul.t-online.de
-	with esmtp id 1MHkKh-1rRExc0; Fri, 19 Jun 2009 22:05:07 +0200
-Message-ID: <4A3BEF72.1050005@t-online.de>
-Date: Fri, 19 Jun 2009 22:05:06 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	id 1MHli0-00020e-4P
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:33:20 -0400
+Received: from [199.232.76.173] (port=49143 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHlhz-00020F-Px
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:33:15 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:34527)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MHlhy-0005Ws-TJ
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 17:33:15 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 19 Jun 2009 17:33:13 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 6E3D934C6A
+	for <grub-devel@gnu.org>; Fri, 19 Jun 2009 17:38:56 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <4A3BEF72.1050005@t-online.de>
 References: <E1MHIC7-000500-F0@cvs.savannah.gnu.org>
-In-Reply-To: <E1MHIC7-000500-F0@cvs.savannah.gnu.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	<4A3BEF72.1050005@t-online.de>
+Content-Type: text/plain
+Date: Fri, 19 Jun 2009 17:33:11 -0400
+Message-Id: <1245447191.672.5.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-ID: VUjp+eZvwhadOzMbvuTHN+pVW8eIIrgEYVTv7XmyDi5spkcMfJjqTn+Lrg+Mgz6wab
-X-TOI-MSGID: 946a142a-018e-4d80-88a9-c93dc07b59e1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [2342] 2009-06-18  Vladimir Serbinenko  <phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,31 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jun 2009 20:05:19 -0000
+X-List-Received-Date: Fri, 19 Jun 2009 21:33:20 -0000
 
-Vladimir Serbinenko wrote:
-> 	* configure.ac: remove a leftover AC_MSG_RESULT
-> ...
-> --- trunk/grub2/configure.ac	2009-06-18 13:51:06 UTC (rev 2341)
-> +++ trunk/grub2/configure.ac	2009-06-18 14:02:23 UTC (rev 2342)
-> @@ -308,7 +308,6 @@
->  AC_SUBST(TARGET_IMG_LDSCRIPT)
->  AC_SUBST(TARGET_IMG_LDFLAGS)
->  AC_SUBST(TARGET_IMG_CFLAGS)
-> -AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
->  
->   
+On Fri, 2009-06-19 at 22:05 +0200, Christian Franke wrote:
 
-This was the AC_MSG_RESULT(...) for the
-AC_MSG_CHECKING([for option to link raw image])
-which is still present for the "$grub_cv_apple_target_cc" != "yes"  case.
+> This was the AC_MSG_RESULT(...) for the
+> AC_MSG_CHECKING([for option to link raw image])
+> which is still present for the "$grub_cv_apple_target_cc" != "yes"  case.
+> 
+> I would suggest to move the AC_MSG_CHECKING outside the 'if 
+> "$grub_cv_apple_target_cc" = "yes" ... fi' and re-add the AC_MSG_RESULT.
 
-I would suggest to move the AC_MSG_CHECKING outside the 'if 
-"$grub_cv_apple_target_cc" = "yes" ... fi' and re-add the AC_MSG_RESULT.
+Thanks for pointing it out.  Actually, the message is not needed at all.
+There is no "checking" that needs to be communicated to the user.  It
+would be appropriate if configure was running a compiler or looked for
+some tool in the PATH.  In this case, it's just shell variable
+assignments with on test for a file.
 
 -- 
 Regards,
-Christian Franke
-
+Pavel Roskin
 
 
