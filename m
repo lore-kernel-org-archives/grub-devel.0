@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MHnCc-0005u9-7j
-	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:58 -0400
+	id 1MHnHR-0004Hr-Fq
+	for mharc-grub-devel@gnu.org; Fri, 19 Jun 2009 19:13:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MHnCa-0005s9-T1
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:56 -0400
+	id 1MHnHP-0004F3-6z
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:13:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MHnCW-0005pj-FJ
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:56 -0400
-Received: from [199.232.76.173] (port=54537 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MHnCW-0005pg-9d
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:52 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55465)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <carles@pina.cat>) id 1MHnCV-0004Wj-Vq
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:52 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]
-	helo=mail.pina.cat) by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1MHnCT-0001mu-Gj
-	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:08:49 -0400
+	id 1MHnHK-00047w-4I
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:13:54 -0400
+Received: from [199.232.76.173] (port=50091 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MHnHJ-00047c-W1
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:13:50 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:39699
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1MHnHJ-0006VS-69
+	for grub-devel@gnu.org; Fri, 19 Jun 2009 19:13:49 -0400
 Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
 	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 9E5F9288F2FA1
-	for <grub-devel@gnu.org>; Sat, 20 Jun 2009 01:08:45 +0200 (CEST)
+	by mail.pina.cat (Postfix) with ESMTP id F04C6288F2FA1
+	for <grub-devel@gnu.org>; Sat, 20 Jun 2009 01:13:36 +0200 (CEST)
 Received: by pinux (Postfix, from userid 1000)
-	id AC4317D4E5; Sat, 20 Jun 2009 00:08:44 +0100 (BST)
-Date: Sat, 20 Jun 2009 00:08:44 +0100
+	id 29DF17D4E5; Sat, 20 Jun 2009 00:13:36 +0100 (BST)
+Date: Sat, 20 Jun 2009 00:13:36 +0100
 From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090619230844.GB7064@pina.cat>
+Message-ID: <20090619231336.GC7064@pina.cat>
 References: <20090616214709.GA31314@pina.cat>
 	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
-	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
+	<20090617202913.GA4085@pina.cat> <20090618133828.GA20069@thorin>
+	<d7ead6de0906180745j8349ce5idd0d5aefeb84acc8@mail.gmail.com>
+	<20090618210736.GB20132@pina.cat>
+	<d7ead6de0906191022k75e2d8b1y6c97db5561873438@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090619103747.GC19777@thorin>
+In-Reply-To: <d7ead6de0906191022k75e2d8b1y6c97db5561873438@mail.gmail.com>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,39 +49,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jun 2009 23:08:57 -0000
+X-List-Received-Date: Fri, 19 Jun 2009 23:13:55 -0000
 
 
 Hi,
 
-On Jun/19/2009, Robert Millan wrote:
-> On Thu, Jun 18, 2009 at 09:56:07PM +0100, Carles Pina i Estany wrote:
-> > > >         -Copy ca.mo to /usr/share/locale/ca/LC_MESSAGES/grub.mo 
-> > > 
-> > > Languages files should go to a subdir of $PREFIX. E.g. to
-> > > $PREFIX/langs/$LANG.mo linux directories may be inaccessible 
-> > 
-> > Now the gettext module will search in $prefix/locale/lang.mo, where lang
-> > is the variable that the user will setup in grub.cfg (e.g. ca for
-> > catalan) and $prefix is usually /boot/grub
+On Jun/19/2009, Vladimir 'phcoder' Serbinenko wrote:
+> On Thu, Jun 18, 2009 at 11:07 PM, Carles Pina i Estany <carles@pina.cat>wrote:
 > 
-> Uhm I'm not sure I agree on this one.  Sure, they may be inaccessible,
-> but only in very rare setups.  On the other hand, we _still_ need a
-> .mo in the standard directory, because some strings in grub-mkconfig
-> are critical (they generate text that populates menu entry titles).
-> So that would mean installing two .mo files.  Is it really worth the
-> hassle?
+> >
+> > Hi,
+> >
+> > On Jun/18/2009, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > > If you want I'll add compilation po to mo to build system.
+> >
+> > this would be very nice and speed up the process :-)
+> >
+> > As it's written in the TODO in grub/po, we need:
+> >
+> > -Compile all .po to .mo (msgfmt $LANG.po -o $LANG.mo) (during the make
+> > of Grub?)
+> >
+> > -Copy to /usr/share/locale/$LANG/LC_MESSAGES/grub.mo (or
+> >  /usr/local/share/locale/$LANG/LC_MESSAGES/..., so $prefix...)
+> > ((Well, now with the last changes I suggest to copy *.mo to
+> > $prefix/locale/ :-) ))
+> 
+> In my git repository you can find a possible way how to do it (branch
 
-Two things:
+Could you send the details of your git repository? (I don't have it
+handy)
 
-a) I afraid that having the .mo files in /usr/share/... makes Grub
-quite much tight to GNU/Linux. In my opinion, boot loaders should be as
-much as operating system agnostic as could be. 
+> for-carles). There is a possibility with minimal modification to copy
 
-b) grub-mkconfig needs a path to search the .mo file. This can be
-/usr/share/locale or /boot/grub/locale, it's not a big difference
+thanks :-)
 
-Regards,
+> languages to both ls /usr/local/lib/grub/<platform>/ and $prefix like it's
+> the case with modules. It still needs work because I haven't updated non
+> i386-pc scripts yet and because putting to lib/grub/platform is
+> inappropriate. But you can already get the idea Would it be ok if it will go
+> to /usr/local/share/grub and $prefix/locale ? Can you make gettext in
+> utilities to use /usr/local/share/grub/$LANG.mo
+
+As far as I remember, gettext utilities uses a shell variable to search
+for the .mo file (or to the directory where the .mo file is located). So
+yes, we could test if /usr/locale/share/grub exists and failback to
+/usr/share/locale/grub, etc.
+(I can do something like this during the weekend)
+
+> > -Make uptrans should execute:
+> > uptrans:
+> >       xgettext -k_ -LC -o - `find "$(srcdir)/" -name '*.c'` -o po/grub.pot
+> >       xgettext -k_ -Lshell -o - $(GRUBD)/* -j -o po/grub.pot
+> >
+> This will need to be adjusted to use DISTLIST
+
+I leave it to you since I'm not familiar with DISTLIST, etc.
+
+> > (first line generates the new po template from the *.c files and otehr
+> > one from the grub.d scripts)
+> >
+> > Then we have other things to do, like be sure that the scripts that
+> > generates grub.cfg are using the appropiate location of the files. For
+> > example, 10_linux.d is using $eval_gettext, and the system has the
+> > grub-gettext_lib.in that setups some paths and includes gettext.sh (this
+> > is a generic script that comes with gettext-base package).
+> >
+> > Maybe we can, now (next days) add gettext support in Grub booting time
+> > and then to the scripts?
+> >
+> Works for me
+
+ok. I think that adding Gettext to Grub is not a very BIG patch itself,
+but it touches many places (Grub itself, Scripts, building system) that
+makes difficult to prepare only one patch for everything.
 
 -- 
 Carles Pina i Estany
