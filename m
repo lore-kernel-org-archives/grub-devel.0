@@ -1,29 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIUI0-00024B-Ep
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 17:09:24 -0400
+	id 1MIUMk-00044G-Tf
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 17:14:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIUHy-00023i-Ee
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:09:22 -0400
+	id 1MIUMj-00043D-CZ
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:14:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIUHt-00023E-6m
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:09:21 -0400
-Received: from [199.232.76.173] (port=60539 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIUHs-000237-UQ
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:09:17 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:46372
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1MIUHs-0005jq-85
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:09:16 -0400
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 0196B28904CA1
-	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 23:09:14 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 3310A31A0; Sun, 21 Jun 2009 22:09:14 +0100 (BST)
-Date: Sun, 21 Jun 2009 22:09:14 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1MIUMe-0003uD-Pp
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:14:17 -0400
+Received: from [199.232.76.173] (port=53265 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIUMe-0003u1-ME
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:14:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:39090)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIUMe-0006Ul-EB
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 17:14:12 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MITJj-0004ok-5b
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 22:07:07 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MIUMb-0006nA-Uz
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 23:14:09 +0200
+Date: Sun, 21 Jun 2009 23:14:09 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090621210914.GB30440@pina.cat>
+Message-ID: <20090621211409.GA26091@thorin>
 References: <20090616214709.GA31314@pina.cat>
 	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
 	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
@@ -34,8 +35,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <1245611699.4250.19.camel@mj>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
 Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,76 +54,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 21:09:22 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 21:14:17 -0000
 
-
-Hola,
-
-On Jun/21/2009, Pavel Roskin wrote:
-> On Sun, 2009-06-21 at 20:42 +0200, Robert Millan wrote:
-> > On Sun, Jun 21, 2009 at 06:22:36PM +0100, Carles Pina i Estany wrote:
-> > > > > It's not a problem. We need two locations anyway: one where make install
-> > > > > copies them and the other one where ./grub-install copies them. Would it be
-> > > > > possible to use /usr/share/grub/locale/$LANG.mo rather than
-> > > > > /usr/share/locale/$LANG/LC_MESSAGES/grub.mo? It would make grub-install
-> > > > > easier
-> > > > 
-> > > > No, for system locales we need to use standard locations, or the userland
-> > > > gettext won't find them.
-> > > 
-> > > No, for example:
-> > 
-> > Uhm, okay.  But I'd really prefer if we could stick to the standard paths
-> > anyway :-)
+On Sun, Jun 21, 2009 at 03:14:59PM -0400, Pavel Roskin wrote:
 > 
 > Do we really need to localize the bootloader?  I think localization of
 > the tools should be sufficient.
-
-By the moment I translated this string (as an example):
-+"      Use the %C and %C keys to select which entry is highlighted.\n"
-
-+"      Press enter to boot the selected OS, 'e' to edit the\n"
-+"      commands before booting or 'c' for a command-line."
-
-I think that some users can find themselves more comfortable if this is
-in their language. So, they install some distribution in some language,
-they restart and the first screen... is in another language.
-
-Even this can be important to say that we have the GNU/Linux
-operating system 100% translated.
-
+> 
 > Even Linux kernel is not localized, and it's more likely to tell the
 > user something important than the bootloader.  Besides, how would you
-
-Kernel, under normal circumstancies, is not talking to the user during
-the booting process. Grub does.
-
 > ask the user about the preferred language at the boot time?  If anything
 > goes wrong, it's likely that the translations won't be available, and if
 > everything is fine, the user would just pick an item from the menu, and
 > the menu can be localized when it's generated.
 
-Well, we could have another approach and this is also nice:
+I agree that for the most part, it's not necessary to localize a
+bootloader.  But there's a big different between GRUB and Linux: GRUB
+provides an interactive user interface.
 
-_all_ strings that appears in a normal boot process (like the ones that
-I showed above) are part of the grub.cfg file. So, when grub.cfg file is
-generated we could have:
+I think the best would be to make a very strict selection of which
+strings are worthy of translating.  At the very least, I'd translate
+the "Use the %C and %C keys to select which entry is highlighted" type
+stuff that Carles has provided as an example.
 
-set updowntext="Use the %C and %C keys to select which entry is
-highlighted."
-set bootother="Press enter to boot the selected OS, 'e' to edit
-the\ncommands before booting or 'c' for a command-line."
+Perhaps help output in commands would also be useful.
 
-So, when we will translate the userland part translated all that the
-users will see will be translated.
-
-> As for the tools localization, we should follow the standards.
-
-I think that this is the only thing that everybody agred from the
-beginning :-)
+And of course, the user tools.  Well at least the grub-mkconfig
+strings, since they end up in the menu.
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
