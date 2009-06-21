@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MI0rU-00012t-Oh
-	for mharc-grub-devel@gnu.org; Sat, 20 Jun 2009 09:44:04 -0400
+	id 1MIKrh-0006Bw-7j
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 07:05:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MI0rR-00012a-Mc
-	for grub-devel@gnu.org; Sat, 20 Jun 2009 09:44:01 -0400
+	id 1MIKrf-0006AV-Oi
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:05:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MI0rN-0000yX-S4
-	for grub-devel@gnu.org; Sat, 20 Jun 2009 09:44:01 -0400
-Received: from [199.232.76.173] (port=38255 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MI0rN-0000yL-O9
-	for grub-devel@gnu.org; Sat, 20 Jun 2009 09:43:57 -0400
-Received: from aybabtu.com ([69.60.117.155]:53240)
+	id 1MIKrb-00069z-6j
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:05:35 -0400
+Received: from [199.232.76.173] (port=55997 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIKrb-00069w-1A
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:05:31 -0400
+Received: from aybabtu.com ([69.60.117.155]:34338)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MI0rN-0002j7-Dv
-	for grub-devel@gnu.org; Sat, 20 Jun 2009 09:43:57 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIKra-0005Sh-HA
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:05:30 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MHzoW-0007lS-8I; Sat, 20 Jun 2009 14:36:56 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MIJoh-0002wi-4o
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 11:58:27 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MI0rH-0005tg-Aw; Sat, 20 Jun 2009 15:43:51 +0200
-Date: Sat, 20 Jun 2009 15:43:51 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MIKrX-0007D7-Dy
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 13:05:27 +0200
+Date: Sun, 21 Jun 2009 13:05:27 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: Felix Zielcke <fzielcke@z-51.de>
-Message-ID: <20090620134351.GA22660@thorin>
-References: <E1MGynD-0005z5-PM@cvs.savannah.gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090621110527.GA27710@thorin>
+References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
+	<48f46e890906182308i67d33260w7e5c6ea71ab3c44c@mail.gmail.com>
+	<d7ead6de0906190453y7e5754cdm32f1931495afc56a@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <E1MGynD-0005z5-PM@cvs.savannah.gnu.org>
+In-Reply-To: <d7ead6de0906190453y7e5754cdm32f1931495afc56a@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Cc: grub-devel@gnu.org
-Subject: Re: [2338] 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
+Subject: Re: [PATCH] bless command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,87 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Jun 2009 13:44:02 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 11:05:35 -0000
 
+On Fri, Jun 19, 2009 at 01:53:18PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Fri, Jun 19, 2009 at 8:08 AM, Peter Cros <pxwpxw8@gmail.com> wrote:
+> 
+> > Hi again,
+> >
+> > Could the hfspbless patch be updated and hopefully committted to provide
+> > the hfspbless module as standard in grub2.
+> >
+>  Attached to this e-mail and on my personal git repository in branch bless
+> the rediff. I was thinking of adding ppc mac support but haven't done it yet
+> I think we can incorporate apple intel support without the ppc counterpart
+> yet. Does anyone object?
 
-Hi Felix,
+Hi!
 
-This commit looks wrong.  grub_file_open is already supposed to set
-grub_errno and grub_errmsg appropiately.
-
-Is there a specific problem you wanted to fix here?
-
-On Wed, Jun 17, 2009 at 05:19:23PM +0000, Felix Zielcke wrote:
-> Revision: 2338
->           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=2338
-> Author:   fzielcke
-> Date:     2009-06-17 17:19:23 +0000 (Wed, 17 Jun 2009)
-> Log Message:
-> -----------
-> 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
-> 
-> 	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
-> 	file can't be found.
-> 	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
-> 
-> Modified Paths:
-> --------------
->     trunk/grub2/ChangeLog
->     trunk/grub2/loader/i386/linux.c
->     trunk/grub2/loader/i386/pc/linux.c
-> 
-> Modified: trunk/grub2/ChangeLog
-> ===================================================================
-> --- trunk/grub2/ChangeLog	2009-06-17 13:47:37 UTC (rev 2337)
-> +++ trunk/grub2/ChangeLog	2009-06-17 17:19:23 UTC (rev 2338)
-> @@ -1,3 +1,9 @@
-> +2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
-> +
-> +	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
-> +	file can't be found.
-> +	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
-> +
->  2009-06-17  Vladimir Serbinenko  <phcoder@gmail.com>
->  
->  	Fix newline handling
-> 
-> Modified: trunk/grub2/loader/i386/linux.c
-> ===================================================================
-> --- trunk/grub2/loader/i386/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
-> +++ trunk/grub2/loader/i386/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
-> @@ -600,7 +600,10 @@
->  
->    file = grub_file_open (argv[0]);
->    if (! file)
-> -    goto fail;
-> +    {
-> +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-> +      goto fail;
-> +    }
->  
->    if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
->      {
-> 
-> Modified: trunk/grub2/loader/i386/pc/linux.c
-> ===================================================================
-> --- trunk/grub2/loader/i386/pc/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
-> +++ trunk/grub2/loader/i386/pc/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
-> @@ -69,7 +69,10 @@
->  
->    file = grub_file_open (argv[0]);
->    if (! file)
-> -    goto fail;
-> +    {
-> +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-> +      goto fail;
-> +    }
->  
->    if ((grub_size_t) grub_file_size (file) > grub_os_area_size)
->      {
-> 
-> 
-> 
-> 
+Please observe the usual hierrachy, i.e. ieee1275-specific stuff in a ieee1275/
+directory, same for powerpc-specific stuff, etc.
 
 -- 
 Robert Millan
