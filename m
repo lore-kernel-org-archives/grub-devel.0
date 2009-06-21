@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIVuw-0004FW-Ap
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 18:53:42 -0400
+	id 1MIVy0-0005lH-RY
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIVuu-0004FC-4V
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:53:40 -0400
+	id 1MIVxy-0005lC-TT
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIVup-0004Ez-Jx
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:53:39 -0400
-Received: from [199.232.76.173] (port=60755 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIVup-0004Ew-GN
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:53:35 -0400
-Received: from aybabtu.com ([69.60.117.155]:59684)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIVup-0005F6-0H
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:53:35 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIUrt-00056E-97
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 23:46:29 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIVum-0000dw-9I
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 00:53:32 +0200
-Date: Mon, 22 Jun 2009 00:53:32 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090621225332.GB2360@thorin>
-References: <20090621181748.GA21152@thorin>
+	id 1MIVxt-0005kz-SM
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:50 -0400
+Received: from [199.232.76.173] (port=60805 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIVxt-0005kw-Ka
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:45 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:33206)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MIVxt-0005jK-3c
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:45 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1MIVxr-0004zO-D8; Sun, 21 Jun 2009 22:56:43 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1MIVxq-0008O8-00; Sun, 21 Jun 2009 23:56:42 +0100
+Date: Sun, 21 Jun 2009 23:56:42 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: Robert Millan <rmh@aybabtu.com>
+Message-ID: <20090621225642.GZ7367@riva.ucam.org>
+References: <20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
+	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
+	<20090621210914.GB30440@pina.cat> <20090621211808.GA26117@thorin>
+	<20090621212855.GA31110@pina.cat>
+	<d7ead6de0906211503s5902d0c0o26dac422cab6d31e@mail.gmail.com>
+	<20090621223157.GA32496@pina.cat> <20090621224715.GA2360@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="PEIAKu/WMn1b1Hv9"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090621181748.GA21152@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <20090621224715.GA2360@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: [PATCH] access gdtdesc on segment 0 unconditionally (Re: [PATCH]
-	i386-qemu port)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: david.planella@ubuntu.com, The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,75 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 22:53:40 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 22:56:51 -0000
 
+On Mon, Jun 22, 2009 at 12:47:15AM +0200, Robert Millan wrote:
+> On Sun, Jun 21, 2009 at 11:31:57PM +0100, Carles Pina i Estany wrote:
+> > On Jun/22/2009, Vladimir 'phcoder' Serbinenko wrote:
+> > > On Sun, Jun 21, 2009 at 11:28 PM, Carles Pina i Estany <carles@pina.cat>wrote:
+> > > Actually I think it would be a good move to provide translations of e.g.
+> > > error strings, output and help texts even if I personally will never use
+> > > this feature. In other words I would translate the same parts as are
+> > > translated in a typical linux counterparts. But I would like to discuss
+> > > other possibilities as well.
+> > 
+> > same feelings here
+> > 
+> > Robert, I think that Ubuntu people was interested to translate Grub. Do
+> > they want to translate only the frontcover or all messages? (for
+> > example, to do something as easy as adding init=/bin/bash in one
+> > operating system entry, that users may have to do even if Grub is
+> > working...)
+> > 
+> > The patch to translate Grub (booting time) is not very big and should
+> > not add problems in terms of Grub mantainability (when it's done). 
+> 
+> I suppose input from them will be helpful.  Let's CC them.
 
---PEIAKu/WMn1b1Hv9
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Nobody's given me requirements for this yet so I don't really know for
+sure.
 
+I believe that the requirements we have for translation are mainly
+requests from OEM distributors who want to tick the boxes for
+distribution in various locales, mainly making sure that their standard
+setup displays a boot menu that's legible to each target audience. I
+would expect that the ability to translate menu text and anything else
+displayed in normal code paths (e.g. menu header text, advice on
+keystrokes for editing menu entries, etc.) is most important to us, and
+anything else is secondary.
 
-In this line of code in real_to_prot():
+I don't really care very much about translation of error messages
+myself. If your system fails to boot then there are loads of things
+other than the boot loader that might plausibly only be able to give you
+errors in English anyway.
 
-	DATA32  ADDR32  lgdt    %cs:gdtdesc
-
-GAS generates an absolute address for `gdtdesc' (not relative to segment),
-and so for the code to work %cs must be zero.  In current usage of
-real_to_prot(), %cs is always zero because we jump to 0x0:0x82xx early on.
-
-However, in other situations this is not possible.  On i386-qemu, before
-moving to i386 mode the code we're running is in the 0xf0000-0x100000
-range, which is inaccessible from segment 0.
-
-This patch changes this to access gdtdesc from segment 0 unconditionally.
+Thanks,
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---PEIAKu/WMn1b1Hv9
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="cs_in_real_to_prot.diff"
-
-2009-06-22  Robert Millan  <rmh.grub@aybabtu.com>
-
-	* kern/i386/pc/startup.S (real_to_prot): Access `gdtdesc' using
-	segment 0x0 unconditionally, because the reference generated by
-	GAS is an absolute address.
-
-Index: kern/i386/pc/startup.S
-===================================================================
---- kern/i386/pc/startup.S	(revision 2353)
-+++ kern/i386/pc/startup.S	(working copy)
-@@ -1,6 +1,6 @@
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007,2008 Free Software Foundation, Inc.
-+ *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007,2008,2009 Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -313,13 +313,9 @@
- 	cli
- 
- 	/* load the GDT register */
--#ifdef APPLE_CC
--	mov %cs, %ax
--	mov %ax, %ds
--	DATA32	ADDR32	lgdt	gdtdesc
--#else
--	DATA32	ADDR32	lgdt	%cs:gdtdesc
--#endif
-+	xorw	%ax, %ax
-+	movw	%ax, %ds
-+	DATA32	ADDR32	lgdt	%ds:gdtdesc
- 
- 	/* turn on protected mode */
- 	movl	%cr0, %eax
-
---PEIAKu/WMn1b1Hv9--
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
