@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIVy0-0005lH-RY
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:52 -0400
+	id 1MIWg3-0008VA-5q
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIVxy-0005lC-TT
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:50 -0400
+	id 1MIWg1-0008To-Be
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIVxt-0005kz-SM
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:50 -0400
-Received: from [199.232.76.173] (port=60805 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIVxt-0005kw-Ka
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:45 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:33206)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MIVxt-0005jK-3c
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 18:56:45 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1MIVxr-0004zO-D8; Sun, 21 Jun 2009 22:56:43 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1MIVxq-0008O8-00; Sun, 21 Jun 2009 23:56:42 +0100
-Date: Sun, 21 Jun 2009 23:56:42 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: Robert Millan <rmh@aybabtu.com>
-Message-ID: <20090621225642.GZ7367@riva.ucam.org>
-References: <20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
+	id 1MIWfx-0008TN-Om
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:21 -0400
+Received: from [199.232.76.173] (port=43600 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIWfx-0008TK-Lt
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:17 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:22113)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIWfx-000647-51
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:17 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 21 Jun 2009 19:42:15 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 26DEF34C6A
+	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 19:48:17 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090621210914.GB30440@pina.cat>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
+	<d7ead6de0906190342n67921dffx9f98b082f73145de@mail.gmail.com>
+	<20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
 	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
-	<20090621210914.GB30440@pina.cat> <20090621211808.GA26117@thorin>
-	<20090621212855.GA31110@pina.cat>
-	<d7ead6de0906211503s5902d0c0o26dac422cab6d31e@mail.gmail.com>
-	<20090621223157.GA32496@pina.cat> <20090621224715.GA2360@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090621224715.GA2360@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: david.planella@ubuntu.com, The development of GRUB 2 <grub-devel@gnu.org>
+	<20090621210914.GB30440@pina.cat>
+Content-Type: text/plain
+Date: Sun, 21 Jun 2009 19:42:13 -0400
+Message-Id: <1245627733.15499.5.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,51 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 22:56:51 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 23:42:21 -0000
 
-On Mon, Jun 22, 2009 at 12:47:15AM +0200, Robert Millan wrote:
-> On Sun, Jun 21, 2009 at 11:31:57PM +0100, Carles Pina i Estany wrote:
-> > On Jun/22/2009, Vladimir 'phcoder' Serbinenko wrote:
-> > > On Sun, Jun 21, 2009 at 11:28 PM, Carles Pina i Estany <carles@pina.cat>wrote:
-> > > Actually I think it would be a good move to provide translations of e.g.
-> > > error strings, output and help texts even if I personally will never use
-> > > this feature. In other words I would translate the same parts as are
-> > > translated in a typical linux counterparts. But I would like to discuss
-> > > other possibilities as well.
-> > 
-> > same feelings here
-> > 
-> > Robert, I think that Ubuntu people was interested to translate Grub. Do
-> > they want to translate only the frontcover or all messages? (for
-> > example, to do something as easy as adding init=/bin/bash in one
-> > operating system entry, that users may have to do even if Grub is
-> > working...)
-> > 
-> > The patch to translate Grub (booting time) is not very big and should
-> > not add problems in terms of Grub mantainability (when it's done). 
+On Sun, 2009-06-21 at 22:09 +0100, Carles Pina i Estany wrote:
+
+> > Do we really need to localize the bootloader?  I think localization of
+> > the tools should be sufficient.
 > 
-> I suppose input from them will be helpful.  Let's CC them.
+> By the moment I translated this string (as an example):
+> +"      Use the %C and %C keys to select which entry is highlighted.\n"
+> 
+> +"      Press enter to boot the selected OS, 'e' to edit the\n"
+> +"      commands before booting or 'c' for a command-line."
 
-Nobody's given me requirements for this yet so I don't really know for
-sure.
+Actually, Colin D Bennett posted a link to a proposal to eliminate that
+text.  That's the link to the screenshots:
 
-I believe that the requirements we have for translation are mainly
-requests from OEM distributors who want to tick the boxes for
-distribution in various locales, mainly making sure that their standard
-setup displays a boot menu that's legible to each target audience. I
-would expect that the ability to translate menu text and anything else
-displayed in normal code paths (e.g. menu header text, advice on
-keystrokes for editing menu entries, etc.) is most important to us, and
-anything else is secondary.
+http://ubuntuforums.org/showpost.php?p=7444286&postcount=24
 
-I don't really care very much about translation of error messages
-myself. If your system fails to boot then there are loads of things
-other than the boot loader that might plausibly only be able to give you
-errors in English anyway.
-
-Thanks,
+There are still words to be translated, but it's significantly less text
+and even it remains untranslated, it would not be as visible as it is
+now.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Regards,
+Pavel Roskin
 
 
