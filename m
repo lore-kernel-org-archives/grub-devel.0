@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIL3Q-00027E-23
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 07:17:44 -0400
+	id 1MIL9o-0007Lw-77
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 07:24:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIL3N-00026o-9O
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:17:41 -0400
+	id 1MIL9m-0007JZ-8w
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:24:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIL3H-00026U-Oh
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:17:39 -0400
-Received: from [199.232.76.173] (port=39335 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIL3H-00026R-ML
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:17:35 -0400
-Received: from aybabtu.com ([69.60.117.155]:53870)
+	id 1MIL9h-0007HF-O0
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:24:17 -0400
+Received: from [199.232.76.173] (port=37000 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIL9h-0007HC-Ir
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:24:13 -0400
+Received: from aybabtu.com ([69.60.117.155]:45283)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIL3H-00089c-9o
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:17:35 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIL9h-0000wD-6O
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 07:24:13 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIK0O-0002xd-0I
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:10:32 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MIK6o-00034b-3D
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:17:10 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIL3E-0007F6-8f
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 13:17:32 +0200
-Date: Sun, 21 Jun 2009 13:17:32 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MIL9e-0007HS-CO
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 13:24:10 +0200
+Date: Sun, 21 Jun 2009 13:24:10 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090621111732.GD27710@thorin>
-References: <20090616214709.GA31314@pina.cat>
-	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
-	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
-	<20090619135548.GB12537@nubol.oskuro.net>
-	<d7ead6de0906190732m5db625edv8b229518a646ac24@mail.gmail.com>
+Message-ID: <20090621112410.GE27710@thorin>
+References: <20090617112323.GZ7367@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0906190732m5db625edv8b229518a646ac24@mail.gmail.com>
+In-Reply-To: <20090617112323.GZ7367@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: Fw: gettext support
+Subject: Re: [PATCH] Support GRUB_DISABLE_LINUX_RECOVERY
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,29 +49,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 11:17:41 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 11:24:18 -0000
 
-On Fri, Jun 19, 2009 at 04:32:35PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >  - lose, and get the C locale messages
-> >  - try to set it up using the correct grub device that contains the
-> > locales.
+
+Committed, as this is small enough not to be copyright-significant.
+
+Btw, Colin please use inline attachments in the future.  It makes it
+easier to manage.
+
+On Wed, Jun 17, 2009 at 12:23:23PM +0100, Colin Watson wrote:
+> This patch fixes
+> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/190207.
 > 
-> What if partition is in btrfs?
-
-Well, now I think using $prefix/locale is not that bad.
-
-But in general, I'd like to make the point that it is OK to lose sometimes.
-Jordi proposed giving up here, and it's not bad IMO.  I think it's good to
-always keep in consideration the option of giving up and refuse to provide a
-feature or refuse to install on a f*cked up setup.
-
-Sometimes the cost of supporting something is just too high.
-
-> Why can't grub-install just copy them to $prefix/locale like it's done with
-> e.g. modules? Not only it makes it consistent with the rest but also makes
-> grub OS-independent if needed.
-
-Okay with me.
+> Index: ChangeLog
+> ===================================================================
+> --- ChangeLog	(revision 2335)
+> +++ ChangeLog	(working copy)
+> @@ -1,5 +1,10 @@
+> +2009-06-17  Colin Watson  <cjwatson@ubuntu.com>
+> +
+> +	* util/grub-mkconfig.in (GRUB_DISABLE_LINUX_RECOVERY): Export
+> +	variable.
+> +	* util/grub.d/10_linux.in: If GRUB_DISABLE_LINUX_RECOVERY is true,
+> +	don't write a menu entry for recovery mode.
+> +
+>  2009-06-17  Colin Watson  <cjwatson@ubuntu.com>
+>  
+>  	* util/elf/grub-mkimage.c (usage): Prefix each option line with two
+> Index: util/grub-mkconfig.in
+> ===================================================================
+> --- util/grub-mkconfig.in	(revision 2335)
+> +++ util/grub-mkconfig.in	(working copy)
+> @@ -173,7 +173,7 @@
+>  export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_FS GRUB_FONT_PATH GRUB_PRELOAD_MODULES
+>  
+>  # These are optional, user-defined variables.
+> -export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_GFXMODE
+> +export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_DISABLE_LINUX_RECOVERY GRUB_GFXMODE
+>  
+>  if test "x${grub_cfg}" != "x"; then
+>    rm -f ${grub_cfg}.new
+> Index: util/grub.d/10_linux.in
+> ===================================================================
+> --- util/grub.d/10_linux.in	(revision 2335)
+> +++ util/grub.d/10_linux.in	(working copy)
+> @@ -143,8 +143,10 @@
+>  
+>    linux_entry "${OS}, Linux ${version}" \
+>        "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
+> -  linux_entry "${OS}, Linux ${version} (recovery mode)" \
+> -      "single ${GRUB_CMDLINE_LINUX}"
+> +  if [ "x${GRUB_DISABLE_LINUX_RECOVERY}" != "xtrue" ]; then
+> +    linux_entry "${OS}, Linux ${version} (recovery mode)" \
+> +	"single ${GRUB_CMDLINE_LINUX}"
+> +  fi
+>  
+>    list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
+>  done
+> 
+> Thanks,
+> 
+> -- 
+> Colin Watson                                       [cjwatson@ubuntu.com]
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 -- 
 Robert Millan
