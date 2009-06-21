@@ -1,47 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIMFg-00054a-J3
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 08:34:28 -0400
+	id 1MIQ4G-0005N5-PK
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 12:38:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIMFe-00053J-G9
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 08:34:26 -0400
+	id 1MIQ4F-0005Mo-OG
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:38:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIMFa-00051Z-Ra
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 08:34:26 -0400
-Received: from [199.232.76.173] (port=36635 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIMFa-00051P-KE
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 08:34:22 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:37610)
+	id 1MIQ4A-0005Ly-PV
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:38:55 -0400
+Received: from [199.232.76.173] (port=48835 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIQ4A-0005Lv-Mm
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:38:50 -0400
+Received: from mail-bw0-f209.google.com ([209.85.218.209]:59364)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MIMFa-0005yj-3V
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 08:34:22 -0400
-Received: by bwz5 with SMTP id 5so79361bwz.42
-	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 05:34:20 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MIQ4A-00067i-5M
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 12:38:50 -0400
+Received: by bwz5 with SMTP id 5so164908bwz.42
+	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 09:38:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type;
-	bh=DQKMd+cfnrEHJunx58V/LgOCIH8PzCHULNheh/bxHe0=;
-	b=nI9+Tn8HEwsfzS468KR9K9vg32NTITz3KAdDdC2LsNUblPRcFmMJm87LdSjk+8Li6K
-	ex82185ldHRRgoWuJU/5DETlivIGAIeA2lHwjZ+D73wVpBeJdSevXw229VU5Qxio+dw/
-	ncEQ2hQETtApfkTDcyZSoMH/6XM6zNyJkWjpw=
+	bh=xb+nv1o/YRaOmgQ2qPBjclJC9ZQ5sDVFKaicShO+YoQ=;
+	b=bEcttkSLnyyzRTLQshHzIVvDkfYXGXQoCUtVUOLZseb0DJSxuJCmOpOpGkvoJaeyzZ
+	poKtypCs09hAeArkP+pm1DPMKNUra3EscTVpAhAYJpIHSRqWP2WZ4c8PS8DD2O7HIYav
+	Ha/OIKbocuump4doPCyuunwkLuetrFbG8iam8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=e8+0Qf1KwMG0oyKvm+MjA3UlhGZ9Wh5zht2rZgz+P096wSN/pj7O6/84mWK3x8mshz
-	a4kCq59j3wX2cGVjgWp/yhFMmXvae2eFxC77715bvFLnAnp7LEbRkAcaA11YXMo55MD4
-	SBS/VHv0BbcOb7J1AzMDqSQJFKUQ+QSB5i+cY=
+	b=eDba7WxCYwMMhbjU/EHoDcsgUnYQ/FB4+oJiWXHTfbyxsemjhtAwNu/FO6821U2PSI
+	w0O/1oiexmcieQSc/M3uKsNlch6X1BLGLFToWfdlNCCmAmmZDQd8LSE6n3TXu7Hv6qLP
+	dxPFmrBdf312TP90NdwfXqksLKp5Slg++N1eA=
 MIME-Version: 1.0
-Received: by 10.204.119.76 with SMTP id y12mr1062584bkq.114.1245587659933; 
-	Sun, 21 Jun 2009 05:34:19 -0700 (PDT)
-In-Reply-To: <20090621113829.GG27710@thorin>
-References: <d7ead6de0906170627w731eeda4mfc938d493da231c@mail.gmail.com>
-	<1245426366.2820.2.camel@mj> <20090621113829.GG27710@thorin>
-Date: Sun, 21 Jun 2009 14:34:19 +0200
-Message-ID: <d7ead6de0906210534v1247d071n642af043cb0fdd79@mail.gmail.com>
+Received: by 10.204.116.9 with SMTP id k9mr5122273bkq.164.1245602329165; Sun, 
+	21 Jun 2009 09:38:49 -0700 (PDT)
+In-Reply-To: <d7ead6de0906130323i2917c3bp71a43c18776cadf@mail.gmail.com>
+References: <d7ead6de0906121114q30c18f87t3bf57a7bafe62cbc@mail.gmail.com>
+	<d7ead6de0906130323i2917c3bp71a43c18776cadf@mail.gmail.com>
+Date: Sun, 21 Jun 2009 18:38:49 +0200
+Message-ID: <d7ead6de0906210938n19776150r8d0429391bc3e2f8@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e6d59ea301c8f5046cdafadc
+Content-Type: multipart/alternative; boundary=0016368e2b1d5c807e046cde64e3
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix building bug with --enable-grub-emu-usb
+Subject: Re: [PATCH] load FreeBSD ELF modules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,35 +54,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 12:34:26 -0000
+X-List-Received-Date: Sun, 21 Jun 2009 16:38:55 -0000
 
---0016e6d59ea301c8f5046cdafadc
+--0016368e2b1d5c807e046cde64e3
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
-> Anyway, given that grub-emu is a debugging/development tool, I'm not sure
-> it's that useful to export those flags to autoconf.  We could just live
-> with #ifdefs in the code IMHO.  Distributors are going to ship whatever we
-> choose as default for grub-emu anyway.
->
-Actually the problem isn't grub-emu. It's building system. This was just a
-revealer. Build system needs improvements and reorganisation. And we should
-remove this bug too because it's one of the obstacles to e.g. declare all
-the  filesystems as a variable in one place
+Committed
 
+On Sat, Jun 13, 2009 at 12:23 PM, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> wrote:
+
+> Hello
+>
+> On Fri, Jun 12, 2009 at 8:14 PM, Vladimir 'phcoder'
+> Serbinenko<phcoder@gmail.com> wrote:
+> > Hello. Unlike some other types of modules (mfsroot, splash, ..)
+> > FreeBSD relies on ELF modules being partially parsed by booter. So I
+> > added new function freebsd_module_elf specifically for loading elf
+> > modules. I also factorised freebsd_module_add_meta to do only parts
+> > common to all types of modules and moved module-specific parts to
+> > corresponding functions. I tested it only with 64-bit kernel. It works
+> > for 64-bit kernels but doesn't work for 32-bit ones. Dumps show that
+> > 32-bit loader uses quite different format. I'll investigate the issue
+> >
+> I figured 32-bit modules out. It required loading additional elements
+> like _DYNAMIC for both kernel and modules.
+> > --
+> > Regards
+> > Vladimir 'phcoder' Serbinenko
+> >
+>
+>
 >
 > --
-> Robert Millan
->
->  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->  how) you may access your data; but nobody's threatening your freedom: we
->  still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> Regards
+> Vladimir 'phcoder' Serbinenko
 >
 
 
@@ -93,49 +100,53 @@ Vladimir 'phcoder' Serbinenko
 
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
---0016e6d59ea301c8f5046cdafadc
+--0016368e2b1d5c807e046cde64e3
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
-=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
-adding-left: 1ex;"><br>
-Anyway, given that grub-emu is a debugging/development tool, I&#39;m not su=
-re<br>
-it&#39;s that useful to export those flags to autoconf. =A0We could just li=
-ve<br>
-with #ifdefs in the code IMHO. =A0Distributors are going to ship whatever w=
-e<br>
-choose as default for grub-emu anyway.<br>
-<font color=3D"#888888"></font></blockquote><div>Actually the problem isn&#=
-39;t grub-emu. It&#39;s building system. This was just a revealer. Build sy=
-stem needs improvements and reorganisation. And we should remove this bug t=
-oo because it&#39;s one of the obstacles to e.g. declare all the=A0 filesys=
-tems as a variable in one place<br>
-</div><blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb=
-(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><font color=
-=3D"#888888"><br>
+Committed<br><br><div class=3D"gmail_quote">On Sat, Jun 13, 2009 at 12:23 P=
+M, Vladimir &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"m=
+ailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span> wrote:<br><blockq=
+uote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 20=
+4); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hello<br>
+<div><div></div><div class=3D"h5"><br>
+On Fri, Jun 12, 2009 at 8:14 PM, Vladimir &#39;phcoder&#39;<br>
+Serbinenko&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt=
+; wrote:<br>
+&gt; Hello. Unlike some other types of modules (mfsroot, splash, ..)<br>
+&gt; FreeBSD relies on ELF modules being partially parsed by booter. So I<b=
+r>
+&gt; added new function freebsd_module_elf specifically for loading elf<br>
+&gt; modules. I also factorised freebsd_module_add_meta to do only parts<br=
+>
+&gt; common to all types of modules and moved module-specific parts to<br>
+&gt; corresponding functions. I tested it only with 64-bit kernel. It works=
+<br>
+&gt; for 64-bit kernels but doesn&#39;t work for 32-bit ones. Dumps show th=
+at<br>
+&gt; 32-bit loader uses quite different format. I&#39;ll investigate the is=
+sue<br>
+&gt;<br>
+</div></div>I figured 32-bit modules out. It required loading additional el=
+ements<br>
+like _DYNAMIC for both kernel and modules.<br>
+&gt; --<br>
+&gt; Regards<br>
+&gt; Vladimir &#39;phcoder&#39; Serbinenko<br>
+&gt;<br>
+<br>
+<br>
+<br>
 --<br>
-Robert Millan<br>
-<br>
- =A0The DRM opt-in fallacy: &quot;Your data belongs to us. We will decide w=
-hen (and<br>
- =A0how) you may access your data; but nobody&#39;s threatening your freedo=
-m: we<br>
- =A0still allow you to remove your data and not access it at all.&quot;<br>
-</font><div><div></div><div class=3D"h5"><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>=
-Vladimir &#39;phcoder&#39; Serbinenko<br><br>Personal git repository: <a hr=
-ef=3D"http://repo.or.cz/w/grub2/phcoder.git">http://repo.or.cz/w/grub2/phco=
-der.git</a><br>
+Regards<br>
+<font color=3D"#888888">Vladimir &#39;phcoder&#39; Serbinenko<br>
+</font></blockquote></div><br><br clear=3D"all"><br>-- <br>Regards<br>Vladi=
+mir &#39;phcoder&#39; Serbinenko<br><br>Personal git repository: <a href=3D=
+"http://repo.or.cz/w/grub2/phcoder.git">http://repo.or.cz/w/grub2/phcoder.g=
+it</a><br>
 
 
---0016e6d59ea301c8f5046cdafadc--
+--0016368e2b1d5c807e046cde64e3--
 
 
