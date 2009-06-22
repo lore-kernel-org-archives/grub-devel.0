@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIntv-0001so-JW
-	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 14:05:51 -0400
+	id 1MIoJ6-00079q-09
+	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 14:31:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIntt-0001rt-6a
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:05:49 -0400
+	id 1MIoJ4-00079h-Le
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:31:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MInto-0001pt-72
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:05:48 -0400
-Received: from [199.232.76.173] (port=41093 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIntn-0001pp-TC
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:05:43 -0400
-Received: from aybabtu.com ([69.60.117.155]:48518)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIntn-0004md-Ak
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:05:43 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MImqn-0006xV-3F
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:58:33 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIntk-0002qm-O9
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 20:05:40 +0200
-Date: Mon, 22 Jun 2009 20:05:40 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MIoIz-00079V-3t
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:31:49 -0400
+Received: from [199.232.76.173] (port=53148 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIoIy-00079S-S5
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:31:44 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:32822)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIoIy-00060Z-8P
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 14:31:44 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 22 Jun 2009 14:31:42 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 235FD34C6A
+	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 14:37:51 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090622180540.GA29372@thorin>
-References: <20090621181748.GA21152@thorin> <20090621185444.GA21590@thorin>
-	<1245611156.4250.11.camel@mj> <20090621192555.GB21827@thorin>
-	<1245636853.9864.74.camel@mj> <20090622101056.GD8969@thorin>
-	<1245687395.26471.21.camel@mj>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1245687395.26471.21.camel@mj>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] move grub_stop() (Re: [PATCH] i386-qemu port)
+In-Reply-To: <ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
+References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
+	<1245631353.9864.7.camel@mj>
+	<ca0f59980906212038y399d300dl65a984e816e6a081@mail.gmail.com>
+	<20090622094429.GB8969@thorin>
+	<ca0f59980906220326i37739672y4c5150abe830257c@mail.gmail.com>
+	<20090622105959.GI8969@thorin>
+	<ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
+Content-Type: text/plain
+Date: Mon, 22 Jun 2009 14:31:40 -0400
+Message-Id: <1245695500.1926.10.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] File access library for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,33 +51,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jun 2009 18:05:49 -0000
+X-List-Received-Date: Mon, 22 Jun 2009 18:31:51 -0000
 
-On Mon, Jun 22, 2009 at 12:16:35PM -0400, Pavel Roskin wrote:
-> On Mon, 2009-06-22 at 12:10 +0200, Robert Millan wrote:
+On Tue, 2009-06-23 at 01:37 +0800, Bean wrote:
+> Hi,
 > 
-> > My aim was to move this to C code so it can be shared between i386-qemu
-> > and i386-coreboot.  However, this code will be the same on other i386
-> > ports, but we don't yet have a generic .S file for i386 code.
-> > 
-> > How about kern/i386/misc.S ?
+> Update for this patch:
 > 
-> Fine with me.  We shouldn't switch to inferior C code just because we
-> don't have a shared .S file.
+> 1, enum_device now pass fs and uuid as well
+> 2, enum_file change parameter order, now the callback function is the
+> first, path is the second
+> 3, add parameter checking for library function
+> 4, add three function
+> 
+> file_eof - test if eof is encounter for a file
+> file_exist - test if a file exists
+> add_menu - add menu item
 
-Agreed.  I just replaced the 3 instances we had of grub_stop() with a
-single one in kern/i386/misc.S.
+The new patch introduces a warning:
 
-> Anyway, I think grub_halt() should be renamed to grub_poweroff() to be
-> more explicit about its goal.
+script/lua/grub_lib.c: In function 'grub_lua_add_menu':
+script/lua/grub_lib.c:394: warning: pointer targets in passing argument
+3 of 'luaL_checklstring' differ in signedness
+script/lua/lauxlib.h:51: note: expected 'size_t *' but argument is of
+type 'int *'
 
-Fine with me.
+Fix:
+
+diff --git a/script/lua/grub_lib.c b/script/lua/grub_lib.c
+index 8561dd0..bcff3db 100644
+--- a/script/lua/grub_lib.c
++++ b/script/lua/grub_lib.c
+@@ -388,7 +388,8 @@ grub_lua_file_exist (lua_State *state)
+ static int
+ grub_lua_add_menu (lua_State *state)
+ {   
+-  int len, n;
++  int n;
++  size_t len;
+   const char *source;
+ 
+   source = luaL_checklstring (state, 1, &len);
+
+> I also add a script osdetect.lua which can detect Windows
+> 2K/NT/XP/Vista and linux at runtime, to use it, add this in grub.cfg:
+> 
+> source osdetect.lua
+
+It didn't find Linux for me, but it found the "Other OS", which is
+actually FreeDOS.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
