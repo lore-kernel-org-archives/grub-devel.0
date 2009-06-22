@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIpXw-0002qq-2c
-	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 15:51:16 -0400
+	id 1MIpnN-0006hq-GH
+	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 16:07:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIpXt-0002oJ-Sj
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 15:51:13 -0400
+	id 1MIpnM-0006hh-IE
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 16:07:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIpXp-0002kW-9O
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 15:51:13 -0400
-Received: from [199.232.76.173] (port=43103 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIpXp-0002kN-4Q
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 15:51:09 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:8016)
+	id 1MIpnI-0006g9-0x
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 16:07:12 -0400
+Received: from [199.232.76.173] (port=47129 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIpnH-0006g6-Rw
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 16:07:07 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:44026)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIpXo-00067a-Md
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 15:51:08 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 22 Jun 2009 15:51:07 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIpnH-0000fQ-C9
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 16:07:07 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 22 Jun 2009 16:07:05 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id E081D34C6A
-	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 15:57:16 -0400 (EDT)
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id B4C8234C69
+	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 16:07:04 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090621193333.GD21827@thorin>
-References: <20090621181748.GA21152@thorin> <20090621185009.GB21495@thorin>
-	<1245611299.4250.13.camel@mj>  <20090621193333.GD21827@thorin>
+In-Reply-To: <ca0f59980906221250g6912ce6fh3cde605cffbac08d@mail.gmail.com>
+References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
+	<20090622094429.GB8969@thorin>
+	<ca0f59980906220326i37739672y4c5150abe830257c@mail.gmail.com>
+	<20090622105959.GI8969@thorin>
+	<ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
+	<1245695500.1926.10.camel@mj>
+	<ca0f59980906221149r57871fa8t42552bedcffc40f8@mail.gmail.com>
+	<1245697145.1926.11.camel@mj>
+	<ca0f59980906221215v62b5cdf9x2dfd1a95ca5abcd8@mail.gmail.com>
+	<1245698882.24040.1.camel@mj>
+	<ca0f59980906221250g6912ce6fh3cde605cffbac08d@mail.gmail.com>
 Content-Type: text/plain
-Date: Mon, 22 Jun 2009 15:51:05 -0400
-Message-Id: <1245700265.2754.4.camel@mj>
+Date: Mon, 22 Jun 2009 16:06:50 -0400
+Message-Id: <1245701210.2754.12.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: does module area require alignment? (Re: [PATCH] i386-qemu port)
+Subject: Re: [PATCH] File access library for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,38 +55,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jun 2009 19:51:14 -0000
+X-List-Received-Date: Mon, 22 Jun 2009 20:07:12 -0000
 
-On Sun, 2009-06-21 at 21:33 +0200, Robert Millan wrote:
-> On Sun, Jun 21, 2009 at 03:08:19PM -0400, Pavel Roskin wrote:
-> > On Sun, 2009-06-21 at 20:50 +0200, Robert Millan wrote:
-> > 
-> > > Does anyone know why do we align ELF targets?  When I did the coreboot port,
-> > > the ELF part was based on existing Ieee1275 code, so I guess I just mimicked
-> > > it.  Is there some issue with non-i386 CPUs or with some Ieee1275
-> > > implementations that makes this alignment a requirement?
-> > 
-> > It was a hack for PowerPC openfirmware.  I don't know why it was needed.
-> > I didn't have time and desire to debug openfirmware to find out what it
-> > wants.
-> 
-> Is the hack you're referring to GRUB_MOD_GAP, GRUB_MOD_ALIGN or both?
+On Tue, 2009-06-23 at 03:50 +0800, Bean wrote:
 
-I'm referring to GRUB_MOD_GAP.
+> strange, it's working here, what's the device list ?
 
-> Btw, I suspect GRUB_MOD_GAP might be related to the modules overlapping with
-> the BSS because of a firmware loader bug.  Is there a correlation between
-> the needed GRUB_MOD_GAP and the BSS size?
+My mistake.  I installed an unpatched GRUB.
 
-I don't see any correlation.
+The entries are created now.  However, the initrd is not picked up.  The
+old kernel (vmlinuz-2.6.30-wl.old) goes before the new one
+(vmlinuz-2.6.30-wl).  And most importantly, the syntax for the root
+command is wrong.
 
-I made 3 images with the gap of 0x4000, 0x8000 and 0xc000.  Then I added
-an uninitialized array to the kernel, 0x4000 bytes long, and made
-another 3 images with the same gap sizes.  The images with the 0x4000
-gap don't boot and the images with the gap sized 0x8000 and 0xc000 boot
-regardless of the array.
-
-That's PowerMac G3 "Blue and White".
+"root hd0,3" has not effect.  "root (hd0,3)" and "root=hd0,3" work.
+Yes, that's a bug in the root command.
 
 -- 
 Regards,
