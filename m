@@ -1,46 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIsEk-0003gU-2t
-	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 18:43:38 -0400
+	id 1MIsKp-0008F6-4v
+	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 18:49:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIsEh-0003eC-PF
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:43:35 -0400
+	id 1MIsKm-0008DB-Os
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:49:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIsEd-0003bp-BU
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:43:35 -0400
-Received: from [199.232.76.173] (port=44001 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIsEd-0003be-4s
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:43:31 -0400
-Received: from aybabtu.com ([69.60.117.155]:33378)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MIsEc-00029n-MX
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:43:30 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIrBa-0001Z1-WA
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 23:36:19 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MIsEZ-000395-Ov
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 00:43:27 +0200
-Date: Tue, 23 Jun 2009 00:43:27 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MIsKh-0008BV-VM
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:49:52 -0400
+Received: from [199.232.76.173] (port=45666 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIsKh-0008BA-Qe
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:49:47 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:30337)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIsKh-0003DG-9e
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 18:49:47 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 22 Jun 2009 18:49:45 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 6C80234C69
+	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 18:49:44 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090622224327.GB11998@thorin>
-References: <20090621181748.GA21152@thorin> <20090621225332.GB2360@thorin>
-	<1245633761.9864.34.camel@mj> <20090622095252.GC8969@thorin>
-	<1245699543.2561.1.camel@mj> <20090622205213.GB7871@thorin>
-	<20090622213232.GB10027@thorin> <1245707083.5069.2.camel@mj>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1245707083.5069.2.camel@mj>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] access gdtdesc on segment 0 unconditionally (Re:
-	[PATCH] i386-qemu port)
+In-Reply-To: <d7ead6de0906171725h19b47948w88c93c6665e1254c@mail.gmail.com>
+References: <1245275268.32616.62.camel@mj>
+	<d7ead6de0906171725h19b47948w88c93c6665e1254c@mail.gmail.com>
+Content-Type: text/plain
+Date: Mon, 22 Jun 2009 18:49:31 -0400
+Message-Id: <1245710971.6595.15.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Warning free build achieved, coreboot documentation updated
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,51 +46,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jun 2009 22:43:35 -0000
+X-List-Received-Date: Mon, 22 Jun 2009 22:49:53 -0000
 
-On Mon, Jun 22, 2009 at 05:44:43PM -0400, Pavel Roskin wrote:
-> On Mon, 2009-06-22 at 23:32 +0200, Robert Millan wrote:
-> > On Mon, Jun 22, 2009 at 10:52:13PM +0200, Robert Millan wrote:
-> > > I don't think it's possible to use relative addresses
-> > > with this particular instruction.
-> > 
-> > Uhm sorry, this was silly.  Of course you can use addresses relative to a
-> > segment in lgdt, but this doesn't change the fact that GAS always gives
-> > you absolute ones.
-> > 
-> > Also, I'm not sure if it's possible to use a 16-bit field in this instruction,
-> > it could be that the field is always 32-bit, even if it's relative to a
-> > segment.  This dump is from the i386-pc kernel.img:
-> > 
-> >     836f:       2e 67 66 0f 01 15 68    addr32 lgdtl %cs:0x8368
-> >     8376:       83 00 00 
-> > 
-> > a little-endian 0x00008368 is seen here, indicating the field is 32-bit.
-> 
-> But if I omit ADDR32, I get:
-> 
-> 0000016e <real_to_prot>:
->  16e:   fa                      cli    
->  16f:   2e 66 0f 01 16 68 01    lgdtl  %cs:0x168
->  176:   0f 20 c0                mov    %cr0,%eax
-> 
-> The address is 16-bit.
+On Thu, 2009-06-18 at 02:25 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Index: util/hostdisk.c
+> ===================================================================
+> --- util/hostdisk.c    (revision 2340)
+> +++ util/hostdisk.c    (working copy)
+> @@ -344,7 +344,7 @@
+>  #else /* ! __linux__ */
+>  #if defined (__FreeBSD__) || defined(__FreeBSD_kernel__)
+>    int sysctl_flags, sysctl_oldflags;
+> -  const size_t sysctl_size = sizeof (sysctl_flags);
+> +  size_t sysctl_size = sizeof (sysctl_flags);
+>  
+>    if (sysctlbyname ("kern.geom.debugflags", &sysctl_oldflags,
+> &sysctl_size, NULL, 0))
 
-If I omit ADDR32 on i386-pc, I get:
+We use sysctl_size twice after that call.  If it's not constant, chances
+are that it has changed.  Shouldn't we revert to the original value, or
+should we use the returned value in the subsequent calls?
 
-    836f:       2e 66 0f 01 16 68 83    lgdtl  %cs:-0x7c98
+I've seen that warning and I considered that patch, but I didn't have a
+chance to check the correctness of the change.  Just silencing the
+warning is not good.  We should actually make sure that the problem is
+fixed.
 
-"-0x7c98" being the signed version of 0x8368, which is also 16-bit.  What is
-really odd is that you got 0x168 which is an offset to 0x8200, when in fact
-%cs is 0, so I don't think your binary would work (did you test it?).
+>      {
+> @@ -833,6 +833,7 @@
+>  #endif
+>  }
+>  
+> +#if defined(__linux__) || defined(__CYGWIN__)
+>  static int
+>  device_is_wholedisk (const char *os_dev)
+>  {
+> @@ -842,6 +843,7 @@
+>      return 1;
+>    return 0;
+>  }
+> +#endif
 
-Btw my binutils version is 2.18.0.20080103.
+That's good.
+ 
+>  static int
+>  find_system_device (const char *os_dev)
+> @@ -1045,7 +1047,7 @@
+>  
+>      if (strncmp ("/dev/", os_dev, 5) == 0)
+>        {
+> -        char *p, *q;
+> +        const char *p, *q;
+>          long int n;
+>  
+>          for (p = os_dev + 5; *p; ++p)
+> @@ -1055,7 +1057,7 @@
+>                if (p)
+>                  {
+>                    p++;
+> -                  n = strtol (p, &q, 10);
+> +                  n = strtol (p, (char **) &q, 10);
+
+Casts to remove "const" look like hacks to me.  Again, it's better to
+keep a warning that to have such code.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
