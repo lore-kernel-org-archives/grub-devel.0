@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIWg3-0008VA-5q
-	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:23 -0400
+	id 1MIXcT-00008G-7r
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2009 20:42:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIWg1-0008To-Be
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:21 -0400
+	id 1MIXcR-000066-0X
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 20:42:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIWfx-0008TN-Om
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:21 -0400
-Received: from [199.232.76.173] (port=43600 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIWfx-0008TK-Lt
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:17 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:22113)
+	id 1MIXcM-00005e-0f
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 20:42:42 -0400
+Received: from [199.232.76.173] (port=54771 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIXcL-00005b-SP
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 20:42:37 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:51206)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIWfx-000647-51
-	for grub-devel@gnu.org; Sun, 21 Jun 2009 19:42:17 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIXcK-0006xS-Im
+	for grub-devel@gnu.org; Sun, 21 Jun 2009 20:42:36 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 21 Jun 2009 19:42:15 -0400
+	by c60.cesmail.net with ESMTP; 21 Jun 2009 20:42:34 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 26DEF34C6A
-	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 19:48:17 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 2966334C6A
+	for <grub-devel@gnu.org>; Sun, 21 Jun 2009 20:48:37 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090621210914.GB30440@pina.cat>
-References: <20090616214709.GA31314@pina.cat>
-	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
-	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
-	<d7ead6de0906190342n67921dffx9f98b082f73145de@mail.gmail.com>
-	<20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
-	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
-	<20090621210914.GB30440@pina.cat>
+In-Reply-To: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
+References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
 Content-Type: text/plain
-Date: Sun, 21 Jun 2009 19:42:13 -0400
-Message-Id: <1245627733.15499.5.camel@mj>
+Date: Sun, 21 Jun 2009 20:42:33 -0400
+Message-Id: <1245631353.9864.7.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Fw: gettext support
+Subject: Re: [PATCH] File access library for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,27 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jun 2009 23:42:21 -0000
+X-List-Received-Date: Mon, 22 Jun 2009 00:42:43 -0000
 
-On Sun, 2009-06-21 at 22:09 +0100, Carles Pina i Estany wrote:
+On Sun, 2009-06-21 at 19:33 +0800, Bean wrote:
 
-> > Do we really need to localize the bootloader?  I think localization of
-> > the tools should be sufficient.
-> 
-> By the moment I translated this string (as an example):
-> +"      Use the %C and %C keys to select which entry is highlighted.\n"
-> 
-> +"      Press enter to boot the selected OS, 'e' to edit the\n"
-> +"      commands before booting or 'c' for a command-line."
+> I've added a few function in the lua grub library to access files:
+...
+> I also enable the string library from lua.
 
-Actually, Colin D Bennett posted a link to a proposal to eliminate that
-text.  That's the link to the screenshots:
+The patch doesn't introduce any compiler warnings, and that's good.
 
-http://ubuntuforums.org/showpost.php?p=7444286&postcount=24
+It makes lua.mod bigger by about 10%, but it's very little compared to
+the added functionality.
 
-There are still words to be translated, but it's significantly less text
-and even it remains untranslated, it would not be as visible as it is
-now.
+Please don't add trailing whitespace.  STGit detects it in two places.
+
+There are several cases of missing spaces before parentheses.
+
+We probably need NESTED_FUNC_ATTR in the dir definition in struct
+grub_fs, as it takes two arguments.  But is a separate issue.
+
+I'm feeling uneasy about having a parser in GRUB that is not used by
+default, but it's not related to the quality of the patch.
 
 -- 
 Regards,
