@@ -1,43 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIrL2-0006nw-Cw
-	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 17:46:04 -0400
+	id 1MIrNd-0008A3-6x
+	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIrL0-0006nh-WC
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:46:03 -0400
+	id 1MIrNb-00089B-8Y
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIrKw-0006lF-Nz
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:46:02 -0400
-Received: from [199.232.76.173] (port=48131 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIrKw-0006lC-Jj
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:45:58 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:56841)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIrKw-0005do-0n
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:45:58 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 22 Jun 2009 17:45:56 -0400
+	id 1MIrNW-00087q-Tx
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:42 -0400
+Received: from [199.232.76.173] (port=56744 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MIrNW-00087n-NC
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:38 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:27512)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIrNW-0006ea-85
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:38 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1MIrNV-0004m1-CN
+	for grub-devel@gnu.org; Mon, 22 Jun 2009 17:48:37 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 22 Jun 2009 17:48:22 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 9BD2434C6A
-	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 17:52:06 -0400 (EDT)
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id EB8CB34C69
+	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 17:48:21 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090622212242.GA10027@thorin>
-References: <20090621181748.GA21152@thorin> <20090621185009.GB21495@thorin>
-	<1245611299.4250.13.camel@mj> <20090621193333.GD21827@thorin>
-	<20090622123135.GA29332@thorin> <1245699797.2561.4.camel@mj>
-	<20090622204111.GA7871@thorin> <1245703903.9815.18.camel@mj>
-	<20090622212242.GA10027@thorin>
+In-Reply-To: <4A3C89ED.9020000@t-online.de>
+References: <E1MHIC7-000500-F0@cvs.savannah.gnu.org>
+	<4A3BEF72.1050005@t-online.de> <1245447191.672.5.camel@mj>
+	<4A3C89ED.9020000@t-online.de>
 Content-Type: text/plain
-Date: Mon, 22 Jun 2009 17:45:54 -0400
-Message-Id: <1245707154.5069.3.camel@mj>
+Date: Mon, 22 Jun 2009 17:48:20 -0400
+Message-Id: <1245707300.5069.4.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] define GRUB_MOD_ALIGN to 0 on non-ieee1275 (Re: does
- module area require alignment? (Re: [PATCH] i386-qemu port))
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [2342] 2009-06-18  Vladimir Serbinenko  <phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,20 +53,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jun 2009 21:46:03 -0000
+X-List-Received-Date: Mon, 22 Jun 2009 21:48:43 -0000
 
-On Mon, 2009-06-22 at 23:22 +0200, Robert Millan wrote:
-> On Mon, Jun 22, 2009 at 04:51:43PM -0400, Pavel Roskin wrote:
-> > 
-> > You may want to use 4 byte alignment too.  It's a good thing to align
-> > 32-bit addresses in the ELF headers.
+On Sat, 2009-06-20 at 09:04 +0200, Christian Franke wrote:
+
+> I would prefer an output here even if the test done isn't a 'real' 
+> configure check. Would also make sense when we later apply your
+> 'Use common linker script for all i386-pc systems' suggestion.
 > 
-> Ok, but we aren't doing it on i386-pc, and this never caused trouble.  The
-> ELF headers in our modules are only loaded by GRUB itself, and if our
-> loader can cope with unaligned addresses, why bother trying to align
-> them?
+> But if you want to remove this messages it is also fine with me.
+> 
+> Same would then possibly also apply to the
+> AC_MSG_CHECKING([for command to convert module to ELF format])
+> a few lines below.
 
-Maybe to speed up things.  But I don't really care.
+At least it doesn't produce a long line starting with a dash that looks
+out of place.
 
 -- 
 Regards,
