@@ -1,51 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJ3s6-0006zh-5z
-	for mharc-grub-devel@gnu.org; Tue, 23 Jun 2009 07:09:02 -0400
+	id 1MJ4L9-0003VV-7u
+	for mharc-grub-devel@gnu.org; Tue, 23 Jun 2009 07:39:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJ3s2-0006wX-RI
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:08:58 -0400
+	id 1MJ4L5-0003RN-Bg
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:38:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJ3s0-0006ue-2g
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:08:57 -0400
-Received: from [199.232.76.173] (port=46240 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJ3rz-0006uO-Gs
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:08:55 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:55957)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <florian.idelberger@gmail.com>) id 1MJ3rz-0006BU-1r
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:08:55 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so118569fgb.7
-	for <grub-devel@gnu.org>; Tue, 23 Jun 2009 04:08:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=bto2HUtcuF2f+zfd/7mDaCuZqlSCn6pJX94KN61rtw8=;
-	b=nqsseKl9mJQ1xhUPRjDwsAjgz8eYOIgUhoPoaSbRWIkgAk+jzN3HpHa839+Gk0Asyk
-	XZ8jy8qe8uI2UVlTF6jjEOJFLCtD1Y75Kn+7n0rElcGJnNuguPDwShG39y+Ba5KNCq3Q
-	+gzgSVHlwoaTX6wVfVIJXntcGFtrRGdHPpjn8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=mJFduZ5LplAlephZtOrDNzsGVr+TmA/XOqA2Z048TgmtmHkK/gA4xHnEZpLrFFU0jB
-	4LAe0TZ3TRQ5zu7786CULMSJhC3fRWAO2bNhgMWqhiNveJvu/Ox8iSyWU127rqoWv9oe
-	4pywRF8+AJYhZDNs9reSNdj+4MB7uUlhH/tXM=
-MIME-Version: 1.0
-Sender: florian.idelberger@gmail.com
-Received: by 10.86.92.9 with SMTP id p9mr8885fgb.15.1245755332007; Tue, 23 Jun 
-	2009 04:08:52 -0700 (PDT)
-In-Reply-To: <4A409A6F.109@ed.ac.uk>
-References: <4A409A6F.109@ed.ac.uk>
-Date: Tue, 23 Jun 2009 13:08:51 +0200
-X-Google-Sender-Auth: bdb809beb36cd965
-Message-ID: <acc911d90906230408r609e798fk2745df749076d97d@mail.gmail.com>
-From: step21 <flo@terrorpop.de>
+	id 1MJ4L0-0003Pu-Cd
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:38:58 -0400
+Received: from [199.232.76.173] (port=36245 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJ4Kz-0003Pa-HG
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:38:54 -0400
+Received: from aybabtu.com ([69.60.117.155]:37520)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MJ4Kz-0006dn-6W
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 07:38:53 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MJ3Hu-0005kk-Ml
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 12:31:39 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MJ4Kw-0006Kz-Ea
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 13:38:50 +0200
+Date: Tue, 23 Jun 2009 13:38:50 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Compile success on Mac iMac8,1 10.5.7 Xcode 3.1.3
+Message-ID: <20090623113850.GB24028@thorin>
+References: <20090621181748.GA21152@thorin> <20090622230751.GD11998@thorin>
+	<1245720581.30815.11.camel@mj>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1245720581.30815.11.camel@mj>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: clean patch for i386-qemu port (Re: [PATCH] i386-qemu port)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,48 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Jun 2009 11:09:00 -0000
+X-List-Received-Date: Tue, 23 Jun 2009 11:39:00 -0000
 
-not as far as I know. objconv is specifically needed for conversion,
-and it was noted in the apple gcc patch that it needs objconv (to work
-at all) so no surprise there. good that it works for you though.
+On Mon, Jun 22, 2009 at 09:29:41PM -0400, Pavel Roskin wrote:
+> On Tue, 2009-06-23 at 01:07 +0200, Robert Millan wrote:
+> > This is my first "clean" (kludge-free) patch for the i386-qemu port.  It
+> > doesn't depend on any other patch;  I send it for some final review before
+> > checking it in.
+> 
+> In some cases, "2" appears on the command line.  Perhaps the initial
+> keyboard state is not cleared.
 
-On Tue, Jun 23, 2009 at 11:03 AM, James Jarvis<James.Jarvis@ed.ac.uk> wrote:
-> Hope this is useful as a test case:
->
-> Sucessful build of grub2 on Apple Mac OS X
->
-> Grub version: SVN 2364
-> Model: Imac 8,1
-> OS: Mac OS X 10.5.7
-> Boot ROM Version: IM81.00C1.B00
-> Xcode: 3.1.3
-> Target: efi, 64 bit version
->
-> Resulting efi grub works to boot MacOSX
->
-> Caveat: configure gave warning about objconv. Needed to download and compile
-> objconv from http://www.agner.org/optimize/ (use g++ line in README and
-> install reulting objconv to /usr/bin). Is there an Apple equivalent of
-> objconv???
->
-> James
->
->
->
->
->
->
-> --
-> The University of Edinburgh is a charitable body, registered in
-> Scotland, with registration number SC005336.
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I can't reproduce this, but we can flush the keyboard on startup.  Do you mind
+if we discuss this after base qemu support is merged?
+
+> If I use all modules, the image is too big:
+> grub-mkimage: error: Core image is too big (0xa8200 > 0xa0000)
+
+Strange, with all modules I get 0x88200.  Anyway, GRUB_MEMORY_MACHINE_UPPER
+can be increased up to GRUB_BOOT_MACHINE_LINK_ADDR, this was just copied
+from the coreboot port.
+
+With GRUB_BOOT_MACHINE_LINK_ADDR (0xffe00) you should be able to fit all
+of GRUB in.
+
+Increasing it further would involve either compression or breaking the
+0x100000 barrier (imposed by the Linux loader).  I think compression for
+qemu is just silly, but fixing the Linux loader is not trivial (Vladimir's
+memory management proposal could help on this).
+
+> If I exclude lua.mod, I can build the image, but it fails in qemu with
+> the message "no module name found".  Removing udf.mod helps.  Likewise,
+> removing several other modules helps.  I believe memory is corrupted if
+> there are too many modules.
+
+I get memory corruption too.  I'll have a look.
+
+> And it appears on the new line every time a key is pressed.  I believe
+> grub_exit() should call grub_halt() for i386-coreboot and i386-qemu.
+
+Is grub_halt() really what we want?  grub_exit() callers expect that the
+user doesn't lose access to the machine when this function is invoked.
+
+How about grub_reboot() instead?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
