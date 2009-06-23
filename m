@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MIvAo-0005Fo-AK
-	for mharc-grub-devel@gnu.org; Mon, 22 Jun 2009 21:51:46 -0400
+	id 1MJ1ve-0000er-HU
+	for mharc-grub-devel@gnu.org; Tue, 23 Jun 2009 05:04:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MIvAm-0005Ff-AH
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 21:51:44 -0400
+	id 1MJ1vb-0000dp-Jv
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 05:04:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MIvAh-0005F6-4m
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 21:51:43 -0400
-Received: from [199.232.76.173] (port=53984 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MIvAh-0005F3-17
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 21:51:39 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:13368)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MIvAg-0004Y5-Gd
-	for grub-devel@gnu.org; Mon, 22 Jun 2009 21:51:38 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 22 Jun 2009 21:51:37 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id A251C34C6A
-	for <grub-devel@gnu.org>; Mon, 22 Jun 2009 21:57:48 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MJ1vX-0000cI-VQ
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 05:04:31 -0400
+Received: from [199.232.76.173] (port=49794 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJ1vX-0000cA-HW
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 05:04:27 -0400
+Received: from treacle.ucs.ed.ac.uk ([129.215.16.102]:37679)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <James.Jarvis@ed.ac.uk>) id 1MJ1vW-0007HI-Qe
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 05:04:27 -0400
+Received: from lmtp1.ucs.ed.ac.uk (lmtp1.ucs.ed.ac.uk [129.215.149.64])
+	by treacle.ucs.ed.ac.uk (8.13.8/8.13.4) with ESMTP id n5N93n6N015938
+	for <grub-devel@gnu.org>; Tue, 23 Jun 2009 10:03:54 +0100 (BST)
+Received: from emperor.ucs.ed.ac.uk (emperor.ucs.ed.ac.uk [194.81.249.143])
+	by lmtp1.ucs.ed.ac.uk (8.13.8/8.13.7) with ESMTP id n5N93hUS006783
+	for <grub-devel@gnu.org>; Tue, 23 Jun 2009 10:03:48 +0100 (BST)
+Message-ID: <4A409A6F.109@ed.ac.uk>
+Date: Tue, 23 Jun 2009 10:03:43 +0100
+From: James Jarvis <James.Jarvis@ed.ac.uk>
+User-Agent: Thunderbird 2.0.0.19 (X11/20090107)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090622234859.GA16795@thorin>
-References: <20090622234859.GA16795@thorin>
-Content-Type: text/plain
-Date: Mon, 22 Jun 2009 21:51:35 -0400
-Message-Id: <1245721895.809.18.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] search -d|--disk
+X-Edinburgh-Scanned: at treacle.ucs.ed.ac.uk
+	with MIMEDefang 2.60, Sophie, Sophos Anti-Virus, Clam AntiVirus
+X-Scanned-By: MIMEDefang 2.60 on 129.215.16.102
+X-Scanned-By: MIMEDefang 2.52 on 129.215.149.64
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Compile success on Mac iMac8,1 10.5.7 Xcode 3.1.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,37 +47,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Jun 2009 01:51:44 -0000
+X-List-Received-Date: Tue, 23 Jun 2009 09:04:31 -0000
 
-On Tue, 2009-06-23 at 01:48 +0200, Robert Millan wrote:
+Hope this is useful as a test case:
 
-> This patch adds an option to the search command to restrict the search of
-> a file to a given disk.  It will then probe for the file in each of its
-> partitions, but not in other disks.
+Sucessful build of grub2 on Apple Mac OS X
 
-First of all, it would be great is all proposals to add more code come
-with a possible use case.  We are approaching the point when grub with
-all modules would become too big to some boot partitions.
+Grub version: SVN 2364
+Model: Imac 8,1
+OS: Mac OS X 10.5.7
+Boot ROM Version: IM81.00C1.B00
+Xcode: 3.1.3
+Target: efi, 64 bit version
 
-"VAR" should be "DISK".
+Resulting efi grub works to boot MacOSX
 
-"in this disk" should be "on this disk" (disclaimer: English is not my
-native language).
+Caveat: configure gave warning about objconv. Needed to download and 
+compile objconv from http://www.agner.org/optimize/ (use g++ line in 
+README and install reulting objconv to /usr/bin). Is there an Apple 
+equivalent of objconv???
 
-"and its partitions" seems excessive to me.  If the disk has partitions,
-of course that where we would look.
+James
 
-The implementation is not working:
 
-sh:grub> search -d foo -l /
- hd0,3
 
-I hope that it would be possible to specify a partition for the disk, so
-that we easily can look e.g. for a partition with label "/" on a disk
-with a partition containing "/boot/grub/grub.cfg".
+
+
 
 -- 
-Regards,
-Pavel Roskin
+The University of Edinburgh is a charitable body, registered in
+Scotland, with registration number SC005336.
+
 
 
