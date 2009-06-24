@@ -1,44 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJGqw-0007iv-VK
-	for mharc-grub-devel@gnu.org; Tue, 23 Jun 2009 21:00:42 -0400
+	id 1MJIr0-0005Jn-Bz
+	for mharc-grub-devel@gnu.org; Tue, 23 Jun 2009 23:08:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJGqv-0007iq-LB
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 21:00:41 -0400
+	id 1MJIqy-0005Je-8H
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 23:08:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJGqq-0007fd-8n
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 21:00:40 -0400
-Received: from [199.232.76.173] (port=56985 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJGqq-0007fa-3u
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 21:00:36 -0400
-Received: from aybabtu.com ([69.60.117.155]:56735)
+	id 1MJIqt-0005J5-JB
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 23:08:51 -0400
+Received: from [199.232.76.173] (port=51708 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJIqt-0005J2-EX
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 23:08:47 -0400
+Received: from main.gmane.org ([80.91.229.2]:46316 helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MJGqp-0000rD-Me
-	for grub-devel@gnu.org; Tue, 23 Jun 2009 21:00:35 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MJFnh-00084D-Ix
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 01:53:17 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MJGqm-000521-6v
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 03:00:32 +0200
-Date: Wed, 24 Jun 2009 03:00:32 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090624010032.GA19305@thorin>
-References: <20090621181748.GA21152@thorin> <20090622230751.GD11998@thorin>
-	<1245720581.30815.11.camel@mj> <20090623113850.GB24028@thorin>
-	<20090623121325.GA3130@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090623121325.GA3130@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: clean patch for i386-qemu port (Re: [PATCH] i386-qemu port)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MJIqs-0000Ne-S0
+	for grub-devel@gnu.org; Tue, 23 Jun 2009 23:08:47 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1MJIqo-0003Op-8l
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 03:08:42 +0000
+Received: from ppp121-45-196-62.lns10.adl2.internode.on.net ([121.45.196.62])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 03:08:42 +0000
+Received: from arthur.marsh by ppp121-45-196-62.lns10.adl2.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 03:08:42 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Wed, 24 Jun 2009 12:33:52 +0930
+Message-ID: <tlh8h6-i1j.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+References: <20090622234859.GA16795@thorin>
+	<1245721895.809.18.camel@mj>	<20090623115027.GC24028@thorin>
+	<1245791842.3204.8.camel@mj> <20090623215507.GA10614@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp121-45-196-62.lns10.adl2.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.19 (X11/20090103)
+In-Reply-To: <20090623215507.GA10614@thorin>
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] search -d|--disk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +56,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Jun 2009 01:00:42 -0000
+X-List-Received-Date: Wed, 24 Jun 2009 03:08:52 -0000
 
+Robert Millan wrote, on 24/06/09 07:25:
+> On Tue, Jun 23, 2009 at 05:17:22PM -0400, Pavel Roskin wrote:
+>>> QEMU has a feature in which you can specify the boot drive from command
+>>> line (-boot parameter).  After i386-qemu port is merged, I plan to add
+>>> some code to read this from CMOS and export it to some variable.
+>>>
+>>> When on GRUB, it is up to the user to decide what "boot this drive" means.
+>>> An interesting option is to search for a specific file in the disk we're told,
+>>> and then act upon it (e.g. configfile /grub.cfg, multiboot /grub.elf,
+>>> linux /vmlinuz, whatever).
+>> I think the convention is to load the first sector of the disk.
+> 
+> That's the BIOS convention, which is useful when there's a BIOS.  Otherwise
+> there isn't much you can do with 512 bytes of code.
+> 
+>> Maybe we could pass
+>> environment variables using some qemu facility.
+> 
+> Yes, qemu exports -boot parameter to CMOS, just like memory size.  GRUB can
+> read it from there.
+> 
+>>> I implemented it only for files.  It's trivial to do it for labels/uuids
+>>> too, but it's annoying because doing so results in code duplication.
+>> Yes, it's annoying, but partial implementations are annoying to the end users.
+>>
+>> Perhaps it should be possible to implement disk filtering using the
+>> mechanism used to skip floppies.
+> 
+> I'll see what I can do.
+> 
 
-Another solution is to just leave the modules where they are (I/O map at
-top of memory), and load them directly from that location.  This allows
-us to put the kernel in low memory without size problems.
+Please cc: me when this patch is merged - I'd like to get to the bottom 
+of why:
 
-However, our module loader assumes the memory that contains the ELFs is
-writable (for example, grub_dl_resolve_symbols() modifies sym->st_value).
+search --no-floppy --fs-uuid --set bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
 
-A possible solution to this could be to make grub_dl_load_core() create a
-copy of the module and work on the copy.  This could even be ifdef'ed,
-but I doubt the performance hit would be significant.
+fails. (See https://savannah.gnu.org/bugs/?26834 )
 
-Another possibility could be to copy them into the heap in
-grub_arch_modules_addr(), but this forces us to leak the memory that
-contains them.
+Being able to only search the correct disk (and produce meaningful 
+debugging output) would help find the source of this problem which 
+prevents automatic booting with GRUB2.
 
-Or grub_arch_modules_addr() could copy them to 0x100000, but then we'd
-have the beginning of the heap as limit.
+Regards,
 
--- 
-Robert Millan
+Arthur.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
