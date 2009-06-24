@@ -1,43 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJODb-0008MZ-W8
-	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:36 -0400
+	id 1MJObf-0000Tb-S7
+	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 05:17:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJODZ-0008L1-BL
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:33 -0400
+	id 1MJObc-0000SI-D0
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 05:17:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJODU-0008JU-At
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:32 -0400
-Received: from [199.232.76.173] (port=37160 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJODU-0008JP-7D
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:28 -0400
-Received: from mail-px0-f176.google.com ([209.85.216.176]:58358)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MJODT-00080H-Ho
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:27 -0400
-Received: by pxi6 with SMTP id 6so549614pxi.14
-	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 01:52:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=5zNrN4sDZYUEG5uE+LPTpFAv1sXHsYK8TxRrtBY/TgU=;
-	b=Hn4Ku/h116Rp5lCgo82HmnMIoJJLKuBM/vT1K0MJZOon/SFec8rmKrp/L9b7W1OnSi
-	pBtqqjSVlWNhhc7XonX73ZCjlXwo+qHSQuTCPwH9EQamv54IlRAAHn4sVwQ9SNb/ICAg
-	8+pROOG4biHUBxqlBssx31gUEwT+F+d1UxyQE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=ImRW3MF1Zzj0lPKDz/Kacbm+TrYsRgfPd8bhdUZJm8jkyP5H0pQXCcQub5K5+tKr26
-	QTx72R0ln96D37ygwPx2UKMKTxePlBrv7IvcudAjCgOwd1cu8tR9TxGr0VJEat8JNIon
-	xgPhRSFYaeEQxbrZdoZbqdafpyW7p9xeB4EyU=
-MIME-Version: 1.0
-Received: by 10.114.37.1 with SMTP id k1mr1676967wak.28.1245833546154; Wed, 24 
-	Jun 2009 01:52:26 -0700 (PDT)
-Date: Wed, 24 Jun 2009 16:52:26 +0800
-Message-ID: <ca0f59980906240152h161ee8e7y49f0745715e6ff7b@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1MJObX-0000QY-CQ
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 05:17:23 -0400
+Received: from [199.232.76.173] (port=51775 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJObX-0000QU-5D
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 05:17:19 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:48242)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1MJObV-00049J-Qd
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 05:17:19 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 45F14A0A4D3B
+	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 11:17:11 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id HGK91kNU42sO for <grub-devel@gnu.org>;
+	Wed, 24 Jun 2009 11:17:11 +0200 (CEST)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id DD979A06D9F5
+	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 11:17:10 +0200 (CEST)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 9DE9A3AE52D; Wed, 24 Jun 2009 11:17:05 +0200 (CEST)
+Date: Wed, 24 Jun 2009 11:17:05 +0200
+From: Jordi Mallach <jordi@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00163646c506f7c4f9046d14397a
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Support splitting SOURCE in multiple rmk files
+Message-ID: <20090624091704.GB31126@nubol.oskuro.net>
+References: <20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
+	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
+	<20090621210914.GB30440@pina.cat> <20090621211808.GA26117@thorin>
+	<20090622190318.GA24608@nubol.oskuro.net>
+	<1245699737.5522.10.camel@accesodirecto.casa>
+	<20090623100545.GB26846@nubol.oskuro.net>
+	<1245753939.4663.13.camel@accesodirecto.casa>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <1245753939.4663.13.camel@accesodirecto.casa>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.29-2-686 i686)
+User-Agent: Mutt/1.5.19 (2009-01-05)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,117 +61,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Jun 2009 08:52:33 -0000
+X-List-Received-Date: Wed, 24 Jun 2009 09:17:24 -0000
 
---00163646c506f7c4f9046d14397a
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Tue, Jun 23, 2009 at 12:45:39PM +0200, Javier Mart=EDn wrote:
+> Why not? A msgid does not necessarily mean a \n, you can printf("%s %s"=
+,
+> _("first"), _("second")) just OK without an intervening line break. In
+> this particular case the gettext "directives" [0] don't tell us either
+> to merge or split: the two sentences are related, yes, but are perfectl=
+y
+> translatable on their own as their particular meaning does not depend o=
+n
+> one another. I guess it's a design decision.
 
-Hi,
+What I was trying to say is that in this case, that the two strings are
+both part of a full paragraph, and it's better to have them in a single
+msgid if possible. Splitting them can cause its own problems for some
+languages, if the translated text is just slightly longer than the origin=
+al.
 
-In the current build system, all source files to build an executable
-must reside in a single rmk file, this makes it difficult to break
-down the build system in more logical blocks. This patch fixes this by
-utilizing some tricks of GNU make.
+> > Well, s/Utilize/Utilice/
+> > s/Enter/Intro/
+> >=20
+> >  ;)
+> Heh... This is cruel and unusual punishment, I'm in exams (rocket
+> science, literally) and too stressed to be able to use my own native
+> language properly. Nevertheless, if you want to be a purist, you might
+> want to s/Enter/Entrar/ or even s/Enter/Retorno de carro/. ;P
 
-First, you can specify the dependence of target in multiple lines, for example:
+Didn't intend to sound as a punishment ;)
 
-aa: aa.o
-aa: bb.o
+Getting a bit offtopic, but I think Enter is one key, Return is another,
+so Retorno would be the translation for Return.
 
-$^ represent all dependence, so
+Good luck with your exams!
 
-aa: aa.o
-  gcc -oaa $^
-
-aa: bb.o
-
-is the same as
-aa: aa.o bb.o
-  gcc -oaa aa.o bb.o
-
-
-Second, you can use ifdef so that only the first occurrence would
-define a rule, for example:
-
-ifdef aa_DEFINED
-aa: aa.o
-else
-aa: aa.o
-  gcc -oaa $^
-aa_DEFINED=1
-endif
-
-ifdef aa_DEFINED
-aa: bb.o
-else
-aa: bb.o
-  gcc -oaa $^
-aa_DEFINED=1
-endif
-
-Then, this two blocks can be placed in different makefile, in any order.
-
-Third, there could be other dependence file that would cause problem
-with gcc, but we can filter them out by replacing $^ with $(filter
-%o,$^).
-
-I've post the patch file for genmk.rb, it only changes the rules for
-*_UTILITIES, but this applies to other targets as well.
-
-This is an example to show how to move source file resolve.c of
-grub_mkelfimage from common.rmk to i386.rmk.
-
-diff --git a/conf/common.rmk b/conf/common.rmk
-index dc78df9..3402faf 100644
---- a/conf/common.rmk
-+++ b/conf/common.rmk
-@@ -2,8 +2,9 @@
-
- # For grub-mkelfimage.
- bin_UTILITIES += grub-mkelfimage
--grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
--	util/resolve.c
-+#grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
-+#	util/resolve.c
-+grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c
- util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
-
- # For grub-probe.
-diff --git a/conf/i386.rmk b/conf/i386.rmk
-index 89496ae..8e9e582 100644
---- a/conf/i386.rmk
-+++ b/conf/i386.rmk
-@@ -1,5 +1,8 @@
- # -*- makefile -*-
-
-+bin_UTILITIES += grub-mkelfimage
-+grub_mkelfimage_SOURCES = util/resolve.c
-+
- pkglib_MODULES += cpuid.mod
- cpuid_mod_SOURCES = commands/i386/cpuid.c
- cpuid_mod_CFLAGS = $(COMMON_CFLAGS)
-
-
--- 
-Bean
-
---00163646c506f7c4f9046d14397a
-Content-Type: text/x-diff; charset=US-ASCII; name="genmk.diff"
-Content-Disposition: attachment; filename="genmk.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fwbsh2fl0
-
-ZGlmZiAtLWdpdCBhL2dlbm1rLnJiIGIvZ2VubWsucmIKaW5kZXggZTM4NjZjMS4uMzBlZmJjNSAx
-MDA2NDQKLS0tIGEvZ2VubWsucmIKKysrIGIvZ2VubWsucmIKQEAgLTIzNSw4ICsyMzUsMTMgQEAg
-Y2xhc3MgVXRpbGl0eQogICAgICJDTEVBTkZJTEVTICs9ICN7QG5hbWV9JChFWEVFWFQpICN7b2Jq
-c19zdHJ9CiBNT1NUTFlDTEVBTkZJTEVTICs9ICN7ZGVwc19zdHJ9CiAKK2lmZGVmICN7QG5hbWV9
-X0RFRklORUQKKyN7QG5hbWV9OiAje29ianNfc3RyfQorZWxzZQogI3tAbmFtZX06ICQoI3twcmVm
-aXh9X0RFUEVOREVOQ0lFUykgI3tvYmpzX3N0cn0KLQkkKENDKSAtbyAkQCAje29ianNfc3RyfSAk
-KExERkxBR1MpICQoI3twcmVmaXh9X0xERkxBR1MpCisJJChDQykgLW8gJEAgJChmaWx0ZXIgJS5v
-LCReKSAkKExERkxBR1MpICQoI3twcmVmaXh9X0xERkxBR1MpCisje0BuYW1lfV9ERUZJTkVEPTEK
-K2VuZGlmCiAKICIgKyBvYmpzLmNvbGxlY3Rfd2l0aF9pbmRleCBkbyB8b2JqLCBpfAogICAgICAg
-c3JjID0gc291cmNlc1tpXQo=
---00163646c506f7c4f9046d14397a--
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
