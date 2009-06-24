@@ -1,55 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJLVT-0004fD-VX
-	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 01:58:52 -0400
+	id 1MJODb-0008MZ-W8
+	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJLVS-0004eo-1q
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 01:58:50 -0400
+	id 1MJODZ-0008L1-BL
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJLVN-0004eE-5f
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 01:58:49 -0400
-Received: from [199.232.76.173] (port=60859 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJLVM-0004eB-Vp
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 01:58:45 -0400
-Received: from mail-px0-f176.google.com ([209.85.216.176]:48957)
+	id 1MJODU-0008JU-At
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:32 -0400
+Received: from [199.232.76.173] (port=37160 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJODU-0008JP-7D
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:28 -0400
+Received: from mail-px0-f176.google.com ([209.85.216.176]:58358)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MJLVM-0003MN-HP
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 01:58:44 -0400
-Received: by pxi6 with SMTP id 6so472898pxi.14
-	for <grub-devel@gnu.org>; Tue, 23 Jun 2009 22:58:43 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MJODT-00080H-Ho
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 04:52:27 -0400
+Received: by pxi6 with SMTP id 6so549614pxi.14
+	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 01:52:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=P8PjGyZK7ENc8TTUmDTpU56lfRqoL1w7lxXGi+4sXIc=;
-	b=F5gzd+IdGsuDoXRJY1+k+GeacTpejDy4o3Z5qHCNXCo76UzT/UluvS/kQVhxWt0dFG
-	hhNQDPf8ieO4EIXE6TBbsfPOJXLqAqPRj3lO2Y+b5aIiD+YLomnsgKzyHl6MArBNZoNo
-	W4tU583VsSag4mr2uCcnhxqzB3GYRP3nPe6qI=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=5zNrN4sDZYUEG5uE+LPTpFAv1sXHsYK8TxRrtBY/TgU=;
+	b=Hn4Ku/h116Rp5lCgo82HmnMIoJJLKuBM/vT1K0MJZOon/SFec8rmKrp/L9b7W1OnSi
+	pBtqqjSVlWNhhc7XonX73ZCjlXwo+qHSQuTCPwH9EQamv54IlRAAHn4sVwQ9SNb/ICAg
+	8+pROOG4biHUBxqlBssx31gUEwT+F+d1UxyQE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=Yy9V4rCapB+qFKTEZRmc9ZeZkeHSBDD3lWpSNOc8NCRFODrZaWRx1qDExjgI/orG9M
-	lOo6pOsqEdkkTCPzMNdRgQN5Iwnw8jKJ0p3qcb5McTuCi1alPDbqAopzYirYo3K+ifzT
-	jy/KtJ0dftKIR1yh28kkbJ6mJbBQtrhdObQY0=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=ImRW3MF1Zzj0lPKDz/Kacbm+TrYsRgfPd8bhdUZJm8jkyP5H0pQXCcQub5K5+tKr26
+	QTx72R0ln96D37ygwPx2UKMKTxePlBrv7IvcudAjCgOwd1cu8tR9TxGr0VJEat8JNIon
+	xgPhRSFYaeEQxbrZdoZbqdafpyW7p9xeB4EyU=
 MIME-Version: 1.0
-Received: by 10.115.92.8 with SMTP id u8mr1400363wal.152.1245823123252; Tue, 
-	23 Jun 2009 22:58:43 -0700 (PDT)
-In-Reply-To: <ca0f59980906232141i648c03a6s3ac92863b51e807b@mail.gmail.com>
-References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
-	<ca0f59980906221149r57871fa8t42552bedcffc40f8@mail.gmail.com>
-	<1245697145.1926.11.camel@mj>
-	<ca0f59980906221215v62b5cdf9x2dfd1a95ca5abcd8@mail.gmail.com>
-	<1245698882.24040.1.camel@mj>
-	<ca0f59980906221250g6912ce6fh3cde605cffbac08d@mail.gmail.com>
-	<1245701210.2754.12.camel@mj>
-	<ca0f59980906230227y723b12afw8c825a7dbb160cf3@mail.gmail.com>
-	<1245795036.3204.26.camel@mj>
-	<ca0f59980906232141i648c03a6s3ac92863b51e807b@mail.gmail.com>
-Date: Wed, 24 Jun 2009 13:58:43 +0800
-Message-ID: <ca0f59980906232258h5f906c67n93b5609991450fc4@mail.gmail.com>
+Received: by 10.114.37.1 with SMTP id k1mr1676967wak.28.1245833546154; Wed, 24 
+	Jun 2009 01:52:26 -0700 (PDT)
+Date: Wed, 24 Jun 2009 16:52:26 +0800
+Message-ID: <ca0f59980906240152h161ee8e7y49f0745715e6ff7b@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636458066b6f4d3046d11ccc0
+Content-Type: multipart/mixed; boundary=00163646c506f7c4f9046d14397a
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] File access library for lua
+Subject: [PATCH] Support splitting SOURCE in multiple rmk files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,47 +50,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Jun 2009 05:58:50 -0000
+X-List-Received-Date: Wed, 24 Jun 2009 08:52:33 -0000
 
---001636458066b6f4d3046d11ccc0
+--00163646c506f7c4f9046d14397a
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
 Hi,
 
-Oh, found a small bug in the previous osdetect.lua, here is an updated version.
+In the current build system, all source files to build an executable
+must reside in a single rmk file, this makes it difficult to break
+down the build system in more logical blocks. This patch fixes this by
+utilizing some tricks of GNU make.
+
+First, you can specify the dependence of target in multiple lines, for example:
+
+aa: aa.o
+aa: bb.o
+
+$^ represent all dependence, so
+
+aa: aa.o
+  gcc -oaa $^
+
+aa: bb.o
+
+is the same as
+aa: aa.o bb.o
+  gcc -oaa aa.o bb.o
+
+
+Second, you can use ifdef so that only the first occurrence would
+define a rule, for example:
+
+ifdef aa_DEFINED
+aa: aa.o
+else
+aa: aa.o
+  gcc -oaa $^
+aa_DEFINED=1
+endif
+
+ifdef aa_DEFINED
+aa: bb.o
+else
+aa: bb.o
+  gcc -oaa $^
+aa_DEFINED=1
+endif
+
+Then, this two blocks can be placed in different makefile, in any order.
+
+Third, there could be other dependence file that would cause problem
+with gcc, but we can filter them out by replacing $^ with $(filter
+%o,$^).
+
+I've post the patch file for genmk.rb, it only changes the rules for
+*_UTILITIES, but this applies to other targets as well.
+
+This is an example to show how to move source file resolve.c of
+grub_mkelfimage from common.rmk to i386.rmk.
+
+diff --git a/conf/common.rmk b/conf/common.rmk
+index dc78df9..3402faf 100644
+--- a/conf/common.rmk
++++ b/conf/common.rmk
+@@ -2,8 +2,9 @@
+
+ # For grub-mkelfimage.
+ bin_UTILITIES += grub-mkelfimage
+-grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
+-	util/resolve.c
++#grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
++#	util/resolve.c
++grub_mkelfimage_SOURCES = util/elf/grub-mkimage.c util/misc.c
+ util/elf/grub-mkimage.c_DEPENDENCIES = Makefile
+
+ # For grub-probe.
+diff --git a/conf/i386.rmk b/conf/i386.rmk
+index 89496ae..8e9e582 100644
+--- a/conf/i386.rmk
++++ b/conf/i386.rmk
+@@ -1,5 +1,8 @@
+ # -*- makefile -*-
+
++bin_UTILITIES += grub-mkelfimage
++grub_mkelfimage_SOURCES = util/resolve.c
++
+ pkglib_MODULES += cpuid.mod
+ cpuid_mod_SOURCES = commands/i386/cpuid.c
+ cpuid_mod_CFLAGS = $(COMMON_CFLAGS)
+
 
 -- 
 Bean
 
---001636458066b6f4d3046d11ccc0
-Content-Type: application/x-gzip; name="osdetect.gz"
-Content-Disposition: attachment; filename="osdetect.gz"
+--00163646c506f7c4f9046d14397a
+Content-Type: text/x-diff; charset=US-ASCII; name="genmk.diff"
+Content-Disposition: attachment; filename="genmk.diff"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fwbmx5h82
+X-Attachment-Id: f_fwbsh2fl0
 
-H4sICILAQUoAA29zZGV0ZWN0Lmx1YQCdVllv4zYQfrZ+xVRFACuRJed46B7ZwptrDeSCj6ZBtwgo
-ibaJyqRBUvamRfvbOyQlW46drNsgiTTizDffDIcz/PGHvCBeq4W/cCZmz5KNJxqaZwEctdvvAC4l
-pdAXI70gksKlKHhGNBM8hC5Po9Lwqjf8DEzByCirUvk9PIsCUsJB0owpLVlSaApMA+FZLCRMRcZG
-z8YevyEulaAnFDSVUwViZIWr2yFcUU4lyeG+SHKWwjVLKVcUiIKZ+aImNIPE4hiL1wlThusS5lQq
-lOG48lEChiCkAWkSbZhLEDNjFyDdZ8iJXpm+DHsVXQaMW8yJmGEkE4TC2BYszyGhUCg6KvLQmKIy
-PHQHX+6GA+jcPsJDp9fr3A4eP6CynghcpXPqoNh0ljNExngk4foZaRuEm4ve2Rc06XzuXncHj0ge
-LruD24t+Hy7vetCB+05v0D0bXnd6cD/s3d/1LyKAPjW0qGX/empHdncwfRnVhOWqCvgRN1QhuzyD
-CZlT3NiUsjlyI5Bi7Xx/0wwIyQUf2zBtApFUdwRc6BAUkvs40Xr2Po4Xi0U05kUk5DjOnbGKP1ki
-3qjgqdkaoLyYPmV0juvQdM8QRiqEomBZ4AHkIkUOUgi9FDTTOV1KCjc6XYl/UMlpruAU/vr7xccn
-9IXf297y+zqNEcuRBCdTahxXOmXFePZTVXmnYOqFj6Mp0enEGYXgz6c548Wfe61mtB/4DoWNoFmZ
-/XMKnOWBSTG3iwCaJDmNGCZH4qEt2YeVo6DUWgugJhzAodWgPPPc/83YlJD6ydlAc8SksvuUCp7V
-wySHIZAj/DvGv5MQEpQTlBOUkxMX/brORhJKbL+5lx0Ee9HP+NwPysdeyz3LpKyjbyA5ertBSaoL
-yfHMH8InxA3MMWqSIyMclcKxEY5L4QQ+osvgwypfpriQgt/0IYqgLEZ884PYx2VXYEbBKm5qfeXp
-hDCeC2Ia4MGhMbI1Cna7PVsDY1kkkamwJ/oNmw00LZixT/BlOpZ+CGuf4iTN/FqpVIj+A+OZWCj4
-BWEIVNYmnFzRNz1xnWdrfrjG9kBTHaVi6odeo9GAdRJYmOxNEreDGKdMO/71Hlz8OxFZOOsYn9b1
-Wx7e/RTfXOyEykSknlU9PsSe4qh61cdNv3V+198J3B0g62AbkplZu0LZ3S2ztS3psSsuFU0Y12vu
-dihFM8ATlUFc94KLZSPxlxpPdo3PS02HUrrcjO1z/7yKzS7a6Gpdc/n6oopXTbDWtbANtjd7oOlT
-tQ5Ya1tVFzRDjSEjbB41tEx4DdfDsFi1xCPdWFK/xnb8DWyaSuDf2O9e4+08erghJpW5NXbpKTt7
-6wVUpW2DPh0Ou+enVsNML5sDXPCR0PfrwXHfgg9+xKbjqgrQmdM05L/y8j3eCcJr7FaaDseYvMTa
-mcQ24//m/n+73u523dCkwvT+hqVCsuxpigWMc8fVBdo73dAdguANRR8UDq6c+jUr42ztx9Wj1W46
-9RbeJO39mVZzrBritZnW3pztmL6yuO1sWZ0idwJmROLythtKdbfyo/3QTlV0u7yfrMyqGwp2TWhq
-gecrQZ4rhQBH6cnaBWaD63rzuLM39rIzutWtuVymuoZo9Vedprom1oTA+xeGFRui/gwAAA==
---001636458066b6f4d3046d11ccc0--
+ZGlmZiAtLWdpdCBhL2dlbm1rLnJiIGIvZ2VubWsucmIKaW5kZXggZTM4NjZjMS4uMzBlZmJjNSAx
+MDA2NDQKLS0tIGEvZ2VubWsucmIKKysrIGIvZ2VubWsucmIKQEAgLTIzNSw4ICsyMzUsMTMgQEAg
+Y2xhc3MgVXRpbGl0eQogICAgICJDTEVBTkZJTEVTICs9ICN7QG5hbWV9JChFWEVFWFQpICN7b2Jq
+c19zdHJ9CiBNT1NUTFlDTEVBTkZJTEVTICs9ICN7ZGVwc19zdHJ9CiAKK2lmZGVmICN7QG5hbWV9
+X0RFRklORUQKKyN7QG5hbWV9OiAje29ianNfc3RyfQorZWxzZQogI3tAbmFtZX06ICQoI3twcmVm
+aXh9X0RFUEVOREVOQ0lFUykgI3tvYmpzX3N0cn0KLQkkKENDKSAtbyAkQCAje29ianNfc3RyfSAk
+KExERkxBR1MpICQoI3twcmVmaXh9X0xERkxBR1MpCisJJChDQykgLW8gJEAgJChmaWx0ZXIgJS5v
+LCReKSAkKExERkxBR1MpICQoI3twcmVmaXh9X0xERkxBR1MpCisje0BuYW1lfV9ERUZJTkVEPTEK
+K2VuZGlmCiAKICIgKyBvYmpzLmNvbGxlY3Rfd2l0aF9pbmRleCBkbyB8b2JqLCBpfAogICAgICAg
+c3JjID0gc291cmNlc1tpXQo=
+--00163646c506f7c4f9046d14397a--
 
 
