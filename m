@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJQXE-0005LW-Fl
-	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 07:21:00 -0400
+	id 1MJRDE-0008K0-ES
+	for mharc-grub-devel@gnu.org; Wed, 24 Jun 2009 08:04:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJQXC-0005JU-5x
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 07:20:58 -0400
+	id 1MJRDC-0008It-Gv
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 08:04:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJQX7-0005Hm-Dj
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 07:20:57 -0400
-Received: from [199.232.76.173] (port=43416 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJQX7-0005He-A5
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 07:20:53 -0400
-Received: from out1.smtp.messagingengine.com ([66.111.4.25]:50917)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michaelvogt@imap.cc>) id 1MJQX6-0005tC-VB
-	for grub-devel@gnu.org; Wed, 24 Jun 2009 07:20:53 -0400
-Received: from compute2.internal (compute2.internal [10.202.2.42])
-	by out1.messagingengine.com (Postfix) with ESMTP id 7A7AD381B64
-	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 07:20:52 -0400 (EDT)
-Received: from heartbeat2.messagingengine.com ([10.202.2.161])
-	by compute2.internal (MEProxy); Wed, 24 Jun 2009 07:20:51 -0400
-X-Sasl-enc: Val4f76op/EZOvuDcNjklJi3dIMdDmfencW06rkO6V7B 1245842452
-Received: from tas.localdomain (p54A65C9C.dip.t-dialin.net [84.166.92.156])
-	by www.fastmail.fm (Postfix) with ESMTPSA id 2B6F02DFCF
-	for <grub-devel@gnu.org>; Wed, 24 Jun 2009 07:20:52 -0400 (EDT)
-Received: by tas.localdomain (Postfix, from userid 1000)
-	id 45DBB10E06C1; Wed, 24 Jun 2009 13:20:49 +0200 (CEST)
-Date: Wed, 24 Jun 2009 13:20:49 +0200
-From: Michael Vogt <mvo@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090624112049.GU11691@tas>
+	id 1MJRD7-0008Fz-Ak
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 08:04:21 -0400
+Received: from [199.232.76.173] (port=32768 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJRD7-0008Fs-1h
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 08:04:17 -0400
+Received: from aybabtu.com ([69.60.117.155]:58262)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MJRD6-0008MJ-Fm
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 08:04:16 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MJQ9v-0004GB-1Q
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 12:56:55 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MJRD2-0000NG-L9
+	for grub-devel@gnu.org; Wed, 24 Jun 2009 14:04:12 +0200
+Date: Wed, 24 Jun 2009 14:04:12 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090624120412.GA1429@thorin>
+References: <20090622234859.GA16795@thorin> <1245721895.809.18.camel@mj>
+	<20090623115027.GC24028@thorin> <1245791842.3204.8.camel@mj>
+	<20090623215507.GA10614@thorin>
+	<tlh8h6-i1j.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MAH+hnPXVZWQ5cD/"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <tlh8h6-i1j.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: support for crashkernel= in 10_linux.in
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: [PATCH] search -d|--disk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,66 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Jun 2009 11:20:58 -0000
+X-List-Received-Date: Wed, 24 Jun 2009 12:04:22 -0000
 
+On Wed, Jun 24, 2009 at 12:33:52PM +0930, Arthur Marsh wrote:
+>
+> Please cc: me when this patch is merged - I'd like to get to the bottom  
+> of why:
+>
+> search --no-floppy --fs-uuid --set bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
+>
+> fails. (See https://savannah.gnu.org/bugs/?26834 )
+>
+> Being able to only search the correct disk (and produce meaningful  
+> debugging output) would help find the source of this problem which  
+> prevents automatic booting with GRUB2.
 
---MAH+hnPXVZWQ5cD/
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Can't you apply it by hand to do that test?
 
-Hello,
+-- 
+Robert Millan
 
-in ubuntu we are working on making it easier to capture kernel
-crashes. The system we use is based around kdump and it works by
-triggering a kexec of a special crashdump kernel if the regular
-kernels crashes. In order for this to work the normal kernel needs a
-additional commandline option "crashkernel=".
-
-Attached is a very simple patch that adds this option automatically if
-kexec and makedumpfile are available.
-
-If its not general enough for inclusion into the default grub2, may a
-mechanism to pass additional kernel commandline paramters via some
-sort of defaults.d/ directory would be the right apporoach? Then I
-could just ship a config file in kexec-tools that looks like this:
-
-GRUB_LINUX_CMDLINE_EXTRA="$GRUB_LINUX_CMDLINE_EXTRA crashkernel=384M-2G:64M,2G-:128M"
-
-
-Thanks,
- Michael
-
-P.S. I also put the patch in the bugtracker at
-https://savannah.gnu.org/bugs/?26874
---MAH+hnPXVZWQ5cD/
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="10_crashkernel.patch"
-
-diff -Nur -x '*.orig' -x '*~' grub2-1.96+20090611/util/grub.d/10_linux.in grub2-1.96+20090611.new/util/grub.d/10_linux.in
---- grub2-1.96+20090611/util/grub.d/10_linux.in	2009-06-24 10:17:45.202761012 +0200
-+++ grub2-1.96+20090611.new/util/grub.d/10_linux.in	2009-06-24 10:19:11.198757708 +0200
-@@ -43,6 +43,11 @@
-   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
- fi
- 
-+# add crashkernel option if we have the requierd tools
-+if [ -x "/usr/bin/makedumpfile" ] && [ -x "/sbin/kexec" ]; then
-+    GRUB_CMDLINE_EXTRA="$GRUB_CMDLINE_EXTRA crashkernel=384M-2G:64M,2G-:128M"
-+fi
-+
- test_numeric ()
- {
-   local a=$1
-@@ -143,7 +148,7 @@
-   fi
- 
-   linux_entry "${OS}, Linux ${version}" \
--      "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-+      "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT} ${GRUB_CMDLINE_EXTRA}"
-   linux_entry "${OS}, Linux ${version} (recovery mode)" \
-       "single ${GRUB_CMDLINE_LINUX}"
- 
-
---MAH+hnPXVZWQ5cD/--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
