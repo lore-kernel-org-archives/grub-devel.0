@@ -1,38 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJrjX-0005zi-9e
-	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:31 -0400
+	id 1MJrnh-0000dl-4u
+	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 12:27:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJrjW-0005zA-0p
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:30 -0400
+	id 1MJrnf-0000ct-5m
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:27:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJrjR-0005tw-Fk
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:29 -0400
-Received: from [199.232.76.173] (port=44466 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJrjR-0005to-Bj
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:25 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:50162)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MJrjQ-0001Mp-Te
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:25 -0400
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 25 Jun 2009 12:23:22 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id D2A0F34C69
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 12:23:21 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
-References: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
-Content-Type: text/plain
-Date: Thu, 25 Jun 2009 12:23:21 -0400
-Message-Id: <1245947001.16538.12.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+	id 1MJrna-0000bn-Sq
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:27:46 -0400
+Received: from [199.232.76.173] (port=37887 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJrna-0000bk-NP
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:27:42 -0400
+Received: from gateway08.websitewelcome.com ([69.56.236.29]:53803)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1MJrna-00021H-5n
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:27:42 -0400
+Received: (qmail 1854 invoked from network); 25 Jun 2009 16:33:57 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway08.websitewelcome.com with SMTP; 25 Jun 2009 16:33:57 -0000
+Received: from c-67-185-14-196.hsd1.wa.comcast.net ([67.185.14.196]:49149
+	helo=svelte.localnet)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1MJrnZ-0007aU-6i; Thu, 25 Jun 2009 11:27:41 -0500
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Date: Thu, 25 Jun 2009 09:27:39 -0700
+User-Agent: KMail/1.11.2 (Linux/2.6.28-11-generic; KDE/4.2.2; x86_64; ; )
+References: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
+	<20090625142555.GB2457@thorin>
+	<ca0f59980906250854s1b573c96nb686dc0598d0c110@mail.gmail.com>
+In-Reply-To: <ca0f59980906250854s1b573c96nb686dc0598d0c110@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: Text/Plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Is it possible to install grub4dos on utfs partiton?
+Content-Disposition: inline
+Message-Id: <200906250927.39285.colin@gibibit.com>
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Bean <bean123ch@gmail.com>
+Subject: Re: [RFC] New menu design based on MVC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,26 +57,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Jun 2009 16:23:30 -0000
+X-List-Received-Date: Thu, 25 Jun 2009 16:27:47 -0000
 
-On Thu, 2009-06-25 at 16:39 +0800, Hongyi Zhao wrote:
-> Hi all,
-> 
-> I want to know whether it's possible to install grub4dos on utfs
-> partition?  Any hints will be highly appreciated, thanks in advance.
+Bean wrote on Thursday 25 June 2009:
+> On Thu, Jun 25, 2009 at 10:25 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Thu, Jun 25, 2009 at 06:50:55AM -0700, Colin D Bennett wrote:
+> >> > Isn't Colin already working on a redesign of the menu?
+> >>
+> >> Yes, but I haven't drastically changed the design of the core menu
+> >> system
+> >
+> > In general, I'm not happy with this kind of drastical changes specially
+> > at this time.  We're supposed to be replacing GRUB Legacy with GRUB 2,
+> > *that* is the reason we rewrote GRUB almost from scratch.
+> >
+> > This gives us plenty of room for newer/fancier stuff.  For example GRUB 2
+> > is portable, and it's being ported to a number of platforms.  But we
+> > haven't even finished exploiting the current design and we're already
+> > discussing major changes to the GRUB core.  Isn't this something for GRUB
+> > 3 ?
+> >
+> > Distributors want something which does the job and is first and foremost
+> > stable and robust.
+>
+> Hi,
+>
+> Actually, the changes are not so dramatic, my main points are:
+>
+> Use xml to store data. With Colin's graphic menu path, we are already
+> introducing a new file format - the theme file. But the current
+> representation is a little awkward, for example, to write a label, it
+> uses:
+>
+> +vbox{ +label{ text="Hello" } +label{ text="World" } }
+>
+> I think it would be more natural to write it like this:
+>
+> <vbox>
+>   <label text="Hello" />
+>   <label text="World" />
+> </vox>
 
-This list is about GRUB 2, which doesn't share code with GRUB 1 and
-therefore with grub4dos.  So I suggest that you look for a more
-appropriate list.
+I think XML could be a viable format.  Personally, I think there are both 
+positives and negatives to XML, but it is nice to have a standard which would 
+make it much easier to create theme authoring tools--we could use standard XML 
+libraries to implement tools to read/write theme files.  I'd like to convert 
+some of my example theme files to a hypothetical XML format just to see if it 
+looks like a good solution.
 
-Also, I have never heard of utfs partitions.  It may be a typo.
+> Once the official version is out, people could start creating theme
+> files, which make it more difficult to change the format. I think it'd
+> be better if we can make it right the first time.
 
-If asking if something is possible, it may be helpful to report if you
-have tried it, and if you did, what kind of error you got, with the
-exact messages and versions of the involved software.
+True, we should make sure we are happy with the theme format ASAP.
 
--- 
+> Implement the menu viewer in lua. Colin's patch already make extensive
+> use of lua, so perhaps we can just standardize the interface a little
+> bit, and make it easier to write components using either c or lua.
+
+My current patch does not use Lua at all.  I did make an *experimental* 
+version of my patch that added Lua support along with letting themes include 
+Lua scripts--my demo did an animated background all with Lua code calling GRUB 
+video API functions.
+
+During the GSoC'08, I was told that I couldn't depend on Lua for my project, 
+so I figured maybe we'd revisit it down the road.
+
+> Event model. This reduce code duplication among viewers. For example,
+> instead of polling the keyboards, it just need to write a keyboard
+> handler that get called when the a key is pressed. This model also
+> make it easier to add new input device, such as mouse.
+
+Will mouse support make sense for non-graphical menu viewers?
+
 Regards,
-Pavel Roskin
+Colin
 
 
