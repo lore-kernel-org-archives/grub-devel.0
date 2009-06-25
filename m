@@ -1,50 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJrHm-000313-J2
-	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 11:54:50 -0400
+	id 1MJrjX-0005zi-9e
+	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJrHk-0002zk-RH
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 11:54:48 -0400
+	id 1MJrjW-0005zA-0p
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJrHg-0002xo-04
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 11:54:48 -0400
-Received: from [199.232.76.173] (port=35867 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJrHf-0002xd-Po
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 11:54:43 -0400
-Received: from mail-px0-f176.google.com ([209.85.216.176]:43008)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MJrHf-0004uo-AW
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 11:54:43 -0400
-Received: by pxi6 with SMTP id 6so1426318pxi.14
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 08:54:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=X/ahBSNtys2TDYZMW/xrrpO79viDLteSRUMLxraOEZU=;
-	b=luPoWmW/hK34ctl8TFBZfh00DQrmR4MkLC0Dq8EIOnLNSUgOej5BWLedANlcu5S4O8
-	S+TZ8NKq9AGyrHlYG8Ers3R0hqpGh2lBdVovb0H5u8ppblxPHYAsGdw0sbmC9lYZpubQ
-	Tu9TCVngT1laq1o54RGKzInBHhEfDPah7Z754=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=n8HWlmFkgH3BEIc2QPNKCsgxaAJXCTXYFfAKdMBHaQ0xRB4jRJdJtbXEKDAYi5G/Aq
-	FUqJrdloaNBgcQrVbk126X+Yd9Bk080ZdYjVovrM4+R3Hm1xv91Gl4Qu5iHu09Cus88y
-	QnVoE5i3ZYdEWp4/wuBWMCJAHKEBr1A2r0RHk=
-MIME-Version: 1.0
-Received: by 10.115.19.16 with SMTP id w16mr4111070wai.73.1245945282044; Thu, 
-	25 Jun 2009 08:54:42 -0700 (PDT)
-In-Reply-To: <20090625142555.GB2457@thorin>
-References: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
-	<20090625123659.GA6874@thorin> <200906250650.56025.colin@gibibit.com>
-	<20090625142555.GB2457@thorin>
-Date: Thu, 25 Jun 2009 23:54:42 +0800
-Message-ID: <ca0f59980906250854s1b573c96nb686dc0598d0c110@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1MJrjR-0005tw-Fk
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:29 -0400
+Received: from [199.232.76.173] (port=44466 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJrjR-0005to-Bj
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:25 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:50162)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MJrjQ-0001Mp-Te
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 12:23:25 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 25 Jun 2009 12:23:22 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id D2A0F34C69
+	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 12:23:21 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFC] New menu design based on MVC
+In-Reply-To: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
+References: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
+Content-Type: text/plain
+Date: Thu, 25 Jun 2009 12:23:21 -0400
+Message-Id: <1245947001.16538.12.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Is it possible to install grub4dos on utfs partiton?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,64 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Jun 2009 15:54:49 -0000
+X-List-Received-Date: Thu, 25 Jun 2009 16:23:30 -0000
 
-On Thu, Jun 25, 2009 at 10:25 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Thu, Jun 25, 2009 at 06:50:55AM -0700, Colin D Bennett wrote:
->> > Isn't Colin already working on a redesign of the menu?
->>
->> Yes, but I haven't drastically changed the design of the core menu syste=
-m
->
-> In general, I'm not happy with this kind of drastical changes specially a=
-t
-> this time. =A0We're supposed to be replacing GRUB Legacy with GRUB 2, *th=
-at*
-> is the reason we rewrote GRUB almost from scratch.
->
-> This gives us plenty of room for newer/fancier stuff. =A0For example GRUB=
- 2 is
-> portable, and it's being ported to a number of platforms. =A0But we haven=
-'t
-> even finished exploiting the current design and we're already discussing
-> major changes to the GRUB core. =A0Isn't this something for GRUB 3 ?
->
-> Distributors want something which does the job and is first and foremost =
-stable
-> and robust.
+On Thu, 2009-06-25 at 16:39 +0800, Hongyi Zhao wrote:
+> Hi all,
+> 
+> I want to know whether it's possible to install grub4dos on utfs
+> partition?  Any hints will be highly appreciated, thanks in advance.
 
-Hi,
+This list is about GRUB 2, which doesn't share code with GRUB 1 and
+therefore with grub4dos.  So I suggest that you look for a more
+appropriate list.
 
-Actually, the changes are not so dramatic, my main points are:
+Also, I have never heard of utfs partitions.  It may be a typo.
 
-Use xml to store data. With Colin's graphic menu path, we are already
-introducing a new file format - the theme file. But the current
-representation is a little awkward, for example, to write a label, it
-uses:
+If asking if something is possible, it may be helpful to report if you
+have tried it, and if you did, what kind of error you got, with the
+exact messages and versions of the involved software.
 
-+vbox{ +label{ text=3D"Hello" } +label{ text=3D"World" } }
-
-I think it would be more natural to write it like this:
-
-<vbox>
-  <label text=3D"Hello" />
-  <label text=3D"World" />
-</vox>
-
-Once the official version is out, people could start creating theme
-files, which make it more difficult to change the format. I think it'd
-be better if we can make it right the first time.
-
-Implement the menu viewer in lua. Colin's patch already make extensive
-use of lua, so perhaps we can just standardize the interface a little
-bit, and make it easier to write components using either c or lua.
-
-Event model. This reduce code duplication among viewers. For example,
-instead of polling the keyboards, it just need to write a keyboard
-handler that get called when the a key is pressed. This model also
-make it easier to add new input device, such as mouse.
-
---=20
-Bean
+-- 
+Regards,
+Pavel Roskin
 
 
