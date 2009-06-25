@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MJvuo-0006CJ-Mu
-	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 16:51:26 -0400
+	id 1MJwNf-0007AW-9u
+	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 17:21:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MJvul-00068o-HZ
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 16:51:23 -0400
+	id 1MJwNc-00079y-QA
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 17:21:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MJvuf-000633-6w
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 16:51:21 -0400
-Received: from [199.232.76.173] (port=38787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MJvue-00062W-Po
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 16:51:16 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:54438)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MJvud-0000CP-Ty
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 16:51:16 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 25 Jun 2009 16:51:13 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id A950F34C6A
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 16:57:49 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MJwNY-00079m-2y
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 17:21:12 -0400
+Received: from [199.232.76.173] (port=36355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MJwNX-00079j-TN
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 17:21:07 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:36698
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1MJwNW-00006I-Sm
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 17:21:07 -0400
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id A99972894568D
+	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 23:20:47 +0200 (CEST)
+Received: by pinux (Postfix, from userid 1000)
+	id 1251530E8; Thu, 25 Jun 2009 22:20:47 +0100 (BST)
+Date: Thu, 25 Jun 2009 22:20:47 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090625203108.GB4344@thorin>
-References: <20090621181748.GA21152@thorin> <20090622230751.GD11998@thorin>
-	<1245720581.30815.11.camel@mj> <20090623113850.GB24028@thorin>
-	<20090623121325.GA3130@thorin> <20090624010032.GA19305@thorin>
-	<20090624231005.GA30986@thorin> <1245959608.18261.64.camel@mj>
-	<20090625203108.GB4344@thorin>
-Content-Type: text/plain
-Date: Thu, 25 Jun 2009 16:51:11 -0400
-Message-Id: <1245963071.3196.6.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix for loading modules from read-only memory area
- (Re: clean patch for i386-qemu port (Re: [PATCH] i386-qemu port))
+Message-ID: <20090625212047.GA27921@pina.cat>
+References: <20090616214709.GA31314@pina.cat>
+	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
+	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
+	<d7ead6de0906190342n67921dffx9f98b082f73145de@mail.gmail.com>
+	<20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
+	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1245611699.4250.19.camel@mj>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Fw: gettext support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,33 +49,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Jun 2009 20:51:25 -0000
+X-List-Received-Date: Thu, 25 Jun 2009 21:21:13 -0000
 
-On Thu, 2009-06-25 at 22:31 +0200, Robert Millan wrote:
 
-> You mean for efiemu?  Seems fine.  But I wouldn't use "target/host"
-> naming, since it doesn't match with existing usage of those names
-> elsewhere, which makes it very confusing.
-> 
-> How about "native/cross"?
+Hello,
 
-Fine with me.  Whatever is meaningful.
+On Jun/21/2009, Pavel Roskin wrote:
 
-> I agree there's no point in making all architectures do this.  However,
-> note that we'll probably see more architectures with read-only modules
-> in the future (other qemu ports, but also any port where GRUB runs
-> standalone).
-> 
-> I was thinking that we could just #ifdef the symtab allocation (and the
-> symtab field declaration as well).  Since it's just a few lines, I think
-> it'll look readable.
+[picking up your message just to get one]
 
-I'd like to avoid preprocessor conditionals in kern/ARCH/dl.c files if
-possible.  There is no harm in keeping mod->symtab and using it instead
-of the local "symtab" variables.
+> Do we really need to localize the bootloader?  I think localization of
+> the tools should be sufficient.
+
+So, what we can do?:
+a1) add i18n support to the userland scripts
+
+b1) apply (and finish the building support) the patch to add gettext
+support in Grub2 (patch is done, it needs to add the the building
+support and add the gettext call to all srings -can be done gradually)
+
+OR:
+
+a2) add i18n support to the userland scripts
+
+b2) change a bit Grub2 so the most public strings (initial instructions)
+are variables in the grub2.cfg file, and Grub2 will get it from the file
+
+I'm very interested to finish b1 or add support for b2. a1/a2 is the
+same, I have done some tests and we needed to decide where the .mo files
+will be. I will need some help for building stuff :(
+
+IMHO: b1 looks more professional/nicer and complete than b2, that looks
+like a quick-patch, no? But both has similar results.
+
+Next 2 days I will have time to read/answer the mails but not for code.
+
+Any option will take very long, once we have decided :-)
 
 -- 
-Regards,
-Pavel Roskin
+Carles Pina i Estany
+	http://pinux.info
 
 
