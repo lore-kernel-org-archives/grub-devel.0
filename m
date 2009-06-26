@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKEu1-0001uG-0O
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 13:07:53 -0400
+	id 1MKF2y-0001MF-6L
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 13:17:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKEtz-0001pc-1I
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:07:51 -0400
+	id 1MKF2w-0001Lc-IC
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:17:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKEtt-0001cR-VS
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:07:50 -0400
-Received: from [199.232.76.173] (port=47504 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKEtt-0001c2-Ms
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:07:45 -0400
-Received: from aybabtu.com ([69.60.117.155]:60341)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MKEtt-0006va-7S
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:07:45 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MKDqW-0004sX-8m
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 18:00:12 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MKEtq-0005xm-K6
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:07:42 +0200
-Date: Fri, 26 Jun 2009 19:07:42 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MKF2r-0001In-PD
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:17:06 -0400
+Received: from [199.232.76.173] (port=58002 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKF2r-0001Ib-Ki
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:17:01 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:26396)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MKF2r-00005X-31
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 13:17:01 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 26 Jun 2009 13:16:59 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 6D05C34C6D
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2009 13:23:42 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090626170742.GB22854@thorin>
-References: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
-	<1245947001.16538.12.camel@mj>
-	<s1k8451lsa7a1u813odklotv5iqv850nq0@4ax.com>
-	<1246030949.1036.14.camel@mj>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1246030949.1036.14.camel@mj>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: Is it possible to install grub4dos on utfs partiton?
+In-Reply-To: <20090626170339.GA22854@thorin>
+References: <1245720581.30815.11.camel@mj> <20090623113850.GB24028@thorin>
+	<20090623121325.GA3130@thorin> <20090624010032.GA19305@thorin>
+	<20090624231005.GA30986@thorin> <1245959608.18261.64.camel@mj>
+	<20090625203108.GB4344@thorin> <1245963071.3196.6.camel@mj>
+	<20090626144107.GA21789@thorin> <1246034647.1036.39.camel@mj>
+	<20090626170339.GA22854@thorin>
+Content-Type: text/plain
+Date: Fri, 26 Jun 2009 13:16:57 -0400
+Message-Id: <1246036617.6207.6.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] fix for loading modules from read-only memory area
+ (Re: clean patch for i386-qemu port (Re: [PATCH] i386-qemu port))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +51,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2009 17:07:51 -0000
+X-List-Received-Date: Fri, 26 Jun 2009 17:17:06 -0000
 
-On Fri, Jun 26, 2009 at 11:42:29AM -0400, Pavel Roskin wrote:
-> On Fri, 2009-06-26 at 12:38 +0800, Hongyi Zhao wrote:
-> 
-> > FYI, could someone please give me some hints on the maillist/newsgroup
-> > aimed for grub4dos?
+On Fri, 2009-06-26 at 19:03 +0200, Robert Millan wrote:
 
-GRUB 2 works well at chainloading from NTLDR, it's just not documented.
+> 03-simple-symtab.patch looks nice, much cleaner than what I had.
 
-Perhaps someone would be interested in writing a wiki page?  One can
-easily figure it out by checking the source code for win32-loader
-(see http://goodbye-microsoft.com/).
+Thanks!
+
+> But as for 02-elf-renames.patch we could try to make this more consistent.  In
+> efiemu I used 'W' (inspired by ElfW() macro in glibc), then in some places you
+> use 'K' and in other places 'T'.  Can we use the same everywhere?  I don't
+> care which letter, I'm not THAT much into bikeshed :-)
+
+"T" stands for "target" and "K" stands for "kernel".  Yes, we can use
+ElfW everywhere.  But I would try to avoid any mass renames.  It's very
+easy to write Elf instead of ElfW somewhere in the code, and it would
+compile, but it won't work.
+
+Maybe we could have two headers, elf32.h and elf64.h, and every file
+that needs Elf definitions would include one of them, dependent on which
+elf format it wants.  Including both elf32.h and elf64.h from one source
+should be impossible.  It could be a separate patch that would go in
+before the ROM modules support.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
