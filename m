@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKL4Y-0003Su-CS
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 19:43:10 -0400
+	id 1MKL7K-0007aW-TS
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 19:46:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKL4W-0003R7-L3
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:43:08 -0400
+	id 1MKL7J-0007ZX-RO
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:46:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKL4R-0003JZ-3Z
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:43:07 -0400
-Received: from [199.232.76.173] (port=43063 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKL4Q-0003JT-Uo
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:43:02 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:34255
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1MKL4Q-0008Bt-DH
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:43:02 -0400
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 9224E2894568D
-	for <grub-devel@gnu.org>; Sat, 27 Jun 2009 01:42:58 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id BB3C924886; Sat, 27 Jun 2009 00:42:57 +0100 (BST)
-Date: Sat, 27 Jun 2009 00:42:57 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1MKL7F-0007UT-8K
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:46:01 -0400
+Received: from [199.232.76.173] (port=43174 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKL7F-0007UJ-5G
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:45:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:31429)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MKL7E-0000Ql-KI
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 19:45:57 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 26 Jun 2009 19:45:55 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 30B1734C6D
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2009 19:52:41 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090626234257.GB879@pina.cat>
-References: <20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
-	<d7ead6de0906190342n67921dffx9f98b082f73145de@mail.gmail.com>
-	<20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
-	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
-	<20090625212047.GA27921@pina.cat>
-	<1245985742.23442.249.camel@mj> <20090626124721.GA12862@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20090626124721.GA12862@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Fw: gettext support
+In-Reply-To: <d7ead6de0906251539n6c912088sd1a38bae87207415@mail.gmail.com>
+References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
+	<20090622105959.GI8969@thorin>
+	<ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
+	<1245695500.1926.10.camel@mj>
+	<ca0f59980906221149r57871fa8t42552bedcffc40f8@mail.gmail.com>
+	<1245697145.1926.11.camel@mj>
+	<ca0f59980906221215v62b5cdf9x2dfd1a95ca5abcd8@mail.gmail.com>
+	<1245698882.24040.1.camel@mj>
+	<ca0f59980906221250g6912ce6fh3cde605cffbac08d@mail.gmail.com>
+	<1245701210.2754.12.camel@mj>
+	<d7ead6de0906251539n6c912088sd1a38bae87207415@mail.gmail.com>
+Content-Type: text/plain
+Date: Fri, 26 Jun 2009 19:45:53 -0400
+Message-Id: <1246059953.20234.36.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] File access library for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,65 +55,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2009 23:43:09 -0000
+X-List-Received-Date: Fri, 26 Jun 2009 23:46:02 -0000
 
+On Fri, 2009-06-26 at 00:39 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Mon, Jun 22, 2009 at 10:06 PM, Pavel Roskin<proski@gnu.org> wrote:
 
-Hi,
+> > "root hd0,3" has not effect.  "root (hd0,3)" and "root=hd0,3" work.
+> > Yes, that's a bug in the root command.
+> Can't root command be ditched altogether? It sounds like completely
+> redundant to me and just taking precious kernel space
 
-On Jun/26/2009, Robert Millan wrote:
+Fine with me.
 
-> Also, if *.mo files contain plain text, compression would work well on
-> them.  They could be gzipped.
-
-Yes, they contain plain text.
-
-I implemented gettext without the hashtable (the .mo files usually has a
-hashtable for the search). We will not have lot of strings, so we don't
-need the hash table to speed up and we safe some space in implementation
-and the .mo file.
-
-I haven't counted the overhead of using a .mo file instead a other
-solutions, but it's very reasonable.
-Actually this file (.po simplified file):
--------------
-#: normal/menu.c:90
-#, c-format
-msgid ""
-"\n"
-"      Use the %C and %C keys to select which entry is highlighted.\n"
-msgstr ""
-"\n"
-"      Utilitzeu les tecles %C i %C per seleccionar l'entrada.\n"
-
-#: normal/menu.c:93
-msgid ""
-"      Press enter to boot the selected OS, 'e' to edit the\n"
-"      commands before booting or 'c' for a command-line."
-msgstr ""
-"      Presioneu retorn per arrancar el SO seleccionat, 'e' editar\n"
-"      les comandes abans d'arrancar, 'c' per l=EDnia d'ordres."
-
-#: util/grub.d/10_linux.in:143
-#, sh-format
-msgid "${OS}, linux ${version} (recovery mode)"
-msgstr "${OS}, linux ${version} (mode recuperaci=F3)"
-
-#, sh-format
-msgid "hello"
-msgstr "hola"
----------------
-carles@pinux:~/grub/grub2/po$ msgfmt --no-hash ca.po -o test.mo
-carles@pinux:~/grub/grub2/po$ ls -la ca.po  test.mo=20
--rw-r--r-- 1 carles carles 680  8 mar 19:08 ca.po
--rw-r--r-- 1 carles carles 562 27 jun 00:42 test.mo
-carles@pinux:~/grub/grub2/po$=20
-
-so, in terms of size it's even smaller than the .po file (it avoids the
-comments, etc.)
-
-
---=20
-Carles Pina i Estany
-	http://pinux.info
+-- 
+Regards,
+Pavel Roskin
 
 
