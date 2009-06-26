@@ -1,48 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MK2jW-0004Tx-U8
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:14 -0400
+	id 1MK3E4-0000Kg-MX
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 00:39:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MK2jU-0004Tn-P1
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:12 -0400
+	id 1MK3E3-0000Kb-2l
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:39:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MK2jQ-0004Sx-1h
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:12 -0400
-Received: from [199.232.76.173] (port=60556 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MK2jP-0004Su-Sj
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:07 -0400
-Received: from gateway09.websitewelcome.com ([67.18.103.4]:34975)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1MK2jP-0000sF-7b
-	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:07 -0400
-Received: (qmail 28655 invoked from network); 26 Jun 2009 04:13:42 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway09.websitewelcome.com with SMTP; 26 Jun 2009 04:13:42 -0000
-Received: from c-67-185-14-196.hsd1.wa.comcast.net ([67.185.14.196]:56327
-	helo=svelte.localnet)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1MK2jQ-0003Qt-31; Thu, 25 Jun 2009 23:08:08 -0500
-From: Colin D Bennett <colin@gibibit.com>
+	id 1MK3Dx-0000KP-Bt
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:39:45 -0400
+Received: from [199.232.76.173] (port=55026 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MK3Dx-0000KM-6P
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:39:41 -0400
+Received: from main.gmane.org ([80.91.229.2]:43291 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MK3Dw-00060F-Pz
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:39:41 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1MK3DQ-0008Tb-BQ
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 04:39:38 +0000
+Received: from 159.226.135.215 ([159.226.135.215])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2009 04:39:08 +0000
+Received: from hongyi.zhao by 159.226.135.215 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2009 04:39:08 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Date: Thu, 25 Jun 2009 21:08:03 -0700
-User-Agent: KMail/1.11.2 (Linux/2.6.28-11-generic; KDE/4.2.2; x86_64; ; )
-References: <1245947939.16538.26.camel@mj>
-In-Reply-To: <1245947939.16538.26.camel@mj>
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="us-ascii"
+From: Hongyi Zhao <hongyi.zhao@gmail.com>
+Date: Fri, 26 Jun 2009 12:38:48 +0800
+Message-ID: <s1k8451lsa7a1u813odklotv5iqv850nq0@4ax.com>
+References: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
+	<1245947001.16538.12.camel@mj>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200906252108.04243.colin@gibibit.com>
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Pavel Roskin <proski@gnu.org>
-Subject: Re: FYI: story on LWN.net
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: 159.226.135.215
+X-Newsreader: Forte Agent 5.00/32.1171
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Is it possible to install grub4dos on utfs partiton?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,32 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2009 04:08:13 -0000
+X-List-Received-Date: Fri, 26 Jun 2009 04:39:47 -0000
 
-Pavel Roskin wrote on Thursday 25 June 2009:
-> Hello!
+On Thu, 25 Jun 2009 12:23:21 -0400, Pavel Roskin <proski@gnu.org>
+wrote:
+
+>On Thu, 2009-06-25 at 16:39 +0800, Hongyi Zhao wrote:
+>> Hi all,
+>> 
+>> I want to know whether it's possible to install grub4dos on utfs
+>> partition?  Any hints will be highly appreciated, thanks in advance.
 >
-> LWN.net is featuring GRUB in its last weekly release.  The story will be
-> open for everyone two weeks from now.  In the meantime, it can be
-> accessed using this URL:
-> http://lwn.net/SubscriberLink/338337/e44cc926a53c0fc0/
+>This list is about GRUB 2, which doesn't share code with GRUB 1 and
+>therefore with grub4dos.  So I suggest that you look for a more
+>appropriate list.
 >
-> The story has some interesting comments from people who are outside the
-> GRUB development but well inside the free software community.  In
-> particular, the comment about font formats may be interesting to those
-> working on the graphical interface.
+>Also, I have never heard of utfs partitions.  It may be a typo.
 
-The article states:
-> With respect to the technical qualities of GRUB 2, Rintel is mostly
-> impressed about GRUB 2's modular architecture. He calls other features such
-> as the graphics subsystem with mouse support capable of rendering
-> antialiased Unicode glyphs "hardly things that would convince anyone to
-> switch to GRUB 2".
+Oops, it should be ntfs.
 
-There is no mouse support yet (though it should come in the near future now 
-that USB is working) and there is no font antialiasing.
+>
+>If asking if something is possible, it may be helpful to report if you
+>have tried it, and if you did, what kind of error you got, with the
+>exact messages and versions of the involved software.
 
-Regards,
-Colin
+Thanks again.  In my case, I want to do that thing with grub4dos and
+I'll try it first.  Thanks again.
+
+FYI, could someone please give me some hints on the maillist/newsgroup
+aimed for grub4dos?
+-- 
+.: Hongyi Zhao [ hongyi.zhao AT gmail.com ] Free as in Freedom :.
+
 
 
