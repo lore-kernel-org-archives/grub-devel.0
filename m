@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MK1oP-000820-51
-	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 23:09:13 -0400
+	id 1MK1su-0002TU-9G
+	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MK1oN-00081s-Vd
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:09:12 -0400
+	id 1MK1sr-0002TG-UX
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MK1oI-00081g-IV
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:09:10 -0400
-Received: from [199.232.76.173] (port=51952 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MK1oI-00081d-DT
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:09:06 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:19539)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MK1oH-0000ag-P5
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:09:06 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 25 Jun 2009 23:09:03 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 437B834C6A
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 23:15:42 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MK1sm-0002Nc-7d
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:48 -0400
+Received: from [199.232.76.173] (port=52302 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MK1sm-0002NP-4I
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:44 -0400
+Received: from wa-out-1112.google.com ([209.85.146.181]:27440)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MK1sl-0001Kv-MK
+	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:43 -0400
+Received: by wa-out-1112.google.com with SMTP id m34so333032wag.26
+	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 20:13:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=6IGl4MGuulzJc7S7RyLhl9O3xXGrfjitu2lUSAcY3xA=;
+	b=OQnk+/xE303++YlDx+xzUvE3alZ7CZW3UrcO6qpsv+uvIJ9gsfLCvw5EpsMQYUz190
+	oHxiyuybWhmTWeDeHpP7AkQb+uJB+kaB5pm3u1fuRK7GSPKcWM3VYdqDVt5bFhV6j8Bj
+	f/3bD7Im0fqzAhEKcefjx4xTqN9v5Yih4iqPA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=TviwUDbpK7I6wMJQKadtCJhKQS4mGOfHi54I//Xmz+61vhHB0SkvlVEzpK8Moovvag
+	r0Gh8+JQxita3Nt4qQYyP8x2z0YQUuqzOuagQnY3qTJMalH+VcMXwTYcoVV5pfIPuasM
+	vAjHHLyLZsJxW/fuSZJ4PbzE8dduqc8gqDTbg=
+MIME-Version: 1.0
+Received: by 10.114.133.1 with SMTP id g1mr4993504wad.162.1245986022628; Thu, 
+	25 Jun 2009 20:13:42 -0700 (PDT)
+In-Reply-To: <1245958276.18261.53.camel@mj>
+References: <ca0f59980906240152h161ee8e7y49f0745715e6ff7b@mail.gmail.com>
+	<20090624120651.GB1429@thorin>
+	<ca0f59980906240513p129ec56ckf5e5e0cc3649a787@mail.gmail.com>
+	<1245958276.18261.53.camel@mj>
+Date: Fri, 26 Jun 2009 11:13:42 +0800
+Message-ID: <ca0f59980906252013v3e6ff6ffm83ad961be6b9394e@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090625212047.GA27921@pina.cat>
-References: <20090616214709.GA31314@pina.cat>
-	<d7ead6de0906170437g7472867nb28bf201160f64d4@mail.gmail.com>
-	<20090618205607.GA20132@pina.cat> <20090619103747.GC19777@thorin>
-	<d7ead6de0906190342n67921dffx9f98b082f73145de@mail.gmail.com>
-	<20090621110757.GB27710@thorin> <20090621172236.GA23270@pina.cat>
-	<20090621184230.GA21495@thorin> <1245611699.4250.19.camel@mj>
-	<20090625212047.GA27921@pina.cat>
-Content-Type: text/plain
-Date: Thu, 25 Jun 2009 23:09:02 -0400
-Message-Id: <1245985742.23442.249.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Fw: gettext support
+Subject: Re: [PATCH] Support splitting SOURCE in multiple rmk files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +59,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2009 03:09:12 -0000
+X-List-Received-Date: Fri, 26 Jun 2009 03:13:50 -0000
 
-On Thu, 2009-06-25 at 22:20 +0100, Carles Pina i Estany wrote:
+On Fri, Jun 26, 2009 at 3:31 AM, Pavel Roskin<proski@gnu.org> wrote:
+> On Wed, 2009-06-24 at 20:13 +0800, Bean wrote:
+>
+>> You can use = or +=, actually the macro is used by genmk.rb to
+>> generate the rules, it's not used by Makefile itself, so no problem
+>> overriding it.
+>
+> While at that, it would be nice to use a special notation for the
+> partial dependencies.
+>
+> Something like:
+>
+> aa:+ aa.o
+> aa:+ bb.o
 
-> IMHO: b1 looks more professional/nicer and complete than b2, that looks
-> like a quick-patch, no? But both has similar results.
+Hi,
 
-I realize now that the comparison with the kernel was wrong.  The kernel
-output can be hidden from the user.  But GRUB is interactive by design.
+Is this new syntax for GNU make ? My version report error when using :+ .
 
-My main concern is the size of the files we install in /boot/grub.  It's
-approaching one megabyte already, without the localization.  That's why
-I'm trying to avoid a large number of *.mo files in /boot/grub.
+>
+> Please don't use "_DEFINED" to mean "rule emitted", it's confusing.
 
-On the other hand, incorporating a dictionary into grub.cfg would be
-equivalent to having just one set of strings under /boot/grub.  But we
-can achieve the same by having one *.mo file in /boot/grub.
+How about  _RULES_DEFINED ?
 
-I agree, using gettext is a more solid approach technically.
+>
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-But installing all *.mo files to /boot/grub would be an overkill in many
-cases.  I think copying the file for the current language should be
-enough.  The same language should be specified in grub.cfg when it's
-generated.
+
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
