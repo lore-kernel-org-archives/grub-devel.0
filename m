@@ -1,52 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MK1su-0002TU-9G
-	for mharc-grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:52 -0400
+	id 1MK2jW-0004Tx-U8
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MK1sr-0002TG-UX
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:49 -0400
+	id 1MK2jU-0004Tn-P1
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MK1sm-0002Nc-7d
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:48 -0400
-Received: from [199.232.76.173] (port=52302 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MK1sm-0002NP-4I
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:44 -0400
-Received: from wa-out-1112.google.com ([209.85.146.181]:27440)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MK1sl-0001Kv-MK
-	for grub-devel@gnu.org; Thu, 25 Jun 2009 23:13:43 -0400
-Received: by wa-out-1112.google.com with SMTP id m34so333032wag.26
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2009 20:13:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=6IGl4MGuulzJc7S7RyLhl9O3xXGrfjitu2lUSAcY3xA=;
-	b=OQnk+/xE303++YlDx+xzUvE3alZ7CZW3UrcO6qpsv+uvIJ9gsfLCvw5EpsMQYUz190
-	oHxiyuybWhmTWeDeHpP7AkQb+uJB+kaB5pm3u1fuRK7GSPKcWM3VYdqDVt5bFhV6j8Bj
-	f/3bD7Im0fqzAhEKcefjx4xTqN9v5Yih4iqPA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=TviwUDbpK7I6wMJQKadtCJhKQS4mGOfHi54I//Xmz+61vhHB0SkvlVEzpK8Moovvag
-	r0Gh8+JQxita3Nt4qQYyP8x2z0YQUuqzOuagQnY3qTJMalH+VcMXwTYcoVV5pfIPuasM
-	vAjHHLyLZsJxW/fuSZJ4PbzE8dduqc8gqDTbg=
+	id 1MK2jQ-0004Sx-1h
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:12 -0400
+Received: from [199.232.76.173] (port=60556 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MK2jP-0004Su-Sj
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:07 -0400
+Received: from gateway09.websitewelcome.com ([67.18.103.4]:34975)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1MK2jP-0000sF-7b
+	for grub-devel@gnu.org; Fri, 26 Jun 2009 00:08:07 -0400
+Received: (qmail 28655 invoked from network); 26 Jun 2009 04:13:42 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway09.websitewelcome.com with SMTP; 26 Jun 2009 04:13:42 -0000
+Received: from c-67-185-14-196.hsd1.wa.comcast.net ([67.185.14.196]:56327
+	helo=svelte.localnet)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1MK2jQ-0003Qt-31; Thu, 25 Jun 2009 23:08:08 -0500
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Date: Thu, 25 Jun 2009 21:08:03 -0700
+User-Agent: KMail/1.11.2 (Linux/2.6.28-11-generic; KDE/4.2.2; x86_64; ; )
+References: <1245947939.16538.26.camel@mj>
+In-Reply-To: <1245947939.16538.26.camel@mj>
 MIME-Version: 1.0
-Received: by 10.114.133.1 with SMTP id g1mr4993504wad.162.1245986022628; Thu, 
-	25 Jun 2009 20:13:42 -0700 (PDT)
-In-Reply-To: <1245958276.18261.53.camel@mj>
-References: <ca0f59980906240152h161ee8e7y49f0745715e6ff7b@mail.gmail.com>
-	<20090624120651.GB1429@thorin>
-	<ca0f59980906240513p129ec56ckf5e5e0cc3649a787@mail.gmail.com>
-	<1245958276.18261.53.camel@mj>
-Date: Fri, 26 Jun 2009 11:13:42 +0800
-Message-ID: <ca0f59980906252013v3e6ff6ffm83ad961be6b9394e@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: Text/Plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Support splitting SOURCE in multiple rmk files
+Content-Disposition: inline
+Message-Id: <200906252108.04243.colin@gibibit.com>
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Pavel Roskin <proski@gnu.org>
+Subject: Re: FYI: story on LWN.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,47 +55,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2009 03:13:50 -0000
+X-List-Received-Date: Fri, 26 Jun 2009 04:08:13 -0000
 
-On Fri, Jun 26, 2009 at 3:31 AM, Pavel Roskin<proski@gnu.org> wrote:
-> On Wed, 2009-06-24 at 20:13 +0800, Bean wrote:
+Pavel Roskin wrote on Thursday 25 June 2009:
+> Hello!
 >
->> You can use = or +=, actually the macro is used by genmk.rb to
->> generate the rules, it's not used by Makefile itself, so no problem
->> overriding it.
+> LWN.net is featuring GRUB in its last weekly release.  The story will be
+> open for everyone two weeks from now.  In the meantime, it can be
+> accessed using this URL:
+> http://lwn.net/SubscriberLink/338337/e44cc926a53c0fc0/
 >
-> While at that, it would be nice to use a special notation for the
-> partial dependencies.
->
-> Something like:
->
-> aa:+ aa.o
-> aa:+ bb.o
+> The story has some interesting comments from people who are outside the
+> GRUB development but well inside the free software community.  In
+> particular, the comment about font formats may be interesting to those
+> working on the graphical interface.
 
-Hi,
+The article states:
+> With respect to the technical qualities of GRUB 2, Rintel is mostly
+> impressed about GRUB 2's modular architecture. He calls other features such
+> as the graphics subsystem with mouse support capable of rendering
+> antialiased Unicode glyphs "hardly things that would convince anyone to
+> switch to GRUB 2".
 
-Is this new syntax for GNU make ? My version report error when using :+ .
+There is no mouse support yet (though it should come in the near future now 
+that USB is working) and there is no font antialiasing.
 
->
-> Please don't use "_DEFINED" to mean "rule emitted", it's confusing.
-
-How about  _RULES_DEFINED ?
-
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
-
--- 
-Bean
+Regards,
+Colin
 
 
