@@ -1,57 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKPJR-00033z-P6
-	for mharc-grub-devel@gnu.org; Sat, 27 Jun 2009 00:14:49 -0400
+	id 1MKVKd-0001DS-2u
+	for mharc-grub-devel@gnu.org; Sat, 27 Jun 2009 06:40:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKPJQ-000316-DQ
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 00:14:48 -0400
+	id 1MKVKa-0001Cx-Sr
+	for grub-devel@gnu.org; Sat, 27 Jun 2009 06:40:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKPJM-0002tk-UA
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 00:14:48 -0400
-Received: from [199.232.76.173] (port=50888 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKPJM-0002te-Q6
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 00:14:44 -0400
-Received: from mail-px0-f176.google.com ([209.85.216.176]:61498)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MKPJM-0004iG-HF
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 00:14:44 -0400
-Received: by pxi6 with SMTP id 6so2371291pxi.14
-	for <grub-devel@gnu.org>; Fri, 26 Jun 2009 21:14:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=EP5+a8I5pYaLEwyDUgwtcp1fUHsUXFLMpo8YJ0tzxlE=;
-	b=LwFm+idIRo28/fStrU5POfmthTc2PfaRfeYl/hB2bh7/FqMfdiUTz5HJmf1kqWCZyS
-	JINfOHcoMuSBIYX6vDaEyM/ffRRkbDnQGZ4PGhtgpAJNTpQ1w9jMRdDpSrCRk9QQXTBY
-	1Dp0CuYffxGLSiJlaWl17KVUbHStwAXYfRTdY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=J1ZsXqCYh8dQKSAWQX2/2U9dEfBcqx0DDdrdAmkGkRGMXySpS0ayq0wyOmVdqMkth1
-	NMrWc5Adc3iKbRqCJJglscDQ9kOwip7xSEFupGxyFKjtsh2mGFlMRtwFfk5DhBvL3FKc
-	Zj7TOMbRdQyCq2IkYaTdg0I2fak3mGNLg/UnQ=
-MIME-Version: 1.0
-Received: by 10.114.95.1 with SMTP id s1mr7267016wab.160.1246076083490; Fri, 
-	26 Jun 2009 21:14:43 -0700 (PDT)
-In-Reply-To: <1246075477.4569.5.camel@mj>
-References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
-	<1245698882.24040.1.camel@mj>
-	<ca0f59980906221250g6912ce6fh3cde605cffbac08d@mail.gmail.com>
-	<1245701210.2754.12.camel@mj>
-	<ca0f59980906230227y723b12afw8c825a7dbb160cf3@mail.gmail.com>
-	<1245795036.3204.26.camel@mj>
-	<ca0f59980906232141i648c03a6s3ac92863b51e807b@mail.gmail.com>
-	<1246062150.20234.70.camel@mj>
-	<ca0f59980906262053s2fe6bb23ma9318b3f271433d@mail.gmail.com>
-	<1246075477.4569.5.camel@mj>
-Date: Sat, 27 Jun 2009 12:14:43 +0800
-Message-ID: <ca0f59980906262114l78bc8077v69e70b218a8453e9@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	id 1MKVKV-0001Bn-PO
+	for grub-devel@gnu.org; Sat, 27 Jun 2009 06:40:24 -0400
+Received: from [199.232.76.173] (port=45940 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKVKV-0001Bk-N1
+	for grub-devel@gnu.org; Sat, 27 Jun 2009 06:40:19 -0400
+Received: from sneakemail.com ([38.113.6.61]:34302 helo=sneak1.sneakemail.com)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <cl7m42e02@sneakemail.com>) id 1MKVKV-0000oT-3I
+	for grub-devel@gnu.org; Sat, 27 Jun 2009 06:40:19 -0400
+Received: (qmail 30527 invoked by uid 508); 27 Jun 2009 10:40:17 -0000
+Received: (sneakemail censored 24348-22543 #2); 27 Jun 2009 10:40:17 -0000
+Received: (sneakemail censored 24348-22543 #1); 27 Jun 2009 10:40:17 -0000
+Message-ID: <24348-22543@sneakemail.com>
+From: "Yves BLUSSEAU" <cl7m42e02@sneakemail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] File access library for lua
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Sat, 27 Jun 2009 12:39:45 +0200
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Problem with gnu-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,29 +38,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Jun 2009 04:14:48 -0000
+X-List-Received-Date: Sat, 27 Jun 2009 10:40:25 -0000
 
-On Sat, Jun 27, 2009 at 12:04 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Sat, 2009-06-27 at 11:53 +0800, Bean wrote:
->
->> Yes, actually it's just a bunch of file_exist AND or OR together, but
->> I think if we use this kind of test often enough, implement it in c
->> would be more efficient.
->
-> So far, we only have one file.
->
-> I checked the Lua reference manual, and no file related functions take
-> lists of filenames:
->
-> http://www.lua.org/manual/5.1/
->
-> If it was ineffective, I think Lua developers would have designed the
-> file access differently.
+Hi,
 
-All right then, I'd change it back to single parameter. Actually it's
-not a big deal, but I just hate long lines, :)
+i'm trying to install grub2  to a partition instead of the MBR (i  
+known it's a bad idea, but i need to chainload grub2 from another  
+bootloader).
+The problem is when i try to install the boot stages with grub-setup i  
+have this error:
 
--- 
-Bean
+/usr/local/sbin/grub2-setup -v --force --directory=/tmp/mnt/boot/grub2  
+--device-map=/tmp/mnt/boot/grub2/device.map '(hd2,2)'
+
+grub-setup: error: Cannot read `/tmp/mnt/boot/grub2/core.img' correctly
+
+
+The problem came from line 405 of grub-setup.c
+  core_path_dev = grub_util_get_path (dir, core_file);
+
+core_path_dev need to contain the path AND the device to the core  
+file, but it's only a "concatenation" of dir and core_file.
+
+In my case it contain /tmp/mnt/boot/grub2/core.img so when grub try to  
+read the core image FROM grub it can't: grub_file_open return with an  
+error because it don't know the device.
+
+core_path_dev need to be (hd2,2)//tmp/mnt/boot/grub2/core.img in my  
+case to work.
+
+Can someone fix this bug ?
+
+Another think i don't understand is that i don't see where the  
+blocklists are saved because at this end of grub-setup.c (line 520):
+  fp = fopen (core_path, "r+b");
+  if (! fp)
+    grub_util_error ("Cannot open `%s'", core_path);
+
+  grub_util_write_image (core_img, GRUB_DISK_SECTOR_SIZE * 2, fp);
+
+the core file is open in read mode so no datas can be written.
+
+I hope that this can help you.
+
+Yves Blusseau
 
 
