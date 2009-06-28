@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKrYI-0004U1-R3
-	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2009 06:24:02 -0400
+	id 1MKsnz-0008O6-9N
+	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2009 07:44:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKrYF-0004T8-Us
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:24:00 -0400
+	id 1MKsnx-0008O1-Fw
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 07:44:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKrYB-0004Ri-6l
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:59 -0400
-Received: from [199.232.76.173] (port=46286 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKrYA-0004Ra-TV
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:54 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:53341)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MKrYA-0002gE-1O
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:54 -0400
-Received: from [85.180.45.130] (e180045130.adsl.alicedsl.de [85.180.45.130])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MKrXt1SEP-000LKd; Sun, 28 Jun 2009 12:23:37 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20090620134351.GA22660@thorin>
+	id 1MKsnt-0008Np-0g
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 07:44:17 -0400
+Received: from [199.232.76.173] (port=35643 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKsns-0008Nm-SS
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 07:44:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:58105)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MKsns-0001vR-I4
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 07:44:12 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MKrkJ-0007PM-Qj; Sun, 28 Jun 2009 12:36:28 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MKsno-0006yE-Es; Sun, 28 Jun 2009 13:44:08 +0200
+Date: Sun, 28 Jun 2009 13:44:08 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: Felix Zielcke <fzielcke@z-51.de>
+Message-ID: <20090628114408.GE16893@thorin>
 References: <E1MGynD-0005z5-PM@cvs.savannah.gnu.org>
-	<20090620134351.GA22660@thorin>
-Content-Type: text/plain
-Date: Sun, 28 Jun 2009 12:23:36 +0200
-Message-Id: <1246184616.3478.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18FT/6YYDXEYXlfT3CDPumdPqrO9Ji8zcYwZ+Q
-	FVg+WjFVHv8B56u/++Ba2ZwNdWGNSikpg5OSWmJ2uS+qOIhODb
-	JYoJOXuKPnqvcTDE6u2vQ==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	<20090620134351.GA22660@thorin> <1246184616.3478.1.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1246184616.3478.1.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
 Cc: grub-devel@gnu.org
 Subject: Re: [2338] 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
 X-BeenThere: grub-devel@gnu.org
@@ -47,93 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Jun 2009 10:24:00 -0000
+X-List-Received-Date: Sun, 28 Jun 2009 11:44:17 -0000
 
-Am Samstag, den 20.06.2009, 15:43 +0200 schrieb Robert Millan:
-> Hi Felix,
+On Sun, Jun 28, 2009 at 12:23:36PM +0200, Felix Zielcke wrote:
+> Am Samstag, den 20.06.2009, 15:43 +0200 schrieb Robert Millan:
+> > Hi Felix,
+> > 
+> > This commit looks wrong.  grub_file_open is already supposed to set
+> > grub_errno and grub_errmsg appropiately.
+> > 
+> > Is there a specific problem you wanted to fix here?
 > 
-> This commit looks wrong.  grub_file_open is already supposed to set
-> grub_errno and grub_errmsg appropiately.
-> 
-> Is there a specific problem you wanted to fix here?
+> If the loaded file can't be found, the menuentry code just continuesa
+> and initrd then complains that you must load the kernel first.
 
-If the loaded file can't be found, the menuentry code just continuesa
-and initrd then complains that you must load the kernel first.
+Thanks.  Looking at the patch, the only possible explanation for this is that
+grub_file_open() returned 0 but didn't set grub_errno.
 
-> On Wed, Jun 17, 2009 at 05:19:23PM +0000, Felix Zielcke wrote:
-> > Revision: 2338
-> >           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=2338
-> > Author:   fzielcke
-> > Date:     2009-06-17 17:19:23 +0000 (Wed, 17 Jun 2009)
-> > Log Message:
-> > -----------
-> > 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
-> > 
-> > 	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
-> > 	file can't be found.
-> > 	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
-> > 
-> > Modified Paths:
-> > --------------
-> >     trunk/grub2/ChangeLog
-> >     trunk/grub2/loader/i386/linux.c
-> >     trunk/grub2/loader/i386/pc/linux.c
-> > 
-> > Modified: trunk/grub2/ChangeLog
-> > ===================================================================
-> > --- trunk/grub2/ChangeLog	2009-06-17 13:47:37 UTC (rev 2337)
-> > +++ trunk/grub2/ChangeLog	2009-06-17 17:19:23 UTC (rev 2338)
-> > @@ -1,3 +1,9 @@
-> > +2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
-> > +
-> > +	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
-> > +	file can't be found.
-> > +	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
-> > +
-> >  2009-06-17  Vladimir Serbinenko  <phcoder@gmail.com>
-> >  
-> >  	Fix newline handling
-> > 
-> > Modified: trunk/grub2/loader/i386/linux.c
-> > ===================================================================
-> > --- trunk/grub2/loader/i386/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
-> > +++ trunk/grub2/loader/i386/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
-> > @@ -600,7 +600,10 @@
-> >  
-> >    file = grub_file_open (argv[0]);
-> >    if (! file)
-> > -    goto fail;
-> > +    {
-> > +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-> > +      goto fail;
-> > +    }
-> >  
-> >    if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
-> >      {
-> > 
-> > Modified: trunk/grub2/loader/i386/pc/linux.c
-> > ===================================================================
-> > --- trunk/grub2/loader/i386/pc/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
-> > +++ trunk/grub2/loader/i386/pc/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
-> > @@ -69,7 +69,10 @@
-> >  
-> >    file = grub_file_open (argv[0]);
-> >    if (! file)
-> > -    goto fail;
-> > +    {
-> > +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-> > +      goto fail;
-> > +    }
-> >  
-> >    if ((grub_size_t) grub_file_size (file) > grub_os_area_size)
-> >      {
-> > 
-> > 
-> > 
-> > 
-> 
+I'll try to find a moment to debug this.
+
 -- 
-Felix Zielcke
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
