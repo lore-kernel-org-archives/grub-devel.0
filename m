@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKpmc-0004ly-Pb
-	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:42 -0400
+	id 1MKrYI-0004U1-R3
+	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2009 06:24:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKpmb-0004lp-Q9
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:41 -0400
+	id 1MKrYF-0004T8-Us
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:24:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKpmW-0004fX-JO
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:41 -0400
-Received: from [199.232.76.173] (port=42821 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKpmW-0004fL-F5
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:36 -0400
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37]:1136)
+	id 1MKrYB-0004Ri-6l
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:59 -0400
+Received: from [199.232.76.173] (port=46286 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKrYA-0004Ra-TV
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:54 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:53341)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1MKpmV-0003Ff-Rj
-	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:36 -0400
-Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id n5S8UTWV020249
-	for <grub-devel@gnu.org>; Sun, 28 Jun 2009 10:30:30 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 28 Jun 2009 10:30:29 +0200
-In-Reply-To: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Thu, 25 Jun 2009 12:07:18 +0800")
-Message-ID: <873a9kahga.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [RFC] New menu design based on MVC
+	(envelope-from <fzielcke@z-51.de>) id 1MKrYA-0002gE-1O
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 06:23:54 -0400
+Received: from [85.180.45.130] (e180045130.adsl.alicedsl.de [85.180.45.130])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MKrXt1SEP-000LKd; Sun, 28 Jun 2009 12:23:37 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: Robert Millan <rmh@aybabtu.com>
+In-Reply-To: <20090620134351.GA22660@thorin>
+References: <E1MGynD-0005z5-PM@cvs.savannah.gnu.org>
+	<20090620134351.GA22660@thorin>
+Content-Type: text/plain
+Date: Sun, 28 Jun 2009 12:23:36 +0200
+Message-Id: <1246184616.3478.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18FT/6YYDXEYXlfT3CDPumdPqrO9Ji8zcYwZ+Q
+	FVg+WjFVHv8B56u/++Ba2ZwNdWGNSikpg5OSWmJ2uS+qOIhODb
+	JYoJOXuKPnqvcTDE6u2vQ==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org
+Subject: Re: [2338] 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,54 +47,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Jun 2009 08:30:41 -0000
+X-List-Received-Date: Sun, 28 Jun 2009 10:24:00 -0000
 
-Hi,
+Am Samstag, den 20.06.2009, 15:43 +0200 schrieb Robert Millan:
+> Hi Felix,
+> 
+> This commit looks wrong.  grub_file_open is already supposed to set
+> grub_errno and grub_errmsg appropiately.
+> 
+> Is there a specific problem you wanted to fix here?
 
-Bean <bean123ch@gmail.com> writes:
+If the loaded file can't be found, the menuentry code just continuesa
+and initrd then complains that you must load the kernel first.
 
-> The current menu system is a little chaotic, the various components
-> are mixed together which make it difficult to maintain and extend.
-> Therefore, I propose a new design which seperates model, view and
-> controller.
->
-> Model. It's the menu items. Currently, menu are added using menuitem
-> statement, which is unique to sh script engine. I think it'd be
-> advantageous to have a scipt independent way to define menu. Also,
-> using configfile to define submenu is not good, as it is
-> difficult to implement interaction between parent and child menu, for
-> example, auto expand the child menu when parent is selected, or
-> implement a hotkey that will jump back to the top menu regardless of
-> the current menu level. IMO, the menu should be loaded as a whole.
->
-> The menu is tree structure, a natural way to represent it is to use
-> xml, for example, we may write it like this:
->
-> <menu>
->   <menu title="OS">
->     <menu title="Windows 98" class="win98" fallback="Linux">
->       root (hd0,1)
->       chainloader +1
->     </menu>
->     <menu title="Linux" class="linux" lock>
->       root (hd0,2)
->       linux /vmlinuz
->       initrd /initrd.img
->     </menu>
->   </menu>
->   <menu title="Tools">
->   </menu
-> </menu>
-
-Personally, I do not like XML.  So I have a *very* strong opinion
-against using this.  The current syntax is closer to most programming
-languages.  Shouldn't we focus on getting that into shape?
-
-Perhaps I should actually make that my first priority when I get some
-time again to work on GRUB (fixing scripting support, etc).
-
---
-Marco
+> On Wed, Jun 17, 2009 at 05:19:23PM +0000, Felix Zielcke wrote:
+> > Revision: 2338
+> >           http://svn.sv.gnu.org/viewvc/?view=rev&root=grub&revision=2338
+> > Author:   fzielcke
+> > Date:     2009-06-17 17:19:23 +0000 (Wed, 17 Jun 2009)
+> > Log Message:
+> > -----------
+> > 2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
+> > 
+> > 	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
+> > 	file can't be found.
+> > 	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
+> > 
+> > Modified Paths:
+> > --------------
+> >     trunk/grub2/ChangeLog
+> >     trunk/grub2/loader/i386/linux.c
+> >     trunk/grub2/loader/i386/pc/linux.c
+> > 
+> > Modified: trunk/grub2/ChangeLog
+> > ===================================================================
+> > --- trunk/grub2/ChangeLog	2009-06-17 13:47:37 UTC (rev 2337)
+> > +++ trunk/grub2/ChangeLog	2009-06-17 17:19:23 UTC (rev 2338)
+> > @@ -1,3 +1,9 @@
+> > +2009-06-17  Felix Zielcke  <fzielcke@z-51.de>
+> > +
+> > +	* loader/i386/linux.c (grub_cmd_linux): Set grub_error if the
+> > +	file can't be found.
+> > +	* loader/i386/pc/linux.c (grub_cmd_linux): Likewise.
+> > +
+> >  2009-06-17  Vladimir Serbinenko  <phcoder@gmail.com>
+> >  
+> >  	Fix newline handling
+> > 
+> > Modified: trunk/grub2/loader/i386/linux.c
+> > ===================================================================
+> > --- trunk/grub2/loader/i386/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
+> > +++ trunk/grub2/loader/i386/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
+> > @@ -600,7 +600,10 @@
+> >  
+> >    file = grub_file_open (argv[0]);
+> >    if (! file)
+> > -    goto fail;
+> > +    {
+> > +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
+> > +      goto fail;
+> > +    }
+> >  
+> >    if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
+> >      {
+> > 
+> > Modified: trunk/grub2/loader/i386/pc/linux.c
+> > ===================================================================
+> > --- trunk/grub2/loader/i386/pc/linux.c	2009-06-17 13:47:37 UTC (rev 2337)
+> > +++ trunk/grub2/loader/i386/pc/linux.c	2009-06-17 17:19:23 UTC (rev 2338)
+> > @@ -69,7 +69,10 @@
+> >  
+> >    file = grub_file_open (argv[0]);
+> >    if (! file)
+> > -    goto fail;
+> > +    {
+> > +      grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
+> > +      goto fail;
+> > +    }
+> >  
+> >    if ((grub_size_t) grub_file_size (file) > grub_os_area_size)
+> >      {
+> > 
+> > 
+> > 
+> > 
+> 
+-- 
+Felix Zielcke
 
 
 
