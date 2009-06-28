@@ -1,48 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MKhHI-0006Xy-9u
-	for mharc-grub-devel@gnu.org; Sat, 27 Jun 2009 19:25:48 -0400
+	id 1MKpmc-0004ly-Pb
+	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MKhHH-0006Vt-0C
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 19:25:47 -0400
+	id 1MKpmb-0004lp-Q9
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MKhHC-0006SV-IM
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 19:25:46 -0400
-Received: from [199.232.76.173] (port=45736 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MKhHC-0006SS-Cn
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 19:25:42 -0400
-Received: from main.gmane.org ([80.91.229.2]:51803 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1MKhHC-0003Ax-1u
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 19:25:42 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1MKhH6-00048r-Gf
-	for grub-devel@gnu.org; Sat, 27 Jun 2009 23:25:36 +0000
-Received: from adsl-69-234-218-13.dsl.irvnca.pacbell.net ([69.234.218.13])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 27 Jun 2009 23:25:36 +0000
-Received: from w41ter by adsl-69-234-218-13.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 27 Jun 2009 23:25:36 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <w41ter@gmail.com>
-Date: Sat, 27 Jun 2009 16:25:18 -0700
-Message-ID: <h269p3$7t9$1@ger.gmane.org>
-References: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-218-13.dsl.irvnca.pacbell.net
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1pre) Gecko/20090627 Shredder/3.0b3pre
-In-Reply-To: <qsd645hi3l2nip10sjufr3210adoqqf050@4ax.com>
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Is it possible to install grub4dos on utfs partiton?
+	id 1MKpmW-0004fX-JO
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:41 -0400
+Received: from [199.232.76.173] (port=42821 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MKpmW-0004fL-F5
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:36 -0400
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37]:1136)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1MKpmV-0003Ff-Rj
+	for grub-devel@gnu.org; Sun, 28 Jun 2009 04:30:36 -0400
+Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id n5S8UTWV020249
+	for <grub-devel@gnu.org>; Sun, 28 Jun 2009 10:30:30 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sun, 28 Jun 2009 10:30:29 +0200
+In-Reply-To: <ca0f59980906242107w87a858se27f5964547a70fd@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Thu, 25 Jun 2009 12:07:18 +0800")
+Message-ID: <873a9kahga.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [RFC] New menu design based on MVC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,17 +44,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Jun 2009 23:25:47 -0000
+X-List-Received-Date: Sun, 28 Jun 2009 08:30:41 -0000
 
-On 06/25/2009 01:39 AM, Hongyi Zhao wrote:
-> Hi all,
+Hi,
+
+Bean <bean123ch@gmail.com> writes:
+
+> The current menu system is a little chaotic, the various components
+> are mixed together which make it difficult to maintain and extend.
+> Therefore, I propose a new design which seperates model, view and
+> controller.
 >
-> I want to know whether it's possible to install grub4dos on utfs
-> partition?  Any hints will be highly appreciated, thanks in advance.
+> Model. It's the menu items. Currently, menu are added using menuitem
+> statement, which is unique to sh script engine. I think it'd be
+> advantageous to have a scipt independent way to define menu. Also,
+> using configfile to define submenu is not good, as it is
+> difficult to implement interaction between parent and child menu, for
+> example, auto expand the child menu when parent is selected, or
+> implement a hotkey that will jump back to the top menu regardless of
+> the current menu level. IMO, the menu should be loaded as a whole.
+>
+> The menu is tree structure, a natural way to represent it is to use
+> xml, for example, we may write it like this:
+>
+> <menu>
+>   <menu title="OS">
+>     <menu title="Windows 98" class="win98" fallback="Linux">
+>       root (hd0,1)
+>       chainloader +1
+>     </menu>
+>     <menu title="Linux" class="linux" lock>
+>       root (hd0,2)
+>       linux /vmlinuz
+>       initrd /initrd.img
+>     </menu>
+>   </menu>
+>   <menu title="Tools">
+>   </menu
+> </menu>
 
-This is a good place to ask your question:
+Personally, I do not like XML.  So I have a *very* strong opinion
+against using this.  The current syntax is closer to most programming
+languages.  Shouldn't we focus on getting that into shape?
 
-http://www.boot-land.net/forums/index.php?showforum=66
+Perhaps I should actually make that my first priority when I get some
+time again to work on GRUB (fixing scripting support, etc).
+
+--
+Marco
 
 
 
