@@ -1,32 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLGbN-0004vz-30
-	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2009 09:08:53 -0400
+	id 1MLGlW-0008KS-6x
+	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2009 09:19:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLGbL-0004uq-6O
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:08:51 -0400
+	id 1MLGlS-0008KL-Lg
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:19:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLGbG-0004rX-1e
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:08:50 -0400
-Received: from [199.232.76.173] (port=43058 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLGbF-0004rT-Ug
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:08:46 -0400
-Received: from aybabtu.com ([69.60.117.155]:48820)
+	id 1MLGlM-0008Jz-5H
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:19:18 -0400
+Received: from [199.232.76.173] (port=36456 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLGlM-0008Jw-2P
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:19:12 -0400
+Received: from aybabtu.com ([69.60.117.155]:59298)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MLGbF-0007dv-Di
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:08:45 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MLGlJ-0000rx-Bq
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 09:19:11 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MLFXa-0002tT-Cm
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 14:00:55 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MLFhb-0002uJ-W2
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 14:11:16 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MLGbA-00032c-Vj
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 15:08:40 +0200
-Date: Mon, 29 Jun 2009 15:08:40 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MLGlC-000358-Pu
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 15:19:02 +0200
+Date: Mon, 29 Jun 2009 15:19:02 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20090629130840.GA11687@thorin>
+Message-ID: <20090629131902.GA11839@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MGYHOYXEY6WxJCY8"
+Content-Type: multipart/mixed; boundary="sm4nu43k4a2Rpi4c"
 Content-Disposition: inline
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
@@ -34,7 +34,7 @@ X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: [PATCH] use $(target_cpu) in conf/*.rmk
+Subject: [PATCH] get rid of util/$(target_cpu)/$(platform)/misc.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,21 +47,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jun 2009 13:08:51 -0000
+X-List-Received-Date: Mon, 29 Jun 2009 13:19:20 -0000
 
 
---MGYHOYXEY6WxJCY8
+--sm4nu43k4a2Rpi4c
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
-This patch replaces a few hardcoded architecture names in conf/*.rmk
-with $(target_cpu).  It makes it easier to share code.
+This patch gets rid of util/$(target_cpu)/$(platform)/misc.c by integrating
+them into util/misc.c.
 
-As a result of this, the setjmp module declarations are unified.
-
-grub-emu can too be unified similarly, although util/$(target_cpu)/$(platform)/misc.c
-might be better off with a complete merge (they're always identical, or almost).
+It paves the way for unification of grub-emu.
 
 -- 
 Robert Millan
@@ -70,200 +67,259 @@ Robert Millan
   how) you may access your data; but nobody's threatening your freedom: we
   still allow you to remove your data and not access it at all."
 
---MGYHOYXEY6WxJCY8
+--sm4nu43k4a2Rpi4c
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="vars_in_mk.diff"
+Content-Disposition: attachment; filename="util_misc.diff"
 
 2009-06-29  Robert Millan  <rmh.grub@aybabtu.com>
 
-	* conf/i386.rmk (setjmp_mod_SOURCES)
-	(setjmp_mod_ASFLAGS, setjmp_mod_LDFLAGS): Move to ...
-	* conf/common.rmk (setjmp_mod_SOURCES)
-	(setjmp_mod_ASFLAGS, setjmp_mod_LDFLAGS): ... here, and modify
-	to use $(target_cpu).
-	* conf/x86_64-efi.rmk (setjmp_mod_SOURCES)
-	(setjmp_mod_ASFLAGS, setjmp_mod_LDFLAGS): Remove.
-	* conf/powerpc-ieee1275.rmk: Likewise.
-	* conf/sparc64-ieee1275.rmk: Likewise.
+	* util/misc.c: Include `<setjmp.h>' and `<grub/machine/machine.h>'.
+	(grub_reboot, grub_halt): New functions.
 
-	* conf/i386-pc.rmk (kernel_img_SOURCES): Use
-	$(target_cpu) for kern/$(target_cpu)/dl.c.
-	* conf/i386-efi.rmk: Likewise.
-	* conf/i386-ieee1275.rmk: Likewise.
-	* conf/x86_64-efi.rmk: Likewise.
-	* conf/i386-coreboot.rmk: Likewise.
-	* conf/powerpc-ieee1275.rmk (kernel_img_SOURCES): Use
-	$(target_cpu) for kern/$(target_cpu)/dl.c and for
-	kern/$(target_cpu)/cache.S.
-	* conf/sparc64-ieee1275.rmk: Likewise.
+	* util/i386/pc/misc.c: Delete.  Update all users.
+	* util/sparc64/ieee1275/misc.c: Likewise.
+	* util/powerpc/ieee1275/misc.c: Likewise.
 
-Index: conf/common.rmk
-===================================================================
---- conf/common.rmk	(revision 2371)
-+++ conf/common.rmk	(working copy)
-@@ -598,3 +598,8 @@ pkglib_MODULES += xnu_uuid.mod
- xnu_uuid_mod_SOURCES = commands/xnu_uuid.c
- xnu_uuid_mod_CFLAGS = $(COMMON_CFLAGS)
- xnu_uuid_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
-+pkglib_MODULES += setjmp.mod
-+setjmp_mod_SOURCES = lib/$(target_cpu)/setjmp.S
-+setjmp_mod_ASFLAGS = $(COMMON_ASFLAGS)
-+setjmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
 Index: conf/i386-pc.rmk
 ===================================================================
 --- conf/i386-pc.rmk	(revision 2371)
 +++ conf/i386-pc.rmk	(working copy)
-@@ -53,7 +53,7 @@ kernel_img_SOURCES = kern/i386/pc/startu
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
--	kern/i386/dl.c kern/i386/pc/init.c kern/i386/pc/mmap.c \
-+	kern/$(target_cpu)/dl.c kern/i386/pc/init.c kern/i386/pc/mmap.c \
- 	kern/parser.c kern/partition.c \
- 	kern/i386/tsc.c kern/i386/pit.c \
- 	kern/generic/rtc_get_time_ms.c \
-Index: conf/i386.rmk
-===================================================================
---- conf/i386.rmk	(revision 2371)
-+++ conf/i386.rmk	(working copy)
-@@ -14,9 +14,3 @@ pkglib_MODULES += vga_text.mod
- vga_text_mod_SOURCES = term/i386/pc/vga_text.c term/i386/vga_common.c
- vga_text_mod_CFLAGS = $(COMMON_CFLAGS)
- vga_text_mod_LDFLAGS = $(COMMON_LDFLAGS)
--
--# For setjmp.mod
--pkglib_MODULES += setjmp.mod
--setjmp_mod_SOURCES = lib/i386/setjmp.S
--setjmp_mod_ASFLAGS = $(COMMON_ASFLAGS)
--setjmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -158,7 +158,6 @@
+ 	\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/i386/pc/misc.c						\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/i386-efi.rmk
 ===================================================================
 --- conf/i386-efi.rmk	(revision 2371)
 +++ conf/i386-efi.rmk	(working copy)
-@@ -92,7 +92,7 @@ kernel_mod_SOURCES = kern/i386/efi/start
- 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
--	kern/i386/dl.c kern/i386/efi/init.c kern/parser.c kern/partition.c \
-+	kern/$(target_cpu)/dl.c kern/i386/efi/init.c kern/parser.c kern/partition.c \
- 	kern/env.c symlist.c kern/efi/efi.c kern/efi/init.c kern/efi/mm.c \
- 	term/efi/console.c disk/efi/efidisk.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
+@@ -65,7 +65,6 @@
+ 	partmap/acorn.c partmap/gpt.c					\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/i386/pc/misc.c						\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/i386-ieee1275.rmk
 ===================================================================
 --- conf/i386-ieee1275.rmk	(revision 2371)
 +++ conf/i386-ieee1275.rmk	(working copy)
-@@ -21,7 +21,7 @@ kernel_img_SOURCES = kern/i386/ieee1275/
- 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
--	kern/i386/dl.c kern/parser.c kern/partition.c \
-+	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
- 	kern/env.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
- 	kern/generic/millisleep.c \
+@@ -92,7 +92,6 @@
+ 	partmap/acorn.c partmap/gpt.c					\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/i386/pc/misc.c						\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/x86_64-efi.rmk
 ===================================================================
 --- conf/x86_64-efi.rmk	(revision 2371)
 +++ conf/x86_64-efi.rmk	(working copy)
-@@ -90,7 +90,7 @@ kernel_mod_SOURCES = kern/x86_64/efi/sta
- 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
--	kern/x86_64/dl.c kern/i386/efi/init.c kern/parser.c kern/partition.c \
-+	kern/$(target_cpu)/dl.c kern/i386/efi/init.c kern/parser.c kern/partition.c \
- 	kern/env.c symlist.c kern/efi/efi.c kern/efi/init.c kern/efi/mm.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
- 	kern/i386/tsc.c kern/i386/pit.c \
-@@ -200,10 +200,4 @@ xnu_mod_CFLAGS = $(COMMON_CFLAGS)
- xnu_mod_LDFLAGS = $(COMMON_LDFLAGS)
- xnu_mod_ASFLAGS = $(COMMON_ASFLAGS)
- 
--# For setjmp.mod
--pkglib_MODULES += setjmp.mod
--setjmp_mod_SOURCES = lib/x86_64/setjmp.S
--setjmp_mod_ASFLAGS = $(COMMON_ASFLAGS)
--setjmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
--
- include $(srcdir)/conf/common.mk
+@@ -62,7 +62,6 @@
+ 	partmap/acorn.c partmap/gpt.c					\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/i386/pc/misc.c						\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/powerpc-ieee1275.rmk
 ===================================================================
 --- conf/powerpc-ieee1275.rmk	(revision 2371)
 +++ conf/powerpc-ieee1275.rmk	(working copy)
-@@ -92,9 +92,9 @@ kernel_img_SOURCES = kern/powerpc/ieee12
- 	kern/ieee1275/mmap.c						\
- 	term/ieee1275/ofconsole.c 		\
- 	kern/ieee1275/openfw.c disk/ieee1275/ofdisk.c 		\
--	kern/parser.c kern/partition.c kern/env.c kern/powerpc/dl.c 	\
-+	kern/parser.c kern/partition.c kern/env.c kern/$(target_cpu)/dl.c 	\
- 	kern/generic/millisleep.c kern/time.c                            \
--	symlist.c kern/powerpc/cache.S
-+	symlist.c kern/$(target_cpu)/cache.S
- kernel_img_CFLAGS = $(COMMON_CFLAGS)
- kernel_img_ASFLAGS = $(COMMON_ASFLAGS)
- kernel_img_LDFLAGS = $(COMMON_LDFLAGS) -static-libgcc -lgcc \
-@@ -162,10 +162,4 @@ lsmmap_mod_SOURCES = commands/lsmmap.c
- lsmmap_mod_CFLAGS = $(COMMON_CFLAGS)
- lsmmap_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
--# For setjmp.mod
--pkglib_MODULES += setjmp.mod
--setjmp_mod_SOURCES = lib/powerpc/setjmp.S
--setjmp_mod_ASFLAGS = $(COMMON_ASFLAGS)
--setjmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
--
- include $(srcdir)/conf/common.mk
+@@ -73,7 +73,6 @@
+ 	partmap/acorn.c							\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/powerpc/ieee1275/misc.c					\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/i386-coreboot.rmk
 ===================================================================
 --- conf/i386-coreboot.rmk	(revision 2371)
 +++ conf/i386-coreboot.rmk	(working copy)
-@@ -23,7 +23,7 @@ kernel_img_SOURCES = kern/i386/coreboot/
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
--	kern/i386/dl.c kern/parser.c kern/partition.c \
-+	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
- 	kern/i386/tsc.c kern/i386/pit.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
-@@ -66,7 +66,7 @@ kernel_img_SOURCES = kern/i386/qemu/star
- 	kern/misc.c kern/mm.c kern/reader.c kern/term.c \
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
--	kern/i386/dl.c kern/parser.c kern/partition.c \
-+	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
- 	kern/i386/tsc.c kern/i386/pit.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
+@@ -138,7 +138,6 @@
+ 	partmap/acorn.c partmap/gpt.c					\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/i386/pc/misc.c 						\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
 Index: conf/sparc64-ieee1275.rmk
 ===================================================================
 --- conf/sparc64-ieee1275.rmk	(revision 2371)
 +++ conf/sparc64-ieee1275.rmk	(working copy)
-@@ -43,9 +43,9 @@ kernel_img_SOURCES = kern/sparc64/ieee12
- 	kern/ieee1275/mmap.c						\
- 	term/ieee1275/ofconsole.c 					\
- 	kern/ieee1275/openfw.c disk/ieee1275/ofdisk.c 			\
--	kern/parser.c kern/partition.c kern/env.c kern/sparc64/dl.c	\
-+	kern/parser.c kern/partition.c kern/env.c kern/$(target_cpu)/dl.c	\
- 	kern/generic/millisleep.c kern/time.c				\
--	symlist.c kern/sparc64/cache.S
-+	symlist.c kern/$(target_cpu)/cache.S
- kernel_img_CFLAGS = $(COMMON_CFLAGS)
- kernel_img_ASFLAGS = $(COMMON_ASFLAGS)
- kernel_img_LDFLAGS = -nostdlib -Wl,-N,-Ttext,0x200000,-Bstatic,-melf64_sparc -static-libgcc -lgcc
-@@ -181,10 +181,4 @@ lsmmap_mod_SOURCES = commands/lsmmap.c
- lsmmap_mod_CFLAGS = $(COMMON_CFLAGS)
- lsmmap_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
--# For setjmp.mod
--pkglib_MODULES += setjmp.mod
--setjmp_mod_SOURCES = lib/sparc64/setjmp.S
--setjmp_mod_ASFLAGS = $(COMMON_ASFLAGS)
--setjmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
+@@ -129,7 +129,6 @@
+ 	partmap/acorn.c							\
+ 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
+ 	util/hostdisk.c util/getroot.c					\
+-	util/sparc64/ieee1275/misc.c					\
+ 	\
+ 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
+ 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+Index: util/powerpc/ieee1275/misc.c
+===================================================================
+--- util/powerpc/ieee1275/misc.c	(revision 2371)
++++ util/powerpc/ieee1275/misc.c	(working copy)
+@@ -1,33 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2005,2007  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
 -
- include $(srcdir)/conf/common.mk
+-#include <setjmp.h>
+-
+-#include <grub/util/misc.h>
+-
+-void
+-grub_reboot (void)
+-{
+-  longjmp (main_env, 1);
+-}
+-
+-void
+-grub_halt (void)
+-{
+-  grub_reboot ();
+-}
+Index: util/sparc64/ieee1275/misc.c
+===================================================================
+--- util/sparc64/ieee1275/misc.c	(revision 2371)
++++ util/sparc64/ieee1275/misc.c	(working copy)
+@@ -1,33 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2009  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <setjmp.h>
+-
+-#include <grub/util/misc.h>
+-
+-void
+-grub_reboot (void)
+-{
+-  longjmp (main_env, 1);
+-}
+-
+-void
+-grub_halt (void)
+-{
+-  grub_reboot ();
+-}
+Index: util/i386/pc/misc.c
+===================================================================
+--- util/i386/pc/misc.c	(revision 2371)
++++ util/i386/pc/misc.c	(working copy)
+@@ -1,33 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2005,2007  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <setjmp.h>
+-
+-#include <grub/util/misc.h>
+-
+-void
+-grub_reboot (void)
+-{
+-  longjmp (main_env, 1);
+-}
+-
+-void
+-grub_halt (int no_apm __attribute__ ((unused)))
+-{
+-  grub_reboot ();
+-}
+Index: util/misc.c
+===================================================================
+--- util/misc.c	(revision 2371)
++++ util/misc.c	(working copy)
+@@ -18,6 +18,7 @@
+ 
+ #include <config.h>
+ 
++#include <setjmp.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <stdarg.h>
+@@ -36,6 +37,7 @@
+ #include <grub/term.h>
+ #include <grub/time.h>
+ #include <grub/machine/time.h>
++#include <grub/machine/machine.h>
+ 
+ /* Include malloc.h, only if memalign is available. It is known that
+    memalign is declared in malloc.h in all systems, if present.  */
+@@ -436,4 +438,20 @@
+   return size;
+ }
+ 
++#endif /* __MINGW32__ */
++
++void
++grub_reboot (void)
++{
++  longjmp (main_env, 1);
++}
++
++void
++grub_halt (
++#ifdef GRUB_MACHINE_PCBIOS
++	   int no_apm __attribute__ ((unused))
+ #endif
++	   )
++{
++  grub_reboot ();
++}
 
---MGYHOYXEY6WxJCY8--
+--sm4nu43k4a2Rpi4c--
 
 
