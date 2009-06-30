@@ -1,50 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLadv-000202-Q6
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 06:32:51 -0400
+	id 1MLbp2-0006e0-Rm
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLadt-0001yh-Ai
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 06:32:49 -0400
+	id 1MLbp1-0006bs-7z
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLado-0001v0-Bg
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 06:32:48 -0400
-Received: from [199.232.76.173] (port=43854 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLado-0001us-3n
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 06:32:44 -0400
-Received: from mail-ew0-f208.google.com ([209.85.219.208]:38008)
+	id 1MLbp0-0006Zm-2Z
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:22 -0400
+Received: from [199.232.76.173] (port=36612 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLboz-0006ZS-QA
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:21 -0400
+Received: from ey-out-1920.google.com ([74.125.78.145]:27510)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MLadn-0005Ti-Bj
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 06:32:43 -0400
-Received: by ewy4 with SMTP id 4so38043ewy.42
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 03:32:42 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MLboz-0002xo-8Q
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:21 -0400
+Received: by ey-out-1920.google.com with SMTP id 3so18552eyh.36
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 04:48:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:cc:content-type
 	:content-transfer-encoding;
-	bh=vnFk4qSwfDjUN5VTsubmoZaOjoUiBUevCXax62viBVA=;
-	b=lx7lmjXj9eTodpJzB0+dDyPo1+SybUkI95s8tGtJtt8Sp8wr86PuYee1pi/w7eRL9O
-	EU9+3U7lJYE0hO6Q9itEBiSTIOEVrICEeQYxRdq6imboTJKlOc1lDjEwIWA7cyxPWVIX
-	v19ST/Hq0PWw4c5vlzB9azgqsFcExBTO4/xE4=
+	bh=0RQNyo2KbSG7pMlAKXin608/rKTJY+idqlKz+uNfRbM=;
+	b=nGiHS//QissdzfGphTq85af8ppRqx0l4eZK+QCyq4weHARaAY/2qtgwXRIISKMVjGk
+	Kj9wCZOYYGRZyOaCwaOONbsIukN6yrj447guNZbQl4bx9sDRgUT7JBuzRHtsb3UXonVd
+	zlc83dp/una8NAHFhJd/XxM7+5CjCKPmXWM2Y=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:cc:content-type:content-transfer-encoding;
-	b=tn1MLM0KFFCMDSVGvAKOd5b39yY8NXHrkWoWGn4+beEUzKIkiPnyp7R32y98VM5gQ+
-	VGHJzE58/izkmlp1Ugag4hXy6KkYpNdtl9o2z0Af3a9Rbto11YnSJDJsJt/R8TFfYx5V
-	Le4YmmsF4MGnec7d8kULzbWSE0NXO/dQBVdWg=
+	b=XMLs/YXYUkjEfyvvnvYOCt1G/OQzuoTZWNdQRq9GJFbRHloP2bHNeJarqoyniM6Alk
+	jPxIyeRrKN8Ru4Hg5uy4L2ahV0cI4bkI8/9OlQapoxPQTgOF/JdGqMrdNtbfT4TEABYu
+	khaXGcSzjKyWoqqspxMa2M2kpZpZYK2jDRJ/M=
 MIME-Version: 1.0
-Received: by 10.210.54.15 with SMTP id c15mr967860eba.39.1246357962529; Tue, 
-	30 Jun 2009 03:32:42 -0700 (PDT)
-In-Reply-To: <28509-35725@sneakemail.com>
-References: <28509-35725@sneakemail.com>
-Date: Tue, 30 Jun 2009 12:32:42 +0200
-Message-ID: <d7ead6de0906300332o4762e42dn13b938a75ddbab23@mail.gmail.com>
+Received: by 10.210.105.3 with SMTP id d3mr27808ebc.12.1246362499963; Tue, 30 
+	Jun 2009 04:48:19 -0700 (PDT)
+In-Reply-To: <4A495D6C.8080605@sun.com>
+References: <4A02FB58.7060508@osunix.org>
+	<alpine.GSO.2.00.0905080433520.362362@oretfbsg.Jrfg.Fha.PBZ>
+	<4A041A8A.4070700@osunix.org> <4A0478E1.7050608@sun.com>
+	<4A04AD21.7060402@sun.com> <4A451D6E.4070201@osunix.org>
+	<4A48E0FD.50709@opensolaris.org> <4A490BF8.8090704@sun.com>
+	<d7ead6de0906291247t654ba61fr3ad9ba00895d0ff@mail.gmail.com>
+	<4A495D6C.8080605@sun.com>
+Date: Tue, 30 Jun 2009 13:48:19 +0200
+Message-ID: <d7ead6de0906300448h70d54d19m3b4cef4383d6b088@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: Jan Setje-Eilers <setje@sun.com>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: Error: [-] ERROR:
-	/var/run/p0f.sock: Connection refused
-Cc: Bean <bean123ch@gmail.com>
-Subject: Re: Mac OSX Ports
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Enrico <Enrico.Perla@sun.com>, Darren J Moffat <darrenm@opensolaris.org>,
+	Dan Mick <Dan.Mick@sun.com>, Seth Goldberg <Seth.Goldberg@sun.com>,
+	=?ISO-8859-1?B?Qy4gQmVyZ3N0cvZt?= <codestr0m@osunix.org>
+Subject: Re: Anyone willing to sponsor an ARC case for grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,75 +65,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2009 10:32:49 -0000
+X-List-Received-Date: Tue, 30 Jun 2009 11:48:23 -0000
 
-Hello. I'm happy that my effort to make grub2 compile with Apple's CC
-paid off. I personally don't care much about whether it compiles under
-OSX but the idea was to attract new developpers by doing so. If you
-came it means the effort paid off
-
-On Tue, Jun 30, 2009 at 11:35 AM, Yves BLUSSEAU<cl7m42e02@sneakemail.com> w=
-rote:
-> Hi,
 >
-> i'm currently trying to ports grub2 to Mac OSX (leopard).
-> I can compil and build the code with XCode.
-> I have add the necessary functions and calls to support OSX (like getting
-> block counts of a block device with ioctl calls).
+> =A0There's much that should be improved with respect to how zfs integrate=
+s
+> with GRUB.
 >
-I don't see why do you need XCode. You can compile grub2 with Apple's
-cc in console with ./configure && make. It's better then using
-xcodebuild because of maintainaibility. Current build system is
-already a hell because you have to add same file to multiple lists
-sometimes. Robert Milan is working on it. But especially don't add a
-new location which must stay at sync. In short I'm opposed to using
-XCode building system unless you make it a wrapper to current one,
-otherwise it's simply unmaintainable
-> The only problem is the =A0hook nested functions. XCode disable =A0nested
-> functions by defaut.
-> So i enabled it with the gcc option -fnested-functions: all compil and bu=
-ild
-> right but i have exceptions at runtime.
-> If i put nested functions outside =A0(putting also inner variables outsid=
-e) i
-> fix the problem and all work well.
+Ok. If you have time you can look at zfs and nestpart branches in my
+repo (for grub2). I added the things like ls -l support and tab
+completion. Comments are welcome
 >
-> So do you know if it exists a gcc option or a linker option to fix this
-> nested functions problem ?
+> =A0I've never had any love for $ZFS-BOOTFS. I was however unable to sell
+> anyone on extending or abusing the multiboot structure to pass this up.
+I thought of implementing something like $ZFS-BOOTFS but in a way to
+use grub2 variable support
+In would be sth like:
+zfsinfo --solaris -s ZFS-BOOTFS (LABEL=3Drpool)/ROOT@/
+multiboot ... $ZFS-BOOTFS
+In this case zfsinfo can give back other useful info about zfs e.g.
+Or
+zfsinfo --objnum -s OBJNUM (LABEL=3Drpool)/ROOT@/
+Currently normal way to specify root device is to do so on command
+line. The fields in multiboot structure were defined as based on BIOS
+and as such not easily usable by Operating System. Additionally grub2
+can access the disks directly with ata.mod so it may not know about
+BIOS disk numbering at all. Also on non-BIOS this data simply doesn't
+exist at all. The command line has an advantage of being easily
+user-modifiable. If you can propose a reliable unambiguous OS- and
+booter-independent way to pass root device from grub to OS I would be
+interested
+Perhaps one can pass a command-line parameter like
+root=3Dpoolname/fsname@snapshot ?
+This way it's clear and uses the same syntax as zfs mount.
 >
-The problem is the stack protection and trampolines.
-http://grub.enbug.org/NestedFunctions
-I personally think stack protection is a junk security for placebo
-effect and to be sold out. It's pity grub can't work on such systems
-even if this "security engineering" is braindeath. Just moving
-functions outside isn't a good approach IMO. You need to add a way to
-pass parameters to hooks. It was already discussed on this list how to
-do it but nobody did.
-Alternatively you can disable stack protection (-fno-stack-protector
-or -fstack-protector may help or you  can disable it through sysctl,
-idr how exactly)
-This issue doesn't affect the ability to use grub - it compiles fine
-and grub-mkimage generates a correct executable which you can use. But
-it does affect the ability of developping since you can't use
-grub-emu. But it's not a big deal of disabling stack protection
-through sysctl for developpement
-> Also where or at who =A0i can sent my OSX patchs for incorporating into t=
+> =A0Are you using a newer version of the structure?
+I use the multiboot structure as defined in the latest multiboot specificat=
+ion
+>
+>>> =A0Since the menu changes significantly this will basically break all t=
 he
-> main trunk ?
+>>> legacy installers/upgraders and kill nevada for x86.
+>>
+>> We now have a scripting support both for lua and sh. Both advance now
+>> and with proposed patches lua scripting would be able to create menu
+>> on runtime listing all installed OSes.
 >
-Send it here. We'll review it. If they're copyright-significant we'll
-need a copyright assignment from you. You can also contact me through
-jabber (this email as id) or IRC (at freenode.net#grub) if you want a
-small summary of what needs to be done.
-> Thanks in advance,
-> Yves Blusseau
+> =A0If you're not familiar with the Solaris legacy installers, it's largel=
+y an
+> organizational hair-ball due to the transition to opensolaris. At the mom=
+ent
+> no one is tasked with maintaining the code, we're not allowed to, or at
+> least discouraged from touching it and we're not allowed to break it :) .
+> However the clock is running out on them and I feel fairly confident that=
+ we
+> can ignore this problem toward the end of year time-frame.
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+GRUB2 has a possibility of multiple scripting engines. Currenly they
+are sh and lua. Legacy compatibility mode can be implemented the same
+way then you will just need to add a "#!legacy" to the top of menu.lst
+and make a symlink to it from grub.cfg (my zfs branch already supports
+symlinks on zfs) but the price of such move is that you can't use
+grub2 scripting and I feel like implementing legacy compatibility mode
+is a waste of time. If you put autoscanning to grub.cfg then grub2
+will simply ignore menu.lst and find installed OS itself. However I
+don't know which organisational problems these approaches may be on
+your side.
+>>> I'm at peace with that,
+>>> but this project can't be the one that drives that, so I'd suggest timi=
+ng
+>>> integration accordingly (this should roughly line up correctly if
+>>> EFI drags GRUB 2 in).
+>>
+>> I think multiboot standard could be extended to pass SMBIOS/RSDP
+>> pointer to payload. It would allow kernel to stay unaware if it runs
+>> on EFI, BIOS or Coreboot. We're also creating multiboot2 standard
+>> which is meant to be portable. We have sparc64 grub port and in my git
+>> grub2 already parses big-endian volumes.
 >
->
+> =A0We've looked at GRUB 2 on SPARC/OBP, and since it can't eliminate OBP
+I'm not sparc expert but if hardware drivers are similar to x86-pc,
+hardware initialisation not difficult and we have documantation on it
+grub2 can be made into firmware. As example you can look at Robert
+Milan's i386-qemu port. We also started a yeelong port which in
+perspective will be a firmware port. But I suppose this would be a
+completely different ARC case
 
 
 
