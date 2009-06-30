@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLPoz-0004FD-5L
-	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2009 18:59:33 -0400
+	id 1MLRjW-0004kT-Mj
+	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2009 21:02:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLPox-0004F8-Pn
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 18:59:31 -0400
+	id 1MLRjU-0004jg-Bp
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 21:02:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLPos-0004Es-B0
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 18:59:30 -0400
-Received: from [199.232.76.173] (port=33891 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLPos-0004Ep-5Q
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 18:59:26 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:7149)
+	id 1MLRjP-0004hr-DM
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 21:01:59 -0400
+Received: from [199.232.76.173] (port=58989 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLRjP-0004hn-2e
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 21:01:55 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:30085)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MLPor-0007QO-KD
-	for grub-devel@gnu.org; Mon, 29 Jun 2009 18:59:25 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 29 Jun 2009 18:59:24 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 5CD7C34C6D
-	for <grub-devel@gnu.org>; Mon, 29 Jun 2009 19:06:36 -0400 (EDT)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MLRjO-0004nu-8u
+	for grub-devel@gnu.org; Mon, 29 Jun 2009 21:01:54 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 29 Jun 2009 21:01:49 -0400
+Received: from c-69-141-194-35.hsd1.pa.comcast.net
+	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 29 Jun 2009
+	21:01:49 -0400
+Message-ID: <20090629210149.pemwy94is08ssk4w-cebfxv@webmail.spamcop.net>
+Date: Mon, 29 Jun 2009 21:01:49 -0400
 From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090629134900.GC20463@thorin>
-References: <20090627121216.GA29067@thorin> <1246248556.22661.24.camel@mj>
-	<20090629134900.GC20463@thorin>
-Content-Type: text/plain
-Date: Mon, 29 Jun 2009 18:59:22 -0400
-Message-Id: <1246316362.15956.63.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+To: grub-devel@gnu.org
+References: <20090627112521.GA28637@thorin> <1246248175.22661.19.camel@mj>
+	<20090629133315.GB20463@thorin>
+In-Reply-To: <20090629133315.GB20463@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] export -boot parameter as qemu_boot{0,1,2}
+Subject: Re: at_keyboard flush on i386-qemu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,40 +50,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jun 2009 22:59:32 -0000
+X-List-Received-Date: Tue, 30 Jun 2009 01:02:00 -0000
 
-On Mon, 2009-06-29 at 15:49 +0200, Robert Millan wrote:
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-> > Use of a nested function seems totally unwarranted.
-> 
-> I did it to make the code more readable.  Declaring functions that will
-> be used locally inside their scope improves code clarity and prevents
-> mistakes (like attempting to run them from somewhere else).
+> On Mon, Jun 29, 2009 at 12:02:55AM -0400, Pavel Roskin wrote:
+>>
+>> I would just read and discard the keyboard data from the port at startup
+>> without embedding at_keyboard.
+>
+> Seems fine.
+>
+>> > I don't like that we have a race here.  Suggestions welcome on how to
+>> > improve that, but TTBOMK if there's more than one event you can't tell
+>> > when you're processing the last one.
+>>
+>> I think there is at most one event.
+>
+> Actually, you need two events for a single key press (MAKE + BREAK), and
+> I've seen it print two keys sometimes.
 
-However, they are not widely used.  In GRUB, nested functions are used
-to allow passing them as callbacks that can access local variables of
-the containing function.
+OK, let's read e.g. 8 events to be safe.
 
-There is a problem associates with nested functions.  Some versions of
-gcc miscompile them with -mregparm=3.  Arguments other than the first
-one are not passed correctly.  There was a test in configure.ac, but it
-turned out to be wrong, so we are always specifying
-__attribute__((__regparm__(1))) for nested functions taking more than
-one argument on i386 (kernel code only).
+>> And I suspect it's due to a qemu
+>> bug.
+>
+> Well, other firmwares (coreboot, bios.bin) don't have this problem.  It's
+> probably something that you need to do on real hardware anyway (which we
+> might want to support someday).
 
-Just look for NESTED_FUNC_ATTR to see what I mean.  We had several bugs
-because NESTED_FUNC_ATTR wasn't used consistently.
-
-I don't know if NESTED_FUNC_ATTR is needed in your case, or it's only
-needed when the function is passed as an argument.  In any case, I think
-it's an overkill for the problem you are solving.
-
-> > We actually agreed
-> > a while ago that they are bad, but nobody had time to remove them.
-> 
-> I didn't participate in that discussion.  Did Marco and Okuji agree with this?
-
-They didn't participate.
+That's what coreboot is for.  Otherwise we would need to reimplement coreboot.
 
 -- 
 Regards,
