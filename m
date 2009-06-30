@@ -1,47 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLeVl-0004Gw-7C
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:41 -0400
+	id 1MLhWj-0008Lk-Qc
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLeVi-0004DH-GV
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:38 -0400
+	id 1MLhWi-0008J3-DS
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLeVd-00044t-4C
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:37 -0400
-Received: from [199.232.76.173] (port=38090 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLeVc-00044Z-Sv
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:32 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:23800)
+	id 1MLhWd-00087U-GC
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:51 -0400
+Received: from [199.232.76.173] (port=54392 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLhWd-00087H-CC
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:47 -0400
+Received: from main.gmane.org ([80.91.229.2]:55120 helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MLeVc-00046E-BA
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:32 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MLeVa-0004ha-Re
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:31 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MLdRk-0007MI-Pu; Tue, 30 Jun 2009 15:32:29 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MLeVO-0006OD-JO; Tue, 30 Jun 2009 16:40:18 +0200
-Date: Tue, 30 Jun 2009 16:40:18 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MLhWd-0008Lp-0G
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:47 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1MLhWZ-0007p0-4q
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 17:53:43 +0000
+Received: from ppp121-45-211-166.lns11.adl2.internode.on.net ([121.45.211.166])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 17:53:43 +0000
+Received: from arthur.marsh by ppp121-45-211-166.lns11.adl2.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 17:53:43 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Message-ID: <20090630144018.GA24555@thorin>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="/9DWx/yDrRhgMJTb"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 1)
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Wed, 01 Jul 2009 03:21:43 +0930
+Message-ID: <fuvph6-me7.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+References: <20090630144018.GA24555@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp121-45-211-166.lns11.adl2.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.19 (X11/20090103)
+In-Reply-To: <20090630144018.GA24555@thorin>
+Sender: news <news@ger.gmane.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Cc: Arthur Marsh <arthur.marsh@internode.on.net>
-Subject: Linux instrumentation for new loader
+Subject: Re: Linux instrumentation for new loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,107 +54,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2009 14:40:38 -0000
+X-List-Received-Date: Tue, 30 Jun 2009 17:53:52 -0000
 
+Robert Millan wrote, on 01/07/09 00:10:
+> These patches might be helpful in case someone runs in trouble with the
+> new loader.  They instrument Linux to obtain a screen_info structure dump,
+> which can be used to compare the output of "linux16" vs "linux".
 
---/9DWx/yDrRhgMJTb
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This is with a Radeon 9200SE [RV280], which I think has 128 MiB of RAM.
 
+I applied these to a kernel 2.6.30 and built and installed the kernel.
 
-These patches might be helpful in case someone runs in trouble with the
-new loader.  They instrument Linux to obtain a screen_info structure dump,
-which can be used to compare the output of "linux16" vs "linux".
+I set vga=0x311 on the linux command line
 
--- 
-Robert Millan
+linux16 gave me a dump in green text and went no further:
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+all typos and omissions (usually because values were 0x0) are mine:
 
---/9DWx/yDrRhgMJTb
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="linux_dump_in_i8086.diff"
+orig_x = 0x0 orig_y = 0x4
 
-diff --git a/arch/x86/boot/main.c b/arch/x86/boot/main.c
-index 140172b..8cb5195 100644
---- a/arch/x86/boot/main.c
-+++ b/arch/x86/boot/main.c
-@@ -172,6 +172,30 @@ void main(void)
- 	if (cmdline_find_option_bool("quiet"))
- 		boot_params.hdr.loadflags |= QUIET_FLAG;
- 
-+	puts ("screen_info dump:\n");
-+	printf ("orig_x = 0x%x, orig_y =  0x%x\n", boot_params.screen_info.orig_x, boot_params.screen_info.orig_y);
-+	printf ("ext_mem_k = 0x%x\n", boot_params.screen_info.ext_mem_k);
-+	printf ("orig_video_page = 0x%x\n", boot_params.screen_info.orig_video_page);
-+	printf ("orig_video_mode = 0x%x\n", boot_params.screen_info.orig_video_mode);
-+	printf ("orig_video_cols = 0x%x\n", boot_params.screen_info.orig_video_cols);
-+	printf ("orig_video_ega_bx = 0x%x\n", boot_params.screen_info.orig_video_ega_bx);
-+	printf ("orig_video_lines = 0x%x\n", boot_params.screen_info.orig_video_lines);
-+	printf ("orig_video_isVGA = 0x%x\n", boot_params.screen_info.orig_video_isVGA);
-+	printf ("orig_video_points = 0x%x\n", boot_params.screen_info.orig_video_points);
-+	printf ("lfb_width / lfb_height / lfb_depth = %dx%dx%d\n", boot_params.screen_info.lfb_width, boot_params.screen_info.lfb_height, boot_params.screen_info.lfb_depth);
-+	printf ("lfb_base = 0x%x, lfb_size = 0x%x\n", boot_params.screen_info.lfb_base, boot_params.screen_info.lfb_size);
-+	printf ("cl_magic = 0x%x, cl_offset = 0x%x\n", boot_params.screen_info.cl_magic, boot_params.screen_info.cl_offset);
-+	printf ("lfb_linelength = 0x%x\n", boot_params.screen_info.lfb_linelength);
-+	printf ("red_size = 0x%x, red_pos = 0x%x\n", boot_params.screen_info.red_size, boot_params.screen_info.red_pos);
-+	printf ("green_size = 0x%x, green_pos = 0x%x\n", boot_params.screen_info.green_size, boot_params.screen_info.green_pos);
-+	printf ("blue_size = 0x%x, blue_pos = 0x%x\n", boot_params.screen_info.blue_size, boot_params.screen_info.blue_pos);
-+	printf ("rsvd_size = 0x%x, rsvd_pos = 0x%x\n", boot_params.screen_info.rsvd_size, boot_params.screen_info.rsvd_pos);
-+	printf ("vesapm = 0x%x:0x%x\n", boot_params.screen_info.vesapm_seg, boot_params.screen_info.vesapm_off);
-+	printf ("pages = 0x%x\n", boot_params.screen_info.pages);
-+	printf ("vesa_attributes = 0x%x\n", boot_params.screen_info.vesa_attributes);
-+	printf ("capabilities = 0x%x\n", boot_params.screen_info.capabilities);
-+	die ();
-+
- 	/* Do the last things and invoke protected mode */
- 	go_to_protected_mode();
- }
+ext_mem_k = 0xffc0
+video_mode = 0x3
+cols = 0x50
+egabx = 0x3
+wnes ? = 0x19
+points = 0x10
+640x480x16
+fb_base = 0xd8000000
+fbsize = 0x100
+fb_line_length = 0x500
+red size 0x5 red pos 0xb
+green size 0x6 green pos 0x5
+blue size 0x5 blue pos 0x0
+reserved size 0x0 pos 0x0
+vesapm  0xc000:0x57aa
+pages 0x18
+vesa attr 0xbb
 
---/9DWx/yDrRhgMJTb
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="linux_dump_in_pe.diff"
+linux told me to set vgamode=640x480x16;640x480 then that it was booting 
+anyway, no dump of screen_info
 
-diff --git a/drivers/video/vesafb.c b/drivers/video/vesafb.c
-index bd37ee1..52a27e7 100644
---- a/drivers/video/vesafb.c
-+++ b/drivers/video/vesafb.c
-@@ -465,6 +465,32 @@ static int __init vesafb_probe(struct platform_device *dev)
- 		fb_dealloc_cmap(&info->cmap);
- 		goto err;
- 	}
-+
-+	printk(KERN_INFO "screen_info dump:\n");
-+	printk(KERN_INFO "orig_x = 0x%x, orig_y =  0x%x\n", screen_info.orig_x, screen_info.orig_y);
-+	printk(KERN_INFO "ext_mem_k = 0x%x\n", screen_info.ext_mem_k);
-+	printk(KERN_INFO "orig_video_page = 0x%x\n", screen_info.orig_video_page);
-+	printk(KERN_INFO "orig_video_mode = 0x%x\n", screen_info.orig_video_mode);
-+	printk(KERN_INFO "orig_video_cols = 0x%x\n", screen_info.orig_video_cols);
-+	printk(KERN_INFO "orig_video_ega_bx = 0x%x\n", screen_info.orig_video_ega_bx);
-+	printk(KERN_INFO "orig_video_lines = 0x%x\n", screen_info.orig_video_lines);
-+	printk(KERN_INFO "orig_video_isVGA = 0x%x\n", screen_info.orig_video_isVGA);
-+	printk(KERN_INFO "orig_video_points = 0x%x\n", screen_info.orig_video_points);
-+	printk(KERN_INFO "lfb_width / lfb_height / lfb_depth = %dx%dx%d\n", screen_info.lfb_width, screen_info.lfb_height, screen_info.lfb_depth);
-+	printk(KERN_INFO "lfb_base = 0x%x, lfb_size = 0x%x\n", screen_info.lfb_base, screen_info.lfb_size);
-+	printk(KERN_INFO "cl_magic = 0x%x, cl_offset = 0x%x\n", screen_info.cl_magic, screen_info.cl_offset);
-+	printk(KERN_INFO "lfb_linelength = 0x%x\n", screen_info.lfb_linelength);
-+	printk(KERN_INFO "red_size = 0x%x, red_pos = 0x%x\n", screen_info.red_size, screen_info.red_pos);
-+	printk(KERN_INFO "green_size = 0x%x, green_pos = 0x%x\n", screen_info.green_size, screen_info.green_pos);
-+	printk(KERN_INFO "blue_size = 0x%x, blue_pos = 0x%x\n", screen_info.blue_size, screen_info.blue_pos);
-+	printk(KERN_INFO "rsvd_size = 0x%x, rsvd_pos = 0x%x\n", screen_info.rsvd_size, screen_info.rsvd_pos);
-+	printk(KERN_INFO "vesapm = 0x%x:0x%x\n", screen_info.vesapm_seg, screen_info.vesapm_off);
-+	printk(KERN_INFO "pages = 0x%x\n", screen_info.pages);
-+	printk(KERN_INFO "vesa_attributes = 0x%x\n", screen_info.vesa_attributes);
-+	printk(KERN_INFO "capabilities = 0x%x\n", screen_info.capabilities);
-+
-+	while (1);
-+
- 	printk(KERN_INFO "fb%d: %s frame buffer device\n",
- 	       info->node, info->fix.id);
- 	return 0;
+when I tried booting with:
 
---/9DWx/yDrRhgMJTb--
+set vgamode=640x480x16;640x480
+
+I received the error message about 640x480 not being a recognised command.
+
+Regards,
+
+Arthur.
+
 
 
