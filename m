@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLhWj-0008Lk-Qc
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:53 -0400
+	id 1MLhdO-0004Ef-KW
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 14:00:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLhWi-0008J3-DS
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:52 -0400
+	id 1MLhdM-0004ES-JY
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 14:00:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLhWd-00087U-GC
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:51 -0400
-Received: from [199.232.76.173] (port=54392 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLhWd-00087H-CC
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:47 -0400
-Received: from main.gmane.org ([80.91.229.2]:55120 helo=ciao.gmane.org)
+	id 1MLhdI-0004EE-6H
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 14:00:44 -0400
+Received: from [199.232.76.173] (port=40988 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLhdH-0004EB-R9
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 14:00:39 -0400
+Received: from aybabtu.com ([69.60.117.155]:32824)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1MLhWd-0008Lp-0G
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 13:53:47 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1MLhWZ-0007p0-4q
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 17:53:43 +0000
-Received: from ppp121-45-211-166.lns11.adl2.internode.on.net ([121.45.211.166])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 17:53:43 +0000
-Received: from arthur.marsh by ppp121-45-211-166.lns11.adl2.internode.on.net
-	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 17:53:43 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MLhdH-00013T-Dj
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 14:00:39 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MLgZV-0007sx-Si; Tue, 30 Jun 2009 18:52:42 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MLhd9-00045b-Ed; Tue, 30 Jun 2009 20:00:31 +0200
+Date: Tue, 30 Jun 2009 20:00:31 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-From: Arthur Marsh <arthur.marsh@internode.on.net>
-Date: Wed, 01 Jul 2009 03:21:43 +0930
-Message-ID: <fuvph6-me7.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+Message-ID: <20090630180031.GA15681@thorin>
 References: <20090630144018.GA24555@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: ppp121-45-211-166.lns11.adl2.internode.on.net
-User-Agent: Mozilla-Thunderbird 2.0.0.19 (X11/20090103)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="M9NhX3UHpAaciwkO"
+Content-Disposition: inline
 In-Reply-To: <20090630144018.GA24555@thorin>
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Cc: Arthur Marsh <arthur.marsh@internode.on.net>
 Subject: Re: Linux instrumentation for new loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,55 +50,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2009 17:53:52 -0000
+X-List-Received-Date: Tue, 30 Jun 2009 18:00:44 -0000
 
-Robert Millan wrote, on 01/07/09 00:10:
-> These patches might be helpful in case someone runs in trouble with the
-> new loader.  They instrument Linux to obtain a screen_info structure dump,
-> which can be used to compare the output of "linux16" vs "linux".
 
-This is with a Radeon 9200SE [RV280], which I think has 128 MiB of RAM.
+--M9NhX3UHpAaciwkO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-I applied these to a kernel 2.6.30 and built and installed the kernel.
 
-I set vga=0x311 on the linux command line
+And this one should help in case Linux can't display anything after GRUB
+transfers control to it.
 
-linux16 gave me a dump in green text and went no further:
+-- 
+Robert Millan
 
-all typos and omissions (usually because values were 0x0) are mine:
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
-orig_x = 0x0 orig_y = 0x4
+--M9NhX3UHpAaciwkO
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="grub_dump.diff"
 
-ext_mem_k = 0xffc0
-video_mode = 0x3
-cols = 0x50
-egabx = 0x3
-wnes ? = 0x19
-points = 0x10
-640x480x16
-fb_base = 0xd8000000
-fbsize = 0x100
-fb_line_length = 0x500
-red size 0x5 red pos 0xb
-green size 0x6 green pos 0x5
-blue size 0x5 blue pos 0x0
-reserved size 0x0 pos 0x0
-vesapm  0xc000:0x57aa
-pages 0x18
-vesa attr 0xbb
+Index: loader/i386/linux.c
+===================================================================
+--- loader/i386/linux.c	(revision 2375)
++++ loader/i386/linux.c	(working copy)
+@@ -541,6 +540,31 @@
+       params->video_cursor_y = grub_getxy () & 0xff;
+     }
+ 
++  grub_printf ("screen_info dump:\n");
++  grub_printf ("orig_x = 0x%x, orig_y =  0x%x\n", params->video_cursor_x, params->video_cursor_y);
++  grub_printf ("ext_mem_k = 0x%x\n", params->ext_mem);
++  grub_printf ("orig_video_page = 0x%x\n", params->video_page);
++  grub_printf ("orig_video_mode = 0x%x\n", params->video_mode);
++  grub_printf ("orig_video_cols = 0x%x\n", params->video_width);
++  grub_printf ("orig_video_ega_bx = 0x%x\n", params->video_ega_bx);
++  grub_printf ("orig_video_lines = 0x%x\n", params->video_height);
++  grub_printf ("orig_video_isVGA = 0x%x\n", params->have_vga);
++  grub_printf ("orig_video_points = 0x%x\n", params->font_size);
++  grub_printf ("lfb_width / lfb_height / lfb_depth = %dx%dx%d\n", params->lfb_width, params->lfb_height, params->lfb_depth);
++  grub_printf ("lfb_base = 0x%x, lfb_size = 0x%x\n", params->lfb_base, params->lfb_size);
++  grub_printf ("cl_magic = 0x%x, cl_offset = 0x%x\n", params->cl_magic, params->cl_offset);
++  grub_printf ("lfb_linelength = 0x%x\n", params->lfb_line_len);
++  grub_printf ("red_size = 0x%x, red_pos = 0x%x\n", params->red_mask_size, params->red_field_pos);
++  grub_printf ("green_size = 0x%x, green_pos = 0x%x\n", params->green_mask_size, params->green_field_pos);
++  grub_printf ("blue_size = 0x%x, blue_pos = 0x%x\n", params->blue_mask_size, params->blue_field_pos);
++  grub_printf ("rsvd_size = 0x%x, rsvd_pos = 0x%x\n", params->reserved_mask_size, params->reserved_field_pos);
++  grub_printf ("vesapm = 0x%x:0x%x\n", params->vesapm_segment, params->vesapm_offset);
++  grub_printf ("pages = 0x%x\n", params->lfb_pages);
++  grub_printf ("vesa_attributes = 0x%x\n", params->vesa_attrib);
++  grub_printf ("capabilities = 0x%x\n", params->capabilities);
++  grub_printf ("press a key to continue");
++  grub_getkey ();
++
+ #ifdef __x86_64__
+ 
+   grub_memcpy ((char *) prot_mode_mem + (prot_mode_pages << 12),
 
-linux told me to set vgamode=640x480x16;640x480 then that it was booting 
-anyway, no dump of screen_info
-
-when I tried booting with:
-
-set vgamode=640x480x16;640x480
-
-I received the error message about 640x480 not being a recognised command.
-
-Regards,
-
-Arthur.
-
+--M9NhX3UHpAaciwkO--
 
 
