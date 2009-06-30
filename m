@@ -1,58 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLbp2-0006e0-Rm
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:24 -0400
+	id 1MLeVl-0004Gw-7C
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLbp1-0006bs-7z
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:23 -0400
+	id 1MLeVi-0004DH-GV
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLbp0-0006Zm-2Z
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:22 -0400
-Received: from [199.232.76.173] (port=36612 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLboz-0006ZS-QA
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:21 -0400
-Received: from ey-out-1920.google.com ([74.125.78.145]:27510)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MLboz-0002xo-8Q
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 07:48:21 -0400
-Received: by ey-out-1920.google.com with SMTP id 3so18552eyh.36
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 04:48:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=0RQNyo2KbSG7pMlAKXin608/rKTJY+idqlKz+uNfRbM=;
-	b=nGiHS//QissdzfGphTq85af8ppRqx0l4eZK+QCyq4weHARaAY/2qtgwXRIISKMVjGk
-	Kj9wCZOYYGRZyOaCwaOONbsIukN6yrj447guNZbQl4bx9sDRgUT7JBuzRHtsb3UXonVd
-	zlc83dp/una8NAHFhJd/XxM7+5CjCKPmXWM2Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=XMLs/YXYUkjEfyvvnvYOCt1G/OQzuoTZWNdQRq9GJFbRHloP2bHNeJarqoyniM6Alk
-	jPxIyeRrKN8Ru4Hg5uy4L2ahV0cI4bkI8/9OlQapoxPQTgOF/JdGqMrdNtbfT4TEABYu
-	khaXGcSzjKyWoqqspxMa2M2kpZpZYK2jDRJ/M=
+	id 1MLeVd-00044t-4C
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:37 -0400
+Received: from [199.232.76.173] (port=38090 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLeVc-00044Z-Sv
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:32 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:23800)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MLeVc-00046E-BA
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:32 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1MLeVa-0004ha-Re
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 10:40:31 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MLdRk-0007MI-Pu; Tue, 30 Jun 2009 15:32:29 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MLeVO-0006OD-JO; Tue, 30 Jun 2009 16:40:18 +0200
+Date: Tue, 30 Jun 2009 16:40:18 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090630144018.GA24555@thorin>
 MIME-Version: 1.0
-Received: by 10.210.105.3 with SMTP id d3mr27808ebc.12.1246362499963; Tue, 30 
-	Jun 2009 04:48:19 -0700 (PDT)
-In-Reply-To: <4A495D6C.8080605@sun.com>
-References: <4A02FB58.7060508@osunix.org>
-	<alpine.GSO.2.00.0905080433520.362362@oretfbsg.Jrfg.Fha.PBZ>
-	<4A041A8A.4070700@osunix.org> <4A0478E1.7050608@sun.com>
-	<4A04AD21.7060402@sun.com> <4A451D6E.4070201@osunix.org>
-	<4A48E0FD.50709@opensolaris.org> <4A490BF8.8090704@sun.com>
-	<d7ead6de0906291247t654ba61fr3ad9ba00895d0ff@mail.gmail.com>
-	<4A495D6C.8080605@sun.com>
-Date: Tue, 30 Jun 2009 13:48:19 +0200
-Message-ID: <d7ead6de0906300448h70d54d19m3b4cef4383d6b088@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Jan Setje-Eilers <setje@sun.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Enrico <Enrico.Perla@sun.com>, Darren J Moffat <darrenm@opensolaris.org>,
-	Dan Mick <Dan.Mick@sun.com>, Seth Goldberg <Seth.Goldberg@sun.com>,
-	=?ISO-8859-1?B?Qy4gQmVyZ3N0cvZt?= <codestr0m@osunix.org>
-Subject: Re: Anyone willing to sponsor an ARC case for grub2?
+Content-Type: multipart/mixed; boundary="/9DWx/yDrRhgMJTb"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: Arthur Marsh <arthur.marsh@internode.on.net>
+Subject: Linux instrumentation for new loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,98 +54,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2009 11:48:23 -0000
-
->
-> =A0There's much that should be improved with respect to how zfs integrate=
-s
-> with GRUB.
->
-Ok. If you have time you can look at zfs and nestpart branches in my
-repo (for grub2). I added the things like ls -l support and tab
-completion. Comments are welcome
->
-> =A0I've never had any love for $ZFS-BOOTFS. I was however unable to sell
-> anyone on extending or abusing the multiboot structure to pass this up.
-I thought of implementing something like $ZFS-BOOTFS but in a way to
-use grub2 variable support
-In would be sth like:
-zfsinfo --solaris -s ZFS-BOOTFS (LABEL=3Drpool)/ROOT@/
-multiboot ... $ZFS-BOOTFS
-In this case zfsinfo can give back other useful info about zfs e.g.
-Or
-zfsinfo --objnum -s OBJNUM (LABEL=3Drpool)/ROOT@/
-Currently normal way to specify root device is to do so on command
-line. The fields in multiboot structure were defined as based on BIOS
-and as such not easily usable by Operating System. Additionally grub2
-can access the disks directly with ata.mod so it may not know about
-BIOS disk numbering at all. Also on non-BIOS this data simply doesn't
-exist at all. The command line has an advantage of being easily
-user-modifiable. If you can propose a reliable unambiguous OS- and
-booter-independent way to pass root device from grub to OS I would be
-interested
-Perhaps one can pass a command-line parameter like
-root=3Dpoolname/fsname@snapshot ?
-This way it's clear and uses the same syntax as zfs mount.
->
-> =A0Are you using a newer version of the structure?
-I use the multiboot structure as defined in the latest multiboot specificat=
-ion
->
->>> =A0Since the menu changes significantly this will basically break all t=
-he
->>> legacy installers/upgraders and kill nevada for x86.
->>
->> We now have a scripting support both for lua and sh. Both advance now
->> and with proposed patches lua scripting would be able to create menu
->> on runtime listing all installed OSes.
->
-> =A0If you're not familiar with the Solaris legacy installers, it's largel=
-y an
-> organizational hair-ball due to the transition to opensolaris. At the mom=
-ent
-> no one is tasked with maintaining the code, we're not allowed to, or at
-> least discouraged from touching it and we're not allowed to break it :) .
-> However the clock is running out on them and I feel fairly confident that=
- we
-> can ignore this problem toward the end of year time-frame.
->
-GRUB2 has a possibility of multiple scripting engines. Currenly they
-are sh and lua. Legacy compatibility mode can be implemented the same
-way then you will just need to add a "#!legacy" to the top of menu.lst
-and make a symlink to it from grub.cfg (my zfs branch already supports
-symlinks on zfs) but the price of such move is that you can't use
-grub2 scripting and I feel like implementing legacy compatibility mode
-is a waste of time. If you put autoscanning to grub.cfg then grub2
-will simply ignore menu.lst and find installed OS itself. However I
-don't know which organisational problems these approaches may be on
-your side.
->>> I'm at peace with that,
->>> but this project can't be the one that drives that, so I'd suggest timi=
-ng
->>> integration accordingly (this should roughly line up correctly if
->>> EFI drags GRUB 2 in).
->>
->> I think multiboot standard could be extended to pass SMBIOS/RSDP
->> pointer to payload. It would allow kernel to stay unaware if it runs
->> on EFI, BIOS or Coreboot. We're also creating multiboot2 standard
->> which is meant to be portable. We have sparc64 grub port and in my git
->> grub2 already parses big-endian volumes.
->
-> =A0We've looked at GRUB 2 on SPARC/OBP, and since it can't eliminate OBP
-I'm not sparc expert but if hardware drivers are similar to x86-pc,
-hardware initialisation not difficult and we have documantation on it
-grub2 can be made into firmware. As example you can look at Robert
-Milan's i386-qemu port. We also started a yeelong port which in
-perspective will be a firmware port. But I suppose this would be a
-completely different ARC case
+X-List-Received-Date: Tue, 30 Jun 2009 14:40:38 -0000
 
 
+--/9DWx/yDrRhgMJTb
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+These patches might be helpful in case someone runs in trouble with the
+new loader.  They instrument Linux to obtain a screen_info structure dump,
+which can be used to compare the output of "linux16" vs "linux".
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
+
+--/9DWx/yDrRhgMJTb
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="linux_dump_in_i8086.diff"
+
+diff --git a/arch/x86/boot/main.c b/arch/x86/boot/main.c
+index 140172b..8cb5195 100644
+--- a/arch/x86/boot/main.c
++++ b/arch/x86/boot/main.c
+@@ -172,6 +172,30 @@ void main(void)
+ 	if (cmdline_find_option_bool("quiet"))
+ 		boot_params.hdr.loadflags |= QUIET_FLAG;
+ 
++	puts ("screen_info dump:\n");
++	printf ("orig_x = 0x%x, orig_y =  0x%x\n", boot_params.screen_info.orig_x, boot_params.screen_info.orig_y);
++	printf ("ext_mem_k = 0x%x\n", boot_params.screen_info.ext_mem_k);
++	printf ("orig_video_page = 0x%x\n", boot_params.screen_info.orig_video_page);
++	printf ("orig_video_mode = 0x%x\n", boot_params.screen_info.orig_video_mode);
++	printf ("orig_video_cols = 0x%x\n", boot_params.screen_info.orig_video_cols);
++	printf ("orig_video_ega_bx = 0x%x\n", boot_params.screen_info.orig_video_ega_bx);
++	printf ("orig_video_lines = 0x%x\n", boot_params.screen_info.orig_video_lines);
++	printf ("orig_video_isVGA = 0x%x\n", boot_params.screen_info.orig_video_isVGA);
++	printf ("orig_video_points = 0x%x\n", boot_params.screen_info.orig_video_points);
++	printf ("lfb_width / lfb_height / lfb_depth = %dx%dx%d\n", boot_params.screen_info.lfb_width, boot_params.screen_info.lfb_height, boot_params.screen_info.lfb_depth);
++	printf ("lfb_base = 0x%x, lfb_size = 0x%x\n", boot_params.screen_info.lfb_base, boot_params.screen_info.lfb_size);
++	printf ("cl_magic = 0x%x, cl_offset = 0x%x\n", boot_params.screen_info.cl_magic, boot_params.screen_info.cl_offset);
++	printf ("lfb_linelength = 0x%x\n", boot_params.screen_info.lfb_linelength);
++	printf ("red_size = 0x%x, red_pos = 0x%x\n", boot_params.screen_info.red_size, boot_params.screen_info.red_pos);
++	printf ("green_size = 0x%x, green_pos = 0x%x\n", boot_params.screen_info.green_size, boot_params.screen_info.green_pos);
++	printf ("blue_size = 0x%x, blue_pos = 0x%x\n", boot_params.screen_info.blue_size, boot_params.screen_info.blue_pos);
++	printf ("rsvd_size = 0x%x, rsvd_pos = 0x%x\n", boot_params.screen_info.rsvd_size, boot_params.screen_info.rsvd_pos);
++	printf ("vesapm = 0x%x:0x%x\n", boot_params.screen_info.vesapm_seg, boot_params.screen_info.vesapm_off);
++	printf ("pages = 0x%x\n", boot_params.screen_info.pages);
++	printf ("vesa_attributes = 0x%x\n", boot_params.screen_info.vesa_attributes);
++	printf ("capabilities = 0x%x\n", boot_params.screen_info.capabilities);
++	die ();
++
+ 	/* Do the last things and invoke protected mode */
+ 	go_to_protected_mode();
+ }
+
+--/9DWx/yDrRhgMJTb
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="linux_dump_in_pe.diff"
+
+diff --git a/drivers/video/vesafb.c b/drivers/video/vesafb.c
+index bd37ee1..52a27e7 100644
+--- a/drivers/video/vesafb.c
++++ b/drivers/video/vesafb.c
+@@ -465,6 +465,32 @@ static int __init vesafb_probe(struct platform_device *dev)
+ 		fb_dealloc_cmap(&info->cmap);
+ 		goto err;
+ 	}
++
++	printk(KERN_INFO "screen_info dump:\n");
++	printk(KERN_INFO "orig_x = 0x%x, orig_y =  0x%x\n", screen_info.orig_x, screen_info.orig_y);
++	printk(KERN_INFO "ext_mem_k = 0x%x\n", screen_info.ext_mem_k);
++	printk(KERN_INFO "orig_video_page = 0x%x\n", screen_info.orig_video_page);
++	printk(KERN_INFO "orig_video_mode = 0x%x\n", screen_info.orig_video_mode);
++	printk(KERN_INFO "orig_video_cols = 0x%x\n", screen_info.orig_video_cols);
++	printk(KERN_INFO "orig_video_ega_bx = 0x%x\n", screen_info.orig_video_ega_bx);
++	printk(KERN_INFO "orig_video_lines = 0x%x\n", screen_info.orig_video_lines);
++	printk(KERN_INFO "orig_video_isVGA = 0x%x\n", screen_info.orig_video_isVGA);
++	printk(KERN_INFO "orig_video_points = 0x%x\n", screen_info.orig_video_points);
++	printk(KERN_INFO "lfb_width / lfb_height / lfb_depth = %dx%dx%d\n", screen_info.lfb_width, screen_info.lfb_height, screen_info.lfb_depth);
++	printk(KERN_INFO "lfb_base = 0x%x, lfb_size = 0x%x\n", screen_info.lfb_base, screen_info.lfb_size);
++	printk(KERN_INFO "cl_magic = 0x%x, cl_offset = 0x%x\n", screen_info.cl_magic, screen_info.cl_offset);
++	printk(KERN_INFO "lfb_linelength = 0x%x\n", screen_info.lfb_linelength);
++	printk(KERN_INFO "red_size = 0x%x, red_pos = 0x%x\n", screen_info.red_size, screen_info.red_pos);
++	printk(KERN_INFO "green_size = 0x%x, green_pos = 0x%x\n", screen_info.green_size, screen_info.green_pos);
++	printk(KERN_INFO "blue_size = 0x%x, blue_pos = 0x%x\n", screen_info.blue_size, screen_info.blue_pos);
++	printk(KERN_INFO "rsvd_size = 0x%x, rsvd_pos = 0x%x\n", screen_info.rsvd_size, screen_info.rsvd_pos);
++	printk(KERN_INFO "vesapm = 0x%x:0x%x\n", screen_info.vesapm_seg, screen_info.vesapm_off);
++	printk(KERN_INFO "pages = 0x%x\n", screen_info.pages);
++	printk(KERN_INFO "vesa_attributes = 0x%x\n", screen_info.vesa_attributes);
++	printk(KERN_INFO "capabilities = 0x%x\n", screen_info.capabilities);
++
++	while (1);
++
+ 	printk(KERN_INFO "fb%d: %s frame buffer device\n",
+ 	       info->node, info->fix.id);
+ 	return 0;
+
+--/9DWx/yDrRhgMJTb--
 
 
