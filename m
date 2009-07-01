@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLzkK-0004lJ-Ck
-	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 09:21:08 -0400
+	id 1MM0sS-0002wJ-SP
+	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 10:33:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLzkI-0004iJ-0L
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 09:21:06 -0400
+	id 1MM0sQ-0002vM-IU
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 10:33:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLzkD-0004dL-DE
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 09:21:05 -0400
-Received: from [199.232.76.173] (port=59686 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLzkD-0004dD-44
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 09:21:01 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:58564)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MLzkC-0000zk-J4
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 09:21:00 -0400
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 01 Jul 2009 09:20:46 -0400
-Received: from c-69-141-194-35.hsd1.pa.comcast.net
-	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 01 Jul 2009
-	09:20:49 -0400
-Message-ID: <20090701092049.0s8j20jmw0o8cggg-cebfxv@webmail.spamcop.net>
-Date: Wed, 01 Jul 2009 09:20:49 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <20090701003502.25373.82948.stgit@mj.roinet.com>
-	<20090701003509.25373.35314.stgit@mj.roinet.com>
-	<20090701131025.GD17770@thorin>
-In-Reply-To: <20090701131025.GD17770@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+	id 1MM0sM-0002tN-39
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 10:33:33 -0400
+Received: from [199.232.76.173] (port=44055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MM0sL-0002tJ-RW
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 10:33:29 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:49907)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MM0sL-0005tp-Ay
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 10:33:29 -0400
+Received: from [85.180.11.92] (e180011092.adsl.alicedsl.de [85.180.11.92])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MKt2u-1MM0sI0ufc-000nD1; Wed, 01 Jul 2009 16:33:26 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1243885166.3417.11.camel@fz.local>
+References: <1241620317.3746.8.camel@fz.local>
+	<d7ead6de0905060812n3a5ff52fj26d8339a8166eb37@mail.gmail.com>
+	<1243885166.3417.11.camel@fz.local>
+Content-Type: text/plain
+Date: Wed, 01 Jul 2009 16:33:25 +0200
+Message-Id: <1246458805.3454.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-Provags-ID: V01U2FsdGVkX1+lT3LSxTkzIBU3/Dm8Yf3zxYnYYdH6sB3Xe6l
+	SjPJy6J40qK4fQ/c2ARH4do+FblViHN0aWZDDZXMxC9N5VexOe
+	Rnew64VY5JHjdDhVOcEwNF0BJ9RyhE0
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH 2/3] Don't put modules without dependencies into
-	moddep.lst
+Subject: Re: grub-install --root-directory=/mnt /dev/sda1 fails
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,28 +47,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Jul 2009 13:21:06 -0000
+X-List-Received-Date: Wed, 01 Jul 2009 14:33:35 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+Am Montag, den 01.06.2009, 21:39 +0200 schrieb Felix Zielcke:
+> Am Mittwoch, den 06.05.2009, 17:12 +0200 schrieb Vladimir 'phcoder'
+> Serbinenko:
+> > Don't we already have a function which transforms host directory into
+> > grub
+> > directory? AFAIR we have.
+> 
+> There's just the shell function in grub-mkconfig_lib.in
+> Here's now a patch wich implements it in util/hostdisk.c and gets used
+> for core_path_dev in setup ().
+> But it doestn't work with symlinks.
+> readlink () can only be used if the file pointed to is a symlink, not if
+> a symlink is somewhere in between.
+> coreutils where the readlink binary is from is GPL 3+ but the function
+> for it uses hash tables and it seems like it would be too much code to
+> copy just for this.
 
-> On Tue, Jun 30, 2009 at 08:35:09PM -0400, Pavel Roskin wrote:
->> +    if (modlist != "") {
->
-> Are you sure this does what you expect?  I read it as "compare this
-> char * with this const char *", which will always return false.
-
-Yes, this check does the right thing.  And we do the same thing elsewhere:
-
-if (depmod != "kernel" && depmod != mod)
-
-Even the gawk info page has it:
-
-if ($(NF+1) != "")
-
-It works with POSIXLY_CORRECT too.
-
+So what do we do know about this problem?
+We could just assume that the directory given with grub-setup
+--directory is already the real absolute path and just use the stat
+magic to make it relative.
+Or we use realpath() if avaible to get the real one.
+And on systems not having it, like mingw we could just assume that it's
+already relative and just return the path given.
+Or is there some other way this bug can be fixed?
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+
 
 
