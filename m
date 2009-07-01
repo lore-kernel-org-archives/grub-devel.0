@@ -1,48 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLnSK-0003cR-Pj
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 20:13:44 -0400
+	id 1MLnn7-0006Jc-7N
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2009 20:35:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLnSI-0003aa-Tf
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:13:42 -0400
+	id 1MLnn5-0006Gg-Hw
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:35:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLnSE-0003Sp-7p
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:13:42 -0400
-Received: from [199.232.76.173] (port=42787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLnSE-0003Sf-2V
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:13:38 -0400
-Received: from main.gmane.org ([80.91.229.2]:58522 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1MLnSD-0005bx-MH
-	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:13:37 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1MLnSA-0007nX-RZ
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 00:13:34 +0000
-Received: from ppp121-45-211-166.lns11.adl2.internode.on.net ([121.45.211.166])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 01 Jul 2009 00:13:34 +0000
-Received: from arthur.marsh by ppp121-45-211-166.lns11.adl2.internode.on.net
-	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 01 Jul 2009 00:13:34 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	id 1MLnn0-000667-IR
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:35:10 -0400
+Received: from [199.232.76.173] (port=52174 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLnn0-00065q-Ee
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:35:06 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:17877)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MLnmz-0000Ra-VH
+	for grub-devel@gnu.org; Tue, 30 Jun 2009 20:35:06 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 30 Jun 2009 20:35:04 -0400
+Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id D4B3434C6D
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2009 20:42:25 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: grub-devel@gnu.org
-From: Arthur Marsh <arthur.marsh@internode.on.net>
-Date: Wed, 01 Jul 2009 09:40:00 +0930
-Message-ID: <r3mqh6-7a6.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-References: <20090630144018.GA24555@thorin>	<fuvph6-me7.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-	<haaqh6-pi6.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Tue, 30 Jun 2009 20:35:03 -0400
+Message-ID: <20090701003502.25373.82948.stgit@mj.roinet.com>
+User-Agent: StGIT/0.14.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: ppp121-45-211-166.lns11.adl2.internode.on.net
-User-Agent: Mozilla-Thunderbird 2.0.0.19 (X11/20090103)
-In-Reply-To: <haaqh6-pi6.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Linux instrumentation for new loader
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH 1/3] Improve genmoddep.awk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,102 +43,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Jul 2009 00:13:43 -0000
+X-List-Received-Date: Wed, 01 Jul 2009 00:35:12 -0000
 
-Arthur Marsh wrote, on 01/07/09 06:18:
-> Arthur Marsh wrote, on 01/07/09 03:21:
->> Robert Millan wrote, on 01/07/09 00:10:
->>> These patches might be helpful in case someone runs in trouble with the
->>> new loader.  They instrument Linux to obtain a screen_info structure 
->>> dump,
->>> which can be used to compare the output of "linux16" vs "linux".
->>
->> This is with a Radeon 9200SE [RV280], which I think has 128 MiB of RAM.
->>
->> I applied these to a kernel 2.6.30 and built and installed the kernel.
->>
->> I set vga=0x311 on the linux command line
->>
->> linux16 gave me a dump in green text and went no further:
->>
->> all typos and omissions (usually because values were 0x0) are mine:
->>
->> orig_x = 0x0 orig_y = 0x4
->>
->> ext_mem_k = 0xffc0
->> video_mode = 0x3
->> cols = 0x50
->> egabx = 0x3
->> wnes ? = 0x19
->> points = 0x10
->> 640x480x16
->> fb_base = 0xd8000000
->> fbsize = 0x100
->> fb_line_length = 0x500
->> red size 0x5 red pos 0xb
->> green size 0x6 green pos 0x5
->> blue size 0x5 blue pos 0x0
->> reserved size 0x0 pos 0x0
->> vesapm  0xc000:0x57aa
->> pages 0x18
->> vesa attr 0xbb
->>
->> linux told me to set vgamode=640x480x16;640x480 then that it was 
->> booting anyway, no dump of screen_info
->>
->> when I tried booting with:
->>
->> set vgamode=640x480x16;640x480
->>
->> I received the error message about 640x480 not being a recognised 
->> command.
->>
->> Regards,
->>
->> Arthur.
-> 
-> when using linux instead of linux16, the differences I noted were:
-> 
-> Firstly, linux shows the text white, with a press any key to continue 
-> message.
-> 
-> linux16 showed the text green, and locked up, when I pressed any keys.
-> 
-> On the linux boot:
-> 
-> org_y = 0x9
-> ext_mem_k = 0x8000
-> egabx = 0x0
-> width / height / depth 0x0x0
-> lfb_base 0x0
-> lfbsize = 0x100
-> cloffset = 0x1000
-> clfb line length = 0x0
-> 
-> then everything from red-size onwards being 0x0.
-> 
-> Arthur.
+Avoid pipeline in its invocation.  It's hard to get the result of a
+pipeline reliably.  Eliminate the need in "und-*" files by caching and
+postprocessing undefined symbols.
 
-After applying applying lfb_size.diff, building and installing with
-set gfxmode=640x480x16, output was:
+ChangeLog:
 
-origx = 0x0;
-orig_y = 0x4;
-ext_menu_k = 0x8000;
-page = 0x0;
-mod = 0x3;
-cols = 0x50;
-ega_bx = 0x0;
-lines = 0x19;
-isVGA = 0x1;
-points = 0x10;
-0x0x0 then
-everything = 0 except:
+	* Makefile.in: Invoke genmoddep.awk without any pipelines.
+	Eliminate UNDSYMFILES.
+	* genmk.rb: Write undefined symbols to the same files as defined
+	symbols.
+	* genmoddep.awk: Process only files from the command line,
+	recognize defined symbols by the number of records.  Save
+	undefined symbols in a table, process them later.  Output to the
+	file specified by the MODDEP environment variable.  Report all
+	undefined symbols.
+---
 
-  clmagic = 0xa33f; cl_offset = 0x1000
+ Makefile.in   |    6 ++----
+ genmk.rb      |   17 ++++++-----------
+ genmoddep.awk |   39 ++++++++++++++++++++++++---------------
+ 3 files changed, 32 insertions(+), 30 deletions(-)
 
-Arthur.
-
-
+diff --git a/Makefile.in b/Makefile.in
+index f82566a..e6be9c4 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -148,10 +148,8 @@ include $(srcdir)/conf/$(target_cpu)-$(platform).mk
+ 
+ CLEANFILES += $(pkglib_DATA) $(pkgdata_DATA)
+ pkglib_DATA += moddep.lst command.lst fs.lst partmap.lst parttool.lst handler.lst
+-moddep.lst: $(DEFSYMFILES) $(UNDSYMFILES) genmoddep.awk
+-	cat $(DEFSYMFILES) /dev/null \
+-	  | $(AWK) -f $(srcdir)/genmoddep.awk $(UNDSYMFILES) > $@ \
+-	  || (rm -f $@; exit 1)
++moddep.lst: $(DEFSYMFILES) genmoddep.awk
++	MODDEP=$@ $(AWK) -f $(srcdir)/genmoddep.awk $(DEFSYMFILES)
+ 
+ command.lst: $(COMMANDFILES)
+ 	cat $^ /dev/null | sort > $@
+diff --git a/genmk.rb b/genmk.rb
+index e3866c1..2883362 100644
+--- a/genmk.rb
++++ b/genmk.rb
+@@ -110,17 +110,15 @@ class PModule
+     mod_src = 'mod-' + @name.suffix('c')
+     mod_obj = mod_src.suffix('o')
+     defsym = 'def-' + @name.suffix('lst')
+-    undsym = 'und-' + @name.suffix('lst')
+     mod_name = File.basename(@name, '.mod')
+     symbolic_name = mod_name.sub(/\.[^\.]*$/, '')
+ 
+-    "CLEANFILES += #{@name} #{mod_obj} #{mod_src} #{pre_obj} #{objs_str} #{undsym}
++    "CLEANFILES += #{@name} #{mod_obj} #{mod_src} #{pre_obj} #{objs_str}
+ ifneq ($(#{prefix}_EXPORTS),no)
+ CLEANFILES += #{defsym}
+ DEFSYMFILES += #{defsym}
+ endif
+ MOSTLYCLEANFILES += #{deps_str}
+-UNDSYMFILES += #{undsym}
+ 
+ ifneq ($(TARGET_APPLE_CC),1)
+ #{@name}: #{pre_obj} #{mod_obj} $(TARGET_OBJ2ELF)
+@@ -148,19 +146,16 @@ endif
+ 	sh $(srcdir)/genmodsrc.sh '#{mod_name}' $< > $@ || (rm -f $@; exit 1)
+ 
+ ifneq ($(#{prefix}_EXPORTS),no)
+-ifneq ($(TARGET_APPLE_CC),1)
+ #{defsym}: #{pre_obj}
+-	$(NM) -g --defined-only -P -p $< | sed 's/^\\([^ ]*\\).*/\\1 #{mod_name}/' > $@
++	echo '#{mod_name}' > $@
++	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
++ifneq ($(TARGET_APPLE_CC),1)
++	$(NM) -g --defined-only -P -p $< | sed 's/^\\([^ ]*\\).*/\\1 #{mod_name}/' >> $@
+ else
+-#{defsym}: #{pre_obj}
+-	$(NM) -g -P -p $< | grep -E '^[a-zA-Z0-9_]* [TDS]'  | sed 's/^\\([^ ]*\\).*/\\1 #{mod_name}/' > $@
++	$(NM) -g -P -p $< | grep -E '^[a-zA-Z0-9_]* [TDS]'  | sed 's/^\\([^ ]*\\).*/\\1 #{mod_name}/' >> $@
+ endif
+ endif
+ 
+-#{undsym}: #{pre_obj}
+-	echo '#{mod_name}' > $@
+-	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
+-
+ " + objs.collect_with_index do |obj, i|
+       src = sources[i]
+       fake_obj = File.basename(src).suffix('o')
+diff --git a/genmoddep.awk b/genmoddep.awk
+index f7f085e..db8e07e 100644
+--- a/genmoddep.awk
++++ b/genmoddep.awk
+@@ -11,11 +11,14 @@
+ # even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ # PARTICULAR PURPOSE.
+ 
+-# Read defined symbols from stdin.
+-BEGIN {
+-  while (getline <"/dev/stdin") {
+-    symtab[$1] = $2
+-  }
++# This program processes lists of defined and undefined symbols given on
++# the command line.  The output filename is determined by the MODDEP
++# environment variable.
++
++# Each defined symbol is followed by the module name.
++NF == 2 {
++  symtab[$1] = $2
++  next
+ }
+ 
+ # The first line contains a module name.
+@@ -25,19 +28,25 @@ FNR == 1 {
+ };
+ 
+ # The rest is undefined symbols.
+-{
+-  if ($1 in symtab) {
+-    modtab[module] = modtab[module] " " symtab[$1];
+-  }
+-  else {
+-    printf "%s in %s is not defined\n", $1, module >"/dev/stderr";
+-    error++;
+-    exit;
+-  }
++NF == 1 {
++  undtab[$1] = undtab[$1] " " module
+ }
+ 
+ # Output the result.
+ END {
++  for (sym in undtab) {
++    if (sym in symtab) {
++      split(undtab[sym], mods, " ");
++      for (i in mods) {
++        modtab[mods[i]] = modtab[mods[i]] " " symtab[sym];
++      }
++    }
++    else {
++      printf "Symbol \"%s\" is not defined in modules:%s\n", sym, undtab[sym] >"/dev/stderr";
++      error = 1;
++    }
++  }
++
+   if (error == 1)
+     exit 1;
+ 
+@@ -57,6 +66,6 @@ END {
+     for (depmod in uniqmods) {
+       modlist = modlist " " depmod;
+     }
+-    printf "%s:%s\n", mod, modlist;
++    printf "%s:%s\n", mod, modlist >ENVIRON["MODDEP"];
+   }
+ }
 
 
