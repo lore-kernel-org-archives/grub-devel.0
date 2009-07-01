@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MLx8r-0001P0-AF
-	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 06:34:17 -0400
+	id 1MLz27-0007ia-H5
+	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 08:35:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MLx8n-0001I9-Ho
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 06:34:13 -0400
+	id 1MLz25-0007hK-RT
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 08:35:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MLx8h-00018x-2R
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 06:34:12 -0400
-Received: from [199.232.76.173] (port=47972 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MLx8g-00017a-Sy
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 06:34:06 -0400
-Received: from mail-ew0-f208.google.com ([209.85.219.208]:53710)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MLx8f-0003G7-18
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 06:34:05 -0400
-Received: by ewy4 with SMTP id 4so993799ewy.42
-	for <grub-devel@gnu.org>; Wed, 01 Jul 2009 03:34:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=gNON5xGTUj9UETR7xvTV2PL0dkX+Wla80DAwvu5b/4I=;
-	b=gdSY3+wvw8vwJ6ztwiI/vHV85/vN3iczij/hXBV20eodFAtVIwBxpDlrZeQRzSs44H
-	67c1CnyGwPvmFOVG1FWofrq+NGHh2nmjBUAI2eE8EW494BOHApu3GGeltMAwRZ4m8T57
-	T+Sj/G26+GAMAFphQd5pcjFWvVS9e2BYsyoaM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=d/dGJ/cy1/LkvhChfoG64oWGUfJdZbOhLT2B3zMXu5LgESN0gbM5zcLNo+XmA6+V1J
-	A6d3l6cFfnxsaoPy+mzowrIWCuUdNLyenpivyDhjPOA6N5zfrL69Th1ZmL4lRVPmnIYZ
-	MqZWc/VxzifSvoVmfUBJFIH4I33ccLqI2tNl8=
+	id 1MLz20-0007bY-Iw
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 08:35:25 -0400
+Received: from [199.232.76.173] (port=39455 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MLz20-0007bF-B8
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 08:35:20 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:53208)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MLz1z-0000eX-So
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 08:35:20 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 01 Jul 2009 08:35:17 -0400
+Received: from c-69-141-194-35.hsd1.pa.comcast.net
+	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 01 Jul 2009
+	08:35:17 -0400
+Message-ID: <20090701083517.lpxc3f5ft44488wo-cebfxv@webmail.spamcop.net>
+Date: Wed, 01 Jul 2009 08:35:17 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+References: <20090701003502.25373.82948.stgit@mj.roinet.com>
+	<ca0f59980906302044n7bdc8610uc9408b81d3d0a5b4@mail.gmail.com>
+	<20090701005154.bax5rnpc9cc04g8w-cebfxv@webmail.spamcop.net>
+	<ca0f59980906302222v267addcdr849808d0fbbb87fc@mail.gmail.com>
+In-Reply-To: <ca0f59980906302222v267addcdr849808d0fbbb87fc@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.210.78.7 with SMTP id a7mr3655448ebb.47.1246444443442; Wed, 01 
-	Jul 2009 03:34:03 -0700 (PDT)
-In-Reply-To: <1246409687.31826.29.camel@mj>
-References: <26199-98075@sneakemail.com> <1246409687.31826.29.camel@mj>
-Date: Wed, 1 Jul 2009 12:34:03 +0200
-Message-ID: <d7ead6de0907010334i576e9539p383c0d12f07c80d9@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Patch for make install
+Subject: Re: [PATCH 1/3] Improve genmoddep.awk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,50 +52,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Jul 2009 10:34:14 -0000
+X-List-Received-Date: Wed, 01 Jul 2009 12:35:26 -0000
 
-Hello
+Quoting Bean <bean123ch@gmail.com>:
 
-On Wed, Jul 1, 2009 at 2:54 AM, Pavel Roskin<proski@gnu.org> wrote:
-> On Tue, 2009-06-30 at 22:20 +0200, Yves BLUSSEAU wrote:
->> Hi,
+> On Wed, Jul 1, 2009 at 12:51 PM, Pavel Roskin<proski@gnu.org> wrote:
+>> Quoting Bean <bean123ch@gmail.com>:
 >>
->> this patch correct installation of headers files on Mac OSX.
+>>> Perhaps you could also take a look at my previous patch
+>>>
+>>> [PATCH] Use symbol database to maintain module dependence
+>>>
+>>> It add a program grub-symdb to maintain symbol database and therefore
+>>> eliminate def- and unf- files, it also allows incremental build.
 >>
->> Bug:
->> =A0 =A0 =A0 =A0cp: ./include/grub/cpu is a directory (not copied).
+>> grub-symdb would need to be compiled by a native C compiler. =A0Otherwise=
+, it
+>> won't work when cross-compiling the utilities.
 >>
->> I have done a make install under OSX and linux after applying the
->> patch. Now it works on the 2 systems.
+>> It's not that it's a big deal per se, but it is will add complexity if we
+>> try to use autoconf to look for it.
+>>
+>> Adding grub-symdb to bin_UTILITIES would result in it being installed alo=
+ng
+>> with the utilities that are actually used after the build. =A0I think it'=
+s
+>> wrong. =A0Temporary build tools don't belong there.
 >
-> Please provide the ChangeLog entry. =A0It's important that you explain th=
-e
-> patch.
+> Hi,
 >
-> I'd like to have a look how it would affect FreeBSD. =A0I remember that
-> there were more problems with header installation on FreeBSD 7.2, but I
-> didn't have a chance to take a close look.
->
-Yesterday on IRC when I spoke with Yves I said exactly the same. I
-have FreeBSD 8.0-current and will test this patch and whole grub for
-regressions today
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Actually, that's the intention. grub-symdb and the symbol database is
+> supposed to be installed in the target system. They can be used to
+> support external grub modules. To install new package, we can just
+> copy the modules files and use rerun grub-symdb to update the
+> database.
 
+Oh, I see!  I'll need to take a closer look.
 
+> With the build system, there is a lot of unnecessary rebuilds, as it
+> relies on a central moddep.lst:
+>
+> pre-*.o =3D> moddep.lst =3D> mod-*.c =3D> *.mod
+>
+> As you can see, modification to any source file would cause all the
+> modules files to be rebuild. Although for most of them, it's only the
+> trunk, but there is still a lot of necessary work.
+
+Then moddep.lst should not be touched if the result is the same.  That =20
+shouldn't be hard to do.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Regards,
+Pavel Roskin
 
 
