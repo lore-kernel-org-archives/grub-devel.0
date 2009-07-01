@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MM1pX-0001zl-PN
-	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 11:34:39 -0400
+	id 1MM8OJ-0007Bz-AM
+	for mharc-grub-devel@gnu.org; Wed, 01 Jul 2009 18:34:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MM1pW-0001z7-Eq
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 11:34:38 -0400
+	id 1MM8OI-0007BK-0j
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 18:34:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MM1pR-0001wN-P7
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 11:34:38 -0400
-Received: from [199.232.76.173] (port=56707 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MM1pR-0001wB-DG
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 11:34:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:13201)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MM1pQ-0001NT-Sx
-	for grub-devel@gnu.org; Wed, 01 Jul 2009 11:34:33 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 01 Jul 2009 11:34:31 -0400
-Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 43E4234C6D
-	for <grub-devel@gnu.org>; Wed,  1 Jul 2009 11:41:58 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-Date: Wed, 01 Jul 2009 11:34:29 -0400
-Message-ID: <20090701153429.21771.3959.stgit@mj.roinet.com>
-User-Agent: StGIT/0.14.3
+	id 1MM8OC-00078u-7Y
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 18:34:56 -0400
+Received: from [199.232.76.173] (port=52716 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MM8OC-00078n-1N
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 18:34:52 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:36359)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <thomas@duboucher.eu>) id 1MM8OB-0004CG-JZ
+	for grub-devel@gnu.org; Wed, 01 Jul 2009 18:34:51 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id AAB9D2C6A56
+	for <grub-devel@gnu.org>; Thu,  2 Jul 2009 00:34:46 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id v-8mUVmjJCxC for <grub-devel@gnu.org>;
+	Thu,  2 Jul 2009 00:34:43 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id 9F4B92C6A55
+	for <grub-devel@gnu.org>; Thu,  2 Jul 2009 00:34:43 +0200 (CEST)
+Message-ID: <4A4BE47C.7060602@duboucher.eu>
+Date: Thu, 02 Jul 2009 00:34:36 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+To: grub-devel@gnu.org
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] Fix compilation of utilities
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Bug in gencmdlist.sh (or is it?)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,91 +51,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Jul 2009 15:34:38 -0000
+X-List-Received-Date: Wed, 01 Jul 2009 22:34:58 -0000
 
-ChangeLog:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-	* util/misc.c: Move grub_reboot() and grub_halt() ...
-	* util/grub-emu.c: ... here.  Make main_env static.
-	* include/grub/util/misc.h: Remove main_env.
----
+	Hi,
 
- include/grub/util/misc.h |    1 -
- util/grub-emu.c          |   18 +++++++++++++++++-
- util/misc.c              |   16 ----------------
- 3 files changed, 17 insertions(+), 18 deletions(-)
+	I was working on some Grub2 module a few days ago and I spent a lot of
+time on this. Basically, I was unable to correctly generate the file
+command.lst; my new commands simply didn't appeared in it.
+	I finally found that gencmdlist.sh is only processing line per line
+using sed, so that if one is writing with a different indentation, the
+script silently fail. For instance,
+> grub_extcmd
+> (
+>     "foo",
+does not produce any output. I am working now with a small script
+written in Lua, but it is neither efficient, nor a good idea to add Lua
+as a dependency. Perhaps a sed guru can have a look at this?
 
-diff --git a/include/grub/util/misc.h b/include/grub/util/misc.h
-index af7cb2d..6a93ab0 100644
---- a/include/grub/util/misc.h
-+++ b/include/grub/util/misc.h
-@@ -38,7 +38,6 @@
- 
- extern char *progname;
- extern int verbosity;
--extern jmp_buf main_env;
- 
- void grub_util_warn (const char *fmt, ...);
- void grub_util_info (const char *fmt, ...);
-diff --git a/util/grub-emu.c b/util/grub-emu.c
-index c133dbe..31365f3 100644
---- a/util/grub-emu.c
-+++ b/util/grub-emu.c
-@@ -40,7 +40,7 @@
- #include <grub_emu_init.h>
- 
- /* Used for going back to the main function.  */
--jmp_buf main_env;
-+static jmp_buf main_env;
- 
- /* Store the prefix specified by an argument.  */
- static char *prefix = 0;
-@@ -69,6 +69,22 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
- }
- 
- void
-+grub_reboot (void)
-+{
-+  longjmp (main_env, 1);
-+}
-+
-+void
-+grub_halt (
-+#ifdef GRUB_MACHINE_PCBIOS
-+	   int no_apm __attribute__ ((unused))
-+#endif
-+	   )
-+{
-+  grub_reboot ();
-+}
-+
-+void
- grub_machine_init (void)
- {
- }
-diff --git a/util/misc.c b/util/misc.c
-index 2d00390..f615a42 100644
---- a/util/misc.c
-+++ b/util/misc.c
-@@ -439,19 +439,3 @@ fail:
- }
- 
- #endif /* __MINGW32__ */
--
--void
--grub_reboot (void)
--{
--  longjmp (main_env, 1);
--}
--
--void
--grub_halt (
--#ifdef GRUB_MACHINE_PCBIOS
--	   int no_apm __attribute__ ((unused))
--#endif
--	   )
--{
--  grub_reboot ();
--}
+	Thomas.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iEYEARECAAYFAkpL5HwACgkQBV7eXqefhqg3hwCfX4Fn6icORyZKygqZJo1eqwWH
+LSAAnjUCLniZX9pu0OCp4CV7EEjNXAp7
+=AKuH
+-----END PGP SIGNATURE-----
 
 
