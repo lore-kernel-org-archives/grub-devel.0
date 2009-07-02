@@ -1,49 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MMUBV-0003Z3-Q0
-	for mharc-grub-devel@gnu.org; Thu, 02 Jul 2009 17:51:13 -0400
+	id 1MMUS0-0007ma-Fz
+	for mharc-grub-devel@gnu.org; Thu, 02 Jul 2009 18:08:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MMUBU-0003YV-6V
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 17:51:12 -0400
+	id 1MMURy-0007kQ-O4
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 18:08:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MMUBO-0003Y7-SY
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 17:51:10 -0400
-Received: from [199.232.76.173] (port=49639 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MMUBO-0003Y4-LY
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 17:51:06 -0400
-Received: from mail-ew0-f208.google.com ([209.85.219.208]:49464)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MMUBO-0005hE-6L
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 17:51:06 -0400
-Received: by ewy4 with SMTP id 4so2473373ewy.42
-	for <grub-devel@gnu.org>; Thu, 02 Jul 2009 14:51:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=IN+kLZJ/9eI7SkLKNMiYQXyNqfmDC5xMrFmB/Nc7Vus=;
-	b=r2ANrQr9d5GMB8UdjUbZBNxd2RqyZDj4av40RLHmXR/uuQ3jDZOd6sspv7KGNwwQ/c
-	71kifU2LAiUv9grE7LUaHjPmr25CCrMvs+zXUaqGunftXuqiiSut1i+NQmSKHYgE/ama
-	GbUftLfvt4vmDfsp9wMp93MSuvqt0RrXeV0Yo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=YtubJ4hLRnFVk6Cp7NHeIryiQGVs81vfir5hMElBluXiT/qfity1zFqecFvydOil/i
-	DQh3KsZ9KuJpTgt931+1CxgSgMSEWmJv1jn3eRhmR0/ca1EJvmxIuWrPyugkhVWsUk+2
-	BT7ZDlVwlQPD1sIMKu8+01dRl3a1DroNjm1vQ=
-MIME-Version: 1.0
-Received: by 10.210.116.14 with SMTP id o14mr589845ebc.97.1246571465067; Thu, 
-	02 Jul 2009 14:51:05 -0700 (PDT)
-In-Reply-To: <1246567148.20370.5.camel@mj>
-References: <4A4D1670.3040709@t-online.de> <1246567148.20370.5.camel@mj>
-Date: Thu, 2 Jul 2009 23:51:05 +0200
-Message-ID: <d7ead6de0907021451n7ea43667k6c53aae590cd46b9@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MMURu-0007gR-5n
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 18:08:14 -0400
+Received: from [199.232.76.173] (port=42317 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MMURt-0007gK-SC
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 18:08:09 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:46698)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MMURt-0001D0-5w
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 18:08:09 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 02 Jul 2009 18:08:07 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id E216134C6D
+	for <grub-devel@gnu.org>; Thu,  2 Jul 2009 18:15:44 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <d7ead6de0907021402w47d48021w13e72fa59d8ecd2f@mail.gmail.com>
+References: <d7ead6de0907021402w47d48021w13e72fa59d8ecd2f@mail.gmail.com>
+Content-Type: text/plain
+Date: Thu, 02 Jul 2009 18:08:05 -0400
+Message-Id: <1246572485.20370.77.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.2 (2.26.2-1.fc11) 
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] add a snapshot version string to GRUB title
+Subject: Re: Absence notice
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,45 +45,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Jul 2009 21:51:13 -0000
+X-List-Received-Date: Thu, 02 Jul 2009 22:08:15 -0000
 
-On Thu, Jul 2, 2009 at 10:39 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Thu, 2009-07-02 at 22:20 +0200, Christian Franke wrote:
->> Many "GNU GRUB =A0version 1.96" used in production are likely builds fro=
-m
->> more recent SVN snapshots. It would (IMO) be useful to have some info
->> about the actual installed version.
->
-> I can tell from my experience with other projects that such suggestions
-> appear when there is not enough leadership in the project, and nobody
-> cares about producing stable releases.
-I personally care of making a stable release. Unfortunately I have no
-such authority. Only Marco and Okuji have.
-The usefulness of such patch isn't limited to semi-fix the lack of
-stable release it's also useful for developers and testers to be sure
-that new version was indeed installed
->
-> It would be better to produce named prereleases or release candidates if
-> we are not comfortable about releasing 1.97 right now.
-1.97 is a pre-release anyway. The release would be 2.00
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Thu, 2009-07-02 at 23:02 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Hello. Tomorrow I go on my travel to France (RMLL) and won't be active
+> till 14 July.
 
+Bon voyage! :-)
 
+>  I'll stay in contact but will not be able to review
+> patches. I know that it doesn't change my status a lot right now -
+> last week was pretty busy too. When I come back I'll catch up with the
+> progress. If someone needs any of my patches in the trunk feel free to
+> commit.
+> Could someone review nested partition patch?
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+It doesn't apply in loader/i386/pc/chainloader.c at all.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+I think some parts could be split and applied separately.  I don't think
+there are any objections against supporting nested partitions.  But I
+think it would be better to support letters for BSD partitions if it's
+not too hard.
+
+>  It changes sufficiently a
+> lot to need a peer review and I need for clear network naming support
+> (I plan to use a syntax like (ftp,192.168.1.1,21,user,pass)/grub.cfg )
+
+I think the networking is better split from GRUB as a separate project
+under GPLv2.  It would be a huge effort to reimplement networking under
+GPLv3.  And I don't see it as a priority.  The priority should be
+supplanting GRUB1, yaboot and other bootloaders currently in use.
+
+> @Pavel: thank you very much for being so active and pushing project
+> forward.Keep up with the good work
+
+Thanks!
+
+-- 
+Regards,
+Pavel Roskin
 
 
