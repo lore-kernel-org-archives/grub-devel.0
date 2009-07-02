@@ -1,49 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MMR4F-00033g-LK
-	for mharc-grub-devel@gnu.org; Thu, 02 Jul 2009 14:31:31 -0400
+	id 1MMRBe-0005VC-Kd
+	for mharc-grub-devel@gnu.org; Thu, 02 Jul 2009 14:39:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MMR4D-00030k-AS
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:31:29 -0400
+	id 1MMRBc-0005V5-P9
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:39:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MMR4C-0002zU-0F
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:31:28 -0400
-Received: from [199.232.76.173] (port=37589 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MMR4B-0002z7-PE
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:31:27 -0400
-Received: from ey-out-1920.google.com ([74.125.78.144]:33053)
+	id 1MMRBY-0005RI-7E
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:39:08 -0400
+Received: from [199.232.76.173] (port=55686 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MMRBY-0005RF-48
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:39:04 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:45999)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MMR4B-0005gJ-El
-	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:31:27 -0400
-Received: by ey-out-1920.google.com with SMTP id 3so422871eyh.36
-	for <grub-devel@gnu.org>; Thu, 02 Jul 2009 11:31:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Ssl7gv6Q2ND9Wr6McQoEu/aT7LHt25l5/MLZ0qxk5Oc=;
-	b=RXzRjNVJJlsyQB4RqxHeHvS6u83TqDyv6RWvCp/JW+XhPu42X35zhOMPmDvV0T6wkr
-	pmWNgPvY5SrhsKJIiLUgyyJ0p3+HI2r/YfpsTSH//yvIV4Pl5+3/kLkoY7RkRHctVAnk
-	qfutFMhbhRxim48CfuLRkNlBc1CuKL11ofWUs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=PHuNyIuK+h2eMyOD/s9KqCyOVjRk869vXTW1+1T6uzmf3VxqoX+VLXW7RxlakgycEp
-	adqIta5Tjury9WXaQ0cRETj3/s/mp73U7a2cQC5WiNqp4oUb5yONfHWvBQmdP3B3BVsH
-	MDfkiHp/Jp3qKNaWF6ReDR/GZ89PJRfNYFgtk=
+	(envelope-from <thomas@duboucher.eu>) id 1MMRBX-0006ws-MA
+	for grub-devel@gnu.org; Thu, 02 Jul 2009 14:39:03 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id 537352C6A57
+	for <grub-devel@gnu.org>; Thu,  2 Jul 2009 20:39:02 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id GnUkS4XuDijg for <grub-devel@gnu.org>;
+	Thu,  2 Jul 2009 20:38:59 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id 697EE2C6A54
+	for <grub-devel@gnu.org>; Thu,  2 Jul 2009 20:38:59 +0200 (CEST)
+Message-ID: <4A4CFEBC.90109@duboucher.eu>
+Date: Thu, 02 Jul 2009 20:38:52 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.210.102.12 with SMTP id z12mr463863ebb.5.1246559484657; Thu, 
-	02 Jul 2009 11:31:24 -0700 (PDT)
-In-Reply-To: <1246557469.30158.24.camel@mj>
-References: <a36f61da0907011949t7095abc8je00afb56a38a0abf@mail.gmail.com>
-	<1246557469.30158.24.camel@mj>
-Date: Thu, 2 Jul 2009 20:31:24 +0200
-Message-ID: <d7ead6de0907021131l73b36894o64e0dca90b1bcc9c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
+	<1246557074.30158.20.camel@mj>
+In-Reply-To: <1246557074.30158.20.camel@mj>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: where is grub2 roadmap?
+Subject: Re: Some ideas about new features of grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,47 +54,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Jul 2009 18:31:29 -0000
+X-List-Received-Date: Thu, 02 Jul 2009 18:39:09 -0000
 
-Hello
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-On Thu, Jul 2, 2009 at 7:57 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Thu, 2009-07-02 at 10:49 +0800, zhang Peter wrote:
->> Does anybody know how to get grub2 devel roadmap?
->> I'd like to take a look at it and decide how to join this open
->> project. Thanks!
->
-> There is no official roadmap. =A0The closest thing to that would be the
-> TODO list on the GRUB wiki: http://grub.enbug.org/TodoList
->
-This is an old place. I moved some time ago everything to savannah
-task tracker. Beware however that this list is largely incomplete and
-fresh and new ideas are welcome. But speak about our idea before
-implementing it otherwise you may waste your time if e.g. someone else
-is already on it
-> You may want to see the whole wiki: http://grub.enbug.org/
->
-> Please note that the wiki may be out of date in some places. =A0The main
-> effort is coding, not keeping the wiki up-to-date. =A0But you'll get the
-> idea.
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Pavel Roskin a =E9crit :
+>> LUA integration.
+>> LUA is quite powerful, it's more suitable to do complicated task than
+>> sh script. For example, we can use it to detect os at runtime,
+>> implement simple commands, or draw the graphic menu.
+>=20
+> Yes, I think LUA improvements should continue.  We may switch to a LUA
+> implementation of grub.cfg at some point.
 
+	Is there someone working on Lua now? The last commit is 6 months backwar=
+d.
+	I have some experience in the C part of Lua, perhaps I should write a
+line or two. ;)
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+iEYEARECAAYFAkpM/rwACgkQBV7eXqefhqhI2wCeNmkXaQ9q+wMUNvv/GxbsA6uO
+TooAoJ3ujoTRv7xI4OD75pUM09ngkcPH
+=3DmVIq
+-----END PGP SIGNATURE-----
 
 
