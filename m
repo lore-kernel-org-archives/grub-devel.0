@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MN6VF-0007l1-Bt
-	for mharc-grub-devel@gnu.org; Sat, 04 Jul 2009 10:46:09 -0400
+	id 1MN7eg-0002Bh-9o
+	for mharc-grub-devel@gnu.org; Sat, 04 Jul 2009 11:59:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MN6VD-0007kS-Cb
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 10:46:07 -0400
+	id 1MN7ef-0002BR-9t
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 11:59:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MN6V7-0007ib-Up
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 10:46:06 -0400
-Received: from [199.232.76.173] (port=43793 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MN6V7-0007iY-OW
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 10:46:01 -0400
-Received: from mail-px0-f200.google.com ([209.85.216.200]:40894)
+	id 1MN7eZ-0002BF-QQ
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 11:59:56 -0400
+Received: from [199.232.76.173] (port=48425 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MN7eZ-0002BC-Lt
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 11:59:51 -0400
+Received: from wa-out-1112.google.com ([209.85.146.180]:22705)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MN6V6-0003dH-Va
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 10:46:01 -0400
-Received: by pxi38 with SMTP id 38so1810050pxi.14
-	for <grub-devel@gnu.org>; Sat, 04 Jul 2009 07:46:00 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MN7eZ-0006lq-6x
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 11:59:51 -0400
+Received: by wa-out-1112.google.com with SMTP id n7so409418wag.26
+	for <grub-devel@gnu.org>; Sat, 04 Jul 2009 08:59:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=gT6/80l0OV5cAvrcyrzCQ3lUPD6vFWwvlNRyt89Ng+Y=;
-	b=D2B9SRFqzIRpvRWei16pZE/dugKBiy0L4lTnEtSVd8QWFQMi4HEPYMJ8GbPTH9Yquv
-	AQz/0C0RpYZOyYDrDPUyasmVOWkshA1svbCJkU9GRe6hLQWr0Resv8XMD9YGe/Dmbhji
-	LLG0+kAs2crJkj70u/bp2aIycg91riXxc3uhw=
+	bh=LAau3ZR70wp9Oo/BSFE9pm/V9levequ/IOiZXzacYCg=;
+	b=mJkq77MTocEiPg7caSzMfyyDt1naYcLOXWXe6F38TCuAcUjyNxvkKlrm/AiJI7/HaQ
+	vqbIR5WnXieqPKPIkJVNMMQcnNpjJMNnlh84BPf2bI4fAr50EWowLripxElYlSQDjcSa
+	cd0mtPGVfqCd9FP4DA95Aa6uvXJSfyA0I1J60=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=O+gc7VrRy1IWXI+VPWFiAXT9DGEymIrU2/urKSIsetPi2trBkiht31oq0N5VfT5M1x
-	BFxpC+K2rVJeQTGQKizX585yUhnml+eBGDEVCGKm7HyjgKPB318TUtppY1Yxhw/XN/s5
-	pnC0asQpPCHRNhfXuSMeMEMJEq4A5IG59yv40=
+	b=ACQA5PC33+3kU2MLUJW7pwvAi7hLqy6ytSHjL2pV19hprbh+euiFq49Q3dv0gkEDQ7
+	jcCEEx0LRvj6KKBQ0Cpq2fhwR2Hj0oxdOBtcI6125CNJ21/xYiX07TGup9zDuBsg4vij
+	oCWqW4tQgHFjlwrg79GPu1YJLg5WUbgENwwRQ=
 MIME-Version: 1.0
-Received: by 10.114.58.12 with SMTP id g12mr4032770waa.102.1246718760164; Sat, 
-	04 Jul 2009 07:46:00 -0700 (PDT)
-In-Reply-To: <20090704102717.npiut2ishkw4skcw-cebfxv@webmail.spamcop.net>
+Received: by 10.115.16.14 with SMTP id t14mr4108087wai.14.1246723190165; Sat, 
+	04 Jul 2009 08:59:50 -0700 (PDT)
+In-Reply-To: <ca0f59980907040746n14bc3aeerd3fe538223f31ab7@mail.gmail.com>
 References: <ca0f59980907031848w249e1f4o3c790c13648c3216@mail.gmail.com>
 	<1246681603.2544.15.camel@mj>
 	<ca0f59980907040004i2f31b201g4d932672c87a8f34@mail.gmail.com>
 	<20090704102717.npiut2ishkw4skcw-cebfxv@webmail.spamcop.net>
-Date: Sat, 4 Jul 2009 22:46:00 +0800
-Message-ID: <ca0f59980907040746n14bc3aeerd3fe538223f31ab7@mail.gmail.com>
+	<ca0f59980907040746n14bc3aeerd3fe538223f31ab7@mail.gmail.com>
+Date: Sat, 4 Jul 2009 23:59:50 +0800
+Message-ID: <ca0f59980907040859v5195f6b3w30570aa2812e43ba@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -58,47 +59,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Jul 2009 14:46:07 -0000
+X-List-Received-Date: Sat, 04 Jul 2009 15:59:57 -0000
 
-On Sat, Jul 4, 2009 at 10:27 PM, Pavel Roskin<proski@gnu.org> wrote:
-> Quoting Bean <bean123ch@gmail.com>:
+>>> And with library,
+>>> symlist.c is not needed as well, which saves another 3k.
+>>
+>> Perhaps I misunderstand something in your proposal. =A0I don't see how
+>> introducing a library would eliminate symlist.c.
+>>
+>> We'll need a list of symbols for modules to use, whether those symbols a=
+re
+>> in the kernel or in the library. =A0In fact, we'll need two lists instea=
+d of
+>> one - one for the kernel and one for the library.
+>>
+>> We could use hashes instead of symbol names to make the symlist shorter =
+(but
+>> hashes won't compress as well, so it's not a sure win). =A0We can enumer=
+ate
+>> the symbols - that would compress better. =A0Or we can resolve all kerne=
+l
+>> symbols in the modules and eliminate the symlist. =A0But it's a complete=
+ly
+>> separate issue.
 >
->> The biggest part is kern/misc.c, all are library function, many
->> function in startup can also be moved to library.
->
-> It doesn't matter by itself. =A0If the modules linked into the the kernel
-> image use most functions in that library, there will be little of no savi=
-ng.
->
+> The reason for symlist is to export function from kernel, but we can
+> move the kernel to a module as well, therefore eliminating symlist
+> altogether. With library, we can walk the module list (including
+> kernel), and linked the unresolved function when generating core.img.
 
-Many string and char function are rarely used, and the unicode
-function is used only by some fs.
+Hi,
 
->> And with library,
->> symlist.c is not needed as well, which saves another 3k.
->
-> Perhaps I misunderstand something in your proposal. =A0I don't see how
-> introducing a library would eliminate symlist.c.
->
-> We'll need a list of symbols for modules to use, whether those symbols ar=
-e
-> in the kernel or in the library. =A0In fact, we'll need two lists instead=
- of
-> one - one for the kernel and one for the library.
->
-> We could use hashes instead of symbol names to make the symlist shorter (=
-but
-> hashes won't compress as well, so it's not a sure win). =A0We can enumera=
-te
-> the symbols - that would compress better. =A0Or we can resolve all kernel
-> symbols in the modules and eliminate the symlist. =A0But it's a completel=
-y
-> separate issue.
+Actually, perhaps the most space saving method is not to use module in
+kernel. We could link kernel.img, modules and unresolved function into
+a single image, this image only export one symbol, the firmware
+structure, which is used to invoke platform specific function, such as
+firmware.get_mmap, etc.
 
-The reason for symlist is to export function from kernel, but we can
-move the kernel to a module as well, therefore eliminating symlist
-altogether. With library, we can walk the module list (including
-kernel), and linked the unresolved function when generating core.img.
+For external module, the function is loaded from library, although
+this means there are two version of the function in memory, one static
+linked in kernel, one dynamic loaded, but memory is generally not an
+issue, it's the size of core.img that matters, and we don't want to
+expand it  by adding the exported symbol table there.
+
+There is also another usage for this method, now we can use two
+different version of function with the same name. For example, we
+could have two grub_printf, a simple version used in kernel, and a
+full version in the library.
 
 --=20
 Bean
