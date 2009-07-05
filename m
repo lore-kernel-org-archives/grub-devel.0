@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MNBps-000120-9o
-	for mharc-grub-devel@gnu.org; Sat, 04 Jul 2009 16:27:48 -0400
+	id 1MNIAb-0002PW-EE
+	for mharc-grub-devel@gnu.org; Sat, 04 Jul 2009 23:13:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MNBpq-0000y3-Dz
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 16:27:46 -0400
+	id 1MNIAY-0002PR-Tb
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 23:13:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MNBpl-0000mb-OT
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 16:27:45 -0400
-Received: from [199.232.76.173] (port=39558 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MNBpl-0000mM-H4
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 16:27:41 -0400
-Received: from aybabtu.com ([69.60.117.155]:40247)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MNBpl-0000qI-50
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 16:27:41 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MNAlc-0006G5-PQ
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 21:19:21 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MNBph-0006kU-Sv
-	for grub-devel@gnu.org; Sat, 04 Jul 2009 22:27:37 +0200
-Date: Sat, 4 Jul 2009 22:27:37 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090704202737.GE27480@thorin>
-References: <d7ead6de0907021402w47d48021w13e72fa59d8ecd2f@mail.gmail.com>
-	<1246572485.20370.77.camel@mj>
-	<d7ead6de0907021629x770402f1pf55472581bc42049@mail.gmail.com>
-	<1246641749.29642.21.camel@mj>
-	<d7ead6de0907031035o5a0f88e8o77912c7d8ead50d9@mail.gmail.com>
+	id 1MNIAT-0002PF-F7
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 23:13:33 -0400
+Received: from [199.232.76.173] (port=59750 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MNIAT-0002PC-9P
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 23:13:29 -0400
+Received: from mail-pz0-f197.google.com ([209.85.222.197]:35609)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MNIAT-00015I-0O
+	for grub-devel@gnu.org; Sat, 04 Jul 2009 23:13:29 -0400
+Received: by pzk35 with SMTP id 35so1581383pzk.14
+	for <grub-devel@gnu.org>; Sat, 04 Jul 2009 20:13:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=22TbcCQcrQU/m4LeAgCwnTnwEm7XA8rnshMqZSW4O/w=;
+	b=vnFYwMZP3jn0GzMY+LEVHX9qS4gtnKUvLwACvVJul42V5FHGiGOvPLXIwOFmieYCmk
+	H6qKCtc0DGL5FcOhN2C8d7cpE/fUj0gH7Ig15WVouu20IaHWkmXBz4UBAR7U8WblnsRC
+	Za72vSZXc0OyIRFxuY0UZ59uZfD/LrQ2Uu3GM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=tanHT2ZME9IHG2djYGckPBfuitcceqC1Q8xESsPzi6beKHjkfVTr1DnSwxx+OEI4NN
+	hNWW2njhEynA4mIAXsHGRTh/b1zbX9BEXIdplAQKdwKzwzCjoS1f39mh4DDNOSbT1ZjQ
+	vGea7LGZoL7vgAYxiYNGCtYGRZLArRKRs8eow=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0907031035o5a0f88e8o77912c7d8ead50d9@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: Absence notice
+Received: by 10.115.76.5 with SMTP id d5mr4883666wal.55.1246763605364; Sat, 04 
+	Jul 2009 20:13:25 -0700 (PDT)
+In-Reply-To: <20090704201846.GD27480@thorin>
+References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
+	<20090704201846.GD27480@thorin>
+Date: Sun, 5 Jul 2009 11:13:25 +0800
+Message-ID: <ca0f59980907042013r468ae1a6g668110fcf3f0c4e1@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Some ideas about new features of grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,33 +56,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Jul 2009 20:27:46 -0000
+X-List-Received-Date: Sun, 05 Jul 2009 03:13:35 -0000
 
-On Fri, Jul 03, 2009 at 07:35:15PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> If worst-case scenarios don't fit into mbr gap we may consider another
-> approaches
-> 1) progressive loading (e.g. FS-parsing bootsectors in worst case
-> bring some kind of stage1.5 back)
-> 2) replace lzma with xz
-> 3) use another embedding areas. E.g. lvm has to divide PV in PE of
-> equal length. This often results in last block of space being smaller
-> then PE. This space is reported by pvdisplay as unusable and we may
-> use it w/o problems. I'm not an lvm expert though so don't rely on my
-> word
+Hi,
 
-Please, strive for simplicity.  We're not compelled to engineer such kind
-of complicated solutions (except for changing our compressor) just because
-some of our users insist in giving us crappy disk layouts and want us to
-support them.
+>> LUA integration.
+>> LUA is quite powerful, it's more suitable to do complicated task than
+>> sh script. For example, we can use it to detect os at runtime,
+>> implement simple commands, or draw the graphic menu.
+>
+> I don't mind LUA being supported, but I think it's unnecessarily big
+> for the task GRUB is usually going to perform (the canonical example
+> of that is in the default grub.cfg) in the majority of cases. =A0I'd
+> like to see *that* use case made more robust instead of switching to
+> something else to obtain a flexibility we don't currently need.
 
-We don't have to support everything at all cost.  Some problems are much
-more easily solved by just saying no.
+With LUA, we can have a more user friendly interface. I like way rEFIt
+works, it doesn't require configuration. At runtime, it detects os and
+shows an icon for each of them. We can achieve similar goal using lua.
+Of course, advanced user can write the menu manually, but for most
+user, a smart auto-generated menu may be more appealing.
 
--- 
-Robert Millan
+>
+>> Read/Write file system support
+>> We can implement two kind of fs drivers. The boot time driver is
+>> read-only, but after entering normal mode, we can optionally load
+>> another driver for write support. This approach has been used by EFI.
+>> For example, it has a default FAT driver, but you can also load an
+>> extended FAT driver
+>> later.
+>
+> I don't mind write filesystem support as long as its infrastructure is
+> completely isolated from the kernel. =A0That said, I think Marco objected
+> to this before, so you'll have to talk with him about this.
+>
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+A while ago, grub4dos add write support for fs. Actually, it's quite
+limited and can only overwrite existing data. But already, people has
+used it to implement something like 0PE (zero sized PE), which
+generate the PE image on the fly. It's amazing what you can do which
+such function. And I think it shouldn't cause security issue, as the
+write driver needs to be loaded explicitly.
+
+>> Disk emulation.
+>> Now that it has drivemap command, we can extended it to map hard disk
+>> or cdrom image file, roughly equivalent to the memdisk of syslinux.
+>
+> Sounds like a killer feature, but would this actually work? =A0Once whate=
+ver
+> we're loading stops using the BIOS, it won't see the virtual drive anymor=
+e.
+
+Yes, it's used for BIOS based os like MS-DOS/FreeDOS. There is still
+some usage for them, for example, many low level maintainer tools
+still runs in dos.
+
+--=20
+Bean
 
 
