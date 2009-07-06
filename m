@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MNdoV-0001eh-QU
-	for mharc-grub-devel@gnu.org; Sun, 05 Jul 2009 22:20:15 -0400
+	id 1MNj59-0006uh-N5
+	for mharc-grub-devel@gnu.org; Mon, 06 Jul 2009 03:57:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MNdoT-0001eA-Mg
-	for grub-devel@gnu.org; Sun, 05 Jul 2009 22:20:13 -0400
+	id 1MNj58-0006uC-7H
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 03:57:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MNdoP-0001dy-H0
-	for grub-devel@gnu.org; Sun, 05 Jul 2009 22:20:13 -0400
-Received: from [199.232.76.173] (port=57701 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MNdoP-0001dv-DZ
-	for grub-devel@gnu.org; Sun, 05 Jul 2009 22:20:09 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:16960)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MNdoO-0003B7-Uw
-	for grub-devel@gnu.org; Sun, 05 Jul 2009 22:20:09 -0400
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 05 Jul 2009 22:20:07 -0400
-Received: from c-69-141-194-35.hsd1.pa.comcast.net
-	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 05 Jul 2009
-	22:20:07 -0400
-Message-ID: <20090705222007.l8b1dpgoco048cok-cebfxv@webmail.spamcop.net>
-Date: Sun, 05 Jul 2009 22:20:07 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1MNj57-0006tl-Dj
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 03:57:45 -0400
+Received: from [199.232.76.173] (port=52551 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MNj57-0006th-6c
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 03:57:45 -0400
+Received: from eta-ori.net ([91.121.142.51]:33341 helo=orion.eta-ori.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <impulze@impulze.org>) id 1MNj56-0007Vl-Jp
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 03:57:44 -0400
+Received: from [IPv6:2a01:198:229:0:217:31ff:fe81:8c8]
+	(istari.fallback.kleinerfeigling.org
+	[IPv6:2a01:198:229:0:217:31ff:fe81:8c8])
+	by orion.eta-ori.net (Postfix) with ESMTPSA id 30B434DD2A2
+	for <grub-devel@gnu.org>; Mon,  6 Jul 2009 09:57:39 +0200 (CEST)
+Message-ID: <4A51AE6A.6060708@impulze.org>
+Date: Mon, 06 Jul 2009 09:57:30 +0200
+From: Daniel Mierswa <impulze@impulze.org>
+User-Agent: Thunderbird 2.0.0.22 (X11/20090628)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Linux loader breakage fixed
+To: grub-devel@gnu.org
+X-Enigmail-Version: 0.95.7
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig95A0788691901DF31DE20724"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Caseless UUID comparsion in search command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,17 +43,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Jul 2009 02:20:13 -0000
+X-List-Received-Date: Mon, 06 Jul 2009 07:57:46 -0000
 
-Hello!
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig95A0788691901DF31DE20724
+Content-Type: multipart/mixed;
+ boundary="------------020501020709070507050807"
 
-I have just fixed a breakage in the Linux loader that was committed  
-yesterday.  Linux would not be able to mount the root partition.  If  
-anyone ended up with an unbootable system, please use linux16 and  
-initrd16 instead on linux and initrd commands in the menu.
+This is a multi-part message in MIME format.
+--------------020501020709070507050807
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Regards,
-Pavel Roskin
+Just like some time ago in search_fs_uuid() the search_fs() function of
+search also needs to be caseless when comparing UUIDs, for some reason
+GRUB2 didn't find my UUID although I entered it as reported by blkid. To
+be on the safe side, just use strncasecmp. :) Patch against git master
+and ChangeLog attached. I await your feedback. :-)
+
+--=20
+Mierswa, Daniel
+
+If you still don't like it, that's ok: that's why I'm boss. I simply
+know better than you do.
+               --- Linus Torvalds, comp.os.linux.advocacy, 1996/07/22
+
+--------------020501020709070507050807
+Content-Type: text/plain;
+ name="ChangeLog"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline;
+ filename="ChangeLog"
+
+MjAwOS0wNy0wNiAgRGFuaWVsIE1pZXJzd2EgIDxpbXB1bHplQGltcHVsemUub3JnPgoKCSog
+Y29tbWFuZHMvc2VhcmNoLmMgKHNlYXJjaF9mcyk6IHVzZSBgc3RyY2FzZWNtcCcgZm9yIFVV
+SUQgY29tcGFyc2lvbi4K
+--------------020501020709070507050807
+Content-Type: text/plain;
+ name="grub2.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline;
+ filename="grub2.patch"
+
+RnJvbSAwMmQ4MDZmZTFlNzYwM2MzOGYyYzg4NTY4MDAwN2I2ZDE0ZWRlZWZhIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBEYW5pZWwgTWllcnN3YSA8aW1wdWx6ZUBpbXB1bHpl
+Lm9yZz4KRGF0ZTogTW9uLCA2IEp1bCAyMDA5IDA5OjM1OjE3ICswMjAwClN1YmplY3Q6IFtQ
+QVRDSF0gaWdub3JlIGNhc2UgZm9yIHV1aWQgY29tcGFyaXNvbiBpbiBzZWFyY2gKCi0tLQog
+Y29tbWFuZHMvc2VhcmNoLmMgfCAgICA5ICsrKysrKysrLQogMSBmaWxlcyBjaGFuZ2VkLCA4
+IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvY29tbWFuZHMv
+c2VhcmNoLmMgYi9jb21tYW5kcy9zZWFyY2guYwppbmRleCA2NDdmNDA4Li41MmI1ZmQ2IDEw
+MDY0NAotLS0gYS9jb21tYW5kcy9zZWFyY2guYworKysgYi9jb21tYW5kcy9zZWFyY2guYwpA
+QCAtNzAsNiArNzAsMTMgQEAgc2VhcmNoX2ZzIChjb25zdCBjaGFyICprZXksIGNvbnN0IGNo
+YXIgKnZhciwgaW50IG5vX2Zsb3BweSwgaW50IGlzX3V1aWQpCiAKIAkgIGZzID0gZ3J1Yl9m
+c19wcm9iZSAoZGV2KTsKIAorCSAgaW50ICgqY29tcGFyZV9mbikoY29uc3QgY2hhciAqczEs
+IGNvbnN0IGNoYXIgKnMyKTsKKwkgIGlmIChpc191dWlkKSB7CisJICAgIGNvbXBhcmVfZm4g
+PSBncnViX3N0cmNhc2VjbXA7CisJICB9IGVsc2UgeworCSAgICBjb21wYXJlX2ZuID0gZ3J1
+Yl9zdHJjbXA7CisJICB9CisKICNkZWZpbmUgUVVJRCh4KQkoaXNfdXVpZCA/ICh4KS0+dXVp
+ZCA6ICh4KS0+bGFiZWwpCiAKIAkgIGlmIChmcyAmJiBRVUlEKGZzKSkKQEAgLTc5LDcgKzg2
+LDcgQEAgc2VhcmNoX2ZzIChjb25zdCBjaGFyICprZXksIGNvbnN0IGNoYXIgKnZhciwgaW50
+IG5vX2Zsb3BweSwgaW50IGlzX3V1aWQpCiAJICAgICAgKFFVSUQoZnMpKSAoZGV2LCAmcXVp
+ZCk7CiAJICAgICAgaWYgKGdydWJfZXJybm8gPT0gR1JVQl9FUlJfTk9ORSAmJiBxdWlkKQog
+CQl7Ci0JCSAgaWYgKGdydWJfc3RyY21wIChxdWlkLCBrZXkpID09IDApCisJCSAgaWYgKGNv
+bXBhcmVfZm4gKHF1aWQsIGtleSkgPT0gMCkKIAkJICAgIHsKIAkJICAgICAgLyogRm91bmQh
+ICAqLwogCQkgICAgICBjb3VudCsrOwotLSAKMS42LjMuMwoK
+--------------020501020709070507050807--
+
+--------------enig95A0788691901DF31DE20724
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.12 (GNU/Linux)
+
+iEYEARECAAYFAkpRrm8ACgkQm9l44K3zL5ca6ACfV6vvEB0uzS3tvYH+cR+AFH/h
+09cAn07kQ9fDsjy9sxxB9Cstt47UvkzD
+=lSmq
+-----END PGP SIGNATURE-----
+
+--------------enig95A0788691901DF31DE20724--
 
 
