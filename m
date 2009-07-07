@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MNyhg-0003ts-E5
-	for mharc-grub-devel@gnu.org; Mon, 06 Jul 2009 20:38:36 -0400
+	id 1MNzAy-0002FX-SR
+	for mharc-grub-devel@gnu.org; Mon, 06 Jul 2009 21:08:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MNyhe-0003tm-1W
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 20:38:34 -0400
+	id 1MNzAx-0002FS-0P
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 21:08:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MNyhZ-0003tO-Ho
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 20:38:33 -0400
-Received: from [199.232.76.173] (port=36968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MNyhZ-0003tL-Bk
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 20:38:29 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:41446)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MNyhY-000189-E3
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 20:38:29 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 06 Jul 2009 20:38:26 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 2BDF134C6A
-	for <grub-devel@gnu.org>; Mon,  6 Jul 2009 20:46:41 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <2m2ai6-i7b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-References: <4A51AE6A.6060708@impulze.org>
-	<2m2ai6-i7b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-Content-Type: text/plain
-Date: Mon, 06 Jul 2009 20:38:24 -0400
-Message-Id: <1246927104.31361.43.camel@mj>
+	id 1MNzAr-0002FG-Ea
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 21:08:49 -0400
+Received: from [199.232.76.173] (port=39616 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MNzAr-0002FD-8d
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 21:08:45 -0400
+Received: from main.gmane.org ([80.91.229.2]:43409 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MNzAq-0003DE-PA
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 21:08:45 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1MNzAn-00067A-HL
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 01:08:41 +0000
+Received: from ppp121-45-187-234.lns11.adl2.internode.on.net ([121.45.187.234])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 01:08:41 +0000
+Received: from arthur.marsh by ppp121-45-187-234.lns11.adl2.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 01:08:41 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Tue, 07 Jul 2009 10:33:57 +0930
+Message-ID: <4hjai6-uo6.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+References: <20090706211303.23809.9322.stgit@mj.roinet.com>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Caseless UUID comparsion in search command
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp121-45-187-234.lns11.adl2.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+In-Reply-To: <20090706211303.23809.9322.stgit@mj.roinet.com>
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Refactor commands/search.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,40 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jul 2009 00:38:34 -0000
+X-List-Received-Date: Tue, 07 Jul 2009 01:08:51 -0000
 
-On Tue, 2009-07-07 at 05:46 +0930, Arthur Marsh wrote:
-> Daniel Mierswa wrote, on 06/07/09 17:27:
-> > Just like some time ago in search_fs_uuid() the search_fs() function of
-> > search also needs to be caseless when comparing UUIDs, for some reason
-> > GRUB2 didn't find my UUID although I entered it as reported by blkid. To
-> > be on the safe side, just use strncasecmp. :) Patch against git master
-> > and ChangeLog attached. I await your feedback. :-)
+Pavel Roskin wrote, on 2009-07-07 06:43:
+> ChangeLog:
 > 
-> Thanks, I tried it, but still didn't get any further with the following bug:
-> 
-> https://savannah.gnu.org/bugs/?26834 search for UUID fails with 
-> dedicated /boot filesystem on disk larger than what BIOS sees
+> 	* commands/search.c (search_file): Merge into ...
+> 	(search_fs): ... this.  On error, don't output what we were
+> 	looking for.  Accept search type as argument.
+> 	(grub_cmd_search): Pass search type to search_fs().
 
-That's because ext3 UUID is lower case, so case sensitivity shouldn't be
-an issue.
+I tried this on current SVN, and am now getting "device not found" errors.
 
-While trying to reproduce the issue, I found and fixed a memory
-corruption bug affecting arguments of long options, but your case is not
-affected.  You would only be affected it you use "--set=root" instead of
-just "--set".
+My /boot/grub/device.map is:
 
-I could not reproduce the problem by setting up a separate partition,
-and by instructing qemu to access part of the device.  I don't think
-GRUB would fail to find a device by it's UUID if it can load the kernel
-from it.  It's more like the UUID from grub.cfg doesn't match the one
-GRUB sees.
+(hd0)   /dev/hda
+(hd1)   /dev/disk/by-id/scsi-SIBM_DCAS-34330W_F3T92021
+#(hd2)   /dev/disk/by-id/usb-Verbatim_STORE_N_GO_078A18B40293-0:0
+#(hd2)   /dev/disk/by-id/usb-Flash_Drive_AU_USB2.0_OGUN4WMN-0:0
+(hd3) /dev/hdc
 
-Please show the output of "ls -l (hd0,1)" on the GRUB command line and
-the output of "tune2fs -l /dev/hda1 |grep UUID" in Linux.
+all 3 uncommented devices do exist.
 
--- 
+For more details see:
+https://savannah.gnu.org/bugs/?26834 search for UUID fails with 
+dedicated /boot filesystem on disk larger than what BIOS sees
+
+I'll try commenting out all but /dev/hda and re-running update-grub.
+
 Regards,
-Pavel Roskin
+
+Arthur.
+
 
 
