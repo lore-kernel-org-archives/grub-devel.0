@@ -1,42 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MOFd7-0007hn-7K
-	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2009 14:43:01 -0400
+	id 1MOG5t-0001zX-HP
+	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2009 15:12:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MOFd5-0007h9-NK
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 14:42:59 -0400
+	id 1MOG5r-0001zS-56
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 15:12:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MOFd1-0007es-Hb
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 14:42:59 -0400
-Received: from [199.232.76.173] (port=36975 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MOFd1-0007eg-7t
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 14:42:55 -0400
-Received: from aybabtu.com ([69.60.117.155]:33237)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MOFd0-0007DP-Po
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 14:42:55 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MOEYc-000651-8G
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 19:34:18 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MOFcy-0003p4-5u
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 20:42:52 +0200
-Date: Tue, 7 Jul 2009 20:42:52 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MOG5m-0001zG-4A
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 15:12:42 -0400
+Received: from [199.232.76.173] (port=36458 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MOG5m-0001zD-0b
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 15:12:38 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:40885)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MOG5l-0003Lb-JS
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 15:12:37 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 07 Jul 2009 15:12:36 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 8AE6834C6A
+	for <grub-devel@gnu.org>; Tue,  7 Jul 2009 15:20:57 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090707184252.GC14645@thorin>
-References: <20090706211303.23809.9322.stgit@mj.roinet.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090706211303.23809.9322.stgit@mj.roinet.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] Refactor commands/search.c
+In-Reply-To: <20090707184102.GB14645@thorin>
+References: <20090705222007.l8b1dpgoco048cok-cebfxv@webmail.spamcop.net>
+	<20090707184102.GB14645@thorin>
+Content-Type: text/plain
+Date: Tue, 07 Jul 2009 15:12:34 -0400
+Message-Id: <1246993954.3393.1.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Linux loader breakage fixed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,50 +46,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jul 2009 18:43:00 -0000
+X-List-Received-Date: Tue, 07 Jul 2009 19:12:43 -0000
 
-On Mon, Jul 06, 2009 at 05:13:03PM -0400, Pavel Roskin wrote:
-> ChangeLog:
+On Tue, 2009-07-07 at 20:41 +0200, Robert Millan wrote:
+> On Sun, Jul 05, 2009 at 10:20:07PM -0400, Pavel Roskin wrote:
+> > Hello!
+> >
+> > I have just fixed a breakage in the Linux loader that was committed  
+> > yesterday.  Linux would not be able to mount the root partition.  If  
+> > anyone ended up with an unbootable system, please use linux16 and  
+> > initrd16 instead on linux and initrd commands in the menu.
 > 
-> 	* commands/search.c (search_file): Merge into ...
-> 	(search_fs): ... this.  On error, don't output what we were
-> 	looking for.  Accept search type as argument.
-> 	(grub_cmd_search): Pass search type to search_fs().
+> Sorry, my bad.  It looked so obvious that 0x36 + 0x04 == 0x40... ;-)
 
-Very nice work.  I've been wanting to do this for a while...
-
-> +    if (type == SEARCH_FILE)
-> +      {
-> +	grub_size_t len;
-> +	char *p;
-> +	grub_file_t file;
-> +
-> +	len = grub_strlen (name) + 2 + grub_strlen (key) + 1;
-> +	p = grub_realloc (buf, len);
-> +	if (! p)
-> +	  return 1;
-> +
-> +	buf = p;
-> +	grub_sprintf (buf, "(%s)%s", name, key);
-> +
-> +	file = grub_file_open (buf);
-> +	if (file)
-> +	  {
-> +	    found = 1;
-> +	    grub_file_close (file);
-> +	  }
-> +      }
-> +    else
-> +      {
-
-I'd suggest making this clearer by eithe explicitly checking for
-SEARCH_XXX or otherwise put a comment after the else.
+I know ;-)
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
