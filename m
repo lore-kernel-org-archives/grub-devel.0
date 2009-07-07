@@ -1,36 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MO1Xd-0002Zj-0u
-	for mharc-grub-devel@gnu.org; Mon, 06 Jul 2009 23:40:25 -0400
+	id 1MO1aq-0003Rq-Pq
+	for mharc-grub-devel@gnu.org; Mon, 06 Jul 2009 23:43:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MO1XZ-0002XR-QE
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:40:21 -0400
+	id 1MO1ap-0003Rl-ME
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:43:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MO1XV-0002XF-Q7
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:40:21 -0400
-Received: from [199.232.76.173] (port=33997 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MO1XV-0002XC-O2
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:40:17 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:22641)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MO1XV-0000pY-4B
-	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:40:17 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 06 Jul 2009 23:40:15 -0400
-Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 1E2C234C6A
-	for <grub-devel@gnu.org>; Mon,  6 Jul 2009 23:48:31 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MO1ak-0003RR-He
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:43:42 -0400
+Received: from [199.232.76.173] (port=34068 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MO1ak-0003RO-CU
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:43:38 -0400
+Received: from main.gmane.org ([80.91.229.2]:59289 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MO1aj-0001R2-K1
+	for grub-devel@gnu.org; Mon, 06 Jul 2009 23:43:38 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1MO1ah-0003kj-RN
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 03:43:36 +0000
+Received: from ppp121-45-187-234.lns11.adl2.internode.on.net ([121.45.187.234])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 03:43:35 +0000
+Received: from arthur.marsh by ppp121-45-187-234.lns11.adl2.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 03:43:35 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Date: Mon, 06 Jul 2009 23:40:14 -0400
-Message-ID: <20090707034014.11168.26357.stgit@mj.roinet.com>
-User-Agent: StGIT/0.14.3
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Tue, 07 Jul 2009 13:08:21 +0930
+Message-ID: <iisai6-qn8.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+References: <4A51AE6A.6060708@impulze.org>	<2m2ai6-i7b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246927104.31361.43.camel@mj>	<pujai6-5b9.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+	<1246931931.2549.21.camel@mj>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] Refactor commands/search.c - second take
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp121-45-187-234.lns11.adl2.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+In-Reply-To: <1246931931.2549.21.camel@mj>
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Caseless UUID comparsion in search command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,250 +55,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jul 2009 03:40:22 -0000
+X-List-Received-Date: Tue, 07 Jul 2009 03:43:43 -0000
 
-It's rebased on top of the current code.  The difference from the
-previous patch is that we don't dereference fs before it's checked to be
-not NULL (my mistake, fixed in Subversion now).  Also, the code would
-still print the key in the error message, so that error messages from
-scripts can be identified.
+Pavel Roskin wrote, on 07/07/09 11:28:
+> On Tue, 2009-07-07 at 10:41 +0930, Arthur Marsh wrote:
+> 
+>> using grub-emu at the moment. I'll try in real grub when I reboot.
+> 
+> Could you please try booting Linux in grub-emu?  You can interrupt qemu
+> before the kernel tries to mount anything.  Or you can remove the
+> "linux" line.  What matters is whether the "search" command works.  That
+> would show if BIOS limitations play any role.
 
-The refactoring would allow us to add more options to exclude specific
-disks.  It will be easier to keep error handling sync.
+I haven't used grub-emu to boot linux.
 
-ChangeLog:
+In grub-emu I get:
 
-	* commands/search.c (search_file): Merge into ...
-	(search_fs): ... this.  Accept search type as argument.
-	(grub_cmd_search): Pass search type to search_fs().
----
+sh:grub> ls -l
+Device hd0: Partition table
+         Partition hd0,7: Filesystem type ext2, Last modification time 
+2009-07-07
+  03:21:45 Tuesday, UUID 96c96a61-8615-4715-86d0-09cb8c62638c
+         Partition hd0,6: Filesystem type fat, UUID 7417-5aff
+         Partition hd0,5: Unknown filesystem
+         Partition hd0,1: Filesystem type ext2, Last modification time 
+2009-07-07
+  03:23:54 Tuesday, UUID bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
 
- commands/search.c |  193 ++++++++++++++++++++++-------------------------------
- 1 files changed, 81 insertions(+), 112 deletions(-)
+sh:grub> search -l ""
+Segmentation fault
+victoria:/home/amarsh04#
 
-diff --git a/commands/search.c b/commands/search.c
-index 68ec8cc..9b39bd1 100644
---- a/commands/search.c
-+++ b/commands/search.c
-@@ -47,126 +47,95 @@ enum options
-  };
- 
- static void
--search_fs (const char *key, const char *var, int no_floppy, int is_uuid)
-+search_fs (const char *key, const char *var, int no_floppy, enum options type)
- {
-   int count = 0;
--  auto int iterate_device (const char *name);
--
--  int iterate_device (const char *name)
--    {
--      grub_device_t dev;
--      int abort = 0;
--
--      /* Skip floppy drives when requested.  */
--      if (no_floppy &&
--	  name[0] == 'f' && name[1] == 'd' &&
--	  name[2] >= '0' && name[2] <= '9')
--	return 0;
--
--      dev = grub_device_open (name);
--      if (dev)
--	{
--	  grub_fs_t fs;
--	  int (*compare_fn) (const char *, const char *);
--
--	  fs = grub_fs_probe (dev);
--	  compare_fn = is_uuid ? grub_strcasecmp : grub_strcmp;
--
--	  if (fs && (is_uuid ? fs->uuid : fs->label))
--	    {
--	      char *quid;
--
--	      if (is_uuid)
--		fs->uuid (dev, &quid);
--	      else
--		fs->label (dev, &quid);
--
--	      if (grub_errno == GRUB_ERR_NONE && quid)
--		{
--		  if (compare_fn (quid, key) == 0)
--		    {
--		      /* Found!  */
--		      count++;
--		      if (var)
--			{
--			  grub_env_set (var, name);
--			  abort = 1;
--			}
--		      else
--			  grub_printf (" %s", name);
--		    }
--
--		  grub_free (quid);
--		}
--	    }
--
--	  grub_device_close (dev);
--	}
--
--      grub_errno = GRUB_ERR_NONE;
--      return abort;
--    }
--
--  grub_device_iterate (iterate_device);
--
--  if (count == 0)
--    grub_error (GRUB_ERR_FILE_NOT_FOUND, "no such device: %s", key);
--}
-+  char *buf = NULL;
- 
--static void
--search_file (const char *key, const char *var, int no_floppy)
--{
--  int count = 0;
--  char *buf = 0;
-   auto int iterate_device (const char *name);
--
-   int iterate_device (const char *name)
--    {
--      grub_size_t len;
--      char *p;
--      grub_file_t file;
--      int abort = 0;
--
--      /* Skip floppy drives when requested.  */
--      if (no_floppy &&
--	  name[0] == 'f' && name[1] == 'd' &&
--	  name[2] >= '0' && name[2] <= '9')
--	return 0;
--
--      len = grub_strlen (name) + 2 + grub_strlen (key) + 1;
--      p = grub_realloc (buf, len);
--      if (! p)
--	return 1;
--
--      buf = p;
--      grub_sprintf (buf, "(%s)%s", name, key);
--
--      file = grub_file_open (buf);
--      if (file)
--	{
--	  /* Found!  */
--	  count++;
--	  if (var)
--	    {
--	      grub_env_set (var, name);
--	      abort = 1;
--	    }
--	  else
--	    grub_printf (" %s", name);
--
--	  grub_file_close (file);
--	}
--
--      grub_errno = GRUB_ERR_NONE;
--      return abort;
--    }
-+  {
-+    int found = 0;
-+
-+    /* Skip floppy drives when requested.  */
-+    if (no_floppy &&
-+	name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
-+      return 0;
-+
-+    if (type == SEARCH_FILE)
-+      {
-+	grub_size_t len;
-+	char *p;
-+	grub_file_t file;
-+
-+	len = grub_strlen (name) + 2 + grub_strlen (key) + 1;
-+	p = grub_realloc (buf, len);
-+	if (! p)
-+	  return 1;
-+
-+	buf = p;
-+	grub_sprintf (buf, "(%s)%s", name, key);
-+
-+	file = grub_file_open (buf);
-+	if (file)
-+	  {
-+	    found = 1;
-+	    grub_file_close (file);
-+	  }
-+      }
-+    else
-+      {
-+	grub_device_t dev;
-+	grub_fs_t fs;
-+	int (*compare_fn) (const char *, const char *);
-+	char *quid;
-+
-+	dev = grub_device_open (name);
-+	if (dev)
-+	  {
-+	    fs = grub_fs_probe (dev);
-+	    compare_fn =
-+	      (type == SEARCH_FS_UUID) ? grub_strcasecmp : grub_strcmp;
-+
-+	    if (fs && ((type == SEARCH_FS_UUID) ? fs->uuid : fs->label))
-+	      {
-+		if (type == SEARCH_FS_UUID)
-+		  fs->uuid (dev, &quid);
-+		else
-+		  fs->label (dev, &quid);
-+
-+		if (grub_errno == GRUB_ERR_NONE && quid)
-+		  {
-+		    if (compare_fn (quid, key) == 0)
-+		      found = 1;
-+
-+		    grub_free (quid);
-+		  }
-+	      }
-+
-+	    grub_device_close (dev);
-+	  }
-+      }
-+
-+    if (found)
-+      {
-+	count++;
-+	if (var)
-+	  grub_env_set (var, name);
-+	else
-+	  grub_printf (" %s", name);
-+      }
-+
-+    grub_errno = GRUB_ERR_NONE;
-+    return (found && var);
-+  }
- 
-   grub_device_iterate (iterate_device);
- 
-   grub_free (buf);
- 
-   if (grub_errno == GRUB_ERR_NONE && count == 0)
--    grub_error (GRUB_ERR_FILE_NOT_FOUND, "no such file: %s", key);
-+    grub_error (GRUB_ERR_FILE_NOT_FOUND, "no such device: %s", key);
- }
- 
- static grub_err_t
-@@ -182,11 +151,11 @@ grub_cmd_search (grub_extcmd_t cmd, int argc, char **args)
-     var = state[SEARCH_SET].arg ? state[SEARCH_SET].arg : "root";
- 
-   if (state[SEARCH_LABEL].set)
--    search_fs (args[0], var, state[SEARCH_NO_FLOPPY].set, 0);
-+    search_fs (args[0], var, state[SEARCH_NO_FLOPPY].set, SEARCH_LABEL);
-   else if (state[SEARCH_FS_UUID].set)
--    search_fs (args[0], var, state[SEARCH_NO_FLOPPY].set, 1);
-+    search_fs (args[0], var, state[SEARCH_NO_FLOPPY].set, SEARCH_FS_UUID);
-   else if (state[SEARCH_FILE].set)
--    search_file (args[0], var, state[SEARCH_NO_FLOPPY].set);
-+    search_fs (args[0], var, state[SEARCH_NO_FLOPPY].set, SEARCH_FILE);
-   else
-     return grub_error (GRUB_ERR_INVALID_COMMAND, "unspecified search type");
- 
+
+> 
+>> Partition hd0,1: Filesystem type ext2, Last modification time 2009-07-07
+>>   00:49:27 Tuesday, UUID bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
+>>
+>> tune2fs -l /dev/hda1 |grep UUID
+>> Filesystem UUID:        bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
+> 
+> That means that the search command indeed fails to find a partition that
+> GRUB sees.
+> 
+> Since you are getting "device not found" with the refactor patch, it
+> means that grub_device_iterate() doesn't set grub_errno.
+> 
+> If --set is given, the iteration would stop as soon as the matching
+> device is found.  Unfortunately, grub lists partitions backwards (we'll
+> need to look at that), so a problem with a later partition could confuse
+> GRUB.
+> 
+> Please run "ls -l" in GRUB to see if it finds any problems.  Also please
+> try running the "search" command manually on the command line.  Maybe
+> the config file has some weird symbol somewhere.  You can also search by
+> label, even though it's empty:
+> 
+> search -l ""
+
+In real grub:
+
+ls -l
+
+hd0: Partition table
+Partition hd0,1: Filesystem cannot be accessed
+Device hd1: filesysetm cannot be accessed
+Device hd2: filesystem cannot be accessed
+Device fd0: Filesystem cannot be accessed
+error: no such disk
+
+search -l ""
+
+hd1,5 hd1,3
+
+The /boot partition is on (hd0,1)
+
+Regards,
+
+Arthur Marsh.
+
 
 
