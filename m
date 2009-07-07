@@ -1,54 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MO4Zk-0000Og-Op
-	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:48 -0400
+	id 1MO5jh-0007B2-38
+	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2009 04:09:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MO4Zi-0000OE-Jn
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:46 -0400
+	id 1MO5jf-0007Aw-9X
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 04:09:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MO4Zd-0000Nh-F4
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:45 -0400
-Received: from [199.232.76.173] (port=42711 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MO4Zd-0000Ne-1c
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:41 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:52226)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1MO4Zc-0005UV-9m
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:40 -0400
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1MO4Zb-0003Bd-5J
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 02:54:39 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1MO4ZV-00025h-Ib
-	for grub-devel@gnu.org; Tue, 07 Jul 2009 06:54:33 +0000
-Received: from ppp121-45-187-234.lns11.adl2.internode.on.net ([121.45.187.234])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 06:54:33 +0000
-Received: from arthur.marsh by ppp121-45-187-234.lns11.adl2.internode.on.net
-	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 07 Jul 2009 06:54:33 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	id 1MO5ja-0007AU-4s
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 04:09:06 -0400
+Received: from [199.232.76.173] (port=35407 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MO5jZ-0007AJ-Sx
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 04:09:02 -0400
+Received: from sneakemail.com ([38.113.6.61]:33699 helo=sneak1.sneakemail.com)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <cl7m42e02@sneakemail.com>) id 1MO5jZ-0007Gj-0n
+	for grub-devel@gnu.org; Tue, 07 Jul 2009 04:09:01 -0400
+Received: (qmail 32511 invoked by uid 508); 7 Jul 2009 08:08:56 -0000
+Message-ID: <15498-60872@sneakemail.com>
+Date: Tue, 07 Jul 2009 10:08:27 +0200
+From: "Yves BLUSSEAU" <cl7m42e02@sneakemail.com>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-From: Arthur Marsh <arthur.marsh@internode.on.net>
-Date: Tue, 07 Jul 2009 16:21:20 +0930
-Message-ID: <8s7bi6-vqf.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-References: <4A51AE6A.6060708@impulze.org>	<2m2ai6-i7b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246927104.31361.43.camel@mj>	<pujai6-5b9.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246931931.2549.21.camel@mj>	<iisai6-qn8.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246940583.2549.57.camel@mj>
-	<d70bi6-23r.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: ppp121-45-187-234.lns11.adl2.internode.on.net
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-In-Reply-To: <d70bi6-23r.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-Sender: news <news@ger.gmane.org>
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Caseless UUID comparsion in search command
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
+	micalg=sha1; boundary="------------ms020801020405000309010001"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: boot.img Fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,112 +37,230 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jul 2009 06:54:47 -0000
+X-List-Received-Date: Tue, 07 Jul 2009 08:09:07 -0000
 
-Arthur Marsh wrote, on 07/07/09 14:10:
-> Pavel Roskin wrote, on 2009-07-07 13:53:
->> On Tue, 2009-07-07 at 13:08 +0930, Arthur Marsh wrote:
->>> Pavel Roskin wrote, on 07/07/09 11:28:
->>>> On Tue, 2009-07-07 at 10:41 +0930, Arthur Marsh wrote:
->>>>
->>>>> using grub-emu at the moment. I'll try in real grub when I reboot.
->>>> Could you please try booting Linux in grub-emu?  You can interrupt qemu
->>>> before the kernel tries to mount anything.  Or you can remove the
->>>> "linux" line.  What matters is whether the "search" command works.  
->>>> That
->>>> would show if BIOS limitations play any role.
->>> I haven't used grub-emu to boot linux.
->>
->> Sorry, I was thinking about qemu when I wrote this.
->>
->>> In grub-emu I get:
->>>
->>> sh:grub> ls -l
->>> Device hd0: Partition table
->>>          Partition hd0,7: Filesystem type ext2, Last modification 
->>> time 2009-07-07
->>>   03:21:45 Tuesday, UUID 96c96a61-8615-4715-86d0-09cb8c62638c
->>>          Partition hd0,6: Filesystem type fat, UUID 7417-5aff
->>>          Partition hd0,5: Unknown filesystem
->>>          Partition hd0,1: Filesystem type ext2, Last modification 
->>> time 2009-07-07
->>>   03:23:54 Tuesday, UUID bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
+This is a cryptographically signed message in MIME format.
 
-ok, after applying the "second take" search.c patch, I get:
+--------------ms020801020405000309010001
+Content-Type: multipart/mixed;
+ boundary="------------040503060500000805030803"
 
-  sh:grub> ls -l
-Device hd0: Partition table
-         Partition hd0,7: Filesystem type ext2, Last modification time 
-2009-07-07
-  06:24:14 Tuesday, UUID 96c96a61-8615-4715-86d0-09cb8c62638c
-         Partition hd0,6: Filesystem type fat, UUID 7417-5aff
-         Partition hd0,5: Unknown filesystem
-         Partition hd0,1: Filesystem type ext2, Last modification time 
-2009-07-07
-  06:26:23 Tuesday, UUID bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
+This is a multi-part message in MIME format.
+--------------040503060500000805030803
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi,
 
->>>
->>> sh:grub> search -l ""
->>> Segmentation fault
->>
->> This should be fixed in Subversion.  My mistake.  Please test it.  The
->> patch for unifying search won't help solve this problem.
+there is a "bug" in boot.img: if you install the boot.img into the 
+volume boot sector of a FAT32 partition instead of MBR (i know it's a 
+bad idea), you "destroyed" the partition (even grub will not recognize it).
+The problem is that the FAT32 FileSystem need a 87 bytes long BPB 
+instead of the 59 bytes long for FAT16 
+(http://en.wikipedia.org/wiki/File_Allocation_Table#Boot_Sector).
+So the boot.img need to preverse the first 90 bytes of the first sectors 
+of a FAT32 partition.
+I made this patch to fix it and it work perfectly.
 
-now I get:
+What i have done is:
+    * change the offset of the end of BPB
+    * change the offsets of the data inside the region of Extended BPB
+    * remove 2 constants that are never used
+    * change the minor version of the GRUB_BOOT_VERSION 4.0 => 4.1
+    * change the string of hd_probe_error_string from "Hard Drive" to "HD"
+       because i needed 2 extras bytes and do not want to change the working
+       code of the boot.
 
-sh:grub> search -l ""
-  hd0,7 hd0,1
-sh:grub>
+Now the bootloader (boot.img) can be install on any FAT volume partitions.
 
+Best Regards,
+Yves Blusseau
 
->>
->>> In real grub:
->>>
->>> ls -l
->>>
->>> hd0: Partition table
->>> Partition hd0,1: Filesystem cannot be accessed
->>> Device hd1: filesysetm cannot be accessed
->>> Device hd2: filesystem cannot be accessed
->>> Device fd0: Filesystem cannot be accessed
->>> error: no such disk
+--------------040503060500000805030803
+Content-Type: text/plain;
+ name="boot_img_fat32.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="boot_img_fat32.diff"
 
-With the second-take patch I get the same result.
+commit 1890e0781d4e210c6076568a81899ed598319249
+Author: Yves Blusseau <cl7m42e02@sneakemail.com>
+Date:   Tue Jul 7 10:04:33 2009 +0200
 
-With real grub and the first and second-take patch I get:
+    Extend the BPB for compatibility with FAT32 volume boot partition
 
-search -l ""
+diff --git a/ChangeLog b/ChangeLog
+index ed6b637..d52de45 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2009-07-07  Yves BLUSSEAU  <cl7m42e02@sneakemail.com>
++
++	* include/grub/boot.h (GRUB_BOOT_VERSION_MINOR):
++	change the GRUB_BOOT_VERSION from 4.0 to 4.1
++
++	* boot/i386/pc/boot.S: Change hd_probe_error_string from
++	"Hard Drive" to "HD" to gain 2 extra bytes
++
++	* include/grub/i386/pc/boot.h: Change the offsets to extend
++	the BPB for compatibility with FAT32 volume boot partitions
++
+ 2009-07-06  Pavel Roskin  <proski@gnu.org>
+ 
+ 	* commands/search.c (search_fs): Fix potential NULL pointer
+diff --git a/boot/i386/pc/boot.S b/boot/i386/pc/boot.S
+index 8d8c27c..d43aec6 100644
+--- a/boot/i386/pc/boot.S
++++ b/boot/i386/pc/boot.S
+@@ -434,11 +434,11 @@ general_error:
+         int	$0x18
+ stop:	jmp	stop
+ 
+-notification_string:	.asciz "GRUB "
+-geometry_error_string:	.asciz "Geom"
+-hd_probe_error_string:	.asciz "Hard Disk"
+-read_error_string:	.asciz "Read"
+-general_error_string:	.asciz " Error"
++notification_string:   .asciz "GRUB "
++geometry_error_string: .asciz "Geom"
++hd_probe_error_string: .asciz "HD"
++read_error_string:     .asciz "Read"
++general_error_string:  .asciz " Error"
+ 
+ /*
+  * message: write the string pointed to by %si
+diff --git a/include/grub/boot.h b/include/grub/boot.h
+index 2357748..43cd3a5 100644
+--- a/include/grub/boot.h
++++ b/include/grub/boot.h
+@@ -20,7 +20,7 @@
+ #define GRUB_BOOT_HEADER	1
+ 
+ #define GRUB_BOOT_VERSION_MAJOR	4
+-#define GRUB_BOOT_VERSION_MINOR	0
++#define GRUB_BOOT_VERSION_MINOR	1
+ #define GRUB_BOOT_VERSION	((GRUB_BOOT_VERSION_MINOR << 8) \
+ 					| GRUB_BOOT_VERSION_MAJOR)
+ 
+diff --git a/include/grub/i386/pc/boot.h b/include/grub/i386/pc/boot.h
+index f35cb3a..57f53ca 100644
+--- a/include/grub/i386/pc/boot.h
++++ b/include/grub/i386/pc/boot.h
+@@ -26,25 +26,19 @@
+ #define GRUB_BOOT_MACHINE_BPB_START	0x3
+ 
+ /* The offset of the end of BPB (BIOS Parameter Block).  */
+-#define GRUB_BOOT_MACHINE_BPB_END	0x3e
++#define GRUB_BOOT_MACHINE_BPB_END	0x5a
+ 
+ /* The offset of the major version.  */
+-#define GRUB_BOOT_MACHINE_VER_MAJ	0x3e
++#define GRUB_BOOT_MACHINE_VER_MAJ	0x5a
+ 
+ /* The offset of BOOT_DRIVE.  */
+-#define GRUB_BOOT_MACHINE_BOOT_DRIVE	0x4c
+-
+-/* The offset of KERNEL_ADDRESS.  */
+-#define GRUB_BOOT_MACHINE_KERNEL_ADDRESS	0x40
++#define GRUB_BOOT_MACHINE_BOOT_DRIVE	0x68
+ 
+ /* The offset of KERNEL_SECTOR.  */
+-#define GRUB_BOOT_MACHINE_KERNEL_SECTOR	0x44
+-
+-/* The offset of KERNEL_SEGMENT.  */
+-#define GRUB_BOOT_MACHINE_KERNEL_SEGMENT	0x42
++#define GRUB_BOOT_MACHINE_KERNEL_SECTOR	0x60
+ 
+ /* The offset of BOOT_DRIVE_CHECK.  */
+-#define GRUB_BOOT_MACHINE_DRIVE_CHECK	0x4e
++#define GRUB_BOOT_MACHINE_DRIVE_CHECK	0x6a
+ 
+ /* The offset of a magic number used by Windows NT.  */
+ #define GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC	0x1b8
 
-hd1,5 hd1,3
+--------------040503060500000805030803--
 
->>
->> That means that grub_device_open() fails for all of them.  Something is
->> seriously wrong here.  Yet somehow the Linux kernel can be loaded.
-> 
-> Yes, provided I remove the search line I can boot.
-> 
->>
->> One possibility is that some error condition happens when accessing
->> (hd0,1) and cannot be cleared.  Another possibility is a compiler bug.
->> Maybe we need more instances of NESTED_FUNC_ATTR.  What is the compile
->> version you are using to compile GRUB?
->>
-> 
-> gcc --version
-> gcc.real (Debian 4.3.3-13) 4.3.3
-> 
-> If needed, I could try a different version of gcc:
-> 
-> /usr/bin/gcc-3.4  /usr/bin/gcc-4.2  /usr/bin/gcc-4.4
-> /usr/bin/gcc-4.1  /usr/bin/gcc-4.3
-> 
-> 
-> Regards,
-> 
-> Arthur.
+--------------ms020801020405000309010001
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-Arthur.
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEH
+AQAAoIIJTzCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
+hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25z
+dWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBG
+cmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEz
+MzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
+CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0B
+AQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
+09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk7
+7OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh
+9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbD
+fy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
+d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS
+9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
+AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/
+BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTw
+F1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUl
+oZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
+z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30Dfk
+C/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRo
+YXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
+DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1l
+bWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
+BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+
+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg
+7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82
+EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
+LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1Ker
+pxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
+d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCG
+SAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcw
+DAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPf
+F/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
+1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4h
+nYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
+KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJu
+IENhcGUxEjAQBgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENv
+bnN1bHRpbmcxKDAmBgNVBAsTH0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2
+aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBDQTEr
+MCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhhd3RlLmNvbTAe
+Fw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
+MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYD
+VQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzAN
+BgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p
+/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDXAmNaLIkVcI7dyfArhVqqP3FW
+y688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16emu59l0cUqVIUP
+SAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
+AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9U
+aGF3dGVQZXJzb25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNV
+HREEIjAgpB4wHDEaMBgGA1UEAxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZI
+hvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcPf6+svsIXoUOWlJ1/TCG4+DYf
+qi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQlGLH2ydxVyWN
+3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
+/11fZU8xggNkMIIDYAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxU
+aGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUg
+UGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL
+/TAJBgUrDgMCGgUAoIIBwzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0wOTA3MDcwODA4MjdaMCMGCSqGSIb3DQEJBDEWBBQQ
+Wrwo6lZz0vsIViz8ox99GC0LhzBSBgkqhkiG9w0BCQ8xRTBDMAoGCCqGSIb3
+DQMHMA4GCCqGSIb3DQMCAgIAgDANBggqhkiG9w0DAgIBQDAHBgUrDgMCBzAN
+BggqhkiG9w0DAgIBKDCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJa
+QTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoG
+A1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMA
+OQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAILMXigdjBiMQswCQYDVQQG
+EwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEs
+MCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0EC
+EAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAS2Zz/PZhUE4o
+87vac61j5+emkVOrYnGurfBd/xSARX+sOewNnEKc2YNXo0vq7i7hdxOyz96x
+IdyrOKrmcQPgJwV2SdmbMFrihTU6UkblRP31zN3RMHK7vqNXKTyp62z96xyg
+4fcCKFOjt8sNECyUhYez1qS9Eg6xDTduDSulb0Qqcwm6UmGcJg4hPcJQFoV3
+WH8qREVGpeXVUtssa7yCOrTuYkQE1UOtqcoQBT7PGPfV69N5pexTRftH5utl
+rDFvKKhLUOHSOInSkSblZEkQIHFqMgtA6E+RqmSOnvF9zd0P0Iv4WF5aVYE+
+UjerXu6EiZ8P1VsHhvbqQgQo4T/5AgAAAAAAAA==
 
+--------------ms020801020405000309010001--
 
 
