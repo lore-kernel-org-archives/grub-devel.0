@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MOTqI-0006kB-Sk
-	for mharc-grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:35 -0400
+	id 1MOVNU-0000nb-8j
+	for mharc-grub-devel@gnu.org; Wed, 08 Jul 2009 07:31:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MOTqG-0006iT-LC
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:32 -0400
-Received: from [199.232.76.173] (port=41222 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MOTqF-0006h2-72
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:31 -0400
-Received: from imo-d06.mx.aol.com ([205.188.157.38]:42267)
+	id 1MOVNR-0000jO-UP
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 07:31:53 -0400
+Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
+	id 1MOVNM-0000Wk-Vw
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 07:31:53 -0400
+Received: from [199.232.76.173] (port=34194 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MOVNM-0000WP-Sl
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 07:31:48 -0400
+Received: from mail-px0-f200.google.com ([209.85.216.200]:63588)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <sylarrrrrrr@aim.com>) id 1MOTqE-0004mi-R5
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:30 -0400
-Received: from imo-da01.mx.aol.com (imo-da01.mx.aol.com [205.188.169.199]) by
-	imo-d06.mx.aol.com (v107.10) with ESMTP id RELAYIN2-34a546c9020;
-	Wed, 08 Jul 2009 05:53:20 -0400
-Received: from sylarrrrrrr@aim.com
-	by imo-da01.mx.aol.com (mail_out_v40_r1.5.) id 7.c23.64c6f786 (37540)
-	for <grub-devel@gnu.org>; Wed, 8 Jul 2009 05:53:18 -0400 (EDT)
-Received: from smtprly-dd03.mx.aol.com (smtprly-dd03.mx.aol.com
-	[205.188.84.131]) by cia-mb02.mx.aol.com (v124.15) with ESMTP
-	id MAILCIAMB021-d4084a546c8a221; Wed, 08 Jul 2009 05:53:18 -0400
-Received: from WEBMAIL-MB11 (webmail-mb11.webmail.aol.com [64.12.170.159]) by
-	smtprly-dd03.mx.aol.com (v124.15) with ESMTP id
-	MAILSMTPRLYDD034-d4084a546c8a221; Wed, 08 Jul 2009 05:53:14 -0400
-To: grub-devel@gnu.org
-Date: Wed, 08 Jul 2009 05:53:13 -0400
-X-MB-Message-Source: WebUI
-X-AOL-IP: 205.188.169.199
-X-MB-Message-Type: User
+	(envelope-from <bean123ch@gmail.com>) id 1MOVNM-0007UZ-GG
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 07:31:48 -0400
+Received: by pxi38 with SMTP id 38so3879301pxi.14
+	for <grub-devel@gnu.org>; Wed, 08 Jul 2009 04:31:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=y1oyFLULOgvnNdH0L9bqFum3GecYtd/JrW8g/FZzZ0k=;
+	b=UFlsCssO/6gEreOFSiLPIgMIb59wyzLXhAqn6vSE/AyHWa6wZLs/kqYSnObo/HNuVl
+	DluPEBTMyc0x+t/gsZY+o9uhsFJcKpwUhkNXpDSBhPoSvukYxPkTLe1QJFYTyA+0njAE
+	jfaPgPM9tS9oHCVYgB7LDIPd7Ldm63vXLrhWA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=i4fsFzmH9EoWH4qdw4HlgEwGifvfpgNmnasWvikwYBEtKje5N66KBschmswg9RfV1A
+	P/R+/v6iOVFGama0Hrw8WK9dx9DD4Safxkrs1TK7NEvzeL/rP+RvFUpDD+ZMjkLBgR0H
+	1Qd+a0S48xpS3WdYe5rNosBLze+QamIxgFg9A=
 MIME-Version: 1.0
-From: sylarrrrrrr@aim.com
-Content-Type: multipart/alternative; 
-	boundary="--------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com"
-X-Mailer: AIM WebMail 43735-STANDARD
-Received: from 127.0.0.1 by WEBMAIL-MB11.sysops.aol.com (64.12.170.159) with
-	HTTP (WebMailUI); Wed, 08 Jul 2009 05:53:13 -0400
-Message-Id: <8CBCDC90B522B94-11E8-21D0@WEBMAIL-MB11.sysops.aol.com>
-X-detected-operating-system: by monty-python.gnu.org: Solaris 8 (1)
-Subject: serial console
+Received: by 10.115.16.14 with SMTP id t14mr11202638wai.14.1247052706712; Wed, 
+	08 Jul 2009 04:31:46 -0700 (PDT)
+Date: Wed, 8 Jul 2009 19:31:46 +0800
+Message-ID: <ca0f59980907080431v15d9e136t3c8d82f9592f1b5b@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [RFC] New object format for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,34 +52,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Jul 2009 09:53:33 -0000
+X-List-Received-Date: Wed, 08 Jul 2009 11:31:54 -0000
 
+Hi,
 
-----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"
+Why another format ? Here are some reason:
 
-Hi
+The current object format is ELF. Most unix based os use ELF as native
+object format, but there are minor difference, and gcc may add extra
+segment which is of no use for grub. Mingw/cygwin uses PE, and we need
+to convert it to ELF. Platform like OSX also requires special
+treatment. All these make the build system complicated, so we might
+just use an unified format specific to grub.
 
+The ELF format is designed to be compatible with many system, it's
+neither compact nor easy to parse. If we invent a new format, we
+should make it simple.
 
+There are extra data useful to grub, such as module dependence list.
+It's possible to piggyback it using special segment of ELF, but it's
+not very clean. We could specify the information explicitly in our own
+format.
 
-I have two computers which I would like to connect to each other with a serial cable and have a serial console thus. I would like to know (before I search and buy and install all the serial brackets for motherboard headers, and cable) if I would be able to use the serial console in parallel to the normal VGA screen. (that is that I will able to see and? interact with the computer both from the serial console(via the second computer), and from the normal VGA via mouse and keyboard)
+Here are my proposed format:
 
+struct grub_obj_header
+{
+  grub_uint32_t magic;
+  grub_uint32_t version;
+  grub_uint32_t mod_attr;
+  grub_uint32_t mod_deps;
+  grub_uint32_t string_table;
+  grub_uint32_t symbol_table;
+  grub_uint32_t init_func;
+  grub_uint32_t fini_func;
+  struct grub_obj_segment segments[0];
+} __attribute__((packed));
 
+magic: magic number "GOBJ"
+version: version number
+mod_attr: offset to the module attributes
+mod_deps: offset to the module dependent list
+string_table: offset to the string table
+symbol_table: offset to the symbol table
+init_func: init function offset, init function must be in segment 0
+fini_func: fini function offset, fini function must be in segment 0
+segments: segment list, ends when segment type is 0
 
-----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com
-Content-Transfer-Encoding: 7bit
-Content-Type: text/html; charset="us-ascii"
+segment structure, the fields should be self explaining
 
-<font face="Arial, Helvetica, sans-serif">Hi<br>
+struct grub_obj_segment
+{
+  grub_uint16_t type;
+  grub_uint16_t align;
+  grub_uint32_t offset;
+  grub_uint32_t raw_size;
+  grub_uint32_t mem_size;
+} __attribute__((packed));
 
-<br>
+symbol table defines import, export and unnamed symbols, it's the
+catenation of structure grub_obj_symbol, and ends when segment field
+is 0xff:
 
-I have two computers which I would like to connect to each other with a serial cable and have a serial console thus. I would like to know (before I search and buy and install all the serial brackets for motherboard headers, and cable) if I would be able to use the serial console in parallel to the normal VGA screen. (that is that I will able to see and&nbsp; interact with the computer both from the serial console(via the second computer), and from the normal VGA via mouse and keyboard)<br>
+#define GRUB_OBJ_SYM_EXPORT	0
+#define GRUB_OBJ_SYM_PC32		1
+#define GRUB_OBJ_SYM_ABS32	2
+#define GRUB_OBJ_SYM_PC64		3
+#define GRUB_OBJ_SYM_ABS64	4
 
-</font>
-<div id='MAILCIAMB021-d4084a546c8a221' class='aol_ad_footer'><br/><font style="color:black;font:normal 10pt arial,san-serif;"> <hr style="margin-top:10px"/><A HREF=http://pr.atwola.com/promoclk/100126575x1221917659x1201411421/aol?redir=http:%2F%2Faltfarm.mediaplex.com%2Fad%2Fck%2F12309%2D81939%2D1629%2D2>Popular laptop deals plus free shipping!</A></font> </div>
+struct grub_obj_symbol
+{
+  grub_uint8_t segment;
+  grub_uint8_t type;
+  grub_uint16_t name;
+  grub_uint32_t offset;
+} __attribute__((packed));
 
-----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com--
+name is the offset to the string table, if name == 0, it's an unnamed symbol.
+
+mod_attr is a series of null-terminated string, ended with an extra 0,
+it can be used to store information, such as:
+
+fs:fat
+command:ls
+handler.script:sh
+
+we could use it to generate the *.lst files, which is more reliable
+than sed the source files.
+
+mod_deps is a series of null-terminated string, ended with an extra 0.
+To make it easier to modify, mod_deps should be at the end of the
+module file.
+
+-- 
+Bean
 
 
