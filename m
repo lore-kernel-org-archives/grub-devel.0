@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MOSWU-0003RJ-2h
-	for mharc-grub-devel@gnu.org; Wed, 08 Jul 2009 04:29:02 -0400
+	id 1MOTqI-0006kB-Sk
+	for mharc-grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MOSWS-0003Qs-63
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 04:29:00 -0400
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MOSWN-0003NQ-EA
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 04:28:59 -0400
-Received: from [199.232.76.173] (port=32831 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MOSWN-0003N9-6l
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 04:28:55 -0400
-Received: from main.gmane.org ([80.91.229.2]:40731 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1MOSWM-0000S4-99
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 04:28:54 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1MOSWI-0006wm-HB
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 08:28:51 +0000
-Received: from ppp121-45-187-234.lns11.adl2.internode.on.net ([121.45.187.234])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 08 Jul 2009 08:28:50 +0000
-Received: from arthur.marsh by ppp121-45-187-234.lns11.adl2.internode.on.net
-	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 08 Jul 2009 08:28:50 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	id 1MOTqG-0006iT-LC
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:32 -0400
+Received: from [199.232.76.173] (port=41222 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MOTqF-0006h2-72
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:31 -0400
+Received: from imo-d06.mx.aol.com ([205.188.157.38]:42267)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <sylarrrrrrr@aim.com>) id 1MOTqE-0004mi-R5
+	for grub-devel@gnu.org; Wed, 08 Jul 2009 05:53:30 -0400
+Received: from imo-da01.mx.aol.com (imo-da01.mx.aol.com [205.188.169.199]) by
+	imo-d06.mx.aol.com (v107.10) with ESMTP id RELAYIN2-34a546c9020;
+	Wed, 08 Jul 2009 05:53:20 -0400
+Received: from sylarrrrrrr@aim.com
+	by imo-da01.mx.aol.com (mail_out_v40_r1.5.) id 7.c23.64c6f786 (37540)
+	for <grub-devel@gnu.org>; Wed, 8 Jul 2009 05:53:18 -0400 (EDT)
+Received: from smtprly-dd03.mx.aol.com (smtprly-dd03.mx.aol.com
+	[205.188.84.131]) by cia-mb02.mx.aol.com (v124.15) with ESMTP
+	id MAILCIAMB021-d4084a546c8a221; Wed, 08 Jul 2009 05:53:18 -0400
+Received: from WEBMAIL-MB11 (webmail-mb11.webmail.aol.com [64.12.170.159]) by
+	smtprly-dd03.mx.aol.com (v124.15) with ESMTP id
+	MAILSMTPRLYDD034-d4084a546c8a221; Wed, 08 Jul 2009 05:53:14 -0400
 To: grub-devel@gnu.org
-From: Arthur Marsh <arthur.marsh@internode.on.net>
-Date: Wed, 08 Jul 2009 17:56:51 +0930
-Message-ID: <gr1ei6-h4b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-References: <4A51AE6A.6060708@impulze.org>	<2m2ai6-i7b.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246927104.31361.43.camel@mj>	<pujai6-5b9.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246931931.2549.21.camel@mj>	<iisai6-qn8.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<1246940583.2549.57.camel@mj>	<d70bi6-23r.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>	<8s7bi6-vqf.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
-	<1247034365.2895.16.camel@ct>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: ppp121-45-187-234.lns11.adl2.internode.on.net
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-In-Reply-To: <1247034365.2895.16.camel@ct>
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Caseless UUID comparsion in search command
+Date: Wed, 08 Jul 2009 05:53:13 -0400
+X-MB-Message-Source: WebUI
+X-AOL-IP: 205.188.169.199
+X-MB-Message-Type: User
+MIME-Version: 1.0
+From: sylarrrrrrr@aim.com
+Content-Type: multipart/alternative; 
+	boundary="--------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com"
+X-Mailer: AIM WebMail 43735-STANDARD
+Received: from 127.0.0.1 by WEBMAIL-MB11.sysops.aol.com (64.12.170.159) with
+	HTTP (WebMailUI); Wed, 08 Jul 2009 05:53:13 -0400
+Message-Id: <8CBCDC90B522B94-11E8-21D0@WEBMAIL-MB11.sysops.aol.com>
+X-detected-operating-system: by monty-python.gnu.org: Solaris 8 (1)
+Subject: serial console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,136 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Jul 2009 08:29:00 -0000
-
-Pavel Roskin wrote, on 08/07/09 15:56:
-> On Tue, 2009-07-07 at 16:21 +0930, Arthur Marsh wrote:
-> 
->> ok, after applying the "second take" search.c patch, I get:
->>
->>   sh:grub> ls -l
->> Device hd0: Partition table
->>          Partition hd0,7: Filesystem type ext2, Last modification time 
->> 2009-07-07
->>   06:24:14 Tuesday, UUID 96c96a61-8615-4715-86d0-09cb8c62638c
->>          Partition hd0,6: Filesystem type fat, UUID 7417-5aff
->>          Partition hd0,5: Unknown filesystem
->>          Partition hd0,1: Filesystem type ext2, Last modification time 
->> 2009-07-07
->>   06:26:23 Tuesday, UUID bfdeb6d6-0b77-4beb-a63d-bdc3e455b8ea
-> 
-> So it's something triggered by a condition in the real bootloader.
-> 
->>>>> sh:grub> search -l ""
->>>>> Segmentation fault
->>>> This should be fixed in Subversion.  My mistake.  Please test it.  The
->>>> patch for unifying search won't help solve this problem.
->> now I get:
->>
->> sh:grub> search -l ""
->>   hd0,7 hd0,1
->> sh:grub>
-> 
-> Good.
-> 
->>>>> In real grub:
->>>>>
->>>>> ls -l
->>>>>
->>>>> hd0: Partition table
->>>>> Partition hd0,1: Filesystem cannot be accessed
->>>>> Device hd1: filesysetm cannot be accessed
->>>>> Device hd2: filesystem cannot be accessed
->>>>> Device fd0: Filesystem cannot be accessed
->>>>> error: no such disk
->> With the second-take patch I get the same result.
-> 
-> It looks like there are several issues are at play here.  There is an
-> issue with hd0,1, and then there is an issue with error handling.  I
-> think we should deal with the error handling first, as it will stand in
-> the way.
-> 
->> With real grub and the first and second-take patch I get:
->>
->> search -l ""
->>
->> hd1,5 hd1,3
-> 
-> It looks like hd0 is ignored.
-
-Yes.
-
-I still get that with 'search -l ""' on real grub, but now (SVN 2402?) 
-grub-emu shows:
-
-sh:grub> search -l  ""
-  hd0,7 hd0,1 hd3,5 hd3,3
-
-sh:grub> ls
-(host) (hd0) (hd0,7) (hd0,6) (hd0,5) (hd0,1) (hd1) (hd1,5) (hd1,1) (hd3) 
-(hd3,7)
-  (hd3,6) (hd3,5) (hd3,3) (hd3,1)
-sh:grub>
-
-By way of explanation, here is what is on the machine:
-
-# fdisk -l
-
-Disk /dev/hda: 320 GB, 320070320640 bytes
-255 heads, 63 sectors/track, 38913 cylinders
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
-    Device Boot      Start         End      Blocks   Id  System
-/dev/hda1   *           1        1044     8385898   83  Linux
-/dev/hda2            1045       38913   304174710    f  Extended LBA
-/dev/hda7            1045       34462   268422052   83  Linux
-Warning: Partition 7 does not end on cylinder boundary.
-/dev/hda6           34463       38639    33543720   1b  Hidd FAT32
-Warning: Partition 6 does not end on cylinder boundary.
-/dev/hda5           38640       38913     2192872   82  Linux swap
-Warning: Partition 5 does not end on cylinder boundary.
-Warning: Unable to open /dev/hdb read-write (Read-only file system). 
-/dev/hdb has been opened read-only.
-Error: /dev/hdb: unrecognised disk label
-
-Disk /dev/hdc: 40 GB, 40057113600 bytes
-255 heads, 63 sectors/track, 4870 cylinders
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
-    Device Boot      Start         End      Blocks   Id  System
-/dev/hdc1   *           1        1785    14337981   1c  Hidd FAT32 LBA
-/dev/hdc2            1786        4040    18105255    f  Extended LBA
-/dev/hdc5            1786        3313    12265627   83  Linux
-Warning: Partition 5 does not end on cylinder boundary.
-/dev/hdc6            3314        3428      915705   82  Linux swap
-Warning: Partition 6 does not end on cylinder boundary.
-/dev/hdc7            3429        4040     4907857   1b  Hidd FAT32
-Warning: Partition 7 does not end on cylinder boundary.
-/dev/hdc3            4041        4870     6658942   83  Linux
-
-Disk /dev/sda: 8 GB, 8134801920 bytes
-255 heads, 63 sectors/track, 989 cylinders
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
-    Device Boot      Start         End      Blocks   Id  System
-/dev/sda1               1         990     7952143   83  Linux
-Warning: Partition 1 does not end on cylinder boundary.
-
-Disk /dev/sdb: 4 GB, 4334722560 bytes
-255 heads, 63 sectors/track, 527 cylinders
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
-    Device Boot      Start         End      Blocks   Id  System
-/dev/sdb1   *           1         261     2096451    6  FAT16
-/dev/sdb2             262         527     2128612    f  Extended LBA
-/dev/sdb5             262         527     2128612    b  FAT32
-Warning: Partition 5 does not end on cylinder boundary.
-Error: /dev/md0: unrecognised disk label
+X-List-Received-Date: Wed, 08 Jul 2009 09:53:33 -0000
 
 
-Regards,
+----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
 
-Arthur.
+Hi
 
+
+
+I have two computers which I would like to connect to each other with a serial cable and have a serial console thus. I would like to know (before I search and buy and install all the serial brackets for motherboard headers, and cable) if I would be able to use the serial console in parallel to the normal VGA screen. (that is that I will able to see and? interact with the computer both from the serial console(via the second computer), and from the normal VGA via mouse and keyboard)
+
+
+
+----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com
+Content-Transfer-Encoding: 7bit
+Content-Type: text/html; charset="us-ascii"
+
+<font face="Arial, Helvetica, sans-serif">Hi<br>
+
+<br>
+
+I have two computers which I would like to connect to each other with a serial cable and have a serial console thus. I would like to know (before I search and buy and install all the serial brackets for motherboard headers, and cable) if I would be able to use the serial console in parallel to the normal VGA screen. (that is that I will able to see and&nbsp; interact with the computer both from the serial console(via the second computer), and from the normal VGA via mouse and keyboard)<br>
+
+</font>
+<div id='MAILCIAMB021-d4084a546c8a221' class='aol_ad_footer'><br/><font style="color:black;font:normal 10pt arial,san-serif;"> <hr style="margin-top:10px"/><A HREF=http://pr.atwola.com/promoclk/100126575x1221917659x1201411421/aol?redir=http:%2F%2Faltfarm.mediaplex.com%2Fad%2Fck%2F12309%2D81939%2D1629%2D2>Popular laptop deals plus free shipping!</A></font> </div>
+
+----------MB_8CBCDC90B548DEC_11E8_4555_WEBMAIL-MB11.sysops.aol.com--
 
 
