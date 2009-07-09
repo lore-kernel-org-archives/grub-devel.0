@@ -1,40 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MOgSm-00038C-JW
-	for mharc-grub-devel@gnu.org; Wed, 08 Jul 2009 19:22:08 -0400
+	id 1MOpGx-0006Nm-TG
+	for mharc-grub-devel@gnu.org; Thu, 09 Jul 2009 04:46:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MOgSk-00036n-OD
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 19:22:06 -0400
+	id 1MOpGv-0006M8-5r
+	for grub-devel@gnu.org; Thu, 09 Jul 2009 04:46:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MOgSg-0002yi-Ai
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 19:22:06 -0400
-Received: from [199.232.76.173] (port=53343 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MOgSg-0002yX-4B
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 19:22:02 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:10097)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MOgSf-0004gL-ME
-	for grub-devel@gnu.org; Wed, 08 Jul 2009 19:22:01 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 08 Jul 2009 19:22:00 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id D095C34C6A
-	for <grub-devel@gnu.org>; Wed,  8 Jul 2009 19:30:31 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0907081557k62f86742i27c7f0ee07746ea8@mail.gmail.com>
-References: <ca0f59980907080431v15d9e136t3c8d82f9592f1b5b@mail.gmail.com>
-	<87ws6jntc3.fsf@xs4all.nl> <1247079070.26368.25.camel@mj>
-	<d7ead6de0907081557k62f86742i27c7f0ee07746ea8@mail.gmail.com>
-Content-Type: text/plain
-Date: Wed, 08 Jul 2009 19:21:58 -0400
-Message-Id: <1247095318.9456.8.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC] New object format for grub2
+	id 1MOpGp-0006JE-Us
+	for grub-devel@gnu.org; Thu, 09 Jul 2009 04:46:28 -0400
+Received: from [199.232.76.173] (port=57743 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MOpGp-0006Iw-My
+	for grub-devel@gnu.org; Thu, 09 Jul 2009 04:46:23 -0400
+Received: from smtpout01s1.x-echo.com ([193.252.149.37]:46137)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <yves.grub-devel@zetam.org>) id 1MOpGp-0001ka-3a
+	for grub-devel@gnu.org; Thu, 09 Jul 2009 04:46:23 -0400
+Message-ID: <4A55AE37.1060605@zetam.org>
+Date: Thu, 09 Jul 2009 10:45:43 +0200
+From: Yves Blusseau <yves.grub-devel@zetam.org>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------040007030501040302010105"
+X-AV-Checked: ClamAV using ClamSMTP
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] unused constants in i386/boot.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,28 +36,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Jul 2009 23:22:06 -0000
+X-List-Received-Date: Thu, 09 Jul 2009 08:46:29 -0000
 
-On Thu, 2009-07-09 at 00:57 +0200, Vladimir 'phcoder' Serbinenko wrote:
+This is a multi-part message in MIME format.
+--------------040007030501040302010105
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> What about SELF? (coreboot format) If it's sane I would prefer to
-> share a format between these 2 projects.
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<div class="moz-text-flowed"
+ style="font-family: -moz-fixed; font-size: 13px;" lang="x-western">Here's
+the patch to remove unused constants.<br>
+The real constants used are GRUB_BOOT_MACHINE_KERNEL_ADDR and
+GRUB_BOOT_MACHINE_KERNEL_SEG.<br>
+<br>
+Best Regards,<br>
+Yves Blusseau<br>
+<br>
+</div>
+</body>
+</html>
 
-The description is here: http://www.coreboot.org/SELF
+--------------040007030501040302010105
+Content-Type: text/plain;
+ name="unused_constants.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="unused_constants.diff"
 
-I think the biggest problem is lack of support for any relocations.
-Even if we resolve all symbols against the kernel, modules still may
-depend on other modules.
+diff --git a/ChangeLog b/ChangeLog
+index 3fe273f..f8b098a 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2009-07-09  Yves BLUSSEAU  <yves.grub-devel@zetam.org>
++
++	* include/grub/i386/pc/boot.h: Remove unused contants
++	GRUB_BOOT_MACHINE_KERNEL_ADDRESS and GRUB_BOOT_MACHINE_KERNEL_SEGMENT
++
+ 2009-07-07  Pavel Roskin  <proski@gnu.org>
+ 
+ 	* commands/search.c (search_file): Merge into ...
+diff --git a/include/grub/i386/pc/boot.h b/include/grub/i386/pc/boot.h
+index f35cb3a..3a5606a 100644
+--- a/include/grub/i386/pc/boot.h
++++ b/include/grub/i386/pc/boot.h
+@@ -34,15 +34,9 @@
+ /* The offset of BOOT_DRIVE.  */
+ #define GRUB_BOOT_MACHINE_BOOT_DRIVE	0x4c
+ 
+-/* The offset of KERNEL_ADDRESS.  */
+-#define GRUB_BOOT_MACHINE_KERNEL_ADDRESS	0x40
+-
+ /* The offset of KERNEL_SECTOR.  */
+ #define GRUB_BOOT_MACHINE_KERNEL_SECTOR	0x44
+ 
+-/* The offset of KERNEL_SEGMENT.  */
+-#define GRUB_BOOT_MACHINE_KERNEL_SEGMENT	0x42
+-
+ /* The offset of BOOT_DRIVE_CHECK.  */
+ #define GRUB_BOOT_MACHINE_DRIVE_CHECK	0x4e
+ 
 
-Either we preallocate all modules to fixed places in memory, or we'll
-need to use the PARAMS section to hold relocations, magic numbers,
-versions and so on.
-
-My impression in that the SELF format is too dumb and we don't want to
-go there.
-
--- 
-Regards,
-Pavel Roskin
+--------------040007030501040302010105--
 
 
