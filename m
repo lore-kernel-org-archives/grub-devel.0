@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPJZx-0001Cr-PW
-	for mharc-grub-devel@gnu.org; Fri, 10 Jul 2009 13:08:09 -0400
+	id 1MPJdh-0002ZG-Jg
+	for mharc-grub-devel@gnu.org; Fri, 10 Jul 2009 13:12:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPJZw-0001Cc-K2
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:08:08 -0400
+	id 1MPJdg-0002Ye-5s
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:12:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPJZs-0001Am-44
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:08:08 -0400
-Received: from [199.232.76.173] (port=55870 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPJZr-0001Af-H4
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:08:03 -0400
-Received: from aybabtu.com ([69.60.117.155]:58627)
+	id 1MPJda-0002W8-Qk
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:11:58 -0400
+Received: from [199.232.76.173] (port=38198 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPJda-0002W1-GX
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:11:54 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:37083)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MPJZr-0000OK-3l
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:08:03 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MPJdZ-0002Ej-W3
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:11:54 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1MPJdZ-0003rV-B3
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 13:11:53 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MPIVA-0001pS-Ai
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:59:08 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MPIYo-0001pt-DM
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 18:02:54 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MPJZn-0004Sx-6T
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 19:07:59 +0200
-Date: Fri, 10 Jul 2009 19:07:59 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MPJdR-0004TL-92
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 19:11:45 +0200
+Date: Fri, 10 Jul 2009 19:11:45 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090710170759.GA17114@thorin>
-References: <20090627112521.GA28637@thorin> <20090707195153.GA10993@thorin>
-	<1246999907.3393.43.camel@mj>
+Message-ID: <20090710171145.GB17114@thorin>
+References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
+	<20090704201846.GD27480@thorin>
+	<ca0f59980907042013r468ae1a6g668110fcf3f0c4e1@mail.gmail.com>
+	<20090707183933.GA14645@thorin> <1247033954.2895.9.camel@ct>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1246999907.3393.43.camel@mj>
+In-Reply-To: <1247033954.2895.9.camel@ct>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] use ljmp to reboot (Re: at_keyboard flush on i386-qemu)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Some ideas about new features of grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,38 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jul 2009 17:08:09 -0000
+X-List-Received-Date: Fri, 10 Jul 2009 17:12:00 -0000
 
-On Tue, Jul 07, 2009 at 04:51:47PM -0400, Pavel Roskin wrote:
-> On Tue, 2009-07-07 at 21:51 +0200, Robert Millan wrote:
+On Wed, Jul 08, 2009 at 02:19:14AM -0400, Pavel Roskin wrote:
+> On Tue, 2009-07-07 at 20:39 +0200, Robert Millan wrote:
 > 
-> > I think we should just jump to 0xffff0 to reboot.  I didn't know back when I
-> > wrote reboot.c, but this is supposedly more reliable since we're jumping to
-> > code in ROM which hasn't been overwritten (kern/i386/pc/startup.S uses the
-> > same trick for its own grub_reboot()).
+> > > With LUA, we can have a more user friendly interface. I like way rEFIt
+> > > works, it doesn't require configuration. At runtime, it detects os and
+> > > shows an icon for each of them. We can achieve similar goal using lua.
+> > > Of course, advanced user can write the menu manually, but for most
+> > > user, a smart auto-generated menu may be more appealing.
+> > 
+> > But we have grub-mkconfig for that.  This is what distributions shipping
+> > GRUB are using.
 > 
-> I have no objections about the patch except that it breaks compilation
-> for i386-coreboot:
+> That's what distributions shipping GRUB2 are using.  Fedora is totally
+> unaware of grub-mkconfig, so I have to rerun it every time I install a
+> new kernel.
 > 
-> kernel_img-symlist.o:(.data+0x3b4): undefined reference to `grub_reboot'
-> 
-> Perhaps kern/i386/reboot.c should be kept, but the code should only be
-> enabled for coreboot.
+> grub-mkconfig won't pick up all filesystems, mounted and unmounted.
 
-Actually, coreboot has the same problem and should use the same approach
-(these two ports are almost identical).
+It will if you install os-prober.  I think os-prober is only available on
+debian yet, but it's not debian-specific.
 
-> By the way, GRUB_MACHINE_LINUXBIOS should be renamed to
-> GRUB_MACHINE_COREBOOT.
+> And let's not forget about recovery disks.  That's where lua would
+> really shine.
 
-Fine with me.  Only lack of time prevents this :-)
-
-> Its use in loader/multiboot_loader.c is dubious.
-
-This should become "ifdef __i386__" someday.  Unfortunately some things
-(e.g. mmap) associated with the multiboot loader are not portable.
-
-Ah, but GRUB_MACHINE_QEMU should be there too.  This can be added already.
+Yes, it's a nice feature.  But it's not what most people will use GRUB for.
 
 -- 
 Robert Millan
