@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPKbd-0007sr-6M
-	for mharc-grub-devel@gnu.org; Fri, 10 Jul 2009 14:13:57 -0400
+	id 1MPKg3-0003lZ-UK
+	for mharc-grub-devel@gnu.org; Fri, 10 Jul 2009 14:18:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPKba-0007rs-UV
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:13:54 -0400
+	id 1MPKg1-0003ig-Vp
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:18:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPKbV-0007pl-K8
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:13:53 -0400
-Received: from [199.232.76.173] (port=34482 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPKbV-0007pi-FU
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:13:49 -0400
-Received: from solo.fdn.fr ([80.67.169.19]:42725)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <samuel.thibault@labri.fr>) id 1MPKbU-0006Uz-UK
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:13:49 -0400
-Received: from const (reverse-89.fdn.fr [80.67.176.89])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by solo.fdn.fr (Postfix) with ESMTP id 8A79A440F9;
-	Fri, 10 Jul 2009 20:13:47 +0200 (CEST)
-Received: from samy by const with local (Exim 4.69)
-	(envelope-from <samuel.thibault@labri.fr>)
-	id 1MPKbS-000205-RZ; Fri, 10 Jul 2009 20:13:46 +0200
-Date: Fri, 10 Jul 2009 20:13:46 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090710181346.GB7291@const.famille.thibault.fr>
-References: <20090707135023.GS4727@const.eduroam-ext.univ-nantes.prive>
-	<20090710172248.GD17114@thorin>
-	<20090710174321.GB5471@const.bordeaux.inria.fr>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20090710174321.GB5471@const.bordeaux.inria.fr>
-User-Agent: Mutt/1.5.12-2006-07-14
-Content-Transfer-Encoding: quoted-printable
+	id 1MPKg0-0003fa-5j
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:18:29 -0400
+Received: from [199.232.76.173] (port=44956 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPKfz-0003fG-Rn
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:18:27 -0400
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:45503 helo=sunset.davemloft.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1MPKfz-0007M2-HF
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 14:18:27 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 9F2F735C161;
+	Fri, 10 Jul 2009 11:18:28 -0700 (PDT)
+Date: Fri, 10 Jul 2009 11:18:28 -0700 (PDT)
+Message-Id: <20090710.111828.59251298.davem@davemloft.net>
+To: grub-devel@gnu.org, rmh@aybabtu.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <20090710174115.GI17114@thorin>
+References: <20090709160301.GA29422@thorin>
+	<ca0f59980907100728y31203d4g262499d99230a138@mail.gmail.com>
+	<20090710174115.GI17114@thorin>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: phcoder@gmail.com
-Subject: Re: Grub & accessibility
+Cc: 
+Subject: Re: OLPC regression, ofdisk stops working
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,60 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jul 2009 18:13:55 -0000
+X-List-Received-Date: Fri, 10 Jul 2009 18:18:30 -0000
 
-(sorry phcoder for the duplication)
+From: Robert Millan <rmh@aybabtu.com>
+Date: Fri, 10 Jul 2009 19:41:15 +0200
 
-Robert Millan, le Fri 10 Jul 2009 19:22:48 +0200, a =E9crit :
-> We've made some exceptions, but in general, we'd like to keep the GRUB
-> codebase made entirely of FSF-copyrighted code, or at least code we
-> have disclaimers for.
->=20
-> OTOH, we don't want to discard valuable work that wasn't written specif=
-ically
-> for GRUB.  Perhaps Marco or Okuji will allow an exception for this case=
-.
+> On Fri, Jul 10, 2009 at 10:28:03PM +0800, Bean wrote:
+>> Hi,
+>> 
+>> There is something wrong with r2132, now childtype is a pointer, so
+>> sizeof childtype == 4, the name would be truncated to 4 characters.
+> 
+> Bean, you never cease to amaze me.  I admit the "interesting, exactly
+> the word size" idea crossed my head, but I didn't reach any conclussion
+> out of it :-)
+> 
+> Nice catch.  Will you commit this, or want me to?
 
-The thing is that it would be sad to re-implement these drivers, as
-getting hardware to make sure they work is hard.
+Good catch, I thought I had gotten all of those size
+conversions correct, guess not :-/
 
-> Another possibility is integrating those drivers in the grub-extras
-> repository.  grub-extras is a collection of 3rd party add-ons for GRUB.
-> It's not officially part of GRUB, but distributions (e.g. debian) can
-> integrate it into their builds.
-
-That seems like a good way. The core of screen reading can be
-implemented in GRUB and drivers be modules.
-
-> > diff -urN grub-debian-patched/configure.ac grub-0.95+cvs20040624/conf=
-igure.ac
-> > --- grub-debian-patched/configure.ac	2005-09-05 03:57:02.000000000 +0=
-200
-> > +++ grub-0.95+cvs20040624/configure.ac	2005-09-05 03:56:54.000000000 =
-+0200
->=20
-> Only GRUB 2 is in development.  New features won't be added to GRUB Leg=
-acy
-> anymore.
-
-I know.  I didn't send the patch for inclusion, but for hpcoder to have
-a look.  The story is that I met him at lsm and found he was interested
-in implementing something so since I had already done some stuff it
-could be a good thing for him to have a look at it.
-
-> > +static unsigned char latin1_2_dots_vs[256] =3D {
-> > +0X00, 0X81, 0X83, 0X89, 0X99, 0X91, 0X8B, 0X9B,
-> > +[...]
->=20
-> This needs some clarification.  Opaque blobs are not acceptable, but ar=
-rays
-> whose content is documented/understandable should be ok.
-
-Same reason: that wasn't code meant for inclusion, it wouldn't be
-implemented this way, though for this precise driver there would be such
-array, converting from the ISO 11548-1 encoding of braille dots into
-VisioBraille's own encoding of braille dots.
-
-Samuel
 
 
