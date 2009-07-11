@@ -1,52 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPTkm-0000CO-1z
-	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 00:00:00 -0400
+	id 1MPV6z-0006Y1-Bd
+	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 01:27:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPTkk-0000BX-CJ
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:58 -0400
+	id 1MPV6v-0006VA-Hc
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPTkf-0000AD-RG
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:57 -0400
-Received: from [199.232.76.173] (port=53663 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPTkf-0000AA-Li
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:53 -0400
-Received: from mail-px0-f193.google.com ([209.85.216.193]:49154)
+	id 1MPV6q-0006Pj-Dy
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:56 -0400
+Received: from [199.232.76.173] (port=54084 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPV6q-0006PT-4r
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:52 -0400
+Received: from mail-px0-f193.google.com ([209.85.216.193]:44858)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MPTkf-0005WV-7i
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:53 -0400
-Received: by pxi31 with SMTP id 31so893507pxi.14
-	for <grub-devel@gnu.org>; Fri, 10 Jul 2009 20:59:52 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MPV6p-0000ob-I4
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:51 -0400
+Received: by pxi31 with SMTP id 31so916976pxi.14
+	for <grub-devel@gnu.org>; Fri, 10 Jul 2009 22:26:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ujHplFLmmCKV/navTiVr2TaDFuZQEMQfy0jAwtCaAmw=;
-	b=JPgA7qP9UsOPp5A0PbFoeeiyXPIh+iu+RHdDCk5QY2GHqLkAEd3aBd1ivkdEjJJSvb
-	2WHw1wkJ1YvuDD+wrDXgvbN0e93MXORStAVaUo5+7iIPUmD0gMKWCY3tHKQuOysBrkEO
-	7DLHYQJHDhe9a83LAgWP785I25IZEiI6g67bU=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=qC600uV/fkm+5cNpLn9C4Ynk2QNl1igPNpbb8juOGnE=;
+	b=jFd/tlROCifuzN18Q6hvgCs4f+D8Cn7Spm6KY3tGAV9wpjsOJRO2Nt/pmP7CXHm2K1
+	mujntGiWjAQ/HrGMSJpNBYU6JyZiI7IsDWqqXBO78bcR80H+z4P80EoBvo/PadpGi0S6
+	PL2Rf4FF7bgiCV8yALxFg9xbBqS6dOhaj5pqE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=E/84249iZYy5POeGMpsJB/U27WQ/NY53UxJqA6WstctAHRy24iPfJXs7rn6ZMm+MMm
-	PoVVKkuEy1mdWbmeWm+z2vxf1vQA+QR8cV84kX64dEKKSUjPJoHZh//B3PUIYN8gP7Ya
-	67Sv2uuSPSYCYAeDtCsQg1PfLx+DUUu8xLy88=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=hmyBlARb+qiXIszybxlaFAStQ0veyY5qmmvZVV2bJuD/rqFYtqtjAK8jiERUa9PZ24
+	+OZIO2mlZztpLwKFeHN7YbPv8WAkhM1MPPY4Vqo+T8RioG0WOkD1aAbelb6SC048Tpux
+	P9YsDqI6Y+n4EZgZQ1JzrMtXYv2ACICpSyn1E=
 MIME-Version: 1.0
-Received: by 10.115.54.7 with SMTP id g7mr4291468wak.147.1247284792291; Fri, 
-	10 Jul 2009 20:59:52 -0700 (PDT)
-In-Reply-To: <20090710202006.GA23349@thorin>
-References: <20090709160301.GA29422@thorin>
-	<ca0f59980907100728y31203d4g262499d99230a138@mail.gmail.com>
-	<20090710174115.GI17114@thorin>
-	<20090710.111828.59251298.davem@davemloft.net>
-	<20090710202006.GA23349@thorin>
-Date: Sat, 11 Jul 2009 11:59:52 +0800
-Message-ID: <ca0f59980907102059q41b546abh2643f9d129d56272@mail.gmail.com>
+Received: by 10.115.54.7 with SMTP id g7mr4405448wak.147.1247290010461; Fri, 
+	10 Jul 2009 22:26:50 -0700 (PDT)
+Date: Sat, 11 Jul 2009 13:26:50 +0800
+Message-ID: <ca0f59980907102226h4bbd0efby609982fe117e1e15@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary=00163645759401676c046e6756cf
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: OLPC regression, ofdisk stops working
+Subject: [PATCH] hidemenu fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,44 +50,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Jul 2009 03:59:58 -0000
+X-List-Received-Date: Sat, 11 Jul 2009 05:26:57 -0000
 
-On Sat, Jul 11, 2009 at 4:20 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Fri, Jul 10, 2009 at 11:18:28AM -0700, David Miller wrote:
->> From: Robert Millan <rmh@aybabtu.com>
->> Date: Fri, 10 Jul 2009 19:41:15 +0200
->>
->> > On Fri, Jul 10, 2009 at 10:28:03PM +0800, Bean wrote:
->> >> Hi,
->> >>
->> >> There is something wrong with r2132, now childtype is a pointer, so
->> >> sizeof childtype =3D=3D 4, the name would be truncated to 4 character=
-s.
->> >
->> > Bean, you never cease to amaze me. =A0I admit the "interesting, exactl=
-y
->> > the word size" idea crossed my head, but I didn't reach any conclussio=
-n
->> > out of it :-)
->> >
->> > Nice catch. =A0Will you commit this, or want me to?
->>
->> Good catch, I thought I had gotten all of those size
->> conversions correct, guess not :-/
->
-> Don't worry about it, shit happens.
->
-> Btw, I just committed it. =A0I found another instance of the same problem=
- in
-> that file, which I fixed as well.
+--00163645759401676c046e6756cf
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
 Hi,
 
-Oh nice. BTW, I just notice a small error in my previous patch, the
-size of childname is IEEE1275_MAX_PROP_LEN instead of
-IEEE1275_MAX_PATH_LEN, I've committed the fix now.
+This patch moves the screen init code from reader to menu, so that
+hidemenu would work as before. A minor side effect is that if grub.cfg
+is not found, the "GNU GRUB" header would not be printed, but I guess
+this is not an issue.
 
---=20
+-- 
 Bean
+
+--00163645759401676c046e6756cf
+Content-Type: text/x-patch; charset=US-ASCII; name="hidemenu.diff"
+Content-Disposition: attachment; filename="hidemenu.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fwzvyx260
+
+ZGlmZiAtLWdpdCBhL2tlcm4vcmVzY3VlX3JlYWRlci5jIGIva2Vybi9yZXNjdWVfcmVhZGVyLmMK
+aW5kZXggMmEwNmYzZi4uMGI3MzhkMSAxMDA2NDQKLS0tIGEva2Vybi9yZXNjdWVfcmVhZGVyLmMK
+KysrIGIva2Vybi9yZXNjdWVfcmVhZGVyLmMKQEAgLTI2LDEzICsyNiw2IEBACiAKIHN0YXRpYyBj
+aGFyIGxpbmVidWZbR1JVQl9SRVNDVUVfQlVGX1NJWkVdOwogCi1zdGF0aWMgZ3J1Yl9lcnJfdAot
+Z3J1Yl9yZXNjdWVfaW5pdCAodm9pZCkKLXsKLSAgZ3J1Yl9wcmludGYgKCJFbnRlcmluZyByZXNj
+dWUgbW9kZS4uLlxuIik7Ci0gIHJldHVybiAwOwotfQotCiAvKiBQcm9tcHQgdG8gaW5wdXQgYSBj
+b21tYW5kIGFuZCByZWFkIHRoZSBsaW5lLiAgKi8KIHN0YXRpYyBncnViX2Vycl90CiBncnViX3Jl
+c2N1ZV9yZWFkX2xpbmUgKGNoYXIgKipsaW5lLCBpbnQgY29udCkKQEAgLTc3LDcgKzcwLDYgQEAg
+Z3J1Yl9yZXNjdWVfcmVhZF9saW5lIChjaGFyICoqbGluZSwgaW50IGNvbnQpCiBzdGF0aWMgc3Ry
+dWN0IGdydWJfcmVhZGVyIGdydWJfcmVzY3VlX3JlYWRlciA9CiAgIHsKICAgICAubmFtZSA9ICJy
+ZXNjdWUiLAotICAgIC5pbml0ID0gZ3J1Yl9yZXNjdWVfaW5pdCwKICAgICAucmVhZF9saW5lID0g
+Z3J1Yl9yZXNjdWVfcmVhZF9saW5lCiAgIH07CiAKZGlmZiAtLWdpdCBhL25vcm1hbC9tYWluLmMg
+Yi9ub3JtYWwvbWFpbi5jCmluZGV4IDdmNjMzNmUuLjg0ZTI1ZjkgMTAwNjQ0Ci0tLSBhL25vcm1h
+bC9tYWluLmMKKysrIGIvbm9ybWFsL21haW4uYwpAQCAtNDc0LDE0ICs0NzQsNyBAQCBncnViX2Nt
+ZGxpbmVfcnVuIChpbnQgbmVzdGVkKQogICBncnViX3JlYWRlcl90IHJlYWRlciA9IGdydWJfcmVh
+ZGVyX2dldF9jdXJyZW50ICgpOwogCiAgIHJlYWRlcl9uZXN0ZWQgPSBuZXN0ZWQ7Ci0gIGlmIChy
+ZWFkZXItPmluaXQpCi0gICAgcmVhZGVyLT5pbml0ICgpOwotICBncnViX3JlYWRlcl9sb29wICgw
+KTsKLX0KIAotc3RhdGljIGdydWJfZXJyX3QKLWdydWJfbm9ybWFsX3JlYWRlcl9pbml0ICh2b2lk
+KQotewogICBncnViX25vcm1hbF9pbml0X3BhZ2UgKCk7CiAgIGdydWJfc2V0Y3Vyc29yICgxKTsK
+IApAQCAtNDkxLDcgKzQ4NCw3IEBAIGdydWJfbm9ybWFsX3JlYWRlcl9pbml0ICh2b2lkKQogICAg
+ZGV2aWNlL2ZpbGUgY29tcGxldGlvbnMuJXMgXVxuXG4iLAogCSAgICAgICByZWFkZXJfbmVzdGVk
+ID8gIiBFU0MgYXQgYW55IHRpbWUgZXhpdHMuIiA6ICIiKTsKIAotICByZXR1cm4gMDsKKyAgZ3J1
+Yl9yZWFkZXJfbG9vcCAoMCk7CiB9CiAKIHN0YXRpYyBjaGFyIGNtZGxpbmVbR1JVQl9NQVhfQ01E
+TElORV07CkBAIC01MjQsNyArNTE3LDYgQEAgZ3J1Yl9ub3JtYWxfcmVhZF9saW5lIChjaGFyICoq
+bGluZSwgaW50IGNvbnQpCiBzdGF0aWMgc3RydWN0IGdydWJfcmVhZGVyIGdydWJfbm9ybWFsX3Jl
+YWRlciA9CiAgIHsKICAgICAubmFtZSA9ICJub3JtYWwiLAotICAgIC5pbml0ID0gZ3J1Yl9ub3Jt
+YWxfcmVhZGVyX2luaXQsCiAgICAgLnJlYWRfbGluZSA9IGdydWJfbm9ybWFsX3JlYWRfbGluZQog
+ICB9OwogCg==
+--00163645759401676c046e6756cf--
 
 
