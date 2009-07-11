@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPV6z-0006Y1-Bd
-	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 01:27:01 -0400
+	id 1MPVbS-0000lm-2h
+	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 01:58:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPV6v-0006VA-Hc
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:57 -0400
+	id 1MPVbP-0000jX-Ll
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:58:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPV6q-0006Pj-Dy
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:56 -0400
-Received: from [199.232.76.173] (port=54084 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPV6q-0006PT-4r
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:52 -0400
-Received: from mail-px0-f193.google.com ([209.85.216.193]:44858)
+	id 1MPVbM-0000iE-0n
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:58:27 -0400
+Received: from [199.232.76.173] (port=53557 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPVbL-0000i6-O5
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:58:23 -0400
+Received: from mail-px0-f193.google.com ([209.85.216.193]:39899)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MPV6p-0000ob-I4
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:26:51 -0400
-Received: by pxi31 with SMTP id 31so916976pxi.14
-	for <grub-devel@gnu.org>; Fri, 10 Jul 2009 22:26:50 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MPVbL-0003h8-62
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 01:58:23 -0400
+Received: by pxi31 with SMTP id 31so925380pxi.14
+	for <grub-devel@gnu.org>; Fri, 10 Jul 2009 22:58:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=qC600uV/fkm+5cNpLn9C4Ynk2QNl1igPNpbb8juOGnE=;
-	b=jFd/tlROCifuzN18Q6hvgCs4f+D8Cn7Spm6KY3tGAV9wpjsOJRO2Nt/pmP7CXHm2K1
-	mujntGiWjAQ/HrGMSJpNBYU6JyZiI7IsDWqqXBO78bcR80H+z4P80EoBvo/PadpGi0S6
-	PL2Rf4FF7bgiCV8yALxFg9xbBqS6dOhaj5pqE=
+	bh=oOqJzYONXWRSMAW+CU8pQMuGS4RE2aJgJTc779wdg5Y=;
+	b=L9CtNftrkoxrPh8fYgklMaa1gos+r5Mcp1Ef8VFgclomdRxGKp05KDowGZ5VbBr+fG
+	mvPONTA6Kwd4lJl9d2KXpWiYfJ9Q2+sOT6Tb5xJqyhUA/jhMCJKFfcdgowxHEgQYkcUM
+	mCtHAuF52T+8v8+a+hj4NjMARZb4/Yz+28Nnc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=hmyBlARb+qiXIszybxlaFAStQ0veyY5qmmvZVV2bJuD/rqFYtqtjAK8jiERUa9PZ24
-	+OZIO2mlZztpLwKFeHN7YbPv8WAkhM1MPPY4Vqo+T8RioG0WOkD1aAbelb6SC048Tpux
-	P9YsDqI6Y+n4EZgZQ1JzrMtXYv2ACICpSyn1E=
+	b=ppdVijKo9vf9dpcRvmKWtZJ2sSxrEQ+oOBKknbnmENaYrvW4bKpMmAh43/CFVbhi7E
+	s3s5vBKwNg31Zi3cVLryQ8hhS0afaymasfiXDKTrtsmVv3ubEktr+DMUloEhVGbCrui5
+	asllWLvjo1WBxqv6b+TvJY4HPvoeY6gPU8Dis=
 MIME-Version: 1.0
-Received: by 10.115.54.7 with SMTP id g7mr4405448wak.147.1247290010461; Fri, 
-	10 Jul 2009 22:26:50 -0700 (PDT)
-Date: Sat, 11 Jul 2009 13:26:50 +0800
-Message-ID: <ca0f59980907102226h4bbd0efby609982fe117e1e15@mail.gmail.com>
+Received: by 10.114.58.8 with SMTP id g8mr3595196waa.19.1247291902079; Fri, 10 
+	Jul 2009 22:58:22 -0700 (PDT)
+Date: Sat, 11 Jul 2009 13:58:22 +0800
+Message-ID: <ca0f59980907102258p3658bf92wc7bb4959f9f23c50@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00163645759401676c046e6756cf
+Content-Type: multipart/mixed; boundary=001636458ffcc13399046e67c67e
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] hidemenu fix
+Subject: [PATCH] osdetect.lua improvement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,56 +50,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Jul 2009 05:26:57 -0000
+X-List-Received-Date: Sat, 11 Jul 2009 05:58:28 -0000
 
---00163645759401676c046e6756cf
+--001636458ffcc13399046e67c67e
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
 Hi,
 
-This patch moves the screen init code from reader to menu, so that
-hidemenu would work as before. A minor side effect is that if grub.cfg
-is not found, the "GNU GRUB" header would not be printed, but I guess
-this is not an issue.
+This patch would check for drive number and use drivemap to map disks,
+this is required to boot DOS/Windows from secondary drive. It also
+change commands like root (hd0,0) to root=hd0,0 (I remember someone
+want to remove the root command ?)
 
 -- 
 Bean
 
---00163645759401676c046e6756cf
-Content-Type: text/x-patch; charset=US-ASCII; name="hidemenu.diff"
-Content-Disposition: attachment; filename="hidemenu.diff"
+--001636458ffcc13399046e67c67e
+Content-Type: text/x-patch; charset=US-ASCII; name="osdetect.diff"
+Content-Disposition: attachment; filename="osdetect.diff"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fwzvyx260
+X-Attachment-Id: f_fwzxboce0
 
-ZGlmZiAtLWdpdCBhL2tlcm4vcmVzY3VlX3JlYWRlci5jIGIva2Vybi9yZXNjdWVfcmVhZGVyLmMK
-aW5kZXggMmEwNmYzZi4uMGI3MzhkMSAxMDA2NDQKLS0tIGEva2Vybi9yZXNjdWVfcmVhZGVyLmMK
-KysrIGIva2Vybi9yZXNjdWVfcmVhZGVyLmMKQEAgLTI2LDEzICsyNiw2IEBACiAKIHN0YXRpYyBj
-aGFyIGxpbmVidWZbR1JVQl9SRVNDVUVfQlVGX1NJWkVdOwogCi1zdGF0aWMgZ3J1Yl9lcnJfdAot
-Z3J1Yl9yZXNjdWVfaW5pdCAodm9pZCkKLXsKLSAgZ3J1Yl9wcmludGYgKCJFbnRlcmluZyByZXNj
-dWUgbW9kZS4uLlxuIik7Ci0gIHJldHVybiAwOwotfQotCiAvKiBQcm9tcHQgdG8gaW5wdXQgYSBj
-b21tYW5kIGFuZCByZWFkIHRoZSBsaW5lLiAgKi8KIHN0YXRpYyBncnViX2Vycl90CiBncnViX3Jl
-c2N1ZV9yZWFkX2xpbmUgKGNoYXIgKipsaW5lLCBpbnQgY29udCkKQEAgLTc3LDcgKzcwLDYgQEAg
-Z3J1Yl9yZXNjdWVfcmVhZF9saW5lIChjaGFyICoqbGluZSwgaW50IGNvbnQpCiBzdGF0aWMgc3Ry
-dWN0IGdydWJfcmVhZGVyIGdydWJfcmVzY3VlX3JlYWRlciA9CiAgIHsKICAgICAubmFtZSA9ICJy
-ZXNjdWUiLAotICAgIC5pbml0ID0gZ3J1Yl9yZXNjdWVfaW5pdCwKICAgICAucmVhZF9saW5lID0g
-Z3J1Yl9yZXNjdWVfcmVhZF9saW5lCiAgIH07CiAKZGlmZiAtLWdpdCBhL25vcm1hbC9tYWluLmMg
-Yi9ub3JtYWwvbWFpbi5jCmluZGV4IDdmNjMzNmUuLjg0ZTI1ZjkgMTAwNjQ0Ci0tLSBhL25vcm1h
-bC9tYWluLmMKKysrIGIvbm9ybWFsL21haW4uYwpAQCAtNDc0LDE0ICs0NzQsNyBAQCBncnViX2Nt
-ZGxpbmVfcnVuIChpbnQgbmVzdGVkKQogICBncnViX3JlYWRlcl90IHJlYWRlciA9IGdydWJfcmVh
-ZGVyX2dldF9jdXJyZW50ICgpOwogCiAgIHJlYWRlcl9uZXN0ZWQgPSBuZXN0ZWQ7Ci0gIGlmIChy
-ZWFkZXItPmluaXQpCi0gICAgcmVhZGVyLT5pbml0ICgpOwotICBncnViX3JlYWRlcl9sb29wICgw
-KTsKLX0KIAotc3RhdGljIGdydWJfZXJyX3QKLWdydWJfbm9ybWFsX3JlYWRlcl9pbml0ICh2b2lk
-KQotewogICBncnViX25vcm1hbF9pbml0X3BhZ2UgKCk7CiAgIGdydWJfc2V0Y3Vyc29yICgxKTsK
-IApAQCAtNDkxLDcgKzQ4NCw3IEBAIGdydWJfbm9ybWFsX3JlYWRlcl9pbml0ICh2b2lkKQogICAg
-ZGV2aWNlL2ZpbGUgY29tcGxldGlvbnMuJXMgXVxuXG4iLAogCSAgICAgICByZWFkZXJfbmVzdGVk
-ID8gIiBFU0MgYXQgYW55IHRpbWUgZXhpdHMuIiA6ICIiKTsKIAotICByZXR1cm4gMDsKKyAgZ3J1
-Yl9yZWFkZXJfbG9vcCAoMCk7CiB9CiAKIHN0YXRpYyBjaGFyIGNtZGxpbmVbR1JVQl9NQVhfQ01E
-TElORV07CkBAIC01MjQsNyArNTE3LDYgQEAgZ3J1Yl9ub3JtYWxfcmVhZF9saW5lIChjaGFyICoq
-bGluZSwgaW50IGNvbnQpCiBzdGF0aWMgc3RydWN0IGdydWJfcmVhZGVyIGdydWJfbm9ybWFsX3Jl
-YWRlciA9CiAgIHsKICAgICAubmFtZSA9ICJub3JtYWwiLAotICAgIC5pbml0ID0gZ3J1Yl9ub3Jt
-YWxfcmVhZGVyX2luaXQsCiAgICAgLnJlYWRfbGluZSA9IGdydWJfbm9ybWFsX3JlYWRfbGluZQog
-ICB9OwogCg==
---00163645759401676c046e6756cf--
+ZGlmZiAtLWdpdCBhL3V0aWwvb3NkZXRlY3QubHVhIGIvdXRpbC9vc2RldGVjdC5sdWEKaW5kZXgg
+MzhhOTA5OS4uZWJkYTk0MCAxMDA2NDQKLS0tIGEvdXRpbC9vc2RldGVjdC5sdWEKKysrIGIvdXRp
+bC9vc2RldGVjdC5sdWEKQEAgLTQyLDcgKzQyLDEzIEBAIGZ1bmN0aW9uIGVudW1fZGV2aWNlIChk
+ZXZpY2UsIGZzLCB1dWlkKQogICBlbmQKIAogICByb290ID0gIigiIC4uIGRldmljZSAuLiAiKS8i
+Ci0gIHNvdXJjZSA9ICJyb290ICgiIC4uIGRldmljZSAuLiAiKVxuY2hhaW5sb2FkZXIgKzEiCisg
+IHNvdXJjZSA9ICJyb290PSIgLi4gZGV2aWNlIC4uICJcbmNoYWlubG9hZGVyICsxIgorCisgIGxv
+Y2FsIGRyaXZlX251bSA9IHN0cmluZy5tYXRjaCAoZGV2aWNlLCAiaGQoJWQrKSIpCisgIGlmIChk
+cml2ZV9udW0gfj0gbmlsKSBhbmQgKGRyaXZlX251bSB+PSAiMCIpIHRoZW4KKyAgICBzb3VyY2Ug
+PSBzb3VyY2UgLi4gIlxuZHJpdmVtYXAgLXMgaGQwIGhkIiAuLiBkcml2ZV9udW0KKyAgZW5kCisK
+ICAgdGl0bGUgPSBuaWwKICAgaWYgKGdydWIuZmlsZV9leGlzdCAocm9vdCAuLiAiYm9vdG1nciIp
+IGFuZAogICAgICAgZ3J1Yi5maWxlX2V4aXN0IChyb290IC4uICJib290L2JjZCIpKSB0aGVuCkBA
+IC02MCw3ICs2Niw3IEBAIGZ1bmN0aW9uIGVudW1fZGV2aWNlIChkZXZpY2UsIGZzLCB1dWlkKQog
+ICAgIHRpdGxlID0gIkZyZWVET1MiCiAgIGVsc2VpZiAoZ3J1Yi5maWxlX2V4aXN0IChyb290IC4u
+ICJib290L2xvYWRlciIpIGFuZAogCSAgZ3J1Yi5maWxlX2V4aXN0IChyb290IC4uICJib290L2Rl
+dmljZS5oaW50cyIpKSB0aGVuCi0gICAgc291cmNlID0gInJvb3QgKCIgLi4gZGV2aWNlIC4uICIp
+XG5mcmVlYnNkIC9ib290L2xvYWRlciIgLi4KKyAgICBzb3VyY2UgPSAicm9vdD0iIC4uIGRldmlj
+ZSAuLiAiXG5mcmVlYnNkIC9ib290L2xvYWRlciIgLi4KICAgICAgICJcbmZyZWVic2RfbG9hZGVu
+diAvYm9vdC9kZXZpY2UuaGludHMiCiAgICAgdGl0bGUgPSAiRnJlZUJTRCIKICAgZWxzZQpAQCAt
+NzEsOCArNzcsOCBAQCBmdW5jdGlvbiBlbnVtX2RldmljZSAoZGV2aWNlLCBmcywgdXVpZCkKIAls
+b2NhbCBpbml0cmQKIAogCXRpdGxlID0gIkxpbnV4ICIgLi4ga2VybmVsc1tpXQotCXNvdXJjZSA9
+ICJyb290ICgiIC4uIGRldmljZSAuLgotCSAgIilcbmxpbnV4IC9ib290L3ZtbGludXotIiAuLiBr
+ZXJuZWxzW2ldIC4uCisJc291cmNlID0gInJvb3Q9IiAuLiBkZXZpY2UgLi4KKwkgICJcbmxpbnV4
+IC9ib290L3ZtbGludXotIiAuLiBrZXJuZWxzW2ldIC4uCiAJICAiIHJvb3Q9VVVJRD0iIC4uIHV1
+aWQgLi4gIiBybyIKIAogCWlmIGdydWIuZmlsZV9leGlzdCAocm9vdCAuLiAiYm9vdC9pbml0cmQt
+IiAuLgo=
+--001636458ffcc13399046e67c67e--
 
 
