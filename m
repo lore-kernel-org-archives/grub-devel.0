@@ -1,48 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPhI6-0001tg-BB
-	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 14:27:18 -0400
+	id 1MPhKN-0003jf-TW
+	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 14:29:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPhI4-0001tV-IH
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:27:16 -0400
+	id 1MPhKL-0003jE-Ew
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:29:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPhI0-0001qb-2L
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:27:16 -0400
-Received: from [199.232.76.173] (port=46724 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPhHz-0001qY-R9
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:27:11 -0400
-Received: from aybabtu.com ([69.60.117.155]:37661)
+	id 1MPhKH-0003fA-Nl
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:29:37 -0400
+Received: from [199.232.76.173] (port=49674 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPhKH-0003f3-KO
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:29:33 -0400
+Received: from aybabtu.com ([69.60.117.155]:37662)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MPhHz-0007v4-FK
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:27:11 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MPhKH-0000HE-4G
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 14:29:33 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MPgDD-000789-33
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 19:18:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MPgFV-0007Cy-7K
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 19:20:33 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MPhHw-0004pu-2K
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 20:27:08 +0200
-Date: Sat, 11 Jul 2009 20:27:08 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MPhKE-0004qC-5X
+	for grub-devel@gnu.org; Sat, 11 Jul 2009 20:29:30 +0200
+Date: Sat, 11 Jul 2009 20:29:30 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090711182708.GA18506@thorin>
-References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
-	<20090704201846.GD27480@thorin>
-	<ca0f59980907042013r468ae1a6g668110fcf3f0c4e1@mail.gmail.com>
-	<20090707183933.GA14645@thorin> <1247033954.2895.9.camel@ct>
-	<20090710171145.GB17114@thorin> <4A57B252.7080805@earthlink.net>
-	<ca0f59980907102353n68fbad0fta5575b9a421ae4af@mail.gmail.com>
+Message-ID: <20090711182930.GB18506@thorin>
+References: <20090708153823.GA7367@riva.ucam.org>
+	<20090710173121.GF17114@thorin>
+	<20090710201912.GJ11691@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980907102353n68fbad0fta5575b9a421ae4af@mail.gmail.com>
+In-Reply-To: <20090710201912.GJ11691@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: Some ideas about new features of grub
+Subject: Re: Configuration option to disable os-prober?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,42 +51,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Jul 2009 18:27:17 -0000
+X-List-Received-Date: Sat, 11 Jul 2009 18:29:38 -0000
 
-On Sat, Jul 11, 2009 at 02:53:13PM +0800, Bean wrote:
-> On Sat, Jul 11, 2009 at 5:27 AM, BandiPat<magicpage91@earthlink.net> wrote:
-> > Actually Zenwalk provides os-prober as well.  The gentleman that provides
-> > the installer of our Grub2 uses os-prober to detect all OS's installed, so
-> > they may be added to the original grub.cfg.  Works very well, although not
-> > perfect, but we are pretty pleased with the results thus far.
-> >
-> > We also do not have to run any of the Grub2 programs after installing new
-> > kernels.  The developer of our installer patched Grub2 for Zenwalk, so that
-> > no changes were necessary after kernel updates.  He tried to offer this to
-> > you guys as well earlier, but got little response, so we use it for Zenwalk
-> > exclusively at the moment.
+On Fri, Jul 10, 2009 at 09:19:12PM +0100, Colin Watson wrote:
+> On Fri, Jul 10, 2009 at 07:31:21PM +0200, Robert Millan wrote:
+> > On Wed, Jul 08, 2009 at 04:38:23PM +0100, Colin Watson wrote:
+> > > Some people seem to want to disable os-prober for various reasons (e.g.
+> > > they have lots of test installations lying around that they don't
+> > > normally want to get in the way, or they don't want installations on
+> > > external drives to be included permanently in the boot menu, etc.). Now,
+> > > they can just remove the os-prober package, but that doesn't really
+> > > scale as other packages are allowed to depend on it too.
+> > > 
+> > > Perhaps we could have a configuration option for this? Patch attached.
+> > 
+> > Hi,
+> > 
+> > I'm unfamiliar with os-prober.  What other purposes are there for installing
+> > it?  grub-mkconfig is the only one I can think of, so the situation you
+> > describe sounds very unlikely.  Could you ellaborate?
 > 
-> Hi,
+> Well, I happen to know that our graphical installer depends on it :-),
+> and sometimes people install it for testing purposes (or it accidentally
+> remains installed). More generally though I'm not a fan of "remove this
+> package" as a configuration mechanism.
+
+Ok then.
+
+> > I'm concerned about the number of options in grub-mkconfig in general.  It
+> > has a tendency to grow a lot, and unfortunately they're not documented.
 > 
-> IIRC, os-prober is a collection of shell script to detect os, but grub
-> already have them in util/grub.d.
+> Maybe that's amenable to being addressed in itself - perhaps a manual
+> page? (info is fine for complete manuals for large systems but not
+> really great for quick-reference kind of things.)
 
-They have a different purpose.  The other grub.d scripts are targeted at
-generating the _native_ boot setup.  os-prober is meant for the rest.
+We generate manpages dynamically using help2man.  Improving --help output
+would improve the manpage, and it'd be nice to have all of this documented.
 
-Our own scripts for native boot setup are more robust than the os-prober
-approach.  For example, they can determine if Linux will support UUIDs
-by checking for /dev/by-uuid nodes, etc.
-
-> Another problem is the drive number. It's impossible to decide bios
-> drive number from inside linux, so we can't insert the correct
-> drivemap command required to boot DOS/Windows from secondary drive.
-> This information must be gathered at boot time.
-
-This is not a problem anymore.  grub-mkconfig uses UUIDs in its default
-setup, and avoids hardcoding BIOS drive numbers.  In the very weird
-situations in which this is not possible, it aborts install rather than
-hardcoding a drive number.
+But this is just my "wish of the day".  It shouldn't be a stopper for adding
+this option if you need it.
 
 -- 
 Robert Millan
