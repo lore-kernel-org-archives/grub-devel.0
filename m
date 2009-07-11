@@ -1,39 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPNXp-0000lF-JM
-	for mharc-grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:13 -0400
+	id 1MPTkm-0000CO-1z
+	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 00:00:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPNXn-0000kc-1B
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:11 -0400
+	id 1MPTkk-0000BX-CJ
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPNXg-0000fb-4f
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:10 -0400
-Received: from [199.232.76.173] (port=55952 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPNXg-0000fY-1x
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:04 -0400
-Received: from elasmtp-mealy.atl.sa.earthlink.net ([209.86.89.69]:47953)
+	id 1MPTkf-0000AD-RG
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:57 -0400
+Received: from [199.232.76.173] (port=53663 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPTkf-0000AA-Li
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:53 -0400
+Received: from mail-px0-f193.google.com ([209.85.216.193]:49154)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <magicpage91@earthlink.net>) id 1MPNXf-0008LS-GU
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:03 -0400
-Received: from [24.148.247.152] (helo=[192.168.0.199])
-	by elasmtp-mealy.atl.sa.earthlink.net with esmtpa (Exim 4.67)
-	(envelope-from <magicpage91@earthlink.net>) id 1MPNXe-0007rT-PC
-	for grub-devel@gnu.org; Fri, 10 Jul 2009 17:22:02 -0400
-Message-ID: <4A57B252.7080805@earthlink.net>
-Date: Fri, 10 Jul 2009 17:27:46 -0400
-From: BandiPat <magicpage91@earthlink.net>
-Organization: Magic Page Products
-User-Agent: Thunderbird 2.0.0.22 (X11/20090605)
+	(envelope-from <bean123ch@gmail.com>) id 1MPTkf-0005WV-7i
+	for grub-devel@gnu.org; Fri, 10 Jul 2009 23:59:53 -0400
+Received: by pxi31 with SMTP id 31so893507pxi.14
+	for <grub-devel@gnu.org>; Fri, 10 Jul 2009 20:59:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ujHplFLmmCKV/navTiVr2TaDFuZQEMQfy0jAwtCaAmw=;
+	b=JPgA7qP9UsOPp5A0PbFoeeiyXPIh+iu+RHdDCk5QY2GHqLkAEd3aBd1ivkdEjJJSvb
+	2WHw1wkJ1YvuDD+wrDXgvbN0e93MXORStAVaUo5+7iIPUmD0gMKWCY3tHKQuOysBrkEO
+	7DLHYQJHDhe9a83LAgWP785I25IZEiI6g67bU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=E/84249iZYy5POeGMpsJB/U27WQ/NY53UxJqA6WstctAHRy24iPfJXs7rn6ZMm+MMm
+	PoVVKkuEy1mdWbmeWm+z2vxf1vQA+QR8cV84kX64dEKKSUjPJoHZh//B3PUIYN8gP7Ya
+	67Sv2uuSPSYCYAeDtCsQg1PfLx+DUUu8xLy88=
 MIME-Version: 1.0
+Received: by 10.115.54.7 with SMTP id g7mr4291468wak.147.1247284792291; Fri, 
+	10 Jul 2009 20:59:52 -0700 (PDT)
+In-Reply-To: <20090710202006.GA23349@thorin>
+References: <20090709160301.GA29422@thorin>
+	<ca0f59980907100728y31203d4g262499d99230a138@mail.gmail.com>
+	<20090710174115.GI17114@thorin>
+	<20090710.111828.59251298.davem@davemloft.net>
+	<20090710202006.GA23349@thorin>
+Date: Sat, 11 Jul 2009 11:59:52 +0800
+Message-ID: <ca0f59980907102059q41b546abh2643f9d129d56272@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>	<20090704201846.GD27480@thorin>	<ca0f59980907042013r468ae1a6g668110fcf3f0c4e1@mail.gmail.com>	<20090707183933.GA14645@thorin>
-	<1247033954.2895.9.camel@ct> <20090710171145.GB17114@thorin>
-In-Reply-To: <20090710171145.GB17114@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ELNK-Trace: c85a64c14a050764b95206241ab561599ef193a6bfc3dd4807b05d2670862253c10d418c1d0ee69a29ca3e42375bd564350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 24.148.247.152
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: Some ideas about new features of grub
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: OLPC regression, ofdisk stops working
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,54 +59,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jul 2009 21:22:11 -0000
+X-List-Received-Date: Sat, 11 Jul 2009 03:59:58 -0000
 
-Robert Millan wrote:
-> On Wed, Jul 08, 2009 at 02:19:14AM -0400, Pavel Roskin wrote:
->> On Tue, 2009-07-07 at 20:39 +0200, Robert Millan wrote:
+On Sat, Jul 11, 2009 at 4:20 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Fri, Jul 10, 2009 at 11:18:28AM -0700, David Miller wrote:
+>> From: Robert Millan <rmh@aybabtu.com>
+>> Date: Fri, 10 Jul 2009 19:41:15 +0200
 >>
->>>> With LUA, we can have a more user friendly interface. I like way rEFIt
->>>> works, it doesn't require configuration. At runtime, it detects os and
->>>> shows an icon for each of them. We can achieve similar goal using lua.
->>>> Of course, advanced user can write the menu manually, but for most
->>>> user, a smart auto-generated menu may be more appealing.
->>> But we have grub-mkconfig for that.  This is what distributions shipping
->>> GRUB are using.
->> That's what distributions shipping GRUB2 are using.  Fedora is totally
->> unaware of grub-mkconfig, so I have to rerun it every time I install a
->> new kernel.
+>> > On Fri, Jul 10, 2009 at 10:28:03PM +0800, Bean wrote:
+>> >> Hi,
+>> >>
+>> >> There is something wrong with r2132, now childtype is a pointer, so
+>> >> sizeof childtype =3D=3D 4, the name would be truncated to 4 character=
+s.
+>> >
+>> > Bean, you never cease to amaze me. =A0I admit the "interesting, exactl=
+y
+>> > the word size" idea crossed my head, but I didn't reach any conclussio=
+n
+>> > out of it :-)
+>> >
+>> > Nice catch. =A0Will you commit this, or want me to?
 >>
->> grub-mkconfig won't pick up all filesystems, mounted and unmounted.
-> 
-> It will if you install os-prober.  I think os-prober is only available on
-> debian yet, but it's not debian-specific.
-> 
->> And let's not forget about recovery disks.  That's where lua would
->> really shine.
-> 
-> Yes, it's a nice feature.  But it's not what most people will use GRUB for.
-> 
-=======
-Actually Zenwalk provides os-prober as well.  The gentleman that 
-provides the installer of our Grub2 uses os-prober to detect all OS's 
-installed, so they may be added to the original grub.cfg.  Works very 
-well, although not perfect, but we are pretty pleased with the results 
-thus far.
+>> Good catch, I thought I had gotten all of those size
+>> conversions correct, guess not :-/
+>
+> Don't worry about it, shit happens.
+>
+> Btw, I just committed it. =A0I found another instance of the same problem=
+ in
+> that file, which I fixed as well.
 
-We also do not have to run any of the Grub2 programs after installing 
-new kernels.  The developer of our installer patched Grub2 for Zenwalk, 
-so that no changes were necessary after kernel updates.  He tried to 
-offer this to you guys as well earlier, but got little response, so we 
-use it for Zenwalk exclusively at the moment.
+Hi,
 
-Regards,
-Pat
+Oh nice. BTW, I just notice a small error in my previous patch, the
+size of childname is IEEE1275_MAX_PROP_LEN instead of
+IEEE1275_MAX_PATH_LEN, I've committed the fix now.
 
--- 
-        ---Zenwalk v6.x--Linux 2.6.30---
-         Registered Linux User #225206
-"Ever tried Zen computing?"  http://www.zenwalk.org
-
-
+--=20
+Bean
 
 
