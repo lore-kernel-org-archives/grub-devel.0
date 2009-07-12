@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQ008-0000GE-DU
-	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 10:26:00 -0400
+	id 1MQ0Nw-000354-2f
+	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQ006-0000CA-9i
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:58 -0400
+	id 1MQ0Nt-00033c-SJ
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQ001-00005B-Pc
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:57 -0400
-Received: from [199.232.76.173] (port=41839 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQ001-000057-Jl
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:53 -0400
-Received: from mail-bw0-f213.google.com ([209.85.218.213]:63045)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <patrik.hornik@gmail.com>) id 1MQ001-0005Wm-A4
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:53 -0400
-Received: by bwz9 with SMTP id 9so1962935bwz.42
-	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 07:25:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:reply-to:received:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=/pZnnCZfLezxsfklKOac6J7k6Pyo8FBPQanP3bI1+bY=;
-	b=oFG/8sbbb1a/bVPrHpI/115XZCNWc/FDhJ6w5BjMTUTrrrlfpIG/Fe0bXfpWKSiOn4
-	0dghWkkUx2aCsPIBIc+DTjMFvgiCfsZpfJUExFyQjbShpbfx/3OlKw0RMXkt11zVYL0Y
-	bGwfGwzoTERGMewUhe6a92Pn/k9ewUxXri3w4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:reply-to:date:x-google-sender-auth:message-id
-	:subject:from:to:content-type:content-transfer-encoding;
-	b=mV+nuTwRg43AZKpOHNNvgDuCZmJVUJ8rSoxkmiwj447aWxaER/17P645rT4i/jpY7R
-	P3PX5N34V7mzhuD16hZy77BYTLkQRjo65U8Ympan+OXMRk1JB6ibp9d7Ut7KQcaplH9/
-	PtmoNTnZXtkJNMUaF6wviZpekG3Weo4PfOeLQ=
-MIME-Version: 1.0
-Sender: patrik.hornik@gmail.com
-Received: by 10.223.108.74 with SMTP id e10mr1721365fap.35.1247408750867; Sun, 
-	12 Jul 2009 07:25:50 -0700 (PDT)
-Date: Sun, 12 Jul 2009 16:25:50 +0200
-X-Google-Sender-Auth: 0a1455a9537ff351
-Message-ID: <1340f8530907120725i419f6077s8c6663f667372795@mail.gmail.com>
-From: =?ISO-8859-1?Q?Patrik_Horn=EDk?= <patrik@dsl.sk>
+	id 1MQ0No-0002yL-C1
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:32 -0400
+Received: from [199.232.76.173] (port=56872 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQ0No-0002yB-5x
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:28 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:59335)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MQ0Nn-00043m-KO
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:27 -0400
+Received: from unknown (HELO webmail1) ([192.168.1.181])
+	by c60.cesmail.net with ESMTP; 12 Jul 2009 10:50:26 -0400
+Received: from 209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com
+	(209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com [209.6.146.114])
+	by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 12 Jul 2009
+	10:51:04 -0400
+Message-ID: <20090712105104.r3t0ipb5lw0g84o4-cebfxv@webmail.spamcop.net>
+Date: Sun, 12 Jul 2009 10:51:04 -0400
+From: Pavel Roskin <proski@gnu.org>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+References: <20090707135023.GS4727@const.eduroam-ext.univ-nantes.prive>
+	<20090710172248.GD17114@thorin>
+	<20090710174321.GB5471@const.bordeaux.inria.fr>
+	<20090710181346.GB7291@const.famille.thibault.fr>
+In-Reply-To: <20090710181346.GB7291@const.famille.thibault.fr>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Grub2, ext3 boot/root on LVM on RAID 5
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub & accessibility
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,25 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Jul 2009 14:25:58 -0000
+X-List-Received-Date: Sun, 12 Jul 2009 14:50:34 -0000
 
-Hello,
+Quoting Samuel Thibault <samuel.thibault@ens-lyon.org>:
 
-should booting from ext3 boot/root filesystem installed on LVM volume
-work with Grub2? LVM is created on top of couple of RAID 5 arrays.
+> (sorry phcoder for the duplication)
+>
+> Robert Millan, le Fri 10 Jul 2009 19:22:48 +0200, a =E9crit :
+>> We've made some exceptions, but in general, we'd like to keep the GRUB
+>> codebase made entirely of FSF-copyrighted code, or at least code we
+>> have disclaimers for.
+>>
+>> OTOH, we don't want to discard valuable work that wasn't written  =20
+>> specifically
+>> for GRUB.  Perhaps Marco or Okuji will allow an exception for this case.
+>
+> The thing is that it would be sad to re-implement these drivers, as
+> getting hardware to make sure they work is hard.
 
-I've tested today's version of Grub2 from Debian testing and also
-revision 2404 from SVN and it did not work. Both grub-probe and grub
-on boot stop with error "unknown filesystem". Module ext2 is included
-in core.img and ls command in grub rescue lists also LVM volume on
-which the boot files and root filesystem resides. grub-probe detects
-ext2 on native partitions, so I guess problem is in combination ext2 +
-LVM + RAID 5...
+One of the main advantages of Free Software is that it allows code =20
+sharing.  For a GNU project to reject accessibility code solely =20
+because it's copyrighted by others would be a very bad move from the =20
+PR perspective.  I can easily imagine stories badmouthing FSF and =20
+GPLv3 over the issue.  Someone or something hurting disabled people is =20
+the kind of story journalists like.
 
-Thanks.
+It would still be legal for another entity to take the GRUB code and =20
+combine it with the accessibility code, but it would be an unnecessary =20
+fork.
 
-Best regards,
-
-Patrik Horn=EDk
+--=20
+Regards,
+Pavel Roskin
 
 
