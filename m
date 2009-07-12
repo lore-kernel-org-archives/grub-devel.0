@@ -1,49 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPidS-00008W-2P
-	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2009 15:53:26 -0400
+	id 1MPuxh-0001MI-Cv
+	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 05:03:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPidP-00007r-LO
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 15:53:23 -0400
+	id 1MPuxe-0001Hl-Cc
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 05:03:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPidL-0008Rm-RZ
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 15:53:23 -0400
-Received: from [199.232.76.173] (port=48095 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPidL-0008Ra-KA
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 15:53:19 -0400
-Received: from mail-px0-f193.google.com ([209.85.216.193]:49882)
+	id 1MPuxZ-0001CF-8Q
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 05:03:05 -0400
+Received: from [199.232.76.173] (port=41191 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPuxZ-0001C4-4w
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 05:03:01 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:42646)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MPidL-0001XP-2B
-	for grub-devel@gnu.org; Sat, 11 Jul 2009 15:53:19 -0400
-Received: by pxi31 with SMTP id 31so1139011pxi.14
-	for <grub-devel@gnu.org>; Sat, 11 Jul 2009 12:53:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ElrSID9a0cKCzHLcuRPjQvr5t6SKlUwKLfg7w1Emwa8=;
-	b=BWIjxaNHZIeXK52eS7R6bOQvyhpW9W6IXLTPsabRw8X7j6VteFDXHpZMGG1PtYDnph
-	DJGh2EO1Mu59yNnG6Es0rA3Qp9WAMpjqAmkfV9qWsN81blKyLqZqb/ND3PECEGze8OFa
-	zZ4ZxWWPVQ+T6WTsCFUAcSPjJWiZdmkVaafd0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=qorW8eQbqjpTUB/+V5i8ZPYz5U15eu+plG4g+hdrf+ERXOrDQDludR2uEeBM7246gM
-	h7RemDS7zX3S5PuRCf1jML5Ml5fFbGs+FtoptcmooynttQb+bX0lW7F2NA9sly0xpTLf
-	djHYIV0WyF0LrK+Uv2kei98DslAWSjBB8pEkw=
-MIME-Version: 1.0
-Received: by 10.115.54.7 with SMTP id g7mr5528771wak.147.1247341996652; Sat, 
-	11 Jul 2009 12:53:16 -0700 (PDT)
-In-Reply-To: <20090711185310.GC18506@thorin>
-References: <ca0f59980907102226h4bbd0efby609982fe117e1e15@mail.gmail.com>
-	<20090711185310.GC18506@thorin>
-Date: Sun, 12 Jul 2009 03:53:16 +0800
-Message-ID: <ca0f59980907111253q5c9d367ar827b959dce25fa0@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <blusseau@zetam.org>) id 1MPuxX-0004YI-Em
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 05:03:00 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id E6F414C80D3
+	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 11:02:55 +0200 (CEST)
+Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id C78604C80D0
+	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 11:02:52 +0200 (CEST)
+Message-Id: <8330AAA8-F56B-43FF-A11B-C75952FB67B3@zetam.org>
+From: Yves Blusseau <blusseau@zetam.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] hidemenu fix
+In-Reply-To: <20090710173647.GH17114@thorin>
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Sun, 12 Jul 2009 11:02:52 +0200
+References: <4A55AE37.1060605@zetam.org> <20090710173647.GH17114@thorin>
+X-Mailer: Apple Mail (2.935.3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] unused constants in i386/boot.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,82 +45,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Jul 2009 19:53:23 -0000
+X-List-Received-Date: Sun, 12 Jul 2009 09:03:06 -0000
 
-On Sun, Jul 12, 2009 at 2:53 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sat, Jul 11, 2009 at 01:26:50PM +0800, Bean wrote:
->> Hi,
->>
->> This patch moves the screen init code from reader to menu, so that
->> hidemenu would work as before. A minor side effect is that if grub.cfg
->> is not found, the "GNU GRUB" header would not be printed, but I guess
->> this is not an issue.
+> On Thu, Jul 09, 2009 at 10:45:43AM +0200, Yves Blusseau wrote:
+>> <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+>> <html>
+>> <head>
+>> </head>
+>> <body bgcolor="#ffffff" text="#000000">
+>> <div class="moz-text-flowed"
+>> style="font-family: -moz-fixed; font-size: 13px;" lang="x- 
+>> western">Here's
+>> the patch to remove unused constants.<br>
+>> The real constants used are GRUB_BOOT_MACHINE_KERNEL_ADDR and
+>> GRUB_BOOT_MACHINE_KERNEL_SEG.<br>
 >
-> Hi Bean,
+> Hi,
 >
-> I don't understand this very well. =A0First of all, which part is suppose=
-d
-> to be responsible for printing the header? =A0Are you changing that? =A0R=
-ight
-> now it is being printed twice.
+> As long as boot/i386/pc/boot.S has the variables whose offset these  
+> macros
+> are describing, I think it's fine to keep them.
+>
+> Btw, please include a non-HTML version in your emails :-)
+>
+> -- 
+> Robert Millan
+>
+>  The DRM opt-in fallacy: "Your data belongs to us. We will decide  
+> when (and
+>  how) you may access your data; but nobody's threatening your  
+> freedom: we
+>  still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-The menu would init screen and print a header, when you click "c", it
-clear screen again and print another header. This method should be the
-right way. Previously the later code is in normal reader, which cause
-screen to be cleared prematurely.
+Hi
 
->
->> -static grub_err_t
->> -grub_rescue_init (void)
->> -{
->> - =A0grub_printf ("Entering rescue mode...\n");
->> - =A0return 0;
->> -}
->> -
->> =A0/* Prompt to input a command and read the line. =A0*/
->> =A0static grub_err_t
->> =A0grub_rescue_read_line (char **line, int cont)
->> @@ -77,7 +70,6 @@ grub_rescue_read_line (char **line, int cont)
->> =A0static struct grub_reader grub_rescue_reader =3D
->> =A0 =A0{
->> =A0 =A0 =A0.name =3D "rescue",
->> - =A0 =A0.init =3D grub_rescue_init,
->> =A0 =A0 =A0.read_line =3D grub_rescue_read_line
->> =A0 =A0};
->
-> Why is grub_rescue_init being removed?
+boot/i386/pc/boot.S DON'T use this macros.
 
-If it's not removed, it would print "Entering rescue mode..." before
-the timeout, as rescue reader is started quite early. This is not a
-big issue, but to get a silent effect, we can remove this as well. In
-effect, we can always tell the current reader from command prompt,
-there is no need for the "welcome" message. (It also saves a few bytes
-in kernel)
+They're only defined in i386/boot.h but they are not used anywhere.  
+The new name of this constants are GRUB_BOOT_MACHINE_KERNEL_ADDR and  
+GRUB_BOOT_MACHINE_KERNEL_SEG.
+So the GRUB_BOOT_MACHINE_KERNEL_ADDRESS and  
+GRUB_BOOT_MACHINE_KERNEL_SEGMENT (see the difference with the  
+constants below) constants can be definitively removed, and it's  
+better to remove them to avoid confusion.
 
->
->> @@ -524,7 +517,6 @@ grub_normal_read_line (char **line, int cont)
->> =A0static struct grub_reader grub_normal_reader =3D
->> =A0 =A0{
->> =A0 =A0 =A0.name =3D "normal",
->> - =A0 =A0.init =3D grub_normal_reader_init,
->> =A0 =A0 =A0.read_line =3D grub_normal_read_line
->> =A0 =A0};
->
-> And this one, too. =A0If readers are no longer responsible for printing a
-> header, shouldn't we adjust whatever code that was calling their
-> init functions, and the grub_reader struct as well?
->
-> This patch looks like a kludge to me. =A0Can we discuss what's wrong with=
- the
-> current design, and what options do we have to solve this?
-
-I think the new handling is correct. The printing of header is the job
-of menu viewer, not reader. Suppose we switch to a graphic viewer,
-then the current design would have problem, as it assume control over
-the whole screen, but we might want to draw it in a window. Only menu
-viewer knows how to draw it properly.
-
---=20
-Bean
+Yves Blusseau
 
 
