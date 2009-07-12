@@ -1,46 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQ0Nw-000354-2f
-	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:36 -0400
+	id 1MQ3jw-0002pr-F3
+	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 14:25:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQ0Nt-00033c-SJ
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:33 -0400
+	id 1MQ3jt-0002o3-O0
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 14:25:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQ0No-0002yL-C1
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:32 -0400
-Received: from [199.232.76.173] (port=56872 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQ0No-0002yB-5x
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:28 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:59335)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MQ0Nn-00043m-KO
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:50:27 -0400
-Received: from unknown (HELO webmail1) ([192.168.1.181])
-	by c60.cesmail.net with ESMTP; 12 Jul 2009 10:50:26 -0400
-Received: from 209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com
-	(209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com [209.6.146.114])
-	by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 12 Jul 2009
-	10:51:04 -0400
-Message-ID: <20090712105104.r3t0ipb5lw0g84o4-cebfxv@webmail.spamcop.net>
-Date: Sun, 12 Jul 2009 10:51:04 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <20090707135023.GS4727@const.eduroam-ext.univ-nantes.prive>
-	<20090710172248.GD17114@thorin>
-	<20090710174321.GB5471@const.bordeaux.inria.fr>
-	<20090710181346.GB7291@const.famille.thibault.fr>
-In-Reply-To: <20090710181346.GB7291@const.famille.thibault.fr>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Grub & accessibility
+	id 1MQ3jo-0002j4-W4
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 14:25:29 -0400
+Received: from [199.232.76.173] (port=49148 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQ3jo-0002io-Qk
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 14:25:24 -0400
+Received: from mail-ew0-f217.google.com ([209.85.219.217]:62404)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <nissarin@gmail.com>) id 1MQ3jn-0002Qb-TS
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 14:25:24 -0400
+Received: by ewy17 with SMTP id 17so2254748ewy.42
+	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 11:25:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer
+	:content-transfer-encoding;
+	bh=ThQ9XXiH7aGmzMSv9YzUF5oYKufHd/6br4FDL3QQKMc=;
+	b=Htm6fo5HCb+G+X9JOXBWih8LDC4rPWtxXzG832bww8EWtMmB9g8VVnV3pIrOlGEOpX
+	7eO3ixSlHuUnHfGvsKpHebxOma5JDbg/RmJJbbvVGj2MzviNOAFd4dmbde2qIBlwgKzz
+	df66m2i+NTk0dw3cWQ2lYmx1hK3lzKDN8XyBo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer:content-transfer-encoding;
+	b=hs6il2IkqtueT2epV44QBOblLGHJT9BQBGutdRJ+sGrPP3RZ3A3XTIwsInthuo038O
+	gLCswx3pQE1bxWP3A+dSHL8l0sRCZs6uE5SVVc4ji9beCoGCP1rEYIrGHuKhs2T1Q0t/
+	EieS0mkJoYHf6/JSHZ7Tee8vxbG+YZ+B7TE9s=
+Received: by 10.211.179.6 with SMTP id g6mr5193104ebp.32.1247423122572;
+	Sun, 12 Jul 2009 11:25:22 -0700 (PDT)
+Received: from ?91.202.192.102? ([91.202.192.102])
+	by mx.google.com with ESMTPS id 28sm4279912eyg.12.2009.07.12.11.25.20
+	(version=SSLv3 cipher=RC4-MD5); Sun, 12 Jul 2009 11:25:21 -0700 (PDT)
+From: Wojciech Pyczak <nissarin@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1340f8530907120725i419f6077s8c6663f667372795@mail.gmail.com>
+References: <1340f8530907120725i419f6077s8c6663f667372795@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 12 Jul 2009 20:25:29 +0200
+Message-Id: <1247423129.16321.3.camel@radscorpion>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.24.5 
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Grub2, ext3 boot/root on LVM on RAID 5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,37 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Jul 2009 14:50:34 -0000
+X-List-Received-Date: Sun, 12 Jul 2009 18:25:30 -0000
 
-Quoting Samuel Thibault <samuel.thibault@ens-lyon.org>:
+It doesn't work for me either, however it's works with LVM on RAID0/1
+(file system doesn't matter).
 
-> (sorry phcoder for the duplication)
->
-> Robert Millan, le Fri 10 Jul 2009 19:22:48 +0200, a =E9crit :
->> We've made some exceptions, but in general, we'd like to keep the GRUB
->> codebase made entirely of FSF-copyrighted code, or at least code we
->> have disclaimers for.
->>
->> OTOH, we don't want to discard valuable work that wasn't written  =20
->> specifically
->> for GRUB.  Perhaps Marco or Okuji will allow an exception for this case.
->
-> The thing is that it would be sad to re-implement these drivers, as
-> getting hardware to make sure they work is hard.
 
-One of the main advantages of Free Software is that it allows code =20
-sharing.  For a GNU project to reject accessibility code solely =20
-because it's copyrighted by others would be a very bad move from the =20
-PR perspective.  I can easily imagine stories badmouthing FSF and =20
-GPLv3 over the issue.  Someone or something hurting disabled people is =20
-the kind of story journalists like.
+Dnia 2009-07-12, nie o godzinie 16:25 +0200, Patrik Horník pisze:
+> Hello,
+> 
+> should booting from ext3 boot/root filesystem installed on LVM volume
+> work with Grub2? LVM is created on top of couple of RAID 5 arrays.
+> 
+> I've tested today's version of Grub2 from Debian testing and also
+> revision 2404 from SVN and it did not work. Both grub-probe and grub
+> on boot stop with error "unknown filesystem". Module ext2 is included
+> in core.img and ls command in grub rescue lists also LVM volume on
+> which the boot files and root filesystem resides. grub-probe detects
+> ext2 on native partitions, so I guess problem is in combination ext2 +
+> LVM + RAID 5...
+> 
+> Thanks.
+> 
+> Best regards,
+> 
+> Patrik Horník
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-It would still be legal for another entity to take the GRUB code and =20
-combine it with the accessibility code, but it would be an unnecessary =20
-fork.
-
---=20
-Regards,
-Pavel Roskin
 
 
