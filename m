@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPz85-0000zi-CX
-	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 09:30:09 -0400
+	id 1MPzIF-0007ZP-1o
+	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 09:40:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPz83-0000yv-B5
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:30:07 -0400
+	id 1MPzIC-0007V7-Q2
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:40:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPz7z-0000xH-Rs
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:30:07 -0400
-Received: from [199.232.76.173] (port=45860 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPz7z-0000xC-Nw
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:30:03 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:39164)
+	id 1MPzI8-0007NZ-30
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:40:36 -0400
+Received: from [199.232.76.173] (port=44860 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MPzI7-0007ND-TQ
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:40:31 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:5362)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MPz7z-0006yJ-AZ
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:30:03 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MPzI7-0000J0-BZ
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 09:40:31 -0400
 Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 12 Jul 2009 09:30:01 -0400
+	by c60.cesmail.net with ESMTP; 12 Jul 2009 09:40:30 -0400
 Received: from 209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com
 	(209-6-146-114.c3-0.bkl-ubr1.sbo-bkl.ma.cable.rcn.com [209.6.146.114])
 	by
 	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 12 Jul 2009
-	09:30:01 -0400
-Message-ID: <20090712093001.dtfy4tubwo08408s-cebfxv@webmail.spamcop.net>
-Date: Sun, 12 Jul 2009 09:30:01 -0400
+	09:40:29 -0400
+Message-ID: <20090712094029.zi59tpedog4sco8k-cebfxv@webmail.spamcop.net>
+Date: Sun, 12 Jul 2009 09:40:29 -0400
 From: Pavel Roskin <proski@gnu.org>
 To: grub-devel@gnu.org
-References: <15498-60872@sneakemail.com> <1247005027.3393.82.camel@mj>
-	<d7ead6de0907081609i24019d01p9aa6fa0a8f6b9004@mail.gmail.com>
-	<20090710171542.GC17114@thorin>
-In-Reply-To: <20090710171542.GC17114@thorin>
+References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
+	<20090704201846.GD27480@thorin>
+	<ca0f59980907042013r468ae1a6g668110fcf3f0c4e1@mail.gmail.com>
+	<20090707183933.GA14645@thorin> <1247033954.2895.9.camel@ct>
+	<20090710171145.GB17114@thorin> <4A57B252.7080805@earthlink.net>
+	<ca0f59980907102353n68fbad0fta5575b9a421ae4af@mail.gmail.com>
+In-Reply-To: <ca0f59980907102353n68fbad0fta5575b9a421ae4af@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset=ISO-8859-1;
@@ -39,7 +42,7 @@ Content-Transfer-Encoding: 7bit
 User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: boot.img Fix
+Subject: Re: Some ideas about new features of grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,23 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Jul 2009 13:30:07 -0000
+X-List-Received-Date: Sun, 12 Jul 2009 13:40:37 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+Quoting Bean <bean123ch@gmail.com>:
 
-> I agree GRUB should be very careful not to destroy potentially valuable
-> data.  However, that's not to say FAT install is important.  Typically
-> our install doesn't collide or interfere with any filesystem, it's only
-> a few corner cases that do, and IMO we should try to discourage those.
->
-> But of course, destroying someone's filesystem is not the right way to
-> discourage something :-)
+> IIRC, os-prober is a collection of shell script to detect os, but grub
+> already have them in util/grub.d. This method is based on linux, so
+> you need to enter linux in order to update the menu. On the other
+> hand, lua script generate the menu inside grub, there is no need to
+> enter any os.
 
-I think installing to the first (or any) sector of a filesystem not  
-known specifically to allow that should at least require --force.
+I imagine most distros would want tight control over what appears in  
+the menu.  Nobody would want their distro appear last in the list.  So  
+osdetect.lua is a great thing, but it's not for everyone.
 
-I'm fine with supporting fat32, I just want to use the opportunity to  
-fix some related issues.
+> Another problem is the drive number. It's impossible to decide bios
+> drive number from inside linux, so we can't insert the correct
+> drivemap command required to boot DOS/Windows from secondary drive.
+> This information must be gathered at boot time.
+
+It should be possible to find the partition using uuid or a unique  
+file.  drivemap accepts partitions as arguments (it did last time I  
+checked).
 
 -- 
 Regards,
