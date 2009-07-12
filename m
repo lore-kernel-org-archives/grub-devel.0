@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MPzrN-0005lP-AI
-	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 10:16:57 -0400
+	id 1MQ008-0000GE-DU
+	for mharc-grub-devel@gnu.org; Sun, 12 Jul 2009 10:26:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MPzrM-0005lC-1T
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:16:56 -0400
+	id 1MQ006-0000CA-9i
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MPzrG-0005ke-Ji
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:16:54 -0400
-Received: from [199.232.76.173] (port=60499 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MPzrG-0005kb-Er
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:16:50 -0400
-Received: from mail-vw0-f201.google.com ([209.85.212.201]:54674)
+	id 1MQ001-00005B-Pc
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:57 -0400
+Received: from [199.232.76.173] (port=41839 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQ001-000057-Jl
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:53 -0400
+Received: from mail-bw0-f213.google.com ([209.85.218.213]:63045)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1MPzrG-0004BS-74
-	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:16:50 -0400
-Received: by vwj39 with SMTP id 39so1483895vwj.14
-	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 07:16:49 -0700 (PDT)
+	(envelope-from <patrik.hornik@gmail.com>) id 1MQ001-0005Wm-A4
+	for grub-devel@gnu.org; Sun, 12 Jul 2009 10:25:53 -0400
+Received: by bwz9 with SMTP id 9so1962935bwz.42
+	for <grub-devel@gnu.org>; Sun, 12 Jul 2009 07:25:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=oaidm2t362MUeGPWG2uIPv5to1I+wf/YI8iRe7NITtw=;
-	b=d+54LXgSvv/I49wVPvv+r/N3CDqaHTkyxcT+8wrGK6V5KCPQCfdp9k+AaLUZua6fjY
-	RAO8ao4H8frAiWmbzJ/N7UoeaHaf3w15PsEOdsN6kFuD00k2dHH8nSYw3IuAdmNQEfbi
-	hlbzt81DY3jrUqQq3HSsNxMngEjVtx/M6twVQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:sender:reply-to:received:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=ETfRkkgjNARFA6/oIImZCeQeIptvtTOx2E0drrthz9yvTY2TKNVwJ+k6WnI5hZjj72
-	kBLnfP1uCrTVelnA4NrbOd12axNjxPft4YhB9gPIH8ZTqfQfo45U/9cz4TgVq4SBY7WE
-	Teh633w5TlhGJn7GNwCchK4ktCkJt3oP2Aeno=
+	bh=/pZnnCZfLezxsfklKOac6J7k6Pyo8FBPQanP3bI1+bY=;
+	b=oFG/8sbbb1a/bVPrHpI/115XZCNWc/FDhJ6w5BjMTUTrrrlfpIG/Fe0bXfpWKSiOn4
+	0dghWkkUx2aCsPIBIc+DTjMFvgiCfsZpfJUExFyQjbShpbfx/3OlKw0RMXkt11zVYL0Y
+	bGwfGwzoTERGMewUhe6a92Pn/k9ewUxXri3w4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:reply-to:date:x-google-sender-auth:message-id
+	:subject:from:to:content-type:content-transfer-encoding;
+	b=mV+nuTwRg43AZKpOHNNvgDuCZmJVUJ8rSoxkmiwj447aWxaER/17P645rT4i/jpY7R
+	P3PX5N34V7mzhuD16hZy77BYTLkQRjo65U8Ympan+OXMRk1JB6ibp9d7Ut7KQcaplH9/
+	PtmoNTnZXtkJNMUaF6wviZpekG3Weo4PfOeLQ=
 MIME-Version: 1.0
-Received: by 10.220.72.194 with SMTP id n2mr5615590vcj.36.1247408209361; Sun, 
-	12 Jul 2009 07:16:49 -0700 (PDT)
-Date: Sun, 12 Jul 2009 16:16:49 +0200
-Message-ID: <9b888b60907120716w40250999u7f5cda56ece7f178@mail.gmail.com>
-From: adrian15 adrian15 <adrian15sgd@gmail.com>
+Sender: patrik.hornik@gmail.com
+Received: by 10.223.108.74 with SMTP id e10mr1721365fap.35.1247408750867; Sun, 
+	12 Jul 2009 07:25:50 -0700 (PDT)
+Date: Sun, 12 Jul 2009 16:25:50 +0200
+X-Google-Sender-Auth: 0a1455a9537ff351
+Message-ID: <1340f8530907120725i419f6077s8c6663f667372795@mail.gmail.com>
+From: =?ISO-8859-1?Q?Patrik_Horn=EDk?= <patrik@dsl.sk>
 To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Are you going to Debconf9?
+Subject: Grub2, ext3 boot/root on LVM on RAID 5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,31 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Jul 2009 14:16:56 -0000
+X-List-Received-Date: Sun, 12 Jul 2009 14:25:58 -0000
 
-Hi,
+Hello,
 
-I am adrian15 from Super Grub Disk. I have been quite for a while.
-I was asking myself if some of you are going to Debconf.
+should booting from ext3 boot/root filesystem installed on LVM volume
+work with Grub2? LVM is created on top of couple of RAID 5 arrays.
 
-I won't mind meeting some of you and learning about grub2 (I am a bit
-outdated) and maybe try to code some lines.
+I've tested today's version of Grub2 from Debian testing and also
+revision 2404 from SVN and it did not work. Both grub-probe and grub
+on boot stop with error "unknown filesystem". Module ext2 is included
+in core.img and ls command in grub rescue lists also LVM volume on
+which the boot files and root filesystem resides. grub-probe detects
+ext2 on native partitions, so I guess problem is in combination ext2 +
+LVM + RAID 5...
 
-Or just meet someone like _x86, marco_g or nyu face to face.
+Thanks.
 
-http://debconf9.debconf.org/index.xhtml.en
+Best regards,
 
-Debian Conference is the annual Debian developers meeting, an event
-filled with coding parties, discussions and workshops - all of them
-highly technical in nature. It will be held in C=E1ceres, Extremadura,
-Spain, from July 23 to 30, 2009.
-
-Thank you.
-
-adrian15
---=20
-Support free software. Donate to Super Grub Disk. Apoya el software
-libre. Dona a Super Grub Disk.
-http://www.supergrubdisk.org/index.php?pid=3D10
+Patrik Horn=EDk
 
 
