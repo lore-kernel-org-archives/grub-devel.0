@@ -1,52 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQTK1-0002oC-J8
-	for mharc-grub-devel@gnu.org; Mon, 13 Jul 2009 17:44:29 -0400
+	id 1MQUos-0000YD-RV
+	for mharc-grub-devel@gnu.org; Mon, 13 Jul 2009 19:20:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQTJz-0002m9-8c
-	for grub-devel@gnu.org; Mon, 13 Jul 2009 17:44:27 -0400
+	id 1MQUoq-0000Y1-IU
+	for grub-devel@gnu.org; Mon, 13 Jul 2009 19:20:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQTJu-0002gt-NE
-	for grub-devel@gnu.org; Mon, 13 Jul 2009 17:44:26 -0400
-Received: from [199.232.76.173] (port=59362 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQTJu-0002gm-K9
-	for grub-devel@gnu.org; Mon, 13 Jul 2009 17:44:22 -0400
-Received: from mail-ew0-f217.google.com ([209.85.219.217]:56010)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MQTJu-00045D-7D
-	for grub-devel@gnu.org; Mon, 13 Jul 2009 17:44:22 -0400
-Received: by ewy17 with SMTP id 17so3111496ewy.42
-	for <grub-devel@gnu.org>; Mon, 13 Jul 2009 14:44:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ACbXYKJo99qI3lYa0n+NDPvmIldkyd/HEd1ySm8vZhI=;
-	b=c7mmY9as3yh0x1muz6LhH0DhvGLAhlCIwhf/DkQ5IQrFPpVmGe/FY/pZzP2CvMf8G0
-	BJtTxPx7yeKF5fKk/cdaoPNlX9KUFJesZ2p/bW6doGlesQ3NawvHQ+JUtobnF6QHYLgN
-	deoyq/lFbJVksPEewk8J0+W3Ho7wSCqtWW0hs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=CWynbak5ZfpXXqlLG/iDamZC6tvsBXI/gQ2/2iGJAdmxWXxXFXjiBTLiKeE4ZVMoaR
-	OGLBti3sYw7CiGt3jSlX0wcb3mq2fvyZU8XXk5I6pT57vvSlCtyWc4dRqc/xFyG0wV6v
-	jlhi+hXStN64S0IXK63cDGf/FYvUU0dpo09Xs=
-MIME-Version: 1.0
-Received: by 10.210.42.13 with SMTP id p13mr5634625ebp.8.1247521460277; Mon, 
-	13 Jul 2009 14:44:20 -0700 (PDT)
-In-Reply-To: <20090712105104.r3t0ipb5lw0g84o4-cebfxv@webmail.spamcop.net>
-References: <20090707135023.GS4727@const.eduroam-ext.univ-nantes.prive>
-	<20090710172248.GD17114@thorin>
-	<20090710174321.GB5471@const.bordeaux.inria.fr>
-	<20090710181346.GB7291@const.famille.thibault.fr>
-	<20090712105104.r3t0ipb5lw0g84o4-cebfxv@webmail.spamcop.net>
-Date: Mon, 13 Jul 2009 23:44:20 +0200
-Message-ID: <d7ead6de0907131444p5c0d9b7apf009631e4c33bc56@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MQUom-0000Xf-VO
+	for grub-devel@gnu.org; Mon, 13 Jul 2009 19:20:24 -0400
+Received: from [199.232.76.173] (port=49087 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQUom-0000Xc-OT
+	for grub-devel@gnu.org; Mon, 13 Jul 2009 19:20:20 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:17016)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MQUom-0002NI-7g
+	for grub-devel@gnu.org; Mon, 13 Jul 2009 19:20:20 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 13 Jul 2009 19:20:18 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 6953A34C6D
+	for <grub-devel@gnu.org>; Mon, 13 Jul 2009 19:29:34 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub & accessibility
+In-Reply-To: <ca0f59980907120644j615c71c4h5bbdedc9d377a83c@mail.gmail.com>
+References: <ca0f59980907120644j615c71c4h5bbdedc9d377a83c@mail.gmail.com>
+Content-Type: text/plain
+Date: Mon, 13 Jul 2009 19:20:16 -0400
+Message-Id: <1247527216.3865.9.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Support graphics output protocol in EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,64 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jul 2009 21:44:27 -0000
+X-List-Received-Date: Mon, 13 Jul 2009 23:20:25 -0000
 
-On Sun, Jul 12, 2009 at 4:51 PM, Pavel Roskin<proski@gnu.org> wrote:
-> Quoting Samuel Thibault <samuel.thibault@ens-lyon.org>:
->
->> (sorry phcoder for the duplication)
->>
->> Robert Millan, le Fri 10 Jul 2009 19:22:48 +0200, a =E9crit :
->>>
->>> We've made some exceptions, but in general, we'd like to keep the GRUB
->>> codebase made entirely of FSF-copyrighted code, or at least code we
->>> have disclaimers for.
->>>
->>> OTOH, we don't want to discard valuable work that wasn't written
->>> =A0specifically
->>> for GRUB. =A0Perhaps Marco or Okuji will allow an exception for this ca=
-se.
->>
->> The thing is that it would be sad to re-implement these drivers, as
->> getting hardware to make sure they work is hard.
->
-> One of the main advantages of Free Software is that it allows code sharin=
-g.
-> =A0For a GNU project to reject accessibility code solely because it's
-> copyrighted by others would be a very bad move from the PR perspective. =
-=A0I
-> can easily imagine stories badmouthing FSF and GPLv3 over the issue.
-> =A0Someone or something hurting disabled people is the kind of story
-> journalists like.
->
-I don't care what journalists talk. They are free to write anything.
-But I believe that not integrating accessibility just because the code
-can't be protected by FSF would be a collective egoism and would
-restrict the freedom of user. I believe the most sane decision here is
-to contact the corresponding authors for license and papers. In cases
-when we have license but not papers we could put drivers to separate
-directory.
-> It would still be legal for another entity to take the GRUB code and comb=
-ine
-> it with the accessibility code, but it would be an unnecessary fork.
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, 2009-07-12 at 21:44 +0800, Bean wrote:
+> Hi,
+> 
+> MacBooks 5.x supports the new graphics output protocol in UEFI, while
+> the older UGA draw protocol doesn't work anymore. This patch add
+> support for graphics output protocol so that linux loader can get
+> video information correctly.
 
+The patch looks good and doesn't introduce any compiler warnings.
 
+I wonder why it's only implemented for i386, but not for x86_64.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Regards,
+Pavel Roskin
 
 
