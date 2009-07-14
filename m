@@ -1,54 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQmWC-0001sE-Ls
-	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:20 -0400
+	id 1MQmWO-00024l-SS
+	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQmWA-0001s6-63
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:18 -0400
+	id 1MQmWM-00022K-Ka
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQmW5-0001qw-Rh
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:17 -0400
-Received: from [199.232.76.173] (port=53187 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQmW5-0001qt-L4
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:13 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:24608)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MQmW5-0007Ui-67
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:13 -0400
-Received: from mail-ew0-f217.google.com ([209.85.219.217])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MQmW4-0006zw-8k
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:12 -0400
-Received: by ewy17 with SMTP id 17so3852496ewy.42
-	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 11:14:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=H1fG0TSMacxA4JbSM6Vzs+l3/nsw0072q0HTn/BYL/s=;
-	b=q+VS6Og2YjFqUn2//hc/9bIwo8HIHJlrwrfsKr1Anjc3V4i4JiAgEmO1gD+tuhnYOT
-	+NC9Vtvt+GpYHtP+tL+g1Dw1nC8ORKL45TrPzMPtzK9aXqHb3OOYwm+dzXHh4VvxsxbA
-	H41NfnJxTBVyk0kVDiIFBFgdVTRdqiAHG4VuM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Somnu9C69xw8B8cpA18bPgH3ZNL3W5fh+I3WvweCNGrXLs29W5wCy5RmNnzWYBRmVi
-	4UNp3Ns3BNIvo79u/FUMIKkB79oU569JtluFaCHODxBAPc8njM19LuHGcdFQrPEs6HWC
-	bKk2S3hVqvRYfydTjlk5+q3X0SI8v4OFI8zqk=
+	id 1MQmWH-0001wY-2r
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:29 -0400
+Received: from [199.232.76.173] (port=53195 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQmWG-0001w7-Ga
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:24 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:37692)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1MQmWF-0007YB-1b
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:24 -0400
+Received: by bwz19 with SMTP id 19so1306957bwz.42
+	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 11:14:22 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.211.178.12 with SMTP id f12mr8137077ebp.31.1247595245418; Tue, 
-	14 Jul 2009 11:14:05 -0700 (PDT)
-In-Reply-To: <ca0f59980907120644j615c71c4h5bbdedc9d377a83c@mail.gmail.com>
-References: <ca0f59980907120644j615c71c4h5bbdedc9d377a83c@mail.gmail.com>
-Date: Tue, 14 Jul 2009 20:14:05 +0200
-Message-ID: <d7ead6de0907141114p6b01ef1fw719f86dc2f82aa10@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Received: by 10.239.147.18 with SMTP id y18mr595736hba.141.1247595261962; Tue, 
+	14 Jul 2009 11:14:21 -0700 (PDT)
+In-Reply-To: <d7ead6de0907141104p42579b3fuc65a5c0879ffc2f7@mail.gmail.com>
+References: <7fd3376f0907141044i6622b992x56251270a068d0a7@mail.gmail.com>
+	<d7ead6de0907141104p42579b3fuc65a5c0879ffc2f7@mail.gmail.com>
+Date: Tue, 14 Jul 2009 15:14:21 -0300
+Message-ID: <7fd3376f0907141114m64cc59c0i2cc4a02e4f385d74@mail.gmail.com>
+From: Gilberto Fenix <gilberto@sistemafenix.com.br>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Support graphics output protocol in EFI
+Content-Type: multipart/alternative; boundary=001485f99c3069aae8046eae6841
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Grub change direcional KEYS F9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,38 +41,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jul 2009 18:14:18 -0000
+X-List-Received-Date: Tue, 14 Jul 2009 18:14:31 -0000
 
-On Sun, Jul 12, 2009 at 3:44 PM, Bean<bean123ch@gmail.com> wrote:
-> Hi,
+--001485f99c3069aae8046eae6841
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+ok. So How I can make this in grub2?
+
+2009/7/14 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+
+> On Tue, Jul 14, 2009 at 7:44 PM, Gilberto
+> Fenix<gilberto@sistemafenix.com.br> wrote:
+> > Hi, People Anybody, know how I can put one key to entry automatic in grub
+> > option, for example if I push F9 in my keyboard automatic the grub will
+> > execute teste in file menu.lst.
+> This list is for grub2 and developement exclusively nothing about
+> grub-legacy is accepted. Neither are support requests
+> > See bellow.
+> >
+> > # menu.lst - See: grub(8), info grub, update-grub(8)
+> > #            grub-install(8), grub-floppy(8),
+> > #            grub-md5-crypt, /usr/share/doc/grub
+> > #            and /usr/share/doc/grub-legacy-doc/.
+> >
+> > timeout        5
+> >
+> >
+> > title        Debian GNU/Linux, kernel 2.6.26-2-686
+> > root        (hd0,1)
+> > kernel        /boot/vmlinuz-2.6.26-2-686 root=/dev/sda2 ro quiet
+> > initrd        /boot/initrd.img-2.6.26-2-686
+> >
+> > ## DO NOT UNCOMMENT THEM, Just edit them to your needs
+> >
+> >
+> > title        Teste
+> > root        (hd0,1)
+> > kernel        /boot/vmlinuz-2.6.26-1-686-bigmem root=/dev/sda2 ro
+> > initrd        /boot/initrd-2.6.26-1-686-bigmem
+> >
+> > ### END DEBIAN AUTOMAGIC KERNELS LIST
+> >
+> > I need push F9 and execute Title Teste
+> >
+> > What I do this?
+> >
+> > Thanks
+> >
+> > Regards
+> >
+> > Gilberto
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
 >
-> MacBooks 5.x supports the new graphics output protocol in UEFI, while
-> the older UGA draw protocol doesn't work anymore. This patch add
-> support for graphics output protocol so that linux loader can get
-> video information correctly.
-This patch duplicates some functionality from vga.mod (some
-framebuffer code). Could you perhaps transform GOP into backend for
-fb.mod. You can find my current WIP in gfxsplit+sdl+collin branch in
-my git. I'll split and improve (add a function get_fbinfo_an_fini) my
-gfxsplit patch from this branch tomorrow unless I'll still be too
-tired for it.
+>
 >
 > --
-> Bean
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
+
+--001485f99c3069aae8046eae6841
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+ok. So How I can make this in grub2?<br><br><div class=3D"gmail_quote">2009=
+/7/14 Vladimir &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=
+=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span><br><blockquo=
+te class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204)=
+; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<div class=3D"im">On Tue, Jul 14, 2009 at 7:44 PM, Gilberto<br>
+Fenix&lt;<a href=3D"mailto:gilberto@sistemafenix.com.br">gilberto@sistemafe=
+nix.com.br</a>&gt; wrote:<br>
+&gt; Hi, People Anybody, know how I can put one key to entry automatic in g=
+rub<br>
+&gt; option, for example if I push F9 in my keyboard automatic the grub wil=
+l<br>
+&gt; execute teste in file menu.lst.<br>
+</div>This list is for grub2 and developement exclusively nothing about<br>
+grub-legacy is accepted. Neither are support requests<br>
+<div class=3D"im">&gt; See bellow.<br>
+&gt;<br>
+&gt; # menu.lst - See: grub(8), info grub, update-grub(8)<br>
+&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-install(8), grub-floppy(8),<br=
 >
+&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-md5-crypt, /usr/share/doc/grub=
+<br>
+&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 and /usr/share/doc/grub-legacy-doc/=
+.<br>
+&gt;<br>
+&gt; timeout=A0=A0=A0 =A0=A0=A0 5<br>
+&gt;<br>
+&gt;<br>
+&gt; title=A0=A0=A0 =A0=A0=A0 Debian GNU/Linux, kernel 2.6.26-2-686<br>
+&gt; root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>
+&gt; kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-2.6.26-2-686 root=3D/dev/sda2 =
+ro quiet<br>
+&gt; initrd=A0=A0=A0 =A0=A0=A0 /boot/initrd.img-2.6.26-2-686<br>
+&gt;<br>
+&gt; ## DO NOT UNCOMMENT THEM, Just edit them to your needs<br>
+&gt;<br>
+&gt;<br>
+&gt; title=A0=A0=A0 =A0=A0=A0 Teste<br>
+&gt; root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>
+&gt; kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-2.6.26-1-686-bigmem root=3D/de=
+v/sda2 ro<br>
+&gt; initrd=A0=A0=A0 =A0=A0=A0 /boot/initrd-2.6.26-1-686-bigmem<br>
+&gt;<br>
+&gt; ### END DEBIAN AUTOMAGIC KERNELS LIST<br>
+&gt;<br>
+&gt; I need push F9 and execute Title Teste<br>
+&gt;<br>
+&gt; What I do this?<br>
+&gt;<br>
+&gt; Thanks<br>
+&gt;<br>
+&gt; Regards<br>
+&gt;<br>
+&gt; Gilberto<br>
+&gt;<br>
+</div>&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D=
+"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+&gt;<br>
+&gt;<br>
+<br>
+<br>
+<br>
+--<br>
+Regards<br>
+Vladimir &#39;phcoder&#39; Serbinenko<br>
+<br>
+Personal git repository: <a href=3D"http://repo.or.cz/w/grub2/phcoder.git" =
+target=3D"_blank">http://repo.or.cz/w/grub2/phcoder.git</a><br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br>
 
-
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+--001485f99c3069aae8046eae6841--
 
 
