@@ -1,34 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQmWO-00024l-SS
-	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:32 -0400
+	id 1MQmZY-0004Aq-DE
+	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 14:17:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQmWM-00022K-Ka
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:30 -0400
+	id 1MQmZX-000496-9G
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:17:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQmWH-0001wY-2r
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:29 -0400
-Received: from [199.232.76.173] (port=53195 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQmWG-0001w7-Ga
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:24 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:37692)
+	id 1MQmZS-000415-Gz
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:17:46 -0400
+Received: from [199.232.76.173] (port=48734 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQmZS-00040l-5j
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:17:42 -0400
+Received: from wa-out-1112.google.com ([209.85.146.180]:3885)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1MQmWF-0007YB-1b
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:14:24 -0400
-Received: by bwz19 with SMTP id 19so1306957bwz.42
-	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 11:14:22 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MQmZR-0000AN-CT
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 14:17:41 -0400
+Received: by wa-out-1112.google.com with SMTP id n7so543802wag.26
+	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 11:17:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=z01AlfvfsN1MtjyqQMu4uJzX6zKhAEuhkVIZ5h5mRdo=;
+	b=EAcS/NXOsqWh/Q+zYdk4ThWF8SEd0qIBR5OstYKYXoa0rXCldautO5IvdgO16OuFM1
+	oJFKYtF1zB/Kco+tiKja0jGDc92FJvjbhDDXfkCHalE6L/MIgXXNmb7OnCM6+ajDIg9L
+	BFZZ5aWV1GKhekASzXP0CbUKvwzUP9sf5Iu84=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=piVUcuVTfKgPanxw/yUbQ92UOBv0Bfcga5DBXjfwLdAa3lCL/5IcqXINcXekgiKCEM
+	5IJCDTv6yfWv0A4XkapcM3NDRLGiKUmbMW598oZFmtzbiG1+x2iA8IIeu+KDaf0SYlaS
+	CAw0h5IQkYlhPpR2wLrtf08kqRDb62Vl856Q0=
 MIME-Version: 1.0
-Received: by 10.239.147.18 with SMTP id y18mr595736hba.141.1247595261962; Tue, 
-	14 Jul 2009 11:14:21 -0700 (PDT)
-In-Reply-To: <d7ead6de0907141104p42579b3fuc65a5c0879ffc2f7@mail.gmail.com>
-References: <7fd3376f0907141044i6622b992x56251270a068d0a7@mail.gmail.com>
-	<d7ead6de0907141104p42579b3fuc65a5c0879ffc2f7@mail.gmail.com>
-Date: Tue, 14 Jul 2009 15:14:21 -0300
-Message-ID: <7fd3376f0907141114m64cc59c0i2cc4a02e4f385d74@mail.gmail.com>
-From: Gilberto Fenix <gilberto@sistemafenix.com.br>
+Received: by 10.114.58.8 with SMTP id g8mr10077330waa.19.1247595459790; Tue, 
+	14 Jul 2009 11:17:39 -0700 (PDT)
+In-Reply-To: <1247594966.26209.1.camel@mj>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<20090714175752.GC10523@thorin> <1247594966.26209.1.camel@mj>
+Date: Wed, 15 Jul 2009 02:17:39 +0800
+Message-ID: <ca0f59980907141117s55a4ba09v1776f34163387e4d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001485f99c3069aae8046eae6841
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub change direcional KEYS F9
+Subject: Re: please stop this
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,164 +56,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jul 2009 18:14:31 -0000
+X-List-Received-Date: Tue, 14 Jul 2009 18:17:47 -0000
 
---001485f99c3069aae8046eae6841
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Wed, Jul 15, 2009 at 2:09 AM, Pavel Roskin<proski@gnu.org> wrote:
+> On Tue, 2009-07-14 at 19:57 +0200, Robert Millan wrote:
+>
+>> I agree that we have a problem due to lack of leadership, but this is no=
+t
+>> acceptable. =A0Marco is busy right now (traveling), so please put this o=
+n hold
+>> untill he's back, then we can discuss it.
+>
+> I agree that we should not rush with such changes. =A0However, publishing
+> patches for discussion and testing is a good thing and should not be
+> discouraged.
 
-ok. So How I can make this in grub2?
+Hi,
 
-2009/7/14 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Yeah, I don't mean to push it. In fact, I've created a git repository
+for my temporary work
 
-> On Tue, Jul 14, 2009 at 7:44 PM, Gilberto
-> Fenix<gilberto@sistemafenix.com.br> wrote:
-> > Hi, People Anybody, know how I can put one key to entry automatic in grub
-> > option, for example if I push F9 in my keyboard automatic the grub will
-> > execute teste in file menu.lst.
-> This list is for grub2 and developement exclusively nothing about
-> grub-legacy is accepted. Neither are support requests
-> > See bellow.
-> >
-> > # menu.lst - See: grub(8), info grub, update-grub(8)
-> > #            grub-install(8), grub-floppy(8),
-> > #            grub-md5-crypt, /usr/share/doc/grub
-> > #            and /usr/share/doc/grub-legacy-doc/.
-> >
-> > timeout        5
-> >
-> >
-> > title        Debian GNU/Linux, kernel 2.6.26-2-686
-> > root        (hd0,1)
-> > kernel        /boot/vmlinuz-2.6.26-2-686 root=/dev/sda2 ro quiet
-> > initrd        /boot/initrd.img-2.6.26-2-686
-> >
-> > ## DO NOT UNCOMMENT THEM, Just edit them to your needs
-> >
-> >
-> > title        Teste
-> > root        (hd0,1)
-> > kernel        /boot/vmlinuz-2.6.26-1-686-bigmem root=/dev/sda2 ro
-> > initrd        /boot/initrd-2.6.26-1-686-bigmem
-> >
-> > ### END DEBIAN AUTOMAGIC KERNELS LIST
-> >
-> > I need push F9 and execute Title Teste
-> >
-> > What I do this?
-> >
-> > Thanks
-> >
-> > Regards
-> >
-> > Gilberto
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> >
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+http://repo.or.cz/w/grub2/bean.git
 
---001485f99c3069aae8046eae6841
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+The new object format and library support would be committed there in
+case someone is interested.
 
-ok. So How I can make this in grub2?<br><br><div class=3D"gmail_quote">2009=
-/7/14 Vladimir &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span><br><blockquo=
-te class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204)=
-; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<div class=3D"im">On Tue, Jul 14, 2009 at 7:44 PM, Gilberto<br>
-Fenix&lt;<a href=3D"mailto:gilberto@sistemafenix.com.br">gilberto@sistemafe=
-nix.com.br</a>&gt; wrote:<br>
-&gt; Hi, People Anybody, know how I can put one key to entry automatic in g=
-rub<br>
-&gt; option, for example if I push F9 in my keyboard automatic the grub wil=
-l<br>
-&gt; execute teste in file menu.lst.<br>
-</div>This list is for grub2 and developement exclusively nothing about<br>
-grub-legacy is accepted. Neither are support requests<br>
-<div class=3D"im">&gt; See bellow.<br>
-&gt;<br>
-&gt; # menu.lst - See: grub(8), info grub, update-grub(8)<br>
-&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-install(8), grub-floppy(8),<br=
->
-&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-md5-crypt, /usr/share/doc/grub=
-<br>
-&gt; #=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 and /usr/share/doc/grub-legacy-doc/=
-.<br>
-&gt;<br>
-&gt; timeout=A0=A0=A0 =A0=A0=A0 5<br>
-&gt;<br>
-&gt;<br>
-&gt; title=A0=A0=A0 =A0=A0=A0 Debian GNU/Linux, kernel 2.6.26-2-686<br>
-&gt; root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>
-&gt; kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-2.6.26-2-686 root=3D/dev/sda2 =
-ro quiet<br>
-&gt; initrd=A0=A0=A0 =A0=A0=A0 /boot/initrd.img-2.6.26-2-686<br>
-&gt;<br>
-&gt; ## DO NOT UNCOMMENT THEM, Just edit them to your needs<br>
-&gt;<br>
-&gt;<br>
-&gt; title=A0=A0=A0 =A0=A0=A0 Teste<br>
-&gt; root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>
-&gt; kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-2.6.26-1-686-bigmem root=3D/de=
-v/sda2 ro<br>
-&gt; initrd=A0=A0=A0 =A0=A0=A0 /boot/initrd-2.6.26-1-686-bigmem<br>
-&gt;<br>
-&gt; ### END DEBIAN AUTOMAGIC KERNELS LIST<br>
-&gt;<br>
-&gt; I need push F9 and execute Title Teste<br>
-&gt;<br>
-&gt; What I do this?<br>
-&gt;<br>
-&gt; Thanks<br>
-&gt;<br>
-&gt; Regards<br>
-&gt;<br>
-&gt; Gilberto<br>
-&gt;<br>
-</div>&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D=
-"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-&gt;<br>
-<br>
-<br>
-<br>
---<br>
-Regards<br>
-Vladimir &#39;phcoder&#39; Serbinenko<br>
-<br>
-Personal git repository: <a href=3D"http://repo.or.cz/w/grub2/phcoder.git" =
-target=3D"_blank">http://repo.or.cz/w/grub2/phcoder.git</a><br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br>
-
---001485f99c3069aae8046eae6841--
+--=20
+Bean
 
 
