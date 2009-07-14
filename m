@@ -1,31 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQm3B-0005XR-JH
-	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 13:44:21 -0400
+	id 1MQmGU-0000Yp-9r
+	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 13:58:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQm39-0005XE-Bh
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:44:19 -0400
+	id 1MQmGS-0000YW-DU
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:58:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQm35-0005Wh-W6
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:44:19 -0400
-Received: from [199.232.76.173] (port=35101 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQm35-0005We-Q2
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:44:15 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:60060)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1MQm35-0005Xq-9W
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:44:15 -0400
-Received: by bwz19 with SMTP id 19so1287695bwz.42
-	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 10:44:13 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.239.137.69 with SMTP id k5mr516189hbk.111.1247593452919; Tue, 
-	14 Jul 2009 10:44:12 -0700 (PDT)
-Date: Tue, 14 Jul 2009 14:44:12 -0300
-Message-ID: <7fd3376f0907141044i6622b992x56251270a068d0a7@mail.gmail.com>
-From: Gilberto Fenix <gilberto@sistemafenix.com.br>
+	id 1MQmGM-0000Xg-PK
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:58:03 -0400
+Received: from [199.232.76.173] (port=39725 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQmGM-0000Xb-Gp
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:57:58 -0400
+Received: from aybabtu.com ([69.60.117.155]:59877)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MQmGM-0002Yt-0J
+	for grub-devel@gnu.org; Tue, 14 Jul 2009 13:57:58 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MQlBG-0000az-K0; Tue, 14 Jul 2009 18:48:39 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MQmGG-0002ll-JQ; Tue, 14 Jul 2009 19:57:52 +0200
+Date: Tue, 14 Jul 2009 19:57:52 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001485f4241295de57046eadfcaa
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub change direcional KEYS F9
+Message-ID: <20090714175752.GC10523@thorin>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Cc: Bean <bean123ch@gmail.com>, "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: please stop this
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,73 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jul 2009 17:44:19 -0000
+X-List-Received-Date: Tue, 14 Jul 2009 17:58:05 -0000
 
---001485f4241295de57046eadfcaa
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Tue, Jul 14, 2009 at 11:49:37PM +0800, Bean wrote:
+> Hi,
+> 
+> This patch implement a new object format, the advantages are:
 
-Hi, People Anybody, know how I can put one key to entry automatic in grub
-option, for example if I push F9 in my keyboard automatic the grub will
-execute teste in file menu.lst.
-See bellow.
+Hi Bean,
 
-# menu.lst - See: grub(8), info grub, update-grub(8)
-#            grub-install(8), grub-floppy(8),
-#            grub-md5-crypt, /usr/share/doc/grub
-#            and /usr/share/doc/grub-legacy-doc/.
+Last time this was discussed [1], there was no consensus that we should switch
+to a new object format.  Furthermore, Marco had some objections:
 
-timeout        5
+  http://lists.gnu.org/archive/html/grub-devel/2009-07/msg00101.html
 
+and I'm growing increasingly worried about this tendency.  Just about every
+week we have to discuss a proposal that significantly affects core
+functionality, which may later be implemented and sent as a patch no matter
+what we have discussed, and if left unattended, merged in SVN, and afterwards
+we and our users have and additional burden of finding new bugs and fixing
+them.
 
-title        Debian GNU/Linux, kernel 2.6.26-2-686
-root        (hd0,1)
-kernel        /boot/vmlinuz-2.6.26-2-686 root=/dev/sda2 ro quiet
-initrd        /boot/initrd.img-2.6.26-2-686
+I agree that we have a problem due to lack of leadership, but this is not
+acceptable.  Marco is busy right now (traveling), so please put this on hold
+untill he's back, then we can discuss it.
 
-## DO NOT UNCOMMENT THEM, Just edit them to your needs
+Don't take me wrong, Bean I really appreciate your contribution to GRUB, but
+you see it as an experimentation ground, and GRUB is not a research project.
+PUPA was, but GRUB aims to be a stable bootloader.
 
+[1] http://lists.gnu.org/archive/html/grub-devel/2009-07/msg00098.html
 
-title        Teste
-root        (hd0,1)
-kernel        /boot/vmlinuz-2.6.26-1-686-bigmem root=/dev/sda2 ro
-initrd        /boot/initrd-2.6.26-1-686-bigmem
+-- 
+Robert Millan
 
-### END DEBIAN AUTOMAGIC KERNELS LIST
-
-I need push F9 and execute Title Teste
-
-What I do this?
-
-Thanks
-
-Regards
-
-Gilberto
-
---001485f4241295de57046eadfcaa
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hi, People Anybody, know how I can put one key to entry automatic in grub o=
-ption, for example if I push F9 in my keyboard automatic the grub will exec=
-ute teste in file menu.lst.<br>See bellow.<br><br># menu.lst - See: grub(8)=
-, info grub, update-grub(8)<br>
-#=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-install(8), grub-floppy(8),<br>#=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub-md5-crypt, /usr/share/doc/grub<br>#=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 and /usr/share/doc/grub-legacy-doc/.<br><br>=
-timeout=A0=A0=A0 =A0=A0=A0 5<br><br><br>title=A0=A0=A0 =A0=A0=A0 Debian GNU=
-/Linux, kernel 2.6.26-2-686<br>
-root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-=
-2.6.26-2-686 root=3D/dev/sda2 ro quiet<br>initrd=A0=A0=A0 =A0=A0=A0 /boot/i=
-nitrd.img-2.6.26-2-686<br><br>## DO NOT UNCOMMENT THEM, Just edit them to y=
-our needs<br><br><br>title=A0=A0=A0 =A0=A0=A0 Teste<br>
-root=A0=A0=A0 =A0=A0=A0 (hd0,1)<br>kernel=A0=A0=A0 =A0=A0=A0 /boot/vmlinuz-=
-2.6.26-1-686-bigmem root=3D/dev/sda2 ro <br>initrd=A0=A0=A0 =A0=A0=A0 /boot=
-/initrd-2.6.26-1-686-bigmem<br><br>### END DEBIAN AUTOMAGIC KERNELS LIST<br=
-><br>I need push F9 and execute Title Teste<br>
-<br>What I do this? <br><br>Thanks<br><br>Regards<br><br>Gilberto<br>
-
---001485f4241295de57046eadfcaa--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
