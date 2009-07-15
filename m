@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MQsrp-0002xx-VJ
-	for mharc-grub-devel@gnu.org; Tue, 14 Jul 2009 21:01:06 -0400
+	id 1MQz3w-0000ms-QI
+	for mharc-grub-devel@gnu.org; Wed, 15 Jul 2009 03:38:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MQsro-0002v9-1q
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 21:01:04 -0400
+	id 1MQz3t-0000li-Mq
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 03:37:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MQsrj-0002nw-E1
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 21:01:03 -0400
-Received: from [199.232.76.173] (port=50023 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MQsri-0002nk-Vu
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 21:00:59 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:63153)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MQsri-00051N-Az
-	for grub-devel@gnu.org; Tue, 14 Jul 2009 21:00:58 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 14 Jul 2009 21:00:57 -0400
-Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id E586E34C6D
-	for <grub-devel@gnu.org>; Tue, 14 Jul 2009 21:10:21 -0400 (EDT)
-To: grub-devel@gnu.org
-From: Pavel Roskin <proski@gnu.org>
-Date: Tue, 14 Jul 2009 21:00:55 -0400
-Message-ID: <20090715010055.17865.4764.stgit@mj.roinet.com>
-In-Reply-To: <20090715010017.17865.58915.stgit@mj.roinet.com>
-References: <20090715010017.17865.58915.stgit@mj.roinet.com>
-User-Agent: StGit/0.15-rc1-4-g4ce8
+	id 1MQz3o-0000jD-WA
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 03:37:57 -0400
+Received: from [199.232.76.173] (port=55471 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MQz3o-0000j7-Rd
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 03:37:52 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:7406)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <blusseau@zetam.org>) id 1MQz3o-0006L9-Bx
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 03:37:52 -0400
+Received: from smtpout01s1.x-echo.com ([193.252.149.37])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <blusseau@zetam.org>) id 1MQz3f-0001YB-KP
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 03:37:43 -0400
+Message-ID: <4A5D870D.5040703@zetam.org>
+Date: Wed, 15 Jul 2009 09:36:45 +0200
+From: Yves Blusseau <blusseau@zetam.org>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH 7/7] RFC: Use correct addresses, eliminate manual relocations
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4A55AE37.1060605@zetam.org>
+	<20090710173647.GH17114@thorin>	<8330AAA8-F56B-43FF-A11B-C75952FB67B3@zetam.org>	<20090712092107.ausjawz604ksgkcg-cebfxv@webmail.spamcop.net>	<20090714173706.GB10523@thorin>
+	<1247597744.25012.1.camel@mj>
+In-Reply-To: <1247597744.25012.1.camel@mj>
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
+	micalg=sha1; boundary="------------ms080509030404040808060902"
+X-AV-Checked: ClamAV using ClamSMTP
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] unused constants in i386/boot.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,164 +47,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Jul 2009 01:01:04 -0000
+X-List-Received-Date: Wed, 15 Jul 2009 07:37:58 -0000
 
-ChangeLog:
+This is a cryptographically signed message in MIME format.
 
-	* boot/i386/pc/boot.S: Declare 0x0-0x7c00 as a discardable .bss
-	segment.  Eliminate ABS, rely on the assembler knowing correct
-	addresses.  Eliminate .bss segment for the kernel, use direct
-	jump to the kernel address.
----
- boot/i386/pc/boot.S |   72 +++++++++------------------------------------------
- 1 files changed, 12 insertions(+), 60 deletions(-)
+--------------ms080509030404040808060902
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-diff --git a/boot/i386/pc/boot.S b/boot/i386/pc/boot.S
-index e3f5228..0002773 100644
---- a/boot/i386/pc/boot.S
-+++ b/boot/i386/pc/boot.S
-@@ -24,20 +24,13 @@
-  *  defines for the code go here
-  */
- 
--	/* Absolute addresses
--	   This makes the assembler generate the address without support
--	   from the linker. (ELF can't relocate 16-bit addresses!) */
--#define ABS(x) (x-_start+0x7c00)
--
- 	/* Print message string */
--#ifdef APPLE_CC
--#define MSG(x)	x ## _abs = ABS(x); movw $x ## _abs, %si; call message
--#else
--#define MSG(x)	movw $ABS(x), %si; call message
--#endif
-+#define MSG(x)	movw $x, %si; call message
- 
- 	.file	"boot.S"
- 
-+	.bss
-+	. = 0x7c00
- 	.text
- 
- 	/* Tell GAS to generate 16-bit instructions so that this code works
-@@ -126,12 +119,7 @@ boot_drive_check:
- 	 * ljmp to the next instruction because some bogus BIOSes
- 	 * jump to 07C0:0000 instead of 0000:7C00.
- 	 */
--#ifdef APPLE_CC
--	real_start_abs = ABS(real_start)
--	ljmp	$0, $(real_start_abs)
--#else
--	ljmp	$0, $ABS(real_start)
--#endif
-+	ljmp	$0, $real_start
- 
- real_start:
- 
-@@ -148,12 +136,7 @@ real_start:
- 	/*
- 	 *  Check if we have a forced disk reference here
- 	 */
--#ifdef APPLE_CC
--	boot_drive_abs = ABS (boot_drive)
--	movb    boot_drive_abs, %al
--#else
--	movb   ABS(boot_drive), %al
--#endif
-+	movb	boot_drive, %al
- 	cmpb	$0xff, %al
- 	je	1f
- 	movb	%al, %dl
-@@ -165,12 +148,7 @@ real_start:
- 	MSG(notification_string)
- 
- 	/* set %si to the disk address packet */
--#ifdef APPLE_CC
--	disk_address_packet_abs = ABS (disk_address_packet)
--	movw	$disk_address_packet_abs, %si
--#else
--	movw	$ABS(disk_address_packet), %si
--#endif
-+	movw	$disk_address_packet, %si
- 
- 	/* do not probe LBA if the drive is a floppy */
- 	testb	$GRUB_BOOT_MACHINE_BIOS_HD_FLAG, %dl
-@@ -211,18 +189,10 @@ lba_mode:
- 	movw	$0x0010, (%si)
- 
- 	/* the absolute address */
--#ifdef APPLE_CC
--	kernel_sector_abs = ABS (kernel_sector)
--	movl	(kernel_sector_abs), %ebx
--	movl	%ebx, 8(%si)
--	movl	(kernel_sector_abs + 4), %ebx
--	movl	%ebx, 12(%si)
--#else
--	movl	ABS(kernel_sector), %ebx
-+	movl	kernel_sector, %ebx
- 	movl	%ebx, 8(%si)
--	movl	ABS(kernel_sector + 4), %ebx
-+	movl	kernel_sector + 4, %ebx
- 	movl	%ebx, 12(%si)
--#endif
- 
- 	/* the segment of buffer address */
- 	movw	$GRUB_BOOT_MACHINE_BUFFER_SEG, 6(%si)
-@@ -289,22 +259,13 @@ final_init:
- 
- setup_sectors:
- 	/* load logical sector start (top half) */
--#ifdef APPLE_CC
--	kernel_sector_abs = ABS (kernel_sector)
--	movl	(kernel_sector_abs + 4), %eax
--#else
--	movl	ABS(kernel_sector + 4), %eax
--#endif
-+	movl	kernel_sector + 4, %eax
- 
- 	orl	%eax, %eax
- 	jnz	geometry_error
- 
- 	/* load logical sector start (bottom half) */
--#ifdef APPLE_CC
--	movl	(kernel_sector_abs), %eax
--#else
--	movl	ABS(kernel_sector), %eax
--#endif
-+	movl	kernel_sector, %eax
- 
- 	/* zero %edx */
- 	xorl	%edx, %edx
-@@ -389,7 +350,7 @@ copy_buffer:
- 	popa
- 
- 	/* boot kernel */
--	jmp	kernel_entry
-+	jmp	GRUB_BOOT_MACHINE_KERNEL_ADDR
- 
- /* END OF MAIN LOOP */
- 
-@@ -475,12 +436,7 @@ floppy_probe:
-  *  Perform floppy probe.
-  */
- 
--#ifdef APPLE_CC
--	probe_values_abs = ABS (probe_values)
--	movw	$(probe_values_abs-1), %si
--#else
--	movw	$ABS(probe_values-1), %si
--#endif
-+	movw	$probe_values - 1, %si
- 
- probe_loop:
- 	/* reset floppy controller INT 13h AH=0 */
-@@ -524,7 +480,3 @@ fd_probe_error_string:	.asciz "Floppy"
- 
- /* the last 2 bytes in the sector 0 contain the signature */
- 	.word	GRUB_BOOT_MACHINE_SIGNATURE
--
--	.bss
--	. = . + 0x200
--kernel_entry:
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+</head>
+<body bgcolor="#ffffff" text="#000000">
+Pavel Roskin a &eacute;crit&nbsp;:
+<blockquote cite="mid:1247597744.25012.1.camel@mj" type="cite">
+  <pre wrap="">On Tue, 2009-07-14 at 19:37 +0200, Robert Millan wrote:
+  </pre>
+  <blockquote type="cite">
+    <pre wrap="">On Sun, Jul 12, 2009 at 09:21:07AM -0400, Pavel Roskin wrote:
+    </pre>
+    <blockquote type="cite">
+      <pre wrap="">Quoting Yves Blusseau <a class="moz-txt-link-rfc2396E" href="mailto:blusseau@zetam.org">&lt;blusseau@zetam.org&gt;</a>:
+
+      </pre>
+      <blockquote type="cite">
+        <blockquote type="cite">
+          <pre wrap="">As long as boot/i386/pc/boot.S has the variables whose offset these macros
+are describing, I think it's fine to keep them.
+          </pre>
+        </blockquote>
+      </blockquote>
+      <pre wrap="">I'd rather not keep the macros that are not used outside boot.S.  They  
+give a wrong impression that somebody somewhere needs to know that  
+offset.
+      </pre>
+    </blockquote>
+    <pre wrap="">Ok, let's remove them.  I don't feel strongly about it.
+    </pre>
+  </blockquote>
+  <pre wrap=""><!---->
+I'm working on a patch series that would remove unnecessary stuff and
+widen the BPB.
+  </pre>
+</blockquote>
+Cool, i have planed to do it but if you do the job it'll be great !<br>
+</body>
+</html>
+
+--------------ms080509030404040808060902
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
+AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
+BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
+I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
+DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
+CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
+eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
+xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
+LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
+d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
+o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
+bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
+LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
+1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
+z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
+hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
+dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
+MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
+ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
+BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
+09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
+50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
+hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
+G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
+d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
+AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
+hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
+xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
+IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
+KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
+BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
+H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
+b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
+d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
+MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
+dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
+gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
+AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
+u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
+AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
+b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
+AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
+f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
+lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
+/11fZU8xggNkMIIDYAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
+c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
+SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBwzAYBgkqhkiG9w0B
+CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA3MTUwNzM2NDVaMCMGCSqGSIb3
+DQEJBDEWBBThAkA+9iTmvUi1SIKZ7c0zhkvk0zBSBgkqhkiG9w0BCQ8xRTBDMAoGCCqGSIb3
+DQMHMA4GCCqGSIb3DQMCAgIAgDANBggqhkiG9w0DAgIBQDAHBgUrDgMCBzANBggqhkiG9w0D
+AgIBKDCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3Rl
+IENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVt
+YWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAILMXigdjBi
+MQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEs
+MCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
+TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAH3Wf6v5UD8OpNLiTwPKpJlHfXNQ/DAGSXH08
+/yH2OFZN6qvL98td2oCfAkqTTI/f7p+N+GEmoaH3NQ4FSfLl0+FK58gb1WvPSXbH9XcQtFU+
+5Nws3LG3NcEW7TEtSPw9uzHEalTDhnbbWIbebkedRzVvHZU0DmRnPQoBifRpbV6p22Mkat4Z
+EB11nx+tSDHaVpbB0R5m3tSjn39+tCAOTJSR6Vbt1M2pOmz0BMoPZw1YlamBapDFqko3G6vQ
+M3RxPOBSttclOe7l1qJChQceV1jK4ut75s+3X63jNB1vrYV+Mfs9TQXSiC8ynXpxJR+GFJJ6
+Q2JTkiEfhBC9al3bLgAAAAAAAA==
+--------------ms080509030404040808060902--
 
 
