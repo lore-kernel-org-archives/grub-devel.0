@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MR8ZD-00023a-Pu
-	for mharc-grub-devel@gnu.org; Wed, 15 Jul 2009 13:46:55 -0400
+	id 1MRBSP-0006bu-AK
+	for mharc-grub-devel@gnu.org; Wed, 15 Jul 2009 16:52:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MR8ZB-00022d-Gb
-	for grub-devel@gnu.org; Wed, 15 Jul 2009 13:46:53 -0400
+	id 1MRBSN-0006bc-Pp
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 16:52:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MR8Z6-00021H-5a
-	for grub-devel@gnu.org; Wed, 15 Jul 2009 13:46:52 -0400
-Received: from [199.232.76.173] (port=46102 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MR8Z6-00021E-0G
-	for grub-devel@gnu.org; Wed, 15 Jul 2009 13:46:48 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:20318)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MR8Z5-0000Tp-D4
-	for grub-devel@gnu.org; Wed, 15 Jul 2009 13:46:47 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 15 Jul 2009 13:46:45 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id AAF2034C6D
-	for <grub-devel@gnu.org>; Wed, 15 Jul 2009 13:56:16 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MRBSH-0006aI-W4
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 16:52:02 -0400
+Received: from [199.232.76.173] (port=46423 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MRBSH-0006aF-Rc
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 16:51:57 -0400
+Received: from mail-ew0-f217.google.com ([209.85.219.217]:48675)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MRBSH-0008G7-DS
+	for grub-devel@gnu.org; Wed, 15 Jul 2009 16:51:57 -0400
+Received: by ewy17 with SMTP id 17so4873097ewy.42
+	for <grub-devel@gnu.org>; Wed, 15 Jul 2009 13:51:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=4pW6vmkkT6mrNgEyl2UOuHmqB/48C+JSH8WmBYFETLc=;
+	b=TprD/db+11VixI/5exfjA878HIlRFyJQFCvlnvXY9TH+mHcSZrJgmC39AUmiayyttK
+	+y0EAw9NJlWEY2iL75qeda/VqnTZgckpEDpO2LuqqX7q50z8YOxyD2kmREfq4jPrvV7F
+	zUwBVRliW+/e9YIaee12NvOW+c6VVoqW84VWs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=lPrVv6XeOqP0INLfFgv3DR0FiQre2SX0jZxT5/mz4yJalbBzAQ964LYaIbDRVGmAL7
+	DQM65wWBN8nRzCfCLbmG5CERnTLRkz/YRlm5o9phiEu62WEEKnMf3bF3CgN5c1kBrTYS
+	RNCthXCKWuUu+JN04VzUxDX1NP/y0IHE3Qo4k=
+MIME-Version: 1.0
+Received: by 10.210.71.13 with SMTP id t13mr654881eba.56.1247691115355; Wed, 
+	15 Jul 2009 13:51:55 -0700 (PDT)
+Date: Wed, 15 Jul 2009 22:51:55 +0200
+Message-ID: <d7ead6de0907151351y302c59c3xed2c4aaf6bc9c75f@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A5D870D.5040703@zetam.org>
-References: <4A55AE37.1060605@zetam.org> <20090710173647.GH17114@thorin>
-	<8330AAA8-F56B-43FF-A11B-C75952FB67B3@zetam.org>
-	<20090712092107.ausjawz604ksgkcg-cebfxv@webmail.spamcop.net>
-	<20090714173706.GB10523@thorin> <1247597744.25012.1.camel@mj>
-	<4A5D870D.5040703@zetam.org>
-Content-Type: text/plain
-Date: Wed, 15 Jul 2009 13:46:43 -0400
-Message-Id: <1247680003.8543.2.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] unused constants in i386/boot.h
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] reset USB controller
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,19 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Jul 2009 17:46:54 -0000
+X-List-Received-Date: Wed, 15 Jul 2009 20:52:04 -0000
 
-On Wed, 2009-07-15 at 09:36 +0200, Yves Blusseau wrote:
-
-> Cool, i have planed to do it but if you do the job it'll be great !
-
-It's committed.  I'm looking at the sanity checks in grub-setup now.
-
-By the way, please do something about your mailer.  You messages come in
-HTML format, which makes it hard to quote them.
+Hello, some BIOSes don't conform semaphore specification about handing
+over the control on UHCI and/or EHCI controller. Most OS cope with it
+by taking ownership regardless after some timeout. This however
+increases booting time. Also some OSes don't cope with this quirk
+correctly and are unable to access some devices. Here is a module to
+forcibly remove BIOS ownership without timeout. It adds 2 commands:
+ehcireste and uhcireset. I choose to name both functions analogously
+even if actually only UHCI is really reset
 
 -- 
-Regards,
-Pavel Roskin
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
