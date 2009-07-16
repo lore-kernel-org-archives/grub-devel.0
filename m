@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MRT5g-0007Ur-5I
-	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2009 11:41:48 -0400
+	id 1MRT7L-0001bn-1I
+	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2009 11:43:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MRT5e-0007Sw-Hy
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:41:46 -0400
+	id 1MRT7J-0001a7-Kp
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:43:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MRT5Z-0007OU-O4
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:41:46 -0400
-Received: from [199.232.76.173] (port=49064 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MRT5Z-0007OQ-FI
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:41:41 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:31557)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MRT5Y-00074F-Vu
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:41:41 -0400
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 16 Jul 2009 11:41:39 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id F27F534C6D
-	for <grub-devel@gnu.org>; Thu, 16 Jul 2009 11:41:37 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MRT7F-0001UP-4c
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:43:29 -0400
+Received: from [199.232.76.173] (port=49091 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MRT7F-0001UJ-21
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:43:25 -0400
+Received: from aybabtu.com ([69.60.117.155]:53033)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MRT7E-0007LB-HX
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 11:43:24 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MRS1x-0003YG-VU
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 16:33:57 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MRT72-0001po-Ry
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 17:43:12 +0200
+Date: Thu, 16 Jul 2009 17:43:12 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0907160822w2e653e16k2440f3ecb12b7a25@mail.gmail.com>
-References: <20090715234038.31016.40532.stgit@mj.roinet.com>
-	<d7ead6de0907160822w2e653e16k2440f3ecb12b7a25@mail.gmail.com>
-Content-Type: text/plain
-Date: Thu, 16 Jul 2009 11:41:37 -0400
-Message-Id: <1247758897.4235.17.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH 1/2] Introduce grub_malloc0()
+Message-ID: <20090716154312.GB6771@thorin>
+References: <20090715010017.17865.58915.stgit@mj.roinet.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090715010017.17865.58915.stgit@mj.roinet.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: [PATCH 1/7] Make boot/i386/pc/boot.S safer to modify
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,43 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jul 2009 15:41:47 -0000
+X-List-Received-Date: Thu, 16 Jul 2009 15:43:29 -0000
 
-On Thu, 2009-07-16 at 17:22 +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Jul 16, 2009 at 1:40 AM, Pavel Roskin<proski@gnu.org> wrote:
-> > Even though it's a new function added to the core, its use makes
-> > core.img smaller.  And it makes modules smaller too.
-> I like the idea even if function name is inexplicit. Do you have a
-> better alterative?
+On Tue, Jul 14, 2009 at 09:00:17PM -0400, Pavel Roskin wrote:
+> ChangeLog:
+> 
+> 	* include/grub/i386/pc/boot.h: Sort all offsets.
+> 	(GRUB_BOOT_MACHINE_KERNEL_ADDRESS): Remove, it's unused.
+> 	(GRUB_BOOT_MACHINE_KERNEL_SEGMENT): Likewise.
+> 	* boot/i386/pc/boot.S: Assert location of every offset listed in
+> 	include/grub/i386/pc/boot.h.
+> ---
+>  boot/i386/pc/boot.S         |    8 +++++++-
+>  include/grub/i386/pc/boot.h |   10 ++--------
+>  2 files changed, 9 insertions(+), 9 deletions(-)
+> 
+> diff --git a/boot/i386/pc/boot.S b/boot/i386/pc/boot.S
+> index 8d8c27c..fb90947 100644
+> --- a/boot/i386/pc/boot.S
+> +++ b/boot/i386/pc/boot.S
+> @@ -65,6 +65,7 @@ start:
+>  	 * this area.
+>  	 */
+>  
+> +	. = _start + GRUB_BOOT_MACHINE_BPB_START
+>  	. = _start + 4
 
-I was thinking about it.  Here are some ideas:
-
-grub_malloc0 - good that "0" is there, bad that malloc0 is not a
-traditional libc name.  It's easy to scan sources for both grub_malloc
-and grub_malloc0
-
-grub_calloc - we would need two arguments (element size and element
-number) to be compatible with libc.  We could make it a macro expandable
-to grub_malloc0 to optimize out multiplication.  Still, having two
-arguments introduces unnecessary choice to the caller.
-
-grub_calloc with one argument - this break the tradition or replacing
-libc functions with equivalents.
-
-grub_zalloc - similar to Linux kzalloc and kmalloc.  By zalloc is not a
-libc function.
-
-grub_malloc_cleared, grub_malloc_zero - too long and just as nonstandard
-as grub_zalloc.
-
-grub_0malloc - even more weird than grub_malloc0, and it's harder to
-scan for both.
-
-
-After having written that, I actually tend to prefer grub_zalloc().
+Why is this +4 still needed?  If it's alignment, I'd make it explicit.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
