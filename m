@@ -1,53 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MRVem-0000pG-9D
-	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:12 -0400
+	id 1MRWUX-0007c3-Vw
+	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2009 15:19:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MRVej-0000kF-2B
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:09 -0400
+	id 1MRWUW-0007XY-24
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 15:19:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MRVee-0000co-5N
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:08 -0400
-Received: from [199.232.76.173] (port=36417 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MRVed-0000ca-Q7
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:03 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:62514)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MRVed-0004Z9-BM
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:03 -0400
-Received: from mail-ew0-f217.google.com ([209.85.219.217])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MRVeb-0007bY-9i
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 14:26:01 -0400
-Received: by ewy17 with SMTP id 17so205017ewy.42
-	for <grub-devel@gnu.org>; Thu, 16 Jul 2009 11:25:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=RPReFMa0PrAZztBTkHNLM+2xzsjpjsyrKmG9tdXYOto=;
-	b=LmiYMoThLbYNpufkqjwEYgtH8u5rjR67oskZtN7nQqvW2p/JyEoceoXDVSd1ZR9cpm
-	uAGL208Mn8UsA4Jzgwh/CaW4qneRVqDM8wf+CKhSwcl6rMeNRNj9qcEl7KIV7frmmFVb
-	sRvZkz/u/NjXG3qMi5pDUj0tHnwH5knsjdZR0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=ZvTAmCuzf9JkDbrBWjGz7f/kS4Vce7v7Eu9tI4PiWt4+CCgWtUaGYNz1jL2SCjbwiG
-	PxW6XTwaIaCxStDgikv6/Ebsk5Qr7EWEqW+dfZRyuT6VDr46cHXouc7VA/Wp/ROEOljV
-	rea3mjgsNtS2nwkbSfUaOx86UgVKiS+MG0ZjU=
-MIME-Version: 1.0
-Received: by 10.210.131.6 with SMTP id e6mr76850ebd.63.1247768759341; Thu, 16 
-	Jul 2009 11:25:59 -0700 (PDT)
+	id 1MRWUR-0007MO-9F
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 15:19:39 -0400
+Received: from [199.232.76.173] (port=34757 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MRWUR-0007MB-5d
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 15:19:35 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:57114)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MRWUQ-0000OX-LZ
+	for grub-devel@gnu.org; Thu, 16 Jul 2009 15:19:34 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 16 Jul 2009 15:19:29 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 4DEE934C6D
+	for <grub-devel@gnu.org>; Thu, 16 Jul 2009 15:29:10 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <844C0E3A-87BD-4982-9249-520A2B8F431A@zetam.org>
 References: <844C0E3A-87BD-4982-9249-520A2B8F431A@zetam.org>
-Date: Thu, 16 Jul 2009 20:25:59 +0200
-Message-ID: <d7ead6de0907161125u6e64e54bheb0a2ac5cd9ca542@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain
+Date: Thu, 16 Jul 2009 15:19:28 -0400
+Message-Id: <1247771968.5896.7.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] Support for OSX
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,43 +45,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jul 2009 18:26:09 -0000
+X-List-Received-Date: Thu, 16 Jul 2009 19:19:40 -0000
 
-Hello
-
-On Thu, Jul 16, 2009 at 7:45 PM, Yves Blusseau<blusseau@zetam.org> wrote:
+On Thu, 2009-07-16 at 19:45 +0200, Yves Blusseau wrote:
 > Hi,
->
+> 
 > here's a patch so grub-setup can be compiled and work on MacOSX.
->
-There are stylistic problems with your patch. For the overview of our
-style see http://www.gnu.org/prep/standards/
-Your tabulations are wrong. Use emacs (recommended) or at least make
-sure your editor creates correct identations.
-We don't use // style comments. Use /* */
-What is the reason of discarding const on p
-> The only problem remaining is trampoline (nested functions), because OSX
-> don't want
+
+>  # if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
+>      if (ioctl (fd, DIOCGMEDIASIZE, &nr))
+> +# elif defined(__APPLE__)
+> +       if (ioctl (fd, DKIOCGETBLOCKCOUNT, &nr))
+>  # else
+...
+
+> +#if defined (__APPLE__)
+> +       disk->total_sectors = nr;
+> +#else
+>      disk->total_sectors = nr / 512;
+
+This is misleading.  The same variable "nr" is used for different values
+that are obtained by different calls.
+
+> @@ -1047,11 +1063,10 @@ grub_util_biosdisk_get_grub_dev (const char
+> *os_dev)
+>  
+>      if (strncmp ("/dev/", os_dev, 5) == 0)
+>        {
+> -        const char *p;
+> -        char *q;
+> +        char *p, *q;
+>          long int n;
+>  
+> -        for (p = os_dev + 5; *p; ++p)
+> +        for (p = (char *) os_dev + 5; *p; ++p)
+
+The change to grub_util_biosdisk_get_grub_dev() is not described.
+
+> The only problem remaining is trampoline (nested functions), because  
+> OSX don't want
 > to execute code in the heap.
-Could you document on the wiki how to disable stack protection on Darwin/OSX?
->
-> Best Regards
-> Yves Blusseau
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
 
-
+I think we should start an effort to eliminate the nested functions one
+at a time.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Regards,
+Pavel Roskin
 
 
