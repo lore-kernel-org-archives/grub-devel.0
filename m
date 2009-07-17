@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MRbRw-0000s6-1d
-	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2009 20:37:20 -0400
+	id 1MRk7D-0002HG-GU
+	for mharc-grub-devel@gnu.org; Fri, 17 Jul 2009 05:52:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MRbRt-0000pX-6z
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 20:37:17 -0400
+	id 1MRk7A-0002GW-EA
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 05:52:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MRbRo-0000kQ-IY
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 20:37:16 -0400
-Received: from [199.232.76.173] (port=36977 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MRbRo-0000kG-7g
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 20:37:12 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:63226)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MRbRn-0003cA-P3
-	for grub-devel@gnu.org; Thu, 16 Jul 2009 20:37:12 -0400
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 16 Jul 2009 20:37:09 -0400
-Received: from c-69-141-194-35.hsd1.pa.comcast.net
-	(c-69-141-194-35.hsd1.pa.comcast.net [69.141.194.35]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Thu, 16 Jul 2009
-	20:37:09 -0400
-Message-ID: <20090716203709.cps5jkp0oo0wws8w-cebfxv@webmail.spamcop.net>
-Date: Thu, 16 Jul 2009 20:37:09 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Vladimir 'phcoder'
-	Serbinenko <phcoder@gmail.com>
-References: <d7ead6de0906170634kdac6775h6f8c1c9322c8da0c@mail.gmail.com>
-	<d7ead6de0907160939t56a239e7u8fb309d7e483bb74@mail.gmail.com>
-In-Reply-To: <d7ead6de0907160939t56a239e7u8fb309d7e483bb74@mail.gmail.com>
+	id 1MRk75-0002E5-Se
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 05:52:27 -0400
+Received: from [199.232.76.173] (port=53067 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MRk74-0002Dk-Vm
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 05:52:23 -0400
+Received: from mail-pz0-f202.google.com ([209.85.222.202]:50219)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MRk73-0000u7-9g
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 05:52:22 -0400
+Received: by pzk40 with SMTP id 40so493006pzk.14
+	for <grub-devel@gnu.org>; Fri, 17 Jul 2009 02:52:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=BndvOXBTdIBzNSm4pwW0Kc3HpiuX5g3ubAhVqysPnHU=;
+	b=vxo3BOonlrdSJZKQ/mrx2WGb9W3OQoargsSLpOyu+6T+Wl0ADAZEpdaZVNLeBc4RcJ
+	tvp9Rg6vZo8XTnedQcQQ1PRHyJRPvSBalAQmowfPXOHLSr9sX030gWEf1ZSLIZbWROWt
+	p0OX06FjqF344k7gu+8WtQWEnsL5T7/LDm5Sg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=Q6JlmlgMBN02U7vwvwbf+KblEEqL9ly5wSunIG30M7n6dvdJi14iewgTALIgKyIdMD
+	r8rZRik9fdTS/3PY4mHvC3RKrasU3FYuEkQ46VRrnzoqKv4njmjuGOX1nSHu8/1pdDD5
+	Fyscgervj6W+W1R7n4F/27iMu1C6CHYdVKztM=
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+Received: by 10.114.185.8 with SMTP id i8mr1333694waf.85.1247824339756; Fri, 
+	17 Jul 2009 02:52:19 -0700 (PDT)
+Date: Fri, 17 Jul 2009 17:52:19 +0800
+Message-ID: <ca0f59980907170252qca1c4a5vee0ee0855e0f8176@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: [PATCH] enable buildable targets by default
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New developing branch of grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,28 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Jul 2009 00:37:17 -0000
+X-List-Received-Date: Fri, 17 Jul 2009 09:52:28 -0000
 
-Quoting Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+Hi,
 
-> comitted
+I've created a repository at GitHub to hold some developing patches,
+the main repos is at:
 
-I wish I had time to review it :-(
+http://github.com/grub/grub/
 
-I have fixed the easy stuff (spelling, wrong variables, use of "$no",  
-use of "-c" in CFLAGS).  The remaining problem is that efiemu only  
-compiles on i386-pc, but configure not only checks for the necessary  
-flags on other platforms, but also announces that it will be built.
+master is the developing branch, while svn is the mirror of grub2 svn.
 
-Perhaps we can compile efiemu on i386 and x86_64, but certainly not on  
-powerpc and sparc.
+I also have a forked project at:
 
-Once everything is compiled by default, some of the configure options  
-become less meaningful, so we can consider removing them.  It's not so  
-important to disable some feature as it is to enable it.
+http://github.com/bean123/grub/
+
+The lib branch contains the new object format code.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
