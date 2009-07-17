@@ -1,43 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MRt8E-0008Jv-J2
-	for mharc-grub-devel@gnu.org; Fri, 17 Jul 2009 15:30:10 -0400
+	id 1MRvx5-00049C-6o
+	for mharc-grub-devel@gnu.org; Fri, 17 Jul 2009 18:30:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MRt8C-0008Io-6U
-	for grub-devel@gnu.org; Fri, 17 Jul 2009 15:30:08 -0400
+	id 1MRvx3-000496-Cg
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 18:30:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MRt8B-0008IN-EL
-	for grub-devel@gnu.org; Fri, 17 Jul 2009 15:30:07 -0400
-Received: from [199.232.76.173] (port=35874 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MRt8B-0008IK-9X
-	for grub-devel@gnu.org; Fri, 17 Jul 2009 15:30:07 -0400
-Received: from ey-out-1920.google.com ([74.125.78.148]:30934)
+	id 1MRvww-00041u-Qf
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 18:30:48 -0400
+Received: from [199.232.76.173] (port=37414 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MRvww-00041r-MS
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 18:30:42 -0400
+Received: from mail-ew0-f217.google.com ([209.85.219.217]:48491)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MRt8A-00066o-N3
-	for grub-devel@gnu.org; Fri, 17 Jul 2009 15:30:07 -0400
-Received: by ey-out-1920.google.com with SMTP id 5so229671eyb.24
-	for <grub-devel@gnu.org>; Fri, 17 Jul 2009 12:30:05 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MRvww-0005re-7E
+	for grub-devel@gnu.org; Fri, 17 Jul 2009 18:30:42 -0400
+Received: by ewy17 with SMTP id 17so1162151ewy.42
+	for <grub-devel@gnu.org>; Fri, 17 Jul 2009 15:30:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=icDZLc5e24yjdyVd4HpwbHZDMVDgtn8/L4LxXr4J1Rc=;
-	b=G6wMkrMULM3wc3xrsWS8JnMqsALVjGbixGG4Eexmq54ly/Q1ghz4gv0GHXm+Ikr92H
-	mfHIaJXNg23zk2itVBTqSXeMDDpvDx1AXkjP81LTT33gou5QwEiG+HtkIGsCAjHQjtAA
-	sYK1W454cB4DNPw+bIF59aMmuuRMnwv5NK50k=
+	:from:to:content-type:content-transfer-encoding;
+	bh=R6LxQh7oqp34LQdnZRYPPArSpEcLCk8it1tQlqCkLjk=;
+	b=LfPfbZC3AUn2cW6XT1bA+ydIeQ/AdqvAjILxCk1nZ6phaZb4fXsLjmf4NKFgVrMq/4
+	E0rNrHwgxcfgwWnaZzoaoFUaZQH3MY9FU6IfTQYrL7hQPXgmov6u5VXmoznQ92i9hHeN
+	Qag/ty4YrYM6RiTb7gcFr22+hVX1D19rQwuH0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=wH+FUIm+TcMchgvZSZMmKAKOzfYi4bV6B7PXUW7TcIRTI5wBF184CE2DpJVMmmprPD
-	VVLqHXzBHzZYEHJp+3sUHA4BhBJA0AAosVB6n3gdqibJhiU7moe2ZwMlK1zIWcWf8DH5
-	6s8dKehft51X7YwHudxV994frsT8c+2uOEgwc=
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=ZAaP6Ew1M+4S4nxKC8HNsht2jSOcPeeKLgheSUYygRGW8+S5USJYLJiPokzdvaeUIQ
+	NmoUzTg9fymsadDTy0wwcOeTzroXTMHx1f557wablg2izm0DxqV+VnaFq13s9bdpa6Ew
+	P6/QpRS4Y2j1XO8PDZEcd5ukvLaTQ7GxNM4gA=
 MIME-Version: 1.0
-Received: by 10.210.143.17 with SMTP id q17mr1751546ebd.97.1247859005899; Fri, 
-	17 Jul 2009 12:30:05 -0700 (PDT)
-Date: Fri, 17 Jul 2009 21:30:05 +0200
-Message-ID: <d7ead6de0907171230m2c196f1bh6d28013547d1f974@mail.gmail.com>
+Received: by 10.210.131.6 with SMTP id e6mr1949592ebd.63.1247869840058; Fri, 
+	17 Jul 2009 15:30:40 -0700 (PDT)
+Date: Sat, 18 Jul 2009 00:30:39 +0200
+Message-ID: <d7ead6de0907171530k374bb8a3p8f1fb0e0db8b4240@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0015174c1deac6c2f6046eebd06f
+To: haiku-development@freelists.org, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] AFS fixes and improvements
+Cc: 
+Subject: Re: [PATCH 1/1] Add Multiboot Support to the Stage2 loader.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,141 +54,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Jul 2009 19:30:08 -0000
+X-List-Received-Date: Fri, 17 Jul 2009 22:30:49 -0000
 
---0015174c1deac6c2f6046eebd06f
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+>I was having trouble booting Haiku from a partition on my Acer Aspire
+>One, so I added multiboot support to zbeos.
+>It uses the a.out kludge to load at 0x100000 (1mb) and then relocates
+>itself down to 0x10000, its expected location.
+Nice
+>Loading boot_loader_bios_ia32 as ELF also works, but grub refuses to
+>load it below 1MB, despite what the multiboot header says (ELF header
+>has priority).
+aout_kludge has priority. Just some forks of grub (e.g. the one
+supplied with Solaris) are buggy. USe grub2 or at very least grub-0.97
 
-Hello. Currently I'm coding BFS (filesystem of BeOS and Haiku) which
-is similar to AFS. So I took the later as codebase. I found some bugs
-and incompletenesses in it. Here is the fix. Tested using grub-fstest
-on virtual machine image downloaded from Syllable website and then
-successfully booted from it using grub-mkrescue image
+>There is one downside to loading zbeos directly with GRUB: It won't
+>find its boot volume, so the menu needs to be used to select it -
+>I worked around this with a small shell script (meant to be run from a
+>trunk checkout post build, passed the BIOS Drive ID in hex (80, 81,
+>etc.) and the partition offset in sectors (the one makebootable
+>outputs)) that manually patches zbeos.
+>The reason it needs to be run from a checkout/built copy is that it
+>runs objdump on the built bootloader to find the address to write
+>gBootDriveID and gBootPartitionOffset.
+
+>I tried adding a partition ID field, based on the multiboot info struct, but-
+> 1) GRUB passes the ID/Drive of the partition the multiboot image was
+>loaded from, so this would only be feasible with a GRUB bfs driver.
+No. It corresponds to current root drive. Kernel can be loaded from
+another partition. E.g
+root=hd0,1
+multiboot (hd0,2)/kernel
+Then hd0,1 will be passed as root
+Additionally in my personal git you'll find a working BFS driver
+> 2) The bootloader's partition IDs are not equivalent to grub partition numbers.
+Is it difficult to transform? Normally it shouldn't be.
+Actually passing root drive as a parameter may be more useful
+
+>Note that GRUB2 will not load a.out kludge multiboot files, only GRUB
+>Legacy will. This appears to be a defect or limitation.
+At least latest version of grub loads aout-kludges
+
+>This would all be more useful if:
+>GRUB could read bfs partitions and makebootable touched zbeos so this
+>script didn't need to exist.
+>Currently, zbeos needs to be copied to a grub-bootable partition, obviously.
+using mbi is much cleaner. patching loaded paylod is just a dirty fix
+
+>To be honest, I think this is a development into the wrong direction. I don't
+>see any advantage in supporting multiboot. If you have trouble booting Haiku
+>with the current boot method, it would be much better to fix the problems
+>rather than adding another method.
+multiboot can be useful in many situations. E.g. coreboot, VMs,
+booting from images or drives invisible from BIOS or
+alternative bootloaders for special cases (e.g. 'x' which loads from dos).
+Correct me if I'm wrong but unfortunately with this patch some of
+these benefits are inaccessible because stage2 bootloader still uses
+BIOS to find kernels. This can be solved by one of 2 ways:
+1) making kernel support multiboot. If mbi doesn't contain enough info
+say which fields do you need and probably they can be added to either
+multiboot or currently WIP multiboot2. This step doesn't mean to
+abandon current stage2 booter. stage2 booter can comply with
+multiboot(2) which would allow it to load other kernels as well.
+Additionally multiboot2 is meant to be portable. I think users
+multibooting e.g. solaris and haiku would be happy to use haiku booter
+to load both. Another possibility is to make kernel accept both
+protocols like e.g. NetBSD does but this is probably harder to
+maintain.
+2) passing all required files to stage2 booter as modules
+
+> If anyone would like, I'd be glad to add cmdline support!
+Command line is very important. It allows users to pass secondary
+booters seaminglessly and not waiting 5 seconds at every menu
+
+
 
 -- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---0015174c1deac6c2f6046eebd06f
-Content-Type: text/plain; charset=US-ASCII; name="afs.diff"
-Content-Disposition: attachment; filename="afs.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fx9b17df0
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBlMzhlYmM1Li43ZWI4MjNm
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMjMgQEAK
-KzIwMDktMDctMTcgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
-CUZpeCBhbmQgaW1wcm92ZSBBdGhlRlMgc3VwcG9ydC4KKworCSogZnMvYWZzLmM6IEZpeCBjb21t
-ZW50cyBzdHlsZS4KKwkoZ3J1Yl9hZnNfYmxvY2tydW4pOiBEZWNsYXJlIGFzIHBhY2tlZC4KKwko
-Z3J1Yl9hZnNfZGF0YXN0cmVhbSk6IExpa2V3aXNlLgorCShncnViX2Fmc19ibm9kZSk6IExpa2V3
-aXNlLgorCShncnViX2Fmc19idHJlZSk6IExpa2V3aXNlLgorCShncnViX2Fmc19zYmxvY2spOiBM
-aWtld2lzZS4KKwlEZWNsYXJlIGBuYW1lJyBhcyBjaGFyLgorCShncnViX2Fmc19pbm9kZSk6IERl
-Y2xhcmUgYXMgcGFja2VkLgorCUNoYW5nZSB2b2lkICp2bm9kZSB0byBncnViX3VpbnQzMl90IHVu
-dXNlZC4KKwkoZ3J1Yl9hZnNfaXRlcmF0ZV9kaXIpOiBDaGVjayB0aGF0IGtleV9zaXplIGlzIHBv
-c2l0aXZlLgorCShncnViX2Fmc19tb3VudCk6IERvbid0IHJlYWQgc3VwZXJibG9jayB0d2ljZS4K
-KwkoZ3J1Yl9hZnNfZGlyKTogUmVtb3ZlIGRvdWJsZSBzZW1pY29sb24uCisJUGFzcyBtdGltZS4K
-KwkoZ3J1Yl9hZnNfbGFiZWwpOiBOZXcgZnVuY3Rpb24uCisJKGdydWJfYWZzX2ZzKTogQWRkIGdy
-dWJfYWZzX2xhYmVsLgorCiAyMDA5LTA3LTE2ICBQYXZlbCBSb3NraW4gIDxwcm9za2lAZ251Lm9y
-Zz4KIAogCSogY29uZmlndXJlLmFjOiBOZXZlciBhZGQgIi1jIiB0byBDRkxBR1MuCmRpZmYgLS1n
-aXQgYS9mcy9hZnMuYyBiL2ZzL2Fmcy5jCmluZGV4IDFmNmUxNjMuLjEwYWU5MzEgMTAwNjQ0Ci0t
-LSBhL2ZzL2Fmcy5jCisrKyBiL2ZzL2Fmcy5jCkBAIC0yOSw3ICsyOSw4IEBACiAjZGVmaW5lCUdS
-VUJfQUZTX0RJUkVDVF9CTE9DS19DT1VOVAkxMgogI2RlZmluZQlHUlVCX0FGU19CTE9DS1NfUEVS
-X0RJX1JVTgk0CiAKLSNkZWZpbmUJR1JVQl9BRlNfU0JMT0NLX01BR0lDMQkweDQxNDY1MzMxCS8q
-IEFGUzEgKi8KKy8qIEFGUzEgaW4gaGV4YWRlY2ltYWwuICAqLworI2RlZmluZQlHUlVCX0FGU19T
-QkxPQ0tfTUFHSUMxCTB4NDE0NjUzMzEKICNkZWZpbmUJR1JVQl9BRlNfU0JMT0NLX01BR0lDMgkw
-eGRkMTIxMDMxCiAjZGVmaW5lCUdSVUJfQUZTX1NCTE9DS19NQUdJQzMJMHgxNWI2ODMwZQogCkBA
-IC04MSw3ICs4Miw3IEBAIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1bgogICBncnViX3VpbnQzMl90
-IGdyb3VwOwogICBncnViX3VpbnQxNl90IHN0YXJ0OwogICBncnViX3VpbnQxNl90IGxlbjsKLX07
-Cit9IF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKIAogc3RydWN0IGdydWJfYWZzX2RhdGFzdHJl
-YW0KIHsKQEAgLTkyLDcgKzkzLDcgQEAgc3RydWN0IGdydWJfYWZzX2RhdGFzdHJlYW0KICAgc3Ry
-dWN0IGdydWJfYWZzX2Jsb2NrcnVuIGRvdWJsZV9pbmRpcmVjdDsKICAgZ3J1Yl9hZnNfb2ZmX3Qg
-bWF4X2RvdWJsZV9pbmRpcmVjdF9yYW5nZTsKICAgZ3J1Yl9hZnNfb2ZmX3Qgc2l6ZTsKLX07Cit9
-IF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKIAogc3RydWN0IGdydWJfYWZzX2Jub2RlCiB7CkBA
-IC0xMDIsNyArMTAzLDcgQEAgc3RydWN0IGdydWJfYWZzX2Jub2RlCiAgIGdydWJfdWludDMyX3Qg
-a2V5X2NvdW50OwogICBncnViX3VpbnQzMl90IGtleV9zaXplOwogICBjaGFyIGtleV9kYXRhWzBd
-OwotfTsKK30gX19hdHRyaWJ1dGVfXyAoKHBhY2tlZCkpOwogCiBzdHJ1Y3QgZ3J1Yl9hZnNfYnRy
-ZWUKIHsKQEAgLTExMSwxMSArMTEyLDExIEBAIHN0cnVjdCBncnViX2Fmc19idHJlZQogICBncnVi
-X3VpbnQzMl90IHRyZWVfZGVwdGg7CiAgIGdydWJfYWZzX2J2YWx1ZV90IGxhc3Rfbm9kZTsKICAg
-Z3J1Yl9hZnNfYnZhbHVlX3QgZmlyc3RfZnJlZTsKLX0gOworfSBfX2F0dHJpYnV0ZV9fICgocGFj
-a2VkKSk7CiAKIHN0cnVjdCBncnViX2Fmc19zYmxvY2sKIHsKLSAgZ3J1Yl91aW50OF90IG5hbWVb
-MzJdOworICBjaGFyIG5hbWVbMzJdOwogICBncnViX3VpbnQzMl90IG1hZ2ljMTsKICAgZ3J1Yl91
-aW50MzJfdCBieXRlX29yZGVyOwogICBncnViX3VpbnQzMl90CWJsb2NrX3NpemU7CkBAIC0xMjQs
-OCArMTI1LDEwIEBAIHN0cnVjdCBncnViX2Fmc19zYmxvY2sKICAgZ3J1Yl9hZnNfb2ZmX3QgdXNl
-ZF9ibG9ja3M7CiAgIGdydWJfdWludDMyX3QJaW5vZGVfc2l6ZTsKICAgZ3J1Yl91aW50MzJfdAlt
-YWdpYzI7Ci0gIGdydWJfdWludDMyX3QJYmxvY2tfcGVyX2dyb3VwOwkvLyBOdW1iZXIgb2YgYmxv
-Y2tzIHBlciBhbGxvY2F0aW9uIGdyb3VwIChNYXggNjU1MzYpCi0gIGdydWJfdWludDMyX3QJYWxs
-b2NfZ3JvdXBfc2hpZnQ7CS8vIE51bWJlciBvZiBiaXRzIHRvIHNoaWZ0IGEgZ3JvdXAgbnVtYmVy
-IHRvIGdldCBhIGJ5dGUgYWRkcmVzcy4KKyAgLyogTnVtYmVyIG9mIGJsb2NrcyBwZXIgYWxsb2Nh
-dGlvbiBncm91cC4gKE1heCA2NTUzNikgICovCisgIGdydWJfdWludDMyX3QJYmxvY2tfcGVyX2dy
-b3VwOworICAvKiBOdW1iZXIgb2YgYml0cyB0byBzaGlmdCBhIGdyb3VwIG51bWJlciB0byBnZXQg
-YSBieXRlIGFkZHJlc3MuICAqLworICBncnViX3VpbnQzMl90CWFsbG9jX2dyb3VwX3NoaWZ0Owog
-ICBncnViX3VpbnQzMl90CWFsbG9jX2dyb3VwX2NvdW50OwogICBncnViX3VpbnQzMl90CWZsYWdz
-OwogICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gbG9nX2Jsb2NrOwpAQCAtMTMzLDEyICsxMzYs
-MTUgQEAgc3RydWN0IGdydWJfYWZzX3NibG9jawogICBncnViX3VpbnQzMl90IHZhbGlkX2xvZ19i
-bG9ja3M7CiAgIGdydWJfdWludDMyX3QgbG9nX3NpemU7CiAgIGdydWJfdWludDMyX3QJbWFnaWMz
-OwotICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gcm9vdF9kaXI7CS8vIFJvb3QgZGlyIGlub2Rl
-LgotICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gZGVsZXRlZF9maWxlczsgLy8gRGlyZWN0b3J5
-IGNvbnRhaW5pbmcgZmlsZXMgc2NoZWR1bGVkIGZvciBkZWxldGlvbi4KLSAgc3RydWN0IGdydWJf
-YWZzX2Jsb2NrcnVuIGluZGV4X2RpcjsJLy8gRGlyZWN0b3J5IG9mIGluZGV4IGZpbGVzLgorICAv
-KiBSb290IGRpciBpbm9kZS4gICovCisgIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1biByb290X2Rp
-cjsKKyAgLyogRGlyZWN0b3J5IGNvbnRhaW5pbmcgZmlsZXMgc2NoZWR1bGVkIGZvciBkZWxldGlv
-bi4gICovCisgIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1biBkZWxldGVkX2ZpbGVzOworICAvKiBE
-aXJlY3Rvcnkgb2YgaW5kZXggZmlsZXMuICAqLworICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4g
-aW5kZXhfZGlyOwogICBncnViX3VpbnQzMl90IGJvb3RfbG9hZGVyX3NpemU7CiAgIGdydWJfdWlu
-dDMyX3QJcGFkWzddOwotfTsKK30gIF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKIAogc3RydWN0
-IGdydWJfYWZzX2lub2RlCiB7CkBAIC0xNTMsMTMgKzE1OSwxNCBAQCBzdHJ1Y3QgZ3J1Yl9hZnNf
-aW5vZGUKICAgZ3J1Yl9hZnNfYmlndGltZSBtb2RpZmllZF90aW1lOwogICBzdHJ1Y3QgZ3J1Yl9h
-ZnNfYmxvY2tydW4gcGFyZW50OwogICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gYXR0cmliX2Rp
-cjsKLSAgZ3J1Yl91aW50MzJfdCBpbmRleF90eXBlOwkJLyogS2V5IGRhdGEta2V5IG9ubHkgdXNl
-ZCBmb3IgaW5kZXggZmlsZXMgKi8KKyAgLyogS2V5IGRhdGEta2V5IG9ubHkgdXNlZCBmb3IgaW5k
-ZXggZmlsZXMuICovCisgIGdydWJfdWludDMyX3QgaW5kZXhfdHlwZTsKICAgZ3J1Yl91aW50MzJf
-dCBpbm9kZV9zaXplOwotICB2b2lkKiB2bm9kZTsKKyAgZ3J1Yl91aW50MzJfdCB1bnVzZWQ7CiAg
-IHN0cnVjdCBncnViX2Fmc19kYXRhc3RyZWFtIHN0cmVhbTsKICAgZ3J1Yl91aW50MzJfdAlwYWRb
-NF07CiAgIGdydWJfdWludDMyX3Qgc21hbGxfZGF0YVsxXTsKLX07Cit9IF9fYXR0cmlidXRlX18g
-KChwYWNrZWQpKTsKIAogc3RydWN0IGdydWJfZnNoZWxwX25vZGUKIHsKQEAgLTM0Myw3ICszNTAs
-NyBAQCBncnViX2Fmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKIAogICAg
-ICAgICAgIGtleV9zdGFydCA9IFUxNiAoc2IsIChjdXJfa2V5ID4gMCkgPyBpbmRleFtjdXJfa2V5
-IC0gMV0gOiAwKTsKICAgICAgICAgICBrZXlfc2l6ZSA9IFUxNiAoc2IsIGluZGV4W2N1cl9rZXld
-KSAtIGtleV9zdGFydDsKLSAgICAgICAgICBpZiAoa2V5X3NpemUpCisgICAgICAgICAgaWYgKGtl
-eV9zaXplID4gMCkKICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgY2hhciBmaWxlbmFtZSBb
-a2V5X3NpemUgKyAxXTsKICAgICAgICAgICAgICAgc3RydWN0IGdydWJfZnNoZWxwX25vZGUgKmZk
-aXJvOwpAQCAtNDcwLDE0ICs0NzcsNyBAQCBncnViX2Fmc19tb3VudCAoZ3J1Yl9kaXNrX3QgZGlz
-aykKICAgICBnb3RvIGZhaWw7CiAKICAgaWYgKCEgZ3J1Yl9hZnNfdmFsaWRhdGVfc2Jsb2NrICgm
-ZGF0YS0+c2Jsb2NrKSkKLSAgICB7Ci0gICAgICBpZiAoZ3J1Yl9kaXNrX3JlYWQgKGRpc2ssIDEg
-KiAyLCAwLCBzaXplb2YgKHN0cnVjdCBncnViX2Fmc19zYmxvY2spLAotICAgICAgICAgICAgICAg
-ICAgICAgICAgICAmZGF0YS0+c2Jsb2NrKSkKLSAgICAgICAgZ290byBmYWlsOwotCi0gICAgICBp
-ZiAoISBncnViX2Fmc192YWxpZGF0ZV9zYmxvY2sgKCZkYXRhLT5zYmxvY2spKQotICAgICAgICBn
-b3RvIGZhaWw7Ci0gICAgfQorICAgIGdvdG8gZmFpbDsKIAogICBkYXRhLT5kaXJvcGVuLmRhdGEg
-PSBkYXRhOwogICBkYXRhLT5pbm9kZSA9ICZkYXRhLT5kaXJvcGVuLmlub2RlOwpAQCAtNTU3LDcg
-KzU1Nyw3IEBAIGdydWJfYWZzX2RpciAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UsIGNvbnN0IGNoYXIg
-KnBhdGgsCiAgICAgICAgICAgICAgIGludCAoKmhvb2spIChjb25zdCBjaGFyICpmaWxlbmFtZSwK
-IAkJCSAgIGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tfaW5mbyAqaW5mbykpCiB7Ci0gIHN0cnVj
-dCBncnViX2Fmc19kYXRhICpkYXRhID0gMDs7CisgIHN0cnVjdCBncnViX2Fmc19kYXRhICpkYXRh
-ID0gMDsKICAgc3RydWN0IGdydWJfZnNoZWxwX25vZGUgKmZkaXJvID0gMDsKIAogICBhdXRvIGlu
-dCBORVNURURfRlVOQ19BVFRSIGl0ZXJhdGUgKGNvbnN0IGNoYXIgKmZpbGVuYW1lLApAQCAtNTcx
-LDYgKzU3MSw4IEBAIGdydWJfYWZzX2RpciAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UsIGNvbnN0IGNo
-YXIgKnBhdGgsCiAgICAgICBzdHJ1Y3QgZ3J1Yl9kaXJob29rX2luZm8gaW5mbzsKICAgICAgIGdy
-dWJfbWVtc2V0ICgmaW5mbywgMCwgc2l6ZW9mIChpbmZvKSk7CiAgICAgICBpbmZvLmRpciA9ICgo
-ZmlsZXR5cGUgJiBHUlVCX0ZTSEVMUF9UWVBFX01BU0spID09IEdSVUJfRlNIRUxQX0RJUik7Cisg
-ICAgICBpbmZvLm10aW1lc2V0ID0gMTsKKyAgICAgIGluZm8ubXRpbWUgPSBncnViX2Rpdm1vZDY0
-IChub2RlLT5pbm9kZS5tb2RpZmllZF90aW1lLCAxMDAwMDAwLCAwKTsKICAgICAgIGdydWJfZnJl
-ZSAobm9kZSk7CiAgICAgICByZXR1cm4gaG9vayAoZmlsZW5hbWUsICZpbmZvKTsKICAgICB9CkBA
-IC01OTgsMTMgKzYwMCwzNSBAQCBncnViX2Fmc19kaXIgKGdydWJfZGV2aWNlX3QgZGV2aWNlLCBj
-b25zdCBjaGFyICpwYXRoLAogICByZXR1cm4gZ3J1Yl9lcnJubzsKIH0KIAorc3RhdGljIGdydWJf
-ZXJyX3QKK2dydWJfYWZzX2xhYmVsIChncnViX2RldmljZV90IGRldmljZSwgY2hhciAqKmxhYmVs
-KQoreworICBzdHJ1Y3QgZ3J1Yl9hZnNfZGF0YSAqZGF0YTsKKyAgZ3J1Yl9kaXNrX3QgZGlzayA9
-IGRldmljZS0+ZGlzazsKKworICBncnViX2RsX3JlZiAobXlfbW9kKTsKKworICBkYXRhID0gZ3J1
-Yl9hZnNfbW91bnQgKGRpc2spOworICBpZiAoZGF0YSkKKyAgICAqbGFiZWwgPSBncnViX3N0cm5k
-dXAgKGRhdGEtPnNibG9jay5uYW1lLCBzaXplb2YgKGRhdGEtPnNibG9jay5uYW1lKSk7CisgIGVs
-c2UKKyAgICAqbGFiZWwgPSBOVUxMOworCisgIGdydWJfZGxfdW5yZWYgKG15X21vZCk7CisKKyAg
-Z3J1Yl9mcmVlIChkYXRhKTsKKworICByZXR1cm4gZ3J1Yl9lcnJubzsKK30KKworCiBzdGF0aWMg
-c3RydWN0IGdydWJfZnMgZ3J1Yl9hZnNfZnMgPSB7CiAgIC5uYW1lID0gImFmcyIsCiAgIC5kaXIg
-PSBncnViX2Fmc19kaXIsCiAgIC5vcGVuID0gZ3J1Yl9hZnNfb3BlbiwKICAgLnJlYWQgPSBncnVi
-X2Fmc19yZWFkLAogICAuY2xvc2UgPSBncnViX2Fmc19jbG9zZSwKLSAgLmxhYmVsID0gMCwKKyAg
-LmxhYmVsID0gZ3J1Yl9hZnNfbGFiZWwsCiAgIC5uZXh0ID0gMAogfTsKIAo=
---0015174c1deac6c2f6046eebd06f--
 
 
