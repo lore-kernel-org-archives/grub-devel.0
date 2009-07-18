@@ -1,48 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSFoV-0003DN-5P
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 15:43:19 -0400
+	id 1MSG2X-0006TR-SR
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 15:57:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSFoS-0003Ao-Mk
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:43:16 -0400
+	id 1MSG2V-0006TB-TK
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:57:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSFoO-000398-7p
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:43:16 -0400
-Received: from [199.232.76.173] (port=46821 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSFoO-000392-4y
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:43:12 -0400
-Received: from mail-pz0-f202.google.com ([209.85.222.202]:39702)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MSFoN-0003m0-Q0
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:43:11 -0400
-Received: by pzk40 with SMTP id 40so1074103pzk.14
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 12:43:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=8uReDPE0ewMTT0Poqt451UZZutPWRBv/QJbWn/f/PMk=;
-	b=qC4JL43a26z5McG8wfkfCz47AOYemUw9Wx94VpRTX213K2N+/rxGvwwCMMq9HsjX30
-	VIJ9A1tIOEzMeZHpxGa40N6wfHUtDYbmycAlIxmAcGZx4p30AwkaNtLYdUOk8R7NjrrF
-	apLtFR7gz+DxTsPrc9fJKzNozE7m9CpUr2SdU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=qhBbZbjuLzfC/SlCIAQXadzXe94S840l6vWFT1gH2H6WxAE4yEPPf9z6Dys0ExFApw
-	sZ+CPzYK70cSYgAdmGedhkpF13OqvSgTlLRLUxCk+DpdoToAhoZwmpPx9CRWgzZRodGS
-	QLUgHDf/El/6jdwVp2DSAQW5oYf+3JN2xCsSA=
-MIME-Version: 1.0
-Received: by 10.114.185.8 with SMTP id i8mr4008891waf.85.1247946190538; Sat, 
-	18 Jul 2009 12:43:10 -0700 (PDT)
-In-Reply-To: <20090718191114.GK8867@thorin>
+	id 1MSG2R-0006Sn-5L
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:57:47 -0400
+Received: from [199.232.76.173] (port=47336 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSG2Q-0006Sh-Ut
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:57:42 -0400
+Received: from aybabtu.com ([69.60.117.155]:45136)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MSG2Q-0006d7-Dy
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 15:57:42 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MSEwz-0003MN-2t
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 20:48:02 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MSG2I-0003jP-3n
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 21:57:34 +0200
+Date: Sat, 18 Jul 2009 21:57:34 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090718195733.GA14330@thorin>
 References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
 	<20090718191114.GK8867@thorin>
-Date: Sun, 19 Jul 2009 03:43:10 +0800
-Message-ID: <ca0f59980907181243r6fec6becl8042851e0c88f3b3@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<ca0f59980907181243r6fec6becl8042851e0c88f3b3@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980907181243r6fec6becl8042851e0c88f3b3@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
 Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,52 +52,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 19:43:16 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 19:57:48 -0000
 
-On Sun, Jul 19, 2009 at 3:11 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sat, Jul 18, 2009 at 10:11:19PM +0800, Bean wrote:
->> =A0 =A0 =A0}
->>
->> =A0 =A0grub_raid_rescan ();
->> + =A0grub_lvm_fini ();
->> + =A0grub_lvm_init ();
->
-> This is aside from this patch, but I don't see the purpose of this
-> grub_raid_rescan() function. =A0It's in raid.mod but only used by
-> grub-fstest, so at least it should be #ifdef'ed out, but looking at
-> what it does, it seems very ad-hoc. =A0It basically amounts to the
-> same you're doing with grub_lvm_fini() and grub_lvm_init(). =A0Could
-> you fix this while at it?
+On Sun, Jul 19, 2009 at 03:43:10AM +0800, Bean wrote:
+> On Sun, Jul 19, 2009 at 3:11 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Sat, Jul 18, 2009 at 10:11:19PM +0800, Bean wrote:
+> >>      }
+> >>
+> >>    grub_raid_rescan ();
+> >> +  grub_lvm_fini ();
+> >> +  grub_lvm_init ();
+> >
+> > This is aside from this patch, but I don't see the purpose of this
+> > grub_raid_rescan() function.  It's in raid.mod but only used by
+> > grub-fstest, so at least it should be #ifdef'ed out, but looking at
+> > what it does, it seems very ad-hoc.  It basically amounts to the
+> > same you're doing with grub_lvm_fini() and grub_lvm_init().  Could
+> > you fix this while at it?
+> 
+> This is required. As raid and lvm scan device in init function, but
+> grub-fstest uses loopback device, which hasn't been setup in
+> grub_init_all. This code rescan raid and lvm, otherwise there won't be
+> available.
 
-This is required. As raid and lvm scan device in init function, but
-grub-fstest uses loopback device, which hasn't been setup in
-grub_init_all. This code rescan raid and lvm, otherwise there won't be
-available.
+Ok, then please could you ifdef it for GRUB_UTIL ?
 
->> + =A0if (print =3D=3D PRINT_ABSTRACTION)
->> + =A0 =A0{
->> + =A0 =A0 =A0char buf[30];
->
-> This is a buffer overflow waiting to happen. =A0Please use asprintf(), th=
-is
-> will help you avoid the "&buf[1]" hack.
->
->> + =A0 =A0 =A0grub_disk_memberlist_t list =3D NULL, tmp;
->> + =A0 =A0 =A0int is_lvm =3D 0;
->> + =A0 =A0 =A0int is_raid =3D 0;
->
-> I think you can add const qualifier in the is_lvm one.
->
->> + =A0 =A0 =A0is_lvm =3D (dev->disk->dev->id =3D=3D GRUB_DISK_DEVICE_LVM_=
-ID);
->> + =A0 =A0 =A0is_raid |=3D (dev->disk->dev->id =3D=3D GRUB_DISK_DEVICE_RA=
-ID_ID);
->
-> No need for logic OR here.
+-- 
+Robert Millan
 
-Ok.
-
---=20
-Bean
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
