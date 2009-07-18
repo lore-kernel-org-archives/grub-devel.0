@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSEkF-00085i-Nd
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 14:34:52 -0400
+	id 1MSEsM-0005Dw-Ox
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 14:43:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSEkE-00084y-77
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:34:50 -0400
+	id 1MSEsJ-0005B8-Sz
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:43:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSEk7-00083t-QI
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:34:48 -0400
-Received: from [199.232.76.173] (port=57464 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSEk7-00083h-GE
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:34:43 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:54357)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MSEk6-0006RP-W2
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:34:43 -0400
-Received: by bwz19 with SMTP id 19so1577526bwz.42
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 11:34:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=oP/3OHU+EnPwn1BqodSQS46+nnCAqroQBHD02RmtN3A=;
-	b=LmULt7rwpS/d18Zly2WA2HYNszvFdqqw4Phq8gz5esEki7c13oNCMyqkyMNp14A4f5
-	zdWMn9vyewa6iOWwBrsUzuKVom3Y3QF4S0VYxb+wRALY1yzhcxBlWbp0go+ErYyrbHBi
-	r0bPlEb7e2rccUMgxlrWDQbfROFs62V3+d0go=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=FwyikCrfofvqMvKuD1TVRX4+SlnXgE+BjRQMP9RNNszDBlLK+5KpaZIm6EXYfbbvuz
-	7eP7t+S1P/JlrqteBQizjD+BkFtfxsEPbY/KPIf1+xGAe7LZZy27C6N5eobmfgXSEgwu
-	weKa3KzIZ7KBQuQXuw/OEYrLOv+x2aWNa/ePQ=
-MIME-Version: 1.0
-Received: by 10.204.116.8 with SMTP id k8mr2335283bkq.117.1247942081956; Sat, 
-	18 Jul 2009 11:34:41 -0700 (PDT)
-In-Reply-To: <20090718182258.GD8867@thorin>
-References: <20090716034703.29978.94862.stgit@ct.roinet.com>
-	<20090716034715.29978.53910.stgit@ct.roinet.com>
-	<d7ead6de0907180817m4f36e2c3oafb3f420f5c4f1b8@mail.gmail.com>
-	<20090718182258.GD8867@thorin>
-Date: Sat, 18 Jul 2009 20:34:41 +0200
-Message-ID: <d7ead6de0907181134y7f5041ccgcde897995afe2ab8@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MSEsF-00057m-7i
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:43:11 -0400
+Received: from [199.232.76.173] (port=56604 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSEsF-00057j-1N
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:43:07 -0400
+Received: from aybabtu.com ([69.60.117.155]:60387)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MSEsE-00087s-Eh
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:43:06 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MSDmm-0003CM-3B
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 19:33:26 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MSEs3-0003XC-OF
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 20:42:55 +0200
+Date: Sat, 18 Jul 2009 20:42:55 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 2/2] RFT: Remove ABS macro from boot/i386/pc/boot.S
+Message-ID: <20090718184255.GG8867@thorin>
+References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,66 +49,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 18:34:50 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 18:43:12 -0000
 
-On Sat, Jul 18, 2009 at 8:22 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sat, Jul 18, 2009 at 05:17:10PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> On Thu, Jul 16, 2009 at 5:47 AM, Pavel Roskin<proski@gnu.org> wrote:
->> > ChangeLog:
->> >
->> > =A0 =A0 =A0 =A0* boot/i386/pc/boot.S: Remove ABS macro, it's useless n=
-ow.
->> Could you wait before committing this patch? I'm currently making
->> grub2 compiling with gcc 2.95 supplied as a possibility (another one
->> is gcc 4.x) with haiku. The fixes are mostly also fixes for bad style.
->> Once I've finished I'll test this patch with gcc 2.95 to see if it
->> generates any problem with old systems
->
-> What kind of changes does this require? =A0gcc 2.95 is ten years old. =A0=
-I don't
-> see a problem with supporting it if it comes really cheap, but I wouldn't
-> like having to live with a set of kludges if it's only for the sake of
-> keeping an old gcc around.
-I'm compiling now the code on qemu and if I succeed I push it to my
-git and break into patches. The most of changes are added checks for
-compiler features to avoid passing incompatible options and avoid
-mixing declarations with code and putting double semicolons.
->
-> Aside from this, maybe someone should tell the Haiku folks that it won't
-> cost them a dime in license fees to upgrade their gcc sometime :-)
->
-Haiku can be compiled and can use either gcc 4.x or gcc2.95. The main
-reason for them to keep gcc 2.95 possibility is the binary
-compatibility with BeOS. As Fran=E7ois Revol explained me on IRC C++ ABI
-changed from gcc2 to gcc3 and as BeOS and Haiku heavily rely on C++
-it's impossible to launch BeOS apps under Haiku if it was compiled
-with gcc4. Now there is also a possibility to compile haiku with gcc4
-and some libraries compile additionally with gcc2 but currently it's
-not a default. Anyway gcc4 is available on haiku and if it reveals
-that supporing gcc2 is too expensive it's not really a problem
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Fri, Jul 17, 2009 at 06:41:59PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Sometimes a media that can be partioned isn't really partioned. E.g.
+> usb sticks. This is a patch to handle this situation.
 
+But we had a check for this already, is it not working?
 
+  if (! dest_dev->disk->has_partitions)
+    { 
+      grub_util_warn ("Attempting to install GRUB to a partitionless disk.  This is a BAD idea.");
+      goto unable_to_embed;
+    }
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+> Unfortunately
+> such medium is often formated with a flavour of FAT which shares its
+> signature with MBR so it may be easily misidentified as
+> pc_partition_table. Furthermore the same signature is shared with
+> bootsectors including grub. One possibility is to try interpret disk
+> as known filesystems and see if we succeed. But the problem is that
+> the check for FAT are light and may result in false positives too. The
+> only more or less advanced check there is a check for FATXX string.
+> But I was about to propose to eliminate this check since I encountered
+> a FAT filesystem without this string on friend's SD card formatted
+> with symbian which he wanted to use as liveusb. Does anyone has a
+> better idea?
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+I'm not sure there's much we can do about this.  Using heuristics sounds like
+it will make the solution worse than the problem.  I don't care much about
+Microsoft filesystems, but I'd hate to see GRUB fail on a completely sane
+ext3 inside msdos label because it happened to look like FAT in raw disk at
+the same time.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
