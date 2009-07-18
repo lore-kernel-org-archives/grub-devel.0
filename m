@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSEZ0-0008F9-PS
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 14:23:14 -0400
+	id 1MSEdu-0004sw-US
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 14:28:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSEYy-0008Ct-Jg
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:23:12 -0400
+	id 1MSEdu-0004sH-81
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:28:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSEYt-0008A6-Vi
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:23:12 -0400
-Received: from [199.232.76.173] (port=49216 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSEYt-00089x-Pf
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:23:07 -0400
-Received: from aybabtu.com ([69.60.117.155]:32942)
+	id 1MSEdp-0004nZ-Lv
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:28:17 -0400
+Received: from [199.232.76.173] (port=35459 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSEdp-0004nW-GR
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:28:13 -0400
+Received: from aybabtu.com ([69.60.117.155]:52494)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MSEYt-0004JM-DB
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:23:07 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MSEdp-0005KP-1c
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 14:28:13 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MSDTS-00034o-Gs
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 19:13:27 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MSDYN-0003Bf-4e
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 19:18:33 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MSEYk-0003UA-Un
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 20:22:58 +0200
-Date: Sat, 18 Jul 2009 20:22:58 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MSEdd-0003VH-Vu
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 20:28:01 +0200
+Date: Sat, 18 Jul 2009 20:28:01 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090718182258.GD8867@thorin>
-References: <20090716034703.29978.94862.stgit@ct.roinet.com>
-	<20090716034715.29978.53910.stgit@ct.roinet.com>
-	<d7ead6de0907180817m4f36e2c3oafb3f420f5c4f1b8@mail.gmail.com>
+Message-ID: <20090718182801.GE8867@thorin>
+References: <844C0E3A-87BD-4982-9249-520A2B8F431A@zetam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0907180817m4f36e2c3oafb3f420f5c4f1b8@mail.gmail.com>
+In-Reply-To: <844C0E3A-87BD-4982-9249-520A2B8F431A@zetam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH 2/2] RFT: Remove ABS macro from boot/i386/pc/boot.S
+Subject: Re: [PATCH] Support for OSX
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,26 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 18:23:13 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 18:28:18 -0000
 
-On Sat, Jul 18, 2009 at 05:17:10PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Jul 16, 2009 at 5:47 AM, Pavel Roskin<proski@gnu.org> wrote:
-> > ChangeLog:
-> >
-> >        * boot/i386/pc/boot.S: Remove ABS macro, it's useless now.
-> Could you wait before committing this patch? I'm currently making
-> grub2 compiling with gcc 2.95 supplied as a possibility (another one
-> is gcc 4.x) with haiku. The fixes are mostly also fixes for bad style.
-> Once I've finished I'll test this patch with gcc 2.95 to see if it
-> generates any problem with old systems
+On Thu, Jul 16, 2009 at 07:45:44PM +0200, Yves Blusseau wrote:
+> Hi,
+>
+> here's a patch so grub-setup can be compiled and work on MacOSX.
+>
+> The only problem remaining is trampoline (nested functions), because OSX 
+> don't want
+> to execute code in the heap.
 
-What kind of changes does this require?  gcc 2.95 is ten years old.  I don't
-see a problem with supporting it if it comes really cheap, but I wouldn't
-like having to live with a set of kludges if it's only for the sake of
-keeping an old gcc around.
+Hi,
 
-Aside from this, maybe someone should tell the Haiku folks that it won't
-cost them a dime in license fees to upgrade their gcc sometime :-)
+I have some comments (some of them have been brought up already), but my
+mail client doesn't represent your attachment as text because it's Content-Type
+field is set to "application/octet-stream" (rather than "text/*"), could you
+resend it as a text attachment?
+
+Thanks!
 
 -- 
 Robert Millan
