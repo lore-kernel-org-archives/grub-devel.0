@@ -1,62 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSIYi-0007OO-8X
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 18:39:12 -0400
+	id 1MSIo1-00068Q-Qg
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 18:55:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSIYh-0007M0-1e
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:39:11 -0400
+	id 1MSInz-00066c-6w
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:54:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSIYc-0007IO-4a
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:39:10 -0400
-Received: from [199.232.76.173] (port=45436 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSIYb-0007IL-Vp
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:39:06 -0400
-Received: from mail-gx0-f219.google.com ([209.85.217.219]:51121)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <j.auricchio@gmail.com>) id 1MSIYb-0001ZT-MD
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:39:05 -0400
-Received: by gxk19 with SMTP id 19so2715614gxk.18
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 15:39:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:sender:received:message-id
-	:from:to:in-reply-to:content-type:content-transfer-encoding
-	:mime-version:subject:date:references:x-mailer;
-	bh=75w0eT1lJqyIKxTAp69BffYaKwDA/6KzhdLsc9qbn7k=;
-	b=ogielUINCEHgWNLagZeyV1iJtP5euzMN0trLnjnl2R4iKQdK4nVxIa60zR2LPVEfRF
-	3smrOywwC8BfnAtRVmK8l+OpLW9GEjuud0kPuG0sTdhf0QA9ve/3guYgikTxBaG4pgAP
-	NCMUfZX1urxlxwTQm7iP88ahCqeyLmLIjs4JA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=sender:message-id:from:to:in-reply-to:content-type
-	:content-transfer-encoding:mime-version:subject:date:references
-	:x-mailer;
-	b=LEOOJTXYR/lVvVhK+BOkS2KrsZJOuRvSuCBJDhw3osWNlb48vNf10ExoP03QSYBWQn
-	LXtV6167zJ+WiIFNt8cMvTtsGkFmhkJ905iudBdJ42t8hjrq+0mDMK1/xnys4/VEW3VK
-	FN/x6xgR8huvyhkqTbGSQSeviXsfecHSx7fnc=
-Received: by 10.100.120.5 with SMTP id s5mr3592697anc.168.1247956745206;
-	Sat, 18 Jul 2009 15:39:05 -0700 (PDT)
-Received: from mail.definitelynotsafe.com (cpe-66-75-249-204.san.res.rr.com
-	[66.75.249.204])
-	by mx.google.com with ESMTPS id c37sm419779ana.2.2009.07.18.15.39.03
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 18 Jul 2009 15:39:04 -0700 (PDT)
-Sender: Joe Auricchio <j.auricchio@gmail.com>
-Received: from [10.24.0.125] (unknown [10.24.0.1])
-	(Authenticated sender: jauricch)
-	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id 9872916D89
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 15:38:28 -0700 (PDT)
-Message-Id: <0CC61931-97E9-4B53-8B86-37129AE84218@gmail.com>
-From: Joe Auricchio <jauricchio@gmail.com>
+	id 1MSInt-00063O-To
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:54:57 -0400
+Received: from [199.232.76.173] (port=42975 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSInt-00063D-JU
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:54:53 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:15595)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MSInt-0003RU-2f
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 18:54:53 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 18 Jul 2009 18:54:50 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 73F0534C6A
+	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 19:04:50 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090718185800.GJ8867@thorin>
-Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
+In-Reply-To: <d7ead6de0907181438h27830827q5f606c7048a0aaa8@mail.gmail.com>
+References: <d7ead6de0906170634kdac6775h6f8c1c9322c8da0c@mail.gmail.com>
+	<d7ead6de0907160939t56a239e7u8fb309d7e483bb74@mail.gmail.com>
+	<20090716203709.cps5jkp0oo0wws8w-cebfxv@webmail.spamcop.net>
+	<d7ead6de0907170221h1a204f75ucca48e46c1ff3611@mail.gmail.com>
+	<1247842149.25608.44.camel@mj> <20090718175558.GA8867@thorin>
+	<d7ead6de0907181141n170ec55fueb9d0dccc365cdf3@mail.gmail.com>
+	<d7ead6de0907181438h27830827q5f606c7048a0aaa8@mail.gmail.com>
+Content-Type: text/plain
+Date: Sat, 18 Jul 2009 18:54:49 -0400
+Message-Id: <1247957689.3416.74.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sat, 18 Jul 2009 15:39:00 -0700
-References: <8FB98151-B0A2-4308-A065-15607AE9E8D8@gmail.com>
-	<20090718185800.GJ8867@thorin>
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Clear out gfxterm's virtual text_buffer - fixes junk at
-	end of lines
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] enable buildable targets by default
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -69,41 +51,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 22:39:11 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 22:55:00 -0000
 
+On Sat, 2009-07-18 at 23:38 +0200, Vladimir 'phcoder' Serbinenko wrote:
 
-On 18 Jul, 2009, at 11:58 , Robert Millan wrote:
-> On Sat, Jul 18, 2009 at 12:15:04AM -0700, Joe Auricchio wrote:
->>
->> This fixes a 100% reproducible and very annoying bug I've found:  
->> Switch
->> to gfxterm and until your clear the screen or scroll, the last  
->> position
->> of every line has a random junk character in random foreground and
->> background color. I believe the root cause is that the  
->> virtual_screen's
->> text_buffer is uninitialized; as the cursor reaches a new position,  
->> the
->> uninitialized junk data is drawn to the screen. Really, the entire  
->> screen
->> is junk, but it's never marked dirty so it's never drawn. So let's  
->> just
->> clear out the whole text_buffer when we set up the screen.
->
-> But grub_virtual_screen_free() already set the whole structure to 0  
-> at the
-> beginning of grub_virtual_screen_setup().
->
-> Does a zero-filled screen result in garbage, or is something else  
-> overwriting
-> it?
+> > I fully agree.  The idea with my proposal (we talked this on IRC, I think)
+> > was to simplify things, so I proposed that we enable everything so we don't
+> > have to provide flags, etc.
+> The main pro was to avoid frequent breakage as we experienced with grub-emu.
 
-grub_virtual_screen_free sets all of virtual_screen to 0, but not  
-virtual_screen.text_buffer. text_buffer just gets grub_freed. Later in  
-grub_virtual_screen_setup, a new text_buffer is grub_malloced. It's  
-this new text_buffer that my patch clears out.
+I just use a script to build grub for all supported platforms with all
+supported options.  It's quite good for finding such errors.  As it
+stands now, there are no errors and no warnings.  But it took a while to
+fix everything.
 
--joe
+I think we should eventually revert to not building debug tools by
+default.
 
+> > I prefer if we got rid of the flags, or at least most of them (lumping them
+> > together with a flag to disable debug tools or so),
+
+I agree.  grub-emu, grub-fstest and efiemu are debug tools.  Neither is
+needed for normal operation on any platform.
+
+> I'm undecided on this point. On one hand they can be useful if used
+> correctly on the other hand if removing them would avoid users doing
+> errors
+
+What kind of errors do you mean?
+
+> > and remove the summary
+> > message as well.
+> >
+> However I really think summary message should remain. It avoids
+> developpers to scroll through tons of messages to find out if the part
+> they need is built and if it isn't why
+
+The summary message is OK with me, be we should keep it short and to the
+point.
+
+-- 
+Regards,
+Pavel Roskin
 
 
