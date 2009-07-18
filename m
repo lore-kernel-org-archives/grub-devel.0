@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSAdM-0002Uf-Qe
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:28 -0400
+	id 1MSBf4-0007Hs-Qf
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 11:17:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSAdK-0002UN-Ic
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:26 -0400
+	id 1MSBf3-0007Gw-Fp
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 11:17:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSAdG-0002U9-0f
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:26 -0400
-Received: from [199.232.76.173] (port=48780 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSAdF-0002U6-S7
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:21 -0400
-Received: from mail-pz0-f202.google.com ([209.85.222.202]:47827)
+	id 1MSBey-0007F2-11
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 11:17:16 -0400
+Received: from [199.232.76.173] (port=54108 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSBex-0007Ez-Mz
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 11:17:11 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:58149)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MSAdF-00074x-3K
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:21 -0400
-Received: by pzk40 with SMTP id 40so998939pzk.14
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 07:11:19 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MSBex-0003yg-5p
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 11:17:11 -0400
+Received: by mail-bw0-f219.google.com with SMTP id 19so1507389bwz.42
+	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 08:17:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=L6QfGQr5geoiRdTnRkhnhD1gTTkcDZ5eoLORovtwlYQ=;
-	b=BmDA7BS+3QoVc+C9gz5xpmfk0iVlzgpOq+XBJTeIuNmU+SYWGF6pA4OWwB0b2cUnNE
-	25D/14HmdUyg9eO9wv1s5/VZNYwlWA6H3S6A5HRXEkdMGiWIGO5fPhB0yUrgfhQiVWTs
-	NkCrokts4Y3X5ZcptzT596GYH8FiI3FvKq8ws=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=Lnn4a3cyO2TS99mfEhX9KQp/etRXFUZsUTO7lCVnaOg=;
+	b=cEVcmCtP9DbK2zosJZXKLx+XVkmvDkWUbe0cKZrl+mR7vFXNiULKxdS9IyICSyI+JD
+	2WKXogdm+VNl2KwE3+K1ZjAeA/2qlEA8H9bOCnd86dqPstKZgLuW/Qs+5kEoSDu/M+Ry
+	6fpTJ+9TpU3clZSsC2IAYtieYUo8eehq1jXus=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=GSWa3QmAiewM8fBO5quVBcvVnVQTWLi/lXkpJWVQ3HbgKNQRAJyM5YV+VLZ21vQrT1
-	MeWQHraql/hns770+7jIJ2pDCwFdk681ANrrPgVdTKZ/sDjipxVhraq6FNeQA7DjXj9i
-	1dTK+8Ez6T/0+3yBRTa73YbnGFDYwBgLYAJT8=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=YPvRARnfdWpp4jbhEP15wCCfBJjtNHpxfk/AwDYeAAd1NeMjQxxk4iVfi7prz4FGLG
+	jt//30lLxOh/cc/sUfTeaXxmbEBYKLLdUo2w4+ZGxCeSN7ylGc5HR+N3wEmPOPNXZSQ6
+	8ZR+Ak91ZIZ+INmb7LH9seMh1g8qvwxmYaXjk=
 MIME-Version: 1.0
-Received: by 10.114.133.1 with SMTP id g1mr3535771wad.162.1247926279537; Sat, 
-	18 Jul 2009 07:11:19 -0700 (PDT)
-Date: Sat, 18 Jul 2009 22:11:19 +0800
-Message-ID: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.204.124.7 with SMTP id s7mr2089330bkr.189.1247930230775; Sat, 
+	18 Jul 2009 08:17:10 -0700 (PDT)
+In-Reply-To: <20090716034715.29978.53910.stgit@ct.roinet.com>
+References: <20090716034703.29978.94862.stgit@ct.roinet.com>
+	<20090716034715.29978.53910.stgit@ct.roinet.com>
+Date: Sat, 18 Jul 2009 17:17:10 +0200
+Message-ID: <d7ead6de0907180817m4f36e2c3oafb3f420f5c4f1b8@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0016e64dd4ce990600046efb7a07
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Bug fix for LVM
+Subject: Re: [PATCH 2/2] RFT: Remove ABS macro from boot/i386/pc/boot.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,111 +56,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 14:11:26 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 15:17:17 -0000
 
---0016e64dd4ce990600046efb7a07
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Thu, Jul 16, 2009 at 5:47 AM, Pavel Roskin<proski@gnu.org> wrote:
+> ChangeLog:
+>
+> =A0 =A0 =A0 =A0* boot/i386/pc/boot.S: Remove ABS macro, it's useless now.
+Could you wait before committing this patch? I'm currently making
+grub2 compiling with gcc 2.95 supplied as a possibility (another one
+is gcc 4.x) with haiku. The fixes are mostly also fixes for bad style.
+Once I've finished I'll test this patch with gcc 2.95 to see if it
+generates any problem with old systems
+> ---
+> =A0boot/i386/pc/boot.S | =A0 23 +++++++++--------------
+> =A01 files changed, 9 insertions(+), 14 deletions(-)
+>
+> diff --git a/boot/i386/pc/boot.S b/boot/i386/pc/boot.S
+> index 8a8f6c7..77319a7 100644
+> --- a/boot/i386/pc/boot.S
+> +++ b/boot/i386/pc/boot.S
+> @@ -24,13 +24,8 @@
+> =A0* =A0defines for the code go here
+> =A0*/
+>
+> - =A0 =A0 =A0 /* Absolute addresses
+> - =A0 =A0 =A0 =A0 =A0This makes the assembler generate the address withou=
+t support
+> - =A0 =A0 =A0 =A0 =A0from the linker. (ELF can't relocate 16-bit addresse=
+s!) */
+> -#define ABS(x) (x-_start+0x7c00)
+> -
+> =A0 =A0 =A0 =A0/* Print message string */
+> -#define MSG(x) movw $ABS(x), %si; call L_message
+> +#define MSG(x) movw $x, %si; call L_message
+>
+> =A0 =A0 =A0 =A0.file =A0 "boot.S"
+>
+> @@ -125,7 +120,7 @@ boot_drive_check:
+> =A0 =A0 =A0 =A0 * ljmp to the next instruction because some bogus BIOSes
+> =A0 =A0 =A0 =A0 * jump to 07C0:0000 instead of 0000:7C00.
+> =A0 =A0 =A0 =A0 */
+> - =A0 =A0 =A0 ljmp =A0 =A0$0, $ABS(real_start)
+> + =A0 =A0 =A0 ljmp =A0 =A0$0, $real_start
+>
+> =A0real_start:
+>
+> @@ -142,7 +137,7 @@ real_start:
+> =A0 =A0 =A0 =A0/*
+> =A0 =A0 =A0 =A0 * =A0Check if we have a forced disk reference here
+> =A0 =A0 =A0 =A0 */
+> - =A0 =A0 =A0 movb =A0 ABS(boot_drive), %al
+> + =A0 =A0 =A0 movb =A0 boot_drive, %al
+> =A0 =A0 =A0 =A0cmpb =A0 =A0$0xff, %al
+> =A0 =A0 =A0 =A0je =A0 =A0 =A01f
+> =A0 =A0 =A0 =A0movb =A0 =A0%al, %dl
+> @@ -154,7 +149,7 @@ real_start:
+> =A0 =A0 =A0 =A0MSG(notification_string)
+>
+> =A0 =A0 =A0 =A0/* set %si to the disk address packet */
+> - =A0 =A0 =A0 movw =A0 =A0$ABS(disk_address_packet), %si
+> + =A0 =A0 =A0 movw =A0 =A0$disk_address_packet, %si
+>
+> =A0 =A0 =A0 =A0/* do not probe LBA if the drive is a floppy */
+> =A0 =A0 =A0 =A0testb =A0 $GRUB_BOOT_MACHINE_BIOS_HD_FLAG, %dl
+> @@ -195,9 +190,9 @@ lba_mode:
+> =A0 =A0 =A0 =A0movw =A0 =A0$0x0010, (%si)
+>
+> =A0 =A0 =A0 =A0/* the absolute address */
+> - =A0 =A0 =A0 movl =A0 =A0ABS(kernel_sector), %ebx
+> + =A0 =A0 =A0 movl =A0 =A0kernel_sector, %ebx
+> =A0 =A0 =A0 =A0movl =A0 =A0%ebx, 8(%si)
+> - =A0 =A0 =A0 movl =A0 =A0ABS(kernel_sector + 4), %ebx
+> + =A0 =A0 =A0 movl =A0 =A0kernel_sector + 4, %ebx
+> =A0 =A0 =A0 =A0movl =A0 =A0%ebx, 12(%si)
+>
+> =A0 =A0 =A0 =A0/* the segment of buffer address */
+> @@ -265,13 +260,13 @@ L_final_init:
+>
+> =A0setup_sectors:
+> =A0 =A0 =A0 =A0/* load logical sector start (top half) */
+> - =A0 =A0 =A0 movl =A0 =A0ABS(kernel_sector + 4), %eax
+> + =A0 =A0 =A0 movl =A0 =A0kernel_sector + 4, %eax
+>
+> =A0 =A0 =A0 =A0orl =A0 =A0 %eax, %eax
+> =A0 =A0 =A0 =A0jnz =A0 =A0 L_geometry_error
+>
+> =A0 =A0 =A0 =A0/* load logical sector start (bottom half) */
+> - =A0 =A0 =A0 movl =A0 =A0ABS(kernel_sector), %eax
+> + =A0 =A0 =A0 movl =A0 =A0kernel_sector, %eax
+>
+> =A0 =A0 =A0 =A0/* zero %edx */
+> =A0 =A0 =A0 =A0xorl =A0 =A0%edx, %edx
+> @@ -442,7 +437,7 @@ L_floppy_probe:
+> =A0* =A0Perform floppy probe.
+> =A0*/
+>
+> - =A0 =A0 =A0 movw =A0 =A0$ABS(probe_values-1), %si
+> + =A0 =A0 =A0 movw =A0 =A0$probe_values - 1, %si
+>
+> =A0L_probe_loop:
+> =A0 =A0 =A0 =A0/* reset floppy controller INT 13h AH=3D0 */
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Hi,
 
-This patch fixes a few bug in lvm.
 
-There can be multiple copies of meta data, it's not an error, ignore
-the extra copy instead of quit.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-In case of LVM on RAID, the raid device and first disk would have the
-same lvm header ! The raid device would be found first, so we don't
-replace pv->disk if it has been set.
-
-grub-probe doesn't work in LVM on RAID, as it only assume one layer of
-abstraction, the fix is not to rely on os, but uses grub to get the
-correct abstraction information.
-
-Fix grub-fstest to support lvm.
-
--- 
-Bean
-
---0016e64dd4ce990600046efb7a07
-Content-Type: text/x-patch; charset=US-ASCII; name="lvm.diff"
-Content-Disposition: attachment; filename="lvm.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fxaf1p2g0
-
-ZGlmZiAtLWdpdCBhL2Rpc2svbHZtLmMgYi9kaXNrL2x2bS5jCmluZGV4IDY3MDdhNDAuLjEyNmI0
-OTQgMTAwNjQ0Ci0tLSBhL2Rpc2svbHZtLmMKKysrIGIvZGlzay9sdm0uYwpAQCAtMjcxLDE1ICsy
-NzEsOSBAQCBncnViX2x2bV9zY2FuX2RldmljZSAoY29uc3QgY2hhciAqbmFtZSkKICAgZGxvY24r
-KzsKICAgbWRhX29mZnNldCA9IGdydWJfbGVfdG9fY3B1NjQgKGRsb2NuLT5vZmZzZXQpOwogICBt
-ZGFfc2l6ZSA9IGdydWJfbGVfdG9fY3B1NjQgKGRsb2NuLT5zaXplKTsKLSAgZGxvY24rKzsKIAot
-ICBpZiAoZGxvY24tPm9mZnNldCkKLSAgICB7Ci0gICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9O
-T1RfSU1QTEVNRU5URURfWUVULAotCQkgICJXZSBkb24ndCBzdXBwb3J0IG11bHRpcGxlIExWTSBt
-ZXRhZGF0YSBhcmVhcyIpOwotCi0gICAgICBnb3RvIGZhaWw7Ci0gICAgfQorICAvKiBJdCdzIHBv
-c3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgY29waWVzIG9mIG1ldGFkYXRhIGFyZWFzLCB3ZSBqdXN0
-IHVzZSB0aGUKKyAgICAgZmlyc3Qgb25lLiAgKi8KIAogICAvKiBBbGxvY2F0ZSBidWZmZXIgc3Bh
-Y2UgZm9yIHRoZSBjaXJjdWxhciB3b3JzdC1jYXNlIHNjZW5hcmlvLiAqLwogICBtZXRhZGF0YWJ1
-ZiA9IGdydWJfbWFsbG9jICgyICogbWRhX3NpemUpOwpAQCAtNTY0LDcgKzU1OCwxMCBAQCBncnVi
-X2x2bV9zY2FuX2RldmljZSAoY29uc3QgY2hhciAqbmFtZSkKICAgICAgIHsKIAlpZiAoISBncnVi
-X21lbWNtcCAocHYtPmlkLCBwdl9pZCwgR1JVQl9MVk1fSURfU1RSTEVOKSkKIAkgIHsKLQkgICAg
-cHYtPmRpc2sgPSBncnViX2Rpc2tfb3BlbiAobmFtZSk7CisJICAgIC8qIFRoaXMgY291bGQgaGFw
-cGVuIHRvIExWTSBvbiBSQUlELCBwdi0+ZGlzayBwb2ludHMgdG8gdGhlCisJICAgICAgIHJhaWQg
-ZGV2aWNlLCB3ZSBzaG91bGRuJ3QgY2hhbmdlIGl0LiAgKi8KKwkgICAgaWYgKCEgcHYtPmRpc2sp
-CisJICAgICAgcHYtPmRpc2sgPSBncnViX2Rpc2tfb3BlbiAobmFtZSk7CiAJICAgIGJyZWFrOwog
-CSAgfQogICAgICAgfQpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLWZzdGVzdC5jIGIvdXRpbC9ncnVi
-LWZzdGVzdC5jCmluZGV4IDQ3MjIyNjkuLmMzOTUyOWEgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1m
-c3Rlc3QuYworKysgYi91dGlsL2dydWItZnN0ZXN0LmMKQEAgLTI5NCw2ICsyOTQsOCBAQCBmc3Rl
-c3QgKGNoYXIgKippbWFnZXMsIGludCBudW1fZGlza3MsIGludCBjbWQsIGludCBuLCBjaGFyICoq
-YXJncykKICAgICB9CiAKICAgZ3J1Yl9yYWlkX3Jlc2NhbiAoKTsKKyAgZ3J1Yl9sdm1fZmluaSAo
-KTsKKyAgZ3J1Yl9sdm1faW5pdCAoKTsKICAgc3dpdGNoIChjbWQpCiAgICAgewogICAgIGNhc2Ug
-Q01EX0xTOgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLXByb2JlLmMgYi91dGlsL2dydWItcHJvYmUu
-YwppbmRleCA5N2QzODYwLi5hMTg3ODU5IDEwMDY0NAotLS0gYS91dGlsL2dydWItcHJvYmUuYwor
-KysgYi91dGlsL2dydWItcHJvYmUuYwpAQCAtMTA2LDcgKzEwNiw2IEBAIHByb2JlIChjb25zdCBj
-aGFyICpwYXRoLCBjaGFyICpkZXZpY2VfbmFtZSkKICAgY2hhciAqZHJpdmVfbmFtZSA9IE5VTEw7
-CiAgIGNoYXIgKmdydWJfcGF0aCA9IE5VTEw7CiAgIGNoYXIgKmZpbGVidWZfdmlhX2dydWIgPSBO
-VUxMLCAqZmlsZWJ1Zl92aWFfc3lzID0gTlVMTDsKLSAgaW50IGFic3RyYWN0aW9uX3R5cGU7CiAg
-IGdydWJfZGV2aWNlX3QgZGV2ID0gTlVMTDsKICAgZ3J1Yl9mc190IGZzOwogCkBAIC0xMTQsMTAg
-KzExMywxMCBAQCBwcm9iZSAoY29uc3QgY2hhciAqcGF0aCwgY2hhciAqZGV2aWNlX25hbWUpCiAg
-ICAgewogI2lmIGRlZmluZWQoX19GcmVlQlNEX18pIHx8IGRlZmluZWQoX19GcmVlQlNEX2tlcm5l
-bF9fKQogICAgICAgaWYgKCEgZ3J1Yl91dGlsX2NoZWNrX2NoYXJfZGV2aWNlIChkZXZpY2VfbmFt
-ZSkpCi0gICAgICAgIGdydWJfdXRpbF9lcnJvciAoIiVzIGlzIG5vdCBhIGNoYXJhY3RlciBkZXZp
-Y2UuXG4iLCBkZXZpY2VfbmFtZSk7CisJZ3J1Yl91dGlsX2Vycm9yICgiJXMgaXMgbm90IGEgY2hh
-cmFjdGVyIGRldmljZS5cbiIsIGRldmljZV9uYW1lKTsKICNlbHNlCiAgICAgICBpZiAoISBncnVi
-X3V0aWxfY2hlY2tfYmxvY2tfZGV2aWNlIChkZXZpY2VfbmFtZSkpCi0gICAgICAgIGdydWJfdXRp
-bF9lcnJvciAoIiVzIGlzIG5vdCBhIGJsb2NrIGRldmljZS5cbiIsIGRldmljZV9uYW1lKTsKKwln
-cnViX3V0aWxfZXJyb3IgKCIlcyBpcyBub3QgYSBibG9jayBkZXZpY2UuXG4iLCBkZXZpY2VfbmFt
-ZSk7CiAjZW5kaWYKICAgICB9CiAgIGVsc2UKQEAgLTEzMiwyOCArMTMxLDYgQEAgcHJvYmUgKGNv
-bnN0IGNoYXIgKnBhdGgsIGNoYXIgKmRldmljZV9uYW1lKQogICAgICAgZ290byBlbmQ7CiAgICAg
-fQogCi0gIGFic3RyYWN0aW9uX3R5cGUgPSBncnViX3V0aWxfZ2V0X2Rldl9hYnN0cmFjdGlvbiAo
-ZGV2aWNlX25hbWUpOwotICAvKiBObyBuZWVkIHRvIGNoZWNrIGZvciBlcnJvcnM7IGxhY2sgb2Yg
-YWJzdHJhY3Rpb24gaXMgcGVybWlzc2libGUuICAqLwotCi0gIGlmIChwcmludCA9PSBQUklOVF9B
-QlNUUkFDVElPTikKLSAgICB7Ci0gICAgICBjaGFyICphYnN0cmFjdGlvbl9uYW1lOwotICAgICAg
-c3dpdGNoIChhYnN0cmFjdGlvbl90eXBlKQotCXsKLQljYXNlIEdSVUJfREVWX0FCU1RSQUNUSU9O
-X0xWTToKLQkgIGFic3RyYWN0aW9uX25hbWUgPSAibHZtIjsKLQkgIGJyZWFrOwotCWNhc2UgR1JV
-Ql9ERVZfQUJTVFJBQ1RJT05fUkFJRDoKLQkgIGFic3RyYWN0aW9uX25hbWUgPSAicmFpZCBtZHJh
-aWQiOwotCSAgYnJlYWs7Ci0JZGVmYXVsdDoKLQkgIGdydWJfdXRpbF9pbmZvICgiZGlkIG5vdCBm
-aW5kIExWTS9SQUlEIGluICVzLCBhc3N1bWluZyByYXcgZGV2aWNlIiwgZGV2aWNlX25hbWUpOwot
-CSAgZ290byBlbmQ7Ci0JfQotICAgICAgcHJpbnRmICgiJXNcbiIsIGFic3RyYWN0aW9uX25hbWUp
-OwotICAgICAgZ290byBlbmQ7Ci0gICAgfQotCiAgIGRyaXZlX25hbWUgPSBncnViX3V0aWxfZ2V0
-X2dydWJfZGV2IChkZXZpY2VfbmFtZSk7CiAgIGlmICghIGRyaXZlX25hbWUpCiAgICAgZ3J1Yl91
-dGlsX2Vycm9yICgiQ2Fubm90IGZpbmQgYSBHUlVCIGRyaXZlIGZvciAlcy4gIENoZWNrIHlvdXIg
-ZGV2aWNlLm1hcC5cbiIsIGRldmljZV9uYW1lKTsKQEAgLTE2OSw2ICsxNDYsMzggQEAgcHJvYmUg
-KGNvbnN0IGNoYXIgKnBhdGgsIGNoYXIgKmRldmljZV9uYW1lKQogICBpZiAoISBkZXYpCiAgICAg
-Z3J1Yl91dGlsX2Vycm9yICgiJXMiLCBncnViX2Vycm1zZyk7CiAKKyAgaWYgKHByaW50ID09IFBS
-SU5UX0FCU1RSQUNUSU9OKQorICAgIHsKKyAgICAgIGNoYXIgYnVmWzMwXTsKKyAgICAgIGdydWJf
-ZGlza19tZW1iZXJsaXN0X3QgbGlzdCA9IE5VTEwsIHRtcDsKKyAgICAgIGludCBpc19sdm0gPSAw
-OworICAgICAgaW50IGlzX3JhaWQgPSAwOworCisgICAgICBpc19sdm0gPSAoZGV2LT5kaXNrLT5k
-ZXYtPmlkID09IEdSVUJfRElTS19ERVZJQ0VfTFZNX0lEKTsKKyAgICAgIGlzX3JhaWQgfD0gKGRl
-di0+ZGlzay0+ZGV2LT5pZCA9PSBHUlVCX0RJU0tfREVWSUNFX1JBSURfSUQpOworCisgICAgICBp
-ZiAoKGlzX2x2bSkgJiYgKGRldi0+ZGlzay0+ZGV2LT5tZW1iZXJsaXN0KSkKKwlsaXN0ID0gZGV2
-LT5kaXNrLT5kZXYtPm1lbWJlcmxpc3QgKGRldi0+ZGlzayk7CisgICAgICB3aGlsZSAobGlzdCkK
-Kwl7CisJICBpc19yYWlkIHw9IChsaXN0LT5kaXNrLT5kZXYtPmlkID09IEdSVUJfRElTS19ERVZJ
-Q0VfUkFJRF9JRCk7CisJICB0bXAgPSBsaXN0LT5uZXh0OworCSAgZnJlZSAobGlzdCk7CisJICBs
-aXN0ID0gdG1wOworCX0KKworICAgICAgYnVmWzBdID0gYnVmWzFdID0gMDsKKyAgICAgIGlmIChp
-c19yYWlkKQorCXN0cmNhdCAoYnVmLCAiIHJhaWQgbWRyYWlkIik7CisKKyAgICAgIGlmIChpc19s
-dm0pCisJc3RyY2F0IChidWYsICIgbHZtIik7CisKKyAgICAgIHByaW50ZiAoIiVzXG4iLCAmYnVm
-WzFdKTsJCisgICAgICAKKyAgICAgIGdvdG8gZW5kOworICAgIH0KKwogICBpZiAocHJpbnQgPT0g
-UFJJTlRfUEFSVE1BUCkKICAgICB7CiAgICAgICBncnViX2Rpc2tfbWVtYmVybGlzdF90IGxpc3Qg
-PSBOVUxMLCB0bXA7Cg==
---0016e64dd4ce990600046efb7a07--
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
