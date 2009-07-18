@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSHSt-00026N-Vd
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 17:29:08 -0400
+	id 1MSHbx-0002Y8-Qh
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 17:38:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSHSq-00025W-7Q
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:29:04 -0400
+	id 1MSHbv-0002Wb-Ib
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:38:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSHSl-00025G-N8
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:29:03 -0400
-Received: from [199.232.76.173] (port=53660 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSHSl-00025D-Hf
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:28:59 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:60832)
+	id 1MSHbo-0002UY-Sd
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:38:25 -0400
+Received: from [199.232.76.173] (port=39981 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSHbo-0002UV-MY
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:38:20 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:39519)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MSHSl-0000w6-74
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:28:59 -0400
-Received: by bwz19 with SMTP id 19so1635527bwz.42
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 14:28:58 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MSHbo-000262-CS
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 17:38:20 -0400
+Received: by bwz19 with SMTP id 19so1638622bwz.42
+	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 14:38:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=6MIS2sFdotogjfvvPp+h5G9fGTHSqsjrJjx4QOAsTOw=;
-	b=lZni91O0K+sArHzlOVS19tpKS2kH3ZwfUAJZqoVrP5+8xYZhcunWE5Y+zBEHTZsh2O
-	4VGHpKZXQGndbTPGsACYsPUFpLCcnqEiisOPVKxq7cHYHvVLiVB0oPd3yAZ77GhXdOyO
-	p1AP4bLjp7k2i6mqZf1g0hMIH3rwzXA+MNbK0=
+	bh=x/NNuSfcpb3NkmepdQYx1pyM8FtvPLLp8nRBrYmm2gc=;
+	b=YJLPz3oeP6rG9BbdrqFtge0UB6iSNiTO/Ot/iR80vNEKF8OWnIvac94vuV8IXgoNbP
+	TBkVNeiTS3q/hUCyx9BELa8VWrJ9/lOIaiF9McW5BZd8kqaRv8jSP0rKH31xIu/2X+Lg
+	y6yPHuNTrPKyvUQwi+G+fpFVhJWN7q2wAcF48=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=qM7JiP9e07MC7k5oJdrBFKjR6tJjwN5A+0yPe9388CUOLj2Vw1JQCctNcxQZaHxx5I
-	X/8u8jrFHNhLnj0bCtVCD1Ed3TUJ9vLdl51RxUJndGAame/rITj9CVKaEuf0GtHLQV4l
-	j4XKXmKYmBnkk8LsxIEFVe7mgxAKSA9UXrfsI=
+	b=PfePhpZwZHSGTr0mOsNU0KdA9VsZEVMbVfw1b0KRTMDXPufce7kEdCKlmmBe5uYHTh
+	QZqRLBfR2VS3+i1ZCMHViQgb+2lB9vORIjGDDKd8tyAx8rnCfPZ60xEsFn9+NyyAVv5r
+	xbeLjVFaD1M8x9PrLiaBsAGra2CKGheDTo/rM=
 MIME-Version: 1.0
-Received: by 10.204.66.17 with SMTP id l17mr2522553bki.51.1247952538170; Sat, 
-	18 Jul 2009 14:28:58 -0700 (PDT)
-In-Reply-To: <20090718192211.GN8867@thorin>
-References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
-	<20090718184255.GG8867@thorin>
-	<d7ead6de0907181200i4f802544g75a061a6bfc9587e@mail.gmail.com>
-	<20090718192211.GN8867@thorin>
-Date: Sat, 18 Jul 2009 23:28:58 +0200
-Message-ID: <d7ead6de0907181428t5a73e6c2w9317f29c864bf746@mail.gmail.com>
+Received: by 10.204.117.65 with SMTP id p1mr2491072bkq.91.1247953099297; Sat, 
+	18 Jul 2009 14:38:19 -0700 (PDT)
+In-Reply-To: <d7ead6de0907181141n170ec55fueb9d0dccc365cdf3@mail.gmail.com>
+References: <d7ead6de0906170634kdac6775h6f8c1c9322c8da0c@mail.gmail.com>
+	<d7ead6de0907160939t56a239e7u8fb309d7e483bb74@mail.gmail.com>
+	<20090716203709.cps5jkp0oo0wws8w-cebfxv@webmail.spamcop.net>
+	<d7ead6de0907170221h1a204f75ucca48e46c1ff3611@mail.gmail.com>
+	<1247842149.25608.44.camel@mj> <20090718175558.GA8867@thorin>
+	<d7ead6de0907181141n170ec55fueb9d0dccc365cdf3@mail.gmail.com>
+Date: Sat, 18 Jul 2009 23:38:19 +0200
+Message-ID: <d7ead6de0907181438h27830827q5f606c7048a0aaa8@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
+Subject: Re: [PATCH] enable buildable targets by default
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,36 +60,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 21:29:04 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 21:38:27 -0000
 
-> I don't understand what you mean here.
-Let's take a common example of cdrom. Most of the users and developers
-are accustomed to a cdrom holding one filesystem. On macs however cds
-are partitioned and not being able to access all the partitions is a
-problem for end user. Such situations are probably common. If we ditch
-has_partitions altogether the only negative side effect will be that
-in some weird configurations unpartitioned media may appear to have
-partitions but whole media is still accessible. Additionally it
-simplifies and makes kernel smaller
+On Sat, Jul 18, 2009 at 7:55 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Fri, Jul 17, 2009 at 10:49:09AM -0400, Pavel Roskin wrote:
+>> Once everything is compiled by default, some of the configure options
+>> become less meaningful, so we can consider removing them.
+>> [...]
+>> I think we should provide meaningful options. =A0For example, an option =
+to
+>> disable compiling debugging tools, or an option to add extra sanity
+>> checks. =A0An option to disable efiemu64 is not meaningful for someone w=
+ho
+>> doesn't know how to use efiemu64.
 >
->> > I'm not sure there's much we can do about this. =A0Using heuristics so=
-unds like
->> > it will make the solution worse than the problem. =A0I don't care much=
- about
->> > Microsoft filesystems, but I'd hate to see GRUB fail on a completely s=
-ane
->> > ext3 inside msdos label because it happened to look like FAT in raw di=
-sk at
->> > the same time.
->> The approach proposed by Collin avoids such problems since correct
->> pc_partition_map is always detected as such.
+> I fully agree. =A0The idea with my proposal (we talked this on IRC, I thi=
+nk)
+> was to simplify things, so I proposed that we enable everything so we don=
+'t
+> have to provide flags, etc.
+The main pro was to avoid frequent breakage as we experienced with grub-emu=
+.
 >
-> I haven't looked at the source code, but what he said is we can determine=
- if
-> an MBR is valid by checking the bootable flag, and this is not always so.
-I don't see any problem. He said: checking that bootable flags of all
-partitions are either set (0x80) or unset (0x0) and not another value
+> I prefer if we got rid of the flags, or at least most of them (lumping th=
+em
+> together with a flag to disable debug tools or so),
+I'm undecided on this point. On one hand they can be useful if used
+correctly on the other hand if removing them would avoid users doing
+errors
+> and remove the summary
+> message as well.
 >
+However I really think summary message should remain. It avoids
+developpers to scroll through tons of messages to find out if the part
+they need is built and if it isn't why
 > --
 > Robert Millan
 >
@@ -97,12 +103,14 @@ partitions are either set (0x80) or unset (0x0) and not another value
 we
 > =A0still allow you to remove your data and not access it at all."
 >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+
+
+
+--
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
 
