@@ -1,65 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MS48d-0005w0-3j
-	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:19 -0400
+	id 1MSAdM-0002Uf-Qe
+	for mharc-grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MS48b-0005vt-Ro
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:17 -0400
+	id 1MSAdK-0002UN-Ic
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MS48W-0005vY-Ca
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:16 -0400
-Received: from [199.232.76.173] (port=57828 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MS48W-0005vS-35
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:12 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:5650)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <j.auricchio@gmail.com>)
-	id 1MS48V-0002yR-Ki
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:11 -0400
-Received: from mail-yx0-f172.google.com ([209.85.210.172])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <j.auricchio@gmail.com>) id 1MS48U-0006EP-2z
-	for grub-devel@gnu.org; Sat, 18 Jul 2009 03:15:10 -0400
-Received: by yxe2 with SMTP id 2so2387131yxe.14
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 00:15:08 -0700 (PDT)
+	id 1MSAdG-0002U9-0f
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:26 -0400
+Received: from [199.232.76.173] (port=48780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSAdF-0002U6-S7
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:21 -0400
+Received: from mail-pz0-f202.google.com ([209.85.222.202]:47827)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MSAdF-00074x-3K
+	for grub-devel@gnu.org; Sat, 18 Jul 2009 10:11:21 -0400
+Received: by pzk40 with SMTP id 40so998939pzk.14
+	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 07:11:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:sender:received:message-id
-	:from:to:content-type:content-transfer-encoding:mime-version:subject
-	:date:x-mailer;
-	bh=5qJVjB4AB3AJrKkCrafh2YWsmBWbqHWi37AwH8Du53A=;
-	b=RaeZBZn3p2BhWsep5in7ojUlW/O9hqm1GTvt84QCkvo71NCllY3s4U6T2acj3KXs5w
-	I+VS/+hz0wKRoc/hiBeKztr6qj7U+iYoIBcMxiX32gvPEuJDZI9852CTYtZ/968TSSEY
-	Jmu60esKZ3zTub8z7iUg4YCYOm1kfhMsydqB4=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=L6QfGQr5geoiRdTnRkhnhD1gTTkcDZ5eoLORovtwlYQ=;
+	b=BmDA7BS+3QoVc+C9gz5xpmfk0iVlzgpOq+XBJTeIuNmU+SYWGF6pA4OWwB0b2cUnNE
+	25D/14HmdUyg9eO9wv1s5/VZNYwlWA6H3S6A5HRXEkdMGiWIGO5fPhB0yUrgfhQiVWTs
+	NkCrokts4Y3X5ZcptzT596GYH8FiI3FvKq8ws=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=sender:message-id:from:to:content-type:content-transfer-encoding
-	:mime-version:subject:date:x-mailer;
-	b=KH+Nf/pVxCiC+0RtLBqjocUHqQOB6Favv9NVgawYVtupWDSrDwVMALuOIyYdNx8KXW
-	UkblYgOaPuqjToAcbLHrNz6JsD1E/oV4oNFPbJAzwV5gWrktUIczUc28f0DqORezx8RL
-	GoQi1n+rPyg5H7FtM8iPvlTPr7ksE4y9Pi2NI=
-Received: by 10.100.164.17 with SMTP id m17mr2743904ane.29.1247901308513;
-	Sat, 18 Jul 2009 00:15:08 -0700 (PDT)
-Received: from mail.definitelynotsafe.com (cpe-66-75-249-204.san.res.rr.com
-	[66.75.249.204])
-	by mx.google.com with ESMTPS id c14sm2883340ana.12.2009.07.18.00.15.06
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 18 Jul 2009 00:15:07 -0700 (PDT)
-Sender: Joe Auricchio <j.auricchio@gmail.com>
-Received: from [10.24.0.125] (unknown [10.24.0.1])
-	(Authenticated sender: jauricch)
-	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id 6D28916C50
-	for <grub-devel@gnu.org>; Sat, 18 Jul 2009 00:14:32 -0700 (PDT)
-Message-Id: <8FB98151-B0A2-4308-A065-15607AE9E8D8@gmail.com>
-From: Joe Auricchio <jauricchio@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
-Content-Transfer-Encoding: 7bit
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sat, 18 Jul 2009 00:15:04 -0700
-X-Mailer: Apple Mail (2.935.3)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] Clear out gfxterm's virtual text_buffer - fixes junk at end
-	of lines
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=GSWa3QmAiewM8fBO5quVBcvVnVQTWLi/lXkpJWVQ3HbgKNQRAJyM5YV+VLZ21vQrT1
+	MeWQHraql/hns770+7jIJ2pDCwFdk681ANrrPgVdTKZ/sDjipxVhraq6FNeQA7DjXj9i
+	1dTK+8Ez6T/0+3yBRTa73YbnGFDYwBgLYAJT8=
+MIME-Version: 1.0
+Received: by 10.114.133.1 with SMTP id g1mr3535771wad.162.1247926279537; Sat, 
+	18 Jul 2009 07:11:19 -0700 (PDT)
+Date: Sat, 18 Jul 2009 22:11:19 +0800
+Message-ID: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=0016e64dd4ce990600046efb7a07
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -72,49 +50,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jul 2009 07:15:17 -0000
+X-List-Received-Date: Sat, 18 Jul 2009 14:11:26 -0000
+
+--0016e64dd4ce990600046efb7a07
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
 Hi,
 
-My first patch! Please be nice.
+This patch fixes a few bug in lvm.
 
-* src/term/gfxterm.c (grub_virtual_screen_setup): Clear out text_buffer
-instead of leaving it uninitialized.
+There can be multiple copies of meta data, it's not an error, ignore
+the extra copy instead of quit.
 
-This fixes a 100% reproducible and very annoying bug I've found:  
-Switch to gfxterm and until your clear the screen or scroll, the last  
-position of every line has a random junk character in random  
-foreground and background color. I believe the root cause is that the  
-virtual_screen's text_buffer is uninitialized; as the cursor reaches a  
-new position, the uninitialized junk data is drawn to the screen.  
-Really, the entire screen is junk, but it's never marked dirty so it's  
-never drawn. So let's just clear out the whole text_buffer when we set  
-up the screen.
+In case of LVM on RAID, the raid device and first disk would have the
+same lvm header ! The raid device would be found first, so we don't
+replace pv->disk if it has been set.
 
--joe
+grub-probe doesn't work in LVM on RAID, as it only assume one layer of
+abstraction, the fix is not to rely on os, but uses grub to get the
+correct abstraction information.
 
--=-=-=-=-=-=-=-=-=-=-=-=-	
+Fix grub-fstest to support lvm.
 
---- a/term/gfxterm.c	2009-07-07 16:58:06.000000000 -0700
-+++ b/term/gfxterm.c	2009-07-16 15:22:13.000000000 -0700
-@@ -225,6 +225,17 @@
+-- 
+Bean
 
-   grub_video_set_active_render_target
-(GRUB_VIDEO_RENDER_TARGET_DISPLAY);
+--0016e64dd4ce990600046efb7a07
+Content-Type: text/x-patch; charset=US-ASCII; name="lvm.diff"
+Content-Disposition: attachment; filename="lvm.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxaf1p2g0
 
-+  /* Clear out text buffer */
-+  unsigned int i;
-+  for(i = 0; i < virtual_screen.columns * virtual_screen.rows; i++)
-+  {
-+      virtual_screen.text_buffer[i].code = ' ';
-+      virtual_screen.text_buffer[i].fg_color = virtual_screen.fg_color;
-+      virtual_screen.text_buffer[i].bg_color = virtual_screen.bg_color;
-+      virtual_screen.text_buffer[i].width = 0;
-+      virtual_screen.text_buffer[i].index = 0;
-+  }
-+
-   return grub_errno;
-}
-
+ZGlmZiAtLWdpdCBhL2Rpc2svbHZtLmMgYi9kaXNrL2x2bS5jCmluZGV4IDY3MDdhNDAuLjEyNmI0
+OTQgMTAwNjQ0Ci0tLSBhL2Rpc2svbHZtLmMKKysrIGIvZGlzay9sdm0uYwpAQCAtMjcxLDE1ICsy
+NzEsOSBAQCBncnViX2x2bV9zY2FuX2RldmljZSAoY29uc3QgY2hhciAqbmFtZSkKICAgZGxvY24r
+KzsKICAgbWRhX29mZnNldCA9IGdydWJfbGVfdG9fY3B1NjQgKGRsb2NuLT5vZmZzZXQpOwogICBt
+ZGFfc2l6ZSA9IGdydWJfbGVfdG9fY3B1NjQgKGRsb2NuLT5zaXplKTsKLSAgZGxvY24rKzsKIAot
+ICBpZiAoZGxvY24tPm9mZnNldCkKLSAgICB7Ci0gICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9O
+T1RfSU1QTEVNRU5URURfWUVULAotCQkgICJXZSBkb24ndCBzdXBwb3J0IG11bHRpcGxlIExWTSBt
+ZXRhZGF0YSBhcmVhcyIpOwotCi0gICAgICBnb3RvIGZhaWw7Ci0gICAgfQorICAvKiBJdCdzIHBv
+c3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgY29waWVzIG9mIG1ldGFkYXRhIGFyZWFzLCB3ZSBqdXN0
+IHVzZSB0aGUKKyAgICAgZmlyc3Qgb25lLiAgKi8KIAogICAvKiBBbGxvY2F0ZSBidWZmZXIgc3Bh
+Y2UgZm9yIHRoZSBjaXJjdWxhciB3b3JzdC1jYXNlIHNjZW5hcmlvLiAqLwogICBtZXRhZGF0YWJ1
+ZiA9IGdydWJfbWFsbG9jICgyICogbWRhX3NpemUpOwpAQCAtNTY0LDcgKzU1OCwxMCBAQCBncnVi
+X2x2bV9zY2FuX2RldmljZSAoY29uc3QgY2hhciAqbmFtZSkKICAgICAgIHsKIAlpZiAoISBncnVi
+X21lbWNtcCAocHYtPmlkLCBwdl9pZCwgR1JVQl9MVk1fSURfU1RSTEVOKSkKIAkgIHsKLQkgICAg
+cHYtPmRpc2sgPSBncnViX2Rpc2tfb3BlbiAobmFtZSk7CisJICAgIC8qIFRoaXMgY291bGQgaGFw
+cGVuIHRvIExWTSBvbiBSQUlELCBwdi0+ZGlzayBwb2ludHMgdG8gdGhlCisJICAgICAgIHJhaWQg
+ZGV2aWNlLCB3ZSBzaG91bGRuJ3QgY2hhbmdlIGl0LiAgKi8KKwkgICAgaWYgKCEgcHYtPmRpc2sp
+CisJICAgICAgcHYtPmRpc2sgPSBncnViX2Rpc2tfb3BlbiAobmFtZSk7CiAJICAgIGJyZWFrOwog
+CSAgfQogICAgICAgfQpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLWZzdGVzdC5jIGIvdXRpbC9ncnVi
+LWZzdGVzdC5jCmluZGV4IDQ3MjIyNjkuLmMzOTUyOWEgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1m
+c3Rlc3QuYworKysgYi91dGlsL2dydWItZnN0ZXN0LmMKQEAgLTI5NCw2ICsyOTQsOCBAQCBmc3Rl
+c3QgKGNoYXIgKippbWFnZXMsIGludCBudW1fZGlza3MsIGludCBjbWQsIGludCBuLCBjaGFyICoq
+YXJncykKICAgICB9CiAKICAgZ3J1Yl9yYWlkX3Jlc2NhbiAoKTsKKyAgZ3J1Yl9sdm1fZmluaSAo
+KTsKKyAgZ3J1Yl9sdm1faW5pdCAoKTsKICAgc3dpdGNoIChjbWQpCiAgICAgewogICAgIGNhc2Ug
+Q01EX0xTOgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLXByb2JlLmMgYi91dGlsL2dydWItcHJvYmUu
+YwppbmRleCA5N2QzODYwLi5hMTg3ODU5IDEwMDY0NAotLS0gYS91dGlsL2dydWItcHJvYmUuYwor
+KysgYi91dGlsL2dydWItcHJvYmUuYwpAQCAtMTA2LDcgKzEwNiw2IEBAIHByb2JlIChjb25zdCBj
+aGFyICpwYXRoLCBjaGFyICpkZXZpY2VfbmFtZSkKICAgY2hhciAqZHJpdmVfbmFtZSA9IE5VTEw7
+CiAgIGNoYXIgKmdydWJfcGF0aCA9IE5VTEw7CiAgIGNoYXIgKmZpbGVidWZfdmlhX2dydWIgPSBO
+VUxMLCAqZmlsZWJ1Zl92aWFfc3lzID0gTlVMTDsKLSAgaW50IGFic3RyYWN0aW9uX3R5cGU7CiAg
+IGdydWJfZGV2aWNlX3QgZGV2ID0gTlVMTDsKICAgZ3J1Yl9mc190IGZzOwogCkBAIC0xMTQsMTAg
+KzExMywxMCBAQCBwcm9iZSAoY29uc3QgY2hhciAqcGF0aCwgY2hhciAqZGV2aWNlX25hbWUpCiAg
+ICAgewogI2lmIGRlZmluZWQoX19GcmVlQlNEX18pIHx8IGRlZmluZWQoX19GcmVlQlNEX2tlcm5l
+bF9fKQogICAgICAgaWYgKCEgZ3J1Yl91dGlsX2NoZWNrX2NoYXJfZGV2aWNlIChkZXZpY2VfbmFt
+ZSkpCi0gICAgICAgIGdydWJfdXRpbF9lcnJvciAoIiVzIGlzIG5vdCBhIGNoYXJhY3RlciBkZXZp
+Y2UuXG4iLCBkZXZpY2VfbmFtZSk7CisJZ3J1Yl91dGlsX2Vycm9yICgiJXMgaXMgbm90IGEgY2hh
+cmFjdGVyIGRldmljZS5cbiIsIGRldmljZV9uYW1lKTsKICNlbHNlCiAgICAgICBpZiAoISBncnVi
+X3V0aWxfY2hlY2tfYmxvY2tfZGV2aWNlIChkZXZpY2VfbmFtZSkpCi0gICAgICAgIGdydWJfdXRp
+bF9lcnJvciAoIiVzIGlzIG5vdCBhIGJsb2NrIGRldmljZS5cbiIsIGRldmljZV9uYW1lKTsKKwln
+cnViX3V0aWxfZXJyb3IgKCIlcyBpcyBub3QgYSBibG9jayBkZXZpY2UuXG4iLCBkZXZpY2VfbmFt
+ZSk7CiAjZW5kaWYKICAgICB9CiAgIGVsc2UKQEAgLTEzMiwyOCArMTMxLDYgQEAgcHJvYmUgKGNv
+bnN0IGNoYXIgKnBhdGgsIGNoYXIgKmRldmljZV9uYW1lKQogICAgICAgZ290byBlbmQ7CiAgICAg
+fQogCi0gIGFic3RyYWN0aW9uX3R5cGUgPSBncnViX3V0aWxfZ2V0X2Rldl9hYnN0cmFjdGlvbiAo
+ZGV2aWNlX25hbWUpOwotICAvKiBObyBuZWVkIHRvIGNoZWNrIGZvciBlcnJvcnM7IGxhY2sgb2Yg
+YWJzdHJhY3Rpb24gaXMgcGVybWlzc2libGUuICAqLwotCi0gIGlmIChwcmludCA9PSBQUklOVF9B
+QlNUUkFDVElPTikKLSAgICB7Ci0gICAgICBjaGFyICphYnN0cmFjdGlvbl9uYW1lOwotICAgICAg
+c3dpdGNoIChhYnN0cmFjdGlvbl90eXBlKQotCXsKLQljYXNlIEdSVUJfREVWX0FCU1RSQUNUSU9O
+X0xWTToKLQkgIGFic3RyYWN0aW9uX25hbWUgPSAibHZtIjsKLQkgIGJyZWFrOwotCWNhc2UgR1JV
+Ql9ERVZfQUJTVFJBQ1RJT05fUkFJRDoKLQkgIGFic3RyYWN0aW9uX25hbWUgPSAicmFpZCBtZHJh
+aWQiOwotCSAgYnJlYWs7Ci0JZGVmYXVsdDoKLQkgIGdydWJfdXRpbF9pbmZvICgiZGlkIG5vdCBm
+aW5kIExWTS9SQUlEIGluICVzLCBhc3N1bWluZyByYXcgZGV2aWNlIiwgZGV2aWNlX25hbWUpOwot
+CSAgZ290byBlbmQ7Ci0JfQotICAgICAgcHJpbnRmICgiJXNcbiIsIGFic3RyYWN0aW9uX25hbWUp
+OwotICAgICAgZ290byBlbmQ7Ci0gICAgfQotCiAgIGRyaXZlX25hbWUgPSBncnViX3V0aWxfZ2V0
+X2dydWJfZGV2IChkZXZpY2VfbmFtZSk7CiAgIGlmICghIGRyaXZlX25hbWUpCiAgICAgZ3J1Yl91
+dGlsX2Vycm9yICgiQ2Fubm90IGZpbmQgYSBHUlVCIGRyaXZlIGZvciAlcy4gIENoZWNrIHlvdXIg
+ZGV2aWNlLm1hcC5cbiIsIGRldmljZV9uYW1lKTsKQEAgLTE2OSw2ICsxNDYsMzggQEAgcHJvYmUg
+KGNvbnN0IGNoYXIgKnBhdGgsIGNoYXIgKmRldmljZV9uYW1lKQogICBpZiAoISBkZXYpCiAgICAg
+Z3J1Yl91dGlsX2Vycm9yICgiJXMiLCBncnViX2Vycm1zZyk7CiAKKyAgaWYgKHByaW50ID09IFBS
+SU5UX0FCU1RSQUNUSU9OKQorICAgIHsKKyAgICAgIGNoYXIgYnVmWzMwXTsKKyAgICAgIGdydWJf
+ZGlza19tZW1iZXJsaXN0X3QgbGlzdCA9IE5VTEwsIHRtcDsKKyAgICAgIGludCBpc19sdm0gPSAw
+OworICAgICAgaW50IGlzX3JhaWQgPSAwOworCisgICAgICBpc19sdm0gPSAoZGV2LT5kaXNrLT5k
+ZXYtPmlkID09IEdSVUJfRElTS19ERVZJQ0VfTFZNX0lEKTsKKyAgICAgIGlzX3JhaWQgfD0gKGRl
+di0+ZGlzay0+ZGV2LT5pZCA9PSBHUlVCX0RJU0tfREVWSUNFX1JBSURfSUQpOworCisgICAgICBp
+ZiAoKGlzX2x2bSkgJiYgKGRldi0+ZGlzay0+ZGV2LT5tZW1iZXJsaXN0KSkKKwlsaXN0ID0gZGV2
+LT5kaXNrLT5kZXYtPm1lbWJlcmxpc3QgKGRldi0+ZGlzayk7CisgICAgICB3aGlsZSAobGlzdCkK
+Kwl7CisJICBpc19yYWlkIHw9IChsaXN0LT5kaXNrLT5kZXYtPmlkID09IEdSVUJfRElTS19ERVZJ
+Q0VfUkFJRF9JRCk7CisJICB0bXAgPSBsaXN0LT5uZXh0OworCSAgZnJlZSAobGlzdCk7CisJICBs
+aXN0ID0gdG1wOworCX0KKworICAgICAgYnVmWzBdID0gYnVmWzFdID0gMDsKKyAgICAgIGlmIChp
+c19yYWlkKQorCXN0cmNhdCAoYnVmLCAiIHJhaWQgbWRyYWlkIik7CisKKyAgICAgIGlmIChpc19s
+dm0pCisJc3RyY2F0IChidWYsICIgbHZtIik7CisKKyAgICAgIHByaW50ZiAoIiVzXG4iLCAmYnVm
+WzFdKTsJCisgICAgICAKKyAgICAgIGdvdG8gZW5kOworICAgIH0KKwogICBpZiAocHJpbnQgPT0g
+UFJJTlRfUEFSVE1BUCkKICAgICB7CiAgICAgICBncnViX2Rpc2tfbWVtYmVybGlzdF90IGxpc3Qg
+PSBOVUxMLCB0bXA7Cg==
+--0016e64dd4ce990600046efb7a07--
 
 
