@@ -1,52 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MScvW-0007Rb-SB
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 16:24:06 -0400
+	id 1MSd4C-0001qI-Ey
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 16:33:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MScvV-0007Qz-Kp
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:24:05 -0400
+	id 1MSd4A-0001pj-It
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:33:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MScvS-0007Pk-1t
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:24:05 -0400
-Received: from [199.232.76.173] (port=49631 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MScvR-0007Pg-Qe
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:24:01 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:52037)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MScvR-0003QI-Dz
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:24:01 -0400
-Received: by bwz19 with SMTP id 19so2044738bwz.42
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 13:23:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=F5Hm3hGF4ppc9IwD6f+vQ4La50kNxhpblvZy/uaoeJA=;
-	b=eEdczYDZQiT8jOpfaXFEvgNQmi8ixbJClbw8EZsWnN17XqEgO0eJMCpCUK/uxmTTX3
-	iHPMx9m4ebSxWTxP8Qne41oNqBhvS6+EE6Q1yKV9ChT3fW/tWz0gCmk4WYJ9XzA2wKPM
-	P+j1s8mF8k9TkroQYe77Mo55KAU5Fn4zh4Kqk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=JnRKNvM0drDB2+ey3i9UGaFh8USAZcLPRVoBqJzLB3DKZ4JpumvgO8MkWNlT5FBUAU
-	PfdV8zoWbRwx+EQdEv9TfgXXqnzmWOaYzgsfvp6fBkzkTmHRFIw9hIYx7I0LANeDfDzM
-	IAejNboxXyuPRLgJitGvvql1sx4NuhIA2twUI=
-MIME-Version: 1.0
-Received: by 10.204.65.1 with SMTP id g1mr3593705bki.57.1248035037984; Sun, 19 
-	Jul 2009 13:23:57 -0700 (PDT)
-In-Reply-To: <1248033367.2519.11.camel@mj>
+	id 1MSd45-0001pH-4O
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:33:02 -0400
+Received: from [199.232.76.173] (port=48371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSd44-0001pE-VJ
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:32:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:21939)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MSd43-0004lb-S1
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 16:32:56 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 19 Jul 2009 16:32:53 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 99A7F34C88
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 16:43:01 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <d7ead6de0907191323o7d2e8c0aidd75cad779d9af2a@mail.gmail.com>
 References: <d7ead6de0907171230m2c196f1bh6d28013547d1f974@mail.gmail.com>
 	<d7ead6de0907171535q12e3e542m47ac33ea59dadf67@mail.gmail.com>
 	<20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
 	<d7ead6de0907190620ia3933c7mcf23418ee776a3fd@mail.gmail.com>
 	<d7ead6de0907190834o6a4ede59m3d1eae6ba490b688@mail.gmail.com>
 	<1248033367.2519.11.camel@mj>
-Date: Sun, 19 Jul 2009 22:23:57 +0200
-Message-ID: <d7ead6de0907191323o7d2e8c0aidd75cad779d9af2a@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<d7ead6de0907191323o7d2e8c0aidd75cad779d9af2a@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 19 Jul 2009 16:32:52 -0400
+Message-Id: <1248035572.2519.34.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] AFS fixes and improvements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,55 +51,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 20:24:06 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 20:33:02 -0000
 
-On Sun, Jul 19, 2009 at 9:56 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Sun, 2009-07-19 at 17:34 +0200, Vladimir 'phcoder' Serbinenko wrote:
->> >> It's better to split fixes from the new features.
->> Attached patches
->> >>
->> >> I don't have afs images around. =A0It would be great if you test all =
-new
->> >> functionality with valgrind. =A0It's very good at finding mistakes in=
- the
->> >> code.
->> >>
->> > I will do. I use the publically-available image from
->> > http://web.syllable.org/pages/get-Syllable.html#emulate
->
-> I could not use those images directly, but I installed Syllable on a
-> virtual hard drive under qemu.
-Sorry, I'm so accustomed to convert vmware image to raw images before
-mounting them or using grub-fstest. To do so use:
-> qemu-img convert image.vmdk image.img
->=A0I could successfully read the image with
-> the patches. =A0I tried grub-fstest under valgrind, and it was fine.
-Yes, I did it too and valgrind only issued some warnings about my -O3
-libraries and found a memory leak caused by pc_partition_map_parse.
-This function anyway will be removed with my nested partition patch
-(BTW I rediffed and resent it and it works fine here (plain and bsd
-configurations). Tomorrow I'll test it with opensolaris).
->
-> Thanks for the patches!
->
-You're welcome
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, 2009-07-19 at 22:23 +0200, Vladimir 'phcoder' Serbinenko wrote:
+
+> Yes, I did it too and valgrind only issued some warnings about my -O3
+> libraries and found a memory leak caused by pc_partition_map_parse.
+
+I know.
+
+> This function anyway will be removed with my nested partition patch
+> (BTW I rediffed and resent it and it works fine here (plain and bsd
+> configurations). Tomorrow I'll test it with opensolaris).
+
+I prefer not to fix minor memory leaks by huge patches.  I have a patch,
+I just wanted to look at the possibility to use grub_kzalloc() and
+allocating data as part of the partition.
+
+Anyway, here is the preliminary version.
+
+Fix memory leak in grub_disk_close()
+
+	* kern/disk.c (grub_disk_close): Free disk->partition->data.
+	* partmap/acorn.c (acorn_partition_map_probe): Set data to NULL.
+	* partmap/amiga.c (amiga_partition_map_iterate): Likewise.
+	* partmap/apple.c (apple_partition_map_iterate): Likewise.
+	* partmap/gpt.c (gpt_partition_map_iterate): Likewise.  We never
+	use it.
+---
+ kern/disk.c     |    3 +++
+ partmap/acorn.c |    1 +
+ partmap/amiga.c |    1 +
+ partmap/apple.c |    1 +
+ partmap/gpt.c   |    2 +-
+ 5 files changed, 7 insertions(+), 1 deletions(-)
+
+diff --git a/kern/disk.c b/kern/disk.c
+index e463626..e6d6ab6 100644
+--- a/kern/disk.c
++++ b/kern/disk.c
+@@ -338,6 +338,9 @@ grub_disk_close (grub_disk_t disk)
+   /* Reset the timer.  */
+   grub_last_time = grub_get_time_ms ();
+ 
++  if (disk->partition)
++    grub_free (disk->partition->data);
++
+   grub_free (disk->partition);
+   grub_free ((void *) disk->name);
+   grub_free (disk);
+diff --git a/partmap/acorn.c b/partmap/acorn.c
+index 42fd61f..ef12043 100644
+--- a/partmap/acorn.c
++++ b/partmap/acorn.c
+@@ -164,6 +164,7 @@ acorn_partition_map_probe (grub_disk_t disk, const char *str)
+   p->len = map[partnum].size;
+   p->offset = 6;
+   p->index = partnum;
++  p->data = NULL;
+   return p;
+ 
+ fail:
+diff --git a/partmap/amiga.c b/partmap/amiga.c
+index ffb807f..91289d4 100644
+--- a/partmap/amiga.c
++++ b/partmap/amiga.c
+@@ -124,6 +124,7 @@ amiga_partition_map_iterate (grub_disk_t disk,
+ 
+       part.offset = (grub_off_t) next * 512;
+       part.index = partno;
++      part.data = NULL;
+       part.partmap = &grub_amiga_partition_map;
+ 
+       if (hook (disk, &part))
+diff --git a/partmap/apple.c b/partmap/apple.c
+index fce2f2c..6d673ad 100644
+--- a/partmap/apple.c
++++ b/partmap/apple.c
+@@ -146,6 +146,7 @@ apple_partition_map_iterate (grub_disk_t disk,
+       part.len = grub_be_to_cpu32 (apart.blockcnt);
+       part.offset = pos;
+       part.index = partno;
++      part.data = NULL;
+ 
+       grub_dprintf ("partition",
+ 		    "partition %d: name %s, type %s, start 0x%x, len 0x%x\n",
+diff --git a/partmap/gpt.c b/partmap/gpt.c
+index d646d41..35a979d 100644
+--- a/partmap/gpt.c
++++ b/partmap/gpt.c
+@@ -92,7 +92,7 @@ gpt_partition_map_iterate (grub_disk_t disk,
+ 	  part.offset = entries;
+ 	  part.index = i;
+ 	  part.partmap = &grub_gpt_partition_map;
+-	  part.data = &entry;
++	  part.data = NULL;
+ 
+ 	  grub_dprintf ("gpt", "GPT entry %d: start=%lld, length=%lld\n", i,
+ 			(unsigned long long) part.start,
 
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Regards,
+Pavel Roskin
 
 
