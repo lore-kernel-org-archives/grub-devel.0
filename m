@@ -1,35 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSTv4-00045a-3P
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 06:47:02 -0400
+	id 1MSWJb-0006NE-7D
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSTv2-00045N-Tj
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:47:00 -0400
+	id 1MSWJY-0006Mh-MO
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSTuy-00044R-C9
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:47:00 -0400
-Received: from [199.232.76.173] (port=43673 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSTuy-00044O-7P
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:46:56 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:56342)
+	id 1MSWJT-0006MA-4k
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:27 -0400
+Received: from [199.232.76.173] (port=37055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSWJT-0006M7-0w
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:23 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:34557)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MSTux-0002Ds-6x
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:46:55 -0400
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 2BC2A4C80B5
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 12:46:51 +0200 (CEST)
-Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id D70FF4C80FD
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 12:46:48 +0200 (CEST)
-Message-Id: <86302AA1-0FE1-4B97-8AAE-600E78ED412B@zetam.org>
-From: Yves Blusseau <blusseau@zetam.org>
+	(envelope-from <phcoder@gmail.com>) id 1MSWJS-0007w3-93
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:22 -0400
+Received: by bwz19 with SMTP id 19so1892765bwz.42
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 06:20:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=hebyEg+BcHZOIe/5+7/IucjaQ3EX+We+3IvmfNCSvrI=;
+	b=nSZHwPIQlyCCi51Kuu0lbXs+xtkuR43Fie/oK0dhTXtBAU8IVnJ+kX+oUrQTVEtVbe
+	O+I1PFHevJX13mT2PerUIUAWtpnhyl2K/K+KIpr79KXxTnRsUml+QQgNrqaFMszvasjC
+	hrk+z2/goBTe9H+9xua5ulOb/tmjq/vAa+eDQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=CI26DhTQevK0dTgMzi7pl7ln3MdzGp4WZ+fiBTBcD9MMolXPd89i2B29sXYIYcW5zr
+	ZKXNnXxCfH1AHGWrnd7Vq1Q6pBLcacNgyNuz5xWSzzhszC+gv0n2bY7k7Z/ly6lLMaOX
+	jaasz9lDCNhmSWZLy+8LJs1THBJRAfqk/flZw=
+MIME-Version: 1.0
+Received: by 10.204.123.136 with SMTP id p8mr3212036bkr.21.1248009619955; Sun, 
+	19 Jul 2009 06:20:19 -0700 (PDT)
+In-Reply-To: <20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
+References: <d7ead6de0907171230m2c196f1bh6d28013547d1f974@mail.gmail.com>
+	<d7ead6de0907171535q12e3e542m47ac33ea59dadf67@mail.gmail.com>
+	<20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
+Date: Sun, 19 Jul 2009 15:20:19 +0200
+Message-ID: <d7ead6de0907190620ia3933c7mcf23418ee776a3fd@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=Apple-Mail-2--889731157
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sun, 19 Jul 2009 12:46:48 +0200
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Support for OSX (replace the old one)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] AFS fixes and improvements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,177 +57,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 10:47:01 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 13:20:29 -0000
 
-
---Apple-Mail-2--889731157
-Content-Type: text/plain;
-	charset=US-ASCII;
-	format=flowed;
-	delsp=yes
-Content-Transfer-Encoding: 7bit
-
-Hi,
-
-here's a patch so grub-setup can be compiled and work on MacOSX.
-
-The only problem remaining is trampoline (nested functions), because  
-OSX don't want
-to execute code in the heap.
-
-This patch is a rewriting of the last patch with good identation and  
-no misleading variables.
-
-Best Regards
-Yves Blusseau
-
-
---Apple-Mail-2--889731157
-Content-Disposition: attachment;
-	filename=osx_support.diff
-Content-Type: application/octet-stream;
-	x-unix-mode=0644;
-	name="osx_support.diff"
-Content-Transfer-Encoding: 7bit
-
-diff --git a/ChangeLog b/ChangeLog
-index e38ebc5..f5c804c 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,10 @@
-+2009-07-19  Yves BLUSSEAU  <yves.grub-devel@zetam.org>
-+
-+	* Adding support for OSX
-+	* util/getroot.c  find_root_device now work on OSX
-+	* util/hostdisk.c add macros and calls to support OSX
-+
-+
- 2009-07-16  Pavel Roskin  <proski@gnu.org>
- 
- 	* configure.ac: Never add "-c" to CFLAGS.
-diff --git a/util/getroot.c b/util/getroot.c
-index b50979d..120ab13 100644
---- a/util/getroot.c
-+++ b/util/getroot.c
-@@ -238,7 +238,7 @@ find_root_device (const char *dir, dev_t dev)
- 	    }
- 	}
- 
--#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-       if (S_ISCHR (st.st_mode) && st.st_rdev == dev)
- #else
-       if (S_ISBLK (st.st_mode) && st.st_rdev == dev)
-diff --git a/util/hostdisk.c b/util/hostdisk.c
-index d84e7f3..f16c97e 100644
---- a/util/hostdisk.c
-+++ b/util/hostdisk.c
-@@ -92,6 +92,10 @@ struct hd_geometry
- # include <sys/sysctl.h>
- #endif
- 
-+#if defined(__APPLE__)
-+# include <sys/disk.h>
-+#endif
-+
- struct
- {
-   char *drive;
-@@ -185,7 +189,7 @@ grub_util_biosdisk_open (const char *name, grub_disk_t disk)
- 
-     return GRUB_ERR_NONE;
-   }
--#elif defined(__linux__) || defined(__CYGWIN__) || defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+#elif defined(__linux__) || defined(__CYGWIN__) || defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-   {
-     unsigned long long nr;
-     int fd;
-@@ -194,7 +198,7 @@ grub_util_biosdisk_open (const char *name, grub_disk_t disk)
-     if (fd == -1)
-       return grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk size", map[drive].device);
- 
--# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-     if (fstat (fd, &st) < 0 || ! S_ISCHR (st.st_mode))
- # else
-     if (fstat (fd, &st) < 0 || ! S_ISBLK (st.st_mode))
-@@ -206,6 +210,9 @@ grub_util_biosdisk_open (const char *name, grub_disk_t disk)
- 
- # if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-     if (ioctl (fd, DIOCGMEDIASIZE, &nr))
-+# elif defined(__APPLE__)
-+    uint64_t        blockCount;
-+    if (ioctl (fd, DKIOCGETBLOCKCOUNT, &blockCount))
- # else
-     if (ioctl (fd, BLKGETSIZE64, &nr))
- # endif
-@@ -215,10 +222,15 @@ grub_util_biosdisk_open (const char *name, grub_disk_t disk)
-       }
- 
-     close (fd);
-+
-+#if defined (__APPLE__)
-+    disk->total_sectors = blockCount;
-+#else
-     disk->total_sectors = nr / 512;
- 
-     if (nr % 512)
-       grub_util_error ("unaligned device size");
-+#endif
- 
-     grub_util_info ("the size of %s is %llu", name, disk->total_sectors);
- 
-@@ -371,6 +383,14 @@ open_device (const grub_disk_t disk, grub_disk_addr_t sector, int flags)
-     }
- #endif
- 
-+#if defined(__APPLE__)
-+  if (fd < 0) {
-+    // if we can't have exclusive access, attempt
-+    // to gracefully degrade to shared access
-+    fd = open(map[disk->id].device, flags|O_SHLOCK);
-+  }
-+#endif
-+
-   if (fd < 0)
-     {
-       grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' in open_device()", map[disk->id].device);
-@@ -811,7 +831,7 @@ convert_system_partition_to_system_disk (const char *os_dev)
-     path[8] = 0;
-   return path;
- 
--#elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+#elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-   char *path = xstrdup (os_dev);
-   if (strncmp ("/dev/", path, 5) == 0)
-     {
-@@ -890,7 +910,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-       == 0)
-     return make_device_name (drive, -1, -1);
- 
--#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-   if (! S_ISCHR (st.st_mode))
- #else
-   if (! S_ISBLK (st.st_mode))
-@@ -1039,7 +1059,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
-     return make_device_name (drive, dos_part, bsd_part);
-   }
- 
--#elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-+#elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
-   /* FreeBSD uses "/dev/[a-z]+[0-9]+(s[0-9]+[a-z]?)?".  */
-   {
-     int dos_part = -1;
-
---Apple-Mail-2--889731157
-Content-Type: text/plain;
-	charset=US-ASCII;
-	format=flowed
-Content-Transfer-Encoding: 7bit
+On Sun, Jul 19, 2009 at 7:11 AM, Pavel Roskin<proski@gnu.org> wrote:
+> Quoting Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+>
+>> Update: added symlink support
+>>
+>> On Fri, Jul 17, 2009 at 9:30 PM, Vladimir 'phcoder'
+>> Serbinenko<phcoder@gmail.com> wrote:
+>>>
+>>> Hello. Currently I'm coding BFS (filesystem of BeOS and Haiku) which
+>>> is similar to AFS. So I took the later as codebase. I found some bugs
+>>> and incompletenesses in it. Here is the fix. Tested using grub-fstest
+>>> on virtual machine image downloaded from Syllable website and then
+>>> successfully booted from it using grub-mkrescue image
+>
+> Many changes have no value at all, e.g.:
+>
+> -#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC1 =A00x41465331 =A0 =A0 =A0/=
+* AFS1 */
+> +/* AFS1 in hexadecimal. =A0*/
+> +#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC1 =A00x41465331
+> =A0#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC2 =A00xdd121031
+> =A0#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC3 =A00x15b6830e
+>
+> The original comment suggested that only the first value made it clear th=
+at
+> only the first value is AFS1. =A0Now it's unclear. =A0There is no need to=
+ point
+> out that AFS1 is in hexadecimal notation. =A0It's obvious to anyone compe=
+tent
+> to read C code. =A0Besides, there is no need to single out AFS1.
+>
+I thought GCS mandated against putting comments together with field
+but I was wrong
+> - =A0if ((! dir->inode.stream.size) ||
+> + =A0if ((dir->inode.stream.size =3D=3D 0) ||
+>
+> The later is marginally better, but it would be easier to review your
+> patches if you don't include such changes.
+It's not a stylistic improvement. dir->inode.stream.size is 64-bit
+quantity which will be truncated on 32-bit platform
+>
+> Double semicolons can be removed in all files, and it doesn't need a revi=
+ew.
+I'll remove all wrong double semicolons now
+>
+> It's better to split fixes from the new features.
+On it
+>
+> I don't have afs images around. =A0It would be great if you test all new
+> functionality with valgrind. =A0It's very good at finding mistakes in the
+> code.
+>
+I will do. I use the publically-available image from
+http://web.syllable.org/pages/get-Syllable.html#emulate
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
 
---Apple-Mail-2--889731157--
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
