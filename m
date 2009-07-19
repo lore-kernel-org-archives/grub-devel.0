@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSY0T-0001bc-Gr
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:53 -0400
+	id 1MSYPj-0005Zs-BA
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 11:34:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSY0R-0001Zg-RZ
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:51 -0400
+	id 1MSYPg-0005Yj-JS
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:34:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSY0M-0001T9-W0
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:51 -0400
-Received: from [199.232.76.173] (port=53287 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSY0M-0001SL-KI
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:46 -0400
-Received: from mail-fx0-f216.google.com ([209.85.220.216]:52097)
+	id 1MSYPc-0005X7-Nj
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:34:56 -0400
+Received: from [199.232.76.173] (port=39214 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSYPc-0005Ww-Dx
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:34:52 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:38397)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <theoneandonlyron@gmail.com>) id 1MSY0L-0001QR-PI
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:46 -0400
-Received: by fxm12 with SMTP id 12so76413fxm.42
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 08:08:45 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MSYPb-0005E4-O6
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:34:52 -0400
+Received: by bwz19 with SMTP id 19so1939263bwz.42
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 08:34:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:content-type
-	:date:message-id:mime-version:x-mailer;
-	bh=wFRhG4C+cOyyhYUGdrwns6SrATkhrXxP2DHODbF3f/g=;
-	b=SGUDI9tg5LRDVSMiYJl2Eybk430o4GmlBsZ6TAKvaTmAJdU4L5dtNEvEOfKY4nbG41
-	jL+NR5jGCj4uO1SvgqOVtttqPkbEUPL1E1MRYAuXXv+NBkxY5RX7IahIAK9ELOVgTklW
-	eeGg28Yfu7A3tY+3Fi9wsVXAiQ46Vp0Qp5eQM=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=2i3fQWz5x2NdM+5gBlispi0aVukV8EKc+NG5/PhoYc4=;
+	b=DXbqFNaxdqcdVZ1bGmNXJmT5r5N654DVnZ+vMKzHT9sU/Kzvla5+1553aKm/ZiBXKn
+	XvuvNoW6hMhky87K45z62RD1Lo4YqFxwYIgOnFnnLQb/8OMQbfpkA1Fbv+ragRnM3m0P
+	puP4Wn/NsTo9fHC0goPH95/6JBuiPPU8x+gxg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
-	b=UQWySLRd4hX8cis9dTzmCH0/iaVjHOFAk86dhb6OewgdNSneBY8stfu3lvZshK1Hv6
-	dTv4hxGfdOhaRGMpHBQpuY1IroOkaeYQxW46Vpny9KyJ8SA4lyxnOa/D19fkE9wwqjYQ
-	w0TE5QpEO2vrRIG7w39JXbRyD0+ysE/t1AN7U=
-Received: by 10.103.182.1 with SMTP id j1mr1677998mup.119.1248015734525;
-	Sun, 19 Jul 2009 08:02:14 -0700 (PDT)
-Received: from ?192.168.178.23? (dslc-082-083-015-115.pools.arcor-ip.net
-	[82.83.15.115])
-	by mx.google.com with ESMTPS id e9sm17058947muf.32.2009.07.19.08.02.13
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 19 Jul 2009 08:02:14 -0700 (PDT)
-From: Ron <theoneandonlyron@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="=-PdJP7RyUj5fSs20VHbgt"
-Date: Sun, 19 Jul 2009 17:01:10 +0200
-Message-Id: <1248015670.3160.50.camel@ronsnb>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4.1 
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=J4wLe6swnxCXbiBMg6VSNBYFdGFLxQVlzAUAZX10IoaufBDBd/hXlhLPGZV7P9RrS+
+	v75ZrpsC9uIv8VUZhG2j+pNe8GawtBBeFwsHVIbxfDElhqfLHxNSYK6OIEZB9xHLAmzZ
+	bLuB/vzamSyu08VSJ2Wty4ZwjcpWgLgBDzD5w=
+MIME-Version: 1.0
+Received: by 10.204.66.17 with SMTP id l17mr3309257bki.51.1248017690238; Sun, 
+	19 Jul 2009 08:34:50 -0700 (PDT)
+In-Reply-To: <d7ead6de0907190620ia3933c7mcf23418ee776a3fd@mail.gmail.com>
+References: <d7ead6de0907171230m2c196f1bh6d28013547d1f974@mail.gmail.com>
+	<d7ead6de0907171535q12e3e542m47ac33ea59dadf67@mail.gmail.com>
+	<20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
+	<d7ead6de0907190620ia3933c7mcf23418ee776a3fd@mail.gmail.com>
+Date: Sun, 19 Jul 2009 17:34:50 +0200
+Message-ID: <d7ead6de0907190834o6a4ede59m3d1eae6ba490b688@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=001636c5bbd119a131046f10c37c
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Lua scripts for booting LiveCD iso files
+Subject: Re: [PATCH] AFS fixes and improvements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,204 +56,234 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 15:08:52 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 15:34:57 -0000
+
+--001636c5bbd119a131046f10c37c
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+>> It's better to split fixes from the new features.
+Attached patches
+>>
+>> I don't have afs images around. =A0It would be great if you test all new
+>> functionality with valgrind. =A0It's very good at finding mistakes in th=
+e
+>> code.
+>>
+> I will do. I use the publically-available image from
+> http://web.syllable.org/pages/get-Syllable.html#emulate
+>> --
+>> Regards,
+>> Pavel Roskin
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
 
 
---=-PdJP7RyUj5fSs20VHbgt
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi,
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-I've written two lua scripts that can automatically detect and boot
-LiveCD iso files. I'm using these scripts on my USB-Stick, so I can just
-put the LiveCD iso file on it and use it and don't have to use the
-different LiveCD to USB tools, which often not allow more than one Live
-System on one USB-Stick.
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
-The first script listisos.lua lists all iso files in a specific folder.
-The folder can be specified with an environment variable "isofolder" or
-if it is not set it looks in "/boot/isos".
+--001636c5bbd119a131046f10c37c
+Content-Type: text/plain; charset=US-ASCII; name="afsfix.diff"
+Content-Disposition: attachment; filename="afsfix.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxbxho5q0
 
-The second script bootiso.lua actually boots an iso file specified with
-the "isofile" environment variable and is used for the menuentries that
-the listisos.lua script creates. The following LiveCD types are
-currently supported:
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBiZmNlYjIzLi40NDNlNjdl
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMjIgQEAK
+KzIwMDktMDctMTcgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
+CUZpeCBBdGhlRlMgc3VwcG9ydC4KKworCSogZnMvYWZzLmM6IEZpeCBjb21tZW50cyBzdHlsZS4K
+KwkoZ3J1Yl9hZnNfYmxvY2tydW4pOiBEZWNsYXJlIGFzIHBhY2tlZC4KKwkoZ3J1Yl9hZnNfZGF0
+YXN0cmVhbSk6IExpa2V3aXNlLgorCShncnViX2Fmc19ibm9kZSk6IExpa2V3aXNlLgorCShncnVi
+X2Fmc19idHJlZSk6IExpa2V3aXNlLgorCShncnViX2Fmc19zYmxvY2spOiBMaWtld2lzZS4KKwlE
+ZWNsYXJlIGBuYW1lJyBhcyBjaGFyLgorCShncnViX2Fmc19pbm9kZSk6IERlY2xhcmUgYXMgcGFj
+a2VkLgorCUNoYW5nZSB2b2lkICp2bm9kZSB0byBncnViX3VpbnQzMl90IHVudXNlZC4KKwkoZ3J1
+Yl9hZnNfaXRlcmF0ZV9kaXIpOiBDaGVjayB0aGF0IGtleV9zaXplIGlzIHBvc2l0aXZlLgorCShn
+cnViX2Fmc19tb3VudCk6IERvbid0IHJlYWQgc3VwZXJibG9jayB0d2ljZS4KKwkoZ3J1Yl9hZnNf
+ZGlyKTogRG9uJ3QgZnJlZSBub2RlIGluIGNhc2Ugb2YgZXJyb3J4CisJZ3J1Yl9mc2hlbHBfZmlu
+ZF9maWxlIGFscmVhZHkgaGFuZGxlcyB0aGlzLgorCShncnViX2Fmc19vcGVuKTogTGlrZXdpc2Uu
+CisKIDIwMDktMDctMTkgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4K
+IAogCSogZGlzay91c2Jtcy5jIChncnViX3VzYm1zX3RyYW5zZmVyKTogRml4IGRvdWJsZSBzZW1p
+Y29sb24uCmRpZmYgLS1naXQgYS9mcy9hZnMuYyBiL2ZzL2Fmcy5jCmluZGV4IDgzMmE5NWMuLjQx
+YWViYjQgMTAwNjQ0Ci0tLSBhL2ZzL2Fmcy5jCisrKyBiL2ZzL2Fmcy5jCkBAIC0xLDcgKzEsNyBA
+QAogLyogYWZzLmMgLSBUaGUgbmF0aXZlIEF0aGVPUyBmaWxlLXN5c3RlbS4gICovCiAvKgogICog
+IEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKLSAqICBDb3B5cmlnaHQgKEMpIDIw
+MDggIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgorICogIENvcHlyaWdodCAoQykgMjAw
+OCwyMDA5ICBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KICAqCiAgKiAgR1JVQiBpcyBm
+cmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5CiAgKiAg
+aXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBw
+dWJsaXNoZWQgYnkKQEAgLTI5LDcgKzI5LDcgQEAKICNkZWZpbmUJR1JVQl9BRlNfRElSRUNUX0JM
+T0NLX0NPVU5UCTEyCiAjZGVmaW5lCUdSVUJfQUZTX0JMT0NLU19QRVJfRElfUlVOCTQKIAotI2Rl
+ZmluZQlHUlVCX0FGU19TQkxPQ0tfTUFHSUMxCTB4NDE0NjUzMzEJLyogQUZTMSAqLworI2RlZmlu
+ZQlHUlVCX0FGU19TQkxPQ0tfTUFHSUMxCTB4NDE0NjUzMzEgLyogQUZTMS4gICovCiAjZGVmaW5l
+CUdSVUJfQUZTX1NCTE9DS19NQUdJQzIJMHhkZDEyMTAzMQogI2RlZmluZQlHUlVCX0FGU19TQkxP
+Q0tfTUFHSUMzCTB4MTViNjgzMGUKIApAQCAtODEsNyArODEsNyBAQCBzdHJ1Y3QgZ3J1Yl9hZnNf
+YmxvY2tydW4KICAgZ3J1Yl91aW50MzJfdCBncm91cDsKICAgZ3J1Yl91aW50MTZfdCBzdGFydDsK
+ICAgZ3J1Yl91aW50MTZfdCBsZW47Ci19OworfSBfX2F0dHJpYnV0ZV9fICgocGFja2VkKSk7CiAK
+IHN0cnVjdCBncnViX2Fmc19kYXRhc3RyZWFtCiB7CkBAIC05Miw3ICs5Miw3IEBAIHN0cnVjdCBn
+cnViX2Fmc19kYXRhc3RyZWFtCiAgIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1biBkb3VibGVfaW5k
+aXJlY3Q7CiAgIGdydWJfYWZzX29mZl90IG1heF9kb3VibGVfaW5kaXJlY3RfcmFuZ2U7CiAgIGdy
+dWJfYWZzX29mZl90IHNpemU7Ci19OworfSBfX2F0dHJpYnV0ZV9fICgocGFja2VkKSk7CiAKIHN0
+cnVjdCBncnViX2Fmc19ibm9kZQogewpAQCAtMTAyLDcgKzEwMiw3IEBAIHN0cnVjdCBncnViX2Fm
+c19ibm9kZQogICBncnViX3VpbnQzMl90IGtleV9jb3VudDsKICAgZ3J1Yl91aW50MzJfdCBrZXlf
+c2l6ZTsKICAgY2hhciBrZXlfZGF0YVswXTsKLX07Cit9IF9fYXR0cmlidXRlX18gKChwYWNrZWQp
+KTsKIAogc3RydWN0IGdydWJfYWZzX2J0cmVlCiB7CkBAIC0xMTEsNyArMTExLDcgQEAgc3RydWN0
+IGdydWJfYWZzX2J0cmVlCiAgIGdydWJfdWludDMyX3QgdHJlZV9kZXB0aDsKICAgZ3J1Yl9hZnNf
+YnZhbHVlX3QgbGFzdF9ub2RlOwogICBncnViX2Fmc19idmFsdWVfdCBmaXJzdF9mcmVlOwotfSA7
+Cit9IF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKIAogc3RydWN0IGdydWJfYWZzX3NibG9jawog
+ewpAQCAtMTI0LDggKzEyNCwxMCBAQCBzdHJ1Y3QgZ3J1Yl9hZnNfc2Jsb2NrCiAgIGdydWJfYWZz
+X29mZl90IHVzZWRfYmxvY2tzOwogICBncnViX3VpbnQzMl90CWlub2RlX3NpemU7CiAgIGdydWJf
+dWludDMyX3QJbWFnaWMyOwotICBncnViX3VpbnQzMl90CWJsb2NrX3Blcl9ncm91cDsJLy8gTnVt
+YmVyIG9mIGJsb2NrcyBwZXIgYWxsb2NhdGlvbiBncm91cCAoTWF4IDY1NTM2KQotICBncnViX3Vp
+bnQzMl90CWFsbG9jX2dyb3VwX3NoaWZ0OwkvLyBOdW1iZXIgb2YgYml0cyB0byBzaGlmdCBhIGdy
+b3VwIG51bWJlciB0byBnZXQgYSBieXRlIGFkZHJlc3MuCisgIGdydWJfdWludDMyX3QJYmxvY2tf
+cGVyX2dyb3VwOyAvKiBOdW1iZXIgb2YgYmxvY2tzIHBlciBhbGxvY2F0aW9uCisJCQkJICAgIGdy
+b3VwLiAoTWF4IDY1NTM2KSAgKi8KKyAgZ3J1Yl91aW50MzJfdAlhbGxvY19ncm91cF9zaGlmdDsg
+LyogTnVtYmVyIG9mIGJpdHMgdG8gc2hpZnQgYSBncm91cAorCQkJCSAgICAgIG51bWJlciB0byBn
+ZXQgYSBieXRlIGFkZHJlc3MuICAqLwogICBncnViX3VpbnQzMl90CWFsbG9jX2dyb3VwX2NvdW50
+OwogICBncnViX3VpbnQzMl90CWZsYWdzOwogICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gbG9n
+X2Jsb2NrOwpAQCAtMTMzLDEyICsxMzUsMTMgQEAgc3RydWN0IGdydWJfYWZzX3NibG9jawogICBn
+cnViX3VpbnQzMl90IHZhbGlkX2xvZ19ibG9ja3M7CiAgIGdydWJfdWludDMyX3QgbG9nX3NpemU7
+CiAgIGdydWJfdWludDMyX3QJbWFnaWMzOwotICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gcm9v
+dF9kaXI7CS8vIFJvb3QgZGlyIGlub2RlLgotICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gZGVs
+ZXRlZF9maWxlczsgLy8gRGlyZWN0b3J5IGNvbnRhaW5pbmcgZmlsZXMgc2NoZWR1bGVkIGZvciBk
+ZWxldGlvbi4KLSAgc3RydWN0IGdydWJfYWZzX2Jsb2NrcnVuIGluZGV4X2RpcjsJLy8gRGlyZWN0
+b3J5IG9mIGluZGV4IGZpbGVzLgorICBzdHJ1Y3QgZ3J1Yl9hZnNfYmxvY2tydW4gcm9vdF9kaXI7
+IC8qIFJvb3QgZGlyIGlub2RlLiAgKi8KKyAgc3RydWN0IGdydWJfYWZzX2Jsb2NrcnVuIGRlbGV0
+ZWRfZmlsZXM7IC8qIERpcmVjdG9yeSBjb250YWluaW5nIGZpbGVzCisJCQkJCSAgICAgc2NoZWR1
+bGVkIGZvciBkZWxldGlvbi4gICovCisgIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1biBpbmRleF9k
+aXI7IC8qIERpcmVjdG9yeSBvZiBpbmRleCBmaWxlcy4gICovCiAgIGdydWJfdWludDMyX3QgYm9v
+dF9sb2FkZXJfc2l6ZTsKICAgZ3J1Yl91aW50MzJfdAlwYWRbN107Ci19OworfSAgX19hdHRyaWJ1
+dGVfXyAoKHBhY2tlZCkpOwogCiBzdHJ1Y3QgZ3J1Yl9hZnNfaW5vZGUKIHsKQEAgLTE1MywxMyAr
+MTU2LDEzIEBAIHN0cnVjdCBncnViX2Fmc19pbm9kZQogICBncnViX2Fmc19iaWd0aW1lIG1vZGlm
+aWVkX3RpbWU7CiAgIHN0cnVjdCBncnViX2Fmc19ibG9ja3J1biBwYXJlbnQ7CiAgIHN0cnVjdCBn
+cnViX2Fmc19ibG9ja3J1biBhdHRyaWJfZGlyOwotICBncnViX3VpbnQzMl90IGluZGV4X3R5cGU7
+CQkvKiBLZXkgZGF0YS1rZXkgb25seSB1c2VkIGZvciBpbmRleCBmaWxlcyAqLworICBncnViX3Vp
+bnQzMl90IGluZGV4X3R5cGU7IC8qIEtleSBkYXRhLWtleSBvbmx5IHVzZWQgZm9yIGluZGV4IGZp
+bGVzLiAqLwogICBncnViX3VpbnQzMl90IGlub2RlX3NpemU7Ci0gIHZvaWQqIHZub2RlOworICBn
+cnViX3VpbnQzMl90IHVudXNlZDsKICAgc3RydWN0IGdydWJfYWZzX2RhdGFzdHJlYW0gc3RyZWFt
+OwogICBncnViX3VpbnQzMl90CXBhZFs0XTsKICAgZ3J1Yl91aW50MzJfdCBzbWFsbF9kYXRhWzFd
+OwotfTsKK30gX19hdHRyaWJ1dGVfXyAoKHBhY2tlZCkpOwogCiBzdHJ1Y3QgZ3J1Yl9mc2hlbHBf
+bm9kZQogewpAQCAtMzA3LDggKzMxMCw4IEBAIGdydWJfYWZzX2l0ZXJhdGVfZGlyIChncnViX2Zz
+aGVscF9ub2RlX3QgZGlyLAogICBzdHJ1Y3QgZ3J1Yl9hZnNfc2Jsb2NrICpzYiA9ICZkaXItPmRh
+dGEtPnNibG9jazsKICAgaW50IGk7CiAKLSAgaWYgKCghIGRpci0+aW5vZGUuc3RyZWFtLnNpemUp
+IHx8Ci0gICAgICAoKFUzMiAoc2IsIGRpci0+aW5vZGUubW9kZSkgJiBHUlVCX0FGU19TX0lGTVQp
+ICE9IEdSVUJfQUZTX1NfSUZESVIpKQorICBpZiAoKGRpci0+aW5vZGUuc3RyZWFtLnNpemUgPT0g
+MCkKKyAgICAgIHx8ICgoVTMyIChzYiwgZGlyLT5pbm9kZS5tb2RlKSAmIEdSVUJfQUZTX1NfSUZN
+VCkgIT0gR1JVQl9BRlNfU19JRkRJUikpCiAgICAgcmV0dXJuIDA7CiAKICAgZ3J1Yl9hZnNfcmVh
+ZF9maWxlIChkaXIsIDAsIDAsIHNpemVvZiAoaGVhZCksIChjaGFyICopICZoZWFkKTsKQEAgLTM0
+Myw3ICszNDYsNyBAQCBncnViX2Fmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRp
+ciwKIAogICAgICAgICAgIGtleV9zdGFydCA9IFUxNiAoc2IsIChjdXJfa2V5ID4gMCkgPyBpbmRl
+eFtjdXJfa2V5IC0gMV0gOiAwKTsKICAgICAgICAgICBrZXlfc2l6ZSA9IFUxNiAoc2IsIGluZGV4
+W2N1cl9rZXldKSAtIGtleV9zdGFydDsKLSAgICAgICAgICBpZiAoa2V5X3NpemUpCisgICAgICAg
+ICAgaWYgKGtleV9zaXplID4gMCkKICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgY2hhciBm
+aWxlbmFtZSBba2V5X3NpemUgKyAxXTsKICAgICAgICAgICAgICAgc3RydWN0IGdydWJfZnNoZWxw
+X25vZGUgKmZkaXJvOwpAQCAtNDcwLDE0ICs0NzMsNyBAQCBncnViX2Fmc19tb3VudCAoZ3J1Yl9k
+aXNrX3QgZGlzaykKICAgICBnb3RvIGZhaWw7CiAKICAgaWYgKCEgZ3J1Yl9hZnNfdmFsaWRhdGVf
+c2Jsb2NrICgmZGF0YS0+c2Jsb2NrKSkKLSAgICB7Ci0gICAgICBpZiAoZ3J1Yl9kaXNrX3JlYWQg
+KGRpc2ssIDEgKiAyLCAwLCBzaXplb2YgKHN0cnVjdCBncnViX2Fmc19zYmxvY2spLAotICAgICAg
+ICAgICAgICAgICAgICAgICAgICAmZGF0YS0+c2Jsb2NrKSkKLSAgICAgICAgZ290byBmYWlsOwot
+Ci0gICAgICBpZiAoISBncnViX2Fmc192YWxpZGF0ZV9zYmxvY2sgKCZkYXRhLT5zYmxvY2spKQot
+ICAgICAgICBnb3RvIGZhaWw7Ci0gICAgfQorICAgIGdvdG8gZmFpbDsKIAogICBkYXRhLT5kaXJv
+cGVuLmRhdGEgPSBkYXRhOwogICBkYXRhLT5pbm9kZSA9ICZkYXRhLT5kaXJvcGVuLmlub2RlOwpA
+QCAtNTI0LDggKzUyMCw2IEBAIGdydWJfYWZzX29wZW4gKHN0cnVjdCBncnViX2ZpbGUgKmZpbGUs
+IGNvbnN0IGNoYXIgKm5hbWUpCiAgIHJldHVybiAwOwogCiBmYWlsOgotICBpZiAoZmRpcm8gIT0g
+JmRhdGEtPmRpcm9wZW4pCi0gICAgZ3J1Yl9mcmVlIChmZGlybyk7CiAgIGdydWJfZnJlZSAoZGF0
+YSk7CiAKICAgZ3J1Yl9kbF91bnJlZiAobXlfbW9kKTsKQEAgLTU4OCw5ICs1ODIsMTAgQEAgZ3J1
+Yl9hZnNfZGlyIChncnViX2RldmljZV90IGRldmljZSwgY29uc3QgY2hhciAqcGF0aCwKIAogICBn
+cnViX2Fmc19pdGVyYXRlX2RpciAoZmRpcm8sIGl0ZXJhdGUpOwogCi0gZmFpbDoKICAgaWYgKGZk
+aXJvICE9ICZkYXRhLT5kaXJvcGVuKQogICAgIGdydWJfZnJlZSAoZmRpcm8pOworCisgZmFpbDoK
+ICAgZ3J1Yl9mcmVlIChkYXRhKTsKIAogICBncnViX2RsX3VucmVmIChteV9tb2QpOwo=
+--001636c5bbd119a131046f10c37c
+Content-Type: text/plain; charset=US-ASCII; name="afs.diff"
+Content-Disposition: attachment; filename="afs.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxbxievq1
 
-      * Grml
-      * Sidux
-      * Ubuntu
-
---=-PdJP7RyUj5fSs20VHbgt
-Content-Disposition: attachment; filename="listisos.lua"
-Content-Type: text/x-lua; name="listisos.lua"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-#!lua
---
--- Copyright (C) 2009 Free Software Foundation, Inc.
---
--- GRUB is free software: you can redistribute it and/or modify
--- it under the terms of the GNU General Public License as published by
--- the Free Software Foundation, either version 3 of the License, or
--- (at your option) any later version.
---
--- GRUB is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
--- GNU General Public License for more details.
---
--- You should have received a copy of the GNU General Public License
--- along with GRUB. If not, see <http://www.gnu.org/licenses/>.
---
-
-isofolder = grub.getenv ("isofolder")
-if (isofolder == nil) then
-  isofolder = "/boot/isos"
-end
-
-function enum_file (name)
-  local title = string.match (name, "(.*)%.[iI][sS][oO]")
-
-  if (title) then
-    local source = "set isofile=" .. isofolder .. "/" .. name ..
-      "\nsource /boot/grub/bootiso.lua"
-
-    grub.add_menu (source, title)
-  end
-end
-
-grub.enum_file (enum_file, isofolder)
-
---=-PdJP7RyUj5fSs20VHbgt
-Content-Disposition: attachment; filename="bootiso.lua"
-Content-Type: text/x-lua; name="bootiso.lua"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-#!lua
---
--- Copyright (C) 2009 Free Software Foundation, Inc.
---
--- GRUB is free software: you can redistribute it and/or modify
--- it under the terms of the GNU General Public License as published by
--- the Free Software Foundation, either version 3 of the License, or
--- (at your option) any later version.
---
--- GRUB is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
--- GNU General Public License for more details.
---
--- You should have received a copy of the GNU General Public License
--- along with GRUB. If not, see <http://www.gnu.org/licenses/>.
---
-
-function bootiso (isofile)
-  local err_no
-  local err_msg
-
-  local function print_error (msg)
-    print ("Error: " .. msg)
-    grub.run ("read")
-  end
-
-  local function find_file (folder, match)
-    local filename
-
-    local function enum_file (name)
-      if (filename == nil) then
-        filename = string.match (name, match)
-      end
-    end
-
-    grub.enum_file (enum_file, folder)
-
-    if (filename) then
-      return folder .. "/" .. filename
-    else
-      return nil
-    end
-  end
-
-  local function try_boot_generic ()
-    local grubcfg = "(loop)/boot/grub/grub.cfg"
-
-    if (grub.file_exist (grubcfg)) then
-      grub.run ("configfile " .. grubcfg)
-      return true
-    end
-    return false
-  end
-
-  local function try_boot_grml ()
-    local linux = "(loop)/boot/grml/linux26"
-    local initrd = "(loop)/boot/grml/initrd.gz"
-    local params = "findiso=" .. isofile .. 
-      " apm=power-off vga=791 quiet boot=live nomce"
-
-    if (grub.file_exist ("(loop)/GRML/grml-version") and 
-        grub.file_exist (linux) and 
-        grub.file_exist (initrd)) then
-      grub.run ("linux " .. linux .. " " .. params)
-      grub.run ("initrd " .. initrd)
-      return true
-    end
-    return false
-  end
-
-  local function try_boot_sidux ()
-    local linux = find_file ("(loop)/boot", "vmlinuz%-.*%-sidux%-.*")
-    local initrd = find_file ("(loop)/boot", "initrd%.img%-.*%-sidux%-.*")
-    local params = "fromiso=" .. isofile .. " boot=fll quiet vga=791"
-
-    if (linux and grub.file_exist (linux) and 
-        initrd and grub.file_exist (initrd)) then
-      grub.run ("linux " .. linux .. " " .. params)
-      grub.run ("initrd " .. initrd)
-      return true
-    end
-    return false
-  end
-
-  local function try_boot_ubuntu ()
-    local linux = "(loop)/casper/vmlinuz"
-    local initrd = "(loop)/casper/initrd.gz"
-    local params = "boot=casper iso-scan/filename=" .. isofile .. 
-      " quiet splash noprompt --"
-
-    if (grub.file_exist ("(loop)/preseed/ubuntu.seed") and 
-        grub.file_exist (linux) and 
-        grub.file_exist (initrd)) then
-      grub.run ("linux " .. linux .. " " .. params)
-      grub.run ("initrd " .. initrd)
-      return true
-    end
-    return false
-  end
-
-  if (isofile == nil) then
-    print_error ("variable 'isofile' is undefined")
-  elseif (not grub.file_exist (isofile)) then
-    print_error ("file '" .. isofile .. "' does not exist")
-  else
-    err_no,err_msg = grub.run ("loopback loop " .. isofile)
-    if (err_no ~= 0) then
-      print_error ("Cannot load ISO: " .. err_msg)
-    else
-      if (try_boot_grml ()) then
-      elseif (try_boot_sidux ()) then
-      elseif (try_boot_ubuntu ()) then
-      elseif (try_boot_generic ()) then
-      else
-        print_error ("Unsupported ISO type")
-      end
-    end
-  end
-end
-
-bootiso (grub.getenv ("isofile"))
-
---=-PdJP7RyUj5fSs20VHbgt--
-
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA0NDNlNjdlLi5mNjllMzMy
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTggQEAK
+IDIwMDktMDctMTcgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
+CUFkZCBzeW1saW5rLCBtdGltZSBhbmQgbGFiZWwgc3VwcG9ydCB0byBBdGhlRlMuCisKKwkqIGZz
+L2Fmcy5jIChncnViX2Fmc19zYmxvY2spOiBEZWNsYXJlIGBuYW1lJyBhcyBjaGFyLgorCShncnVi
+X2Fmc19pdGVyYXRlX2Rpcik6IEhhbmRsZSBzeW1saW5rcy4KKwkoZ3J1Yl9hZnNfb3Blbik6IFVz
+ZSBncnViX2Fmc19yZWFkX3N5bWxpbmsuCisJKGdydWJfYWZzX2Rpcik6IExpa2V3aXNlLgorCVBh
+c3MgbXRpbWUuCisJKGdydWJfYWZzX2xhYmVsKTogTmV3IGZ1bmN0aW9uLgorCShncnViX2Fmc19m
+cyk6IEFkZCBncnViX2Fmc19sYWJlbC4KKwkoZ3J1Yl9hZnNfcmVhZF9zeW1saW5rKTogTmV3IGZ1
+bmN0aW9uLgorCisyMDA5LTA3LTE3ICBWbGFkaW1pciBTZXJiaW5lbmtvICA8cGhjb2RlckBnbWFp
+bC5jb20+CisKIAlGaXggQXRoZUZTIHN1cHBvcnQuCiAKIAkqIGZzL2Fmcy5jOiBGaXggY29tbWVu
+dHMgc3R5bGUuCmRpZmYgLS1naXQgYS9mcy9hZnMuYyBiL2ZzL2Fmcy5jCmluZGV4IDQxYWViYjQu
+LmEwMzZjZDMgMTAwNjQ0Ci0tLSBhL2ZzL2Fmcy5jCisrKyBiL2ZzL2Fmcy5jCkBAIC0xMTUsNyAr
+MTE1LDcgQEAgc3RydWN0IGdydWJfYWZzX2J0cmVlCiAKIHN0cnVjdCBncnViX2Fmc19zYmxvY2sK
+IHsKLSAgZ3J1Yl91aW50OF90IG5hbWVbMzJdOworICBjaGFyIG5hbWVbMzJdOwogICBncnViX3Vp
+bnQzMl90IG1hZ2ljMTsKICAgZ3J1Yl91aW50MzJfdCBieXRlX29yZGVyOwogICBncnViX3VpbnQz
+Ml90CWJsb2NrX3NpemU7CkBAIC0yOTcsNiArMjk3LDMwIEBAIGdydWJfYWZzX3JlYWRfZmlsZSAo
+Z3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+IC0gR1JVQl9ESVNLX1NFQ1RPUl9CSVRTKTsKIH0KIAorc3RhdGljIGNoYXIgKgorZ3J1Yl9hZnNf
+cmVhZF9zeW1saW5rIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSkKK3sKKyAgY2hhciAqcmV0Owor
+ICBzdHJ1Y3QgZ3J1Yl9hZnNfc2Jsb2NrICpzYiA9ICZub2RlLT5kYXRhLT5zYmxvY2s7CisgIGdy
+dWJfYWZzX29mZl90IHNpemUgPSBVNjQgKHNiLCBub2RlLT5pbm9kZS5zdHJlYW0uc2l6ZSk7CisK
+KyAgaWYgKHNpemUgPT0gMCkKKyAgICB7CisgICAgICBzaXplID0gc2l6ZW9mIChub2RlLT5pbm9k
+ZS5zdHJlYW0pOworICAgICAgcmV0ID0gZ3J1Yl96YWxsb2MgKHNpemUgKyAxKTsKKyAgICAgIGlm
+ICghIHJldCkKKwlyZXR1cm4gMDsKKyAgICAgIGdydWJfbWVtY3B5IChyZXQsIChjaGFyICopICYo
+bm9kZS0+aW5vZGUuc3RyZWFtKSwKKwkJICAgc2l6ZW9mIChub2RlLT5pbm9kZS5zdHJlYW0pKTsK
+KyAgICAgIHJldHVybiByZXQ7CisgICAgfQorICByZXQgPSBncnViX3phbGxvYyAoc2l6ZSArIDEp
+OworICBpZiAoISByZXQpCisgICAgcmV0dXJuIDA7CisgIGdydWJfYWZzX3JlYWRfZmlsZSAobm9k
+ZSwgMCwgMCwgc2l6ZSwgcmV0KTsKKyAgcmV0dXJuIHJldDsKK30KKwogc3RhdGljIGludAogZ3J1
+Yl9hZnNfaXRlcmF0ZV9kaXIgKGdydWJfZnNoZWxwX25vZGVfdCBkaXIsCiAgICAgICAgICAgICAg
+ICAgICAgICAgaW50IE5FU1RFRF9GVU5DX0FUVFIKQEAgLTM3MCw2ICszOTQsOCBAQCBncnViX2Fm
+c19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKICAgICAgICAgICAgICAgICB0
+eXBlID0gR1JVQl9GU0hFTFBfRElSOwogICAgICAgICAgICAgICBlbHNlIGlmIChtb2RlID09IEdS
+VUJfQUZTX1NfSUZSRUcpCiAgICAgICAgICAgICAgICAgdHlwZSA9IEdSVUJfRlNIRUxQX1JFRzsK
+KwkgICAgICBlbHNlIGlmIChtb2RlID09IEdSVUJfQUZTX1NfSUZMTkspCisJCXR5cGUgPSBHUlVC
+X0ZTSEVMUF9TWU1MSU5LOwogICAgICAgICAgICAgICBlbHNlCiAgICAgICAgICAgICAgICAgdHlw
+ZSA9IEdSVUJfRlNIRUxQX1VOS05PV047CiAKQEAgLTUwNiw3ICs1MzIsNyBAQCBncnViX2Fmc19v
+cGVuIChzdHJ1Y3QgZ3J1Yl9maWxlICpmaWxlLCBjb25zdCBjaGFyICpuYW1lKQogICAgIGdvdG8g
+ZmFpbDsKIAogICBncnViX2ZzaGVscF9maW5kX2ZpbGUgKG5hbWUsICZkYXRhLT5kaXJvcGVuLCAm
+ZmRpcm8sIGdydWJfYWZzX2l0ZXJhdGVfZGlyLAotCQkJIDAsIEdSVUJfRlNIRUxQX1JFRyk7CisJ
+CQkgZ3J1Yl9hZnNfcmVhZF9zeW1saW5rLCBHUlVCX0ZTSEVMUF9SRUcpOwogICBpZiAoZ3J1Yl9l
+cnJubykKICAgICBnb3RvIGZhaWw7CiAKQEAgLTU2NSw2ICs1OTEsOSBAQCBncnViX2Fmc19kaXIg
+KGdydWJfZGV2aWNlX3QgZGV2aWNlLCBjb25zdCBjaGFyICpwYXRoLAogICAgICAgc3RydWN0IGdy
+dWJfZGlyaG9va19pbmZvIGluZm87CiAgICAgICBncnViX21lbXNldCAoJmluZm8sIDAsIHNpemVv
+ZiAoaW5mbykpOwogICAgICAgaW5mby5kaXIgPSAoKGZpbGV0eXBlICYgR1JVQl9GU0hFTFBfVFlQ
+RV9NQVNLKSA9PSBHUlVCX0ZTSEVMUF9ESVIpOworICAgICAgaW5mby5tdGltZXNldCA9IDE7Cisg
+ICAgICBpbmZvLm10aW1lID0gZ3J1Yl9kaXZtb2Q2NCAoVTY0ICgmZGF0YS0+c2Jsb2NrLAorCQkJ
+CSAgICAgICBub2RlLT5pbm9kZS5tb2RpZmllZF90aW1lKSwgMTAwMDAwMCwgMCk7CiAgICAgICBn
+cnViX2ZyZWUgKG5vZGUpOwogICAgICAgcmV0dXJuIGhvb2sgKGZpbGVuYW1lLCAmaW5mbyk7CiAg
+ICAgfQpAQCAtNTc2LDcgKzYwNSw3IEBAIGdydWJfYWZzX2RpciAoZ3J1Yl9kZXZpY2VfdCBkZXZp
+Y2UsIGNvbnN0IGNoYXIgKnBhdGgsCiAgICAgZ290byBmYWlsOwogCiAgIGdydWJfZnNoZWxwX2Zp
+bmRfZmlsZSAocGF0aCwgJmRhdGEtPmRpcm9wZW4sICZmZGlybywgZ3J1Yl9hZnNfaXRlcmF0ZV9k
+aXIsCi0JCQkgMCwgR1JVQl9GU0hFTFBfRElSKTsKKwkJCSBncnViX2Fmc19yZWFkX3N5bWxpbmss
+IEdSVUJfRlNIRUxQX0RJUik7CiAgIGlmIChncnViX2Vycm5vKQogICAgIGdvdG8gZmFpbDsKIApA
+QCAtNTkzLDEzICs2MjIsMzUgQEAgZ3J1Yl9hZnNfZGlyIChncnViX2RldmljZV90IGRldmljZSwg
+Y29uc3QgY2hhciAqcGF0aCwKICAgcmV0dXJuIGdydWJfZXJybm87CiB9CiAKK3N0YXRpYyBncnVi
+X2Vycl90CitncnViX2Fmc19sYWJlbCAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UsIGNoYXIgKipsYWJl
+bCkKK3sKKyAgc3RydWN0IGdydWJfYWZzX2RhdGEgKmRhdGE7CisgIGdydWJfZGlza190IGRpc2sg
+PSBkZXZpY2UtPmRpc2s7CisKKyAgZ3J1Yl9kbF9yZWYgKG15X21vZCk7CisKKyAgZGF0YSA9IGdy
+dWJfYWZzX21vdW50IChkaXNrKTsKKyAgaWYgKGRhdGEpCisgICAgKmxhYmVsID0gZ3J1Yl9zdHJu
+ZHVwIChkYXRhLT5zYmxvY2submFtZSwgc2l6ZW9mIChkYXRhLT5zYmxvY2submFtZSkpOworICBl
+bHNlCisgICAgKmxhYmVsID0gTlVMTDsKKworICBncnViX2RsX3VucmVmIChteV9tb2QpOworCisg
+IGdydWJfZnJlZSAoZGF0YSk7CisKKyAgcmV0dXJuIGdydWJfZXJybm87Cit9CisKKwogc3RhdGlj
+IHN0cnVjdCBncnViX2ZzIGdydWJfYWZzX2ZzID0gewogICAubmFtZSA9ICJhZnMiLAogICAuZGly
+ID0gZ3J1Yl9hZnNfZGlyLAogICAub3BlbiA9IGdydWJfYWZzX29wZW4sCiAgIC5yZWFkID0gZ3J1
+Yl9hZnNfcmVhZCwKICAgLmNsb3NlID0gZ3J1Yl9hZnNfY2xvc2UsCi0gIC5sYWJlbCA9IDAsCisg
+IC5sYWJlbCA9IGdydWJfYWZzX2xhYmVsLAogICAubmV4dCA9IDAKIH07CiAK
+--001636c5bbd119a131046f10c37c--
 
 
