@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSTJ8-00086l-67
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 06:07:50 -0400
+	id 1MSTtq-0003A4-HI
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 06:45:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSTJ6-00084w-6v
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:07:48 -0400
+	id 1MSTtn-000386-L8
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:45:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSTJ1-00081S-GZ
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:07:47 -0400
-Received: from [199.232.76.173] (port=60049 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSTJ1-00081I-9k
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:07:43 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:54981)
+	id 1MSTti-00033a-VC
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:45:43 -0400
+Received: from [199.232.76.173] (port=57054 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSTti-00033Q-Mz
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:45:38 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:48944)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MSTJ0-0002aK-UK
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:07:43 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MSTJ0-0007uw-B1
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 10:07:42 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MSTJ0-0003JT-00; Sun, 19 Jul 2009 11:07:42 +0100
-Date: Sun, 19 Jul 2009 11:07:41 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <blusseau@zetam.org>) id 1MSTth-0001gn-Sr
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:45:38 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 2AC534C810F
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 12:45:06 +0200 (CEST)
+Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id DEA9C4C80D9
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 12:45:03 +0200 (CEST)
+Message-Id: <3D642450-0689-43A3-AC95-9711066FDDF3@zetam.org>
+From: Yves Blusseau <blusseau@zetam.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090719100741.GA12723@riva.ucam.org>
-References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
-	<20090717165140.GN11691@riva.ucam.org>
-	<20090718184555.GH8867@thorin>
-	<d7ead6de0907181201u2dd9d04cqc6caf07be9c16c86@mail.gmail.com>
-	<20090718191741.GM8867@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20090718191741.GM8867@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Sun, 19 Jul 2009 12:45:03 +0200
+X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
+Subject: [PATCH] Support for OSX (replace the old one)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,25 +43,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 10:07:48 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 10:45:43 -0000
 
-On Sat, Jul 18, 2009 at 09:17:41PM +0200, Robert Millan wrote:
-> On Sat, Jul 18, 2009 at 09:01:38PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > On Sat, Jul 18, 2009 at 8:45 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > > I might be missing something about this check, but GRUB doesn't require that
-> > > the boot flag is present.  Therefore, its non presence doesn't imply this is
-> > > not a real msdos label.
-> > 
-> > He refers to boot flag as a byte in msdos structure which can only be
-> > 0x00 (not set) or 0x80 (set)
-> 
-> Yes.  GRUB's boot.img doesn't do anything with it AFAICT.
+Hi,
 
-That's as may be, sure; but checking that that byte is one of the two
-permitted values in all four partitions happens to be a good sanity
-check for whether it's really an MS-DOS label or in fact something else.
+here's a patch so grub-setup can be compiled and work on MacOSX.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+The only problem remaining is trampoline (nested functions), because  
+OSX don't want
+to execute code in the heap.
+
+This patch is a rewriting of the last patch with good identation and  
+no misleading variables.
+
+Best Regards
+Yves Blusseau
+
+
 
 
