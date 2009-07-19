@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSTDm-0005RL-Oi
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 06:02:19 -0400
+	id 1MSTEu-0006FI-HH
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 06:03:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSTDk-0005R1-FD
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:02:16 -0400
+	id 1MSTEt-0006EU-NT
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:03:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSTDf-0005Nd-UB
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:02:15 -0400
-Received: from [199.232.76.173] (port=50813 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSTDf-0005NQ-KK
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:02:11 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:58813)
+	id 1MSTEo-0006Bj-HO
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:03:27 -0400
+Received: from [199.232.76.173] (port=50839 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSTEo-0006Bg-6r
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:03:22 -0400
+Received: from mail-pz0-f202.google.com ([209.85.222.202]:62240)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MSTDe-0001eP-9K
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:02:10 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MSTDc-0005Be-LP
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 10:02:08 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MSTDZ-0003HL-00; Sun, 19 Jul 2009 11:02:05 +0100
-Date: Sun, 19 Jul 2009 11:02:05 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090719100205.GQ11691@riva.ucam.org>
-References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
-	<20090718184255.GG8867@thorin>
-	<d7ead6de0907181200i4f802544g75a061a6bfc9587e@mail.gmail.com>
-	<20090718192211.GN8867@thorin>
+	(envelope-from <bean123ch@gmail.com>) id 1MSTEn-0001qJ-Tc
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 06:03:22 -0400
+Received: by pzk40 with SMTP id 40so1228831pzk.14
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 03:03:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=OoaAslqHe4lDIIVLGGCZVMGSr5djsLcotcERIrGKCgk=;
+	b=ULpjqqX2mTBZyS3cDVUEu0oLbwxkyWVsfI3N+lRMt3f8IvENtdv39iahwA6db1hKgu
+	pxjR9qZVZh/TLsqP+ZWGa8OMtyCLmOSSFcIv99XE0W/3Gm4mOC1KFvtBazjPlSaT+QI4
+	o5BJvulOagXSC/riUv+9PP/OHh3mRg0ZGl818=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=MdklJb4+bYQP/dT7t2FExI1gOwC1P+S3tOFa6caZCbCv1bA5PNFdmzk7ByuAWHiI/+
+	k0SlxrGC5HSHDsay//DuCOWzzAK5WBa7A9PIVh5sDYdw0xJtAPv89mx/f1fATqFySk3p
+	9jVjLEOaSIGRW/9815ZPbRr5149JWYjGU7jEk=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20090718192211.GN8867@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
+Received: by 10.114.185.8 with SMTP id i8mr5090295waf.85.1247997800970; Sun, 
+	19 Jul 2009 03:03:20 -0700 (PDT)
+In-Reply-To: <4A627C5A.5070700@isaac.cedarswampstudios.org>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<4A627C5A.5070700@isaac.cedarswampstudios.org>
+Date: Sun, 19 Jul 2009 18:03:20 +0800
+Message-ID: <ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,31 +56,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 10:02:16 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 10:03:27 -0000
 
-On Sat, Jul 18, 2009 at 09:22:11PM +0200, Robert Millan wrote:
-> On Sat, Jul 18, 2009 at 09:00:36PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > On Sat, Jul 18, 2009 at 8:42 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > > I'm not sure there's much we can do about this.  Using heuristics sounds like
-> > > it will make the solution worse than the problem.  I don't care much about
-> > > Microsoft filesystems, but I'd hate to see GRUB fail on a completely sane
-> > > ext3 inside msdos label because it happened to look like FAT in raw disk at
-> > > the same time.
-> > 
-> > The approach proposed by Collin avoids such problems since correct
-> > pc_partition_map is always detected as such.
-> 
-> I haven't looked at the source code, but what he said is we can determine if
-> an MBR is valid by checking the bootable flag, and this is not always so.
+On Sun, Jul 19, 2009 at 9:52 AM, Isaac
+Dupree<ml@isaac.cedarswampstudios.org> wrote:
+> Bean wrote:
+>>
+>> Hi,
+>>
+>> This patch implement a new object format, the advantages are:
+>>
+>> Reduce size dramatically, some result:
+>>
+>> Size of all modules:
+>>
+>> original: 645575
+>> new: 519093
+>
+> [I thought I sent this message a few days ago, guess not?]
+>
+> What are the compressed-size comparisons?
 
-If the bootable flag is neither 0 nor 0x80, then neither libparted nor
-the Linux kernel will understand it as a DOS partition table. Is it
-really all that helpful for GRUB to attempt to do so?
+Hi,
 
-I've never heard of false positives with the libparted/Linux checks. Do
-you have real-world examples of them failing?
+An example (reiserfs on lvm on raid)
+
+grub-mkimage -d . -o core.img pc biosdisk reiserfs lvm raid mdraid
+raid5rec raid6rec
+
+old: 33248
+new: 31939
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Bean
 
 
