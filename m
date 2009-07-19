@@ -1,50 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSWJb-0006NE-7D
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:31 -0400
+	id 1MSY0T-0001bc-Gr
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSWJY-0006Mh-MO
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:28 -0400
+	id 1MSY0R-0001Zg-RZ
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSWJT-0006MA-4k
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:27 -0400
-Received: from [199.232.76.173] (port=37055 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSWJT-0006M7-0w
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:23 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:34557)
+	id 1MSY0M-0001T9-W0
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:51 -0400
+Received: from [199.232.76.173] (port=53287 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSY0M-0001SL-KI
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:46 -0400
+Received: from mail-fx0-f216.google.com ([209.85.220.216]:52097)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MSWJS-0007w3-93
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 09:20:22 -0400
-Received: by bwz19 with SMTP id 19so1892765bwz.42
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 06:20:20 -0700 (PDT)
+	(envelope-from <theoneandonlyron@gmail.com>) id 1MSY0L-0001QR-PI
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 11:08:46 -0400
+Received: by fxm12 with SMTP id 12so76413fxm.42
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 08:08:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=hebyEg+BcHZOIe/5+7/IucjaQ3EX+We+3IvmfNCSvrI=;
-	b=nSZHwPIQlyCCi51Kuu0lbXs+xtkuR43Fie/oK0dhTXtBAU8IVnJ+kX+oUrQTVEtVbe
-	O+I1PFHevJX13mT2PerUIUAWtpnhyl2K/K+KIpr79KXxTnRsUml+QQgNrqaFMszvasjC
-	hrk+z2/goBTe9H+9xua5ulOb/tmjq/vAa+eDQ=
+	h=domainkey-signature:received:received:subject:from:to:content-type
+	:date:message-id:mime-version:x-mailer;
+	bh=wFRhG4C+cOyyhYUGdrwns6SrATkhrXxP2DHODbF3f/g=;
+	b=SGUDI9tg5LRDVSMiYJl2Eybk430o4GmlBsZ6TAKvaTmAJdU4L5dtNEvEOfKY4nbG41
+	jL+NR5jGCj4uO1SvgqOVtttqPkbEUPL1E1MRYAuXXv+NBkxY5RX7IahIAK9ELOVgTklW
+	eeGg28Yfu7A3tY+3Fi9wsVXAiQ46Vp0Qp5eQM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=CI26DhTQevK0dTgMzi7pl7ln3MdzGp4WZ+fiBTBcD9MMolXPd89i2B29sXYIYcW5zr
-	ZKXNnXxCfH1AHGWrnd7Vq1Q6pBLcacNgyNuz5xWSzzhszC+gv0n2bY7k7Z/ly6lLMaOX
-	jaasz9lDCNhmSWZLy+8LJs1THBJRAfqk/flZw=
-MIME-Version: 1.0
-Received: by 10.204.123.136 with SMTP id p8mr3212036bkr.21.1248009619955; Sun, 
-	19 Jul 2009 06:20:19 -0700 (PDT)
-In-Reply-To: <20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
-References: <d7ead6de0907171230m2c196f1bh6d28013547d1f974@mail.gmail.com>
-	<d7ead6de0907171535q12e3e542m47ac33ea59dadf67@mail.gmail.com>
-	<20090719011129.nnkkuesb4cwwwoos-cebfxv@webmail.spamcop.net>
-Date: Sun, 19 Jul 2009 15:20:19 +0200
-Message-ID: <d7ead6de0907190620ia3933c7mcf23418ee776a3fd@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
+	b=UQWySLRd4hX8cis9dTzmCH0/iaVjHOFAk86dhb6OewgdNSneBY8stfu3lvZshK1Hv6
+	dTv4hxGfdOhaRGMpHBQpuY1IroOkaeYQxW46Vpny9KyJ8SA4lyxnOa/D19fkE9wwqjYQ
+	w0TE5QpEO2vrRIG7w39JXbRyD0+ysE/t1AN7U=
+Received: by 10.103.182.1 with SMTP id j1mr1677998mup.119.1248015734525;
+	Sun, 19 Jul 2009 08:02:14 -0700 (PDT)
+Received: from ?192.168.178.23? (dslc-082-083-015-115.pools.arcor-ip.net
+	[82.83.15.115])
+	by mx.google.com with ESMTPS id e9sm17058947muf.32.2009.07.19.08.02.13
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 19 Jul 2009 08:02:14 -0700 (PDT)
+From: Ron <theoneandonlyron@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="=-PdJP7RyUj5fSs20VHbgt"
+Date: Sun, 19 Jul 2009 17:01:10 +0200
+Message-Id: <1248015670.3160.50.camel@ronsnb>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4.1 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] AFS fixes and improvements
+Subject: Lua scripts for booting LiveCD iso files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,79 +56,204 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 13:20:29 -0000
-
-On Sun, Jul 19, 2009 at 7:11 AM, Pavel Roskin<proski@gnu.org> wrote:
-> Quoting Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->
->> Update: added symlink support
->>
->> On Fri, Jul 17, 2009 at 9:30 PM, Vladimir 'phcoder'
->> Serbinenko<phcoder@gmail.com> wrote:
->>>
->>> Hello. Currently I'm coding BFS (filesystem of BeOS and Haiku) which
->>> is similar to AFS. So I took the later as codebase. I found some bugs
->>> and incompletenesses in it. Here is the fix. Tested using grub-fstest
->>> on virtual machine image downloaded from Syllable website and then
->>> successfully booted from it using grub-mkrescue image
->
-> Many changes have no value at all, e.g.:
->
-> -#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC1 =A00x41465331 =A0 =A0 =A0/=
-* AFS1 */
-> +/* AFS1 in hexadecimal. =A0*/
-> +#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC1 =A00x41465331
-> =A0#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC2 =A00xdd121031
-> =A0#define =A0 =A0 =A0 =A0GRUB_AFS_SBLOCK_MAGIC3 =A00x15b6830e
->
-> The original comment suggested that only the first value made it clear th=
-at
-> only the first value is AFS1. =A0Now it's unclear. =A0There is no need to=
- point
-> out that AFS1 is in hexadecimal notation. =A0It's obvious to anyone compe=
-tent
-> to read C code. =A0Besides, there is no need to single out AFS1.
->
-I thought GCS mandated against putting comments together with field
-but I was wrong
-> - =A0if ((! dir->inode.stream.size) ||
-> + =A0if ((dir->inode.stream.size =3D=3D 0) ||
->
-> The later is marginally better, but it would be easier to review your
-> patches if you don't include such changes.
-It's not a stylistic improvement. dir->inode.stream.size is 64-bit
-quantity which will be truncated on 32-bit platform
->
-> Double semicolons can be removed in all files, and it doesn't need a revi=
-ew.
-I'll remove all wrong double semicolons now
->
-> It's better to split fixes from the new features.
-On it
->
-> I don't have afs images around. =A0It would be great if you test all new
-> functionality with valgrind. =A0It's very good at finding mistakes in the
-> code.
->
-I will do. I use the publically-available image from
-http://web.syllable.org/pages/get-Syllable.html#emulate
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Sun, 19 Jul 2009 15:08:52 -0000
 
 
+--=-PdJP7RyUj5fSs20VHbgt
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Hi,
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+I've written two lua scripts that can automatically detect and boot
+LiveCD iso files. I'm using these scripts on my USB-Stick, so I can just
+put the LiveCD iso file on it and use it and don't have to use the
+different LiveCD to USB tools, which often not allow more than one Live
+System on one USB-Stick.
+
+The first script listisos.lua lists all iso files in a specific folder.
+The folder can be specified with an environment variable "isofolder" or
+if it is not set it looks in "/boot/isos".
+
+The second script bootiso.lua actually boots an iso file specified with
+the "isofile" environment variable and is used for the menuentries that
+the listisos.lua script creates. The following LiveCD types are
+currently supported:
+
+      * Grml
+      * Sidux
+      * Ubuntu
+
+--=-PdJP7RyUj5fSs20VHbgt
+Content-Disposition: attachment; filename="listisos.lua"
+Content-Type: text/x-lua; name="listisos.lua"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+#!lua
+--
+-- Copyright (C) 2009 Free Software Foundation, Inc.
+--
+-- GRUB is free software: you can redistribute it and/or modify
+-- it under the terms of the GNU General Public License as published by
+-- the Free Software Foundation, either version 3 of the License, or
+-- (at your option) any later version.
+--
+-- GRUB is distributed in the hope that it will be useful,
+-- but WITHOUT ANY WARRANTY; without even the implied warranty of
+-- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+-- GNU General Public License for more details.
+--
+-- You should have received a copy of the GNU General Public License
+-- along with GRUB. If not, see <http://www.gnu.org/licenses/>.
+--
+
+isofolder = grub.getenv ("isofolder")
+if (isofolder == nil) then
+  isofolder = "/boot/isos"
+end
+
+function enum_file (name)
+  local title = string.match (name, "(.*)%.[iI][sS][oO]")
+
+  if (title) then
+    local source = "set isofile=" .. isofolder .. "/" .. name ..
+      "\nsource /boot/grub/bootiso.lua"
+
+    grub.add_menu (source, title)
+  end
+end
+
+grub.enum_file (enum_file, isofolder)
+
+--=-PdJP7RyUj5fSs20VHbgt
+Content-Disposition: attachment; filename="bootiso.lua"
+Content-Type: text/x-lua; name="bootiso.lua"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+#!lua
+--
+-- Copyright (C) 2009 Free Software Foundation, Inc.
+--
+-- GRUB is free software: you can redistribute it and/or modify
+-- it under the terms of the GNU General Public License as published by
+-- the Free Software Foundation, either version 3 of the License, or
+-- (at your option) any later version.
+--
+-- GRUB is distributed in the hope that it will be useful,
+-- but WITHOUT ANY WARRANTY; without even the implied warranty of
+-- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+-- GNU General Public License for more details.
+--
+-- You should have received a copy of the GNU General Public License
+-- along with GRUB. If not, see <http://www.gnu.org/licenses/>.
+--
+
+function bootiso (isofile)
+  local err_no
+  local err_msg
+
+  local function print_error (msg)
+    print ("Error: " .. msg)
+    grub.run ("read")
+  end
+
+  local function find_file (folder, match)
+    local filename
+
+    local function enum_file (name)
+      if (filename == nil) then
+        filename = string.match (name, match)
+      end
+    end
+
+    grub.enum_file (enum_file, folder)
+
+    if (filename) then
+      return folder .. "/" .. filename
+    else
+      return nil
+    end
+  end
+
+  local function try_boot_generic ()
+    local grubcfg = "(loop)/boot/grub/grub.cfg"
+
+    if (grub.file_exist (grubcfg)) then
+      grub.run ("configfile " .. grubcfg)
+      return true
+    end
+    return false
+  end
+
+  local function try_boot_grml ()
+    local linux = "(loop)/boot/grml/linux26"
+    local initrd = "(loop)/boot/grml/initrd.gz"
+    local params = "findiso=" .. isofile .. 
+      " apm=power-off vga=791 quiet boot=live nomce"
+
+    if (grub.file_exist ("(loop)/GRML/grml-version") and 
+        grub.file_exist (linux) and 
+        grub.file_exist (initrd)) then
+      grub.run ("linux " .. linux .. " " .. params)
+      grub.run ("initrd " .. initrd)
+      return true
+    end
+    return false
+  end
+
+  local function try_boot_sidux ()
+    local linux = find_file ("(loop)/boot", "vmlinuz%-.*%-sidux%-.*")
+    local initrd = find_file ("(loop)/boot", "initrd%.img%-.*%-sidux%-.*")
+    local params = "fromiso=" .. isofile .. " boot=fll quiet vga=791"
+
+    if (linux and grub.file_exist (linux) and 
+        initrd and grub.file_exist (initrd)) then
+      grub.run ("linux " .. linux .. " " .. params)
+      grub.run ("initrd " .. initrd)
+      return true
+    end
+    return false
+  end
+
+  local function try_boot_ubuntu ()
+    local linux = "(loop)/casper/vmlinuz"
+    local initrd = "(loop)/casper/initrd.gz"
+    local params = "boot=casper iso-scan/filename=" .. isofile .. 
+      " quiet splash noprompt --"
+
+    if (grub.file_exist ("(loop)/preseed/ubuntu.seed") and 
+        grub.file_exist (linux) and 
+        grub.file_exist (initrd)) then
+      grub.run ("linux " .. linux .. " " .. params)
+      grub.run ("initrd " .. initrd)
+      return true
+    end
+    return false
+  end
+
+  if (isofile == nil) then
+    print_error ("variable 'isofile' is undefined")
+  elseif (not grub.file_exist (isofile)) then
+    print_error ("file '" .. isofile .. "' does not exist")
+  else
+    err_no,err_msg = grub.run ("loopback loop " .. isofile)
+    if (err_no ~= 0) then
+      print_error ("Cannot load ISO: " .. err_msg)
+    else
+      if (try_boot_grml ()) then
+      elseif (try_boot_sidux ()) then
+      elseif (try_boot_ubuntu ()) then
+      elseif (try_boot_generic ()) then
+      else
+        print_error ("Unsupported ISO type")
+      end
+    end
+  end
+end
+
+bootiso (grub.getenv ("isofile"))
+
+--=-PdJP7RyUj5fSs20VHbgt--
+
 
 
