@@ -1,52 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSb3c-0004hM-NR
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 14:24:20 -0400
+	id 1MSbnd-0007FI-Ae
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2009 15:11:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSb3a-0004gx-08
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 14:24:18 -0400
+	id 1MSbnb-0007FB-EZ
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 15:11:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSb3V-0004gl-8W
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 14:24:17 -0400
-Received: from [199.232.76.173] (port=46070 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSb3V-0004gi-4k
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 14:24:13 -0400
-Received: from mail-fx0-f216.google.com ([209.85.220.216]:42900)
+	id 1MSbnW-00079q-Jk
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 15:11:50 -0400
+Received: from [199.232.76.173] (port=44880 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MSbnW-00079h-He
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 15:11:46 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:47957)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MSb3U-00033F-2N
-	for grub-devel@gnu.org; Sun, 19 Jul 2009 14:24:12 -0400
-Received: by fxm12 with SMTP id 12so150865fxm.42
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 11:24:11 -0700 (PDT)
+	(envelope-from <patrik.hornik@gmail.com>) id 1MSbnW-00036i-4P
+	for grub-devel@gnu.org; Sun, 19 Jul 2009 15:11:46 -0400
+Received: by bwz19 with SMTP id 19so2018028bwz.42
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2009 12:11:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ouveVytgHEwkUmzOm7gMVUur6RlUgQjJjzUm/I1WCk8=;
-	b=Y52YDmAGs3GxyxuYto/b/GUsJEde5MTRnJ3l1+MiKnoPj/ZqZg0d0gAsGJS30CZgYH
-	CJ1sjTL1e3kZ0wlUdxxtmdA21tQ0EvqPNgzP78o7HwfOhxjdnIAi09Rs9rH6ayZ8NSMC
-	EffPVhk0JmIRsWS5g/U8ds8aXYWeohSNYiJgo=
+	h=domainkey-signature:mime-version:sender:reply-to:received
+	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=q/lTu71uhlQCY0RKiSPaghOHeAZ/Mu0pb5ljKsim+iE=;
+	b=rG6LwyJzLMtyFLfuX1xOlSLQnp9DCQI4u1ubirE2FsStLuNfLQOLPkB1OxifdUKXtk
+	5nWkvvcWexClaIN5oKc+lnnmQeH4vMb9jWedYUNS6BGKbeo1uknRkG4gEz9r+NgUbBSe
+	fj6YQqC3RdKnjjRnSW6zohr+LNoJHsH8uCRTg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=XIWA9m5LEpJm4zCqfciih6mf5d9i1AYVL86RolJWbfeRVd4vDCdOYzIASqRdn+jlt+
-	XEy08W9ENER2uUY8bfRn8UiSvHOLTQvQRccbaMVHQVA+FpQsdo336+N2DmjhCknYwKL5
-	Qs/y6gtpz6jlG0Upjpjtnkv5LjCEZH9tsx0Y8=
+	h=mime-version:sender:reply-to:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=JK2LB0SC6fS4BXbS9cNOkrreTpJ40o4A7hdAxi41+5Gfx1mXZD+7BoshXjYPWgfSeG
+	7YszqI5fOdqdl3Os57dpMzGrI+zWcFGTG3X3pfxB71cwvjKW4XkJUA9vBswSXpN82NKS
+	MKeVPXyp0vvZpWvQj4LeUx5aTxI8s7fOT0pt0=
 MIME-Version: 1.0
-Received: by 10.204.51.210 with SMTP id e18mr3455495bkg.69.1248027851016; Sun, 
-	19 Jul 2009 11:24:11 -0700 (PDT)
-In-Reply-To: <1248025527.2519.8.camel@mj>
-References: <20090715234038.31016.40532.stgit@mj.roinet.com>
-	<20090715234045.31016.49690.stgit@mj.roinet.com>
-	<d7ead6de0907160924i4ed9f791q2905353794368de3@mail.gmail.com>
-	<20090718181821.GC8867@thorin> <1248025527.2519.8.camel@mj>
-Date: Sun, 19 Jul 2009 20:24:10 +0200
-Message-ID: <d7ead6de0907191124r62be7c7dp68b8adb7ace9e9e5@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Sender: patrik.hornik@gmail.com
+Received: by 10.223.105.9 with SMTP id r9mr982172fao.66.1248030704663; Sun, 19 
+	Jul 2009 12:11:44 -0700 (PDT)
+In-Reply-To: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+Date: Sun, 19 Jul 2009 21:11:44 +0200
+X-Google-Sender-Auth: ee103146d0bf2177
+Message-ID: <1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+From: =?ISO-8859-1?Q?Patrik_Horn=EDk?= <patrik@dsl.sk>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 2/2] Disable lzo compression, lzma is doing its job just 
-	fine
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,40 +58,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2009 18:24:18 -0000
+X-List-Received-Date: Sun, 19 Jul 2009 19:11:51 -0000
 
-> There then there is an issue of user choice. =A0I think we are offering
-> too many choices without explaining what's behind it.
+Bean, should Grub2 with this patch work if the boot partition is LVM
+volume and LVM is placed on top of RAID 5 arrays?
+
+Thanks,
+
+Patrik
+
+
+On Sat, Jul 18, 2009 at 16:11, Bean<bean123ch@gmail.com> wrote:
+> Hi,
 >
-> I could say lzo is "old and proven" and lzma is "new and more
-> effective", but since lzo is disabled by default and there are no
-> complaints about it, keeping lzo becomes pointless.
-lzo is faster than lzma but I did a small count and seen that
-decompression time is around 10 ms on 31 KiB image on slow computer.
-Difference of few ms doesn't pay off
+> This patch fixes a few bug in lvm.
 >
-> I don't think we are going to see compression much more effecting than
-> lzma to justify keeping the infrastructure for more than one compression
-> algorithm.
-Now I agree with you. No further oppositions from me
+> There can be multiple copies of meta data, it's not an error, ignore
+> the extra copy instead of quit.
+>
+> In case of LVM on RAID, the raid device and first disk would have the
+> same lvm header ! The raid device would be found first, so we don't
+> replace pv->disk if it has been set.
+>
+> grub-probe doesn't work in LVM on RAID, as it only assume one layer of
+> abstraction, the fix is not to rely on os, but uses grub to get the
+> correct abstraction information.
+>
+> Fix grub-fstest to support lvm.
 >
 > --
-> Regards,
-> Pavel Roskin
->
+> Bean
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
-
-
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
 
 
