@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MSza4-0002u3-5r
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2009 16:35:28 -0400
+	id 1MT0Gd-0007ga-RD
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MSza2-0002ty-I5
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 16:35:26 -0400
+	id 1MT0Gc-0007gV-R2
+	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MSzZx-0002tl-B4
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 16:35:25 -0400
-Received: from [199.232.76.173] (port=56496 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MSzZx-0002ti-6M
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 16:35:21 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:9881)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MSzZw-0004EP-Iv
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 16:35:20 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 20 Jul 2009 16:35:16 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 3D0ED34C6A
-	for <grub-devel@gnu.org>; Mon, 20 Jul 2009 16:45:33 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MT0GY-0007dU-5T
+	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:26 -0400
+Received: from [199.232.76.173] (port=57826 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MT0GY-0007dD-1s
+	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:22 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:37410)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MT0GX-0002vv-OH
+	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:21 -0400
+Received: by bwz19 with SMTP id 19so2800096bwz.42
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2009 14:19:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=xL7dUm6SeISpg6DePyS39ep7V60pGvcLWKFJS+J1xog=;
+	b=f9sg+wagV9XJmfQJkXclyYFNwGLMrxxJaju45+1ZkxyPzGRUDr9ILOU+Ok5/PkX5M+
+	eY+jbTpL48eIQU5aD9fY0px5eCaTli7zoYzfVKOOsC8LYUhyc3ICQkGc/+yUpAxmBzQq
+	DhLZYpPNbjQ1WXNhiqpb7Ap8d7rO/zdSKaOQ8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=N1WYsmdXQnGskTFjujyRYIXKq+XWrwhGezbH53J+kAdjspFNcxGBfAGuBoqHLjOqrY
+	KpKKDw8NtG+BY/xCRd3VQN7QMbHmlj19sHDJ3cKKpNoFfFk+hL3JmtXX5aSNm2fxuC16
+	uCYZ48+NjUMnyNlR+H8DThcwEkxkoKKMWffnM=
+MIME-Version: 1.0
+Received: by 10.204.117.141 with SMTP id r13mr4713192bkq.207.1248124760569; 
+	Mon, 20 Jul 2009 14:19:20 -0700 (PDT)
+In-Reply-To: <d7ead6de0907190901ied2ceedpaf5e0f5c73eb2338@mail.gmail.com>
+References: <d7ead6de0907171559q71557f82v7712ae971f3d1c7c@mail.gmail.com>
+	<20090718185136.GI8867@thorin>
+	<d7ead6de0907190901ied2ceedpaf5e0f5c73eb2338@mail.gmail.com>
+Date: Mon, 20 Jul 2009 23:19:20 +0200
+Message-ID: <d7ead6de0907201419g4e363959rae32801edb156890@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980907190204j228282fete7034df4618c1d04@mail.gmail.com>
-References: <ca0f59980907171117m77ee8bb9x2607a95359811fff@mail.gmail.com>
-	<20090719000602.k42q2e5k5wo4o8oo-cebfxv@webmail.spamcop.net>
-	<20090719004027.1xid5g640sww8wkg-cebfxv@webmail.spamcop.net>
-	<ca0f59980907190204j228282fete7034df4618c1d04@mail.gmail.com>
-Content-Type: text/plain
-Date: Mon, 20 Jul 2009 16:35:14 -0400
-Message-Id: <1248122114.2907.55.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] xfs bug fix
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] BFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,35 +57,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2009 20:35:26 -0000
+X-List-Received-Date: Mon, 20 Jul 2009 21:19:27 -0000
 
-On Sun, 2009-07-19 at 17:04 +0800, Bean wrote:
+Committed
 
-> Oh nice catch, it's indeed a serious problem, this patch should fix it.
+On Sun, Jul 19, 2009 at 6:01 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+> On Sat, Jul 18, 2009 at 8:51 PM, Robert Millan<rmh@aybabtu.com> wrote:
+>> On Sat, Jul 18, 2009 at 12:59:45AM +0200, Vladimir 'phcoder' Serbinenko =
+wrote:
+>>> Hello. Here is a patch to add BFS support to GRUB2. BFS is a
+>>> filesystem which was originally developped by Be, Inc for their
+>>> proprietary BeOS. When Be Inc was sold to Palm and developpement of
+>>> BeOS ceased a community formed to rewrite it from scratch under MIT
+>>> license. Currently this project named Haiku is usable and interesting
+>>> even if it for the moment lacks important feature to achieve its goal
+>>> of use-friendly desktop OS. Currently they have plans to add multiboot
+>>> support (see another thread). As AtheFS is a descendent of BeOS based
+>>> on BFS driver from Haiku I used already existing afs driver and added
+>>> necessary ifdefs. As you can see AFS and BFS are very similar
+>>
+>> Looks very cleanly integrated.
+> Thanks
+>>=A0I have a pair of comments:
+>> This looks like it would be a good case for using ALIGN_UP().
+> Done
+>>
+>>> +/* befs.c - The native BeOS/Haiku file-system. =A0*/
+>>> +#define BFS 1
+>>> +#include "afs.c"
+>>
+>> Can we name this macro consistently with the tar/cpio one?
+> Done
+>>
+>> --
+>> Robert Millan
+>>
+>> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
+ (and
+>> =A0how) you may access your data; but nobody's threatening your freedom:=
+ we
+>> =A0still allow you to remove your data and not access it at all."
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
 
-Please don't add any trailing whitespace.  Also please avoid formatting
-changes in the patches posted for review.  If you find formatting in
-xfs.c too bad, you can indent the original file and commit it without
-review (just make sure it didn't get even worse), and then make a patch
-to the indented file.
 
-I think using "struct grub_xfs_inode inode[0]" in "struct
-grub_fshelp_node" is unwarranted.  This notation assumes that there is a
-variable amount of inodes there.  In fact, there is always one inode,
-but of variable size.
 
-Instead, I would replace raw[156] with raw[0] and
-extents[XFS_INODE_EXTENTS] with extents[0].
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Conversion of diropen to a pointer also seems unneeded.  It's better to
-allocate memory in one piece.  It simplifies error handling and keeps
-the code short.  If a bigger chunk of memory needs to be allocated, use
-grub_realloc().
-
-Please avoid non-descriptive labels like "fail_2".
-
--- 
-Regards,
-Pavel Roskin
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
