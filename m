@@ -1,50 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MT0Gd-0007ga-RD
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:27 -0400
+	id 1MT6XS-0008As-0F
+	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 00:01:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MT0Gc-0007gV-R2
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:26 -0400
+	id 1MT6XP-0008A5-Ra
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 00:01:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MT0GY-0007dU-5T
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:26 -0400
-Received: from [199.232.76.173] (port=57826 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MT0GY-0007dD-1s
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:22 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:37410)
+	id 1MT6XL-00084j-AC
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 00:01:11 -0400
+Received: from [199.232.76.173] (port=44996 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MT6XL-00084g-86
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 00:01:07 -0400
+Received: from mail-yx0-f172.google.com ([209.85.210.172]:52995)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MT0GX-0002vv-OH
-	for grub-devel@gnu.org; Mon, 20 Jul 2009 17:19:21 -0400
-Received: by bwz19 with SMTP id 19so2800096bwz.42
-	for <grub-devel@gnu.org>; Mon, 20 Jul 2009 14:19:20 -0700 (PDT)
+	(envelope-from <j.auricchio@gmail.com>) id 1MT6XK-0007jb-QA
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 00:01:06 -0400
+Received: by yxe2 with SMTP id 2so5027104yxe.14
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2009 21:01:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=xL7dUm6SeISpg6DePyS39ep7V60pGvcLWKFJS+J1xog=;
-	b=f9sg+wagV9XJmfQJkXclyYFNwGLMrxxJaju45+1ZkxyPzGRUDr9ILOU+Ok5/PkX5M+
-	eY+jbTpL48eIQU5aD9fY0px5eCaTli7zoYzfVKOOsC8LYUhyc3ICQkGc/+yUpAxmBzQq
-	DhLZYpPNbjQ1WXNhiqpb7Ap8d7rO/zdSKaOQ8=
+	h=domainkey-signature:received:received:sender:received:message-id
+	:from:to:content-type:content-transfer-encoding:mime-version:subject
+	:date:x-mailer;
+	bh=P9+/B0yE1r+b8CKTEFJVEKsTUAfqtN8gT3oiv3+xzio=;
+	b=JRwc+bYE9/0M1tqxgl1tn9NGAly41/liwE25zaBB20ps3XY25xezUDfgb1L3cqrgHj
+	yNcgQpFrOau7gyxUy3/zyXouJ5ripJP9g4bBhq2jRQPpUDxEVSBYZqyGMN4s0hFQcens
+	TKdVqA7JF9ZGtjvN8C6QnTrAjX4vrFLQCIrDE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=N1WYsmdXQnGskTFjujyRYIXKq+XWrwhGezbH53J+kAdjspFNcxGBfAGuBoqHLjOqrY
-	KpKKDw8NtG+BY/xCRd3VQN7QMbHmlj19sHDJ3cKKpNoFfFk+hL3JmtXX5aSNm2fxuC16
-	uCYZ48+NjUMnyNlR+H8DThcwEkxkoKKMWffnM=
-MIME-Version: 1.0
-Received: by 10.204.117.141 with SMTP id r13mr4713192bkq.207.1248124760569; 
-	Mon, 20 Jul 2009 14:19:20 -0700 (PDT)
-In-Reply-To: <d7ead6de0907190901ied2ceedpaf5e0f5c73eb2338@mail.gmail.com>
-References: <d7ead6de0907171559q71557f82v7712ae971f3d1c7c@mail.gmail.com>
-	<20090718185136.GI8867@thorin>
-	<d7ead6de0907190901ied2ceedpaf5e0f5c73eb2338@mail.gmail.com>
-Date: Mon, 20 Jul 2009 23:19:20 +0200
-Message-ID: <d7ead6de0907201419g4e363959rae32801edb156890@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+	h=sender:message-id:from:to:content-type:content-transfer-encoding
+	:mime-version:subject:date:x-mailer;
+	b=HE1WsuQlsUfHEj82kzcyeBcHMHRmVhHlPrFssnxOz/EUuLQbKwpske2urQe2nFevFX
+	EIOBXxFmLGzyywv3nh8jO+YmUqk7h2e+T99Fmj736K4NpWmUIJGqWGGTKr3BWRfuNhkq
+	jRvOG0FK8YOi+KVxca94l4SHYxbmmlTqKAtWQ=
+Received: by 10.90.33.20 with SMTP id g20mr1120566agg.58.1248148865723;
+	Mon, 20 Jul 2009 21:01:05 -0700 (PDT)
+Received: from mail.definitelynotsafe.com (cpe-66-75-249-204.san.res.rr.com
+	[66.75.249.204])
+	by mx.google.com with ESMTPS id 7sm2963819agb.41.2009.07.20.21.01.04
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 20 Jul 2009 21:01:04 -0700 (PDT)
+Sender: Joe Auricchio <j.auricchio@gmail.com>
+Received: from [10.24.0.125] (unknown [10.24.0.1])
+	(Authenticated sender: jauricch)
+	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id EEE03171B4
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2009 21:00:23 -0700 (PDT)
+Message-Id: <80B79CE8-EF71-4B5E-BFC8-477C17756D41@gmail.com>
+From: Joe Auricchio <jauricchio@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Mon, 20 Jul 2009 21:00:57 -0700
+X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] BFS support
+Subject: [PATCH] Call a module's init function only after the module is
+	successfully added
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,70 +65,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2009 21:19:27 -0000
+X-List-Received-Date: Tue, 21 Jul 2009 04:01:12 -0000
 
-Committed
+Hi,
 
-On Sun, Jul 19, 2009 at 6:01 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Sat, Jul 18, 2009 at 8:51 PM, Robert Millan<rmh@aybabtu.com> wrote:
->> On Sat, Jul 18, 2009 at 12:59:45AM +0200, Vladimir 'phcoder' Serbinenko =
-wrote:
->>> Hello. Here is a patch to add BFS support to GRUB2. BFS is a
->>> filesystem which was originally developped by Be, Inc for their
->>> proprietary BeOS. When Be Inc was sold to Palm and developpement of
->>> BeOS ceased a community formed to rewrite it from scratch under MIT
->>> license. Currently this project named Haiku is usable and interesting
->>> even if it for the moment lacks important feature to achieve its goal
->>> of use-friendly desktop OS. Currently they have plans to add multiboot
->>> support (see another thread). As AtheFS is a descendent of BeOS based
->>> on BFS driver from Haiku I used already existing afs driver and added
->>> necessary ifdefs. As you can see AFS and BFS are very similar
->>
->> Looks very cleanly integrated.
-> Thanks
->>=A0I have a pair of comments:
->> This looks like it would be a good case for using ALIGN_UP().
-> Done
->>
->>> +/* befs.c - The native BeOS/Haiku file-system. =A0*/
->>> +#define BFS 1
->>> +#include "afs.c"
->>
->> Can we name this macro consistently with the tar/cpio one?
-> Done
->>
->> --
->> Robert Millan
->>
->> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
- (and
->> =A0how) you may access your data; but nobody's threatening your freedom:=
- we
->> =A0still allow you to remove your data and not access it at all."
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+* kern/dl.c (grub_dl_load_core): Call grub_dl_call_init only after
+successful grub_dl_add
 
+With this patch the module's init function will no longer be called:
+- if the module is already loaded
+- if malloc fails in grub_dl_add
+- before the module is added to grub_dl_head
 
+The first two are errors and cause the load to abort. The module  
+shouldn't try to init if it's only going to abort. I don't know much  
+about grub_dl_head, so I don't know if #3 could have caused problems.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+-joe
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-=-=-=-=-=-=-=-=-=-=-=-=-
+--- a/grub2/kern/dl.c	2009-07-07 16:58:01.000000000 -0700
++++ b/grub2/kern/dl.c	2009-07-16 13:57:18.000000000 -0700
+@@ -558,16 +558,17 @@
+   grub_dl_flush_cache (mod);
+
+   grub_dprintf ("modules", "module name: %s\n", mod->name);
+   grub_dprintf ("modules", "init function: %p\n", mod->init);
+-  grub_dl_call_init (mod);
+
+   if (grub_dl_add (mod))
+     {
+       grub_dl_unload (mod);
+       return 0;
+     }
+
++  grub_dl_call_init (mod);
++
+   return mod;
+}
+
+/* Load a module from the file FILENAME.  */
+
 
 
