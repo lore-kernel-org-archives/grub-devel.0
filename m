@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTNE5-0002F8-Tt
-	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 17:50:21 -0400
+	id 1MTNSR-0008W6-Lw
+	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 18:05:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTNE3-0002F3-S1
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 17:50:19 -0400
+	id 1MTNSQ-0008W1-C6
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 18:05:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTNDz-0002ER-2L
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 17:50:19 -0400
-Received: from [199.232.76.173] (port=58363 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTNDy-0002EO-Th
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 17:50:14 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:44842)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MTNDy-0007KK-F2
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 17:50:14 -0400
-Received: by bwz19 with SMTP id 19so3574249bwz.42
-	for <grub-devel@gnu.org>; Tue, 21 Jul 2009 14:50:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=c7X77Jx+aoOcm3XA8q0gR1GLZxZjr/bQWXXYhFSSt0s=;
-	b=Ie+ibWWixuElEkHabkqsNOrJkFYR9WYvJ3pONIRB8wiEpMEbHhhJqw+FioGtbRPGrp
-	gWJMLMBm8wia9dIxEusAPGGMVlbmuY07SSXR/Erp1tr255LKI7gRnAWuHIWXRpRTreyl
-	DgY9RyHRqxSP1o/I+laUy3kF26yIMQzZZ226U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=svqcHAlfC0DB3xfXC2IjiRpVDksRmnvCan5To/A6dRfT1XsRPcu42tsXJN+P5n4ceI
-	0Eptr+NAV+Eo72DVFHU+1mEEY7ti93vgh9Thn1yPth3DsqlHV4ZIyTCIfvZzqWIuyTF+
-	7SqVYdPqCC61pzN07ZdFTc8FDZfT7rRnAqlfQ=
-MIME-Version: 1.0
-Received: by 10.204.54.198 with SMTP id r6mr116106bkg.191.1248213012240; Tue, 
-	21 Jul 2009 14:50:12 -0700 (PDT)
-In-Reply-To: <1248211531.18091.5.camel@mj>
-References: <d7ead6de0907210645g58c9b157t1e16dc4b94e96b31@mail.gmail.com>
-	<1248192179.27068.18.camel@mj>
-	<d7ead6de0907211317h44838027g2bbf40cb5dc227a6@mail.gmail.com>
-	<1248211531.18091.5.camel@mj>
-Date: Tue, 21 Jul 2009 23:50:12 +0200
-Message-ID: <d7ead6de0907211450ma824fe7u8669e1db0dadb170@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MTNSM-0008Vp-T2
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 18:05:10 -0400
+Received: from [199.232.76.173] (port=49541 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTNSM-0008Vm-Nf
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 18:05:06 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:4211)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTNSM-0000wB-6E
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 18:05:06 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 21 Jul 2009 18:05:04 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id CD37734C6A
+	for <grub-devel@gnu.org>; Tue, 21 Jul 2009 18:15:29 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Support FreeBSD in osdetect.lua
+In-Reply-To: <d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
+References: <d7ead6de0907210603k86cf85er4daefb95915e9f22@mail.gmail.com>
+	<1248196443.27068.86.camel@mj>
+	<d7ead6de0907211301m203528aag9316b1538a0229ab@mail.gmail.com>
+	<4A660CE9.6040104@gmail.com> <1248211910.18091.8.camel@mj>
+	<d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
+Content-Type: text/plain
+Date: Tue, 21 Jul 2009 18:05:02 -0400
+Message-Id: <1248213902.18091.20.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] UUID support for UFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,45 +49,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jul 2009 21:50:20 -0000
+X-List-Received-Date: Tue, 21 Jul 2009 22:05:10 -0000
 
->> We put it into our repository this means that we accept improvements.
->> I also think that there will be distributions similar to Super GRUB
->> Disk and other recovery tools based on osdetect.lua. Unless we provide
->> a good reference osdetect.lua there will be a bitrot between such
->> distributions every one neglecting some OSes
->
-> I don't fee strongly against your change. =A0However, I would hate to see
-> five lines for every Linux kernel (although it would be nice to have
-> safe mode for Windows in the GRUB menu).
-You can have a look at my sendkey branch
-> =A0So this should not be an
-> example for other OSes.
-We need two-level menu. However I prefer to merge gfxmenu first.
->
-> Obviously, the zfs part shouldn't go in yet.
->
-We discussed with Robert Millan the issue and decided that zfs.mod
-will go to grub-extras. Just I had no time to upload it yet. As zfs
-part of osdetect.lua is harmless and effectless if no zfs.mod is
-present I see no reason for it not to be in mainstream
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Tue, 2009-07-21 at 23:45 +0200, Vladimir 'phcoder' Serbinenko wrote:
 
+> This change would allow to produce a code which is cleaner, easier to
+> read and understand. However I'm opposed to modifying printf function
+> for it.
 
+I think Javier misspoke or didn't realize that *printf doesn't need to
+be modified.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+>  Instead we could just define somewhere:
+> GRUB_PRIx32 "%x"
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Better yet, "x", as in libc.  That would allow for "%08x" that we need
+for UUID.
+
+But I would prefer that we work on fixing bugs rather than non-bugs.
+
+-- 
+Regards,
+Pavel Roskin
 
 
