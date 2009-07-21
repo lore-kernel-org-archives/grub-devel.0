@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTGXV-0003TX-AM
-	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 10:41:57 -0400
+	id 1MTHo9-00052z-Fi
+	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 12:03:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTGXT-0003R8-Ac
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 10:41:55 -0400
+	id 1MTHo7-00051C-DO
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 12:03:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTGXO-0003Kh-Il
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 10:41:54 -0400
-Received: from [199.232.76.173] (port=53690 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTGXO-0003KS-CY
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 10:41:50 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:65266)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MTGXN-0002Nt-LG
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 10:41:50 -0400
-Received: from [85.180.30.8] (e180030008.adsl.alicedsl.de [85.180.30.8])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0MKt2u-1MTGXM3Psj-000Ac2; Tue, 21 Jul 2009 16:41:49 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MTHo2-0004vi-8B
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 12:03:10 -0400
+Received: from [199.232.76.173] (port=44393 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTHo1-0004vU-VF
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 12:03:06 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:12989)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTHo1-0003y9-9p
+	for grub-devel@gnu.org; Tue, 21 Jul 2009 12:03:05 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 21 Jul 2009 12:03:03 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id CEC8B34C69
+	for <grub-devel@gnu.org>; Tue, 21 Jul 2009 12:03:01 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A65D044.7090905@earthlink.net>
-References: <4A65D044.7090905@earthlink.net>
+In-Reply-To: <d7ead6de0907210645g58c9b157t1e16dc4b94e96b31@mail.gmail.com>
+References: <d7ead6de0907210645g58c9b157t1e16dc4b94e96b31@mail.gmail.com>
 Content-Type: text/plain
-Date: Tue, 21 Jul 2009 16:42:33 +0200
-Message-Id: <1248187353.7790.1.camel@fz.local>
+Date: Tue, 21 Jul 2009 12:02:59 -0400
+Message-Id: <1248192179.27068.18.camel@mj>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19madSXLIlLqUAqsfoNOMkeYppVvAEkHxn6neB
-	3RD/+bXWjJAwSBETbykPTJBHOPCRbLI5Or9CAtxc9vItfnUq9w
-	R9+VYVuWQxjmzwDuS8XaGXlyCCLAXG5
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Grub2 problem?
+Subject: Re: [PATCH] Support FreeBSD in osdetect.lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,66 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jul 2009 14:41:55 -0000
+X-List-Received-Date: Tue, 21 Jul 2009 16:03:11 -0000
 
-Am Dienstag, den 21.07.2009, 10:27 -0400 schrieb BandiPat:
-> Hi devs,
-> I just received this email on our Zenwalk list, complaining about a 
-> Grub2 failure to install with the latest Alpha release of the new 
-> Zenwalk.  As you may know, Zenwalk is planning to be one of the first 
-> distributions to release with Grub2 as it's primary bootloader, so we 
-> are trying to get all the bugs worked out prior to final release.
+On Tue, 2009-07-21 at 15:45 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Support FreeBSD on both UFS and ZFS. Requires my zfs.mod for zfs and
+> my ufs uuid patch for UFS
 
-Ubuntu karmic will use it as default bootloader too.
+> +     grub.add_menu (header .. normal .. footer, title)
+> +     grub.add_menu (header .. " single" .. normal .. footer,
+> +                   title .. " (single)")
+> +     grub.add_menu (header .. " verbose" .. normal .. footer,
+> +                   title .. " (verbose)")
+> +     grub.add_menu (header .. noacpi .. footer,
+> +                   title .. " (without ACPI)")
+> +     grub.add_menu (header .. noacpi .. safe .. footer,
+> +                   title .. " (safe mode)")
 
->   I 
-> will include the user's email, plus his picture of the error.  At this 
-> point I'm not sure it is a Grub2 error, but I'm hoping maybe you can at 
-> least give me some input.  I believe the version is svn2383, so if it 
-> was a problem, it may be fixed by the latest I just built, svn2430?  I'm 
-> trying to get more details, but thought I should follow up with you guys 
-> as well.  Here's the message and pic.
-> 
-> TIA
-> Pat
+I hate to be "Mister No", but I think this change is not suitable for
+the generic osdetect.lua.  Most users don't have problems with FreeBSD
+not working on their hardware.  Getting five menu entries for different
+options is too much.  It may be OK for a FreeBSD installer, but not for
+the generic script that also detects other OSes.
 
-The picture clearly shows that he has now to use --force option if he
-really wants blocklists.
+A reasonable middle ground would be to have one entry called "safe mode"
+to would lead to a menu offering single mode, disabling ACPI, disabling
+whatever else is potentially problematic.  I think all entries under
+"safe mode" can enable extra verbosity.
 
-> ------------------
-> 
->   -------- Original Message --------
-> Subject: 6.2 alpha: grub install failure
->    Date: Mon, 20 Jul 2009 23:31:22 +0100
->    From: M.S.Colclough <m.s.colclough@bham.ac.uk>
->    Reply-To: zenwalk-vip@lists.zenwalk.org
->    To: zenwalk-vip@lists.zenwalk.org
-> 
-> 
-> 
-> I installed 6.2 alpha on a pc that had 6.0 and lilo (no previous install
-> problems).  All defaults, Autopartition, followed by grub to MBR.
-> "Something went wrong" said the message.  Indeed it has: installation
-> looks OK, but unbootable (a broken lilo message: L 99).  sg2conf.log
-> mutters about no post-mbr gap (see attached screenshot).
-> 
-> Somebody on the archlinux forums suggests "parted 1 set bios_grub on".
-> I didn't try this because parted on the install disk is broken (no
-> libparted)
-> 
-> Mark
-> 
-> --------------------
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+The implementation could remove the original menu, or it could insert
+entries immediately below "safe mode".  I don't know if it's possible,
+but it could be useful.
 
+Actually, I don't want osdetect.lua to be overengineered and overloaded
+with intimate knowledge of different OSes.  It's an example for others
+to extend, not a complete solution.
 
 -- 
-Felix Zielcke
-
+Regards,
+Pavel Roskin
 
 
