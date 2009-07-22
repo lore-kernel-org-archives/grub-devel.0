@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTftS-0005wc-2L
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:46:18 -0400
+	id 1MTfuN-0006fp-E5
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:47:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTftQ-0005vz-Fz
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:46:16 -0400
+	id 1MTfuK-0006ev-W8
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:47:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTftL-0005ts-N9
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:46:15 -0400
-Received: from [199.232.76.173] (port=48525 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTftL-0005tm-GE
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:46:11 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:8720)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTftK-0004UU-RE
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:46:11 -0400
-Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
-	by c60.cesmail.net with ESMTP; 22 Jul 2009 13:46:09 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id 4B59034C69
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 13:46:07 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MTfuG-0006dV-GP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:47:12 -0400
+Received: from [199.232.76.173] (port=48580 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfuG-0006dQ-3U
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:47:08 -0400
+Received: from aybabtu.com ([69.60.117.155]:39638)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfuF-0004nP-DT
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:47:07 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MTeoP-0007Ag-Ov
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:37:02 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MTfu9-0002NM-MP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:47:01 +0200
+Date: Wed, 22 Jul 2009 19:47:01 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0907221043q17c4136fia58c6862ba379c8a@mail.gmail.com>
-References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
-	<20090717165140.GN11691@riva.ucam.org> <20090718184555.GH8867@thorin>
-	<d7ead6de0907181201u2dd9d04cqc6caf07be9c16c86@mail.gmail.com>
-	<20090718191741.GM8867@thorin> <20090719100741.GA12723@riva.ucam.org>
-	<20090722171612.GC8706@thorin> <1248284185.10707.4.camel@mj>
-	<d7ead6de0907221043q17c4136fia58c6862ba379c8a@mail.gmail.com>
-Content-Type: text/plain
-Date: Wed, 22 Jul 2009 13:46:06 -0400
-Message-Id: <1248284766.10707.14.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
+Message-ID: <20090722174701.GL8706@thorin>
+References: <d7ead6de0907210603k86cf85er4daefb95915e9f22@mail.gmail.com>
+	<1248196443.27068.86.camel@mj>
+	<d7ead6de0907211301m203528aag9316b1538a0229ab@mail.gmail.com>
+	<4A660CE9.6040104@gmail.com> <1248211910.18091.8.camel@mj>
+	<d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
+	<1248213902.18091.20.camel@mj> <4A66218A.3020506@gmail.com>
+	<1248215855.18091.32.camel@mj> <4A663472.5090205@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4A663472.5090205@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: [PATCH] UUID support for UFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,19 +56,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 17:46:16 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 17:47:13 -0000
 
-On Wed, 2009-07-22 at 19:43 +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Wed, Jul 22, 2009 at 7:36 PM, Pavel Roskin<proski@gnu.org> wrote:
-> > On Wed, 2009-07-22 at 19:16 +0200, Robert Millan wrote:
-> > boot.img has holes for FAT and PC MBR.  That's two configurations we
-> > support.  No other partition tables or filesystems are supported.
-> Many filesystems leave first block free. These are supported too
+On Tue, Jul 21, 2009 at 11:34:42PM +0200, Javier Martín wrote:
+>> If int and int32_t are different types, gcc will warn about it, at least
+>> for implicit conversion with data loss.
+> Oh, yes... with the current build system and without -Werror, warnings  
+> are _very_ visible. </sarcasm>
 
-Fine with me if we can identify them.
+Javier, I think I told you once already, but if you're interested in
+productive discussion you should drop that tone.
+
+As for -Werror, we're already discussing about enabling it in another
+thread.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
