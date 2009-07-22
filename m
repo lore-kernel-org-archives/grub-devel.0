@@ -1,55 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTdBF-0004Fa-Nh
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 10:52:29 -0400
+	id 1MTe0A-0004gd-Hg
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 11:45:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTdBE-0004Ee-0g
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 10:52:28 -0400
+	id 1MTe09-0004gA-5J
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 11:45:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTdB9-0004Ds-FU
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 10:52:27 -0400
-Received: from [199.232.76.173] (port=48337 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTdB9-0004Dp-C1
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 10:52:23 -0400
-Received: from mail-px0-f193.google.com ([209.85.216.193]:47527)
+	id 1MTe04-0004eS-Gu
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 11:45:04 -0400
+Received: from [199.232.76.173] (port=51390 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTe04-0004eK-3I
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 11:45:00 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:54274)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MTdB8-0006Br-Vu
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 10:52:23 -0400
-Received: by pxi31 with SMTP id 31so170045pxi.14
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 07:52:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=tVbK5tSYc4zWXGAsp/orVmsxHLXSKnhw1mG/4BVgUKI=;
-	b=a/9yt2uigeblG/TSZ5mY+FCBahAHEWW1xlZ3pOnZWQvTUWxRRPQCCvBjfANja1PEFn
-	fgG6lgsIqYd5IRTgHoa9E4suD4L/j/riuGjFNy8qLrh97hLbq7OXzY4MBWyeJIxtH6Cb
-	s/RakE/AsDa/Dk25MpY0QdepCR5qMVbJE0EX0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=dwuz7BDeOpRaCZ5wdZMokiMklSbv/CY1V/RjaYeQ4LFn5zOk4xwWMKEmRhfwiTJxdU
-	jJvnXsK8xKCJ/yXGp9eDs+nYBbL9oBSMnLcNAkA4xDpgIF/WAesrKeUwN7G7YqyRc0Nn
-	oHQMOvfJ473HKBEuGWnnTJEheMJuSkSds6LCM=
-MIME-Version: 1.0
-Received: by 10.114.178.14 with SMTP id a14mr655629waf.15.1248274341986; Wed, 
-	22 Jul 2009 07:52:21 -0700 (PDT)
-In-Reply-To: <1248270128.10302.14.camel@accesodirecto.casa>
-References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
-	<4A627C5A.5070700@isaac.cedarswampstudios.org>
-	<ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
-	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
-	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
-	<1248263254.10302.11.camel@accesodirecto.casa>
-	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
-	<1248270128.10302.14.camel@accesodirecto.casa>
-Date: Wed, 22 Jul 2009 22:52:21 +0800
-Message-ID: <ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MTe03-0000FW-Ky
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 11:45:00 -0400
+Received: from [85.180.36.146] (e180036146.adsl.alicedsl.de [85.180.36.146])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MTdzz2yg0-000lJf; Wed, 22 Jul 2009 17:44:55 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New object format
+Content-Type: text/plain
+Date: Wed, 22 Jul 2009 17:45:41 +0200
+Message-Id: <1248277541.3517.25.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18KBXNu9MMnUyi5mtZpHXbcvIROPlthfwC2rKi
+	lQL+SB96S8xw7kJHGMGa2mHGU2Sk28ALjB5mYSAFLtzQ870kOa
+	80sy9WHEtSKmPxuN1tQOg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: sparc: [Fwd: Bug#538030: grub-ieee1275 fails to install bootblock]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,33 +43,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 14:52:28 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 15:45:05 -0000
 
-Hi,
+Hi David,
 
->> Oh, thanks for the note. In fact, we can use =A0GRUB_CPU_SIZEOF_LONG,
->> its value is GRUB_TARGET_SIZEOF_LONG when building target, and
->> SIZEOF_LONG when building utilities.
-> Wonderful idea. I'm researching this for a possible implementation of a
-> GRUB equivalent to the C99 fixed-length integers print specifiers like
-> PRIx64. It would most likely go into <grub/types.h>, so I'm paying
-> special attention to anyone working on that file.
+could you please have a look at this?
+It's a sparc problem.
 
-Yeah, that would be very useful, most warning message from mingw64 is
-caused by grub_printf format.
+-------- Weitergeleitete Nachricht --------
+> Von: Alexander Vlasov <Alexander.Vlasov@Sun.COM>
+> Reply-to: Alexander Vlasov <Alexander.Vlasov@Sun.COM>,
+> 538030@bugs.debian.org
+> An: submit@bugs.debian.org
+> Betreff: Bug#538030: grub-ieee1275 fails to install bootblock
+> Datum: Wed, 22 Jul 2009 17:26:05 +0200
+> 
+> Package: grub-ieee1275
+> Version: 1.96+20090709-1
+> Severity: normal
+> 
+> I got a problem trying to setup grub as a bootloader on Ultra45 machine with 
+> LSI SAS controller.
+> 
+> Namely, after installing a package I tried to run grub-install, but it failed 
+> with following diagnostic message:
+> 
+> ---
+> grub-mkdevicemap: error: Cannot open SAS PHY ID 
+> '/sys/devices/root/f0063e50/pci0000:02/0000:02:00.0/0000:03:09.0/0000:0a:00.0/0000:0b:01.0/host0/port-0:0/end_device-0:0/sas_device:end_device-0:0/phy_identifier'
+> ---
+> 
+> I tried to create device map manually, and this message disappeared, 
+> grub-install finished successfully; however boot loader is still SILO.
+> 
+> Regardless of device.map file, the error message above can be reproduced if 
+> grub-setup being invoked with `--recheck' option.
+> 
+> The machine in question is Ultra45, HW info follows:
+> # lspci | grep SCSI
+> 0000:0b:01.0 SCSI storage controller: LSI Logic / Symbios Logic SAS1064 PCI-X 
+> Fusion-MPT SAS (rev 02)
+> 
+> appropriate dmesg part:
+> [   57.705793] scsi0 : ioc0: LSISAS1064 A3, FwRev=01080300h, Ports=1, MaxQ=511, 
+> IRQ=11
+> [   57.728772] scsi 0:0:0:0: Direct-Access     ATA      HITACHI HDS7225S A94A 
+> PQ: 0 ANSI: 5
+> [   57.757453] Driver 'sd' needs updating - please use bus_type methods
+> [   57.761410] sd 0:0:0:0: [sda] 488390625 512-byte hardware sectors: (250 
+> GB/232 GiB)
+> [   57.768028] sd 0:0:0:0: [sda] Write Protect is off
+> [   57.771009] sd 0:0:0:0: [sda] Mode Sense: 67 00 00 08
+> [   57.772982] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, 
+> doesn't support DPO or FUA
+> [   57.782675]  sda: sda1 sda2 sda3
+> [   57.805259] sd 0:0:0:0: [sda] Attached SCSI disk
+> 
+> 
+> Tho problems (error message and grub boot sector not actually installed) joined 
+> in one report since I believe they're somehow related.
+> 
+> 
+> -- System Information:
+> Debian Release: squeeze/sid
+>    APT prefers unstable
+>    APT policy: (500, 'unstable')
+> Architecture: sparc
+> 
+> Kernel: Linux 2.6.30-1-sparc64-smp (SMP w/1 CPU core)
+> Locale: LANG=en_US.UTF-8, LC_CTYPE=en_US.UTF-8 (charmap=UTF-8)
+> Shell: /bin/sh linked to /bin/bash
+> 
+> Versions of packages grub-ieee1275 depends on:
+> ii  grub-common              1.96+20090709-1 GRand Unified Bootloader, version
+> ii  libc6                    2.9-20          GNU C Library: Shared libraries
+> ii  ucf                      3.0018          Update Configuration File: preserv
+> 
+> grub-ieee1275 recommends no packages.
+> 
+> Versions of packages grub-ieee1275 suggests:
+> pn  genisoimage                   <none>     (no description available)
+> pn  os-prober                     <none>     (no description available)
+> 
+> -- no debconf information
 
->
->> As GRUB_CPU_SIZEOF_LONG =A0doesn't necessary equal to
->> GRUB_CPU_SIZEOF_VOID_P. (It actually avoid this by generating an
->> #errror message when GRUB_CPU_SIZEOF_VOID_P !=3D GRUB_CPU_SIZEOF_LONG).
-> I think you lost me here. This check is in the trunk GRUB, but not in
-> your "lib" branch, and actually it would make it impossible to build on
-> mingw64, where void* is 64-bit and long is 32-bit.
 
-The check is in svn trunk so that you can't compile at all, I remove
-it in my lib branch so that it can be compiled in mingw64.
 
---=20
-Bean
+-- 
+Felix Zielcke
+
 
 
