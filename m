@@ -1,49 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTZkx-0004na-1N
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:07 -0400
+	id 1MTaIR-00056N-Ef
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 07:47:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTZkv-0004lY-9C
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:05 -0400
+	id 1MTaIP-000563-EP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:47:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTZkq-0004kH-Gt
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:04 -0400
-Received: from [199.232.76.173] (port=39630 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTZkq-0004kE-ET
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:00 -0400
-Received: from mail-px0-f193.google.com ([209.85.216.193]:40937)
+	id 1MTaIK-00055n-2T
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:47:40 -0400
+Received: from [199.232.76.173] (port=45637 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTaIJ-00055g-PJ
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:47:35 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:64847)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MTZkq-0006FY-7Q
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:00 -0400
-Received: by pxi31 with SMTP id 31so81559pxi.14
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 04:12:59 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1MTaIJ-0006Cd-6r
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:47:35 -0400
+Received: by bwz23 with SMTP id 23so31669bwz.42
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 04:47:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=B4rVMBg+/KjKsDI325DX6L60pvrcE7YwBJPlBeI3NzY=;
-	b=UrtFNPpuFKMAgHb02B7jcxMl7kvLrReGgyS0ijhdX12kSWDTh5XEAnTkZzYN2LEK8n
-	IwLF/rMWIm3P9LFM+gOJTQeHQnf9i7gHFJ8hSADKpJ0eKbj6P9598LpFcoBfKbLLb768
-	GHxa3jOjKYhFeGruqVH0XpTlCamRA3TdzBHU4=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=t2izw/YJ/q5ZeXwlhsCiI865Rt8GMYnRAgY1QdLqA9A=;
+	b=K+ylHbEKBrZTaYt0qO3KBLA3AQfRVZW7xzeErm/DLw9pBImRQyD+ehPukvAnEELq4V
+	adKHnBl3ixnbHvX3voAMhkBbL0u0Iwt3NXIKcx+V4OIzGj3LfxUDm2V7KLV2vqLWSm70
+	0INUmXdT7u9dQ9jBYumnyW1udRvi0aanrhmM0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=kk7TA+/Rv4+zJwqC6fhYTDNt3yuW+Hc1RRe9Qu7/i5MfOroEiRGQhI4yM7uOUXiT/j
-	TjUUdxR3swNHvcoeq4nrt+xwusX2mVC0XEQOX0fJdMzk7XxvWE0j5FIwa1E84vypMQYW
-	pH8TygJDDap6/geYWpAJ8FmsoIrcKSexSt9xg=
-MIME-Version: 1.0
-Received: by 10.114.148.16 with SMTP id v16mr386671wad.164.1248261178977; Wed, 
-	22 Jul 2009 04:12:58 -0700 (PDT)
-In-Reply-To: <ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=B0Jt/tvkBYRJJT4cwlqRk+C5PKx8asqWLeO4DjHsSvOQehwLJHiqjgMChA3IfnkwzS
+	tSAmp+RQyb4jvEvIPuW5kwCey0sCBspY7UwyPL9ljzuRzWtEAhC1K5wVUd1egSRfMP6e
+	MVW/rkVfp6YNStLqCxNQHvoOrm363Yn+cNMks=
+Received: by 10.103.224.8 with SMTP id b8mr416428mur.118.1248263253577;
+	Wed, 22 Jul 2009 04:47:33 -0700 (PDT)
+Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
+	by mx.google.com with ESMTPS id e8sm1382574muf.36.2009.07.22.04.47.32
+	(version=SSLv3 cipher=RC4-MD5); Wed, 22 Jul 2009 04:47:32 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
 References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
 	<4A627C5A.5070700@isaac.cedarswampstudios.org>
 	<ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
 	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
-Date: Wed, 22 Jul 2009 19:12:58 +0800
-Message-ID: <ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-C2zLkJ6b8AAr41NgF3hs"
+Date: Wed, 22 Jul 2009 13:47:34 +0200
+Message-Id: <1248263254.10302.11.camel@accesodirecto.casa>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
@@ -58,55 +63,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 11:13:05 -0000
-
-Update:
-
-Now fully support mingw-w64, the configure line is this:
-
-./configure --with-platform=efi --target=x86_64-w64-mingw32
-
-Compile ok in both XP64 and linux with mingw-w64 cross compiler, the
-generated grub.efi tested all right on macbook.
-
-Fix some wrong assumption in types.h and efi header files. For
-example, grub_efi_uint_t is defined as unsigned long, but it should be
-grub_uint64_t in 64-bit EFI, this problem won't show previously as
-unsigned long is 64-bit in elf64 gcc, but it's 32-bit in mingw-w64
-gcc.
-
-Fix a bug in grub-symdb.
-
-New code updated to http://github.com/bean123/grub.
-
-On Wed, Jul 22, 2009 at 4:55 AM, Bean<bean123ch@gmail.com> wrote:
-> Update:
->
-> Various bug fix
-> Support EFI platform,
-> i386-efi: both elf and pe are ok
-> x86_64-efi: elf ok
->
-> BTW, it's very closed to build x86_64-efi using pe64. In order to
-> build it, you need to download mingw-w64, and link
-> x86_64-w64-mingw32-gcc.exe to x86_64-gcc.exe, etc, then:
->
-> ./configure CC=x86_64-gcc --with-platform=efi --target=x86_64
->
-> compile ok, grub-mkimage also generate the efi image, but it crash when loading.
->
-> The source code have been pushed to my git repository:
->
-> http://github.com/bean123/grub
->
-> lib branch
-> --
-> Bean
->
+X-List-Received-Date: Wed, 22 Jul 2009 11:47:42 -0000
 
 
+--=-C2zLkJ6b8AAr41NgF3hs
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Bean
+El mi=C3=A9, 22-07-2009 a las 19:12 +0800, Bean escribi=C3=B3:
+> Fix some wrong assumption in types.h and efi header files. For
+> example, grub_efi_uint_t is defined as unsigned long, but it should be
+> grub_uint64_t in 64-bit EFI, this problem won't show previously as
+> unsigned long is 64-bit in elf64 gcc, but it's 32-bit in mingw-w64
+> gcc.
+I think you haven't corrected _all_ such assumptions. For example, in
+your grub/types.h:
+
+#if GRUB_CPU_SIZEOF_VOID_P =3D=3D 8
+# define GRUB_ULONG_MAX 18446744073709551615UL
+# define GRUB_LONG_MAX 9223372036854775807L
+# define GRUB_LONG_MIN (-9223372036854775807L - 1)
+#else
+# define GRUB_ULONG_MAX 4294967295UL
+# define GRUB_LONG_MAX 2147483647L
+# define GRUB_LONG_MIN (-2147483647L - 1)
+#endif
+
+In mingw64, sizeof(void*) =3D 8, but ULONG_MAX =3D 2^32-1.
+grub/machine/types.h defines a GRUB_TARGET_SIZEOF_LONG that might be
+suitable for this. Or am I mixing "target" with "host"?
+
+--=20
+-- Lazy, Oblivious, Recurrent Disaster -- Habbit
+
+--=-C2zLkJ6b8AAr41NgF3hs
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esto es una parte de mensaje firmado digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAABAgAGBQJKZvxSAAoJEKSl+Fbdeo72Ma0P/3X6V0l8z+0nhdcks8QZlypt
+Wo1Z1TpqVAt1sCDZOAyyqWxzWuPIqxHAoKoMO0g2mC4G4Hn6cLcLiK5DzhuPomMR
+C7CRxtLIMN7R41v1P+KPyAXJDk9CaaQ51tRtLXRu1bVsYScDedPUd2CjPZniO/Kl
+0EjnnVg3zsAGyE+c4/k4rKoG3GhNRJBKbd+2W6QjRC/JZJtCne6PWGyUIuw5oD/s
+oQs6IPp+oMEuyWnmjFt577d0TPpYpc100ZEGcscOt/KrY1E1qpb9nhRDEDt0YwrM
+NpuwmC47nuwCGzfs4/S7N8yqqX3BjwPTRjh9RVnnOVWv+I1tKBDYa42qAFiglfyp
+ajAWcZX4KIsaHwKq+6ZChLuTjbtJ52IKYYZWGctmt5uCcb2BzHuhoK/1SjxwFLEJ
+qIxhYJWyly0mVvLSnMNbm97Zvw/fhATg3mbjiA/cFhXt4zEYACL3gxlD6186Xqkr
+LA3RJj+eGmh4atx61bAj32VkSePzpTeX4vxmFifX7k0HWyxTQ90i3+jHwvMSv3l4
+QUXggm6abD5gFL+wWmQTLNNag7Zs/HJZD87VFHowDJEU9ufEsW2QAb3LXpKhwW/p
+CZKw+p3mmdwZZiOlqlBnHnQcza/RLVw3n8h6TXUJxZWVZVk1nAdfxickc77zn3aM
+OUgDmxdsKsJK5t/yk9Y7
+=KvTZ
+-----END PGP SIGNATURE-----
+
+--=-C2zLkJ6b8AAr41NgF3hs--
+
 
 
