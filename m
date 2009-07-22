@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTSKK-0000WX-Jd
-	for mharc-grub-devel@gnu.org; Tue, 21 Jul 2009 23:17:08 -0400
+	id 1MTZbt-0005hQ-Qg
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTSKJ-0000WF-Fq
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 23:17:07 -0400
+	id 1MTZbs-0005e6-D6
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTSKF-0000V0-Rv
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 23:17:07 -0400
-Received: from [199.232.76.173] (port=43972 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTSKF-0000Ut-IP
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 23:17:03 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:36352)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTSKF-0007ka-4B
-	for grub-devel@gnu.org; Tue, 21 Jul 2009 23:17:03 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 21 Jul 2009 23:17:01 -0400
-Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 59B9534C6A
-	for <grub-devel@gnu.org>; Tue, 21 Jul 2009 23:27:29 -0400 (EDT)
-To: grub-devel@gnu.org
-From: Pavel Roskin <proski@gnu.org>
-Date: Tue, 21 Jul 2009 23:16:59 -0400
-Message-ID: <20090722031659.6348.7591.stgit@mj.roinet.com>
-In-Reply-To: <20090722031638.6348.79007.stgit@mj.roinet.com>
-References: <20090722031638.6348.79007.stgit@mj.roinet.com>
-User-Agent: StGit/0.15-rc1-9-gd8846
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	id 1MTZbn-0005MC-8D
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:43 -0400
+Received: from [199.232.76.173] (port=52344 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTZbn-0005Le-2Q
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:39 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:65477)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MTZbl-0004fN-Mj
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:38 -0400
+Received: from [85.180.36.146] (e180036146.adsl.alicedsl.de [85.180.36.146])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MKuxg-1MTZbk0s54-000M07; Wed, 22 Jul 2009 13:03:36 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 22 Jul 2009 13:04:21 +0200
+Message-Id: <1248260661.3517.7.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1927mPzitHInDbjbYjjhk/15THDHc9Uw5iqsLW
+	+ap3UKCJWhi6EETHlxso17GCN71kSv6jfqNkEBxevd8Q4Mq16e
+	lg0FQbr98TnUx+f3pwDEw==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: [PATCH 4/4] Fix ALIGN_UP cutting upper bits
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,34 +47,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 03:17:07 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 11:03:44 -0000
 
-If align is unsigned int, ~(align - 1) will also be unsigned int and
-will cut addr to 32 bits.  Cast align to the type of addr.  This also
-avoid 64-bit calculations if addr is 32-bit.
+Am Donnerstag, den 11.06.2009, 18:09 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> On Thu, Jun 4, 2009 at 12:11 AM, Felix Zielcke<fzielcke@z-51.de> wrote:
+> > Am Mittwoch, den 03.06.2009, 16:55 -0400 schrieb Pavel Roskin:
+> >> On Wed, 2009-06-03 at 11:43 +0200, Felix Zielcke wrote:
+> >> > I wonder why nobody on this list noticed this yet.
+> >> > Jordi reported this already on Debian a while ago [0]
+> >> >
+> >> > It fails with `No suitable backend could be found for gfxterm.'
+> >> > The problem is that gfxterm is used when nothing is explicitly speci=
+fied
+> >> > and the fonts were compiled, but the fails because vbe.mod only gets
+> >> > compiled for i386-pc whereas gfxterm.mod gets compiled for every arc=
+hes.
+> >>
+> >> It looks like a conflict between grub-mkconfig and 00_header.
+> >> grub-mkconfig sets GRUB_TERMINAL_OUTPUT to gfxterm because gfxterm.mod
+> >> is present, but 00_header refuses to use it because vbe.mod is absent.
+> >>
+> >> Or maybe Debian sets GRUB_TERMINAL_OUTPUT to gfxterm somewhere.
+> >
+> > No, by default we don't set GRUB_TERMINAL_OUTPUT at all.
+> The correct solution would be to check the presence of graphical
+> backend and base the default on it. Or even better is to make the
+> default depend on platform. It would solve the situations in which
+> video backend is available but known to cause problems
 
-ChangeLog:
+Pavel already wanted that gfxterm isn't anymore the default but didn't
+replied yet to my other mail about it.
 
-	* include/grub/misc.h (ALIGN_UP): Cast align to the type of addr
-	to avoid loss of upper bits if align is unsigned and shorter
-	than addr.
----
- include/grub/misc.h |    3 ++-
- 1 files changed, 2 insertions(+), 1 deletions(-)
+> >
+> >> > I suggest as Jordi to just change the `exit 1' to =C2=B4exit 0' and =
+telling
+> >> > the user that it falls back to native terminal:
+> >>
+> >> I believe it's a wrong fix, as it would not prevent adding the gfxterm
+> >> code to grub.cfg.
+> >
+> > Yes it won't. It would only prevent it from completely failing if
+> > gfxterm isn't avaible.
+> >
+> >> I believe the fix belongs to grub-mkconfig (if it's not a Debian
+> >> specific issue).  Setting defaults in grub-mkconfig should be done ver=
+y
+> >> carefully, as the numbered scripts treat those defaults as explicit
+> >> requests by the user.
+> >
+> > So you would prefer something like the attached patch?
+> > Though then we'll need to tell people to explicit enable gfxterm.
+> >
+> > --
+> > Felix Zielcke
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
+>=20
+>=20
+>=20
 
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index e229062..769ec5c 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -25,7 +25,8 @@
- #include <grub/symbol.h>
- #include <grub/err.h>
- 
--#define ALIGN_UP(addr, align) (((grub_uint64_t)addr + align - 1) & ~(align - 1))
-+#define ALIGN_UP(addr, align) \
-+	((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align - 1))
- #define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))
- 
- #define grub_dprintf(condition, fmt, args...) grub_real_dprintf(__FILE__, __LINE__, condition, fmt, ## args)
+
+--=20
+Felix Zielcke
+
 
 
