@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTfrx-00058N-I1
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:44:45 -0400
+	id 1MTfsb-0005Zv-Pk
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:45:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTfrv-00057L-GF
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:44:43 -0400
+	id 1MTfsZ-0005Z0-V7
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:45:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTfrs-00055l-2K
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:44:43 -0400
-Received: from [199.232.76.173] (port=36311 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfrr-00055f-Lw
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:44:39 -0400
-Received: from aybabtu.com ([69.60.117.155]:47366)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfrr-00045P-6p
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:44:39 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTem4-0007AJ-DN
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:34:36 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTfro-0002Ma-3Y
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:44:36 +0200
-Date: Wed, 22 Jul 2009 19:44:36 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MTfsU-0005Ve-Uy
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:45:23 -0400
+Received: from [199.232.76.173] (port=48486 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfsU-0005VX-Qz
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:45:18 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:50155)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTfsU-0004FF-8C
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:45:18 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 22 Jul 2009 13:45:17 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 1DFCC34C6A
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 13:55:50 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090722174436.GK8706@thorin>
-References: <d7ead6de0907210603k86cf85er4daefb95915e9f22@mail.gmail.com>
-	<1248196443.27068.86.camel@mj>
-	<d7ead6de0907211301m203528aag9316b1538a0229ab@mail.gmail.com>
-	<4A660CE9.6040104@gmail.com> <1248211910.18091.8.camel@mj>
-	<d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] UUID support for UFS
+In-Reply-To: <20090722172258.GD8706@thorin>
+References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
+	<20090718184255.GG8867@thorin>
+	<d7ead6de0907181200i4f802544g75a061a6bfc9587e@mail.gmail.com>
+	<20090718192211.GN8867@thorin>
+	<d7ead6de0907181428t5a73e6c2w9317f29c864bf746@mail.gmail.com>
+	<20090722172258.GD8706@thorin>
+Content-Type: text/plain
+Date: Wed, 22 Jul 2009 13:45:15 -0400
+Message-Id: <1248284715.10707.13.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,30 +50,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 17:44:44 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 17:45:24 -0000
 
-On Tue, Jul 21, 2009 at 11:45:59PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> This change would allow to produce a code which is cleaner, easier to
-> read and understand. However I'm opposed to modifying printf function
-> for it. Instead we could just define somewhere:
-> GRUB_PRIx32 "%x"
-> #ifdef LONG_SIZEOF == 8
-> GRUB_PRIx64 "%lx"
-> #else
-> GRUB_PRIx64 "%llx"
-> #endif
+On Wed, 2009-07-22 at 19:22 +0200, Robert Millan wrote:
+> On Sat, Jul 18, 2009 at 11:28:58PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > > I don't understand what you mean here.
+> > Let's take a common example of cdrom. Most of the users and developers
+> > are accustomed to a cdrom holding one filesystem. On macs however cds
+> > are partitioned and not being able to access all the partitions is a
+> > problem for end user. Such situations are probably common. If we ditch
+> > has_partitions altogether the only negative side effect will be that
+> > in some weird configurations unpartitioned media may appear to have
+> > partitions but whole media is still accessible. Additionally it
+> > simplifies and makes kernel smaller
+> 
+> I'm not sure they're so weird.  But we could still do it.  Pavel, what do
+> you think?
 
-This is unnecessary.  We defined the data as grub_uint32_t, so just dropping
-the 'l' and the `unsigned long' casts should do.
+We don't use grub-setup to install GRUB on CDROM.  I don't know if we
+can eliminate has_partitions.  If we can, I'm fine.
 
-As Pavel said, if we ever support a platform where sizeof(int) != 4, we have
-more serious problems to worry about.
+I suggest that we start with known safe cases, such are PC partition
+table and FAT filesystem.  If we can positively identify the place where
+we install the bootsector as either of that, we can install without
+--force.  We can extend the rules as we check if other filesystems allow
+overwriting the bootsector.
+
+I don't think dumping floppy support would be right at this point.
+Maybe five years from now.
+
+> > > I haven't looked at the source code, but what he said is we can determine if
+> > > an MBR is valid by checking the bootable flag, and this is not always so.
+> > I don't see any problem. He said: checking that bootable flags of all
+> > partitions are either set (0x80) or unset (0x0) and not another value
+> 
+> Oh, that's different.  I think it's fine provided that:
+> 
+>   - None of the commonly used free partitioning tools uses an illegal value.
+> 
+>   - We fail gracefully and let the user know why.
+
+I'm fine with extra checks.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
