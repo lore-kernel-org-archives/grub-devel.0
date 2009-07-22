@@ -1,40 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTZbt-0005hQ-Qg
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:45 -0400
+	id 1MTZkx-0004na-1N
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTZbs-0005e6-D6
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:44 -0400
+	id 1MTZkv-0004lY-9C
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTZbn-0005MC-8D
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:43 -0400
-Received: from [199.232.76.173] (port=52344 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTZbn-0005Le-2Q
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:39 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:65477)
+	id 1MTZkq-0004kH-Gt
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:04 -0400
+Received: from [199.232.76.173] (port=39630 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTZkq-0004kE-ET
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:00 -0400
+Received: from mail-px0-f193.google.com ([209.85.216.193]:40937)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MTZbl-0004fN-Mj
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:03:38 -0400
-Received: from [85.180.36.146] (e180036146.adsl.alicedsl.de [85.180.36.146])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0MKuxg-1MTZbk0s54-000M07; Wed, 22 Jul 2009 13:03:36 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1MTZkq-0006FY-7Q
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 07:13:00 -0400
+Received: by pxi31 with SMTP id 31so81559pxi.14
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 04:12:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=B4rVMBg+/KjKsDI325DX6L60pvrcE7YwBJPlBeI3NzY=;
+	b=UrtFNPpuFKMAgHb02B7jcxMl7kvLrReGgyS0ijhdX12kSWDTh5XEAnTkZzYN2LEK8n
+	IwLF/rMWIm3P9LFM+gOJTQeHQnf9i7gHFJ8hSADKpJ0eKbj6P9598LpFcoBfKbLLb768
+	GHxa3jOjKYhFeGruqVH0XpTlCamRA3TdzBHU4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=kk7TA+/Rv4+zJwqC6fhYTDNt3yuW+Hc1RRe9Qu7/i5MfOroEiRGQhI4yM7uOUXiT/j
+	TjUUdxR3swNHvcoeq4nrt+xwusX2mVC0XEQOX0fJdMzk7XxvWE0j5FIwa1E84vypMQYW
+	pH8TygJDDap6/geYWpAJ8FmsoIrcKSexSt9xg=
+MIME-Version: 1.0
+Received: by 10.114.148.16 with SMTP id v16mr386671wad.164.1248261178977; Wed, 
+	22 Jul 2009 04:12:58 -0700 (PDT)
+In-Reply-To: <ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<4A627C5A.5070700@isaac.cedarswampstudios.org>
+	<ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
+	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
+Date: Wed, 22 Jul 2009 19:12:58 +0800
+Message-ID: <ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
-References: <1244022215.3429.17.camel@fz.local>
-	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
-	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Wed, 22 Jul 2009 13:04:21 +0200
-Message-Id: <1248260661.3517.7.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1927mPzitHInDbjbYjjhk/15THDHc9Uw5iqsLW
-	+ap3UKCJWhi6EETHlxso17GCN71kSv6jfqNkEBxevd8Q4Mq16e
-	lg0FQbr98TnUx+f3pwDEw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,74 +58,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 11:03:44 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 11:13:05 -0000
 
-Am Donnerstag, den 11.06.2009, 18:09 +0200 schrieb Vladimir 'phcoder'
-Serbinenko:
-> On Thu, Jun 4, 2009 at 12:11 AM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> > Am Mittwoch, den 03.06.2009, 16:55 -0400 schrieb Pavel Roskin:
-> >> On Wed, 2009-06-03 at 11:43 +0200, Felix Zielcke wrote:
-> >> > I wonder why nobody on this list noticed this yet.
-> >> > Jordi reported this already on Debian a while ago [0]
-> >> >
-> >> > It fails with `No suitable backend could be found for gfxterm.'
-> >> > The problem is that gfxterm is used when nothing is explicitly speci=
-fied
-> >> > and the fonts were compiled, but the fails because vbe.mod only gets
-> >> > compiled for i386-pc whereas gfxterm.mod gets compiled for every arc=
-hes.
-> >>
-> >> It looks like a conflict between grub-mkconfig and 00_header.
-> >> grub-mkconfig sets GRUB_TERMINAL_OUTPUT to gfxterm because gfxterm.mod
-> >> is present, but 00_header refuses to use it because vbe.mod is absent.
-> >>
-> >> Or maybe Debian sets GRUB_TERMINAL_OUTPUT to gfxterm somewhere.
-> >
-> > No, by default we don't set GRUB_TERMINAL_OUTPUT at all.
-> The correct solution would be to check the presence of graphical
-> backend and base the default on it. Or even better is to make the
-> default depend on platform. It would solve the situations in which
-> video backend is available but known to cause problems
+Update:
 
-Pavel already wanted that gfxterm isn't anymore the default but didn't
-replied yet to my other mail about it.
+Now fully support mingw-w64, the configure line is this:
 
-> >
-> >> > I suggest as Jordi to just change the `exit 1' to =C2=B4exit 0' and =
-telling
-> >> > the user that it falls back to native terminal:
-> >>
-> >> I believe it's a wrong fix, as it would not prevent adding the gfxterm
-> >> code to grub.cfg.
-> >
-> > Yes it won't. It would only prevent it from completely failing if
-> > gfxterm isn't avaible.
-> >
-> >> I believe the fix belongs to grub-mkconfig (if it's not a Debian
-> >> specific issue).  Setting defaults in grub-mkconfig should be done ver=
-y
-> >> carefully, as the numbered scripts treat those defaults as explicit
-> >> requests by the user.
-> >
-> > So you would prefer something like the attached patch?
-> > Though then we'll need to tell people to explicit enable gfxterm.
-> >
-> > --
-> > Felix Zielcke
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> >
->=20
->=20
->=20
+./configure --with-platform=efi --target=x86_64-w64-mingw32
+
+Compile ok in both XP64 and linux with mingw-w64 cross compiler, the
+generated grub.efi tested all right on macbook.
+
+Fix some wrong assumption in types.h and efi header files. For
+example, grub_efi_uint_t is defined as unsigned long, but it should be
+grub_uint64_t in 64-bit EFI, this problem won't show previously as
+unsigned long is 64-bit in elf64 gcc, but it's 32-bit in mingw-w64
+gcc.
+
+Fix a bug in grub-symdb.
+
+New code updated to http://github.com/bean123/grub.
+
+On Wed, Jul 22, 2009 at 4:55 AM, Bean<bean123ch@gmail.com> wrote:
+> Update:
+>
+> Various bug fix
+> Support EFI platform,
+> i386-efi: both elf and pe are ok
+> x86_64-efi: elf ok
+>
+> BTW, it's very closed to build x86_64-efi using pe64. In order to
+> build it, you need to download mingw-w64, and link
+> x86_64-w64-mingw32-gcc.exe to x86_64-gcc.exe, etc, then:
+>
+> ./configure CC=x86_64-gcc --with-platform=efi --target=x86_64
+>
+> compile ok, grub-mkimage also generate the efi image, but it crash when loading.
+>
+> The source code have been pushed to my git repository:
+>
+> http://github.com/bean123/grub
+>
+> lib branch
+> --
+> Bean
+>
 
 
---=20
-Felix Zielcke
 
+-- 
+Bean
 
 
