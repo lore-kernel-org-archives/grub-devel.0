@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTfb7-0007fv-PE
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:21 -0400
+	id 1MTfdj-0000kM-D8
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:30:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTfb5-0007eE-IB
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:19 -0400
+	id 1MTfdi-0000kA-7z
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:30:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTfb0-0007b0-HK
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:18 -0400
-Received: from [199.232.76.173] (port=42045 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfb0-0007ag-0a
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:14 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:46301)
+	id 1MTfdd-0000gN-HP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:30:01 -0400
+Received: from [199.232.76.173] (port=42153 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfdd-0000g1-7z
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:29:57 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:46439)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfax-00085T-Tv
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:12 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfdc-0000UQ-TV
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:29:57 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MTfax-0006Tm-3o
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:27:11 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1MTfdc-0006bx-BO
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:29:56 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTeVB-00078p-9b
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:17:09 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MTeXq-000797-H7
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:19:54 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTfav-0002KT-5T
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:27:09 +0200
-Date: Wed, 22 Jul 2009 19:27:09 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MTfda-0002Kc-DV
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:29:54 +0200
+Date: Wed, 22 Jul 2009 19:29:54 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090722172709.GF8706@thorin>
-References: <8FB98151-B0A2-4308-A065-15607AE9E8D8@gmail.com>
-	<20090718185800.GJ8867@thorin>
-	<0CC61931-97E9-4B53-8B86-37129AE84218@gmail.com>
+Message-ID: <20090722172954.GG8706@thorin>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<20090718191114.GK8867@thorin>
+	<ca0f59980907181243r6fec6becl8042851e0c88f3b3@mail.gmail.com>
+	<d7ead6de0907181259h3ef5436ala23e12110dccbfc7@mail.gmail.com>
+	<20090718200529.GC14330@thorin>
+	<ca0f59980907190241j5e123256x8634c020ddd93e00@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0CC61931-97E9-4B53-8B86-37129AE84218@gmail.com>
+In-Reply-To: <ca0f59980907190241j5e123256x8634c020ddd93e00@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Clear out gfxterm's virtual text_buffer - fixes junk
-	at end of lines
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,43 +60,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 17:27:19 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 17:30:02 -0000
 
-On Sat, Jul 18, 2009 at 03:39:00PM -0700, Joe Auricchio wrote:
->
-> On 18 Jul, 2009, at 11:58 , Robert Millan wrote:
->> On Sat, Jul 18, 2009 at 12:15:04AM -0700, Joe Auricchio wrote:
->>>
->>> This fixes a 100% reproducible and very annoying bug I've found:  
->>> Switch
->>> to gfxterm and until your clear the screen or scroll, the last  
->>> position
->>> of every line has a random junk character in random foreground and
->>> background color. I believe the root cause is that the  
->>> virtual_screen's
->>> text_buffer is uninitialized; as the cursor reaches a new position,  
->>> the
->>> uninitialized junk data is drawn to the screen. Really, the entire  
->>> screen
->>> is junk, but it's never marked dirty so it's never drawn. So let's  
->>> just
->>> clear out the whole text_buffer when we set up the screen.
->>
->> But grub_virtual_screen_free() already set the whole structure to 0 at 
->> the
->> beginning of grub_virtual_screen_setup().
->>
->> Does a zero-filled screen result in garbage, or is something else  
->> overwriting
->> it?
->
-> grub_virtual_screen_free sets all of virtual_screen to 0, but not  
-> virtual_screen.text_buffer. text_buffer just gets grub_freed. Later in  
-> grub_virtual_screen_setup, a new text_buffer is grub_malloced. It's this 
-> new text_buffer that my patch clears out.
+On Sun, Jul 19, 2009 at 05:41:04PM +0800, Bean wrote:
+> 
+> Hi,
+> 
+> I've come up an alternative solution to grub_raid_rescan, we can use
+> the same trick as lvm, call fini and then init function, this would
+> have the same effect of rescanning. Now that grub_raid_rescan is gone,
+> I can simply raid.c further by moving grub_raid_scan_device into
+> grub_raid_register.
 
-So perhaps this can be solved simpler by replacing grub_malloc with
-grub_zalloc ?
+Good idea.  I was certain this could be simplified :-)
+
+> As for dynamically scanning, I think it's not common to mount lvm/raid
+> in loopback files, we could just ignore it for now.
+
+Sure.  Just an idea we can discuss sometime.
 
 -- 
 Robert Millan
