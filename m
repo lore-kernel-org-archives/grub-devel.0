@@ -1,55 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTfMT-0001BK-7U
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:13 -0400
+	id 1MTfQb-0003P6-CK
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTfMQ-00018Q-Sz
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:11 -0400
+	id 1MTfQY-0003OC-JF
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTfMM-00011b-5x
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:10 -0400
-Received: from [199.232.76.173] (port=33790 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfML-00010a-MM
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:05 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:45450)
+	id 1MTfQT-0003Nb-Av
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:25 -0400
+Received: from [199.232.76.173] (port=44801 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfQT-0003NX-3g
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:21 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:45729)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MTfML-0002Cu-4l
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:05 -0400
-Received: from mail-fx0-f208.google.com ([209.85.220.208])
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfQS-0004Sj-MS
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:20 -0400
+Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MTfMJ-0005az-Ss
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:12:04 -0400
-Received: by fxm4 with SMTP id 4so364512fxm.42
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 10:12:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=rMzztBhLbgfqihEIiajRQy60H1I0rzQeFoH/jZl6py8=;
-	b=DALWPFbvHE+26pau13CbC9s7Dm9nT2G5271bcNm4/bL1Yxh+gbu7kQohL35JVshFNi
-	zN2c1rGqvHy1lVrfBfmeDV5pFSaS0RGinuhIuYMi9P2XSqe8yWECXF7F+GtZfkYYjeQX
-	J32W9QcOwA0J9WWG4GYvb/8fivhmMrpSoFiXw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=rz7AB/jEu7j3vMfHVZ0KZlXlMFZ/Mv05vVhvoCoWbm5FJpcjvjbB52tWbwIJO7Zy1z
-	62sVxJX0yJNajfeDpqdtpV4JamUq5JfyAPGW5zG3/4n7COf4lcqQmT/t3wJkoBW+fUcq
-	TEjxFhsnemIytgPRUu8+53r/ABbWV0qnDpG7w=
-MIME-Version: 1.0
-Received: by 10.204.112.205 with SMTP id x13mr1044677bkp.170.1248282721919; 
-	Wed, 22 Jul 2009 10:12:01 -0700 (PDT)
-In-Reply-To: <1248282253.3517.28.camel@fz.local>
-References: <4A674145.9040200@redhat.com> <1248282253.3517.28.camel@fz.local>
-Date: Wed, 22 Jul 2009 19:12:01 +0200
-Message-ID: <d7ead6de0907221012h6909ba16u6fa301da142028fe@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <rmh@aybabtu.com>) id 1MTfQS-0005rJ-52
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:16:20 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MTeKa-00071J-FC
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:06:12 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MTfQK-0002Io-9c
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:16:12 +0200
+Date: Wed, 22 Jul 2009 19:16:12 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20090722171612.GC8706@thorin>
+References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
+	<20090717165140.GN11691@riva.ucam.org>
+	<20090718184555.GH8867@thorin>
+	<d7ead6de0907181201u2dd9d04cqc6caf07be9c16c86@mail.gmail.com>
+	<20090718191741.GM8867@thorin>
+	<20090719100741.GA12723@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20090719100741.GA12723@riva.ucam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 1)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Cc: linux-btrfs@vger.kernel.org
-Subject: Re: grub-0.97/btrfs: the files fsys_btrfs.c, btrfs.h
+Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,43 +61,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 17:12:11 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 17:16:27 -0000
 
-On Wed, Jul 22, 2009 at 7:04 PM, Felix Zielcke<fzielcke@z-51.de> wrote:
-> Am Mittwoch, den 22.07.2009, 18:41 +0200 schrieb Edward Shishkin:
->
-> Hi Edward,
->
->> (CC linux-btrfs mailing list)
->
-> Uhm there is no CC?
-> I'm unsure now if I should CC it or not.
-Edward had a problem sending to our list because grub-devel is
-subscriber-only list. Let's CC linux-btrfs
->
-> Anyway, nice to see that you work on btrfs for grub.
-> But grub-legacy is totally dead now, it would be better if you would put
-> your efforts into grub2.
-I would be happy to assist with this. I already have such experience
-porting zfs from grub-solaris to grub2
->
-> --
-> Felix Zielcke
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, Jul 19, 2009 at 11:07:41AM +0100, Colin Watson wrote:
+> On Sat, Jul 18, 2009 at 09:17:41PM +0200, Robert Millan wrote:
+> > On Sat, Jul 18, 2009 at 09:01:38PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > > On Sat, Jul 18, 2009 at 8:45 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> > > > I might be missing something about this check, but GRUB doesn't require that
+> > > > the boot flag is present.  Therefore, its non presence doesn't imply this is
+> > > > not a real msdos label.
+> > > 
+> > > He refers to boot flag as a byte in msdos structure which can only be
+> > > 0x00 (not set) or 0x80 (set)
+> > 
+> > Yes.  GRUB's boot.img doesn't do anything with it AFAICT.
+> 
+> That's as may be, sure; but checking that that byte is one of the two
+> permitted values in all four partitions happens to be a good sanity
+> check for whether it's really an MS-DOS label or in fact something else.
 
+As a bootloader, most of the decisions GRUB takes have a critical effect.  We
+can't make GRUB take those decisions based on heuristic.  If we determine
+that something ought to be done, and we do it, we're taking responsibility for
+it.  Bootloader-related breakage tends to be severe, and we can't afford to
+be blamed for it just because "our heuristic got it wrong".
 
+Going down this path, if our heuristic is not good enough, we'll have to
+improve it.  We'd make it more complex and check for more things.  But no
+matter what we do, it can never be completely reliable.
+
+Similarly, and as I said before (in this thread or another, I'm not sure), the
+situation in which someone using a _sane_ MBR label with a sane filesystem in
+it is our primary use case, and the ability of GRUB to install in it must not
+depend on heuristic.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
