@@ -1,53 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTg8o-0000q9-FY
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:10 -0400
+	id 1MTg9N-0001Do-M1
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTg8m-0000pL-UK
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:09 -0400
+	id 1MTg9L-0001Cv-Sw
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTg8i-0000lq-3O
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:08 -0400
-Received: from [199.232.76.173] (port=49109 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTg8h-0000ld-M7
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:03 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:50272)
+	id 1MTg9H-00019D-4U
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:43 -0400
+Received: from [199.232.76.173] (port=49115 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTg9H-000197-0z
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:39 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:58959)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MTg8h-0000uG-2J
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:03 -0400
-Received: by bwz23 with SMTP id 23so301355bwz.42
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 11:02:02 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1MTg9G-00014F-AP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 14:02:38 -0400
+Received: by bwz23 with SMTP id 23so301858bwz.42
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 11:02:37 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Wpnws2K3C36REk/CUJLdL897HtOvJRnSOykdX2ATm6Q=;
-	b=gVBz/vbg98+D20nQ8G0Uy3409hMo6V3Vwz617hyIwBk+P+T5g8WIb/Bd8nUmwWLuvl
-	lJPSLj3qaewpm4jcMHTQQs+joScYrsF7YgoAuj1g53NjTE6HXMVu7hPdb/JjqakpvlNB
-	T5Uun2ZziRnexx8hT1WSVKSpn/czPyU/5wO2A=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=dyEXnLMJTWX0vtROwZBlG/sHDUdd1I9rhhZSEKo6u7E=;
+	b=VP/nnc5g8pXdhfnNDt+R/N8QrlG9CzKgoNpJiQd1nKwionu9BrEdBjnRevlmeENNAD
+	Rt4PIuVXdLzMMsTEWsxZwcvbUC1vcxnoWkungHRSRt6Jcgy3DSGBXNSwFekZoKEoq6y0
+	7dEPDOR6TNy4c/+NNnCb8gQ6U9dYbQ1LwHqOM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=DSDi7vnBEV4vZ+Zgo5AJ3S+ipITCuVRQa1w8Nsp0yYnwvsOH4SKwXrULR1gsz3jtNC
-	T5NvxbVf17PqDie29n43KVTciK/ugU6DoN/jur3dPMapKbdxfnTwSre1lTto3VUUJms1
-	L26aijrdalbj5m8bfvIQWz9N7R04igDhRtAd4=
-MIME-Version: 1.0
-Received: by 10.204.103.209 with SMTP id l17mr1089410bko.152.1248285722066; 
-	Wed, 22 Jul 2009 11:02:02 -0700 (PDT)
-In-Reply-To: <20090722175108.GM8706@thorin>
-References: <d7ead6de0907210645g58c9b157t1e16dc4b94e96b31@mail.gmail.com>
-	<1248192179.27068.18.camel@mj>
-	<d7ead6de0907211317h44838027g2bbf40cb5dc227a6@mail.gmail.com>
-	<1248211531.18091.5.camel@mj>
-	<d7ead6de0907211450ma824fe7u8669e1db0dadb170@mail.gmail.com>
-	<20090722175108.GM8706@thorin>
-Date: Wed, 22 Jul 2009 20:02:02 +0200
-Message-ID: <d7ead6de0907221102r63e8401ewd7a65182d8397e20@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=vEhRtc2Hw1O/G0AhcYnMIXGYMkTF4o+qUErtVj0BjXFIV+K57marj/NHEpWrdegeAm
+	5ZeUIakrkE2mHsX5jnIrr/k48gO6ig9E+UM12iagD8utInJ4K9UJ2XLcNt+Bc6X+nhNB
+	t87iBwrNyeSoBTux9cy4bZmiKRL86JhUadtcM=
+Received: by 10.103.134.17 with SMTP id l17mr601314mun.125.1248285757277;
+	Wed, 22 Jul 2009 11:02:37 -0700 (PDT)
+Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
+	by mx.google.com with ESMTPS id e10sm3182950muf.14.2009.07.22.11.02.36
+	(version=SSLv3 cipher=RC4-MD5); Wed, 22 Jul 2009 11:02:36 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20090722174701.GL8706@thorin>
+References: <d7ead6de0907210603k86cf85er4daefb95915e9f22@mail.gmail.com>
+	<1248196443.27068.86.camel@mj>
+	<d7ead6de0907211301m203528aag9316b1538a0229ab@mail.gmail.com>
+	<4A660CE9.6040104@gmail.com> <1248211910.18091.8.camel@mj>
+	<d7ead6de0907211445r207a4057p9b282741e4d8737@mail.gmail.com>
+	<1248213902.18091.20.camel@mj> <4A66218A.3020506@gmail.com>
+	<1248215855.18091.32.camel@mj> <4A663472.5090205@gmail.com>
+	<20090722174701.GL8706@thorin>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-y8Pjw6sl15euOWiswiuK"
+Date: Wed, 22 Jul 2009 20:02:41 +0200
+Message-Id: <1248285761.10302.55.camel@accesodirecto.casa>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.1 
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Support FreeBSD in osdetect.lua
+Subject: Re: [PATCH] UUID support for UFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,47 +66,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 18:02:09 -0000
-
-> Well, this gets a bit more complicated. =A0grub-extras is not part of GNU=
- GRUB,
-> but osdetect.lua is (currently). =A0I'm not sure if we should make GRUB
-> components depend on grub-extras this way (I think this is Pavel's point)=
-.
-Well this part is just inactive if zfs.mod isn't present
->
-> I think we should contemplate to put LUA scripting in grub-extras too. =
-=A0Like
-> other components of grub-extras, we don't have copyright assignment for i=
-t,
-> so it would fit well the purpose of grub-extras. =A0This would render the
-> question about zfs moot.
-LUA will probably be important for graphics. If we put LUA in
-grub-extras we will have 2 distinct videosystems and we're already
-short on ressources to maintain one
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Wed, 22 Jul 2009 18:02:44 -0000
 
 
+--=-y8Pjw6sl15euOWiswiuK
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+El mi=C3=A9, 22-07-2009 a las 19:47 +0200, Robert Millan escribi=C3=B3:
+> On Tue, Jul 21, 2009 at 11:34:42PM +0200, Javier Mart=C3=ADn wrote:
+> >> If int and int32_t are different types, gcc will warn about it, at lea=
+st
+> >> for implicit conversion with data loss.
+> > Oh, yes... with the current build system and without -Werror, warnings =
+=20
+> > are _very_ visible. </sarcasm>
+>=20
+> Javier, I think I told you once already, but if you're interested in
+> productive discussion you should drop that tone.
+>=20
+> As for -Werror, we're already discussing about enabling it in another
+> thread.
+>=20
+I'm sorry for the exabrupt. Yes, you told me once and at 20 I should be
+mature enough to not let myself down this path... I'll open a new thread
+with the changes I'm proposing to types.h.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+-- Lazy, Oblivious, Recurrent Disaster -- Habbit
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+--=-y8Pjw6sl15euOWiswiuK
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esto es una parte de mensaje firmado digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAABAgAGBQJKZ1Q7AAoJEKSl+Fbdeo72w9EP/15Yf6jI6i2T3XRD5N1yRxrv
+MSB5RzDdzg5vWdkTGePIikqRCzqEx7LnW0pnvXKo+4E7PQ3k2AegX10zc68I/QYv
+ZpzaytNLlotJHLbGuCgkisBb0ShoqJ88fQEfqxx0YSXbDKL4LMRNk0xRog95KLnV
+60gkjPWwsxpOg1T26kbF+kyjU9YOAhYutzwjqxbXPyTZvlyzoat+YMf4cEkkOIJT
+WnHyQ7Tv1o9TRhdUOIms55KwHHfKnphanXMdqzt5FIFcRQ008zuaZUFM4BdgE/mi
+U4DirMU9Z/4+iBaWX2Ng6moH6vpq7BvG0KqjXOwLZIcHzBhv5O7f5w9mhTGaTjR5
+YNj9MkRI6w/DUNll3REMt1OWUCWPjHOGx46jvXc6gMNCeYouMvGRTuMoGKIyWYb3
+1IozWuxheVLFMrUHqM6FJ3oN7Qm3vQtoz+BIDW6OcfjR+TGFv+lSKQfNITZPWF8p
+Ce1dpgxfGePqUYvQHuCI8QC8A2tGS2n7qrf5otzMHiVx6257L+NpZJY6513wSeXt
+D0x9NJLYE2bgj8MWK0Ipxww6PLOWsi1Fp3NQvg03KsMX46mvKfEYKnwXG6siWrAl
+liM3LgIN/4BZi+ztTgiIEbcPK2ELvfar/fXfBSt/XLN7ozOGXGKME0avyFW0BouW
+qNMeN6p2FPpr4mhxbGID
+=zAkN
+-----END PGP SIGNATURE-----
+
+--=-y8Pjw6sl15euOWiswiuK--
+
 
 
