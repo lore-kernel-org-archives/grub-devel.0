@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTfyI-0003Bx-Ik
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:51:18 -0400
+	id 1MTg1w-0006DK-Qd
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 13:55:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTfyH-0003Bm-5F
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:51:17 -0400
+	id 1MTg1u-0006D0-U7
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:55:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTfyC-00037O-GP
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:51:16 -0400
-Received: from [199.232.76.173] (port=48689 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTfyC-00037F-DI
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:51:12 -0400
-Received: from aybabtu.com ([69.60.117.155]:39640)
+	id 1MTg1q-0006CO-Jw
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:55:02 -0400
+Received: from [199.232.76.173] (port=48312 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTg1q-0006CL-2o
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:54:58 -0400
+Received: from aybabtu.com ([69.60.117.155]:40085)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTfyB-00063M-VJ
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:51:12 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MTg1p-0007GA-Hi
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 13:54:57 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTesP-0007B2-DP
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:41:09 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MTew2-0007BL-QB
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:44:55 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MTfy8-0002NV-Jb
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:51:08 +0200
-Date: Wed, 22 Jul 2009 19:51:08 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MTg1m-0002O5-O0
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 19:54:54 +0200
+Date: Wed, 22 Jul 2009 19:54:54 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090722175108.GM8706@thorin>
-References: <d7ead6de0907210645g58c9b157t1e16dc4b94e96b31@mail.gmail.com>
-	<1248192179.27068.18.camel@mj>
-	<d7ead6de0907211317h44838027g2bbf40cb5dc227a6@mail.gmail.com>
-	<1248211531.18091.5.camel@mj>
-	<d7ead6de0907211450ma824fe7u8669e1db0dadb170@mail.gmail.com>
+Message-ID: <20090722175454.GN8706@thorin>
+References: <4A65D044.7090905@earthlink.net> <1248187353.7790.1.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0907211450ma824fe7u8669e1db0dadb170@mail.gmail.com>
+In-Reply-To: <1248187353.7790.1.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH] Support FreeBSD in osdetect.lua
+Subject: Re: Grub2 problem?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,25 +49,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 17:51:17 -0000
+X-List-Received-Date: Wed, 22 Jul 2009 17:55:03 -0000
 
-On Tue, Jul 21, 2009 at 11:50:12PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >
-> > Obviously, the zfs part shouldn't go in yet.
-> >
-> We discussed with Robert Millan the issue and decided that zfs.mod
-> will go to grub-extras. Just I had no time to upload it yet. As zfs
-> part of osdetect.lua is harmless and effectless if no zfs.mod is
-> present I see no reason for it not to be in mainstream
+On Tue, Jul 21, 2009 at 04:42:33PM +0200, Felix Zielcke wrote:
+> 
+> The picture clearly shows that he has now to use --force option if he
+> really wants blocklists.
 
-Well, this gets a bit more complicated.  grub-extras is not part of GNU GRUB,
-but osdetect.lua is (currently).  I'm not sure if we should make GRUB
-components depend on grub-extras this way (I think this is Pavel's point).
+I wonder why did that person get this error.  The message quoted below
+suggests this is a GPT, but the error message says MSDOS-style label.
 
-I think we should contemplate to put LUA scripting in grub-extras too.  Like
-other components of grub-extras, we don't have copyright assignment for it,
-so it would fit well the purpose of grub-extras.  This would render the
-question about zfs moot.
+Perhaps this is an hybrid label?  GRUB should recognize this as GPT, but
+it seems that it recognizes it as MSDOS-style instead.
+
+
+> > Subject: 6.2 alpha: grub install failure
+> >    Date: Mon, 20 Jul 2009 23:31:22 +0100
+> >    From: M.S.Colclough <m.s.colclough@bham.ac.uk>
+> >    Reply-To: zenwalk-vip@lists.zenwalk.org
+> >    To: zenwalk-vip@lists.zenwalk.org
+> > 
+> > 
+> > 
+> > I installed 6.2 alpha on a pc that had 6.0 and lilo (no previous install
+> > problems).  All defaults, Autopartition, followed by grub to MBR.
+> > "Something went wrong" said the message.  Indeed it has: installation
+> > looks OK, but unbootable (a broken lilo message: L 99).  sg2conf.log
+> > mutters about no post-mbr gap (see attached screenshot).
+> > 
+> > Somebody on the archlinux forums suggests "parted 1 set bios_grub on".
+> > I didn't try this because parted on the install disk is broken (no
+> > libparted)
+> > 
+> > Mark
+> > 
+> > --------------------
+> > 
+> > 
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> 
+> -- 
+> Felix Zielcke
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 -- 
 Robert Millan
