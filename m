@@ -1,40 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTo6p-0004kW-LE
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 22:32:39 -0400
+	id 1MTqXD-0001vw-Md
+	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 01:08:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTo6o-0004kQ-5b
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 22:32:38 -0400
+	id 1MTqXB-0001sP-0r
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 01:08:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTo6j-0004is-IB
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 22:32:37 -0400
-Received: from [199.232.76.173] (port=46279 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTo6j-0004if-Eu
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 22:32:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:3232)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTo6i-0004zM-S6
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 22:32:33 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 22 Jul 2009 22:32:30 -0400
-Received: from [192.168.1.151] (c-69-141-194-35.hsd1.pa.comcast.net
-	[69.141.194.35])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 9549A34C6A
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 22:43:06 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MTqX6-0001ni-KF
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 01:08:00 -0400
+Received: from [199.232.76.173] (port=59202 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTqX6-0001nf-CB
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 01:07:56 -0400
+Received: from mail-gx0-f219.google.com ([209.85.217.219]:52337)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <j.auricchio@gmail.com>) id 1MTqX5-0001Dk-VG
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 01:07:56 -0400
+Received: by gxk19 with SMTP id 19so1254926gxk.18
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 22:07:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:sender:received:message-id
+	:from:to:content-type:content-transfer-encoding:mime-version:subject
+	:date:x-mailer;
+	bh=4LmKPUXhOD8rRTjLgYx9Y0cyxHBone0tXMimM49l79I=;
+	b=JKmT/3Qi+k9i/8h4S565SmqHCdviLxdN00Y/N8IRUBU2sMG/TrIY7g2gqUuU+YMGhM
+	8mhc3Y8YzQYPcUy09iDf7zjkD/TNdy1xNns5cdF9H0vAovwezGK/zpWA+eMxmo8z9fMw
+	nx1ZH9n8ZvBp67HSJgLAj8vHJo58meZNf0x6g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=sender:message-id:from:to:content-type:content-transfer-encoding
+	:mime-version:subject:date:x-mailer;
+	b=x4aeTr3PXaFr+CBliSdxQH9Tf6MSW8P/E7sG3HMFQ8jBmZMlUdTWQCXqhLBOFnQTUn
+	cci0z0jQFOAlLwU5wwzfZTt++3EVNHAQV9Zs/6RBIVrH3B3S5ERgFMWI52Vpt9yMwI60
+	DY1Ily2TP5+t89/814IpOMgEb+Uo35utwVJqU=
+Received: by 10.90.65.16 with SMTP id n16mr1431138aga.99.1248325672810;
+	Wed, 22 Jul 2009 22:07:52 -0700 (PDT)
+Received: from mail.definitelynotsafe.com (cpe-66-75-249-204.san.res.rr.com
+	[66.75.249.204])
+	by mx.google.com with ESMTPS id 11sm4258744aga.70.2009.07.22.22.07.51
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 22 Jul 2009 22:07:51 -0700 (PDT)
+Sender: Joe Auricchio <j.auricchio@gmail.com>
+Received: from [10.24.0.125] (unknown [10.24.0.1])
+	(Authenticated sender: jauricch)
+	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id D0CC717585
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 22:07:09 -0700 (PDT)
+Message-Id: <FD829D9C-9612-4C22-89D4-831CFB63C758@gmail.com>
+From: Joe Auricchio <jauricchio@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1248314598.4660.41.camel@accesodirecto.casa>
-References: <1248289850.10302.57.camel@accesodirecto.casa>
-	<1248311335.14755.26.camel@ct>
-	<1248314598.4660.41.camel@accesodirecto.casa>
-Content-Type: text/plain; charset="ISO-8859-1"
-Date: Wed, 22 Jul 2009 22:31:48 -0400
-Message-Id: <1248316308.14755.40.camel@ct>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [RFC,PATCH] C99 format specifiers for fixed-length integer types
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Wed, 22 Jul 2009 22:07:46 -0700
+X-Mailer: Apple Mail (2.935.3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH 1/2] Add cls command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,74 +64,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2009 02:32:38 -0000
+X-List-Received-Date: Thu, 23 Jul 2009 05:08:01 -0000
 
-On Thu, 2009-07-23 at 04:03 +0200, Javier Martín wrote:
-> El mié, 22-07-2009 a las 21:08 -0400, Pavel Roskin escribió:
-> > I doubt about "runtime weirdness".  gcc is good at catching such
-> > problems at the compile time.
-> Yes, in naked expressions. However, once we start using casts the C
-> compiler tends to be quite silent about the whole nitty-gritty process.
-> For example, the following code generates no warnings (with -ansi
-> -pedantic -Wall -Wconversion):
-> 
->     unsigned short a = (unsigned short) 123456789;
->     uint16_t b = (uint16_t) UINT32_C(123456789);
-> 
-> That is, casts shut the compiler up (without the casts gcc just shows a
-> warning about the truncation being performed). The runtime value of both
-> a and b is 0xcd15 in my x86_64 Linux box.
+* commands/minicmd.c: Add cls command.
 
-That's totally expected.  But it doesn't represent a full scenario when
-something can go wrong when porting to another platform.
+It's nice to clear the screen once in a while, after a lot of messing
+around in the command line.
 
-> > It would be a good idea to use standard modifiers if they were not so
-> > hard on the eye.
-> Well, I suggested GRUB_x names for the macros, where x is the C99
-> standard name, but we could use them directly as PRIx64 and the like.
-> About verbosity, though... Have you programmed in Java? Some appearances
-> of GRUB_PRId32 are nothing compared to System.out.println or
-> java.util.ArrayList<Integer>, yet I write the last two religiously.
+-joe
 
-We are not writing GRUB in Java.  I guess Java also offers way to
-simplify code and to check its correctness that we don't have in C.
+--- a/commands/minicmd.c	2009-07-07 16:58:05.000000000 -0700
++++ b/commands/minicmd.c	2009-07-22 15:43:30.000000000 -0700
+@@ -336,8 +336,19 @@
+   return 0;
+}
 
-> > That's a biased example where the size of the arguments is obvious.  And
-> > even then, it's hard to read.  And if you put GRUB_PRI32o instead of
-> > GRUB_PRI16o there, the compiler won't tell you anything.
-> Hey, I'm the one proposing the patch. Surely you wouldn't expect me to
-> be unbiased ;)
-> Nevertheless, the issue you pointed happens because variadic arguments
-> are automatically promoted with the following rules [1][2] from the
-> ancient days of C:
->  - Integral types narrower than "int" -> int
->  - Floating point types narrower than "double" -> double
-> So, you could argue, we could do without at the very least PRI?8 (and,
-> here in grub, PRI?16 too). However, given how obscure this "feature" is
-> (see [1]), I'd go for keeping all of them: orthogonality means less
-> surprises for the future coders.
++/* cls */
++static grub_err_t
++grub_mini_cmd_cls (struct grub_command *cmd __attribute__ ((unused)),
++		   int argc __attribute__ ((unused)),
++		   char *argv[] __attribute__ ((unused)))
++{
++  grub_cls ();
++  return 0;
++}
++
+static grub_command_t cmd_cat, cmd_help, cmd_root;
+static grub_command_t cmd_dump, cmd_rmmod, cmd_lsmod, cmd_exit;
++static grub_command_t cmd_cls;
 
-That's OK.
+GRUB_MOD_INIT(minicmd)
+{
+@@ -362,6 +373,9 @@
+   cmd_exit =
+     grub_register_command ("exit", grub_mini_cmd_exit,
+			   0, "exit from GRUB");
++  cmd_cls =
++    grub_register_command ("cls", grub_mini_cmd_cls,
++			   0, "clear the screen");
+}
 
-> > The patch includes the easy part, namely adding the macros.  But I
-> > doesn't think it would be so pretty with the ugly part, that is,
-> > "fixing" every almost every *printf call.  It will be very hard to
-> > review.
-> Well, of course. This patch only adds the infrastructure, or else it
-> would be too invasive. Once it is in, a small number of people can start
-> checking most source files and replace the old specifiers when
-> appropriate.
+GRUB_MOD_FINI(minicmd)
+@@ -373,4 +387,5 @@
+   grub_unregister_command (cmd_rmmod);
+   grub_unregister_command (cmd_lsmod);
+   grub_unregister_command (cmd_exit);
++  grub_unregister_command (cmd_cls);
+}
 
-And that's what I don't want to see.
-
-We sacrifice readability and go through massive code changes.  We only
-gain potential fixes for ports to hypothetical platforms.
-
-In my opinion, it's not worth the trouble.  I'm not going to spend any
-more time on this.  If you convince any maintainers, fine.
-
--- 
-Regards,
-Pavel Roskin
 
 
