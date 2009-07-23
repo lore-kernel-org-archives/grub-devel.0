@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTx3s-0004YK-9z
-	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 08:06:12 -0400
+	id 1MTzQU-0006Fl-St
+	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTx3o-0004U0-Gt
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 08:06:08 -0400
+	id 1MTzQT-0006Bk-5B
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTx3j-0004N6-Kv
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 08:06:07 -0400
-Received: from [199.232.76.173] (port=32949 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTx3j-0004Mq-G2
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 08:06:03 -0400
-Received: from mail-ew0-f213.google.com ([209.85.219.213]:35376)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jpflori@gmail.com>) id 1MTx3i-00051G-VL
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 08:06:03 -0400
-Received: by ewy9 with SMTP id 9so986538ewy.42
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 05:06:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=6teUadEfUytg518S5QFp2+9iZEgI9Q10UmVu55yXTF0=;
-	b=C9M6QNCJPkeyK6QsNPxvgU+BIsNA4x01MIYY0LJqTnQ7YBnmEWSE1hrCAKP67ppzBv
-	tXIKPfcSQ6ZF+eYSd+E7FIEj+p4yNe7iuUd9zaxsNl1/h7P3ZZFgaktrF7XFPOEj5mfn
-	Zfn1H7moxje9Mu6/nampVYJtmS+yfNJkklJNw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=B+pbhQzmbu2FVwZB6dMFCJy9Y7jsaJMydd8KC1OaxQyqZodi0wfh72aJIQu4KpCfJ7
-	nsJRl3HiHATlgZdh1h4bEJoeSCy+XJTDyQGLIoswhvOePfScLrDZggI0Fx0441GoU8Fk
-	dvrvoO5QyWF6jo2uZ8LfNqTKykU6vEKNDUmdE=
-MIME-Version: 1.0
-Received: by 10.216.52.76 with SMTP id d54mr621823wec.119.1248350762094; Thu, 
-	23 Jul 2009 05:06:02 -0700 (PDT)
-In-Reply-To: <d013d84b0907221511s4171c418w7aeaa88f8e724ed2@mail.gmail.com>
-References: <d013d84b0907221500h690d263g4cd1b9949c53c4b8@mail.gmail.com> 
-	<d013d84b0907221511s4171c418w7aeaa88f8e724ed2@mail.gmail.com>
-From: Jean-Pierre Flori <jpflori@gmail.com>
-Date: Thu, 23 Jul 2009 14:05:42 +0200
-Message-ID: <d013d84b0907230505g3fd67ddcv33d3ddce50d10f31@mail.gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix chainloding + Chainloading into logical partitions
+	id 1MTzQO-00060z-E6
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:40 -0400
+Received: from [199.232.76.173] (port=50313 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTzQO-00060i-9t
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:36 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:48797)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTzQN-0002Ed-PQ
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:36 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1MTzQM-0000rp-Fq
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:37:34 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 23 Jul 2009 10:37:33 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 1BF7334C6A
+	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 10:48:14 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1248347411.4660.81.camel@accesodirecto.casa>
+References: <1248347411.4660.81.camel@accesodirecto.casa>
+Content-Type: text/plain; charset="ISO-8859-1"
+Date: Thu, 23 Jul 2009 10:37:31 -0400
+Message-Id: <1248359851.7855.2.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 8bit
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Check for the appropriate condition in types.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,49 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2009 12:06:08 -0000
+X-List-Received-Date: Thu, 23 Jul 2009 14:37:41 -0000
 
->On Thu, Jul 23, 2009 at 2:04 AM, Pavel Roskin<address@hidden> wrote:
->> On Thu, 2009-07-23 at 00:18 +0200, Vladimir 'phcoder' Serbinenko wrote:
->>
->>> There is strictly no need to do this restructuration. The real bug is
->>> different fix would be setting dev->disk->partition to 0 before
->>> calling grub_disk_read and restoring it afterwards. This part of code
->>> is changed anyway with my nested partition patch and I was hoping it
->>> could be applied quickly. Could you test nestpart branch of my
->>> repository?
-With your version exerything seems to work fine.
-Thanks a lot.
->>
->> I'm not comfortable to approve a 60k long patch that reorganizes the
->> code and fixed numerous bugs in the same time.  I'm sure bugs can be
->> fixed separately.
->>
->It fixed bugs because it replaced some parts of code with new
->constructions. So basically wht you ask is to do some work and then
->abandon, it additionally spending time rediffing patches. Similar
->thing happens when you ask to split patches but then all split go in
->without any discussion. Sorry, but this is just useless work
->> --
->> Regards,
->> Pavel Roskin
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> address@hidden
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
->--
->Regards
->Vladimir 'phcoder' Serbinenko
->
->Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+On Thu, 2009-07-23 at 13:10 +0200, Javier Martín wrote:
+> Currently <grub/types.h> verifies that sizeof(void*)==sizeof(long) and
+> then proceeds to define most fixed-length types based on sizeof(void*).
+> While simplification seems a good idea on paper, it is always good
+> practice to check specifically for what we want to know. In particular,
+> the assumption that long can hold a pointer will go down when (if)
+> mingw64 support is merged, because Win64 follows the LLP64 model instead
+> of the LP64 *nix model.
+> 
+> Given that currently both values are, by precondition, the same, this
+> change is guaranteed not to create any problems, while it might avoid
+> them in the future.
+
+The patch is good.  Please include the ChangeLog entry.
 
 -- 
-Jean-Pierre Flori
+Regards,
+Pavel Roskin
 
 
