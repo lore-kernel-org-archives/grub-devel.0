@@ -1,49 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MU59j-0001e0-8j
-	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 16:44:47 -0400
+	id 1MU5MW-00081P-UI
+	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 16:58:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MU59h-0001d5-Dq
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:44:45 -0400
+	id 1MU5MV-00081C-5p
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:57:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MU59c-0001a2-L0
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:44:44 -0400
-Received: from [199.232.76.173] (port=52753 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MU59c-0001Zl-DQ
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:44:40 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:37899)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MU59b-0005bh-V0
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:44:40 -0400
-Received: by bwz5 with SMTP id 5so765161bwz.42
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 13:44:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=lbitmxyFhp2fhnIE+Ow4wAk3KvFwg+wGKrJf135FwNs=;
-	b=aj6qbwXwsSBqSQwIo8HxFYs9IS2ycyi13C24KXptQ0TSwxcCXqLv3gIDfz0WRhfTyH
-	OtvfmymZU52LAeGX4iykWmLWKT5+sxleOZxUEc7v2TkKVLVRQL4B3WsHMfc03UrJr9rw
-	SCtqZrPGXh9jp1s3PTL44m73tppsxLCiIwgDE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=pMIOdb7+fVMgStvhx5U/T90onEZY+J4zyb6MpdDNVSgcYBu/evKB/vC4zb/pu1XOWn
-	jzFEhk5ebMHlm31raWwu1Fao5TnGt8TbCmE2sRjSZFq9qNfuJ9AlaQEjMu2YSipXt6RS
-	vtB923CldZCQEGGnXUuMS5IDO+q/MadLPqcF0=
-MIME-Version: 1.0
-Received: by 10.204.59.14 with SMTP id j14mr2471142bkh.39.1248381878193; Thu, 
-	23 Jul 2009 13:44:38 -0700 (PDT)
-In-Reply-To: <1248381129.2661.79.camel@mj>
-References: <d7ead6de0907230249g1662f38dv9d2e9cfd16016b88@mail.gmail.com>
-	<1248381129.2661.79.camel@mj>
-Date: Thu, 23 Jul 2009 22:44:38 +0200
-Message-ID: <d7ead6de0907231344j79b7a085o5683c05c142537b8@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MU5MQ-00080c-Hm
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:57:58 -0400
+Received: from [199.232.76.173] (port=34863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MU5MQ-00080Y-AG
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:57:54 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:3700)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MU5MP-0008Fz-J8
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:57:53 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1MU5MO-0004lu-Ih
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 16:57:52 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 23 Jul 2009 16:57:50 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id D7C0834C6A
+	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 17:08:33 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 2/2] SDL support
+In-Reply-To: <d7ead6de0907231330s6b1d7b3bw889fdcd7344296cd@mail.gmail.com>
+References: <1248347411.4660.81.camel@accesodirecto.casa>
+	<1248359851.7855.2.camel@mj>
+	<1248363011.4660.157.camel@accesodirecto.casa>
+	<d7ead6de0907230840r63fe2b5dt69c45ad7a3ea0a3b@mail.gmail.com>
+	<1248372662.4660.161.camel@accesodirecto.casa>
+	<1248378660.2661.54.camel@mj>
+	<d7ead6de0907231330s6b1d7b3bw889fdcd7344296cd@mail.gmail.com>
+Content-Type: text/plain
+Date: Thu, 23 Jul 2009 16:57:49 -0400
+Message-Id: <1248382669.2661.93.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Check for the appropriate condition in types.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,46 +57,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2009 20:44:46 -0000
+X-List-Received-Date: Thu, 23 Jul 2009 20:57:59 -0000
 
-On Thu, Jul 23, 2009 at 10:32 PM, Pavel Roskin<proski@gnu.org> wrote:
-> On Thu, 2009-07-23 at 11:49 +0200, Vladimir 'phcoder' Serbinenko wrote:
->> Hello. Here is already-discussed SDL support
->
-> The patch refers to video/fb/video_fb.c, which is not included.
-Well it's PATCH 2/2 and PATCH 1/2 is framebuffer split which is the
-pre-requisite for this patch. I had some problems with sending but now
-I checked the archives and see that the patch 1 successfully arrived
->
-> Also, please check the changes I made to your changes to configure.ac.
-> Please check the spelling of "explicitly". =A0There is no need for verbos=
-e
-> excuses, it's enough to say "need SDL library" or "need SDL headers".
->
-> "build and install the `grub-emu' debugging utility with SDL support" is
-> also too long and not quite correct. =A0--enable-grub-emu-sdl decides
-> whether SDL support will be in grub-emu. =A0Since it's the default, maybe
-> it's better to describe --disable-grub-emu-sdl. =A0Obviously, it applies
-> to grub-emu-usb as well, I just didn't have a chance to clean it up.
->
-Agreed. Will fix at better time of the day
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Thu, 2009-07-23 at 22:30 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >> > [GRUB_CPU_SIZEOF_VOID_P == 8]: Changed to ...
+> >> > [GRUB_CPU_SIZEOF_LONG == 8]: ... this.
+> >> Ok, let's adopt this form instead. The proposed ChangeLog would now be:
+> >
+> > >From the GNU Coding Standards:
+> >
+> > "C programs often contain compile-time `#if' conditionals.  Many changes
+> > are conditional; sometimes you add a new definition which is entirely
+> > contained in a conditional.  It is very useful to indicate in the
+> > change log the conditions for which the change applies.  Our convention
+> > for indicating conditional changes is to use square brackets around the
+> > name of the condition."
+> >
+> > It means that the square brackets are used if the changes only affect
+> > the code under the condition specified in brackets.  This is not what is
+> > happening here.
+> >
+> This is exactly what happens here: we change only what happens in
+> conditionals [GRUB_CPU_SIZEOF_VOID_P == 8] and [GRUB_CPU_SIZEOF_LONG
+> == 8]
 
+I'm not interested to discuss the right interpretation of the coding
+standards.
 
+Frankly, I'm not a fan of keeping ChangeLog, as it's too formal and it's
+a point of contention for parallel development.  I prefer the Linux
+kernel style of descriptions.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+But since we are updating ChangeLog, let's keep it readable.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+> >>           (UINT_TO_PTR): move outside wordsize conditionals
+> >>           (PTR_TO_UINT): new macro
+> >
+> > We should remove PTR_TO_UINT32 and PTR_TO_UINT64 with PTR_TO_UINT
+> > everywhere.  I've checked that it doesn't introduce any warnings on any
+> > platform.
+> >
+> Sometimes PTR_TOUINT32 with precision loss is exactly what the coder
+> wants. A typical example is booting 32-bit OS on 64-bit platform. This
+> is the case of booting linux on efi64. Then the code has to ensure
+> that the target is below 4GiB (see my mm propositions for more on how
+> to ensure it). But I'm ok with requirement of additional explicit cast
+> in such cases as
+> (grub_uint32_t) PTR_TO_UINT (x)
+
+That would be much better that PTR_TO_UINT32, as it makes the cast
+explicit in the code that should ensure that the cast is valid.
+
+We can find such cases by compiling with -Wconversion and finding the
+newly appearing warnings after PTR_TO_UINT32 and PTR_TO_UINT64 are
+replaced with PTR_TO_UINT.
+
+-- 
+Regards,
+Pavel Roskin
 
 
