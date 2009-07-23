@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTk8z-0003zj-J6
-	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 18:18:37 -0400
+	id 1MTlno-0000Lo-38
+	for mharc-grub-devel@gnu.org; Wed, 22 Jul 2009 20:04:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTk8w-0003wN-MO
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:18:34 -0400
+	id 1MTlnm-0000KV-DP
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 20:04:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTk8s-0003pm-19
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:18:34 -0400
-Received: from [199.232.76.173] (port=49403 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTk8r-0003pj-V2
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:18:29 -0400
-Received: from mail-bw0-f209.google.com ([209.85.218.209]:37603)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MTk8r-00009x-Jv
-	for grub-devel@gnu.org; Wed, 22 Jul 2009 18:18:29 -0400
-Received: by bwz5 with SMTP id 5so49049bwz.42
-	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 15:18:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=NUBl+nLj8OCay8afKzIK6A2YNM9YLuoPl/sIsogcLbU=;
-	b=STcOAskcgBIiI+YalniEnlhQ2HJLNKYRhlZdjTXiNL96nHLvE+shoLELFVCnFWPph7
-	FCEbJjt0Tqa8ZtXQLMOJNsljz1cM8flNveAESgVN0lu3Ic03IZcR/npF1sYymeqNIe8+
-	9FgnkVH9SXLHxjUpc6oTOTjySE3PrfUoBq0IE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=o9B1m6fo+XfWDPtVLbNmbg0MNMx4V9FWw6AbU2+VxsuQ/WWDIT6Bz9VQMgOHBJtUzd
-	8KIdweZqRXU0mAofqu6PKrhNY7eV6robbCX2PKX6vUoORkH+UzsTYGrN09ZBdZHNC4Hs
-	aChUzDjPRG3XargsnfLxo7FNWMgPtX6vcZhIY=
-MIME-Version: 1.0
-Received: by 10.204.52.2 with SMTP id f2mr1316870bkg.90.1248301107721; Wed, 22 
-	Jul 2009 15:18:27 -0700 (PDT)
-In-Reply-To: <d013d84b0907221511s4171c418w7aeaa88f8e724ed2@mail.gmail.com>
+	id 1MTlnh-0000Fz-Eb
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 20:04:49 -0400
+Received: from [199.232.76.173] (port=40830 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MTlnh-0000Fu-BA
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 20:04:45 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:11124)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MTlng-0000gu-QO
+	for grub-devel@gnu.org; Wed, 22 Jul 2009 20:04:45 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 22 Jul 2009 20:04:42 -0400
+Received: from [192.168.1.151] (c-69-141-194-35.hsd1.pa.comcast.net
+	[69.141.194.35])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id EBA3434C6A
+	for <grub-devel@gnu.org>; Wed, 22 Jul 2009 20:15:17 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <d7ead6de0907221518p7a735eb1kd9f44ab694e8f58c@mail.gmail.com>
 References: <d013d84b0907221500h690d263g4cd1b9949c53c4b8@mail.gmail.com>
 	<d013d84b0907221511s4171c418w7aeaa88f8e724ed2@mail.gmail.com>
-Date: Thu, 23 Jul 2009 00:18:27 +0200
-Message-ID: <d7ead6de0907221518p7a735eb1kd9f44ab694e8f58c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	<d7ead6de0907221518p7a735eb1kd9f44ab694e8f58c@mail.gmail.com>
+Content-Type: text/plain
+Date: Wed, 22 Jul 2009 20:04:35 -0400
+Message-Id: <1248307475.2369.5.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] Fix chainloding + Chainloading into logical partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,47 +47,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jul 2009 22:18:34 -0000
+X-List-Received-Date: Thu, 23 Jul 2009 00:04:51 -0000
 
-On Thu, Jul 23, 2009 at 12:11 AM, Jean-Pierre Flori<jpflori@gmail.com> wrote:
-> As already mentioned in this mailing list
-> (http://lists.gnu.org/archive/html/grub-devel/2008-07/msg00192.html)n I
-> can't chainload Syslinux from Grub2 on a disk with a pc partition table
-> (Syslinux is installed on a primary partition).
-> I just get "Boot error" (from Syslinux i guess).
-> However it does work from Grub Legacy.
-> I also couldn't chainload Syslinux from Grub2 if the disk used a GPT
-> partition table.
-> The patch provided in the previous thread and adapted to current Debian
-> unstable Grub2 package (1.96+20090721-3, patch attached) fixes the problem.
-> Have any decision been made to include that patch in a future release (or a
-> "better" one just providing enough information for Syslinux to boot as it
-> was mentioned that this one copies more than necessary) ?
->
-There is strictly no need to do this restructuration. The real bug is
-different fix would be setting dev->disk->partition to 0 before
-calling grub_disk_read and restoring it afterwards. This part of code
-is changed anyway with my nested partition patch and I was hoping it
-could be applied quickly. Could you test nestpart branch of my
-repository?
-> Thanks.
->
-> --
-> Jean-Pierre Flori
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+On Thu, 2009-07-23 at 00:18 +0200, Vladimir 'phcoder' Serbinenko wrote:
 
+> There is strictly no need to do this restructuration. The real bug is
+> different fix would be setting dev->disk->partition to 0 before
+> calling grub_disk_read and restoring it afterwards. This part of code
+> is changed anyway with my nested partition patch and I was hoping it
+> could be applied quickly. Could you test nestpart branch of my
+> repository?
 
+I'm not comfortable to approve a 60k long patch that reorganizes the
+code and fixed numerous bugs in the same time.  I'm sure bugs can be
+fixed separately.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Regards,
+Pavel Roskin
 
 
