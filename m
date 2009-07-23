@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MU3kW-0000eM-Eu
-	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 15:14:40 -0400
+	id 1MU3lD-0000qu-On
+	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 15:15:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MU3kU-0000dE-Kf
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:14:38 -0400
+	id 1MU3lC-0000qo-Sx
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:15:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MU3kP-0000bM-Q8
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:14:37 -0400
-Received: from [199.232.76.173] (port=36207 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MU3kP-0000bB-Ix
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:14:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:46342)
+	id 1MU3l7-0000qT-SW
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:15:22 -0400
+Received: from [199.232.76.173] (port=36114 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MU3l7-0000qM-Oz
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:15:17 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:59016)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MU3kO-0004bR-Uo
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:14:33 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MU3l6-0004lX-R2
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 15:15:17 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 23 Jul 2009 15:14:30 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	by c60.cesmail.net with ESMTP; 23 Jul 2009 15:15:16 -0400
+Received: from mj.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 0C56434C6A
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 15:25:12 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 3377334C6A
+	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 15:25:58 -0400 (EDT)
+To: grub-devel@gnu.org
 From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0907230123x7d5948c1kb9f1429b4c617e9@mail.gmail.com>
-References: <20090722031638.6348.79007.stgit@mj.roinet.com>
-	<20090722031653.6348.21972.stgit@mj.roinet.com>
-	<d7ead6de0907230123x7d5948c1kb9f1429b4c617e9@mail.gmail.com>
-Content-Type: text/plain
-Date: Thu, 23 Jul 2009 15:14:28 -0400
-Message-Id: <1248376468.2661.25.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Date: Thu, 23 Jul 2009 15:15:13 -0400
+Message-ID: <20090723191513.20427.12339.stgit@mj.roinet.com>
+User-Agent: StGit/0.15-rc1-9-gd8846
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH 3/4] Change grub_file_seek() to return grub_err_t
+Subject: [PATCH] lua: change grub.file_seek() to return error code,
+	not the old offset
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2009 19:14:39 -0000
+X-List-Received-Date: Thu, 23 Jul 2009 19:15:23 -0000
 
-On Thu, 2009-07-23 at 10:23 +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Wed, Jul 22, 2009 at 5:16 AM, Pavel Roskin<proski@gnu.org> wrote:
-> > No callers need the previous offset.  Returning -1 with implicit cast to
-> > grub_off_t required a cast just to check for errors.  This also makes
-> > grub_file_seek() more similar to fseek().
-> >
-> > ChangeLog:
-> >
-> >        * kern/file.c (grub_file_seek): Return grub_err_t.  Adjust all
-> >        callers that check the return value.
-> Good idea but you forgot to update the following entry:
-> ./script/lua/grub_lib.c:270:  offset = grub_file_seek (file, offset);
+This makes it easier to check if the call has succeeded.  The old offset
+is rarely needed.
 
-Nice catch, thank you!  And by the way, it's a reminder for all of us
-how massive changes can introduce subtle errors.
+ChangeLog:
 
-It means that the lua interface was actually the only user on the old
-API.  Changing it would change the user interface in the lua
-implementation.
+	* script/lua/grub_lib.c (grub_lua_file_seek): Return error code,
+	not the old offset.
+---
+ script/lua/grub_lib.c |    7 ++-----
+ 1 files changed, 2 insertions(+), 5 deletions(-)
 
-The standard lua seek is completely different:
-http://www.lua.org/manual/5.1/manual.html#pdf-file:seek
-
-I guess we are not trying to emulate that behavior.  osdetect.lua
-doesn't use grub.file_seek().  
-
-So let's patch lua first, and then this patch can be applied.  The lua
-patch will be sent separately.
-
--- 
-Regards,
-Pavel Roskin
+diff --git a/script/lua/grub_lib.c b/script/lua/grub_lib.c
+index d26f193..42f370a 100644
+--- a/script/lua/grub_lib.c
++++ b/script/lua/grub_lib.c
+@@ -266,12 +266,9 @@ grub_lua_file_seek (lua_State *state)
+   luaL_checktype (state, 1, LUA_TLIGHTUSERDATA);
+   file = lua_touserdata (state, 1);
+   offset = luaL_checkinteger (state, 2);
++  grub_file_seek (file, offset);
+ 
+-  offset = grub_file_seek (file, offset);
+-  save_errno (state);
+-
+-  lua_pushinteger (state, offset);
+-  return 1;
++  return push_result (state);
+ }
+ 
+ static int
 
 
