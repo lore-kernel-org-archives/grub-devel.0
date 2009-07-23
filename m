@@ -1,36 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MTzYt-0002bP-Ii
-	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 10:46:23 -0400
+	id 1MU0FO-0002Bx-Ct
+	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2009 11:30:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MTzYr-0002Zi-EA
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:46:21 -0400
+	id 1MU0FM-0002B8-IR
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 11:30:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MTzYm-0002Z3-DA
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:46:20 -0400
-Received: from [199.232.76.173] (port=56932 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MTzYm-0002Z0-94
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:46:16 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:53346)
+	id 1MU0FJ-00025e-1m
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 11:30:16 -0400
+Received: from [199.232.76.173] (port=40555 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MU0FI-00025Y-Qq
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 11:30:12 -0400
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:59371)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MTzYl-0004Sf-2o
-	for grub-devel@gnu.org; Thu, 23 Jul 2009 10:46:15 -0400
-Received: from [85.180.29.248] (e180029248.adsl.alicedsl.de [85.180.29.248])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MTzYc2abu-0009r5; Thu, 23 Jul 2009 16:46:07 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <lordhabbit@gmail.com>) id 1MU0FH-0006kY-RH
+	for grub-devel@gnu.org; Thu, 23 Jul 2009 11:30:12 -0400
+Received: by ewy28 with SMTP id 28so76074ewy.42
+	for <grub-devel@gnu.org>; Thu, 23 Jul 2009 08:30:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=c/PBW9+txO2zbDnoOYw00Pux8k4AdQoIPFOpX/zxSjI=;
+	b=tQQM0MPWYR4v5sP50vBKGS9UbHAkcevb6awjxNI1yzxNzn73Zez3CxYNqNtHC4n/sM
+	J48JDO4ipktT/LsC4Od5hDTEAOePYgt7H6UcANJogwU1V8LHNJjdM89J3YSuq0DaWDuj
+	jB22HMqkArJJ9knV8ox2CM99R9y4GkzXlvfJ4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=bxqxDfFrH4Ussi8/cx+sDzjqCc+UHXtz8P1v4utExPoqrXl4nW5NemB2NFWySq8sEm
+	Mo+a0fU3u2lCeO6NM3vOZgNLAmikzRM4wDVTLk+yUhAIWNc3wFMtSvJS5VdXh9763tta
+	UgUmrLiMv0yVraVDifVvXr5T0OVkEafI5gD5c=
+Received: by 10.210.11.13 with SMTP id 13mr2802711ebk.9.1248363010369;
+	Thu, 23 Jul 2009 08:30:10 -0700 (PDT)
+Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
+	by mx.google.com with ESMTPS id 7sm587379eyg.46.2009.07.23.08.30.08
+	(version=SSLv3 cipher=RC4-MD5); Thu, 23 Jul 2009 08:30:09 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Thu, 23 Jul 2009 16:46:53 +0200
-Message-Id: <1248360413.3683.5.camel@fz.local>
+In-Reply-To: <1248359851.7855.2.camel@mj>
+References: <1248347411.4660.81.camel@accesodirecto.casa>
+	<1248359851.7855.2.camel@mj>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-SXzZg5nGafBqIcTaBd3o"
+Date: Thu, 23 Jul 2009 17:30:11 +0200
+Message-Id: <1248363011.4660.157.camel@accesodirecto.casa>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+lMPdJVs5VXbzritRZgYyyZr8gFN4a4jWxiQu
-	S4tDFe5fTRFLr9dRD7zKVzFaerVe5i7DQmlCd0uIsDbVUm3dq9
-	akEy20ctTk8PmCPGey3QbKN71PyOtpD
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: sparc [Fwd: Bug#538030: grub-install]
+X-Mailer: Evolution 2.26.1 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Check for the appropriate condition in types.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,206 +60,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2009 14:46:21 -0000
-
-Maybe it helps you David:
-
--------- Weitergeleitete Nachricht --------
-> Von: Alexander Vlasov <Alexander.Vlasov@Sun.COM>
-> Reply-to: Alexander Vlasov <Alexander.Vlasov@Sun.COM>,
-> 538030@bugs.debian.org
-> An: 538030@bugs.debian.org
-> Betreff: Bug#538030: grub-install
-> Datum: Thu, 23 Jul 2009 13:39:16 +0200
-> 
-> sh -x run of grub-setup reveals invocation of grub-install with following 
-> arguments:
-> 
-> /usr/bin/grub-mkimage --output=/boot/grub/core.img --prefix=/boot/grub ext2 sun
-> /usr/sbin/grub-setup --directory=/boot/grub --device-map=/boot/grub/device.map 
-> /dev/sda
-> 
-> verbose invocation of grub-setup shows:
-> # /usr/sbin/grub-setup -v --directory=/boot/grub 
-> --device-map=/boot/grub/device.map /dev/sda
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: transformed OS device '/dev/sda' into GRUB device 'hd0'
-> grub-setup: info: prefix = /boot/grub
-> grub-setup: info: changing current directory to /dev
-> grub-setup: info: changing current directory to net
-> grub-setup: info: changing current directory to shm
-> grub-setup: info: changing current directory to pts
-> grub-setup: info: /dev/sda1 starts from 0
-> grub-setup: info: opening the device hd0
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: Partition 0 starts from 0
-> grub-setup: info: Guessed root device '/dev/sda1' and root_dev 'hd0,1' from dir 
-> '/boot/grub'
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: reading /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> grub-setup: info: reading /boot/grub/core.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> grub-setup: info: root is 'hd0,1', dest is 'hd0', and dest_ofpath is 'hd0'
-> grub-setup: info: Opening root
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: Opening dest
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: setting the root device to `hd0,1'
-> grub-setup: info: will leave the core image on the filesystem
-> grub-setup: info: attempting to read the core image `/boot/grub/core.img' from GRUB
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: the size of hd0 is 488390625
-> grub-setup: info: first sector is <122405232,0,512>
-> grub-setup: info: saving <122405233,0,512>
-> grub-setup: info: saving <122405234,0,512>
-> grub-setup: info: saving <122405235,0,512>
-> grub-setup: info: saving <122405236,0,512>
-> grub-setup: info: saving <122405237,0,512>
-> grub-setup: info: saving <122405238,0,512>
-> grub-setup: info: saving <122405239,0,512>
-> grub-setup: info: saving <122405240,0,512>
-> grub-setup: info: saving <122405241,0,512>
-> grub-setup: info: saving <122405242,0,512>
-> grub-setup: info: saving <122405243,0,512>
-> grub-setup: info: saving <122405244,0,512>
-> grub-setup: info: saving <122405245,0,512>
-> grub-setup: info: saving <122405246,0,512>
-> grub-setup: info: saving <122405247,0,512>
-> grub-setup: info: saving <122405248,0,512>
-> grub-setup: info: saving <122405249,0,512>
-> grub-setup: info: saving <122405250,0,512>
-> grub-setup: info: saving <122405251,0,512>
-> grub-setup: info: saving <122405252,0,512>
-> grub-setup: info: saving <122405253,0,512>
-> grub-setup: info: saving <122405254,0,512>
-> grub-setup: info: saving <122405255,0,512>
-> grub-setup: info: saving <122405256,0,512>
-> grub-setup: info: saving <122405257,0,512>
-> grub-setup: info: saving <122405258,0,512>
-> grub-setup: info: saving <122405259,0,512>
-> grub-setup: info: saving <122405260,0,512>
-> grub-setup: info: saving <122405261,0,512>
-> grub-setup: info: saving <122405262,0,512>
-> grub-setup: info: saving <122405263,0,512>
-> grub-setup: info: saving <122405264,0,512>
-> grub-setup: info: saving <122405265,0,512>
-> grub-setup: info: saving <122405266,0,512>
-> grub-setup: info: saving <122405267,0,512>
-> grub-setup: info: saving <122405268,0,512>
-> grub-setup: info: saving <122405269,0,512>
-> grub-setup: info: saving <122405270,0,512>
-> grub-setup: info: saving <122405271,0,512>
-> grub-setup: info: saving <122405272,0,512>
-> grub-setup: info: saving <122405273,0,512>
-> grub-setup: info: saving <122405274,0,512>
-> grub-setup: info: saving <122405275,0,512>
-> grub-setup: info: saving <122405276,0,512>
-> grub-setup: info: saving <122405277,0,512>
-> grub-setup: info: saving <122405278,0,512>
-> grub-setup: info: saving <122405279,0,512>
-> grub-setup: info: saving <122405280,0,512>
-> grub-setup: info: saving <122405281,0,512>
-> grub-setup: info: saving <122405282,0,512>
-> grub-setup: info: saving <122405283,0,512>
-> grub-setup: info: saving <122405284,0,512>
-> grub-setup: info: saving <122405285,0,512>
-> grub-setup: info: saving <122405286,0,512>
-> grub-setup: info: saving <122405287,0,512>
-> grub-setup: info: saving <122405288,0,512>
-> grub-setup: info: saving <122405289,0,512>
-> grub-setup: info: saving <122405290,0,512>
-> grub-setup: info: saving <122405291,0,512>
-> grub-setup: info: saving <122405292,0,512>
-> grub-setup: info: saving <122405293,0,512>
-> grub-setup: info: saving <122405294,0,512>
-> grub-setup: info: saving <122405295,0,512>
-> grub-setup: info: saving <122405296,0,512>
-> grub-setup: info: saving <122405297,0,512>
-> grub-setup: info: saving <122405298,0,512>
-> grub-setup: info: saving <122405299,0,512>
-> grub-setup: info: saving <122405300,0,512>
-> grub-setup: info: saving <122405301,0,512>
-> grub-setup: info: saving <122405302,0,512>
-> grub-setup: info: saving <122405303,0,512>
-> grub-setup: info: saving <122405304,0,512>
-> grub-setup: info: saving <122405305,0,512>
-> grub-setup: info: saving <122405306,0,512>
-> grub-setup: info: saving <122405307,0,512>
-> grub-setup: info: saving <122405308,0,512>
-> grub-setup: info: saving <122405309,0,512>
-> grub-setup: info: saving <122405310,0,512>
-> grub-setup: info: saving <122405311,0,512>
-> grub-setup: info: saving <122405312,0,512>
-> grub-setup: info: saving <122405313,0,512>
-> grub-setup: info: saving <122405314,0,512>
-> grub-setup: info: saving <122405315,0,512>
-> grub-setup: info: saving <122405316,0,512>
-> grub-setup: info: saving <122405317,0,512>
-> grub-setup: info: saving <122405318,0,512>
-> grub-setup: info: saving <122405319,0,512>
-> grub-setup: info: saving <122405376,0,512>
-> grub-setup: info: saving <122405377,0,512>
-> grub-setup: info: saving <122405378,0,512>
-> grub-setup: info: saving <122405379,0,512>
-> grub-setup: info: saving <122405380,0,512>
-> grub-setup: info: saving <122405381,0,512>
-> grub-setup: info: saving <122405382,0,512>
-> grub-setup: info: saving <122405383,0,512>
-> grub-setup: info: saving <122405392,0,512>
-> grub-setup: info: saving <122405393,0,512>
-> grub-setup: info: saving <122405394,0,512>
-> grub-setup: info: saving <122405395,0,512>
-> grub-setup: info: saving <122405396,0,512>
-> grub-setup: info: saving <122405397,0,512>
-> grub-setup: info: saving <122405398,0,512>
-> grub-setup: info: saving <122405399,0,512>
-> grub-setup: info: saving <122405400,0,512>
-> grub-setup: info: saving <122405401,0,512>
-> grub-setup: info: saving <122405402,0,512>
-> grub-setup: info: saving <122405403,0,512>
-> grub-setup: info: saving <122405404,0,512>
-> grub-setup: info: saving <122405405,0,512>
-> grub-setup: info: saving <122405406,0,512>
-> grub-setup: info: saving <122405407,0,512>
-> grub-setup: info: saving <122405408,0,512>
-> grub-setup: info: saving <122405409,0,512>
-> grub-setup: info: saving <122405410,0,512>
-> grub-setup: info: saving <122405411,0,512>
-> grub-setup: info: saving <122405412,0,512>
-> grub-setup: info: saving <122405413,0,512>
-> grub-setup: info: saving <122405414,0,512>
-> grub-setup: info: saving <122405415,0,512>
-> grub-setup: info: saving <122405416,0,512>
-> grub-setup: info: saving <122405417,0,512>
-> grub-setup: info: saving <122405418,0,512>
-> grub-setup: info: saving <122405419,0,512>
-> grub-setup: info: saving <122405420,0,512>
-> grub-setup: info: saving <122405421,0,512>
-> grub-setup: info: saving <122405422,0,512>
-> grub-setup: info: saving <122405423,0,512>
-> grub-setup: info: saving <122405488,0,512>
-> grub-setup: info: saving <122405489,0,512>
-> grub-setup: info: saving <122405490,0,512>
-> grub-setup: info: saving <122405491,0,184>
-> grub-setup: info: boot device path hd0, prefix is /boot/grub, dest is hd0
-> grub-setup: info: opening the core image `/boot/grub/core.img'
-> grub-setup: info: writing 0x200 bytes
-> 
-> However the loader being loaded is still SILO, not grub.
-> 
+X-List-Received-Date: Thu, 23 Jul 2009 15:30:16 -0000
 
 
--- 
-Felix Zielcke
+--=-SXzZg5nGafBqIcTaBd3o
+Content-Type: multipart/mixed; boundary="=-xY0rpJoi8W6Lw7HUIN1d"
+
+
+--=-xY0rpJoi8W6Lw7HUIN1d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+El jue, 23-07-2009 a las 10:37 -0400, Pavel Roskin escribi=C3=B3:
+> On Thu, 2009-07-23 at 13:10 +0200, Javier Mart=C3=ADn wrote:
+> > Currently <grub/types.h> verifies that sizeof(void*)=3D=3Dsizeof(long) =
+and
+> > then proceeds to define most fixed-length types based on sizeof(void*).
+> > While simplification seems a good idea on paper, it is always good
+> > practice to check specifically for what we want to know. In particular,
+> > the assumption that long can hold a pointer will go down when (if)
+> > mingw64 support is merged, because Win64 follows the LLP64 model instea=
+d
+> > of the LP64 *nix model.
+> >=20
+> > Given that currently both values are, by precondition, the same, this
+> > change is guaranteed not to create any problems, while it might avoid
+> > them in the future.
+>=20
+> The patch is good.  Please include the ChangeLog entry.
+>=20
+Thanks. I have though of an additional change: if it seems acceptable,
+apply the "new" version of the patch that I attach with this message. If
+it is not, just use the old version in the original post and I'll send
+the new change as another patch.
+
+The additional change is the refactoring of the UINT_TO_PTR macro. Given
+that we have a grub_addr_t type fulfilling a role similar to the
+standard uintptr_t (an integral type "long enough to hold a pointer and
+back"), there is no need for the conditional definition of UINT_TO_PTR
+as either casting to a 32 or 64-bit type: grub_addr_t is defined exactly
+like that.
+
+Furthermore, I have added a PTR_TO_UINT macro as a means to perform
+safer* "hard" pointer arithmetic that frequently comes up in low-level
+code without having to think of the types to cast to and back. This way,
+this random code: (in acpi.c)
+	target =3D (grub_uint8_t *) ((((long) target - 1) | 0xf) + 1);
+Would become:
+	target =3D UINT_TO_PTR(((PTR_TO_UINT(target) - 1) | 0xf) + 1);
+Which is safe* as long as grub_addr_t is properly defined. Thus, this
+new macro will allow coders to gather scattered typing decisions and
+centralize them to types.h. The process would be just: PTR_TO_UINT ->
+perform weird arithmetic -> UINT_TO_PTR.
+
+
+* safer in the sense of not risking any truncations or "undefined
+behavior" if the addr_t types change, of course, not for the actual
+arithmetic being performed
+
+
+Regarding the ChangeLog entry, I always have problems with them. What
+about this one?:
+2009-07-23 Javier Martin <lordhabbit@gmail.com>
+	* include/grub/types.h (GRUB_CPU_SIZEOF_VOID_P): substitute for
+	  GRUB_CPU_SIZEOF_LONG where appropriate
+	  (UINT_TO_PTR): move outside wordsize conditionals
+	  (PTR_TO_UINT): new macro
+
+--=20
+-- Lazy, Oblivious, Recurrent Disaster -- Habbit
+
+--=-xY0rpJoi8W6Lw7HUIN1d
+Content-Disposition: attachment; filename="checkforlong.1.patch"
+Content-Type: text/x-patch; name="checkforlong.1.patch"; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi90eXBlcy5oIGIvaW5jbHVkZS9ncnViL3R5cGVzLmgN
+CmluZGV4IDhlMmFkMTUuLjcyZjEyODggMTAwNjQ0DQotLS0gYS9pbmNsdWRlL2dydWIvdHlwZXMu
+aA0KKysrIGIvaW5jbHVkZS9ncnViL3R5cGVzLmgNCkBAIC02Miw3ICs2Miw3IEBADQogdHlwZWRl
+ZiBzaWduZWQgY2hhcgkJZ3J1Yl9pbnQ4X3Q7DQogdHlwZWRlZiBzaG9ydAkJCWdydWJfaW50MTZf
+dDsNCiB0eXBlZGVmIGludAkJCWdydWJfaW50MzJfdDsNCi0jaWYgR1JVQl9DUFVfU0laRU9GX1ZP
+SURfUCA9PSA4DQorI2lmIEdSVUJfQ1BVX1NJWkVPRl9MT05HID09IDgNCiB0eXBlZGVmIGxvbmcJ
+CQlncnViX2ludDY0X3Q7DQogI2Vsc2UNCiB0eXBlZGVmIGxvbmcgbG9uZwkJZ3J1Yl9pbnQ2NF90
+Ow0KQEAgLTcxLDcgKzcxLDcgQEAgdHlwZWRlZiBsb25nIGxvbmcJCWdydWJfaW50NjRfdDsNCiB0
+eXBlZGVmIHVuc2lnbmVkIGNoYXIJCWdydWJfdWludDhfdDsNCiB0eXBlZGVmIHVuc2lnbmVkIHNo
+b3J0CQlncnViX3VpbnQxNl90Ow0KIHR5cGVkZWYgdW5zaWduZWQJCWdydWJfdWludDMyX3Q7DQot
+I2lmIEdSVUJfQ1BVX1NJWkVPRl9WT0lEX1AgPT0gOA0KKyNpZiBHUlVCX0NQVV9TSVpFT0ZfTE9O
+RyA9PSA4DQogdHlwZWRlZiB1bnNpZ25lZCBsb25nCQlncnViX3VpbnQ2NF90Ow0KICNlbHNlDQog
+dHlwZWRlZiB1bnNpZ25lZCBsb25nIGxvbmcJZ3J1Yl91aW50NjRfdDsNCkBAIC0xMDAsNyArMTAw
+LDcgQEAgdHlwZWRlZiBncnViX3VpbnQzMl90CWdydWJfc2l6ZV90Ow0KIHR5cGVkZWYgZ3J1Yl9p
+bnQzMl90CWdydWJfc3NpemVfdDsNCiAjZW5kaWYNCiANCi0jaWYgR1JVQl9DUFVfU0laRU9GX1ZP
+SURfUCA9PSA4DQorI2lmIEdSVUJfQ1BVX1NJWkVPRl9MT05HID09IDgNCiAjIGRlZmluZSBHUlVC
+X1VMT05HX01BWCAxODQ0Njc0NDA3MzcwOTU1MTYxNVVMDQogIyBkZWZpbmUgR1JVQl9MT05HX01B
+WCA5MjIzMzcyMDM2ODU0Nzc1ODA3TA0KICMgZGVmaW5lIEdSVUJfTE9OR19NSU4gKC05MjIzMzcy
+MDM2ODU0Nzc1ODA3TCAtIDEpDQpAQCAtMTEwLDEyICsxMTAsMTIgQEAgdHlwZWRlZiBncnViX2lu
+dDMyX3QJZ3J1Yl9zc2l6ZV90Ow0KICMgZGVmaW5lIEdSVUJfTE9OR19NSU4gKC0yMTQ3NDgzNjQ3
+TCAtIDEpDQogI2VuZGlmDQogDQorI2RlZmluZSBVSU5UX1RPX1BUUih4KSAoKHZvaWQqKShncnVi
+X2FkZHJfdCkoeCkpDQorI2RlZmluZSBQVFJfVE9fVUlOVCh4KSAoKGdydWJfYWRkcl90KSh4KSkN
+CiAjaWYgR1JVQl9DUFVfU0laRU9GX1ZPSURfUCA9PSA0DQotI2RlZmluZSBVSU5UX1RPX1BUUih4
+KSAoKHZvaWQqKShncnViX3VpbnQzMl90KSh4KSkNCiAjZGVmaW5lIFBUUl9UT19VSU5UNjQoeCkg
+KChncnViX3VpbnQ2NF90KShncnViX3VpbnQzMl90KSh4KSkNCiAjZGVmaW5lIFBUUl9UT19VSU5U
+MzIoeCkgKChncnViX3VpbnQzMl90KSh4KSkNCiAjZWxzZQ0KLSNkZWZpbmUgVUlOVF9UT19QVFIo
+eCkgKCh2b2lkKikoZ3J1Yl91aW50NjRfdCkoeCkpDQogI2RlZmluZSBQVFJfVE9fVUlOVDY0KHgp
+ICgoZ3J1Yl91aW50NjRfdCkoeCkpDQogI2RlZmluZSBQVFJfVE9fVUlOVDMyKHgpICgoZ3J1Yl91
+aW50MzJfdCkoZ3J1Yl91aW50NjRfdCkoeCkpDQogI2VuZGlmDQo=
+
+
+--=-xY0rpJoi8W6Lw7HUIN1d--
+
+--=-SXzZg5nGafBqIcTaBd3o
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Esto es una parte de mensaje firmado digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAABAgAGBQJKaIH9AAoJEKSl+Fbdeo721VgP/0YAl/zUr9jd7GUAjl5Qv1Ej
+IFj9LxlUmubW//E0QgUoPuTVzF86pNGbPaZF59cJEIZ4BQVT4h7JsqDEH7wxfGyu
+q+muZ6PgVFTI/kojZc5kejHCmgbbhUsuSAbPY2uR+TzIfsxQvJCriCQPoNIWb0jC
+6GqtvrMSNI+nbUL0KUKP6v22eXO1Aa7t5uOReEJPaFXrKI/PIbAyDfBSmVJZHNDH
+He3rhM34HS73E7OUu/lCfSdK6DMiSZaAH4MmGnOcnthqaALuQ39d6rlE6y1Fbg08
+sbaHNd3p5/a7honDfs+EkT2XETqZEWtUuoEyoU3R8h29NMWRAoOSpwFYqSH2qmbR
+unwmLOz4A7/Ln8JXv+w5caFXbGYZos/6hhZyFTCIi1Mc/dJUongGe3fTRrOEsqme
+vkx8TPEcxqsCeNmyJXXPtsHL2Snq1bf2I2BTHOXYx7nJAAe2fTsBTbfmqOqTTL2s
+wZ6IwSoMX/e4JMnFogxQRnTfxz/YTc7L3ghMETUch+vqEDP7n6vVcWQaz+boc1zh
+xYksi79GAxwqBGAkKn9xSoyrlzcVwVsTdCgWGr4cC+PgjmXyvDi7qt9G1v3uyBdb
+VaESBrBzi1GSSyDCMUjAfro50yZMfmpKOeDM9n6C1fsPWwHQPfZDPeZXz4xKD38c
+8/rdv+QZ61JUULnebEEq
+=h9CZ
+-----END PGP SIGNATURE-----
+
+--=-SXzZg5nGafBqIcTaBd3o--
 
 
 
