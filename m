@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUSqj-0005IP-Hl
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 18:02:45 -0400
+	id 1MUUHP-0001W2-04
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 19:34:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUSqh-0005Hf-JT
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 18:02:43 -0400
+	id 1MUUHN-0001Rp-4g
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 19:34:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUSqc-0005Fm-Sn
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 18:02:42 -0400
-Received: from [199.232.76.173] (port=46251 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUSqc-0005Fh-I4
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 18:02:38 -0400
-Received: from mailout09.t-online.de ([194.25.134.84]:59963)
+	id 1MUUHI-0001D8-4T
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 19:34:20 -0400
+Received: from [199.232.76.173] (port=57036 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUUHI-0001Cq-11
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 19:34:16 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:52815)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MUSqb-0001Ha-RR
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 18:02:38 -0400
-Received: from fwd02.aul.t-online.de by mailout09.t-online.de with smtp 
-	id 1MUSqa-00046u-01; Sat, 25 Jul 2009 00:02:36 +0200
-Received: from [10.3.2.2]
-	(Vrm0BuZYQhSwg+SNytnEdGHpJ+Nj9eLvnht2gJTWt7-98Fq7hJx2xpsH2vuu5rSwZM@[217.235.180.104])
-	by fwd02.aul.t-online.de
-	with esmtp id 1MUSqK-1IRu880; Sat, 25 Jul 2009 00:02:20 +0200
-Message-ID: <4A6A2F74.3070803@t-online.de>
-Date: Sat, 25 Jul 2009 00:02:28 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1MUUHH-0004OC-F0
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 19:34:15 -0400
+Received: from [85.180.4.132] (e180004132.adsl.alicedsl.de [85.180.4.132])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1MUUHG2Cco-0008VM; Sat, 25 Jul 2009 01:34:14 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d7ead6de0907230229pe827aafu6ff7a954699645f1@mail.gmail.com>	<1248386224.2661.118.camel@mj>
-	<4A6A2165.3070100@t-online.de> <1248472159.4713.8.camel@mj>
-In-Reply-To: <1248472159.4713.8.camel@mj>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain
+Date: Sat, 25 Jul 2009 01:35:02 +0200
+Message-Id: <1248478502.3510.96.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
 Content-Transfer-Encoding: 7bit
-X-ID: Vrm0BuZYQhSwg+SNytnEdGHpJ+Nj9eLvnht2gJTWt7-98Fq7hJx2xpsH2vuu5rSwZM
-X-TOI-MSGID: a5d15a3e-208f-428b-a143-6f1606fdad68
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [BUGFIX] Don't use DT_DIR: It doesn't work on non-ext*
-	filesystems
+X-Provags-ID: V01U2FsdGVkX1/ixkxCBrGNEZcJkbYk3wiFNu/KZf0XWy+ZFfP
+	+WC5xw4naWDPepalW4cSg/mh2c14r61h4GEqIx7BDpn+6aIWBg
+	tIjgOP3jkfyMpVcrxTKsA==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [Fwd: Bug#503344: Grub-pc fails on IBM x3250 configured with RAID-1]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,50 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2009 22:02:44 -0000
+X-List-Received-Date: Fri, 24 Jul 2009 23:34:21 -0000
 
-Pavel Roskin wrote:
-> On Fri, 2009-07-24 at 23:02 +0200, Christian Franke wrote:
->
->   
->> A correct performance-aware solution would look like:
->>
->> #ifdef DT_DIR
->>   if (de->d_type == DT_DIR)
->>     info.dir = 1;
->>   else if (de->type == DT_FILE)
->>     
->
-> There in no DT_FILE in glibc, but there is DT_REG.  
+Is this an acceptable fix?
+Though I have the feeling this isn't a proper one.
 
-Yes correct.
+-------- Weitergeleitete Nachricht --------
+> Von: Bob Gilligan <gilligan@vyatta.com>
+> Reply-to: Bob Gilligan <gilligan@vyatta.com>, 503344@bugs.debian.org
+> An: submit@bugs.debian.org
+> Betreff: Bug#503344: Grub-pc fails on IBM x3250 configured with RAID-1
+> Datum: Fri, 24 Oct 2008 16:19:59 -0700
+> 
+> Package: grub-pc
+> Version: 1.96+20080724-10
+> 
+> After installing grub-pc on an IBM x3250 with two 160 GB drives, with 
+> the root filesystem configured using mdadm for RAID-1, grub fails to 
+> boot, printing:
+> 
+> Welcome to GRUB!
+> 
+> error: unknown device fd1
+> Entering rescue mode ...
+> grub rescue>
+> 
+> After troubleshooting, I found that the failure was occurring in 
+> grub_file_open() when grub_dl_load_file() was attempting to load the 
+> normal mode module.  The grub_file_open() function checks the return 
+> status of its call to grub_file_get_device_name() by checking the value 
+> of grub_errno.  If grub_errno is non-zero, grub_file_open() returns 
+> failure.  But grub_file_get_device_name() can succeed, but the error 
+> test fail, if grub_errno was set in some earlier operation.  In this 
+> case, apparently an early attempt to open a non-existent device set 
+> grub_errno.
+> 
+> The fix is to assign grub_errno before making the call to 
+> grub_file_get_device_name():
+> 
+> diff --git a/kern/file.c b/kern/file.c
+> index adf55da..5e605f9 100644
+> --- a/kern/file.c
+> +++ b/kern/file.c
+> @@ -59,6 +59,7 @@ grub_file_open (const char *name)
+>     char *device_name;
+>     char *file_name;
+> 
+> +  grub_errno = GRUB_ERR_NONE;  /* Used as error flag */
+>     device_name = grub_file_get_device_name (name);
+>     if (grub_errno)
+>       return 0;
 
-
-> DT_UNKNOWN is
-> present.  Perhaps the above line should be
->
-> else if (de->type != DT_UNKNOWN)
->
-> We only care if it's a directory or not.  All other objects can be
-> treated like files.
->
->   
-
-It depends: If DT_UNKNOWN is used, you have to replace stat() by lstat() 
-in is_dir(). Otherwise symlinked directories would be appear as dir only 
-if d_type == DT_UNKNOWN and not if d_type == DT_LNK.
-
-
-> I'm fine either way, whether we fix the "high-performance" code or
-> remove it, as long as we don't have to add more checks.
->
->   
-
-I would suggest to remove it.
 
 -- 
-Regards,
-Christian Franke
+Felix Zielcke
+Proud Debian Maintainer
 
 
 
