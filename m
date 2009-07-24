@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUIkN-0003ik-Em
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 07:15:31 -0400
+	id 1MUJJ5-00054z-52
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 07:51:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUIkK-0003ei-N4
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:15:28 -0400
+	id 1MUJJ3-00054W-HZ
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:51:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUIkG-0003Zy-5v
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:15:28 -0400
-Received: from [199.232.76.173] (port=43842 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUIkG-0003Zo-05
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:15:24 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:49570)
+	id 1MUJIx-00051e-4n
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:51:20 -0400
+Received: from [199.232.76.173] (port=58398 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUJIw-00051K-PW
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:51:14 -0400
+Received: from moutng.kundenserver.de ([212.227.17.10]:50863)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MUIkF-0000X1-ES
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:15:23 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1MUJIw-0007lN-1k
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 07:51:14 -0400
 Received: from [85.180.4.132] (e180004132.adsl.alicedsl.de [85.180.4.132])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MUIkC12Yf-000kVo; Fri, 24 Jul 2009 13:15:20 +0200
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MUJIu3lOe-0009PT; Fri, 24 Jul 2009 13:51:13 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 24 Jul 2009 13:16:07 +0200
-Message-Id: <1248434167.3510.8.camel@fz.local>
+Content-Type: text/plain
+Date: Fri, 24 Jul 2009 13:52:00 +0200
+Message-Id: <1248436320.3510.22.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1+d+ARcTV4shu4VRjkWMJGIMH95QhfG8RrJLen
-	1zDB+8ILm1sfOQAK+nBO/A0tYNwYEtizQ7SAw9H13D9HDMNZW5
-	/pNp3yf0ebQzDUGnx2zRA==
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+79NM06S9/fDVBTiFMEjwLyRXzGx8Qx45xoe9
+	V3rtZJoT3Qccf3TJVCH65kXdKnNtJbw9p1gXMxc7WrX34zFCyA
+	SxzqouJgM/5OT5VmyscTitinSGieVLr
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: [Fwd: Bug#533898: grub-mkdevicemap gives wrong alias for device on
- powerpc]
+Subject: [Fwd: Bug#532202: grub-pc: behaves strange in virtualbox with a
+ disk > 2 TB]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,109 +44,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2009 11:15:28 -0000
+X-List-Received-Date: Fri, 24 Jul 2009 11:51:22 -0000
 
-Anyone knows something about this one?
-
-By the way I'm still not sure if I should forward bugs to grub-devel or
-bug-grub.
-IIRC nobody objected against using bug-grub but I think only Vladimir,
-Robert and me are subscribed there or is that not true?
+Seems like 64bit filesystem/disk support isn't that well tested
+(Ok doestn't surprise me who has a > 2 Tib disk :))
 
 -------- Weitergeleitete Nachricht --------
-> Von: J=C3=B6rg Sommer <joerg@alea.gnuu.de>
-> Reply-to: J=C3=B6rg Sommer <joerg@alea.gnuu.de>, 533898@bugs.debian.org
+> Von: Marc Haber <mh+debian-bugs@zugschlus.de>
+> Reply-to: Marc Haber <mh+debian-bugs@zugschlus.de>,
+> 532202@bugs.debian.org
 > An: Debian Bug Tracking System <submit@bugs.debian.org>
-> Betreff: Bug#533898: grub-mkdevicemap gives wrong alias for device on
-> powerpc
-> Datum: Sun, 21 Jun 2009 14:01:19 +0200
->=20
-> Package: grub-common
-> Version: 1.96+20090603-2
+> Betreff: Bug#532202: grub-pc: behaves strange in virtualbox with a
+> disk > 2 TB
+> Datum: Sun, 07 Jun 2009 14:51:23 +0200
+> 
+> Package: grub-pc
+> Version: 1.96+20090603-1
 > Severity: normal
->=20
+> 
 > Hi,
->=20
-> grub-probe reports hd0 as device for booting, but the bootload doesn't
-> find this device. It has to be hd without the trailing zero.
->=20
-> # grub-probe --device /dev/hda4 --target=3Ddrive
-> (hd0,4)
->=20
-> % cat /boot/grub/device.map
-> (hd0)	/dev/hda
->=20
-> The name used by OpenFirmware:
->=20
-> % ofpathname -a /dev/hda
-> hd
->=20
-> The full path:
->=20
-> % ofpathname /dev/hda
-> /pci@f4000000/ata-6@d/disk@0
->=20
-> Similar the cd:
->=20
-> % ofpathname -a /dev/hdc
-> cd
-> ide0
-> %  ofpathname /dev/hdc
-> /pci@f2000000/mac-io@17/ata-3@20000/disk@0
->=20
-> % cat /proc/cpuinfo
-> processor	: 0
-> cpu		: 7455, altivec supported
-> clock		: 606.000000MHz
-> revision	: 3.3 (pvr 8001 0303)
-> bogomips	: 36.73
-> timebase	: 18432000
-> platform	: PowerMac
-> model		: PowerBook6,3
-> machine		: PowerBook6,3
-> motherboard	: PowerBook6,3 MacRISC3 Power Macintosh
-> detected as	: 287 (iBook G4)
-> pmac flags	: 0000001b
-> L2 cache	: 256K unified
-> pmac-generation	: NewWorld
-> Memory		: 640 MB
->=20
->=20
+> 
+> I am trying to use grub2 to loopback boot an grml .iso file which is
+> stored on a 1000 cylinder partition on a 4 TB hard disk in virtualbox.
+> my grub configuration is the second one visible in
+> http://blog.zugschlus.de/archives/825-grml-als-eigenes-Rescuesystem.html.
+> 
+> This fails in two "interesting" ways:
+> 
+> When I simply hit enter on the grub menu, I get "you need to load the
+> kernel first", and when I hit "e" afterwards, I only see the "loopback
+> oop (hd0,1)/grml/grml-small_2009.05.iso" line, neither the linux nor
+> the initrd line.
+> 
+> When I directly go into "e" before actually trying to boot, I see the
+> full configuration, and Ctrl-X gets me to an "invalid magic number"
+> error message.
+> 
+> When I try the same (identically configured grub2 on a 1000 cylinder
+> partition) on a 1 TB hard disk, everything is just fine.
+> 
+> I do not know whether this is an issue with the virtualbox "BIOS" or
+> with grub2, and I do not have any real hardware with a disk that big,
+> but grub 2's behavior depending on whether I try to boot straight or
+> try to edit things first is interesting.
+> 
+> The virtual hard disk .vdi file which can be used to reproduce this
+> with virtualbox-ose 2.2.4 from Unstable is 1.2 G uncompressed and 92 M
+> bz2 compressed, so it would be possible to upload the compressed image
+> to some server if you want to see it yourself.
+> 
+> Greetings
+> Marc
+> 
 > -- System Information:
-> Debian Release: unstable/experimental
+> Debian Release: squeeze/sid
 >   APT prefers unstable
->   APT policy: (900, 'unstable'), (700, 'experimental')
-> Architecture: powerpc (ppc)
->=20
-> Kernel: Linux 2.6.29
-> Locale: LANG=3DC, LC_CTYPE=3DC (charmap=3DUTF-8) (ignored: LC_ALL set to =
-de_DE.UTF-8)
-> Shell: /bin/sh linked to /bin/dash
->=20
-> Versions of packages grub-common depends on:
-> ii  base-files             5.0.0             Debian base system miscellan=
-eous f
-> ii  libc6                  2.9-16            GNU C Library: Shared librar=
-ies
-> ii  libfreetype6           2.3.9-5           FreeType 2 font engine, shar=
-ed lib
-> ii  libncurses5            5.7+20090523-1    shared libraries for termina=
-l hand
-> ii  zlib1g                 1:1.2.3.3.dfsg-13 compression library - runtim=
-e
->=20
-> grub-common recommends no packages.
->=20
-> grub-common suggests no packages.
->=20
-> -- no debconf information
+>   APT policy: (500, 'unstable')
+> Architecture: i386 (i686)
+> 
+> Kernel: Linux 2.6.29.4-zgsrv20080 (SMP w/1 CPU core; PREEMPT)
+> Locale: LANG=en_US.UTF-8, LC_CTYPE=en_US.UTF-8 (charmap=UTF-8)
+> Shell: /bin/sh linked to /bin/bash
+> 
+> 
+> 
 > _______________________________________________
 > Pkg-grub-devel mailing list
 > Pkg-grub-devel@lists.alioth.debian.org
 > http://lists.alioth.debian.org/mailman/listinfo/pkg-grub-devel
 
 
---=20
+-- 
 Felix Zielcke
 
 
