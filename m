@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MURvp-00047U-Tl
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 17:03:57 -0400
+	id 1MUS7m-0005Wp-Ux
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 17:16:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MURvn-00043f-7y
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:03:55 -0400
+	id 1MUS7k-0005WX-5c
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:16:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MURvi-0003wO-AG
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:03:54 -0400
-Received: from [199.232.76.173] (port=34614 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MURvh-0003w6-VY
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:03:50 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:13007)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MURvh-0008Dl-6d
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:03:49 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 24 Jul 2009 17:03:47 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 56D5E34C6D
-	for <grub-devel@gnu.org>; Fri, 24 Jul 2009 17:14:39 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MUS7f-0005W2-Jp
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:16:15 -0400
+Received: from [199.232.76.173] (port=54320 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUS7f-0005Vz-GN
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:16:11 -0400
+Received: from mail-fx0-f216.google.com ([209.85.220.216]:45306)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MUS7e-0002EM-TR
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 17:16:11 -0400
+Received: by fxm12 with SMTP id 12so1145076fxm.42
+	for <grub-devel@gnu.org>; Fri, 24 Jul 2009 14:16:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=5mzPJ78qfJZMfUvVrA4hK5qZlhdVJu/DjVIOXEFMrH0=;
+	b=YsFHk7ktTWH2NNUBkB8KGNQ28hANQmYBt7PonQcxFtMdl2EtXkrDkFsSq65Cmpk5cd
+	dpStl7lAaZVk0YZ98qKt4jsZlfERTsdt3uCGEBw0Kf25YdYQhQF1qnsT9iQwohLYLXe1
+	dPL0pZc+KwUBZYevI3QP96+Q9DONSqjfRGcsc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=VBe4zYqkP/i2O0AoMnQj9qbLRzmkxJLTcumU+p7f/UujbZBHrpsz7gdHAWiMwNiT0d
+	KXMS/sLUu6qJro7ABFTmvECJH+99XSkvUMFbKWoveQPEa8PHpLkSe10/YMjcpywXRBk9
+	grZYvVkkf4gZuT6x8K9SAlfB0BxgJuzRzO4AI=
+MIME-Version: 1.0
+Received: by 10.204.97.204 with SMTP id m12mr143919bkn.185.1248470169992; Fri, 
+	24 Jul 2009 14:16:09 -0700 (PDT)
+In-Reply-To: <1248467624.6620.19.camel@mj>
+References: <1248461206.3510.76.camel@fz.local> <1248466144.6620.16.camel@mj>
+	<1248467624.6620.19.camel@mj>
+Date: Fri, 24 Jul 2009 23:16:09 +0200
+Message-ID: <d7ead6de0907241416l16e685dbw351cb671b3db08c7@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0907241335i63b73f63n50a4cf0e12b8f4d3@mail.gmail.com>
-References: <1248454704.3510.67.camel@fz.local> <1248465392.6620.10.camel@mj>
-	<d7ead6de0907241335i63b73f63n50a4cf0e12b8f4d3@mail.gmail.com>
-Content-Type: text/plain
-Date: Fri, 24 Jul 2009 17:03:45 -0400
-Message-Id: <1248469425.6620.29.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [Fwd: Re: Bug#495949: grub-common: grub-probe segfaults]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,45 +56,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2009 21:03:55 -0000
+X-List-Received-Date: Fri, 24 Jul 2009 21:16:16 -0000
 
-On Fri, 2009-07-24 at 22:35 +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Hello
-> >> This patch fixes it, but probable there's a better fix.
-> >
-> > We could require that all references to extended partitions are only
-> > considered if they lead to a sector after the one currently being
-> > processed.
-> I already thought about this and spoke about it on IRC. Unfortunately
-> backward pointers do exist. I had it few years ago when I used
-> diskdrake. It put the logical partition at the end of the chain even
-> if partition itself was in the middle of the disk. I don't know if it
-> still has this behaviour but partition schemes have sometimes tendency
-> to stay a long time. I don't like they idea of user not being able to
-> boot his mandriva or some partitions not being accessible.
+> - =A0 =A0 =A0if (! strcmp (dest_partmap, "pc_partition_map"))
+> - =A0 =A0 =A0 grub_util_warn ("This msdos-style partition label has no po=
+st-MBR gap; embedding won't be possible!");
+> - =A0 =A0 =A0else
+> - =A0 =A0 =A0 grub_util_warn ("This GPT partition label has no BIOS Boot =
+Partition; embedding won't be possible!");
+> + =A0 =A0 =A0grub_util_warn ("Cannot identify partition map.");
+This message will appear on partionless disks. Perhaps more or more
+precise information is better (we're in core.img here)
+> + =A0 =A0 =A0grub_util_warn ("Embedding on partition type %s is unsupport=
+ed",
+> + =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 dest_partmap);
+> =A0 =A0 =A0 goto unable_to_embed;
+> =A0 =A0 }
+This should be a harder error. Only few partition schemes have a place
+for bootsector. Writing to "bootsector" is likely to destroy partition
+map. If more partitions are sane for install (e.g. sun_pc I recently
+implemented for solaris is) then I prefer to add them manually
+>
+>
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-This would still work.
 
-This is still allowed:
 
-MBR  ---------------->  Ext
-        Logical  <-----/
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-This is what I want to forbid:
-
-MBR  ---------------->  Ext
-             Ext  <----/
-                \-------------->  Logical
-
-I don't think any tool would create that insanity.
-
-> A big problem with pc partitions is that AFAIK there is no normative 
-> standard for it, only descriptive documents
-
-Yes, it's a typical "industry standard" :-(
-
--- 
-Regards,
-Pavel Roskin
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
