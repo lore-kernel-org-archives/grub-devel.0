@@ -1,49 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MURf3-00064K-RN
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 16:46:37 -0400
+	id 1MURoK-0003kQ-Lk
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 16:56:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MURf1-00063Q-HG
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:46:35 -0400
+	id 1MURoJ-0003jh-5J
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:56:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MURex-0005zs-UK
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:46:35 -0400
-Received: from [199.232.76.173] (port=55518 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MURex-0005zM-Kq
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:46:31 -0400
-Received: from mail-fx0-f216.google.com ([209.85.220.216]:63462)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MURew-0002so-W0
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:46:31 -0400
-Received: by fxm12 with SMTP id 12so1130464fxm.42
-	for <grub-devel@gnu.org>; Fri, 24 Jul 2009 13:46:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Dmgk+MqCr5Qr0SwtF9qVdmAwXNRpGjw6v4bY4VesZKI=;
-	b=C2zphlrJ8ZHNCls/lswEWjhiq2hB0iDcqqKi8jMHpT5u3kpDS+LJoYY5shA1K1Zeqv
-	bKIN2GpSjjRQugduG3ZMkhrHkBqR/8/eOT3eako2w7SOkQEDmy/8LMbsTcLGEyLvJVi2
-	2OY1Iv3q6FzJ2i8OvwqVVIaAjuiNSqTFdPqN8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=HgR9PVswsui/71wDStANc90b3rSmKgijr4aXh2lS4rrpCQF3F0zUcmIPf6ZFIYJffj
-	Kti/gmVcPxLykHYeJd7p/ly69YPkeXwSDm1Iwygiu5YiIv4QZB0CK040MmOiKEVFb/95
-	Dxw9Pwkck0pPi3M1kkSVvu/DJYQz//Uri52BE=
-MIME-Version: 1.0
-Received: by 10.204.104.7 with SMTP id m7mr138955bko.92.1248468389973; Fri, 24 
-	Jul 2009 13:46:29 -0700 (PDT)
-In-Reply-To: <1248467320.6620.17.camel@mj>
-References: <1248454704.3510.67.camel@fz.local>
-	<1248463471.3510.77.camel@fz.local> <1248467320.6620.17.camel@mj>
-Date: Fri, 24 Jul 2009 22:46:29 +0200
-Message-ID: <d7ead6de0907241346i36fe44f3nde592dd7876fd6e8@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MURoE-0003hz-MN
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:56:10 -0400
+Received: from [199.232.76.173] (port=50390 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MURoE-0003hl-JV
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:56:06 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:26293)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MURoD-0006Tp-Mg
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 16:56:06 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 24 Jul 2009 16:56:04 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id D691734C6D
+	for <grub-devel@gnu.org>; Fri, 24 Jul 2009 16:56:02 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
+In-Reply-To: <d7ead6de0907241337v2f4e44bfl5c86dff44f98d15d@mail.gmail.com>
+References: <1248461206.3510.76.camel@fz.local> <1248466144.6620.16.camel@mj>
+	<d7ead6de0907241337v2f4e44bfl5c86dff44f98d15d@mail.gmail.com>
+Content-Type: text/plain
+Date: Fri, 24 Jul 2009 16:56:00 -0400
+Message-Id: <1248468960.6620.22.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [Fwd: Re: Bug#495949: grub-common: grub-probe segfaults]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,40 +46,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2009 20:46:35 -0000
+X-List-Received-Date: Fri, 24 Jul 2009 20:56:11 -0000
 
->> Here's a new one after comments from Vladimir on IRC
->> loop count is increased to 100'000 and partitions with a starting sector
->> of 0 are ignored.
->
-> I don't see why it's better. =A0Do you think the links backwards should b=
-e
-> allowed?
-I think yes since breaking some configuration will be seen as
-regression. I know that consensus is to consider backward links a
-non-compliance but AFAIK no OS reject it. Situation "my OS sees
-partitions and grub doesn't" creates problems for users and is seen as
-a bug.
-If you have any arguments feel free to post them, as any sane person
-I'm ready to change my opinion in face of good arguments
->
-> --
-> Regards,
-> Pavel Roskin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Fri, 2009-07-24 at 22:37 +0200, Vladimir 'phcoder' Serbinenko wrote:
 
+> Actualy I already fixed this in my patch for installing on
+> partitionless devices. Since there were no oppositions I'll commit it
 
+OK, go ahead.  I just realized that your patch is a subset of my patch,
+so it would be fair if you apply your part under your name.  Just please
+use a better description in the ChangeLog.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Regards,
+Pavel Roskin
 
 
