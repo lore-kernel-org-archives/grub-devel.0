@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUQMz-0000xt-2n
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 15:23:53 -0400
+	id 1MUQWc-0006Iy-FZ
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2009 15:33:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUQMx-0000x6-3V
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:23:51 -0400
+	id 1MUQWa-0006IW-OU
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:33:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUQMs-0000uq-1G
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:23:50 -0400
-Received: from [199.232.76.173] (port=41076 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUQMr-0000ul-Ry
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:23:45 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:56910)
+	id 1MUQWZ-0006IB-O7
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:33:48 -0400
+Received: from [199.232.76.173] (port=50178 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUQWZ-0006I6-Is
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:33:47 -0400
+Received: from fg-out-1718.google.com ([72.14.220.156]:30820)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MUQMr-0001AE-7x
-	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:23:45 -0400
-Received: from [85.180.4.132] (e180004132.adsl.alicedsl.de [85.180.4.132])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0MKuxg-1MUQMp2hXb-0008QW; Fri, 24 Jul 2009 21:23:43 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <hramrach@gmail.com>) id 1MUQWZ-0003O6-5f
+	for grub-devel@gnu.org; Fri, 24 Jul 2009 15:33:47 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so475598fgb.7
+	for <grub-devel@gnu.org>; Fri, 24 Jul 2009 12:33:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ytjnP3K0QZUbP8JqZoKT0pGBdn6dL95NZfAjOCTuWXc=;
+	b=DSkMiIrB9PNTWO3zXRuvMBCk6p/c2OTpkbnGkyhTZhJW4K7ZyND5QgECTukDS/Cd43
+	S1913tb8IBRVDti+9FeIv0+ACZPHl8/SglIOHJTOtAJDN01w4NpHc6NbrNfNK+DqQM4C
+	8HWyCqm6CeoPn4hDgM8U0/5BTcQ4aQuBKEqio=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	b=EEv0b16BaGaPUzzkQIKPv27RijCGp0K8PSl2Dih8cktRP2kpmSsu7QOt2jiOgzSXin
+	KHzhMqEIAamCmuOXHQGlLvAv0k1Mx1CDSelpcY5L0ikgmdtOpERL2Qll63X0zIpq0HKZ
+	7BdIarWXTR53D22m/0vL0HQQpXx7kx6HEnLzQ=
+MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.68.7 with SMTP id q7mr76584fga.3.1248464025358; Fri, 24 Jul 
+	2009 12:33:45 -0700 (PDT)
+Date: Fri, 24 Jul 2009 21:33:45 +0200
+X-Google-Sender-Auth: 9d1db26015a54f97
+Message-ID: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1248454704.3510.67.camel@fz.local>
-References: <1248454704.3510.67.camel@fz.local>
-Content-Type: multipart/mixed; boundary="=-hniyN8MF32SkgtmS6zNE"
-Date: Fri, 24 Jul 2009 21:24:31 +0200
-Message-Id: <1248463471.3510.77.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-X-Provags-ID: V01U2FsdGVkX1/hIUlE/+vWeFlmyu6+dp9lSQbOLLIfupP2XuC
-	BOWbceDQkrnKrC6ZXfBH/kY89MYVGaXPPmsGvWNbQML35csllE
-	fUMjkKuGkcSWD1kFzSwkw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Rotated menu on EFI?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,112 +55,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2009 19:23:51 -0000
+X-List-Received-Date: Fri, 24 Jul 2009 19:33:49 -0000
 
+Hello
 
---=-hniyN8MF32SkgtmS6zNE
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Is there some chance that the grub menu could be drawn rotated on
+graphical devices like the efi graphics interface?
 
-Am Freitag, den 24.07.2009, 18:58 +0200 schrieb Felix Zielcke:
-> 
-> 
-> With this [0] partition table grub-probe currently loops forever:
-> 
-> kern/disk.c:389: Reading `hd1'...
-> partmap/pc.c:142: partition 0: flag 0x0, type 0x5, start 0x0, len
-> 0x11177330
-> partmap/pc.c:142: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
-> partmap/pc.c:142: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
-> partmap/pc.c:142: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
-> kern/disk.c:389: Reading `hd1'...
-> partmap/pc.c:142: partition 0: flag 0x0, type 0x5, start 0x0, len
-> 0x11177330
-> partmap/pc.c:142: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
-> partmap/pc.c:142: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
-> partmap/pc.c:142: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
-> [...]
-> 
-> This patch fixes it, but probable there's a better fix.
-> 
-> 
-> [0]
-> http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=5;filename=corrupt-table.dat;att=1;bug=519223 
+Thanks
 
-Here's a new one after comments from Vladimir on IRC
-loop count is increased to 100'000 and partitions with a starting sector
-of 0 are ignored.
-
--- 
-Felix Zielcke
-
---=-hniyN8MF32SkgtmS6zNE
-Content-Disposition: attachment; filename="corrupted_partmap.diff.2"
-Content-Type: text/plain; name="corrupted_partmap.diff.2"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-07-24  Felix Zielcke  <fzielcke@z-51.de>
-
-	* partmap/pc.c (pc_partition_map_iterate): Don't loop forever
-	in case the partition table is corrupted.  Also ignore partitions
-	with a starting sector of 0.
-
-diff --git a/partmap/pc.c b/partmap/pc.c
-index 6f68ecf..ab58b3d 100644
---- a/partmap/pc.c
-+++ b/partmap/pc.c
-@@ -97,6 +97,7 @@ pc_partition_map_iterate (grub_disk_t disk,
-   struct grub_pc_partition_mbr mbr;
-   struct grub_pc_partition_disk_label label;
-   struct grub_disk raw;
-+  int loop;
- 
-   /* Enforce raw disk access.  */
-   raw = *disk;
-@@ -108,11 +109,13 @@ pc_partition_map_iterate (grub_disk_t disk,
-   p.data = &pcdata;
-   p.partmap = &grub_pc_partition_map;
- 
--  while (1)
-+  loop = 0;
-+  while (loop < 100000)
-     {
-       int i;
-       struct grub_pc_partition_entry *e;
- 
-+      loop++;
-       /* Read the MBR.  */
-       if (grub_disk_read (&raw, p.offset, 0, sizeof (mbr), &mbr))
- 	goto finish;
-@@ -143,7 +146,7 @@ pc_partition_map_iterate (grub_disk_t disk,
- 	    return grub_error (GRUB_ERR_BAD_PART_TABLE, "dummy mbr");
- 
- 	  /* If this partition is a normal one, call the hook.  */
--	  if (! grub_pc_partition_is_empty (e->type)
-+	  if (e->start != 0 && ! grub_pc_partition_is_empty (e->type)
- 	      && ! grub_pc_partition_is_extended (e->type))
- 	    {
- 	      pcdata.dos_part++;
-@@ -206,7 +209,7 @@ pc_partition_map_iterate (grub_disk_t disk,
- 	{
- 	  e = mbr.entries + i;
- 
--	  if (grub_pc_partition_is_extended (e->type))
-+	  if (e->start != 0 && grub_pc_partition_is_extended (e->type))
- 	    {
- 	      p.offset = pcdata.ext_offset + grub_le_to_cpu32 (e->start);
- 	      if (! pcdata.ext_offset)
-@@ -221,6 +224,8 @@ pc_partition_map_iterate (grub_disk_t disk,
- 	break;
-     }
- 
-+  if (loop == 100000)
-+    return grub_error (GRUB_ERR_BAD_PART_TABLE, "Corrupted partition table found.");
-  finish:
-   return grub_errno;
- }
-
---=-hniyN8MF32SkgtmS6zNE--
-
+Michal
 
 
