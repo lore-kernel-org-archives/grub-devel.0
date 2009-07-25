@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUnTK-0002Ud-LQ
-	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:58 -0400
+	id 1MUndS-0001Hx-O8
+	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 16:14:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUnTI-0002Tu-9c
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:56 -0400
+	id 1MUndP-0001CM-Ot
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:14:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUnTF-0002T4-CU
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:55 -0400
-Received: from [199.232.76.173] (port=51563 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUnTF-0002Sw-2z
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:53 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:48778)
+	id 1MUndL-00014E-64
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:14:23 -0400
+Received: from [199.232.76.173] (port=44706 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUndL-00014B-0F
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:14:19 -0400
+Received: from mail-bw0-f217.google.com ([209.85.218.217]:34742)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MUnTE-0003b1-GE
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:52 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so260833fgb.7
-	for <grub-devel@gnu.org>; Sat, 25 Jul 2009 13:03:50 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MUndK-0005VM-Nk
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:14:18 -0400
+Received: by bwz17 with SMTP id 17so1088753bwz.42
+	for <grub-devel@gnu.org>; Sat, 25 Jul 2009 13:14:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=Tz8/QBK/VNxlSyuFvzDop4IvARGM6cXAZbCZYcyuwe4=;
-	b=EBHOeF4wDE6UwLxDHH5FuXoEgwpZ61cO8QNaP1b+7kbfzOjmzPXw7R+d/WhT6baSWa
-	JUJjyylSDL3orLi4mUjeCbRK5EnfQ2m6OUJ2mf9VqwfwD1mq/nzt1JYFWtINore7xZPa
-	AGfbrek6J78gnt1UvXOJaHN+rIuOXto4CfEFk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=OeMbtTIn65VF/uGR6AaPJ8Nf/qoaqD3dWs1dcfjDZL8IlSUxG2t2WiQ6I0FwwADRdY
-	mevJ362fI7DgwZF/4ABSVPBpMYCu9AQWnLmnhM/bXhi7R40KxqozPMzHZq3Udv/jwfFo
-	LS9XDHxiRAXEuj6YhEk3CTB5iAVmzLEzzK490=
+	bh=Mq6ZfqXTFiDBNe+yfbM3XYgFJItlzgw5qmusjEV3WTk=;
+	b=GGdcOxqfcKxU66sculIs+G6QbDhL29DL+pC01NQ7SLCN1opNk1/5LGarCt/Z6kuQBy
+	bVEt/DhgcZg2V9k40oYk0fzqZvd8MU34T+f6e7/MRp3uWedk7ABFDzOjiWBUzPolpSnU
+	b3fsW+/fpq/FqfZXIV5ZCg3PxQWjGy/BYrV0M=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=o2X1O3uFRy60agmN2k7f79TjU5sqT1/0+QAgAM0p+7Lh1IIYiLWfOuOto8Js8vJbfx
+	WOAx41JksTJ5yOorOtSaACu2DeTpEgCXaPixVr2eg6VBev6EFdVFXHHFiaNId6gMWHxj
+	LC468KZfvuGuAjfSmhb9WCEWwLkF1lc3YzVWQ=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.83.17 with SMTP id g17mr916727fgb.25.1248552230833; Sat, 25 
-	Jul 2009 13:03:50 -0700 (PDT)
-In-Reply-To: <20090725164216.GO12326@thorin>
+Received: by 10.204.54.4 with SMTP id o4mr1192085bkg.208.1248552856272; Sat, 
+	25 Jul 2009 13:14:16 -0700 (PDT)
+In-Reply-To: <a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
 References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
 	<20090725164216.GO12326@thorin>
-Date: Sat, 25 Jul 2009 22:03:50 +0200
-X-Google-Sender-Auth: d7d3c537834bf822
-Message-ID: <a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	<a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
+Date: Sat, 25 Jul 2009 22:14:16 +0200
+Message-ID: <d7ead6de0907251314o6044adafj99a886c18b07d5d7@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Rotated menu on EFI?
 X-BeenThere: grub-devel@gnu.org
@@ -59,25 +57,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jul 2009 20:03:56 -0000
+X-List-Received-Date: Sat, 25 Jul 2009 20:14:24 -0000
 
-2009/7/25 Robert Millan <rmh@aybabtu.com>:
-> On Fri, Jul 24, 2009 at 09:33:45PM +0200, Michal Suchanek wrote:
->> Hello
->>
->> Is there some chance that the grub menu could be drawn rotated on
->> graphical devices like the efi graphics interface?
 >
-> I'm not sure what you mean by rotation. =C2=A0You mean that arrow keys
-> navigate back to the top when pressing "down" in the bottom?
+>
+> No, I mean that the arrow keys work normally but the menu is drawn
+> rotated to match the screen orientation.
+This would require
+(a) video support for EFI. This is simple to implement once
+framebuffer split is in
+(b) rotation support in gfxterm. Patches are welcome
+>
+> Thanks
+>
+> Michal
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
 
-No, I mean that the arrow keys work normally but the menu is drawn
-rotated to match the screen orientation.
 
-Thanks
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Michal
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
