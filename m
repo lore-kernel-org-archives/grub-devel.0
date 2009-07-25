@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUjzw-0004zj-8j
-	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:24 -0400
+	id 1MUk0V-0005BG-Fb
+	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUjzu-0004zb-WC
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:23 -0400
+	id 1MUk0T-0005Aq-A4
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUjzq-0004zE-Jh
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:22 -0400
-Received: from [199.232.76.173] (port=37525 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUjzq-0004zB-FA
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:18 -0400
-Received: from aybabtu.com ([69.60.117.155]:40978)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MUjzq-0003MF-37
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:18 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MUitm-00028h-GC
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 17:10:58 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MUjzn-0003Gq-BP
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 18:21:15 +0200
-Date: Sat, 25 Jul 2009 18:21:15 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MUk0O-00059b-5a
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:56 -0400
+Received: from [199.232.76.173] (port=37536 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUk0O-00059W-2a
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:52 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:60490)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MUk0N-0003SR-HW
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:51 -0400
+Received: from [85.180.46.60] (e180046060.adsl.alicedsl.de [85.180.46.60])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MUk0M0Ea2-0009ef; Sat, 25 Jul 2009 18:21:50 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090725162115.GG12326@thorin>
-References: <4F38CAFF-C240-46FC-84BA-D3B96872B3E3@gmail.com>
-	<1248388931.2661.155.camel@mj>
-	<C7A50D1B-F2D2-4459-AC43-F892EA7A0BE3@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <C7A50D1B-F2D2-4459-AC43-F892EA7A0BE3@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [PATCH 2/2] Alias cls as clear
+In-Reply-To: <20090725160419.GA12326@thorin>
+References: <20090208134953.00aef328@gibibit.com>
+	<20090209141116.GD4394@thorin> <20090209082425.3d5ff676@gibibit.com>
+	<1244716115.3552.0.camel@fz.local>
+	<d7ead6de0906111431w18074b9fg682bc2e62d6fdd38@mail.gmail.com>
+	<1248470279.3510.80.camel@fz.local>  <20090725160419.GA12326@thorin>
+Content-Type: text/plain
+Date: Sat, 25 Jul 2009 18:22:38 +0200
+Message-Id: <1248538958.3667.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+QbnZJlgWW4xEsWAz09vA3ipIo0JaHWs0d1+u
+	IUD7bzXr9sfKU+4cDPTkDeCPnKGNCkxcbUzVq5qnEjdwqolzhA
+	khNkAEVkBm2k/g3W0/eZQ4m7oL2vPta
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,40 +49,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jul 2009 16:21:23 -0000
+X-List-Received-Date: Sat, 25 Jul 2009 16:21:57 -0000
 
-On Thu, Jul 23, 2009 at 04:05:00PM -0700, Joe Auricchio wrote:
->
-> On 23 Jul, 2009, at 15:42 , Pavel Roskin wrote:
->> On Wed, 2009-07-22 at 22:08 -0700, Joe Auricchio wrote:
->>> * commands/minicmd.c: Add clear as alias for cls.
->>>
->>> My background is in Unix, so 'clear' comes much more naturally to my
->>> fingers than 'cls'. But it's bad to clutter grub with too many  
->>> commands.
->>> So I leave this to the maintainers: do we add both commands, only  
->>> one,
->>> or
->>> neither?
->>
->> Let's have "clear" only, as it's more clear :-)
->>
->> Please include the ChangeLog entry.
->
->
-> How's this?
+Am Samstag, den 25.07.2009, 18:04 +0200 schrieb Robert Millan:
+> On Fri, Jul 24, 2009 at 11:17:59PM +0200, Felix Zielcke wrote:
+> > 
+> > So if there still won't come up objections against this, then I'll do
+> > the change, then at least an Ubuntu bug report can be closed.
+> 
+> I think it's fine, but is this an upstream change or a debian change?  IIRC
+> the default font selection is in grub-mkconfig.
+> 
 
-The ChangeLog entry is incomplete.  It should be e.g.:
-
-	* commands/minicmd.c (grub_mini_cmd_clear): New function.
-
-etc.  See other entries as an example.
+Upstream. There you changed the default from unicode.pff to ascii.pff.
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
