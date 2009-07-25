@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUjuY-00034J-Nf
-	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 12:15:50 -0400
+	id 1MUjzw-0004zj-8j
+	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUjuV-000338-Sp
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:15:47 -0400
+	id 1MUjzu-0004zb-WC
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUjuQ-00032b-Kh
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:15:46 -0400
-Received: from [199.232.76.173] (port=45769 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUjuQ-00032Y-Fk
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:15:42 -0400
-Received: from aybabtu.com ([69.60.117.155]:56013)
+	id 1MUjzq-0004zE-Jh
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:22 -0400
+Received: from [199.232.76.173] (port=37525 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUjzq-0004zB-FA
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:18 -0400
+Received: from aybabtu.com ([69.60.117.155]:40978)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MUjuQ-0002Z3-6O
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:15:42 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MUjzq-0003MF-37
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 12:21:18 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MUioM-00028L-Vb
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 17:05:23 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MUitm-00028h-GC
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 17:10:58 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MUjuN-0003F9-Op
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 18:15:39 +0200
-Date: Sat, 25 Jul 2009 18:15:39 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MUjzn-0003Gq-BP
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 18:21:15 +0200
+Date: Sat, 25 Jul 2009 18:21:15 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090725161539.GF12326@thorin>
+Message-ID: <20090725162115.GG12326@thorin>
 References: <4F38CAFF-C240-46FC-84BA-D3B96872B3E3@gmail.com>
 	<1248388931.2661.155.camel@mj>
+	<C7A50D1B-F2D2-4459-AC43-F892EA7A0BE3@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1248388931.2661.155.camel@mj>
+In-Reply-To: <C7A50D1B-F2D2-4459-AC43-F892EA7A0BE3@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -50,22 +51,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jul 2009 16:15:48 -0000
+X-List-Received-Date: Sat, 25 Jul 2009 16:21:23 -0000
 
-On Thu, Jul 23, 2009 at 06:42:11PM -0400, Pavel Roskin wrote:
-> On Wed, 2009-07-22 at 22:08 -0700, Joe Auricchio wrote:
-> > * commands/minicmd.c: Add clear as alias for cls.
-> > 
-> > My background is in Unix, so 'clear' comes much more naturally to my
-> > fingers than 'cls'. But it's bad to clutter grub with too many commands.
-> > So I leave this to the maintainers: do we add both commands, only one,  
-> > or
-> > neither?
-> 
-> Let's have "clear" only, as it's more clear :-)
+On Thu, Jul 23, 2009 at 04:05:00PM -0700, Joe Auricchio wrote:
+>
+> On 23 Jul, 2009, at 15:42 , Pavel Roskin wrote:
+>> On Wed, 2009-07-22 at 22:08 -0700, Joe Auricchio wrote:
+>>> * commands/minicmd.c: Add clear as alias for cls.
+>>>
+>>> My background is in Unix, so 'clear' comes much more naturally to my
+>>> fingers than 'cls'. But it's bad to clutter grub with too many  
+>>> commands.
+>>> So I leave this to the maintainers: do we add both commands, only  
+>>> one,
+>>> or
+>>> neither?
+>>
+>> Let's have "clear" only, as it's more clear :-)
+>>
+>> Please include the ChangeLog entry.
+>
+>
+> How's this?
 
-Yes.  And GNU systems are our main target, so consistency with them is
-usually preferrable.
+The ChangeLog entry is incomplete.  It should be e.g.:
+
+	* commands/minicmd.c (grub_mini_cmd_clear): New function.
+
+etc.  See other entries as an example.
 
 -- 
 Robert Millan
