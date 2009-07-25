@@ -1,56 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUmzg-00053f-1A
-	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 15:33:20 -0400
+	id 1MUnTK-0002Ud-LQ
+	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUmze-00053G-7m
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 15:33:18 -0400
+	id 1MUnTI-0002Tu-9c
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUmzY-0004wA-7N
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 15:33:16 -0400
-Received: from [199.232.76.173] (port=44366 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUmzY-0004w2-3l
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 15:33:12 -0400
-Received: from rv-out-0708.google.com ([209.85.198.248]:49376)
+	id 1MUnTF-0002T4-CU
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:55 -0400
+Received: from [199.232.76.173] (port=51563 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUnTF-0002Sw-2z
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:53 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:48778)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MUmzX-0007PG-Oi
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 15:33:11 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so963668rvb.6
-	for <grub-devel@gnu.org>; Sat, 25 Jul 2009 12:33:10 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MUnTE-0003b1-GE
+	for grub-devel@gnu.org; Sat, 25 Jul 2009 16:03:52 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so260833fgb.7
+	for <grub-devel@gnu.org>; Sat, 25 Jul 2009 13:03:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=KPYpjeXjt55lgBruEuaP+1P+b0SsGyQKmIFQlHaSRyk=;
-	b=yGgPltrh8/lQk9aJqZ+XXr0m3kh783P1Mnkh6LmAgPhK2Si3zpOlIJDpx/oxDHu3yv
-	50yYMUHRc/S6wAHs4r50C1Ibp3WNoewQH6LpkTgv4yirxDCvR3jLEqiluHHcWIKsU+a9
-	J/JegD4J4tdRgAyLuoCwfQAktD5tdHDQvhLqU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=QCO5liN7QfuZc62fRUzdCLKo4tDZxMz9K1OiQz+F4uQRcQTUyGavPVY/zr9CEtMEAL
-	+bSKP2ecuO8WkfGnCQIU5BtgMluXG0qa+jmjpvyaWTDu+LYGuJUZ+aCp5ZMTgveL/VBL
-	TiqTe6IgL0rcS2NqgAY57pF71fOffdQVxQ+1E=
+	bh=Tz8/QBK/VNxlSyuFvzDop4IvARGM6cXAZbCZYcyuwe4=;
+	b=EBHOeF4wDE6UwLxDHH5FuXoEgwpZ61cO8QNaP1b+7kbfzOjmzPXw7R+d/WhT6baSWa
+	JUJjyylSDL3orLi4mUjeCbRK5EnfQ2m6OUJ2mf9VqwfwD1mq/nzt1JYFWtINore7xZPa
+	AGfbrek6J78gnt1UvXOJaHN+rIuOXto4CfEFk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=OeMbtTIn65VF/uGR6AaPJ8Nf/qoaqD3dWs1dcfjDZL8IlSUxG2t2WiQ6I0FwwADRdY
+	mevJ362fI7DgwZF/4ABSVPBpMYCu9AQWnLmnhM/bXhi7R40KxqozPMzHZq3Udv/jwfFo
+	LS9XDHxiRAXEuj6YhEk3CTB5iAVmzLEzzK490=
 MIME-Version: 1.0
-Received: by 10.140.178.8 with SMTP id a8mr2976866rvf.161.1248550390421; Sat, 
-	25 Jul 2009 12:33:10 -0700 (PDT)
-In-Reply-To: <ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
-References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
-	<4A627C5A.5070700@isaac.cedarswampstudios.org>
-	<ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
-	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
-	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
-	<1248263254.10302.11.camel@accesodirecto.casa>
-	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
-	<1248270128.10302.14.camel@accesodirecto.casa>
-	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
-Date: Sun, 26 Jul 2009 03:33:10 +0800
-Message-ID: <ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.83.17 with SMTP id g17mr916727fgb.25.1248552230833; Sat, 25 
+	Jul 2009 13:03:50 -0700 (PDT)
+In-Reply-To: <20090725164216.GO12326@thorin>
+References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
+	<20090725164216.GO12326@thorin>
+Date: Sat, 25 Jul 2009 22:03:50 +0200
+X-Google-Sender-Auth: d7d3c537834bf822
+Message-ID: <a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New object format
+Subject: Re: Rotated menu on EFI?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,21 +59,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jul 2009 19:33:18 -0000
+X-List-Received-Date: Sat, 25 Jul 2009 20:03:56 -0000
 
-Hi,
+2009/7/25 Robert Millan <rmh@aybabtu.com>:
+> On Fri, Jul 24, 2009 at 09:33:45PM +0200, Michal Suchanek wrote:
+>> Hello
+>>
+>> Is there some chance that the grub menu could be drawn rotated on
+>> graphical devices like the efi graphics interface?
+>
+> I'm not sure what you mean by rotation. =C2=A0You mean that arrow keys
+> navigate back to the top when pressing "down" in the bottom?
+>
 
-Update:
 
-New tool grub-mkrawimage, used to generate img file from object files
-directly, no need for ld and objcopy anymore. It inject the
-grub_bss_start and grub_bss_end symbol, so no need to check for them
-in configure.ac.
+No, I mean that the arrow keys work normally but the menu is drawn
+rotated to match the screen orientation.
 
-Remove the memcpy alias in kern/misc.c, instead, it map memcpy to
-grub_memmove when generating the module file.
+Thanks
 
--- 
-Bean
+Michal
 
 
