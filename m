@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUzmG-0007BP-Lx
-	for mharc-grub-devel@gnu.org; Sun, 26 Jul 2009 05:12:20 -0400
+	id 1MV0Jk-0004E5-Uh
+	for mharc-grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUzmF-0007AT-Dh
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:12:19 -0400
+	id 1MV0Jh-0004B5-QS
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUzmA-00075S-4K
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:12:18 -0400
-Received: from [199.232.76.173] (port=54924 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUzm9-00075H-V7
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:12:14 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:53267)
+	id 1MV0Jc-00047T-Cu
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:52 -0400
+Received: from [199.232.76.173] (port=59844 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MV0Jb-00047Q-VS
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:48 -0400
+Received: from mail-yx0-f172.google.com ([209.85.210.172]:50422)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MUzm9-0000bE-B1
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:12:13 -0400
-Received: from [85.180.49.97] (e180049097.adsl.alicedsl.de [85.180.49.97])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MUzm81298-0008Yp; Sun, 26 Jul 2009 11:12:12 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1248470279.3510.80.camel@fz.local>
-References: <20090208134953.00aef328@gibibit.com>
-	<20090209141116.GD4394@thorin> <20090209082425.3d5ff676@gibibit.com>
-	<1244716115.3552.0.camel@fz.local>
-	<d7ead6de0906111431w18074b9fg682bc2e62d6fdd38@mail.gmail.com>
-	<1248470279.3510.80.camel@fz.local>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sun, 26 Jul 2009 11:13:01 +0200
-Message-Id: <1248599581.25072.7.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/06c+fXKWOU90RZqbfy4WxBrfIX4E/T7abDP0
-	tsP62o/bUkSzQAJmyPbd6jdwUY5C6qiz93nQ8nGe8zP/19zP4g
-	WBX8skXONYxe3jeI6MfmA==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Faster text rendering by optimizing font glyph lookup
+	(envelope-from <kevmitch@gmail.com>) id 1MV0Jb-0005LA-Ep
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:47 -0400
+Received: by yxe2 with SMTP id 2so4797270yxe.14
+	for <grub-devel@gnu.org>; Sun, 26 Jul 2009 02:46:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=P0nEr1vmVcgNC1IcoC7ecZIesA0mnB7q2qiNlgw9de8=;
+	b=KNztPwewBugH6G2YaXeR/XeKRVCfdhz8CqBDm4jdR7tSt0jJwvGfd+4WwcWkbAY61i
+	dH+OLBFxx2NYtprrSWXKg0S+0wOle/pZSqXW3gJwywohcVGcKLfCo0IhMk29gMvKT33p
+	6QJnH7dngqPnj67VJ2nnDS0ajU4sEQ6GoAAug=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=dY74XpNWhs5+ugOQccOaNWUZvFf6D0zla0cRlecaUBktIFX4QyGy9LxDI2hdJjKEsD
+	ejH/3Y6YwmLaCWRG/o3IENokvioTI/fWyp+Z31DBIy3q4yCYfJPhe3xTqZU5qiF2amtF
+	qJSWQjklszD385zFNZ0FLcS9n6zeCeAkgBhpQ=
+MIME-Version: 1.0
+Received: by 10.231.14.4 with SMTP id e4mr1704235iba.33.1248601606065; Sun, 26 
+	Jul 2009 02:46:46 -0700 (PDT)
+Date: Sun, 26 Jul 2009 02:46:46 -0700
+Message-ID: <1ecf80920907260246n2f7c06b9m747357d25031db12@mail.gmail.com>
+From: Kevin Mitchell <kevmitch@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: update-grub and grub-probe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,127 +52,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Jul 2009 09:12:19 -0000
+X-List-Received-Date: Sun, 26 Jul 2009 09:46:54 -0000
 
-Am Freitag, den 24.07.2009, 23:17 +0200 schrieb Felix Zielcke:
-> Am Donnerstag, den 11.06.2009, 23:31 +0200 schrieb Vladimir 'phcoder'
-> Serbinenko:
-> > On Thu, Jun 11, 2009 at 12:28 PM, Felix Zielcke<fzielcke@z-51.de> wrote=
-:
-> > > Am Montag, den 09.02.2009, 08:24 -0800 schrieb Colin D Bennett:
-> > >> On Mon, 9 Feb 2009 15:11:16 +0100
-> > >> Robert Millan <rmh@aybabtu.com> wrote:
-> > >>
-> > >> > On Sun, Feb 08, 2009 at 01:49:53PM -0800, Colin D Bennett wrote:
-> > >> > > This patch greatly=E2=80=94*tremendously*, even, if higher-numbe=
-red Unicode
-> > >> > > characters are used=E2=80=94speeds up retrieving a glyph for a p=
-articular
-> > >> > > Unicode character.  This makes text rendering in general much fa=
-ster.
-> > >> > >
-> > >> > > My text benchmark shows the new text rendering speed is somewher=
-e from
-> > >> > > 2.6x to 31x of the previous speed.  Basically, PFF2 font files a=
-re now
-> > >> > > required to have the character index ordered in ascending order =
-of code
-> > >> > > point.
-> > >> > >
-> > >> > > Fonts created by 'grub-mkfont' already satisfy this requirement.=
-  Fonts
-> > >> > > created by my old Java 'fonttool' do not, and cannot be used any=
- longer.
-> > >> > >
-> > >> > > The font loader verifies that fonts fulfill the character orderi=
-ng
-> > >> > > requirement, refusing to load invalid fonts, but the primary cha=
-nge is
-> > >> > > in the 'find_glyph()' function, which now uses a binary search r=
-ather
-> > >> > > than a linear search to find the glyph.
-> > >> >
-> > >> > Very nice!
-> > >> >
-> > >> > With this patch, how does retrieving glyphs from the complete unic=
-ode font
-> > >> > compare to retrieving glyphs (without the patch) from the ascii as=
-cii one?
-> > >>
-> > >> Here is the result of my benchmark with two kinds of text:
-> > >> (1) 104 characters of ASCII English text, and
-> > >> (2) 104 Unicode characters randomly selected from the characters in
-> > >>     unifont, uniformly distributed over all 61050 characters in the
-> > >>     font.
-> > >>
-> > >> Also, I ran the tests with both the 'ascii.pf2' and 'unicode.pf2' fo=
-nt
-> > >> files generated by GRUB's Makefile.  Here are the results:
-> > >>
-> > >> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''=
-''
-> > >> 9 February 2009 videotest bench, text rendering
-> > >> benchmark 640x480 resolution
-> > >>                               ASCII Text  Unicode Text
-> > >> Algorithm       Unifont used   (Chars/s)   (Chars/s)
-> > >> --------------- ------------- ----------  ------------
-> > >> Linear search   ASCII Font      255113       12098 [1]
-> > >> Linear search   Unicode Font    250874       23068 [2]
-> > >> Binary search   ASCII Font      255746       96231 [1]
-> > >> Binary search   Unicode Font    255113      194741 [2]
-> > >>
-> > >> [1] Note that using the ASCII font for Unicode text results in a
-> > >>     performance hit because the grub_font_draw_string() function wil=
-l
-> > >>     use font fallback to search for the missing glyphs in another
-> > >>     font.  I had other fonts loaded while running the benchmark, so
-> > >>     GRUB had to scan them for the missing characters.
-> > >>
-> > >> [2] These numbers, for full Unicode text with the full unifont, show
-> > >>     the improvement in worst-case performance when using the binary
-> > >>     search versus linear search.
-> > >> ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''=
-''
-> > >>
-> > >> Note that most of the time is now spent actually rendering the bitma=
-ps
-> > >> on screen (instead of retrieving glyphs from the font), which actual=
-ly
-> > >> takes longer for the Unicode text because many of the glyphs are wid=
-er
-> > >> than the English ASCII characters.
-> > >>
-> > >> (BTW, is there any way to run GRUB in a profiler?  I'd like to know
-> > >> where the graphics performance bottlenecks are.)
-> > >>
-> > >> > Can we make unicode font the default now?
-> > >>
-> > >> I think so.  Using the full Unicode font does not seem to have a
-> > >> significant effect on rendering speed now.  I will commit the patch =
-if
-> > >> it looks OK to you.
-> > >>
-> > >
-> > > Now that Vladimir finally commited this, should we make it now the
-> > > default or not?
-> > I think we can make unicode fonts default now. Don't get too
-> > overexcited though: we still lack ligatures. I don't know if composing
-> > accents work and no bidi.But this subset is already enough to support
-> > all European languages, Chinese, Korean and Japanese as long
-> > characters are precomposed
->=20
-> So if there still won't come up objections against this, then I'll do
-> the change, then at least an Ubuntu bug report can be closed.
->=20
-Ah just read now the comment in grub-mkconfig_lib.in, which complains
-about loading speed not rendering.
-In qemu there's a very small delay in loading unicode.pf2
-ascii.pf2 loads instantly.
-But I think that's acceptable or not?
+I have found the update-grub process to be excruciatingly slow on at
+least two SATA systems. On my older system with a VIA
+VT82C586A/B/VT82C686/A/B/VT823x/A/C PIPC Bus Master IDE, controller
+things seem to work quite nicely.
 
---=20
-Felix Zielcke
-Proud Debian Maintainer
+One of the SATA systems is a Thinkpad T60 laptop with a 82801GBM/GHM
+(ICH7 Family) SATA AHCI Controller, the other is a server with a 3ware
+8506-4LP 4 port RAID controller runing raid10 so you could say that
+the problem spans a decent spectrum. Other than the IDE/SATA
+distinction between the working/not working as nicely cases, the two
+SATA systems are using XFS file systems wheras the IDE system is using
+Reiser. There is a Debian bug #508834
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=508834 in which I and
+at least one other user have experienced this problem. To sumarize,
+the problematic area seems to be at util/grub-probe.c:368
+grub_init_all ()
 
+Without understanding what exactly this problem is, or how to solve it
+on a fundamental level, it does seem kind of silly that grub-probe
+gets called so many times during the update-grub process. Each time it
+is called it must go through the grub_init_all () again which even in
+the best of circumstances can't be that efficient. One obvious problem
+seems to be that grub-probe can only process one query at a time. As a
+result there are several places in the update-grub code path where
+grub-probe is called in rapid succession to obtain different pieces of
+information about the same device.
+
+The less trivial problem is there are a lot of circumstances in which
+grub-probe is called to get the same information about the same device
+more than once in an update-grub run. The problem is that in most
+cases this is being done because in general, these could in fact be
+different devices based on your configuration. There would therefore
+need to be some kind of caching mechanism to store information already
+gathered and then some way of determining if a given grub-probe target
+had already been probed.
+
+I was thinking of trying to see if I couldn't improve the efficiency
+of the update-grub process, but I wanted to hear from the pros if
+there are any caveats or deliberate design decisions that have been
+made in this area.
+
+Kevin
 
 
