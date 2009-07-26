@@ -1,54 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MUqlV-0002n7-7U
-	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2009 19:34:57 -0400
+	id 1MUxXd-00088q-Oh
+	for mharc-grub-devel@gnu.org; Sun, 26 Jul 2009 02:49:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MUqlT-0002mE-AX
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 19:34:55 -0400
+	id 1MUxXb-00088h-S4
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 02:49:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MUqlQ-0002lt-UA
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 19:34:54 -0400
-Received: from [199.232.76.173] (port=49462 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MUqlQ-0002lq-Oq
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 19:34:52 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:34286)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MUqlQ-00051O-A7
-	for grub-devel@gnu.org; Sat, 25 Jul 2009 19:34:52 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so594740fgb.7
-	for <grub-devel@gnu.org>; Sat, 25 Jul 2009 16:34:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=HDSlZNN9tH2iv1naYhV70eACbM+6fMDX+VagOXRL7ZM=;
-	b=KPWaCqTx4Nrc9r8DFuCbI8SZekcRwauqUJVLwP040kESTW3hLHa6eYEpfHsJwinkrm
-	CxTjPslb7On7tX2TBn2R2VG6ghNAd1SdKcb9o2YQC4p+Eqe1nRggyFx5O8/PW1SeDO1Y
-	5ipFAieZgHCm0jn6ddeAz0KtRadW3F0rtrpQw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=ljmA5v6rr8JacDs+BnouHWO6hmv4qBV7bX/37apC3AN9cmYwzs3cfTmEh419XAT0fC
-	5/ol6A0AdlBZU63t31rUe8Xl7mUsLJcF0FyJvsEqYLM87LWSxgo1eQGW/UZDqgud4TcT
-	XKGhkj/dGHCbZe5iCfIttrmjwUx93RfpVAO0c=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.51.12 with SMTP id y12mr1145022fgy.9.1248564891160; Sat, 25 
-	Jul 2009 16:34:51 -0700 (PDT)
-In-Reply-To: <d7ead6de0907251314o6044adafj99a886c18b07d5d7@mail.gmail.com>
-References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
-	<20090725164216.GO12326@thorin>
-	<a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
-	<d7ead6de0907251314o6044adafj99a886c18b07d5d7@mail.gmail.com>
-Date: Sun, 26 Jul 2009 01:34:51 +0200
-X-Google-Sender-Auth: 81cbee74c015046e
-Message-ID: <a5d587fb0907251634w6c9c0dbfk42f86ea4ed01ee43@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1MUxXW-00083H-Hn
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 02:49:02 -0400
+Received: from [199.232.76.173] (port=41561 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MUxXW-00082t-AX
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 02:48:58 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:60661)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MUxXV-0007sQ-OC
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 02:48:57 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MUxXU-0007tS-Bw
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 02:48:56 -0400
+Received: from [85.180.49.97] (e180049097.adsl.alicedsl.de [85.180.49.97])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1MUxXS1qYE-000Yfp; Sun, 26 Jul 2009 08:48:54 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <d7ead6de0907251620r485d4ecbj7e9208651a1ab7e1@mail.gmail.com>
+References: <1248454704.3510.67.camel@fz.local>
+	<1248463471.3510.77.camel@fz.local> <20090725163636.GL12326@thorin>
+	<d7ead6de0907250956j10e12acbl90c868c443bd6496@mail.gmail.com>
+	<1248559576.11389.33.camel@mj>
+	<d7ead6de0907251535v34e50f39w60149f89e3d1776b@mail.gmail.com>
+	<d7ead6de0907251558ib6cce10x15111b9baac25a95@mail.gmail.com>
+	<d7ead6de0907251620r485d4ecbj7e9208651a1ab7e1@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 26 Jul 2009 08:49:43 +0200
+Message-Id: <1248590983.3661.2.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Rotated menu on EFI?
+X-Provags-ID: V01U2FsdGVkX1/cMVSZoIuTCt/Lhnvqr+HiRXVIYrBgGoF0TYj
+	jqv/cHQIY3YDGUey073BexnCOA7plxxDhb+quB/fzlK7/fAjn+
+	qkfJXsPWE0K9ekWi+M/28Nau1mX16IC
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,45 +57,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jul 2009 23:34:55 -0000
+X-List-Received-Date: Sun, 26 Jul 2009 06:49:04 -0000
 
-2009/7/25 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->>
->>
->> No, I mean that the arrow keys work normally but the menu is drawn
->> rotated to match the screen orientation.
-> This would require
-> (a) video support for EFI. This is simple to implement once
-> framebuffer split is in
-> (b) rotation support in gfxterm. Patches are welcome
+Am Sonntag, den 26.07.2009, 01:20 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> On Sun, Jul 26, 2009 at 12:58 AM, Vladimir 'phcoder'
+> Serbinenko<phcoder@gmail.com> wrote:
+> > On Sun, Jul 26, 2009 at 12:35 AM, Vladimir 'phcoder'
+> > Serbinenko<phcoder@gmail.com> wrote:
+> >>> Links backwards between extended partition entries are more likely
+> to be
+> >>> due to data corruption than due to buggy partitoning tools.  OK,
+> if you
+> >>> want, let's support up to 10 backward links.  That's more than
+> enough.
+> >> I remembered a compact algorithm for detecting loops of such kind I
+> >> will implement it and submit a patch and we'll see how really
+> compact
+> >> it is
+> > Here it is. Strange that I haven't remembered this algorithm before.
+> > Can someone test this patch?
+> Small optimisation 
 
-I was able to run gfxterm in qemu.
+This works with the partition table of the initial bug report:
 
-Looking at the VideoSubsystem I wonder at what level the rotation
-should be implemented. It could probably be done in gfxterm and
-blit_glyph only which would be quite simple.
+/home/fz/grub/grub2-1.96+20090725/kern/partition.c:106: Detecting pc_partition_map...
+/home/fz/grub/grub2-1.96+20090725/kern/disk.c:389: Reading `hd1'...
+/home/fz/grub/grub2-1.96+20090725/partmap/pc.c:153: partition 0: flag 0x0, type 0x5, start 0x0, len 0x11177330
+/home/fz/grub/grub2-1.96+20090725/partmap/pc.c:153: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
+/home/fz/grub/grub2-1.96+20090725/partmap/pc.c:153: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
+/home/fz/grub/grub2-1.96+20090725/partmap/pc.c:153: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
+/home/fz/grub/grub2-1.96+20090725/kern/disk.c:389: Reading `hd1'...
+/home/fz/grub/grub2-1.96+20090725/kern/partition.c:112: pc_partition_map detection failed.
+/home/fz/grub/grub2-1.96+20090725/kern/disk.c:333: Closing `hd1'.
 
-True video rotation would be somewhat harder but transparent to other
-users of the video subsystem. Most functions could just go through a
-simple remapping of coordinates except for the bitmap storing and
-blitting functions. Rotated blitting is obviously somewhat harder and
-slower (unless done by real video hardware) and rotating the stored
-bitmaps is not very nice either.
 
-I found two problems while trying to get gfxterm running.
 
-The first one is with grub_mkrescue: it seems to ignore --modules=
-option. I specified --modules=gfxterm but gfxterm still has to be
-loaded in the grub.cfg. Another problem with this option is that the
-format is unspecified. Are the modules separated by commas, spaces, or
-other separators?
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
-The other problem is graphics initialization. Unless I run "vbetest"
-before "terminal_output gfxterm" gfxterm says "no suitable videomode
-found".
-
-Thanks
-
-Michal
 
 
