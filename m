@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MV0Jk-0004E5-Uh
-	for mharc-grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:57 -0400
+	id 1MV3Ef-0006ik-Nn
+	for mharc-grub-devel@gnu.org; Sun, 26 Jul 2009 08:53:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MV0Jh-0004B5-QS
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:53 -0400
+	id 1MV3Ee-0006id-6U
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 08:53:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MV0Jc-00047T-Cu
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:52 -0400
-Received: from [199.232.76.173] (port=59844 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MV0Jb-00047Q-VS
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:48 -0400
-Received: from mail-yx0-f172.google.com ([209.85.210.172]:50422)
+	id 1MV3EZ-0006gZ-H7
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 08:53:51 -0400
+Received: from [199.232.76.173] (port=33630 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MV3EZ-0006gN-EE
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 08:53:47 -0400
+Received: from mail-bw0-f217.google.com ([209.85.218.217]:52100)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kevmitch@gmail.com>) id 1MV0Jb-0005LA-Ep
-	for grub-devel@gnu.org; Sun, 26 Jul 2009 05:46:47 -0400
-Received: by yxe2 with SMTP id 2so4797270yxe.14
-	for <grub-devel@gnu.org>; Sun, 26 Jul 2009 02:46:46 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MV3EY-0007TU-Ub
+	for grub-devel@gnu.org; Sun, 26 Jul 2009 08:53:47 -0400
+Received: by bwz17 with SMTP id 17so1356834bwz.42
+	for <grub-devel@gnu.org>; Sun, 26 Jul 2009 05:53:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=P0nEr1vmVcgNC1IcoC7ecZIesA0mnB7q2qiNlgw9de8=;
-	b=KNztPwewBugH6G2YaXeR/XeKRVCfdhz8CqBDm4jdR7tSt0jJwvGfd+4WwcWkbAY61i
-	dH+OLBFxx2NYtprrSWXKg0S+0wOle/pZSqXW3gJwywohcVGcKLfCo0IhMk29gMvKT33p
-	6QJnH7dngqPnj67VJ2nnDS0ajU4sEQ6GoAAug=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=dY74XpNWhs5+ugOQccOaNWUZvFf6D0zla0cRlecaUBktIFX4QyGy9LxDI2hdJjKEsD
-	ejH/3Y6YwmLaCWRG/o3IENokvioTI/fWyp+Z31DBIy3q4yCYfJPhe3xTqZU5qiF2amtF
-	qJSWQjklszD385zFNZ0FLcS9n6zeCeAkgBhpQ=
+	bh=ck9Jq4AiMdBwZg06o0w10RRF+LnkI+M5pYmNbFWb7sM=;
+	b=PZ/WRw1dRWY6dN8vVC4rKjOimMeinmR7z0RT1SpCdVZWFBViIENktieDgfDtSGorpd
+	9H67wg+fUuJ47X1c4jEyljIA9wl9YOnX6RYWeSTlwV9IzidMBN+1gleRPYjYIHGrKNot
+	dmgI50lfN7w4MJXe/ZdUUXun2Nwyv0k5ZoiLg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=n6KokNxo3Ugls0llYdazNt9lfiSngMZkR59Hv6+eqOy8a072ShjwhfqY0EnCixaTU3
+	1iBrEQsokZ+4TSqXBbUCDIFDV8GtW0GZGUlWIMN5IXsIY/Gy8+WhbVOgXSM+/N2dlgFX
+	qxXy1rU5Um10FzX+1xgR9rElL27SpHVYaYZYQ=
 MIME-Version: 1.0
-Received: by 10.231.14.4 with SMTP id e4mr1704235iba.33.1248601606065; Sun, 26 
-	Jul 2009 02:46:46 -0700 (PDT)
-Date: Sun, 26 Jul 2009 02:46:46 -0700
-Message-ID: <1ecf80920907260246n2f7c06b9m747357d25031db12@mail.gmail.com>
-From: Kevin Mitchell <kevmitch@gmail.com>
-To: grub-devel@gnu.org
+Received: by 10.204.100.70 with SMTP id x6mr1885562bkn.140.1248612825945; Sun, 
+	26 Jul 2009 05:53:45 -0700 (PDT)
+In-Reply-To: <1248284766.10707.14.camel@mj>
+References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
+	<20090717165140.GN11691@riva.ucam.org> <20090718184555.GH8867@thorin>
+	<d7ead6de0907181201u2dd9d04cqc6caf07be9c16c86@mail.gmail.com>
+	<20090718191741.GM8867@thorin> <20090719100741.GA12723@riva.ucam.org>
+	<20090722171612.GC8706@thorin> <1248284185.10707.4.camel@mj>
+	<d7ead6de0907221043q17c4136fia58c6862ba379c8a@mail.gmail.com>
+	<1248284766.10707.14.camel@mj>
+Date: Sun, 26 Jul 2009 14:53:45 +0200
+Message-ID: <d7ead6de0907260553x64fd014j410ac82957c40df2@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: update-grub and grub-probe
+Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,49 +61,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Jul 2009 09:46:54 -0000
+X-List-Received-Date: Sun, 26 Jul 2009 12:53:52 -0000
 
-I have found the update-grub process to be excruciatingly slow on at
-least two SATA systems. On my older system with a VIA
-VT82C586A/B/VT82C686/A/B/VT823x/A/C PIPC Bus Master IDE, controller
-things seem to work quite nicely.
+On Wed, Jul 22, 2009 at 7:46 PM, Pavel Roskin<proski@gnu.org> wrote:
+> On Wed, 2009-07-22 at 19:43 +0200, Vladimir 'phcoder' Serbinenko wrote:
+>> On Wed, Jul 22, 2009 at 7:36 PM, Pavel Roskin<proski@gnu.org> wrote:
+>> > On Wed, 2009-07-22 at 19:16 +0200, Robert Millan wrote:
+>> > boot.img has holes for FAT and PC MBR. =A0That's two configurations we
+>> > support. =A0No other partition tables or filesystems are supported.
+>> Many filesystems leave first block free. These are supported too
+>
+> Fine with me if we can identify them.
+>
+We could have an explicit list of them in util/i386/pc/grub-setup.c
+same way as we currently have a list of supported partition tables.
+This approach has a drawback of needing to manually add new
+filesystems to yet another list but it has a safeguqrd to install only
+on configurations which we have tested. If user needs to install to
+another FS he can test and submit a patch. The only problem I see is
+if FS is in grub-extras. In this case grub-setup wouldn't be able to
+identify it and would fail installing to prevent FS damage. This is
+part of larger problem of grub-utils with external modules. As a
+possibility grub-setup can ask host OS about the target filesystem
+(cumbersome) or we could implement module loading in grub-setup (using
+shared library approach perhaps?)
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-One of the SATA systems is a Thinkpad T60 laptop with a 82801GBM/GHM
-(ICH7 Family) SATA AHCI Controller, the other is a server with a 3ware
-8506-4LP 4 port RAID controller runing raid10 so you could say that
-the problem spans a decent spectrum. Other than the IDE/SATA
-distinction between the working/not working as nicely cases, the two
-SATA systems are using XFS file systems wheras the IDE system is using
-Reiser. There is a Debian bug #508834
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=508834 in which I and
-at least one other user have experienced this problem. To sumarize,
-the problematic area seems to be at util/grub-probe.c:368
-grub_init_all ()
 
-Without understanding what exactly this problem is, or how to solve it
-on a fundamental level, it does seem kind of silly that grub-probe
-gets called so many times during the update-grub process. Each time it
-is called it must go through the grub_init_all () again which even in
-the best of circumstances can't be that efficient. One obvious problem
-seems to be that grub-probe can only process one query at a time. As a
-result there are several places in the update-grub code path where
-grub-probe is called in rapid succession to obtain different pieces of
-information about the same device.
 
-The less trivial problem is there are a lot of circumstances in which
-grub-probe is called to get the same information about the same device
-more than once in an update-grub run. The problem is that in most
-cases this is being done because in general, these could in fact be
-different devices based on your configuration. There would therefore
-need to be some kind of caching mechanism to store information already
-gathered and then some way of determining if a given grub-probe target
-had already been probed.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-I was thinking of trying to see if I couldn't improve the efficiency
-of the update-grub process, but I wanted to hear from the pros if
-there are any caveats or deliberate design decisions that have been
-made in this area.
-
-Kevin
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
