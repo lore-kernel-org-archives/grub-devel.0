@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVtrp-0007wB-H0
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:49 -0400
+	id 1MVtuR-00016I-5v
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVtrn-0007va-JP
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:47 -0400
+	id 1MVtuP-00015X-8W
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVtri-0007t3-OK
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:47 -0400
-Received: from [199.232.76.173] (port=55942 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtri-0007ss-I4
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:42 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:3767)
+	id 1MVtuK-00013c-Tz
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:28 -0400
+Received: from [199.232.76.173] (port=48785 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtuK-00013W-Jq
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:24 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:3941)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MVtrh-0002xN-RR
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:42 -0400
-Received: from mail-bw0-f217.google.com ([209.85.218.217])
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MVtuK-0003xf-3p
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:24 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MVtrg-0001cu-9a
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:05:40 -0400
-Received: by bwz17 with SMTP id 17so399767bwz.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:05:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=sfELT24Kldy2mmAyHW5iOg+8k7FgwB2l5iaQr7FgQZM=;
-	b=u5ax78p8xCFbjz+yOnjANlrNbivxxStSF7vntDq+XCAQKMp+R9oAj7BgoN5ZN2vJ7n
-	/mn6840GAND/CmM7yKn5fqBPjdqPlEc65HLGrCEmWv9rE1TWgEBvxJCw/Wi+QKV+HaEr
-	NGVbE9GqTekKNh49SIAUQia3gs2s8tcOGBSq0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=a5LseYot7UiKE7zaYa7ldJa5cOL8GlAOri+vb+kPhjAccFYDhm3zr5Pb9r04cwxvUi
-	LNLo4Ul9/iqajw4KRRTwaw6lZVMek4WyXUbmMgT80swHPRwt35COnKSk9kJZgaDHFl7M
-	zNEx1CMrgYJ3RiI/q+eHwQn9BC8HI2qZD6168=
-MIME-Version: 1.0
-Received: by 10.204.101.2 with SMTP id a2mr4720035bko.104.1248815137981; Tue, 
-	28 Jul 2009 14:05:37 -0700 (PDT)
-In-Reply-To: <20090728181513.GK32726@thorin>
-References: <d7ead6de0907271603w4d9c231cwf72c1cae16f9b64a@mail.gmail.com>
-	<20090728181513.GK32726@thorin>
-Date: Tue, 28 Jul 2009 23:05:37 +0200
-Message-ID: <d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MVtuJ-0001na-Aa
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:23 -0400
+Received: from [85.180.13.133] (e180013133.adsl.alicedsl.de [85.180.13.133])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MKuxg-1MVtuG0gvq-0008UR; Tue, 28 Jul 2009 23:08:20 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+In-Reply-To: <20090728181920.GM32726@thorin>
+References: <1244283931.3418.7.camel@fz.local> <1244339587.18630.8.camel@mj>
+	<1244667896.8525.17.camel@fz.local>  <20090728181920.GM32726@thorin>
+Content-Type: text/plain
+Date: Tue, 28 Jul 2009 23:09:11 +0200
+Message-Id: <1248815351.3682.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/03pXGxm8yDxBkXOziBMvs418Xo0nkx1JPqnz
+	xND02As4cQ3dcezY3J0Yw3LVwyDJxLo69LdtX4Bv6cMjmX8Tqa
+	b/nwrKDCXPQMLV/64HHfg==
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Fix CPUID documentation and return values
+Subject: Re: 2273 lines in 170 files consists of only space and tabulators
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,49 +52,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:05:48 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:08:29 -0000
 
-On Tue, Jul 28, 2009 at 8:15 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Tue, Jul 28, 2009 at 01:03:51AM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Hello. CPUID command currently doesn't return a real grub_err_t and
->> errors aren't set which doesn't fit in grub2's design.
->> Addirionally "help cpuid" doesn't give really useful info. So for
->> future expandability and less confusion I propose the attached patch
->> partially based on original patch by Robert Millan
->
-> Hi,
->
-> I don't remember about this patch. =A0I assume I wrote it in 2007 when
-> merging cpuid support for first time.
-Yes, it is.
-> =A0Any idea why it wasn't it committed
-> back then?
->
-None. Yoshinori K Okuji approved it here:
-http://lists.gnu.org/archive/html/grub-devel/2007-05/msg00148.html
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Am Dienstag, den 28.07.2009, 20:19 +0200 schrieb Robert Millan:
+> On Wed, Jun 10, 2009 at 11:04:56PM +0200, Felix Zielcke wrote:
+> > Am Samstag, den 06.06.2009, 21:53 -0400 schrieb Pavel Roskin:
+> > > On Sat, 2009-06-06 at 12:25 +0200, Felix Zielcke wrote:
+> > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
+> > > > 2273
+> > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
+> > > > 170
+> > > > 
+> > > > Anyone wants me to do 
+> > > > find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
+> > > > or does someone object?
+> > > > [:blank:] doestn't contain these ^L chars.
+> > > > 
+> > > > By the way `git diff --color' shows if you introduce such a line with
+> > > > red, but strangely not when you remove one.
+> > > 
+> > > Since we have linear development, it shouldn't be a problem for merging
+> > > patches.  Besides, "patch" can be told to ignore whitespace differences.
+> > > 
+> > > However, I would prefer that we remove all trailing whitespace, not just
+> > > that on empty lines.  That is, remove "^" from the sed expression.
+> > 
+> > Ok I just commited this.
+> 
+> Do you mean removing all whitespace?  I think you forgot to commit it.
+> 
+> Though, I'd prefer if we don't do this in one megacommit.  If we do it
+> gradually, we avoid breaking patches.  This makes work easier for branches
+> and for distributors (which essentially operate as a branch).
 
+I did this in r2293
+So you even didn't notice this. Good :)
 
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
