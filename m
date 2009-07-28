@@ -1,53 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVuR7-0007wd-15
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:42:17 -0400
+	id 1MVvI6-0004Wz-DQ
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 18:37:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVuR5-0007uc-M9
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:42:15 -0400
+	id 1MVvI4-0004Vr-Fg
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:37:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVuR0-0007nt-JG
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:42:14 -0400
-Received: from [199.232.76.173] (port=38789 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVuR0-0007na-BR
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:42:10 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:51856)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MVuQz-0004ah-Hs
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:42:10 -0400
-Received: by fxm17 with SMTP id 17so437630fxm.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:42:07 -0700 (PDT)
+	id 1MVvHz-0004Ta-Tv
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:59 -0400
+Received: from [199.232.76.173] (port=46173 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVvHz-0004TP-MB
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:55 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:9450)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MVvHz-0002rJ-88
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:55 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MVvHu-0006xd-LC
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:51 -0400
+Received: by fxm17 with SMTP id 17so469743fxm.42
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 15:36:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=qKCZMrEedqNht3LeOTraW9UtToM45yoZ+ir3h0wOsi8=;
-	b=wWVyvTZt5VnqgHW8KAkA9DhUoF3EtMi+D+KEDdjwTYPkmfKpeFm9GzMbGx0TW/dUVT
-	A22y0LOwslkdc/JsLd74Tox+C9TusT6W1b/NNJMP9a3NIGvDUeV232VVeYtJTdf7UTXG
-	WbVLCBfnI1TnBLOK+iHe6zdXmIGt/NvLUB8f4=
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=YRAZizL/AihTIuWdckpin2uY4Mc1SxdJq8UfWQYqacg=;
+	b=IyYN0td+g6VwBUTuYHHKB5hN8vt81DjTShSiuxgoGfVpMK8g75BZcla3GZkYwMo3eP
+	EWRSlU+ym5/AFPSCs14szpnIxrNQUcQnJkdlBT3EWxGEPpa0k2ID7odCznQSCEgbJGKN
+	AZVFB6Cbhp419gt10vTaO9YSnrxQVifSjxX/Q=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=a95iXp4CpqOg8j93UH1MEaytj6s6wqL+8y0MwTUDtaR6s6eZPy6CaMS6txEHHIBytt
-	mz2wxFnF8PIFu1fml3kgN2nmgOeEodDfaULtnd5oB6gfup7FBJEktudj7bDdJJTpjhEp
-	A8lP6WwhHQB6/RipQlY3uNNhZk6xGb07QtnxU=
+	:content-type:content-transfer-encoding;
+	b=VTlNS09f17zKr/byzqOi/jU2ctAMXne4ObmuhpQyqOGiU/dkprNcAT+JqbkBn7yUkK
+	1gcYiW4/62qaQvxAIf8vC5wU0CaZQCTB1ssDWCHZoNwAiPN4KjQwBZw/GxRcq1+9J6JL
+	Gk4mbaByg9McbjXZE4ycLQL5qU+ftoI38AoG0=
 MIME-Version: 1.0
-Received: by 10.204.60.133 with SMTP id p5mr4728463bkh.143.1248817327599; Tue, 
-	28 Jul 2009 14:42:07 -0700 (PDT)
-In-Reply-To: <20090728173329.GB32726@thorin>
-References: <d7ead6de0907170941v377b4a95x283714d43fe6d885@mail.gmail.com>
-	<20090718184255.GG8867@thorin>
-	<d7ead6de0907181200i4f802544g75a061a6bfc9587e@mail.gmail.com>
-	<20090718192211.GN8867@thorin>
-	<d7ead6de0907181428t5a73e6c2w9317f29c864bf746@mail.gmail.com>
-	<20090722172258.GD8706@thorin>
-	<d7ead6de0907260654t6579cc18se4c4582ccd169041@mail.gmail.com>
-	<20090728173329.GB32726@thorin>
-Date: Tue, 28 Jul 2009 23:42:07 +0200
-Message-ID: <d7ead6de0907281442m5ff49339t290735ccca24b39c@mail.gmail.com>
+Received: by 10.204.62.135 with SMTP id x7mr4808339bkh.95.1248820609167; Tue, 
+	28 Jul 2009 15:36:49 -0700 (PDT)
+In-Reply-To: <49E0E7CF.3000002@gmail.com>
+References: <49AD5B12.8090904@gmail.com> <200904070924.44083.okuji@enbug.org>
+	<49DAA9E6.2020909@gmail.com> <200904100825.23968.okuji@enbug.org>
+	<49E0E7CF.3000002@gmail.com>
+Date: Wed, 29 Jul 2009 00:36:49 +0200
+Message-ID: <d7ead6de0907281536g367d80d3v5a4329ab428d9503@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636c5b541336fab046fcaf165
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix when installing on pationless but partionable medium
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: multiboot2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,40 +63,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:42:15 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 22:37:01 -0000
 
---001636c5b541336fab046fcaf165
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, Jul 28, 2009 at 7:33 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sun, Jul 26, 2009 at 03:54:41PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> + =A0 =A0 =A0for (i =3D 0; i < 4; i++)
->> + =A0 =A0 if (mbr.entries[i].flag & 0x7f)
->> + =A0 =A0 =A0 break;
->> +
->> + =A0 =A0 =A0if (i !=3D 4)
->> + =A0 =A0 return grub_error (GRUB_ERR_BAD_PART_TABLE, "bad boot flag");
+On Sat, Apr 11, 2009 at 8:56 PM, phcoder<phcoder@gmail.com> wrote:
+> Yoshinori K. Okuji wrote:
+>>
+>> On Tuesday 07 April 2009 10:18:30 phcoder wrote:
+>>>
+>>> Yoshinori K. Okuji wrote:
+>>>>>>
+>>>>>> 1) double the size of flags. 8 features per category seems to be few=
+.
+>>>>
+>>>> I do not agree on this. As you can see, most bits are still undefined
+>>>> after over 10-year usage of the Multiboot Specification. I do not want
+>>>> to
+>>>> change it without any real issue.
+>>>
+>>> The difference is that multiboot2 is meant to be portable
+>>
+>> Yes, but so?
 >
-> Why not just return directly?
+> On some platforms the number of features may be bigger
+Additionally this format is hard to extend in cross-platform way.
+Let's say we define new header on powerpc which takes bytes x to x+10
+and a tag for i386 which takes bytes x to x+12 then we want to define
+a new crossplatform tag. Where to we put it? Why not just use the same
+format for multiboot header and multiboot info? It will make the job
+of bootloader easier (handling one format instead of 2).
+>>
+>> Not really. Even with the most strict spec possible, it is always possib=
+le
+>> to depend on implementation details which are not part of the spec. So, =
+if
+>> an OS image does boot only with some implementations, it is a fault in t=
+he
+>> OS image, and the OS image should be fixed.
+>>
+> I agree but specification should make such things less likely
+Recently we experienced the problem with OSes assuming different
+details about specification. Of course it's bugs but bugs which are
+difficult to find. Standard is here to decrease developpement time,
+not increase it.
+>>>>>>
+>>>>>> 6) memory map. "<!> Tags of this type should be omitted on
+>>>>>> architectures where the OS is able to retrieve this information from
+>>>>>> firmware. (Doing do will encourage OS portability across bootloaders=
+,
+>>>>>> and simplify GRUB development and maintenance.) "
+>>>>>> This contradicts the goal of easier OS developement and may result i=
+n
+>>>>>> semi-compatible OS and bootloaders. Additionally I think that
+>>>>>> eliminating the necessity of use of firmware from OS is a good thing
+>>>>>> and allows easier porting between architectures differing only by
+>>>>>> firmware
+>>>>
+>>>> It is hard for me to say which is better.
+>>>>
+>>>> In reality, every OS needs to interact with underlying firmware more o=
+r
+>>>> less to be functional (power control, interrupt handling, etc.). So
+>>>> giving a memory map does not eliminate the necessity of interactions
+>>>> with
+>>>> firmware anyway.
+>>>
+>>> This isn't entirely true. Most of OS use their own firmware-independent
+>>> drivers for most devices.
+>>
+>> For device drivers, yes. For other things, not always. For instance, on
+>> Alpha, you need to use the firmware to enter the privileged mode. AFAIK,=
+ no
+>> other choice.
 >
-Force of canned code written by DMA from memory to keyboard bypassing brain=
- ;)
+> I don't know about alpha but on i386 cpu kernel needs only 4 things from
+> =A0the bootloader to be totally firmware-independent: memory map, framebu=
+ffer
+> info, rsdp and smbios address. So I propose to add tags for 3 last things
+> and make memory map required. This would encourage creation of OS working=
+ on
+> all branches of i386 including coreboot
+What about reserving a tag which will contain a copy of smbios anchor
+and another for containing a copy of rsdp?
+> I think on many platforms it's possible to pass some number of parameters=
+ to
+> make it firmware-independent too
+>>
+>> From my point of view, the conclusion should be based on whether a boot
+>> loader may want to provide a memory map different from what firmware thi=
+nks.
+>
+> Badram? Creepy firmwares?
+Implementing memory map passing from bootloader side is cheap -
+bootloader needs to know it anyway.
+>>
+>> Regards,
+>> Okuji
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 > --
-> Robert Millan
 >
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> Regards
+> Vladimir 'phcoder' Serbinenko
 >
 
 
@@ -103,31 +179,5 @@ Regards
 Vladimir 'phcoder' Serbinenko
 
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---001636c5b541336fab046fcaf165
-Content-Type: text/plain; charset=US-ASCII; name="mbr.diff"
-Content-Disposition: attachment; filename="mbr.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fxp5jws80
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAyM2MyODhlLi43NGI5MjQ3
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTAgQEAK
-IDIwMDktMDctMjggIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
-CSogcGFydG1hcC9wYy5jIChwY19wYXJ0aXRpb25fbWFwX2l0ZXJhdGUpOiBDaGVjayB0aGF0IGJv
-b3QgZmxhZ3MgYXJlCisJdmFsaWQuCisKKzIwMDktMDctMjggIFZsYWRpbWlyIFNlcmJpbmVua28g
-IDxwaGNvZGVyQGdtYWlsLmNvbT4KKwogCSogbG9hZGVyL2kzODYvbXVsdGlib290X2hlbHBlci5T
-IChncnViX211bHRpYm9vdF9iYWNrd2FyZF9yZWxvY2F0b3IpOgogCUNsZWFyIGRpcmVjdGlvbiBm
-bGFnIGJlZm9yZSBqdW1waW5nIHRvIE9TLgogCShncnViX211bHRpYm9vdDJfcmVhbF9ib290KTog
-TGlrZXdpc2UuCmRpZmYgLS1naXQgYS9wYXJ0bWFwL3BjLmMgYi9wYXJ0bWFwL3BjLmMKaW5kZXgg
-NmY2OGVjZi4uNmEyZWZkMiAxMDA2NDQKLS0tIGEvcGFydG1hcC9wYy5jCisrKyBiL3BhcnRtYXAv
-cGMuYwpAQCAtMTIxLDYgKzEyMSwxMCBAQCBwY19wYXJ0aXRpb25fbWFwX2l0ZXJhdGUgKGdydWJf
-ZGlza190IGRpc2ssCiAgICAgICBpZiAobWJyLnNpZ25hdHVyZSAhPSBncnViX2NwdV90b19sZTE2
-IChHUlVCX1BDX1BBUlRJVElPTl9TSUdOQVRVUkUpKQogCXJldHVybiBncnViX2Vycm9yIChHUlVC
-X0VSUl9CQURfUEFSVF9UQUJMRSwgIm5vIHNpZ25hdHVyZSIpOwogCisgICAgICBmb3IgKGkgPSAw
-OyBpIDwgNDsgaSsrKQorCWlmIChtYnIuZW50cmllc1tpXS5mbGFnICYgMHg3ZikKKwkgIHJldHVy
-biBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfUEFSVF9UQUJMRSwgImJhZCBib290IGZsYWciKTsK
-KwogICAgICAgLyogQW5hbHl6ZSBET1MgcGFydGl0aW9ucy4gICovCiAgICAgICBmb3IgKHAuaW5k
-ZXggPSAwOyBwLmluZGV4IDwgNDsgcC5pbmRleCsrKQogCXsK
---001636c5b541336fab046fcaf165--
 
 
