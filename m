@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVtnh-00063D-Q5
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:33 -0400
+	id 1MVtnu-00069w-VD
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVtnd-00060t-Fx
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:29 -0400
+	id 1MVtns-00068k-OO
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVtnX-0005vx-1M
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:28 -0400
-Received: from [199.232.76.173] (port=40414 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtnW-0005vp-Ns
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:22 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:47917 helo=aybabtu.com)
+	id 1MVtno-00066V-1f
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:44 -0400
+Received: from [199.232.76.173] (port=40432 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1MVtnn-00066R-Rl; Tue, 28 Jul 2009 17:01:39 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:47908 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MVtnV-0007kI-5G
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:22 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1MVtnm-0007ij-WB; Tue, 28 Jul 2009 17:01:39 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MVtn6-0001DX-Hb
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 21:00:56 +0000
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MVtn2-0001DX-Ut; Tue, 28 Jul 2009 21:00:53 +0000
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MVqpA-00007j-IK
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 19:50:52 +0200
-Date: Tue, 28 Jul 2009 19:50:52 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MVrBE-00009R-Ig; Tue, 28 Jul 2009 20:13:40 +0200
+Date: Tue, 28 Jul 2009 20:13:40 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090728175052.GD32726@thorin>
-References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
-	<d7ead6de0907230250h13df5d6du29ce32ef0e187123@mail.gmail.com>
-	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
-	<1248392495.2661.208.camel@mj>
-	<d7ead6de0907250257x5779ef5ek72a0b93f250b78d7@mail.gmail.com>
-	<d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
+Message-ID: <20090728181340.GJ32726@thorin>
+References: <20090724-191329.sv10859.52697@savannah.gnu.org>
+	<d7ead6de0907271253o4aaf088dq4b5a77f8c13f1f50@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
+In-Reply-To: <d7ead6de0907271253o4aaf088dq4b5a77f8c13f1f50@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Cc: bug-grub@gnu.org
+Subject: Re: [bug #27100] [REGRESSION] multiboot can't load freeldr.sys
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,27 +51,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:01:30 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:01:45 -0000
 
-On Mon, Jul 27, 2009 at 12:06:17AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Removed parts which are purely moving code around (of course it will
-> be restored on commit).
+On Mon, Jul 27, 2009 at 09:53:29PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> diff --git a/ChangeLog b/ChangeLog
+> index 752bde8..bb8aff3 100644
+> --- a/ChangeLog
+> +++ b/ChangeLog
+> @@ -1,3 +1,9 @@
+> +2009-07-27  Vladimir Serbinenko  <phcoder@gmail.com>
+> +
+> +	* loader/i386/multiboot_helper.S (grub_multiboot_backward_relocator):
+> +	Clear direction flag before jumping to OS.
+> +	(grub_multiboot2_real_boot): Likewise.
+> +
+>  2009-07-25  Felix Zielcke  <fzielcke@z-51.de>
+>  
+>  	* kern/file.c (grub_file_open): Revert to previous check with
+> diff --git a/loader/i386/multiboot_helper.S b/loader/i386/multiboot_helper.S
+> index d7539f1..d109458 100644
+> --- a/loader/i386/multiboot_helper.S
+> +++ b/loader/i386/multiboot_helper.S
+> @@ -71,6 +71,7 @@ VARIABLE(grub_multiboot_backward_relocator)
+>  	rep
+>  	movsb
+>  
+> +	cld
+>  	jmp	*%edx
+>  VARIABLE(grub_multiboot_backward_relocator_end)
+>  
+> @@ -112,4 +113,6 @@ FUNCTION(grub_multiboot2_real_boot)
+>          /* Move the magic value into eax and jump to the kernel.  */
+>          movl    $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
+>          popl    %ecx
+> +
+> +        cld
+>          jmp     *%ecx
 
-This is not a full review of the patch, just a quick overview.  But I have
-a few comments:
-
-  - The "fb" naming is confusing.  "framebuffer" refers to a Linux API
-    exported to userland on GNU/Linux, but it seems to be used for
-    referring to the backend.  I think it's better if we call it just
-    that ("backend").  Or maybe "driver" but that doesn't apply well to
-    vbe.
-
-  - Some copyright years need updating (I noticed video_fb.h, but please
-    review the other files as well).
-
-  - It'd help if the patch could actually be split in standalone parts
-    that can be committed separately.  Maybe this is not possible, but
-    at least for some parts of it, it probably is.
+Thanks Vladimir.  Please go ahead, nice work.
 
 -- 
 Robert Millan
