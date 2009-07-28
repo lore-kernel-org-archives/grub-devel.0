@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVu7a-0003Ae-8U
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:22:06 -0400
+	id 1MVuF7-0007W4-6j
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:29:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVu7X-00039i-QG
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:22:04 -0400
+	id 1MVuF5-0007Vr-Is
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:29:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVu7S-00037H-Oh
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:22:02 -0400
-Received: from [199.232.76.173] (port=50087 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVu7S-000378-9W
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:21:58 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:45099)
+	id 1MVuF3-0007Vb-Vy
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:29:51 -0400
+Received: from [199.232.76.173] (port=49455 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVuF3-0007VY-Pm
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:29:49 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:48360)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MVu7R-00009C-MS
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:21:57 -0400
-Received: by fxm17 with SMTP id 17so424348fxm.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:21:56 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MVuF3-0002Is-7c
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:29:49 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so759642fgb.7
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:29:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=XIHRev8+myRVl2zVzW6MJp532AOHyJEGzRNOw8mdCaE=;
-	b=O8AWwewkr2rhfj2pMD8UJwh8LLQQsJ2vftgqQMX+vGazrea3vsm9xJLZiQ5ylvq5PL
-	opTEazXHdYgQkl5QKkwPZpFpxduRwLQx8wUX9FZf+OsmfBcwN7bvvdNzjZbk7x05NJOg
-	ZOR3qfuEnZUhWfGPqUy6WACKAwyVrm2Rvhz+Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=Dynye1DpQstr23HYZBYN7EU/Xqw4lFuZuvqDOU92hFEPknYRAeiRKZgOM1n++m6wom
-	menHYIiitRA9aIHMOTB3aVulPyu0jWbg6ArubOiEz6HxACH9+yAUMqGqM4pjBJFddxu9
-	UAdPqdTUMTlVqZexVcxaYtIRmKP9fsoNa6bRo=
+	bh=hMzmQJG27Rp5qmM1GTZzjnaui5lvp4oDY+Jx/UO18uw=;
+	b=t1XyayAlTJJUm/wKAeMuMh5hCTNGubPBH65K47R86g3I9ecLxHa2ZFzuMlB605P6//
+	p42ts+AKjfre34d8oFdFfgTKsT3RPntODljWfd5eYv9KNas9bLPXLzO0ElHnLpthoNbm
+	PlDmysi7g/yXqPpTkqO3f+Na8+Zf2RhtL2dEk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=Ulr0n3a1UtQvgufrDY+Gw0UdaxN2nxte/1fVjWjm9rTKg7aZ7qiS757nrQWHik1EaV
+	t/qEN9w/hBNrOZO3sALPq2Kw1UrXWbjIX1Xo6clxpfwxI3ZWVYeDe5L4sWqWoaNdk6IZ
+	aTk6y4O+d3LAqo2LYp2cjJvxGGdiymzP3xlo0=
 MIME-Version: 1.0
-Received: by 10.204.59.14 with SMTP id j14mr4797582bkh.39.1248816116484; Tue, 
-	28 Jul 2009 14:21:56 -0700 (PDT)
-In-Reply-To: <20090728175052.GD32726@thorin>
-References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
-	<d7ead6de0907230250h13df5d6du29ce32ef0e187123@mail.gmail.com>
-	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
-	<1248392495.2661.208.camel@mj>
-	<d7ead6de0907250257x5779ef5ek72a0b93f250b78d7@mail.gmail.com>
-	<d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
-	<20090728175052.GD32726@thorin>
-Date: Tue, 28 Jul 2009 23:21:56 +0200
-Message-ID: <d7ead6de0907281421v1d9188a9mc08a12aacabc7622@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.27.17 with SMTP id a17mr81679fga.17.1248816585145; Tue, 28 
+	Jul 2009 14:29:45 -0700 (PDT)
+In-Reply-To: <20090728175758.GF32726@thorin>
+References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
+	<20090725164216.GO12326@thorin>
+	<a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
+	<20090728175758.GF32726@thorin>
+Date: Tue, 28 Jul 2009 23:29:45 +0200
+X-Google-Sender-Auth: 7bb65b6a658367a2
+Message-ID: <a5d587fb0907281429pcc341e0t3baf6ef07809837e@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Subject: Re: Rotated menu on EFI?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,66 +61,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:22:04 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:29:51 -0000
 
-On Tue, Jul 28, 2009 at 7:50 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Mon, Jul 27, 2009 at 12:06:17AM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Removed parts which are purely moving code around (of course it will
->> be restored on commit).
+2009/7/28 Robert Millan <rmh@aybabtu.com>:
+> On Sat, Jul 25, 2009 at 10:03:50PM +0200, Michal Suchanek wrote:
+>> 2009/7/25 Robert Millan <rmh@aybabtu.com>:
+>> > On Fri, Jul 24, 2009 at 09:33:45PM +0200, Michal Suchanek wrote:
+>> >> Hello
+>> >>
+>> >> Is there some chance that the grub menu could be drawn rotated on
+>> >> graphical devices like the efi graphics interface?
+>> >
+>> > I'm not sure what you mean by rotation. =C2=A0You mean that arrow keys
+>> > navigate back to the top when pressing "down" in the bottom?
+>> >
+>>
+>>
+>> No, I mean that the arrow keys work normally but the menu is drawn
+>> rotated to match the screen orientation.
 >
-> This is not a full review of the patch, just a quick overview. =A0But I h=
-ave
-> a few comments:
->
-> =A0- The "fb" naming is confusing. =A0"framebuffer" refers to a Linux API
-> =A0 =A0exported to userland on GNU/Linux, but it seems to be used for
-> =A0 =A0referring to the backend. =A0I think it's better if we call it jus=
-t
-> =A0 =A0that ("backend"). =A0Or maybe "driver" but that doesn't apply well=
- to
-> =A0 =A0vbe.
-backend and driver aren't good names because it's neither a complete
-backend nor a driver. It's more like a functions library which can be
-used by drivers. Prefix video_fb was chosen deliberately to avoid
-names to become too long. I don't think that video_fb is of any more
-problem than video_vbe since FB is a widely used abbreviation when
-speaking about graphics.
->
-> =A0- Some copyright years need updating (I noticed video_fb.h, but please
-> =A0 =A0review the other files as well).
->
-Thanks
-> =A0- It'd help if the patch could actually be split in standalone parts
-> =A0 =A0that can be committed separately. =A0Maybe this is not possible, b=
-ut
-> =A0 =A0at least for some parts of it, it probably is.
->
-Some parts yes but the main part of patch is dispatching functions
-from vbe.c and splitting it may cause intermediary states to be easily
-broken.
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
+> As Vladimir points out, this can eventually work on EFI too, but EFI is
+> lagging behind when it comes to graphical support. =C2=A0In any case, if =
 we
-> =A0still allow you to remove your data and not access it at all."
+> really want to support rotation it should be generic.
 >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Btw, were you thinking about rotation in multiples of PI/2, or arbitrary
+> floats? =C2=A0The former is not too hard, but the latter can be a PITA, I=
+ don't
+> think it's worth it.
 
+I am thinking about the rotation which is required to turn a landscape
+monitor into a portrait one which is commonly used.
 
+It is technically possible to arbitrarily rotate the picture but then
+you would need support for arbitrary screen shapes (shapes other than
+rectangles parallel with the axis) which is quite pointless for grub.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+On second thought adding general rotation would be probably simpler
+than changing gfxterm to do the rotation by itself. It gives much
+better code separation and manageability.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+The only problem is that there is a possibility to upload bitmaps into
+the video subsystem and rotating these would need additional memory
+because I know no way of rotating a non-square bitmap in place. Even
+if the bitmaps were rotated only when they are actually used it still
+requires additional memory.
+
+Thanks
+
+Michal
 
 
