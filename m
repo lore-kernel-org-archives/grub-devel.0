@@ -1,45 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVtuR-00016I-5v
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:31 -0400
+	id 1MVtwA-0001eW-O3
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVtuP-00015X-8W
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:29 -0400
+	id 1MVtw9-0001dQ-1S
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVtuK-00013c-Tz
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:28 -0400
-Received: from [199.232.76.173] (port=48785 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtuK-00013W-Jq
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:24 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:3941)
+	id 1MVtw4-0001bK-Dr
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:16 -0400
+Received: from [199.232.76.173] (port=48830 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtw4-0001bE-90
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:12 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:4051)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MVtuK-0003xf-3p
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:24 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186])
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MVtw3-0004Ya-RY
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:12 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MVtuJ-0001na-Aa
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:08:23 -0400
-Received: from [85.180.13.133] (e180013133.adsl.alicedsl.de [85.180.13.133])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0MKuxg-1MVtuG0gvq-0008UR; Tue, 28 Jul 2009 23:08:20 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1MVtw1-0001w6-Ai
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:10:10 -0400
+Received: by fxm17 with SMTP id 17so416526fxm.42
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:10:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=N7vdG4lHouDhGTgr718JVltaX4C+rTGsDgw5Iv0rpss=;
+	b=i9wIcdxqUEWjzASK40AIz+lUus4QmSvj8is3algyey/oDFtH8ngDx3RuhIPbEiHtZD
+	XsANVgdduWq7EePrLz/S845B+0W8jCnobLTo1sRQB609m2Yqxpw/gNLq8HeYxnHwqGtt
+	v7KX20Cu8qiDieJzAZNSMoQl+EHmLPXmdYSpo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=NROe5mS96WpZzheNWC8Lj1aIdXBvBLExr/Qpoiq4gl/eJXFVvVNV70odNZ1jP+H97+
+	KKOnVi3xRqqQFSG1vekSD/99VFMl7NMGVvN9mKzz26Ud1Q8NEGg4//jUBWsgLuzECtbJ
+	O2HdCxNDYCmMmPy7foHqZvA2AMfaj/upHE72w=
+MIME-Version: 1.0
+Received: by 10.204.60.133 with SMTP id p5mr4700721bkh.143.1248815407762; Tue, 
+	28 Jul 2009 14:10:07 -0700 (PDT)
+In-Reply-To: <20090728181657.GL32726@thorin>
+References: <d7ead6de0907280340i14dde52dtc99a91ca2729f6a3@mail.gmail.com>
+	<20090728181657.GL32726@thorin>
+Date: Tue, 28 Jul 2009 23:10:07 +0200
+Message-ID: <d7ead6de0907281410y584535g9d8bfdc464b51701@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090728181920.GM32726@thorin>
-References: <1244283931.3418.7.camel@fz.local> <1244339587.18630.8.camel@mj>
-	<1244667896.8525.17.camel@fz.local>  <20090728181920.GM32726@thorin>
-Content-Type: text/plain
-Date: Tue, 28 Jul 2009 23:09:11 +0200
-Message-Id: <1248815351.3682.0.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/03pXGxm8yDxBkXOziBMvs418Xo0nkx1JPqnz
-	xND02As4cQ3dcezY3J0Yw3LVwyDJxLo69LdtX4Bv6cMjmX8Tqa
-	b/nwrKDCXPQMLV/64HHfg==
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: 2273 lines in 170 files consists of only space and tabulators
+Subject: Re: [PATCH] Support Apple partition map with sector size different 
+	from 512 bytes.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +63,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:08:29 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:10:17 -0000
 
-Am Dienstag, den 28.07.2009, 20:19 +0200 schrieb Robert Millan:
-> On Wed, Jun 10, 2009 at 11:04:56PM +0200, Felix Zielcke wrote:
-> > Am Samstag, den 06.06.2009, 21:53 -0400 schrieb Pavel Roskin:
-> > > On Sat, 2009-06-06 at 12:25 +0200, Felix Zielcke wrote:
-> > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
-> > > > 2273
-> > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
-> > > > 170
-> > > > 
-> > > > Anyone wants me to do 
-> > > > find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
-> > > > or does someone object?
-> > > > [:blank:] doestn't contain these ^L chars.
-> > > > 
-> > > > By the way `git diff --color' shows if you introduce such a line with
-> > > > red, but strangely not when you remove one.
-> > > 
-> > > Since we have linear development, it shouldn't be a problem for merging
-> > > patches.  Besides, "patch" can be told to ignore whitespace differences.
-> > > 
-> > > However, I would prefer that we remove all trailing whitespace, not just
-> > > that on empty lines.  That is, remove "^" from the sed expression.
-> > 
-> > Ok I just commited this.
-> 
-> Do you mean removing all whitespace?  I think you forgot to commit it.
-> 
-> Though, I'd prefer if we don't do this in one megacommit.  If we do it
-> gradually, we avoid breaking patches.  This makes work easier for branches
-> and for distributors (which essentially operate as a branch).
+On Tue, Jul 28, 2009 at 8:16 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Tue, Jul 28, 2009 at 12:40:32PM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> --- a/partmap/apple.c
+>> +++ b/partmap/apple.c
+>> @@ -30,6 +30,7 @@ struct grub_apple_header
+>> =A0 =A0/* The magic number to identify the partition map, it should have
+>> =A0 =A0 =A0 the value `0x4552'. =A0*/
+>> =A0 =A0grub_uint16_t magic;
+>> + =A0grub_uint16_t blocksize;
+>> =A0};
+>
+> Did you confirm that the presence of this member is not version-dependant=
+?
+>
+I read about it in a pretty old document
+http://developer.apple.com/documentation/mac/Devices/Devices-121.html.
+I will do further research as time permits
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-I did this in r2293
-So you even didn't notice this. Good :)
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
 
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
