@@ -1,43 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVtne-000612-8e
+	id 1MVtne-00061p-SM
 	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVtnZ-0005y0-Az
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:25 -0400
+	id 1MVtna-0005yq-5j
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVtnT-0005uA-7j
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:23 -0400
-Received: from [199.232.76.173] (port=40408 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtnS-0005tZ-E1
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:18 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:47909 helo=aybabtu.com)
+	id 1MVtnV-0005vB-10
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:25 -0400
+Received: from [199.232.76.173] (port=40412 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVtnU-0005v0-My
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:20 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:47916 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MVtnQ-0007iq-VE
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:17 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MVtnU-0007kC-2S
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:01:20 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MVtn3-0001DX-DE
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 21:00:53 +0000
+	(envelope-from <rmh@aybabtu.com>) id 1MVtn6-0001DX-4N
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 21:00:56 +0000
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MVrGi-0000AU-2R
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 20:19:20 +0200
-Date: Tue, 28 Jul 2009 20:19:20 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MVqtO-00007r-VL
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 19:55:14 +0200
+Date: Tue, 28 Jul 2009 19:55:14 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090728181920.GM32726@thorin>
-References: <1244283931.3418.7.camel@fz.local> <1244339587.18630.8.camel@mj>
-	<1244667896.8525.17.camel@fz.local>
+Message-ID: <20090728175514.GE32726@thorin>
+References: <1248454704.3510.67.camel@fz.local>
+	<1248463471.3510.77.camel@fz.local> <20090725163636.GL12326@thorin>
+	<d7ead6de0907250956j10e12acbl90c868c443bd6496@mail.gmail.com>
+	<1248559576.11389.33.camel@mj>
+	<d7ead6de0907251535v34e50f39w60149f89e3d1776b@mail.gmail.com>
+	<d7ead6de0907251558ib6cce10x15111b9baac25a95@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1244667896.8525.17.camel@fz.local>
+In-Reply-To: <d7ead6de0907251558ib6cce10x15111b9baac25a95@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: 2273 lines in 170 files consists of only space and tabulators
+Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,37 +54,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:01:26 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:01:27 -0000
 
-On Wed, Jun 10, 2009 at 11:04:56PM +0200, Felix Zielcke wrote:
-> Am Samstag, den 06.06.2009, 21:53 -0400 schrieb Pavel Roskin:
-> > On Sat, 2009-06-06 at 12:25 +0200, Felix Zielcke wrote:
-> > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
-> > > 2273
-> > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
-> > > 170
-> > > 
-> > > Anyone wants me to do 
-> > > find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
-> > > or does someone object?
-> > > [:blank:] doestn't contain these ^L chars.
-> > > 
-> > > By the way `git diff --color' shows if you introduce such a line with
-> > > red, but strangely not when you remove one.
-> > 
-> > Since we have linear development, it shouldn't be a problem for merging
-> > patches.  Besides, "patch" can be told to ignore whitespace differences.
-> > 
-> > However, I would prefer that we remove all trailing whitespace, not just
-> > that on empty lines.  That is, remove "^" from the sed expression.
-> 
-> Ok I just commited this.
+On Sun, Jul 26, 2009 at 12:58:59AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> +      /* This is our loop-detection algorithm. It works the following way:
+> +	 It saves last position which was a power of two. Then it compares the
+> +	 saved value with a current one. This way it's guaranteed that the loop
+> +	 will be broken by at most third walk.
+> +       */
+> +      if (lastaddr == p.offset)
+> +	return grub_error (GRUB_ERR_BAD_PART_TABLE, "loop detected");
+> +
+> +      labeln++;
+> +      if (labeln == (lastlabeln << 1))
+> +	{
+> +	  lastaddr = p.offset;
+> +	  lastlabeln <<= 1;
+> +	}
 
-Do you mean removing all whitespace?  I think you forgot to commit it.
+I would prefer something simpler, but if that's not possible, this is better
+than hardcoding a number IMO.
 
-Though, I'd prefer if we don't do this in one megacommit.  If we do it
-gradually, we avoid breaking patches.  This makes work easier for branches
-and for distributors (which essentially operate as a branch).
+Unless Pavel has any objection, I think it's ok.
 
 -- 
 Robert Millan
