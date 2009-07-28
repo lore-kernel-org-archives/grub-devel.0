@@ -1,52 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVuKz-0003Ag-B0
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:35:57 -0400
+	id 1MVuLX-0003YX-HT
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 17:36:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVuKx-0003A0-TZ
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:35:55 -0400
+	id 1MVuLV-0003XS-Kc
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:36:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVuKt-00038d-At
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:35:55 -0400
-Received: from [199.232.76.173] (port=35878 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVuKs-00038U-Vl
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:35:51 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:50832)
+	id 1MVuLP-0003SN-Mu
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:36:29 -0400
+Received: from [199.232.76.173] (port=35891 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVuLP-0003S9-Ga
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:36:23 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:59675)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MVuKs-0003Pm-Ic
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:35:50 -0400
-Received: by fxm17 with SMTP id 17so433547fxm.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 14:35:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=9EIVlN2yeEX2anM5zv3JqIn6/NxzTo/UxmwAqiHqrbE=;
-	b=dQoJbDlzk6tc1IBus57SgvWG7YtGRNRX+WqULBA0VUySV2SaxFS3TkO3Z4AOdNAjSP
-	kn9+EFUNl0sVViCVJBt5qXRpNpmA1KYe8O7FLOTDwmOhoR20zqyqFUV/m/pmaL8zS3pV
-	kTuSl9xbPQ5cS9D1PVxXqN65cpBSb7cD7Qp6s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=SttQOAPqXfuLS+EOGelnAfTxQ6xQWhAxJ4F/p9CWbNjyj1GwLXwuFKd9BmODAIM5Mm
-	bWIUpGgnIMOelqbf6uXhXuI3V/azOPMd3tKWvYcJ1OdZYEMQXM+rsGkbtrl+eQO2qyNA
-	6oIM8+r1dGmtz8cNuepoaIdFHfwWcJjcf7Q6E=
-MIME-Version: 1.0
-Received: by 10.204.56.4 with SMTP id w4mr4759293bkg.25.1248816948968; Tue, 28 
-	Jul 2009 14:35:48 -0700 (PDT)
-In-Reply-To: <a5d587fb0907281429pcc341e0t3baf6ef07809837e@mail.gmail.com>
-References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
-	<20090725164216.GO12326@thorin>
-	<a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
-	<20090728175758.GF32726@thorin>
-	<a5d587fb0907281429pcc341e0t3baf6ef07809837e@mail.gmail.com>
-Date: Tue, 28 Jul 2009 23:35:48 +0200
-Message-ID: <d7ead6de0907281435u6d33fac7m8d6cc0e536371376@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MVuLO-0003VG-Uj
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 17:36:23 -0400
+Received: from [85.180.13.133] (e180013133.adsl.alicedsl.de [85.180.13.133])
+	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
+	id 0MKxQS-1MVuLN3bh3-000p5F; Tue, 28 Jul 2009 23:36:22 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <20090728174223.GC32726@thorin>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
+	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
+	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
+	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
+	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
+	<20090728174223.GC32726@thorin>
+Content-Type: text/plain
+Date: Tue, 28 Jul 2009 23:37:13 +0200
+Message-Id: <1248817033.3682.3.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Rotated menu on EFI?
+X-Provags-ID: V01U2FsdGVkX1/ukQ714mp89pX+8jXa8mJ7XMQDliCPJlZCMk+
+	p7TFZPvk0qdm6g49claW7GWPo17vVDSA0n9WSGyHkyM8UdWFlK
+	PTB16hCZN9LY7kEDwuLXoYBZIhRqz8m
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,43 +52,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 21:35:56 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 21:36:30 -0000
 
->
-> I am thinking about the rotation which is required to turn a landscape
-> monitor into a portrait one which is commonly used.
->
-> It is technically possible to arbitrarily rotate the picture but then
-> you would need support for arbitrary screen shapes (shapes other than
-> rectangles parallel with the axis) which is quite pointless for grub.
->
-> On second thought adding general rotation would be probably simpler
-> than changing gfxterm to do the rotation by itself. It gives much
-> better code separation and manageability.
->
-Adding rotation to arbitrary angle would require implementing of sines
-and cosines. And this risks to be terribly slow. Additionally few gfx
-drivers support such rotation. I really see no reason for such
-headache for us either. To make long story short rotation to arbitrary
-angle is a NO WAY as far as I'm concerned
->
-> Thanks
->
-> Michal
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Am Dienstag, den 28.07.2009, 19:42 +0200 schrieb Robert Millan:
+> On Tue, Jul 28, 2009 at 11:15:09PM +0800, Bean wrote:
+> 
+> > +static int
+> > +probe_raid_level (grub_disk_t disk)
+> > +{
+> > +  if (disk->dev->id != GRUB_DISK_DEVICE_RAID_ID)
+> > +    return -1;
+> > +
+> > +  return ((struct grub_raid_array *) disk->data)->level;
+> > +}
+> 
+> Since this an ad-hoc function, could you put it in the same block that
+> needs it?  If 'static' qualifier is present, it won't result in nested
+> function AFAICT.
+> 
 
+GCC manual [0] says:
 
+A nested function always has no linkage. Declaring one with extern or
+static is erroneous.
+
+[0]
+http://gcc.gnu.org/onlinedocs/gcc-4.4.1/gcc/Nested-Functions.html#Nested-Functions
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Felix Zielcke
+Proud Debian Maintainer
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
