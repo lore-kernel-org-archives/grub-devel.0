@@ -1,57 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVkQY-0006yM-8T
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 07:01:02 -0400
+	id 1MVkqp-00047s-Nr
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 07:28:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVkQW-0006wP-VH
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:01:01 -0400
+	id 1MVkql-00046V-GT
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:28:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVkQW-0006us-9P
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:01:00 -0400
-Received: from [199.232.76.173] (port=55425 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVkQW-0006uR-1k
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:01:00 -0400
-Received: from rv-out-0708.google.com ([209.85.198.241]:50356)
+	id 1MVkqj-00044d-HO
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:28:06 -0400
+Received: from [199.232.76.173] (port=41150 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVkqj-00044L-3W
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:28:05 -0400
+Received: from mail-fx0-f217.google.com ([209.85.220.217]:63767)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MVkQU-00050t-V4
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:00:59 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1633944rvb.6
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 04:00:58 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MVkqi-0001Da-Jo
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 07:28:04 -0400
+Received: by fxm17 with SMTP id 17so281517fxm.42
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 04:28:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=2+hkE1i2zHl0am2SGYq3OF/YO5BKI4YmIkbsRiUF2/g=;
-	b=Rx65dxeYfI+jwlAb+2jpSEIVaJtQvBhdrUzGtG7lFaaQ9mnomN6fZANjUoIpVWRMBi
-	HYV62TMAItLXNl2zQinX1ozCTWnhVs/U2SMrNQK/3Lzo+ibMSZl6pNAPmEPY0vrWJysF
-	aP1oV9z2Obx3DabXBz5dlIBaAW/9NyUKmfubQ=
+	:date:message-id:subject:from:to:content-type;
+	bh=n2R98FfAFbodHCw08TntlVXPKGXRvkvvxS+gnOdAwUM=;
+	b=SLj7KRI7KuWXyYau45pdCMNyBSsA+Alaoafsvek0ekj7cMIWk1r/e4tkWS+WPNy5AO
+	BNCRJAb/93G+1UO5cmONEQWR7adp6gKQ/KRTOh2ctZNsPmiux9piGeZQXz6FfGu+chAh
+	q+/aG1+tzDsQRlZUa9X7piYcMzgAGVWB9yYD4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=pmEuQTLaSf2eQsL9AigIc3kEo3z7i9eYQl8wdbklHT6tNx36iN4U7ZXOqIdTiEd3bR
-	EiwgSX6/aK2UrbDXHUD60QkJn93Bp8mAP/AHRTG45xoytn65y372J8iFjc+Q0STe5mmA
-	/BaaHooX0JaKTM3Iaba3THpXg09RVpIu9rCU8=
+	:content-type;
+	b=iv3UtVe7Tr6eyjlJqFle1s9Gg8UN+DKiXbwQk1kTbMvdaAfuWWqovs4B69EA9xu1CZ
+	uzjDRkaarRTUaH+IpE7gL63DD/JD9VGqx0D/UfyGfviKMjDX7bEqgE/J6cwpcKxu6oXd
+	cSe/SuJc1fHzBVQFGtQ+PmtP+ljoifWTnQgY4=
 MIME-Version: 1.0
-Received: by 10.140.141.21 with SMTP id o21mr4907732rvd.199.1248778858082; 
-	Tue, 28 Jul 2009 04:00:58 -0700 (PDT)
-In-Reply-To: <ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
-References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
-	<ca0f59980907190303k456202efu106d145b4d1e82ba@mail.gmail.com>
-	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
-	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
-	<1248263254.10302.11.camel@accesodirecto.casa>
-	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
-	<1248270128.10302.14.camel@accesodirecto.casa>
-	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
-	<ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
-	<ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
-Date: Tue, 28 Jul 2009 19:00:58 +0800
-Message-ID: <ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.204.63.8 with SMTP id z8mr3808172bkh.55.1248780483574; Tue, 28 
+	Jul 2009 04:28:03 -0700 (PDT)
+In-Reply-To: <d7ead6de0907280340i14dde52dtc99a91ca2729f6a3@mail.gmail.com>
+References: <d7ead6de0907280340i14dde52dtc99a91ca2729f6a3@mail.gmail.com>
+Date: Tue, 28 Jul 2009 13:28:03 +0200
+Message-ID: <d7ead6de0907280428n3c54be0flac1412e5d4aa2abb@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary=001636c5b7e4203adf046fc25d96
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New object format
+Subject: Re: [PATCH] Support Apple partition map with sector size different 
+	from 512 bytes.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,32 +54,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 11:01:01 -0000
+X-List-Received-Date: Tue, 28 Jul 2009 11:28:07 -0000
 
-Hi,
+--001636c5b7e4203adf046fc25d96
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Update:
+Reading specs revealed further problems. Here is a fix
 
-Now global symbol must be defined using GRUB_EXPORT macro, otherwise
-it'd be removed from the module symbol list. I also add GRUB_EXPORT to
-modules in i386-pc platform.
-
-Some reason to define global symbols explicitly:
-
-For modules that consists of multiple files, some external function is
-used to communicate with each other, they should not be exported, for
-example, sh.mod and lua.mod all have many function that's not static.
-It'd be nice to distinguish between function we want to export and
-those used by other files in the same module.
-
-For normal module, exported function is not common, for those that
-consist of functions mainly, we can move it to the library, which
-export all external function so that we don't need GRUB_EXPORT anyway.
-
-The export symbol is not cheap, by exporting only the symbols we need,
-we can save some space.
 
 -- 
-Bean
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+
+--001636c5b7e4203adf046fc25d96
+Content-Type: text/plain; charset=US-ASCII; name="applemap.diff"
+Content-Disposition: attachment; filename="applemap.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxojng1k1
+
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA3NTJiZGU4Li4yYzQ2Zjc2
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMTEgQEAK
+KzIwMDktMDctMjggIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
+CVN1cHBvcnQgQXBwbGUgcGFydGl0aW9uIG1hcCB3aXRoIHNlY3RvciBzaXplIGRpZmZlcmVudCBm
+cm9tIDUxMiBieXRlcy4KKworCSogcGFydG1hcC9hcHBsZS5jIChncnViX2FwcGxlX2hlYWRlcik6
+IE5ldyBmaWVsZCAnYmxvY2tzaXplJy4KKwkoYXBwbGVfcGFydGl0aW9uX21hcF9pdGVyYXRlKTog
+UmVzcGVjdCAnYWhlYWRlci5ibG9ja3NpemUnCisJYW5kICdhcGFydC5wYXJ0bWFwX3NpemUnLgor
+CiAyMDA5LTA3LTI1ICBGZWxpeCBaaWVsY2tlICA8ZnppZWxja2VAei01MS5kZT4KIAogCSoga2Vy
+bi9maWxlLmMgKGdydWJfZmlsZV9vcGVuKTogUmV2ZXJ0IHRvIHByZXZpb3VzIGNoZWNrIHdpdGgK
+ZGlmZiAtLWdpdCBhL3BhcnRtYXAvYXBwbGUuYyBiL3BhcnRtYXAvYXBwbGUuYwppbmRleCBmY2Uy
+ZjJjLi4wNGNjZmYxIDEwMDY0NAotLS0gYS9wYXJ0bWFwL2FwcGxlLmMKKysrIGIvcGFydG1hcC9h
+cHBsZS5jCkBAIC0zMCw2ICszMCw3IEBAIHN0cnVjdCBncnViX2FwcGxlX2hlYWRlcgogICAvKiBU
+aGUgbWFnaWMgbnVtYmVyIHRvIGlkZW50aWZ5IHRoZSBwYXJ0aXRpb24gbWFwLCBpdCBzaG91bGQg
+aGF2ZQogICAgICB0aGUgdmFsdWUgYDB4NDU1MicuICAqLwogICBncnViX3VpbnQxNl90IG1hZ2lj
+OworICBncnViX3VpbnQxNl90IGJsb2Nrc2l6ZTsKIH07CiAKIHN0cnVjdCBncnViX2FwcGxlX3Bh
+cnQKQEAgLTEwNSw4ICsxMDYsOCBAQCBhcHBsZV9wYXJ0aXRpb25fbWFwX2l0ZXJhdGUgKGdydWJf
+ZGlza190IGRpc2ssCiAgIHN0cnVjdCBncnViX2FwcGxlX2hlYWRlciBhaGVhZGVyOwogICBzdHJ1
+Y3QgZ3J1Yl9hcHBsZV9wYXJ0IGFwYXJ0OwogICBzdHJ1Y3QgZ3J1Yl9kaXNrIHJhdzsKLSAgaW50
+IHBhcnRubyA9IDA7Ci0gIHVuc2lnbmVkIHBvcyA9IEdSVUJfRElTS19TRUNUT1JfU0laRTsKKyAg
+aW50IHBhcnRubyA9IDAsIHBhcnRudW0gPSAwOworICB1bnNpZ25lZCBwb3M7CiAKICAgLyogRW5m
+b3JjZSByYXcgZGlzayBhY2Nlc3MuICAqLwogICByYXcgPSAqZGlzazsKQEAgLTEyNiw3ICsxMjcs
+OSBAQCBhcHBsZV9wYXJ0aXRpb25fbWFwX2l0ZXJhdGUgKGdydWJfZGlza190IGRpc2ssCiAgICAg
+ICBnb3RvIGZhaWw7CiAgICAgfQogCi0gIGZvciAoOzspCisgIHBvcyA9IGdydWJfYmVfdG9fY3B1
+MTYgKGFoZWFkZXIuYmxvY2tzaXplKTsKKworICBkbwogICAgIHsKICAgICAgIGlmIChncnViX2Rp
+c2tfcmVhZCAoJnJhdywgcG9zIC8gR1JVQl9ESVNLX1NFQ1RPUl9TSVpFLAogCQkJICBwb3MgJSBH
+UlVCX0RJU0tfU0VDVE9SX1NJWkUsCkBAIC0xNDIsOCArMTQ1LDE1IEBAIGFwcGxlX3BhcnRpdGlv
+bl9tYXBfaXRlcmF0ZSAoZ3J1Yl9kaXNrX3QgZGlzaywKIAkgIGJyZWFrOwogCX0KIAotICAgICAg
+cGFydC5zdGFydCA9IGdydWJfYmVfdG9fY3B1MzIgKGFwYXJ0LmZpcnN0X3BoeXNfYmxvY2spOwot
+ICAgICAgcGFydC5sZW4gPSBncnViX2JlX3RvX2NwdTMyIChhcGFydC5ibG9ja2NudCk7CisgICAg
+ICBpZiAocGFydG51bSA9PSAwKQorCXBhcnRudW0gPSBncnViX2JlX3RvX2NwdTMyIChhcGFydC5w
+YXJ0bWFwX3NpemUpOworCisgICAgICBwYXJ0LnN0YXJ0ID0gKChncnViX2Rpc2tfYWRkcl90KSBn
+cnViX2JlX3RvX2NwdTMyIChhcGFydC5maXJzdF9waHlzX2Jsb2NrKQorCQkgICAgKiBncnViX2Jl
+X3RvX2NwdTE2IChhaGVhZGVyLmJsb2Nrc2l6ZSkpCisJLyBHUlVCX0RJU0tfU0VDVE9SX1NJWkU7
+CisgICAgICBwYXJ0LmxlbiA9ICgoZ3J1Yl9kaXNrX2FkZHJfdCkgZ3J1Yl9iZV90b19jcHUzMiAo
+YXBhcnQuYmxvY2tjbnQpCisJCSAgKiBncnViX2JlX3RvX2NwdTE2IChhaGVhZGVyLmJsb2Nrc2l6
+ZSkpCisJLyBHUlVCX0RJU0tfU0VDVE9SX1NJWkU7CiAgICAgICBwYXJ0Lm9mZnNldCA9IHBvczsK
+ICAgICAgIHBhcnQuaW5kZXggPSBwYXJ0bm87CiAKQEAgLTE1NiwxNSArMTY2LDEyIEBAIGFwcGxl
+X3BhcnRpdGlvbl9tYXBfaXRlcmF0ZSAoZ3J1Yl9kaXNrX3QgZGlzaywKICAgICAgIGlmIChob29r
+IChkaXNrLCAmcGFydCkpCiAJcmV0dXJuIGdydWJfZXJybm87CiAKLSAgICAgIGlmIChncnViX2Jl
+X3RvX2NwdTMyIChhcGFydC5maXJzdF9waHlzX2Jsb2NrKQotCSAgPT0gR1JVQl9ESVNLX1NFQ1RP
+Ul9TSVpFICogMikKLQlyZXR1cm4gMDsKLQotICAgICAgcG9zICs9IHNpemVvZiAoc3RydWN0IGdy
+dWJfYXBwbGVfcGFydCk7CisgICAgICBwb3MgKz0gZ3J1Yl9iZV90b19jcHUxNiAoYWhlYWRlci5i
+bG9ja3NpemUpOwogICAgICAgcGFydG5vKys7CiAgICAgfQorICB3aGlsZSAocGFydG5vIDwgcGFy
+dG51bSk7CiAKLSAgaWYgKHBvcyAhPSBHUlVCX0RJU0tfU0VDVE9SX1NJWkUpCisgIGlmIChwYXJ0
+bm8gIT0gMCkKICAgICByZXR1cm4gMDsKIAogIGZhaWw6Cg==
+--001636c5b7e4203adf046fc25d96--
 
 
