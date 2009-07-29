@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWE0L-0000ak-0Y
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 14:35:57 -0400
+	id 1MWFGA-0001dr-JD
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 15:56:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWE0I-0000Ze-TK
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 14:35:54 -0400
+	id 1MWFG9-0001cl-1g
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 15:56:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWE0E-0000Xg-BI
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 14:35:54 -0400
-Received: from [199.232.76.173] (port=44607 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWE0E-0000XX-13
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 14:35:50 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:53379)
+	id 1MWFG4-0001Wx-Fx
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 15:56:20 -0400
+Received: from [199.232.76.173] (port=49090 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWFG4-0001Wh-9f
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 15:56:16 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:49881)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MWE0D-0000Pu-NG
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 14:35:49 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MWE0C-0000C7-Fp
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 18:35:48 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MWE0B-0003uG-00; Wed, 29 Jul 2009 19:35:47 +0100
-Date: Wed, 29 Jul 2009 19:35:47 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090729183547.GP11691@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: grub-probe, but in reverse?
+	(envelope-from <fzielcke@z-51.de>) id 1MWFG2-0004Sc-SI
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 15:56:15 -0400
+Received: from [85.180.16.90] (e180016090.adsl.alicedsl.de [85.180.16.90])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MWFG00jdg-000pM2; Wed, 29 Jul 2009 21:56:12 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain
+Date: Wed, 29 Jul 2009 21:57:05 +0200
+Message-Id: <1248897425.27629.8.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+aYTvYWQ3zjy3L+LwWWbYZdBPs81UeLabmdwR
+	73NnKEdNIR9dXC2wFysXDfb4HyhJcmhaVZWRX1MFiX4GmhP39D
+	XJv4jzVdzFVhWkvoBor5aJ4GpwHZ4nX
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: menuentrys with special or non-ASCII chars aren't displayed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,24 +43,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2009 18:35:55 -0000
+X-List-Received-Date: Wed, 29 Jul 2009 19:56:21 -0000
 
-  $ sudo grub-probe -d /dev/sda1 -t drive
-  (hd0,1)
+When a menuentry contains any character different from [-a-zA-Z] the
+menuentry isn't shown at all, even when gfxterm + unicode.pf2 is used.
+Is there any reason why this is done?
 
-I have a reason to want to do the reverse of this: I have a
-libparted-based program that ensures that at least one partition on a
-disk is marked active (needed for some BIOSes), and would like to call
-it on the disk selected for installation of GRUB in d-i. Of course
-libparted is only going to understand OS device names. If possible I'd
-rather avoid reading device.map by hand to figure out how to map (hd0,1)
-back to /dev/sda1. Is there any way to do this with the code as it
-stands, and if not would it make sense to make it possible to pass GRUB
-device names to grub-probe?
-
-Thanks,
+On Launchpad there is a bug report open that grub2 can't anymore by
+default show chinese characters (because of unicode.pff -> ascii.pff
+switch) and now another one about the not shown menuentrys.
+So for them it seems it is somehow important.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
