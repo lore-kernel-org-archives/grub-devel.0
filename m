@@ -1,55 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MW1WD-0002es-Ud
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 01:16:02 -0400
+	id 1MW2Bx-0006Y9-Vu
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 01:59:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MW1WA-0002cj-Nw
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:15:58 -0400
+	id 1MW2Bv-0006Xh-Nk
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:59:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MW1W6-0002Yy-3t
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:15:58 -0400
-Received: from [199.232.76.173] (port=59601 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MW1W5-0002Yp-R6
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:15:53 -0400
-Received: from mail-gx0-f219.google.com ([209.85.217.219]:50170)
+	id 1MW2Bs-0006Vv-1L
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:59:07 -0400
+Received: from [199.232.76.173] (port=35565 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MW2Br-0006Vs-M1
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:59:03 -0400
+Received: from mail-gx0-f219.google.com ([209.85.217.219]:63784)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <j.auricchio@gmail.com>) id 1MW1W5-0002pJ-Il
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:15:53 -0400
-Received: by gxk19 with SMTP id 19so1097707gxk.18
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 22:15:52 -0700 (PDT)
+	(envelope-from <j.auricchio@gmail.com>) id 1MW2Br-0001x7-7q
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 01:59:03 -0400
+Received: by gxk19 with SMTP id 19so1129330gxk.18
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 22:59:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:sender:received:message-id
-	:from:to:content-type:mime-version:subject:date:x-mailer;
-	bh=Xo3+I++oeWRAT7i+McCMJMLIpqQNk8z/eG6shHkIv10=;
-	b=JQtEJckc6WlaH22aY/t22m0qXNx4ZiXL533zVFqRkTkNIbEBjNrWF6j+UEwnevp0rK
-	a20PK5M0DXcqw+UeDIv4pAlYoa5ndn5nbqJxNbMBL1IryL9Bo04lxwAcvP3tOHThLGwQ
-	fCWWyoEH7Q9teAmI3i62v7XdPA8REpCZiVdeA=
+	:from:to:in-reply-to:content-type:mime-version:subject:date
+	:references:x-mailer;
+	bh=9s906JIRXNoZMcv0/gSuqIZD+WV/gpX4QQAcUM5EnGA=;
+	b=VKx8JQKZjBILdRzYchpIFuPE5Wo+/1MXYgzxVv/v4WR0TBOyoz7nC1aeEGtR4t/cAN
+	fk5MSy5ieEEylcuJUqe4OkliU8+DxxpYuPXkj7ZAUHhcbKWPqiER2uxcjDd8xM0FS3D3
+	ItfoMZt2DZuAywphh5ZgrfelCeUzOIVSQBQGA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=sender:message-id:from:to:content-type:mime-version:subject:date
-	:x-mailer;
-	b=HVfgcupItftvmAHlF3VhzmKQ1B+I8gAdcf6ZQ9oV7lbFQz47IkHxsbj9VOmgFw4z0i
-	IJtvMr/IGntDQoLlRYxd+LQyeZijcNiwDjrH1PAffISbQ8VwU1oIUVZ7jQCOyGSbEh6O
-	dQ2rr8Ct8bqCMDILpSO+gfloWnLNNiztSIV10=
-Received: by 10.90.94.2 with SMTP id r2mr7725460agb.19.1248844552148;
-	Tue, 28 Jul 2009 22:15:52 -0700 (PDT)
+	h=sender:message-id:from:to:in-reply-to:content-type:mime-version
+	:subject:date:references:x-mailer;
+	b=QG48/Ej0ECw31tYw7CwZSoQm+hsDwW0/kaBlIQA9dfh8pjcIVrxWy/9ZPEGk6DO+Rt
+	Kbp4GBSN4AODZvjI9kbjoQG9YHQd8nw2dk9O+bAzWXv29cr1xWd+Rux9MyW/GW0zgs/b
+	cLBBX9NQVu9ebCNRFusnAtYNIfq/+S2z3i4uw=
+Received: by 10.90.116.15 with SMTP id o15mr7759569agc.75.1248847142768;
+	Tue, 28 Jul 2009 22:59:02 -0700 (PDT)
 Received: from mail.definitelynotsafe.com (cpe-66-75-249-204.san.res.rr.com
 	[66.75.249.204])
-	by mx.google.com with ESMTPS id 34sm2863236agc.71.2009.07.28.22.15.51
+	by mx.google.com with ESMTPS id 5sm2871994agc.15.2009.07.28.22.59.01
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 28 Jul 2009 22:15:51 -0700 (PDT)
+	Tue, 28 Jul 2009 22:59:01 -0700 (PDT)
 Sender: Joe Auricchio <j.auricchio@gmail.com>
 Received: from [10.24.0.125] (unknown [10.24.0.1])
 	(Authenticated sender: jauricch)
-	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id 4CFE917418
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 08:03:07 -0700 (PDT)
-Message-Id: <DCE5739C-39C0-455F-8BEB-FC6A5FE4F42D@gmail.com>
+	by mail.definitelynotsafe.com (Postfix) with ESMTPSA id B585B1742E
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 08:46:14 -0700 (PDT)
+Message-Id: <46548255-1D8F-48F0-BD33-B0C1A0D54CF4@gmail.com>
 From: Joe Auricchio <jauricchio@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=Apple-Mail-10--45590890
+In-Reply-To: <20090725162115.GG12326@thorin>
+Content-Type: multipart/mixed; boundary=Apple-Mail-11--43003589
 Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Tue, 28 Jul 2009 22:15:48 -0700
+Date: Tue, 28 Jul 2009 22:58:55 -0700
+References: <4F38CAFF-C240-46FC-84BA-D3B96872B3E3@gmail.com>
+	<1248388931.2661.155.camel@mj>
+	<C7A50D1B-F2D2-4459-AC43-F892EA7A0BE3@gmail.com>
+	<20090725162115.GG12326@thorin>
 X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] gfxterm clear_char
+Subject: Re: [PATCH 2/2] Alias cls as clear
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,117 +68,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2009 05:15:59 -0000
+X-List-Received-Date: Wed, 29 Jul 2009 05:59:08 -0000
 
 
---Apple-Mail-10--45590890
+--Apple-Mail-11--43003589
 Content-Type: text/plain;
 	charset=US-ASCII;
 	format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi,
 
-Eine kleine gfxterm.c cleanup
+On 25 Jul, 2009, at 09:21 , Robert Millan wrote:
+> On Thu, Jul 23, 2009 at 04:05:00PM -0700, Joe Auricchio wrote:
+>>
+>>
+>> How's this?
+>
+> The ChangeLog entry is incomplete.  It should be e.g.:
+>
+> 	* commands/minicmd.c (grub_mini_cmd_clear): New function.
+>
+> etc.  See other entries as an example.
+
+Updated patch attached.
 
 
---Apple-Mail-10--45590890
+--Apple-Mail-11--43003589
 Content-Disposition: attachment;
-	filename=gfxterm_clear_char.diff.txt
-Content-Type: text/plain;
+	filename=add_clear_command.patch
+Content-Type: application/octet-stream;
 	x-unix-mode=0644;
-	name="gfxterm_clear_char.diff.txt"
-Content-Transfer-Encoding: quoted-printable
+	name="add_clear_command.patch"
+Content-Transfer-Encoding: 7bit
 
-Index: src/term/gfxterm.c=0D
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
---- src.orig/term/gfxterm.c	2009-07-22 16:54:01.000000000 -0700=0D
-+++ src/term/gfxterm.c	2009-07-24 17:15:15.000000000 -0700=0D
-@@ -151,6 +151,16 @@=0D
- }=0D
- =0D
- static void=0D
-+clear_char(struct grub_colored_char *c)=0D
-+{=0D
-+    c->code =3D ' ';=0D
-+    c->fg_color =3D virtual_screen.fg_color;=0D
-+    c->bg_color =3D virtual_screen.bg_color;=0D
-+    c->width =3D 0;=0D
-+    c->index =3D 0;=0D
-+}=0D
-+=0D
-+static void=0D
- grub_virtual_screen_free (void)=0D
- {=0D
-   /* If virtual screen has been allocated, free it.  */=0D
-@@ -230,11 +240,7 @@=0D
-   /* Clear out text buffer. */=0D
-   for(i =3D 0; i < virtual_screen.columns * virtual_screen.rows; i++)=0D=
+Index: grub2/commands/minicmd.c
+===================================================================
+--- grub2.orig/commands/minicmd.c	2009-07-23 16:02:58.000000000 -0700
++++ grub2/commands/minicmd.c	2009-07-23 16:03:28.000000000 -0700
+@@ -336,8 +336,19 @@
+   return 0;
+ }
+ 
++/* clear */
++static grub_err_t
++grub_mini_cmd_clear (struct grub_command *cmd __attribute__ ((unused)),
++		   int argc __attribute__ ((unused)),
++		   char *argv[] __attribute__ ((unused)))
++{
++  grub_cls ();
++  return 0;
++}
++
+ static grub_command_t cmd_cat, cmd_help, cmd_root;
+ static grub_command_t cmd_dump, cmd_rmmod, cmd_lsmod, cmd_exit;
++static grub_command_t cmd_clear;
+ 
+ GRUB_MOD_INIT(minicmd)
+ {
+@@ -362,6 +373,9 @@
+   cmd_exit =
+     grub_register_command ("exit", grub_mini_cmd_exit,
+ 			   0, "exit from GRUB");
++  cmd_clear =
++    grub_register_command ("clear", grub_mini_cmd_clear,
++			   0, "clear the screen");
+ }
+ 
+ GRUB_MOD_FINI(minicmd)
+@@ -373,4 +387,5 @@
+   grub_unregister_command (cmd_rmmod);
+   grub_unregister_command (cmd_lsmod);
+   grub_unregister_command (cmd_exit);
++  grub_unregister_command (cmd_clear);
+ }
+Index: grub2/ChangeLog
+===================================================================
+--- grub2.orig/ChangeLog	2009-07-23 16:02:58.000000000 -0700
++++ grub2/ChangeLog	2009-07-23 16:03:17.000000000 -0700
+@@ -1,3 +1,7 @@
++2009-07-23  Joe Auricchio <jauricchio@gmail.com>
++
++	* commands/minicmd.c (grub_mini_cmd_clear): New function.
++
+ 2009-07-23  Pavel Roskin  <proski@gnu.org>
+ 
+ 	* include/grub/misc.h (ALIGN_UP): Cast align to the type of addr
 
-     {=0D
--      virtual_screen.text_buffer[i].code =3D ' ';=0D
--      virtual_screen.text_buffer[i].fg_color =3D =
-virtual_screen.fg_color;=0D
--      virtual_screen.text_buffer[i].bg_color =3D =
-virtual_screen.bg_color;=0D
--      virtual_screen.text_buffer[i].width =3D 0;=0D
--      virtual_screen.text_buffer[i].index =3D 0;=0D
-+      clear_char (&(virtual_screen.text_buffer[i]));=0D
-     }=0D
- =0D
-   return grub_errno;=0D
-@@ -581,11 +587,7 @@=0D
-        i < virtual_screen.columns * virtual_screen.rows;=0D
-        i++)=0D
-     {=0D
--      virtual_screen.text_buffer[i].code =3D ' ';=0D
--      virtual_screen.text_buffer[i].fg_color =3D =
-virtual_screen.fg_color;=0D
--      virtual_screen.text_buffer[i].bg_color =3D =
-virtual_screen.bg_color;=0D
--      virtual_screen.text_buffer[i].width =3D 0;=0D
--      virtual_screen.text_buffer[i].index =3D 0;=0D
-+      clear_char (&(virtual_screen.text_buffer[i]));=0D
-     }=0D
- =0D
-   /* Scroll physical screen.  */=0D
-@@ -801,11 +803,7 @@=0D
- =0D
-   for (i =3D 0; i < virtual_screen.columns * virtual_screen.rows; i++)=0D=
-
-     {=0D
--      virtual_screen.text_buffer[i].code =3D ' ';=0D
--      virtual_screen.text_buffer[i].fg_color =3D =
-virtual_screen.fg_color;=0D
--      virtual_screen.text_buffer[i].bg_color =3D =
-virtual_screen.bg_color;=0D
--      virtual_screen.text_buffer[i].width =3D 0;=0D
--      virtual_screen.text_buffer[i].index =3D 0;=0D
-+      clear_char (&(virtual_screen.text_buffer[i]));=0D
-     }=0D
- =0D
-   virtual_screen.cursor_x =3D virtual_screen.cursor_y =3D 0;=0D
-Index: src/ChangeLog=0D
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
---- src.orig/ChangeLog	2009-07-24 17:15:24.000000000 -0700=0D
-+++ src/ChangeLog	2009-07-24 17:18:11.000000000 -0700=0D
-@@ -1,3 +1,10 @@=0D
-+2009-07-24  Joe Auricchio  <jauricchio@gmail.com>=0D
-+=0D
-+	* term/gfxterm.c (clear_char): New function.=0D
-+	(grub_virtual_screen_setup): Use clear_char.=0D
-+	(scroll_up): Likewise.=0D
-+	(grub_virtual_screen_cls): Likewise.=0D
-+=0D
- 2009-07-21  Vladimir Serbinenko  <phcoder@gmail.com>=0D
- =0D
- 	UUID support for UFS=0D
-
---Apple-Mail-10--45590890
+--Apple-Mail-11--43003589
 Content-Type: text/plain;
 	charset=US-ASCII;
 	format=flowed
@@ -180,7 +162,7 @@ Content-Transfer-Encoding: 7bit
 
 
 
---Apple-Mail-10--45590890--
+--Apple-Mail-11--43003589--
 
 
 
