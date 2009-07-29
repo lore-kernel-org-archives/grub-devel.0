@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVvI6-0004Wz-DQ
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 18:37:02 -0400
+	id 1MVz6P-0003zi-E1
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVvI4-0004Vr-Fg
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:37:00 -0400
+	id 1MVz6O-0003zd-Q5
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVvHz-0004Ta-Tv
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:59 -0400
-Received: from [199.232.76.173] (port=46173 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVvHz-0004TP-MB
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:55 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:9450)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MVvHz-0002rJ-88
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:55 -0400
-Received: from mail-fx0-f217.google.com ([209.85.220.217])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MVvHu-0006xd-LC
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 18:36:51 -0400
-Received: by fxm17 with SMTP id 17so469743fxm.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 15:36:49 -0700 (PDT)
+	id 1MVz6K-0003zR-9k
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:12 -0400
+Received: from [199.232.76.173] (port=57512 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVz6K-0003zO-4I
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:08 -0400
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:50921)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1MVz6J-0005zB-3w
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:07 -0400
+Received: by ewy28 with SMTP id 28so1075510ewy.42
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 19:41:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=YRAZizL/AihTIuWdckpin2uY4Mc1SxdJq8UfWQYqacg=;
-	b=IyYN0td+g6VwBUTuYHHKB5hN8vt81DjTShSiuxgoGfVpMK8g75BZcla3GZkYwMo3eP
-	EWRSlU+ym5/AFPSCs14szpnIxrNQUcQnJkdlBT3EWxGEPpa0k2ID7odCznQSCEgbJGKN
-	AZVFB6Cbhp419gt10vTaO9YSnrxQVifSjxX/Q=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type:content-transfer-encoding;
+	bh=L6C+PjhsCUeAzwdoSZ17PpdSPIAvFVa0FTaOk6FI774=;
+	b=mHp9yEdxD1uCgGqJjw1FPRo8ZPlvnDB1LzObLht465pdLkf/56gJ7JVpukfZhFZL4+
+	qsF+aipK38IEXjloWSnzffV7ZpIEZh+bmsnTF3CWR7KBLcZGYQgTsuolA/Lp3CIe5FUx
+	tO0KcDRB2jVS0BVdJTcrc6kQwvkgaiJF6noFg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=VTlNS09f17zKr/byzqOi/jU2ctAMXne4ObmuhpQyqOGiU/dkprNcAT+JqbkBn7yUkK
-	1gcYiW4/62qaQvxAIf8vC5wU0CaZQCTB1ssDWCHZoNwAiPN4KjQwBZw/GxRcq1+9J6JL
-	Gk4mbaByg9McbjXZE4ycLQL5qU+ftoI38AoG0=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	b=M2PdGz2tvAL2PjYN2ec9khoT1eXEZar5f7AGwe4R+qXrw2hjtTxHYnHZRlk7BMayOy
+	KuRvBsi6+52V64w7xn+PrmKiYpBdZ2jbmaDFeeJMwfEDXTgwx4KUJHsK6dYJLZt49/NZ
+	qpfZVgT24Xx2lNM4XgutxYsdUNbPapq9+dJh4=
+Received: by 10.210.125.13 with SMTP id x13mr3388521ebc.38.1248835264447;
+	Tue, 28 Jul 2009 19:41:04 -0700 (PDT)
+Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
+	by mx.google.com with ESMTPS id 28sm1227823eyg.56.2009.07.28.19.41.03
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 28 Jul 2009 19:41:03 -0700 (PDT)
+Message-ID: <4A6F9A81.6080209@gmail.com>
+Date: Wed, 29 Jul 2009 02:40:33 +0200
+From: =?UTF-8?B?SmF2aWVyIE1hcnTDrW4=?= <lordhabbit@gmail.com>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.204.62.135 with SMTP id x7mr4808339bkh.95.1248820609167; Tue, 
-	28 Jul 2009 15:36:49 -0700 (PDT)
-In-Reply-To: <49E0E7CF.3000002@gmail.com>
-References: <49AD5B12.8090904@gmail.com> <200904070924.44083.okuji@enbug.org>
-	<49DAA9E6.2020909@gmail.com> <200904100825.23968.okuji@enbug.org>
-	<49E0E7CF.3000002@gmail.com>
-Date: Wed, 29 Jul 2009 00:36:49 +0200
-Message-ID: <d7ead6de0907281536g367d80d3v5a4329ab428d9503@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: multiboot2
+References: <1248561149.4660.245.camel@accesodirecto.casa>
+	<20090728181103.GH32726@thorin>
+In-Reply-To: <20090728181103.GH32726@thorin>
+X-Enigmail-Version: 0.96.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Centralizing understanding of far pointers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,121 +63,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2009 22:37:01 -0000
+X-List-Received-Date: Wed, 29 Jul 2009 02:41:13 -0000
 
-On Sat, Apr 11, 2009 at 8:56 PM, phcoder<phcoder@gmail.com> wrote:
-> Yoshinori K. Okuji wrote:
->>
->> On Tuesday 07 April 2009 10:18:30 phcoder wrote:
->>>
->>> Yoshinori K. Okuji wrote:
->>>>>>
->>>>>> 1) double the size of flags. 8 features per category seems to be few=
-.
->>>>
->>>> I do not agree on this. As you can see, most bits are still undefined
->>>> after over 10-year usage of the Multiboot Specification. I do not want
->>>> to
->>>> change it without any real issue.
->>>
->>> The difference is that multiboot2 is meant to be portable
->>
->> Yes, but so?
->
-> On some platforms the number of features may be bigger
-Additionally this format is hard to extend in cross-platform way.
-Let's say we define new header on powerpc which takes bytes x to x+10
-and a tag for i386 which takes bytes x to x+12 then we want to define
-a new crossplatform tag. Where to we put it? Why not just use the same
-format for multiboot header and multiboot info? It will make the job
-of bootloader easier (handling one format instead of 2).
->>
->> Not really. Even with the most strict spec possible, it is always possib=
-le
->> to depend on implementation details which are not part of the spec. So, =
-if
->> an OS image does boot only with some implementations, it is a fault in t=
-he
->> OS image, and the OS image should be fixed.
->>
-> I agree but specification should make such things less likely
-Recently we experienced the problem with OSes assuming different
-details about specification. Of course it's bugs but bugs which are
-difficult to find. Standard is here to decrease developpement time,
-not increase it.
->>>>>>
->>>>>> 6) memory map. "<!> Tags of this type should be omitted on
->>>>>> architectures where the OS is able to retrieve this information from
->>>>>> firmware. (Doing do will encourage OS portability across bootloaders=
-,
->>>>>> and simplify GRUB development and maintenance.) "
->>>>>> This contradicts the goal of easier OS developement and may result i=
-n
->>>>>> semi-compatible OS and bootloaders. Additionally I think that
->>>>>> eliminating the necessity of use of firmware from OS is a good thing
->>>>>> and allows easier porting between architectures differing only by
->>>>>> firmware
->>>>
->>>> It is hard for me to say which is better.
->>>>
->>>> In reality, every OS needs to interact with underlying firmware more o=
-r
->>>> less to be functional (power control, interrupt handling, etc.). So
->>>> giving a memory map does not eliminate the necessity of interactions
->>>> with
->>>> firmware anyway.
->>>
->>> This isn't entirely true. Most of OS use their own firmware-independent
->>> drivers for most devices.
->>
->> For device drivers, yes. For other things, not always. For instance, on
->> Alpha, you need to use the firmware to enter the privileged mode. AFAIK,=
- no
->> other choice.
->
-> I don't know about alpha but on i386 cpu kernel needs only 4 things from
-> =A0the bootloader to be totally firmware-independent: memory map, framebu=
-ffer
-> info, rsdp and smbios address. So I propose to add tags for 3 last things
-> and make memory map required. This would encourage creation of OS working=
- on
-> all branches of i386 including coreboot
-What about reserving a tag which will contain a copy of smbios anchor
-and another for containing a copy of rsdp?
-> I think on many platforms it's possible to pass some number of parameters=
- to
-> make it firmware-independent too
->>
->> From my point of view, the conclusion should be based on whether a boot
->> loader may want to provide a memory map different from what firmware thi=
-nks.
->
-> Badram? Creepy firmwares?
-Implementing memory map passing from bootloader side is cheap -
-bootloader needs to know it anyway.
->>
->> Regards,
->> Okuji
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-> --
->
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
+Robert Millan escribió:
+> First of all, please don't call them far pointers.  They're an i8086 legacy
+> cruft, which have nothing to do with far or close really (although we seem to
+> have some code that makes this reference already).
+So... how do we call them? I am an utter failure at making up sensible
+names.
 
+> 
+> What you're doing is basically the same as real2pm() function we already had.
+> It seems this function should move elsewhere so it can have the generic use
+> you intended (it can be reimplemented as well, if that makes it cleaner).
+Indeed, that's what I thought when I saw that function in some
+vbe-related file. I remembered that I wrote similar code for drivemap,
+and then reasoned that mmap would used too, as it modified the IVT.
+Thus, we are uselessly duplicating code that is simple but at the same
+time error-prone.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+The idea of this patch is to provide a way to handle the abstraction of
+a pointer that is somehow mangled by the architecture, but the "user"
+code doesn't need to actually know how. For example, the patched
+drivemap would just take whatever linear2real(ptr) gives and stores it
+into the IVT slot. Of course, this is not as "magical" as an ideal world
+would have it, because the code still has to know the IVT to place it
+there, but I think it's still a plus.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>> +typedef union
+>> +{
+>> +  struct
+>> +  {
+>> +    /* Given that i386 is little-endian, this order matches the in-memory
+>> +       format of CPU realmode far pointers.  */
+>> +    grub_uint16_t offset;
+>> +    grub_uint16_t segment;
+>> +  } __attribute__ ((packed));
+>> +  grub_uint32_t raw_bits;
+> 
+> Is there a usefulness in this `raw_bits' member?  It doesn't have any
+> real meaning, as it doesn't correspond to an actual address.
+Mainly, the possibility of checking equality against a particular bit
+pattern without using another instance of the structure/union. Also,
+some code might want to still use the raw bits for some reason, instead
+of either the nearly-opaque handling described above or the more
+detailed view provided by the inner structure.
+
+> 
+>> +} grub_machine_farptr;
+> 
+> I admit this is a bit confusing, but the `machine' namespace is for
+> things specific to a given firmware.  i8086 mode is part of the i386
+> architecture, so we'd put this in the `cpu' namespace instead.
+OK then... That means the code will have to move from i386/pc/memory.h
+to i386/memory.h. And what about x86_64?
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.12 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iQIcBAEBAgAGBQJKb5qBAAoJEKSl+Fbdeo72EfMP/0JVO7mO92Pyk9l5tiGP5IQ+
+PbrLJBX1HtAemwMufW5wR+OoQjyb9LGf1JR0ff7o7Xkbtnc3iN7EI8RV4WAzuLp3
+9tYpYZkIwLWa86GM8Oy8QWer58vNlHYNtH+Zmrv+341umtFZERRjWk6NwpNNgFtm
+uX8FoYGqHLIhkzLWvd5vM7V+8S9LJPjq2ws/F1NbS5Sd33wTz81eFz6TNmoALNuD
+KeIR9Vo6f1zN3lp0M9+CL1fzX7uP3e3dWJ+KmOlkJcEJgpsRJhz76Ux9Byq0Tby9
+SLXQmEfBmSNk95HpXnn2AFuiH/o8SYyWExPAEbz//Ttym4ElGGfS+tE3d8b7auga
+Y2ReU8I9XlbMczIjvnh6MaLOwzGuu6mtPFvec5PHSK9sekJ2TWYCosXpUkMo58TS
+vXPou5VDAkRb6sbuMx8g7fGws5vgYuEYcIZAkW3ejcJhIkMSGODEYRsT2A8ZREzx
+Qs/B48Z9Tk4nVxdPrIfDg7eB4TtEpJak84uw/fV6/WclY5ipk/SGf0iyhDfuU7vp
+6w+6Kbvny0dOyssMz8cN2MlL7DinAtx2Zzi0jVHBNl253Af/idPJAPw69LDFWroN
+EHjLHxxnnkF4MOiR7WzH49QRzLCuGmMfgnqKEdEW1JxNFqG5+zE0L3p1Sp/pITs7
+q+2CU6+NR3veOdzg3yRh
+=dKOS
+-----END PGP SIGNATURE-----
 
 
