@@ -1,56 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MVz6P-0003zi-E1
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:13 -0400
+	id 1MVzkx-000649-9k
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2009 23:23:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MVz6O-0003zd-Q5
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:12 -0400
+	id 1MVzkv-00062K-J7
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 23:23:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MVz6K-0003zR-9k
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:12 -0400
-Received: from [199.232.76.173] (port=57512 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MVz6K-0003zO-4I
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:08 -0400
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:50921)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1MVz6J-0005zB-3w
-	for grub-devel@gnu.org; Tue, 28 Jul 2009 22:41:07 -0400
-Received: by ewy28 with SMTP id 28so1075510ewy.42
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 19:41:05 -0700 (PDT)
+	id 1MVzkr-00060D-7e
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 23:23:05 -0400
+Received: from [199.232.76.173] (port=56146 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MVzkr-00060A-0i
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 23:23:01 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:25550)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1MVzkq-0005I0-Jp
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 23:23:00 -0400
+Received: from mail-pz0-f202.google.com ([209.85.222.202])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MVzko-00053r-Mq
+	for grub-devel@gnu.org; Tue, 28 Jul 2009 23:22:58 -0400
+Received: by pzk40 with SMTP id 40so312803pzk.14
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2009 20:22:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=L6C+PjhsCUeAzwdoSZ17PpdSPIAvFVa0FTaOk6FI774=;
-	b=mHp9yEdxD1uCgGqJjw1FPRo8ZPlvnDB1LzObLht465pdLkf/56gJ7JVpukfZhFZL4+
-	qsF+aipK38IEXjloWSnzffV7ZpIEZh+bmsnTF3CWR7KBLcZGYQgTsuolA/Lp3CIe5FUx
-	tO0KcDRB2jVS0BVdJTcrc6kQwvkgaiJF6noFg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=M2PdGz2tvAL2PjYN2ec9khoT1eXEZar5f7AGwe4R+qXrw2hjtTxHYnHZRlk7BMayOy
-	KuRvBsi6+52V64w7xn+PrmKiYpBdZ2jbmaDFeeJMwfEDXTgwx4KUJHsK6dYJLZt49/NZ
-	qpfZVgT24Xx2lNM4XgutxYsdUNbPapq9+dJh4=
-Received: by 10.210.125.13 with SMTP id x13mr3388521ebc.38.1248835264447;
-	Tue, 28 Jul 2009 19:41:04 -0700 (PDT)
-Received: from ?192.168.1.100? (89.141.11.145.dyn.user.ono.com [89.141.11.145])
-	by mx.google.com with ESMTPS id 28sm1227823eyg.56.2009.07.28.19.41.03
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 28 Jul 2009 19:41:03 -0700 (PDT)
-Message-ID: <4A6F9A81.6080209@gmail.com>
-Date: Wed, 29 Jul 2009 02:40:33 +0200
-From: =?UTF-8?B?SmF2aWVyIE1hcnTDrW4=?= <lordhabbit@gmail.com>
-User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
+	bh=FEHHtwkwG0ZqF0sg/rMlHyLcrYIleV5WFbF43kXAwfI=;
+	b=rNYgdQmRgxm7N83RLjwXGIfs/06L1qASEX7r7GC059ci+epiyg+EwcMbxJfbdOYY5s
+	SzEygjb1Xk0Z61rPIoLEtbVYoe1EMTRqsoZ6kyAZsgaBgkEtr2iYmdabni52HBIxLIUW
+	vR2avmLPqxN0I32/FaILxnhweZepT7vQaEkqw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=l0Flbs2pUkPz2tiagUd+0iL27oR0BNsNhOi4Aqy2jQ0uaIGcptgxYN+CXMbQbAlZBS
+	sAxvZhtCx3AXhoKjx0AbXGqcB1OJ/lhX2A8f6aZOImfirZAH0pvFPuGMJMQEgu4IN+U4
+	YxvQ7Z8rxsZSzOyk1U5ashUhLqd/wZOYUhUWE=
 MIME-Version: 1.0
+Received: by 10.140.201.7 with SMTP id y7mr5795856rvf.204.1248837776424; Tue, 
+	28 Jul 2009 20:22:56 -0700 (PDT)
+In-Reply-To: <20090728174223.GC32726@thorin>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
+	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
+	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
+	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
+	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
+	<20090728174223.GC32726@thorin>
+Date: Wed, 29 Jul 2009 11:22:56 +0800
+Message-ID: <ca0f59980907282022u3444e8c6m19ba357127b53a4b@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1248561149.4660.245.camel@accesodirecto.casa>
-	<20090728181103.GH32726@thorin>
-In-Reply-To: <20090728181103.GH32726@thorin>
-X-Enigmail-Version: 0.96.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Centralizing understanding of far pointers
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,80 +68,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2009 02:41:13 -0000
+X-List-Received-Date: Wed, 29 Jul 2009 03:23:06 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Wed, Jul 29, 2009 at 1:42 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Tue, Jul 28, 2009 at 11:15:09PM +0800, Bean wrote:
+>> - =A0buf2 =3D grub_zalloc (size);
+>> + =A0buf2 =3D grub_malloc (size);
+>> =A0 =A0if (!buf2)
+>> =A0 =A0 =A0return grub_errno;
+>>
+>> + =A0grub_memset (buf, 0, size);
+>
+> We just received 'buf' as parameter. =A0Why do we have to zero it here?
 
-Robert Millan escribió:
-> First of all, please don't call them far pointers.  They're an i8086 legacy
-> cruft, which have nothing to do with far or close really (although we seem to
-> have some code that makes this reference already).
-So... how do we call them? I am an utter failure at making up sensible
-names.
+Hi,
 
-> 
-> What you're doing is basically the same as real2pm() function we already had.
-> It seems this function should move elsewhere so it can have the generic use
-> you intended (it can be reimplemented as well, if that makes it cleaner).
-Indeed, that's what I thought when I saw that function in some
-vbe-related file. I remembered that I wrote similar code for drivemap,
-and then reasoned that mmap would used too, as it modified the IVT.
-Thus, we are uselessly duplicating code that is simple but at the same
-time error-prone.
+Because we are in a recovery function, the original content may not be
+correct, we need to clear it out before continue.
 
-The idea of this patch is to provide a way to handle the abstraction of
-a pointer that is somehow mangled by the architecture, but the "user"
-code doesn't need to actually know how. For example, the patched
-drivemap would just take whatever linear2real(ptr) gives and stores it
-into the IVT slot. Of course, this is not as "magical" as an ideal world
-would have it, because the code still has to know the IVT to place it
-there, but I think it's still a plus.
-
->> +typedef union
+>
+>> +static int
+>> +probe_raid_level (grub_disk_t disk)
 >> +{
->> +  struct
->> +  {
->> +    /* Given that i386 is little-endian, this order matches the in-memory
->> +       format of CPU realmode far pointers.  */
->> +    grub_uint16_t offset;
->> +    grub_uint16_t segment;
->> +  } __attribute__ ((packed));
->> +  grub_uint32_t raw_bits;
-> 
-> Is there a usefulness in this `raw_bits' member?  It doesn't have any
-> real meaning, as it doesn't correspond to an actual address.
-Mainly, the possibility of checking equality against a particular bit
-pattern without using another instance of the structure/union. Also,
-some code might want to still use the raw bits for some reason, instead
-of either the nearly-opaque handling described above or the more
-detailed view provided by the inner structure.
+>> + =A0if (disk->dev->id !=3D GRUB_DISK_DEVICE_RAID_ID)
+>> + =A0 =A0return -1;
+>> +
+>> + =A0return ((struct grub_raid_array *) disk->data)->level;
+>> +}
+>
+> Since this an ad-hoc function, could you put it in the same block that
+> needs it? =A0If 'static' qualifier is present, it won't result in nested
+> function AFAICT.
 
-> 
->> +} grub_machine_farptr;
-> 
-> I admit this is a bit confusing, but the `machine' namespace is for
-> things specific to a given firmware.  i8086 mode is part of the i386
-> architecture, so we'd put this in the `cpu' namespace instead.
-OK then... That means the code will have to move from i386/pc/memory.h
-to i386/memory.h. And what about x86_64?
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.12 (MingW32)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+It's used by the next function probe, so unless we use nested
+function, it can't be placed closer.
 
-iQIcBAEBAgAGBQJKb5qBAAoJEKSl+Fbdeo72EfMP/0JVO7mO92Pyk9l5tiGP5IQ+
-PbrLJBX1HtAemwMufW5wR+OoQjyb9LGf1JR0ff7o7Xkbtnc3iN7EI8RV4WAzuLp3
-9tYpYZkIwLWa86GM8Oy8QWer58vNlHYNtH+Zmrv+341umtFZERRjWk6NwpNNgFtm
-uX8FoYGqHLIhkzLWvd5vM7V+8S9LJPjq2ws/F1NbS5Sd33wTz81eFz6TNmoALNuD
-KeIR9Vo6f1zN3lp0M9+CL1fzX7uP3e3dWJ+KmOlkJcEJgpsRJhz76Ux9Byq0Tby9
-SLXQmEfBmSNk95HpXnn2AFuiH/o8SYyWExPAEbz//Ttym4ElGGfS+tE3d8b7auga
-Y2ReU8I9XlbMczIjvnh6MaLOwzGuu6mtPFvec5PHSK9sekJ2TWYCosXpUkMo58TS
-vXPou5VDAkRb6sbuMx8g7fGws5vgYuEYcIZAkW3ejcJhIkMSGODEYRsT2A8ZREzx
-Qs/B48Z9Tk4nVxdPrIfDg7eB4TtEpJak84uw/fV6/WclY5ipk/SGf0iyhDfuU7vp
-6w+6Kbvny0dOyssMz8cN2MlL7DinAtx2Zzi0jVHBNl253Af/idPJAPw69LDFWroN
-EHjLHxxnnkF4MOiR7WzH49QRzLCuGmMfgnqKEdEW1JxNFqG5+zE0L3p1Sp/pITs7
-q+2CU6+NR3veOdzg3yRh
-=dKOS
------END PGP SIGNATURE-----
+--=20
+Bean
 
 
