@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MW5Ne-0002fl-21
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 05:23:26 -0400
+	id 1MWAbx-0007a0-16
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 10:58:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MW5Nc-0002e7-H2
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 05:23:24 -0400
+	id 1MWAbv-0007ZM-G8
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 10:58:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MW5Nb-0002dB-Nm
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 05:23:23 -0400
-Received: from [199.232.76.173] (port=48706 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MW5Nb-0002d1-F7
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 05:23:23 -0400
-Received: from m50-110.126.com ([123.125.50.110]:36403)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <xwhbin@126.com>) id 1MW5Na-0002Gg-Kq
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 05:23:23 -0400
-Received: from microsof-4c8c17 (unknown [123.117.180.214])
-	by smtp4 (Coremail) with SMTP id jdKowLAL1kC3_29K1sWLAQ--.32663S2;
-	Wed, 29 Jul 2009 15:52:27 +0800 (CST)
-Date: Wed, 29 Jul 2009 15:52:52 +0800
-From: "=?gb2312?B?uuyx8w==?=" <xwhbin@126.com>
-To: "grub-devel" <grub-devel@gnu.org>
-Message-ID: <200907291552463283314@126.com>
-X-mailer: Foxmail 6, 15, 201, 22 [cn]
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="=====003_Dragon507074458470_====="
-X-CM-TRANSID: jdKowLAL1kC3_29K1sWLAQ--.32663S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUUYxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbOxYjxAI6xkYrwAYjxAI6xAIw28IcVW8XFylb7IF0VCF04k20xvE
-	w2I207IF0wAYjxAI6xCI4x8I1I0E4c8EcI0En4kS14v7M7k0a2IF6r1UM7kC6x804xWl14
-	x267AKxVWUJVW8JwAFxVCF77xC6IxKo4kEV4yl1I0EscIYIxCEI4klw4CSwwAFIxvE14AK
-	wVWUJVWUGwA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxV
-	AFwI0_GcCE3s1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAF
-	wI0_GcCE3s1l57IF6s8CjcxG0xylYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14
-	v26r1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy264kE64k0F24lFcxC0VAYjxAx
-	ZF0Ex2IqxwAC62BYpTIE1TZKA3svLVAKvSnIqfZI6r4l7I0Y64k_MxkFs20EY4vE8sxKj4
-	xv1wCY1Ik26cxK6x8YrwCY0x0Ix7I2Y4AK64vIr41l42xK82IYc2Ij64vIr41l4c8EcI0E
-	n4kS14v26Fy26r43JwCF54CYxVCY1x0262kKe7AKxVW3AVW8Zr1l4x8a6c8ajcxJMI8E67
-	AF67kF1VAFwI0_Jr0_JrylIxkGc2Ij64vIr41l34x0Y48IcVAazs8CjcxJYxBIdaVFxhVj
-	vjDU0xZFpf9x07jaLvtUUUUU=
-X-CM-SenderInfo: x0zkuxbq6rjloofrz/
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-X-Greylist: delayed 3615 seconds by postgrey-1.27 at monty-python;
-	Wed, 29 Jul 2009 05:23:19 EDT
-Subject: grub-devel
+	id 1MWAbp-0007Vp-SH
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 10:58:30 -0400
+Received: from [199.232.76.173] (port=40983 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWAbp-0007Vg-PF
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 10:58:25 -0400
+Received: from mx2.redhat.com ([66.187.237.31]:39921)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <edward@redhat.com>) id 1MWAbp-0001pt-8M
+	for grub-devel@gnu.org; Wed, 29 Jul 2009 10:58:25 -0400
+Received: from int-mx2.corp.redhat.com (int-mx2.corp.redhat.com [172.16.27.26])
+	by mx2.redhat.com (8.13.8/8.13.8) with ESMTP id n6TEwO57005639
+	for <grub-devel@gnu.org>; Wed, 29 Jul 2009 10:58:24 -0400
+Received: from ns3.rdu.redhat.com (ns3.rdu.redhat.com [10.11.255.199])
+	by int-mx2.corp.redhat.com (8.13.1/8.13.1) with ESMTP id n6TEwNUv026591
+	for <grub-devel@gnu.org>; Wed, 29 Jul 2009 10:58:23 -0400
+Received: from zeta.englab.brq.redhat.com (dhcp-lab-198.englab.brq.redhat.com
+	[10.34.33.198])
+	by ns3.rdu.redhat.com (8.13.8/8.13.8) with ESMTP id n6TEwM3R016575
+	for <grub-devel@gnu.org>; Wed, 29 Jul 2009 10:58:22 -0400
+Message-ID: <4A70636D.2040802@redhat.com>
+Date: Wed, 29 Jul 2009 16:57:49 +0200
+From: Edward Shishkin <edward@redhat.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090320)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4A674145.9040200@redhat.com>
+	<1248282253.3517.28.camel@fz.local>	<d7ead6de0907221012h6909ba16u6fa301da142028fe@mail.gmail.com>	<4A675D2F.3080707@redhat.com>
+	<20090725161417.GE12326@thorin>
+In-Reply-To: <20090725161417.GE12326@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 2.58 on 172.16.27.26
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-0.97/btrfs: the files fsys_btrfs.c, btrfs.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,39 +51,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2009 09:23:25 -0000
+X-List-Received-Date: Wed, 29 Jul 2009 14:58:31 -0000
 
+Robert Millan wrote:
+> On Wed, Jul 22, 2009 at 08:40:47PM +0200, Edward Shishkin wrote:
+>   
+>>>> Anyway, nice to see that you work on btrfs for grub.
+>>>> But grub-legacy is totally dead now, it would be better if you would put
+>>>> your efforts into grub2.
+>>>>     
+>>>>         
+>> Mm.. I am not an individual contributor.
+>> I work for RHEL and Fedora, which is on grub-0.97 for now..
+>>     
+>
+> Hi Edward,
+>
+> GRUB Legacy is free software, and we're glad that it is useful to RHEL and
+> Fedora, but please understand that it is not currently supported by us.  It'd
+> be in Red Hat's best interest to contemplate a transition to GRUB 2, which is
+> where the development effort is moving towards nowadays.
+>
+> Debian and Ubuntu have already committed to this goal.
 
-This is a multi-part message in MIME format.
+Hello Robert,
+I have forwarded your message to the upper level.
 
---=====003_Dragon507074458470_=====
-Content-Type: text/plain;
-	charset="gb2312"
-Content-Transfer-Encoding: base64
-
-Z3J1Yi1kZXZlbA0KDQoNCg0KDQq67LHzDQoyMDA5LTA3LTI5DQo=
-
---=====003_Dragon507074458470_=====
-Content-Type: text/html;
-	charset="gb2312"
-Content-Transfer-Encoding: base64
-
-PCFET0NUWVBFIEhUTUwgUFVCTElDICItLy9XM0MvL0RURCBIVE1MIDQuMCBUcmFuc2l0aW9uYWwv
-L0VOIj4NCjxIVE1MPjxIRUFEPg0KPE1FVEEgaHR0cC1lcXVpdj1Db250ZW50LVR5cGUgY29udGVu
-dD0idGV4dC9odG1sOyBjaGFyc2V0PWdiMjMxMiI+DQo8TUVUQSBjb250ZW50PSJNU0hUTUwgNi4w
-MC4yOTAwLjU4MDMiIG5hbWU9R0VORVJBVE9SPjxMSU5LIA0KaHJlZj0iQkxPQ0tRVU9URXttYXJn
-aW4tVG9wOiAwcHg7IG1hcmdpbi1Cb3R0b206IDBweDsgbWFyZ2luLUxlZnQ6IDJlbX0iIA0KcmVs
-PXN0eWxlc2hlZXQ+PC9IRUFEPg0KPEJPRFkgc3R5bGU9IkZPTlQtU0laRTogMTBwdDsgRk9OVC1G
-QU1JTFk6IHZlcmRhbmEiPg0KPERJVj48Rk9OVCBmYWNlPVZlcmRhbmE+PEZPTlQgc2l6ZT0yPmdy
-dWItZGV2ZWw8L0ZPTlQ+PC9ESVY+DQo8RElWPjxGT05UIHNpemU9Mj48L0ZPTlQ+Jm5ic3A7PC9E
-SVY+DQo8RElWIGFsaWduPWxlZnQ+PEZPTlQgc2l6ZT0yPg0KPEhSIHN0eWxlPSJXSURUSDogMTIy
-cHg7IEhFSUdIVDogMnB4IiBTSVpFPTI+DQo8L0ZPTlQ+PC9ESVY+DQo8RElWPjxGT05UIGNvbG9y
-PSNjMGMwYzA+PEZPTlQgc2l6ZT0yPjxTUEFOPrrssfM8L1NQQU4+PC9GT05UPjwvRElWPg0KPERJ
-Vj48Rk9OVCBzaXplPTI+MjAwOS0wNy0yOTwvRk9OVD48L0ZPTlQ+PC9ESVY+PC9GT05UPjwvQk9E
-WT48L0hUTUw+DQo=
-
---=====003_Dragon507074458470_=====--
-
-
+Thanks,
+Edward.
 
 
