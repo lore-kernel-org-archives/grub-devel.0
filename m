@@ -1,55 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWIyN-0007iC-Rm
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2009 19:54:15 -0400
+	id 1MWOKw-0004sQ-KN
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2009 01:37:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWIyL-0007hv-Mi
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 19:54:13 -0400
+	id 1MWOKt-0004qo-I4
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 01:37:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWIyK-0007hj-Ox
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 19:54:13 -0400
-Received: from [199.232.76.173] (port=57847 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWIyK-0007hg-Lb
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 19:54:12 -0400
-Received: from fg-out-1718.google.com ([72.14.220.159]:3139)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MWIyK-0006WU-2Q
-	for grub-devel@gnu.org; Wed, 29 Jul 2009 19:54:12 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so960575fgb.7
-	for <grub-devel@gnu.org>; Wed, 29 Jul 2009 16:54:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=c2LzBlAeZC8WC3Q8ixzGrLLRPFTVZeV1j/e9gpT1GG0=;
-	b=X82+8XOdURmIqo0Z95VYmjNShs5qeVsQesBzu7MTlIwlnluxdEAU+Gm2o6YVwQrINX
-	BOhdi1QhjW+nxM3u+OgG+DoPyG3zhk8zanJq7MfVuomSqphqi9xnT7RmkMYnCARw0r9N
-	picYZQpQ+d9OFpqbZ7jNF8EGvxqOLwqkr4CQY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=vRRNH2DxerKhUxZ997gyNfWK5CM+e+b1DKly9V4mC068fuAKw/O1drafuoKSXQIxpl
-	jtve4uOi83UPeMyrIsak+fXX8Xf5RSsJaUU0SoXC8CN51KPvX9JtVADm7o3ZjeBwYeYf
-	K3upnpVpHM/dl3Y5QREG6yXGD65fgpRrcjfFg=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.98.19 with SMTP id v19mr169683fgb.29.1248911650271; Wed, 29 
-	Jul 2009 16:54:10 -0700 (PDT)
-In-Reply-To: <d7ead6de0907281416h41eab12tc532de9833097f90@mail.gmail.com>
-References: <a5d587fb0907241233o770643e5wf1244907aa5ae703@mail.gmail.com>
-	<20090725164216.GO12326@thorin>
-	<a5d587fb0907251303n2cd8b23cye5cd1408b6868cf9@mail.gmail.com>
-	<20090728175758.GF32726@thorin>
-	<d7ead6de0907281416h41eab12tc532de9833097f90@mail.gmail.com>
-Date: Thu, 30 Jul 2009 01:54:10 +0200
-X-Google-Sender-Auth: b609e1d689eb6b3b
-Message-ID: <a5d587fb0907291654t753eb9c3r149868a698bfc142@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1MWOKo-0004mu-9v
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 01:37:50 -0400
+Received: from [199.232.76.173] (port=51873 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWOKn-0004mg-Ub
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 01:37:46 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:7056)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MWOKn-0005K4-AS
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 01:37:45 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 30 Jul 2009 01:37:41 -0400
+Received: from [192.168.1.151] (c-69-141-194-35.hsd1.pa.comcast.net
+	[69.141.194.35])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 11F6934C6D
+	for <grub-devel@gnu.org>; Thu, 30 Jul 2009 01:49:19 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Rotated menu on EFI?
+In-Reply-To: <CC8519A0-7C50-49A5-8682-5046A23F0689@zetam.org>
+References: <CC8519A0-7C50-49A5-8682-5046A23F0689@zetam.org>
+Content-Type: text/plain
+Date: Thu, 30 Jul 2009 01:37:33 -0400
+Message-Id: <1248932253.19712.20.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Patch to compile boot.img properly on OSX
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,47 +45,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2009 23:54:13 -0000
+X-List-Received-Date: Thu, 30 Jul 2009 05:37:52 -0000
 
-2009/7/28 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
-> On Tue, Jul 28, 2009 at 7:57 PM, Robert Millan<rmh@aybabtu.com> wrote:
->> On Sat, Jul 25, 2009 at 10:03:50PM +0200, Michal Suchanek wrote:
->>> 2009/7/25 Robert Millan <rmh@aybabtu.com>:
->>> > On Fri, Jul 24, 2009 at 09:33:45PM +0200, Michal Suchanek wrote:
->>> >> Hello
->>> >>
->>> >> Is there some chance that the grub menu could be drawn rotated on
->>> >> graphical devices like the efi graphics interface?
->>> >
->>> > I'm not sure what you mean by rotation. =C2=A0You mean that arrow key=
-s
->>> > navigate back to the top when pressing "down" in the bottom?
->>> >
->>>
->>>
->>> No, I mean that the arrow keys work normally but the menu is drawn
->>> rotated to match the screen orientation.
->>
->> As Vladimir points out, this can eventually work on EFI too, but EFI is
->> lagging behind when it comes to graphical support. =C2=A0In any case, if=
- we
->> really want to support rotation it should be generic.
->>
-> Yes. As about where to put it I would say to driver so it can be
-> accelerated if it's possible. For non-accelerated targets rotation
-> function will be in video_fb.mod
+On Wed, 2009-07-29 at 11:14 +0200, Yves Blusseau wrote:
+> Hi,
+> 
+> Pavel, is it ok to commit the patch so we can generate boot.img from  
+> OSX ? (using L_ label as far as i remember).
 
-Unfortunately, with the code I have there is no place to put the
-rotation other than the driver.
+In response to that patch, I was requested to create a private grub
+repository with separate branches for every patch.
 
-This would mean that every unaccelerated framebuffer driver would have
-to duplicate it.
+I'll need to do that or write an explanation why I won't do it.  At the
+moment, I don't have time for either of that.
 
-I will have a look at your driver split patch to see if it improves
-the situation.
+I don't think it would be a good idea to commit a patch if there is a
+pending request for action and no approvals, especially since it was a
+request for testing.
 
-Thanks
+Besides, this patch only fixes one file.  We have several images that
+need the same treatment.  Also, the problem with lnxboot.S spilled into
+the build system.  This will need to be cleaned up as well.
 
-Michal
+-- 
+Regards,
+Pavel Roskin
 
 
