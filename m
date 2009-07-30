@@ -1,57 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWWyZ-00021E-RT
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2009 10:51:23 -0400
+	id 1MWXpF-0005ki-2X
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2009 11:45:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWWyX-0001zj-Nv
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 10:51:21 -0400
+	id 1MWXpB-0005hO-GJ
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 11:45:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWWyU-0001wy-73
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 10:51:21 -0400
-Received: from [199.232.76.173] (port=56513 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWWyT-0001wn-NI
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 10:51:17 -0400
-Received: from rv-out-0708.google.com ([209.85.198.250]:64013)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MWWyT-00081n-4Q
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 10:51:17 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so703242rvb.6
-	for <grub-devel@gnu.org>; Thu, 30 Jul 2009 07:51:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=RlYlzKIBSPnah4hCHVkuixZ0ReVJfudLOdogmdGOYu4=;
-	b=t4z3m+n7Q4FjmXFnUQHNprSYUrmQkbWQVGlDUddhgfOnXqH+oBkq3uBkIO2JcuLvSl
-	G+0y8g+SYWuls38BY55UyhkC+iQJcv4Vu++kWnWgAW/ZI4sfXE/us8zbd5AFc0yW8I+b
-	CGcq+yHkjA2VVEVq8Djldsm5wT0Yz4vVe7UH4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=ieAbbvGYdz+Qqn2CD91waJiVD21EBDzgUnpJyfkcIS7RL9fS8M5DU0CNAnjVulyhL6
-	yruH/HV9hens+CFnbkMWAqzZDOA1hjtahV60N4wZkrtZbD+k2qV7dvRBayHNN+38VgPf
-	CeVio6FrO7He18SOdoOBhrKFL//bU7MXlvTR8=
-MIME-Version: 1.0
-Received: by 10.141.18.15 with SMTP id v15mr948602rvi.297.1248965475214; Thu, 
-	30 Jul 2009 07:51:15 -0700 (PDT)
-In-Reply-To: <ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
-References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
-	<ca0f59980907211355q2871e506ke3478a8c18eef6d1@mail.gmail.com>
-	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
-	<1248263254.10302.11.camel@accesodirecto.casa>
-	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
-	<1248270128.10302.14.camel@accesodirecto.casa>
-	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
-	<ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
-	<ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
-	<ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
-Date: Thu, 30 Jul 2009 22:51:15 +0800
-Message-ID: <ca0f59980907300751g7d9ef6a4lac4533a4c4e380a2@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1MWXp6-0005f1-Q8
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 11:45:44 -0400
+Received: from [199.232.76.173] (port=57613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWXp6-0005ey-JA
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 11:45:40 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:26283)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MWXp5-0004QH-Pn
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 11:45:40 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 30 Jul 2009 11:45:37 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id DBAE234C6D
+	for <grub-devel@gnu.org>; Thu, 30 Jul 2009 11:57:20 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New object format
+In-Reply-To: <4A719AA4.3000905@gmail.com>
+References: <1248955606.6598.51.camel@fz.local> <4A719AA4.3000905@gmail.com>
+Content-Type: text/plain; charset="ISO-8859-1"
+Date: Thu, 30 Jul 2009 11:45:35 -0400
+Message-Id: <1248968735.27471.40.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Should the website still say that GRUB 2 is currently under
+ development?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,55 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2009 14:51:22 -0000
+X-List-Received-Date: Thu, 30 Jul 2009 15:45:45 -0000
 
-Hi,
+On Thu, 2009-07-30 at 15:05 +0200, adrian15 wrote:
+> Felix Zielcke escribió:
+> > I think the currently under development part can be now removed.
+> > Or would it be better to wait for the 1.97 release? (which hopefully
+> > comes before December)
+> That would be nice because Debian freezes at December.
 
-Update:
-
-Now change kernel.img to kernel.mod, and export symbol using
-GRUB_EXPORT instead of EXPORT_FUNC and EXPORT_VAR. grub-mkimage would
-link all modules files to generate core.img. The symbol list is
-generated by grub-mkimage, no need for symlist.c anymore.
-
-Here are some test results using the latest lib branch and
-corresponding unpatched version (svn r2435). The test uses mingw in a
-windows host:
-
-Compile time:
-svn:
-real    3m52.625s
-user    1m9.647s
-sys     2m8.904s
-
-lib:
-real    1m13.282s
-user    0m11.365s
-sys     0m22.748s
-
-Files generated in the compile process: (not counting include/machine
-and include/cpu)
-svn:
-Files 2599 (24308485 bytes)
-
-lib:
-Files 1007 (20610273 bytes)
-
-Size of all modules:
-svn:
-635991
-
-lib:
-549199
-
-Size of core.img using modules: pc biosdisk reiserfs raid raid6rec mdraid lvm
-svn:
-33035
-
-lib:
-29822
+I don't see anything wrong with being "under development".  I hope that
+GRUB 2 will be under development even after the 1.97.  I don't see how
+Debian can have any problem with that.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
