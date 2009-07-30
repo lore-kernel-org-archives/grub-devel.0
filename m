@@ -1,57 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWYnS-00023i-J2
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2009 12:48:02 -0400
+	id 1MWeOc-0001rK-3q
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2009 18:46:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWYnQ-000203-MR
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 12:48:00 -0400
+	id 1MWeOY-0001oT-CN
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 18:46:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWYnN-0001tH-0S
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 12:48:00 -0400
-Received: from [199.232.76.173] (port=40112 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWYnM-0001t0-NK
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 12:47:56 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:55257)
+	id 1MWeOS-0001dw-T5
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 18:46:41 -0400
+Received: from [199.232.76.173] (port=39074 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWeOS-0001di-NX
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 18:46:36 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:41489)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <patrik.hornik@gmail.com>) id 1MWYnM-0001jV-00
-	for grub-devel@gnu.org; Thu, 30 Jul 2009 12:47:56 -0400
-Received: by fxm1 with SMTP id 1so752952fxm.31
-	for <grub-devel@gnu.org>; Thu, 30 Jul 2009 09:47:53 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MWeOS-00020X-5q
+	for grub-devel@gnu.org; Thu, 30 Jul 2009 18:46:36 -0400
+Received: by fxm26 with SMTP id 26so1030226fxm.42
+	for <grub-devel@gnu.org>; Thu, 30 Jul 2009 15:46:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:reply-to:received
-	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=WqCg9E5SvfZZXts/iVwFPbn3JEesTtiQV9UQTni15tM=;
-	b=iW1riSZxZeTSRcX4GcfFqpzxZA4gKpiAQmdMyDUshkw5LvplILagnJngSry+BjAlPR
-	Q6w5QlSzwvVSYXcMnAPKGttETmOCpsUYIBEpUZSquzl34zpF0DqkqWYBrBxS+b0VLIij
-	SB4U5rhOU6hNzA7UAtWNy7A20vP7V3PhdkcfQ=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=v8tHSmd3lNGSy3yDnZrGZtcU4dj21QFPmxX2OJTpS8M=;
+	b=DZy3ej4QJikdhaoAxE6AgDvW1B09l4S91wo275qI0e6gi0DmOxVnCeTDFDowHhvbdl
+	0GhTVPl4qBqTScypzWyoTsUHej7hOf/udyrX1ZXErq1C9P/tiJEK8+U+ICuZninUdNy1
+	Nj9hGytxUTp/O7o2nrWnQwHzMChA74YUiKZEQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:reply-to:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=w9wxwhUZdREjnxGJlzLcWw1391QD47ohtH+YuDIPwfKuawfXMPFFue1vpubhBh6K4t
-	q9V57koIPP9YBxDf0DHXSPASFbj917weAHbIDA39fR9hjFhafBz3HuCoqfZAuVa0DNMw
-	v1eXQSSPB5YLJXH+5Do4bmagx4JlixUGXfXPw=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=FCkml0DyY/HgmYLnEHvCbl6eYW7Oik9H1J7HQla5LjZPn+U4PJWcToLiCRtgABekKe
+	hf6LeQXIViu7niP7tDlAy1MB3ACvYIoF+V341j5D3DOtQL0HLCFuAKFo4skCWSOHSYH/
+	x9XpDUmIk8FBveNTUareJ78gM8x41MrKod7Fk=
 MIME-Version: 1.0
-Sender: patrik.hornik@gmail.com
-Received: by 10.204.118.207 with SMTP id w15mr1431234bkq.97.1248972473171; 
-	Thu, 30 Jul 2009 09:47:53 -0700 (PDT)
-In-Reply-To: <ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
-References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
-	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
-	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
-	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
-	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
-	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
-	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
-Date: Thu, 30 Jul 2009 18:47:53 +0200
-X-Google-Sender-Auth: 85294f2646e2ea67
-Message-ID: <1340f8530907300947x3301f8a1w15e549e5c3e4d81b@mail.gmail.com>
-From: =?ISO-8859-1?Q?Patrik_Horn=EDk?= <patrik@dsl.sk>
+Received: by 10.204.114.194 with SMTP id f2mr1833100bkq.17.1248993995325; Thu, 
+	30 Jul 2009 15:46:35 -0700 (PDT)
+Date: Fri, 31 Jul 2009 00:46:35 +0200
+Message-ID: <d7ead6de0907301546g72c5a8bv7201e1a7321cc3f6@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary=0016e6d7ef776b03d5046ff413dc
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Bug fix for LVM
+Subject: [BUGFIX] Incorrect count of argument with rescue parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,56 +50,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2009 16:48:01 -0000
+X-List-Received-Date: Thu, 30 Jul 2009 22:46:43 -0000
 
-Hello Bean,
+--0016e6d7ef776b03d5046ff413dc
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-great, it is working now.
+This patch fixes the parsing of two strings like following ones:
+"echo 1 " was parsed into "echo", "1", ""
+"echo $root" was parsed into "echo" (variable just disappeared)
 
-However, "grub-probe -t abstraction" separates different modules with
-newline character, so grub-mkconfig generates incorrect grub.cfg.
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Patrik Horn=EDk
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
+--0016e6d7ef776b03d5046ff413dc
+Content-Type: text/plain; charset=US-ASCII; name="argcfix.diff"
+Content-Disposition: attachment; filename="argcfix.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxs2rnr70
 
-On Tue, Jul 28, 2009 at 17:15, Bean<bean123ch@gmail.com> wrote:
-> Hi,
->
-> BTW, I found a regression on r2421 that cause raid5rec to fail:
->
-> http://svn.savannah.gnu.org/viewvc/trunk/grub2/disk/raid6_recover.c?root=
-=3Dgrub&r1=3D2197&r2=3D2421
->
-> buf and buf2 are two different variable.
->
-> This new patch include the revert raid5_recover.c to r1828.
->
-> On Tue, Jul 28, 2009 at 9:57 PM, Bean<bean123ch@gmail.com> wrote:
->> Hi,
->>
->> Oh, I've found the problem. The abstraction is ok, but now partmap is
->> wrong. The original code assumes at most one level of abstraction when
->> detecting partmap, and it doesn't work on two level abstraction like
->> LVM on RAID. If you add module minicmd, you can use lsmod and see pc
->> module is missing.
->>
->> I also make some improvement to the patch. Now it also detect the raid
->> level, and add raid5rec or raid6rec accordingly.
->>
->> --
->> Bean
->>
->
->
->
-> --
-> Bean
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA1MTgzYjU1Li41NTM3MmM0
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTAgQEAK
+IDIwMDktMDctMzAgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
+CSoga2Vybi9wYXJzZXIuYyAoZ3J1Yl9wYXJzZXJfc3BsaXRfY21kbGluZSk6IEZpeCBpbmNvcnJl
+Y3QgY291bnRpbmcKKwlvZiBhcmd1bWVudHMuCisKKzIwMDktMDctMzAgIFZsYWRpbWlyIFNlcmJp
+bmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwogCSogdXRpbC9pMzg2L3BjL2dydWItc2V0dXAu
+YyAoc2V0dXApOiBDaGVjayB0aGF0IG5vIHBhcnRpdGlvbiBpcyBpbgogCWVtYmVkaW5nIHpvbmUs
+IG5vdCBvbmx5IHRoZSBmaXJzdCBvbmUuCiAKZGlmZiAtLWdpdCBhL2tlcm4vcGFyc2VyLmMgYi9r
+ZXJuL3BhcnNlci5jCmluZGV4IGRiNTlhZjAuLjRmNTAxMzYgMTAwNjQ0Ci0tLSBhL2tlcm4vcGFy
+c2VyLmMKKysrIGIva2Vybi9wYXJzZXIuYwpAQCAtMTQyLDcgKzE0Miw3IEBAIGdydWJfcGFyc2Vy
+X3NwbGl0X2NtZGxpbmUgKGNvbnN0IGNoYXIgKmNtZGxpbmUsIGdydWJfcmVhZGVyX2dldGxpbmVf
+dCBnZXRsaW5lLAogCSooYnArKykgPSAqdmFsOwogICAgIH0KIAotICAqYXJnYyA9IDE7CisgICph
+cmdjID0gMDsKICAgZG8KICAgICB7CiAgICAgICBpZiAoISAqcmQpCkBAIC0xODgsMTIgKzE4OCwx
+NiBAQCBncnViX3BhcnNlcl9zcGxpdF9jbWRsaW5lIChjb25zdCBjaGFyICpjbWRsaW5lLCBncnVi
+X3JlYWRlcl9nZXRsaW5lX3QgZ2V0bGluZSwKIAkgIHN0YXRlID0gbmV3c3RhdGU7CiAJfQogICAg
+IH0gd2hpbGUgKHN0YXRlICE9IEdSVUJfUEFSU0VSX1NUQVRFX1RFWFQgJiYgIWNoZWNrX3ZhcnN0
+YXRlIChzdGF0ZSkpOwotICAqKGJwKyspID0gJ1wwJzsKIAogICAvKiBBIHNwZWNpYWwgY2FzZSBm
+b3Igd2hlbiB0aGUgbGFzdCBjaGFyYWN0ZXIgd2FzIHBhcnQgb2YgYQogICAgICB2YXJpYWJsZS4g
+ICovCiAgIGFkZF92YXIgKEdSVUJfUEFSU0VSX1NUQVRFX1RFWFQpOwogCisgIGlmIChicCAhPSBi
+dWZmZXIgJiYgKihicCAtIDEpKQorICAgIHsKKyAgICAgICooYnArKykgPSAnXDAnOworICAgICAg
+KCphcmdjKSsrOworICAgIH0KIAogICAvKiBSZXNlcnZlIG1lbW9yeSBmb3IgdGhlIHJldHVybiB2
+YWx1ZXMuICAqLwogICBhcmdzID0gZ3J1Yl9tYWxsb2MgKGJwIC0gYnVmZmVyKTsK
+--0016e6d7ef776b03d5046ff413dc--
 
 
