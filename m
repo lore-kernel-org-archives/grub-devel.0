@@ -1,35 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWn5H-000482-1J
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:23 -0400
+	id 1MWn9O-0005qj-T8
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWn5G-00047B-9K
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:22 -0400
+	id 1MWn9N-0005qR-NB
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWn5B-00040E-HK
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:21 -0400
-Received: from [199.232.76.173] (port=40267 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWn5B-000403-Ck
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:17 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:32984)
+	id 1MWn9I-0005pj-UT
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:37 -0400
+Received: from [199.232.76.173] (port=40293 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWn9I-0005pd-Ok
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:32 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:33285)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <mgerards@xs4all.nl>) id 1MWn5A-0004Zp-QS
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:17 -0400
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	(Exim 4.60) (envelope-from <mgerards@xs4all.nl>) id 1MWn9I-0005QR-80
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:32 -0400
+Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1MWn5A-0003M5-1u
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:03:16 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1MWn9H-0003e2-F9
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 04:07:31 -0400
 Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id n6V83EMg024868
-	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 10:03:14 +0200 (CEST)
+	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id n6V87Thl031094
+	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 10:07:30 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1245429440.28417.29.camel@mj>
+References: <ca0f59980906210433j1d89d0a6td3a9add7a427ae11@mail.gmail.com>
+	<1245631353.9864.7.camel@mj>
+	<ca0f59980906212038y399d300dl65a984e816e6a081@mail.gmail.com>
+	<20090622094429.GB8969@thorin>
+	<ca0f59980906220326i37739672y4c5150abe830257c@mail.gmail.com>
+	<20090622105959.GI8969@thorin>
+	<ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 31 Jul 2009 10:03:13 +0200
-In-Reply-To: <1245429440.28417.29.camel@mj> (Pavel Roskin's message of "Fri,
-	19 Jun 2009 12:37:20 -0400")
-Message-ID: <8763d9wa7y.fsf@xs4all.nl>
+Date: Fri, 31 Jul 2009 10:07:29 +0200
+In-Reply-To: <ca0f59980906221037i7d8af6ma17e27683d6c3488@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Tue, 23 Jun 2009 01:37:02 +0800")
+Message-ID: <871vnxwa0u.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -37,7 +43,7 @@ X-Virus-Scanned: by XS4ALL Virus Scanner
 X-Detected-Operating-System: by mx20.gnu.org: FreeBSD 4.6-4.9
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: Proposal for GNU indent compatibility
+Subject: Re: [PATCH] File access library for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +56,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 08:03:22 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 08:07:38 -0000
 
-Hi,
+Bean <bean123ch@gmail.com> writes:
 
-Pavel Roskin <proski@gnu.org> writes:
-
-> In order to encourage developers to use proper indentation on the newly
-> added code, I suggest that we accept the default style of GNU indent.
-> That is, the space after "!" should not be needed.  That's the only
-> difference I'm aware of.
+> Hi,
 >
-> Running indent on the code and then adding spaces after "!" is
-> ridiculous, in my opinion.  GRUB and indent are both GNU programs, it
-> should not be needed to do such things.
+> Update for this patch:
 >
-> That doesn't mean that we should start reformatting the existing code.
-> Neither does it mean that it's acceptable to submit code that GNU indent
-> failed to format nicely.
+> 1, enum_device now pass fs and uuid as well
+> 2, enum_file change parameter order, now the callback function is the
+> first, path is the second
+> 3, add parameter checking for library function
+> 4, add three function
+>
+> file_eof - test if eof is encounter for a file
+> file_exist - test if a file exists
+> add_menu - add menu item
+>
+> I also add a script osdetect.lua which can detect Windows
+> 2K/NT/XP/Vista and linux at runtime, to use it, add this in grub.cfg:
+>
+> source osdetect.lua
 
-I do not have a problem with this.  Thus the space change around "!".
+Can you please comment on what Robert said?
+
+Personally, I do not mind supporting lua.  But I prefer that scripts
+included with GRUB are written using the default scripting language.
+Some good reasons for this:
+
+- I do not know lua, I assume Okuji doesn't either.
+- Only using one script already requires the user to use lua: slowdown
+- Personally, I hope people improve on the default scripting language
 
 --
 Marco
