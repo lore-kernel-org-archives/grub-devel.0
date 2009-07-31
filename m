@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWuw6-0000bx-8W
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:26 -0400
+	id 1MWuwQ-00015S-Es
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWuw4-0000ZI-Ql
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:24 -0400
+	id 1MWuwO-00012L-Go
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWuw0-0000SQ-R2
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:24 -0400
-Received: from [199.232.76.173] (port=40449 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuw0-0000SB-Kx
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:20 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:37998)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MWuw0-0003FJ-6X
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:20 -0400
-Received: by fxm26 with SMTP id 26so188081fxm.42
-	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 09:26:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=u0H5XP2RjgAbG29GMUVB9foh+2V7Qyw3gHeRN3rGZ2Y=;
-	b=Q+qmtoMeMcaX+AI7arUtBn0sdLDx8HtFRAaFgVGYUu3dHf2fRqDC100p9TO+bYUmJr
-	FtWxj3QPtcFpi59e/r7mj0vdIDKuf5DqZ/sArk5dc9F8HIg1u/yQnQEZtJy+SwLZY4kc
-	euSzalUeMEbu6sU8vdyLo6xNzby0BhzbkKnmg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=nIOrqpU3JdluoLSG52MXuVqxJzMOk5luqGDoyeuiOlgWMKa+JLUoEx1EQ+b/zNVJM1
-	BKIvAtzdCRuFsSwYP/w80B3DsY5usUJFY3r0nwt+bCTcjqikkCzwZPzW220LkiAJk7oC
-	GFAvm10F1ya8fDIZlrkpqGfjJoR6IbTOux0SM=
-MIME-Version: 1.0
-Received: by 10.204.103.12 with SMTP id i12mr3015147bko.192.1249057579432; 
-	Fri, 31 Jul 2009 09:26:19 -0700 (PDT)
-Date: Fri, 31 Jul 2009 18:26:19 +0200
-Message-ID: <d7ead6de0907310926q7edb2e96ue0ab4d571f7ca7cf@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MWuwJ-0000vJ-NN
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:44 -0400
+Received: from [199.232.76.173] (port=40457 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuwJ-0000uu-I1
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:39 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35543 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MWuwI-0003I8-LP
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:38 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MWuwD-0000TX-4J
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 16:26:33 +0000
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MWuwC-0003yz-Eq
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 18:26:32 +0200
+Date: Fri, 31 Jul 2009 18:26:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636c5a3d4537bf3047002e190
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Fix hexdump not to duplicate code with kern/partition.c
+Message-ID: <20090731162632.GL14675@thorin>
+References: <d7ead6de0907271603w4d9c231cwf72c1cae16f9b64a@mail.gmail.com>
+	<20090728181513.GK32726@thorin>
+	<d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
+	<20090731160748.GG14675@thorin> <1249057151.3635.6.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1249057151.3635.6.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Fix CPUID documentation and return values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,56 +52,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 16:26:25 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 16:26:44 -0000
 
---001636c5a3d4537bf3047002e190
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Fri, Jul 31, 2009 at 06:19:11PM +0200, Felix Zielcke wrote:
+> Am Freitag, den 31.07.2009, 18:07 +0200 schrieb Robert Millan:
+> > On Tue, Jul 28, 2009 at 11:05:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > > On Tue, Jul 28, 2009 at 8:15 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> > > > On Tue, Jul 28, 2009 at 01:03:51AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > > >> Hello. CPUID command currently doesn't return a real grub_err_t and
+> > > >> errors aren't set which doesn't fit in grub2's design.
+> > > >> Addirionally "help cpuid" doesn't give really useful info. So for
+> > > >> future expandability and less confusion I propose the attached patch
+> > > >> partially based on original patch by Robert Millan
+> > > >
+> > > > Hi,
+> > > >
+> > > > I don't remember about this patch.  I assume I wrote it in 2007 when
+> > > > merging cpuid support for first time.
+> > > Yes, it is.
+> > > >  Any idea why it wasn't it committed
+> > > > back then?
+> > > >
+> > > None. Yoshinori K Okuji approved it here:
+> > > http://lists.gnu.org/archive/html/grub-devel/2007-05/msg00148.html
+> > 
+> > I vaguely recall having disabled it because there was some issue with
+> > scripting.  Assuming it's working properly now, I have no objection with
+> > it.
+> > 
+> 
+> There was one.
+> if [ 0=1 ] ; then echo t ; else echo f ; fi
+> did print t but then also `error: false'
+> This is now fixed.
 
-Splitted from nested partition patch
+But the cpuid CLI worked differently, IIRC
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---001636c5a3d4537bf3047002e190
-Content-Type: text/plain; charset=US-ASCII; name="hexdump.diff"
-Content-Disposition: attachment; filename="hexdump.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fxt4ma6s0
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBlNTUzODI4Li5lOTg3YWY2
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsOCBAQAor
-MjAwOS0wNi0wOCAgVmxhZGltaXIgU2VyYmluZW5rbyAgPHBoY29kZXJAZ21haWwuY29tPgorCisJ
-KiBjb21tYW5kcy9oZXhkdW1wLmMgKGdydWJfY21kX2hleGR1bXApOiBVc2UgZ3J1Yl9kaXNrX3Jl
-YWQgaW5zdGVhZAorCW9mIGhvbWVncm93biBjb2RlLgorCiAyMDA5LTA3LTMxICBWbGFkaW1pciBT
-ZXJiaW5lbmtvICA8cGhjb2RlckBnbWFpbC5jb20+CiAKIAkqIHBhcnRtYXAvcGMuYyAocGNfcGFy
-dGl0aW9uX21hcF9pdGVyYXRlKTogQ2hlY2sgdGhhdCBib290IGZsYWdzIGFyZQpkaWZmIC0tZ2l0
-IGEvY29tbWFuZHMvaGV4ZHVtcC5jIGIvY29tbWFuZHMvaGV4ZHVtcC5jCmluZGV4IDBlNTYwYzAu
-LmY1OWJhMzYgMTAwNjQ0Ci0tLSBhL2NvbW1hbmRzL2hleGR1bXAuYworKysgYi9jb21tYW5kcy9o
-ZXhkdW1wLmMKQEAgLTIyLDcgKzIyLDYgQEAKICNpbmNsdWRlIDxncnViL2Rpc2suaD4KICNpbmNs
-dWRlIDxncnViL21pc2MuaD4KICNpbmNsdWRlIDxncnViL2d6aW8uaD4KLSNpbmNsdWRlIDxncnVi
-L3BhcnRpdGlvbi5oPgogI2luY2x1ZGUgPGdydWIvbGliL2hleGR1bXAuaD4KICNpbmNsdWRlIDxn
-cnViL2V4dGNtZC5oPgogCkBAIC02MiwyNSArNjEsMjAgQEAgZ3J1Yl9jbWRfaGV4ZHVtcCAoZ3J1
-Yl9leHRjbWRfdCBjbWQsIGludCBhcmdjLCBjaGFyICoqYXJncykKICAgICAgIGlmICghIGRpc2sp
-CiAgICAgICAgIHJldHVybiAwOwogCi0gICAgICBpZiAoZGlzay0+cGFydGl0aW9uKQotICAgICAg
-ICBza2lwICs9IGdydWJfcGFydGl0aW9uX2dldF9zdGFydCAoZGlzay0+cGFydGl0aW9uKSA8PCBH
-UlVCX0RJU0tfU0VDVE9SX0JJVFM7Ci0KICAgICAgIHNlY3RvciA9IChza2lwID4+IChHUlVCX0RJ
-U0tfU0VDVE9SX0JJVFMgKyAyKSkgKiA0OwogICAgICAgb2ZzID0gc2tpcCAmIChHUlVCX0RJU0tf
-U0VDVE9SX1NJWkUgKiA0IC0gMSk7CiAgICAgICB3aGlsZSAobGVuZ3RoKQogICAgICAgICB7Ci0g
-ICAgICAgICAgZ3J1Yl9zaXplX3QgbGVuLCBuOworICAgICAgICAgIGdydWJfc2l6ZV90IGxlbjsK
-IAogICAgICAgICAgIGxlbiA9IGxlbmd0aDsKLSAgICAgICAgICBpZiAob2ZzICsgbGVuID4gc2l6
-ZW9mIChidWYpKQotICAgICAgICAgICAgbGVuID0gc2l6ZW9mIChidWYpIC0gb2ZzOworICAgICAg
-ICAgIGlmIChsZW4gPiBzaXplb2YgKGJ1ZikpCisgICAgICAgICAgICBsZW4gPSBzaXplb2YgKGJ1
-Zik7CiAKLSAgICAgICAgICBuID0gKChvZnMgKyBsZW4gKyBHUlVCX0RJU0tfU0VDVE9SX1NJWkUg
-LSAxKQotICAgICAgICAgICAgICAgPj4gR1JVQl9ESVNLX1NFQ1RPUl9CSVRTKTsKLSAgICAgICAg
-ICBpZiAoZGlzay0+ZGV2LT5yZWFkIChkaXNrLCBzZWN0b3IsIG4sIGJ1ZikpCisgICAgICAgICAg
-aWYgKGdydWJfZGlza19yZWFkIChkaXNrLCBzZWN0b3IsIG9mcywgbGVuLCBidWYpKQogICAgICAg
-ICAgICAgYnJlYWs7CiAKLSAgICAgICAgICBoZXhkdW1wIChza2lwLCAmYnVmW29mc10sIGxlbik7
-CisgICAgICAgICAgaGV4ZHVtcCAoc2tpcCwgYnVmLCBsZW4pOwogCiAgICAgICAgICAgb2ZzID0g
-MDsKICAgICAgICAgICBza2lwICs9IGxlbjsK
---001636c5a3d4537bf3047002e190--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
