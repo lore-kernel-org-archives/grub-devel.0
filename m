@@ -1,42 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWvAA-0002MM-S5
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:40:58 -0400
+	id 1MWwYe-0003NM-BA
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 14:10:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWvA8-0002Lg-NI
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:40:56 -0400
+	id 1MWwYc-0003NH-QE
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:10:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWvA3-0002Jq-KY
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:40:56 -0400
-Received: from [199.232.76.173] (port=54934 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWvA3-0002Jj-C5
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:40:51 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:50154)
+	id 1MWwYY-0003N5-DG
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:10:18 -0400
+Received: from [199.232.76.173] (port=46991 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWwYY-0003N2-7N
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:10:14 -0400
+Received: from rv-out-0708.google.com ([209.85.198.242]:2179)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MWvA2-0005vQ-OR
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:40:51 -0400
-Received: from [85.180.60.62] (e180060062.adsl.alicedsl.de [85.180.60.62])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MWvA13flT-000oyM; Fri, 31 Jul 2009 18:40:50 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1MWwYX-0004o3-ST
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:10:14 -0400
+Received: by rv-out-0708.google.com with SMTP id f25so1016671rvb.6
+	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 11:10:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=1xZKm1uDitC9TnhpAebhKVL+5hKhva21TOwS/bjYg3w=;
+	b=CUc19EiXYinOqsWRmWKt2ok5qbYtaJvIpS9iIUvoDt2r9WNtlL1qSpdDmQ1VuEb7AL
+	FqBL3bjKaeJWaq6X1lqzB9Ud97cjyCeul/Gz3ozJifbPlXVKi+MpmnHniCQzRfxTAlx0
+	NyqonT3R0gxV0W0+hzHQrQU0gm4iDxcZoaIjk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=dwSNkViEhcpxviLTZ3sBGv5Cq1lLcy70+IehX5KqG3xb2uDEgjBqqVVlhqfGA7E5Mw
+	rNLe8LPk/fdZZSvQHiK9Lc95mc4q/n0qzk7XBM5nLp0diKumUmlpTtQoMLNM5mG0sKv1
+	+7FmjbIkizjdWDurialn1i7HX7CseQ/Rdsquo=
+MIME-Version: 1.0
+Received: by 10.140.193.15 with SMTP id q15mr2287520rvf.62.1249063812867; Fri, 
+	31 Jul 2009 11:10:12 -0700 (PDT)
+In-Reply-To: <ca0f59980907300751g7d9ef6a4lac4533a4c4e380a2@mail.gmail.com>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<ca0f59980907220412r49f42c18s61cd238ec80188f5@mail.gmail.com>
+	<1248263254.10302.11.camel@accesodirecto.casa>
+	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
+	<1248270128.10302.14.camel@accesodirecto.casa>
+	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
+	<ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
+	<ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
+	<ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
+	<ca0f59980907300751g7d9ef6a4lac4533a4c4e380a2@mail.gmail.com>
+Date: Sat, 1 Aug 2009 02:10:12 +0800
+Message-ID: <ca0f59980907311110w418faea8yafbeccca393d0404@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090731162632.GL14675@thorin>
-References: <d7ead6de0907271603w4d9c231cwf72c1cae16f9b64a@mail.gmail.com>
-	<20090728181513.GK32726@thorin>
-	<d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
-	<20090731160748.GG14675@thorin> <1249057151.3635.6.camel@fz.local>
-	<20090731162632.GL14675@thorin>
-Content-Type: text/plain
-Date: Fri, 31 Jul 2009 18:41:44 +0200
-Message-Id: <1249058504.3635.14.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+VK3UI5/l/LR7Y8AhIGZldBpa6DuuyoUSXC/D
-	ArTh14I9n4i9btEl0YUDJ1zKoZ19YLVuD38skdQAwC421PDDeP
-	5gLWoW3HRr5dS7XPcjxJA==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Fix CPUID documentation and return values
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,57 +64,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 16:40:57 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 18:10:19 -0000
 
-Am Freitag, den 31.07.2009, 18:26 +0200 schrieb Robert Millan:
-> On Fri, Jul 31, 2009 at 06:19:11PM +0200, Felix Zielcke wrote:
-> > Am Freitag, den 31.07.2009, 18:07 +0200 schrieb Robert Millan:
-> > > On Tue, Jul 28, 2009 at 11:05:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > > > On Tue, Jul 28, 2009 at 8:15 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > > > > On Tue, Jul 28, 2009 at 01:03:51AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > > > >> Hello. CPUID command currently doesn't return a real grub_err_t and
-> > > > >> errors aren't set which doesn't fit in grub2's design.
-> > > > >> Addirionally "help cpuid" doesn't give really useful info. So for
-> > > > >> future expandability and less confusion I propose the attached patch
-> > > > >> partially based on original patch by Robert Millan
-> > > > >
-> > > > > Hi,
-> > > > >
-> > > > > I don't remember about this patch.  I assume I wrote it in 2007 when
-> > > > > merging cpuid support for first time.
-> > > > Yes, it is.
-> > > > >  Any idea why it wasn't it committed
-> > > > > back then?
-> > > > >
-> > > > None. Yoshinori K Okuji approved it here:
-> > > > http://lists.gnu.org/archive/html/grub-devel/2007-05/msg00148.html
-> > > 
-> > > I vaguely recall having disabled it because there was some issue with
-> > > scripting.  Assuming it's working properly now, I have no objection with
-> > > it.
-> > > 
-> > 
-> > There was one.
-> > if [ 0=1 ] ; then echo t ; else echo f ; fi
-> > did print t but then also `error: false'
-> > This is now fixed.
-> 
-> But the cpuid CLI worked differently, IIRC
-> 
+Hi,
 
-Ah in the thread you said that
-`if cpuid --long-mode; then ...; else ...; fi'
-doestn't work.
+Update:
 
-But I just tested this with 
-`if cpuid --long-mode; then echo true; else echo false; fi'
-in qemu and in 32bit I get false and in 64bit I get true.
-
-
+Fix for i386-efi and x86_64-efi platform, now grub-mkimage works just
+like i386-pc, it linked the modules to form the runtime image instead
+of embedding them.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
-
+Bean
 
 
