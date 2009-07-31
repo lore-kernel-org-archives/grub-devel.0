@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWwpr-0002xq-QN
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 14:28:07 -0400
+	id 1MWwra-0003jT-JR
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 14:29:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWwpq-0002wJ-0p
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:28:06 -0400
+	id 1MWwrY-0003iL-Nu
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:29:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWwpl-0002uD-2U
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:28:05 -0400
-Received: from [199.232.76.173] (port=49271 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWwpk-0002tw-Qw
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:28:00 -0400
-Received: from mailout08.t-online.de ([194.25.134.20]:49338)
+	id 1MWwrT-0003fa-Sf
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:29:52 -0400
+Received: from [199.232.76.173] (port=49291 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWwrT-0003fP-Jy
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:29:47 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:63772)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MWwpj-0007gV-HG
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:28:00 -0400
-Received: from fwd06.aul.t-online.de by mailout08.t-online.de with smtp 
-	id 1MWwpg-0008Cq-00; Fri, 31 Jul 2009 20:27:56 +0200
-Received: from [10.3.2.2]
-	(Gv1peqZSghvkz+zeVCkCfeC3tf859Ok1KJmh1YIDO51d+UjDG-wbjCBqfw2yll6gZM@[217.235.219.102])
-	by fwd06.aul.t-online.de
-	with esmtp id 1MWwpY-0RsoTo0; Fri, 31 Jul 2009 20:27:48 +0200
-Message-ID: <4A7337AE.5020505@t-online.de>
-Date: Fri, 31 Jul 2009 20:27:58 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1MWwrS-00088O-G9
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 14:29:47 -0400
+Received: from [85.180.60.62] (e180060062.adsl.alicedsl.de [85.180.60.62])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1MWwrP2qym-000p0v; Fri, 31 Jul 2009 20:29:43 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090731144632.GA14036@thorin>
-In-Reply-To: <20090731144632.GA14036@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <ca0f59980907310728r554876e1u4a72236f3b060b58@mail.gmail.com>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
+	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
+	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
+	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
+	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
+	<1249015273.6669.23.camel@ct>
+	<ca0f59980907310728r554876e1u4a72236f3b060b58@mail.gmail.com>
+Content-Type: text/plain
+Date: Fri, 31 Jul 2009 20:30:38 +0200
+Message-Id: <1249065038.3635.15.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
 Content-Transfer-Encoding: 7bit
-X-ID: Gv1peqZSghvkz+zeVCkCfeC3tf859Ok1KJmh1YIDO51d+UjDG-wbjCBqfw2yll6gZM
-X-TOI-MSGID: ec819b42-4c7c-4a4d-b6fd-f70770a76b13
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-pe2elf
+X-Provags-ID: V01U2FsdGVkX19nYGGXH4Lw7roF3Qd5fJsozsSYfBujnPZTwZi
+	1zfmSiVjP0yZ/VOVjh7w5dCBZ7gKkJASUQ5U/EvxZwDmTwktdR
+	pm7wU9cAeBWYGqrHii3Ow==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,80 +53,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 18:28:06 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 18:29:53 -0000
 
-Hi Robert,
+Am Freitag, den 31.07.2009, 22:28 +0800 schrieb Bean:
+> Hi,
+> 
+> Committed, grub-probe now now uses space as separator instead of newline.
+> 
 
-Robert Millan wrote:
-> On a recent discussion on IRC, Bean pointed out that grub-pe2elf is essentially
-> a workaround for a bug in objcopy.
->
->   
-
-It is essentially a limitation of BFD: The object format specific 
-backends are apparently not implemented such that conversion between 
-different relocation formats is supported.
-
-In particular, a relocation 'addend' (-4 in this case) is lost during 
-conversion if source or target relocation format do not support it as 
-separate field. Some conversions may work. PE -> ELF does not work, the 
-problem is in both backends in this case.
-
-
-> Bean explained that this bug is quite obvious.  It seems Christian sent them
-> a patch, but it hasn't been applied (I don't know if it was rejected, or just
-> ignored, Christian could you explain?).
->
->   
-
-The patch was actually an ad-hoc approach to fix it in objcopy itself 
-for the PE->ELF case only:
-http://sourceware.org/ml/binutils/2007-10/msg00302.html
-
-A generic solution which would have more chances to get accepted would 
-require substantial work in BFD itself. Conversion between relocation 
-formats is apparently rarely needed. A related bugzilla entry was 
-reopened in 2005 and is idle since then:
-http://sourceware.org/bugzilla/show_bug.cgi?id=970
-
-
-> Later in July 2008, Bean added grub-pe2elf to the repository.
->
->   
-
-Yes, and I really appreciated this :-)
-
-
-> First of all, I'm worried that we have discussions to decide things and they
-> are later forgotten or ignored.  Bean, please can you provide some explanation
-> on what happened?
->
-> Also, I think this commit should be reverted (at least the part that adds
-> grub-pe2elf).  
-
-I would regret this. Then you could also revert all my Cygwin related 
-additions (some also included in Bean's r1726) because these no longer 
-make much sense unless someone fixes BFD or maintains a ELF toolchain 
-for Cygwin.
-
-
-> Nevertheless, it's not an obligation for us to support win32.  As long as we
-> can do it sanely, I'm fine with it, but I don't want to see GRUB dragged into
-> a situation in which we need to preserve win32 support at all costs.
->
->   
-
-$ find grub2 -type f -name '*.[ch]' | xargs cat | wc -l
-128175
-
-$ cat grub2/util/grub-pe2elf.c | wc -l
-521
-
-0.4% of the total LoC is IMO less than 'all costs' :-)
+grub-mkconfig is still broken with it even though you use now spaces
+instead of newlines.
+insmod doestn't support multiple modules at once.
 
 -- 
-Regards
-Christian Franke
+Felix Zielcke
+Proud Debian Maintainer
 
 
 
