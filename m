@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWpbi-0001AE-Ez
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 06:45:02 -0400
+	id 1MWq51-0006Bw-Gq
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 07:15:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWpbe-00018C-QK
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 06:44:58 -0400
+	id 1MWq4z-00069l-Iv
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 07:15:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWpbZ-00015I-BH
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 06:44:57 -0400
-Received: from [199.232.76.173] (port=49080 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWpbY-000155-GW
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 06:44:52 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:41561)
+	id 1MWq4u-00061g-Jh
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 07:15:16 -0400
+Received: from [199.232.76.173] (port=58133 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWq4u-00061S-7G
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 07:15:12 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:45278)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MWpbY-0007h6-5D
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 06:44:52 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MWpbY-0003mt-2a
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 10:44:52 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MWpbW-0000je-00; Fri, 31 Jul 2009 11:44:50 +0100
-Date: Fri, 31 Jul 2009 11:44:50 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090731104450.GR11691@riva.ucam.org>
-References: <1248955606.6598.51.camel@fz.local> <4A719AA4.3000905@gmail.com>
-	<1248968735.27471.40.camel@mj> <1248970738.6598.82.camel@fz.local>
+	(envelope-from <phcoder@gmail.com>) id 1MWq4t-0006IU-El
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 07:15:11 -0400
+Received: by bwz22 with SMTP id 22so1437515bwz.42
+	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 04:15:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=XsAncU4cdpdN0ZaNNQJ9JbXhEl+aWvKPO4ZIUsCb2ME=;
+	b=Vy3hK+kvb2+rCa1ycUTibgFhRd8R1tWXHTXN1fuhaLZP8ZO3GfnecxoMfC5KGOay+T
+	yDezJtOr1AbFMKnl1c+zch7vWlpYI+UdiqhEQ3qWllyDMzsog5Ht9p2vpUcyQxnFHdaN
+	byU/puvpysIRn1mOiBM/fekgP2TV3zL9CM1PQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=rZd18a0kgZ+EC7fv3te5Q69yGNdc+zP22yvXFA6QuEdGVH9JkeGwcSwAJCvwlhBgen
+	3wyxm5FAnuZwcfBEtUoObPk7xWX6x8ny6Q+wyDKAdVUzSpO6HsJQEUYPx1QRmlKGnVXh
+	IsvwP0fntWK7TwV32XTsyVRjR6B36QIWxOjbM=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1248970738.6598.82.camel@fz.local>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Should the website still say that GRUB 2 is currently under
-	development?
+Received: by 10.204.63.8 with SMTP id z8mr2651396bkh.55.1249038910489; Fri, 31 
+	Jul 2009 04:15:10 -0700 (PDT)
+In-Reply-To: <20090731103602.GQ11691@riva.ucam.org>
+References: <20090729183547.GP11691@riva.ucam.org> <1248901424.4253.2.camel@mj>
+	<20090731103602.GQ11691@riva.ucam.org>
+Date: Fri, 31 Jul 2009 13:15:10 +0200
+Message-ID: <d7ead6de0907310415j64c30a61r90e5ffaed260869d@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub-probe, but in reverse?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,29 +56,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 10:44:59 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 11:15:17 -0000
 
-On Thu, Jul 30, 2009 at 06:18:58PM +0200, Felix Zielcke wrote:
-> Am Donnerstag, den 30.07.2009, 11:45 -0400 schrieb Pavel Roskin:
-> > On Thu, 2009-07-30 at 15:05 +0200, adrian15 wrote:
-> > > That would be nice because Debian freezes at December.
-> > 
-> > I don't see anything wrong with being "under development".  I hope that
-> > GRUB 2 will be under development even after the 1.97.
+On Fri, Jul 31, 2009 at 12:36 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
+> On Wed, Jul 29, 2009 at 05:03:44PM -0400, Pavel Roskin wrote:
+>> On Wed, 2009-07-29 at 19:35 +0100, Colin Watson wrote:
+>> > $ sudo grub-probe -d /dev/sda1 -t drive
+>> > =A0 (hd0,1)
+>> >
+>> > I have a reason to want to do the reverse of this: I have a
+>> > libparted-based program that ensures that at least one partition on a
+>> > disk is marked active (needed for some BIOSes), and would like to call
+>> > it on the disk selected for installation of GRUB in d-i. Of course
+>> > libparted is only going to understand OS device names. If possible I'd
+>> > rather avoid reading device.map by hand to figure out how to map (hd0,=
+1)
+>> > back to /dev/sda1. Is there any way to do this with the code as it
+>> > stands, and if not would it make sense to make it possible to pass GRU=
+B
+>> > device names to grub-probe?
+>>
+>> I think device.map is fundamentally unreliable and should be obsoleted.
+>> I don't know where you are getting the GRUB device names, but I suggest
+>> that you use UUID instead.
+>
+> They're entered by users choosing where to install GRUB, whom we can
+> hardly expect to enter UUIDs by hand. Perhaps we can figure out how to
+> give them a select list of available choices, which could then include
+> UUIDs behind the scenes ...
+>
+Asking for an input like "/dev/sda1" isn't a big change. Bug choice
+list is of course better
+> --
+> Colin Watson =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0 =A0 =A0 [cjwatson@ubuntu.com]
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-It's a bit like all those websites that say "under construction" - it's
-just noise.
 
-> Well to me it just sounds that isn't at all usable for an average user
-> and not that it's actively developed.
-> IIRC Colin Watson from the debian-installer team even told me this when
-> I asked first about changing the grub2 instead of grub-legacy template
-> in grub-installer. That says still that grub2 is experimental software.
 
-I don't remember the exact conversation we had at the time, but I think
-that template can be changed once Debian changes its default.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
