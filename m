@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWuvk-000090-PP
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:04 -0400
+	id 1MWuw6-0000bx-8W
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWuvj-00007T-7m
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:03 -0400
+	id 1MWuw4-0000ZI-Ql
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWuve-0008SY-EH
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:02 -0400
-Received: from [199.232.76.173] (port=40439 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuve-0008S9-A5
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:25:58 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:54208)
+	id 1MWuw0-0000SQ-R2
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:24 -0400
+Received: from [199.232.76.173] (port=40449 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuw0-0000SB-Kx
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:20 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:37998)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MWuvd-0003Ay-GB
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:25:57 -0400
-Received: from [85.180.60.62] (e180060062.adsl.alicedsl.de [85.180.60.62])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MWuvc2kdc-000XEj; Fri, 31 Jul 2009 18:25:56 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1MWuw0-0003FJ-6X
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:26:20 -0400
+Received: by fxm26 with SMTP id 26so188081fxm.42
+	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 09:26:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=u0H5XP2RjgAbG29GMUVB9foh+2V7Qyw3gHeRN3rGZ2Y=;
+	b=Q+qmtoMeMcaX+AI7arUtBn0sdLDx8HtFRAaFgVGYUu3dHf2fRqDC100p9TO+bYUmJr
+	FtWxj3QPtcFpi59e/r7mj0vdIDKuf5DqZ/sArk5dc9F8HIg1u/yQnQEZtJy+SwLZY4kc
+	euSzalUeMEbu6sU8vdyLo6xNzby0BhzbkKnmg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=nIOrqpU3JdluoLSG52MXuVqxJzMOk5luqGDoyeuiOlgWMKa+JLUoEx1EQ+b/zNVJM1
+	BKIvAtzdCRuFsSwYP/w80B3DsY5usUJFY3r0nwt+bCTcjqikkCzwZPzW220LkiAJk7oC
+	GFAvm10F1ya8fDIZlrkpqGfjJoR6IbTOux0SM=
+MIME-Version: 1.0
+Received: by 10.204.103.12 with SMTP id i12mr3015147bko.192.1249057579432; 
+	Fri, 31 Jul 2009 09:26:19 -0700 (PDT)
+Date: Fri, 31 Jul 2009 18:26:19 +0200
+Message-ID: <d7ead6de0907310926q7edb2e96ue0ab4d571f7ca7cf@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090731160546.GF14675@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
-	<20090731160546.GF14675@thorin>
-Content-Type: text/plain
-Date: Fri, 31 Jul 2009 18:26:51 +0200
-Message-Id: <1249057611.3635.11.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX188/ZoUBOTRWtsY0N3lXXwmQiocvTY8sf/B1ND
-	dopfG+H61NbqQrT6MMTWVaTOj87tgQm9gKOQgUWavZ577V+MCC
-	OKi4EqKmJEuXqBj8qWIVM1lbovcSgpT
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+Content-Type: multipart/mixed; boundary=001636c5a3d4537bf3047002e190
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Fix hexdump not to duplicate code with kern/partition.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,48 +50,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 16:26:03 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 16:26:25 -0000
 
-Am Freitag, den 31.07.2009, 18:05 +0200 schrieb Robert Millan:
-> On Wed, Jul 29, 2009 at 10:43:23AM +0200, Felix Zielcke wrote:
-> > Am Dienstag, den 28.07.2009, 20:12 +0200 schrieb Robert Millan:
-> > > On Sun, Jul 26, 2009 at 04:05:31PM +0200, Felix Zielcke wrote:
-> > > > As requested by Robert on IRC, this is a split from my dmraid patch.
-> > > > On dmraid devices HDIO_GETGEO returns 0 for all fields, so the current
-> > > > way of grub_util_biosdisk_get_grub_dev just can't work.
-> > > > So I use blkid to get the UUID of the device and then a new nested
-> > > > function to find out the grub device like search does.
-> > > > 
-> > > > I think this is with intent from the kernel that it just returns 0's.
-> > > > Maybe it just can't distinguish between a device mapper setup which goes
-> > > > over multiple partitions or harddisks of different size not from one
-> > > > which goes only over complete harddisks with same size like in dmraid
-> > > > Hm but even if, I think it wouldn't help in case of RAID != 1. Sector
-> > > > count could be > then last sector of one disk or not?
-> > > 
-> > > I keep thinking this is an overkill solution.  We should to discuss more about
-> > > what's the problem we need to fix, and only ressort to this if we have no
-> > > other choice.
-> > > 
-> > 
-> > The problem is how do we map a device file to a grub device.
-> > Especially BSD partitions which only have numbers under Linux?
-> > I don't know how the devices are called under BSD.
-> 
-> What does grub device mean in this context?  If we're strictly in util/ land,
-> any arbitrary map will do as long as it's consistent.
+--001636c5a3d4537bf3047002e190
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> If we're in both places, we already avoid making assumptions that there will
-> be consistency between them, so we don't need to make them now.
-
-
-If we'd do an arbitrary mapping then `grub-probe -t drive' would show
-the wrong grub device.
-But except from this I think that would be okay.
+Splitted from nested partition patch
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Regards
+Vladimir 'phcoder' Serbinenko
 
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+
+--001636c5a3d4537bf3047002e190
+Content-Type: text/plain; charset=US-ASCII; name="hexdump.diff"
+Content-Disposition: attachment; filename="hexdump.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fxt4ma6s0
+
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBlNTUzODI4Li5lOTg3YWY2
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsOCBAQAor
+MjAwOS0wNi0wOCAgVmxhZGltaXIgU2VyYmluZW5rbyAgPHBoY29kZXJAZ21haWwuY29tPgorCisJ
+KiBjb21tYW5kcy9oZXhkdW1wLmMgKGdydWJfY21kX2hleGR1bXApOiBVc2UgZ3J1Yl9kaXNrX3Jl
+YWQgaW5zdGVhZAorCW9mIGhvbWVncm93biBjb2RlLgorCiAyMDA5LTA3LTMxICBWbGFkaW1pciBT
+ZXJiaW5lbmtvICA8cGhjb2RlckBnbWFpbC5jb20+CiAKIAkqIHBhcnRtYXAvcGMuYyAocGNfcGFy
+dGl0aW9uX21hcF9pdGVyYXRlKTogQ2hlY2sgdGhhdCBib290IGZsYWdzIGFyZQpkaWZmIC0tZ2l0
+IGEvY29tbWFuZHMvaGV4ZHVtcC5jIGIvY29tbWFuZHMvaGV4ZHVtcC5jCmluZGV4IDBlNTYwYzAu
+LmY1OWJhMzYgMTAwNjQ0Ci0tLSBhL2NvbW1hbmRzL2hleGR1bXAuYworKysgYi9jb21tYW5kcy9o
+ZXhkdW1wLmMKQEAgLTIyLDcgKzIyLDYgQEAKICNpbmNsdWRlIDxncnViL2Rpc2suaD4KICNpbmNs
+dWRlIDxncnViL21pc2MuaD4KICNpbmNsdWRlIDxncnViL2d6aW8uaD4KLSNpbmNsdWRlIDxncnVi
+L3BhcnRpdGlvbi5oPgogI2luY2x1ZGUgPGdydWIvbGliL2hleGR1bXAuaD4KICNpbmNsdWRlIDxn
+cnViL2V4dGNtZC5oPgogCkBAIC02MiwyNSArNjEsMjAgQEAgZ3J1Yl9jbWRfaGV4ZHVtcCAoZ3J1
+Yl9leHRjbWRfdCBjbWQsIGludCBhcmdjLCBjaGFyICoqYXJncykKICAgICAgIGlmICghIGRpc2sp
+CiAgICAgICAgIHJldHVybiAwOwogCi0gICAgICBpZiAoZGlzay0+cGFydGl0aW9uKQotICAgICAg
+ICBza2lwICs9IGdydWJfcGFydGl0aW9uX2dldF9zdGFydCAoZGlzay0+cGFydGl0aW9uKSA8PCBH
+UlVCX0RJU0tfU0VDVE9SX0JJVFM7Ci0KICAgICAgIHNlY3RvciA9IChza2lwID4+IChHUlVCX0RJ
+U0tfU0VDVE9SX0JJVFMgKyAyKSkgKiA0OwogICAgICAgb2ZzID0gc2tpcCAmIChHUlVCX0RJU0tf
+U0VDVE9SX1NJWkUgKiA0IC0gMSk7CiAgICAgICB3aGlsZSAobGVuZ3RoKQogICAgICAgICB7Ci0g
+ICAgICAgICAgZ3J1Yl9zaXplX3QgbGVuLCBuOworICAgICAgICAgIGdydWJfc2l6ZV90IGxlbjsK
+IAogICAgICAgICAgIGxlbiA9IGxlbmd0aDsKLSAgICAgICAgICBpZiAob2ZzICsgbGVuID4gc2l6
+ZW9mIChidWYpKQotICAgICAgICAgICAgbGVuID0gc2l6ZW9mIChidWYpIC0gb2ZzOworICAgICAg
+ICAgIGlmIChsZW4gPiBzaXplb2YgKGJ1ZikpCisgICAgICAgICAgICBsZW4gPSBzaXplb2YgKGJ1
+Zik7CiAKLSAgICAgICAgICBuID0gKChvZnMgKyBsZW4gKyBHUlVCX0RJU0tfU0VDVE9SX1NJWkUg
+LSAxKQotICAgICAgICAgICAgICAgPj4gR1JVQl9ESVNLX1NFQ1RPUl9CSVRTKTsKLSAgICAgICAg
+ICBpZiAoZGlzay0+ZGV2LT5yZWFkIChkaXNrLCBzZWN0b3IsIG4sIGJ1ZikpCisgICAgICAgICAg
+aWYgKGdydWJfZGlza19yZWFkIChkaXNrLCBzZWN0b3IsIG9mcywgbGVuLCBidWYpKQogICAgICAg
+ICAgICAgYnJlYWs7CiAKLSAgICAgICAgICBoZXhkdW1wIChza2lwLCAmYnVmW29mc10sIGxlbik7
+CisgICAgICAgICAgaGV4ZHVtcCAoc2tpcCwgYnVmLCBsZW4pOwogCiAgICAgICAgICAgb2ZzID0g
+MDsKICAgICAgICAgICBza2lwICs9IGxlbjsK
+--001636c5a3d4537bf3047002e190--
 
 
