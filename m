@@ -1,40 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWuHI-0006T5-66
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:16 -0400
+	id 1MWuHw-0006l9-Ha
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWuHH-0006T0-0Z
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:15 -0400
+	id 1MWuHu-0006k7-CT
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWuHC-0006SY-Mg
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:14 -0400
-Received: from [199.232.76.173] (port=37754 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuHC-0006SR-Es
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:10 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:54973)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MWuHB-0001vX-Ql
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:10 -0400
-Received: from [85.180.60.62] (e180060062.adsl.alicedsl.de [85.180.60.62])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MWuH82W42-000bQI; Fri, 31 Jul 2009 17:44:06 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MWuHp-0006hk-Pp
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:54 -0400
+Received: from [199.232.76.173] (port=37780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuHp-0006ha-KE
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:49 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:45893 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MWuHo-00024b-Rt
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 11:44:49 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MWuHn-0000Or-8y
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 15:44:47 +0000
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MWuHm-0003pc-Gk
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 17:44:46 +0200
+Date: Fri, 31 Jul 2009 17:44:46 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090731153952.GA14675@thorin>
-References: <1244283931.3418.7.camel@fz.local> <1244339587.18630.8.camel@mj>
-	<1244667896.8525.17.camel@fz.local> <20090728181920.GM32726@thorin>
-	<1248815351.3682.0.camel@fz.local>  <20090731153952.GA14675@thorin>
-Content-Type: text/plain
-Date: Fri, 31 Jul 2009 17:45:01 +0200
-Message-Id: <1249055101.3635.4.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/5ntqSwWvugnzLTdOihk7atZZQQLB4MQbI348
-	oS8ap1QRH53YdTPHcaqRguLV6nWnWdXeBeRfPGj6EL+2oLMWuJ
-	nwhxl1JKlkziw0rQ86Wvg==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: 2273 lines in 170 files consists of only space and tabulators
+Message-ID: <20090731154446.GC14675@thorin>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
+	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
+	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
+	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
+	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
+	<20090728174223.GC32726@thorin>
+	<ca0f59980907282022u3444e8c6m19ba357127b53a4b@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980907282022u3444e8c6m19ba357127b53a4b@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,54 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 15:44:15 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 15:44:55 -0000
 
-Am Freitag, den 31.07.2009, 17:39 +0200 schrieb Robert Millan:
-> On Tue, Jul 28, 2009 at 11:09:11PM +0200, Felix Zielcke wrote:
-> > Am Dienstag, den 28.07.2009, 20:19 +0200 schrieb Robert Millan:
-> > > On Wed, Jun 10, 2009 at 11:04:56PM +0200, Felix Zielcke wrote:
-> > > > Am Samstag, den 06.06.2009, 21:53 -0400 schrieb Pavel Roskin:
-> > > > > On Sat, 2009-06-06 at 12:25 +0200, Felix Zielcke wrote:
-> > > > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|wc -l
-> > > > > > 2273
-> > > > > > fz@fz:~/grub/grub2.git$ rgrep -E "^[[:blank:]]+$" *|sed -e 's/:.*//'|uniq|wc -l
-> > > > > > 170
-> > > > > > 
-> > > > > > Anyone wants me to do 
-> > > > > > find . -type f -print0 | xargs -0 sed -i -r -e 's/^[[:blank:]]+$//'
-> > > > > > or does someone object?
-> > > > > > [:blank:] doestn't contain these ^L chars.
-> > > > > > 
-> > > > > > By the way `git diff --color' shows if you introduce such a line with
-> > > > > > red, but strangely not when you remove one.
-> > > > > 
-> > > > > Since we have linear development, it shouldn't be a problem for merging
-> > > > > patches.  Besides, "patch" can be told to ignore whitespace differences.
-> > > > > 
-> > > > > However, I would prefer that we remove all trailing whitespace, not just
-> > > > > that on empty lines.  That is, remove "^" from the sed expression.
-> > > > 
-> > > > Ok I just commited this.
-> > > 
-> > > Do you mean removing all whitespace?  I think you forgot to commit it.
-> > > 
-> > > Though, I'd prefer if we don't do this in one megacommit.  If we do it
-> > > gradually, we avoid breaking patches.  This makes work easier for branches
-> > > and for distributors (which essentially operate as a branch).
-> > 
-> > I did this in r2293
-> > So you even didn't notice this. Good :)
+On Wed, Jul 29, 2009 at 11:22:56AM +0800, Bean wrote:
+> On Wed, Jul 29, 2009 at 1:42 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Tue, Jul 28, 2009 at 11:15:09PM +0800, Bean wrote:
+> >> -  buf2 = grub_zalloc (size);
+> >> +  buf2 = grub_malloc (size);
+> >>    if (!buf2)
+> >>      return grub_errno;
+> >>
+> >> +  grub_memset (buf, 0, size);
+> >
+> > We just received 'buf' as parameter.  Why do we have to zero it here?
 > 
-> But there was no ChangeLog entry?
+> Hi,
 > 
+> Because we are in a recovery function, the original content may not be
+> correct, we need to clear it out before continue.
 
-Uhm I thought this wasn't needed because the actual code didn't change.
-But okay GCS talks about all changes made to source files so you're
-probable right.
+Alright.  I think a comment would help, it's not obvious why it's done this
+way.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
