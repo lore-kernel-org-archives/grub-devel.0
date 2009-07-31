@@ -1,49 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWnyf-0003Dw-Ur
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 05:00:37 -0400
+	id 1MWoa5-0001Pe-D9
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 05:39:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWnyd-0003De-DK
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:00:35 -0400
+	id 1MWoa0-0001M9-IN
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:39:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWnyX-0003DK-Oe
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:00:34 -0400
-Received: from [199.232.76.173] (port=32886 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWnyX-0003DH-Ko
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:00:29 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:40286)
+	id 1MWoZv-0001H2-I7
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:39:11 -0400
+Received: from [199.232.76.173] (port=59608 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWoZv-0001Gt-CU
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:39:07 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:41526)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MWnyX-0000RT-7W
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:00:29 -0400
-Received: by bwz22 with SMTP id 22so1363687bwz.42
-	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 02:00:26 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MWoZu-0004Tb-Ok
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 05:39:07 -0400
+Received: by bwz22 with SMTP id 22so1384629bwz.42
+	for <grub-devel@gnu.org>; Fri, 31 Jul 2009 02:39:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=r4KWWRMV3K6z9U2R342toNQCcFSYb9Ep6UWU/aGDr1o=;
-	b=OrPl/OBxZT9/IY0RktRS53bHO9DIB6vQL5o05j++d0vdyDzibNQ4r1SOTXhoFVg4TQ
-	Nma+zOepz7py8jgRYeMP6pzgAb5QpgpvMs8ot8Oap7/cD2VZQHyBhAsL2kjKbpkY5P9t
-	pD6r0AeCcWkCbyrbdVH6fKfPLu5Cq2qb7n/pA=
+	bh=NdNLJeY2HRhjuBrVkmV2fpCT2j46wWsWWFYcZ4HSduM=;
+	b=g0rSEnx17rm2khLUUU2Kw1PNJDvVfiQAM/PehV43XTTR8kVYGqTnzLvWHuAvAEI8FX
+	M4/8gInObHb5sFvPdjthaxWoH6g4Z+8OshDkH61DLzPQlR30KOzIheOlT/He3ilZeyDJ
+	CTYCh7b5vBD0iqXlcyY7h/fpPcl4WQZIifQtI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=tLUBHpfFs2xYzbSEhrUv3zAGeKe5ajvqboeJd3e/gt3h4KubiAakZSrEhHtYbbNnT4
-	Yz6Tz03keIDFAhEj9RXQXCgRXjIGPbnn7ZcM8KAIseAQeX3ighAVjX/1+8I3GofCfE+j
-	8sfCdZzOkTW7H3kUtCyJ9GliOdYACZXLLPsrE=
+	b=INR/KAepHQf/tXYsjgrjpGiP8DuldaoizDWwpOHZYZMWh69JFn2rY/wloH4MmlPNDx
+	nds4QH1puN2i/cRVei9d87RtQNogoLerq8dCfbMx7O4kcqy5BC/3FZHzBP01lEVG5N9o
+	mNTsXdgQ6SwSqxSzkADZfLnxAs5BNWKDi466g=
 MIME-Version: 1.0
-Received: by 10.204.103.12 with SMTP id i12mr2469794bko.192.1249030826407; 
-	Fri, 31 Jul 2009 02:00:26 -0700 (PDT)
-In-Reply-To: <1249013823.6669.20.camel@ct>
-References: <d7ead6de0907301546g72c5a8bv7201e1a7321cc3f6@mail.gmail.com>
-	<1249013823.6669.20.camel@ct>
-Date: Fri, 31 Jul 2009 11:00:26 +0200
-Message-ID: <d7ead6de0907310200m1ecd6ab1h96b795261ce3f980@mail.gmail.com>
+Received: by 10.204.62.136 with SMTP id x8mr2606062bkh.36.1249033143017; Fri, 
+	31 Jul 2009 02:39:03 -0700 (PDT)
+In-Reply-To: <87ab2lwafk.fsf@xs4all.nl>
+References: <d7ead6de0906110851w2c309341p9f7dc20e9f82228f@mail.gmail.com>
+	<d7ead6de0907161352n34fa7ce6se64416fead1a7b02@mail.gmail.com>
+	<87ab2lwafk.fsf@xs4all.nl>
+Date: Fri, 31 Jul 2009 11:39:02 +0200
+Message-ID: <d7ead6de0907310239n800f88x92a83e06f46fb91c@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [BUGFIX] Incorrect count of argument with rescue parser
+Subject: Re: [PATCH] nested partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,104 +57,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 09:00:35 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 09:39:12 -0000
 
-On Fri, Jul 31, 2009 at 6:17 AM, Pavel Roskin<proski@gnu.org> wrote:
-> On Fri, 2009-07-31 at 00:46 +0200, Vladimir 'phcoder' Serbinenko wrote:
->> This patch fixes the parsing of two strings like following ones:
->> "echo 1 " was parsed into "echo", "1", ""
->> "echo $root" was parsed into "echo" (variable just disappeared)
+On Fri, Jul 31, 2009 at 9:58 AM, Marco Gerards<mgerards@xs4all.nl> wrote:
+> "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> writes:
 >
-> It would be helpful if you explain how to see the difference without
-> tracing grub_parser_split_cmdline() in the debugger.
-cat /hello
-error: file name required
-echo $root
-Empty line
+>> Rediff
+>>
+>> On Thu, Jun 11, 2009 at 5:51 PM, Vladimir 'phcoder'
+>> Serbinenko<phcoder@gmail.com> wrote:
+>>> Hello. Here is a first version of nested partition support. Beware
+>>> it's EXPERIMENTAL and may be dagerous. Try at your own risk. With this
+>>> patch you lose however the ability to specify bsd partition without
+>>> specifying slice. Use search.
 >
-> Also, it would be great if you explain the change. =A0A comment for the
-> newly added code would help understand it. =A0Otherwise it looks like the
-> previous comment still applies ("A special case for when the last
-> character was part of a variable").
+> Can you please explain what you mean by that you have to specify the
+> slice and you have to use search?
+Currently to access the BSD partition (hd0,1,a) user can type (hd0,a)
+omitting '1' if he has no other BSD partitions. This may be convinient
+but is somewhat ad-hoc and needs code in core to support this. With
+using search I mean that if the number '1' isn't known user has to use
+"search"
 >
-Sorry I forgot to move the comment together with code
-> Since you looked at the problem, perhaps you know why argc is
-> decremented before the exit. =A0I think it needs a comment.
-It's because till that point argc was count of tokens and afterwards
-it's a count of argument. Example
-"echo hello" gives 2 tokes "echo" and "hello" but command "echo"
-recieves only one argument: "hello". But probably this should be moved
-to ./kern/rescue_parser.c, ./script/lua/grub_lib.c and
-./normal/completion.c (3 callers of this function)
+> What makes this experimental and dangerous? =A0Can you send in a patch
+> that isn't?
+Only that I touch core size and when I submitted it, it was only few
+days old. Now I use it for over a month and haven't hit any problem
 >
-> Also, grub_malloc() appears to allocate two extra pointers for argv (if
-> we consider that argc is decremented). =A0argv is not supposed to be null
-> terminated. =A0I'd rather allocate just enough memory so that we could
-> catch abusers by running grub-emu in valgrind.
+> Here a only a few comments on this patch. =A0In order to properly review
+> it, can you explain what the design of the patch is and how it
+> essentially works? =A0It is important to discuss that as well. =A0Can you
+> also describe which problems the patch solves and introduces?
+The typical case of the problem it solves is Solaris. When installed
+on x86 its partition is subpartitioned. Because of that current grub
+can't access its filesystem even if it's UFS or even when ZFS module
+is loaded. sun_pc subpartitioning style will be a subject of separate
+patch.
+Something similar is used for BSD but it's done in an ad-hoc manner in
+pc.mod which takes core size uselessly when user has e.g. /boot on lvm
+on pc-style. With this patch bsdlabel.mod is a separate module
+This patch mainly modifies the translation from sector relative to
+partition start to the sector relative to start of disk. Inside every
+partition it tries to find a possible subpartition.
+Name parsing which was previously a part of every module has been
+unified and consolidated in the core.
+
+Could you perhaps quote only parts of patch which you comment
+otherwise I have to scroll a lot. Thanks
+> Please start with a capital letter and end with a `.'. =A0I noticed that
+> you have committed other patches with this problem in the changelog
+> entry. =A0If you commit something else and if you have the time, I would
+> be happy if you could fix that too :-)
+Already changed. This patch was sitting for too long
+>> + =A0 =A0 * partmap/acorn.c (acorn_partition_map_iterate): don't force r=
+aw access
+>> + =A0 =A0 Use number instead of index
 >
-> Anyway, the patch doesn't pass even minimal testing. =A0Pressing Tab in
-> grub-emu crashes it at normal/completion.c:424
+> What do you mean by "don't force raw access use number instead of
+> index"?
+It was 2 sentences. Sorry for missing comma and quotes around field
+names ('number' and 'index'). Actually I saw that eliminating 'index'
+field isn't such a good idea after all. I'll make a patch which
+doesn't eliminate it. If we keep 'index' we can remove 'data' field
+which causes unstraightforward handling of allocated memory. Keeping
+'index' and eliminating 'data' decreases core size for 50 bytes. The
+only cost is that not size critical modules may need to re-read
+parition info using 'offset' and 'index'
+>> - =A0if (file->device->disk->partition)
+>> - =A0 =A0part_start =3D grub_partition_get_start (file->device->disk->pa=
+rtition);
+>> + =A0part_start =3D 0;
+>> + =A0for (part =3D file->device->disk->partition; part; part =3D part->p=
+arent)
+>> + =A0 =A0part_start +=3D grub_partition_get_start (part);
 >
-Ok. I looked into it. I triggered another bug. When someone parses any
-empty string he gets 0 tokens which means -1 arguments. Here is a fix:
-diff --git a/kern/rescue_parser.c b/kern/rescue_parser.c
-index 79f32b8..a93ca36 100644
---- a/kern/rescue_parser.c
-+++ b/kern/rescue_parser.c
-@@ -35,6 +35,9 @@ grub_rescue_parse_line (char *line,
-grub_reader_getline_t getline)
-   if (grub_parser_split_cmdline (line, getline, &n, &args) || n < 0)
-     return grub_errno;
+> Why do you need this change? =A0Can you explain what this does?
 
-+  if (n =3D=3D -1)
-+    return GRUB_ERR_NONE;
-+
-   /* In case of an assignment set the environment accordingly
-      instead of calling a function.  */
-   if (n =3D=3D 0 && grub_strchr (line, '=3D'))
-diff --git a/normal/completion.c b/normal/completion.c
-index 405976a..5c2e0d1 100644
---- a/normal/completion.c
-+++ b/normal/completion.c
-@@ -399,14 +399,18 @@ grub_normal_do_completion (char *buf, int *restore,
+It's because grub_partition_get_start resolves only one level of
+partitioning and there may be more than one.
 
-   if (grub_parser_split_cmdline (buf, 0, &argc, &argv))
-     return 0;
--
--  current_word =3D argv[argc];
-+
-+  if (argc =3D=3D -1)
-+    current_word =3D "";
-+  else
-+    current_word =3D argv[argc];
-+
+>> diff --git a/include/grub/bsdlabel.h b/include/grub/bsdlabel.h
+>> new file mode 100644
+>> index 0000000..ba75897
+>> --- /dev/null
+>> +++ b/include/grub/bsdlabel.h
+>> @@ -0,0 +1,91 @@
+>> +/*
+>> + * =A0GRUB =A0-- =A0GRand Unified Bootloader
+>> + * =A0Copyright (C) 1999,2000,2001,2002,2004,2007 =A0Free Software Foun=
+dation, Inc.
+>
+> 2009?
 
-   /* Determine the state the command line is in, depending on the
-      state, it can be determined how to complete.  */
-   cmdline_state =3D get_state (buf);
+bsdlabel.h is mainly a copy paste from pc_partition.h and I didn't
+feel that copyright claim on this move would be justified
 
--  if (argc =3D=3D 0)
-+  if (argc =3D=3D 0 || argc =3D=3D -1)
-     {
-       /* Complete a command.  */
-       if (grub_command_iterate (iterate_command))
-@@ -476,13 +480,15 @@ grub_normal_do_completion (char *buf, int *restore,
-           goto fail;
- 	}
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
--      grub_free (argv[0]);
-+      if (argc !=3D -1)
-+	grub_free (argv[0]);
-       grub_free (match);
-       return ret;
-     }
-
-  fail:
--  grub_free (argv[0]);
-+  if (argc !=3D -1)
-+    grub_free (argv[0]);
-   grub_free (match);
-   grub_errno =3D GRUB_ERR_NONE;
 
 
 --=20
