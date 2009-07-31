@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWucL-00019X-0Y
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:06:01 -0400
+	id 1MWueE-0002gd-Sm
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:07:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWucJ-00018v-9a
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:05:59 -0400
+	id 1MWueC-0002eR-QR
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:07:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWucE-00017R-Fo
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:05:58 -0400
-Received: from [199.232.76.173] (port=46916 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWucE-00017E-A0
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:05:54 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53911 helo=aybabtu.com)
+	id 1MWue7-0002ZR-HQ
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:07:56 -0400
+Received: from [199.232.76.173] (port=38257 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWue7-0002ZF-5K
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:07:51 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53912 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MWucD-0006va-36
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:05:54 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MWue6-0007EI-NZ
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:07:50 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MWuc6-0000RC-L6
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 16:05:46 +0000
+	(envelope-from <rmh@aybabtu.com>) id 1MWue5-0000Rx-1Y
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 16:07:49 +0000
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MWuc6-0003ue-4T
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 18:05:46 +0200
-Date: Fri, 31 Jul 2009 18:05:46 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MWue4-0003up-GF
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 18:07:48 +0200
+Date: Fri, 31 Jul 2009 18:07:48 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090731160546.GF14675@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
+Message-ID: <20090731160748.GG14675@thorin>
+References: <d7ead6de0907271603w4d9c231cwf72c1cae16f9b64a@mail.gmail.com>
+	<20090728181513.GK32726@thorin>
+	<d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1248857003.3729.0.camel@fz.local>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+Subject: Re: [PATCH] Fix CPUID documentation and return values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,38 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 16:05:59 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 16:07:57 -0000
 
-On Wed, Jul 29, 2009 at 10:43:23AM +0200, Felix Zielcke wrote:
-> Am Dienstag, den 28.07.2009, 20:12 +0200 schrieb Robert Millan:
-> > On Sun, Jul 26, 2009 at 04:05:31PM +0200, Felix Zielcke wrote:
-> > > As requested by Robert on IRC, this is a split from my dmraid patch.
-> > > On dmraid devices HDIO_GETGEO returns 0 for all fields, so the current
-> > > way of grub_util_biosdisk_get_grub_dev just can't work.
-> > > So I use blkid to get the UUID of the device and then a new nested
-> > > function to find out the grub device like search does.
-> > > 
-> > > I think this is with intent from the kernel that it just returns 0's.
-> > > Maybe it just can't distinguish between a device mapper setup which goes
-> > > over multiple partitions or harddisks of different size not from one
-> > > which goes only over complete harddisks with same size like in dmraid
-> > > Hm but even if, I think it wouldn't help in case of RAID != 1. Sector
-> > > count could be > then last sector of one disk or not?
-> > 
-> > I keep thinking this is an overkill solution.  We should to discuss more about
-> > what's the problem we need to fix, and only ressort to this if we have no
-> > other choice.
-> > 
-> 
-> The problem is how do we map a device file to a grub device.
-> Especially BSD partitions which only have numbers under Linux?
-> I don't know how the devices are called under BSD.
+On Tue, Jul 28, 2009 at 11:05:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Tue, Jul 28, 2009 at 8:15 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Tue, Jul 28, 2009 at 01:03:51AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >> Hello. CPUID command currently doesn't return a real grub_err_t and
+> >> errors aren't set which doesn't fit in grub2's design.
+> >> Addirionally "help cpuid" doesn't give really useful info. So for
+> >> future expandability and less confusion I propose the attached patch
+> >> partially based on original patch by Robert Millan
+> >
+> > Hi,
+> >
+> > I don't remember about this patch.  I assume I wrote it in 2007 when
+> > merging cpuid support for first time.
+> Yes, it is.
+> >  Any idea why it wasn't it committed
+> > back then?
+> >
+> None. Yoshinori K Okuji approved it here:
+> http://lists.gnu.org/archive/html/grub-devel/2007-05/msg00148.html
 
-What does grub device mean in this context?  If we're strictly in util/ land,
-any arbitrary map will do as long as it's consistent.
-
-If we're in both places, we already avoid making assumptions that there will
-be consistency between them, so we don't need to make them now.
+I vaguely recall having disabled it because there was some issue with
+scripting.  Assuming it's working properly now, I have no objection with
+it.
 
 -- 
 Robert Millan
