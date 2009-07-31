@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MWuq1-0003ek-EX
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:09 -0400
+	id 1MWuqd-0004FK-VP
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MWupz-0003e8-Az
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:07 -0400
+	id 1MWuqc-0004D5-Cu
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MWupu-0003bi-Fr
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:06 -0400
-Received: from [199.232.76.173] (port=48707 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MWupu-0003ba-4i
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:02 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:35420 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MWupt-0001vf-HG
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:01 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MWupr-0000T0-EM
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 16:19:59 +0000
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MWupq-0003xk-Te
-	for grub-devel@gnu.org; Fri, 31 Jul 2009 18:19:58 +0200
-Date: Fri, 31 Jul 2009 18:19:58 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MWuqX-00045E-CU
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:45 -0400
+Received: from [199.232.76.173] (port=48721 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MWuqW-000451-Sv
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:41 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:50092)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MWuqV-00023X-7a
+	for grub-devel@gnu.org; Fri, 31 Jul 2009 12:20:40 -0400
+Received: from [85.180.60.62] (e180060062.adsl.alicedsl.de [85.180.60.62])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1MWuqU1ZQr-000oRq; Fri, 31 Jul 2009 18:20:38 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090731161958.GJ14675@thorin>
-References: <1248955606.6598.51.camel@fz.local> <4A719AA4.3000905@gmail.com>
-	<1248968735.27471.40.camel@mj>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1248968735.27471.40.camel@mj>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Should the website still say that GRUB 2 is currently under
-	development?
+In-Reply-To: <20090731161644.GI14675@thorin>
+References: <1248897425.27629.8.camel@fz.local> <20090731161644.GI14675@thorin>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 31 Jul 2009 18:21:32 +0200
+Message-Id: <1249057292.3635.8.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.4 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1+QJD8HhzMJ0J5AzS1l4bPkN8WtttlFYTW90cF
+	EpkC0qEQ1ob2hWmyFXQv2QZZecXITR6bEiczQ+sYitYHVfjtXz
+	hSTBlZYm4ttWHaHrh1TPA==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: menuentrys with special or non-ASCII chars aren't displayed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,36 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2009 16:20:07 -0000
+X-List-Received-Date: Fri, 31 Jul 2009 16:20:46 -0000
 
-On Thu, Jul 30, 2009 at 11:45:35AM -0400, Pavel Roskin wrote:
-> On Thu, 2009-07-30 at 15:05 +0200, adrian15 wrote:
-> > Felix Zielcke escribió:
-> > > I think the currently under development part can be now removed.
-> > > Or would it be better to wait for the 1.97 release? (which hopefully
-> > > comes before December)
-> > That would be nice because Debian freezes at December.
-> 
-> I don't see anything wrong with being "under development".  I hope that
-> GRUB 2 will be under development even after the 1.97.  I don't see how
-> Debian can have any problem with that.
+Am Freitag, den 31.07.2009, 18:16 +0200 schrieb Robert Millan:
+> On Wed, Jul 29, 2009 at 09:57:05PM +0200, Felix Zielcke wrote:
+> > When a menuentry contains any character different from [-a-zA-Z] the
+> > menuentry isn't shown at all, even when gfxterm + unicode.pf2 is used.
+> > Is there any reason why this is done?
+> >=20
+> > On Launchpad there is a bug report open that grub2 can't anymore by
+> > default show chinese characters (because of unicode.pff -> ascii.pff
+> > switch) and now another one about the not shown menuentrys.
+> > So for them it seems it is somehow important.
+>=20
+> Perhaps this happened with a non-UTF-8 charset (which we won't support), =
+or
+> maybe Chinese characters aren't in our font file.
+>=20
 
-It depends.  If we say GRUB 2 is "under development" but we don't say anything
-about GRUB Legacy, people might think GRUB 2 is not ready.
+The reporter of the 2nd bug report posted his grub.cfg.
+His special char is `=C2=90'
+But even with this I couldn't reproduce it.
+ascii.pf2 shows 4 ? and unicode.pf2 a small DCS
 
-I agree with Pavel, saying GRUB 2 is under development doesn't fail to the
-truth, but then again there are many ways of saying the truth.  I think we
-should make the website give a clear message that:
+--=20
+Felix Zielcke
+Proud Debian Maintainer
 
-  a) GRUB Legacy is obsolete and we don't longer support it
-
-  b) GRUB 2 is more mature than GRUB Legacy
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
