@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXG5R-0001IC-DT
-	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 11:01:29 -0400
+	id 1MXG6S-0001hW-Sm
+	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 11:02:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXG5P-0001I1-7T
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:01:27 -0400
+	id 1MXG6Q-0001fL-Uq
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:02:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXG5K-0001Hp-KY
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:01:26 -0400
-Received: from [199.232.76.173] (port=42764 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXG5K-0001Hm-Er
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:01:22 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:42618 helo=aybabtu.com)
+	id 1MXG6M-0001eP-97
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:02:30 -0400
+Received: from [199.232.76.173] (port=53821 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXG6M-0001eM-48
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:02:26 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:42619 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXG5J-0006Vj-P3
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:01:22 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXG6L-0006fC-Iv
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:02:25 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXG5H-0001Fp-7q
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 15:01:19 +0000
+	(envelope-from <rmh@aybabtu.com>) id 1MXG6K-0001Fz-4J
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 15:02:24 +0000
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXG5G-00063U-9G
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 17:01:18 +0200
-Date: Sat, 1 Aug 2009 17:01:18 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MXG6J-00063d-HN
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 17:02:23 +0200
+Date: Sat, 1 Aug 2009 17:02:23 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090801150118.GB23133@thorin>
-References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
-	<d7ead6de0907230250h13df5d6du29ce32ef0e187123@mail.gmail.com>
-	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
+Message-ID: <20090801150223.GC23133@thorin>
+References: <d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
 	<1248392495.2661.208.camel@mj>
 	<d7ead6de0907250257x5779ef5ek72a0b93f250b78d7@mail.gmail.com>
 	<d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
+	<20090728175052.GD32726@thorin>
+	<d7ead6de0907281421v1d9188a9mc08a12aacabc7622@mail.gmail.com>
+	<20090731160039.GE14675@thorin>
+	<d7ead6de0907311331v416d0809o7593c2b6b94de7ac@mail.gmail.com>
+	<20090801144101.GA23133@thorin>
+	<a5d587fb0908010750h36ba5e6bi93f747dbf9acdec8@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <a5d587fb0908010750h36ba5e6bi93f747dbf9acdec8@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -54,73 +59,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Aug 2009 15:01:27 -0000
+X-List-Received-Date: Sat, 01 Aug 2009 15:02:31 -0000
 
-On Mon, Jul 27, 2009 at 12:06:17AM +0200, Vladimir 'phcoder' Serbinenko wrote:
->    grub_err_t (*get_info) (struct grub_video_mode_info *mode_info);
->  
-> +  grub_err_t (*get_info_and_fini) (struct grub_video_mode_info *mode_info,
-> +				   void **framebuffer);
-> +
-> [...]
-> +/* Framebuffer address may change as a part of normal operation
-> +   (e.g. double buffering). That's why you need to stop video subsystem to be
-> +   sure that framebuffer address doesn't change. To ensure this abstraction
-> +   grub_video_get_info_and_fini is the only function supplying framebuffer
-> +   address. */
-> +grub_err_t grub_video_get_info_and_fini (struct grub_video_mode_info *mode_info,
-> +					 void **framebuffer);
-> +
+On Sat, Aug 01, 2009 at 04:50:59PM +0200, Michal Suchanek wrote:
+> 2009/8/1 Robert Millan <rmh@aybabtu.com>:
+> > On Fri, Jul 31, 2009 at 10:31:07PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >> > Well, that fits the definition of backend.
+> >> >
+> >> But there are other backends too - network backend, opengl backend, ...
+> >> Framebuffer is a term often used to designated memory ranged which is
+> >> mapped to the screen.
+> >
+> > Ok then.  I think I got confused by the common usage of this term, which
+> > often refers to the whole thing.  I'm fine with it, as long as it's used
+> > consistently.
+> 
+> Yes, I can agree with "framebuffer" being used for the memory storing
+> the display data, X has fb library, many other graphics libraries have
+> bf handling routines but the most well known one is the Linux
+> "framebuffer console" - the console using the Linux framebuffer
+> library.
+> 
+> >
+> >> May we stop discussing about names and rather either commit or discuss
+> >> technical details?
+> >
+> > Names are very important.  When someone who's not familiar with the code
+> > is trying to figure it out, if the name of a function or an interface
+> > inmediately evokes an idea of what it does, that person won't have to
+> > check.  It makes working with GRUB much more efficient.
+> >
+> 
+> For me backend is just something generic that can do just about
+> anything (even compilers have a backend) but framebuffer evokes the
+> thought of rectangular memory area storing the picture shown on the
+> screen.
 
-I see that returning framebuffer address and finishing the video subsystem
-must be together, but is there a reason to couple this with getting mode_info ?
-
-If mode_info is also affected by this problem, or if getting mode info only
-makes sense in a situation in which we'd also want to obtain framebuffer
-address or finishing the subsystem, then the existing get_info() function
-is no longer necessary.
-
-Otherwise, users who want both things can just invoke get_info() first and then
-the new function to obtain FB address.
-
-Btw, if I understand correctly, we have a race condition right now.  As a
-bugfix it'd be better to merge this separately from the interface redesign if
-possible.
-
-Also, does finishing the video subsystem only affect GRUB internally, or
-result in any effect at the display level?  I want to avoid having visual
-glitches when the payload is loaded without switching video mode.
-
-> -  modevar = grub_env_get ("gfxpayload");
-> -
-> -  /* Now all graphical modes are acceptable.
-> -     May change in future if we have modes without framebuffer.  */
-> [...]
-> -    {
-> -      params->have_vga = GRUB_VIDEO_TYPE_TEXT;
-> -      params->video_width = 80;
-> -      params->video_height = 25;
-> -    }
-> -
-
-Why is this chunk of code moved down?  AFAICS, this change only involves
-adding an additional layer between it and the video backend.  Does this
-make it conflict with something else?
-
-> +#define grub_video_render_target grub_video_fbrender_target
-
-If we want to rename this function, I'd rather do it all the way than
-keeping a compatibility macro.  But then, I'd also prefer if this is
-done separately from the rest (either before or after).
-
-> +/* Select the best double buffering mode available.  */
-> +static void
-> +double_buffering_init (int enable)
-
-This patch also seems to add double buffering support, which is a feature
-that wasn't yet implemented.  I suppose it's good to have (I'm not very
-clued about graphics), but I'd prefer if we can merge this separately
-from the redesign changes.
+I stand corrected.
 
 -- 
 Robert Millan
