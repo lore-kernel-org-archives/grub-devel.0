@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXG9S-0003Y3-G8
-	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 11:05:38 -0400
+	id 1MXGAg-0004Al-QR
+	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 11:06:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXG9Q-0003XE-T3
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:05:36 -0400
+	id 1MXGAe-0004AM-MD
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:06:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXG9M-0003U3-Sg
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:05:36 -0400
-Received: from [199.232.76.173] (port=53863 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXG9M-0003Tu-M9
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:05:32 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41803 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXG9L-00072b-VL
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:05:32 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXG9K-0001G6-HO
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 15:05:30 +0000
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXG9J-00063m-U4
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 17:05:29 +0200
-Date: Sat, 1 Aug 2009 17:05:29 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090801150529.GD23133@thorin>
-References: <d7ead6de0908010623v530b0796i40812926456ba996@mail.gmail.com>
-	<20090801143415.GD22989@thorin>
-	<d7ead6de0908010737x319a647eodb696abd6f6d56a@mail.gmail.com>
+	id 1MXGAa-0004AA-Ti
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:06:52 -0400
+Received: from [199.232.76.173] (port=53905 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXGAa-0004A7-QU
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:06:48 -0400
+Received: from mailout03.t-online.de ([194.25.134.81]:43954)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1MXGAa-0007EA-9V
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 11:06:48 -0400
+Received: from fwd10.aul.t-online.de by mailout03.t-online.de with smtp 
+	id 1MXGAY-0001gY-03; Sat, 01 Aug 2009 17:06:46 +0200
+Received: from [10.3.2.2]
+	(VgfHcOZL8hM7MVowoVtVM1aX6EluFru3xHx47PtmJlvdG+zDynhube8oVg-hh3uQx4@[217.235.203.98])
+	by fwd10.aul.t-online.de
+	with esmtp id 1MXGAR-0TtvjU0; Sat, 1 Aug 2009 17:06:39 +0200
+Message-ID: <4A745A06.4010604@t-online.de>
+Date: Sat, 01 Aug 2009 17:06:46 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908010737x319a647eodb696abd6f6d56a@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090731144632.GA14036@thorin> <4A7337AE.5020505@t-online.de>
+	<20090801142523.GB22989@thorin>
+In-Reply-To: <20090801142523.GB22989@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: VgfHcOZL8hM7MVowoVtVM1aX6EluFru3xHx47PtmJlvdG+zDynhube8oVg-hh3uQx4
+X-TOI-MSGID: e57b508f-8841-4097-b925-9ba1bbb608f3
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Don't pass filename in multiboot command line
+Subject: Re: grub-pe2elf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,38 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Aug 2009 15:05:37 -0000
+X-List-Received-Date: Sat, 01 Aug 2009 15:06:53 -0000
 
-On Sat, Aug 01, 2009 at 04:37:40PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > I agree with this.  But please wait a few days to give everyone a chance
-> > to read it.
-> >
-> > Regarding the patch:
-> >
-> > There's a much simpler way to address this.  Just add something like:
-> >
-> >  cmdline_argv = argv + 1;
-> >  cmdline_argc = argc - 1;
-> >
-> > at the beginning, and then use cmdline_argv and cmdline_argc instead of
-> > correcting the off-by-one every time.
-> Correcting the numbers is actually smaller part of the patch. The most
-> of it is to make empty commandlines to be handled correctly (this
-> couldn't happen previously)
+Robert Millan wrote:
+> On Fri, Jul 31, 2009 at 08:27:58PM +0200, Christian Franke wrote:
+>   
+>>> First of all, I'm worried that we have discussions to decide things and they
+>>> are later forgotten or ignored.  Bean, please can you provide some explanation
+>>> on what happened?
+>>>
+>>> Also, I think this commit should be reverted (at least the part that adds
+>>> grub-pe2elf).  
+>>>       
+>> I would regret this. Then you could also revert all my Cygwin related  
+>> additions (some also included in Bean's r1726) because these no longer  
+>> make much sense unless someone fixes BFD or maintains a ELF toolchain  
+>> for Cygwin.
+>>     
+>
+> But we supported Cygwin before grub-pe2elf.  What has changed?
+>
+>   
 
-Either there's an extra argv member that is always present and we want
-to remove, or there's the possibility that the command-line is empty.
-AFAICS we can't have both problems.
-
-argv[0] corresponds to the filename, right?  In that case, it's not possible
-to run multiboot without argv[0] (or at least, we shouldn't allow it).  Then
-we can remove it unconditionally.
+Since ~r1584, util/grub-* could be build and run on Cygwin. Commit r1726 
+added support to build kernel and modules on Cygwin.
 
 -- 
-Robert Millan
+Regards,
+Christian Franke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
