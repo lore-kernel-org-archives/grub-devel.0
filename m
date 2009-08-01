@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXF1R-0004rT-5x
-	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 09:53:17 -0400
+	id 1MXFUi-00065z-4O
+	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2009 10:23:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXF1P-0004rA-3g
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 09:53:15 -0400
+	id 1MXFUh-00065c-2x
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 10:23:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXF1K-0004og-KK
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 09:53:14 -0400
-Received: from [199.232.76.173] (port=41754 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXF1K-0004od-IE
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 09:53:10 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:50429)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MXF1J-0005Me-VF
-	for grub-devel@gnu.org; Sat, 01 Aug 2009 09:53:10 -0400
-Received: from [85.180.33.46] (e180033046.adsl.alicedsl.de [85.180.33.46])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MXF1H49K9-000pD3; Sat, 01 Aug 2009 15:53:08 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MXFUc-000608-EY
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 10:23:30 -0400
+Received: from [199.232.76.173] (port=46660 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXFUc-000600-BK
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 10:23:26 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:58722 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXFUb-0001S2-Ul
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 10:23:26 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MXFUZ-0001Dy-DX
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 14:23:23 +0000
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MXFUY-0005zK-AC
+	for grub-devel@gnu.org; Sat, 01 Aug 2009 16:23:22 +0200
+Date: Sat, 1 Aug 2009 16:23:22 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <E1MXBTM-0006oH-VA@fencepost.gnu.org>
-References: <1244283931.3418.7.camel@fz.local> <1244339587.18630.8.camel@mj>
-	<1244667896.8525.17.camel@fz.local> <20090728181920.GM32726@thorin>
-	<1248815351.3682.0.camel@fz.local> <20090731153952.GA14675@thorin>
-	<1249055101.3635.4.camel@fz.local>
-	<E1MXBTM-0006oH-VA@fencepost.gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 01 Aug 2009 15:54:03 +0200
-Message-Id: <1249134843.3651.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/5phDLz8vXNyDZmLHGK5vgQb4VdsLMtNVHtPx
-	W6tjdjENnUv5qCv2Wy/xNUf+1xSn1H1UIU+z/vpiTGfSRy+QLY
-	gzcJRmVQ5QzS7kZH6DQcUYLnwiP9HFm
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: 2273 lines in 170 files consists of only space and tabulators
+Message-ID: <20090801142321.GA22989@thorin>
+References: <d7ead6de0907271603w4d9c231cwf72c1cae16f9b64a@mail.gmail.com>
+	<20090728181513.GK32726@thorin>
+	<d7ead6de0907281405p879f50bv697420c8275b8fbd@mail.gmail.com>
+	<20090731160748.GG14675@thorin> <1249057151.3635.6.camel@fz.local>
+	<20090731162632.GL14675@thorin> <1249058504.3635.14.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1249058504.3635.14.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Fix CPUID documentation and return values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,30 +53,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Aug 2009 13:53:15 -0000
+X-List-Received-Date: Sat, 01 Aug 2009 14:23:31 -0000
 
-Am Samstag, den 01.08.2009, 06:05 -0400 schrieb Alfred M. Szmidt:
-> Uhm I thought this wasn't needed because the actual code didn't
->    change.  But okay GCS talks about all changes made to source files
->    so you're probable right.
->=20
-> Usually, such changes do not need to be mentioned in the ChangeLog,
-> since they do not change the behaviour of anything.  The same goes for
-> any formating changes, and comment fixes.
->=20
+On Fri, Jul 31, 2009 at 06:41:44PM +0200, Felix Zielcke wrote:
+> 
+> Ah in the thread you said that
+> `if cpuid --long-mode; then ...; else ...; fi'
+> doestn't work.
+> 
+> But I just tested this with 
+> `if cpuid --long-mode; then echo true; else echo false; fi'
+> in qemu and in 32bit I get false and in 64bit I get true.
 
-Pavel once told me about 6.8.3 in GCS which says:
+Should be fine then.
 
-When you change just comments or doc strings, it is enough to write an
-entry for the file, without mentioning the functions. Just =E2=80=9CDoc fix=
-es=E2=80=9D
-is enough for the change log
+-- 
+Robert Millan
 
-So at least comment changes should be documented.
-
---=20
-Felix Zielcke
-Proud Debian Maintainer
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
