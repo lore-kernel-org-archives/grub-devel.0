@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXh7m-0004cj-JD
-	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2009 15:53:42 -0400
+	id 1MXicZ-0007qH-Vf
+	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2009 17:29:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXh7l-0004cb-TV
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 15:53:41 -0400
+	id 1MXicY-0007q5-N6
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:29:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXh7h-0004cB-AY
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 15:53:41 -0400
-Received: from [199.232.76.173] (port=46085 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXh7h-0004c8-7l
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 15:53:37 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:52535)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MXh7g-00061I-Gq
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 15:53:36 -0400
-Received: by bwz22 with SMTP id 22so2739773bwz.42
-	for <grub-devel@gnu.org>; Sun, 02 Aug 2009 12:53:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=jeprzb4Bc/IPKSs+6AHqwQVSiWHtVMY14BMY/BDk23M=;
-	b=nm7iBOlqA9Dv9q+Da/8s870jq7r12gRKclsGOdVM5a7kwOaK/2b87rKyMZ9TdM+d8n
-	QnEZnDTj79jmbR0U18cee0ub7FElbbLTb+cmiQzh7kktiGoKAtbPaApihVhylytY8DVt
-	GdtBNWLj2R1AKHAPgo6fP7QG1iKqqFqISYsZ4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=n5yWRtVHWqAHuUacID4GF8BonZji5V7UQOPf15uNe0gquzh1v/BFNiGYX5rVGK+gi8
-	yQAQ0remlwOFudbg6thnNs03cF1UBBNCfyHVxZxaWKoCMZtVnCh+8MTVr53R/NweSDfp
-	kwgqkYN6YKsNtWIBwJcjuywDK7MSiRhPoPfXg=
-MIME-Version: 1.0
-Received: by 10.204.115.130 with SMTP id i2mr5632418bkq.162.1249242812685; 
-	Sun, 02 Aug 2009 12:53:32 -0700 (PDT)
-Date: Sun, 2 Aug 2009 21:53:32 +0200
-Message-ID: <d7ead6de0908021253n1a41659chde5cdbd598dcbbd7@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MXicT-0007pt-9G
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:29:33 -0400
+Received: from [199.232.76.173] (port=55198 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXicT-0007pq-3i
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:29:29 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38184 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXicS-0004yt-OX
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:29:28 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MXicN-0003Ut-1Z
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:29:23 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MXicM-0003wc-Bh
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:29:22 +0200
+Date: Sun, 2 Aug 2009 23:29:22 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0016e6d59eba169f6204702e02fd
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] multiboot on EFI
+Message-ID: <20090802212922.GA15139@thorin>
+References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
+	<d7ead6de0907230250h13df5d6du29ce32ef0e187123@mail.gmail.com>
+	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
+	<1248392495.2661.208.camel@mj>
+	<d7ead6de0907250257x5779ef5ek72a0b93f250b78d7@mail.gmail.com>
+	<d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
+	<20090801150118.GB23133@thorin>
+	<a5d587fb0908010814m2258e7degfa41c2d24d4b07d0@mail.gmail.com>
+	<d7ead6de0908010817g2a3a356bk7826fa92ad1b7daf@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908010817g2a3a356bk7826fa92ad1b7daf@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,148 +57,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Aug 2009 19:53:42 -0000
+X-List-Received-Date: Sun, 02 Aug 2009 21:29:34 -0000
 
---0016e6d59eba169f6204702e02fd
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Sat, Aug 01, 2009 at 05:17:32PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Sat, Aug 1, 2009 at 5:14 PM, Michal Suchanek<hramrach@centrum.cz> wrote:
+> > 2009/8/1 Robert Millan <rmh@aybabtu.com>:
+> > I guess the current initialization is somewhat fishy. I haven't looked
+> > at the code so far but the way it works is odd. When I change output
+> > to gfxterm it apparently tries to initialize the vbe graphics but it
+> > fails to find any videomode unless I run vbetest before starting
+> > gfxterm.
+> >
+> > The situation is the same both pre- and post- split.
+> 
+> insmod vbe
+> 
+> Autoload right driver would be nice. Perhaps having a list of pairs
+> (PCI vendor; driver) ?
 
-Was successfully tested with qemu-tianocore with example multiboot
-kernel from multiboot specification. Since real EFI has no VGA video
-fields play a crucial feature and need to be supported. Patch is
-coming but it will surely rely on gfxsplit patch. I also have plans to
-extend it to x86-64 too
+I suppose this will make sense when we have hardware drivers for video.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---0016e6d59eba169f6204702e02fd
-Content-Type: text/plain; charset=US-ASCII; name="mbefi.diff"
-Content-Disposition: attachment; filename="mbefi.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fxw6l5gb0
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBkN2YyMTliLi45NWNhMTYw
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMjIgQEAK
-KzIwMDktMDgtMDIgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwor
-CU11bHRpYm9vdCBzdXBwb3J0IG9uIGkzODYtZWZpLgorCisJKiBjb25mL2kzODYtZWZpLnJtayAo
-cGtnbGliX01PRFVMRVMpOiBBZGQgbXVsdGlib290Lm1vZC4KKwkobXVsdGlib290X21vZF9TT1VS
-Q0VTKTogTmV3IHZhcmlhYmxlLgorCShtdWx0aWJvb3RfbW9kX0NGTEFHUyk6IExpa2V3aXNlLgor
-CShtdWx0aWJvb3RfbW9kX0xERkxBR1MpOiBMaWtld2lzZS4KKwkobXVsdGlib290X21vZF9BU0ZM
-QUdTKTogTGlrZXdpc2UuCisJKiBpbmNsdWRlL2dydWIvaTM4Ni9tdWx0aWJvb3QuaCAoZ3J1Yl9t
-dWx0aWJvb3RfcmVhbF9ib290KTogRXhwbGljaXRseQorCWRlY2xhcmUgYXMgcmVncGFybSAoMyku
-CisJKGdydWJfbXVsdGlib290Ml9yZWFsX2Jvb3QpOiBMaWtld2lzZS4KKwkoZ3J1Yl9tdWx0aWJv
-b3RfYm9vdCk6IEZpbmlzaCBib290IHNlcnZpY2VzLgorCShncnViX2ZpbGxfbXVsdGlib290X21t
-YXApOiBFeHBsaWNpdGx5IHBhcnNlIG1lbW9yeSBtYXAgdHlwZXMuCisJKGdydWJfbXVsdGlib290
-KTogRGVjbGFyZSBhcyBub3JldHVybiB0byBhdm9pZCBmaW5pc2hpbmcgY29uc29sZS4KKwkqIGxv
-YWRlci9tdWx0aWJvb3RfbG9hZGVyLmMgKGdydWJfY21kX211bHRpYm9vdF9sb2FkZXIpOiBFbmFi
-bGUKKwltdWx0aWJvb3QxIG9uIGkzODYtZWZpIGFuZCBkaXNhYmxlIG11bHRpYm9vdDIgb24gdGhp
-cyBwbGF0Zm9ybS4KKwkoZ3J1Yl9jbWRfbW9kdWxlX2xvYWRlcik6IExpa2V3aXNlLgorCiAyMDA5
-LTA4LTAxICBWbGFkaW1pciBTZXJiaW5lbmtvICA8cGhjb2RlckBnbWFpbC5jb20+CiAKIAkqIHV0
-aWwvaG9zdGZzLmMgKGdydWJfaG9zdGZzX2Rpcik6IERvbid0IHVzZSBEVF9ESVI6IEl0IGRvZXNu
-J3Qgd29yawpkaWZmIC0tZ2l0IGEvY29uZi9pMzg2LWVmaS5ybWsgYi9jb25mL2kzODYtZWZpLnJt
-awppbmRleCA5MTc3YjlkLi4yNDhhZDg3IDEwMDY0NAotLS0gYS9jb25mL2kzODYtZWZpLnJtawor
-KysgYi9jb25mL2kzODYtZWZpLnJtawpAQCAtODMsNyArODMsMTUgQEAgZ3J1Yl9pbnN0YWxsX1NP
-VVJDRVMgPSB1dGlsL2kzODYvZWZpL2dydWItaW5zdGFsbC5pbgogcGtnbGliX01PRFVMRVMgPSBr
-ZXJuZWwubW9kIGNoYWluLm1vZCBhcHBsZWxkci5tb2QgXAogCWxpbnV4Lm1vZCBoYWx0Lm1vZCBy
-ZWJvb3QubW9kIHBjaS5tb2QgbHNwY2kubW9kIFwKIAlkYXRldGltZS5tb2QgZGF0ZS5tb2QgZGF0
-ZWhvb2subW9kIGxvYWRiaW9zLm1vZCBcCi0JZml4dmlkZW8ubW9kIG1tYXAubW9kIGFjcGkubW9k
-CisJZml4dmlkZW8ubW9kIG1tYXAubW9kIGFjcGkubW9kIG11bHRpYm9vdC5tb2QKKworIyBGb3Ig
-bXVsdGlib290Lm1vZC4KK211bHRpYm9vdF9tb2RfU09VUkNFUyA9IGxvYWRlci9pMzg2L211bHRp
-Ym9vdC5jIFwKKwkJCWxvYWRlci9pMzg2L211bHRpYm9vdF9oZWxwZXIuUyBcCisgICAgICAgICAg
-ICAgICAgICAgICAgICBsb2FkZXIvbXVsdGlib290X2xvYWRlci5jCittdWx0aWJvb3RfbW9kX0NG
-TEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKK211bHRpYm9vdF9tb2RfTERGTEFHUyA9ICQoQ09NTU9O
-X0xERkxBR1MpCittdWx0aWJvb3RfbW9kX0FTRkxBR1MgPSAkKENPTU1PTl9BU0ZMQUdTKQogCiAj
-IEZvciBrZXJuZWwubW9kLgoga2VybmVsX21vZF9FWFBPUlRTID0gbm8KZGlmZiAtLWdpdCBhL2lu
-Y2x1ZGUvZ3J1Yi9pMzg2L211bHRpYm9vdC5oIGIvaW5jbHVkZS9ncnViL2kzODYvbXVsdGlib290
-LmgKaW5kZXggMmRkN2VjMC4uYTZkYTM2MCAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL2kzODYv
-bXVsdGlib290LmgKKysrIGIvaW5jbHVkZS9ncnViL2kzODYvbXVsdGlib290LmgKQEAgLTIyLDEw
-ICsyMiwxMCBAQAogLyogVGhlIGFzbSBwYXJ0IG9mIHRoZSBtdWx0aWJvb3QgbG9hZGVyLiAgKi8K
-IHZvaWQgZ3J1Yl9tdWx0aWJvb3RfcmVhbF9ib290IChncnViX2FkZHJfdCBlbnRyeSwKIAkJCSAg
-ICAgICBzdHJ1Y3QgZ3J1Yl9tdWx0aWJvb3RfaW5mbyAqbWJpKQotICAgICBfX2F0dHJpYnV0ZV9f
-ICgobm9yZXR1cm4pKTsKKyAgX19hdHRyaWJ1dGVfXyAoKG5vcmV0dXJuLHJlZ3Bhcm0gKDMpKSk7
-CiB2b2lkIGdydWJfbXVsdGlib290Ml9yZWFsX2Jvb3QgKGdydWJfYWRkcl90IGVudHJ5LAogCQkJ
-CXN0cnVjdCBncnViX211bHRpYm9vdF9pbmZvICptYmkpCi0gICAgIF9fYXR0cmlidXRlX18gKChu
-b3JldHVybikpOworICAgICBfX2F0dHJpYnV0ZV9fICgobm9yZXR1cm4scmVncGFybSAoMykpKTsK
-IAogZXh0ZXJuIGdydWJfYWRkcl90IGdydWJfbXVsdGlib290X3BheWxvYWRfb3JpZzsKIGV4dGVy
-biBncnViX2FkZHJfdCBncnViX211bHRpYm9vdF9wYXlsb2FkX2Rlc3Q7CmRpZmYgLS1naXQgYS9s
-b2FkZXIvaTM4Ni9tdWx0aWJvb3QuYyBiL2xvYWRlci9pMzg2L211bHRpYm9vdC5jCmluZGV4IDg3
-ZmZjYWUuLmY1MWEzOGQgMTAwNjQ0Ci0tLSBhL2xvYWRlci9pMzg2L211bHRpYm9vdC5jCisrKyBi
-L2xvYWRlci9pMzg2L211bHRpYm9vdC5jCkBAIC0zMCw4ICszMCwxMCBAQAogI2luY2x1ZGUgPGdy
-dWIvbG9hZGVyLmg+CiAjaW5jbHVkZSA8Z3J1Yi9tYWNoaW5lL2xvYWRlci5oPgogI2luY2x1ZGUg
-PGdydWIvbXVsdGlib290Lmg+CisjaW5jbHVkZSA8Z3J1Yi9tYWNoaW5lL21hY2hpbmUuaD4KICNp
-bmNsdWRlIDxncnViL21hY2hpbmUvaW5pdC5oPgogI2luY2x1ZGUgPGdydWIvbWFjaGluZS9tZW1v
-cnkuaD4KKyNpbmNsdWRlIDxncnViL21lbW9yeS5oPgogI2luY2x1ZGUgPGdydWIvY3B1L211bHRp
-Ym9vdC5oPgogI2luY2x1ZGUgPGdydWIvZWxmLmg+CiAjaW5jbHVkZSA8Z3J1Yi9hb3V0Lmg+CkBA
-IC00OSw2ICs1MSwxMyBAQAogI2luY2x1ZGUgPGdydWIvcGFydGl0aW9uLmg+CiAjZW5kaWYKIAor
-I2luY2x1ZGUgPGdydWIvY3B1L2xvYWRlci5oPgorI2luY2x1ZGUgPGdydWIvY3B1L211bHRpYm9v
-dC5oPgorCisjaWZkZWYgR1JVQl9NQUNISU5FX0VGSQorI2luY2x1ZGUgPGdydWIvZWZpL2VmaS5o
-PgorI2VuZGlmCisKIGV4dGVybiBncnViX2RsX3QgbXlfbW9kOwogc3RhdGljIHN0cnVjdCBncnVi
-X211bHRpYm9vdF9pbmZvICptYmksICptYmlfZGVzdDsKIHN0YXRpYyBncnViX2FkZHJfdCBlbnRy
-eTsKQEAgLTU5LDYgKzY4LDExIEBAIHN0YXRpYyBncnViX3NpemVfdCBjb2RlX3NpemU7CiBzdGF0
-aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9tdWx0aWJvb3RfYm9vdCAodm9pZCkKIHsKKyNpZmRlZiBHUlVC
-X01BQ0hJTkVfRUZJCisgIGlmICghIGdydWJfZWZpX2ZpbmlzaF9ib290X3NlcnZpY2VzICgpKQor
-ICAgICBncnViX2ZhdGFsICgiY2Fubm90IGV4aXQgYm9vdCBzZXJ2aWNlcyIpOworI2VuZGlmCisK
-ICAgZ3J1Yl9tdWx0aWJvb3RfcmVhbF9ib290IChlbnRyeSwgbWJpX2Rlc3QpOwogCiAgIC8qIE5v
-dCByZWFjaGVkLiAgKi8KQEAgLTExNCwxNCArMTI4LDI0IEBAIGdydWJfZ2V0X211bHRpYm9vdF9t
-bWFwX2xlbiAodm9pZCkKIHN0YXRpYyB2b2lkCiBncnViX2ZpbGxfbXVsdGlib290X21tYXAgKHN0
-cnVjdCBncnViX211bHRpYm9vdF9tbWFwX2VudHJ5ICpmaXJzdF9lbnRyeSkKIHsKLSAgc3RydWN0
-IGdydWJfbXVsdGlib290X21tYXBfZW50cnkgKm1tYXBfZW50cnkgPSAoc3RydWN0IGdydWJfbXVs
-dGlib290X21tYXBfZW50cnkgKikgZmlyc3RfZW50cnk7CisgIHN0cnVjdCBncnViX211bHRpYm9v
-dF9tbWFwX2VudHJ5ICptbWFwX2VudHJ5CisgICAgPSAoc3RydWN0IGdydWJfbXVsdGlib290X21t
-YXBfZW50cnkgKikgZmlyc3RfZW50cnk7CiAKICAgYXV0byBpbnQgTkVTVEVEX0ZVTkNfQVRUUiBo
-b29rIChncnViX3VpbnQ2NF90LCBncnViX3VpbnQ2NF90LCBncnViX3VpbnQzMl90KTsKICAgaW50
-IE5FU1RFRF9GVU5DX0FUVFIgaG9vayAoZ3J1Yl91aW50NjRfdCBhZGRyLCBncnViX3VpbnQ2NF90
-IHNpemUsIGdydWJfdWludDMyX3QgdHlwZSkKICAgICB7CiAgICAgICBtbWFwX2VudHJ5LT5hZGRy
-ID0gYWRkcjsKICAgICAgIG1tYXBfZW50cnktPmxlbiA9IHNpemU7Ci0gICAgICBtbWFwX2VudHJ5
-LT50eXBlID0gdHlwZTsKKyAgICAgIHN3aXRjaCAodHlwZSkKKyAgICAgICAgeworICAgICAgICBj
-YXNlIEdSVUJfTUFDSElORV9NRU1PUllfQVZBSUxBQkxFOgorCSAgbW1hcF9lbnRyeS0+dHlwZSA9
-IEdSVUJfTVVMVElCT09UX01FTU9SWV9BVkFJTEFCTEU7CisJICBicmVhazsKKworCWRlZmF1bHQ6
-CisJICBtbWFwX2VudHJ5LT50eXBlID0gR1JVQl9NVUxUSUJPT1RfTUVNT1JZX1JFU0VSVkVEOwor
-CSAgYnJlYWs7CisJfQogICAgICAgbW1hcF9lbnRyeS0+c2l6ZSA9IHNpemVvZiAoc3RydWN0IGdy
-dWJfbXVsdGlib290X21tYXBfZW50cnkpIC0gc2l6ZW9mIChtbWFwX2VudHJ5LT5zaXplKTsKICAg
-ICAgIG1tYXBfZW50cnkrKzsKIApAQCAtMzcxLDcgKzM5NSw3IEBAIGdydWJfbXVsdGlib290IChp
-bnQgYXJnYywgY2hhciAqYXJndltdKQogICBpZiAoZ3J1Yl9tdWx0aWJvb3RfZ2V0X2Jvb3RkZXYg
-KCZtYmktPmJvb3RfZGV2aWNlKSkKICAgICBtYmktPmZsYWdzIHw9IE1VTFRJQk9PVF9JTkZPX0JP
-T1RERVY7CiAKLSAgZ3J1Yl9sb2FkZXJfc2V0IChncnViX211bHRpYm9vdF9ib290LCBncnViX211
-bHRpYm9vdF91bmxvYWQsIDEpOworICBncnViX2xvYWRlcl9zZXQgKGdydWJfbXVsdGlib290X2Jv
-b3QsIGdydWJfbXVsdGlib290X3VubG9hZCwgMCk7CiAKICBmYWlsOgogICBpZiAoZmlsZSkKZGlm
-ZiAtLWdpdCBhL2xvYWRlci9tdWx0aWJvb3RfbG9hZGVyLmMgYi9sb2FkZXIvbXVsdGlib290X2xv
-YWRlci5jCmluZGV4IDk4NmVlMGIuLjc3MDFjZTAgMTAwNjQ0Ci0tLSBhL2xvYWRlci9tdWx0aWJv
-b3RfbG9hZGVyLmMKKysrIGIvbG9hZGVyL211bHRpYm9vdF9sb2FkZXIuYwpAQCAtMTQwLDcgKzE0
-MCw3IEBAIGdydWJfY21kX211bHRpYm9vdF9sb2FkZXIgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0
-dHJpYnV0ZV9fICgodW51c2VkKSksCiAgIC8qIFhYWCBGaW5kIGEgYmV0dGVyIHdheSB0byBpZGVu
-dGlmeSB0aGlzLgogICAgICBUaGlzIGlzIGZvciBpMzg2LXBjICovCiAjaWYgZGVmaW5lZChHUlVC
-X01BQ0hJTkVfUENCSU9TKSB8fCBkZWZpbmVkKEdSVUJfTUFDSElORV9DT1JFQk9PVCkgfHwgXAot
-ICAgIGRlZmluZWQoR1JVQl9NQUNISU5FX1FFTVUpCisgIGRlZmluZWQoR1JVQl9NQUNISU5FX1FF
-TVUpIHx8IChkZWZpbmVkKEdSVUJfTUFDSElORV9FRkkpICYmICFkZWZpbmVkIChfX3g4Nl82NF9f
-KSkKICAgaWYgKGhlYWRlcl9tdWx0aV92ZXJfZm91bmQgPT0gMSkKICAgICB7CiAgICAgICBncnVi
-X2RwcmludGYgKCJtdWx0aWJvb3RfbG9hZGVyIiwKQEAgLTE0OSw2ICsxNDksNyBAQCBncnViX2Nt
-ZF9tdWx0aWJvb3RfbG9hZGVyIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVu
-dXNlZCkpLAogICAgICAgbW9kdWxlX3ZlcnNpb25fc3RhdHVzID0gMTsKICAgICB9CiAjZW5kaWYK
-KyNpZiAhZGVmaW5lZChHUlVCX01BQ0hJTkVfRUZJKQogICBpZiAoaGVhZGVyX211bHRpX3Zlcl9m
-b3VuZCA9PSAwIHx8IGhlYWRlcl9tdWx0aV92ZXJfZm91bmQgPT0gMikKICAgICB7CiAgICAgICBn
-cnViX2RwcmludGYgKCJtdWx0aWJvb3RfbG9hZGVyIiwKQEAgLTE1Niw2ICsxNTcsNyBAQCBncnVi
-X2NtZF9tdWx0aWJvb3RfbG9hZGVyIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAo
-KHVudXNlZCkpLAogICAgICAgZ3J1Yl9tdWx0aWJvb3QyIChhcmdjLCBhcmd2KTsKICAgICAgIG1v
-ZHVsZV92ZXJzaW9uX3N0YXR1cyA9IDI7CiAgICAgfQorI2VuZGlmCiAKICAgcmV0dXJuIGdydWJf
-ZXJybm87CiAKQEAgLTE3NCw3ICsxNzYsNyBAQCBncnViX2NtZF9tb2R1bGVfbG9hZGVyIChncnVi
-X2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogewogCiAjaWYgZGVmaW5l
-ZChHUlVCX01BQ0hJTkVfUENCSU9TKSB8fCBkZWZpbmVkKEdSVUJfTUFDSElORV9DT1JFQk9PVCkg
-fHwgXAotICAgIGRlZmluZWQoR1JVQl9NQUNISU5FX1FFTVUpCisgICAgZGVmaW5lZChHUlVCX01B
-Q0hJTkVfUUVNVSkgfHwgKGRlZmluZWQoR1JVQl9NQUNISU5FX0VGSSkgJiYgIWRlZmluZWQgKF9f
-eDg2XzY0X18pKQogICBpZiAobW9kdWxlX3ZlcnNpb25fc3RhdHVzID09IDEpCiAgICAgewogICAg
-ICAgZ3J1Yl9kcHJpbnRmKCJtdWx0aWJvb3RfbG9hZGVyIiwKQEAgLTE4MiwxMyArMTg0LDE0IEBA
-IGdydWJfY21kX21vZHVsZV9sb2FkZXIgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9f
-ICgodW51c2VkKSksCiAgICAgICBncnViX21vZHVsZSAoYXJnYywgYXJndik7CiAgICAgfQogI2Vu
-ZGlmCisjaWYgIWRlZmluZWQoR1JVQl9NQUNISU5FX0VGSSkKICAgaWYgKG1vZHVsZV92ZXJzaW9u
-X3N0YXR1cyA9PSAyKQogICAgIHsKICAgICAgIGdydWJfZHByaW50ZigibXVsdGlib290X2xvYWRl
-ciIsCiAgICAgICAgICAgIkxhdW5jaGluZyBtdWx0aWJvb3QgMiBncnViX21vZHVsZTIoKSBmdW5j
-dGlvblxuIik7CiAgICAgICBncnViX21vZHVsZTIgKGFyZ2MsIGFyZ3YpOwogICAgIH0KLQorI2Vu
-ZGlmCiAgIHJldHVybiBncnViX2Vycm5vOwogfQogCg==
---0016e6d59eba169f6204702e02fd--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
