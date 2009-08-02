@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXieG-0008Jz-Gu
-	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2009 17:31:20 -0400
+	id 1MXigd-0000gc-VG
+	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2009 17:33:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXieE-0008JM-GR
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:31:18 -0400
+	id 1MXigc-0000f2-34
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:33:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXie9-0008He-Tw
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:31:18 -0400
-Received: from [199.232.76.173] (port=55222 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXie9-0008HZ-Lt
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:31:13 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:38185 helo=aybabtu.com)
+	id 1MXigX-0000dX-3q
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:33:45 -0400
+Received: from [199.232.76.173] (port=38747 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXigW-0000dF-UL
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:33:40 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:33119 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXie9-0005Ez-9P
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:31:13 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXigW-0005bf-Ez
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 17:33:40 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXie7-0003V1-PM
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:31:12 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MXigV-0003VM-0V
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:33:39 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXie7-0003wj-6P
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:31:11 +0200
-Date: Sun, 2 Aug 2009 23:31:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MXigU-0003x8-Dt
+	for grub-devel@gnu.org; Sun, 02 Aug 2009 23:33:38 +0200
+Date: Sun, 2 Aug 2009 23:33:38 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090802213111.GB15139@thorin>
-References: <20090731144632.GA14036@thorin> <4A7337AE.5020505@t-online.de>
-	<20090801142523.GB22989@thorin> <4A745A06.4010604@t-online.de>
+Message-ID: <20090802213338.GC15139@thorin>
+References: <d7ead6de0907310926q7edb2e96ue0ab4d571f7ca7cf@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4A745A06.4010604@t-online.de>
+In-Reply-To: <d7ead6de0907310926q7edb2e96ue0ab4d571f7ca7cf@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-pe2elf
+Subject: Re: [PATCH] Fix hexdump not to duplicate code with kern/partition.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,34 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Aug 2009 21:31:19 -0000
+X-List-Received-Date: Sun, 02 Aug 2009 21:33:46 -0000
 
-On Sat, Aug 01, 2009 at 05:06:46PM +0200, Christian Franke wrote:
-> Robert Millan wrote:
->> On Fri, Jul 31, 2009 at 08:27:58PM +0200, Christian Franke wrote:
->>   
->>>> First of all, I'm worried that we have discussions to decide things and they
->>>> are later forgotten or ignored.  Bean, please can you provide some explanation
->>>> on what happened?
->>>>
->>>> Also, I think this commit should be reverted (at least the part that adds
->>>> grub-pe2elf).        
->>> I would regret this. Then you could also revert all my Cygwin related 
->>>  additions (some also included in Bean's r1726) because these no 
->>> longer  make much sense unless someone fixes BFD or maintains a ELF 
->>> toolchain  for Cygwin.
->>>     
->>
->> But we supported Cygwin before grub-pe2elf.  What has changed?
->>
->>   
->
-> Since ~r1584, util/grub-* could be build and run on Cygwin. Commit r1726  
-> added support to build kernel and modules on Cygwin.
+On Fri, Jul 31, 2009 at 06:26:19PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Splitted from nested partition patch
+> 
+> -- 
+> Regards
+> Vladimir 'phcoder' Serbinenko
+> 
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
-There has to be more to it.  I know you were using GRUB on Cygwin before
-that commit.  Was this kludge being used since the beginning?  What are
-the other options?
+> diff --git a/ChangeLog b/ChangeLog
+> index e553828..e987af6 100644
+> --- a/ChangeLog
+> +++ b/ChangeLog
+> @@ -1,3 +1,8 @@
+> +2009-06-08  Vladimir Serbinenko  <phcoder@gmail.com>
+> +
+> +	* commands/hexdump.c (grub_cmd_hexdump): Use grub_disk_read instead
+> +	of homegrown code.
+> +
+
+Hi,
+
+Looks good, but I haven't tried it.  Assuming you've tested it and also builds
+warning-free, I'm fine with it.
 
 -- 
 Robert Millan
