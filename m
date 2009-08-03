@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MXkPp-0000LD-OD
-	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2009 19:24:33 -0400
+	id 1MXtvV-0003qW-9O
+	for mharc-grub-devel@gnu.org; Mon, 03 Aug 2009 05:33:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MXkPn-0000L8-Ba
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 19:24:31 -0400
+	id 1MXtvR-0003pA-I9
+	for grub-devel@gnu.org; Mon, 03 Aug 2009 05:33:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MXkPi-0000Jr-GX
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 19:24:30 -0400
-Received: from [199.232.76.173] (port=35817 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MXkPi-0000Jg-Dx
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 19:24:26 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:56020 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MXkPh-00050l-Tj
-	for grub-devel@gnu.org; Sun, 02 Aug 2009 19:24:26 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXkPf-0003ln-F6
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 01:24:23 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MXkPe-00064X-Ic
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 01:24:22 +0200
-Date: Mon, 3 Aug 2009 01:24:22 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090802232422.GA23320@thorin>
+	id 1MXtvM-0003m0-97
+	for grub-devel@gnu.org; Mon, 03 Aug 2009 05:33:48 -0400
+Received: from [199.232.76.173] (port=59605 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MXtvM-0003lx-30
+	for grub-devel@gnu.org; Mon, 03 Aug 2009 05:33:44 -0400
+Received: from mailout11.t-online.de ([194.25.134.85]:33807)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1MXtvL-0006Wk-MJ
+	for grub-devel@gnu.org; Mon, 03 Aug 2009 05:33:43 -0400
+Received: from fwd00.aul.t-online.de by mailout11.t-online.de with smtp 
+	id 1MXtvJ-00036W-02; Mon, 03 Aug 2009 11:33:41 +0200
+Received: from localhost
+	(rA18VyZTrhX3mc40EysXphDK4tWX8HHMURGCLyOmkswqPZ0yBZvJuUdxFGXTjVjwB9@[172.20.101.250])
+	by fwd00.aul.t-online.de
+	with esmtp id 1MXtv1-0mkKXY0; Mon, 3 Aug 2009 11:33:23 +0200
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="3MwIy2ne0vdjdPXF"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+Received: from 194.45.13.131:39192 by cmpweb31.aul.t-online.de with HTTP/1.1
+	(Kommunikationscenter V9-3-0-6 on API V3-5-4-6)
+In-Reply-To: <20090802213111.GB15139@thorin>
+References: <20090731144632.GA14036@thorin> <4A7337AE.5020505@t-online.de>
+	<20090801142523.GB22989@thorin> <4A745A06.4010604@t-online.de>
+	<20090802213111.GB15139@thorin>
+Date: Mon, 03 Aug 2009 11:33:23 +0200
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-3-0-6
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-ID: <1MXtv1-0mkKXY0@fwd00.aul.t-online.de>
+X-ID: rA18VyZTrhX3mc40EysXphDK4tWX8HHMURGCLyOmkswqPZ0yBZvJuUdxFGXTjVjwB9@t-dialin.net
+X-TOI-MSGID: a0958416-ddf2-4685-a71e-3eeeef84c7ff
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] ntldr support
+Subject: Re: grub-pe2elf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,257 +51,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Aug 2009 23:24:32 -0000
+X-List-Received-Date: Mon, 03 Aug 2009 09:33:49 -0000
+
+Robert Millan wrote:
+> On Sat, Aug 01, 2009 at 05:06:46PM +0200, Christian Franke wrote:
+> > 
+> > Since ~r1584, util/grub-* could be build and run on Cygwin. Commit
+> > r1726 added support to build kernel and modules on Cygwin.
+> > 
+> 
+> There has to be more to it.  I know you were using GRUB on Cygwin
+> before that commit.  Was this kludge being used since the beginning? 
+
+I'm using GRUB on Cygwin since 'somewhat' before I announced the first
+patch 2007-10-16:
+http://lists.gnu.org/archive/html/grub-devel/2007-10/msg00071.html
+
+This version used the hack in grub's ELF-loader already discussed. It
+also contained some non Cygwin related fixes found during testing.
+
+The grub2 package in the Cygwin distro from 2008-03-30 was based on this
+private branch merged to 1.96+epsilon.
 
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> What are the other options?
+> 
 
+I don't know.
 
-Hi,
+Waiting until someone fixes BFD or maintains a Linux cross-compiler
+package for Cygwin (which cannot be build OOTB, it requires build steps
+on Linux) may last until time_t wraps around and is IMO not an option
+:-)
 
-This patch implements a loader for NTLDR boot semantics (which are
-the same in BootMGR, hence both are supported).
-
-It still needs some cleanup in chainloader.c before it can be merged [1],
-but I submit it so that others can test it and report if it works for
-them.
-
-[1] ideally, we should be able to share most code with the chainloader
+Even the isolation of grub-pe2elf in a separate package would not help
+much, because the linker script and some support in the build system
+would be still needed in the grub2 tree.
 
 -- 
-Robert Millan
+Regards,
+Christian Franke
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ntldr.diff"
 
-Index: kern/i386/pc/startup.S
-===================================================================
---- kern/i386/pc/startup.S	(revision 2465)
-+++ kern/i386/pc/startup.S	(working copy)
-@@ -1,6 +1,6 @@
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007,2008 Free Software Foundation, Inc.
-+ *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007,2008,2009 Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -576,6 +576,35 @@
- 	ljmp	$0, $GRUB_MEMORY_MACHINE_BOOT_LOADER_ADDR
- 	.code32
- 
-+/*
-+ *  void grub_ntldr_real_boot (grub_uint8_t *boot_file, int drive, grub_uint32_t boot_file_size)
-+ *
-+ *  This starts NTLDR.
-+ *
-+ *  Register allocations for parameters:
-+ *  %eax		*boot_file
-+ *  %edx		drive
-+ *  %ecx		boot_file_size
-+ */
-+
-+ntldr_tmp_stack:
-+	.long	0
-+FUNCTION(grub_ntldr_real_boot)
-+	/* Copy NTLDR from heap to its link address.  */
-+	movl	%eax, %esi
-+	movl	$GRUB_MEMORY_MACHINE_NTLDR_ADDR, %edi
-+	cld
-+	rep
-+	movsb
-+
-+	/* Relocation may have taken over our stack, so use this one to
-+	   hold our return address.  */
-+	movl	$(ntldr_tmp_stack + 4), %esp
-+	call	prot_to_real
-+	.code16
-+	ljmp	$(GRUB_MEMORY_MACHINE_NTLDR_ADDR >> 4), $0x0
-+	.code32
-+
- #include "../loader.S"
- 
- /*
-Index: include/grub/i386/pc/console.h
-===================================================================
---- include/grub/i386/pc/console.h	(revision 2465)
-+++ include/grub/i386/pc/console.h	(working copy)
-@@ -51,7 +51,7 @@
- void grub_console_init (void);
- 
- /* Finish the console system.  */
--void grub_console_fini (void);
-+void EXPORT_FUNC(grub_console_fini) (void);
- 
- #endif
- 
-Index: include/grub/i386/pc/loader.h
-===================================================================
---- include/grub/i386/pc/loader.h	(revision 2465)
-+++ include/grub/i386/pc/loader.h	(working copy)
-@@ -1,6 +1,6 @@
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2002,2003,2004,2007  Free Software Foundation, Inc.
-+ *  Copyright (C) 2002,2003,2004,2007,2009  Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -25,4 +25,7 @@
- /* This is an asm part of the chainloader.  */
- void EXPORT_FUNC(grub_chainloader_real_boot) (int drive, void *part_addr) __attribute__ ((noreturn));
- 
-+void EXPORT_FUNC(grub_ntldr_real_boot) (grub_uint8_t *boot_file, int drive,
-+					grub_uint32_t boot_file_size) __attribute__ ((noreturn));
-+
- #endif /* ! GRUB_LOADER_MACHINE_HEADER */
-Index: include/grub/i386/pc/memory.h
-===================================================================
---- include/grub/i386/pc/memory.h	(revision 2465)
-+++ include/grub/i386/pc/memory.h	(working copy)
-@@ -1,7 +1,7 @@
- /* memory.h - describe the memory map */
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2002,2007,2008  Free Software Foundation, Inc.
-+ *  Copyright (C) 2002,2007,2008,2009  Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -63,6 +63,9 @@
- /* The address where another boot loader is loaded.  */
- #define GRUB_MEMORY_MACHINE_BOOT_LOADER_ADDR	0x7c00
- 
-+/* The address where NTLDR is loaded.  */
-+#define GRUB_MEMORY_MACHINE_NTLDR_ADDR		0x20000
-+
- /* The flag for protected mode.  */
- #define GRUB_MEMORY_MACHINE_CR0_PE_ON		0x1
- 
-Index: loader/i386/pc/chainloader.c
-===================================================================
---- loader/i386/pc/chainloader.c	(revision 2465)
-+++ loader/i386/pc/chainloader.c	(working copy)
-@@ -1,7 +1,7 @@
- /* chainloader.c - boot another boot loader */
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2002,2004,2007  Free Software Foundation, Inc.
-+ *  Copyright (C) 2002,2004,2007,2009  Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -20,6 +20,7 @@
- #include <grub/loader.h>
- #include <grub/machine/loader.h>
- #include <grub/machine/chainloader.h>
-+#include <grub/machine/console.h>
- #include <grub/file.h>
- #include <grub/err.h>
- #include <grub/device.h>
-@@ -36,12 +37,17 @@
- static grub_dl_t my_mod;
- static int boot_drive;
- static void *boot_part_addr;
-+static grub_uint8_t *boot_file;
-+static grub_off_t boot_file_size;
- 
- static grub_err_t
- grub_chainloader_boot (void)
- {
--  grub_chainloader_real_boot (boot_drive, boot_part_addr);
-+  /* NTLDR expects console in text mode.  */
-+  grub_console_fini ();
- 
-+  grub_ntldr_real_boot (boot_file, boot_drive, (grub_uint32_t) boot_file_size);
-+
-   /* Never reach here.  */
-   return GRUB_ERR_NONE;
- }
-@@ -68,24 +74,11 @@
-   if (! file)
-     goto fail;
- 
--  /* Read the first block.  */
--  if (grub_file_read (file, (void *) 0x7C00, GRUB_DISK_SECTOR_SIZE)
--      != GRUB_DISK_SECTOR_SIZE)
--    {
--      if (grub_errno == GRUB_ERR_NONE)
--	grub_error (GRUB_ERR_BAD_OS, "too small");
-+  boot_file_size = file->size;
- 
--      goto fail;
--    }
-+  boot_file = grub_malloc (boot_file_size);
- 
--  /* Check the signature.  */
--  signature = *((grub_uint16_t *) (0x7C00 + GRUB_DISK_SECTOR_SIZE - 2));
--  if (signature != grub_le_to_cpu16 (0xaa55)
--      && ! (flags & GRUB_CHAINLOADER_FORCE))
--    {
--      grub_error (GRUB_ERR_BAD_OS, "invalid signature");
--      goto fail;
--    }
-+  grub_file_read (file, boot_file, boot_file_size);
- 
-   grub_file_close (file);
- 
-@@ -95,11 +88,26 @@
-   if (dev && dev->disk && dev->disk->partition)
-     {
-       grub_disk_read (dev->disk, dev->disk->partition->offset, 446, 64,
--		      (void *) GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);
-+		      GRUB_MEMORY_MACHINE_PART_TABLE_ADDR);
-       part_addr = (void *) (GRUB_MEMORY_MACHINE_PART_TABLE_ADDR
- 			    + (dev->disk->partition->index << 4));
-     }
- 
-+  if (! dev)
-+    grub_fatal ("boo");
-+
-+  /* Read the first block.  */
-+  grub_disk_read (dev->disk, 0, 0, GRUB_DISK_SECTOR_SIZE, (void *) 0x7C00);
-+
-+  /* Check the signature.  */
-+  signature = *((grub_uint16_t *) (0x7C00 + GRUB_DISK_SECTOR_SIZE - 2));
-+  if (signature != grub_le_to_cpu16 (0xaa55)
-+      && ! (flags & GRUB_CHAINLOADER_FORCE))
-+    {
-+      grub_error (GRUB_ERR_BAD_OS, "invalid signature");
-+      goto fail;
-+    }
-+
-   if (dev)
-     grub_device_close (dev);
-   
-@@ -109,7 +117,7 @@
-   boot_drive = drive;
-   boot_part_addr = part_addr;
- 
--  grub_loader_set (grub_chainloader_boot, grub_chainloader_unload, 1);
-+  grub_loader_set (grub_chainloader_boot, grub_chainloader_unload, 0);
-   return;
- 
-  fail:
-@@ -145,8 +153,8 @@
- 
- GRUB_MOD_INIT(chainloader)
- {
--  cmd = grub_register_command ("chainloader", grub_cmd_chainloader,
--			       0, "load another boot loader");
-+  cmd = grub_register_command ("ntldr", grub_cmd_chainloader,
-+			       0, "load NTLDR");
-   my_mod = mod;
- }
- 
-
---3MwIy2ne0vdjdPXF--
 
 
