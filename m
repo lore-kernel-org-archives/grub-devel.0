@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYQWj-0004Gl-Pg
-	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 16:22:29 -0400
+	id 1MYQeZ-0007g5-SR
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 16:30:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYQWg-0004E8-Mj
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:22:26 -0400
+	id 1MYQeX-0007eV-Au
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:30:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYQWc-0004Dv-8T
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:22:26 -0400
-Received: from [199.232.76.173] (port=56679 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYQWc-0004Ds-2u
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:22:22 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:37613 helo=aybabtu.com)
+	id 1MYQeS-0007Vv-Of
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:30:33 -0400
+Received: from [199.232.76.173] (port=42509 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYQeS-0007Vf-JL
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:30:28 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36641 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYQWb-0007tE-Mz
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:22:21 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYQeS-0000YF-4P
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:30:28 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYQWY-0004oa-CJ
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:22:19 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MYQeQ-0004sZ-Dk
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:30:26 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYQWV-0004A6-H6
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:22:15 +0200
-Date: Tue, 4 Aug 2009 22:22:15 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MYQeM-0004Ak-TE
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:30:22 +0200
+Date: Tue, 4 Aug 2009 22:30:22 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090804202215.GB15811@thorin>
+Message-ID: <20090804203022.GC15811@thorin>
 References: <20090731144632.GA14036@thorin> <4A7337AE.5020505@t-online.de>
 	<20090801142523.GB22989@thorin> <4A745A06.4010604@t-online.de>
 	<20090802213111.GB15139@thorin>
 	<1MXtv1-0mkKXY0@fwd00.aul.t-online.de>
+	<d7ead6de0908030253o60e752f5r63be4966a1905904@mail.gmail.com>
+	<1249331358.7265.6.camel@mj>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1MXtv1-0mkKXY0@fwd00.aul.t-online.de>
+In-Reply-To: <1249331358.7265.6.camel@mj>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -52,44 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Aug 2009 20:22:27 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 20:30:33 -0000
 
-On Mon, Aug 03, 2009 at 11:33:23AM +0200, Christian Franke wrote:
-> > 
-> > There has to be more to it.  I know you were using GRUB on Cygwin
-> > before that commit.  Was this kludge being used since the beginning? 
+On Mon, Aug 03, 2009 at 04:29:18PM -0400, Pavel Roskin wrote:
+> On Mon, 2009-08-03 at 11:53 +0200, Vladimir 'phcoder' Serbinenko wrote:
 > 
-> I'm using GRUB on Cygwin since 'somewhat' before I announced the first
-> patch 2007-10-16:
-> http://lists.gnu.org/archive/html/grub-devel/2007-10/msg00071.html
+> > I personally think this is a hassle for nothing: we already have a
+> > working cygwin toolchain. While I acknowledge it's not perfect it
+> > works. And I propose not to touch it until it gives any maintainance
+> > or technical problem. When it does then we may consider dropping or
+> > limiting cygwin support. Until then this discussion is a waste of time
+> > (IMO)
 > 
-> This version used the hack in grub's ELF-loader already discussed. It
-> also contained some non Cygwin related fixes found during testing.
+> I agree that there is no urgent need to remove grub-pe2elf (although the
+> issue might come up essentially).
+
+Indeed, now that we're in this situation, we can't revert this without
+causing major inconvenience on Cygwin users.  We might still do it, but
+I'd rather explore the other possibilities first.
+
+> However, it's not so much a technical
+> problem as an issue of trust.
 > 
-> The grub2 package in the Cygwin distro from 2008-03-30 was based on this
-> private branch merged to 1.96+epsilon.
-
-Understood.
-
-> > What are the other options?
+> Committing code against the wish of maintainers should not be permitted.
+> Those who do it should lose commit access.  They are welcome to
+> contribute, but their patches will need to be committed by others.
 > 
-> I don't know.
-> 
-> Waiting until someone fixes BFD or maintains a Linux cross-compiler
-> package for Cygwin
+> I haven't seen any apology or explanation in this thread.
 
-I don't understand what you mean about a "Linux cross-compiler":
+Yes, this is what worries me the most.
 
-  - Why a compiler?  AFAICT, the problem here is assembly/linkage
-    rather than compiling.  binutils should suffice.
-
-  - It's not really "Linux", just generic ELF support (i.e.
-    i386-pc-elf rather than i386-pc-linux-gnu).
-
-  - It's not exactly "cross".  I think something like
-    --enable-targets=i386-pc-elf when building binutils should
-    work just fine.  This produces an "ld" that understands multiple
-    formats (-m switch).  Have you tried this?
+Anyhow, now that we've made our point, and everyone knows the drill, I hope
+that this kind of things don't happen again.
 
 -- 
 Robert Millan
