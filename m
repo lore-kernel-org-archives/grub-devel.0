@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYSnL-0000N3-9z
-	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 18:47:47 -0400
+	id 1MYTlo-0000lD-Oy
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYSnJ-0000Mq-Ka
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 18:47:45 -0400
+	id 1MYTln-0000kK-Ga
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYSnE-0000Me-6c
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 18:47:44 -0400
-Received: from [199.232.76.173] (port=36996 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYSnE-0000Mb-1J
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 18:47:40 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:48709 helo=aybabtu.com)
+	id 1MYTlj-0000ep-2M
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:15 -0400
+Received: from [199.232.76.173] (port=42199 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYTli-0000eP-Ri
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:10 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:21818)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYSnD-00089T-AL
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 18:47:39 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYSnB-0005YU-HH
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 00:47:37 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYSn9-0001LP-0y
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 00:47:35 +0200
-Date: Wed, 5 Aug 2009 00:47:35 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090804224735.GB5078@thorin>
-References: <d7ead6de0908021253n1a41659chde5cdbd598dcbbd7@mail.gmail.com>
+	(Exim 4.60) (envelope-from <setje@sun.com>) id 1MYTli-00038D-7M
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:10 -0400
+Received: from sca-ea-mail-4.sun.com ([192.18.43.22])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <setje@sun.com>) id 1MYTlh-0005vX-0N
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 19:50:09 -0400
+Received: from jurassic-x4600.sfbay.sun.com ([129.146.17.59])
+	by sca-ea-mail-4.sun.com (8.13.6+Sun/8.12.9) with ESMTP id
+	n74NnvT2026881; Tue, 4 Aug 2009 23:49:58 GMT
+Received: from [129.146.226.114] (smack.SFBay.Sun.COM [129.146.226.114])
+	by jurassic-x4600.sfbay.sun.com (8.14.3+Sun/8.14.3) with ESMTP id
+	n74NnvNu309280; Tue, 4 Aug 2009 16:49:57 -0700 (PDT)
+Message-ID: <4A78C925.3010506@sun.com>
+Date: Tue, 04 Aug 2009 16:49:57 -0700
+From: Jan Setje-Eilers <setje@sun.com>
+User-Agent: Thunderbird 2.0.0.21 (X11/20090623)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0908021253n1a41659chde5cdbd598dcbbd7@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] multiboot on EFI
+To: rmh@aybabtu.com
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Detected-Operating-System: by mx20.gnu.org: Solaris 9
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: grub-devel@gnu.org
+Subject: Re: VBE info request bit per Multiboot Specification 1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,52 +49,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Aug 2009 22:47:45 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 23:50:15 -0000
 
-On Sun, Aug 02, 2009 at 09:53:32PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Was successfully tested with qemu-tianocore with example multiboot
-> kernel from multiboot specification. Since real EFI has no VGA video
-> fields play a crucial feature and need to be supported. Patch is
-> coming but it will surely rely on gfxsplit patch. I also have plans to
-> extend it to x86-64 too
+  <re-send after fixing subscription>
 
-Very nice.
+> On Tue, Aug 04, 2009 at 01:37:19PM -0400, Francis Shim wrote:
+>> Hi,
+>> 
+>> In the Multiboot specifications (version 1), there is a flag that
+>> the OS Image can set to request that the boot loader provide VBE
+>> information to the OS kernel upon boot up via the Multiboot
+>> Information structure. Legacy GRUB (GRUB1) deos not support this
+>> feature without a patch that is circulating around in OS
+>> development websites;
+> 
+> Hi,
+> 
+> It's not implemented.  But since you mention that a patched GRUB 
+> Legacy supports it, I assume there are a number of OSes that
+> implement it.
 
->  static grub_err_t
->  grub_multiboot_boot (void)
->  {
-> +#ifdef GRUB_MACHINE_EFI
-> +  if (! grub_efi_finish_boot_services ())
-> +     grub_fatal ("cannot exit boot services");
-> +#endif
+  FWIW, we've got a prototype VESA console for Solaris that uses that
+structure to avoid additional mode switches. In fact, was just looking
+into what this looked like in GRUB 2 when someone pointed this thread
+out to me.
 
-grub_fatal() terminates GRUB.  I suggest you just error out instead, so that
-user can try other things.
+  If the structure is built up compatibly, things should just work.
 
-> -      mmap_entry->type = type;
-> +      switch (type)
-> +        {
-> +        case GRUB_MACHINE_MEMORY_AVAILABLE:
-> +	  mmap_entry->type = GRUB_MULTIBOOT_MEMORY_AVAILABLE;
-> +	  break;
-> +
-> +	default:
-> +	  mmap_entry->type = GRUB_MULTIBOOT_MEMORY_RESERVED;
-> +	  break;
+> Can you provide us with a test case?  This would make an
+> implementation of the GRUB side much easier.
+> 
+> Btw, would you like to work on this?  It's not difficult, as we
+> already support something analogous in the Linux loader.
 
-Is this going to be extended with more `case' stanzas later?  If not,
-it'd be more readable with an if/else, or ?:.
+  Unless there's another preferred interface (or someone beats us to it).
+we'll likely end up filling in. Considering the VBE code that's already
+there this is fairly trivial.
 
-> -  grub_loader_set (grub_multiboot_boot, grub_multiboot_unload, 1);
-> +  grub_loader_set (grub_multiboot_boot, grub_multiboot_unload, 0);
+-jan
 
-This breaks text-mode payloads when they're loaded from gfxterm.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
