@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYRQZ-0003SS-Va
-	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:12 -0400
+	id 1MYRYf-00016P-Pw
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 17:28:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYRQY-0003Rw-NU
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:10 -0400
+	id 1MYRYd-00012m-Ky
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:28:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYRQT-0003Q1-Ha
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:09 -0400
-Received: from [199.232.76.173] (port=54712 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYRQT-0003Py-A8
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:05 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53092 helo=aybabtu.com)
+	id 1MYRYY-0000tu-T5
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:28:31 -0400
+Received: from [199.232.76.173] (port=41480 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYRYY-0000tb-L2
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:28:26 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35639 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYRQT-0007xy-1g
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:05 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYRYY-0000Y8-80
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:28:26 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYRQP-00058L-Nf
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:20:02 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MYRYV-00058g-HM
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:28:24 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MYRQJ-0000DX-V4
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:19:55 +0200
-Date: Tue, 4 Aug 2009 23:19:55 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MYRYR-0000GQ-M3
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:28:19 +0200
+Date: Tue, 4 Aug 2009 23:28:19 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090804211955.GA16346@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
-	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
+Message-ID: <20090804212819.GB16346@thorin>
+References: <20090725114437.GA11825@thorin>
+	<d7ead6de0907250524s56885fcet1e2e9e219d6be5f5@mail.gmail.com>
+	<20090725165309.GR12326@thorin>
+	<d7ead6de0907251000l6e3c3cdfye911591ad8356dbb@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1249057611.3635.11.camel@fz.local>
+In-Reply-To: <d7ead6de0907251000l6e3c3cdfye911591ad8356dbb@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+Subject: Re: [PATCH] DAC palette width retrieval
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +52,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Aug 2009 21:20:11 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 21:28:32 -0000
 
-On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
-> 
-> If we'd do an arbitrary mapping then `grub-probe -t drive' would show
-> the wrong grub device.
-> But except from this I think that would be okay.
 
-We can never garantee that `grub-probe -t drive' will show the "right" drive,
-at least on i386-pc, because we don't know how is BIOS going to order them.
-
-Maybe Linux order depends on a race, and is different every time!  This
-actually happens with some devices.
-
-So the best we can do is to avoid reliing on it entirely, by using UUIDs in
-the upper layer.  We don't need to use UUIDs here, because they're already
-being used to find the right filesystem when we boot.
+Committed.
 
 -- 
 Robert Millan
