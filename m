@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MY6gw-0001xy-8Y
-	for mharc-grub-devel@gnu.org; Mon, 03 Aug 2009 19:11:42 -0400
+	id 1MYBLq-0001sX-Q2
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 00:10:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MY6gr-0001st-2m
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 19:11:37 -0400
+	id 1MYBLp-0001sR-PU
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 00:10:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MY6gp-0001qW-R5
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 19:11:36 -0400
-Received: from [199.232.76.173] (port=39750 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MY6gn-0001pm-Kq
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 19:11:34 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:40879)
+	id 1MYBLj-0001sA-5s
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 00:10:12 -0400
+Received: from [199.232.76.173] (port=58509 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYBLi-0001s7-Vv
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 00:10:07 -0400
+Received: from mail-vw0-f182.google.com ([209.85.212.182]:58674)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MY6gn-000788-1x
-	for grub-devel@gnu.org; Mon, 03 Aug 2009 19:11:33 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so1034251fgb.7
-	for <grub-devel@gnu.org>; Mon, 03 Aug 2009 16:11:31 -0700 (PDT)
+	(envelope-from <pxwpxw8@gmail.com>) id 1MYBLi-0001Sb-Kw
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 00:10:06 -0400
+Received: by vws12 with SMTP id 12so1421282vws.24
+	for <grub-devel@gnu.org>; Mon, 03 Aug 2009 21:10:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=xCwTGpJE409bmHE/ufFZb1Tp09C3i61+h5fatLXBDnk=;
-	b=NDuGnVuw4T7dlSP1Ce7uHkkTgPHPCAM6KlEQWBb+BQfuDPaSp27+RXwdczVbu4P5k+
-	FgcKM/dbsZ16Zj1+bgQZKQaz8x2l229mMFOO+yx0aje2COdPSIUKQFAV8vKiuQKPl8eu
-	s08xr+m9gpKH++z4adtu8oAvIzqbElYYRIm1Q=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=9vXV+ijADPhIzpPGkWBj7U+qNh2xsIZ+FkUHld1nlT4=;
+	b=Q3h8PMH7ozRNtV5HM+pZY3pMcshjK3boCQVRAC0kiNKp5MRP+8+6OcnSJHZUW4TpTj
+	ivhsThSmTAjHCJ1gLPdJVBOO1CwdDHSaC7tGoBGF4WvPM3GvqYEHZF2E737lUr/4gC/G
+	gf6/OiKdvYTOT7CALUjLqy+EfqHVd+REMm4yc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=ms9qtegji7KXzqoW6PMLRm/g9PTK33dPH2cFE+BDlzFpbh6l4gKXN6BYcvAIhThvsK
-	JHK48l/xhEbxroYXbSxweDWopRKTqUVGlMoc9ipPVViRb5AAVVKI4xhEuK+6yEq/jYNx
-	SxbCR1yY1wgW04teoloq1eE7BELsRZkkfubvo=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=ROGuPzVRf1oePb+16eYsRJDq0/BMRfxcl/S05nmT0q+eQ7bWI/KhKwsPed1RMSs4fF
+	JZxbVGWoSkPzpW+2KcJEJSYyz6C3tZwlPbSd1duOXTotaClru4iF+biLDHPKtTt96znZ
+	22pz/7WrgQEoC5U4L+Z3LdhQtGNWfqboFg8J8=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.82.4 with SMTP id f4mr2414494fgb.27.1249341091253; Mon, 03 
-	Aug 2009 16:11:31 -0700 (PDT)
+Received: by 10.220.93.65 with SMTP id u1mr5884223vcm.59.1249359005441; Mon, 
+	03 Aug 2009 21:10:05 -0700 (PDT)
 In-Reply-To: <5CF70C44-A156-4B09-A007-2F84E2AC99BB@mac.com>
 References: <5CF70C44-A156-4B09-A007-2F84E2AC99BB@mac.com>
-Date: Tue, 4 Aug 2009 01:11:31 +0200
-X-Google-Sender-Auth: c6a6eeae89e0f13a
-Message-ID: <a5d587fb0908031611w199c776dkbebcf144c2c01c28@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Date: Tue, 4 Aug 2009 14:10:05 +1000
+Message-ID: <48f46e890908032110o20f79f9eq5da5710158f4e30d@mail.gmail.com>
+From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/alternative; boundary=0016364ed386b75fba0470490f94
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Apple Xserve running Fedora
 X-BeenThere: grub-devel@gnu.org
@@ -58,35 +53,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Aug 2009 23:11:37 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 04:10:14 -0000
 
-2009/8/3 drew rosen <drewsta@mac.com>:
+--0016364ed386b75fba0470490f94
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+We have posts from people with Xserve1,1 and Xserve3,1 running Fedora-11 at
+Ubuntuforums, Apple sub froum, grub-efi thread. More details there.
+
+http://ubuntuforums.org/showthread.php?t=995704
+post#909 Xserve3,1
+post#879 Xserve1,1
+
+On Tue, Aug 4, 2009 at 4:04 AM, drew rosen <drewsta@mac.com> wrote:
+
 > Hi Guys.
 >
 > We're under a deadline to get our Xserve's running fedora. Looking forward
 > to signing into the IRC to get some help pushing thru the EFI issues.
 >
 > Does anyone have any fresh tips / newest file we should use?
+>
+> Thanks.
+>
+> --
+> ----
+> --------
+> Drew Rosen
+> drewsta@mac.com
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Yes. If you can get some usable hardware ;-)
 
-Other than that, booting grub-efi should mostly work. It works for me
-on a mac mini. However, I could not get it working without installing
-it on OS X (which you should have received with that hardware anyway).
 
-I did
+-- 
+Cros (pxw)
 
-0) repartition your disk to install OS X in smallest space possible or
-use a flash disk for it or something
-1) build grub-efi on Linux in virtualbox (see the wiki for building
-latest SVN checkout on Linux, should work on OS X by now)
-2) install it on OS X with bless (see the wiki)
-3) enjoy booting OS X and Linux from grub - just add an entry to
-chainload the grub-efi installed on the Linux partition that the
-frimware cannot read
+--0016364ed386b75fba0470490f94
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-HTH
+Hi,<br><br>We have posts from people with Xserve1,1 and Xserve3,1 running F=
+edora-11 at Ubuntuforums, Apple sub froum, grub-efi thread. More details th=
+ere.<br><br><a href=3D"http://ubuntuforums.org/showthread.php?t=3D995704">h=
+ttp://ubuntuforums.org/showthread.php?t=3D995704</a><br>
+post#909 Xserve3,1<br>post#879 Xserve1,1<br><br><div class=3D"gmail_quote">=
+On Tue, Aug 4, 2009 at 4:04 AM, drew rosen <span dir=3D"ltr">&lt;<a href=3D=
+"mailto:drewsta@mac.com">drewsta@mac.com</a>&gt;</span> wrote:<br><blockquo=
+te class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204)=
+; margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hi Guys.<br>
+<br>
+We&#39;re under a deadline to get our Xserve&#39;s running fedora. Looking =
+forward to signing into the IRC to get some help pushing thru the EFI issue=
+s.<br>
+<br>
+Does anyone have any fresh tips / newest file we should use?<br>
+<br>
+Thanks.<br>
+<br>
+--<br>
+----<br>
+--------<br>
+Drew Rosen<br>
+<a href=3D"mailto:drewsta@mac.com" target=3D"_blank">drewsta@mac.com</a><br=
+>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<br><br><br>
 
-Michal
+--0016364ed386b75fba0470490f94--
 
 
