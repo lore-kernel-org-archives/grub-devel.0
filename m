@@ -1,40 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYQLY-0006Fq-Hk
-	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 16:10:56 -0400
+	id 1MYQPu-0000Um-Jl
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 16:15:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYQLW-0006Cm-Oj
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:10:54 -0400
+	id 1MYQPs-0000U9-W5
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:15:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYQLS-000694-Dg
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:10:54 -0400
-Received: from [199.232.76.173] (port=35746 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYQLS-000691-7d
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:10:50 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:57554)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MYQLR-0006Dt-Jy
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:10:50 -0400
-Received: from [85.180.44.155] (e180044155.adsl.alicedsl.de [85.180.44.155])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MYQLQ2ZgC-000p1J; Tue, 04 Aug 2009 22:10:48 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MYQPo-0000RQ-1W
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:15:24 -0400
+Received: from [199.232.76.173] (port=52282 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYQPn-0000RD-QQ
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:15:19 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53602 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYQPn-0006rr-AI
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 16:15:19 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYQPj-0004lC-Nd
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:15:16 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYQPg-00047g-D7
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 22:15:12 +0200
+Date: Tue, 4 Aug 2009 22:15:12 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1248815646.3682.1.camel@fz.local>
-References: <1248544051.3667.14.camel@fz.local>
-	<20090728180004.GG32726@thorin>  <1248815646.3682.1.camel@fz.local>
-Content-Type: text/plain
-Date: Tue, 04 Aug 2009 22:11:45 +0200
-Message-Id: <1249416705.3524.35.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.4 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX190jM4JVqFB5RghjxjwyWiZyTk8PvY9QmDmnOA
-	qYC5+MZZdFM1+cMBWE3xfhI2pGaFddEk8WiqDEpHbn3NtRIRo2
-	MAGHUmLjAPDbwHu31TqAw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: search --help says --file is default but it fails when not
- specified
+Message-ID: <20090804201512.GA15811@thorin>
+References: <d7ead6de0906110851w2c309341p9f7dc20e9f82228f@mail.gmail.com>
+	<d7ead6de0907161352n34fa7ce6se64416fead1a7b02@mail.gmail.com>
+	<20090802220236.GG15139@thorin>
+	<d7ead6de0908021509v52a5aae7s34c55f25bbea6b35@mail.gmail.com>
+	<20090802222505.GI15139@thorin>
+	<d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] nested partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,28 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Aug 2009 20:10:55 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 20:15:25 -0000
 
-Am Dienstag, den 28.07.2009, 23:14 +0200 schrieb Felix Zielcke:
-> Am Dienstag, den 28.07.2009, 20:00 +0200 schrieb Robert Millan:
-> > On Sat, Jul 25, 2009 at 07:47:31PM +0200, Felix Zielcke wrote:
-> > > Currently help output of search says that --file option is the default
-> > > but a `search /file' fails with `unspecified search type'.
-> > > So which behaviour do we want?
-> > 
-> > I'd stick with what we used to have, unless it's trouble supporting that
-> > from a technical POV.
-> > 
+On Mon, Aug 03, 2009 at 12:44:37AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > Btw, does this bugfix depend on the rest of nested partition changes?
+> >
+> Actually only superficially
+> > +           disk->partition = p->parent;
+> this line would be = 0; without nestpart patch. If you want I can
+> commit it separately.
 > 
-> Ah just saw that you changed that behaviour in r2361, but you forgot to
-> update the help text.
-> 
+> The following line is bogus:
+> > +       /* In i386-pc, the id is equal to the BIOS drive number.  */
+> > +       drive = (int) disk->id;
+> It shouldn't have been here at all - it was written before
+> introduction of biosnum. I won't resend the patch because of this but
+> I corrected it in my local git
 
-I just removed now the `(default)' string from the help output.
+Please take into account the issue with pc_partition_map.  Your current
+patch checks for it in a place where operation with non-msdos labels would
+still proceed.
+
+I notice the grub_device_open(0) call is wrong too, but this has nothing to
+do with your patch.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
