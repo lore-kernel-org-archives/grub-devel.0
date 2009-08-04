@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYRBQ-00059O-2I
-	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 17:04:32 -0400
+	id 1MYRQZ-0003SS-Va
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYRBL-0004zw-Q2
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:04:27 -0400
+	id 1MYRQY-0003Rw-NU
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYRBH-0004ox-4F
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:04:27 -0400
-Received: from [199.232.76.173] (port=45778 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYRBH-0004ot-0y
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:04:23 -0400
-Received: from mailout04.t-online.de ([194.25.134.18]:45210)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1MYRBG-0005mH-An
-	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:04:22 -0400
-Received: from fwd10.aul.t-online.de by mailout04.t-online.de with smtp 
-	id 1MYRBE-00055B-03; Tue, 04 Aug 2009 23:04:20 +0200
-Received: from [10.3.2.2]
-	(r3SmNEZTQh4smBIDmFk5zAUWNuwvAhzwqAkmvzLxWrxjXRep3R-O28t9q3hr5rDQF9@[217.235.244.161])
-	by fwd10.aul.t-online.de
-	with esmtp id 1MYRB8-0WaqQ40; Tue, 4 Aug 2009 23:04:14 +0200
-Message-ID: <4A78A257.6040603@t-online.de>
-Date: Tue, 04 Aug 2009 23:04:23 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
-MIME-Version: 1.0
+	id 1MYRQT-0003Q1-Ha
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:09 -0400
+Received: from [199.232.76.173] (port=54712 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYRQT-0003Py-A8
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:05 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53092 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYRQT-0007xy-1g
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 17:20:05 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYRQP-00058L-Nf
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:20:02 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYRQJ-0000DX-V4
+	for grub-devel@gnu.org; Tue, 04 Aug 2009 23:19:55 +0200
+Date: Tue, 4 Aug 2009 23:19:55 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090731144632.GA14036@thorin>
-	<4A7337AE.5020505@t-online.de>	<20090801142523.GB22989@thorin>
-	<4A745A06.4010604@t-online.de>	<20090802213111.GB15139@thorin>	<1MXtv1-0mkKXY0@fwd00.aul.t-online.de>
-	<20090804202215.GB15811@thorin>
-In-Reply-To: <20090804202215.GB15811@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: r3SmNEZTQh4smBIDmFk5zAUWNuwvAhzwqAkmvzLxWrxjXRep3R-O28t9q3hr5rDQF9
-X-TOI-MSGID: 12463c4f-1bcf-45ac-92fe-9db722503937
+Message-ID: <20090804211955.GA16346@thorin>
+References: <1248617131.25072.13.camel@fz.local>
+	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
+	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1249057611.3635.11.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-pe2elf
+Subject: Re: [PATCH] use UUID to map system devices to grub devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,55 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Aug 2009 21:04:28 -0000
+X-List-Received-Date: Tue, 04 Aug 2009 21:20:11 -0000
 
-Robert Millan wrote:
-> I don't understand what you mean about a "Linux cross-compiler":
->
->   - Why a compiler?  AFAICT, the problem here is assembly/linkage
->     rather than compiling.  binutils should suffice.
->
->   
+On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
+> 
+> If we'd do an arbitrary mapping then `grub-probe -t drive' would show
+> the wrong grub device.
+> But except from this I think that would be okay.
 
-Unfortunately this is not true:
+We can never garantee that `grub-probe -t drive' will show the "right" drive,
+at least on i386-pc, because we don't know how is BIOS going to order them.
 
-Some assembly language directives generated by gcc differ between PE and 
-ELF. An ELF 'gas' does not accept assembly output from a PE 'gcc' and 
-vice versa. The whole toolchain must support ELF.
+Maybe Linux order depends on a race, and is different every time!  This
+actually happens with some devices.
 
-
->   - It's not really "Linux", just generic ELF support (i.e.
->     i386-pc-elf rather than i386-pc-linux-gnu).
->
->   
-
-OK :-)
-
-
->   - It's not exactly "cross".  I think something like
->     --enable-targets=i386-pc-elf when building binutils should
->     work just fine.  This produces an "ld" that understands multiple
->     formats (-m switch).  Have you tried this?
->
->   
-
-Cygwin binutils are build with this option:
-
-$ ld --help
-...
-ld: supported targets: pe-i386 pei-i386 elf32-i386 elf32-little 
-elf32-big srec symbolsrec tekhex binary ihex
-
-But this does not help because ld refuses to build ELF output from PE 
-input. So you need an ELF gas. Which requires an ELF gcc...
-
-I already described that here:
-http://lists.gnu.org/archive/html/grub-devel/2007-11/msg00233.html
-
+So the best we can do is to avoid reliing on it entirely, by using UUIDs in
+the upper layer.  We don't need to use UUIDs here, because they're already
+being used to find the right filesystem when we boot.
 
 -- 
-Regards,
-Christian Franke
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
