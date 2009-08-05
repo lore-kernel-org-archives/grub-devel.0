@@ -1,34 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYg8w-0005v8-QB
-	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2009 09:02:59 -0400
+	id 1MYh4P-0002u2-UI
+	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2009 10:02:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYg8r-0005u0-HL
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 09:02:53 -0400
+	id 1MYh4O-0002t2-B0
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 10:02:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYg8l-0005sb-Ji
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 09:02:52 -0400
-Received: from [199.232.76.173] (port=56317 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYg8k-0005sJ-1Q
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 09:02:46 -0400
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29]:2251)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1MYg8j-00063X-9e
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 09:02:45 -0400
-Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id n75D2dKv007295
-	for <grub-devel@gnu.org>; Wed, 5 Aug 2009 15:02:39 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB <grub-devel@gnu.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 05 Aug 2009 15:02:39 +0200
-Message-ID: <871vnqh0r4.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	id 1MYh4K-0002se-Tk
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 10:02:20 -0400
+Received: from [199.232.76.173] (port=47500 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYh4K-0002sb-RY
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 10:02:16 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:33322 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MYh4K-0006Yh-6j
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 10:02:16 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYh4G-0004uf-KL
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 16:02:12 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MYh4F-0001ek-IF
+	for grub-devel@gnu.org; Wed, 05 Aug 2009 16:02:11 +0200
+Date: Wed, 5 Aug 2009 16:02:11 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090805140211.GA6358@thorin>
+References: <871vnqh0r4.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: New maintainers
+Content-Disposition: inline
+In-Reply-To: <871vnqh0r4.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: New maintainers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,17 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Aug 2009 13:02:54 -0000
+X-List-Received-Date: Wed, 05 Aug 2009 14:02:20 -0000
 
-Hello,
+On Wed, Aug 05, 2009 at 03:02:39PM +0200, Marco Gerards wrote:
+> Hello,
+> 
+> After a long discussion, I am happy to announce that Pavel and Robert
+> are added to the list of GNU GRUB maintainers.  I really hope this
+> will improve the current situation.  I will add them to savannah
+> soonish, but they already are official GNU GRUB maintainers.
 
-After a long discussion, I am happy to announce that Pavel and Robert
-are added to the list of GNU GRUB maintainers.  I really hope this
-will improve the current situation.  I will add them to savannah
-soonish, but they already are official GNU GRUB maintainers.
+Hi Marco,
 
-Thanks,
-Marco
+Thank you.  I will do my best to help GRUB being a succesful project, while
+furthering the goals and ideals of the free software movement.
 
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
