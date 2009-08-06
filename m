@@ -1,36 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYzQW-0000xT-RF
-	for mharc-grub-devel@gnu.org; Thu, 06 Aug 2009 05:38:24 -0400
+	id 1MYzyM-0004tP-N2
+	for mharc-grub-devel@gnu.org; Thu, 06 Aug 2009 06:13:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYzQU-0000vs-RS
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 05:38:22 -0400
+	id 1MYzyJ-0004qu-Ce
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 06:13:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYzQQ-0000tA-Ra
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 05:38:22 -0400
-Received: from [199.232.76.173] (port=55130 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYzQQ-0000sv-Gv
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 05:38:18 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:54539)
+	id 1MYzyE-0004ls-4D
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 06:13:18 -0400
+Received: from [199.232.76.173] (port=40749 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYzyD-0004ld-Sm
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 06:13:13 -0400
+Received: from wa-out-1112.google.com ([209.85.146.178]:15059)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MYzQN-0007zN-3w
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 05:38:16 -0400
-Received: from [85.180.12.79] (e180012079.adsl.alicedsl.de [85.180.12.79])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MYzQK0NRM-000cXF; Thu, 06 Aug 2009 11:38:12 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bakshi12@gmail.com>) id 1MYzyD-0002X6-IN
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 06:13:13 -0400
+Received: by wa-out-1112.google.com with SMTP id n7so168494wag.26
+	for <grub-devel@gnu.org>; Thu, 06 Aug 2009 03:13:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=O8L1NiDmDSh6u0uI1et3yv2GkDSg3oqxtj2VPddlGtU=;
+	b=BxunKIRDFQvpt8rltxQ54OAaz67hNLhdQRMHlncfNgIL8SwJ2kbg9hPca88jOV2OVA
+	ocC95Wu+u4k5f9Nafe1gR1imL5j9+jZwC1Lr2Q9ONHJH6WQlVGVN9C5M+fv5DNPn5DLS
+	/CDt1mTYpZG6CvDHiXGT+nnygPiBLKHkdfO0I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=fC3aOitu0dYy5PiQaOsGKAxmQBZZFc0GmZKu41mBeHMaZR7KKCY6bGYCxUGKmPKtMW
+	uWOo13K9GTLFogNwgSirAnMuPATl0xV+cKr8iNlkDKjR57xkDUz7PhLDLUSjf0TlXXTh
+	PxPDhfWnXyiDTPPsN+S30glBv4Zl03zfEzHY0=
+MIME-Version: 1.0
+Received: by 10.114.79.5 with SMTP id c5mr13202478wab.69.1249553592481; Thu, 
+	06 Aug 2009 03:13:12 -0700 (PDT)
+In-Reply-To: <d7ead6de0908060219x306b85e2neb0503e97d46bda2@mail.gmail.com>
+References: <5277f7fa0908060142s7fc9fe7dmeff0307f18a6e26e@mail.gmail.com>
+	<d7ead6de0908060219x306b85e2neb0503e97d46bda2@mail.gmail.com>
+Date: Thu, 6 Aug 2009 15:43:12 +0530
+Message-ID: <5277f7fa0908060313n3add3d9x367f8ec814083157@mail.gmail.com>
+From: "J.Bakshi" <bakshi12@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-S9ArK7PQD3izZQouTS86"
-Date: Thu, 06 Aug 2009 11:39:11 +0200
-Message-Id: <1249551551.3663.7.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.5 
-X-Provags-ID: V01U2FsdGVkX1+umbDUAPTA2gk9h4NJZKlgylvvQESePJR+6qa
-	RqeBnFZbJ0C+G8P/LkctKyodVMmNb89W1uNVRuXvRCwChLwqhp
-	0v48SvvwvMSXnP0V027Kw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] move functionality of font_path() directly to
- util/grub-mkconfig.in and prefer unicode.pf2 over ascii.pf2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: booting iso image having syslinux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,120 +56,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Aug 2009 09:38:23 -0000
+X-List-Received-Date: Thu, 06 Aug 2009 10:13:19 -0000
 
+On Thu, Aug 6, 2009 at 2:49 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+> On Thu, Aug 6, 2009 at 10:42 AM, J.Bakshi<bakshi12@gmail.com> wrote:
+>> Hello list,
+>>
+>> GRUB2 has a cool feature to boot .iso image. =A0It is really a cool
+>> option as we can simply put the .iso and test it without making a cd.
+>> Some of the .iso has syslinux inbuilt. Like live .iso of gparted and
+>> dban. How can we manage those .iso ? We need to call the syslinux.cfg
+>> in those distros to get the boot option ( ex- dban ). Could any one
+>> kindly focus on this issue ?
+>>
+> It's not an issue. Just bypass the syslinux and boot the kernel you
+> want with options you want and initrd you want using linux and initrd
+> commands
+>> Thanks
+>>
 
---=-S9ArK7PQD3izZQouTS86
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+I have done that and here is the menu entry
 
-As discussed with Robert on IRC I moved the font_path function directly
-to grub-mkconfig where it's only used.
-And now the unicode font gets prefered over the ascii one.
-And LANG=C gets exported if ascii.pf2 gets used, which is the main
-reason for the move of it.
+```````````````````
+menuentry "gparted"
+{
+loopback loop (hd0,2)/gparted-live-0.4.5-2.iso
+linux (loop)/live/vmlinuz1 union=3Daufs boot=3Dlive noswap noprompt
+vga=3D791 toram ip=3Dfrommedia nolocales isofrom=3D/gparted-live-0.4.5-2.is=
+o
+initrd (loop)/live/initrd1.img
+}
+`````````````````````````
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
-
---=-S9ArK7PQD3izZQouTS86
-Content-Disposition: attachment; filename="font.diff"
-Content-Type: text/x-patch; name="font.diff"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-08-06  Felix Zielcke  <fzielcke@z-51.de>
-
-	* util/grub-mkconfig_lib.in (font_path): Move the functionality
-	of it to ...
-	* util/grub-mkconfig.in: ... here.  Prefer unicode.pf2 and
-	unifont.pf2 over ascii.pf2.  Export LANG=C in case ascii.pf2 gets used.
-
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2469)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -24,6 +24,8 @@ sbindir=@sbindir@
- libdir=@libdir@
- sysconfdir=@sysconfdir@
- package_version=@PACKAGE_VERSION@
-+datadir=@datadir@
-+pkgdatadir=${datadir}/`echo @PACKAGE_TARNAME@ | sed "${transform}"`
- grub_prefix=`echo /boot/grub | sed ${transform}`
- grub_cfg=""
- grub_mkconfig_dir=${sysconfdir}/grub.d
-@@ -151,22 +153,30 @@ esac
- # check for terminals that require fonts
- case ${GRUB_TERMINAL_OUTPUT} in
-   gfxterm)
--    if path=`font_path` ; then
--      GRUB_FONT_PATH="${path}"
--    else
--      # fallback to the native terminal for this platform
--      unset GRUB_TERMINAL_OUTPUT
-+    for dir in ${pkgdatadir} /boot/grub /usr/share/grub ; do
-+      for basename in unicode unifont ascii; do
-+	path="${dir}/${basename}.pf2"
-+        if is_path_readable_by_grub ${path} > /dev/null ; then
-+	  GRUB_FONT_PATH=${path}
-+	else
-+	  continue
-+	fi
-+	if [ "${basename}" = "ascii"] ; then
-+	  # make sure all our children behave in conformance with ascii..
-+	  export LANG=C
-+	fi
-+	break 2
-+      done
-+    done
-+      if [ -z "${GRUB_FONT_PATH}" ] ; then
-+        # fallback to the native terminal for this platform
-+        unset GRUB_TERMINAL_OUTPUT
-+      fi
-     fi
-   ;;
--esac
--
--# does our terminal support utf-8 ?
--case ${GRUB_TERMINAL_OUTPUT} in
--  gfxterm) ;;
-   *)
-     # make sure all our children behave in conformance with ascii..
-     export LANG=C
--  ;;
- esac
- 
- # These are defined in this script, export them here so that user can
-Index: util/grub-mkconfig_lib.in
-===================================================================
---- util/grub-mkconfig_lib.in	(revision 2470)
-+++ util/grub-mkconfig_lib.in	(working copy)
-@@ -148,23 +148,6 @@ prepare_grub_to_access_device ()
-   fi
- }
- 
--font_path ()
--{
--  for dir in ${pkgdatadir} /boot/grub /usr/share/grub ; do
--    # FIXME: We prefer ascii because loading complete fonts is too slow (and
--    # we don't yet provide the gettext magic that would make unicode useful).
--    for basename in ascii unicode unifont ; do
--      path="${dir}/${basename}.pf2"
--      if is_path_readable_by_grub ${path} > /dev/null ; then
--        echo "${path}"
--        return 0
--      fi
--    done
--  done
--
--  return 1
--}
--
- grub_file_is_not_garbage ()
- {
-   if test -f "$1" ; then
-
---=-S9ArK7PQD3izZQouTS86--
-
+and grub reports "invalid magic number "  Obviously the
+gparted-live-0.4.5-2.iso is located at the second partition of my usb
+stick and the file system is reiserfs.  The options with kernel is
+collected from the syslinux.cfg file
 
 
