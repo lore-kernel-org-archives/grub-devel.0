@@ -1,39 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYpcQ-0000xh-DU
-	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2009 19:10:02 -0400
+	id 1MYx3U-0004UC-MP
+	for mharc-grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYpcP-0000wk-11
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 19:10:01 -0400
+	id 1MYx3S-0004U6-Ot
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYpcK-0000qg-8i
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 19:10:00 -0400
-Received: from [199.232.76.173] (port=51575 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYpcK-0000qV-49
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 19:09:56 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35048
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1MYpcJ-0002YI-J2
-	for grub-devel@gnu.org; Wed, 05 Aug 2009 19:09:55 -0400
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 39C37281B3BA7
-	for <grub-devel@gnu.org>; Thu,  6 Aug 2009 01:09:47 +0200 (CEST)
-Received: by pinux (Postfix, from userid 1000)
-	id 623E08436; Thu,  6 Aug 2009 00:09:46 +0100 (BST)
-Date: Thu, 6 Aug 2009 00:09:46 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1MYx3N-0004Ts-Cy
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:25 -0400
+Received: from [199.232.76.173] (port=58161 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYx3N-0004Tp-8c
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:21 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:40226)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MYx3M-0001Ug-QF
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:20 -0400
+Received: from moutng.kundenserver.de ([212.227.17.10])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MYx3M-0007TG-0y
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:20 -0400
+Received: from [85.180.12.79] (e180012079.adsl.alicedsl.de [85.180.12.79])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MYx3H3nY0-000og6; Thu, 06 Aug 2009 09:06:16 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090805230946.GA19565@pina.cat>
-References: <871vnqh0r4.fsf@xs4all.nl> <20090805140211.GA6358@thorin>
-	<20090805220840.GA18732@pina.cat>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20090805220840.GA18732@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: New maintainers
+In-Reply-To: <1249065038.3635.15.camel@fz.local>
+References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
+	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
+	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
+	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
+	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
+	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
+	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
+	<1249015273.6669.23.camel@ct>
+	<ca0f59980907310728r554876e1u4a72236f3b060b58@mail.gmail.com>
+	<1249065038.3635.15.camel@fz.local>
+Content-Type: text/plain
+Date: Thu, 06 Aug 2009 09:07:14 +0200
+Message-Id: <1249542434.3663.4.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18lcXcaUOckJkyt2MWd0vQ17LvFOvOKcawOsij
+	8t7Px3fjCvY8DTW2zDLMxTbMiOcz2s9rMWWIL24Pb9jdrH/nkG
+	PHvOM4wvN3w/9CocLkFe2lkfeyps095
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Bug fix for LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,53 +60,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Aug 2009 23:10:01 -0000
+X-List-Received-Date: Thu, 06 Aug 2009 07:06:26 -0000
 
+Am Freitag, den 31.07.2009, 20:30 +0200 schrieb Felix Zielcke:
+> Am Freitag, den 31.07.2009, 22:28 +0800 schrieb Bean:
+> > Hi,
+> > 
+> > Committed, grub-probe now now uses space as separator instead of newline.
+> > 
+> 
+> grub-mkconfig is still broken with it even though you use now spaces
+> instead of newlines.
+> insmod doestn't support multiple modules at once.
+> 
 
-Hi,
+I just fixed it now. Now grub-mkconfig prints multiple insmod lines for
+them.
 
-Ops, of course this had to be private. I'm going to translate.
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
-On Aug/05/2009, Carles Pina i Estany wrote:
-
-> Hola,
-
-Hello,
-
-> On Aug/05/2009, Robert Millan wrote:
-> > On Wed, Aug 05, 2009 at 03:02:39PM +0200, Marco Gerards wrote:
-> > > Hello,
-> > >=20
-> > > After a long discussion, I am happy to announce that Pavel and Robe=
-rt
-> > > are added to the list of GNU GRUB maintainers.  I really hope this
-> > > will improve the current situation.  I will add them to savannah
-> > > soonish, but they already are official GNU GRUB maintainers.
-> >=20
-> > Hi Marco,
-> >=20
-> > Thank you.  I will do my best to help GRUB being a succesful project,=
- while
-> > furthering the goals and ideals of the free software movement.
->=20
-> felicitats Robert!
-
-congrats Robert!
-
-> Aviat tornar=E9 a posar-me amb el tema del gettext, segurament a partir
-> de finals de la setmana vinent
-
-Soon I will catch again the gettext topic, probably after end of next
-week
-
-I add now:
-Hopefully this third attempt will succeed. Some weeks ago I started but
-then phcoder went to holidays and after that I have been extra-busy :-(
-
-Cheers,
-
---=20
-Carles Pina i Estany
-	http://pinux.info
 
 
