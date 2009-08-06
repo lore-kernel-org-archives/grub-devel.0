@@ -1,53 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MYx3U-0004UC-MP
-	for mharc-grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:28 -0400
+	id 1MYyZ4-0001oP-PX
+	for mharc-grub-devel@gnu.org; Thu, 06 Aug 2009 04:43:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MYx3S-0004U6-Ot
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:26 -0400
+	id 1MYyZ1-0001ks-SB
+	for grub-devel@gnu.org; Thu, 06 Aug 2009 04:43:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MYx3N-0004Ts-Cy
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:25 -0400
-Received: from [199.232.76.173] (port=58161 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MYx3N-0004Tp-8c
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:21 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:40226)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MYx3M-0001Ug-QF
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:20 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MYx3M-0007TG-0y
-	for grub-devel@gnu.org; Thu, 06 Aug 2009 03:06:20 -0400
-Received: from [85.180.12.79] (e180012079.adsl.alicedsl.de [85.180.12.79])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MYx3H3nY0-000og6; Thu, 06 Aug 2009 09:06:16 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1249065038.3635.15.camel@fz.local>
-References: <ca0f59980907180711v43dd94d9ya9241873c8bd3f17@mail.gmail.com>
-	<1340f8530907191211o53119415nf7510cc1e7a89ee1@mail.gmail.com>
-	<ca0f59980907191234o286574b3j94a60760abff5eae@mail.gmail.com>
-	<1340f8530907271358g2634fe16w15d4297b1b8f30df@mail.gmail.com>
-	<ca0f59980907272027o6fb0df5fk640cd35e79ce6a5f@mail.gmail.com>
-	<ca0f59980907280657n7d7dc65ay50b98595be9ace8@mail.gmail.com>
-	<ca0f59980907280815x17dfd0bdg4d987736250b7555@mail.gmail.com>
-	<1249015273.6669.23.camel@ct>
-	<ca0f59980907310728r554876e1u4a72236f3b060b58@mail.gmail.com>
-	<1249065038.3635.15.camel@fz.local>
-Content-Type: text/plain
-Date: Thu, 06 Aug 2009 09:07:14 +0200
-Message-Id: <1249542434.3663.4.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.5 
+	id 1MYyYw-0001gB-P0
+	for Grub-devel@gnu.org; Thu, 06 Aug 2009 04:43:07 -0400
+Received: from [199.232.76.173] (port=49283 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MYyYw-0001f3-JY
+	for Grub-devel@gnu.org; Thu, 06 Aug 2009 04:43:02 -0400
+Received: from mail-pz0-f199.google.com ([209.85.222.199]:49598)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bakshi12@gmail.com>) id 1MYyYt-0007aS-Ss
+	for Grub-devel@gnu.org; Thu, 06 Aug 2009 04:43:00 -0400
+Received: by pzk37 with SMTP id 37so758187pzk.26
+	for <Grub-devel@gnu.org>; Thu, 06 Aug 2009 01:42:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=UgSnlvo0VUrfhUl6sY5Vm/IlpXNu3Hr1JW1Q5+qxpEg=;
+	b=hhO8AYBlNwPL5RRboHUmbJdAQiCFc7TllGZ0WdNjLfhs0z/DqShOwC3DGkzW2tc9Nv
+	pmeK+ia1qReZKy4waGwcIluN0kVSqKyD9PkJouv2pdlAdT7vC2HHZNRRdaC9gW35RotU
+	lj6BdZ1gDDEln/KIWRKoKoIixXsgazinNyDKg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=RlgiBu1cX3hm9SAgeVGJo1hkSKV4CHuuxPAsboocui5c75h8nYgUmfhe7fj1qWe13Y
+	0KnhCptzaQyeg77tbavsNdSqqEmvY7zSQKFwGz0G/ysYRtOm0MJOD9GlfHaQJ/CoOWTf
+	vQ6S5eaRseq+joX2s67c56++t4vedk+P3Mn1U=
+MIME-Version: 1.0
+Received: by 10.114.171.14 with SMTP id t14mr13202605wae.80.1249548178287; 
+	Thu, 06 Aug 2009 01:42:58 -0700 (PDT)
+Date: Thu, 6 Aug 2009 14:12:58 +0530
+Message-ID: <5277f7fa0908060142s7fc9fe7dmeff0307f18a6e26e@mail.gmail.com>
+From: "J.Bakshi" <bakshi12@gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18lcXcaUOckJkyt2MWd0vQ17LvFOvOKcawOsij
-	8t7Px3fjCvY8DTW2zDLMxTbMiOcz2s9rMWWIL24Pb9jdrH/nkG
-	PHvOM4wvN3w/9CocLkFe2lkfeyps095
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
-	recognized.
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Bug fix for LVM
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: booting iso image having syslinux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,26 +53,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Aug 2009 07:06:26 -0000
+X-List-Received-Date: Thu, 06 Aug 2009 08:43:08 -0000
 
-Am Freitag, den 31.07.2009, 20:30 +0200 schrieb Felix Zielcke:
-> Am Freitag, den 31.07.2009, 22:28 +0800 schrieb Bean:
-> > Hi,
-> > 
-> > Committed, grub-probe now now uses space as separator instead of newline.
-> > 
-> 
-> grub-mkconfig is still broken with it even though you use now spaces
-> instead of newlines.
-> insmod doestn't support multiple modules at once.
-> 
+Hello list,
 
-I just fixed it now. Now grub-mkconfig prints multiple insmod lines for
-them.
+GRUB2 has a cool feature to boot .iso image.  It is really a cool
+option as we can simply put the .iso and test it without making a cd.
+Some of the .iso has syslinux inbuilt. Like live .iso of gparted and
+dban. How can we manage those .iso ? We need to call the syslinux.cfg
+in those distros to get the boot option ( ex- dban ). Could any one
+kindly focus on this issue ?
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
-
+Thanks
 
 
