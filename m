@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZV1B-0007VL-4B
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 15:22:21 -0400
+	id 1MZWEJ-0003sc-PQ
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 16:39:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZV19-0007Uw-Tn
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 15:22:19 -0400
+	id 1MZWEI-0003pu-33
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 16:39:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZV15-0007TI-BB
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 15:22:19 -0400
-Received: from [199.232.76.173] (port=50417 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZV15-0007TD-2V
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 15:22:15 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59936 helo=aybabtu.com)
+	id 1MZWEC-0003h8-NL
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 16:39:57 -0400
+Received: from [199.232.76.173] (port=38989 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZWEC-0003gm-HP
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 16:39:52 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35509 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZV14-0004nn-Fd
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 15:22:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZWEC-0003wl-4g
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 16:39:52 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZV12-0007JL-Tr
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 21:22:13 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZWE9-0008Hq-0k
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 22:39:49 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZV12-0003mA-8H
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 21:22:12 +0200
-Date: Fri, 7 Aug 2009 21:22:12 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZWE8-0004GM-Ai
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 22:39:48 +0200
+Date: Fri, 7 Aug 2009 22:39:48 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090807192212.GB14498@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
-	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
-	<20090804211955.GA16346@thorin> <1249453109.3549.6.camel@fz.local>
-	<20090807112732.GH6695@thorin> <1249655340.3592.12.camel@fz.local>
+Message-ID: <20090807203948.GA16350@thorin>
+References: <20090807134614.GA8719@thorin>
+	<d7ead6de0908070701lf0c082w92245d27f49fc256@mail.gmail.com>
+	<d7ead6de0908070706k5b594aech51d263164a6e7bc8@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1249655340.3592.12.camel@fz.local>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908070706k5b594aech51d263164a6e7bc8@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+Subject: Re: Solving the grub-pe2elf problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,49 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 19:22:20 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 20:39:58 -0000
 
-On Fri, Aug 07, 2009 at 04:29:00PM +0200, Felix Zielcke wrote:
-> Am Freitag, den 07.08.2009, 13:27 +0200 schrieb Robert Millan:
-> > On Wed, Aug 05, 2009 at 08:18:29AM +0200, Felix Zielcke wrote:
-> > > Am Dienstag, den 04.08.2009, 23:19 +0200 schrieb Robert Millan:
-> > > > On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
-> > > > > 
-> > > > > If we'd do an arbitrary mapping then `grub-probe -t drive' would show
-> > > > > the wrong grub device.
-> > > > > But except from this I think that would be okay.
-> > > > 
-> > > > We can never garantee that `grub-probe -t drive' will show the "right" drive,
-> > > > at least on i386-pc, because we don't know how is BIOS going to order them.
-> > > 
-> > > Yes drive not, but the partition.
-> > 
-> > It's true, but we don't really make the distinction.  UUID search will find
-> > a filesystem, which is in a partition (usually), and doesn't rely on partitions
-> > being reliable.
-> > 
-> > That's fortunate!  It means we don't have to commit to partition numbers being
-> > reliable, even if they are right now.
-> > 
-> > Because of this (unless I missed something), at the end of the day the
-> > unreliability issue you described doesn't translate into any real problem
-> > for us.  It just adds more to a problem we already solved.
-> > 
-> > > Unfortunately we don't have UUID support on every filesystem we support
-> > > like JFS. But I think it's not that commonly used.
-> > 
-> > Adding UUID support to new filesystems is very easy.  I did the first ones
-> > with just 5-10 minutes of research and a few lines of coding.
-> > 
-> > Would you like to do JFS ?
-> 
-> I did it now for JFS.
-> 
-> I tried it now out with dos_part set to p + 2 with my find_by_uuid patch
-> and now I get a `no such partition' error on my dmraid device.
-> So we can't use an arbitary mapping in grub_util_biosdisk_get_grub_dev
+On Fri, Aug 07, 2009 at 04:06:11PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Fri, Aug 7, 2009 at 4:01 PM, Vladimir 'phcoder'
+> Serbinenko<phcoder@gmail.com> wrote:
+> > On Fri, Aug 7, 2009 at 3:46 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> >>
+> >> Hi,
+> >>
+> >> I thought of a possible solution to the grub-pe2elf problem.  It seems that
+> >> it is burdensome to produce ELF binaries on Windows, but building PE binaries
+> >> or even PE/win32 executables on GNU/Linux is not (thanks to Mingw32 toolchain
+> >> which is available on most distributions).
+> >>
+> If you see pe2elf as being too much of a burden we may switch to
+> objconv: http://www.agner.org/optimize/. It's already used in
+> conjunction with Apple Mach-O toolchain. It's not a GNU project but is
+> licensed under GPL.
 
-Why not?
+I don't understand this.  Why is a requirement to install GNU binutils
+unreasonable, whereas a requirement to install objconv is not?
 
 -- 
 Robert Millan
