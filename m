@@ -1,53 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZNS7-0005T0-6U
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:39 -0400
+	id 1MZNbp-0003Pu-Ez
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:27:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZNS5-0005Sd-UK
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:37 -0400
+	id 1MZNbo-0003Pp-1z
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:27:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZNS2-0005R7-2W
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:37 -0400
-Received: from [199.232.76.173] (port=44812 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNS1-0005Qx-Kp
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:33 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:58843)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MZNS1-0001i4-5h
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:33 -0400
-Received: by fxm1 with SMTP id 1so1065797fxm.31
-	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 04:17:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=f85qppf4PinPsFM4grzVhPVVJWBvhbI+TSGlyZIRNoQ=;
-	b=CeZkC5X8+kj3jHhPDbipgb0HamRdYocukc3a7PUCfrElh/rDWrJR3Ln9mKzr1+i4hT
-	q9i+59lDFTBGFZNJSCVLQEyBSVKZsoyOuyeKx882i+jdJBPyTsDPv+KPKS1muWVO/rct
-	cuiXBg22+pGnBPWTozs6je/6FWHhQoIToXFNg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=L0OT+pyb9YUZmnl3I+tcZr5w1ZLs1lFh2d9I6ekbTvae+hY4DRb6lIp0PgvWn+7LuI
-	1siGvQ1ySeheF84rCR0iY7sNK4xhG2EInLtNzIvqqwcGh/Auac8F0bT4RbMX7ZYx2tqH
-	gCUYm2Uc/eAVWqzs6hIeB8P314zu7+iS5x8GA=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.54.1 with SMTP id c1mr870545fga.23.1249643850853; Fri, 07 
-	Aug 2009 04:17:30 -0700 (PDT)
-In-Reply-To: <20090807105810.GB6695@thorin>
-References: <20090802232422.GA23320@thorin> <20090804192715.GA14820@thorin>
-	<d7ead6de0908041309v888c2ael39c9e51906a1083@mail.gmail.com>
-	<4A791A24.8050602@t-online.de> <20090807105810.GB6695@thorin>
-Date: Fri, 7 Aug 2009 13:17:30 +0200
-X-Google-Sender-Auth: 454e2960afb6293e
-Message-ID: <a5d587fb0908070417q34d885f2sd47182ea5c782322@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1MZNbj-0003Pd-KB
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:27:39 -0400
+Received: from [199.232.76.173] (port=39697 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNbj-0003Pa-Fc
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:27:35 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:54175 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZNbj-0003cJ-4u
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:27:35 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MZNbh-0004WF-B1
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:27:33 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MZNbg-0001rD-C9
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:27:32 +0200
+Date: Fri, 7 Aug 2009 13:27:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ntldr support
+Message-ID: <20090807112732.GH6695@thorin>
+References: <1248617131.25072.13.camel@fz.local>
+	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
+	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
+	<20090804211955.GA16346@thorin> <1249453109.3549.6.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1249453109.3549.6.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] use UUID to map system devices to grub devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,63 +52,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 11:17:38 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 11:27:40 -0000
 
-2009/8/7 Robert Millan <rmh@aybabtu.com>:
-> On Wed, Aug 05, 2009 at 07:35:32AM +0200, Christian Franke wrote:
->> Vladimir 'phcoder' Serbinenko wrote:
->>> On Tue, Aug 4, 2009 at 9:27 PM, Robert Millan<...> wrote:
->>>
->>>> After thinking a bit about this, I don't think we want this command in
->>>> its current form.
->>>>
->>>> The problem is it is misleading. =C2=A0It leads the user to think it c=
-an load
->>>> ntldr as a standalone file, but in fact it is reading the PBR behind t=
-he
->>>> scenes.
->>>>
->>>>
->>> I don't think it's of any problem since ntldr uses this PBR only as
->>> superblock to identify the partition. As such I would rather consider
->>> this loading as a special case of passing $root, just the form of it
->>> is a bit weird
->>>
->>>
->>
->> Agree.
->>
->> A 'ntldr' or 'chainloader --ntldr' command is not mandatory. But it is
->> 'nice to have' because it allows to boot even if the boot code (6
->> sectors) in the area behind the PBR is not present for whatever reason.
->> See my previsions mail with the test case.
->
-> Ok. =C2=A0Should we settle with 'ntldr' or 'chainloader --ntldr'? =C2=A0I=
-n either case,
-> we should try making them share the code (with ifdef trick if necessary),=
- but
-> I'm not completely sure. =C2=A0Will users be confused if they put ntldr i=
-n an
-> unrelated partition and try to boot their Windows using it? =C2=A0If ntld=
-r may
-> hang or crash because of it, then I would go for 'chainloader --ntldr' an=
-d
-> if it fails with a nice error then 'ntldr'.
->
-> Thoughts?
->
+On Wed, Aug 05, 2009 at 08:18:29AM +0200, Felix Zielcke wrote:
+> Am Dienstag, den 04.08.2009, 23:19 +0200 schrieb Robert Millan:
+> > On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
+> > > 
+> > > If we'd do an arbitrary mapping then `grub-probe -t drive' would show
+> > > the wrong grub device.
+> > > But except from this I think that would be okay.
+> > 
+> > We can never garantee that `grub-probe -t drive' will show the "right" drive,
+> > at least on i386-pc, because we don't know how is BIOS going to order them.
+> 
+> Yes drive not, but the partition.
 
-ntldr is a boot loader like any other and it needs its configuration
-and support files to work. Without them it fails (not sure how) but
-that is not unexpected.
+It's true, but we don't really make the distinction.  UUID search will find
+a filesystem, which is in a partition (usually), and doesn't rely on partitions
+being reliable.
 
-The Microsoft code for loading ntldr is broken wrt disk geometry so
-replacing the MS loader with a grub chainloader option might allow
-booting a disk taken from a system where the BIOS interprets the disk
-geometry differently. This needs some testing, though.
+That's fortunate!  It means we don't have to commit to partition numbers being
+reliable, even if they are right now.
 
-Thanks
+Because of this (unless I missed something), at the end of the day the
+unreliability issue you described doesn't translate into any real problem
+for us.  It just adds more to a problem we already solved.
 
-Michal
+> Unfortunately we don't have UUID support on every filesystem we support
+> like JFS. But I think it's not that commonly used.
+
+Adding UUID support to new filesystems is very easy.  I did the first ones
+with just 5-10 minutes of research and a few lines of coding.
+
+Would you like to do JFS ?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
