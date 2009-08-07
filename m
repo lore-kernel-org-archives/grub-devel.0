@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZQQS-0001vD-0K
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:08 -0400
+	id 1MZS9c-00005w-Bk
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 12:18:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZQQQ-0001tl-V6
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:07 -0400
+	id 1MZS9a-00005d-5q
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:18:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZQQM-0001ic-8A
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:06 -0400
-Received: from [199.232.76.173] (port=51007 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZQQM-0001iZ-4x
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:02 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:60899)
+	id 1MZS9U-0008VH-SX
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:18:49 -0400
+Received: from [199.232.76.173] (port=45399 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZS9U-0008VA-Ig
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:18:44 -0400
+Received: from mailout10.t-online.de ([194.25.134.21]:36051)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MZQQL-0006C4-H2
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:01 -0400
-Received: from [85.180.15.107] (e180015107.adsl.alicedsl.de [85.180.15.107])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MZQQK278s-000b8U; Fri, 07 Aug 2009 16:28:00 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <Christian.Franke@t-online.de>) id 1MZS9U-0001AT-8F
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:18:44 -0400
+Received: from fwd08.aul.t-online.de by mailout10.t-online.de with smtp 
+	id 1MZS9S-0003NR-00; Fri, 07 Aug 2009 18:18:42 +0200
+Received: from [10.3.2.2]
+	(GQJmUkZrwh3fsTyOmLiA+AdbUQFvs7A-BJDff81T3VYVT3wdujR6ITdH8-IE6NDwzt@[217.235.206.84])
+	by fwd08.aul.t-online.de
+	with esmtp id 1MZS9Q-0HTynA0; Fri, 7 Aug 2009 18:18:40 +0200
+Message-ID: <4A7C53EA.1040308@t-online.de>
+Date: Fri, 07 Aug 2009 18:18:50 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090807112732.GH6695@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
-	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
-	<20090804211955.GA16346@thorin> <1249453109.3549.6.camel@fz.local>
-	<20090807112732.GH6695@thorin>
-Content-Type: text/plain
-Date: Fri, 07 Aug 2009 16:29:00 +0200
-Message-Id: <1249655340.3592.12.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.5 
+References: <20090807134614.GA8719@thorin>
+In-Reply-To: <20090807134614.GA8719@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18L+vIEfwDbU65tRzpwDpso/SMVOBs30XQ12qs
-	03lIDB8Wsyw4mT1emXqvKiFYEF+5rhlFSH72T/pm+4mHWAkgKh
-	MFU9Tm+8RTkvcSnmLzeWw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+X-ID: GQJmUkZrwh3fsTyOmLiA+AdbUQFvs7A-BJDff81T3VYVT3wdujR6ITdH8-IE6NDwzt
+X-TOI-MSGID: 5e813012-6bcd-4707-a58e-a7c19563e9cc
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Solving the grub-pe2elf problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,51 +47,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 14:28:07 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 16:18:50 -0000
 
-Am Freitag, den 07.08.2009, 13:27 +0200 schrieb Robert Millan:
-> On Wed, Aug 05, 2009 at 08:18:29AM +0200, Felix Zielcke wrote:
-> > Am Dienstag, den 04.08.2009, 23:19 +0200 schrieb Robert Millan:
-> > > On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
-> > > > 
-> > > > If we'd do an arbitrary mapping then `grub-probe -t drive' would show
-> > > > the wrong grub device.
-> > > > But except from this I think that would be okay.
-> > > 
-> > > We can never garantee that `grub-probe -t drive' will show the "right" drive,
-> > > at least on i386-pc, because we don't know how is BIOS going to order them.
-> > 
-> > Yes drive not, but the partition.
-> 
-> It's true, but we don't really make the distinction.  UUID search will find
-> a filesystem, which is in a partition (usually), and doesn't rely on partitions
-> being reliable.
-> 
-> That's fortunate!  It means we don't have to commit to partition numbers being
-> reliable, even if they are right now.
-> 
-> Because of this (unless I missed something), at the end of the day the
-> unreliability issue you described doesn't translate into any real problem
-> for us.  It just adds more to a problem we already solved.
-> 
-> > Unfortunately we don't have UUID support on every filesystem we support
-> > like JFS. But I think it's not that commonly used.
-> 
-> Adding UUID support to new filesystems is very easy.  I did the first ones
-> with just 5-10 minutes of research and a few lines of coding.
-> 
-> Would you like to do JFS ?
+Robert Millan wrote:
+> I thought of a possible solution to the grub-pe2elf problem.  It seems that
+> it is burdensome to produce ELF binaries on Windows, but building PE binaries
+> or even PE/win32 executables on GNU/Linux is not (thanks to Mingw32 toolchain
+> which is available on most distributions).
+>
+> If building GRUB with "./configure --host=i586-mingw32msvc" works, we could
+> include win32 binaries in the upcoming 1.97 release.  Other GNU projects do
+> this as well.  Then we could drop support for toolchains that lack ELF.
+>
+>   
 
-I did it now for JFS.
+Which binaries would you like to include?
+- kernel.img and modules, and/or
+- the grub-*.exe  files (Note: mingw32 .exe != cygwin .exe).?
 
-I tried it now out with dos_part set to p + 2 with my find_by_uuid patch
-and now I get a `no such partition' error on my dmraid device.
-So we can't use an arbitary mapping in grub_util_biosdisk_get_grub_dev
+The problem with the PE->ELF conversion affects build of the *.mod 
+files, not the build of the *.exe. The linker script is necessary for 
+kernel.img.
+
+
+> Christian and Bean, are you interested in implementing this?
+>
+>   
+
+No.
+
+Then building a Cygwin package would rely on the existence of (tested or 
+untested?) binaries in the a release tarball. Building packages from SVN 
+snapshots would no longer be possible.
+
+I really don't want to spent my open-source-time with such kind of 
+feature removal :-)
 
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Regards,
+Christian Franke
 
 
 
