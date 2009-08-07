@@ -1,49 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZQ5M-0007uO-1s
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 10:06:20 -0400
+	id 1MZQQS-0001vD-0K
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZQ5K-0007uB-9D
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:06:18 -0400
+	id 1MZQQQ-0001tl-V6
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZQ5F-0007to-I3
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:06:17 -0400
-Received: from [199.232.76.173] (port=59671 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZQ5F-0007tl-Er
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:06:13 -0400
-Received: from mail-bw0-f207.google.com ([209.85.218.207]:33286)
+	id 1MZQQM-0001ic-8A
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:06 -0400
+Received: from [199.232.76.173] (port=51007 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZQQM-0001iZ-4x
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:02 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:60899)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MZQ5E-0002gU-V6
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:06:13 -0400
-Received: by bwz3 with SMTP id 3so1475462bwz.2
-	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 07:06:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ZM7biyXCIXwAxt6GmG6VZOAIcuDbRnXtOrjbLljFY7s=;
-	b=lGjgi0XAAkSf36w5rnJPQmDYH9J8lfrq749xYvhU6Be4QGDD/G/fjDOWZV/Mu9ju+n
-	bYEP7G+L+diu5GLcJc1gFxn1edFZTfLkYtCw3bEuU9tKqomRQlxUOlsF2jDr5XiIe0kQ
-	RmwhJxl71ztn48JW/6fiVQYlXVvD/FQeuait8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Fw2JDfCyOhWvUU63YGpXgnJ9QUoCD5iUWgtvs7bNUX7W3kOBBq8rOQ7uOnemoJ/h3D
-	A1UaKBviFDY5WEU27q7xXpfGRt+sl/3JwH5fLu7MEQvZ9EmFd4bTY/EDiaG5wV+QdkEi
-	h0MDsN0uYY4zYQ/2vm232fABnDpcPG1wxaFlQ=
-MIME-Version: 1.0
-Received: by 10.204.70.196 with SMTP id e4mr3252290bkj.65.1249653971878; Fri, 
-	07 Aug 2009 07:06:11 -0700 (PDT)
-In-Reply-To: <d7ead6de0908070701lf0c082w92245d27f49fc256@mail.gmail.com>
-References: <20090807134614.GA8719@thorin>
-	<d7ead6de0908070701lf0c082w92245d27f49fc256@mail.gmail.com>
-Date: Fri, 7 Aug 2009 16:06:11 +0200
-Message-ID: <d7ead6de0908070706k5b594aech51d263164a6e7bc8@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MZQQL-0006C4-H2
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 10:28:01 -0400
+Received: from [85.180.15.107] (e180015107.adsl.alicedsl.de [85.180.15.107])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MZQQK278s-000b8U; Fri, 07 Aug 2009 16:28:00 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Solving the grub-pe2elf problem
+In-Reply-To: <20090807112732.GH6695@thorin>
+References: <1248617131.25072.13.camel@fz.local>
+	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
+	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
+	<20090804211955.GA16346@thorin> <1249453109.3549.6.camel@fz.local>
+	<20090807112732.GH6695@thorin>
+Content-Type: text/plain
+Date: Fri, 07 Aug 2009 16:29:00 +0200
+Message-Id: <1249655340.3592.12.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18L+vIEfwDbU65tRzpwDpso/SMVOBs30XQ12qs
+	03lIDB8Wsyw4mT1emXqvKiFYEF+5rhlFSH72T/pm+4mHWAkgKh
+	MFU9Tm+8RTkvcSnmLzeWw==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] use UUID to map system devices to grub devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,39 +49,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 14:06:18 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 14:28:07 -0000
 
-On Fri, Aug 7, 2009 at 4:01 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Fri, Aug 7, 2009 at 3:46 PM, Robert Millan<rmh@aybabtu.com> wrote:
->>
->> Hi,
->>
->> I thought of a possible solution to the grub-pe2elf problem. =A0It seems=
- that
->> it is burdensome to produce ELF binaries on Windows, but building PE bin=
-aries
->> or even PE/win32 executables on GNU/Linux is not (thanks to Mingw32 tool=
-chain
->> which is available on most distributions).
->>
-If you see pe2elf as being too much of a burden we may switch to
-objconv: http://www.agner.org/optimize/. It's already used in
-conjunction with Apple Mach-O toolchain. It's not a GNU project but is
-licensed under GPL.
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+Am Freitag, den 07.08.2009, 13:27 +0200 schrieb Robert Millan:
+> On Wed, Aug 05, 2009 at 08:18:29AM +0200, Felix Zielcke wrote:
+> > Am Dienstag, den 04.08.2009, 23:19 +0200 schrieb Robert Millan:
+> > > On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
+> > > > 
+> > > > If we'd do an arbitrary mapping then `grub-probe -t drive' would show
+> > > > the wrong grub device.
+> > > > But except from this I think that would be okay.
+> > > 
+> > > We can never garantee that `grub-probe -t drive' will show the "right" drive,
+> > > at least on i386-pc, because we don't know how is BIOS going to order them.
+> > 
+> > Yes drive not, but the partition.
+> 
+> It's true, but we don't really make the distinction.  UUID search will find
+> a filesystem, which is in a partition (usually), and doesn't rely on partitions
+> being reliable.
+> 
+> That's fortunate!  It means we don't have to commit to partition numbers being
+> reliable, even if they are right now.
+> 
+> Because of this (unless I missed something), at the end of the day the
+> unreliability issue you described doesn't translate into any real problem
+> for us.  It just adds more to a problem we already solved.
+> 
+> > Unfortunately we don't have UUID support on every filesystem we support
+> > like JFS. But I think it's not that commonly used.
+> 
+> Adding UUID support to new filesystems is very easy.  I did the first ones
+> with just 5-10 minutes of research and a few lines of coding.
+> 
+> Would you like to do JFS ?
+
+I did it now for JFS.
+
+I tried it now out with dos_part set to p + 2 with my find_by_uuid patch
+and now I get a `no such partition' error on my dmraid device.
+So we can't use an arbitary mapping in grub_util_biosdisk_get_grub_dev
 
 
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
