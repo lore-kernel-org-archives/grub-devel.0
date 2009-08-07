@@ -1,53 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZT26-0002xc-2U
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 13:15:10 -0400
+	id 1MZT5D-0003rf-MT
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 13:18:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZT25-0002xX-9i
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:15:09 -0400
+	id 1MZT5B-0003qv-O8
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:18:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZT20-0002x2-9T
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:15:08 -0400
-Received: from [199.232.76.173] (port=44128 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZT20-0002wy-66
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:15:04 -0400
-Received: from mail-bw0-f207.google.com ([209.85.218.207]:33598)
+	id 1MZT56-0003pG-9r
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:18:20 -0400
+Received: from [199.232.76.173] (port=45498 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZT55-0003pD-03
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:18:15 -0400
+Received: from rv-out-0708.google.com ([209.85.198.241]:11925)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MZT1z-0003Vv-Pp
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:15:03 -0400
-Received: by bwz3 with SMTP id 3so1589757bwz.2
-	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 10:15:02 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MZT54-0004Cl-JY
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:18:14 -0400
+Received: by rv-out-0708.google.com with SMTP id f25so617105rvb.6
+	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 10:18:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=c+Xit4kuhvJ4hdukGmF9PaS5mMaQhphIC4hCKeY7i80=;
-	b=qbhoGIHWkULAazASrYfOX9S464mklZ+XofZM5LbbGVCpa63KST/9lBoAxhm1gSExfo
-	E5rEbgNttvUo3TvlZrFc2FUag1SyeDnGAVESTnzBU3Y6cUhrcq4hbqyGFuVDfu6/47Z4
-	UxW+E+jPRdZVm/BafUE0QZpJrIGW4bJQ921gU=
+	bh=6mFLBPAHkkOFmivMHwaYnl6XnbyYT7X1/eqRt+6B1X4=;
+	b=xtG8Ez79vjgD0FvUxojYycD5YXiiXvKHvvvWL82mnA8efJiv4hNM6ibj6JpEqnOTim
+	KRTKCo3r2UblWMg/3hhLvgFophc9R81LBl1ENVfK1k1EkMC+te/RaiiSSczRxYTptUiw
+	wnirhZdbUn1lQnd7sklOtKbQJyoxuLUSOxHhQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=ph2WTDId0fzIpm8xPJJr+jAxnZ3/P+sTNEQrV7rIFvdRRlTgp8ZotQiHKJWGjpjuCR
-	+MhNTJRY9MxUbq640K81gywRw2U9d2bV8XelE3thK1+msI9cpK65yBEVjr1GiyDZrAl3
-	dhTC8Z2tjeawRmxJJCSuIMEWKUCDpveE8f6Nk=
+	b=H6arYYZs5AXQyGjUetyIgVJoMX/McYKMVPVzfBmJgIEJ9dL13cHG1X3+jly1eZRaz2
+	SZriWYDZZDoV6ZAZPkZ6pWMu/R2V0HG/DDJvoRWK3ZzORftkqXWO/JVuL+TnNA0v0hLD
+	hyJIkgLC5nOIvxOBpONV9z2JSeDoShuufeK88=
 MIME-Version: 1.0
-Received: by 10.204.118.70 with SMTP id u6mr3329904bkq.198.1249665302352; Fri, 
-	07 Aug 2009 10:15:02 -0700 (PDT)
-In-Reply-To: <20090718191622.GL8867@thorin>
-References: <20090716034703.29978.94862.stgit@ct.roinet.com>
-	<20090716034715.29978.53910.stgit@ct.roinet.com>
-	<d7ead6de0907180817m4f36e2c3oafb3f420f5c4f1b8@mail.gmail.com>
-	<20090718182258.GD8867@thorin>
-	<d7ead6de0907181134y7f5041ccgcde897995afe2ab8@mail.gmail.com>
-	<20090718191622.GL8867@thorin>
-Date: Fri, 7 Aug 2009 19:15:02 +0200
-Message-ID: <d7ead6de0908071015o2c6419d6p6929921d4be847c6@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Received: by 10.141.1.7 with SMTP id d7mr496612rvi.221.1249665492343; Fri, 07 
+	Aug 2009 10:18:12 -0700 (PDT)
+In-Reply-To: <ca0f59980908051059n6822eb56j140f14e33a52c445@mail.gmail.com>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<ca0f59980907220634h22e653d1g6dd5cb662aaf0a00@mail.gmail.com>
+	<1248270128.10302.14.camel@accesodirecto.casa>
+	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
+	<ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
+	<ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
+	<ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
+	<ca0f59980907300751g7d9ef6a4lac4533a4c4e380a2@mail.gmail.com>
+	<ca0f59980907311110w418faea8yafbeccca393d0404@mail.gmail.com>
+	<ca0f59980908051059n6822eb56j140f14e33a52c445@mail.gmail.com>
+Date: Sat, 8 Aug 2009 01:18:12 +0800
+Message-ID: <ca0f59980908071018j4e8bbc54w12be5a2b564525e0@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 2/2] RFT: Remove ABS macro from boot/i386/pc/boot.S
+Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,48 +64,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 17:15:09 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 17:18:22 -0000
 
-On Sat, Jul 18, 2009 at 9:16 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sat, Jul 18, 2009 at 08:34:41PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Haiku can be compiled and can use either gcc 4.x or gcc2.95. The main
->> reason for them to keep gcc 2.95 possibility is the binary
->> compatibility with BeOS. As Fran=E7ois Revol explained me on IRC C++ ABI
->> changed from gcc2 to gcc3 and as BeOS and Haiku heavily rely on C++
->> it's impossible to launch BeOS apps under Haiku if it was compiled
->> with gcc4.
->
-> Ok, but this doesn't seem to be related to GRUB, since we don't need to
-> link its utils with any proprietary code. =A0Can't they compile runtime
-> libraries intended for BeOS compatibility using gcc2 and use gcc4 for
-> GRUB (and, well, just about everything else)?
->
-gcc2 even the one updated by haiku has bugs. I don't think we should
-go long way just to support it. Hence I withdraw my request for
-holding this patch back because of it
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hi,
 
+Update:
 
+Support 64-bit mach-o object files, now you can build i386-pc,
+i386-efi and x86_64-efi in OSX.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Use PIC in x86_64-efi. Relocation R_X86_64_32S would cause problem in
+machine with 2G or more memory, the only way to get rid of it is to
+use large memory model, or use PIC. Large model is only available in
+gcc-4.3 or later, and the generated image is quite large as all
+address is 8 bytes long. PIC is always enabled in mingw-w64 and
+apple's gcc, it just need a little work to support PIC in elf
+platform. Now all system uses PIC instead of large memory model.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+As with this version, it's possible to build i386-pc, i386-efi and
+x86_64-efi in Linux/OSX/Windows, using the native build tool, no cross
+compiler. Only gcc and as is needed to generated object file *.o from
+source code, linker (ld) and converter (objcopy, objconv, grub-pe2elf,
+grub-macho2img) are not needed as the conversion is handled by
+grub-mkrawimage and grub-mkmod.
+
+-- 
+Bean
 
 
