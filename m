@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZN9S-0004wi-Ll
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 06:58:22 -0400
+	id 1MZNHs-0002dH-Ji
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:07:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZN9P-0004vb-Lp
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 06:58:19 -0400
+	id 1MZNHq-0002bK-AH
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:07:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZN9K-0004tR-5q
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 06:58:19 -0400
-Received: from [199.232.76.173] (port=38935 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZN9J-0004t6-Ba
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 06:58:13 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:40588 helo=aybabtu.com)
+	id 1MZNHl-0002VV-Aw
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:07:01 -0400
+Received: from [199.232.76.173] (port=51186 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNHl-0002V0-64
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:06:57 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:54229 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZN9I-0006hP-LM
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 06:58:13 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZNHk-0008Pk-FJ
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:06:56 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZN9H-0004IB-54
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:58:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZNHi-0004MO-Ut
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:06:55 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZN9G-0001mm-Fe
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 12:58:10 +0200
-Date: Fri, 7 Aug 2009 12:58:10 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZNHi-0001o3-9R
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:06:54 +0200
+Date: Fri, 7 Aug 2009 13:06:54 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090807105810.GB6695@thorin>
-References: <20090802232422.GA23320@thorin> <20090804192715.GA14820@thorin>
-	<d7ead6de0908041309v888c2ael39c9e51906a1083@mail.gmail.com>
-	<4A791A24.8050602@t-online.de>
+Message-ID: <20090807110654.GC6695@thorin>
+References: <d7ead6de0908030506w147fc337y9352cb57cea301d2@mail.gmail.com>
+	<20090804205256.GE15811@thorin>
+	<d7ead6de0908050318le467485q8ae1aa87b97224a5@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <4A791A24.8050602@t-online.de>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908050318le467485q8ae1aa87b97224a5@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] ntldr support
+Subject: Re: [PATCH 1/2] Relocator framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,42 +52,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 10:58:20 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 11:07:02 -0000
 
-On Wed, Aug 05, 2009 at 07:35:32AM +0200, Christian Franke wrote:
-> Vladimir 'phcoder' Serbinenko wrote:
->> On Tue, Aug 4, 2009 at 9:27 PM, Robert Millan<...> wrote:
->>   
->>> After thinking a bit about this, I don't think we want this command in
->>> its current form.
->>>
->>> The problem is it is misleading.  It leads the user to think it can load
->>> ntldr as a standalone file, but in fact it is reading the PBR behind the
->>> scenes.
->>>
->>>     
->> I don't think it's of any problem since ntldr uses this PBR only as
->> superblock to identify the partition. As such I would rather consider
->> this loading as a special case of passing $root, just the form of it
->> is a bit weird
->>
->>   
->
-> Agree.
->
-> A 'ntldr' or 'chainloader --ntldr' command is not mandatory. But it is  
-> 'nice to have' because it allows to boot even if the boot code (6  
-> sectors) in the area behind the PBR is not present for whatever reason.  
-> See my previsions mail with the test case.
+On Wed, Aug 05, 2009 at 12:18:17PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >> +#ifdef __x86_64__
+> >> +extern grub_uint64_t grub_relocator32_backward_src;
+> >> +#else
+> >> +extern grub_uint32_t grub_relocator32_backward_src;
+> >> +#endif
+> >
+> > You could make this a pointer, or grub_uintptr_t
+> > (the latter we don't yet have, it seems like a good excuse to
+> > add it if a pointer is not suitable :-)).
+> grub_addr_t would actually do the job.
 
-Ok.  Should we settle with 'ntldr' or 'chainloader --ntldr'?  In either case,
-we should try making them share the code (with ifdef trick if necessary), but
-I'm not completely sure.  Will users be confused if they put ntldr in an
-unrelated partition and try to boot their Windows using it?  If ntldr may
-hang or crash because of it, then I would go for 'chainloader --ntldr' and
-if it fails with a nice error then 'ntldr'.
+Ah yes, of course.
 
-Thoughts?
+> > Are you sure moving to movsl is a good idea?  Maybe the payload size is not
+> > 4-aligned.
+> >
+> On AFAIK x86 movsl works on unaligned addresses too. I'll recheck
+
+But maybe there's some corner case in which we would overwrite something if
+we copy 3 bytes more than necessary?  I didn't check if this would be possible.
+
+> >> +#ifdef APPLE_CC
+> >> +     add $(cont0 - base), %eax
+> >> +#else
+> >> +     add $(cont0 - base), %rax
+> >> +#endif
+> >
+> > What's the issue at hand?  Apple assembler [1] can't add an inmediate to
+> > %rax ?
+> >
+> Apple linker can't handle 64-bit differences
+
+This seems like a bug.  Can GNU binutils be used on MacOS to resolve this?
+
+If it's workable, I'd rather make binutils a build requirement than adding
+more of this (the other APPLE_CC ifdefs will probably need some review too,
+but there's no hurry about that).
 
 -- 
 Robert Millan
