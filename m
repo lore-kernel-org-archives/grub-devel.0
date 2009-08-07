@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZOX5-0001Ay-52
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 08:26:51 -0400
+	id 1MZP0E-0003qn-C0
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 08:56:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZOX3-00019A-F9
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:26:49 -0400
+	id 1MZP0C-0003p6-EY
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:56:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZOWz-000166-QS
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:26:49 -0400
-Received: from [199.232.76.173] (port=49283 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZOWz-00015l-FS
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:26:45 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:40179 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZOWy-0005yr-OM
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:26:45 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZO2t-0004qA-KD
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:55:39 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZO2s-0001xI-UE
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:55:38 +0200
-Date: Fri, 7 Aug 2009 13:55:38 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090807115538.GA7428@thorin>
-References: <20090804184225.GA14386@thorin> <20090804191351.GA14651@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090804191351.GA14651@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] fix FreeBSD.vfs.root.mountfrom
+	id 1MZP07-0003ju-66
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:56:55 -0400
+Received: from [199.232.76.173] (port=40439 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZP06-0003jK-7k
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:56:50 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:53746)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MZP05-0006v8-I4
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 08:56:49 -0400
+Received: from [85.180.15.107] (e180015107.adsl.alicedsl.de [85.180.15.107])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1MZP041SkC-000XTe; Fri, 07 Aug 2009 14:56:48 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1249646572.3592.10.camel@fz.local>
+References: <1249551551.3663.7.camel@fz.local>
+	<20090807113928.GM6695@thorin>  <1249646572.3592.10.camel@fz.local>
+Content-Type: text/plain
+Date: Fri, 07 Aug 2009 14:57:47 +0200
+Message-Id: <1249649867.3592.11.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18JigEiRCn4Pz427uXzsZACKuP1vC8CZ5rWL+9
+	fxJKplx2ZuboSo0jvP7swg5DC4ng5fnd2yIvXumoyuwnpNsm4V
+	IUk9tglNN6FXKUuyFJqjBXRuC+mw2bs
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] move functionality of font_path() directly to
+ util/grub-mkconfig.in and prefer unicode.pf2 over ascii.pf2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,71 +47,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 12:26:50 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 12:56:56 -0000
 
-
-Committed.
-
-On Tue, Aug 04, 2009 at 09:13:51PM +0200, Robert Millan wrote:
-> On Tue, Aug 04, 2009 at 08:42:25PM +0200, Robert Millan wrote:
+Am Freitag, den 07.08.2009, 14:02 +0200 schrieb Felix Zielcke:
+> Am Freitag, den 07.08.2009, 13:39 +0200 schrieb Robert Millan:
+> > On Thu, Aug 06, 2009 at 11:39:11AM +0200, Felix Zielcke wrote:
+> > > +    for dir in ${pkgdatadir} /boot/grub /usr/share/grub ; do
+> > > +      for basename in unicode unifont ascii; do
+> > > +	path="${dir}/${basename}.pf2"
+> > > +        if is_path_readable_by_grub ${path} > /dev/null ; then
+> > > +	  GRUB_FONT_PATH=${path}
+> > > +	else
+> > > +	  continue
+> > > +	fi
+> > > +	if [ "${basename}" = "ascii"] ; then
+> > > +	  # make sure all our children behave in conformance with ascii..
+> > > +	  export LANG=C
+> > > +	fi
+> > > +	break 2
+> > > +      done
+> > > +    done
+> > > +      if [ -z "${GRUB_FONT_PATH}" ] ; then
+> > > +        # fallback to the native terminal for this platform
+> > > +        unset GRUB_TERMINAL_OUTPUT
+> > > +      fi
+> > >      fi
+> > >    ;;
+> > > -esac
+> > > -
+> > > -# does our terminal support utf-8 ?
+> > > -case ${GRUB_TERMINAL_OUTPUT} in
+> > > -  gfxterm) ;;
+> > >    *)
+> > >      # make sure all our children behave in conformance with ascii..
+> > >      export LANG=C
+> > > -  ;;
+> > >  esac
 > > 
-> > FreeBSD.vfs.root.mountfrom expects an absolute path, not just device name.
-> 
-> Actually, both work, but the former is what their loader uses, and it's
-> simpler for us to handle, so let's juse use that.
-> 
-> Also, the default setting on FreeBSD is to mount / as writable, for which
-> we need vfs.root.mountfrom.options=rw.
-> 
-> See new patch.
-> 
-> -- 
-> Robert Millan
-> 
->   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->   how) you may access your data; but nobody's threatening your freedom: we
->   still allow you to remove your data and not access it at all."
+> > It seems that "export LANG=C" is issued twice?
+> > 
+> Once if gfxterm gets used and once like before for all other output
+> terminals.
 
-> 2009-08-04  Robert Millan  <rmh.grub@aybabtu.com>
-> 
-> 	* util/grub.d/10_freebsd.in: Use an absolute device path for
-> 	`vfs.root.mountfrom'.  Set `vfs.root.mountfrom.options=rw'.
-> 
-> Index: util/grub.d/10_freebsd.in
-> ===================================================================
-> --- util/grub.d/10_freebsd.in	(revision 2466)
-> +++ util/grub.d/10_freebsd.in	(working copy)
-> @@ -50,8 +50,6 @@ if [ "x$kfreebsd" != "x" ] ; then
->      devices_rel_dirname=`make_system_path_relative_to_its_root $devices_dirname`
->    fi
->  
-> -  root_device=`basename ${GRUB_DEVICE}`
-> -
->    # For "ufs" it's the same.  Do we care about the others?
->    kfreebsd_fs=${GRUB_FS}
->  
-> @@ -69,7 +67,8 @@ EOF
->  EOF
->    fi
->    cat << EOF
-> -	set FreeBSD.vfs.root.mountfrom=${kfreebsd_fs}:${root_device}
-> +	set FreeBSD.vfs.root.mountfrom=${kfreebsd_fs}:${GRUB_DEVICE}
-> +	set FreeBSD.vfs.root.mountfrom.options=rw
->  }
->  EOF
->  fi
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+I commited it now with an ack from Robert on IRC.
 
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
