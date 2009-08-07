@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZNem-0005Tl-SX
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:30:44 -0400
+	id 1MZNj9-0007A4-Pe
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:35:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZNel-0005Sb-HL
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:30:43 -0400
+	id 1MZNj6-00078U-2E
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:35:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZNeg-0005Qj-Ej
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:30:42 -0400
-Received: from [199.232.76.173] (port=39762 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNeg-0005Qc-AO
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:30:38 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45682 helo=aybabtu.com)
+	id 1MZNj0-00076O-11
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:35:10 -0400
+Received: from [199.232.76.173] (port=40826 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNiz-00076E-AZ
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:35:05 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41236 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZNef-00047A-TX
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:30:38 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZNiy-0004uY-P1
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:35:04 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZNee-0004Xg-3Z
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:30:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZNit-0004Zv-Pm
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:35:00 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZNed-0001rg-Dy
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:30:35 +0200
-Date: Fri, 7 Aug 2009 13:30:35 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MZNit-0001sP-44
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:59 +0200
+Date: Fri, 7 Aug 2009 13:34:59 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090807113035.GI6695@thorin>
-References: <alpine.GSO.2.00.0908050132160.887115@oretfbsg.Jrfg.Fha.PBZ>
+Message-ID: <20090807113459.GJ6695@thorin>
+References: <871vnqh0r4.fsf@xs4all.nl> <20090805140211.GA6358@thorin>
+	<20090805220840.GA18732@pina.cat> <20090805230946.GA19565@pina.cat>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <alpine.GSO.2.00.0908050132160.887115@oretfbsg.Jrfg.Fha.PBZ>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20090805230946.GA19565@pina.cat>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: i386/pc/grub-setup.c question
+Subject: Re: New maintainers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,17 +51,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 11:30:44 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 11:35:13 -0000
 
-On Wed, Aug 05, 2009 at 01:41:10AM -0700, Seth Goldberg wrote:
->   Has the blocklist (--force) code path been tested?
+On Thu, Aug 06, 2009 at 12:09:46AM +0100, Carles Pina i Estany wrote:
+> 
+> Hi,
+> 
+> Ops, of course this had to be private. I'm going to translate.
 
-We don't test it much.  If you test it and find problems, feedback is welcome
-of course (I think Felix already addressed your concern), but we recommend
-that you avoid reliing on it.
+:-)
 
-There are other sort of problems you may find with blocklists that we can't
-really provide a solution for.
+> > felicitats Robert!
+> 
+> congrats Robert!
+
+Gràcies / Thanks ;-)
+
+> > Aviat tornaré a posar-me amb el tema del gettext, segurament a partir
+> > de finals de la setmana vinent
+> 
+> Soon I will catch again the gettext topic, probably after end of next
+> week
+> 
+> I add now:
+> Hopefully this third attempt will succeed. Some weeks ago I started but
+> then phcoder went to holidays and after that I have been extra-busy :-(
+
+Great!  I look forward to it.
 
 -- 
 Robert Millan
