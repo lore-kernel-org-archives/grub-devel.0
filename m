@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZTFJ-00083V-Lb
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:49 -0400
+	id 1MZTKe-0003cx-Tp
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZTFH-00081T-Eb
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:47 -0400
+	id 1MZTKa-0003cp-OH
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZTFC-00080o-VL
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:47 -0400
-Received: from [199.232.76.173] (port=46865 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZTFC-00080j-NR
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:42 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:13436)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZTFB-0000Jd-VW
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:42 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MZTFA-0004Lr-ME
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:28:40 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZTF3-0006BQ-8p
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 19:28:33 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZTF2-0003WT-JS
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 19:28:32 +0200
-Date: Fri, 7 Aug 2009 19:28:32 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090807172832.GA13442@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Greylist: delayed 19973 seconds by postgrey-1.27 at nadesico;
-	Fri, 07 Aug 2009 13:28:34 EDT
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: GRUB manual
+	id 1MZTKW-0003cP-8s
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:16 -0400
+Received: from [199.232.76.173] (port=39278 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZTKW-0003cM-2L
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:12 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:58119)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MZTKV-0001tI-C8
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:34:11 -0400
+Received: from [85.180.5.243] (e180005243.adsl.alicedsl.de [85.180.5.243])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MKt2u-1MZTKT3bos-000cEM; Fri, 07 Aug 2009 19:34:10 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090807224732.067f794d@shiva.selfip.org>
+References: <20090807224732.067f794d@shiva.selfip.org>
+Content-Type: text/plain
+Date: Fri, 07 Aug 2009 19:35:09 +0200
+Message-Id: <1249666509.3626.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.5 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/BXK+bc6aLvSWSplskstOim4CwKomTwTExxW0
+	VvsT2BOnicSEGO0p2g0Uh2WNhlvPtmySLh+M2uMwhhEOHoLVyK
+	IKjEbOZqEqHMQ0PrDqx6Iz9XBC4JhTp
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: How to call dban fron grub ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,39 +45,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 17:28:47 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 17:34:17 -0000
 
+Am Freitag, den 07.08.2009, 22:47 +0530 schrieb J. Bakshi:
+> Hello developers,
+> 
+> I think ( please correct me if I am wrong ) I need not say more about dban (Darik's Boot And Nuke); a HDD data eraser.
+> dban is shipped with syslinux to fit into both Cd and USB stick. What I am trying to achieve is to call dban by grub2.
+> As per the syslinux.cfg; calling dban with shell is done by
+> 
+> `````` syslinux.cfg ````````
+> 
+> LABEL  shell
+> KERNEL kernel.bzi
+> APPEND initrd=initrd.gz root=/dev/ram0 init=/rc nuke="exec ash"
+> `````````````````
+> 
+> dban comes as floppy image as dban_1_0_7_i386.ima which has the kernel and initrd image ( I have also confirmed by mount it through loopback device and get the same ). To call it from grub with loopback I have done as below [ Note: I have put dban_1_0_7_i386.ima in reiserfs partition (hd0,2) ]
+> 
+> ``````````
+> menuentry "dban"
+> {
+> loopback loop (hd0,2)/dban_1_0_7_i386.ima
+> linux (loop)/kernel.bzi nuke="exec ash"
+> initrd (loop)/initrd.gz
+> }
+> ````````````
+> 
+> Grub calls dban successfully but immediately computer restarts. It happens again and again whenever I call dban. Also checked by
+> 
+> linux (loop)/kernel.bzi root=/dev/ram0 init=(loop)/dban_1_0_7_i386.ima/rc nuke="exec ash" 
+> 
+> but no luck. 
+> 
+> Does anyone of you have the luck to call dban from grub2 ?
+> 
+> 
 
-Hi,
-
-I've just reviewed the WIP manual in docs/grub.texi, and removed a lot of
-information that is specific to GRUB Legacy (sometimes entire sections).
-
-The remaining text was still written with GRUB Legacy in mind, and is
-certainly full of inaccuracies related to that.  If you spot one of those,
-there's no need to send a patch for review, please shot on sight (but
-please make sure you write accurate ChangeLog entries and update
-copyright year).
-
-The manual is still not ready for prime use, as some key sections are
-missing.  If someone's interested in adding them, I recommend that the
-GRUB Legacy manual is checked, as it will surely contain a lot of
-reusable text.
-
-If you wish to document new things, please feel free to propose changes,
-or to include documentation blurbs in patches that add new functionality
-to GRUB.
-
-Also, perhaps it'd be a good idea to build/install the manual in our build
-system, with a disclaimer indicating it's not complete or so.  This would
-help us gather attention to it and maybe some help, but it can also be
-too confusing for users.  Thoughts?
+Try with the old linux loader with linux16 and initrd16
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
