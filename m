@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZNPI-0004lh-8O
-	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:14:44 -0400
+	id 1MZNRf-0005KO-7v
+	for mharc-grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZNPG-0004lI-Rb
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:14:42 -0400
+	id 1MZNRd-0005Jv-4s
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZNPB-0004i1-TQ
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:14:42 -0400
-Received: from [199.232.76.173] (port=43303 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNPB-0004hY-6h
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:14:37 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55635 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MZNPA-0001A1-Ka
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:14:36 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZNP5-0004QB-Tl
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:14:32 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MZNP5-0001ph-80
-	for grub-devel@gnu.org; Fri, 07 Aug 2009 13:14:31 +0200
-Date: Fri, 7 Aug 2009 13:14:31 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MZNRX-0005I6-Ar
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:07 -0400
+Received: from [199.232.76.173] (port=44792 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZNRW-0005Hu-Jj
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:02 -0400
+Received: from smtp-vbr12.xs4all.nl ([194.109.24.32]:3999)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1MZNRW-0001bm-6J
+	for grub-devel@gnu.org; Fri, 07 Aug 2009 07:17:02 -0400
+Received: from marco (249-174.surfsnel.dsl.internl.net [145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id n77BGwuq068304
+	for <grub-devel@gnu.org>; Fri, 7 Aug 2009 13:16:59 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090807111431.GE6695@thorin>
-References: <4A78C925.3010506@sun.com>
+References: <d7ead6de0908030506w147fc337y9352cb57cea301d2@mail.gmail.com>
+	<20090804205256.GE15811@thorin>
+	<d7ead6de0908050318le467485q8ae1aa87b97224a5@mail.gmail.com>
+	<20090807110654.GC6695@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 07 Aug 2009 13:16:58 +0200
+In-Reply-To: <20090807110654.GC6695@thorin> (Robert Millan's message of "Fri, 
+	7 Aug 2009 13:06:54 +0200")
+Message-ID: <87bpmrj2l1.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4A78C925.3010506@sun.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: VBE info request bit per Multiboot Specification 1
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH 1/2] Relocator framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,54 +47,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Aug 2009 11:14:43 -0000
+X-List-Received-Date: Fri, 07 Aug 2009 11:17:09 -0000
 
-On Tue, Aug 04, 2009 at 04:49:57PM -0700, Jan Setje-Eilers wrote:
->  <re-send after fixing subscription>
+Robert Millan <rmh@aybabtu.com> writes:
+
+[...]
+
+>> Apple linker can't handle 64-bit differences
 >
->> On Tue, Aug 04, 2009 at 01:37:19PM -0400, Francis Shim wrote:
->>> Hi,
->>>
->>> In the Multiboot specifications (version 1), there is a flag that
->>> the OS Image can set to request that the boot loader provide VBE
->>> information to the OS kernel upon boot up via the Multiboot
->>> Information structure. Legacy GRUB (GRUB1) deos not support this
->>> feature without a patch that is circulating around in OS
->>> development websites;
->>
->> Hi,
->>
->> It's not implemented.  But since you mention that a patched GRUB  
->> Legacy supports it, I assume there are a number of OSes that
->> implement it.
+> This seems like a bug.  Can GNU binutils be used on MacOS to resolve this?
 >
->  FWIW, we've got a prototype VESA console for Solaris that uses that
-> structure to avoid additional mode switches. In fact, was just looking
-> into what this looked like in GRUB 2 when someone pointed this thread
-> out to me.
->
->  If the structure is built up compatibly, things should just work.
+> If it's workable, I'd rather make binutils a build requirement than adding
+> more of this (the other APPLE_CC ifdefs will probably need some review too,
+> but there's no hurry about that).
 
-That's very nice.  I assume it follows the Multiboot spec?  (in theory,
-that should suffice, but that's just theory ;-)).
+Agreed.  GRUB is a GNU project and we can depend on GNU programs.
+Especially since we use some GNU extensions.
 
->> Can you provide us with a test case?  This would make an
->> implementation of the GRUB side much easier.
->>
->> Btw, would you like to work on this?  It's not difficult, as we
->> already support something analogous in the Linux loader.
->
->  Unless there's another preferred interface (or someone beats us to it).
-> we'll likely end up filling in. Considering the VBE code that's already
-> there this is fairly trivial.
+--
+Marco
 
-Very well!
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
