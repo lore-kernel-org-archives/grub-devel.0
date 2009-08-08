@@ -1,43 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZeEI-0005PT-9Y
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 01:12:30 -0400
+	id 1MZeab-0004D7-Df
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZeEG-0005Oz-9O
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:12:28 -0400
+	id 1MZeaY-0004Cz-WF
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZeEB-0005O0-FV
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:12:27 -0400
-Received: from [199.232.76.173] (port=35324 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZeEB-0005Nv-5K
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:12:23 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:54702)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MZeEA-0004ob-Le
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:12:23 -0400
+	id 1MZeaT-00047r-AQ
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:29 -0400
+Received: from [199.232.76.173] (port=32846 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZeaT-00047f-6K
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:25 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:55374)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MZeaS-0000n3-0J
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:24 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MZeaQ-00077K-Iu
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 01:35:22 -0400
 Received: from [85.180.53.154] (e180053154.adsl.alicedsl.de [85.180.53.154])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MZeE82imG-000o4Y; Sat, 08 Aug 2009 07:12:21 +0200
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1MZeaO0v7s-000pGM; Sat, 08 Aug 2009 07:35:20 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090807192212.GB14498@thorin>
-References: <1248617131.25072.13.camel@fz.local>
-	<20090728181234.GI32726@thorin> <1248857003.3729.0.camel@fz.local>
-	<20090731160546.GF14675@thorin> <1249057611.3635.11.camel@fz.local>
-	<20090804211955.GA16346@thorin> <1249453109.3549.6.camel@fz.local>
-	<20090807112732.GH6695@thorin> <1249655340.3592.12.camel@fz.local>
-	<20090807192212.GB14498@thorin>
-Content-Type: text/plain
-Date: Sat, 08 Aug 2009 07:13:20 +0200
-Message-Id: <1249708400.3537.0.camel@fz.local>
+In-Reply-To: <1249708335.28996.21.camel@mj>
+References: <1249551551.3663.7.camel@fz.local>
+	<20090807113928.GM6695@thorin>  <1249646572.3592.10.camel@fz.local>
+	<1249649867.3592.11.camel@fz.local>  <1249708335.28996.21.camel@mj>
+Content-Type: multipart/mixed; boundary="=-3BZ9kW5mvB4EehBw/oOe"
+Date: Sat, 08 Aug 2009 07:36:20 +0200
+Message-Id: <1249709780.3537.14.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.27.5 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/QAumHGOl4hNhYM8NKpN12gMGg9umIetFWwk7
-	+Tm9j9zDvknLRWpIQ7FQAP5PDX8PIU4sBpiVna9DZbmm7RnFHk
-	qHxVtdLAa+XJaoZWcFCy6iGvS8cgOyT
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+X-Provags-ID: V01U2FsdGVkX1+W+cZBRWPxIXl0xFCRMcE6wx0MMF4xeT4FLEo
+	sSngOpc4YVAc3LJ5BeqZUK5Z4oQIhE94OTAQhVB6elYHhV0BZV
+	7hatCcdiWV6JPeP3h/bjg==
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] use UUID to map system devices to grub devices
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] move functionality of font_path() directly to
+ util/grub-mkconfig.in and prefer unicode.pf2 over ascii.pf2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,60 +53,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 05:12:28 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 05:35:31 -0000
 
-Am Freitag, den 07.08.2009, 21:22 +0200 schrieb Robert Millan:
-> On Fri, Aug 07, 2009 at 04:29:00PM +0200, Felix Zielcke wrote:
-> > Am Freitag, den 07.08.2009, 13:27 +0200 schrieb Robert Millan:
-> > > On Wed, Aug 05, 2009 at 08:18:29AM +0200, Felix Zielcke wrote:
-> > > > Am Dienstag, den 04.08.2009, 23:19 +0200 schrieb Robert Millan:
-> > > > > On Fri, Jul 31, 2009 at 06:26:51PM +0200, Felix Zielcke wrote:
-> > > > > > 
-> > > > > > If we'd do an arbitrary mapping then `grub-probe -t drive' would show
-> > > > > > the wrong grub device.
-> > > > > > But except from this I think that would be okay.
-> > > > > 
-> > > > > We can never garantee that `grub-probe -t drive' will show the "right" drive,
-> > > > > at least on i386-pc, because we don't know how is BIOS going to order them.
-> > > > 
-> > > > Yes drive not, but the partition.
-> > > 
-> > > It's true, but we don't really make the distinction.  UUID search will find
-> > > a filesystem, which is in a partition (usually), and doesn't rely on partitions
-> > > being reliable.
-> > > 
-> > > That's fortunate!  It means we don't have to commit to partition numbers being
-> > > reliable, even if they are right now.
-> > > 
-> > > Because of this (unless I missed something), at the end of the day the
-> > > unreliability issue you described doesn't translate into any real problem
-> > > for us.  It just adds more to a problem we already solved.
-> > > 
-> > > > Unfortunately we don't have UUID support on every filesystem we support
-> > > > like JFS. But I think it's not that commonly used.
-> > > 
-> > > Adding UUID support to new filesystems is very easy.  I did the first ones
-> > > with just 5-10 minutes of research and a few lines of coding.
-> > > 
-> > > Would you like to do JFS ?
-> > 
-> > I did it now for JFS.
-> > 
-> > I tried it now out with dos_part set to p + 2 with my find_by_uuid patch
-> > and now I get a `no such partition' error on my dmraid device.
-> > So we can't use an arbitary mapping in grub_util_biosdisk_get_grub_dev
+
+--=-3BZ9kW5mvB4EehBw/oOe
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+Am Samstag, den 08.08.2009, 01:12 -0400 schrieb Pavel Roskin:
+> On Fri, 2009-08-07 at 14:57 +0200, Felix Zielcke wrote:
 > 
-> Why not?
+> > I commited it now with an ack from Robert on IRC.
+> 
+> Sorry, I'm commenting after it has been committed.  Anyway, please note
+> that having an approval doesn't absolve you from testing the code on
+> your own.  Reviews are not testing.  There was a warning introduced by
+> your change, and there was a syntax error after "ascii".  Also, the
+> formatting of the moved code should have been changed to use the same
+> indentation as the target file.  I have fixed all that.
 
-well then we would need to change the partition table parsing code to
-use the same arbitary mapping for GRUB_UTIL && LINUX then
-grub_util_biosdisk_get_grub_dev and I think that's not really a proper
-solution.
+Sorry.
+
+> Could you please explain what I should do to keep using ascii.pf2?  I
+> checked the script, but don't see any variable controlling that.  "make
+> install" would install both unicode.pf2 and ascii.pf2, so unicode.pf2
+> would always be preferred.
+
+With the old code ascii.pf2 would be always preferred.
+There wasn't either a way to specify it.
+
+> If changing the default, it's a good style to provide an easy way for
+> users to keep the old setting, and I just don't see it, short or
+> removing /usr/src/unifont.bdf and /usr/local/share/grub/unicode.pf2 so
+> that they are never reinstalled or detected by GRUB.
+
+Here's now a patch which allows users to specifiy the used font with
+GRUB_FONT=ascii
 
 
 -- 
 Felix Zielcke
 Proud Debian Maintainer
+
+--=-3BZ9kW5mvB4EehBw/oOe
+Content-Disposition: attachment; filename="font.diff.2"
+Content-Type: text/plain; name="font.diff.2"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+2009-08-08  Felix Zielcke  <fzielcke@z-51.de>
+
+	* util/grub-mkconfig.in: Allow the user to specify the used font
+	with GRUB_FONT.
+
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 7756b49..55135f8 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -155,6 +155,19 @@ esac
+ case ${GRUB_TERMINAL_OUTPUT} in
+   gfxterm)
+     for dir in ${pkgdatadir} /boot/grub /usr/share/grub ; do
++      if [ -n "$GRUB_FONT" ] ; then
++        path="${dir}/${GRUB_FONT}.pf2"
++        if is_path_readable_by_grub ${path} > /dev/null ; then
++          GRUB_FONT_PATH=${path}
++	  if [ "${GRUB_FONT}" = "ascii" ]
++	    export LANG=C
++	  fi
++	break
++	else
++	  echo "No such font ${GRUB_FONT}.pf2" >&2
++	  exit 1
++	fi
++      else
+       for basename in unicode unifont ascii; do
+ 	path="${dir}/${basename}.pf2"
+         if is_path_readable_by_grub ${path} > /dev/null ; then
+@@ -168,6 +181,7 @@ case ${GRUB_TERMINAL_OUTPUT} in
+ 	fi
+ 	break 2
+       done
++    fi
+     done
+     if [ -z "${GRUB_FONT_PATH}" ] ; then
+       # fallback to the native terminal for this platform
+
+--=-3BZ9kW5mvB4EehBw/oOe--
 
 
 
