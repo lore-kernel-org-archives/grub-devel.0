@@ -1,61 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZfTj-0004zb-Qm
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:31 -0400
+	id 1MZfWl-0005p5-8B
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZfTh-0004zW-Ph
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:29 -0400
+	id 1MZfWk-0005p0-Of
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZfTc-0004zF-J8
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:28 -0400
-Received: from [199.232.76.173] (port=36219 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZfTc-0004zC-C9
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:24 -0400
-Received: from mail-pz0-f197.google.com ([209.85.222.197]:63900)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1MZfTb-0007jJ-HK
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:24 -0400
-Received: by pzk35 with SMTP id 35so2047639pzk.24
-	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 23:32:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:cc:subject
-	:message-id:in-reply-to:references:x-mailer:mime-version
-	:content-type:content-transfer-encoding;
-	bh=5gdhy8wDGAj1lad4m9GZPzFkNZ1CNwybp2rbaOBWNY8=;
-	b=rdpHfYU2qxynMGvQipAsKLNtwdj/Kob0/GYiv8KekVl+m3NeTgSp47bhStrrPNBIgz
-	9jSkRJj+N5n47O1r7YNHuN5SV3e6lpuQz2nP+nvZZKUU7KUhKDfYiAQPV9aR3oexszlE
-	klvKTyc4NtT3bQWk7u4gbznvzvS7P3BEhhXwY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	b=F7a97o4kQJrme7O+717BxMNI00CA/TxUN6ifhemM9GM5e2CUVAPFsF63xQ6sZzcHx/
-	VeAvZIRaY7GqiT4CMHIxaFS/mVFbmSJUtnE8QslovCjlN0kpHhu2sbyV4uNiKH+ad3Uo
-	7ptVKt1sZQ7MzaTs9SrtlZy+Y3fnGwlc3oCbU=
-Received: by 10.115.107.6 with SMTP id j6mr2905842wam.104.1249713141193;
-	Fri, 07 Aug 2009 23:32:21 -0700 (PDT)
-Received: from shiva.selfip.org ([115.187.41.167])
-	by mx.google.com with ESMTPS id d20sm3024635waa.12.2009.08.07.23.32.18
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 07 Aug 2009 23:32:20 -0700 (PDT)
-Date: Sat, 8 Aug 2009 11:57:06 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
+	id 1MZfWf-0005ol-Dh
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:37 -0400
+Received: from [199.232.76.173] (port=36262 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZfWf-0005oi-6U
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:33 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:3594)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MZfWe-0008AG-OI
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:33 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 08 Aug 2009 02:35:30 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id CE4B234C6D
+	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 02:48:29 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090808115706.4abe8c49@shiva.selfip.org>
-In-Reply-To: <48f46e890908072025q53c652b1w649b96c6874fa1f4@mail.gmail.com>
-References: <5277f7fa0908060142s7fc9fe7dmeff0307f18a6e26e@mail.gmail.com>
-	<d7ead6de0908060219x306b85e2neb0503e97d46bda2@mail.gmail.com>
-	<5277f7fa0908060313n3add3d9x367f8ec814083157@mail.gmail.com>
-	<d7ead6de0908060346v655d7b65jb2aa87c5bc6ac5d6@mail.gmail.com>
-	<5277f7fa0908060448u5d3fdc6dq5f3741cdb365c3db@mail.gmail.com>
-	<20090807113750.GL6695@thorin>
-	<5277f7fa0908070457p4e417eb4ga09987f10f93f1cf@mail.gmail.com>
-	<48f46e890908072025q53c652b1w649b96c6874fa1f4@mail.gmail.com>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.16.1; i486-pc-linux-gnu)
+In-Reply-To: <1249711483.3537.16.camel@fz.local>
+References: <1249551551.3663.7.camel@fz.local>
+	<20090807113928.GM6695@thorin>  <1249646572.3592.10.camel@fz.local>
+	<1249649867.3592.11.camel@fz.local>  <1249708335.28996.21.camel@mj>
+	<1249709780.3537.14.camel@fz.local>  <1249710565.28996.43.camel@mj>
+	<1249711483.3537.16.camel@fz.local>
+Content-Type: text/plain
+Date: Sat, 08 Aug 2009 02:35:27 -0400
+Message-Id: <1249713327.32418.0.camel@mj>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: pxwpxw8@gmail.com
-Subject: Re: booting iso image having syslinux
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] move functionality of font_path() directly to
+ util/grub-mkconfig.in and prefer unicode.pf2 over ascii.pf2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -68,35 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 06:32:30 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 06:35:38 -0000
 
-On Sat, 8 Aug 2009 13:25:34 +1000
-Peter Cros <pxwpxw8@gmail.com> wrote:
+On Sat, 2009-08-08 at 08:04 +0200, Felix Zielcke wrote:
 
-> Some comments about live iso booting and grub2 loopback -
+> > I think it would be more natural to let the user specify the full path
+> > to the file.  Setting LANG=C seems unneeded in this case.  After all,
+> > it's the user's choice, and we cannot examine the font file to check
+> > which characters it has.
 > 
-> After grub boots the live iso kernel and initrd, they need  to loop
-> mount the iso again to access the live files. Otherwise the initrd
-> would need rebuild, or some way found to pass the loop mount from
-> grub.
-> 
-> I have been trying some available live iso's (there are others out
-> there). I am using grub.efi, not using syslinux..
-> 
-> These live isos do loop mount the iso, and run -
-> ununtu, grml, slax.
-> 
-> These don't -
-> fedora, debian, gparted.
-> 
-> In all cases, grub loopback mounting of the iso and booting the
-> kernel and initrd works.
-> 
+> Ok here's a new one.
 
-I don't know if it is a coincident but your timing to share these info is directly connected with my problem.
-I am presently trying to collect some live iso in my usb stick and like to call those by grub2. gparted is one of them.
-I have in mind to use gparted iso but you have already mentioned that it can't be. Is there any other work around within grub to cope with these type of iso ? 
+Looks good to me.
 
-Thanks for sharing 
+-- 
+Regards,
+Pavel Roskin
 
 
