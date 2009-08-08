@@ -1,56 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZjFt-0001da-49
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 06:34:29 -0400
+	id 1MZk9d-00075L-Mv
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 07:32:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZjFm-0001b0-AR
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 06:34:22 -0400
+	id 1MZk9X-00073Y-Si
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 07:31:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZjFg-0001YR-HM
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 06:34:21 -0400
-Received: from [199.232.76.173] (port=49127 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZjFg-0001YG-1v
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 06:34:16 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:61547)
+	id 1MZk9T-0006uP-Fc
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 07:31:59 -0400
+Received: from [199.232.76.173] (port=35775 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZk9T-0006u9-8U
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 07:31:55 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:45099)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MZjFe-000215-FL
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 06:34:14 -0400
-Received: by fxm1 with SMTP id 1so1525004fxm.31
-	for <grub-devel@gnu.org>; Sat, 08 Aug 2009 03:34:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=stqrBqYi321zEOiQip60MN8woPu4+qtx7ud5o9E0MGo=;
-	b=eYK761blsVJ06Uo8jqfwnZAtv3I+oZvtz+1rXlWl6UIWqP/YGc0ml4KfGZaYbA7jFF
-	cRcV5OBhYLGswNAMJLedP4fDHxFqMgA4KN5FPuQIdNSZRV0YU+IuepnYY8JpkZV1FeSQ
-	GghWojkgXQvpGGl4szZ2eCTMXnI/5EjDTSXYw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=k2f23tRnH+WgvBXEeLPIl1V5kwynFeEXEajegGoMAzsNg/p7O5JuJdN2z3uXfOPilZ
-	onxnEKcYIM0Lp7OIcazHeC28QbdonrT3w0gfNMN5WW1d4c6ZGowpSLAM3ly005cpJQ4t
-	9snF1xn8e4DOFjYXTeq3dLlm7IF05ZAD4EWHc=
-MIME-Version: 1.0
-Received: by 10.204.70.196 with SMTP id e4mr4082628bkj.65.1249727652803; Sat, 
-	08 Aug 2009 03:34:12 -0700 (PDT)
-In-Reply-To: <20090808115706.4abe8c49@shiva.selfip.org>
-References: <5277f7fa0908060142s7fc9fe7dmeff0307f18a6e26e@mail.gmail.com>
-	<d7ead6de0908060219x306b85e2neb0503e97d46bda2@mail.gmail.com>
-	<5277f7fa0908060313n3add3d9x367f8ec814083157@mail.gmail.com>
-	<d7ead6de0908060346v655d7b65jb2aa87c5bc6ac5d6@mail.gmail.com>
-	<5277f7fa0908060448u5d3fdc6dq5f3741cdb365c3db@mail.gmail.com>
-	<20090807113750.GL6695@thorin>
-	<5277f7fa0908070457p4e417eb4ga09987f10f93f1cf@mail.gmail.com>
-	<48f46e890908072025q53c652b1w649b96c6874fa1f4@mail.gmail.com>
-	<20090808115706.4abe8c49@shiva.selfip.org>
-Date: Sat, 8 Aug 2009 12:34:12 +0200
-Message-ID: <d7ead6de0908080334y5efc5c1dm124abbdd6734aa2a@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <blusseau@zetam.org>) id 1MZk9S-0004te-GS
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 07:31:55 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 660564C80D7
+	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 13:31:20 +0200 (CEST)
+Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 1DCD44C80D3
+	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 13:31:17 +0200 (CEST)
+Message-Id: <C194B4C7-DF7A-4ED4-8996-9A42473D8F41@zetam.org>
+From: Yves Blusseau <blusseau@zetam.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: booting iso image having syslinux
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Sat, 8 Aug 2009 13:31:17 +0200
+X-Mailer: Apple Mail (2.935.3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Bug report: crash of grub in case of AppleRaid partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,30 +43,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 10:34:26 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 11:32:00 -0000
 
-> I don't know if it is a coincident but your timing to share these info is directly connected with my problem.
-> I am presently trying to collect some live iso in my usb stick and like to call those by grub2. gparted is one of them.
-> I have in mind to use gparted iso but you have already mentioned that it can't be. Is there any other work around within grub to cope with these type of iso ?
-It's not a question about grub but about initrd being or not being
-able to loopmount. Ask gparted live guys to add this feature to their
-scripts
->
-> Thanks for sharing
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hi,
 
+grub crashed when i try to made an ls -l and if one of my disk contain  
+an AppleRaid partition.
+ls crash when it try to scan the partition.
 
+vladimir said me that there are bugs in hfsplus.c, that doesn"t handle  
+errors correctly.
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+He made me a quick fix:
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+diff --git a/fs/hfsplus.c b/fs/hfsplus.c
+index eae28d7..c4844fa 100644
+--- a/fs/hfsplus.c
++++ b/fs/hfsplus.c
+@@ -508,7 +508,7 @@ grub_hfsplus_btree_search (struct  
+grub_hfsplus_btree *btree,
+                                     btree->nodesize, (char *) node))
+         {
+           grub_free (node);
+-         return grub_errno;
++         return grub_error (GRUB_ERR_BAD_FS, "file not found");
+         }
+
+but it told me that a lot of other places have the same bug.
+
+Yves Blusseau
 
 
