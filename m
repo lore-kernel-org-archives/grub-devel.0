@@ -1,41 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZf1y-0005YH-J9
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:03:50 -0400
+	id 1MZfTj-0004zb-Qm
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZf1x-0005Y4-D9
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:03:49 -0400
+	id 1MZfTh-0004zW-Ph
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZf1t-0005Xg-TJ
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:03:49 -0400
-Received: from [199.232.76.173] (port=43171 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZf1t-0005Xd-Mg
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:03:45 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:51688)
+	id 1MZfTc-0004zF-J8
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:28 -0400
+Received: from [199.232.76.173] (port=36219 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZfTc-0004zC-C9
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:24 -0400
+Received: from mail-pz0-f197.google.com ([209.85.222.197]:63900)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MZf1s-0001xO-Uy
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:03:45 -0400
-Received: from [85.180.53.154] (e180053154.adsl.alicedsl.de [85.180.53.154])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MZf1r3gBD-000cGx; Sat, 08 Aug 2009 08:03:44 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bakshi12@gmail.com>) id 1MZfTb-0007jJ-HK
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:32:24 -0400
+Received: by pzk35 with SMTP id 35so2047639pzk.24
+	for <grub-devel@gnu.org>; Fri, 07 Aug 2009 23:32:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:date:from:to:cc:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
+	:content-type:content-transfer-encoding;
+	bh=5gdhy8wDGAj1lad4m9GZPzFkNZ1CNwybp2rbaOBWNY8=;
+	b=rdpHfYU2qxynMGvQipAsKLNtwdj/Kob0/GYiv8KekVl+m3NeTgSp47bhStrrPNBIgz
+	9jSkRJj+N5n47O1r7YNHuN5SV3e6lpuQz2nP+nvZZKUU7KUhKDfYiAQPV9aR3oexszlE
+	klvKTyc4NtT3bQWk7u4gbznvzvS7P3BEhhXwY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=F7a97o4kQJrme7O+717BxMNI00CA/TxUN6ifhemM9GM5e2CUVAPFsF63xQ6sZzcHx/
+	VeAvZIRaY7GqiT4CMHIxaFS/mVFbmSJUtnE8QslovCjlN0kpHhu2sbyV4uNiKH+ad3Uo
+	7ptVKt1sZQ7MzaTs9SrtlZy+Y3fnGwlc3oCbU=
+Received: by 10.115.107.6 with SMTP id j6mr2905842wam.104.1249713141193;
+	Fri, 07 Aug 2009 23:32:21 -0700 (PDT)
+Received: from shiva.selfip.org ([115.187.41.167])
+	by mx.google.com with ESMTPS id d20sm3024635waa.12.2009.08.07.23.32.18
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 07 Aug 2009 23:32:20 -0700 (PDT)
+Date: Sat, 8 Aug 2009 11:57:06 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1249710565.28996.43.camel@mj>
-References: <1249551551.3663.7.camel@fz.local>
-	<20090807113928.GM6695@thorin>  <1249646572.3592.10.camel@fz.local>
-	<1249649867.3592.11.camel@fz.local>  <1249708335.28996.21.camel@mj>
-	<1249709780.3537.14.camel@fz.local>  <1249710565.28996.43.camel@mj>
-Content-Type: multipart/mixed; boundary="=-RQUs4rFqfgktgkQH++aq"
-Date: Sat, 08 Aug 2009 08:04:43 +0200
-Message-Id: <1249711483.3537.16.camel@fz.local>
+Message-ID: <20090808115706.4abe8c49@shiva.selfip.org>
+In-Reply-To: <48f46e890908072025q53c652b1w649b96c6874fa1f4@mail.gmail.com>
+References: <5277f7fa0908060142s7fc9fe7dmeff0307f18a6e26e@mail.gmail.com>
+	<d7ead6de0908060219x306b85e2neb0503e97d46bda2@mail.gmail.com>
+	<5277f7fa0908060313n3add3d9x367f8ec814083157@mail.gmail.com>
+	<d7ead6de0908060346v655d7b65jb2aa87c5bc6ac5d6@mail.gmail.com>
+	<5277f7fa0908060448u5d3fdc6dq5f3741cdb365c3db@mail.gmail.com>
+	<20090807113750.GL6695@thorin>
+	<5277f7fa0908070457p4e417eb4ga09987f10f93f1cf@mail.gmail.com>
+	<48f46e890908072025q53c652b1w649b96c6874fa1f4@mail.gmail.com>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.16.1; i486-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.27.5 
-X-Provags-ID: V01U2FsdGVkX18g+os2unkleVhOB3HlSijhzbAT78ye3H8oBpV
-	cthIDBQoJEGj0zjHxaW2e3nVC2D4PUtSQPPdpJwTMchdrupCw/
-	2g2o5QY47+5+eMj7DVliw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] move functionality of font_path() directly to
- util/grub-mkconfig.in and prefer unicode.pf2 over ascii.pf2
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: pxwpxw8@gmail.com
+Subject: Re: booting iso image having syslinux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,91 +68,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 06:03:49 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 06:32:30 -0000
 
+On Sat, 8 Aug 2009 13:25:34 +1000
+Peter Cros <pxwpxw8@gmail.com> wrote:
 
---=-RQUs4rFqfgktgkQH++aq
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Samstag, den 08.08.2009, 01:49 -0400 schrieb Pavel Roskin:
-> On Sat, 2009-08-08 at 07:36 +0200, Felix Zielcke wrote:
+> Some comments about live iso booting and grub2 loopback -
 > 
-> > > Could you please explain what I should do to keep using ascii.pf2?  I
-> > > checked the script, but don't see any variable controlling that.  "make
-> > > install" would install both unicode.pf2 and ascii.pf2, so unicode.pf2
-> > > would always be preferred.
-> > 
-> > With the old code ascii.pf2 would be always preferred.
-> > There wasn't either a way to specify it.
+> After grub boots the live iso kernel and initrd, they need  to loop
+> mount the iso again to access the live files. Otherwise the initrd
+> would need rebuild, or some way found to pass the loop mount from
+> grub.
 > 
-> I see. Maybe that's what we should have fixed first.
+> I have been trying some available live iso's (there are others out
+> there). I am using grub.efi, not using syslinux..
 > 
-> > > If changing the default, it's a good style to provide an easy way for
-> > > users to keep the old setting, and I just don't see it, short or
-> > > removing /usr/src/unifont.bdf and /usr/local/share/grub/unicode.pf2 so
-> > > that they are never reinstalled or detected by GRUB.
-> > 
-> > Here's now a patch which allows users to specifiy the used font with
-> > GRUB_FONT=ascii
+> These live isos do loop mount the iso, and run -
+> ununtu, grml, slax.
 > 
-> First of all, I hope that the patch you will actually commit will use
-> sane formatting.  Diffs that ignore spacing changes are OK for review,
-> but not for applying as is.
+> These don't -
+> fedora, debian, gparted.
+> 
+> In all cases, grub loopback mounting of the iso and booting the
+> kernel and initrd works.
+> 
 
-Yes.
+I don't know if it is a coincident but your timing to share these info is directly connected with my problem.
+I am presently trying to collect some live iso in my usb stick and like to call those by grub2. gparted is one of them.
+I have in mind to use gparted iso but you have already mentioned that it can't be. Is there any other work around within grub to cope with these type of iso ? 
 
-> I think it would be more natural to let the user specify the full path
-> to the file.  Setting LANG=C seems unneeded in this case.  After all,
-> it's the user's choice, and we cannot examine the font file to check
-> which characters it has.
-
-Ok here's a new one.
-
-
--- 
-Felix Zielcke
-Proud Debian Maintainer
-
---=-RQUs4rFqfgktgkQH++aq
-Content-Disposition: attachment; filename="font.diff.3"
-Content-Type: text/plain; name="font.diff.3"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-08-08  Felix Zielcke  <fzielcke@z-51.de>
-
-	* util/grub-mkconfig.in: Allow the user to specify the used font
-	with GRUB_FONT.
-
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2482)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -154,6 +154,14 @@ esac
- # check for terminals that require fonts
- case ${GRUB_TERMINAL_OUTPUT} in
-   gfxterm)
-+    if [ -n "$GRUB_FONT" ] ; then
-+      if is_path_readable_by_grub ${GRUB_FONT} > /dev/null ; then
-+        GRUB_FONT_PATH=${GRUB_FONT}
-+	else
-+	  echo "No such font or not readable by grub: ${GRUB_FONT}" >&2
-+	  exit 1
-+	fi
-+    else
-     for dir in ${pkgdatadir} /boot/grub /usr/share/grub ; do
-       for basename in unicode unifont ascii; do
- 	path="${dir}/${basename}.pf2"
-@@ -169,6 +177,7 @@ case ${GRUB_TERMINAL_OUTPUT} in
- 	break 2
-       done
-     done
-+    fi
-     if [ -z "${GRUB_FONT_PATH}" ] ; then
-       # fallback to the native terminal for this platform
-       unset GRUB_TERMINAL_OUTPUT
-
---=-RQUs4rFqfgktgkQH++aq--
-
+Thanks for sharing 
 
 
