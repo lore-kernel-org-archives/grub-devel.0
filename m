@@ -1,36 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZn0q-0003qJ-FB
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 10:35:12 -0400
+	id 1MZn9u-0008Ay-1S
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 10:44:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZn0n-0003qC-Vq
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:35:10 -0400
+	id 1MZn9s-0008AT-FR
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:44:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZn0i-0003q0-KE
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:35:08 -0400
-Received: from [199.232.76.173] (port=34718 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZn0i-0003px-CY
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:35:04 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:49328)
+	id 1MZn9o-000894-1g
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:44:31 -0400
+Received: from [199.232.76.173] (port=58581 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZn9n-00088z-Hy
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:44:27 -0400
+Received: from rv-out-0708.google.com ([209.85.198.245]:57621)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MZn0h-0003xQ-KX
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:35:04 -0400
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 6BCB14C8129
-	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 16:34:59 +0200 (CEST)
-Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id DAAA14C80A7
-	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 16:34:56 +0200 (CEST)
-Message-Id: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
-From: Yves Blusseau <blusseau@zetam.org>
+	(envelope-from <bean123ch@gmail.com>) id 1MZn9n-0005H4-63
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 10:44:27 -0400
+Received: by rv-out-0708.google.com with SMTP id f25so834378rvb.6
+	for <grub-devel@gnu.org>; Sat, 08 Aug 2009 07:44:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=VvNwmPw1yujwg5C9Oe+tcNAum+GeP72kTpfUVcMQ+zM=;
+	b=ahCk30CxCpqHdkxgb/Mg0z72r6i1/yJeHOBKZD9jCO9Yy/0V2M+Sc5s/3OjZJI8MPy
+	vvy6BOpZaCAtvw0uXiYvXQrDdHmnCd1rhFDGdQix33MYSurKbfM0/qfHu2qosatAFUri
+	vYROpF3gUgdTuljUlz1Gd1UybWq6vaiYehmXQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=YSgtIPvf5HPREMv51XgD2OVjV3x46/h3/v8s4Wl1efMChFGP8/Hoch+iixUeNKpJBW
+	1XcPqLvsNYpMfPVrC0uFld0CQ9ZjlXGgTPGnnXpZOKuKi1e46mxggDU+PjXkfeWV5Qbt
+	Y6klUXd5C+oZD6HQVJU0ybhHH2OuPmgvCi5WA=
+MIME-Version: 1.0
+Received: by 10.140.199.16 with SMTP id w16mr178580rvf.233.1249742665773; Sat, 
+	08 Aug 2009 07:44:25 -0700 (PDT)
+In-Reply-To: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
+References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
+Date: Sat, 8 Aug 2009 22:44:25 +0800
+Message-ID: <ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=WINDOWS-1252; format=flowed; delsp=yes
+Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: quoted-printable
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sat, 8 Aug 2009 16:34:57 +0200
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Report: compil error on OSX for target=i386
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,36 +55,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 14:35:10 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 14:44:32 -0000
 
 Hi,
 
-can't compil grub2 on OSX with target=3Di386:
+I also encounter this problem with apple gcc 4.0, the fix is to replace:
 
-./configure --prefix=3D/opt --target=3Di386
+asm volatile ("jmp *%2" : : "b" (0), "S" (real_mode_mem), "g"
+(params->code32_start));
 
-*******************************************************
-GRUB2 will be compiled with following components:
-Platform: i386-pc
-grub-emu: Yes
-USB support for grub-emu: No (need libusb library)
-With memory debugging: No
-grub-pe2elf will not be built
-efiemu runtime: No (cannot compile with -m64 -mcmodel=3Dlarge -mno-red-=20=
+With:
+  asm volatile ("movl %0, %%ecx" : : "m" (params->code32_start));
+  asm volatile ("movl %0, %%esi" : : "m" (real_mode_mem));
 
-zone -nostdlib)
-grub-fstest: Yes
-grub-mkfont: Yes
-*******************************************************
+  asm volatile ("xorl %%ebx, %%ebx" : : );
+  asm volatile ("jmp *%%ecx" : : );
 
-make
+On Sat, Aug 8, 2009 at 10:34 PM, Yves Blusseau<blusseau@zetam.org> wrote:
+> Hi,
+>
+> can't compil grub2 on OSX with target=3Di386:
+>
+> ./configure --prefix=3D/opt --target=3Di386
+>
+> *******************************************************
+> GRUB2 will be compiled with following components:
+> Platform: i386-pc
+> grub-emu: Yes
+> USB support for grub-emu: No (need libusb library)
+> With memory debugging: No
+> grub-pe2elf will not be built
+> efiemu runtime: No (cannot compile with -m64 -mcmodel=3Dlarge -mno-red-zo=
+ne
+> -nostdlib)
+> grub-fstest: Yes
+> grub-mkfont: Yes
+> *******************************************************
+>
+> make
+>
+> loader/i386/linux.c: In function =91grub_linux_boot=92:
+> loader/i386/linux.c:563: error: can't find a register in class =91BREG=92=
+ while
+> reloading =91asm=92
+> make: *** [linux_mod-loader_i386_linux.o] Error 1
+>
+> Yves Blusseau
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-loader/i386/linux.c: In function =91grub_linux_boot=92:
-loader/i386/linux.c:563: error: can't find a register in class =91BREG=92 =
-=20
-while reloading =91asm=92
-make: *** [linux_mod-loader_i386_linux.o] Error 1
 
-Yves Blusseau=
+
+--=20
+Bean
 
 
