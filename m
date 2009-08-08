@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MZfWl-0005p5-8B
-	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:39 -0400
+	id 1MZfbx-0007pd-Ae
+	for mharc-grub-devel@gnu.org; Sat, 08 Aug 2009 02:41:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MZfWk-0005p0-Of
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:38 -0400
+	id 1MZfbv-0007ol-DH
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:40:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MZfWf-0005ol-Dh
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:37 -0400
-Received: from [199.232.76.173] (port=36262 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MZfWf-0005oi-6U
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:3594)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MZfWe-0008AG-OI
-	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:35:33 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 08 Aug 2009 02:35:30 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id CE4B234C6D
-	for <grub-devel@gnu.org>; Sat,  8 Aug 2009 02:48:29 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MZfbq-0007la-Ao
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:40:58 -0400
+Received: from [199.232.76.173] (port=39520 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MZfbq-0007lW-80
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:40:54 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:54402)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MZfbp-0000sU-KX
+	for grub-devel@gnu.org; Sat, 08 Aug 2009 02:40:54 -0400
+Received: from [85.180.53.154] (e180053154.adsl.alicedsl.de [85.180.53.154])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MKv1o-1MZfbo3Ae9-000pQn; Sat, 08 Aug 2009 08:40:52 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1249711483.3537.16.camel@fz.local>
+In-Reply-To: <1249713327.32418.0.camel@mj>
 References: <1249551551.3663.7.camel@fz.local>
 	<20090807113928.GM6695@thorin>  <1249646572.3592.10.camel@fz.local>
 	<1249649867.3592.11.camel@fz.local>  <1249708335.28996.21.camel@mj>
 	<1249709780.3537.14.camel@fz.local>  <1249710565.28996.43.camel@mj>
-	<1249711483.3537.16.camel@fz.local>
+	<1249711483.3537.16.camel@fz.local>  <1249713327.32418.0.camel@mj>
 Content-Type: text/plain
-Date: Sat, 08 Aug 2009 02:35:27 -0400
-Message-Id: <1249713327.32418.0.camel@mj>
+Date: Sat, 08 Aug 2009 08:41:52 +0200
+Message-Id: <1249713712.3537.17.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+X-Mailer: Evolution 2.27.5 
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/U99v5tnFFGzP3EcisJDt/gy8/uAWCM0N7qT1
+	pOQF40NWx/ohDMBeCi9UafysPcmfap7k8MlJJnEIuOuzRXrUAo
+	1um8n2wHZEGH/KWF6G5Ew==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: [PATCH] move functionality of font_path() directly to
@@ -50,21 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Aug 2009 06:35:38 -0000
+X-List-Received-Date: Sat, 08 Aug 2009 06:40:59 -0000
 
-On Sat, 2009-08-08 at 08:04 +0200, Felix Zielcke wrote:
-
-> > I think it would be more natural to let the user specify the full path
-> > to the file.  Setting LANG=C seems unneeded in this case.  After all,
-> > it's the user's choice, and we cannot examine the font file to check
-> > which characters it has.
+Am Samstag, den 08.08.2009, 02:35 -0400 schrieb Pavel Roskin:
+> On Sat, 2009-08-08 at 08:04 +0200, Felix Zielcke wrote:
 > 
-> Ok here's a new one.
+> > > I think it would be more natural to let the user specify the full path
+> > > to the file.  Setting LANG=C seems unneeded in this case.  After all,
+> > > it's the user's choice, and we cannot examine the font file to check
+> > > which characters it has.
+> > 
+> > Ok here's a new one.
+> 
+> Looks good to me.
+> 
 
-Looks good to me.
+Ok commited with style changed.
 
 -- 
-Regards,
-Pavel Roskin
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
