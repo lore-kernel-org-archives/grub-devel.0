@@ -1,60 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ma70C-0001Fv-VF
-	for mharc-grub-devel@gnu.org; Sun, 09 Aug 2009 07:55:53 -0400
+	id 1MaDn4-00059B-3c
+	for mharc-grub-devel@gnu.org; Sun, 09 Aug 2009 15:10:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ma70A-0001Fn-Q3
-	for grub-devel@gnu.org; Sun, 09 Aug 2009 07:55:50 -0400
+	id 1MaDn2-000596-FX
+	for grub-devel@gnu.org; Sun, 09 Aug 2009 15:10:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ma709-0001Fb-0Q
-	for grub-devel@gnu.org; Sun, 09 Aug 2009 07:55:49 -0400
-Received: from [199.232.76.173] (port=45806 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ma708-0001FY-Sg
-	for grub-devel@gnu.org; Sun, 09 Aug 2009 07:55:48 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152]:13600)
+	id 1MaDmy-00058u-Ay
+	for grub-devel@gnu.org; Sun, 09 Aug 2009 15:10:44 -0400
+Received: from [199.232.76.173] (port=46602 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaDmy-00058r-4s
+	for grub-devel@gnu.org; Sun, 09 Aug 2009 15:10:40 -0400
+Received: from rv-out-0708.google.com ([209.85.198.245]:45970)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Ma708-0008Ku-CB
-	for grub-devel@gnu.org; Sun, 09 Aug 2009 07:55:48 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so286008fgb.7
-	for <grub-devel@gnu.org>; Sun, 09 Aug 2009 04:55:47 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MaDmx-0007rq-Re
+	for grub-devel@gnu.org; Sun, 09 Aug 2009 15:10:40 -0400
+Received: by rv-out-0708.google.com with SMTP id c5so534351rvf.2
+	for <grub-devel@gnu.org>; Sun, 09 Aug 2009 12:10:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=VnB6IBZg+5kCBZbpoOlItR7iIZYuGNmBxEV4YKtFvrw=;
-	b=HpdLGS3DpMLZ6lV93Ow+9D6D/HZZFP7BfViAhIDcMxgP+ZSbu/ebOJ36TKdUIX8HrZ
-	r9McYa6slhsTzYOt6Mm4InH0u0mRqQOFEDMPkZ4ov6V1nq0IFuLo6Q2nkXIgq99ISX1s
-	w45pPpY1KKCoUnvTXRYpr4ow9IbHDjaVBm+44=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=KMMzGweh6Sm/YgQ7rRp0Byu8AAH56jJ2AO7tMQjNjOzr0ePqc0B5HGKMTOJ7JBeNMa
-	g9OcrB1WB5rkrXSPq0KC2x3Jur6vnmLHqWcMbksl6ldI3HJuZd3FrPFEZ4k1nC9G36D9
-	Gx35F8k7sUGt4dB8tkKSr/oQHSe8bWeIY5ek0=
+	bh=9ePiZ36sry/QZYFDlE//vIS948b96xJL3Gd28vXUaRM=;
+	b=bMUG/7ULiqFVUhWSqnkSnPJ2aFKk09R5UgP/Zm0Pjp1Nd/eLGodI4pS1ih/izFsI30
+	7UqF9fFpOqnE+zQw7xvqXbJ+8Gb1EknoSJ37uCdcQIfgpSl2CvDYOMvBbUS7bv5vjA3y
+	2Cqlz6jFkCdrmAfKvAy3BYraW2ktEYcZBoNuA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=DNUskyRYZ8CPtmoykDBiwW8HmZ4V5mGzklHwOeT0etXMcNoNc/iKGo1AZEvYt+ubbX
+	QWTqE8ob88ohIQNHNzPyG6oUfrUuV1yoM4hWCupm6HYbzsB4PEZtLflMH8ZnvbJs/6yt
+	zxbLpn/6f5pHsqG67wZ1b+0JRpGB2JolueTSg=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.81.16 with SMTP id e16mr2351781fgb.78.1249818947632; Sun, 
-	09 Aug 2009 04:55:47 -0700 (PDT)
-In-Reply-To: <d7ead6de0908021501ua94438ayef06861e930b5817@mail.gmail.com>
-References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
-	<d7ead6de0907230250h13df5d6du29ce32ef0e187123@mail.gmail.com>
-	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
-	<1248392495.2661.208.camel@mj>
-	<d7ead6de0907250257x5779ef5ek72a0b93f250b78d7@mail.gmail.com>
-	<d7ead6de0907261506p4a432babk3bff3ea631812e4b@mail.gmail.com>
-	<20090801150118.GB23133@thorin>
-	<d7ead6de0908010810j2f3e08d7w799b1e3f8a2e41ec@mail.gmail.com>
-	<d7ead6de0908010903h6d541ee6o9676cafc85d155ce@mail.gmail.com>
-	<d7ead6de0908021501ua94438ayef06861e930b5817@mail.gmail.com>
-Date: Sun, 9 Aug 2009 13:55:47 +0200
-X-Google-Sender-Auth: c21be5a938fc101d
-Message-ID: <a5d587fb0908090455m6b8ccab1i72dcfba681b64150@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Received: by 10.140.192.11 with SMTP id p11mr52711rvf.92.1249845038013; Sun, 
+	09 Aug 2009 12:10:38 -0700 (PDT)
+In-Reply-To: <ca0f59980908071018j4e8bbc54w12be5a2b564525e0@mail.gmail.com>
+References: <ca0f59980907140849p6948b904keace81e306b7f68d@mail.gmail.com>
+	<1248270128.10302.14.camel@accesodirecto.casa>
+	<ca0f59980907220752g57cd049di5eb26162737c0d19@mail.gmail.com>
+	<ca0f59980907251233w7e69551doad36f3911f3fed3e@mail.gmail.com>
+	<ca0f59980907271141t149d2136td5f2b0e6ea382eac@mail.gmail.com>
+	<ca0f59980907280400k7c7bbeccj17a546c524288229@mail.gmail.com>
+	<ca0f59980907300751g7d9ef6a4lac4533a4c4e380a2@mail.gmail.com>
+	<ca0f59980907311110w418faea8yafbeccca393d0404@mail.gmail.com>
+	<ca0f59980908051059n6822eb56j140f14e33a52c445@mail.gmail.com>
+	<ca0f59980908071018j4e8bbc54w12be5a2b564525e0@mail.gmail.com>
+Date: Mon, 10 Aug 2009 03:10:37 +0800
+Message-ID: <ca0f59980908091210v576a60e6o5f3cd86e6f577e3d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Subject: Re: [PATCH] New object format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,40 +64,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Aug 2009 11:55:51 -0000
+X-List-Received-Date: Sun, 09 Aug 2009 19:10:44 -0000
 
-Hello,
+Hi,
 
-both in the previous complete patch and Vladimir's git repository
-introduce a grub_video_rect_t type.
+Update:
 
-Is there some intention to change the interface to use this structure?
+Add support for i386-ieee1275, i386-qemu and i386-coreboot, now the
+x86 platform is complete, you can build either one of it in
+Linux/OSX/Windows:
 
-I was looking at the the various places that use points and
-rectangles. It's quite inconsistent and unclear now.
+Note: grub-mkfont doesn't compile in OSX, so you should add
+--disable-grub-mkfont, grub-emu could also cause problem in
+OSX/Windows, you can use --disable-grub-emu to disable it.
 
-There is an anonymous viewport structure inside render target which is
-the same as the rectangle type. Many coordinates and sizes are signed
-and many are unsigned leading to numerous casts and/or signed vs
-unsigned comparison warnings.
+Here are some information on how to compile them:
 
-The blit functions take a rectangle and a point specified as six
-separate integers which makes it somewhat unclear what is what.
+i386-pc: (Linux/OSX/Windows)
+./configure --with-platform=pc
+make
+.
+i386-efi: (Linux/OSX/Windows)
+./configure --with-platform=efi
+make
 
+i386-ieee1275 (Linux/OSX/Windows)
+./configure --with-platform=ieee1275
+make
 
-The other thing that bothers me is that the video drivers fill in the
-render target structure during video initialization.
+i386-qemu (Linux/OSX/Windows)
+./configure --with-platform=qemu
+make
 
-In my view the render target structure should not be public. The video
-driver should fill in the video mode structure and then call a
-function that fills in render target based on video mode and video
-data (framebuffer memory). This code is currently replicated
-needlessly in the vbe and sdl drivers.
+i386-coreboot (Linux/OSX/Windows)
+./configure --with-platform=coreboot
+make
 
-Bitmaps could be created in the same way.
+x86_64-efi
+Linux: (needs gcc-multilib on 32-bit system)
+./configure --with-platform=efi --target=x86_64
+make
 
-Thanks
+OSX:
+./configure --with-platform=efi --target=x86_64
+make
 
-Michal
+Windows: (needs mingw-w64)
+./configure --with-platform=efi --target=x86_64-w64-mingw32
+make
+
+-- 
+Bean
 
 
