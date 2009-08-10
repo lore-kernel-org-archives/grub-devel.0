@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaSGo-0001Zj-JK
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:26 -0400
+	id 1MaScp-0004yk-21
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 07:01:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaSGk-0001YL-TZ
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:22 -0400
+	id 1MaScn-0004yf-DL
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 07:01:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaSGf-0001Uq-Bd
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:21 -0400
-Received: from [199.232.76.173] (port=40285 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaSGf-0001UR-2H
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:17 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:36263)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <cjwatson@ubuntu.com>) id 1MaSGe-0003pQ-Fw
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:16 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MaSGc-00052G-HA
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 06:38:14 -0400
+	id 1MaSci-0004yT-VM
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 07:01:08 -0400
+Received: from [199.232.76.173] (port=55266 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaSci-0004yQ-QJ
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 07:01:04 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:56181)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MaSci-0007ok-45
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 07:01:04 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MaSGa-00027t-7g
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 10:38:12 +0000
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MaSci-0000oO-UX
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 11:01:05 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
 	(Debian)) for grub-devel@gnu.org
-	id 1MaSGZ-0001g1-00; Mon, 10 Aug 2009 11:38:11 +0100
-Date: Mon, 10 Aug 2009 11:38:11 +0100
+	id 1MaScg-00021j-00; Mon, 10 Aug 2009 12:01:02 +0100
+Date: Mon, 10 Aug 2009 12:01:02 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20090810103811.GO11691@riva.ucam.org>
+Message-ID: <20090810110102.GP11691@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="SEFvVLxbW/dEDtN8"
+Content-Type: multipart/mixed; boundary="KCXyoJ//PRyfzsc9"
 Content-Disposition: inline
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: [PATCH] Integrate hiddenmenu
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Improve handling of "keep" in gfxpayload
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,76 +44,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 10:38:23 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 11:01:09 -0000
 
 
---SEFvVLxbW/dEDtN8
+--KCXyoJ//PRyfzsc9
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-I'd like to integrate http://grub.enbug.org/Hiddenmenu as a
-grub-mkconfig option so that we can use it by default in Ubuntu. How
-does the attached patch look? I dropped the --verbose from the wiki page
-since I personally prefer it to be silent, although obviously this could
-be patched in or out as desired. I also moved the timeout down to after
-the point when the graphical terminal is initialised, to decrease the
-period when GRUB isn't in the desired screen resolution.
+If the user set "keep" in gfxpayload, as I understand it, that indicates
+that they want the graphical mode set by GRUB to persist through to the
+kernel. In order for this to actually work with Linux, we need to set up
+the vid_mode boot parameter to indicate that it should keep the current
+video mode, otherwise it'll just reset the mode to text at boot and
+nothing much is gained. This patch fixes that.
+
+Note that I'm explicitly not enabling GRUB_ASSUME_LINUX_HAS_FB_SUPPORT
+in the Ubuntu grub2 package. I can understand why support for it was
+added, and I'd be willing to assume that the Ubuntu kernel has the
+necessary support, but I'm not willing to assume that every Linux kernel
+booted by the Ubuntu grub2 build has the necessary support; that seems
+one assumption too far for me. As such I'm interested in making this
+work properly with run-time configuration as well as build-time
+configuration.
+
+This doesn't quite work perfectly yet. It's better than before - I've
+tested this, and if everything works properly then the result is a
+smooth zero-flicker transition, which is wonderful. However, if
+something goes wrong before the kernel starts a framebuffer then it has
+no way to display any text at all, and it doesn't seem to start one
+until relatively late for me. It may be that the next step here is to
+try to explicitly tell the kernel to set the correct VESA mode rather
+than using 0x0F04, but I thought I'd send this patch anyway in the
+meantime ...
 
 2009-08-10  Colin Watson  <cjwatson@ubuntu.com>
 
-        * util/grub-mkconfig.in: Export GRUB_HIDDEN_TIMEOUT.
-        * util/grub.d/00_header.in: Enter interruptible sleep if
-        GRUB_HIDDEN_TIMEOUT is set.
+        * include/grub/i386/linux.h (GRUB_LINUX_VID_MODE_CURRENT): New
+        macro.
+        * loader/i386/linux.c (grub_linux_boot): If gfxpayload starts
+        with "keep", or if GRUB_ASSUME_LINUX_HAS_FB_SUPPORT is defined,
+        then set the vid_mode boot parameter to
+        GRUB_LINUX_VID_MODE_CURRENT.
 
 Thanks,
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
 
---SEFvVLxbW/dEDtN8
+--KCXyoJ//PRyfzsc9
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub2-hidden-timeout.diff"
+Content-Disposition: attachment; filename="grub2-gfxpayload-keep.diff"
 
-diff -Nur -x '*.orig' -x '*~' grub2-1.96+20090725/util/grub-mkconfig.in grub2-1.96+20090725.new/util/grub-mkconfig.in
---- grub2-1.96+20090725/util/grub-mkconfig.in	2009-08-08 19:31:00.000000000 +0100
-+++ grub2-1.96+20090725.new/util/grub-mkconfig.in	2009-08-08 21:05:05.000000000 +0100
-@@ -173,7 +173,7 @@
- export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_FS GRUB_FONT_PATH GRUB_PRELOAD_MODULES
+diff -Nur -x '*.orig' -x '*~' grub2-1.96+20090725/include/grub/i386/linux.h grub2-1.96+20090725.new/include/grub/i386/linux.h
+--- grub2-1.96+20090725/include/grub/i386/linux.h	2009-07-06 03:10:57.000000000 +0100
++++ grub2-1.96+20090725.new/include/grub/i386/linux.h	2009-08-08 19:45:10.000000000 +0100
+@@ -39,6 +39,7 @@
+ #define GRUB_LINUX_VID_MODE_NORMAL	0xFFFF
+ #define GRUB_LINUX_VID_MODE_EXTENDED	0xFFFE
+ #define GRUB_LINUX_VID_MODE_ASK		0xFFFD
++#define GRUB_LINUX_VID_MODE_CURRENT	0x0F04
+ #define GRUB_LINUX_VID_MODE_VESA_START	0x0300
  
- # These are optional, user-defined variables.
--export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_DISABLE_LINUX_RECOVERY GRUB_GFXMODE
-+export GRUB_DEFAULT GRUB_HIDDEN_TIMEOUT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL_INPUT GRUB_TERMINAL_OUTPUT GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_DISABLE_LINUX_RECOVERY GRUB_GFXMODE
+ #define GRUB_LINUX_SETUP_MOVE_SIZE	0x9100
+diff -Nur -x '*.orig' -x '*~' grub2-1.96+20090725/loader/i386/linux.c grub2-1.96+20090725.new/loader/i386/linux.c
+--- grub2-1.96+20090725/loader/i386/linux.c	2009-08-08 19:31:00.000000000 +0100
++++ grub2-1.96+20090725.new/loader/i386/linux.c	2009-08-08 19:45:09.000000000 +0100
+@@ -446,6 +446,7 @@
+   int e820_num;
+   grub_err_t err = 0;
+   char *modevar, *tmp;
++  int keep_mode = 0;
  
- if test "x${grub_cfg}" != "x"; then
-   rm -f ${grub_cfg}.new
-diff -Nur -x '*.orig' -x '*~' grub2-1.96+20090725/util/grub.d/00_header.in grub2-1.96+20090725.new/util/grub.d/00_header.in
---- grub2-1.96+20090725/util/grub.d/00_header.in	2009-08-08 21:05:02.000000000 +0100
-+++ grub2-1.96+20090725.new/util/grub.d/00_header.in	2009-08-08 21:06:12.000000000 +0100
-@@ -37,7 +37,6 @@
+   params = real_mode_mem;
  
- cat << EOF
- set default=${GRUB_DEFAULT}
--set timeout=${GRUB_TIMEOUT}
- EOF
+@@ -460,11 +461,19 @@
+       if (! tmp)
+ 	return grub_errno;
+       grub_sprintf (tmp, "%s;" DEFAULT_VIDEO_MODE, modevar);
++#ifndef GRUB_ASSUME_LINUX_HAS_FB_SUPPORT
++      if (grub_memcmp (modevar, "keep", sizeof ("keep")) == 0
++	  || grub_memcmp (modevar, "keep,", sizeof ("keep,") - 1) == 0
++	  || grub_memcmp (modevar, "keep;", sizeof ("keep;") - 1) == 0)
++	keep_mode = 1;
++#endif
+       err = grub_video_set_mode (tmp, 0);
+       grub_free (tmp);
+     }
+-#ifndef GRUB_ASSUME_LINUX_HAS_FB_SUPPORT
+   else
++#ifdef GRUB_ASSUME_LINUX_HAS_FB_SUPPORT
++    keep_mode = 1;
++#else
+     err = grub_video_set_mode (DEFAULT_VIDEO_MODE, 0);
+ #endif
  
- case ${GRUB_TERMINAL_INPUT}:${GRUB_TERMINAL_OUTPUT} in
-@@ -112,3 +111,15 @@
- EOF
-   ;;
- esac
-+
-+if [ "x${GRUB_HIDDEN_TIMEOUT}" != "x" ] ; then
-+  cat << EOF
-+if sleep --interruptible ${GRUB_HIDDEN_TIMEOUT} ; then
-+  set timeout=${GRUB_TIMEOUT}
-+fi
-+EOF
-+else
-+  cat << EOF
-+set timeout=${GRUB_TIMEOUT}
-+EOF
-+fi
+@@ -474,6 +483,8 @@
+       grub_printf ("Booting however\n");
+       grub_errno = GRUB_ERR_NONE;
+     }
++  else if (keep_mode)
++    params->vid_mode = GRUB_LINUX_VID_MODE_CURRENT;
+ 
+   if (! grub_linux_setup_video (params))
+     params->have_vga = GRUB_VIDEO_TYPE_VLFB;
 
---SEFvVLxbW/dEDtN8--
+--KCXyoJ//PRyfzsc9--
 
 
