@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaeHE-0002V0-9G
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 19:27:40 -0400
+	id 1Maehs-0005LC-Pf
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 19:55:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaeHD-0002TE-4w
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:27:39 -0400
+	id 1Maehr-0005Kt-Na
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:55:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaeH8-0002OU-M6
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:27:38 -0400
-Received: from [199.232.76.173] (port=48182 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaeH8-0002OR-Iv
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:27:34 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:39254)
+	id 1Maehn-0005J4-4l
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:55:11 -0400
+Received: from [199.232.76.173] (port=35232 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Maehm-0005Iz-QT
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:55:06 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:34653)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MaeH8-0007nl-7N
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:27:34 -0400
-Received: by bwz22 with SMTP id 22so3188622bwz.42
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 16:27:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=mEyTpGfIyt7xOJapKohE14nCz5IkTUi6VSkKrg4U+os=;
-	b=TB8GbLSmGCPMgHSho9Ry/f5AOvNPhBlI/7raSzWDC8hSvsUeaJ/bwmuXIZgVXY7RVE
-	U/DgSG+SVWUobcgYTsQJlspTXwac0IFeXGKSAFsRpxlMKQ2Utehm5kB2dV3caYN12iq3
-	+ObtA8GPKGLG7shKiBHUvvbpppFif1VM5mCG8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Jq0A0VMhMNaU1c0CnP7YZr8TTCOJBIIR2SyQZ8xym9NqN2ikaaRdRo44vv35bh+WqU
-	LtnX2SgmrAjyrLvzj8TvD3g0Q1ocS6jmAYV/0LxEiepbsrF5pSu5egZB8fzX05huwzZM
-	H/U7rSPtRwJHIfBwFSEsYdkotaXi59wS8yd/E=
-MIME-Version: 1.0
-Received: by 10.204.60.212 with SMTP id q20mr6436335bkh.200.1249946852599; 
-	Mon, 10 Aug 2009 16:27:32 -0700 (PDT)
-In-Reply-To: <d7ead6de0908101615j636f62dfhe645ae926ac73027@mail.gmail.com>
-References: <d7ead6de0908101615j636f62dfhe645ae926ac73027@mail.gmail.com>
-Date: Tue, 11 Aug 2009 01:27:32 +0200
-Message-ID: <d7ead6de0908101627p3a4b7b9au3ba9e4b22280ea04@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1Maehm-0007UK-8w
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 19:55:06 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Maehj-0006Lb-PG
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 23:55:05 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Maehd-0007do-00; Tue, 11 Aug 2009 00:54:57 +0100
+Date: Tue, 11 Aug 2009 00:54:57 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20090810235457.GH11691@riva.ucam.org>
+References: <d7ead6de0908101615j636f62dfhe645ae926ac73027@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908101615j636f62dfhe645ae926ac73027@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: HFS endianness
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,35 +46,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 23:27:39 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 23:55:12 -0000
 
-On Tue, Aug 11, 2009 at 1:15 AM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
+On Tue, Aug 11, 2009 at 01:15:54AM +0200, Vladimir 'phcoder' Serbinenko wrote:
 > Hello I was looking which FS were little and which are big-endian.
 > This attracted my attention in hfs.c:
-> =A0/* Adjust len so it we can't read past the end of the file. =A0*/
-> =A0if (len > grub_le_to_cpu32 (data->size))
-> =A0 =A0len =3D grub_le_to_cpu32 (data->size);
+>   /* Adjust len so it we can't read past the end of the file.  */
+>   if (len > grub_le_to_cpu32 (data->size))
+>     len = grub_le_to_cpu32 (data->size);
 > Which looks suspicious for big-endian FS. Can anyone check? If note
 > this mail will be note to self
->
-Actualy this code has another bug it doesn't take 'pos' into account.
-Unfortunately same bug is present on several other FSes. I'll look
-through them and will send a patch
 
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+data->size is initialised using grub_be_to_cpu32 (frec.size) in
+grub_hfs_open. It looks fairly clearly incorrect for it to be converted
+again; AFAICS that code will only work properly on little-endian CPUs.
+This looks as if it ought to be better, although I'm not really in a
+position to test it:
 
+  if (len > data->size)
+    len = data->size;
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
