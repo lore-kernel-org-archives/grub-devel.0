@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaYO4-0001Ah-CC
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 13:10:20 -0400
+	id 1MaZUK-0006Pt-Sf
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 14:20:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaYO2-00018z-PP
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 13:10:18 -0400
+	id 1MaZUI-0006Pd-C6
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 14:20:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaYNy-00017x-6T
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 13:10:18 -0400
-Received: from [199.232.76.173] (port=35740 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaYNx-00017n-VQ
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 13:10:13 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:44831)
+	id 1MaZUG-0006PR-SQ
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 14:20:49 -0400
+Received: from [199.232.76.173] (port=45345 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaZUG-0006PO-N2
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 14:20:48 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:61680)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MaYNx-000669-IM
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 13:10:13 -0400
-Received: by fxm1 with SMTP id 1so2433641fxm.31
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 10:10:12 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MaZUG-0007oR-66
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 14:20:48 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so453350fgb.7
+	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 11:20:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=6g16vDSLatiR++qU03wCwCNpWg/+bQhmi4L4WW5hAwQ=;
-	b=UQXa0sv2AVTSfAIwDOtmU9CAts9JGBYp34uaAdCHKCM9Lf9+U6GKMOvbzW3Ggb8LOc
-	Wqh4QKHKabyg9CjBukODXobc+CzlyubfCbw3X/4cf7u85KAoX0nEwI6PGNQsSqZ94q8b
-	uxle/z4W0MwO6vJdvbZsFGvYg9kO5UnRSNWio=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=Qp9QREEThFe2xMcN/J2EGAXsjsANwKA5tTG77u0PncTEh5dtUYNsKxelsYs7YaYWQ5
-	VmYsS7thHMpbEkZQT24vXzBtVyqElQrpzVBr6Sb91sMvw9YbzlC7UHFjXvh6apmoPUHt
-	8q083BwWwnC9wqGwQcyIG0bR0brmWSclAxPCw=
+	bh=3kSTbmYKoJkmr0SqBZ3iHWD12vNiXJy+8XqXPdtCzb0=;
+	b=SqvRaGMIeRKJqBfXLZPydTiF7RVd2TzoQOsuc/9Mq8BSCtvIO/ibMTSCBKvXDOjwbh
+	jmhT7hcJnpSF/9o+qbWGtyfktEKoc9vb8Dhi416sbhLbQskxsSk+W0YPBtc6JxCEY4+z
+	ACt4cn8hMhM6+NPE4CdbQjb0ivdbX/kYFUH+Q=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=EV+DMeRN7agqN8H7W2H3vj6zz7ocuUsZPEzY7qmHW/CLol7d9TzdodQrnXgTSNnO2F
+	PH2xuKCFQgo75O8b9GvydyX/thYfm4vDVshIvFjl0G6y0eM5JWO9lpN/8XlOmzjfl5Du
+	9otwLA5IhmL8w5hRl3FSHPHMSPDtfRXPR3bME=
 MIME-Version: 1.0
-Received: by 10.204.60.212 with SMTP id q20mr6149613bkh.200.1249924212248; 
-	Mon, 10 Aug 2009 10:10:12 -0700 (PDT)
+Sender: hramrach@gmail.com
+Received: by 10.86.60.9 with SMTP id i9mr3454827fga.10.1249928446733; Mon, 10 
+	Aug 2009 11:20:46 -0700 (PDT)
 In-Reply-To: <20090810161040.GA16306@thorin>
 References: <20090810161040.GA16306@thorin>
-Date: Mon, 10 Aug 2009 19:10:12 +0200
-Message-ID: <d7ead6de0908101010s701d4758va3dccca2f7f6bf5f@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 10 Aug 2009 20:20:46 +0200
+X-Google-Sender-Auth: 5ffd4c3fac7404e9
+Message-ID: <a5d587fb0908101120v5a0cf05emd1e3448202bfb103@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: RFC: 1.97 roadmap
@@ -55,70 +58,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 17:10:18 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 18:20:51 -0000
 
-On Mon, Aug 10, 2009 at 6:10 PM, Robert Millan<rmh@aybabtu.com> wrote:
+2009/8/10 Robert Millan <rmh@aybabtu.com>:
 >
 > Hi,
 >
-> I think it's time we begin the discussion on GRUB 1.97. =A0What do we wan=
-t to
-> see in it, and a rough schedule. =A01.97 is meant to be a point release, =
-without
+> I think it's time we begin the discussion on GRUB 1.97. =C2=A0What do we =
+want to
+> see in it, and a rough schedule. =C2=A01.97 is meant to be a point releas=
+e, without
 > any major changes (I mean, except for those we already have ;-)), and it =
 should
 > happen soon (like this month or so).
-I think it would be good if we release before ubuntu's beta freeze.
 >
 > Here's what I'd like to see included:
 >
-> =A0- Low memory heap (useful to move code off kern/i386/pc/startup.S).
-Originally I thought of a path relocator32->relocator users->mm
-relocator32 is ready for next round of review but is untested. Now I
-think about it mm patch isn't actually dependent on relocator32, just
-you won't get some features (as loading big initrds and removal of
-os_area_size/os_area_addr fields) before relocator32 is used by all
-loaders. I will adjust mm patch to this and add
-.(text|data|bss)-lowmem section support.
-> =A0- Authentication support (even if it only supports passwords initially=
-).
-> =A0- Gettext.
-> =A0- Integrated "hiddenmenu" functionality.
-> =A0- Other cleanups, like Vladimir's video split.
->
-What about savedefault? Which savedefault way you prefer?
->
-> Bigger overhauls like the fancy menu
-I started splitting Collin's patches and actually only quite few need
-to go to the parts already present in grub2. Perhaps 1.97 can be
-brought to a state when gfxmenu can be compiled externally?
-> or Bean's proposal for new module
-> format, I think should be considered after 1.97.
->
+> =C2=A0- Low memory heap (useful to move code off kern/i386/pc/startup.S).
+> =C2=A0- Authentication support (even if it only supports passwords initia=
+lly).
+> =C2=A0- Gettext.
+> =C2=A0- Integrated "hiddenmenu" functionality.
+> =C2=A0- Other cleanups, like Vladimir's video split.
 
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+If the video split is done properly then doing screen rotation on top
+of it should be easy.
+
+I would like to see that as well.
+
+However, I am unsure as to how this would be configured.
+
+In my current attempt to get this into the video mode parser without
+adding too much stuff I have added a small bit that extracts the
+direction from a few letters that are in front of the size.
+
+ie
+
+800x600x32 gives 800x600 resolution in 32bpp
+
+E800x600 or MF800x600x16 gives 800x600 resolution with screen in
+another direction.
+
+This should work but I am not sure this would a nice way to specify
+the screen direction for the end user.
 
 
+What is the state of graphics on EFI?
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Thanks
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Michal
 
 
