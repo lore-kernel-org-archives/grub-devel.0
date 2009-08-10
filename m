@@ -1,52 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MabQO-0000RR-Kf
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 16:24:56 -0400
+	id 1MabyX-00055D-43
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 17:00:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MabQM-0000QQ-5N
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 16:24:54 -0400
+	id 1MabyU-00051l-VA
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 17:00:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MabQH-0000Oe-9i
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 16:24:53 -0400
-Received: from [199.232.76.173] (port=38432 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MabQH-0000Oa-56
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 16:24:49 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:44051)
+	id 1MabyQ-0004u4-6W
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 17:00:10 -0400
+Received: from [199.232.76.173] (port=52460 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MabyQ-0004tr-0E
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 17:00:06 -0400
+Received: from mailout02.t-online.de ([194.25.134.17]:43957)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MabQG-0005dx-J0
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 16:24:48 -0400
-Received: by bwz22 with SMTP id 22so3094215bwz.42
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 13:24:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=pGQGyG5Gi2Gt6x8QKNFMA6V+LTWcB0HdYPY8hIuuHgg=;
-	b=UDnapBK+IcCXG8TeDpIsu/2v/f7m9V56PhFsY3d60U9+HCeuDpwp3wpcH1Q4lVbWYb
-	DkZC/QGDzZBGEXKG8nDyGouRB/2TtAPUQHtzMrf1m2f9e3oleyL4L8dF8PxlaPs8GKIe
-	ZDgDiVXm4thpSgIdnQwnCp8ZkYb20tV0fkyl8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=mMoX0yaRB6MbNRrwNMCzDWTHjI26wKW/X/kru1wT8qXy+jpfNgvvy9WMm8yGIUcey3
-	70eVdIcrp+x9pkajTF5es0I6B0Www2xYBYi5pYWr8iyitG7Zr+e0FEcUL3ISDewEkibh
-	YJohBJU4XlU5zNGrGjDGzSp4syLvIQ0LE/l9M=
+	(envelope-from <Christian.Franke@t-online.de>) id 1MabyP-0004WX-GW
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 17:00:05 -0400
+Received: from fwd06.aul.t-online.de by mailout02.t-online.de with smtp 
+	id 1MabyO-0007U1-00; Mon, 10 Aug 2009 23:00:04 +0200
+Received: from [10.3.2.2]
+	(SaOUUOZLoh5BrghNWRdBOoRvhxv0v9uX6zpoPhxuDJ2xnV8zkewGcQHaFu3U5ZRZe0@[217.235.186.114])
+	by fwd06.aul.t-online.de
+	with esmtp id 1MabyI-0gBM9o0; Mon, 10 Aug 2009 22:59:58 +0200
+Message-ID: <4A808A59.7080200@t-online.de>
+Date: Mon, 10 Aug 2009 23:00:09 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.21) Gecko/20090403 SeaMonkey/1.1.16
 MIME-Version: 1.0
-Received: by 10.204.123.77 with SMTP id o13mr3384279bkr.92.1249935887542; Mon, 
-	10 Aug 2009 13:24:47 -0700 (PDT)
-In-Reply-To: <20090810201655.GG11691@riva.ucam.org>
-References: <20090810110102.GP11691@riva.ucam.org>
-	<d7ead6de0908100505w2e3f38b9o151db8fbc0c5870d@mail.gmail.com>
-	<20090810152725.GC11134@thorin> <20090810161841.GB11691@riva.ucam.org>
-	<d7ead6de0908101301y67a36190r9f826f6abfe6d40f@mail.gmail.com>
-	<20090810201655.GG11691@riva.ucam.org>
-Date: Mon, 10 Aug 2009 22:24:47 +0200
-Message-ID: <d7ead6de0908101324x4c2c2db2m9da4b1d6ebbe8516@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Improve handling of "keep" in gfxpayload
+References: <20090802232422.GA23320@thorin>
+	<4A791A24.8050602@t-online.de>	<20090807105810.GB6695@thorin>	<a5d587fb0908070417q34d885f2sd47182ea5c782322@mail.gmail.com>	<20090807114344.GO6695@thorin>	<5FD279B0-A670-4A9F-8F5C-C3A56AAABFAB@zetam.org>	<d7ead6de0908080455u49f7a03dt369727298e6db695@mail.gmail.com>	<4A7DF4DC.5010106@t-online.de>
+	<20090810115224.GJ9344@thorin>	<4A806DA2.3070006@t-online.de>
+	<d7ead6de0908101255o5bd5a256w2dec7fc9598ceae6@mail.gmail.com>
+In-Reply-To: <d7ead6de0908101255o5bd5a256w2dec7fc9598ceae6@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: SaOUUOZLoh5BrghNWRdBOoRvhxv0v9uX6zpoPhxuDJ2xnV8zkewGcQHaFu3U5ZRZe0
+X-TOI-MSGID: bf686db6-2e6d-4617-a6e4-d5d280258b80
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] ntldr support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,55 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 20:24:54 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 21:00:11 -0000
 
-On Mon, Aug 10, 2009 at 10:16 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
-> On Mon, Aug 10, 2009 at 10:01:06PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> If these numbers are still needed it needs to be uniform between
->> gfxpayload=3D1024x768 or gfxpayload=3Dkeep + gfxmode=3D1024x768. Derive =
-the
->> number from video mode information if you really need it
->
-> I couldn't find terribly clear documentation of "keep". Isn't the point
-> that if you say "keep" then the mode is carried over to the booted
-> kernel, and if you don't then it isn't? If my understanding is correct
-> then that would mean that there's no point setting up vid_mode to match
-> gfxpayload unless "keep" is given.
->
-"keep" is a GRUB directive and mean "try to use the mode already set
-to boot kernel". Kernel has no need to know if video mode was set
-specifically for it or kept from grub operation, only what the mode
-is. So kernel shouldn't be able to distinguish between:
-insmod vbe
-set gfxmode=3D1024x768
-terminal_output.gfxterm
-set gfxpayload=3Dkeep
-linux /vmlinuz
+Vladimir 'phcoder' Serbinenko wrote:
+>> grub4dos checks for ntldr as follows:
+>> - file starts with 0xe9, 0x??, 0x01,
+>> - first sector does not end with bootsector signature 0x55,0xaa,
+>> - file size exceeds 0x30000.
+>>     
+> For me it sounds like a heuristic. I would prefer to trust user rather
+> than introducing heuristics to check file type.
+>   
 
-and
+I agree that such a heuristic is not needed. Grub2 uses different 
+commands for different loaders (which is good) and therefore there is no 
+need to auto-detect the loader type.
 
-insmod vbe
-set gfxpayload=3D1024x768
-linux /vmlinuz
+But a simple health check (like in 'chainloader') would IMO make sense 
+for any load command. For 'ntldr': check that the file size is 
+reasonable and that code starts with a jmp instruction. Allow to 
+override the check with '--force'.
 
-> --
-> Colin Watson =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
-=A0 =A0 =A0 =A0 [cjwatson@ubuntu.com]
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-- 
+Regards,
+Christian Franke
 
-
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
