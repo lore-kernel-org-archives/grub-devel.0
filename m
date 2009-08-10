@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaU1G-0001ya-PY
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:30 -0400
+	id 1MaU6p-0005LE-8V
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:36:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaU1E-0001y6-Pe
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:28 -0400
+	id 1MaU6o-0005L9-49
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:36:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaU19-0001ws-LH
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:28 -0400
-Received: from [199.232.76.173] (port=45991 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaU19-0001wo-IH
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:23 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:42250)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MaU19-0007fO-96
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:23 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MaU18-0002eZ-4F
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:30:22 -0400
-Received: by fxm1 with SMTP id 1so2251929fxm.31
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 05:30:20 -0700 (PDT)
+	id 1MaU6k-0005Kx-0C
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:36:13 -0400
+Received: from [199.232.76.173] (port=54274 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaU6j-0005Ku-R1
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:36:09 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:42646)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MaU6j-000082-CB
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:36:09 -0400
+Received: by bwz22 with SMTP id 22so2775832bwz.42
+	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 05:36:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=6TR1aId6vVipRbPQRr/NDPCKodMIiWMOaxWZ7MnuvKQ=;
-	b=ObDHa/cVDj1U1dZOTT4Jfjwr9b8tVx9x7C+rcw6yEbOM+icvxOui+mJAT65iQUQXuj
-	0TxKNBbqOlrM0XUYRnlM41U5UHwGkgsZ6mBgF8X1qsdJuj8kju+tXIQZDylecmfaLCDm
-	FLQ4p5sqZe9mUa8dVHCbyu+ks3lLvclyoGshM=
+	bh=y2KMwAlRxsu1CicFac5ze61gVErBV4Ea4BtvZhvC6Kw=;
+	b=lrkFcMAEizUdsKsjMz/0UJVSBDQmKGeHblFojI/bJDochoklxRRgbc9VtNbXS5mkDX
+	gbwQ75H4VNTRzguvFeIzqScMhYSm6aaik64t8btiNeMWkHlJbpcFN2YxczfNtf113RpN
+	Rp5FBLaFLoqrXHSEt3rsN3eRY1t+RHryfl+Ik=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=bKK98OY++evpEFFzC8hBsmrPYhQHPgZdJQG1kMvbybOY0fohCY4rpDC/2ZmnKnC+Of
-	DEfQlBYGR5/8BXc62ugDV/YSfSbBbtN2GarzvEZiMqdiWfm5cUAneSe+yNJZwYAt6qcG
-	eqMQeKMXRUQ5xjPAwxZTukyKLU5O9ancV/YQ8=
+	b=kOVyCXE9SNHZiuF1YnffzdBwN2BNJh9t8pIJXQQwbqyOxRO60LGu+znIDuq086lh4a
+	HdI7l+m9/iKI1GxgJevaNLNfgyC5qoKMfIGAOq2N3J3qOPWR2BUI4kEBqT/o6fN1lsQH
+	UnKxiqCpOm3jgg2+/9lgC2LGtwrZEVoetz6Bc=
 MIME-Version: 1.0
-Received: by 10.204.123.77 with SMTP id o13mr2991703bkr.92.1249907420021; Mon, 
-	10 Aug 2009 05:30:20 -0700 (PDT)
-In-Reply-To: <a5d587fb0908081206u16284f0ufb7420aafc93a0e5@mail.gmail.com>
+Received: by 10.204.70.196 with SMTP id e4mr6013922bkj.65.1249907768336; Mon, 
+	10 Aug 2009 05:36:08 -0700 (PDT)
+In-Reply-To: <a5d587fb0908090455m6b8ccab1i72dcfba681b64150@mail.gmail.com>
 References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
 	<d7ead6de0907230252h5472c9fbo8796885202339ecf@mail.gmail.com>
 	<1248392495.2661.208.camel@mj>
@@ -47,16 +43,14 @@ References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
 	<d7ead6de0908010810j2f3e08d7w799b1e3f8a2e41ec@mail.gmail.com>
 	<d7ead6de0908010903h6d541ee6o9676cafc85d155ce@mail.gmail.com>
 	<d7ead6de0908021501ua94438ayef06861e930b5817@mail.gmail.com>
-	<a5d587fb0908081206u16284f0ufb7420aafc93a0e5@mail.gmail.com>
-Date: Mon, 10 Aug 2009 14:30:19 +0200
-Message-ID: <d7ead6de0908100530h5b74e465kf842fa940d6da6e6@mail.gmail.com>
+	<a5d587fb0908090455m6b8ccab1i72dcfba681b64150@mail.gmail.com>
+Date: Mon, 10 Aug 2009 14:36:08 +0200
+Message-ID: <d7ead6de0908100536o1755c775ra6d6e3d456f524d6@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -70,25 +64,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 12:30:29 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 12:36:14 -0000
 
+On Sun, Aug 9, 2009 at 1:55 PM, Michal Suchanek<hramrach@centrum.cz> wrote:
+> Hello,
 >
-> As I understand it the code checks the bounds against the active
-> videomode and then sets the viewport on the active render target.
-> Since the active render target can be arbitrarily set by the user (to,
-> say an offscreen bitmap for rendering the terminal text) I do not see
-> how these two parts match.
-Well this code was already there before my patch. I just restructured
-it. It basically requires viewport to be legal. For offscreen
-rendering use allocate_render_target
-In my patch I tried not to modify the behaviour as far as possible.
-Your comments about improving the design are welcome but could you
-start a separate thread? If an improvement that you propose is small
-in code send a patch together with proposal - it allows to speak about
-something that is here rather something that could be. If it's bigger
-then discuss before implementing, perhaps send a small pseudo-patch
-which shows how it will be implemented. Pseudo patches don't have to
-work but are just for discussion.
+> both in the previous complete patch and Vladimir's git repository
+> introduce a grub_video_rect_t type.
+This is from Collin's double buffering patch.
+> The other thing that bothers me is that the video drivers fill in the
+> render target structure during video initialization.
+>
+> In my view the render target structure should not be public.
+It isn't. If you read the code you'll see that video_render_target is
+anonymous structure except in drivers.
+> The video
+> driver should fill in the video mode structure and then call a
+> function that fills in render target based on video mode and video
+> data (framebuffer memory). This code is currently replicated
+> needlessly in the vbe and sdl drivers.
+I split on the most natural spot I found - render targets. Everything
+that works with render targets is moved to video_fb. Perhaps it's not
+the best spot but cutting at natural function ensures drivers won't
+have to undo something video_fb does. In future if drivers share code
+which can be moved to vide_fb then I'm ok with it but I prefer to see
+more real drivers first before fine-tuning split limit especially away
+fro ma natural spot
+As for moving data from video info to render target the problem is
+that video_fb can't be aware about the structures used by drivers. and
+so I see no way around it
+>
+> Bitmaps could be created in the same way.
 >
 > Thanks
 >
