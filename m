@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaTcz-0000P6-59
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:05:25 -0400
+	id 1MaTfm-0001VO-Fz
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaTcw-0000Ly-Sj
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:05:22 -0400
+	id 1MaTfl-0001VE-79
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaTcs-0000Ds-5w
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:05:22 -0400
-Received: from [199.232.76.173] (port=32906 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaTcs-0000Dp-2b
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:05:18 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:43497)
+	id 1MaTfg-0001V2-QC
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:16 -0400
+Received: from [199.232.76.173] (port=32968 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaTfg-0001Uz-N3
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:12 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:58352)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MaTcr-0002wv-GH
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:05:17 -0400
-Received: by bwz22 with SMTP id 22so2757703bwz.42
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 05:05:15 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MaTfg-0003TO-AQ
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:12 -0400
+Received: by bwz22 with SMTP id 22so2759396bwz.42
+	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 05:08:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=/w5xmzIjsw/TZKWo/mt1ILUCYXZ3X1LAuK0CUzE4kkg=;
-	b=iOOq1O/HMQ/mzLEhXcFUxbm6foML2HNP7mXNlTRiAP8Osz3oPawA39ppC8rP5qgxA8
-	CwRQBuj+o4SokJKX9qB/7yFgOQAa8A11q6yywgc0czpC5hFhyGKWpft3vp6xxsytda0f
-	OiDLgTCQr4llj1cwRxkFd0HAwhKo3rN/6iXoI=
+	bh=JuOffOTQYyGzB6CQvWHyAe8g/qzpJcM+FiZaJYZBCiw=;
+	b=HiB4ueQXOpHBxHDJ6MeTKyATZRIjxmb56jMXTLWww5v4+1p4OHoM3s+eWCNOeAR/xh
+	vvClJlVOJjTMrcLRbyMriwPyRTT3Ry57imh8HFWdHhk98q0oTzn77IjuLZofafjH0u3r
+	BbNYX/A5oWxHh11IRqovOBpIP6yS3LzSCfwMw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=oNppvAWdOp89YXWaOOZiKLLq61ooXXezDZ7hqj37wuimSlEOmlW0JLXjdJ7eNkkkA1
-	RKgAeREoqc67zqM+nR/LcsSf9+0FI2y6a9Dj9AIT3E+3AWEuom4hSMgV4T+nAlVIbkPr
-	C/HNbf15ev0dc0EcSDZz8JmfdUFtwjrsWZEvM=
+	b=wCFV2urJFrCyUm4Y5L6Z/rq5DCiuyr1Zn57XUwL1aMnizx8ymOzUQ8cvz8JTAIQWnh
+	OtUuAQM9oFICG+ui87+Sqxe1TODykvmjOU/To5fXYoUf8fAnE8gex7PShBv9kq9YnWj9
+	EWx2oraTd5UbN1BwNomImICwNeAbY3THfoQak=
 MIME-Version: 1.0
-Received: by 10.204.66.17 with SMTP id l17mr5325454bki.108.1249905915758; Mon, 
-	10 Aug 2009 05:05:15 -0700 (PDT)
-In-Reply-To: <20090810110102.GP11691@riva.ucam.org>
+Received: by 10.204.61.137 with SMTP id t9mr5899286bkh.204.1249906091110; Mon, 
+	10 Aug 2009 05:08:11 -0700 (PDT)
+In-Reply-To: <20090810114940.GI9344@thorin>
 References: <20090810110102.GP11691@riva.ucam.org>
-Date: Mon, 10 Aug 2009 14:05:15 +0200
-Message-ID: <d7ead6de0908100505w2e3f38b9o151db8fbc0c5870d@mail.gmail.com>
+	<20090810114940.GI9344@thorin>
+Date: Mon, 10 Aug 2009 14:08:11 +0200
+Message-ID: <d7ead6de0908100508x72294c78g78b90f4a3477d029@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -55,47 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 12:05:23 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 12:08:17 -0000
 
-> This doesn't quite work perfectly yet. It's better than before - I've
-> tested this, and if everything works properly then the result is a
-> smooth zero-flicker transition, which is wonderful. However, if
-> something goes wrong before the kernel starts a framebuffer then it has
-> no way to display any text at all, and it doesn't seem to start one
-> until relatively late for me. It may be that the next step here is to
-> try to explicitly tell the kernel to set the correct VESA mode rather
-> than using 0x0F04, but I thought I'd send this patch anyway in the
-> meantime ...
-What is the linux behaviour with 0x0F04? Does it just keep the mode?
-What if the same mode is passed as a value? Does linux redoes the
-modesetting? If 0x0F04 works ok I would prefer to always pass it when
-kernel is booted in graphical mode. VESA mode numbers are an artifact
-and when grub2 has its own graphical drivers it won't correspond to
-anything.
+> I think I'll remove GRUB_ASSUME_LINUX_HAS_FB_SUPPORT. =A0It seems that no=
+body
+> is going to use it, so all it does is add complexity. =A0This will also m=
+ake
+> your patch simpler.
 >
-> 2009-08-10 =A0Colin Watson =A0<cjwatson@ubuntu.com>
->
-> =A0 =A0 =A0 =A0* include/grub/i386/linux.h (GRUB_LINUX_VID_MODE_CURRENT):=
- New
-> =A0 =A0 =A0 =A0macro.
-> =A0 =A0 =A0 =A0* loader/i386/linux.c (grub_linux_boot): If gfxpayload sta=
-rts
-> =A0 =A0 =A0 =A0with "keep", or if GRUB_ASSUME_LINUX_HAS_FB_SUPPORT is def=
-ined,
-> =A0 =A0 =A0 =A0then set the vid_mode boot parameter to
-> =A0 =A0 =A0 =A0GRUB_LINUX_VID_MODE_CURRENT.
->
-> Thanks,
+> Is there any objection to that?
+I'm ok with that. Generally I think that whenever we have the same
+configuration available at build and config time we should remove
+build time as it adds complexity for nothing. The only exception I
+could think of is disabling some features to make code smaller.
+However I hope we won't have to introduce cherrypicking compiling when
+user is required to choose core features - it's simply too easy to get
+wrong and hard to debug
 >
 > --
-> Colin Watson =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
-=A0 =A0 =A0 =A0 [cjwatson@ubuntu.com]
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
 >
 
 
