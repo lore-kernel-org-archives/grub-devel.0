@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MaTfm-0001VO-Fz
-	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:18 -0400
+	id 1MaTsu-0005EU-1t
+	for mharc-grub-devel@gnu.org; Mon, 10 Aug 2009 08:21:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MaTfl-0001VE-79
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:17 -0400
+	id 1MaTss-0005EP-MQ
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:21:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MaTfg-0001V2-QC
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:16 -0400
-Received: from [199.232.76.173] (port=32968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MaTfg-0001Uz-N3
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:12 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:58352)
+	id 1MaTso-0005DP-2b
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:21:50 -0400
+Received: from [199.232.76.173] (port=60241 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MaTsn-0005DG-T1
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:21:45 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:42593)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MaTfg-0003TO-AQ
-	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:08:12 -0400
-Received: by bwz22 with SMTP id 22so2759396bwz.42
-	for <grub-devel@gnu.org>; Mon, 10 Aug 2009 05:08:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=JuOffOTQYyGzB6CQvWHyAe8g/qzpJcM+FiZaJYZBCiw=;
-	b=HiB4ueQXOpHBxHDJ6MeTKyATZRIjxmb56jMXTLWww5v4+1p4OHoM3s+eWCNOeAR/xh
-	vvClJlVOJjTMrcLRbyMriwPyRTT3Ry57imh8HFWdHhk98q0oTzn77IjuLZofafjH0u3r
-	BbNYX/A5oWxHh11IRqovOBpIP6yS3LzSCfwMw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=wCFV2urJFrCyUm4Y5L6Z/rq5DCiuyr1Zn57XUwL1aMnizx8ymOzUQ8cvz8JTAIQWnh
-	OtUuAQM9oFICG+ui87+Sqxe1TODykvmjOU/To5fXYoUf8fAnE8gex7PShBv9kq9YnWj9
-	EWx2oraTd5UbN1BwNomImICwNeAbY3THfoQak=
-MIME-Version: 1.0
-Received: by 10.204.61.137 with SMTP id t9mr5899286bkh.204.1249906091110; Mon, 
-	10 Aug 2009 05:08:11 -0700 (PDT)
-In-Reply-To: <20090810114940.GI9344@thorin>
-References: <20090810110102.GP11691@riva.ucam.org>
-	<20090810114940.GI9344@thorin>
-Date: Mon, 10 Aug 2009 14:08:11 +0200
-Message-ID: <d7ead6de0908100508x72294c78g78b90f4a3477d029@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1MaTsn-0005dv-BV
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 08:21:45 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MaTsn-0005p5-VC
+	for grub-devel@gnu.org; Mon, 10 Aug 2009 12:21:46 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MaTsj-00034G-00; Mon, 10 Aug 2009 13:21:41 +0100
+Date: Mon, 10 Aug 2009 13:21:41 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20090810122141.GV11691@riva.ucam.org>
+References: <20090810110102.GP11691@riva.ucam.org>
+	<d7ead6de0908100505w2e3f38b9o151db8fbc0c5870d@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908100505w2e3f38b9o151db8fbc0c5870d@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Improve handling of "keep" in gfxpayload
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,45 +47,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2009 12:08:17 -0000
+X-List-Received-Date: Mon, 10 Aug 2009 12:21:50 -0000
 
-> I think I'll remove GRUB_ASSUME_LINUX_HAS_FB_SUPPORT. =A0It seems that no=
-body
-> is going to use it, so all it does is add complexity. =A0This will also m=
-ake
-> your patch simpler.
->
-> Is there any objection to that?
-I'm ok with that. Generally I think that whenever we have the same
-configuration available at build and config time we should remove
-build time as it adds complexity for nothing. The only exception I
-could think of is disabling some features to make code smaller.
-However I hope we won't have to introduce cherrypicking compiling when
-user is required to choose core features - it's simply too easy to get
-wrong and hard to debug
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Mon, Aug 10, 2009 at 02:05:15PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Colin Watson wrote:
+> > This doesn't quite work perfectly yet. It's better than before - I've
+> > tested this, and if everything works properly then the result is a
+> > smooth zero-flicker transition, which is wonderful. However, if
+> > something goes wrong before the kernel starts a framebuffer then it has
+> > no way to display any text at all, and it doesn't seem to start one
+> > until relatively late for me. It may be that the next step here is to
+> > try to explicitly tell the kernel to set the correct VESA mode rather
+> > than using 0x0F04, but I thought I'd send this patch anyway in the
+> > meantime ...
+> 
+> What is the linux behaviour with 0x0F04? Does it just keep the mode?
 
+Yes, it completely skips modesetting.
 
+> What if the same mode is passed as a value? Does linux redoes the
+> modesetting?
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Yes, which permits it to display text since now it's set up a linear
+framebuffer.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+> If 0x0F04 works ok I would prefer to always pass it when kernel is
+> booted in graphical mode. VESA mode numbers are an artifact and when
+> grub2 has its own graphical drivers it won't correspond to anything.
+
+It's not the best solution; it's just closer than what's there right
+now. The problem with 0x0F04 is that the kernel doesn't know how to
+display text until it brings up its own framebuffer, and we need to
+figure out how to tell vesafb to come up early so that the kernel can
+display text if necessary. At the moment it seems that (a) either 0x0F04
+or a VESA mode number is appropriate if GRUB is booting in graphical
+mode; (b) kernel work is needed to do better; (c) as such it is probably
+not appropriate for GRUB to boot Linux in graphical mode by default just
+yet.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
