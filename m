@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbAIZ-0003pZ-L8
-	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 05:39:11 -0400
+	id 1MbCRS-0002r2-J4
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 07:56:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbAIX-0003pH-49
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 05:39:09 -0400
+	id 1MbCRO-0002pV-UJ
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 07:56:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbAIV-0003p2-Ow
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 05:39:08 -0400
-Received: from [199.232.76.173] (port=33983 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbAIV-0003oy-EW
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 05:39:07 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:56522)
+	id 1MbCRO-0002oj-2A
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 07:56:26 -0400
+Received: from [199.232.76.173] (port=44555 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbCRN-0002oW-Jo
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 07:56:25 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:13599)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MbAIU-0003KJ-RA
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 05:39:07 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so988950fge.7
-	for <grub-devel@gnu.org>; Wed, 12 Aug 2009 02:39:01 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MbCRN-0006MF-5U
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 07:56:25 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so725493fgb.7
+	for <grub-devel@gnu.org>; Wed, 12 Aug 2009 04:56:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=N9thq14JlHCBYt25JeIxfOoFJUxEzzPT2ZNysE4vNcc=;
-	b=ITbpNI8GH5K6jBtHKqhCHvwM0ZbQaSxGz9sdqTtI9a2CQhW+crDBbc6hienWKiK3Rw
-	9WBscSHOmcvMSFV/NyNjwvwDsJXE8nYzynl2f6qFMqaRqFL6/WhWQodcTmMFI1UvOkcz
-	3zR7IzKovc3TUvlf+z+VTQpsXzy0Jez7U7GNM=
+	bh=eD0aeJiNKqswLTle7GsFGftuT2LpFN5PKCPgOkAY+pE=;
+	b=bHHMZOJbCP4tQUmzotElCIFODc0CDXNV4ec5HYfAAFdVvSWLNqzx3ieuXc4oXQp5OW
+	AEQcos9OX627WumzVa8T8Oc1LaExRZhlQ9WPQWeVndz5mUKL4rmFWQso6RRM6hQr9liz
+	wZQWTZ3Q+e1+yMxBh+ccXry3ldL0zitYbOq8o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=UC7fHEvBf0y5bMeH2rmiwJIcgMMEMhgOsUUU4p2eTnzfrvulGyg7wZWc2L8fO8fThc
-	M29GGrJm48WHtb9t0uNdLYLs92VMsZk1otKfiwFylEX6e4o35imIl4awFmUNYx7oXrrd
-	5KiFvS0V3syXgcAVR2e3ytltDH8xh0BFDDnFs=
+	b=GUhb8ZNhW6ZHbXQgeIUOiBUDVXa6DIQF1d0kQeIneh9mZVw80HYVUODtP4rTQaLRkh
+	/kJeKf1QxgQHjeCaIU2NLyKjTsce8qfOx2SvbAA113ZnrHiOxzd1Z6S99NZ/Le9V6e9/
+	DfMCQSBWSdt3KeJcTAMdFrJn0AQGQv4/6rDjQ=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.9.7 with SMTP id 7mr28494fgi.6.1250069941231; Wed, 12 Aug 
-	2009 02:39:01 -0700 (PDT)
-In-Reply-To: <20090812003800.GC8561@thorin>
-References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>
-	<20090812003800.GC8561@thorin>
-Date: Wed, 12 Aug 2009 11:39:01 +0200
-X-Google-Sender-Auth: 15c7500c070cae56
-Message-ID: <a5d587fb0908120239q6ad9d051o6f6649055988a54b@mail.gmail.com>
+Received: by 10.86.230.30 with SMTP id c30mr13591fgh.68.1250078184183; Wed, 12 
+	Aug 2009 04:56:24 -0700 (PDT)
+In-Reply-To: <d7ead6de0908101251l536080f4ne4847ecb483cbb20@mail.gmail.com>
+References: <20090810161040.GA16306@thorin>
+	<a5d587fb0908101120v5a0cf05emd1e3448202bfb103@mail.gmail.com>
+	<d7ead6de0908101251l536080f4ne4847ecb483cbb20@mail.gmail.com>
+Date: Wed, 12 Aug 2009 13:56:24 +0200
+X-Google-Sender-Auth: bdde84c683cc4875
+Message-ID: <a5d587fb0908120456v344c2ab7qeefb9adc312e9e5d@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
+Subject: Re: RFC: 1.97 roadmap
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,31 +60,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2009 09:39:09 -0000
+X-List-Received-Date: Wed, 12 Aug 2009 11:56:27 -0000
 
-2009/8/12 Robert Millan <rmh@aybabtu.com>:
-> On Tue, Aug 11, 2009 at 03:33:13PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Hello. A bug was filed that embedding code in grub-setup.c was
->> ignoring partmap metadata which could cause its overwriting. To avoid
->> usage of metadata and because of upcoming sunpc embedding support I
->> propose to move embedding to partmap/*.c. For this I devised an
->> interface which enables future reusage of embedding for other too if
->> necessary.
->
-> Can this go in util/i386/pc/ instead? =C2=A0This is basicaly ad-hoc code =
-and
-> doesn't seem very meaningful in generic partmap/*.c.
->
+2009/8/10 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+>>
+>> What is the state of graphics on EFI?
+> in efi/linux.c there is a stub with a mixture of UGA and direct
+> access. I would prefer to switch to own drivers since EFI tries to
+> "abstract" video. Bean has GOP patch but only few mobos support it.
 
-I wonder, it here any firmware that supports multiple partition formats?
+I have found one such patch that AFAICT replaces UGA with GOP.
 
-On i386 the only requirement would be that the first sector contains a
-loader signature but some BIOSes may be overly smart and perform some
-checks on the partition table. Firmware on other platforms (like
-OpenFrimware or EFI) might be more picky and require a valid partition
-table it understands.
+With GOP we get access to the framebuffer which is about as good or bad as VBE.
 
-Thanks Michal
+UGA is a different story. It only supports Blt (and FillRect), not
+direct access, and the the Blt data probably has to be the same format
+as the screen data.
+
+This could be supported by creating an offscreen bitmap to which
+video_fb would draw and which would be (partially) transferred using
+the UGA Blt after every change. This would, however require some
+callback which says what part was affected to be efficient.
+
+Accelerated drivers might be also somewhat picky about the pixel
+format (BGR vs RGB, 16bit vs 15bit) but these would typically have the
+framebuffer mapped somewhere and could use video_fb for formats they
+do not accelerate.
+
+Thanks
+
+Michal
 
 
