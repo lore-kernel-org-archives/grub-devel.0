@@ -1,33 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbCxi-0007rX-7i
-	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 08:29:50 -0400
+	id 1MbDCv-0006PN-7u
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 08:45:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbCxf-0007lk-1m
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:29:47 -0400
+	id 1MbDCr-0006NM-6B
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:45:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbCxa-0007h7-3Z
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:29:46 -0400
-Received: from [199.232.76.173] (port=33314 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbCxZ-0007gm-OI
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:29:41 -0400
-Received: from smtpout01s1.x-echo.com ([193.252.149.37]:49117)
+	id 1MbDCl-0006K7-MK
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:45:27 -0400
+Received: from [199.232.76.173] (port=32911 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbDCl-0006Js-6A
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:45:23 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:44380)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MbCxY-0004FC-Vk
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:29:41 -0400
-Message-ID: <4A82B507.6050002@zetam.org>
-Date: Wed, 12 Aug 2009 14:26:47 +0200
-From: Yves Blusseau <blusseau@zetam.org>
-User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
+	(envelope-from <phcoder@gmail.com>) id 1MbDCk-0007GU-KO
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:45:22 -0400
+Received: by fxm1 with SMTP id 1so3489737fxm.31
+	for <grub-devel@gnu.org>; Wed, 12 Aug 2009 05:45:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=w3i0/4yWkY3MOVgz/FBGvkophAZPY7BA4OjXjA/n45M=;
+	b=uJmDdk2XhyiJOXIiq6rWpBeRs/H+GIrm1klGko9op7cHvxqKJqV2Wmdog5ZQ4o9ERN
+	NQZ360gkYo67QhQlGEgffMM8cB6D5ZQwLRRPybJNAtztaKvUf86x0tcHUzH6VJ7QYeQj
+	oPnjUKUIwes0bGEmv+oc5ojIPjtxfSvIqqjIU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=plJ4ePfWGncue+Wb7xcCqV5Qo3fu07t+rgCvjxw4Vjhqhp4tF4AA+Inrvbjf75RCDT
+	FONuZNCQYrsbCzhtz0Wsq08V1Mt7jKRSr1PTYHF4/7eFYi2qofk0bj2VCIsIADpPYbEd
+	feBhJNqvxloOTThRMChXuUQOc4HikbaSAautE=
 MIME-Version: 1.0
+Received: by 10.204.52.136 with SMTP id i8mr36136bkg.160.1250081119981; Wed, 
+	12 Aug 2009 05:45:19 -0700 (PDT)
+Date: Wed, 12 Aug 2009 14:45:19 +0200
+Message-ID: <d7ead6de0908120545ma1e2035if4248641efc6381e@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090810161040.GA16306@thorin>	<d7ead6de0908101010s701d4758va3dccca2f7f6bf5f@mail.gmail.com>	<20090812004334.GD8561@thorin>
-	<20090812084139.GU11691@riva.ucam.org>
-In-Reply-To: <20090812084139.GU11691@riva.ucam.org>
-Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
-	micalg=sha1; boundary="------------ms000001080102030301090807"
-X-AV-Checked: ClamAV using ClamSMTP
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: RFC: 1.97 roadmap
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Policy-based memory allocations (was Re: RFC: 1.97 roadmap)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,118 +52,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2009 12:29:47 -0000
+X-List-Received-Date: Wed, 12 Aug 2009 12:45:29 -0000
 
-This is a cryptographically signed message in MIME format.
+>> > =A0- Low memory heap (useful to move code off kern/i386/pc/startup.S).
+>> Originally I thought of a path relocator32->relocator users->mm
+>> relocator32 is ready for next round of review but is untested. Now I
+>> think about it mm patch isn't actually dependent on relocator32, just
+>> you won't get some features (as loading big initrds and removal of
+>> os_area_size/os_area_addr fields) before relocator32 is used by all
+>> loaders. I will adjust mm patch to this and add
+>> .(text|data|bss)-lowmem section support.
+>
+> I don't understand, what is the relation between relocator in loaders and
+> low memory heap?
+Actually low memory heap is a special case of policy based allocation.
+My design is:
+I have up to 4 different policies (can be more by modifying defines
+but has to be hardcoded for performance reasons and multiple of 4 for
+alignment reasons)
+Every region knows which allocator it has to use together with which
+policy. Current allocators:
+-Skip. Don't use this region with given policy
+-First. Try to allocate as low as possible
+-Last. Try to allocate as high as possible
+-Second. Allocate second free chunk from region. It's what is used currentl=
+y.
 
---------------ms000001080102030301090807
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+The idea behind that design is that often loaders need a big
+continuous chunk of memory so if loaders get memory from bottom and
+the rest takes memory from top we're likely to have a chunk of
+necessary size available.
+To take advantage of this design kernel area (first 3/4 of memory
+which aren't added to heap) has to be eliminated. For this to happen
+all loaders have to use relocator.
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
-</head>
-<body bgcolor="#ffffff" text="#000000">
-Colin Watson a &eacute;crit&nbsp;:
-<blockquote cite="mid:20090812084139.GU11691@riva.ucam.org" type="cite">
-  <pre wrap="">On Wed, Aug 12, 2009 at 02:43:34AM +0200, Robert Millan wrote:
-  </pre>
-  <blockquote type="cite">
-    <pre wrap="">On Mon, Aug 10, 2009 at 07:10:12PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-    </pre>
-    <blockquote type="cite">
-      <pre wrap="">What about savedefault? Which savedefault way you prefer?
-      </pre>
-    </blockquote>
-    <pre wrap="">I think it would be good to have.  But I haven't followed on the savedefault
-discussion, I just know it would build upon the existing envfile support.
-    </pre>
-  </blockquote>
-  <pre wrap=""><!---->
-I thought Vladimir's general approach in
-<a class="moz-txt-link-freetext" href="http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00002.html">http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00002.html</a> was
-just fine (nice and simple, no fancy event handling, builds on existing
-facilities), although I agree with the suggestions from Robert/Pavel
-that the save step should be a single command/function.
-  </pre>
-</blockquote>
-I use the vladimir patch in my grub and it work like a charm. I think
-it's a good approach too.<br>
-<br>
-Yves Blusseau<br>
-</body>
-</html>
+However I can make patches without need of relocator (w/o eliminating
+kernel area). Just you won't get all the advantages of policy-based
+allocations
+>
+> I'll need to catch up with the lowmem heap discussion. =A0What's the appr=
+oach?
+>
+>> What about savedefault? Which savedefault way you prefer?
+>
+> I think it would be good to have. =A0But I haven't followed on the savede=
+fault
+> discussion, I just know it would build upon the existing envfile support.
+>
+>> > Bigger overhauls like the fancy menu
+>> I started splitting Collin's patches and actually only quite few need
+>> to go to the parts already present in grub2. Perhaps 1.97 can be
+>> brought to a state when gfxmenu can be compiled externally?
+>
+> Depends on how intrusive are those changes :-)
+>
+I'll present them and I'm ok if they are postponed.
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
---------------ms000001080102030301090807
-Content-Type: application/x-pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
-AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
-BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
-I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
-DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
-CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
-eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
-xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
-LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
-d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
-o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
-bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
-LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
-1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
-z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
-hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
-dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
-MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
-ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
-09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
-50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
-hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
-G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
-d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
-AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
-xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
-IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
-KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
-BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
-H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
-b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
-d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
-MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
-dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
-gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
-AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
-u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
-AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
-b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
-AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
-f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
-lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
-/11fZU8xggNkMIIDYAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
-SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBwzAYBgkqhkiG9w0B
-CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA4MTIxMjI2NDdaMCMGCSqGSIb3
-DQEJBDEWBBQwqJRu7kYUige14TecbLDJdYlGnzBSBgkqhkiG9w0BCQ8xRTBDMAoGCCqGSIb3
-DQMHMA4GCCqGSIb3DQMCAgIAgDANBggqhkiG9w0DAgIBQDAHBgUrDgMCBzANBggqhkiG9w0D
-AgIBKDCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3Rl
-IENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVt
-YWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAILMXigdjBi
-MQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEs
-MCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
-TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAcuvS6V0f7T777ncoi7xfCs8Oxh74W0k9dIJZ
-TtiiTd1mJVVW5VvhBZvHqwNhjFaQc782IGL4Df+QN6Veqjt579uk88tcHQvmgMHJrGxSeCom
-oW9hpmSioaodVujjUmIXH7VHjX61eOZ1L2WDT8o78ljsk90Sh82jZ+rJtK7zja229y+BbRlj
-eH0BiD1lRsoJwVLC9DBNtOdijNZJXyYWKViaU/eesPgjKsTomplrSCzs/RfLNRby1UdBvLII
-wepCgnmdnimMY+duRRWGkSoNn6OlZVoC2pfLAskCbv8IWG4ZjgBBiFVsmRhwIqD56fM6ZdzT
-AxT3OiMQnS7FDh1c0gAAAAAAAA==
---------------ms000001080102030301090807--
+
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
