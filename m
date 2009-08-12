@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbK96-0002d8-Dc
-	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 16:10:04 -0400
+	id 1MbKBp-0003dT-3A
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 16:12:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbK94-0002bu-69
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:10:02 -0400
+	id 1MbKBk-0003Zy-49
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:12:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbK8z-0002a0-9z
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:10:01 -0400
-Received: from [199.232.76.173] (port=35060 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbK8z-0002Zt-2U
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:09:57 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:38641)
+	id 1MbKBf-0003Xw-2l
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:12:47 -0400
+Received: from [199.232.76.173] (port=35150 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbKBe-0003Xp-Rz
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:12:42 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:37687)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MbK8y-0000jd-LY
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:09:56 -0400
-Received: by fxm1 with SMTP id 1so221728fxm.31
-	for <grub-devel@gnu.org>; Wed, 12 Aug 2009 13:09:55 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MbKBe-0001Cq-G9
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 16:12:42 -0400
+Received: by fxm1 with SMTP id 1so223085fxm.31
+	for <grub-devel@gnu.org>; Wed, 12 Aug 2009 13:12:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=3wFq5kuV7JPklneMXEFT6p7C7yocq4Zrk59lqIx5+Bs=;
-	b=qVCQF80b4yYM6NwmWOzpHaYvcAwm/sWIvR475IRzoPU4ov9Yfq73x9qgauW0dCr0LO
-	oYF7W1rKiujMVfwFkS8uCYsbi1t3w2lA27b/wfncsh7wgXfItCsfecpZHt3ApI646kXL
-	s50YDvXSfqAjT36TEXKofILIdJTb2XKZL1pJU=
+	bh=k+AaE9d9s2pecC7JvOoluB67uXZWigUQ6sjcAMQ51jk=;
+	b=ZKnIiLNndcd6xXY9OISqR5kgjZJU5J3mDb6uPWXwI2QcwH0TdZYEHuo/8sKEzaCOyj
+	+o2mXAQJlfPbWcoqmzN84PR2JZalzAIHodVVqf6tByOqtMBKC2tae+E5gal2M4Qv+vQD
+	mB2nclD6mas/fRREGTNO/Gk0VGHr7q/1FT/C4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=ZRh54z/ZiCoSQIA+1+Fp5OytYnx8d651xKYoHhq9kBfERRFkEZqsBRToYVhDMhqc5A
-	OHvt9CM+KsEdGS5ZRNiQHydEgwDjyKtQ63UmjgQ/u1a79SFBws8/QCpNJ0Qj48E/G8At
-	TLy/mdzZVcgmHlG+FQKQkqErvbKnwpYdCvy78=
+	b=iwkBJ7Ms5ecN7IRxKAeoHL/u+Nim8GXJwwGSIThBaTSRqN6o6Y+uKKsDphcFVYERjo
+	fgVoqT8dmpTKBDBB/Sbey9YCmdmk02Mtt8/JoovRHov3Te9EFM4p9kFV1uVkEvdLeH4b
+	ihm891R0usLgXlebOM9VKUEQhJKkzxABOLHks=
 MIME-Version: 1.0
-Received: by 10.204.7.151 with SMTP id d23mr220069bkd.211.1250107795612; Wed, 
-	12 Aug 2009 13:09:55 -0700 (PDT)
-In-Reply-To: <1250103314.3547.43.camel@localhost.localdomain>
-References: <1250103314.3547.43.camel@localhost.localdomain>
-Date: Wed, 12 Aug 2009 22:09:55 +0200
-Message-ID: <d7ead6de0908121309r3dfa06f2y1d304a53ee208c48@mail.gmail.com>
+Received: by 10.204.52.136 with SMTP id i8mr230159bkg.160.1250107961366; Wed, 
+	12 Aug 2009 13:12:41 -0700 (PDT)
+In-Reply-To: <20090812231214.2f6ecac3@shiva.selfip.org>
+References: <20090812231214.2f6ecac3@shiva.selfip.org>
+Date: Wed, 12 Aug 2009 22:12:41 +0200
+Message-ID: <d7ead6de0908121312u602c1e13i95551ed63054667d@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Memory Map information: GRUB2 vs. Legacy GRUB (GRUB1)
+Subject: Re: Is it possible to boot Syslinux com32 module from grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,34 +55,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2009 20:10:02 -0000
+X-List-Received-Date: Wed, 12 Aug 2009 20:12:49 -0000
 
-> However, when I boot using GRUB2, the Memory Map seems to have been
-> written over.
+On Wed, Aug 12, 2009 at 7:42 PM, J. Bakshi<bakshi12@gmail.com> wrote:
+> Hello list,
 >
-> Some observations:
-> =A01) Legacy GRUB seems to use a combination of ELF and Multiboot header
-> information to boot the OS image; however, GRUB2 using the "multiboot"
-> kernel type will use strictly Multiboot protocol.
-Both booters behave the same way about this. Loading ELF is a part of multi=
-boot
-> =A02) The Memory Map information under GRUB2 seems to be "zeroed" which
-> leads me to believe that there must be something different in the way
-> Legacy GRUB and GRUB2 handle Data and BSS segments (ie: initializing
-> data by zeroing out).
-The most common reason is the OS zeroing it out. Legacy put the memory
-map in lowmem. GRUB2 puts it just after the kernel image. Some kernels
-may overwrite it during an initialisation phase.
+> HDT (Hardware Detection Tool) is a Syslinux com32 module designed to display low-level information for any x86 compatible system.
 >
-> I am using GRUB2 version 1.96 from the Fedora RPM repository; hence, I
-> wanted to know if a later SVN version has a fix or is there a change in
-> the specifications.
-Specifications are the same but we fixed a lot of bugs.
+> HDT runs directly on the SYSLINUX bootloader. So it doesn't need to boot first into an operating system like DOS, linux or Windows.
 >
-> Peace,
-> Frank
+Which information exactly does it show? We have few different commands
+for different hw information
+> Is it possible to load this module through grub2 ?
 >
->
+It's not currently possible but quick look shows that it's under
+GPLv2+. Check that the files you need are under GPLv2+ (E.g. have a
+statement "or (at your option) any later version" and feel free to
+port it to grub2.
+> Thanks
 >
 >
 > _______________________________________________
@@ -93,7 +83,7 @@ Specifications are the same but we fixed a lot of bugs.
 
 
 
---=20
+-- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
