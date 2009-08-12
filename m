@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mb1wU-0007E7-Hf
-	for mharc-grub-devel@gnu.org; Tue, 11 Aug 2009 20:43:50 -0400
+	id 1Mb9Iq-0001Un-KX
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2009 04:35:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mb1wS-0007Do-Vl
-	for grub-devel@gnu.org; Tue, 11 Aug 2009 20:43:49 -0400
+	id 1Mb9In-0001U8-H4
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 04:35:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mb1wO-0007CJ-DU
-	for grub-devel@gnu.org; Tue, 11 Aug 2009 20:43:48 -0400
-Received: from [199.232.76.173] (port=38566 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mb1wO-0007CG-AX
-	for grub-devel@gnu.org; Tue, 11 Aug 2009 20:43:44 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:50752 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mb1wN-0006lR-RE
-	for grub-devel@gnu.org; Tue, 11 Aug 2009 20:43:44 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mb1wJ-0000NT-6c
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 02:43:41 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mb1wE-0002Hg-IF
-	for grub-devel@gnu.org; Wed, 12 Aug 2009 02:43:34 +0200
-Date: Wed, 12 Aug 2009 02:43:34 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1Mb9Ih-0001Tw-TX
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 04:35:20 -0400
+Received: from [199.232.76.173] (port=60500 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mb9Ih-0001Tt-LN
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 04:35:15 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:44709)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mb9Ih-0000An-3f
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 04:35:15 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mb9If-0002ax-Sp
+	for grub-devel@gnu.org; Wed, 12 Aug 2009 08:35:14 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Mb9If-0002MH-00; Wed, 12 Aug 2009 09:35:13 +0100
+Date: Wed, 12 Aug 2009 09:35:13 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090812004334.GD8561@thorin>
+Message-ID: <20090812083512.GT11691@riva.ucam.org>
 References: <20090810161040.GA16306@thorin>
-	<d7ead6de0908101010s701d4758va3dccca2f7f6bf5f@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908101010s701d4758va3dccca2f7f6bf5f@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <20090810161040.GA16306@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: RFC: 1.97 roadmap
 X-BeenThere: grub-devel@gnu.org
@@ -51,52 +46,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2009 00:43:49 -0000
+X-List-Received-Date: Wed, 12 Aug 2009 08:35:22 -0000
 
-On Mon, Aug 10, 2009 at 07:10:12PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Mon, Aug 10, 2009 at 6:10 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> >
-> > Hi,
-> >
-> > I think it's time we begin the discussion on GRUB 1.97.  What do we want to
-> > see in it, and a rough schedule.  1.97 is meant to be a point release, without
-> > any major changes (I mean, except for those we already have ;-)), and it should
-> > happen soon (like this month or so).
-> I think it would be good if we release before ubuntu's beta freeze.
+On Mon, Aug 10, 2009 at 06:10:40PM +0200, Robert Millan wrote:
+> I think it's time we begin the discussion on GRUB 1.97.  What do we want to
+> see in it, and a rough schedule.  1.97 is meant to be a point release, without
+> any major changes (I mean, except for those we already have ;-)), and it should
+> happen soon (like this month or so).
 
-Agreed.
+Robert asked me on IRC about Ubuntu's release schedule. Our feature
+freeze is 27 August; after that I can squeeze in bug-fixes but it gets
+progressively harder. I understand that 1.97 is probably not feasible by
+then; if we have an up-to-date snapshot at that point then I can
+probably manage to justify resyncing at least some newer snapshots up to
+24 September (beta freeze).
 
-> >  - Low memory heap (useful to move code off kern/i386/pc/startup.S).
-> Originally I thought of a path relocator32->relocator users->mm
-> relocator32 is ready for next round of review but is untested. Now I
-> think about it mm patch isn't actually dependent on relocator32, just
-> you won't get some features (as loading big initrds and removal of
-> os_area_size/os_area_addr fields) before relocator32 is used by all
-> loaders. I will adjust mm patch to this and add
-> .(text|data|bss)-lowmem section support.
+> Here's what I'd like to see included:
+> 
+>   - Low memory heap (useful to move code off kern/i386/pc/startup.S).
+>   - Authentication support (even if it only supports passwords initially).
+>   - Gettext.
+>   - Integrated "hiddenmenu" functionality.
+>   - Other cleanups, like Vladimir's video split.
 
-I don't understand, what is the relation between relocator in loaders and
-low memory heap?
+I think my list is as follows:
 
-I'll need to catch up with the lowmem heap discussion.  What's the approach?
+  * Authentication, for parity with GRUB Legacy (i.e. passwords only
+    would be fine).
 
-> What about savedefault? Which savedefault way you prefer?
+  * Integrated hiddenmenu.
+    Mark asked me yesterday if there was anything we could do to have
+    "sleep" detect key state (ideally a shift key state rather than
+    Escape) rather than having to wait for a key press, so that the
+    timeout could be reduced to zero in our configuration; if anyone has
+    any bright ideas about the keyboard layer then this would be very
+    nice.
 
-I think it would be good to have.  But I haven't followed on the savedefault
-discussion, I just know it would build upon the existing envfile support.
+  * Some way to support a quieter boot when the menu isn't being
+    displayed, without the status messages as GRUB loads
+    (https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/386922). I
+    don't at all mind if this isn't the default, as I understand that
+    there are debugging considerations; being able to check a shift key
+    state would help here.
 
-> > Bigger overhauls like the fancy menu
-> I started splitting Collin's patches and actually only quite few need
-> to go to the parts already present in grub2. Perhaps 1.97 can be
-> brought to a state when gfxmenu can be compiled externally?
+  * Unicode menu font by default. (I believe this is done.) The driver
+    for this is from some of our OEM distributors, so while Gettext
+    support would be nice we can certainly cope without it by having our
+    custom engineering people just drop in alternative text, since the
+    OEM typically knows what locale they're shipping to.
 
-Depends on how intrusive are those changes :-)
+  * grub-reboot and grub-set-default. While it does look as though we
+    can put this together using grub-editenv, grub-mkconfig will need to
+    support it.
+
+Thanks,
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
