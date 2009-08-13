@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhNa-0001aJ-7t
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:58:34 -0400
+	id 1MbhQC-0005WV-NM
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhNX-0001Y6-TU
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:58:32 -0400
+	id 1MbhQB-0005TL-0M
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhNT-0001W9-1X
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:58:31 -0400
-Received: from [199.232.76.173] (port=54209 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhNS-0001W2-OL
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:58:26 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:38150 helo=aybabtu.com)
+	id 1MbhQ6-0005Oo-AJ
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:14 -0400
+Received: from [199.232.76.173] (port=37814 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhQ6-0005Oi-0a
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:10 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38152 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhNS-0001kv-6R
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:58:26 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhQ5-0002Kc-3e
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:09 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhNP-0000XX-EK
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:58:24 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbhQ2-0000Xp-MP
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:01:07 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhNK-00062p-0x
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:58:18 +0200
-Date: Thu, 13 Aug 2009 22:58:18 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbhPz-00063s-Rh
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:01:03 +0200
+Date: Thu, 13 Aug 2009 23:01:03 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813205817.GP22130@thorin>
-References: <d7ead6de0908130904k5962ca12i75607a0b589ee6f9@mail.gmail.com>
-	<20090813200503.GC22130@thorin>
-	<d7ead6de0908131325i53cfd84diee33078dab167402@mail.gmail.com>
+Message-ID: <20090813210103.GQ22130@thorin>
+References: <d7ead6de0908100711i1bf09dbai6e120ca122f8e3bd@mail.gmail.com>
+	<a5d587fb0908100738y7bb7c742k1d5a6f3000bc11a8@mail.gmail.com>
+	<d7ead6de0908100810s38cc259q680041012057ca09@mail.gmail.com>
+	<a5d587fb0908101141g4eed0b34mac14732509869e8b@mail.gmail.com>
+	<d7ead6de0908101243u2b0edc5cs2ce13031dbdb861a@mail.gmail.com>
+	<a5d587fb0908120617o5c0c09c3v6b713667404a2f1b@mail.gmail.com>
+	<d7ead6de0908120645i319904ebm821784e51fcfec0c@mail.gmail.com>
+	<d7ead6de0908130859k76f9ea20wf1d68599c997aec0@mail.gmail.com>
+	<20090813194103.GA22130@thorin>
+	<d7ead6de0908131336o57608ae5u7de02fac2c244d0@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908131325i53cfd84diee33078dab167402@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908131336o57608ae5u7de02fac2c244d0@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH 2/2] Handle group offsets in UFS1
+Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,31 +59,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 20:58:32 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 21:01:15 -0000
 
-On Thu, Aug 13, 2009 at 10:25:15PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Aug 13, 2009 at 10:05 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Thu, Aug 13, 2009 at 06:04:35PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+On Thu, Aug 13, 2009 at 10:36:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > Please go ahead (I assume it raises no warnings and it's well tested).
+> I tested the latest version with gfxterm and xnu loader. I use
+> previous version in my daily bootloader. I'll run another series of
+> tests before comitting.
 > >
-> > This looks a bit odd (a mask applied to an integer?), but if it's really
-> > this way, please go ahead with it.
+> > One small detail:
 > >
-> It's the so-called skewness.
-> Let's say you place inodes on addresses (C/H/S)
-> (0/0/1) and (1/0/1) you first read the metadata at (0/0/1) then you
-> try to fetch the metadata from (0/1/1). Responding to your request
-> harddrive moves the head to cylinder number 1 but it takes some time.
-> Meanwhile the plates have spinned (they are spinning constantly) and
-> perhaps head is above sector (1/0/10) and you need to wait for
-> complete rotation to fetch your sector.
-> If you write inodes at (0/0/1) and (1/0/15) you will need to wait only
-> for 4 sectors. This is called skewness and was an optimisation
-> technique in the past. But now OS doesn't know about physical geometry
-> and so can't do such kind of optimisation. I suppose it's why it's not
-> used anymore for UFS2. I don't know if FreeBSD variant of UFS1 still
-> uses this feature.
+> >> +  grub_free (mode_list);
+> >> +  mode_list = 0;
+> >
+> > I would prefer if we used NULL for pointers.  I know we don't do that
+> > everywhere, but it makes code easier to understand.
+> >From GCS: "Zero without a cast is perfectly fine as a null pointer
+> constant, except when calling a varargs function. "
 
-I see :-)
+Even if it's not mandated by GCS, it does make the code easier to read,
+because of the loaded meaning in this expression (just like 'A' can be
+more meaningful than 0x41).
 
 -- 
 Robert Millan
