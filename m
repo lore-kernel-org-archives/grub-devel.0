@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbgAp-0003rc-Rm
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 15:41:19 -0400
+	id 1MbgTN-0000Dy-Ou
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:00:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbgAn-0003oY-93
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 15:41:17 -0400
+	id 1MbgTL-0000DX-Pd
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:00:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbgAi-0003j8-Ub
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 15:41:16 -0400
-Received: from [199.232.76.173] (port=53780 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbgAi-0003j5-Mm
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 15:41:12 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:52388 helo=aybabtu.com)
+	id 1MbgTG-0000D5-R1
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:00:27 -0400
+Received: from [199.232.76.173] (port=51750 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbgTG-0000D2-MJ
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:00:22 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59812 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbgAh-0005WS-OA
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 15:41:12 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbgTG-0008MP-3z
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:00:22 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbgAc-0000LU-3Y
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 21:41:08 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbgTE-0000Md-48
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:00:20 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbgAZ-0005nr-Su
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 21:41:03 +0200
-Date: Thu, 13 Aug 2009 21:41:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbgT8-0005rI-SO
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:00:14 +0200
+Date: Thu, 13 Aug 2009 22:00:14 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813194103.GA22130@thorin>
-References: <d7ead6de0908100536o1755c775ra6d6e3d456f524d6@mail.gmail.com>
-	<a5d587fb0908100634v4932c3d1s9e4f061845f16dce@mail.gmail.com>
-	<d7ead6de0908100711i1bf09dbai6e120ca122f8e3bd@mail.gmail.com>
-	<a5d587fb0908100738y7bb7c742k1d5a6f3000bc11a8@mail.gmail.com>
-	<d7ead6de0908100810s38cc259q680041012057ca09@mail.gmail.com>
-	<a5d587fb0908101141g4eed0b34mac14732509869e8b@mail.gmail.com>
-	<d7ead6de0908101243u2b0edc5cs2ce13031dbdb861a@mail.gmail.com>
-	<a5d587fb0908120617o5c0c09c3v6b713667404a2f1b@mail.gmail.com>
-	<d7ead6de0908120645i319904ebm821784e51fcfec0c@mail.gmail.com>
-	<d7ead6de0908130859k76f9ea20wf1d68599c997aec0@mail.gmail.com>
+Message-ID: <20090813200014.GB22130@thorin>
+References: <d7ead6de0908130903w1b38ba37s667f28b1d2c83a7d@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908130859k76f9ea20wf1d68599c997aec0@mail.gmail.com>
+In-Reply-To: <d7ead6de0908130903w1b38ba37s667f28b1d2c83a7d@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Subject: Re: [PATCH 1/2] Split ufs.mod into ufs1.mod and ufs2.mod
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,26 +49,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 19:41:17 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 20:00:28 -0000
 
-On Thu, Aug 13, 2009 at 05:59:11PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > Considering that vbe.c and sdl.c currently aren't affected a lot
-> > whether there is or there isn't encapsulation in place, I'm ok tih
-> > encapsulating it but if any driver needs the breach of encapsulation
-> > it will be broken and I'll post no opposition to it.
-> > I'll do the encapsulation tomorrow.
-> Patch attached. One incremental version (for review) and one complete
-> (for patching)
+On Thu, Aug 13, 2009 at 06:03:44PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> ufs1 and ufs2 mainly differ by some structure definitions. Putting
+> them into the same module and checking on runtime creates continuous
+> if ( ... == UFS1) { ... }
+> By using preprocessor it's possible to avoid most of such ifs
+> Additionally user needs only one FS in core so we save some space
+> core.img with ufs.mod: 23793
+> core.img with ufs1.mod: 23078
+> core.img with ufs2.mod: 23322
 
-Please go ahead (I assume it raises no warnings and it's well tested).
+Very nice.
 
-One small detail:
+> +#ifdef MODE_UFS2
+> +#define INODE_BLKSZ 8
+> +#else
+> +#define INODE_BLKSZ 4
+> +#endif
+> +#ifndef MODE_UFS2
+> +#define UFS_INODE_PER_BLOCK 4
+> +#else
+> +#define UFS_INODE_PER_BLOCK 2
+> +#endif
 
-> +  grub_free (mode_list);
-> +  mode_list = 0;
+When you commit this, could you please follow logical order with
+ifdef/else/endif?  The negation is less intuitive to read.
 
-I would prefer if we used NULL for pointers.  I know we don't do that
-everywhere, but it makes code easier to understand.
+> +#ifdef MODE_UFS2
+> +      grub_uint64_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint64_t)];
+> +#else
+> +      grub_uint32_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint32_t)];
+> +#endif
+
+Can this be made simpler by using typeof() ?  (same for the other one below)
+
+> -      return (data->ufs_type == UFS1) ? indir[blk] : indir[blk << 1];
+> +      return indir[blk];
+
+The blk bitshift was accounted for elsewhere?  (Btw I assume you've tested
+on both filesystem types).
+
+> -	? dirent.namelen_bsd : grub_le_to_cpu16 (dirent.namelen);
+> +#ifdef MODE_UFS2
+> +      namelen = dirent.namelen_bsd;
+> +#else
+> +      namelen = grub_le_to_cpu16 (dirent.namelen);
+> +#endif
+
+I wonder if there was a bug here (native endianess assumed for namelen_bsd?)
 
 -- 
 Robert Millan
