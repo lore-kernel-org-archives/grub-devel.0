@@ -1,52 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhQC-0005WV-NM
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:16 -0400
+	id 1MbhQs-0006lr-Ax
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhQB-0005TL-0M
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:15 -0400
+	id 1MbhQq-0006gb-2f
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhQ6-0005Oo-AJ
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:14 -0400
-Received: from [199.232.76.173] (port=37814 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhQ6-0005Oi-0a
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:10 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:38152 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhQ5-0002Kc-3e
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:09 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhQ2-0000Xp-MP
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:01:07 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhPz-00063s-Rh
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:01:03 +0200
-Date: Thu, 13 Aug 2009 23:01:03 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813210103.GQ22130@thorin>
-References: <d7ead6de0908100711i1bf09dbai6e120ca122f8e3bd@mail.gmail.com>
-	<a5d587fb0908100738y7bb7c742k1d5a6f3000bc11a8@mail.gmail.com>
-	<d7ead6de0908100810s38cc259q680041012057ca09@mail.gmail.com>
-	<a5d587fb0908101141g4eed0b34mac14732509869e8b@mail.gmail.com>
-	<d7ead6de0908101243u2b0edc5cs2ce13031dbdb861a@mail.gmail.com>
-	<a5d587fb0908120617o5c0c09c3v6b713667404a2f1b@mail.gmail.com>
-	<d7ead6de0908120645i319904ebm821784e51fcfec0c@mail.gmail.com>
-	<d7ead6de0908130859k76f9ea20wf1d68599c997aec0@mail.gmail.com>
-	<20090813194103.GA22130@thorin>
-	<d7ead6de0908131336o57608ae5u7de02fac2c244d0@mail.gmail.com>
+	id 1MbhQl-0006Vi-41
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:55 -0400
+Received: from [199.232.76.173] (port=37839 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhQk-0006UZ-R9
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:50 -0400
+Received: from mail-bw0-f218.google.com ([209.85.218.218]:58802)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MbhQj-0002To-KI
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:01:49 -0400
+Received: by bwz18 with SMTP id 18so823693bwz.31
+	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 14:01:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ZFkquhpkuJ7mmY5c0E9vLqHTV5Xq1UUVabHCkaG4Hc4=;
+	b=PDuUWgfWtxEU4OvH8mRzH21FedIXFDN/k7TR1cUxkiSoUkJCrKQHTWpiFpicxY0LlW
+	ds3kcrSS+hK3BccOJPITF8zkJDApmhO+vPQQ65VGtoVNcPKQLwwv3avwR1lPaf+7yiln
+	/jlzrFLO//8keN/Db33jydhDPZFmqGgGI7sxE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=i8ptvUM/jSEZXzpjC3sMSGT8Nfqpz4tzRXME2bCHib38AJiXZ8dlwK5U2siv+12TpH
+	1WXoer789gln/BZn/JO884yNYP/ucgbny2sJYlrLmlcUJNaZRvkV9LvIIAw9M50rvh9m
+	amI7dNuz9OP5km91ob7uqsSjf3T6CaDA7wpXE=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908131336o57608ae5u7de02fac2c244d0@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Received: by 10.204.25.152 with SMTP id z24mr849757bkb.44.1250197308510; Thu, 
+	13 Aug 2009 14:01:48 -0700 (PDT)
+In-Reply-To: <20090813204844.GL22130@thorin>
+References: <d7ead6de0908120545ma1e2035if4248641efc6381e@mail.gmail.com>
+	<20090813204844.GL22130@thorin>
+Date: Thu, 13 Aug 2009 23:01:48 +0200
+Message-ID: <d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Policy-based memory allocations (was Re: RFC: 1.97 roadmap)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,33 +56,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 21:01:15 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 21:01:56 -0000
 
-On Thu, Aug 13, 2009 at 10:36:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > Please go ahead (I assume it raises no warnings and it's well tested).
-> I tested the latest version with gfxterm and xnu loader. I use
-> previous version in my daily bootloader. I'll run another series of
-> tests before comitting.
-> >
-> > One small detail:
-> >
-> >> +  grub_free (mode_list);
-> >> +  mode_list = 0;
-> >
-> > I would prefer if we used NULL for pointers.  I know we don't do that
-> > everywhere, but it makes code easier to understand.
-> >From GCS: "Zero without a cast is perfectly fine as a null pointer
-> constant, except when calling a varargs function. "
+> But available memory is several orders of magnitude bigger than the large=
+st
+> block a loader will need. =A0So is this really an issue?
+It's not always the case. Two examples
+1) Solaris. At least some distributions of solaris use a big (70 MiB
+compressed, around 200 MiB compressed) initrd which has to be loaded
+as multiboot module in a single chunk. This puts biggest needed chunk
+in the same order of magnitude as RAM available on some smaller
+systems.
+2) XNU hibernating. It requires booter to load hibernating image in a
+single chunk. Even though it's compressed it can easily be 50% of
+total RAM or more
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Even if it's not mandated by GCS, it does make the code easier to read,
-because of the loaded meaning in this expression (just like 'A' can be
-more meaningful than 0x41).
 
--- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
