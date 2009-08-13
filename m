@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhJW-0007dV-Rl
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:54:22 -0400
+	id 1MbhMI-0000bz-Gr
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:57:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhJU-0007cy-Vn
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:54:21 -0400
+	id 1MbhMG-0000bA-Dw
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:57:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhJQ-0007bG-Er
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:54:20 -0400
-Received: from [199.232.76.173] (port=54113 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhJQ-0007bC-5V
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:54:16 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:38262 helo=aybabtu.com)
+	id 1MbhMB-0000Vp-EZ
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:57:11 -0400
+Received: from [199.232.76.173] (port=54173 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhMB-0000Vc-3K
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:57:07 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38263 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhJP-00017c-Kt
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:54:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhMA-0001Xo-Io
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:57:06 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhJM-0000X8-U1
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:54:14 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbhM7-0000XL-QL
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:57:05 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhJH-00061X-Ks
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:54:07 +0200
-Date: Thu, 13 Aug 2009 22:54:07 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MbhM1-00062g-2Z
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 22:56:57 +0200
+Date: Thu, 13 Aug 2009 22:56:57 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813205407.GN22130@thorin>
-References: <20090812231214.2f6ecac3@shiva.selfip.org>
-	<d7ead6de0908121312u602c1e13i95551ed63054667d@mail.gmail.com>
-	<5277f7fa0908130230w3e307b85q7f4c4d1605a60af5@mail.gmail.com>
+Message-ID: <20090813205657.GO22130@thorin>
+References: <d7ead6de0908130903w1b38ba37s667f28b1d2c83a7d@mail.gmail.com>
+	<20090813200014.GB22130@thorin>
+	<d7ead6de0908131312t4863596o4679ecf5194854ca@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <5277f7fa0908130230w3e307b85q7f4c4d1605a60af5@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908131312t4863596o4679ecf5194854ca@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Is it possible to boot Syslinux com32 module from grub2 ?
+Subject: Re: [PATCH 1/2] Split ufs.mod into ufs1.mod and ufs2.mod
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,19 +52,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 20:54:21 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 20:57:12 -0000
 
-On Thu, Aug 13, 2009 at 03:00:51PM +0530, J.Bakshi wrote:
-> 
-> Rather than porting, I like to boot it from grub but it is a syslinux
-> module and I don't know if it works at all. Can I use the chainloader
-> to boot syslinux and let it do the rest of the thing ?
+On Thu, Aug 13, 2009 at 10:12:34PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > When you commit this, could you please follow logical order with
+> > ifdef/else/endif?  The negation is less intuitive to read.
+> Ok
+> >
+> >> +#ifdef MODE_UFS2
+> >> +      grub_uint64_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint64_t)];
+> >> +#else
+> >> +      grub_uint32_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint32_t)];
+> >> +#endif
+> >
+> > Can this be made simpler by using typeof() ?  (same for the other one below)
+> >
+> I tried using sizeof (indir[0]) but it doesn't work since indir isn't
+> defined at that point.
 
-Why don't you port it to Multiboot instead?  Multiboot is very simple to
-generate, since it doesn't impose any object format (generally, ELF is
-used).
+Ah, of course..
 
-Check docs/kernel.c in GRUB Legacy for an example.
+> >> -      return (data->ufs_type == UFS1) ? indir[blk] : indir[blk << 1];
+> >> +      return indir[blk];
+> >
+> > The blk bitshift was accounted for elsewhere?
+> >
+> By using correct type (grub_uint64_t vs grub_uint32_t)
+> >  (Btw I assume you've tested
+> > on both filesystem types).
+> I tested on FreeBSD variants of UFS1 and UFS2. For Sun UFS1 I relied
+> on report by Seth Goldberg
+> >> -     ? dirent.namelen_bsd : grub_le_to_cpu16 (dirent.namelen);
+> >> +#ifdef MODE_UFS2
+> >> +      namelen = dirent.namelen_bsd;
+> >> +#else
+> >> +      namelen = grub_le_to_cpu16 (dirent.namelen);
+> >> +#endif
+> >
+> > I wonder if there was a bug here (native endianess assumed for namelen_bsd?)
+> >
+> It's one byte
+
+Ok.
+
+Looks good to me then.  Please remember about the ifndef/else/endif thing.
 
 -- 
 Robert Millan
