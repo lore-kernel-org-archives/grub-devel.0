@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhU9-0003Tk-8k
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 17:05:21 -0400
+	id 1Mbhd6-0003nv-86
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 17:14:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhU6-0003Or-HY
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:05:18 -0400
+	id 1Mbhd3-0003nQ-UK
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:14:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhU1-0003Jw-My
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:05:18 -0400
-Received: from [199.232.76.173] (port=46692 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhU1-0003Jr-Fr
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:05:13 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:48248 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhU0-00037E-Su
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:05:13 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhTy-0000Y4-RH
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:05:11 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MbhTu-000648-G7
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 23:05:06 +0200
-Date: Thu, 13 Aug 2009 23:05:06 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1Mbhcz-0003lN-9Y
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:14:33 -0400
+Received: from [199.232.76.173] (port=42151 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mbhcy-0003kq-7S
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:14:29 -0400
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:64445)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1Mbhcx-0004e7-Dy
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 17:14:27 -0400
+Received: from fe-sfbay-09.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n7DLELDo016601
+	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 14:14:25 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KOC006002ZA1C00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
+	13 Aug 2009 14:14:21 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KOC00E9O2ZWW5B0@fe-sfbay-09.sun.com> for
+	grub-devel@gnu.org; Thu, 13 Aug 2009 14:14:21 -0700 (PDT)
+Date: Thu, 13 Aug 2009 14:12:41 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <20090813210321.GR22130@thorin>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813210506.GS22130@thorin>
-References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>
-	<20090812003800.GC8561@thorin>
-	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>
-	<20090813203736.GH22130@thorin>
-	<d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
+Message-id: <alpine.GSO.2.00.0908131408120.135434@oretfbsg.Jrfg.Fha.PBZ>
+References: <20090810161040.GA16306@thorin>
+	<20090812083512.GT11691@riva.ucam.org> <20090813203143.GF22130@thorin>
+	<alpine.GSO.2.00.0908131342120.135434@oretfbsg.Jrfg.Fha.PBZ>
+	<20090813210321.GR22130@thorin>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: grub configuration file format change?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,30 +58,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 21:05:19 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 21:14:34 -0000
 
-On Thu, Aug 13, 2009 at 10:53:23PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> We may want to embed more in the future. Actually I think it's not
-> >> ad-hoc. Basically partition map defines a function which gives back
-> >> the sectors available for embedding.
-> >
-> > Is embedding useful elsewhere?
-> Yes. Consider a world of checksummed filesystems. In such world you
-> can't change the contents of the file by just writing to its blocklist
-> since it will break the checksum. Similar problems exist with RAIDs
-> and LVMs. On some systems we can't put grub-env in a file. For these
-> cases we can embed grub-env somewhere where we can write it with ease
+Hi,
 
-Ok.  Feel free to use partmap/ then.  But please make sure #ifdefs only
-enable those functions where they are going to be used.  That'd be
-GRUB_MACHINE_PCBIOS for now, if later code in other ports relies on them,
-this can be changed.
+Quoting Robert Millan, who wrote the following on Thu, 13 Aug 2009:
 
--- 
-Robert Millan
+> On Thu, Aug 13, 2009 at 01:45:17PM -0700, Seth Goldberg wrote:
+>> Hi,
+>>
+>>   I know this isn't on the 1.97 roadmap, but I was wondering about the
+>> status of changing the grub.cfg format.  I'm currently trying to plan
+>> GRUB2 work for Solaris and I'd like to minimize as much code change as I
+>> can.
+>
+> We tend to change it very often.  I can't garantee there won't be any minor
+> change before 1.97.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+  Ok, I'll keep that in mind.  I do understand that GRUB is under rapid 
+development.
+
+>
+> Is this an issue for you?  Colin said he was concerned about core.img and
+> grub.cfg getting out of sync (see the other sub-thread).  Does this problem
+> also affect you?
+
+   I saw that thread :) -- I don't think it's as much of a problem, because 
+we'll probably stabilize on a particular snapshot of GRUB2.  For incompatible 
+updates to grub.cfg, I think we'll handle that when we update to a newer 
+snapshot.  It may be a concern for users who try to update GRUB2 themselves 
+with the bleeding edge from the svn repo, but I think the community can handle 
+that on a case-by-case basis.
+
+   --S
 
 
