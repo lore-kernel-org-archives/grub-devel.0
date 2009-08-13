@@ -1,45 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhHb-0006gK-AD
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:23 -0400
+	id 1MbhIh-0007L8-Kb
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:53:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhHY-0006bK-Bm
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:20 -0400
+	id 1MbhIf-0007KS-Qg
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:53:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhHS-0006R5-Do
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:18 -0400
-Received: from [199.232.76.173] (port=47663 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhHS-0006Qt-70
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:14 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:35872 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhHR-0000lr-Q5
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:13 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MbhHO-0000Ws-Qh; Thu, 13 Aug 2009 22:52:11 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MbhHJ-00060r-Cb; Thu, 13 Aug 2009 22:52:05 +0200
-Date: Thu, 13 Aug 2009 22:52:05 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090813205205.GM22130@thorin>
-References: <20090812153520.GA11691@riva.ucam.org>
-	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
-	<20090812221431.GD11691@riva.ucam.org>
+	id 1MbhIb-0007IL-6W
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:53:29 -0400
+Received: from [199.232.76.173] (port=47690 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhIb-0007IG-2H
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:53:25 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:50971)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MbhIa-0000zQ-Co
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:53:24 -0400
+Received: by fxm1 with SMTP id 1so810995fxm.31
+	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 13:53:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=vseDzSiOj78o/4RCJnY5ukuGgHMy4yjSp1c3qdk9uyM=;
+	b=JfM7qn0GMqLZi+ArMbMADxkbvmiEKVKGQkKh6tHZ5Ebe9POjG7md8QuYxzmypkZQRj
+	BhiCPnalg1nJj5+XdwRRHOG4Ne06+XqEuRNytaxcfinNaxnsumRug9uB5nIfQ8f2O1Fg
+	qJJY9laTPsJBMJyS81lZmQrlaZ/FXVmSRiz4w=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=RqAaq/xhfUkifTtfE49pQeQsK3luO4wXhSUVZYJcuiLSpqgMdAFuUoXuIGOZ003sQ3
+	mDJ9X/m/fCF2ViZGzLakLzoM66xA4vr3PfuXeW+eob7qY8JWgGY1J1WZRZ6KZooVVIOu
+	tuMDz9z2GqwcgDTOmP0eKqYjo/9J+UpAN/F1U=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090812221431.GD11691@riva.ucam.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Kristian =?utf-8?B?SMO4Z3NiZXJn?= <krh@redhat.com>
-Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
+Received: by 10.204.34.14 with SMTP id j14mr844584bkd.55.1250196803315; Thu, 
+	13 Aug 2009 13:53:23 -0700 (PDT)
+In-Reply-To: <20090813203736.GH22130@thorin>
+References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>
+	<20090812003800.GC8561@thorin>
+	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>
+	<20090813203736.GH22130@thorin>
+Date: Thu, 13 Aug 2009 22:53:23 +0200
+Message-ID: <d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,30 +58,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 20:52:21 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 20:53:30 -0000
 
-On Wed, Aug 12, 2009 at 11:14:31PM +0100, Colin Watson wrote:
-> On Wed, Aug 12, 2009 at 06:10:18PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > Colin Watson wrote:
-> > > This is based on previous work in GRUB Legacy by Kristian and Peter
-> > > (CCed). Peter tells me that Red Hat has an assignment already on file,
-> > > and it looks like mine is finally making some progress ...
-> > 
-> > We would need RedHat and Kristian to sign some papers.
-> 
-> Peter said they were already done, but if that's the case then fine.
-> Peter/Kristian, can you double-check this?
+>> We may want to embed more in the future. Actually I think it's not
+>> ad-hoc. Basically partition map defines a function which gives back
+>> the sectors available for embedding.
+>
+> Is embedding useful elsewhere?
+Yes. Consider a world of checksummed filesystems. In such world you
+can't change the contents of the file by just writing to its blocklist
+since it will break the checksum. Similar problems exist with RAIDs
+and LVMs. On some systems we can't put grub-env in a file. For these
+cases we can embed grub-env somewhere where we can write it with ease
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-We don't have any assignment from any Kristian, nor Red Hat, but we do
-have one from a Peter.
 
-Which Peter were you talking about?  I don't see him in CC.
 
--- 
-Robert Millan
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
