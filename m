@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbgfD-00009H-GK
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:12:43 -0400
+	id 1MbgjP-0001yM-RT
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:17:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbgfB-00008l-Pz
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:12:41 -0400
+	id 1MbgjO-0001xM-8O
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:17:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mbgf6-00006U-3V
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:12:41 -0400
-Received: from [199.232.76.173] (port=57631 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mbgf5-00006O-Ug
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:12:35 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:35645)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mbgf5-0001jv-JO
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:12:35 -0400
-Received: by fxm1 with SMTP id 1so792591fxm.31
-	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 13:12:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=9BAvnP23Nbc1NKAhHIVnYMe3GuJaqfS8ZQuZ7ekyYdU=;
-	b=d98fFZEXsvwaaPT++mK71errUL035s0o0h0uhu2zrpswdB73NBpkB9U9MNvWZLDWGS
-	3GlDWN5xmJsZg9SKxDMENCQ0T9RBJl4iYT4JxM+ibJgE/Wt94Ok70StIr/s3ZkexPbrJ
-	f2gb0RwDOI7vu3D5FPShXxns1T62QfmvZEheU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=mLRyraonh4K2oPEenYpnMxM/F9969e5BlT1qaHwLlNP4Xp3Xzm8Zx9D6dA16gb5NdP
-	tjlm6EseJ+vkuMk80m4GMepUEuH9hCj+ac2oojOK6haBl9x1JgIB0RUvqrRmgDX8M+Gz
-	ZAILPHr44ITwl3XimzcbdFh5mXoJWRde/tuCs=
-MIME-Version: 1.0
-Received: by 10.204.78.195 with SMTP id m3mr390504bkk.150.1250194354419; Thu, 
-	13 Aug 2009 13:12:34 -0700 (PDT)
-In-Reply-To: <20090813200014.GB22130@thorin>
-References: <d7ead6de0908130903w1b38ba37s667f28b1d2c83a7d@mail.gmail.com>
-	<20090813200014.GB22130@thorin>
-Date: Thu, 13 Aug 2009 22:12:34 +0200
-Message-ID: <d7ead6de0908131312t4863596o4679ecf5194854ca@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MbgjJ-0001ul-Ed
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:17:01 -0400
+Received: from [199.232.76.173] (port=35234 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbgjJ-0001ue-84
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:16:57 -0400
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:61747)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MbgjI-0002HC-Pa
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:16:57 -0400
+Received: from fe-sfbay-10.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n7DKGguO010296
+	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 13:16:54 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.02 64bit (built Apr 16
+	2009))
+	id <0KOB00900ZTBIZ00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Thu,
+	13 Aug 2009 13:16:42 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.02
+	64bit (built Apr 16 2009)) with ESMTPSA id
+	<0KOC00F1F0B7KW20@fe-sfbay-10.sun.com> for
+	grub-devel@gnu.org; Thu, 13 Aug 2009 13:16:20 -0700 (PDT)
+Date: Thu, 13 Aug 2009 13:14:40 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <20090813200503.GC22130@thorin>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 1/2] Split ufs.mod into ufs1.mod and ufs2.mod
+Message-id: <alpine.GSO.2.00.0908131314290.135434@oretfbsg.Jrfg.Fha.PBZ>
+References: <d7ead6de0908130904k5962ca12i75607a0b589ee6f9@mail.gmail.com>
+	<20090813200503.GC22130@thorin>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: [PATCH 2/2] Handle group offsets in UFS1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,56 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 20:12:42 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 20:17:02 -0000
 
+Hi,
+
+   Yes, that's really the way it is :).
+
+  --S
+
+Quoting Robert Millan, who wrote the following on Thu, 13 Aug 2009:
+
+> On Thu, Aug 13, 2009 at 06:04:35PM +0200, Vladimir 'phcoder' Serbinenko wrote:
 >
-> When you commit this, could you please follow logical order with
-> ifdef/else/endif? =A0The negation is less intuitive to read.
-Ok
+> This looks a bit odd (a mask applied to an integer?), but if it's really
+> this way, please go ahead with it.
 >
->> +#ifdef MODE_UFS2
->> + =A0 =A0 =A0grub_uint64_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint6=
-4_t)];
->> +#else
->> + =A0 =A0 =A0grub_uint32_t indir[UFS_BLKSZ (sblock) / sizeof (grub_uint3=
-2_t)];
->> +#endif
+> Btw, your mailer marked this attachment as application/octet-stream (I can't
+> context-reply :-( )
 >
-> Can this be made simpler by using typeof() ? =A0(same for the other one b=
-elow)
->
-I tried using sizeof (indir[0]) but it doesn't work since indir isn't
-defined at that point.
->> - =A0 =A0 =A0return (data->ufs_type =3D=3D UFS1) ? indir[blk] : indir[bl=
-k << 1];
->> + =A0 =A0 =A0return indir[blk];
->
-> The blk bitshift was accounted for elsewhere?
->
-By using correct type (grub_uint64_t vs grub_uint32_t)
->  (Btw I assume you've tested
-> on both filesystem types).
-I tested on FreeBSD variants of UFS1 and UFS2. For Sun UFS1 I relied
-on report by Seth Goldberg
->> - =A0 =A0 ? dirent.namelen_bsd : grub_le_to_cpu16 (dirent.namelen);
->> +#ifdef MODE_UFS2
->> + =A0 =A0 =A0namelen =3D dirent.namelen_bsd;
->> +#else
->> + =A0 =A0 =A0namelen =3D grub_le_to_cpu16 (dirent.namelen);
->> +#endif
->
-> I wonder if there was a bug here (native endianess assumed for namelen_bs=
-d?)
->
-It's one byte
-> --
+> -- 
 > Robert Millan
 >
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
+>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+>  how) you may access your data; but nobody's threatening your freedom: we
+>  still allow you to remove your data and not access it at all."
 >
 >
 > _______________________________________________
@@ -113,13 +87,5 @@ we
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
-
-
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
