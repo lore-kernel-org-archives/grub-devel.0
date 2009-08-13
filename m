@@ -1,50 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MbhGs-0005Xi-J9
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:51:38 -0400
+	id 1MbhHb-0006gK-AD
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MbhGq-0005T9-Ls
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:51:36 -0400
+	id 1MbhHY-0006bK-Bm
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MbhGl-0005JT-K8
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:51:35 -0400
-Received: from [199.232.76.173] (port=47648 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhGl-0005Iy-Cn
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:51:31 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:63442)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MbhGk-0000eH-UC
-	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:51:31 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n7DKpP7k014125
-	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 13:51:29 -0700 (PDT)
-MIME-version: 1.0
-Content-type: multipart/mixed; boundary="Boundary_(ID_33jlSocLS4dh/yHnKxXXcw)"
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KOC00A001DPUR00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	13 Aug 2009 13:51:25 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KOC00EAH1XKW530@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 13 Aug 2009 13:51:20 -0700 (PDT)
-Date: Thu, 13 Aug 2009 13:49:40 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <20090813203736.GH22130@thorin>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MbhHS-0006R5-Do
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:18 -0400
+Received: from [199.232.76.173] (port=47663 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbhHS-0006Qt-70
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:14 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35872 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MbhHR-0000lr-Q5
+	for grub-devel@gnu.org; Thu, 13 Aug 2009 16:52:13 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MbhHO-0000Ws-Qh; Thu, 13 Aug 2009 22:52:11 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MbhHJ-00060r-Cb; Thu, 13 Aug 2009 22:52:05 +0200
+Date: Thu, 13 Aug 2009 22:52:05 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0908131348310.135434@oretfbsg.Jrfg.Fha.PBZ>
-References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>
-	<20090812003800.GC8561@thorin>
-	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>
-	<20090813203736.GH22130@thorin>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
+Message-ID: <20090813205205.GM22130@thorin>
+References: <20090812153520.GA11691@riva.ucam.org>
+	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
+	<20090812221431.GD11691@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090812221431.GD11691@riva.ucam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Kristian =?utf-8?B?SMO4Z3NiZXJn?= <krh@redhat.com>
+Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,36 +52,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2009 20:51:37 -0000
+X-List-Received-Date: Thu, 13 Aug 2009 20:52:21 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Wed, Aug 12, 2009 at 11:14:31PM +0100, Colin Watson wrote:
+> On Wed, Aug 12, 2009 at 06:10:18PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > Colin Watson wrote:
+> > > This is based on previous work in GRUB Legacy by Kristian and Peter
+> > > (CCed). Peter tells me that Red Hat has an assignment already on file,
+> > > and it looks like mine is finally making some progress ...
+> > 
+> > We would need RedHat and Kristian to sign some papers.
+> 
+> Peter said they were already done, but if that's the case then fine.
+> Peter/Kristian, can you double-check this?
 
---Boundary_(ID_33jlSocLS4dh/yHnKxXXcw)
-Content-type: TEXT/PLAIN; format=flowed; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-2.sun.com id n7DKpP7k014125
+We don't have any assignment from any Kristian, nor Red Hat, but we do
+have one from a Peter.
 
-Hi,
+Which Peter were you talking about?  I don't see him in CC.
 
->>> Can this go in util/i386/pc/ instead? =C2=A0This is basicaly ad-hoc c=
-ode and
->>> doesn't seem very meaningful in generic partmap/*.c.
->> We may want to embed more in the future. Actually I think it's not
->> ad-hoc. Basically partition map defines a function which gives back
->> the sectors available for embedding.
->
-> Is embedding useful elsewhere?
+-- 
+Robert Millan
 
-   Yes!  Solaris currently embeds the legacy GRUB stage2 loader in a=20
-non-filesystem slice within the Solaris partition (and we put stage1 in t=
-he=20
-PBR, which allows us to play nicely with Linux distributions who like to =
-jam=20
-their boot loaders in the MBR).
-
-  --S
-
---Boundary_(ID_33jlSocLS4dh/yHnKxXXcw)--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
