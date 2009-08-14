@@ -1,45 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mboz7-0008T4-C5
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 01:05:49 -0400
+	id 1MbqVy-00008x-4F
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mboz5-0008Rv-Pu
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 01:05:47 -0400
+	id 1MbqVw-00008n-KC
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mboz1-0008Ql-5X
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 01:05:47 -0400
-Received: from [199.232.76.173] (port=40972 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mboz0-0008Qi-Vd
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 01:05:43 -0400
-Received: from mail-pz0-f197.google.com ([209.85.222.197]:65519)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1Mboz0-0006go-CM
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 01:05:42 -0400
-Received: by pzk35 with SMTP id 35so987829pzk.24
-	for <grub-devel@gnu.org>; Thu, 13 Aug 2009 22:05:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=Po+BqqmiVffp9/CxSfRLqxmG/Uy1WqeOV0LtQhCqB5E=;
-	b=pdyYuwMtJQ7i8aukhUuCd0TZwrR94yVPlHmohF3mb3w/bSFy4xlFeokD+55zRyZ9HM
-	wDytx/LoNKhL0txUynvM0zhS47gdAfpReEIhiVJ/LurIu0dCmziOYjXZosTj9kLZi2tU
-	BKckkf+/qCbcrTU1YeoDXfuH/pLN9JRg7HekM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=AJK9SYxNSxOa1suUmSYkIjyS2ThhbYpyI6q9mVFtGkuV8UWvYoijDxf3qCZbJ9gxmp
-	/0oxo3MltJMtP4xrAP4Ccfu7blZC+/5tJWDRcs3Z0jQXGaUXiw0fWqIe5rWiaVD2o9Ge
-	dvZsXEIqzuQ0HCQQDw8VFhbOnWN1aPWQZkFmA=
-MIME-Version: 1.0
-Received: by 10.114.164.17 with SMTP id m17mr1588780wae.3.1250226341420; Thu, 
-	13 Aug 2009 22:05:41 -0700 (PDT)
-Date: Fri, 14 Aug 2009 10:35:41 +0530
-Message-ID: <5277f7fa0908132205p1c7b74d4v275e45819a221c2@mail.gmail.com>
-From: "J.Bakshi" <bakshi12@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+	id 1MbqVr-00008K-Ty
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:48 -0400
+Received: from [199.232.76.173] (port=46575 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbqVr-00008H-MX
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:43 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:31025)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MbqVr-0005kG-BS
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:43 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MbqVn-0002PR-OQ
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 02:43:40 -0400
+Received: from [85.180.28.101] (e180028101.adsl.alicedsl.de [85.180.28.101])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1MbqVk1n8I-000liD; Fri, 14 Aug 2009 08:43:36 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090611210904.xhw8ky4io0sck8cw-cebfxv@webmail.spamcop.net>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<1244579094.3477.18.camel@fz.local>
+	<20090611210904.xhw8ky4io0sck8cw-cebfxv@webmail.spamcop.net>
+Content-Type: text/plain
+Date: Fri, 14 Aug 2009 08:44:40 +0200
+Message-Id: <1250232280.3572.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.90 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: we need a doc too
+X-Provags-ID: V01U2FsdGVkX19mS/jF1qE9E7wl62yeNb3KIaoDawiXTHOCOZm
+	pYnDa9ceR0haG88YVMM66jO7SrmnwXvZwWA4Ki+DWGn79UwOCA
+	dkH/XdwE3u/QtRYxX1mAnzIfxN0Qdx6
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,12 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2009 05:05:48 -0000
+X-List-Received-Date: Fri, 14 Aug 2009 06:43:49 -0000
 
-Dear list,
+Am Donnerstag, den 11.06.2009, 21:09 -0400 schrieb Pavel Roskin:
+> Quoting Felix Zielcke <fzielcke@z-51.de>:
+> 
+> >> So you would prefer something like the attached patch?
+> >> Though then we'll need to tell people to explicit enable gfxterm.
+> >
+> > Pavel? Seems like you missed my mail.
+> 
+> No, it's still in my INBOX.  The patch looks reasonable, but I didn't  
+> have a chance to test it yet.
+> 
 
-It is nice to see that grub 1.97 is on its way. Everyone is waiting
-for this power pack. But we also need a good doc for it.
-The wiki is out-dated.
+So what do we do know with this?
+If we're going to make gfxterm not the default then I think it would be
+good to have this changed before 1.97 is released.
+
 
 
