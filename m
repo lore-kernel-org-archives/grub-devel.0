@@ -1,57 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mbv9x-0001Pj-Ta
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 07:41:26 -0400
+	id 1MbvVI-0005aa-Po
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 08:03:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mbv9t-0001PZ-TK
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 07:41:22 -0400
+	id 1MbvVH-0005Zk-5O
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 08:03:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mbv9p-0001PN-1C
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 07:41:21 -0400
-Received: from [199.232.76.173] (port=37987 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mbv9o-0001PK-NE
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 07:41:16 -0400
-Received: from mail-bw0-f218.google.com ([209.85.218.218]:54508)
+	id 1MbvVC-0005X4-DO
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 08:03:26 -0400
+Received: from [199.232.76.173] (port=50294 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbvVC-0005Wh-38
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 08:03:22 -0400
+Received: from mail-fx0-f219.google.com ([209.85.220.219]:42398)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mbv9o-0008BG-6J
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 07:41:16 -0400
-Received: by bwz18 with SMTP id 18so1074518bwz.31
-	for <grub-devel@gnu.org>; Fri, 14 Aug 2009 04:41:15 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MbvVA-0003Mp-T3
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 08:03:21 -0400
+Received: by fxm19 with SMTP id 19so1090306fxm.2
+	for <grub-devel@gnu.org>; Fri, 14 Aug 2009 05:03:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=xH4Z24g3UALJmEizbkhgLNZLLTK1emDZohH8La85mcs=;
-	b=HjwJSkwGQ1WwPdQAr8K7a7rWhbhJm1L5ilZuw2xR0eU1fxgDUR+iAMFuD4+JmPloc7
-	5QilHycET9X4IiFiMinDTt3dXeHbiqSbW30cUaVeqtqexFtgl7GirYzTn7QarFapn7GL
-	FULTSC9/2zYi0dkCTs3C4EfXEzS4/M4zxmlEo=
+	bh=zkoSYsE1VMNRrOYwRCEb+L8aA8ZLtPNBoNLOHqMDNO4=;
+	b=W7EFnethVh2Vh0yI0npqsi0iqv6FsnZwCmpiLA0J5OneKXB8Ez0cKaYg7Bh7xJUImu
+	2C1Y+YoQN8ZexxY9l2btk3YN72SDdWWhOn5DCHxCcL9VC35JzVScaMvU6NnQVwo8udrs
+	TBt5lUKZCslQyyGOEbkbrnIRTGiafOfo7hHr4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=xu78Yq11DK+JAaKo8CKQ+JCGjTj7JUoTZqA1OTeQBqr5zZDDEcY0pnV1/sZlj48qSQ
-	zBtB26M+QqFCc+6sOFJB/89P3QQcs2Dkpm0xm5EfOaN+8uQMyPwh7bqkHjEqHfVarNdE
-	Rcu8hBLf/SdlJ6OhBaseIpXGpTMJBUmkqAQAg=
+	b=clruudPjKOogeVc8knjabkGYy4AnQfr+omaUeRJ2lamxdfq100JTf9wXLCjqnBfLKf
+	nRJbmDN4kJVPhcSNiOE1+HCSpbEL7za8NNm1efiP6L8K1k8ofKvBPDjqtCBahytGRjKb
+	8oZJJBvq9e0dKP/lnY5xtwb9m1f+jOxAqoZfo=
 MIME-Version: 1.0
-Received: by 10.204.55.15 with SMTP id s15mr1164668bkg.53.1250250075089; Fri, 
-	14 Aug 2009 04:41:15 -0700 (PDT)
-In-Reply-To: <a5d587fb0908131713y10a636fdo9e5e7642abf765a4@mail.gmail.com>
-References: <d7ead6de0907230248s9af4c51ic4a172d2279f0b8b@mail.gmail.com>
-	<d7ead6de0908100711i1bf09dbai6e120ca122f8e3bd@mail.gmail.com>
-	<a5d587fb0908100738y7bb7c742k1d5a6f3000bc11a8@mail.gmail.com>
-	<d7ead6de0908100810s38cc259q680041012057ca09@mail.gmail.com>
-	<a5d587fb0908101141g4eed0b34mac14732509869e8b@mail.gmail.com>
-	<d7ead6de0908101243u2b0edc5cs2ce13031dbdb861a@mail.gmail.com>
-	<a5d587fb0908120617o5c0c09c3v6b713667404a2f1b@mail.gmail.com>
-	<d7ead6de0908120645i319904ebm821784e51fcfec0c@mail.gmail.com>
-	<d7ead6de0908130859k76f9ea20wf1d68599c997aec0@mail.gmail.com>
-	<a5d587fb0908131713y10a636fdo9e5e7642abf765a4@mail.gmail.com>
-Date: Fri, 14 Aug 2009 13:41:14 +0200
-Message-ID: <d7ead6de0908140441x4de7e83en4b12c3c02dbae7ce@mail.gmail.com>
+Received: by 10.204.52.136 with SMTP id i8mr1156514bkg.160.1250251398511; Fri, 
+	14 Aug 2009 05:03:18 -0700 (PDT)
+In-Reply-To: <5277f7fa0908132148m33c1f826ka89dcfb69e2e2eae@mail.gmail.com>
+References: <20090812231214.2f6ecac3@shiva.selfip.org>
+	<d7ead6de0908121312u602c1e13i95551ed63054667d@mail.gmail.com>
+	<5277f7fa0908130230w3e307b85q7f4c4d1605a60af5@mail.gmail.com>
+	<20090813205407.GN22130@thorin>
+	<5277f7fa0908132148m33c1f826ka89dcfb69e2e2eae@mail.gmail.com>
+Date: Fri, 14 Aug 2009 14:03:18 +0200
+Message-ID: <d7ead6de0908140503r4f622137uc763cfd7ec5008fd@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Fwd: [PATCH 1/2] Framebuffer split
+Subject: Re: Is it possible to boot Syslinux com32 module from grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,56 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2009 11:41:22 -0000
+X-List-Received-Date: Fri, 14 Aug 2009 12:03:27 -0000
 
-On Fri, Aug 14, 2009 at 2:13 AM, Michal Suchanek<hramrach@centrum.cz> wrote:
-> 2009/8/13 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->>> Considering that vbe.c and sdl.c currently aren't affected a lot
->>> whether there is or there isn't encapsulation in place, I'm ok tih
->>> encapsulating it but if any driver needs the breach of encapsulation
->>> it will be broken and I'll post no opposition to it.
->>> I'll do the encapsulation tomorrow.
->> Patch attached. One incremental version (for review) and one complete
->> (for patching)
 >
-> The patch as presented here works for me.
+> Hello Robert,
 >
-> However, I wonder some of the changes:
+> Today I got a response from hdt developers. They mentioned that hdt
+> needs some syslinux internal hence it will not function without
+> syslinux.
+Probably grub exposes to its modules a similar functionality as
+syslinux to com32. Of course function names differ but prbably by
+writing few include files it's possible to create source-level
+compatibility. The resulting module can then be put to grub-extras
+> If multiboot approach can solve this I'll look into it
+> definately.
+If you want to do it with multiboot have a look at libpayload and
+libOSDK. Probably they can provide an environment you need.
 >
-> In the latest round of patches struct grub_video_fbrender_target
-> declaration was needlessly and somewhat illogically moved from
-> video_fb.h to fbfill.h.
-fbfill.h is a private header whereas video_fb.h is public one. You're
-the one who requested encapsulation
->
-> I am not sure if this is to hide the structure from other code but it
-> logically belongs to video_fb.h.
->
-Again, you're the one who requested encapsulation.
-> In grub_video_vbe_setup function in vbe.c the default palette is
-> loaded before the created render target is set as active. I guess this
-> would be a problem if the palette was actually needed/supported.
-> Changing the order to create, set_active, set_palette makes the code
-> fail for me,though.
-Works for me. Have you forgotten about 'return' ?
->
-> In this same code struct grub_video_mode_info mode_info is added in
-> the last round of patches but I cannot find where the changed code
-> touches the variable. This is somewhat odd.
-grep is your friend:
-      framebuffer.mode_info.width = active_mode_info.x_resolution;
-and follows. Since now vbe.c can't manipulate directly the target.
-Again, you're the one who requested encapsulation.
->
-> In create_render_target_from_pointer the is_allocated is set to 0 twice.
-Fixed
->
-I'm running the series of tests now and when I'm finished I'll commit
-it. After that you're welcome to submit patches for the problems you
-spot (you already talked about few)
 > Thanks
->
-> Michal
 >
 >
 > _______________________________________________
