@@ -1,48 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mby2H-0002F3-Cb
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 10:45:41 -0400
+	id 1MbyZm-00034n-HJ
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mby2F-0002Es-Ck
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 10:45:39 -0400
+	id 1MbyZl-000339-PB
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mby2E-0002Eg-1J
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 10:45:38 -0400
-Received: from [199.232.76.173] (port=49012 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mby2D-0002Ed-SP
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 10:45:37 -0400
-Received: from ey-out-1920.google.com ([74.125.78.144]:59918)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mby2D-0005of-FE
-	for grub-devel@gnu.org; Fri, 14 Aug 2009 10:45:37 -0400
-Received: by ey-out-1920.google.com with SMTP id 5so459319eyb.24
-	for <grub-devel@gnu.org>; Fri, 14 Aug 2009 07:45:36 -0700 (PDT)
+	id 1MbyZh-0002vj-V0
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:17 -0400
+Received: from [199.232.76.173] (port=40804 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MbyZh-0002vI-PM
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:13 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:1595)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MbyZg-0002zv-V8
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:13 -0400
+Received: from mail-ew0-f207.google.com ([209.85.219.207])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MbyZg-00035z-0E
+	for grub-devel@gnu.org; Fri, 14 Aug 2009 11:20:12 -0400
+Received: by ewy3 with SMTP id 3so2014453ewy.42
+	for <grub-devel@gnu.org>; Fri, 14 Aug 2009 08:20:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=Tnq3366L5g+q3CPBtQHHRF8Qja90q/wcj+DVCalnPng=;
-	b=tHPT2S/DLC6R9K86OVcGMpoAoSI6l/4O30MoAxwWx+7UDuZMYX3hzu5SHe0esGGCoi
-	lu7kgqT82MGFbnxlqoTmmxDSAuK4HZEcm/10JVk7pBwx2P4zpnejiIB5yX+AZLgZR48h
-	techSrSQqRfBQPOEReZOeoqBsT1VaqcFNHMlU=
+	bh=XBrMfrYFGafGbEqfxbIb5Igp+ZbDGfRdQuqnhxxmFTQ=;
+	b=hvPja+XxUofrrQ03lHTiESs331rWLHTqWMG3u9aJj19CZ2ivAyANPW6lzQm3vtNQrR
+	B+kMIM2olAXmTAg547vXeUDRuEHo3MYn78B79Y8kOanaaj074+E+RAUaNofe6f2M2dzE
+	XEMyP/oskIwHS4Fj/SdsP330XJH6aOA+mKsBE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=v35b3Fkrj6gG0eoSZWSVpQu0dR2J1INa49Ys8X/14fK7S0oCFYXpGmCW9OINLHccAU
-	T80XbPCL3yHisghiMKbCHAkllSqCIYZ8tN/jrrLpps6swGT4+YFqnIjBnbcpmbNnjolm
-	Otje5M9sgtGn0dIxVqkUVkIfK/Ay8jTCL5QBA=
+	b=ZxMiCOX/CPnGaTVd1+dlCYSCoH/aCBQmedWg5sWac0NzdKZhJdjwnhRjgGOkn8RINE
+	V2719RcwYBY8ypuEkts0o/G8azVu+bAukBwEEAXCKFWjcvOWDBaomuE+J2iB1gK87QQP
+	hRS+d+dkYbX2+WwoXcpCzwXtA2X7MBRjq347g=
 MIME-Version: 1.0
-Received: by 10.210.81.3 with SMTP id e3mr952990ebb.18.1250261134337; Fri, 14 
-	Aug 2009 07:45:34 -0700 (PDT)
-In-Reply-To: <a5d587fb0908140704i2674ccf4r3422f5c0ba9aaf24@mail.gmail.com>
-References: <a5d587fb0908140704i2674ccf4r3422f5c0ba9aaf24@mail.gmail.com>
-Date: Fri, 14 Aug 2009 16:45:34 +0200
-Message-ID: <d7ead6de0908140745m2dfc27cfn1615043e4eddbdb8@mail.gmail.com>
+Received: by 10.210.81.3 with SMTP id e3mr997667ebb.18.1250263209969; Fri, 14 
+	Aug 2009 08:20:09 -0700 (PDT)
+In-Reply-To: <20090802224120.GJ15139@thorin>
+References: <d7ead6de0908010623v530b0796i40812926456ba996@mail.gmail.com>
+	<20090801143415.GD22989@thorin>
+	<d7ead6de0908010737x319a647eodb696abd6f6d56a@mail.gmail.com>
+	<20090801150529.GD23133@thorin>
+	<d7ead6de0908010813j6c39661i573f14aad16b3f56@mail.gmail.com>
+	<20090802213836.GD15139@thorin>
+	<d7ead6de0908021442p5168a0d7ie641a84e889c02ff@mail.gmail.com>
+	<20090802224120.GJ15139@thorin>
+Date: Fri, 14 Aug 2009 17:20:09 +0200
+Message-ID: <d7ead6de0908140820i4898ed36v4be0dd2ad7b7c8d8@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Minor framebuffer cleanup patches
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] Don't pass filename in multiboot command line
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,41 +68,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2009 14:45:39 -0000
+X-List-Received-Date: Fri, 14 Aug 2009 15:20:18 -0000
 
-On Fri, Aug 14, 2009 at 4:04 PM, Michal Suchanek<hramrach@centrum.cz> wrote=
-:
-> Hello
+On Mon, Aug 3, 2009 at 12:41 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Sun, Aug 02, 2009 at 11:42:43PM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> >> No. Now we have an extra element that is always present and we want t=
+o
+>> >> remove but when we remove command line can be empty and code must
+>> >> handle it correctly.
+>> >
+>> > Please try this patch.
+>> I haven't tried it because I know it will fail if someone does
+>> multiboot /payload
+>> Then cmdline_argc =3D 0;
+>> At the end of the loop p=3Dcmdline;
+>> and *(--p) =3D 0 will overwrite an unrelated byte and cmdline pointer
+>> will be the same as boot_loader_name pointer and payload will recieve
+>> "GRUB 1.96" as command line
 >
-> I am sending the rest of framebuffer patches that were not included in
-> the split by Vladimir.
+> You're right. =A0I overlooked that the *(--p) change has a different purp=
+ose and
+> is still needed, but that's no reason we need off-by-one loops when parsi=
+ng
+> argv. =A0Simply discard the first member by using a separate variable lik=
+e
+> in my patch; =A0this results in more readable code.
 >
-> remove-dup-function.patch
+Committed with improvements as ACK'ed by Robert on IRC
+> --
+> Robert Millan
 >
-> * video_fb.c: remove grub_video_fb_get_video_ptr which is duplicated in f=
-butil.c
-> * fbutil.c: copy the note from fbfill.c
-I think the comment should go to video_fb.h to instruct future video
-driver writers.
-Could you create entries in the same format as Changelog
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
 >
-> rename-var.patch
->
-> vbe.c: grub_video_vbe_setup rename local variable
-> =A0- this should make the distinction between grub_vbe_mode_info_block
-> and grub_video_mode_info clearer in this function
->
-Perhaps best_mode_info should be renamed too, for consistency.
-Other than this I'm ok with both patches.
-> Thanks
->
-> Michal
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
 >
 
 
