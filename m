@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MclPr-0005wt-CB
-	for mharc-grub-devel@gnu.org; Sun, 16 Aug 2009 15:29:19 -0400
+	id 1MclW5-0000Le-QJ
+	for mharc-grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MclPo-0005wb-0G
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:29:16 -0400
+	id 1MclW3-0000JV-UE
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MclPi-0005wP-IW
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:29:14 -0400
-Received: from [199.232.76.173] (port=38987 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MclPi-0005wM-CM
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:29:10 -0400
-Received: from mail-bw0-f218.google.com ([209.85.218.218]:60259)
+	id 1MclVz-0000Ez-5V
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:43 -0400
+Received: from [199.232.76.173] (port=34070 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MclVy-0000Ee-Tx
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:38 -0400
+Received: from mail-fx0-f219.google.com ([209.85.220.219]:45955)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MclPh-0002YF-SB
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:29:10 -0400
-Received: by bwz18 with SMTP id 18so1889412bwz.31
-	for <grub-devel@gnu.org>; Sun, 16 Aug 2009 12:29:08 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MclVy-0003JJ-DM
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:38 -0400
+Received: by fxm19 with SMTP id 19so2085688fxm.2
+	for <grub-devel@gnu.org>; Sun, 16 Aug 2009 12:35:37 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=bY1rjfF5/qvieo7LeR8sge1vqmMET6Zo+FKgJzaZE2s=;
-	b=Wn2NyLxLLLVuLmgxpZP8Qrv0FE84BrQui8cLPTFEzdR05IR/Yajb789iRKQlF2iSaj
-	mMBtuClPAUzeyiYQXAEnyMOlZsvKUZVpO0UoQNZ0Xy93ddQpLJFAvVzjEOhV2LI6brP5
-	Gpa88Qgurc6HqzWKQQwx8sPhguFiabJzggbVI=
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=uKEVRlEWzf20EfSH9gnh1yoFYpbBKspc+2f8PDhC2Qk=;
+	b=rfylv8a79Y0oxaEVpRdxJmyf4dbY1nqJNe4ca1ejJCG7lAdKYYQ0F6bKKIgYBhaPWs
+	zA4gcMHHKwM/A/nJY2PHROjwYCbc0KtkdfRpagb4GTSMWJ5WVV9MHppc3QB1xlEGGo3n
+	IJrjn1GRxmG2k6t0hPMQIOsSZ5R+wsJHlmdCY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=nY2tPzO3VS3bUahyqsdKz6SMc69bZL0WJcOOCHVtgLj9iYzPb7NgZOpSsFVCgt/WK/
-	Zu3yw5EoRiH5FQ4MmGzjSRHOkn/XJnDp59wldeiEA5RmYOJWIXju8NY8wgLigdxuyFGw
-	PJrrmwKnCqpO/WPw8CjhtbdtYj15CScRY41aI=
+	:content-type:content-transfer-encoding;
+	b=NpU62cwmW0XMOCNCpOltdVcTCEAklpQ1Gn5H4qIvphEdtsSsV8OYswmSWsD0RjEjsZ
+	eyYsy45qp8W4MSEBk37rPT47iRYRYTT0rLMD+4vuPZ2dZsMwOK+3kXAdOdhg4iFYKQBm
+	UAdImk97dZgrdAeF7ioiWlg8+GgcpK1l5aNaM=
 MIME-Version: 1.0
-Received: by 10.204.160.66 with SMTP id m2mr2210824bkx.156.1250450948862; Sun, 
-	16 Aug 2009 12:29:08 -0700 (PDT)
-In-Reply-To: <20090807121257.GA7839@thorin>
-References: <20090807121257.GA7839@thorin>
-Date: Sun, 16 Aug 2009 21:29:08 +0200
-Message-ID: <d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+Received: by 10.204.8.151 with SMTP id h23mr2256246bkh.194.1250451337282; Sun, 
+	16 Aug 2009 12:35:37 -0700 (PDT)
+In-Reply-To: <d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
+References: <d7ead6de0908120545ma1e2035if4248641efc6381e@mail.gmail.com>
+	<20090813204844.GL22130@thorin>
+	<d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
+Date: Sun, 16 Aug 2009 21:35:37 +0200
+Message-ID: <d7ead6de0908161235l4603af13iddffb535df0f5a4c@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0015175cd1689db2360471474c9c
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Reimplement 10_freebsd.in using 10_linux.in
+Subject: [RFT] Re: Policy-based memory allocations (was Re: RFC: 1.97
+	roadmap)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,50 +58,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Aug 2009 19:29:16 -0000
+X-List-Received-Date: Sun, 16 Aug 2009 19:35:44 -0000
 
---0015175cd1689db2360471474c9c
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+I have this "thingie" available at my git branches mm and mm+move but
+it needs more testing. Unless it's tested enough it should be
+postponed and not included in 1.97.
+Actually I don't understand why it was proposed to include it in 1.97
+at all - it changes memory management, bugs in it are likely to be
+critical and benefit is only smaller core. If it was up to me I would
+just postpone it. But it's possible to put it in 1.97 if someone tests
+it enough.
+Personally I think nested partition patch should go in 1.97 since it's
+more tested and provides useful feature namely: (together with 2
+smaller patches) ability to boot solaris.
 
-On Fri, Aug 7, 2009 at 2:12 PM, Robert Millan<rmh@aybabtu.com> wrote:
+On Thu, Aug 13, 2009 at 11:01 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+>> But available memory is several orders of magnitude bigger than the larg=
+est
+>> block a loader will need. =A0So is this really an issue?
+> It's not always the case. Two examples
+> 1) Solaris. At least some distributions of solaris use a big (70 MiB
+> compressed, around 200 MiB compressed) initrd which has to be loaded
+> as multiboot module in a single chunk. This puts biggest needed chunk
+> in the same order of magnitude as RAM available on some smaller
+> systems.
+> 2) XNU hibernating. It requires booter to load hibernating image in a
+> single chunk. Even though it's compressed it can easily be 50% of
+> total RAM or more
+>>
+>> --
+>> Robert Millan
+>>
+>> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
+ (and
+>> =A0how) you may access your data; but nobody's threatening your freedom:=
+ we
+>> =A0still allow you to remove your data and not access it at all."
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >
-> This patch reimplements 10_freebsd.in using 10_linux.in as a base, with
-> the kFreeBSD-specific parts of 10_freebsd.in.
 >
-> The new version brings in support for multiple kernel versions (the reaso=
-n
-> for the rewrite) and also handling of acpi.ko.
->
-> It is diffed against 10_linux.in, since the old code structure is no long=
-er
-> used.
-As discussed on IRC this patch has problems on FreeBSD.
-Among them
-1) stat and readlink are different. Does anyone have an idea how to
-make scripts always use right syntax?
-2) "FreeBSD, kFreeBSD ..." isn't what FreeBSD user expects.
-3) Version isn't detected correctly.
-4) Doesn't use UUID
-5) device.hints are forgotten
-6) Doesn't support ZFS
-Attached patch fixes 1 (breaking linux), 2,4 and 5
-1,3 and 6 remain
 >
 > --
-> Robert Millan
+> Regards
+> Vladimir 'phcoder' Serbinenko
 >
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 >
 
 
@@ -106,53 +119,5 @@ Regards
 Vladimir 'phcoder' Serbinenko
 
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---0015175cd1689db2360471474c9c
-Content-Type: text/plain; charset=US-ASCII; name="10_freebsdfix.diff"
-Content-Disposition: attachment; filename="10_freebsdfix.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fyg67ki61
-
-ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4gYi91dGlsL2dydWItbWtjb25m
-aWdfbGliLmluCmluZGV4IDM1ODVhNjguLmNjNjA2NWYgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1t
-a2NvbmZpZ19saWIuaW4KKysrIGIvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbgpAQCAtMzksNyAr
-MzksNyBAQCBtYWtlX3N5c3RlbV9wYXRoX3JlbGF0aXZlX3RvX2l0c19yb290ICgpCiAgIGZpCiAK
-ICAgIyBjYW5vbmljYWxpemUKLSAgaWYgcGF0aD1gcmVhZGxpbmsgLWYgJHBhdGhgIDsgdGhlbiA6
-IDsgZWxzZQorICBpZiBwYXRoPWByZWFscGF0aCAkcGF0aGAgOyB0aGVuIDogOyBlbHNlCiAgICAg
-cmV0dXJuIDEKICAgZmkKIApAQCAtNTAsMTIgKzUwLDEyIEBAIG1ha2Vfc3lzdGVtX3BhdGhfcmVs
-YXRpdmVfdG9faXRzX3Jvb3QgKCkKICAgICBkaXI9YGVjaG8gJHBhdGggfCBzZWQgLWUgInMsL1te
-L10qJCwsZyJgCiAgIGZpCiAKLSAgbnVtPWBzdGF0IC1jICVkICRkaXJgCisgIG51bT1gc3RhdCAt
-ZiAlZCAkZGlyYAogCiAgICMgdGhpcyBsb29wIHNldHMgJGRpciB0byB0aGUgcm9vdCBkaXJlY3Rv
-cnkgb2YgdGhlIGZpbGVzeXN0ZW0gd2UncmUgaW5zcGVjdGluZwogICB3aGlsZSA6IDsgZG8KLSAg
-ICBwYXJlbnQ9YHJlYWRsaW5rIC1mICRkaXIvLi5gCi0gICAgaWYgWyAieGBzdGF0IC1jICVkICRw
-YXJlbnRgIiA9ICJ4JG51bSIgXSA7IHRoZW4gOiA7IGVsc2UKKyAgICBwYXJlbnQ9YHJlYWxwYXRo
-ICRkaXIvLi5gCisgICAgaWYgWyAieGBzdGF0IC1mICVkICRwYXJlbnRgIiA9ICJ4JG51bSIgXSA7
-IHRoZW4gOiA7IGVsc2UKICAgICAgICMgJHBhcmVudCBpcyBhbm90aGVyIGZpbGVzeXN0ZW07IHdl
-IGZvdW5kIGl0LgogICAgICAgYnJlYWsKICAgICBmaQpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQv
-MTBfZnJlZWJzZC5pbiBiL3V0aWwvZ3J1Yi5kLzEwX2ZyZWVic2QuaW4KaW5kZXggODkxYTIwZi4u
-Y2UwYTlhMSAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLmQvMTBfZnJlZWJzZC5pbgorKysgYi91dGls
-L2dydWIuZC8xMF9mcmVlYnNkLmluCkBAIC0yMiw3ICsyMiw3IEBAIGxpYmRpcj1AbGliZGlyQAog
-LiAke2xpYmRpcn0vZ3J1Yi9ncnViLW1rY29uZmlnX2xpYgogCiBjYXNlICIke0dSVUJfRElTVFJJ
-QlVUT1J9IiBpbgotICBEZWJpYW4pCU9TPSIke0dSVUJfRElTVFJJQlVUT1J9IEdOVS9rRnJlZUJT
-RCIgOzsKKyAgRGViaWFuKQlPUz0iJHtHUlVCX0RJU1RSSUJVVE9SfSBHTlUva0ZyZWVCU0QsIGtG
-cmVlQlNEICIgOzsKICAgKikJCU9TPSJGcmVlQlNEIiA7OwogZXNhYwogCkBAIC00OSw3ICs0OSw3
-IEBAIEVPRgogICBmaQogCiAgIGNhdCA8PCBFT0YKLQlzZXQgRnJlZUJTRC52ZnMucm9vdC5tb3Vu
-dGZyb209JHtrZnJlZWJzZF9mc306JHtHUlVCX0RFVklDRX0KKwlzZXQgRnJlZUJTRC52ZnMucm9v
-dC5tb3VudGZyb209JHtrZnJlZWJzZF9mc306JHtrZnJlZWJzZF9mc31pZC8ke0dSVUJfREVWSUNF
-X1VVSUR9CiAJc2V0IEZyZWVCU0QudmZzLnJvb3QubW91bnRmcm9tLm9wdGlvbnM9cncKIH0KIEVP
-RgpAQCAtNjYsNyArNjYsOCBAQCB3aGlsZSBbICJ4JGxpc3QiICE9ICJ4IiBdIDsgZG8KICAgZGly
-bmFtZT1gZGlybmFtZSAka2ZyZWVic2RgCiAgIHJlbF9kaXJuYW1lPWBtYWtlX3N5c3RlbV9wYXRo
-X3JlbGF0aXZlX3RvX2l0c19yb290ICRkaXJuYW1lYAogCi0gIGlmIFsgeCIkZGV2aWNlcyIgIT0g
-IngiIF0gOyB0aGVuCisgIGlmIFsgLWYgL2Jvb3QvZGV2aWNlLmhpbnRzIF0gOyB0aGVuCisgICAg
-ZGV2aWNlcz0vYm9vdC9kZXZpY2UuaGludHMKICAgICBkZXZpY2VzX2Jhc2VuYW1lPWBiYXNlbmFt
-ZSAkZGV2aWNlc2AKICAgICBkZXZpY2VzX2Rpcm5hbWU9YGRpcm5hbWUgJGRldmljZXNgCiAgICAg
-ZGV2aWNlc19yZWxfZGlybmFtZT1gbWFrZV9zeXN0ZW1fcGF0aF9yZWxhdGl2ZV90b19pdHNfcm9v
-dCAkZGV2aWNlc19kaXJuYW1lYApAQCAtOTMsNyArOTQsNyBAQCB3aGlsZSBbICJ4JGxpc3QiICE9
-ICJ4IiBdIDsgZG8KICAgICBhY3BpX2tvX3JlbF9kaXJuYW1lPWBtYWtlX3N5c3RlbV9wYXRoX3Jl
-bGF0aXZlX3RvX2l0c19yb290ICRhY3BpX2tvX2Rpcm5hbWVgCiAgIGZpCiAKLSAga2ZyZWVic2Rf
-ZW50cnkgIiR7T1N9LCBrRnJlZUJTRCAke3ZlcnNpb259IgorICBrZnJlZWJzZF9lbnRyeSAiJHtP
-U30gJHt2ZXJzaW9ufSIKIAogICBsaXN0PWBlY2hvICRsaXN0IHwgdHIgJyAnICdcbicgfCBncmVw
-IC12eCAka2ZyZWVic2QgfCB0ciAnXG4nICcgJ2AKIGRvbmUK
---0015175cd1689db2360471474c9c--
 
 
