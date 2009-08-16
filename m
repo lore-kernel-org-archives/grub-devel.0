@@ -1,51 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MclW5-0000Le-QJ
-	for mharc-grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:45 -0400
+	id 1MclgJ-00049f-PA
+	for mharc-grub-devel@gnu.org; Sun, 16 Aug 2009 15:46:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MclW3-0000JV-UE
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:43 -0400
+	id 1MclgH-00049X-BN
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:46:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MclVz-0000Ez-5V
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:43 -0400
-Received: from [199.232.76.173] (port=34070 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MclVy-0000Ee-Tx
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:38 -0400
-Received: from mail-fx0-f219.google.com ([209.85.220.219]:45955)
+	id 1MclgB-00049L-Tu
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:46:16 -0400
+Received: from [199.232.76.173] (port=40709 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MclgB-00049I-Ol
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:46:11 -0400
+Received: from rv-out-0708.google.com ([209.85.198.250]:3966)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MclVy-0003JJ-DM
-	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:35:38 -0400
-Received: by fxm19 with SMTP id 19so2085688fxm.2
-	for <grub-devel@gnu.org>; Sun, 16 Aug 2009 12:35:37 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MclgB-0004Ue-As
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 15:46:11 -0400
+Received: by rv-out-0708.google.com with SMTP id f25so971944rvb.6
+	for <grub-devel@gnu.org>; Sun, 16 Aug 2009 12:46:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=uKEVRlEWzf20EfSH9gnh1yoFYpbBKspc+2f8PDhC2Qk=;
-	b=rfylv8a79Y0oxaEVpRdxJmyf4dbY1nqJNe4ca1ejJCG7lAdKYYQ0F6bKKIgYBhaPWs
-	zA4gcMHHKwM/A/nJY2PHROjwYCbc0KtkdfRpagb4GTSMWJ5WVV9MHppc3QB1xlEGGo3n
-	IJrjn1GRxmG2k6t0hPMQIOsSZ5R+wsJHlmdCY=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=8nfqGqMvDDcUd3H3/XzEYHrHG7pxy9kFbE3eRNMyv78=;
+	b=ThLjhAnXDO2o7GWvdISfNWPl0DTSRkLf/qzfcFfez3D4mdSJ8aAWfZqqZZE8Hp2hUz
+	dMdU9h7UwVhqyslRQNelB48v+5FnWN+FPgvkauJLQnHAXN2IWB6X+05MyZX2bDfBZODV
+	arkTZKSgaHknSViJe2ZBrMWufGkVLPKlaC0Tg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=NpU62cwmW0XMOCNCpOltdVcTCEAklpQ1Gn5H4qIvphEdtsSsV8OYswmSWsD0RjEjsZ
-	eyYsy45qp8W4MSEBk37rPT47iRYRYTT0rLMD+4vuPZ2dZsMwOK+3kXAdOdhg4iFYKQBm
-	UAdImk97dZgrdAeF7ioiWlg8+GgcpK1l5aNaM=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=kdjgTPZtKh4dosq5AtExc35d94Jvgxa5gz2MMkhiLxPMmAYTt8cSStBm/V5TGW5U95
+	ekcIIFRoCJgMuaKtGh5K3P0VBDk1q7aUri6Sc+3co0hPsaiqrDzPhCrlrJbEKlgH6qIN
+	V0vSA4QsIrTewrRx9Ig+MKqTusKwmAQexustg=
 MIME-Version: 1.0
-Received: by 10.204.8.151 with SMTP id h23mr2256246bkh.194.1250451337282; Sun, 
-	16 Aug 2009 12:35:37 -0700 (PDT)
-In-Reply-To: <d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
-References: <d7ead6de0908120545ma1e2035if4248641efc6381e@mail.gmail.com>
-	<20090813204844.GL22130@thorin>
-	<d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
-Date: Sun, 16 Aug 2009 21:35:37 +0200
-Message-ID: <d7ead6de0908161235l4603af13iddffb535df0f5a4c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Received: by 10.141.48.3 with SMTP id a3mr2127796rvk.266.1250451970061; Sun, 
+	16 Aug 2009 12:46:10 -0700 (PDT)
+Date: Mon, 17 Aug 2009 03:46:10 +0800
+Message-ID: <ca0f59980908161246l6323fda0v66dcbf824c7cf367@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary=000e0cd24f2e7bf5930471478999
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [RFT] Re: Policy-based memory allocations (was Re: RFC: 1.97
-	roadmap)
+Subject: [PATCH] Large disk support for XFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,66 +50,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Aug 2009 19:35:44 -0000
+X-List-Received-Date: Sun, 16 Aug 2009 19:46:17 -0000
 
-I have this "thingie" available at my git branches mm and mm+move but
-it needs more testing. Unless it's tested enough it should be
-postponed and not included in 1.97.
-Actually I don't understand why it was proposed to include it in 1.97
-at all - it changes memory management, bugs in it are likely to be
-critical and benefit is only smaller core. If it was up to me I would
-just postpone it. But it's possible to put it in 1.97 if someone tests
-it enough.
-Personally I think nested partition patch should go in 1.97 since it's
-more tested and provides useful feature namely: (together with 2
-smaller patches) ability to boot solaris.
+--000e0cd24f2e7bf5930471478999
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-On Thu, Aug 13, 2009 at 11:01 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
->> But available memory is several orders of magnitude bigger than the larg=
-est
->> block a loader will need. =A0So is this really an issue?
-> It's not always the case. Two examples
-> 1) Solaris. At least some distributions of solaris use a big (70 MiB
-> compressed, around 200 MiB compressed) initrd which has to be loaded
-> as multiboot module in a single chunk. This puts biggest needed chunk
-> in the same order of magnitude as RAM available on some smaller
-> systems.
-> 2) XNU hibernating. It requires booter to load hibernating image in a
-> single chunk. Even though it's compressed it can easily be 50% of
-> total RAM or more
->>
->> --
->> Robert Millan
->>
->> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
- (and
->> =A0how) you may access your data; but nobody's threatening your freedom:=
- we
->> =A0still allow you to remove your data and not access it at all."
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+Hi,
 
+This patch fixes a few size limits of xfs fs.
 
+-- 
+Bean
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+--000e0cd24f2e7bf5930471478999
+Content-Type: text/x-patch; charset=US-ASCII; name="xfs.diff"
+Content-Disposition: attachment; filename="xfs.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fyg6ryqy0
+
+ZGlmZiAtLWdpdCBhL2ZzL3hmcy5jIGIvZnMveGZzLmMKaW5kZXggYTE0M2I1NS4uMWIxOGJlZiAx
+MDA2NDQKLS0tIGEvZnMveGZzLmMKKysrIGIvZnMveGZzLmMKQEAgLTE2MCwxMyArMTYwLDEzIEBA
+IHN0YXRpYyBncnViX2RsX3QgbXlfbW9kOwogI2RlZmluZSBHUlVCX1hGU19JTk9fQUdCSVRTKGRh
+dGEpCQlcCiAgICgoZGF0YSktPnNibG9jay5sb2cyX2FnYmxrICsgKGRhdGEpLT5zYmxvY2subG9n
+Ml9pbm9wKQogI2RlZmluZSBHUlVCX1hGU19JTk9fSU5PSU5BRyhkYXRhLCBpbm8pCQlcCi0gIChn
+cnViX2JlX3RvX2NwdTY0IChpbm8pICYgKCgxIDw8IEdSVUJfWEZTX0lOT19BR0JJVFMgKGRhdGEp
+KSAtIDEpKQorICAoZ3J1Yl9iZV90b19jcHU2NCAoaW5vKSAmICgoMUxMIDw8IEdSVUJfWEZTX0lO
+T19BR0JJVFMgKGRhdGEpKSAtIDEpKQogI2RlZmluZSBHUlVCX1hGU19JTk9fQUcoZGF0YSxpbm8p
+CQlcCiAgIChncnViX2JlX3RvX2NwdTY0IChpbm8pID4+IEdSVUJfWEZTX0lOT19BR0JJVFMgKGRh
+dGEpKQogCiAjZGVmaW5lIEdSVUJfWEZTX0ZTQl9UT19CTE9DSyhkYXRhLCBmc2IpIFwKICAgKCgo
+ZnNiKSA+PiAoZGF0YSktPnNibG9jay5sb2cyX2FnYmxrKSAqIChkYXRhKS0+YWdzaXplIFwKLSAr
+ICgoZnNiKSAmICgoMSA8PCAoZGF0YSktPnNibG9jay5sb2cyX2FnYmxrKSAtIDEpKSkKKyArICgo
+ZnNiKSAmICgoMUxMIDw8IChkYXRhKS0+c2Jsb2NrLmxvZzJfYWdibGspIC0gMSkpKQogCiAjZGVm
+aW5lIEdSVUJfWEZTX0VYVEVOVF9PRkZTRVQoZXh0cyxleCkgXAogCSgoZ3J1Yl9iZV90b19jcHUz
+MiAoZXh0c1tleF1bMF0pICYgfigxIDw8IDMxKSkgPDwgMjMgXApAQCAtMTg1LDcgKzE4NSw3IEBA
+IHN0YXRpYyBncnViX2RsX3QgbXlfbW9kOwogI2RlZmluZSBHUlVCX1hGU19ORVhUX0RJUkVOVChw
+b3MsbGVuKQkJXAogICAocG9zKSArIEdSVUJfWEZTX1JPVU5EX1RPX0RJUkVOVCAoOCArIDEgKyBs
+ZW4gKyAyKQogDAotc3RhdGljIGlubGluZSBpbnQKK3N0YXRpYyBpbmxpbmUgZ3J1Yl91aW50NjRf
+dAogZ3J1Yl94ZnNfaW5vZGVfYmxvY2sgKHN0cnVjdCBncnViX3hmc19kYXRhICpkYXRhLAogCQkg
+ICAgICBncnViX3VpbnQ2NF90IGlubykKIHsKQEAgLTIxMyw3ICsyMTMsNyBAQCBzdGF0aWMgZ3J1
+Yl9lcnJfdAogZ3J1Yl94ZnNfcmVhZF9pbm9kZSAoc3RydWN0IGdydWJfeGZzX2RhdGEgKmRhdGEs
+IGdydWJfdWludDY0X3QgaW5vLAogCQkgICAgIHN0cnVjdCBncnViX3hmc19pbm9kZSAqaW5vZGUp
+CiB7Ci0gIGludCBibG9jayA9IGdydWJfeGZzX2lub2RlX2Jsb2NrIChkYXRhLCBpbm8pOworICBn
+cnViX3VpbnQ2NF90IGJsb2NrID0gZ3J1Yl94ZnNfaW5vZGVfYmxvY2sgKGRhdGEsIGlubyk7CiAg
+IGludCBvZmZzZXQgPSBncnViX3hmc19pbm9kZV9vZmZzZXQgKGRhdGEsIGlubyk7CiAKICAgLyog
+UmVhZCB0aGUgaW5vZGUuICAqLwo=
+--000e0cd24f2e7bf5930471478999--
 
 
