@@ -1,45 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1McQxF-0003Pj-0t
-	for mharc-grub-devel@gnu.org; Sat, 15 Aug 2009 17:38:25 -0400
+	id 1Mca2b-00058u-HY
+	for mharc-grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1McQxC-0003OK-Dj
-	for grub-devel@gnu.org; Sat, 15 Aug 2009 17:38:22 -0400
+	id 1Mca2Y-00054i-BJ
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1McQx8-0003MG-M8
-	for grub-devel@gnu.org; Sat, 15 Aug 2009 17:38:22 -0400
-Received: from [199.232.76.173] (port=42320 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1McQx8-0003MA-Fc
-	for grub-devel@gnu.org; Sat, 15 Aug 2009 17:38:18 -0400
-Received: from arnold.marlboro.edu ([206.192.68.78]:36980)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1McQx8-0003Y5-4q
-	for grub-devel@gnu.org; Sat, 15 Aug 2009 17:38:18 -0400
-Received: from [192.168.0.102] (71-10-231-36.dhcp.oxfr.ma.charter.com
-	[71.10.231.36])
-	by arnold.marlboro.edu (Postfix) with ESMTP id 64456178061;
-	Sat, 15 Aug 2009 17:37:57 -0400 (EDT)
-Message-ID: <4A872AB4.9050908@isaac.cedarswampstudios.org>
-Date: Sat, 15 Aug 2009 17:37:56 -0400
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.22 (X11/20090608)
+	id 1Mca2S-00053s-SI
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:28 -0400
+Received: from [199.232.76.173] (port=38406 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mca2S-00053o-KR
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:24 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:45146)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1Mca2R-0002TT-Vc
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:24 -0400
+Received: from rv-out-0708.google.com ([209.85.198.244])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1Mca2Q-0006QK-1y
+	for grub-devel@gnu.org; Sun, 16 Aug 2009 03:20:22 -0400
+Received: by rv-out-0708.google.com with SMTP id c5so322865rvf.2
+	for <grub-devel@gnu.org>; Sun, 16 Aug 2009 00:20:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=61PgcG7/UX3PBHexWOvL7jBwi8fhy6V6BEb97AtUvss=;
+	b=qOIJk8kboUZ/y3Z9BnaPp2DDpVph1G8kmBNGqCVaVru13nNbDD/SH3UkRccNMTuyJe
+	Immi5Ytb+V79yzbX8xw2wCw+rSYovzx/2uV5+fnxeimlRclJIDosIRtTz+5FN6UthupH
+	bRscBJQuxdOgSdh1LL4HJ5FzgF0sesi5X1uaY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=MyAdcAPds59ZZ11YqAeiGFEAOa/fTssObaM38E8Lsiy1E8kWmMXLZl9dOKfKev9PUI
+	zBI9xcMbDOPV8t9crNlscSQ+hnK+3EqBIJ/Y7U2O8inztfkV0jdho6sKBisjsZDXYH1D
+	nTO1ex6cBxAlQSABZjEuWVNWWy+DknNixHvqs=
 MIME-Version: 1.0
+Received: by 10.141.18.9 with SMTP id v9mr316033rvi.89.1250407219940; Sun, 16 
+	Aug 2009 00:20:19 -0700 (PDT)
+Date: Sun, 16 Aug 2009 15:20:19 +0800
+Message-ID: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d7ead6de0908150712k6c90dd16m2ea5c68a35b9ab93@mail.gmail.com>
-In-Reply-To: <d7ead6de0908150712k6c90dd16m2ea5c68a35b9ab93@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: 64456178061.A8B1E
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-0.117,
-	required 6, autolearn=disabled, BAYES_00 -2.60, J_CHICKENPOX_83 0.60,
-	RCVD_IN_PBL 0.91, RCVD_IN_SORBS_DUL 0.88, RDNS_DYNAMIC 0.10)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1250977077.59265@deUfX+FRbfXFqoSgAWqijQ
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Disable debug messages in reiserfs.mod
+Subject: [GITGRUB] FB driver for EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,17 +58,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Aug 2009 21:38:22 -0000
+X-List-Received-Date: Sun, 16 Aug 2009 07:20:30 -0000
 
-Vladimir 'phcoder' Serbinenko wrote:
-> Hello. Recently we had no bug-reports about ReiserFS and ...
+Hi,
 
-Maybe it's because people aren't using grub to load things on ReiserFS? 
-  I've stuck with Ext3 everywhere for awhile now and so do a lot of 
-distros' defaults.
+This patch adds efi fb driver, with it, you can use graphic mode in EFI.
 
-(not arguing against it, just thinking...)
+Add the following modules in grub.efi:
 
--Isaac
+video efi_fb gfxterm font png jpeg
+
+And use this in grub.cfg to enable graphics mode: (0x0 means use the
+current screen size, you can also specific size like 1280x800)
+
+loadfont /unifont.pf2
+set gfxmode="0x0"
+terminal_output.gfxterm
+background_image /splash.png
+
+The patch can be downloaded at:
+
+http://github.com/bean123/grub/tree/master
+
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
