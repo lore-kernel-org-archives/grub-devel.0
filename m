@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md2m2-0005it-6G
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:22 -0400
+	id 1Md2rc-00021W-KC
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:07:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md2m0-0005he-Ph
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:21 -0400
+	id 1Md2ra-00020w-2H
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:07:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md2lv-0005dd-Gj
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:19 -0400
-Received: from [199.232.76.173] (port=48048 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2lu-0005dN-Km
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:15 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:36904 helo=aybabtu.com)
+	id 1Md2rW-0001xY-24
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:07:05 -0400
+Received: from [199.232.76.173] (port=43263 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2rV-0001xU-Nj
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:07:01 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53950 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2lt-0004u3-WB
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2rU-0005nE-A0
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:07:01 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md2lr-0005dk-TN
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:01:12 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md2rS-0005eK-D8
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:06:58 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md2lr-0000NS-8w
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:01:11 +0200
-Date: Mon, 17 Aug 2009 16:01:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md2rR-0000Om-OR
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:06:57 +0200
+Date: Mon, 17 Aug 2009 16:06:57 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090817140111.GO32551@thorin>
-References: <20090807121257.GA7839@thorin>
-	<d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+Message-ID: <20090817140657.GP32551@thorin>
+References: <d7ead6de0906110851w2c309341p9f7dc20e9f82228f@mail.gmail.com>
+	<d7ead6de0907161352n34fa7ce6se64416fead1a7b02@mail.gmail.com>
+	<20090802220236.GG15139@thorin>
+	<d7ead6de0908021509v52a5aae7s34c55f25bbea6b35@mail.gmail.com>
+	<20090802222505.GI15139@thorin>
+	<d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
+	<20090804201512.GA15811@thorin>
+	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+In-Reply-To: <d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Reimplement 10_freebsd.in using 10_linux.in
+Subject: Re: [PATCH] nested partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,42 +56,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 14:01:21 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 14:07:06 -0000
 
-On Sun, Aug 16, 2009 at 09:29:08PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> As discussed on IRC this patch has problems on FreeBSD.
-> Among them
-> 1) stat and readlink are different. Does anyone have an idea how to
-> make scripts always use right syntax?
+On Mon, Aug 17, 2009 at 03:00:52PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Rediff and few fixes
 
-AFAIK a custom autoconf snippet is the only way.  Do you know how to reliably
-identify GNU-incompatible readlink?  I'm not sure what "readlink -f /" will do
-on FreeBSD.
+Please note that after what we discussed on IRC, we need to find a solution
+that wouldn't make boot time increase linearly with the number of filesystems
+or partmaps GRUB supports.
 
-> -  if path=`readlink -f $path` ; then : ; else
-> +  if path=`realpath $path` ; then : ; else
+I really think supporting every sort of combination is too extreme.  For
+example who would want an msdos/msdos chain?  OpenSolaris creates one, but
+it's a false positive.
 
-Note that this introduces an external dependency on GNU systems (readlink is
-part of coreutils), which better be avoided (specially since the version of
-realpath commonly used there has a problematic license).
+The overall idea *is* nice.  Some combinations (e.g. msdos/bsd) are cleaner
+this way, but supporting everything doesn't scale well.
 
-> 2) "FreeBSD, kFreeBSD ..." isn't what FreeBSD user expects.
-
-Ok.
-
-> 3) Version isn't detected correctly.
-
-Since this part is not in your patch, can you explain the problem?
-
-> 5) device.hints are forgotten
-
-Ok.
-
-> 4) Doesn't use UUID
-> 6) Doesn't support ZFS
-
-These two are in the previous version too, so I'd fix/merge them separately
-(increasing commit granularity is a good thing).
+Perhaps we can explicitly list which combinations make sense?  So when an
+msdos label is found, its partitions are probed for bsd labels too, but not
+for msdos labels again, etc.
 
 -- 
 Robert Millan
