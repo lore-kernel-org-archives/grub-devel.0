@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md2fA-000388-MZ
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:54:16 -0400
+	id 1Md2m2-0005it-6G
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md2f9-00037l-FV
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:54:15 -0400
+	id 1Md2m0-0005he-Ph
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md2f4-00036Q-91
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:54:14 -0400
-Received: from [199.232.76.173] (port=53427 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2f3-00036E-9F
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:54:09 -0400
-Received: from mail-fx0-f219.google.com ([209.85.220.219]:42683)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Md2f1-0003lM-8R
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:54:07 -0400
-Received: by fxm19 with SMTP id 19so2446255fxm.2
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 06:54:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=oXRbjKftasfI72xH6ujO0ZvbdJ6oHR6nY2jVzSWtosU=;
-	b=VT64VcHe0iy9H08CZVjqCL2mKGkvCajyTwRPZYPICWIFqXelA9H4qSb7clJkZUyScu
-	/A38zuClrLv1IT6dPAvJiyQgL9w4yVA/drjarm3HGTePIJloAiF/DiYlrTSGQ2gRxM2Y
-	BsIONlvoNASrcpailVEKRrYk8FWiZBmX9IV0A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=JKJy6e5GyN4ksXRfxj3mB7DnJG4ZAO6uObYi1Jgn98ZJin89oHkuw0oLcCix+7NVLQ
-	70ypjgeWS8R4cwenWoOIiqysIjjtnIWoSQUZ1KrCgPW7Ya/VF6LvZOqvyWM2Sun7lFW4
-	cK/LVabqF9zayyzgine4pCqrTDxL79ESKvl2c=
-MIME-Version: 1.0
-Received: by 10.204.7.220 with SMTP id e28mr2741609bke.210.1250517246181; Mon, 
-	17 Aug 2009 06:54:06 -0700 (PDT)
-In-Reply-To: <20090817134302.GI32551@thorin>
-References: <d7ead6de0908150747k30600a00kc07aaf3a475d546e@mail.gmail.com>
-	<20090817134302.GI32551@thorin>
-Date: Mon, 17 Aug 2009 15:54:06 +0200
-Message-ID: <d7ead6de0908170654j7c2daa17j4cced19e8c8101a9@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1Md2lv-0005dd-Gj
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:19 -0400
+Received: from [199.232.76.173] (port=48048 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2lu-0005dN-Km
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:15 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36904 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2lt-0004u3-WB
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:01:14 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md2lr-0005dk-TN
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:01:12 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md2lr-0000NS-8w
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 16:01:11 +0200
+Date: Mon, 17 Aug 2009 16:01:11 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] save around 100 bytes on core.img by inlining small 
-	misc.c functions
+Message-ID: <20090817140111.GO32551@thorin>
+References: <20090807121257.GA7839@thorin>
+	<d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Reimplement 10_freebsd.in using 10_linux.in
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,62 +50,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 13:54:15 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 14:01:21 -0000
 
-On Mon, Aug 17, 2009 at 3:43 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sat, Aug 15, 2009 at 04:47:32PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> +static inline char *
->> +grub_strncat (char *dest, const char *src, int c)
->> +{
->> + =A0char *p =3D dest;
->> +
->> + =A0while (*p)
->> + =A0 =A0p++;
->> +
->> + =A0while ((*p =3D *src) !=3D '\0' && c--)
->> + =A0 =A0{
->> + =A0 =A0 =A0p++;
->> + =A0 =A0 =A0src++;
->> + =A0 =A0}
->> +
->> + =A0*p =3D '\0';
->> +
->> + =A0return dest;
->> +}
->
-> Some of them (like this one) are surprisingly big. =A0Did you test them
-> separately?
-Yes I did. My test environment was a core.img with pc+fat+biosdisk. I
-have a log which functions save how much. In this case inlining
-strncat saved 21 bytes. The reason for some bigger functions to be
-inlined is that they are used only in non-size critical parts. In this
-case it's used in LUA and iso9660.mod (one call). So inlining strncat
-always saves space (even if iso9660.mod is in core.img but there is no
-size limit when booting from cd).
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, Aug 16, 2009 at 09:29:08PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> As discussed on IRC this patch has problems on FreeBSD.
+> Among them
+> 1) stat and readlink are different. Does anyone have an idea how to
+> make scripts always use right syntax?
 
+AFAIK a custom autoconf snippet is the only way.  Do you know how to reliably
+identify GNU-incompatible readlink?  I'm not sure what "readlink -f /" will do
+on FreeBSD.
 
+> -  if path=`readlink -f $path` ; then : ; else
+> +  if path=`realpath $path` ; then : ; else
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Note that this introduces an external dependency on GNU systems (readlink is
+part of coreutils), which better be avoided (specially since the version of
+realpath commonly used there has a problematic license).
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+> 2) "FreeBSD, kFreeBSD ..." isn't what FreeBSD user expects.
+
+Ok.
+
+> 3) Version isn't detected correctly.
+
+Since this part is not in your patch, can you explain the problem?
+
+> 5) device.hints are forgotten
+
+Ok.
+
+> 4) Doesn't use UUID
+> 6) Doesn't support ZFS
+
+These two are in the previous version too, so I'd fix/merge them separately
+(increasing commit granularity is a good thing).
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
