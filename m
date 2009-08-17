@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md2XA-00085w-Vc
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:01 -0400
+	id 1Md2Y4-0008SN-5M
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md2X5-00084o-OV
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:45:56 -0400
+	id 1Md2Xw-0008Om-6M
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md2Ww-00083O-AT
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:45:52 -0400
-Received: from [199.232.76.173] (port=57482 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Wt-00082s-Eb
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:45:43 -0400
-Received: from mail-bw0-f218.google.com ([209.85.218.218]:45184)
+	id 1Md2Xq-0008LY-VZ
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:47 -0400
+Received: from [199.232.76.173] (port=57508 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Xq-0008Kw-25
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:42 -0400
+Received: from mail-fx0-f219.google.com ([209.85.220.219]:54423)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Md2Ws-0002SR-TO
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:45:43 -0400
-Received: by bwz18 with SMTP id 18so2203162bwz.31
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 06:45:41 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Md2Xp-0002cd-Ez
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:41 -0400
+Received: by fxm19 with SMTP id 19so2441627fxm.2
+	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 06:46:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=VZ4u0GKnk2DR4RNTZy7iWRO/ahq2yh8rCSXkVheNiHY=;
-	b=I+BUUd3ncMjcS8ha5q5MHtlhDcs1t2C5LNV5UvoDKvZcws3afHtcFKDY6J8OfqItu4
-	8dUgi6lrxf/nc0PeYLO+NI3Om96pLpu0Jep6M3CFKVkT3lC487q4NyGv7DfBPa5LALaU
-	g+1cVwd9pz6Ig8pVWhiCjEC53JFzXRkdfrwjA=
+	bh=F+MSBLuefJ02V3carXwm+Mrzqq7Wo8l86siAVGrI0Ss=;
+	b=OCoPyicVJ/lQgDgf1q+Cmzv5fUE3JC2DaRzDB+0QaYL5eMF4Z+16l+mok7f35vHHaZ
+	WHuxvLgu927P1z0j8P9lW7ZhkcOGhav/nbMxC1+dEjbH7JLB83Exbrn6nivoTy66GWWd
+	s1RDxJ7Undy1Nsy650y4oNJCB6sNLZExAdmdU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=jf0Nzg9q9iDNyTZ8E7Uo9P6E6TIZVIYtAJe7ut5iEZi8f8vOmopgxqn/J42t3mkscB
-	/s/qi5nTm9OsxH9cLBF2xoGO/hiUchuJAo5i7/PwtFdzCTS/OGDctgL1N5KNz9WIiJKK
-	r8HTBtjFOTabldtprdpVVlB9zyOh2lf099jl0=
+	b=Rrp9DarjCCING3PSaNpLEBsxER1qQ+1XXHCBzcpx6NBpnjrqwA/eGDiLed2RLBGPZG
+	u3BJGu3NMlI8pC+NSOR0fss6iCuz40iefIY+qDJArNWejhTnb38TW93/y5UYQbmEx2zD
+	susSeTDc8xW6xa2Sxv0ES6sQ19+/luF6gvxQk=
 MIME-Version: 1.0
-Received: by 10.204.7.220 with SMTP id e28mr2734445bke.210.1250516741739; Mon, 
-	17 Aug 2009 06:45:41 -0700 (PDT)
-In-Reply-To: <20090817132830.GE32551@thorin>
-References: <a5d587fb0908140704i2674ccf4r3422f5c0ba9aaf24@mail.gmail.com>
-	<d7ead6de0908140745m2dfc27cfn1615043e4eddbdb8@mail.gmail.com>
-	<a5d587fb0908141544j5a8a81bdxb62cad9cd733f244@mail.gmail.com>
-	<d7ead6de0908160859v51f53ee1w90a79b8a3a04c0ec@mail.gmail.com>
-	<20090817132830.GE32551@thorin>
-Date: Mon, 17 Aug 2009 15:45:41 +0200
-Message-ID: <d7ead6de0908170645j6e633796h8e043480c3f3e7be@mail.gmail.com>
+Received: by 10.204.3.10 with SMTP id 10mr2700073bkl.196.1250516800138; Mon, 
+	17 Aug 2009 06:46:40 -0700 (PDT)
+In-Reply-To: <20090817133230.GF32551@thorin>
+References: <d7ead6de0908140858j4e2268f4q991bc8599a92d415@mail.gmail.com>
+	<20090817133230.GF32551@thorin>
+Date: Mon, 17 Aug 2009 15:46:40 +0200
+Message-ID: <d7ead6de0908170646s13b0532ge25cf1bc966822f6@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Minor framebuffer cleanup patches
+Subject: Re: [PATCH] make search faster by first trying without module 
+	autoloading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,18 +57,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 13:45:57 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 13:46:48 -0000
 
-On Mon, Aug 17, 2009 at 3:28 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sun, Aug 16, 2009 at 05:59:18PM +0200, Vladimir 'phcoder' Serbinenko w=
+On Mon, Aug 17, 2009 at 3:32 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Fri, Aug 14, 2009 at 05:58:20PM +0200, Vladimir 'phcoder' Serbinenko w=
 rote:
->> I comitted three patches to branches michal[123] on my git. If
->> maintainer confirms it's ok for inclusion (legal reasons) I'll commit
->> to mainstream.
+>> Hello. When search encounters an unknown filesystem or filesystem
+>> without partition it triggers fs module autoload which takes
+>> noticeable time. To improve the situation I propose (after discussing
+>> with Robert Millan) to first search without autoloading modules if we
+>> need to find only one device (with --set ) and retry with autoloading
+>> if without autoloading the search failed. Additionally I modify
+>> grub-mkconfig to load correct module manually before issuing search to
+>> decrease booting time if filesystem is different that our boot one.
 >
-> Please go ahead.
+> Looks good to me. =A0Also, I think Yves suggestion is a good idea.
 >
-Done
+In this case 'var' stands for a 'variable' which is sensible in this
+case since it's environment variable name.
 > --
 > Robert Millan
 >
