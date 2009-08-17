@@ -1,49 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md36k-0003Vu-RT
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:22:46 -0400
+	id 1Md3Bn-0005oc-9D
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:27:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md36j-0003Uv-5p
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:22:45 -0400
+	id 1Md3Bl-0005o7-Ly
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:27:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md36e-0003RO-3E
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:22:44 -0400
-Received: from [199.232.76.173] (port=47736 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md36d-0003R7-RU
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:22:39 -0400
-Received: from rv-out-0708.google.com ([209.85.198.240]:43797)
+	id 1Md3Bg-0005jr-Uv
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:27:57 -0400
+Received: from [199.232.76.173] (port=37413 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md3Bg-0005jS-NY
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:27:52 -0400
+Received: from mail-bw0-f218.google.com ([209.85.218.218]:51485)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Md36d-00088o-Fi
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:22:39 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1119775rvb.6
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 07:22:38 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Md3Bg-0000gc-8Z
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:27:52 -0400
+Received: by bwz18 with SMTP id 18so2228344bwz.31
+	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 07:27:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=PyRLIw+jR+cPHooMrcrxccOtxTUh/7ara2I/gcrTtOU=;
-	b=wZtxWj+oRaviKRoPfBYF2CH4iZKEgSih5sL7mb2d9J4Ynimuet/Z42Ba5/3nh6nbur
-	KYPoW3hAUTBTJBClcFMUKcfgKMPACyb2EFMJwoHn9tk0KDTMDlunzRdzNSUZZM4B04Mm
-	DN7hoVCknILn+aYVgfdwqT7U3CjT28/m78+Vc=
+	bh=xn/oIflaX8kPDBZ+NwQqs46MYmwAFN7Hr+CuKUYLo2Y=;
+	b=O29OP4O/xoCRd+ttS97PWu0bR2k67xp2eUysGBCh3SvczkkAb9qPdLr6rvqtwMAzEf
+	xZIwFRqugdLBO8NvNWSFS8j53Fjd2pWenZJKJvG29n1zS3rqfhda+/aPY1n1lMD9EW1C
+	NGKAdsHI2grrWnjDWiL+X5mpOQANR6tZJLz2M=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=d6Z6KtIR5i3b8zjlTaVmlhzoPgi1MHKoyz6xecDDKxYClCAFnzLgv/8h2jrtLKTmYt
-	xiJ0IGKfqqikjOHXCgoreqfbIWV0wvcpdNkF0Ei8TBrd4qNeaVHvIk+HOZkSFXwut31o
-	fhHXRbloxgJecxpmR8M4SdPVDYQ4iC7/l2vTY=
+	b=Jdxpx/avSh4bNx/Tjes24IMG5fW+UkLvPCC7dhcXOcUkWd3bd9nfQ9q4gNf4h9JxSY
+	q+E0FhvOBvMtI604nErkiaJi4aaC2Wv52eklzJ97RzRUaXhHs+ITlvh9b8Uwx5NSmGsf
+	Y4Q69W7kgrnbjSZGEjFKwGnJoXEkkMfvGStpI=
 MIME-Version: 1.0
-Received: by 10.140.141.20 with SMTP id o20mr2389559rvd.18.1250518958038; Mon, 
-	17 Aug 2009 07:22:38 -0700 (PDT)
-In-Reply-To: <d7ead6de0908170622m9051a68k92003112e1278c63@mail.gmail.com>
-References: <ca0f59980908160303w22408389u274716602545cba5@mail.gmail.com>
-	<d7ead6de0908170622m9051a68k92003112e1278c63@mail.gmail.com>
-Date: Mon, 17 Aug 2009 22:22:38 +0800
-Message-ID: <ca0f59980908170722n2a9c046n72cdc1ec5fca3357@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.204.161.197 with SMTP id s5mr2767295bkx.8.1250519271119; Mon, 
+	17 Aug 2009 07:27:51 -0700 (PDT)
+In-Reply-To: <20090817140111.GO32551@thorin>
+References: <20090807121257.GA7839@thorin>
+	<d7ead6de0908161229k5e3129bfpc8f741f77294820d@mail.gmail.com>
+	<20090817140111.GO32551@thorin>
+Date: Mon, 17 Aug 2009 16:27:51 +0200
+Message-ID: <d7ead6de0908170727w66c02949o64b2449b176bdaae@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] FB driver for OLPC
+Subject: Re: [PATCH] Reimplement 10_freebsd.in using 10_linux.in
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,78 +57,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 14:22:45 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 14:27:58 -0000
 
-On Mon, Aug 17, 2009 at 9:22 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Sun, Aug 16, 2009 at 12:03 PM, Bean<bean123ch@gmail.com> wrote:
->> Hi,
->>
->> This patch adds fb device for i386-ieee1275 platform, the usage is
->> quite similar to efi fb.
->>
->> BTW, openfirmware platforms reserve too little memory so that gfxterm
->> can't start, I increase the heap size to 8m for now.
->>
+On Mon, Aug 17, 2009 at 4:01 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Sun, Aug 16, 2009 at 09:29:08PM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> As discussed on IRC this patch has problems on FreeBSD.
+>> Among them
+>> 1) stat and readlink are different. Does anyone have an idea how to
+>> make scripts always use right syntax?
 >
->>static grub_uint32_t fb_addr;
->>static grub_uint32_t fb_width;
->>static grub_uint32_t fb_height;
->>static grub_uint32_t fb_pitch;
-> These values are a duplicate of values found in framebuffer variable
-
-Hi,
-
-These are the global settings detected in check_device, the variables
-in framebuffer get zero out in init function.
-
+> AFAIK a custom autoconf snippet is the only way.
+I would prefer it to be done on runtime if possible.
+> =A0Do you know how to reliably
+> identify GNU-incompatible readlink?
+Perhaps "readlink --version | head -n 1 |grep GNU" ?
+>=A0I'm not sure what "readlink -f /" will do
+> on FreeBSD.
 >
->>static grub_err_t
->>grub_video_ofw_init (void)
->>{
->> check_device ();
-> check_device is already called on module init
->>static grub_err_t
->>grub_video_ofw_fini (void)
->>{
->> =A0return grub_video_fb_fini ();
->>}
-> You can just set .fini =3D grub_video_fb_fini,
+It complains about unknown option.
+>> - =A0if path=3D`readlink -f $path` ; then : ; else
+>> + =A0if path=3D`realpath $path` ; then : ; else
+>
+> Note that this introduces an external dependency on GNU systems (readlink=
+ is
+> part of coreutils), which better be avoided (specially since the version =
+of
+> realpath commonly used there has a problematic license).
+>
+On FreeBSD it's a part of base system AFAIR. GNU readlink is available
+through ports but is named greadlink. Perhaps we should try in script
+first realpath and if it's not found try readlink?
+>> 2) "FreeBSD, kFreeBSD ..." isn't what FreeBSD user expects.
+>
+> Ok.
+>
+>> 3) Version isn't detected correctly.
+>
+> Since this part is not in your patch, can you explain the problem?
+>
+I haven't looked in it but I guess the problem is that the kernel is
+named just "kernel" with no version string.
+>> 5) device.hints are forgotten
+>
+> Ok.
+>
+>> 4) Doesn't use UUID
+>> 6) Doesn't support ZFS
+>
+> These two are in the previous version too, so I'd fix/merge them separate=
+ly
+> (increasing commit granularity is a good thing).
+>
+ZFS in mkconfig isn't ready at all. I think it can be postponed
+without any problems
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
-Ok.
 
->> =A0if (((! width) || (width =3D=3D fb_width)) &&
->> =A0 =A0 =A0((! height) || (height =3D=3D fb_height)) &&
->> =A0 =A0 =A0((! depth) || (depth =3D=3D 16)))
->> =A0 =A0{
-> Does OLPC support only one resolution? Is it the same for qemu with
-> ofw? Or coreboot+ofw?
-
-I suppose it supports other modes, as there are suspicious words like
-640x480 in the display device. But as I don't find docs on accessing
-them, it's basically guess work and may not be portable.
-
->> =A0 =A0 =A0framebuffer.mode_info.mode_type =3D GRUB_VIDEO_MODE_TYPE_RGB;
->> =A0 =A0 =A0framebuffer.mode_info.bpp =3D 16;
->> =A0 =A0 =A0framebuffer.mode_info.bytes_per_pixel =3D 2;
->> =A0 =A0 =A0framebuffer.mode_info.number_of_colors =3D 256; /* TODO: fix =
-me. */
->> =A0 =A0 =A0framebuffer.mode_info.red_mask_size =3D 5;
->> =A0 =A0 =A0framebuffer.mode_info.red_field_pos =3D 11;
->> =A0 =A0 =A0framebuffer.mode_info.green_mask_size =3D 6;
->> =A0 =A0 =A0framebuffer.mode_info.green_field_pos =3D 5;
->> =A0 =A0 =A0framebuffer.mode_info.blue_mask_size =3D 5;
->> =A0 =A0 =A0framebuffer.mode_info.blue_field_pos =3D 0;
-> Can this info be retrieved from OFW instead of being hardcoded?
-
-There seems to be explicit information on this, but there are huge
-number of words in the display device, it may be be hidden somewhere.
 
 --=20
-Bean
+Regards
+Vladimir 'phcoder' Serbinenko
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
