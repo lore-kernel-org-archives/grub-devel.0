@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md3IR-0002ap-4O
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 10:34:51 -0400
+	id 1Md3nR-0003R8-MR
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 11:06:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md3IO-0002Yl-NN
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:34:48 -0400
+	id 1Md3nQ-0003R1-RI
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 11:06:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md3IK-0002VK-8l
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:34:48 -0400
-Received: from [199.232.76.173] (port=47656 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md3IJ-0002Ux-Rx
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:34:44 -0400
-Received: from mail-bw0-f218.google.com ([209.85.218.218]:59648)
+	id 1Md3nM-0003Pq-A6
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 11:06:52 -0400
+Received: from [199.232.76.173] (port=52771 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md3nM-0003Pn-71
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 11:06:48 -0400
+Received: from wa-out-1112.google.com ([209.85.146.179]:17549)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Md3IJ-0001sv-F4
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 10:34:43 -0400
-Received: by bwz18 with SMTP id 18so2232331bwz.31
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 07:34:42 -0700 (PDT)
+	(envelope-from <bakshi12@gmail.com>) id 1Md3nL-0007AT-PP
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 11:06:47 -0400
+Received: by wa-out-1112.google.com with SMTP id n7so446530wag.26
+	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 08:06:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=rjhazelvssPNz8mUx+m1x9gci6QXuW0XO3RM3qjSZA4=;
-	b=Z+CBmHDYBSbSlsS0khMOwPl2ZAT2nw+6j8ol0yUkcEEeMNf3lvjHO2IURh/Fd1RWAz
-	4NJ5eUwg8gGQ5zr9R9gnPEUoOgixwIkzF3gKElD87LdVUvY9VMQw+sUzR/qtK4S80Z4L
-	88C4aO6lasEKL18g+fIiA7tPIUzGcWBcxG9yE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
 	:content-type:content-transfer-encoding;
-	b=Eknqjeg12blJljF06Lz5I2mCbkIvmbaAIjd0USMQTDnVbIJh8cuNgNYGEh20F//jDD
-	CiR3lEIFErwgFZNlWRTtpdj5FXM8dgMpe6SJ+J489eYZTr4ZZAev+e6DaJGWuu5UC4yW
-	iFfO81ucyvEYRrP5UP9BPZ68XhmveXaYDXRoM=
-MIME-Version: 1.0
-Received: by 10.204.39.210 with SMTP id h18mr2745012bke.63.1250519682060; Mon, 
-	17 Aug 2009 07:34:42 -0700 (PDT)
-In-Reply-To: <20090817140657.GP32551@thorin>
-References: <d7ead6de0906110851w2c309341p9f7dc20e9f82228f@mail.gmail.com>
-	<d7ead6de0907161352n34fa7ce6se64416fead1a7b02@mail.gmail.com>
-	<20090802220236.GG15139@thorin>
-	<d7ead6de0908021509v52a5aae7s34c55f25bbea6b35@mail.gmail.com>
-	<20090802222505.GI15139@thorin>
-	<d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
-	<20090804201512.GA15811@thorin>
-	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
-	<20090817140657.GP32551@thorin>
-Date: Mon, 17 Aug 2009 16:34:41 +0200
-Message-ID: <d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+	bh=Tx1zP5B8fijbUIpfLGdnXiCiHL8sCI0Bin5fmSVOZ+E=;
+	b=nNRAhpLBRuwLBwXGMvH5M1Wqa85R/C3SGyaDNJk+VMJadzo6114QAmr3C/cAsZE+2t
+	D7FMwckHyn3OcWkt8fezrQlgWvhxnHbu4AQ7QeKyvYajBZ9heJ8buuL0TfCIwGD11o0r
+	F40WiLYqr9kilOFuyeZBpps+r4H6r1b/IAUu0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=aKCUTCXjurhcf+PVlUXHK/tJ+dJ7j+Rqsb6OBygg1DoaShc8icKyT4ArH/UyaySbcp
+	cDlUOPuydGSCXHS/avUi3g8fdqtXcwXroZPIMS/MPUh4rC5D0H0174gBkuI8sT1EJSiN
+	tslRKqJ7n5AAWx+rn9Pl2uqmKdWzNFiWtQq74=
+Received: by 10.115.100.22 with SMTP id c22mr4878629wam.58.1250521603537;
+	Mon, 17 Aug 2009 08:06:43 -0700 (PDT)
+Received: from shiva.selfip.org ([115.187.40.217])
+	by mx.google.com with ESMTPS id k37sm3410227waf.42.2009.08.17.08.06.41
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 17 Aug 2009 08:06:42 -0700 (PDT)
+Date: Mon, 17 Aug 2009 20:31:22 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
+To: grub-devel@gnu.org
+Message-ID: <20090817203122.391e8eb6@shiva.selfip.org>
+In-Reply-To: <20090817131203.GC32551@thorin>
+References: <5277f7fa0908132205p1c7b74d4v275e45819a221c2@mail.gmail.com>
+	<874osax2cs.fsf@xs4all.nl>
+	<5277f7fa0908140213h7ad3691ao847b782ef9b00970@mail.gmail.com>
+	<20090817131203.GC32551@thorin>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.16.1; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] nested partitions
+Subject: Re: we need a doc too
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,68 +63,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 14:34:49 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 15:06:53 -0000
 
-On Mon, Aug 17, 2009 at 4:06 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Mon, Aug 17, 2009 at 03:00:52PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Rediff and few fixes
->
-> Please note that after what we discussed on IRC, we need to find a soluti=
-on
-> that wouldn't make boot time increase linearly with the number of filesys=
-tems
-> or partmaps GRUB supports.
->
-It probe time scales linearly no matter what we do. Fortunately with
-disk cache few first sectors are read and checked for different
-signatures which is fast. As for module autoload with search patch it
-doesn't happen except in the failure to access requested device.
-> I really think supporting every sort of combination is too extreme. =A0Fo=
-r
-> example who would want an msdos/msdos chain? =A0OpenSolaris creates one, =
-but
-> it's a false positive.
->
-minix does it and it's not a false positive.
-> The overall idea *is* nice. =A0Some combinations (e.g. msdos/bsd) are cle=
-aner
-> this way, but supporting everything doesn't scale well.
-AFAIK no partmap goes beyond first 16K for signature checking. Time
-for signature checking can be neglected and 16K would be read for
-filesystem probe too. Additionally e.g. (hd0,1) is probed for
-subpartitions only if (hd0,1,X) is requested or we're scanning through
-partitions. In last case we're likely to fsprobe partition anyway so
-it doesn't create any overhead
->
-> Perhaps we can explicitly list which combinations make sense? =A0So when =
-an
-> msdos label is found, its partitions are probed for bsd labels too, but n=
-ot
-> for msdos labels again, etc.
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Mon, 17 Aug 2009 15:12:04 +0200
+Robert Millan <rmh@aybabtu.com> wrote:
 
+> On Fri, Aug 14, 2009 at 02:43:46PM +0530, J.Bakshi wrote:
+> > On Fri, Aug 14, 2009 at 1:18 PM, Marco Gerards<mgerards@xs4all.nl>
+> > wrote:
+> > > Hi,
+> > >
+> > > "J.Bakshi" <bakshi12@gmail.com> writes:
+> > >
+> > >> It is nice to see that grub 1.97 is on its way. Everyone is
+> > >> waiting for this power pack. But we also need a good doc for it.
+> > >> The wiki is out-dated.
+> > >
+> > > You are completely right. __Do you volunteer to write
+> > > documentation?
+> > >
+> > I am interested to wtite doc for newbies. My previous doc on legacy
+> > grub can be found at
+> > http://jbakshi.50webs.com/Linux_tutorial/GRUB/GNU%20GRUB%20simplified.html
+> > 
+> > I am curious to write on gfxterm, theme, password protection ,
+> > hidden menu etc . To do this I need more and more info
+> 
+> We need help with the manual.  There are no GRUB Legacy-specific
+> sections anymore, but critical parts are missing.  Can you help with
+> that?
+> 
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+I am afraid to say; but I have never written any manual before. If the materials are there and the guide-line is available then I like to have that experience too. the only factor is time. If a short time restriction is there then I am not the right person to do it.
 
 
