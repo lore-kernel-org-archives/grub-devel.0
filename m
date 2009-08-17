@@ -1,48 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mcz9N-0001tp-L7
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 06:09:13 -0400
+	id 1Md1kt-0002E1-RZ
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 08:56:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mcz9K-0001qS-Aj
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 06:09:10 -0400
+	id 1Md1kr-0002Dk-OJ
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 08:56:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mcz9F-0001l9-OT
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 06:09:09 -0400
-Received: from [199.232.76.173] (port=50109 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mcz9F-0001kV-0N
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 06:09:05 -0400
-Received: from mail-fx0-f219.google.com ([209.85.220.219]:56104)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mcz9E-0006pE-Md
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 06:09:04 -0400
-Received: by fxm19 with SMTP id 19so2329768fxm.2
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 03:09:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=rXdkAIZFWN4Alc8ATYGE+OzD9q1jyvAbYg5CW3VAFbU=;
-	b=hm5yQ5DKOdvquFwreUpE/kcMOROXi19bFqjbIpeiI4yHfgd1O2yIt4KIo2wj6979Or
-	luhFYLqP5KhYBNfI+eeqDfeJVvz3aybkId7yMSFHym6Zcx51Vics4LV8s9gbUWUMX4IS
-	zYrfnhvM9055nicW757ADzy1jhgIvFm9HAk1k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=JW7k28iUfBFF+kJhDNIU0sGlHvKUCbCWtmaO7GTYaXF6nsJ3qmztnA4oo/v85y0FdU
-	/bOaYhDOjAW2UYeTbROWWTCyHGjmukPKGI/AD+NUoDO4xBDKKOadbYn2B8MO42iuK8MV
-	haKvhMpaQUR9gygqfkymXVb9Q2XDgFUXOBnUA=
-MIME-Version: 1.0
-Received: by 10.204.161.197 with SMTP id s5mr2553644bkx.8.1250503743340; Mon, 
-	17 Aug 2009 03:09:03 -0700 (PDT)
-In-Reply-To: <806dafc20908161802y58934067jf2ebdffa753af403@mail.gmail.com>
-References: <806dafc20908161802y58934067jf2ebdffa753af403@mail.gmail.com>
-Date: Mon, 17 Aug 2009 12:09:03 +0200
-Message-ID: <d7ead6de0908170309ra07e144x2a9e4fdf51c1e65b@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1Md1km-0002DD-2M
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 08:56:04 -0400
+Received: from [199.232.76.173] (port=44333 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md1kl-0002DA-Qb
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 08:55:59 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:39878 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md1kl-0008Uu-AQ
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 08:55:59 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md1kX-0005SI-9V
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 14:55:45 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md1kW-00044s-MH
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 14:55:44 +0200
+Date: Mon, 17 Aug 2009 14:55:44 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Large disk support for XFS
+Message-ID: <20090817125544.GA32551@thorin>
+References: <20090810161040.GA16306@thorin>
+	<20090812083512.GT11691@riva.ucam.org>
+	<20090813203143.GF22130@thorin>
+	<alpine.GSO.2.00.0908131342120.135434@oretfbsg.Jrfg.Fha.PBZ>
+	<20090813210321.GR22130@thorin>
+	<alpine.GSO.2.00.0908131408120.135434@oretfbsg.Jrfg.Fha.PBZ>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <alpine.GSO.2.00.0908131408120.135434@oretfbsg.Jrfg.Fha.PBZ>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub configuration file format change?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,46 +54,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 10:09:10 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 12:56:05 -0000
 
-On Mon, Aug 17, 2009 at 3:02 AM, Monty Montgomery<xiphmont@gmail.com> wrote:
-> After applying the patch, "grub-probe -v -t fs /" and "grub-install
-> /dev/sda" both succeed without incident on the 6TB XFS volume.
-> However, upon reboot:
+On Thu, Aug 13, 2009 at 02:12:41PM -0700, Seth Goldberg wrote:
+>>
+>> Is this an issue for you?  Colin said he was concerned about core.img and
+>> grub.cfg getting out of sync (see the other sub-thread).  Does this problem
+>> also affect you?
 >
-> GRUB loading.
-> Welcome to GRUB!
->
-> Entering rescue mode....
-> error: out of disk
-> grub rescue>
->
-Looks like biosdisk is unable to access post-2TiB. Can you try with
-ata.mod? (by adding --disk-module=ata to grub-install line)
-> At this point I tried 'help' and was told:
->
-> Unknown command 'help'
-> Try 'help' for usage
-> grub rescue>
->
-> ...so something still appears to be wrong (perhaps between chair and monitor?)
->
-> Thanks for the help thusfar,
-> Monty
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+>   I saw that thread :) -- I don't think it's as much of a problem, 
+> because we'll probably stabilize on a particular snapshot of GRUB2.
 
+We would prefer if you can include GRUB releases in your own OpenSolaris
+releases rather than snapshots.  1.96 is unfortunately not usable, but we
+plan to change the pace at which we make releases, and also introduce a
+pre-release testing period.
 
+If you let us know about your own release schedules, we can try to help.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
