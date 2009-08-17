@@ -1,50 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md2Y4-0008SN-5M
+	id 1Md2Y4-0008Se-G0
 	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md2Xw-0008Om-6M
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:48 -0400
+	id 1Md2Xz-0008Qc-MN
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md2Xq-0008LY-VZ
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:47 -0400
-Received: from [199.232.76.173] (port=57508 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Xq-0008Kw-25
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:42 -0400
-Received: from mail-fx0-f219.google.com ([209.85.220.219]:54423)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Md2Xp-0002cd-Ez
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:41 -0400
-Received: by fxm19 with SMTP id 19so2441627fxm.2
-	for <grub-devel@gnu.org>; Mon, 17 Aug 2009 06:46:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=F+MSBLuefJ02V3carXwm+Mrzqq7Wo8l86siAVGrI0Ss=;
-	b=OCoPyicVJ/lQgDgf1q+Cmzv5fUE3JC2DaRzDB+0QaYL5eMF4Z+16l+mok7f35vHHaZ
-	WHuxvLgu927P1z0j8P9lW7ZhkcOGhav/nbMxC1+dEjbH7JLB83Exbrn6nivoTy66GWWd
-	s1RDxJ7Undy1Nsy650y4oNJCB6sNLZExAdmdU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Rrp9DarjCCING3PSaNpLEBsxER1qQ+1XXHCBzcpx6NBpnjrqwA/eGDiLed2RLBGPZG
-	u3BJGu3NMlI8pC+NSOR0fss6iCuz40iefIY+qDJArNWejhTnb38TW93/y5UYQbmEx2zD
-	susSeTDc8xW6xa2Sxv0ES6sQ19+/luF6gvxQk=
-MIME-Version: 1.0
-Received: by 10.204.3.10 with SMTP id 10mr2700073bkl.196.1250516800138; Mon, 
-	17 Aug 2009 06:46:40 -0700 (PDT)
-In-Reply-To: <20090817133230.GF32551@thorin>
-References: <d7ead6de0908140858j4e2268f4q991bc8599a92d415@mail.gmail.com>
-	<20090817133230.GF32551@thorin>
-Date: Mon, 17 Aug 2009 15:46:40 +0200
-Message-ID: <d7ead6de0908170646s13b0532ge25cf1bc966822f6@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1Md2Xt-0008Mz-Pa
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:50 -0400
+Received: from [199.232.76.173] (port=57510 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Xs-0008M8-0Q
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:44 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:45243 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2Xq-0002cf-SN
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:46:43 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md2Xo-0005d5-NZ
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:46:40 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Md2Xo-0000LK-0W
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:46:40 +0200
+Date: Mon, 17 Aug 2009 15:46:39 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] make search faster by first trying without module 
-	autoloading
+Message-ID: <20090817134639.GJ32551@thorin>
+References: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [GITGRUB] FB driver for EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,46 +49,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 13:46:48 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 13:46:53 -0000
 
-On Mon, Aug 17, 2009 at 3:32 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Fri, Aug 14, 2009 at 05:58:20PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Hello. When search encounters an unknown filesystem or filesystem
->> without partition it triggers fs module autoload which takes
->> noticeable time. To improve the situation I propose (after discussing
->> with Robert Millan) to first search without autoloading modules if we
->> need to find only one device (with --set ) and retry with autoloading
->> if without autoloading the search failed. Additionally I modify
->> grub-mkconfig to load correct module manually before issuing search to
->> decrease booting time if filesystem is different that our boot one.
->
-> Looks good to me. =A0Also, I think Yves suggestion is a good idea.
->
-In this case 'var' stands for a 'variable' which is sensible in this
-case since it's environment variable name.
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, Aug 16, 2009 at 03:20:19PM +0800, Bean wrote:
+> Hi,
+> 
+> This patch adds efi fb driver, with it, you can use graphic mode in EFI.
+> 
+> Add the following modules in grub.efi:
+> 
+> video efi_fb gfxterm font png jpeg
+> 
+> And use this in grub.cfg to enable graphics mode: (0x0 means use the
+> current screen size, you can also specific size like 1280x800)
+> 
+> loadfont /unifont.pf2
+> set gfxmode="0x0"
+> terminal_output.gfxterm
+> background_image /splash.png
+> 
+> The patch can be downloaded at:
+> 
+> http://github.com/bean123/grub/tree/master
 
+Hi Bean,
 
+This is very nice (as well as the OLPC one), but could you please send
+patches as attachments?  Referring to an URL doesn't make it easy for
+review/discussion.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Thanks!
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
