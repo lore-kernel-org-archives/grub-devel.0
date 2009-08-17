@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md1tq-0006Yc-9q
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:05:22 -0400
+	id 1Md20W-0000qR-8p
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:12:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md1tp-0006XV-10
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:05:21 -0400
+	id 1Md20T-0000pi-2A
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:12:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md1tk-0006RF-9S
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:05:20 -0400
-Received: from [199.232.76.173] (port=56072 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md1tk-0006R5-16
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:05:16 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55474 helo=aybabtu.com)
+	id 1Md20N-0000oJ-Bv
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:12:11 -0400
+Received: from [199.232.76.173] (port=35763 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md20N-0000oF-2C
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:12:07 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41612 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md1tj-0002qG-DK
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:05:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md20M-0004nZ-D3
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:12:06 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md1tU-0005Sr-7F
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:05:00 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md20K-0005Tg-V7
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:12:05 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md1tT-0007rd-KY
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:04:59 +0200
-Date: Mon, 17 Aug 2009 15:04:59 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md20K-0002a7-0G
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:12:04 +0200
+Date: Mon, 17 Aug 2009 15:12:04 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090817130459.GB32551@thorin>
-References: <d7ead6de0908120545ma1e2035if4248641efc6381e@mail.gmail.com>
-	<20090813204844.GL22130@thorin>
-	<d7ead6de0908131401w6d83f7ccyc35e5b803db98680@mail.gmail.com>
-	<d7ead6de0908161235l4603af13iddffb535df0f5a4c@mail.gmail.com>
+Message-ID: <20090817131203.GC32551@thorin>
+References: <5277f7fa0908132205p1c7b74d4v275e45819a221c2@mail.gmail.com>
+	<874osax2cs.fsf@xs4all.nl>
+	<5277f7fa0908140213h7ad3691ao847b782ef9b00970@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908161235l4603af13iddffb535df0f5a4c@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5277f7fa0908140213h7ad3691ao847b782ef9b00970@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFT] Re: Policy-based memory allocations (was Re: RFC: 1.97
-	roadmap)
+Subject: Re: we need a doc too
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 13:05:21 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 13:12:13 -0000
 
-On Sun, Aug 16, 2009 at 09:35:37PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Actually I don't understand why it was proposed to include it in 1.97
-> at all - it changes memory management, bugs in it are likely to be
-> critical and benefit is only smaller core. If it was up to me I would
-> just postpone it. But it's possible to put it in 1.97 if someone tests
-> it enough.
+On Fri, Aug 14, 2009 at 02:43:46PM +0530, J.Bakshi wrote:
+> On Fri, Aug 14, 2009 at 1:18 PM, Marco Gerards<mgerards@xs4all.nl> wrote:
+> > Hi,
+> >
+> > "J.Bakshi" <bakshi12@gmail.com> writes:
+> >
+> >> It is nice to see that grub 1.97 is on its way. Everyone is waiting
+> >> for this power pack. But we also need a good doc for it.
+> >> The wiki is out-dated.
+> >
+> > You are completely right.  Do you volunteer to write documentation?
+> >
+> I am interested to wtite doc for newbies. My previous doc on legacy
+> grub can be found at
+> http://jbakshi.50webs.com/Linux_tutorial/GRUB/GNU%20GRUB%20simplified.html
+> 
+> I am curious to write on gfxterm, theme, password protection , hidden
+> menu etc . To do this I need more and more info
 
-Well, I was expecting that this wouldn't have to change anything on how the
-"normal" heap works.  The heap we have now doesn't add low memory to its
-arena, so in theory it's possible for another mechanism which reuses the
-same functions to use a separate region that doesn't disrupt normal heap
-operation in any way.
-
-This solves the problem with bloat in startup.S, which is the reason I
-proposed lowmem heap as a feature for 1.97.
-
-But I agree that approaches that change internal heap structures shouldn't
-be pushed to 1.97.
+We need help with the manual.  There are no GRUB Legacy-specific sections
+anymore, but critical parts are missing.  Can you help with that?
 
 -- 
 Robert Millan
