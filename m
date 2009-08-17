@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Md2ZH-0000Rd-V8
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:12 -0400
+	id 1Md2Zr-0000j1-It
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Md2ZC-0000QL-93
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:06 -0400
+	id 1Md2Zo-0000gB-Nk
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Md2Z7-0000Of-2Z
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:05 -0400
-Received: from [199.232.76.173] (port=57528 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Z6-0000OU-7B
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:00 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45244 helo=aybabtu.com)
+	id 1Md2Zi-0000dj-H2
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:42 -0400
+Received: from [199.232.76.173] (port=37923 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Md2Zi-0000dZ-5M
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:38 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:48624 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2Z5-0002or-AN
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:47:59 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Md2Zh-0002tr-Iy
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 09:48:37 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md2Z3-0005dD-R7
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:47:58 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md2Zf-0005dH-OS
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:48:36 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Md2Z3-0000LR-4b
-	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:47:57 +0200
-Date: Mon, 17 Aug 2009 15:47:57 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Md2Zf-0000MW-0h
+	for grub-devel@gnu.org; Mon, 17 Aug 2009 15:48:35 +0200
+Date: Mon, 17 Aug 2009 15:48:34 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090817134757.GK32551@thorin>
-References: <ca0f59980908161246l6323fda0v66dcbf824c7cf367@mail.gmail.com>
-	<d7ead6de0908161249y107ab626s39de103291b9411d@mail.gmail.com>
+Message-ID: <20090817134834.GL32551@thorin>
+References: <806dafc20908161802y58934067jf2ebdffa753af403@mail.gmail.com>
+	<d7ead6de0908170309ra07e144x2a9e4fdf51c1e65b@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908161249y107ab626s39de103291b9411d@mail.gmail.com>
+In-Reply-To: <d7ead6de0908170309ra07e144x2a9e4fdf51c1e65b@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -50,19 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2009 13:48:06 -0000
+X-List-Received-Date: Mon, 17 Aug 2009 13:48:45 -0000
 
-On Sun, Aug 16, 2009 at 09:49:11PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Aug 16, 2009 at 9:46 PM, Bean<bean123ch@gmail.com> wrote:
-> > Hi,
+On Mon, Aug 17, 2009 at 12:09:03PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Mon, Aug 17, 2009 at 3:02 AM, Monty Montgomery<xiphmont@gmail.com> wrote:
+> > After applying the patch, "grub-probe -v -t fs /" and "grub-install
+> > /dev/sda" both succeed without incident on the 6TB XFS volume.
+> > However, upon reboot:
 > >
-> > This patch fixes a few size limits of xfs fs.
+> > GRUB loading.
+> > Welcome to GRUB!
 > >
-> For sector numbers I would recommend to use grub_disk_addr_t but
-> otherwise the patch looks good. Provided you write a Changelog and it
-> passes the test, I'm ok with you comitting it.
+> > Entering rescue mode....
+> > error: out of disk
+> > grub rescue>
+> >
+> Looks like biosdisk is unable to access post-2TiB. Can you try with
+> ata.mod? (by adding --disk-module=ata to grub-install line)
 
-Ack.
+biosdisk supports post-2TiB (I tested it).  But maybe his BIOS doesn't, of
+course...
 
 -- 
 Robert Millan
