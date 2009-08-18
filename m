@@ -1,51 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdTMy-00011M-VH
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:25:17 -0400
+	id 1MdUDZ-0004T4-3C
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 15:19:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdTMx-0000zj-1H
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:25:15 -0400
+	id 1MdUDW-0004Sn-Ps
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 15:19:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdTMs-0000yw-JN
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:25:14 -0400
-Received: from [199.232.76.173] (port=48496 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdTMs-0000yt-Gi
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:25:10 -0400
-Received: from rv-out-0708.google.com ([209.85.198.247]:3730)
+	id 1MdUDW-0004Sa-1d
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 15:19:34 -0400
+Received: from [199.232.76.173] (port=41055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdUDV-0004SX-So
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 15:19:33 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:57757)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MdTMs-0003J5-7c
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:25:10 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1494607rvb.6
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 11:25:08 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MdUDV-00039Y-Ey
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 15:19:33 -0400
+Received: by fg-out-1718.google.com with SMTP id l27so622415fgb.7
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 12:19:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=dGs+fWx8KgSz4OP9diNsMy3YyVK0QeWooA0BTi9GKmY=;
-	b=MCc6+zpWN6CSyzjaZP4WlH/d3lz0dtcjTZ33wPI8ZqwJEb2en5P1Bp3mC9lS325SY4
-	ba/ZaPVSpB6RbNSsG4ZgTqZBpZO6gPAe2oU36r5pj6hRHZW+Y58mFWxzvZ1NFRfzpU09
-	geWbTodNiyjfHjc6Wv4Hu9wy0RiAd8t8uurd0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=KuLRH7dT1OXPmz0rYHI20UOIak1mc8yXcENTh0MbuHzqS47ixCrtLSQoIpp30X3eBW
-	UzHkAXdTNyvnXH97UqE4rGj1q9vHysfhJBcrDljHS1doizQ3bOlmvDveuKTB+pIa/86o
-	9VNo7oXlSj68GCQdAHetQIdt6M7CSblKh033A=
+	bh=77g/qZyDrSajghFX6k4iIiPTG+Q6GJ0vnELuLfzkAI0=;
+	b=ZUaoq+pPE5ycPtmxjXaYnj6Ejqn0jWZIIy3y44z5NdUsaGKDGVpAu+soWsZ706APNK
+	BVDqloJF4D95t2L9ikIxswdZz7Bmmr3YHZaFn5zmIr4BXnmEq91jxfVp4ks1Y+LNKki3
+	p5VPoeNV3QR2myWkKUqMsPtyKA6WibU5Ljvro=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=YBNoXaIQdSJlESw9Z37q5BPJCzgP2CS4l6e+vObRK636rNniiBPOQbmqOEt8lCG1W2
+	7UoYp4Pg8LxZlzUB3PqiHwGtcE8+zlmiKvorzYWKNPNFUx6d84nsAACEXXRvu/1O+PQw
+	98aYXKKVMrRCesMCtUq61dp98WzUY7J7nPg10=
 MIME-Version: 1.0
-Received: by 10.140.188.15 with SMTP id l15mr1561668rvf.119.1250619908528; 
-	Tue, 18 Aug 2009 11:25:08 -0700 (PDT)
-In-Reply-To: <d7ead6de0908181102lb7eaeb8j72734ff41c529271@mail.gmail.com>
-References: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
-	<20090817134639.GJ32551@thorin>
-	<ca0f59980908180626y644dd5b9idc64e0f424fb11ba@mail.gmail.com>
-	<d7ead6de0908181102lb7eaeb8j72734ff41c529271@mail.gmail.com>
-Date: Wed, 19 Aug 2009 02:25:08 +0800
-Message-ID: <ca0f59980908181125v33d1fd0kc2bd920c8631be1d@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.164.6 with SMTP id m6mr291408fge.42.1250623172209; Tue, 18 
+	Aug 2009 12:19:32 -0700 (PDT)
+In-Reply-To: <49FF1BBE.4090001@googlemail.com>
+References: <49FB60BE.7090806@googlemail.com> <1241411539.26483.42.camel@mj>
+	<49FF1BBE.4090001@googlemail.com>
+Date: Tue, 18 Aug 2009 21:19:31 +0200
+X-Google-Sender-Auth: c72833cadcd49ee4
+Message-ID: <a5d587fb0908181219gf68477ese827bc4b06590500@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] FB driver for EFI
+Subject: Re: [PATCH] prevent duplicated entries due to symlinks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,35 +59,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 18:25:15 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 19:19:35 -0000
 
-On Wed, Aug 19, 2009 at 2:02 AM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> +grub_uint32_t uga_fb;
-> +grub_uint32_t uga_pitch;
-> +
-> Why are these variables global? They should be either static or
-> properly prefixed.
-
-Hi,
-
-Yeah, I have noticed this just after pushing to repo, so I add the
-static prefix in the ofw efi commit.
+2009/5/4 Andreas <futur.andy@googlemail.com>:
 
 >
-> Have you tried linux_video_setup as present in i386/linux.c in
-> i386/efi/linux.c ? It would be nice if we could share more code
-> between these 2 files. If it works and you judge that =A0i386/linux.c
-> and i386/efi/linux.c are similar enough you can merge them using
-> ifdef's when needed
+> You have a symlink named /boot/vmlinuz which points at the current kernel
+> version. Now you could of course find out which kernel version it's pointing
+> at but that version could change anytime. /boot/vmlinu[zx] and /vmlinu[zx
 
-It should be ok to merge i386/efi/linux.c with i386/linux.c now that
-the fb detection code is separated.
+Both are typically present on x86 and x86_64 systems running oprofile
+due to oprofile limitations.
 
---=20
-Bean
+While you can technically store the uncompressed kernel anywhere
+storing it together with the bootable kernel (and its config, symbol
+list, ...) is suggested in oprofile documentation and it is place no
+worse than any other.
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Thanks
+
+Michal
 
 
