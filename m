@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdT3b-00058x-Sg
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:05:15 -0400
+	id 1MdT8B-0006eM-BA
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:09:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdT3a-00058r-90
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:05:14 -0400
+	id 1MdT89-0006dU-Ed
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:09:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdT3V-00058Z-Q3
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:05:13 -0400
-Received: from [199.232.76.173] (port=59905 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT3V-00058W-JO
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:05:09 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:36961 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
-	id 1MdT3P-0000HA-ML; Tue, 18 Aug 2009 14:05:03 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MdT3J-000185-MW; Tue, 18 Aug 2009 20:04:57 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MdSwR-0002L6-P9; Tue, 18 Aug 2009 19:57:51 +0200
-Date: Tue, 18 Aug 2009 19:57:51 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090818175751.GA8971@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Pavel Roskin <proski@gnu.org>
-Subject: pc.mod -> part_msdos.mod (etc)
+	id 1MdT84-0006aZ-Tw
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:09:57 -0400
+Received: from [199.232.76.173] (port=38177 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT84-0006aQ-Ij
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:09:52 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:60916)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MdT83-00015q-Qr
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:09:52 -0400
+Received: from [85.180.1.212] (e180001212.adsl.alicedsl.de [85.180.1.212])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MKuxg-1MdT82401y-000QmR; Tue, 18 Aug 2009 20:09:51 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1250618299.3810.17.camel@mj>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<1244579094.3477.18.camel@fz.local>
+	<20090611210904.xhw8ky4io0sck8cw-cebfxv@webmail.spamcop.net>
+	<1250232280.3572.0.camel@fz.local>  <1250618299.3810.17.camel@mj>
+Content-Type: text/plain
+Date: Tue, 18 Aug 2009 20:09:50 +0200
+Message-Id: <1250618990.3601.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.90 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19BGjBfknO6JC3wkbV0rJesqi7kcm1d0813stO
+	wJF/VYTBj2L8kiEXX6DT7rjkqhI6S0uGbkDtAHSbbzydHdJDAY
+	1dO9YQxHlzDbaoQLtwEBQ==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,22 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 18:05:14 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 18:09:57 -0000
 
+Am Dienstag, den 18.08.2009, 13:58 -0400 schrieb Pavel Roskin:
+> On Fri, 2009-08-14 at 08:44 +0200, Felix Zielcke wrote:
+> > Am Donnerstag, den 11.06.2009, 21:09 -0400 schrieb Pavel Roskin:
+> > > Quoting Felix Zielcke <fzielcke@z-51.de>:
+> > > 
+> > > >> So you would prefer something like the attached patch?
+> > > >> Though then we'll need to tell people to explicit enable gfxterm.
+> > > >
+> > > > Pavel? Seems like you missed my mail.
+> > > 
+> > > No, it's still in my INBOX.  The patch looks reasonable, but I didn't  
+> > > have a chance to test it yet.
+> > > 
+> > 
+> > So what do we do know with this?
+> > If we're going to make gfxterm not the default then I think it would be
+> > good to have this changed before 1.97 is released.
+> 
+> You are right.
+> 
+> I have applied your patch, as there were no objections.  Sorry that it
+> took so long.
+> 
 
-Hi,
+No problem. Thanks for directly commiting it.
+Now I only need to talk with Robert how we deal with this change in
+Debian now, so we don't get many complaints :)
 
-As was discussed in http://www.mail-archive.com/grub-devel@gnu.org/msg06210.html
-I intend to prefix all partmap modules with "part_" and rename "pc" to
-"part_msdos".
-
-If anyone has an objection, please say it now.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
