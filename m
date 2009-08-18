@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdT8S-0006hk-17
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:10:16 -0400
+	id 1MdT9R-00074r-7y
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdT8Q-0006hZ-Gz
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:10:14 -0400
+	id 1MdT9P-000740-Dt
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdT8M-0006gz-Nw
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:10:14 -0400
-Received: from [199.232.76.173] (port=38178 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT8M-0006gw-IQ
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:10:10 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:19536)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MdT8M-00018S-3I
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:10:10 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 18 Aug 2009 14:10:09 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id A7B7D34C6A;
-	Tue, 18 Aug 2009 14:24:39 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MdT9L-00072N-P5
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:15 -0400
+Received: from [199.232.76.173] (port=38197 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT9L-00072G-Fq
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:11 -0400
+Received: from mail-fx0-f219.google.com ([209.85.220.219]:36379)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MdT9L-0001Iq-1K
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:11 -0400
+Received: by fxm19 with SMTP id 19so3181732fxm.2
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 11:11:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=KWoFkWflnhVVptd/xqsHYht77wYa3oG7DoxW73X/O+M=;
+	b=ip7j7owl+RCEHHyjx3TBI6cLYIT3yuyIF6Eebjvb+rY/UWLVl0JMn/enQIVDbeJMUD
+	pNI5ilw43wPPIoG0XuZv0UnZPrl4fUTcUQdIIgVhVR41nrrmek9AJG+CLhUa89r5XNFB
+	u7n1QHuZ5Hfsb+FXISE6v9fxfFJPuBRJkqrn4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=Nc3wOK2/0kuC0fi6zwVwZldtbtZ/zElw5RGqThxwezZ1GdGyt3gj0VZqcfdM2QMhb+
+	T8LlsCFZf6DBlyqcxqOCRjVxykUIc0bL5UReVxRoVnvJVjqM4kAFrpCK3iMnSTBcRpOG
+	WZGPA4KKUNlx4gbbQ0MtYHAAQNaDZuDpmPo8k=
+MIME-Version: 1.0
+Received: by 10.204.148.76 with SMTP id o12mr3996462bkv.147.1250619070081; 
+	Tue, 18 Aug 2009 11:11:10 -0700 (PDT)
+In-Reply-To: <20090818175751.GA8971@thorin>
+References: <20090818175751.GA8971@thorin>
+Date: Tue, 18 Aug 2009 20:11:10 +0200
+Message-ID: <d7ead6de0908181111x4101994bl8b07f65cf8857e4a@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090519171546.w87rp6ly0wcw480k-cebfxv@webmail.spamcop.net>
-References: <20090517053338.32177.43678.stgit@ct.roinet.com>
-	<d7ead6de0905170313n52cc457cr47897be47db68b19@mail.gmail.com>
-	<20090519171546.w87rp6ly0wcw480k-cebfxv@webmail.spamcop.net>
-Content-Type: text/plain
-Date: Tue, 18 Aug 2009 14:10:05 -0400
-Message-Id: <1250619005.3810.25.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] Use common linker script for all i386-pc systems
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: pc.mod -> part_msdos.mod (etc)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,33 +55,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 18:10:14 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 18:11:15 -0000
 
-On Tue, 2009-05-19 at 17:15 -0400, Pavel Roskin wrote:
+On Tue, Aug 18, 2009 at 7:57 PM, Robert Millan<rmh@aybabtu.com> wrote:
+>
+> Hi,
+>
+> As was discussed in http://www.mail-archive.com/grub-devel@gnu.org/msg062=
+10.html
+> I intend to prefix all partmap modules with "part_" and rename "pc" to
+> "part_msdos".
+>
+> If anyone has an objection, please say it now.
+size paranoia: does it increase core size? By how much?
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-> I appreciate a lot of work you put into the Apple CC support, but your  
-> patch complicates the code a lot.  All features have a maintenance  
-> cost.  Somebody will need to fix your code when it breaks.   
-> Considering that it can only be tested on Darwin, I'm afraid it will  
-> be vulnerable to bitrot.
-> 
-> My patch simplifies things and allows further simplifications, some of  
-> which could be beneficial to your effort.
-> 
-> Perhaps it would be better if you split uncontroversial or simple  
-> parts of your patch and submit them.  Also, maybe it would be better  
-> to limit Apple support to the EFI platforms?  That would make your  
-> patch less intrusive.
 
-The original of this message can be found here:
-http://lists.gnu.org/archive/html/grub-devel/2009-05/msg00238.html
 
-There was no reply to that message.  It means that the Apple support was
-committed despite my objections.  I wasn't the maintainer at the time,
-but neither was Vladimir.  We should not do it again.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
--- 
-Regards,
-Pavel Roskin
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
