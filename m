@@ -1,40 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdT0V-0003um-52
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:03 -0400
+	id 1MdT1B-0004C9-Gi
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdT0T-0003uO-LQ
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:01 -0400
+	id 1MdT19-0004BX-KU
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdT0O-0003tn-JB
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:01 -0400
-Received: from [199.232.76.173] (port=39396 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT0O-0003tO-31
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:01:56 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:11889)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MdT0N-00089Y-5x
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:01:55 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 18 Aug 2009 14:01:54 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 7206034C6A
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 14:16:25 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1MdT14-00049d-LF
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:43 -0400
+Received: from [199.232.76.173] (port=39425 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT14-00049X-Fv
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:38 -0400
+Received: from mail-bw0-f218.google.com ([209.85.218.218]:46927)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MdT13-0008Im-Lq
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:02:37 -0400
+Received: by bwz18 with SMTP id 18so3017006bwz.31
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 11:02:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=7Jys21KRw5Z5tMkULJmHOjZlQbaYdlu6LhNraYF1fhQ=;
+	b=dplqbXFdGF33KTC/oHx7vO7NZM7wwSNL5yHYo77NCSy+qLRu8jWny7caGagKXHc1Ka
+	7Ls36n8vlKTppCzh8yodU1gXQVju6cTaNRxJodxFLrqGfFXF/A3L2sFAavU0FeLXTqJr
+	/9eqzY4vy1gdSVq39m7eWu9tL8thl0MDbAyCE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=iHl2D/Vr02nCP5FmpkGxh7lhRWDDbasv93PokLM0vMTjPYmUxkI8ZZqqORUEh2UcG0
+	tKP99gFUK/i9qIhfnf4mjvFyotZP2qQeSCXvfDh10CtB0uBznzCm+ka03JPHeP/z92YP
+	TLdCn6UMOBouQ7Gd0QJumr3BmidJBAHB616tU=
+MIME-Version: 1.0
+Received: by 10.204.30.195 with SMTP id v3mr4002296bkc.46.1250618555336; Tue, 
+	18 Aug 2009 11:02:35 -0700 (PDT)
+In-Reply-To: <ca0f59980908180626y644dd5b9idc64e0f424fb11ba@mail.gmail.com>
+References: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
+	<20090817134639.GJ32551@thorin>
+	<ca0f59980908180626y644dd5b9idc64e0f424fb11ba@mail.gmail.com>
+Date: Tue, 18 Aug 2009 20:02:35 +0200
+Message-ID: <d7ead6de0908181102lb7eaeb8j72734ff41c529271@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4A0601A9.6010706@googlemail.com>
-References: <49FB60BE.7090806@googlemail.com> <1241411539.26483.42.camel@mj>
-	<49FF1BBE.4090001@googlemail.com> <1241471594.9047.28.camel@mj>
-	<4A00AB64.3040904@googlemail.com>  <4A0601A9.6010706@googlemail.com>
-Content-Type: text/plain
-Date: Tue, 18 Aug 2009 14:01:51 -0400
-Message-Id: <1250618511.3810.18.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] prevent duplicated entries due to symlinks
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] FB driver for EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,16 +57,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 18:02:01 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 18:02:44 -0000
 
-On Sun, 2009-05-10 at 00:20 +0200, Andreas wrote:
-> ping?
-> any problems still?
++grub_uint32_t uga_fb;
++grub_uint32_t uga_pitch;
++
+Why are these variables global? They should be either static or
+properly prefixed.
 
-I don't think anyone is really interested in that change.
+Have you tried linux_video_setup as present in i386/linux.c in
+i386/efi/linux.c ? It would be nice if we could share more code
+between these 2 files. If it works and you judge that  i386/linux.c
+and i386/efi/linux.c are similar enough you can merge them using
+ifdef's when needed
 
 -- 
-Regards,
-Pavel Roskin
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
