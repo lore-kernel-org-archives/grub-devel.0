@@ -1,48 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdT9R-00074r-7y
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:17 -0400
+	id 1MdT9u-0007K7-Cm
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdT9P-000740-Dt
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:15 -0400
+	id 1MdT9s-0007J7-Kt
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdT9L-00072N-P5
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:15 -0400
-Received: from [199.232.76.173] (port=38197 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT9L-00072G-Fq
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:11 -0400
-Received: from mail-fx0-f219.google.com ([209.85.220.219]:36379)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdT9L-0001Iq-1K
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:11 -0400
-Received: by fxm19 with SMTP id 19so3181732fxm.2
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 11:11:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=KWoFkWflnhVVptd/xqsHYht77wYa3oG7DoxW73X/O+M=;
-	b=ip7j7owl+RCEHHyjx3TBI6cLYIT3yuyIF6Eebjvb+rY/UWLVl0JMn/enQIVDbeJMUD
-	pNI5ilw43wPPIoG0XuZv0UnZPrl4fUTcUQdIIgVhVR41nrrmek9AJG+CLhUa89r5XNFB
-	u7n1QHuZ5Hfsb+FXISE6v9fxfFJPuBRJkqrn4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Nc3wOK2/0kuC0fi6zwVwZldtbtZ/zElw5RGqThxwezZ1GdGyt3gj0VZqcfdM2QMhb+
-	T8LlsCFZf6DBlyqcxqOCRjVxykUIc0bL5UReVxRoVnvJVjqM4kAFrpCK3iMnSTBcRpOG
-	WZGPA4KKUNlx4gbbQ0MtYHAAQNaDZuDpmPo8k=
-MIME-Version: 1.0
-Received: by 10.204.148.76 with SMTP id o12mr3996462bkv.147.1250619070081; 
-	Tue, 18 Aug 2009 11:11:10 -0700 (PDT)
-In-Reply-To: <20090818175751.GA8971@thorin>
-References: <20090818175751.GA8971@thorin>
-Date: Tue, 18 Aug 2009 20:11:10 +0200
-Message-ID: <d7ead6de0908181111x4101994bl8b07f65cf8857e4a@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MdT9n-0007GO-PO
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:44 -0400
+Received: from [199.232.76.173] (port=38211 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdT9n-0007GF-J1
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:39 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:37618)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MdT9n-0001OO-4S
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 14:11:39 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 18 Aug 2009 14:11:38 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 9060434C6A
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 14:26:08 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: pc.mod -> part_msdos.mod (etc)
+In-Reply-To: <d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local> <1250617493.3810.15.camel@mj>
+	<d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+Content-Type: text/plain
+Date: Tue, 18 Aug 2009 14:11:35 -0400
+Message-Id: <1250619095.3810.26.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,42 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 18:11:15 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 18:11:44 -0000
 
-On Tue, Aug 18, 2009 at 7:57 PM, Robert Millan<rmh@aybabtu.com> wrote:
->
-> Hi,
->
-> As was discussed in http://www.mail-archive.com/grub-devel@gnu.org/msg062=
-10.html
-> I intend to prefix all partmap modules with "part_" and rename "pc" to
-> "part_msdos".
->
-> If anyone has an objection, please say it now.
-size paranoia: does it increase core size? By how much?
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Tue, 2009-08-18 at 19:53 +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > I'm sorry, I'm very busy these days.  I don't know what message you are
+> > talking about, but I still have a lot of mail to read.
+> >
+> > I don't insist on changing the default, as long as GRUB behaves
+> > correctly.  I have verified that setting GRUB_TERMINAL_OUTPUT=console
+> > in /usr/local/etc/default/grub would disable gfxterm, and that should be
+> > OK.
+> Why not to change default to use console? I understand that distros
+> may want background image or other beatiful stuff but IMO mainstream
+> should remain simple and reliable and in this case using gfxterm at
+> least on some console is less reliable than old and proven console
+> approach. I'm ok with providing an option to choose gfxterm but I
+> don't see why it would be default in mainstream
 
+Done.  Sorry, I posted my reply before I found the message Felix was
+referring to.
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Regards,
+Pavel Roskin
 
 
