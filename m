@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdRPE-0004bw-HE
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 12:19:28 -0400
+	id 1MdSkA-0000bL-Co
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2009 13:45:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdRPC-0004br-Av
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 12:19:26 -0400
+	id 1MdSk8-0000aY-Fr
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 13:45:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdRP6-0004b7-LI
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 12:19:25 -0400
-Received: from [199.232.76.173] (port=48832 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdRP6-0004b4-GQ
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 12:19:20 -0400
-Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:38588)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <thomas@duboucher.eu>) id 1MdRP6-0005Hi-3d
-	for grub-devel@gnu.org; Tue, 18 Aug 2009 12:19:20 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id 64F5B2C6A72
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 18:19:15 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
-Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
-	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id SN6CQIuSgBDR for <grub-devel@gnu.org>;
-	Tue, 18 Aug 2009 18:18:32 +0200 (CEST)
-Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id 452882C6A60
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 18:18:31 +0200 (CEST)
-Message-ID: <4A8AD457.50702@duboucher.eu>
-Date: Tue, 18 Aug 2009 18:18:31 +0200
-From: Duboucher Thomas <thomas@duboucher.eu>
-User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
-MIME-Version: 1.0
+	id 1MdSk0-0000Wp-Jk
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 13:45:05 -0400
+Received: from [199.232.76.173] (port=41841 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdSk0-0000Wf-Ap
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 13:45:00 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:47982)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MdSjz-0004Q9-Mg
+	for grub-devel@gnu.org; Tue, 18 Aug 2009 13:44:59 -0400
+Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
+	by c60.cesmail.net with ESMTP; 18 Aug 2009 13:44:57 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 1236D34C88
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2009 13:59:27 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200908171751.57668.michael@gorven.za.net>	<4A89902B.10406@duboucher.eu>
-	<200908180914.53591.michael@gorven.za.net>
-In-Reply-To: <200908180914.53591.michael@gorven.za.net>
-X-Enigmail-Version: 0.95.7
-OpenPGP: id=A79F86A8
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Crypto Review
+In-Reply-To: <1248260661.3517.7.camel@fz.local>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local>
+Content-Type: text/plain
+Date: Tue, 18 Aug 2009 13:44:53 -0400
+Message-Id: <1250617493.3810.15.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,31 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2009 16:19:27 -0000
+X-List-Received-Date: Tue, 18 Aug 2009 17:45:09 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Wed, 2009-07-22 at 13:04 +0200, Felix Zielcke wrote:
+> Am Donnerstag, den 11.06.2009, 18:09 +0200 schrieb Vladimir 'phcoder'
+> Serbinenko:
+> > The correct solution would be to check the presence of graphical
+> > backend and base the default on it. Or even better is to make the
+> > default depend on platform. It would solve the situations in which
+> > video backend is available but known to cause problems
+> 
+> Pavel already wanted that gfxterm isn't anymore the default but didn't
+> replied yet to my other mail about it.
 
-Michael Gorven a =E9crit :
-> On Monday 17 August 2009 19:15:23 Duboucher Thomas wrote:
->> I have a stupid question .... what's the difference between the tip in
->> your Mercurial repository[1] and the head in your Bazaar repository[2]=
-?
->=20
-> The Mercurial repo is deprecated. I'll actually remove it.
->=20
+I'm sorry, I'm very busy these days.  I don't know what message you are
+talking about, but I still have a lot of mail to read.
 
-	Actually, I wanted to know if the code in the mercurial repository was
-the same as the one in the Bazaar repository. The reason is I made
-previously a patch from hg and I do not have what I need to diff the two
-repositories. :|
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (MingW32)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+I don't insist on changing the default, as long as GRUB behaves
+correctly.  I have verified that setting GRUB_TERMINAL_OUTPUT=console
+in /usr/local/etc/default/grub would disable gfxterm, and that should be
+OK.
 
-iEYEARECAAYFAkqK1FcACgkQBV7eXqefhqhDOgCaAqyFSVBTMD8liIKRGCLnAhY4
-NCkAnRTMWeD6641569P5zHldyEaiCV+2
-=3DKSKH
------END PGP SIGNATURE-----
+The only problem I see right now is that it's not documented in the
+textinfo documentation, so that users won't be able to figure it out
+without reading the code.
+
+-- 
+Regards,
+Pavel Roskin
 
 
