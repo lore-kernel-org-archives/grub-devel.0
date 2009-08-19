@@ -1,48 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdkV5-0002EP-0p
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 08:42:47 -0400
+	id 1Mdl9r-0001d0-IQ
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 09:24:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdkV2-0002AI-Eb
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 08:42:44 -0400
+	id 1Mdl9p-0001ct-Jw
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 09:24:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdkUx-00024B-4j
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 08:42:43 -0400
-Received: from [199.232.76.173] (port=49760 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdkUw-000248-Vj
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 08:42:39 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:45239)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdkUw-0004bz-Bq
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 08:42:38 -0400
-Received: by bwz22 with SMTP id 22so3955325bwz.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 05:42:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Bi8gJil4UshHnOziNKAvhC4NyQN0NakpUxI/O/WPXLw=;
-	b=VQqlsZS+oVI++IQHy225uMYpkYtPeosTYoOTYt/N3AQfrGQMo8HP/V9hCj1bK0EVFs
-	FgBUt6sC9jRx3BhUNL2IYctd1CqKzIiQLNTacSzYeWA7T3w2g4AIzEv+nrFVeYiqL+vw
-	W7c8FuNgqwmCXxct4xhj8l10SrwdNxqVu/Hzc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=nGla30bhZkxSszeddUTaHx5wnnFG5JIlp1UGHP2QwxoXbpcbydRGAa9QT7F+OqlD9B
-	d3D+b0YoUVC5x3iUxSGuoYS15bfE4YjEP08DoP8LySBha4hVlMVJbovdPGtE+OPD1RAy
-	SdoNFgSNTVIwu+rQBQllebi93j/pFh0UHDF40=
-MIME-Version: 1.0
-Received: by 10.204.3.10 with SMTP id 10mr4852465bkl.196.1250685757430; Wed, 
-	19 Aug 2009 05:42:37 -0700 (PDT)
-In-Reply-To: <200908191425.29202.michael@gorven.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<d7ead6de0908190451j6ea310eaj5ae0e6641b786921@mail.gmail.com>
-	<200908191425.29202.michael@gorven.za.net>
-Date: Wed, 19 Aug 2009 14:42:37 +0200
-Message-ID: <d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1Mdl9o-0001cZ-Ij
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 09:24:52 -0400
+Received: from [199.232.76.173] (port=50850 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdl9o-0001cW-Dy
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 09:24:52 -0400
+Received: from mammon.mene.za.net ([78.46.253.195]:54288 helo=mail.mene.za.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1Mdl9n-0003qI-JP
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 09:24:52 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id A89E97E41C
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 15:24:49 +0200 (SAST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=lxoR/bwaEpPqC
+	C/eie8LwK6chOw=; b=j7Q8r63dLVyiWdJ1fTIaqTIULS0Exd8p0kRRE3p2pqWsy
+	km22zjCChjupAezSEFNoZBxqznBQBC0OfRZwzogsy5fcYTVfArStdSZ3xt3cjYxb
+	Gibs9ZKh4tQ5zrCUZojf6nabX5zmFb/zhYZHcUUmrFVrnv2gM3hNPRX/j+MsW4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=JdfV+Sq
+	dVcqWGxCjgh9FGgzVc6xnam8x3cwqcjVmEcEn0wxHUxKcn/fDbF+OtH0lef5ctph
+	fc5YzlE1YAUc/OGT1oaGKJmZtCZ3FdkXRoXvxzylkmVSjIR3524exe7XpDKevzfn
+	uhCgkhUgX3j6hevWnxWK87OMBShoytvg91lM=
+Received: from molech (dsl-241-125-225.telkomadsl.co.za [41.241.125.225])
+	by mail.mene.za.net (Postfix) with ESMTPSA id 9528F7E270
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 15:24:48 +0200 (SAST)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Wed, 19 Aug 2009 15:24:34 +0200
+User-Agent: KMail/1.9.10
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908191425.29202.michael@gorven.za.net>
+	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
+In-Reply-To: <d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart2177150.IQDeJlQu0Q";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
+Message-Id: <200908191524.42432.michael@gorven.za.net>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -57,130 +60,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 12:42:44 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 13:24:53 -0000
 
-On Wed, Aug 19, 2009 at 2:25 PM, Michael Gorven<michael@gorven.za.net> wrote:
-> On Wednesday 19 August 2009 13:51:34 Vladimir 'phcoder' Serbinenko wrote:
->> 1) Making use of TPM you become dependent on good will of TPM
->> manufacturer. You can never know if or when the TPM manufacturer or
->> someone connected with them will ask you to use remote attestation to
->> prove them that you use only the software they signed and that they
->> effectively control your computer.
->
-> How are you dependent? If they ask you to use remote attestation then just say
-> no -- what would you gain? You're probably not using any of their software
-> anyway. They can't stop your system from working.
-Even if they can't stop from working at all they can make it
-effectively useless by e.g. not allowing you to see online videos, buy
-online or even just send an e-mail (saying it's "spam control") if you
-aren't TPM-checked
->
->> 2) The similar features can be implemented without resorting to TPM by
->> using coreboot and make every stage verify the signature of every next
->> stage.
->
-> Trust has to start somewhere, and the more difficult it is to compromise that
-> the better.
->
-flash rom with cut write wire is impossible to compromise without
-physical access.
->> 3) TPM manufacturers claim to achieve the goals like being
->> tamperproof. This is simply not possible. Everything is tamperable.
->> It's just the question of effort.
->
-> Correct, but making hardware the root of trust is more secure than a flashable
-> BIOS or the harddrive contents.
->
-Cut write wire?
->> Even without such equipment it's just a
->> question of time before a fatal flow in TPM is discovered and
->> published. After that point TPM wouldn't be very different from WEP.
->
-> Yes, but we used WEP because it was the best available security at the time.
-> And then we moved on to WPA. You can't argue that one shouldn't use something
-> because it will surely have flaws because otherwise we wouldn't use anything
-> at all.
-But TPM isn't the "best available security" now.
->
->> > 2) Extend the PCR register (TPM_SHA1CompleteExtend command) with the
->> > SHA-1 digest.
->>
->> Why would we need a chip to check if SHA-1 matches if we can use
->> signatures?
->
-> Because the BIOS or bootloader can be replaced to remove the check.
->
-And you can mess with PCI to fool TPM.
->> > 3) Read the PCR (TPM_PCRRead command) and compare it to a recorded value
->> > of a previous (safe) boot. We assume that the previous link of the chain
->> > of trust (BIOS?) has already checked that GRUB hasn't been tampered
->> > before starting it.
->>
->> You propose to check that our checksum in PCR is ok but you already
->> assume GRUB wasn't tampered. If you assume grub wasn't tampered no
->> need to checksum. If you don't it's useless to checksum.
->
-> That isn't assumed -- the BIOS checks that GRUB isn't tampered with before
-> moving control to it.
->
+--nextPart2177150.IQDeJlQu0Q
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Coreboot can make this too. And firmware doesn't need TPM to do such checks.
+On Wednesday 19 August 2009 14:42:37 Vladimir 'phcoder' Serbinenko wrote:
+> Even if they can't stop from working at all they can make it
+> effectively useless by e.g. not allowing you to see online videos, buy
+> online or even just send an e-mail (saying it's "spam control") if you
+> aren't TPM-checked
 
->> > A full support of TPM means that GRUB should also be able to ask to a
->> > remote authority if the content of the PCR is still ok...
->>
->> Why do I as user need someone else to check my computer?
->
-> Because you don't always own or completely control the computer.
->
+That falls under the supporting-possibly-harmful-technology argument. It's =
+not=20
+very different from saying "you must use Silverlight to view videos" and=20
+whatnot. If you don't want to follow their requirements, then don't.
 
-Then someone is already holding you hostage. We won't help them to
-restrict your freedom further.
+> >> 2) The similar features can be implemented without resorting to TPM by
+> >> using coreboot and make every stage verify the signature of every next
+> >> stage.
+> >
+> > Trust has to start somewhere, and the more difficult it is to compromise
+> > that the better.
+>
+> flash rom with cut write wire is impossible to compromise without
+> physical access.
 
->> > Now, the question whether one shouldn't support a technology because it
->> > may lead to evil usage is something that should be solved inside the
->> > GRUB team (and I believe that the GRUB team has already solved this
->> > question out).
->>
->> It's not like just "can lead". Remote attestation is a part of TPM
->> spec. It's like saying nuclear bombs aren't a problem just because
->> "they can explode".
->
-> It is, but that doesn't mean it has to be implemented.
->
-> I see TPM as a very useful security measure, and support in GRUB can help make
-> *nix systems much more secure.
-How? Respond to questions I asked (the 4 crypto questions). During
-your whole discussion you assumed that attacker already has root
-access and argued how to prevent him from changing the kernel. But
-what's the use if he already has root access (or in other words
-already has the security on the knees and can do whatever he wants).
->
-> The only valid argument I see against TPM is the
-> supporting-possibly-harmful-technology one. But then we shouldn't use crypto
-> at all because it can be used for DRM...
-It's not just "possibly harmful", it's "designed with harm in the mind".
->
-> Michael
->
-> --
-> http://michael.gorven.za.net
-> PGP Key ID 1E016BE8
-> S/MIME Key ID AAF09E0E
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Valid solution, but does it protect the contents of the flash ROM? (i.e. ca=
+n=20
+you read the contents?) A minor point is that it does mean you can't upgrad=
+e=20
+your BIOS anymore. It also gets tricky if you're wanting to securely store =
+a=20
+hardrive decryption key though.
 
+> >> > 3) Read the PCR (TPM_PCRRead command) and compare it to a recorded
+> >> > value of a previous (safe) boot. We assume that the previous link of
+> >> > the chain of trust (BIOS?) has already checked that GRUB hasn't been
+> >> > tampered before starting it.
+> >>
+> >> You propose to check that our checksum in PCR is ok but you already
+> >> assume GRUB wasn't tampered. If you assume grub wasn't tampered no
+> >> need to checksum. If you don't it's useless to checksum.
+> >
+> > That isn't assumed -- the BIOS checks that GRUB isn't tampered with
+> > before moving control to it.
+>
+> Coreboot can make this too. And firmware doesn't need TPM to do such
+> checks.
 
+Yes, except coreboot isn't widely supported.
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+> >> > A full support of TPM means that GRUB should also be able to ask to a
+> >> > remote authority if the content of the PCR is still ok...
+> >>
+> >> Why do I as user need someone else to check my computer?
+> >
+> > Because you don't always own or completely control the computer.
+>
+> Then someone is already holding you hostage. We won't help them to
+> restrict your freedom further.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+Or you're the person who owns and wants to secure the computer. Maybe you w=
+ant=20
+to co-locate your server and make sure the technicians at the DC can't=20
+compromise it, or you're guarding against data loss if your laptop gets=20
+stolen without having to enter decryption passwords on boot, or a whole lot=
+=20
+of other situation where *you* are putting *your* computer in an untrusted=
+=20
+environment.
+
+> How? Respond to questions I asked (the 4 crypto questions). During
+> your whole discussion you assumed that attacker already has root
+> access and argued how to prevent him from changing the kernel. But
+> what's the use if he already has root access (or in other words
+> already has the security on the knees and can do whatever he wants).
+
+> 1) "Which attacks is it supposed to deflect?"
+
+My main use case is unattended booting with an encrypted harddrive, and=20
+protecting against physical access or theft.
+
+> 2) "Does it deflect those attacks?"
+
+It seriously raises the bar to such attacks, since the attacker would need =
+to=20
+pry the decryption key out of the hardware.
+
+> 3) "How much does the security costs?" (in money, ressources and
+> inconvinience)
+
+The cost of a TPM chip and some setup time.
+
+> 4) "Which other holes does it open?"=20
+
+Obviously the TPM could have flaws which cause it to divulge the decryption=
+=20
+key. I don't see it lessening the security of the system though.
+
+> > The only valid argument I see against TPM is the
+> > supporting-possibly-harmful-technology one. But then we shouldn't use
+> > crypto at all because it can be used for DRM...
+>
+> It's not just "possibly harmful", it's "designed with harm in the mind".
+
+Disagree.
+
+Michael
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 1E016BE8
+S/MIME Key ID AAF09E0E
+
+--nextPart2177150.IQDeJlQu0Q
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUASov9GoOxIz1l+OmhAQqtqQ/+Oc8B6gsNw7Ze/T5QVsfH7Ha0Kfml5KBa
+FxIvmPi2C05g8b6xdr5fMNYn6NoAOYWY+77Zvg4QkaGZ2MQh54l1R88uvPljjRlH
+aX6kTxEBBvBZ7e5xr3AMCx5BYwt6fTWKJdLobIMaaqkhHawgDr9cP5aviMLvjHXB
+kjrY2uQiKkd4hi2Gw3Bd3vzQzCQrnV1EDzpBwM2CZINq0HK/a0dL9nKNra0Of3gI
+wuu4dR18qAylczTYpwePZZxE6da4UEAvXSyuMSEbWa1zs1heoqyMcpfl5iTk45Nw
+u3PsYfFpsIP+Miey2LKgPhVp4j0q0OsYOOveRBhSsrdz2kangrhE4fsVBSoK0f8O
+GB5v4SvrkNRsMhCjnbxqijPYRforWw/dcbTsIlcWf4k+S9zbTKgh3f2eioWP7ak8
+jNTcr1xTMK8aGOzL1vOdHItsWIQtc6W5OzO0w2E33BjpJ08GBiL735WUix1L1kQA
+dQZ9NcsNDi+kytt2qEDYtzdlH8KIYvQkZ2cLAKhUIaASwArZBQzcLikUmzx0fmzp
+/ACgrg+eMeR3RXyUPMwBfIwAy5HRs43TeWdKbsiXX9EV5GW2tCwbug5Kpm3hig34
+EfSg8rJj2+2ZWrBIUiC1xnLmAXyNf/aRCt2B5iqqHst8FqKM7GKcAIbnzrg7w3Yq
+Pf2EBhWpWcs=
+=qR42
+-----END PGP SIGNATURE-----
+
+--nextPart2177150.IQDeJlQu0Q--
 
 
