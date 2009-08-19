@@ -1,49 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdiAg-0005R0-Iz
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 06:13:34 -0400
+	id 1MdiVJ-0003zE-Mj
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdiAd-0005Og-Ku
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:13:31 -0400
+	id 1MdiVI-0003x5-2j
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdiAY-0005Mx-N2
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:13:31 -0400
-Received: from [199.232.76.173] (port=47423 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdiAY-0005Mq-DB
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:13:26 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:52939)
+	id 1MdiVC-0003p6-Q2
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:51 -0400
+Received: from [199.232.76.173] (port=50302 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdiVC-0003ok-JQ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:46 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:52041)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdiAY-0007iO-4Y
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:13:26 -0400
-Received: by fxm26 with SMTP id 26so3321479fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 03:13:24 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MdiVC-00038p-85
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:46 -0400
+Received: by fxm26 with SMTP id 26so3336854fxm.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 03:34:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=AqlEpWgw8ynRiZa9msUjfk0tNZAL6Bn2RZ82TP5yKUg=;
-	b=jc13uPt19hLyL4WRjvgZBQnQWTbs9Jx2i7JbfqmhmteSr/IR6WVgV7Z36ovNsJhShn
-	1SV6YqY8O5St4D69AzDUarjP9Fmb7IdZQizVQ6ruct9G7q/L6dZWVTj75U/Vdu4S74ui
-	9/5zyHfZd7svEqwJ0v4njztw9EcMq3Qth54qU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=Qe/dFjXj080C8zkuHr+Vu0WmEUO0X0q1mWby0Wo0B3vczZhRYhP6YPA5NE+mWyo1pE
-	BWT6ZFUyrLE9UOXqxNTQlOpTvr4Po0YonQmNjyQGPgdXRjFi1sjiBNxhnyLszwToFBlH
-	vXdwE1qC4dN9deJtxXsNtKHJ95+mBtxQgst9U=
+	bh=gSLy8kLFUy+y9sfECfvA3N40lbCVCTet9HkUgaCGw9s=;
+	b=BGL4u7nTcO5AsO7RcxmQ/4pdwC4lbAyfH0isGjLKJe9JVHlqHrwRZM7P6rA5PCp7rH
+	3EPd0qk9syHt+LE+9J3o7VwZVKjCtAU0Wp5Z0emj5rptyYQiTL4nVbesAx9Qpu1ZxH/6
+	Dyg7XDh/8jCrxJ8yBSYWnN16X+GD0WBHz0xqc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=xOe0yen/xVay/OChmOt1M9wNHlQj6fxpZT++6JT0HWQdnu9g6qcNGKObh34K+rBjOC
+	wWrBRb6OGMM1CTCOexv1eUCqtkgLNbOAUO6CvkueJJFBnWu/7CeJ/FsS0S2jgWWHbRlM
+	IJ5u/TL7WpAgJ0Ev+0njRqxEfQuyUkn5wtQ4Y=
 MIME-Version: 1.0
-Received: by 10.204.7.220 with SMTP id e28mr4797311bke.210.1250676803969; Wed, 
-	19 Aug 2009 03:13:23 -0700 (PDT)
-In-Reply-To: <a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.12.2 with SMTP id 2mr4126382fgl.12.1250678083650; Wed, 19 
+	Aug 2009 03:34:43 -0700 (PDT)
+In-Reply-To: <d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
 References: <ca0f59980908190205w3dbbe42eva9a13c6836663a8b@mail.gmail.com>
 	<d7ead6de0908190245p111497d3j4edb5e108ffbb01f@mail.gmail.com>
 	<a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
-Date: Wed, 19 Aug 2009 12:13:23 +0200
-Message-ID: <d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	<d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
+Date: Wed, 19 Aug 2009 12:34:43 +0200
+X-Google-Sender-Auth: 8f086ea17c5920ed
+Message-ID: <a5d587fb0908190334t5b62f415u2aaeae5851a71e82@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: Error: [-] ERROR:
+	/var/run/p0f.sock: Connection refused
 Subject: Re: [RFC] Redesign of the menu system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -57,44 +62,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 10:13:32 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 10:34:52 -0000
 
->> To have level or tree-like model you can use '.' as a name separator
->> it will make the system uniform with current FreeBSD booting.
->
-> XML/CSS is not the easiest format to work with but a bunch of
-> variables which represent a tree is not nice either.
->
-> However, apt has settings format that allows to specify variables both
-> separately and as trees (using {} nested blocks).
->
-Do you mean sth like
-set root {
-  branch {
-     value = key;
-  }
+2009/8/19 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+>>> To have level or tree-like model you can use '.' as a name separator
+>>> it will make the system uniform with current FreeBSD booting.
+>>
+>> XML/CSS is not the easiest format to work with but a bunch of
+>> variables which represent a tree is not nice either.
+>>
+>> However, apt has settings format that allows to specify variables both
+>> separately and as trees (using {} nested blocks).
+>>
+> Do you mean sth like
+> set root {
+> =C2=A0branch {
+> =C2=A0 =C2=A0 value =3D key;
+> =C2=A0}
+> }
+> ?
+> This would effectively promote 'set' to a keyword of grub-sh scripting
+> language but I'm ok with this.
+
+Yes, something like that.
+
+I am not sure how the configuration parser currently works and what
+are the implications of adding this syntax.
+
+But having a shorthand
+
+set root.branch {
+ value1=3Dkey1;
+ value2=3Dkey2;
+ value3=3Dkey3;
 }
-?
-This would effectively promote 'set' to a keyword of grub-sh scripting
-language but I'm ok with this.
->
-> Thanks
->
-> Michal
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
 
+for
 
+set root.branch.value1=3Dkey1;
+set root.branch.value2=3Dkey2;
+set root.branch.value3=3Dkey3;
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+is good for several reasons. At the very least it reduces typing,
+enhances readability somewhat, and allows for more modular
+construction of multilevel menus or such.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+apt uses :: for separator (not .) and any :: can be replaced with {
+and has to be closed with } then.
+
+Thanks
+
+Michal
 
 
