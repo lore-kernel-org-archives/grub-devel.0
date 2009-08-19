@@ -1,62 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdndo-0004nD-OX
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 12:04:00 -0400
+	id 1Mdo72-00011v-IA
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdndn-0004mW-4N
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:03:59 -0400
+	id 1Mdo70-0000yK-7c
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdndi-0004iS-9v
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:03:58 -0400
-Received: from [199.232.76.173] (port=57978 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdndi-0004iL-1P
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:03:54 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55806)
+	id 1Mdo6v-0000wr-Dw
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:09 -0400
+Received: from [199.232.76.173] (port=54411 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdo6v-0000wn-9J
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:05 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:57591)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1Mdndh-0005wo-6W
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:03:53 -0400
-Received: from rv-out-0708.google.com ([209.85.198.250])
+	(Exim 4.60) (envelope-from <thomas@duboucher.eu>) id 1Mdo6u-0005YE-Jo
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:04 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Mdnde-0002zp-FO
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:03:50 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1806469rvb.6
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 09:03:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=rQfqfdS3V1bq67Y1YwhHQ3sNHE9Yrwh+KnJAoSir2DI=;
-	b=YGYyieLVL7B7YFcAPGeNo/ValcZrTJyjLHknXygrSvDRN84BOXKc7UfmWxwQCRW0zP
-	tIDUTvDI9J9WJK+okUx76WPg/ADCL9ufEnzG78FbwOgqq7J4uX3x5CLUXQ7XcPwTS3X1
-	r1wRoZ2/VMWmUpb4l3opxO6EgGc0IAldB3ZNg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=wTLbOBhFPQlqLcgeIuJfn0pbpvSSmPEync3vpXpskoCjr9I91zgvMZoxYhHB34bJVf
-	KpxenV9Ef04/cd9mx6q6rti7hB4+KfNl7j8ElGZ3rLVmV85qi3cY+k/SClz/es8XKn6e
-	ZVviGA+pHfZ4MdNe0N7B2iymJNUBER0+6Tetc=
+	(envelope-from <thomas@duboucher.eu>) id 1Mdo6t-0004b3-3A
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:03 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id 4E3A02C6A63
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 18:33:57 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id oXYiRFlyyR44 for <grub-devel@gnu.org>;
+	Wed, 19 Aug 2009 18:33:54 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id 007DA2C6A5C
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 18:33:53 +0200 (CEST)
+Message-ID: <4A8C2970.5070200@duboucher.eu>
+Date: Wed, 19 Aug 2009 18:33:52 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.141.48.3 with SMTP id a3mr3806071rvk.266.1250697828270; Wed, 
-	19 Aug 2009 09:03:48 -0700 (PDT)
-In-Reply-To: <a5d587fb0908190817m5f99058qb7ae19982541899@mail.gmail.com>
-References: <ca0f59980908190205w3dbbe42eva9a13c6836663a8b@mail.gmail.com>
-	<d7ead6de0908190245p111497d3j4edb5e108ffbb01f@mail.gmail.com>
-	<a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
-	<d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-	<a5d587fb0908190334t5b62f415u2aaeae5851a71e82@mail.gmail.com>
-	<ca0f59980908190722x4d7f521fxcaa6899d1b376d93@mail.gmail.com>
-	<d7ead6de0908190730h7277ff5cv47fcdbe824eb802a@mail.gmail.com>
-	<ca0f59980908190744j62242093j5ece275b43aab22a@mail.gmail.com>
-	<a5d587fb0908190817m5f99058qb7ae19982541899@mail.gmail.com>
-Date: Thu, 20 Aug 2009 00:03:48 +0800
-Message-ID: <ca0f59980908190903y433886abp99ca811993eabeea@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <4A8BDB5B.5000407@labri.fr>
+In-Reply-To: <4A8BDB5B.5000407@labri.fr>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: [RFC] Redesign of the menu system
+Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -69,58 +59,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 16:03:59 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 16:34:10 -0000
 
-On Wed, Aug 19, 2009 at 11:17 PM, Michal Suchanek<hramrach@centrum.cz> wrote:
-> {} block syntax is also widely used and much easier to read and write
-> by humans than XML+CSS.
->
-> I do not see the reason for pushing XML/CSS everywhere. It's a
-> compromise that does not quite work for neither of visual formatting,
-> other media formatting, automatic parsing nor user readability.
->
-> While you can add additional properties that make it specific enough
-> for grub to know what to do (and drop things that grub would not use)
-> it is no longer really XML/CSS and the familiarity could be even
-> misleading.
->
-> XML/CSS was created for the web but does not work even there because
-> it is unclear, underspecified, and does not solve problems of media
-> representation description that any decent menu system will want to
-> solve.
->
-> Given that using XML/CSS is contradicting your goal of extensibility.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi,
 
-It's just a format to represent data, XML or not, as long as it does
-the job, it's ok with me.
+> 1) Technical Aspects
+> ====================
+> 
+>>From a purely technical point of view, the TPM support in GRUB is about
+> the "Trusted Boot" with a partial support and a full one.
+> 
+> Partial support means that GRUB is able to (TPM commands are taken from
+> "Part 3 - Commands", see further for references):
+> 
+> 1) Perform a SHA-1 digest (TPM_SHA1Start and TPM_SHA1Update commands) of
+> the kernel that is intended to be loaded.
+> 
+> 2) Extend the PCR register (TPM_SHA1CompleteExtend command) with the
+> SHA-1 digest.
+> 
+I advise you to read the documents named "PC Client Implementation for
+BIOS" and "TCG EFI Protocol Specification" which defines how these
+functions are to be implemented on an IBM/PC compatible hardware that
+supports the TCG specifications. ;)
+All of the functions defined there can be easily made using functions in
+the BIOS or EFI (i.e. BIOS INT TCG_CompactHashLogExtendEvent). You can
+also have a look at the Trusted Grub and/or Grub IMA project for an
+insight with an older TCG specification.
 
-The basic requirement would be: component has a name, and various
-number of attributes. Some component is container that have child
-components.
+> 3) Read the PCR (TPM_PCRRead command) and compare it to a recorded value
+> of a previous (safe) boot. We assume that the previous link of the chain
+> of trust (BIOS?) has already checked that GRUB hasn't been tampered
+> before starting it.
+> 
+No, no, no and no! :)
+This is a typical hen/egg problem: If you compare the PCR value with a
+previously reccorded value, then this value must be part of the chain of
+trust (if not, then you have no chain of trust and your TPM is useless);
+If it is part of the chain of trust, it must be measured into one of the
+PCR and it will modifiy the PCR values.
+Try to think about a file that stores its own md5 sum, it'll give you a
+headache.
 
-Currently Colin use a format like this:
+> If this part fail, GRUB should stop here and tell the user that the
+> kernel has been tampered. If everything went ok, GRUB get back to the
+> usual way...
+> 
+True, but the TPM doesn't only check the kernel, it also works when
+someone changed the MBR for instance (or less trivial, a PCI ROM).
 
-+ vbox {
-   position = (10, 440)
-   preferred_size = (620, 40)
-   + label {
-      text="Select an item with the arrow keys and press Enter to boot."
-      font="lime Regular 11" color=#000
-   }
-   + label {
-      text="Press:  'c' for command line; 't' to switch to non-graphical menu."
-      font="lime Regular 11" color=#000
-   }
-}
+> A full support of TPM means that GRUB should also be able to ask to a
+> remote authority if the content of the PCR is still ok... Technically,
+> it would be stupid to include a full TCP/IP stack (or whatever network
+> protocol) into GRUB, so it would be much more realistic to just leave it
+> to the OS and only pass the needed data to it.
+> 
+I've found no public implementation of remote authentication using TPM,
+except from a proof of concept that makes use of a Java-based servlet.
 
-If it's fine with others, I'd just stick to it.
+> [Note: I have to admit that I don't see how to deal properly with this
+> full support as you somehow need to rely on some links of the chain of
+> trust that may have been tampered. Implementing this step may require
+> quite a lot of thinking (and personally, I don't think it worth it...
+> but it's only my humble opinion).]
+> 
+You can achieve this using TPM_Quote iirc, but I haven't studied this.
+However, this is a very specific support for very specific applications
+(like MTM), and I don't think it's usefull to see this in a bootloader
+... This is highlighted by the fact that BIOS and EFI specifications
+only stick to the SRTM and does not implement complex operations, only
+leaving pass-through capabilities.
 
--- 
-Bean
+> 2) Ethical Aspects
+> ==================
+> 
+Every technology has its evil uses, so does TPM. However, there's a very
+large gap between currently implemented solutions and what you suggest.
+Of course, someone may use TPM in a software suite that completly lock
+down your computer. However, I don't think that it's the TPM's fault;
+its just a technology. I would rather consider it's the fault of
+countries with laws that tolerates these behaviours ...
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+The goal of TPM is to be used in broader security schemes. Its use is
+only to make sure that the integrity of the system was preserved. This
+would prevent an attacker from inserting a stealth PCI device which can
+leaks data using SMM.
+
+As an ending note, I am much more less confident in Intel's processor
+microcode that is patented than in a chip I can deactivate and live
+without it.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iEYEARECAAYFAkqMKXAACgkQBV7eXqefhqgLiwCgnQf3/vAS05SaFQhFm8op44y7
+9+oAoIzZouLxPa16A2d+L8VTFNPlZit6
+=zq07
+-----END PGP SIGNATURE-----
 
 
