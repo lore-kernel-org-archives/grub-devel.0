@@ -1,49 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdpTI-0006gZ-JH
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 14:01:16 -0400
+	id 1MdpfV-00033P-6G
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 14:13:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdpTF-0006fx-RC
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:01:13 -0400
+	id 1MdpfS-00032z-Vt
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:13:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdpTB-0006dd-8R
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:01:13 -0400
-Received: from [199.232.76.173] (port=52827 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdpTB-0006da-5D
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:01:09 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:35160)
+	id 1MdpfO-00032M-6r
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:13:50 -0400
+Received: from [199.232.76.173] (port=33936 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdpfO-00032J-0W
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:13:46 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:47070)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdpTA-00045H-Ff
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:01:08 -0400
-Received: by fxm26 with SMTP id 26so3643702fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 11:01:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=huiCJjgNf0XxcpBG+zf4V6NolKFZ8czhYrYpmqBN5LM=;
-	b=gS4guOMalqYc88ZKocDfTJL9ee6WjWeCg91VnfwnIJre3RCpqxpB5xiiPV9ZVRMWB+
-	HlWNmZmdIzfXtGOvy6mxAgZA8KMDmJ1kYUr9FWA4Gz7x9EW+d1Va8nGsXv9OWNxGcUb1
-	4USEYuQ5qmWfVP9kzbCdmzWhVKeiYANlpReOo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=rY8j5StdEVO6XLhDrrcWGlG7cl5k+xcPLsgLWNuRAmwGRHXyJyE9qLnvyRTVRq0qL+
-	wommc2ZJTZtc7/KI21PV869ly5r/daqy6hcGUgTaxejiiCLDJJNCn9OEGSFv2etEYvFf
-	ePqoKViQwSyifXn3ri5iCqBpCJNAlwROnRH6k=
+	(envelope-from <thomas@duboucher.eu>) id 1MdpfM-0005or-R4
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:13:45 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id F2E222C6A6E
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 20:13:39 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id oM2hJdvbChFP for <grub-devel@gnu.org>;
+	Wed, 19 Aug 2009 20:13:33 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id CAAAF2C6A5C
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 20:13:32 +0200 (CEST)
+Message-ID: <4A8C40CB.5020209@duboucher.eu>
+Date: Wed, 19 Aug 2009 20:13:31 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.204.30.195 with SMTP id v3mr5150908bkc.46.1250704866164; Wed, 
-	19 Aug 2009 11:01:06 -0700 (PDT)
-In-Reply-To: <4A8C3577.2060104@duboucher.eu>
-References: <4A8BDB5B.5000407@labri.fr>
-	<200908191425.29202.michael@gorven.za.net>
-	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
-	<200908191524.42432.michael@gorven.za.net>
-	<4A8C1DED.7030501@isaac.cedarswampstudios.org>
-	<4A8C3577.2060104@duboucher.eu>
-Date: Wed, 19 Aug 2009 20:01:06 +0200
-Message-ID: <d7ead6de0908191101t2960f683lf960673228263378@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
+	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
+In-Reply-To: <d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
@@ -60,75 +54,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 18:01:14 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 18:13:51 -0000
 
-> I can imagine a world with computers you can access from free and from
-> whom you can boot with your USB pen-drive (or trust the installed OS, or
-> whatever you want). But this world is still far away from here ... :|
-TPM doesn't protect your computer from being stolen and HD wiped.
->> replace your computer's BIOS (they can use a standard chip rather than a
->> horrible hack discovered by black hats)... This choice might be a good
->> one to use in airplane cockpits.
-> No! No! No! and No! Coreboot is not an CRTM, and then you can't speak
-> about chain of trust if you are starting it with Coreboot ... It is
-> already very difficult to consider the TPM as a CRTM since there are
-> design flaws.
-Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes! Yes!
-Yes! Yes! Yes! Yes!
-Coreboot is perfect for my use for *****.
-Did I bring any argument in last 2 lines?
-> Also, you are not owning a computer by using a chain of trust. You are
-> only sure that the software you trust on your computer haven't been
-> tampered. And you can keep trusting them, even if they have a backdoor
-> you weren't aware of! ;)
->
-That's what open source is here for. You just said it yourself that
-you can easier trust open source than closed source and TPM doesn't
-change that.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
->> - Lock down via proprietary crypto chip (TPM). =A0Different software can
->> happen if "attacker" figured out how to break into your TPM, which is
->> actually quite possibly easier, not harder, than replacing hardware
->> because the TPMs are closed systems that don't disclose their design and
->> flaws...
-> Wow! Software hacked TPM? Software breaking into TPM? I must be missing
-> something. :|
-It's possible that using some kind of obscure power control sequence
-you can reset tpm to its boot state and then nicely ask it to do
-whatever you want.
-> Every technology has its design and its implementation, and also its
-> design flaws and implementation flaws. Remember Debian and OpenSSL.
-> Well, if a chip has a design flaw, it is more expensive to change it;
-> however, people that will truly require it will also be able to. ;)
->
-TPM claims to e.g. protect your hd encryption keys. But what a hacker
-would do is to boot computer, wait that it retrieves the keys and then
-execute cold boot attack (in most cases it's enough to just cool RAM
-down and reboot with a USB key which will dump the memory). I don't
-spend my time on implementing a "security" which increases hacking
-cost by $15, claims to be unbreakable and can be used for evil
-purposes (in which case it's more difficult to crack)
->> attestation, flawed, as soon as your RAM becomes unpredictable. =A0Not i=
+Vladimir 'phcoder' Serbinenko a =E9crit :
+>>> 2) Ethical Aspects
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>
+>> Every technology has its evil uses, so does TPM. However, there's a ve=
+ry
+>> large gap between currently implemented solutions and what you suggest=
+.
+> How can you know this? I met persons who say that it's very difficult
+> to mount a PKI infrastructure to make remote attestation.  would have
+> agreed if remote attestation would be a corner case of something and
+> if there was no coordination between TPMs. But none of this holds
+> true. Additionally some manufacturers even say explicitly that the key
+> is "approved" and if you reset your TPM your key will be "unaproved"
+> which implies that some kind of such infrastructure exists.
+What key are you talking? The Endorsment Key Pair? Those are bound to
+the TPM (and so the platform). They may only be used for AIK generation
+and ownership. The result is that you can trust the medium you use to
+exchange private data with the tpm after taking control of it (using
+HMACs). Of course, if you reset the EKP, then the TPM is marked as
+unsecure (would you trust a website if its certificate has changed? oO).
+Also, most of the time, the reset operation is disabled by the TPME.
+It _can't_ be used for other operations iirc.
+
+>> Of course, someone may use TPM in a software suite that completly lock
+>> down your computer. However, I don't think that it's the TPM's fault;
+>> its just a technology.
+> Handcuffs are just a technology too but you probably wouldn't disagree
+> if I say that they are the opposite of freedom.
+Hmmm, handcuffs :)
+I don't think we are in a good direction, since you use different
+schemes to protect material and immaterial property. I don't disagree
+the fact that they are the opposite of freedom, but I won't personnaly
+count this as an argument.
+
+>> I would rather consider it's the fault of
+>> countries with laws that tolerates these behaviours ...
+> Money makes goverments blind.
+true :/
+>> The goal of TPM is to be used in broader security schemes. Its use is
+>> only to make sure that the integrity of the system was preserved. This
+>> would prevent an attacker from inserting a stealth PCI device which ca=
 n
->> a convenient way, but it should definitely be possible..) =A0Also, none =
-of
->> the airplane arguments really apply to small, non-life-critical systems.
-> Airplane manufacter aren't using ordinary computer ...
-So what?
-Example stays an interesting one and their computers probably have
-some kind of protection.
-> This chain of trust is useful for people that have to work with a
-> computer and data in an untrusted environnement, and that's how and what
-> it was designed for.
-Then this design is fundamentaly flawed. You just can't trust hardware
-in untrusted environment.
-Claiming to achieve impossible is an advantage proprietary security
-suites have over free ones.
+>> leaks data using SMM.
+>>
+> Please ellaborate. Who is the attacker? What is he after in someone
+> else's computer? Obviously he isn't after hardware components. If he's
+> after the data then the owner of data should encrypt is with a decent
+> password.
+The attacker is someone that wants to steal a secret from you (and not
+the computer, the TPM is useless in this case). Imagine you have an
+unbreakable password (that requires a lot of imagination). The attacker
+will simply modify for example your bootloader with something like
+Stoned. However, if you use a shared secret and the TPM is part of share
+process (that means the integrity of your computer is part of the key
+retrieval process), then this attack will simply fail.
+Remember that you see a lot of TPM on laptops.
+>> As an ending note, I am much more less confident in Intel's processor
+>> microcode that is patented than in a chip I can deactivate and live
+>> without it.
+>>
+> Intel microcode is an issue too but it's not hte one which is
+> discussed right now
+I was talking about trust. Who and what can you trust? A closed-source
+software? A black box? Your local cyber-caf=E9?
+Do you trust a TPM in being a part of a chain of trust?
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+I completly agree with the fact that we must be vigilant. TPM is another
+brick that can be used in any cryptographic applications (like CSS).
+However, I truly think that simply disregarding it is a mistake: It is
+an incredible tool in hardened software. But I also agree with the fact
+that it shouldn't be the goal of the Grub project.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+iEYEARECAAYFAkqMQMsACgkQBV7eXqefhqhFHQCguZ02qptk9RdsdJVMJvckM+ms
+c2QAoK23ZiWYYKRdiPDbSY3ROYzHSEdD
+=3DWISW
+-----END PGP SIGNATURE-----
 
 
