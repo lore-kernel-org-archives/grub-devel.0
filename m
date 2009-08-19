@@ -1,53 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdrqn-0007pN-SK
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:33:41 -0400
+	id 1Mdrs7-0008NN-9C
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdrqm-0007p1-AG
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:33:40 -0400
+	id 1Mdrs5-0008Mu-AI
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdrql-0007oc-U3
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:33:40 -0400
-Received: from [199.232.76.173] (port=34582 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdrql-0007oZ-PG
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:33:39 -0400
-Received: from mammon.mene.za.net ([78.46.253.195]:50442 helo=mail.mene.za.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <michael@gorven.za.net>) id 1Mdrql-00021G-3H
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:33:39 -0400
-Received: from mail.mene.za.net (localhost [127.0.0.1])
-	by mail.mene.za.net (Postfix) with ESMTP id 4D3547E270;
-	Wed, 19 Aug 2009 22:33:37 +0200 (SAST)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=date:from
-	:to:subject:message-id:references:mime-version:content-type
-	:in-reply-to; s=alpha; bh=1uxEwdGGxCWwFPg76p6qMzec2jM=; b=138ktq
-	iyU3o+FXHG5YiLRH9zJDKH/R6/4tKHwRY01fO9ikVX6Aj2UWD6Y2TJ3BIiMCac9g
-	WtMVFHYF/ioC3kl+Sc/qR3rLL+i99TYuQleW02RMjV22/pLBrWFfb+aBNC53VJyY
-	Zs0hYHrwJCrwNU0RDqVHPxLxQFKcKXbjXWABU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=date:from
-	:to:subject:message-id:references:mime-version:content-type
-	:in-reply-to; q=dns; s=alpha; b=ngoGqbmkLxs1qSnKNmuOiBx7zZx6JkJJ
-	jroWlthJRD/MU8/mA96RbO1YHh5oBUXuo6ONAIztzZ2aLwkh4f+7VJjuXmhIli/K
-	kD5bcCDoBe8KEv/Y7AadwY0r3aQzPQgVtIyWfDkYPuANmXvmFezwo/IyqFWX0xN5
-	agTIIu7+XGE=
-Received: by mail.mene.za.net (Postfix, from userid 1000)
-	id 404127E41C; Wed, 19 Aug 2009 22:33:37 +0200 (SAST)
-Date: Wed, 19 Aug 2009 22:33:37 +0200
-From: Michael Gorven <michael@gorven.za.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090819203336.GI3561@mammon.mene.za.net>
+	id 1Mdrs0-0008Lt-Pn
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:01 -0400
+Received: from [199.232.76.173] (port=34606 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdrs0-0008Ll-JO
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:56 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:52152)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Mdrs0-0002Ip-6L
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:56 -0400
+Received: by fxm26 with SMTP id 26so3740254fxm.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:34:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=NduXoF2pcwR3XXCBJ5PGO/R8iots/U5XNj8i3tyh/bY=;
+	b=udiRMsvWKIeImdg/Wk+WjqpvqvcE0YO74FaCR46cn7blHdG0JAgDwqNOpFA+NhU6zA
+	xh3gLqM/y8On1fwz6YtgnVuJ+wFHJNeWifZPySK+G8LYRTT7t4Bw6gqHI7a+fqrFp6+n
+	ke1Mor+jTT2XxIRkUv82P29Hqd6SNvLXQAARA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=rjZO+9RnO2kz1Ix7Y2UO22AFILvy57NVcwGI2JYGjFsWwTpjPGF1fjb48GnlWqAHdF
+	6RUtgL4zHf8x9gP4Io44K4BFGkjTs4jlqjnnRjQ2XrdVKXUG0+sCo4AO/VcFQWxyVt9f
+	lzB+ZmJ6T0IlvmvfMeQL93XFZ3aHSVn7wVeJE=
+MIME-Version: 1.0
+Received: by 10.204.7.220 with SMTP id e28mr5324560bke.210.1250714094889; Wed, 
+	19 Aug 2009 13:34:54 -0700 (PDT)
+In-Reply-To: <20090819203336.GI3561@mammon.mene.za.net>
 References: <4A8BDB5B.5000407@labri.fr>
 	<d7ead6de0908190451j6ea310eaj5ae0e6641b786921@mail.gmail.com>
 	<200908191425.29202.michael@gorven.za.net>
 	<20090819144232.GD4210@thorin>
 	<20090819201645.GH3561@mammon.mene.za.net>
 	<d7ead6de0908191327k5ccb757fl7caedb05ac38d094@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="QDd5rp1wjxlDmy9q"
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0908191327k5ccb757fl7caedb05ac38d094@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
+	<20090819203336.GI3561@mammon.mene.za.net>
+Date: Wed, 19 Aug 2009 22:34:54 +0200
+Message-ID: <d7ead6de0908191334u4d99b563h3d309148481acefa@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -62,59 +61,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 20:33:40 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 20:35:01 -0000
 
-
---QDd5rp1wjxlDmy9q
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Aug 19, 2009 at 10:27:59PM +0200, Vladimir 'phcoder' Serbinenko wro=
+On Wed, Aug 19, 2009 at 10:33 PM, Michael Gorven<michael@gorven.za.net> wro=
 te:
->>> Since we're going to say no anyway, there's no reason to do it=20
->>> later. =A0The
->>> longer we wait the stronger they'll be, and the more difficult for us to
->>> reject their unreasonable demands.
+> On Wed, Aug 19, 2009 at 10:27:59PM +0200, Vladimir 'phcoder' Serbinenko
+> wrote:
+>>>>
+>>>> Since we're going to say no anyway, there's no reason to do it later.
+>>>> =A0The
+>>>> longer we wait the stronger they'll be, and the more difficult for us =
+to
+>>>> reject their unreasonable demands.
+>>>
+>>> Because there are valid use cases that aren't about restricting the
+>>> owner's
+>>> freedom.
 >>
->> Because there are valid use cases that aren't about restricting the owne=
-r's
->> freedom.
->Yes but the cost is too high. And few people who really need high
->security can afford coreboot motherboard.
+>> Yes but the cost is too high. And few people who really need high
+>> security can afford coreboot motherboard.
+>
+> Your coreboot solution isn't really feasible. The flashed BIOS would cont=
+ain
+> a checksum of the bootloader, which means that you can't change the
+> bootloader once the BIOS is flashed. Since the bootloader contains a
+> checksum of the kernel, you can't change the kernel either.
+>
+Signatures.
+> -- http://michael.gorven.za.net/
+> PGP Key ID 6612FE85
+> S/MIME Key ID AAF09E0E
+>
+> -----BEGIN PGP SIGNATURE-----
+> Version: GnuPG v1.4.9 (GNU/Linux)
+>
+> iQIcBAEBAgAGBQJKjGGgAAoJEIOxIz1l+OmhbikP/RhE5ToVXuBjPxolIbTQVOVM
+> 5SbmeCDA8Uu6H0eB4VoISxjJZ5hySObOMuDRjGua2ABfqxfxE8+yQARzbtaBq6tn
+> COPWFoc8hMlcq1JptwsM16R+Qe2inM0Lp/Zew6npLVRWHv1ouQUsiRDp3QiWFVwQ
+> ao+U+WfG532mDMgDlyPRamflsBxtzmg+Eb0v26OBAzh6T+k5bBAWUmbFo+iKfhp8
+> pnb1j0YUxBxuOHsfQBlDytAwRzNoB4u7MP86LFwjoilo+xaCIw/7wLwq8GRfASEX
+> gspgrL0vKUErxHGAYSLNkOW/DfUj82GTKO6NXEiqA7b9jMCIdNiz7CanbZQun+qK
+> EICT1mB8FmWsqYjJJI+I5f1K12TQJGy/VWAejs9M/JUZA1dCPSF1q0jxtNEOluOO
+> O+4+mJ8zzzt22A+p9RbANR34ix/5zG4z4T9erBqt6/+36b8FYNTth7z6S8qksW4V
+> rzS76UMhSydNItFfAEgkywWI1TDrGxFcynY9vncdFiOBKFf/vIFbzJdYA1FRL5PT
+> j5+0pZ8WbqokjqeLNOXYSOt/kMSRFuA1goL+io3aBMNajire55j+Ff5rKZ1PmamJ
+> 8xArEgEMvoLX09FamxQ0BCcB1XPNDBzZ4sby+uTORic+h7YkKMiAkK8Rv78nOHmc
+> f3Y/7dZtLqEUSEF9Eq6L
+> =3DT4Gi
+> -----END PGP SIGNATURE-----
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-Your coreboot solution isn't really feasible. The flashed BIOS would=20
-contain a checksum of the bootloader, which means that you can't change=20
-the bootloader once the BIOS is flashed. Since the bootloader contains a=20
-checksum of the kernel, you can't change the kernel either.
 
--- http://michael.gorven.za.net/
-PGP Key ID 6612FE85
-S/MIME Key ID AAF09E0E
 
---QDd5rp1wjxlDmy9q
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQIcBAEBAgAGBQJKjGGgAAoJEIOxIz1l+OmhbikP/RhE5ToVXuBjPxolIbTQVOVM
-5SbmeCDA8Uu6H0eB4VoISxjJZ5hySObOMuDRjGua2ABfqxfxE8+yQARzbtaBq6tn
-COPWFoc8hMlcq1JptwsM16R+Qe2inM0Lp/Zew6npLVRWHv1ouQUsiRDp3QiWFVwQ
-ao+U+WfG532mDMgDlyPRamflsBxtzmg+Eb0v26OBAzh6T+k5bBAWUmbFo+iKfhp8
-pnb1j0YUxBxuOHsfQBlDytAwRzNoB4u7MP86LFwjoilo+xaCIw/7wLwq8GRfASEX
-gspgrL0vKUErxHGAYSLNkOW/DfUj82GTKO6NXEiqA7b9jMCIdNiz7CanbZQun+qK
-EICT1mB8FmWsqYjJJI+I5f1K12TQJGy/VWAejs9M/JUZA1dCPSF1q0jxtNEOluOO
-O+4+mJ8zzzt22A+p9RbANR34ix/5zG4z4T9erBqt6/+36b8FYNTth7z6S8qksW4V
-rzS76UMhSydNItFfAEgkywWI1TDrGxFcynY9vncdFiOBKFf/vIFbzJdYA1FRL5PT
-j5+0pZ8WbqokjqeLNOXYSOt/kMSRFuA1goL+io3aBMNajire55j+Ff5rKZ1PmamJ
-8xArEgEMvoLX09FamxQ0BCcB1XPNDBzZ4sby+uTORic+h7YkKMiAkK8Rv78nOHmc
-f3Y/7dZtLqEUSEF9Eq6L
-=T4Gi
------END PGP SIGNATURE-----
-
---QDd5rp1wjxlDmy9q--
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
