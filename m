@@ -1,46 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdoaC-00072O-Q3
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:20 -0400
+	id 1Mdoq0-0000im-Tz
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 13:20:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdoaB-00071W-F6
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:19 -0400
+	id 1Mdopy-0000iK-RI
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:20:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdoa8-00071D-0A
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:19 -0400
-Received: from [199.232.76.173] (port=55078 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdoa7-00071A-QP
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:15 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:47232)
+	id 1Mdopu-0000gt-Ve
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:20:38 -0400
+Received: from [199.232.76.173] (port=48542 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdopu-0000gq-QP
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:20:34 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:64767)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mdoa7-0002W1-7F
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:15 -0400
-Received: by fxm26 with SMTP id 26so3606685fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 10:04:14 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Mdopu-0005Wz-Al
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:20:34 -0400
+Received: by bwz22 with SMTP id 22so4147267bwz.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 10:20:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=EuN8stsJmRhRNm0n9SNrPsy4VzqD2UBb09JNqu3cui8=;
-	b=yGLkX8xj10LKVGR4mQl2+yhI4cl+61J7mL7mCHQsC9FovZ4UWmw/ZLnIoUv5RsQNXg
-	0AjGZv1pVkOFlR+HaekXtHh0UzKLJrUHIekQC0yDvkiykWQds+zCeHCJ1JhxRcwy74Lb
-	gzHRwLPXjDTvbQgdwNAOx3JYrl1Uirg77+gNU=
+	bh=ieIVW45iQH4kvEIudsxrcLWaTa6OsCp/NwT78mCRA9c=;
+	b=YzBwzTcGvCMev1ibAGMzqTlCbxsj61OaigH0q+QfiemNOugs/WtbcVOOh/SaHzGZm6
+	06Cge80RCREI7YK6lBfjEuDs2rOvd1BWJk5tv9WFCVGIrn/Clh7oftCSceHtWLbsNMzt
+	5bkyk1wdyGJQEASozY3KPCkjKvnAngfzBcJ1Q=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=sblXl1qCcVlAhBvWUvOHqSIDVfGMP1oBo7QrPR4o/hqul2Te/vPnWWoWM7Vdyg/T3P
-	4Nf3G4N0XwtHItwAV4/p6rMM239Tf1W7FelxwMRK86YSQAUZeTx5HJtQW6nyiFHgSGGj
-	56SVcQ+IcAxFg/kVTAi3l/FXW8m8ZnOaR4V74=
+	b=oLXBcnMQS5GxW3B/QD1P0Kc2urH5WtvBMbs6R2zfivcFtsB6X1myM6NDwC8mqA7hFF
+	lHLy39LGApwJPUeQlP/1DdPIc4i13lJAUP3l1Z1VUWNEgv3MnSwPoIfF6cgFnsfNlIZH
+	hF5u1WeQKre6vcfHsR0lga1X8u6dvp3dUacSY=
 MIME-Version: 1.0
-Received: by 10.204.34.197 with SMTP id m5mr5075371bkd.106.1250701453745; Wed, 
-	19 Aug 2009 10:04:13 -0700 (PDT)
-In-Reply-To: <4A8C2970.5070200@duboucher.eu>
-References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
-Date: Wed, 19 Aug 2009 19:04:13 +0200
-Message-ID: <d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
+Received: by 10.204.10.6 with SMTP id n6mr5144886bkn.27.1250702432926; Wed, 19 
+	Aug 2009 10:20:32 -0700 (PDT)
+In-Reply-To: <4A8C1DED.7030501@isaac.cedarswampstudios.org>
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908191425.29202.michael@gorven.za.net>
+	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
+	<200908191524.42432.michael@gorven.za.net>
+	<4A8C1DED.7030501@isaac.cedarswampstudios.org>
+Date: Wed, 19 Aug 2009 19:20:32 +0200
+Message-ID: <d7ead6de0908191020x73cd567en10f2fb8c2d3e77a2@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -55,52 +59,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 17:04:19 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 17:20:39 -0000
 
->> 2) Ethical Aspects
->> ==================
->>
-> Every technology has its evil uses, so does TPM. However, there's a very
-> large gap between currently implemented solutions and what you suggest.
-How can you know this? I met persons who say that it's very difficult
-to mount a PKI infrastructure to make remote attestation.  would have
-agreed if remote attestation would be a corner case of something and
-if there was no coordination between TPMs. But none of this holds
-true. Additionally some manufacturers even say explicitly that the key
-is "approved" and if you reset your TPM your key will be "unaproved"
-which implies that some kind of such infrastructure exists.
-> Of course, someone may use TPM in a software suite that completly lock
-> down your computer. However, I don't think that it's the TPM's fault;
-> its just a technology.
-Handcuffs are just a technology too but you probably wouldn't disagree
-if I say that they are the opposite of freedom.
-> I would rather consider it's the fault of
-> countries with laws that tolerates these behaviours ...
-Money makes goverments blind.
+> Technical measures can never decide who, morally, "owns" a computer.
+I agree. Anyone who can open the computer can make it do whatever he
+wants too. It's possible to increase the cost of such operations by
+all kind of obfuscation schemes. If a cost to make a laptop behave for
+the thief is bigger than the cost of the laptop noone will steal one.
+To achieve this some kind of hardware secret (which needs to be
+figured out for operating laptop) or watermarking (or visible
+engravings) should be enough, no need for TPM. The last one in this
+case is actually of no use - it can replaced with a new chip.
+All the software can protect is the data. Just encrypt your data with
+your password. Some people say "with TPM I don't need to enter my
+password". If you don't want to, buy a small USB stick and put the key
+on it and attach it on your keychain. This way you keep the key and
+not TPM manufacturer.
+> It's why I still have set an unrestricted boot
+> option on my computer (without access to my personal-data encryption
+> password of course - it's in my head)
+I made the same decision.
+> *some options:
+> - Lock down not very much at all: Let anyone boot a CD, or even log in
+> directly as root, or at least replace your hard drive. =A0Allowing only t=
+he
+> former probably makes you safer from someone lazy grabbing your computer =
+out
+> of your hands and deleting your files in a stroke of anger; adding some
+> time/practicality delay that's still much less than the nuisance of
+> replacing hardware can be an okay compromise.
+
+Someone who wants your data to be gone would just destroy the HD.
+
+I mostly agree with the rest of the mail just there is an additional
+usecase which is remote booting
+> - Lock down via open chain of trust: Coreboot, and so forth, verifying
+> signatures. =A0Booting a CD, and removing/modifying/replacing your hard d=
+rive,
+> neither will allow the computer to boot something different. Different
+> software can happen if "attacker" figured out how to physically replace y=
+our
+> BIOS. =A0This is claiming ownership of your computer for as long as it re=
+mains
+> your computer (or until someone steals your personal passwords or persona=
+l
+> crypto-keys). =A0It's open design, but it's worth noticing that by choosi=
+ng
+> even this, you are still trying to using technical measures to decide who
+> owns a computer... it just gets less 1984-esque when someone does decide =
+to
+> replace your computer's BIOS (they can use a standard chip rather than a
+> horrible hack discovered by black hats)... This choice might be a good on=
+e
+> to use in airplane cockpits.
+> - Lock down via proprietary crypto chip (TPM). =A0Different software can
+> happen if "attacker" figured out how to break into your TPM, which is
+> actually quite possibly easier, not harder, than replacing hardware becau=
+se
+> the TPMs are closed systems that don't disclose their design and flaws...
+> This option is not safe from TPM manufacturers even if it does *seem*
+> convenient and secure (considering how many PCs have TPMs these days). =
+=A0This
+> might be okay for airplanes because -Airplane manufacturers are big enoug=
+h
+> to negotiate with TPM manufacturers -Airplane control systems had better
+> never function as ordinary computers for ordinary people! (-Isolating the
+> risks in a smaller chip might be safer from electromagnetic effects; Exce=
+pt
+> that you don't actually get reliability that way. =A0You can make every
+> security measure here, and even TPM remote attestation, flawed, as soon a=
+s
+> your RAM becomes unpredictable. =A0Not in a convenient way, but it should
+> definitely be possible..) =A0Also, none of the airplane arguments really =
+apply
+> to small, non-life-critical systems. =A0If car manufacturers build PCs in=
+to
+> the cars for people's enjoyment, the PCs should not be locked down; the
+> critical circuits should use separate chips anyway, because it's just bet=
+ter
+> engineering practice not to rely on a fast multi-purpose computer when yo=
+u
+> don't have to.
 >
-> The goal of TPM is to be used in broader security schemes. Its use is
-> only to make sure that the integrity of the system was preserved. This
-> would prevent an attacker from inserting a stealth PCI device which can
-> leaks data using SMM.
+> I think, we need to be activists for open (e.g. Coreboot-based) security.
+> =A0Fewer of its possible scenarios lead to dystopian circumstances. =A0To=
+o many
+> people expect and demand a logical chain of security for their computers
+> (I'm not one of them, I don't want to lock down my laptop, as above). =A0=
+I
+> don't know if this chain of security is "useful" in an absolute sense, bu=
+t
+> it is nevertheless part of the struggle to make computers more open and
+> understandable, including making people understand better the comparative
+> role of TPM. =A0I believe this role is: a very badly implemented form of
+> basically the Coreboot chain of things, plus a form of remote attestation
+> that requires you (or anyone) to tech-battle the manufacturer to circumve=
+nt
+> (or instead of battling, maybe you're an agency that can convince
+> manufacturers to give you a backdoor. Money and slimy promises are good
+> tools for this.). =A0I'm not sure, I might be missing something here -- w=
+hat
+> are you thinking about it?
 >
-Please ellaborate. Who is the attacker? What is he after in someone
-else's computer? Obviously he isn't after hardware components. If he's
-after the data then the owner of data should encrypt is with a decent
-password.
-> As an ending note, I am much more less confident in Intel's processor
-> microcode that is patented than in a chip I can deactivate and live
-> without it.
->
-Intel microcode is an issue too but it's not hte one which is
-discussed right now
-> -----BEGIN PGP SIGNATURE-----
-> Version: GnuPG v1.4.9 (MingW32)
-> Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
->
-> iEYEARECAAYFAkqMKXAACgkQBV7eXqefhqgLiwCgnQf3/vAS05SaFQhFm8op44y7
-> 9+oAoIzZouLxPa16A2d+L8VTFNPlZit6
-> =zq07
-> -----END PGP SIGNATURE-----
+> -Isaac
 >
 >
 > _______________________________________________
@@ -111,7 +172,7 @@ discussed right now
 
 
 
--- 
+--=20
 Regards
 Vladimir 'phcoder' Serbinenko
 
