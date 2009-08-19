@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdo72-00011v-IA
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:12 -0400
+	id 1MdoaC-00072O-Q3
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdo70-0000yK-7c
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:10 -0400
+	id 1MdoaB-00071W-F6
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdo6v-0000wr-Dw
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:09 -0400
-Received: from [199.232.76.173] (port=54411 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdo6v-0000wn-9J
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:05 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:57591)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <thomas@duboucher.eu>) id 1Mdo6u-0005YE-Jo
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:04 -0400
-Received: from vader.rez-gif.supelec.fr ([160.228.154.1])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <thomas@duboucher.eu>) id 1Mdo6t-0004b3-3A
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 12:34:03 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id 4E3A02C6A63
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 18:33:57 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
-Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
-	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id oXYiRFlyyR44 for <grub-devel@gnu.org>;
-	Wed, 19 Aug 2009 18:33:54 +0200 (CEST)
-Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id 007DA2C6A5C
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 18:33:53 +0200 (CEST)
-Message-ID: <4A8C2970.5070200@duboucher.eu>
-Date: Wed, 19 Aug 2009 18:33:52 +0200
-From: Duboucher Thomas <thomas@duboucher.eu>
-User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
+	id 1Mdoa8-00071D-0A
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:19 -0400
+Received: from [199.232.76.173] (port=55078 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdoa7-00071A-QP
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:15 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:47232)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Mdoa7-0002W1-7F
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 13:04:15 -0400
+Received: by fxm26 with SMTP id 26so3606685fxm.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 10:04:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=EuN8stsJmRhRNm0n9SNrPsy4VzqD2UBb09JNqu3cui8=;
+	b=yGLkX8xj10LKVGR4mQl2+yhI4cl+61J7mL7mCHQsC9FovZ4UWmw/ZLnIoUv5RsQNXg
+	0AjGZv1pVkOFlR+HaekXtHh0UzKLJrUHIekQC0yDvkiykWQds+zCeHCJ1JhxRcwy74Lb
+	gzHRwLPXjDTvbQgdwNAOx3JYrl1Uirg77+gNU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=sblXl1qCcVlAhBvWUvOHqSIDVfGMP1oBo7QrPR4o/hqul2Te/vPnWWoWM7Vdyg/T3P
+	4Nf3G4N0XwtHItwAV4/p6rMM239Tf1W7FelxwMRK86YSQAUZeTx5HJtQW6nyiFHgSGGj
+	56SVcQ+IcAxFg/kVTAi3l/FXW8m8ZnOaR4V74=
 MIME-Version: 1.0
+Received: by 10.204.34.197 with SMTP id m5mr5075371bkd.106.1250701453745; Wed, 
+	19 Aug 2009 10:04:13 -0700 (PDT)
+In-Reply-To: <4A8C2970.5070200@duboucher.eu>
+References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
+Date: Wed, 19 Aug 2009 19:04:13 +0200
+Message-ID: <d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4A8BDB5B.5000407@labri.fr>
-In-Reply-To: <4A8BDB5B.5000407@labri.fr>
-X-Enigmail-Version: 0.95.7
-OpenPGP: id=A79F86A8
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -59,105 +55,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 16:34:10 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 17:04:19 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+>> 2) Ethical Aspects
+>> ==================
+>>
+> Every technology has its evil uses, so does TPM. However, there's a very
+> large gap between currently implemented solutions and what you suggest.
+How can you know this? I met persons who say that it's very difficult
+to mount a PKI infrastructure to make remote attestation.  would have
+agreed if remote attestation would be a corner case of something and
+if there was no coordination between TPMs. But none of this holds
+true. Additionally some manufacturers even say explicitly that the key
+is "approved" and if you reset your TPM your key will be "unaproved"
+which implies that some kind of such infrastructure exists.
+> Of course, someone may use TPM in a software suite that completly lock
+> down your computer. However, I don't think that it's the TPM's fault;
+> its just a technology.
+Handcuffs are just a technology too but you probably wouldn't disagree
+if I say that they are the opposite of freedom.
+> I would rather consider it's the fault of
+> countries with laws that tolerates these behaviours ...
+Money makes goverments blind.
+>
+> The goal of TPM is to be used in broader security schemes. Its use is
+> only to make sure that the integrity of the system was preserved. This
+> would prevent an attacker from inserting a stealth PCI device which can
+> leaks data using SMM.
+>
+Please ellaborate. Who is the attacker? What is he after in someone
+else's computer? Obviously he isn't after hardware components. If he's
+after the data then the owner of data should encrypt is with a decent
+password.
+> As an ending note, I am much more less confident in Intel's processor
+> microcode that is patented than in a chip I can deactivate and live
+> without it.
+>
+Intel microcode is an issue too but it's not hte one which is
+discussed right now
+> -----BEGIN PGP SIGNATURE-----
+> Version: GnuPG v1.4.9 (MingW32)
+> Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+>
+> iEYEARECAAYFAkqMKXAACgkQBV7eXqefhqgLiwCgnQf3/vAS05SaFQhFm8op44y7
+> 9+oAoIzZouLxPa16A2d+L8VTFNPlZit6
+> =zq07
+> -----END PGP SIGNATURE-----
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
-> 1) Technical Aspects
-> ====================
-> 
->>From a purely technical point of view, the TPM support in GRUB is about
-> the "Trusted Boot" with a partial support and a full one.
-> 
-> Partial support means that GRUB is able to (TPM commands are taken from
-> "Part 3 - Commands", see further for references):
-> 
-> 1) Perform a SHA-1 digest (TPM_SHA1Start and TPM_SHA1Update commands) of
-> the kernel that is intended to be loaded.
-> 
-> 2) Extend the PCR register (TPM_SHA1CompleteExtend command) with the
-> SHA-1 digest.
-> 
-I advise you to read the documents named "PC Client Implementation for
-BIOS" and "TCG EFI Protocol Specification" which defines how these
-functions are to be implemented on an IBM/PC compatible hardware that
-supports the TCG specifications. ;)
-All of the functions defined there can be easily made using functions in
-the BIOS or EFI (i.e. BIOS INT TCG_CompactHashLogExtendEvent). You can
-also have a look at the Trusted Grub and/or Grub IMA project for an
-insight with an older TCG specification.
 
-> 3) Read the PCR (TPM_PCRRead command) and compare it to a recorded value
-> of a previous (safe) boot. We assume that the previous link of the chain
-> of trust (BIOS?) has already checked that GRUB hasn't been tampered
-> before starting it.
-> 
-No, no, no and no! :)
-This is a typical hen/egg problem: If you compare the PCR value with a
-previously reccorded value, then this value must be part of the chain of
-trust (if not, then you have no chain of trust and your TPM is useless);
-If it is part of the chain of trust, it must be measured into one of the
-PCR and it will modifiy the PCR values.
-Try to think about a file that stores its own md5 sum, it'll give you a
-headache.
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
-> If this part fail, GRUB should stop here and tell the user that the
-> kernel has been tampered. If everything went ok, GRUB get back to the
-> usual way...
-> 
-True, but the TPM doesn't only check the kernel, it also works when
-someone changed the MBR for instance (or less trivial, a PCI ROM).
-
-> A full support of TPM means that GRUB should also be able to ask to a
-> remote authority if the content of the PCR is still ok... Technically,
-> it would be stupid to include a full TCP/IP stack (or whatever network
-> protocol) into GRUB, so it would be much more realistic to just leave it
-> to the OS and only pass the needed data to it.
-> 
-I've found no public implementation of remote authentication using TPM,
-except from a proof of concept that makes use of a Java-based servlet.
-
-> [Note: I have to admit that I don't see how to deal properly with this
-> full support as you somehow need to rely on some links of the chain of
-> trust that may have been tampered. Implementing this step may require
-> quite a lot of thinking (and personally, I don't think it worth it...
-> but it's only my humble opinion).]
-> 
-You can achieve this using TPM_Quote iirc, but I haven't studied this.
-However, this is a very specific support for very specific applications
-(like MTM), and I don't think it's usefull to see this in a bootloader
-... This is highlighted by the fact that BIOS and EFI specifications
-only stick to the SRTM and does not implement complex operations, only
-leaving pass-through capabilities.
-
-> 2) Ethical Aspects
-> ==================
-> 
-Every technology has its evil uses, so does TPM. However, there's a very
-large gap between currently implemented solutions and what you suggest.
-Of course, someone may use TPM in a software suite that completly lock
-down your computer. However, I don't think that it's the TPM's fault;
-its just a technology. I would rather consider it's the fault of
-countries with laws that tolerates these behaviours ...
-
-The goal of TPM is to be used in broader security schemes. Its use is
-only to make sure that the integrity of the system was preserved. This
-would prevent an attacker from inserting a stealth PCI device which can
-leaks data using SMM.
-
-As an ending note, I am much more less confident in Intel's processor
-microcode that is patented than in a chip I can deactivate and live
-without it.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (MingW32)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iEYEARECAAYFAkqMKXAACgkQBV7eXqefhqgLiwCgnQf3/vAS05SaFQhFm8op44y7
-9+oAoIzZouLxPa16A2d+L8VTFNPlZit6
-=zq07
------END PGP SIGNATURE-----
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
