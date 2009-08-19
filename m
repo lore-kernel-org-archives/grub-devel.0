@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdmFI-0005oS-P9
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:36 -0400
+	id 1MdmN8-0000EA-Eq
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdmFH-0005oC-TG
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:35 -0400
+	id 1MdmN6-0000DY-KQ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdmFC-0005lE-9D
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:34 -0400
-Received: from [199.232.76.173] (port=46870 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdmFC-0005lB-5M
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:30 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:51513)
+	id 1MdmN2-0000BR-U6
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:40 -0400
+Received: from [199.232.76.173] (port=54064 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdmN2-0000BK-Cm
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:36 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:51879)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MdmFB-0002xu-IH
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:29 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MdmN1-0004I4-SQ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:36 -0400
 Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MdmFA-00072d-L3
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:28 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1MdmN0-0007T0-6X
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:42:34 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MdmF2-0007Ji-Q8
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:21 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MdmMz-0007Qj-7O
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:33 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MdmF2-0001xB-7T
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:20 +0200
-Date: Wed, 19 Aug 2009 16:34:20 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MdmMy-0001yr-AJ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:32 +0200
+Date: Wed, 19 Aug 2009 16:42:32 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090819143420.GC4210@thorin>
+Message-ID: <20090819144232.GD4210@thorin>
 References: <4A8BDB5B.5000407@labri.fr>
+	<d7ead6de0908190451j6ea310eaj5ae0e6641b786921@mail.gmail.com>
+	<200908191425.29202.michael@gorven.za.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4A8BDB5B.5000407@labri.fr>
+In-Reply-To: <200908191425.29202.michael@gorven.za.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -55,55 +57,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 14:34:36 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 14:42:41 -0000
 
-On Wed, Aug 19, 2009 at 01:00:43PM +0200, Emmanuel Fleury wrote:
-> Dear all,
+On Wed, Aug 19, 2009 at 02:25:21PM +0200, Michael Gorven wrote:
+> On Wednesday 19 August 2009 13:51:34 Vladimir 'phcoder' Serbinenko wrote:
+> > 1) Making use of TPM you become dependent on good will of TPM
+> > manufacturer. You can never know if or when the TPM manufacturer or
+> > someone connected with them will ask you to use remote attestation to
+> > prove them that you use only the software they signed and that they
+> > effectively control your computer.
 > 
-> I know this is a quite sensitive topic and I'm really not willing to
-> start a new flame-war about it. I just want to know the exact status of
-> it and what is the (official) position of the GRUB team on the TPM support.
+> How are you dependent? If they ask you to use remote attestation then just say 
+> no
+
+The trick is, you can't skip a remote attestation test.  Either you prove
+you're clean or you're not.  So if you "just say no", what does it mean?
+
+It could mean you can't access your bank account unless you use their
+designated non-free browser.
+
+It could mean you can't read a book unless you use their designated non-free
+reader (with DRM restrictions, etc).
+
+Since we're going to say no anyway, there's no reason to do it later.  The
+longer we wait the stronger they'll be, and the more difficult for us to
+reject their unreasonable demands.
+
+> > Why do I as user need someone else to check my computer?
 > 
-> Last discussion about the TPM issue was in February (see:
-> http://lists.gnu.org/archive/html/grub-devel/2009-02/msg00217.html) and
-> it ended up with a kind of statu quo.
-> 
-> I just propose to expose the consequences of TPM support for GRUB, first
-> in a technical point of view and then on an ethical one. Then, I hope
-> the GRUB team will write his official position on the TPM support.
+> Because you don't always own or completely control the computer. 
 
-Hi,
-
-This is my official position on TPM support:
-
-GRUB is part of the GNU project.  This means we follow the same ultimate
-goal, that is, enabling all computer users to enjoy the freedoms they
-should have when using computer programs in them.
-
-"TPM" is a device that is part of the "Trusted Computing" initiative.  However,
-referring to this as "Trusted" is misleading.  As owner of your computer, you
-are *already* able to trust your computer.  The difference with "Trusted
-Computing" is not on whether it's trusted, but on *who* can trust it:  Someone
-else can trust your computer, at the expense that it won't always obbey your
-orders anymore.
-
-Because of this, we avoid referring to it as "Trusted" and use "Treacherous"
-instead.
-
-As you can see, the purpose of TPMs is fundamentally incompatible with our
-goal.  It would be foolish for us to support them.
-
-From a technical perspective, a TPM is not so different from a similar device
-that we would consider legitimate: one that doesn't prevent the owner from
-obtaining the private key of his own chip, or at least from using it to sign
-arbitrary data.  Unless a clearly distinct name was used, this would still
-have the inconvenient that we would be promoting the mallicious version if
-we supported it, but since this theoretical device doesn't exist anyway, it's
-pointless to argue about it.  TPMs as they exist today are not acceptable.
-
-That said, remember that GRUB is free software, and you can modify it to
-implement any feature (including mallicious ones like virus, spyware or
-DRM), as long as you comply with the license requirements in the GPL.
+Right, but we're defending the rights of the legitimate owner of that device,
+which doesn't have to be the same as the end user (e.g. kiosk).
 
 -- 
 Robert Millan
