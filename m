@@ -1,51 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdrXo-0004sw-Vy
+	id 1MdrXp-0004tE-Bk
 	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:14:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdrXl-0004rs-Si
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:14:01 -0400
+	id 1MdrXm-0004sF-KA
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:14:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdrXh-0004q0-3n
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:14:01 -0400
-Received: from [199.232.76.173] (port=57236 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdrXg-0004pq-Sh
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:13:56 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:53408)
+	id 1MdrXi-0004qg-SQ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:14:02 -0400
+Received: from [199.232.76.173] (port=57237 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdrXi-0004qZ-Lm
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:13:58 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:32811)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdrXf-0006Sj-Pb
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:13:56 -0400
-Received: by fxm26 with SMTP id 26so3727350fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:13:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=k0ES50ah0EMTR07mP606/rdIhDZwnx391gif2mUz0x0=;
-	b=ZWpMihnyLK0Oe8OvUOi67AOkSKZBQ5uZ0td/pgrUUSXrn27Wpaa1Dx5pnnbN+nETzu
-	lq8DW2IVV7vUEXiujhP839xG821ADU0RVznPkVovLEahe5uPwhu9EpKAuiEkiwKyrNUW
-	TWE+BxR2tL17i4q+1SkDneXWJ+ApvkSpc6QXU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=p2zvGbdekGgfxk1sTzQBVk6V2pCfITWa75bgiC+YYaPVi2QzhuOGyqFdLC69EWFmnb
-	2mNFN98HfVcxlwOY/Rn5K2JrzEvPvJgI9+Hax+/+qt/YqoLfKRP8dwWEB+BmcmkSnHR5
-	m6nOfljuEQl3pzKAZeEsM27Sp19RTG3Sm1shU=
+	(envelope-from <thomas@duboucher.eu>) id 1MdrXh-0006Su-Hj
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:13:58 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id DA1952C6A7F
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 22:13:54 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id X9PB4F4aFh3J for <grub-devel@gnu.org>;
+	Wed, 19 Aug 2009 22:13:46 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id B554D2C6A73
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 22:13:45 +0200 (CEST)
+Message-ID: <4A8C5CF7.9090408@duboucher.eu>
+Date: Wed, 19 Aug 2009 22:13:43 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.204.10.135 with SMTP id p7mr5312318bkp.69.1250712831638; Wed, 
-	19 Aug 2009 13:13:51 -0700 (PDT)
-In-Reply-To: <20090819194950.GD3561@mammon.mene.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<200908191425.29202.michael@gorven.za.net>
-	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
-	<200908191524.42432.michael@gorven.za.net>
-	<d7ead6de0908190648r43c8f234qca5e1422fae93755@mail.gmail.com>
-	<20090819194950.GD3561@mammon.mene.za.net>
-Date: Wed, 19 Aug 2009 22:13:51 +0200
-Message-ID: <d7ead6de0908191313r55d25cbbo8acf573a70de9c9e@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4A8BDB5B.5000407@labri.fr>
+	<4A8C2970.5070200@duboucher.eu>	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>	<4A8C40CB.5020209@duboucher.eu>	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>	<4A8C4F85.80102@duboucher.eu>
+	<d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>
+In-Reply-To: <d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -62,72 +57,71 @@ List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 19 Aug 2009 20:14:02 -0000
 
->>>> Coreboot can make this too. And firmware doesn't need TPM to do such
->>>> checks.
->>>
->>> Yes, except coreboot isn't widely supported.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
+
+Vladimir 'phcoder' Serbinenko a =E9crit :
+> Could you please avoid using abbreviations. It's already hard to read
+> TPM specs because of their twisted terminology. If EKP is the key
+> stored in the TPM then manufacturer can keep a copy of public or
+> private key and nobody will notice.
+
+Sorry for the abbreviations. :|
+According to the specs, the private endorsement key must not come out of
+the TPM. Also, the pair has to be signed by the "manufacturer". If the
+manufacturer is not trutworthy, he can squirt the keys and then have a
+local copy of the pair. However, it's no use keeping this key since its
+only use is to generate AIK (one-time key pairs that are used to
+comunicate using HMAC).
+
+>>>> Also, most of the time, the reset operation is disabled by the TPME.
+>>> This is a problem (again): you can't make TPM to behave like you want=
+.
+>> Yep, but why would you allow reseting the EKP? You can reset everythin=
+g
+>> else because you may need to, but it's no use reseting the EKP.
 >>
->> It's not a reason to obey BIOS manufacturers.
->
-> You're not obeying them.
-Yeah?
->> If you don't trust a location, change it. They have physical access
->> and can execute a wide range of attacks.
->
-> So you're saying that you can't solve my use case, right? TPM provides
-> significantly more security against a physical attack.
-For me additional $15 (actually even less, perhaps $5) on attack
-aren't "significant increase in security"
->
->>> or you're guarding against data loss if your laptop gets
->>> stolen without having to enter decryption passwords on boot, or a whole
->>> lot
->>> of other situation where *you* are putting *your* computer in an
->>> untrusted
->>> environment.
->>
->> If there is no interractive authentication key is stolen together with
->> laptop. If you have data worth more than a laptop itself you can't
->> assume your attacker to be short on resources. If you don't most
->> thieves will just wipe the harddrive.
->
-> Yes, but the key can only be used if the system is booted with the current
-> trusted parts which would then enforce proper access control.
->
-Watch this: http://www.youtube.com/watch?v=JDaicPIgn9U
-> All security is a trade off. Yes, TPM doesn't make it impossible, it just
-> makes it a heck of a lot harder and raises the bar significantly.
-Again cold boot attack is easy to execute.
->> And the freedom.
->
-> If you don't want to use it then don't. I'd like the freedom to make my
-> system more secure.
-If DRM-TPM is implemented they can e.g. say "your freedom: use TPM or
-don't use .doc format" then it may practically boil down to "use TPM
-or have no possibility to find any job" or "use TPM or your computer
-is useless". If you apply this logic a choice "obey or die" is
-freedom.
->> using GPT instead of pc-style would also increase security with this
->> idea since you need an OS supporting it.
->
-> That doesn't provide any security whatsoever.
->
-Neither does TPM
->> Why is remote attestation an important part of specification then? Why
->> don't they want to give you the key burned in TPM on a piece of paper?
->> Why do options to reset TPM are "optional"?
->
-> Okay, fair enough, there are parts of TPM which can and are possibly
-> intended to screw over the user. That doesn't make the whole thing worthless
-> however.
-It makes it dangerous, too dangerous.
+> By using this key you can prove manufacturer that you use the key he
+> burned in device it controls which opens the bad doors.
+
+Well, like in any security system, you suppose the system itself is
+secure ... which is not always the case, intentionnaly or not.
+
+>>>> It _can't_ be used for other operations iirc.
+>>> Checking you use windows?
+>> Not the TPM, only a ***** BIOS and a ***** manufacturer (which can bas=
+e
+>> their scheme on TPM). We saw this in the past, but we didn't needed a
+>> TPM for that, only human mind. :|
+> But TPM is designed to prevent BIOS modifications.
+
+It's not against my words. I was telling that a malicious manufacturer
+can use a TPM to build a system where the BIOS is less likely to be
+modified. And if on top of this he uses this to protect the operating
+system ... These are use cases of TPM that _we_ don't want to see.
+
+> If you have tokens why do you care if attacker has your passphrase.
+> And just the keyboard input can contain a lot of valuable data itself.
+> Why do you suppose that attacker can stole the laptop but not the token=
+?
+
+I'm not making any supposition, I'm making all of them. And I'm trying
+to reduce the different schemes an attacker could use. There is _always_
+a way to steal the secret. At least let's make it less likely to happen.
+
+>> Don't you think it isn't even worth working on?
+> If not the freedom concerns it could be fun coding. But IF.
+Let's hope that those who works on it are concerned, but you'll always
+find someone who isn't.
 
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+iEYEARECAAYFAkqMXPcACgkQBV7eXqefhqhyFACeNEV9eGIX8Dv+Me0h166yRdg4
+uDYAoKLBpliNkKionXrBIOqzu+N7e/rG
+=3DeOtB
+-----END PGP SIGNATURE-----
 
 
