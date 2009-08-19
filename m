@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdrzO-0003mX-AX
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:34 -0400
+	id 1Mds1D-0008VO-N5
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:44:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdrzM-0003hT-O3
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:32 -0400
+	id 1Mds1C-0008Sj-LK
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:44:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdrzL-0003cQ-5n
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:32 -0400
-Received: from [199.232.76.173] (port=58067 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdrzK-0003cE-VV
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:30 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:25563)
+	id 1Mds17-0008JO-Nr
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:44:25 -0400
+Received: from [199.232.76.173] (port=43804 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mds17-0008Iu-Cg
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:44:21 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:44890)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MdrzK-0003f0-Ia
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:42:30 -0400
-Received: by fg-out-1718.google.com with SMTP id l27so818461fgb.7
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:42:29 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Mds16-00048d-NR
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:44:21 -0400
+Received: by bwz22 with SMTP id 22so4273057bwz.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:44:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=JLF+4tlJwTLlooTmtJ3RdTkEM5nW7HsbPBOJa4Spvmk=;
-	b=PlYEXTxe7pBQt7FXcM2TLGcyKFLnhReQvkV3MDnMV76mSIDVAJqZKXclhF390BizsX
-	aiR9DA7WyX6w6QBEK+O1cczNHXOF4tmT4gAm0Ev2GEqBm7UKfwAAG8idk1OWmKPgfwTN
-	F7xIPhUBbUunswFnBGQWEdc2DX6kOFVTJ2os4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=qdPtvME+bZAcd7qBntSBWJO05V+nsJxV1o6NI3QtVMqtgU5mvEES8htX8Vrx9t55YS
-	C/ncE/roLyprQFx5EYgWrUyB6o9ue9ekWqsBkFbmT63EmzMprn+b5ylW8NRUGDfIQncj
-	tzEAZVn6cc49WRqb3MFYxsutcjv+QNTk6N9rE=
+	bh=BrISlqVo07Pxh9fInPhPTrPlKubAsVnqPhyE+1EBuyA=;
+	b=Alfl6MiJ+e4SJ3y/dr8SKl+bOa1SQOOiQFutUbBC+Zrxbp6RoLwijXfH8Uu64uNRsM
+	XEARrzJYQRbA1B8s2LfsC+kfBrofiT+eWpnc1PvuJfQ9dhj9FmSAVyBbRLQT+xwABjiJ
+	fGW1Sf9sqVKhDK/vv0gKiFq8Rms2hN47guSKY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=NmTtr7HSDFSOr6Rpk496KpTOf/nPooNK0337ArAbbTpX6JnuFOkhK2xQNkHBU+npgN
+	TfGPfkdHRmYALk2uK2w8b/v3pS0urSbIcn1yQY5q3k6LRjlwXYhea6XKNJfAYMOaKIWU
+	Tx4MyfryIyJBZmLhIVDax/sKnY5HWrj8Y+sXw=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.211.38 with SMTP id j38mr4502001fgg.26.1250714548481; Wed, 
-	19 Aug 2009 13:42:28 -0700 (PDT)
+Received: by 10.204.143.153 with SMTP id v25mr5360703bku.157.1250714658821; 
+	Wed, 19 Aug 2009 13:44:18 -0700 (PDT)
 In-Reply-To: <4A8C6293.7030102@duboucher.eu>
 References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
 	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
@@ -45,12 +43,11 @@ References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
 	<4A8C5CF7.9090408@duboucher.eu>
 	<d7ead6de0908191322g2d00583el6d5087d24fe980c2@mail.gmail.com>
 	<4A8C6293.7030102@duboucher.eu>
-Date: Wed, 19 Aug 2009 22:42:27 +0200
-X-Google-Sender-Auth: a9542171f97c949e
-Message-ID: <a5d587fb0908191342g6149980y29690c33edd6da2d@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Date: Wed, 19 Aug 2009 22:44:18 +0200
+Message-ID: <d7ead6de0908191344y2b9e59cfk26a69da6817c37dd@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
@@ -66,25 +63,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 20:42:32 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 20:44:26 -0000
 
-2009/8/19 Duboucher Thomas <thomas@duboucher.eu>:
+On Wed, Aug 19, 2009 at 10:37 PM, Duboucher Thomas<thomas@duboucher.eu> wro=
+te:
 > -----BEGIN PGP SIGNED MESSAGE-----
 > Hash: SHA1
 >
-> Vladimir 'phcoder' Serbinenko a =C3=A9crit :
-
+> Vladimir 'phcoder' Serbinenko a =E9crit :
+>> There is a point in keeping them - remote atestation. Why do I need
+>> manufacturer to sign my key?
+>
+> No, the endorsement key pair is not used in remote attestation. Only to
+> generate one time key pairs for ownership operations.
+> The signature proves that the key was generated within the manufacturer
+> infrastructure, and not by someone else using a fraudulent key
+> generator. If the TPM is enabled to, you can reset the endorsement key
+> pair and generate a new one (you can also create temporary pairs iirc);
+> the only thing you'll be missing will be the manufacturer's signature
+> (but you can use yours if you wishes to).
+>
+But why can't I generate my keys on first use? Or why do I need
+manufacturer's signature?
+>>> It's not against my words. I was telling that a malicious manufacturer
+>>> can use a TPM to build a system where the BIOS is less likely to be
+>>> modified. And if on top of this he uses this to protect the operating
+>>> system ... These are use cases of TPM that _we_ don't want to see.
+>> Unfortunately it's the cases it's designed for.
+>
+> No, it was designed as an hardware-based security for data, not
+> exclusively for going against the end-user.
+They have to propose something to make people accept it.
 >> Without threat model we're speaking placebo.
 >>
 >
 > Stoned Bootkit?
+Cold boot?
 
-Coreboot can prevent that as well as TPM can.
 
-Any threat model which shows the advantage of TPM?
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Thanks
-
-Michal
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
