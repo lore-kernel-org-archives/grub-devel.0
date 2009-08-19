@@ -1,58 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdmvG-0007Gr-Fd
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:58 -0400
+	id 1Mdmvs-0007Un-PC
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdmvF-0007Gb-4Q
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:57 -0400
+	id 1Mdmvr-0007UN-CZ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdmvA-0007G3-Kx
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:56 -0400
-Received: from [199.232.76.173] (port=59401 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdmvA-0007Fs-E2
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:52 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:57992)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mdmv9-0003R3-5q
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:51 -0400
-Received: by fxm26 with SMTP id 26so3532694fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 08:17:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=PTHZMgiE1UDW18BoO3WlBvFOoCZ+Z3cGy6va9dWXRWk=;
-	b=ZnCQkEoBXvTIaF46gkfFp1lYgTZczFsV/94RshliKLREVITI22z0Ciq/Q2/syMStfj
-	hQ/At8V/+OnkrejZifRshT/RI7Cxn6XTIVUK8gLW4MEqb6g5GOrbEPg+JZgewutuIeEI
-	tWAfte7i9uZxVsSD9oIkRxIQc7gHsNJIJnCSs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=pTHuggZKCcpYy8G/mc+W26lEcUVuKagFBS1WJ1AJIldo4tUZ2YQSv9thih3GT8YTUK
-	PuHhzU2wWCA351w4YMsYQ6xMzT1ole7ftl/i3d+fyZ8c9Ms+jh+pCHlpwPAKrf+FBzHA
-	vMjYlDI1uTP25jMsNOZZdDJiyoTttMwzGmz8I=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.241.28 with SMTP id o28mr4338405fgh.65.1250695068786; Wed, 
-	19 Aug 2009 08:17:48 -0700 (PDT)
-In-Reply-To: <ca0f59980908190744j62242093j5ece275b43aab22a@mail.gmail.com>
-References: <ca0f59980908190205w3dbbe42eva9a13c6836663a8b@mail.gmail.com>
-	<d7ead6de0908190245p111497d3j4edb5e108ffbb01f@mail.gmail.com>
-	<a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
-	<d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-	<a5d587fb0908190334t5b62f415u2aaeae5851a71e82@mail.gmail.com>
-	<ca0f59980908190722x4d7f521fxcaa6899d1b376d93@mail.gmail.com>
-	<d7ead6de0908190730h7277ff5cv47fcdbe824eb802a@mail.gmail.com>
-	<ca0f59980908190744j62242093j5ece275b43aab22a@mail.gmail.com>
-Date: Wed, 19 Aug 2009 17:17:48 +0200
-X-Google-Sender-Auth: e0e3a1b9bf273227
-Message-ID: <a5d587fb0908190817m5f99058qb7ae19982541899@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1Mdmvm-0007Sb-AH
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:34 -0400
+Received: from [199.232.76.173] (port=59415 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdmvl-0007SQ-EL
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:29 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:53764)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mdmvj-0003ZW-Pp
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:29 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1Mdmvf-0000t3-4S
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:18:23 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Mdmve-0007Sh-6Q
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 17:18:22 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Mdmvd-00025J-K6
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 17:18:21 +0200
+Date: Wed, 19 Aug 2009 17:18:21 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Redesign of the menu system
+Message-ID: <20090819151821.GC7859@thorin>
+References: <1244022215.3429.17.camel@fz.local> <1244062540.20653.11.camel@mj>
+	<1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local> <1250617493.3810.15.camel@mj>
+	<d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,75 +60,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 15:17:57 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 15:18:35 -0000
 
-2009/8/19 Bean <bean123ch@gmail.com>:
-> On Wed, Aug 19, 2009 at 10:30 PM, Vladimir 'phcoder'
-> Serbinenko<phcoder@gmail.com> wrote:
->> On Wed, Aug 19, 2009 at 4:22 PM, Bean<bean123ch@gmail.com> wrote:
->>> Hi,
->>>
->>> Some clarification about the XML/CSS format:
->>>
->>> First of all, the internal representation of component is tree-like
->>> structure, which is quite natural to XML, we can create the tree while
->>> parsing. Besides, we don't need to implement the full specification of
->>> XML/CSS, just a subset that works for us.
->>>
->>> And as stated previously, XML/CSS is not the only interface. It's
->>> primarily used for normal user. As XML/CSS is wildly used, user can
->>> open the configuration file and get a general idea of what's it about.
->>> But for advanced users, he may decide to configure the menu in
->>> grub.cfg, in this case, XML is definitely not suitable as it conflicts
->>> with existing syntax, and the {} syntax would be fine.
->>>
->> The problem of XML/CSS is that they can't be modified on the fly by
->> commands from shell. You need to have an OS booted to do that. Because
->> of that I see no benefit from supporting XM in grub itself. If you
->> want to allow menu interface creation with XML+CSS which can be good
->> thing you can create a converter running in userspace and this way you
->> can reuse existing XML and CSS libraries. Then in grub the resulting
->> format can be loaded using "source" command
->
-> Hi,
->
-> XML/CSS is only used for the represent of initial layout, you can
-> manipulate the tree after it's created. For example:
->
-> # Add static content
-> load_xml menu.xml
-> # Add dynamic content
-> ...
->
-> It's like using html for page layout, and javascript for interaction.
-> There is no conflict between the two.
->
-> About the converter, it could cause more trouble than it solves.
-> XML/CSS can be written using plain text editor. while the converter
-> needs to be compiled or =C2=A0depend on other program, and it needs to be
-> rerun every time XML/CSS is changed, this could be quite troublesome.
+On Tue, Aug 18, 2009 at 07:53:30PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > I'm sorry, I'm very busy these days.  I don't know what message you are
+> > talking about, but I still have a lot of mail to read.
+> >
+> > I don't insist on changing the default, as long as GRUB behaves
+> > correctly.  I have verified that setting GRUB_TERMINAL_OUTPUT=console
+> > in /usr/local/etc/default/grub would disable gfxterm, and that should be
+> > OK.
+> Why not to change default to use console? I understand that distros
+> may want background image or other beatiful stuff but IMO mainstream
+> should remain simple and reliable and in this case using gfxterm at
+> least on some console is less reliable than old and proven console
+> approach. I'm ok with providing an option to choose gfxterm but I
+> don't see why it would be default in mainstream
 
-{} block syntax is also widely used and much easier to read and write
-by humans than XML+CSS.
+The eye candy is nice but not so important.  For me, gfxterm should be
+default on platforms where it's available, because it implements UTF-8,
+which is necessary to support l10n.
 
-I do not see the reason for pushing XML/CSS everywhere. It's a
-compromise that does not quite work for neither of visual formatting,
-other media formatting, automatic parsing nor user readability.
+-- 
+Robert Millan
 
-While you can add additional properties that make it specific enough
-for grub to know what to do (and drop things that grub would not use)
-it is no longer really XML/CSS and the familiarity could be even
-misleading.
-
-XML/CSS was created for the web but does not work even there because
-it is unclear, underspecified, and does not solve problems of media
-representation description that any decent menu system will want to
-solve.
-
-Given that using XML/CSS is contradicting your goal of extensibility.
-
-Thanks
-
-Michal
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
