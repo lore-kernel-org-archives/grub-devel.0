@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdlja-00036e-O2
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:01:50 -0400
+	id 1Mdlrw-000131-1d
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:10:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdljY-00036Q-RG
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:01:48 -0400
+	id 1Mdlru-0000xq-3f
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:10:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdljU-00035F-6p
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:01:48 -0400
-Received: from [199.232.76.173] (port=49405 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdljU-00035C-2i
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:01:44 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:37825 helo=aybabtu.com)
+	id 1Mdlrp-0000eh-Hh
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:10:25 -0400
+Received: from [199.232.76.173] (port=47248 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdlrp-0000eN-Fi
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:10:21 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38517 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MdljT-0005dV-HH
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:01:43 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mdlro-0006xr-Kd
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:10:21 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MdljP-0007HT-N0
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:01:39 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mdlrl-0007I7-LC
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:10:17 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MdljP-00016u-45
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:01:39 +0200
-Date: Wed, 19 Aug 2009 16:01:39 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mdlrl-0001DK-2a
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:10:17 +0200
+Date: Wed, 19 Aug 2009 16:10:17 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090819140139.GA4210@thorin>
+Message-ID: <20090819141017.GB4210@thorin>
 References: <4A8BDB5B.5000407@labri.fr>
 	<200908191425.29202.michael@gorven.za.net>
 	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
@@ -52,25 +52,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 14:01:49 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 14:10:26 -0000
 
 On Wed, Aug 19, 2009 at 03:24:34PM +0200, Michael Gorven wrote:
-> > > The only valid argument I see against TPM is the
-> > > supporting-possibly-harmful-technology one. But then we shouldn't use
-> > > crypto at all because it can be used for DRM...
-> >
-> > It's not just "possibly harmful", it's "designed with harm in the mind".
-> 
-> Disagree.
+> If you don't want to follow their requirements, then don't.
 
-Can you give a reason not to provide the owner with any of:
+They never had the right to impose arbitrary requirements to media they
+produce.  Under the US Constitution (and just about every jurisdiction in
+the world) they can't ever get absolute rights over data once they hand it
+over to you.
 
-  - A printed copy of the private key corresponding to the chip he paid for.
+In other words, there's no such thing as "intellectual property".
 
-  - A button in the back of the chip that disables "hostile mode" and makes
-    it sign everything that was asked for (so-called "owner override")
-
-...other than implementing features that restrict the owner?
+And this "you opted in" argument is a fallacy.  If people were free to choose
+between a crippled and a non-crippled option, they would always choose the
+non-crippled one.  The only way they ever accept those terms is either
+because they don't have choice or they're missinformed.
 
 -- 
 Robert Millan
