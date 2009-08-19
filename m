@@ -1,53 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdmB0-0003ZF-13
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:30:10 -0400
+	id 1MdmFI-0005oS-P9
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdmAy-0003WT-Ig
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:30:08 -0400
+	id 1MdmFH-0005oC-TG
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdmAt-0003OO-Qf
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:30:08 -0400
-Received: from [199.232.76.173] (port=34211 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdmAt-0003O5-L8
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:30:03 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:46267)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdmAt-0001zF-9j
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:30:03 -0400
-Received: by bwz22 with SMTP id 22so4029413bwz.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 07:30:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=EGBfAAc+FKKj4j07KJcGHfRU8SBgr+9Qi/HkwWsMPe0=;
-	b=bMkw1tvbfeFfUyzuXtiEOCvzNOCZiubXrdoROsjo18gpCUR2W7rJEa9crabBOiTnQL
-	zKkbIWF7C10iG7xmGhXLwQIDWjaUED/X14OIBqm6nMcqG0m+EeDg0q6NJejjIglVVba7
-	0UjJgdrWiFOfa0FzpwxbhKxjhuzGO10nKKE4U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=FGHhZPheyiw26IPluGO4yVwCW421kEEWGxKkdZjSt2BzbfXFCyOZVbd23fdh9geHhK
-	qzj94vU5yQonmjHbO7/j5uRsMXkh1F1qQVJJ4AROSohhwp7Q07Ki0l4cPuuOJ81uneY/
-	ZhNsEloGd5g7EqVmUTCyzhHOp1byT7kIFge88=
-MIME-Version: 1.0
-Received: by 10.204.156.3 with SMTP id u3mr5014843bkw.179.1250692202189; Wed, 
-	19 Aug 2009 07:30:02 -0700 (PDT)
-In-Reply-To: <ca0f59980908190722x4d7f521fxcaa6899d1b376d93@mail.gmail.com>
-References: <ca0f59980908190205w3dbbe42eva9a13c6836663a8b@mail.gmail.com>
-	<d7ead6de0908190245p111497d3j4edb5e108ffbb01f@mail.gmail.com>
-	<a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
-	<d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-	<a5d587fb0908190334t5b62f415u2aaeae5851a71e82@mail.gmail.com>
-	<ca0f59980908190722x4d7f521fxcaa6899d1b376d93@mail.gmail.com>
-Date: Wed, 19 Aug 2009 16:30:00 +0200
-Message-ID: <d7ead6de0908190730h7277ff5cv47fcdbe824eb802a@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MdmFC-0005lE-9D
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:34 -0400
+Received: from [199.232.76.173] (port=46870 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdmFC-0005lB-5M
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:30 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:51513)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MdmFB-0002xu-IH
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:29 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1MdmFA-00072d-L3
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 10:34:28 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MdmF2-0007Ji-Q8
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:21 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MdmF2-0001xB-7T
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:20 +0200
+Date: Wed, 19 Aug 2009 16:34:20 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Redesign of the menu system
+Message-ID: <20090819143420.GC4210@thorin>
+References: <4A8BDB5B.5000407@labri.fr>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4A8BDB5B.5000407@labri.fr>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,51 +55,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 14:30:08 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 14:34:36 -0000
 
-On Wed, Aug 19, 2009 at 4:22 PM, Bean<bean123ch@gmail.com> wrote:
-> Hi,
->
-> Some clarification about the XML/CSS format:
->
-> First of all, the internal representation of component is tree-like
-> structure, which is quite natural to XML, we can create the tree while
-> parsing. Besides, we don't need to implement the full specification of
-> XML/CSS, just a subset that works for us.
->
-> And as stated previously, XML/CSS is not the only interface. It's
-> primarily used for normal user. As XML/CSS is wildly used, user can
-> open the configuration file and get a general idea of what's it about.
-> But for advanced users, he may decide to configure the menu in
-> grub.cfg, in this case, XML is definitely not suitable as it conflicts
-> with existing syntax, and the {} syntax would be fine.
->
-The problem of XML/CSS is that they can't be modified on the fly by
-commands from shell. You need to have an OS booted to do that. Because
-of that I see no benefit from supporting XM in grub itself. If you
-want to allow menu interface creation with XML+CSS which can be good
-thing you can create a converter running in userspace and this way you
-can reuse existing XML and CSS libraries. Then in grub the resulting
-format can be loaded using "source" command
-> --
-> Bean
->
-> gitgrub home: http://github.com/grub/grub/
-> my fork page: http://github.com/bean123/grub/
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Wed, Aug 19, 2009 at 01:00:43PM +0200, Emmanuel Fleury wrote:
+> Dear all,
+> 
+> I know this is a quite sensitive topic and I'm really not willing to
+> start a new flame-war about it. I just want to know the exact status of
+> it and what is the (official) position of the GRUB team on the TPM support.
+> 
+> Last discussion about the TPM issue was in February (see:
+> http://lists.gnu.org/archive/html/grub-devel/2009-02/msg00217.html) and
+> it ended up with a kind of statu quo.
+> 
+> I just propose to expose the consequences of TPM support for GRUB, first
+> in a technical point of view and then on an ethical one. Then, I hope
+> the GRUB team will write his official position on the TPM support.
 
+Hi,
 
+This is my official position on TPM support:
+
+GRUB is part of the GNU project.  This means we follow the same ultimate
+goal, that is, enabling all computer users to enjoy the freedoms they
+should have when using computer programs in them.
+
+"TPM" is a device that is part of the "Trusted Computing" initiative.  However,
+referring to this as "Trusted" is misleading.  As owner of your computer, you
+are *already* able to trust your computer.  The difference with "Trusted
+Computing" is not on whether it's trusted, but on *who* can trust it:  Someone
+else can trust your computer, at the expense that it won't always obbey your
+orders anymore.
+
+Because of this, we avoid referring to it as "Trusted" and use "Treacherous"
+instead.
+
+As you can see, the purpose of TPMs is fundamentally incompatible with our
+goal.  It would be foolish for us to support them.
+
+From a technical perspective, a TPM is not so different from a similar device
+that we would consider legitimate: one that doesn't prevent the owner from
+obtaining the private key of his own chip, or at least from using it to sign
+arbitrary data.  Unless a clearly distinct name was used, this would still
+have the inconvenient that we would be promoting the mallicious version if
+we supported it, but since this theoretical device doesn't exist anyway, it's
+pointless to argue about it.  TPMs as they exist today are not acceptable.
+
+That said, remember that GRUB is free software, and you can modify it to
+implement any feature (including mallicious ones like virus, spyware or
+DRM), as long as you comply with the license requirements in the GPL.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
