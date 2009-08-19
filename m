@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdrs7-0008NN-9C
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:03 -0400
+	id 1Mdruw-00015k-PI
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:37:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdrs5-0008Mu-AI
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:01 -0400
+	id 1Mdruv-00015a-CS
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:37:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdrs0-0008Lt-Pn
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:35:01 -0400
-Received: from [199.232.76.173] (port=34606 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdrs0-0008Ll-JO
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:56 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:52152)
+	id 1Mdrur-00015G-Sm
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:37:57 -0400
+Received: from [199.232.76.173] (port=57991 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdrur-00015D-Pk
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:37:53 -0400
+Received: from vader.rez-gif.supelec.fr ([160.228.154.1]:33065)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mdrs0-0002Ip-6L
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:34:56 -0400
-Received: by fxm26 with SMTP id 26so3740254fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:34:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=NduXoF2pcwR3XXCBJ5PGO/R8iots/U5XNj8i3tyh/bY=;
-	b=udiRMsvWKIeImdg/Wk+WjqpvqvcE0YO74FaCR46cn7blHdG0JAgDwqNOpFA+NhU6zA
-	xh3gLqM/y8On1fwz6YtgnVuJ+wFHJNeWifZPySK+G8LYRTT7t4Bw6gqHI7a+fqrFp6+n
-	ke1Mor+jTT2XxIRkUv82P29Hqd6SNvLXQAARA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=rjZO+9RnO2kz1Ix7Y2UO22AFILvy57NVcwGI2JYGjFsWwTpjPGF1fjb48GnlWqAHdF
-	6RUtgL4zHf8x9gP4Io44K4BFGkjTs4jlqjnnRjQ2XrdVKXUG0+sCo4AO/VcFQWxyVt9f
-	lzB+ZmJ6T0IlvmvfMeQL93XFZ3aHSVn7wVeJE=
+	(envelope-from <thomas@duboucher.eu>) id 1Mdrur-0002qz-7e
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:37:53 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTP id 1A6F72C6A7F
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 22:37:44 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at rez-gif.supelec.fr
+Received: from vader.rez-gif.supelec.fr ([127.0.0.1])
+	by localhost (vader.rez-gif.supelec.fr [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id C5LXAPRSmFSg for <grub-devel@gnu.org>;
+	Wed, 19 Aug 2009 22:37:41 +0200 (CEST)
+Received: from [127.0.0.1] (duboucher2.rez-gif.supelec.fr [160.228.159.225])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by vader.rez-gif.supelec.fr (Postfix) with ESMTPS id E4A732C6A73
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 22:37:40 +0200 (CEST)
+Message-ID: <4A8C6293.7030102@duboucher.eu>
+Date: Wed, 19 Aug 2009 22:37:39 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.22 (Windows/20090605)
 MIME-Version: 1.0
-Received: by 10.204.7.220 with SMTP id e28mr5324560bke.210.1250714094889; Wed, 
-	19 Aug 2009 13:34:54 -0700 (PDT)
-In-Reply-To: <20090819203336.GI3561@mammon.mene.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<d7ead6de0908190451j6ea310eaj5ae0e6641b786921@mail.gmail.com>
-	<200908191425.29202.michael@gorven.za.net>
-	<20090819144232.GD4210@thorin>
-	<20090819201645.GH3561@mammon.mene.za.net>
-	<d7ead6de0908191327k5ccb757fl7caedb05ac38d094@mail.gmail.com>
-	<20090819203336.GI3561@mammon.mene.za.net>
-Date: Wed, 19 Aug 2009 22:34:54 +0200
-Message-ID: <d7ead6de0908191334u4d99b563h3d309148481acefa@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4A8BDB5B.5000407@labri.fr>
+	<4A8C2970.5070200@duboucher.eu>	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>	<4A8C40CB.5020209@duboucher.eu>	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>	<4A8C4F85.80102@duboucher.eu>	<d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>	<4A8C5CF7.9090408@duboucher.eu>
+	<d7ead6de0908191322g2d00583el6d5087d24fe980c2@mail.gmail.com>
+In-Reply-To: <d7ead6de0908191322g2d00583el6d5087d24fe980c2@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
@@ -61,68 +55,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 20:35:01 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 20:37:57 -0000
 
-On Wed, Aug 19, 2009 at 10:33 PM, Michael Gorven<michael@gorven.za.net> wro=
-te:
-> On Wed, Aug 19, 2009 at 10:27:59PM +0200, Vladimir 'phcoder' Serbinenko
-> wrote:
->>>>
->>>> Since we're going to say no anyway, there's no reason to do it later.
->>>> =A0The
->>>> longer we wait the stronger they'll be, and the more difficult for us =
-to
->>>> reject their unreasonable demands.
->>>
->>> Because there are valid use cases that aren't about restricting the
->>> owner's
->>> freedom.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
+
+Vladimir 'phcoder' Serbinenko a =E9crit :
+> There is a point in keeping them - remote atestation. Why do I need
+> manufacturer to sign my key?
+
+No, the endorsement key pair is not used in remote attestation. Only to
+generate one time key pairs for ownership operations.
+The signature proves that the key was generated within the manufacturer
+infrastructure, and not by someone else using a fraudulent key
+generator. If the TPM is enabled to, you can reset the endorsement key
+pair and generate a new one (you can also create temporary pairs iirc);
+the only thing you'll be missing will be the manufacturer's signature
+(but you can use yours if you wishes to).
+
+>>> By using this key you can prove manufacturer that you use the key he
+>>> burned in device it controls which opens the bad doors.
+>> Well, like in any security system, you suppose the system itself is
+>> secure ... which is not always the case, intentionnaly or not.
+> Even if you're in an insecure prison you're still in a prison.
+
+Where will we go if we start thinking every security system is flawed. :|
+
+>> It's not against my words. I was telling that a malicious manufacturer
+>> can use a TPM to build a system where the BIOS is less likely to be
+>> modified. And if on top of this he uses this to protect the operating
+>> system ... These are use cases of TPM that _we_ don't want to see.
+> Unfortunately it's the cases it's designed for.
+
+No, it was designed as an hardware-based security for data, not
+exclusively for going against the end-user.
+
+>>> If you have tokens why do you care if attacker has your passphrase.
+>>> And just the keyboard input can contain a lot of valuable data itself=
+.
+>>> Why do you suppose that attacker can stole the laptop but not the tok=
+en?
+>> I'm not making any supposition, I'm making all of them. And I'm trying
+>> to reduce the different schemes an attacker could use. There is _alway=
+s_
+>> a way to steal the secret. At least let's make it less likely to happe=
+n.
 >>
->> Yes but the cost is too high. And few people who really need high
->> security can afford coreboot motherboard.
->
-> Your coreboot solution isn't really feasible. The flashed BIOS would cont=
-ain
-> a checksum of the bootloader, which means that you can't change the
-> bootloader once the BIOS is flashed. Since the bootloader contains a
-> checksum of the kernel, you can't change the kernel either.
->
-Signatures.
-> -- http://michael.gorven.za.net/
-> PGP Key ID 6612FE85
-> S/MIME Key ID AAF09E0E
->
-> -----BEGIN PGP SIGNATURE-----
-> Version: GnuPG v1.4.9 (GNU/Linux)
->
-> iQIcBAEBAgAGBQJKjGGgAAoJEIOxIz1l+OmhbikP/RhE5ToVXuBjPxolIbTQVOVM
-> 5SbmeCDA8Uu6H0eB4VoISxjJZ5hySObOMuDRjGua2ABfqxfxE8+yQARzbtaBq6tn
-> COPWFoc8hMlcq1JptwsM16R+Qe2inM0Lp/Zew6npLVRWHv1ouQUsiRDp3QiWFVwQ
-> ao+U+WfG532mDMgDlyPRamflsBxtzmg+Eb0v26OBAzh6T+k5bBAWUmbFo+iKfhp8
-> pnb1j0YUxBxuOHsfQBlDytAwRzNoB4u7MP86LFwjoilo+xaCIw/7wLwq8GRfASEX
-> gspgrL0vKUErxHGAYSLNkOW/DfUj82GTKO6NXEiqA7b9jMCIdNiz7CanbZQun+qK
-> EICT1mB8FmWsqYjJJI+I5f1K12TQJGy/VWAejs9M/JUZA1dCPSF1q0jxtNEOluOO
-> O+4+mJ8zzzt22A+p9RbANR34ix/5zG4z4T9erBqt6/+36b8FYNTth7z6S8qksW4V
-> rzS76UMhSydNItFfAEgkywWI1TDrGxFcynY9vncdFiOBKFf/vIFbzJdYA1FRL5PT
-> j5+0pZ8WbqokjqeLNOXYSOt/kMSRFuA1goL+io3aBMNajire55j+Ff5rKZ1PmamJ
-> 8xArEgEMvoLX09FamxQ0BCcB1XPNDBzZ4sby+uTORic+h7YkKMiAkK8Rv78nOHmc
-> f3Y/7dZtLqEUSEF9Eq6L
-> =3DT4Gi
-> -----END PGP SIGNATURE-----
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+> Without threat model we're speaking placebo.
+>=20
 
+Stoned Bootkit?
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+iEYEARECAAYFAkqMYpMACgkQBV7eXqefhqj45QCfUSyFLxjDy7ojXmjYfNCGbMyZ
+eFUAn2eTg1UI/ZnSg/94m+chwFsj9VWd
+=3DtyPM
+-----END PGP SIGNATURE-----
 
 
