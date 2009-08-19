@@ -1,48 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdq2V-0003zC-Ii
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 14:37:39 -0400
+	id 1MdqCr-0007Dr-H4
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 14:48:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdq2T-0003yW-6f
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:37:37 -0400
+	id 1MdqCq-0007DU-2A
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:48:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdq2O-0003wk-Hi
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:37:36 -0400
-Received: from [199.232.76.173] (port=55904 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdq2O-0003wg-EB
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:37:32 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:36787)
+	id 1MdqCl-00079K-Ik
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:48:19 -0400
+Received: from [199.232.76.173] (port=57277 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdqCl-00079H-F0
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:48:15 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:39939)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mdq2N-0001Bk-To
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:37:32 -0400
-Received: by bwz22 with SMTP id 22so4195616bwz.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 11:37:30 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MdqCk-0002n8-UH
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 14:48:15 -0400
+Received: by bwz22 with SMTP id 22so4202206bwz.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 11:48:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=BcBy9zmmPllZ0YzRFAT8Wfa8jzI4456RXhi8KSBJ0B0=;
-	b=hgsJv6xKOnUSNx9z2FsekL5k3JFDSdcZ4cPA8lbWk/fDFVj3lmYQ+OazN1YylVdeIG
-	EVEJwifUpI5kQgL8CtvShumNFy6GVEEx86RTit3zV19F5SJ9oCV6r1GM2ZAnOg861xhK
-	WeuMe9h592YuI9eyd9OGfIN8mmSJISnUBI58M=
+	bh=sLSlKJPGTqEa0ps6V6JNuAEk7Pz12vlpEdbKOgC+pqg=;
+	b=HI298yG2/FQZloLbpTp74OfuUDP7FeVqVlCF4fGDnNybEbefXTeYf2EfKrpAYRGQk+
+	uAUwUnd7dGJoS9DBaTfnXLXArOp/s4KVgWvQSVZNEjdZnNpoWbe/DT7+QT7oDh226uTA
+	O5kMikAqTgBihUVr9DzFuYHR6uxCew2arMzOc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=L+adI6uOSC2lhctUGJARrWOM1Dha9iNGOYXSkA0oOq0m8i0B0Q4LmDJY30D4uMlyCN
-	q2TAUPWpbZVNUR8P3rH1jJ7wn8veTZojQ1ObBDlZ9541+8qLYqcfhPB+dauy4riYKjdI
-	FKTwK3al8lYZrDSb5vy60zfpY2fVETikdwXzk=
+	b=cBtwtH69xfcjjHtuIknJqhf2b97AW6J3H8AZFQlv5BclrgGY8hUYmpbFr13KD87yv6
+	RXY1/7FQZThJ9QZ4fDE4Z5i7BHORmQVky5L+cB+kP2T+X4YkOaReiJ4Pjuee/K2q+IA9
+	ilHdArTYuh5pzrVSzlUVwjbJTAW0VCGCciW9Q=
 MIME-Version: 1.0
-Received: by 10.204.160.90 with SMTP id m26mr828015bkx.63.1250707049870; Wed, 
-	19 Aug 2009 11:37:29 -0700 (PDT)
-In-Reply-To: <4A8C40CB.5020209@duboucher.eu>
-References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
-	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
-	<4A8C40CB.5020209@duboucher.eu>
-Date: Wed, 19 Aug 2009 20:37:29 +0200
-Message-ID: <d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>
+Received: by 10.204.161.197 with SMTP id s5mr5219857bkx.8.1250707693829; Wed, 
+	19 Aug 2009 11:48:13 -0700 (PDT)
+In-Reply-To: <4A8C4645.1040301@duboucher.eu>
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908191425.29202.michael@gorven.za.net>
+	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
+	<200908191524.42432.michael@gorven.za.net>
+	<4A8C1DED.7030501@isaac.cedarswampstudios.org>
+	<4A8C3577.2060104@duboucher.eu>
+	<d7ead6de0908191101t2960f683lf960673228263378@mail.gmail.com>
+	<4A8C4645.1040301@duboucher.eu>
+Date: Wed, 19 Aug 2009 20:48:13 +0200
+Message-ID: <d7ead6de0908191148vf8b02dese1fd323c8ff4add3@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -57,96 +62,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 18:37:37 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 18:48:20 -0000
 
-On Wed, Aug 19, 2009 at 8:13 PM, Duboucher Thomas<thomas@duboucher.eu> wrot=
-e:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
+> Since the BIOS can be "easily" replaced, it cannot be trusted, hence you
+> can't build a chain of trust starting from your BIOS. It is a "little"
+> more difficult to replace a TPM, even more if it's holding a shared
+> secret. :)
+Write wire? Concrete around the chip? Concrete is more resistant than
+silicon as last studies have shown.
+>>
+> I completly agree with the first part, but you twisted the ending. :'(
+> I trust an open-source software, because I can see the source code (uh,
+> wait! what if I can't trust the compiler!).
+It's a known attack (and there are ways to detect it).
+> I keep trusting it because
+> the TPM tells me it hasn't been altered on my computer by nasty people.
 >
-> Vladimir 'phcoder' Serbinenko a =E9crit :
->>>> 2) Ethical Aspects
->>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>>
->>> Every technology has its evil uses, so does TPM. However, there's a ver=
-y
->>> large gap between currently implemented solutions and what you suggest.
->> How can you know this? I met persons who say that it's very difficult
->> to mount a PKI infrastructure to make remote attestation. =A0would have
->> agreed if remote attestation would be a corner case of something and
->> if there was no coordination between TPMs. But none of this holds
->> true. Additionally some manufacturers even say explicitly that the key
->> is "approved" and if you reset your TPM your key will be "unaproved"
->> which implies that some kind of such infrastructure exists.
-> What key are you talking? The Endorsment Key Pair? Those are bound to
-> the TPM (and so the platform). They may only be used for AIK generation
-> and ownership. The result is that you can trust the medium you use to
-> exchange private data with the tpm after taking control of it (using
-> HMACs). Of course, if you reset the EKP, then the TPM is marked as
-> unsecure (would you trust a website if its certificate has changed? oO).
-But why does a third instance (manufacturer) need to trust my key?
-Only one: he wants a control.
-> Also, most of the time, the reset operation is disabled by the TPME.
-This is a problem (again): you can't make TPM to behave like you want.
-> It _can't_ be used for other operations iirc.
-Checking you use windows?
+Suppose even that TPM or XYZ can ensure software isn't tampered at
+all. Attacker can alter your hardware instead. It just changes the way
+your computer is attacked, not the result. As a matter of fact
+hardware attacks are now more widespread in these considerations.
+>> TPM claims to e.g. protect your hd encryption keys. But what a hacker
+>> would do is to boot computer, wait that it retrieves the keys and then
+>> execute cold boot attack (in most cases it's enough to just cool RAM
+>> down and reboot with a USB key which will dump the memory). I don't
+>> spend my time on implementing a "security" which increases hacking
+>> cost by $15, claims to be unbreakable and can be used for evil
+>> purposes (in which case it's more difficult to crack)
 >
->>> Of course, someone may use TPM in a software suite that completly lock
->>> down your computer. However, I don't think that it's the TPM's fault;
->>> its just a technology.
->> Handcuffs are just a technology too but you probably wouldn't disagree
->> if I say that they are the opposite of freedom.
-> Hmmm, handcuffs :)
-> I don't think we are in a good direction, since you use different
-> schemes to protect material and immaterial property. I don't disagree
-> the fact that they are the opposite of freedom, but I won't personnaly
-> count this as an argument.
+> Uh, wait! There's something I don't understand there. What's the point
+> in puting the whole secret in the TPM? It's like writing your passphrase
+> on a paper and put it under your keyboard. A clever implementation would
+> be using the ownership capabilities of the TPM so that the secret can be
+> protected by system integrity _and_ password.
+Then I wait that you enter you password and leave machine unattended
+and execute my cold boot attack. If you never left machine unattended
+you don't need a chip to ensure the integrity.
+>>> This chain of trust is useful for people that have to work with a
+>>> computer and data in an untrusted environnement, and that's how and what
+>>> it was designed for.
+>> Then this design is fundamentaly flawed. You just can't trust hardware
+>> in untrusted environment.
 >
-The argument was "TPM aren't opposite of freedom".
+> This is what the TCPA is trying to solve. Not an easy question, but TPM
+> is a good begining imho (invalid the Stoned attack scheme for example)
 >
->>> The goal of TPM is to be used in broader security schemes. Its use is
->>> only to make sure that the integrity of the system was preserved. This
->>> would prevent an attacker from inserting a stealth PCI device which can
->>> leaks data using SMM.
->>>
->> Please ellaborate. Who is the attacker? What is he after in someone
->> else's computer? Obviously he isn't after hardware components. If he's
->> after the data then the owner of data should encrypt is with a decent
->> password.
-> The attacker is someone that wants to steal a secret from you (and not
-> the computer, the TPM is useless in this case). Imagine you have an
-> unbreakable password (that requires a lot of imagination). The attacker
-> will simply modify for example your bootloader with something like
-> Stoned. However, if you use a shared secret and the TPM is part of share
-> process (that means the integrity of your computer is part of the key
-> retrieval process), then this attack will simply fail.
-Why wouldn't he connect a hardware keylogger (price about $100,
-reusable) or change keyboard firmware. Neither is detectable by TPM.
-> I was talking about trust. Who and what can you trust? A closed-source
-> software?
-No
-> A black box? Your local cyber-caf=E9?
-No
-> Do you trust a TPM in being a part of a chain of trust?
-No
->
-> I completly agree with the fact that we must be vigilant. TPM is another
-> brick that can be used in any cryptographic applications (like CSS).
-> However, I truly think that simply disregarding it is a mistake: It is
-> an incredible tool in hardened software.
-I don't believe it to be wonderful in anything except giving
-impression of security. Increase of $100 is a gain but if your data is
-worth less than that your laptop will be stolen for hardware and not
-data.
-If this measure didn't come with the risk of losing freedom I would be
-for its inclusion but with warnings in manual that it provides no real
-security (I wouldn't have spend time coding it though, neither would I
-have used it). But considering the price (freedom) I reject it.
-You lose the freedom the moment when you go in prison cell and someone
-is able to close it regardless whether he actualy closes it or not -
-he has you at his mercy.
+When they provide a way to do so I would like to look at it. The only
+way I'm aware of is to put computer in 10^n tones (n being a security
+parameter) of concrete but it's pretty much a "safe" environment. Till
+they don't I consider it a non-security. And even if they do freedom
+concerns remain.
 
---=20
+
+-- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
