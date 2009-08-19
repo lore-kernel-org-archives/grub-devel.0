@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdrbl-0007wb-UN
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:18:10 -0400
+	id 1MdrgV-0003eI-9E
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 16:23:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdrbj-0007vr-Lg
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:18:07 -0400
+	id 1MdrgT-0003cg-P4
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:23:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdrbf-0007uT-TU
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:18:07 -0400
-Received: from [199.232.76.173] (port=57231 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdrbf-0007uO-RC
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:18:03 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:55454)
+	id 1MdrgP-0003XE-3V
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:23:01 -0400
+Received: from [199.232.76.173] (port=54469 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdrgO-0003Wl-Ub
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:22:56 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:33597)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mdrbf-0007Mx-8u
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:18:03 -0400
-Received: by fxm26 with SMTP id 26so3729784fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:18:02 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MdrgO-0008Ny-1E
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 16:22:56 -0400
+Received: by bwz22 with SMTP id 22so4260156bwz.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:22:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=gvz0AE8J0QZMPpYh/xuUKsuiEjLaJpZgSKsIBmsoMxY=;
-	b=Y/o9jLWD31DMN8b7E4nNEsC6fefyeMSuhsNS48e/r+Qm03agvBd9Yhpztmwwqs10bZ
-	fb0sGDh4ZdzKC/A01pw7NowkKIi0kZvxcGKEExsLHPo0IM8v9YWN/g42dT1hp20Rqrsq
-	NIPzx4eMiCS3FuXn7pMzM01lz3rTuv/NKDQYA=
+	bh=kJG+0nP9TSTX1zMnb3+gbINpOboGV57odsTg46CXeQA=;
+	b=EOhMwVSnGKZ+yrynxWNZs1I0BS1isZrH7NqpP84O+cU4g+wak6C0HvhCNOhXvIUDem
+	C4moqSNKl9aApeiUkBOXHNF9wyp5FOxnNgsFy+fq3psX3U04RrTvUy89KhREqEHqr/Wz
+	qTJBuAgP74EP61GYPrv+PEojlm29bLSzDHP04=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=dcloA2l+99Elrh8Ky6XP3uCkIvZNJUvJ0l2oBgu9wx7bG/mKTjeox1tdqi+KpHnQnB
-	7Qp44OPLrzZo1if4qVGVRkYUEZ4KSEKJA5jhb8fVhNUKRLtZABa8kSr+jPypchYLr8P8
-	FaDXNG1qKUGmjT0MJceqiuMahSKxg3ABfTTok=
+	b=n8+aLuPBYftODtVY1EMesbmk1J11qvCSLk2sMdHUVBbt8h4im7+2Om2tE+4gf98wVO
+	fHT90QFs7gSFt22Hcqn3+4IGlkB/p8Tld3192mYJYVDwNjhJVbJMlsAxH3CWBUDQ9Qa3
+	Z0rimdKi42iu/KR4xKvJgz3GfUJcVye2JPGXg=
 MIME-Version: 1.0
-Received: by 10.204.10.135 with SMTP id p7mr5315478bkp.69.1250713081960; Wed, 
-	19 Aug 2009 13:18:01 -0700 (PDT)
-In-Reply-To: <20090819200349.GF3561@mammon.mene.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<200908191425.29202.michael@gorven.za.net>
-	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
-	<200908191524.42432.michael@gorven.za.net>
-	<4A8C1DED.7030501@isaac.cedarswampstudios.org>
-	<4A8C3577.2060104@duboucher.eu>
-	<d7ead6de0908191101t2960f683lf960673228263378@mail.gmail.com>
-	<20090819200349.GF3561@mammon.mene.za.net>
-Date: Wed, 19 Aug 2009 22:18:01 +0200
-Message-ID: <d7ead6de0908191318h352c890i42216303d1c7aef2@mail.gmail.com>
+Received: by 10.204.160.90 with SMTP id m26mr911835bkx.63.1250713373713; Wed, 
+	19 Aug 2009 13:22:53 -0700 (PDT)
+In-Reply-To: <4A8C5CF7.9090408@duboucher.eu>
+References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
+	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
+	<4A8C40CB.5020209@duboucher.eu>
+	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>
+	<4A8C4F85.80102@duboucher.eu>
+	<d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>
+	<4A8C5CF7.9090408@duboucher.eu>
+Date: Wed, 19 Aug 2009 22:22:53 +0200
+Message-ID: <d7ead6de0908191322g2d00583el6d5087d24fe980c2@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -62,74 +61,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 20:18:07 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 20:23:01 -0000
 
->>>> - Lock down via proprietary crypto chip (TPM). =A0Different software c=
-an
->>>> happen if "attacker" figured out how to break into your TPM, which is
->>>> actually quite possibly easier, not harder, than replacing hardware
->>>> because the TPMs are closed systems that don't disclose their design a=
-nd
->>>> flaws...
->>>
->>> Wow! Software hacked TPM? Software breaking into TPM? I must be missing
->>> something. :|
->>
->> It's possible that using some kind of obscure power control sequence
->> you can reset tpm to its boot state and then nicely ask it to do
->> whatever you want.
+On Wed, Aug 19, 2009 at 10:13 PM, Duboucher Thomas<thomas@duboucher.eu> wro=
+te:
+> -----BEGIN PGP SIGNED MESSAGE-----
+> Hash: SHA1
 >
-> Yes, and then the decryption key is gone and my data is safe.
-Reset tpm to boot state means put it in the state as it is on boot.
-Not "wipe TPM"
+> Vladimir 'phcoder' Serbinenko a =E9crit :
+>> Could you please avoid using abbreviations. It's already hard to read
+>> TPM specs because of their twisted terminology. If EKP is the key
+>> stored in the TPM then manufacturer can keep a copy of public or
+>> private key and nobody will notice.
 >
-> It's still more secure than your solutions.
-Not a lot.
+> Sorry for the abbreviations. :|
+> According to the specs, the private endorsement key must not come out of
+> the TPM. Also, the pair has to be signed by the "manufacturer". If the
+> manufacturer is not trutworthy, he can squirt the keys and then have a
+> local copy of the pair. However, it's no use keeping this key since its
+> only use is to generate AIK (one-time key pairs that are used to
+> comunicate using HMAC).
 >
->>> This chain of trust is useful for people that have to work with a
->>> computer and data in an untrusted environnement, and that's how and wha=
-t
->>> it was designed for.
->>
->> Then this design is fundamentaly flawed. You just can't trust hardware
->> in untrusted environment.
->> Claiming to achieve impossible is an advantage proprietary security
->> suites have over free ones.
+There is a point in keeping them - remote atestation. Why do I need
+manufacturer to sign my key?
+>> By using this key you can prove manufacturer that you use the key he
+>> burned in device it controls which opens the bad doors.
 >
-> Yes it's impossible, but TPM moves it a lot closer.
+> Well, like in any security system, you suppose the system itself is
+> secure ... which is not always the case, intentionnaly or not.
+Even if you're in an insecure prison you're still in a prison.
 >
-infinity-$15=3Dinfinity
-> --
-> http://michael.gorven.za.net/
-> PGP Key ID 6612FE85
-> S/MIME Key ID AAF09E0E
+> It's not against my words. I was telling that a malicious manufacturer
+> can use a TPM to build a system where the BIOS is less likely to be
+> modified. And if on top of this he uses this to protect the operating
+> system ... These are use cases of TPM that _we_ don't want to see.
+Unfortunately it's the cases it's designed for.
 >
-> -----BEGIN PGP SIGNATURE-----
-> Version: GnuPG v1.4.9 (GNU/Linux)
+>> If you have tokens why do you care if attacker has your passphrase.
+>> And just the keyboard input can contain a lot of valuable data itself.
+>> Why do you suppose that attacker can stole the laptop but not the token?
 >
-> iQIcBAEBAgAGBQJKjFqlAAoJEIOxIz1l+Omh4F4QAIv+bH8dG5BHanHwm9HyBGF+
-> 3golKVb+E3t0bDb/vzgLCMnRSkRvGpV6g2dMy3dUIom/Gima5AkLfixcaK1YYecv
-> yFiHroIp3T+NhfBICfVYleAlKu9ri5fuoJzyONx5Uwhmo/fHdZYApvIm34dXJf0D
-> 4V+z74OL/AHOZpc5HWoimvoO3p30nbBMALVKoH5du9vKtnRsL9uypqCBhP9tKe+L
-> j2JdY5ZLZaAFMOCgnrkZ7kS1s6gQ74LD0kYRgW9idvdvRkH4t6vqqf8PRVLKAJJQ
-> q/dL6WfLjlfkWwdH0HFOn4m7zvIvX3d5qTUrToSOgAJXuSWpW4vDlLwldepjlyfF
-> 72pYDbFWHg3cMjQ46oQebCbA5dDogfQ+uNVh/8jwHzXr7rCArhpVwNBmuwIw3k9v
-> hwljr4lsLtjg+8x0km3zGo7dS7vkStjVslPCp/XRz/3QwSYJETWZgwvGUAlxmIw0
-> V5Ju7qxAKB3AowCe7RpLIy95LpRnjRmJZjLoVJwkf2BVJNte7yeQhSU6U5N59EEC
-> PHlDuxbEWqzYXTmcOTjPu/2vBWdPysIUC7RpkisB592SJ8Zkr4iZtGEg/xmWWDLT
-> wu9DphdcDaE62ePFlfouedOoDOl1ZUV1dGwuWXND55UJjlgzLEBegR1Sg6qoup3L
-> NAjC4pUJowcsfog9vlY5
-> =3DhJYM
-> -----END PGP SIGNATURE-----
+> I'm not making any supposition, I'm making all of them. And I'm trying
+> to reduce the different schemes an attacker could use. There is _always_
+> a way to steal the secret. At least let's make it less likely to happen.
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
-
+Without threat model we're speaking placebo.
 
 --=20
 Regards
