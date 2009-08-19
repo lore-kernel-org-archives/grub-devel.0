@@ -1,55 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MdiVJ-0003zE-Mj
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:53 -0400
+	id 1MdiuV-0006JS-DR
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 07:00:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdiVI-0003x5-2j
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:52 -0400
+	id 1MdiuT-0006Iy-9a
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 07:00:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdiVC-0003p6-Q2
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:51 -0400
-Received: from [199.232.76.173] (port=50302 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdiVC-0003ok-JQ
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:46 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:52041)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MdiVC-00038p-85
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 06:34:46 -0400
-Received: by fxm26 with SMTP id 26so3336854fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 03:34:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=gSLy8kLFUy+y9sfECfvA3N40lbCVCTet9HkUgaCGw9s=;
-	b=BGL4u7nTcO5AsO7RcxmQ/4pdwC4lbAyfH0isGjLKJe9JVHlqHrwRZM7P6rA5PCp7rH
-	3EPd0qk9syHt+LE+9J3o7VwZVKjCtAU0Wp5Z0emj5rptyYQiTL4nVbesAx9Qpu1ZxH/6
-	Dyg7XDh/8jCrxJ8yBSYWnN16X+GD0WBHz0xqc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=xOe0yen/xVay/OChmOt1M9wNHlQj6fxpZT++6JT0HWQdnu9g6qcNGKObh34K+rBjOC
-	wWrBRb6OGMM1CTCOexv1eUCqtkgLNbOAUO6CvkueJJFBnWu/7CeJ/FsS0S2jgWWHbRlM
-	IJ5u/TL7WpAgJ0Ev+0njRqxEfQuyUkn5wtQ4Y=
+	id 1MdiuO-0006HK-ID
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 07:00:52 -0400
+Received: from [199.232.76.173] (port=52382 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdiuO-0006HF-EI
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 07:00:48 -0400
+Received: from iona.labri.fr ([147.210.8.143]:33089)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <fleury@labri.fr>) id 1MdiuN-0008Jv-Pw
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 07:00:48 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 120EC36B90
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:00:44 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id mMN+laoZoWwl for <grub-devel@gnu.org>;
+	Wed, 19 Aug 2009 13:00:43 +0200 (CEST)
+Received: from [147.210.8.12] (aldebaran.labri.fr [147.210.8.12])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id DDE1736B6D
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 13:00:43 +0200 (CEST)
+Message-ID: <4A8BDB5B.5000407@labri.fr>
+Date: Wed, 19 Aug 2009 13:00:43 +0200
+From: Emmanuel Fleury <fleury@labri.fr>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.12.2 with SMTP id 2mr4126382fgl.12.1250678083650; Wed, 19 
-	Aug 2009 03:34:43 -0700 (PDT)
-In-Reply-To: <d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-References: <ca0f59980908190205w3dbbe42eva9a13c6836663a8b@mail.gmail.com>
-	<d7ead6de0908190245p111497d3j4edb5e108ffbb01f@mail.gmail.com>
-	<a5d587fb0908190258j464d033t13791cdd5afa3847@mail.gmail.com>
-	<d7ead6de0908190313n192b368dlc20f5e8fcf61b846@mail.gmail.com>
-Date: Wed, 19 Aug 2009 12:34:43 +0200
-X-Google-Sender-Auth: 8f086ea17c5920ed
-Message-ID: <a5d587fb0908190334t5b62f415u2aaeae5851a71e82@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: Error: [-] ERROR:
-	/var/run/p0f.sock: Connection refused
-Subject: Re: [RFC] Redesign of the menu system
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,56 +50,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 10:34:52 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 11:00:53 -0000
 
-2009/8/19 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->>> To have level or tree-like model you can use '.' as a name separator
->>> it will make the system uniform with current FreeBSD booting.
->>
->> XML/CSS is not the easiest format to work with but a bunch of
->> variables which represent a tree is not nice either.
->>
->> However, apt has settings format that allows to specify variables both
->> separately and as trees (using {} nested blocks).
->>
-> Do you mean sth like
-> set root {
-> =C2=A0branch {
-> =C2=A0 =C2=A0 value =3D key;
-> =C2=A0}
-> }
-> ?
-> This would effectively promote 'set' to a keyword of grub-sh scripting
-> language but I'm ok with this.
+Dear all,
 
-Yes, something like that.
+I know this is a quite sensitive topic and I'm really not willing to
+start a new flame-war about it. I just want to know the exact status of
+it and what is the (official) position of the GRUB team on the TPM suppor=
+t.
 
-I am not sure how the configuration parser currently works and what
-are the implications of adding this syntax.
+Last discussion about the TPM issue was in February (see:
+http://lists.gnu.org/archive/html/grub-devel/2009-02/msg00217.html) and
+it ended up with a kind of statu quo.
 
-But having a shorthand
+I just propose to expose the consequences of TPM support for GRUB, first
+in a technical point of view and then on an ethical one. Then, I hope
+the GRUB team will write his official position on the TPM support.
 
-set root.branch {
- value1=3Dkey1;
- value2=3Dkey2;
- value3=3Dkey3;
-}
 
-for
+1) Technical Aspects
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
-set root.branch.value1=3Dkey1;
-set root.branch.value2=3Dkey2;
-set root.branch.value3=3Dkey3;
+From a purely technical point of view, the TPM support in GRUB is about
+the "Trusted Boot" with a partial support and a full one.
 
-is good for several reasons. At the very least it reduces typing,
-enhances readability somewhat, and allows for more modular
-construction of multilevel menus or such.
+Partial support means that GRUB is able to (TPM commands are taken from
+"Part 3 - Commands", see further for references):
 
-apt uses :: for separator (not .) and any :: can be replaced with {
-and has to be closed with } then.
+1) Perform a SHA-1 digest (TPM_SHA1Start and TPM_SHA1Update commands) of
+the kernel that is intended to be loaded.
 
-Thanks
+2) Extend the PCR register (TPM_SHA1CompleteExtend command) with the
+SHA-1 digest.
 
-Michal
+3) Read the PCR (TPM_PCRRead command) and compare it to a recorded value
+of a previous (safe) boot. We assume that the previous link of the chain
+of trust (BIOS?) has already checked that GRUB hasn't been tampered
+before starting it.
+
+If this part fail, GRUB should stop here and tell the user that the
+kernel has been tampered. If everything went ok, GRUB get back to the
+usual way...
+
+
+
+A full support of TPM means that GRUB should also be able to ask to a
+remote authority if the content of the PCR is still ok... Technically,
+it would be stupid to include a full TCP/IP stack (or whatever network
+protocol) into GRUB, so it would be much more realistic to just leave it
+to the OS and only pass the needed data to it.
+
+[Note: I have to admit that I don't see how to deal properly with this
+full support as you somehow need to rely on some links of the chain of
+trust that may have been tampered. Implementing this step may require
+quite a lot of thinking (and personally, I don't think it worth it...
+but it's only my humble opinion).]
+
+
+For the TPM specifications see:
+
+- Part 1 - Design Principles
+http://www.trustedcomputinggroup.org/files/resource_files/ACD19914-1D09-3=
+519-ADA64741A1A15795/mainP1DPrev103.zip
+
+- Part 2 - Structures of the TPM
+http://www.trustedcomputinggroup.org/files/resource_files/8D3D6571-1D09-3=
+519-AD22EA2911D4E9D0/mainP2Structrev103.pdf
+
+- Part 3 - Commands
+http://www.trustedcomputinggroup.org/files/static_page_files/ACD28F6C-1D0=
+9-3519-AD210DC2597F1E4C/mainP3Commandsrev103.pdf
+
+
+2) Ethical Aspects
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Ok, lets end here with the technical point of view and consider now the
+ethical point of view.
+
+The core of the problem with TPM has been nicely summed up by Robert
+Millan in the last thread about it:
+
+=C2=AB If there was a device that behaves like a TPM except remote
+attestation is not possible (e.g. by one of the means described above),
+I wouldn't object to it, and I think the GNU project wouldn't either,
+but then referring to that as "TPM" is misleading. =C2=BB
+
+Indeed, let us imagine one moment that GRUB has a full support of TPM
+(meaning what I've stated before plus remote attestation).
+
+Firms will be able to use GRUB to lock down a computer to a specific
+software suite. Being able to remotely add (or revoke) at will some of
+its customers. Which is quite close to the "treacherous computing"
+described by Stallman...
+
+The only thing users can do, would be to install a new BIOS, totally
+reformat the hard-drive and install his own OS.
+
+[Note that, according to the TPM specifications, it is always possible
+to clear the TPM without password under physical presence assertion
+(TPM_ForceClear command, Part 3, p.29) and thus the user will also be
+able to use the TPM (if you are ok to loose all the data stored on the
+platform).]
+
+On the other hand, there is a quite high step between the partial
+support that I've described before and the full support with remote
+attestation... (and users may require this partial support for their own
+usage).
+
+Now, the question whether one shouldn't support a technology because it
+may lead to evil usage is something that should be solved inside the
+GRUB team (and I believe that the GRUB team has already solved this
+question out).
+
+
+3) GRUB Team Position ?
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+So, what is the official position of the GRUB team about TPM ? Did it
+change since February ?
+
+Regards
+--=20
+Emmanuel Fleury
+
+Programs must be written for people to read,
+and only incidentally for machines to execute.
+  -- Abelson & Sussman, SICP, preface to the first edition
 
 
