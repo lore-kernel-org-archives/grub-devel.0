@@ -1,50 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdqpe-0000us-0Q
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 15:28:26 -0400
+	id 1MdrAW-00063c-Jc
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 15:50:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdqpc-0000sU-TL
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:28:24 -0400
+	id 1MdrAU-000607-9e
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:49:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdqpX-0000cF-8E
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:28:23 -0400
-Received: from [199.232.76.173] (port=52808 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdqpX-0000bt-1h
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:28:19 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:53378)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MdqpW-0005Wj-IP
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:28:18 -0400
-Received: by fxm26 with SMTP id 26so3698906fxm.42
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 12:28:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=jDN23+CTZJiQRXoZCgmnasfTR6the+vnX+zDAhyGZ5Y=;
-	b=Pvj2VLd0wzbkBq1jndUuisRDO+aDYMvNFre182uKLI/JCGnVpsVSCJzOas3kMadrBz
-	YCMWh8L6W45TXxEtClprzC4KMPH9IihRX6oaFGNcg96MRkaOg3Aldyv1x9opK9JXoZJO
-	EA9uUMW1MaXfguUY88oh5rBvY/F7IQeQEHppk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=GOJ6iXPfgjVGnBB3hlgubPQYl67vO+HBLNYulKQ6wfeWWPmqp107YEMC0QTFXdfz0B
-	OqyDb+t+EPoZFjhdsVspQZ3iTuqpJmS0qqpz6t9OEfWTdZa8ePWfxbSfFbfQqY3u7aUK
-	ctTSKkIWaQI4OeXx3vVf/U7BGE+6l7o+nDYFo=
-MIME-Version: 1.0
-Received: by 10.204.10.135 with SMTP id p7mr5276541bkp.69.1250710097151; Wed, 
-	19 Aug 2009 12:28:17 -0700 (PDT)
-In-Reply-To: <4A8C4F85.80102@duboucher.eu>
-References: <4A8BDB5B.5000407@labri.fr> <4A8C2970.5070200@duboucher.eu>
-	<d7ead6de0908191004o5b9ba94ia05319d81f1208a8@mail.gmail.com>
-	<4A8C40CB.5020209@duboucher.eu>
-	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>
-	<4A8C4F85.80102@duboucher.eu>
-Date: Wed, 19 Aug 2009 21:28:17 +0200
-Message-ID: <d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MdrAT-0005zC-RJ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:49:57 -0400
+Received: from [199.232.76.173] (port=47371 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MdrAT-0005ys-6n
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:49:57 -0400
+Received: from mammon.mene.za.net ([78.46.253.195]:36456 helo=mail.mene.za.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1MdrAS-0001zu-F2
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 15:49:57 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id 26AE47E41C;
+	Wed, 19 Aug 2009 21:49:51 +0200 (SAST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=date:from
+	:to:subject:message-id:references:mime-version:content-type
+	:in-reply-to; s=alpha; bh=ZD9e6cHxDmvtBUfag/zVlP8LoyY=; b=ES5nx6
+	nai8Gh1t0EZkmIAcBfDfdxk9A2GB3jTGLPQ+Gye2WBS6zPNoTOIeN4fET4w7yurQ
+	xq2ZCVsUJOnfQkmfOweWSzWNy0bBwC3f2Eoxp9l/L7Ns90FdUAGuxy5gREQ5ttLK
+	tOkcNZf4gnebS7ax7a+mm2HKOuLI7EPEEKg/M=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=date:from
+	:to:subject:message-id:references:mime-version:content-type
+	:in-reply-to; q=dns; s=alpha; b=xAEShHWxf/wOk6IXXttp5E+lchZSbimf
+	WzyZ+8W//FHDHVPyImCucH4BB83ZXiDDyR5RxX1b7MkO6g/9EVBWooqflCRzgeNe
+	IoJTQc477krzXlpKA4efU9CR65Gj96c4b6stMlOyf1JsTt+77co7rOJk9T6Wicu/
+	Z24notMIDqU=
+Received: by mail.mene.za.net (Postfix, from userid 1000)
+	id EA6947E6EC; Wed, 19 Aug 2009 21:49:50 +0200 (SAST)
+Date: Wed, 19 Aug 2009 21:49:50 +0200
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <20090819194950.GD3561@mammon.mene.za.net>
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908191425.29202.michael@gorven.za.net>
+	<d7ead6de0908190542n43cf75aas7f69a5863666ef6c@mail.gmail.com>
+	<200908191524.42432.michael@gorven.za.net>
+	<d7ead6de0908190648r43c8f234qca5e1422fae93755@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="c3bfwLpm8qysLVxt"
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908190648r43c8f234qca5e1422fae93755@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
@@ -59,67 +61,189 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 19:28:25 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 19:49:58 -0000
 
-On Wed, Aug 19, 2009 at 9:16 PM, Duboucher Thomas<thomas@duboucher.eu> wrot=
-e:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
->
-> Vladimir 'phcoder' Serbinenko a =E9crit :
->> But why does a third instance (manufacturer) need to trust my key?
->> Only one: he wants a control.
->
-> I don't see where the TPME needs to trust the EKP in the specification.
-Could you please avoid using abbreviations. It's already hard to read
-TPM specs because of their twisted terminology. If EKP is the key
-stored in the TPM then manufacturer can keep a copy of public or
-private key and nobody will notice.
->
->>> Also, most of the time, the reset operation is disabled by the TPME.
->> This is a problem (again): you can't make TPM to behave like you want.
->
-> Yep, but why would you allow reseting the EKP? You can reset everything
-> else because you may need to, but it's no use reseting the EKP.
->
-By using this key you can prove manufacturer that you use the key he
-burned in device it controls which opens the bad doors.
->>> It _can't_ be used for other operations iirc.
->> Checking you use windows?
->
-> Not the TPM, only a ***** BIOS and a ***** manufacturer (which can base
-> their scheme on TPM). We saw this in the past, but we didn't needed a
-> TPM for that, only human mind. :|
-But TPM is designed to prevent BIOS modifications.
->> Why wouldn't he connect a hardware keylogger (price about $100,
->> reusable) or change keyboard firmware. Neither is detectable by TPM.
->
-> Because sometimes the security isn't only reduced to a passphrase.
-> Sometime tokens have their uses.
-If you have tokens why do you care if attacker has your passphrase.
-And just the keyboard input can contain a lot of valuable data itself.
-Why do you suppose that attacker can stole the laptop but not the token?
->
->> I don't believe it to be wonderful in anything except giving
->> impression of security. Increase of $100 is a gain but if your data is
->> worth less than that your laptop will be stolen for hardware and not
->> data.
->
->> If this measure didn't come with the risk of losing freedom I would be
->> for its inclusion but with warnings in manual that it provides no real
->> security (I wouldn't have spend time coding it though, neither would I
->> have used it). But considering the price (freedom) I reject it.
->> You lose the freedom the moment when you go in prison cell and someone
->> is able to close it regardless whether he actualy closes it or not -
->> he has you at his mercy.
->
-> Don't you think it isn't even worth working on?
-If not the freedom concerns it could be fun coding. But IF.
+
+--c3bfwLpm8qysLVxt
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Wed, Aug 19, 2009 at 03:48:18PM +0200, Vladimir 'phcoder' Serbinenko wro=
+te:
+>On Wed, Aug 19, 2009 at 3:24 PM, Michael Gorven<michael@gorven.za.net> wro=
+te:
+>> On Wednesday 19 August 2009 14:42:37 Vladimir 'phcoder' Serbinenko wrote:
+>>> Even if they can't stop from working at all they can make it
+>>> effectively useless by e.g. not allowing you to see online videos, buy
+>>> online or even just send an e-mail (saying it's "spam control") if you
+>>> aren't TPM-checked
+>>
+>> That falls under the supporting-possibly-harmful-technology argument. It=
+'s not
+>> very different from saying "you must use Silverlight to view videos" and
+>> whatnot. If you don't want to follow their requirements, then don't.
+>>
+>If it becomes widespread you will need to crack TPM to use mplayer to
+>watch videos.
+
+Yes, this is a possibility.
+
+>>> >> 2) The similar features can be implemented without resorting to TPM =
+by
+>>> >> using coreboot and make every stage verify the signature of every ne=
+xt
+>>> >> stage.
+>>> >
+>>> > Trust has to start somewhere, and the more difficult it is to comprom=
+ise
+>>> > that the better.
+>>>
+>>> flash rom with cut write wire is impossible to compromise without
+>>> physical access.
+>>
+>> Valid solution, but does it protect the contents of the flash ROM? (i.e.=
+ can
+>> you read the contents?)
+>You need root access or possibility to remove the chip. Which can be
+>made arbitrarily hard
+
+My use case involves physical access.
+
+>>> Coreboot can make this too. And firmware doesn't need TPM to do such
+>>> checks.
+>>
+>> Yes, except coreboot isn't widely supported.
+>It's not a reason to obey BIOS manufacturers.
+
+You're not obeying them.
+
+>>> >> > A full support of TPM means that GRUB should also be able to ask t=
+o a
+>>> >> > remote authority if the content of the PCR is still ok...
+>>> >>
+>>> >> Why do I as user need someone else to check my computer?
+>>> >
+>>> > Because you don't always own or completely control the computer.
+>>>
+>>> Then someone is already holding you hostage. We won't help them to
+>>> restrict your freedom further.
+>>
+>> Or you're the person who owns and wants to secure the computer. Maybe yo=
+u want
+>> to co-locate your server and make sure the technicians at the DC can't
+>> compromise it,
+>If you don't trust a location, change it. They have physical access
+>and can execute a wide range of attacks.
+
+So you're saying that you can't solve my use case, right? TPM provides=20
+significantly more security against a physical attack.
+
+>> or you're guarding against data loss if your laptop gets
+>> stolen without having to enter decryption passwords on boot, or a whole =
+lot
+>> of other situation where *you* are putting *your* computer in an untrust=
+ed
+>> environment.
+>If there is no interractive authentication key is stolen together with
+>laptop. If you have data worth more than a laptop itself you can't
+>assume your attacker to be short on resources. If you don't most
+>thieves will just wipe the harddrive.
+
+Yes, but the key can only be used if the system is booted with the=20
+current trusted parts which would then enforce proper access control.
+
+>>> How? Respond to questions I asked (the 4 crypto questions). During
+>>> your whole discussion you assumed that attacker already has root
+>>> access and argued how to prevent him from changing the kernel. But
+>>> what's the use if he already has root access (or in other words
+>>> already has the security on the knees and can do whatever he wants).
+>>
+>>> 1) "Which attacks is it supposed to deflect?"
+>>
+>> My main use case is unattended booting with an encrypted harddrive, and
+>> protecting against physical access or theft.
+>>
+>>> 2) "Does it deflect those attacks?"
+>>
+>> It seriously raises the bar to such attacks, since the attacker would ne=
+ed to
+>> pry the decryption key out of the hardware.
+>>
+>You can't seriously assume an attacker with intentions not having
+>enough money to buy a system using same RAM format and few bottles of
+>liquid nitrogen and download linux designed for cold boot attack.
+>As you can see for an attacker with intentions TPM isn't of any
+>problem. Supporting it would mean waste time and risk freedom of all
+>GNU users just for the few to feel more secure ("feel" and not "be").
+
+All security is a trade off. Yes, TPM doesn't make it impossible, it=20
+just makes it a heck of a lot harder and raises the bar significantly.
+
+>>> 3) "How much does the security costs?" (in money, ressources and
+>>> inconvinience)
+>>
+>> The cost of a TPM chip and some setup time.
+>>
+>And the freedom.
+
+If you don't want to use it then don't. I'd like the freedom to make my=20
+system more secure.
+
+>>> 4) "Which other holes does it open?"
+>>
+>> Obviously the TPM could have flaws which cause it to divulge the decrypt=
+ion
+>> key. I don't see it lessening the security of the system though.
+>>
+>using GPT instead of pc-style would also increase security with this
+>idea since you need an OS supporting it.
+
+That doesn't provide any security whatsoever.
+
+>>> > The only valid argument I see against TPM is the
+>>> > supporting-possibly-harmful-technology one. But then we shouldn't use
+>>> > crypto at all because it can be used for DRM...
+>>>
+>>> It's not just "possibly harmful", it's "designed with harm in the mind".
+>>
+>> Disagree.
+>Why is remote attestation an important part of specification then? Why
+>don't they want to give you the key burned in TPM on a piece of paper?
+>Why do options to reset TPM are "optional"?
+
+Okay, fair enough, there are parts of TPM which can and are possibly=20
+intended to screw over the user. That doesn't make the whole thing=20
+worthless however.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+http://michael.gorven.za.net/
+PGP Key ID 6612FE85
+S/MIME Key ID AAF09E0E
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+--c3bfwLpm8qysLVxt
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAEBAgAGBQJKjFdeAAoJEIOxIz1l+Omh6+kQAKn7AA4+FAfBepHaqW8E8U/i
+2sKN1AGF9iRWr1xAgi/RqMBdOBTLy+KMHZjWptRssacs/uaMRnYhDwfCLBmhuBct
+auKgYDAuubkw2AJtpciaAwr+hf5i44y+ULa52TGS36feT9jlNr2HM/QaiiaDcI9g
+Mk2Is/kPiaWWR0nRq7dLR2TMQ58gqvWSqWXy6TTM0W1oYSFCgKLmYvLuOAvYHCmF
+9y2UsujahVUOTM+sRtgLXiO5W3meiIuRt/qF0QPrgkUS7MmcX3Vn0pLfAWQ/y069
+o82FKx/rhhCVHFP43ujRX4Nr//0i8j6rGkYtbfENH14ReUvZQ/Kwc5eLw95N0U8b
+t6+uRPbweB6Zf1U6gpF3y50cp6VStV5rqMgpHmrfYSmpG9Qn1jq/oB+vyQddx7NU
+ABTiio1g/8HK9ufGK1jmmI9h66zJLieNhpjlULh35x6jYU15b/2LqiNH0J7a991y
+wQEpoG3v9qtE3dN0Yw46Fhgk1MqJE4+Dlql3JLRPA9of37M4SMZv7lBh5QJzBf+k
+7Y50fZlCoqxl9DZNtcioTtOLqD1yLQqIjsksicqR4XuyFWFaRgOF3OQuG3gtcc3b
+dQyExeqX93o93hXz77bly5DbPsBvXq+QUEr2SB0BXu3AF1xbHvLMed1vBe7Yl3zY
+divHis4Pt+BK92bJWAXL
+=uh0w
+-----END PGP SIGNATURE-----
+
+--c3bfwLpm8qysLVxt--
 
 
