@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mdmp6-0005dQ-N4
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:36 -0400
+	id 1Mdmuh-00074R-9X
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mdmp3-0005cY-Vs
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:34 -0400
+	id 1Mdmuf-00073Z-3t
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mdmoz-0005ZV-6x
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:33 -0400
-Received: from [199.232.76.173] (port=50606 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdmoy-0005Ye-JC
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:29 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:53444)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mdmow-0001bm-0K
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:26 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1Mdmou-0000Wk-Va
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:11:25 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mdmou-0007SN-9K
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 17:11:24 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mdmot-000245-C3
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 17:11:23 +0200
-Date: Wed, 19 Aug 2009 17:11:23 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090819151123.GB7859@thorin>
-References: <d7ead6de0908150747k30600a00kc07aaf3a475d546e@mail.gmail.com>
-	<20090817134302.GI32551@thorin>
-	<d7ead6de0908170654j7c2daa17j4cced19e8c8101a9@mail.gmail.com>
+	id 1Mdmua-00071h-KU
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:20 -0400
+Received: from [199.232.76.173] (port=39635 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mdmua-00071a-BJ
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:16 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:49190)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MdmuZ-0003Hi-RD
+	for grub-devel@gnu.org; Wed, 19 Aug 2009 11:17:16 -0400
+Received: by fxm26 with SMTP id 26so3532243fxm.42
+	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 08:17:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=cutKsVJ3ZduPxEP2YmyPidAZ/mcdmgXpZaQ6QPrAEcY=;
+	b=nGIMngZTwQL2i8+CxBa6e94nGQra2F3UjBBS4XuL4E/n/cvmda4CcApz46L7LQbfO7
+	0XzcvBUJi9fifAZsTdWYEDBf5TDmI+2Beo0+Y/Ci6hjB9L1xwEPfXsrBVsHvRjU4rK4o
+	aekmp4hD3xFaCwODJdEcv8GIZHnYnP2DKaaI0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=g6aDbCvTsm6dRvUXUy+aMGitpXT36HIy0phaIHrqxivz6b6NlQLeGk+ODa82eQd+qC
+	DfOH2edyS259xSeQ+Z/sbqW99ws4QHiA3+14y9+tzP/WIKjC6t8z9oWXulzW70wxvZJn
+	L+FzVBrIuQxkA0EFL9WjoiwCewg/t+SIZf4R8=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908170654j7c2daa17j4cced19e8c8101a9@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] save around 100 bytes on core.img by inlining small
-	misc.c functions
+Received: by 10.204.34.70 with SMTP id k6mr4954376bkd.178.1250695033371; Wed, 
+	19 Aug 2009 08:17:13 -0700 (PDT)
+In-Reply-To: <20090819150848.GA7859@thorin>
+References: <20090605173640.GW7367@riva.ucam.org>
+	<d7ead6de0906051055k16a46bd9vbcbcd7f0abd31eb0@mail.gmail.com>
+	<153689213.20090605201753@gmail.com>
+	<1248619241.25072.19.camel@fz.local>
+	<d7ead6de0907260920w23aae8ebn8a3aaf051bc590a@mail.gmail.com>
+	<20090819150848.GA7859@thorin>
+Date: Wed, 19 Aug 2009 17:17:13 +0200
+Message-ID: <d7ead6de0908190817r4381d425w300f6a49c87aedfa@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Re[2]: 'password' command in GRUB 2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,47 +60,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 15:11:34 -0000
+X-List-Received-Date: Wed, 19 Aug 2009 15:17:21 -0000
 
-On Mon, Aug 17, 2009 at 03:54:06PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Mon, Aug 17, 2009 at 3:43 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Sat, Aug 15, 2009 at 04:47:32PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> +static inline char *
-> >> +grub_strncat (char *dest, const char *src, int c)
-> >> +{
-> >> +  char *p = dest;
-> >> +
-> >> +  while (*p)
-> >> +    p++;
-> >> +
-> >> +  while ((*p = *src) != '\0' && c--)
-> >> +    {
-> >> +      p++;
-> >> +      src++;
-> >> +    }
-> >> +
-> >> +  *p = '\0';
-> >> +
-> >> +  return dest;
-> >> +}
-> >
-> > Some of them (like this one) are surprisingly big.  Did you test them
-> > separately?
-> Yes I did. My test environment was a core.img with pc+fat+biosdisk. I
-> have a log which functions save how much. In this case inlining
-> strncat saved 21 bytes. The reason for some bigger functions to be
-> inlined is that they are used only in non-size critical parts. In this
-> case it's used in LUA and iso9660.mod (one call). So inlining strncat
-> always saves space (even if iso9660.mod is in core.img but there is no
-> size limit when booting from cd).
+On Wed, Aug 19, 2009 at 5:08 PM, Robert Millan<rmh@aybabtu.com> wrote:
+>
+> I agree with this proposal in general. =A0Except with the concept of "use=
+rs",
+> which I think might be overkill. =A0GRUB is not a Un*x with its /home and
+> per-user settings. =A0These passwords just protect resources, so I'm not =
+sure
+> if there's a point in managing users as an intermediate layer between
+> passwords and the restricted resource.
+The concept of users allows to use other authentication methods then
+password. Consider a possibility of fingerprint authentications. 2
+users needing superuser privilegies can share the same password but
+have trouble sharing fingerprints. Another possibility is LUKS
+authentication - user is considered ok if his password unlocks the
+slot number N. If we ask users to share the same keyslot on luks we
+get in the way of luks keyphrase revocation.
+Additionally this simplifies the configuration as you don't need to
+write password at every menuentry directive.
+While the concept of users isn't strictly necessary it allows easy
+management of multiple authentication methods and is really helpful
+even  for just managing multiple passwords
+>
+> What does everyone else think?
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Ok, fine with me then.
 
--- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
