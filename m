@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Me4gS-0003ci-Dk
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 06:15:52 -0400
+	id 1Me4kX-0005SZ-5U
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 06:20:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Me4gP-0003b4-LB
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:15:49 -0400
+	id 1Me4kV-0005S8-SU
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:20:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Me4gK-0003Y2-ML
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:15:48 -0400
-Received: from [199.232.76.173] (port=33108 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Me4gK-0003Xz-Hb
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:15:44 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:51293)
+	id 1Me4kR-0005Qp-74
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:20:03 -0400
+Received: from [199.232.76.173] (port=55016 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Me4kQ-0005Ql-U8
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:19:59 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:57957)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Me4gJ-0007Xl-RQ
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:15:44 -0400
-Received: by fxm26 with SMTP id 26so4103124fxm.42
-	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 03:15:43 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Me4kQ-00088q-LC
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 06:19:58 -0400
+Received: by fxm26 with SMTP id 26so4105210fxm.42
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 03:19:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=cW/U6mGpBOezakDyhwNSc+mafuUqCfHJBeZ/0itpw7k=;
-	b=TWxbop3/s0K48dQ8HO8ekaSjxdD321CiGEMWBHl0hc/EqRwsIH9lobD9uJcjKd+Hnc
-	ZXIMKL2QTxGp294CN8R9p1L8DN2oQABwTPgL4o0fSXpq456Q1bGc0W7HJaaU3wCtJg+w
-	PHuSskZDEgcpiGXMrFeXoe8ZTES5KueBD31JI=
+	bh=Lgr8vMoxvsFD3W4CjC5lCtCUDbdPvuo5wQ7FiPTPHvQ=;
+	b=r8/XlALbXmRjGGp1iFLTp3KWy30vO6pBY73HC/xCsYxTKZ/b9/KmmHtf69q/yX5BZy
+	ifTMAwsnbpu343ugwRSOKXsKEpXo/be5i3+AVp1UQebvnd2KFcWsCvnZJp4LnerUnY1v
+	+KALyS9NTmZEDXJynkO5CFCS+uWB8UM7PIiW4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=DQDvDKBs6wmJXyGEODyyo6jWW3a8y1bzrkdi+YzDB5DF+87+Ih8KiVZZGEv3468029
-	ZOqCAu1mlM10lsKr94ovmbWpmf1TkuG1R6Zq1QfITYvNXrCWYSqlZ5xsc4TBtwzftiae
-	nol3AjlQiRbFc2bswZQuWEnfadANYX4mimxzQ=
+	b=j0FrylvHmtBsEk2TsIIGouNYqmWoT3s98OTNkYaYQxbiCdK2pxDKyCpFURV7DKek+J
+	VUKqXn7iFknh6M4oBvRLADSt47Q38Mq+oGPG6dt1QSKgeDWlCSNfZAAZFXsWFYPIa4aY
+	rXWMv/4VoxcEQ5YhKJ+Q19TCMREvsMSyhHtbc=
 MIME-Version: 1.0
-Received: by 10.204.24.130 with SMTP id v2mr5970833bkb.33.1250763342833; Thu, 
-	20 Aug 2009 03:15:42 -0700 (PDT)
-In-Reply-To: <200908200938.26095.michael@gorven.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<20090819201340.GG3561@mammon.mene.za.net>
-	<d7ead6de0908191325j2c4bed9ela14332828d7cadab@mail.gmail.com>
-	<200908200938.26095.michael@gorven.za.net>
-Date: Thu, 20 Aug 2009 12:15:42 +0200
-Message-ID: <d7ead6de0908200315w75fb7e48wf95786f446f2976d@mail.gmail.com>
+Received: by 10.204.143.144 with SMTP id v16mr5885434bku.167.1250763595141; 
+	Thu, 20 Aug 2009 03:19:55 -0700 (PDT)
+In-Reply-To: <200908200940.34656.michael@gorven.za.net>
+References: <4A8BDB5B.5000407@labri.fr> <4A8C6293.7030102@duboucher.eu>
+	<d7ead6de0908191344y2b9e59cfk26a69da6817c37dd@mail.gmail.com>
+	<200908200940.34656.michael@gorven.za.net>
+Date: Thu, 20 Aug 2009 12:19:54 +0200
+Message-ID: <d7ead6de0908200319n1ca5c078gaeb0a59ffcfa81f0@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -58,35 +57,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2009 10:15:50 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 10:20:04 -0000
 
-On Thu, Aug 20, 2009 at 9:38 AM, Michael Gorven<michael@gorven.za.net> wrote:
-> On Wednesday 19 August 2009 22:25:00 Vladimir 'phcoder' Serbinenko wrote:
->> > 99% of people with this use case are not going to put their BIOS chip in
->> > concrete. Configuring a TPM chip a lot easier.
->>
->> 98% of people in this case don't really care if they are secure or not.
+On Thu, Aug 20, 2009 at 9:40 AM, Michael Gorven<michael@gorven.za.net> wrote:
+> On Wednesday 19 August 2009 22:44:18 Vladimir 'phcoder' Serbinenko wrote:
+>> But why can't I generate my keys on first use? Or why do I need
+>> manufacturer's signature?
 >
-> I said "with this use case".
-It's also what I meant. Most sysadmins just need someone to blame if
-it goes wrong.
->
->> >> Then I wait that you enter you password and leave machine unattended
->> >> and execute my cold boot attack. If you never left machine unattended
->> >> you don't need a chip to ensure the integrity.
->> >
->> > That's a completely different issue which you don't have a solution to
->> > either.
->>
->> And which makes all the hassle around TPM worth nothing
->
-> Cold boot attacks can be mitigated somewhat because the BIOS would be
-> configured to only boot from the harddrive. The BIOS would have to be reset
-> before booting from another device, but this would break the trusted path
-> which means that it has to happen during the attack itself.
-It just means one needs to move memory to another computer.
->
-> Michael
+> You don't.
+Exactly. But signature is there which makes it possible to challenge
+user to use TPM without owning the system. For user it doesn't matter
+if key is signed or not. If TPM was supplied blank and the user could
+generate keypair himself then if he doesn't want to use TPM he could
+generate a keypair in GnuPG and noone would be able to distinguish it
+from TPM key.
+The owner would have a public key and he would know it's the key from
+TPM because he himself generated and retrieved it.
+But do manufacturers do it that way?
 >
 > --
 > http://michael.gorven.za.net
