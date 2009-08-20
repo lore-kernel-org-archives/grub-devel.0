@@ -1,59 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mduka-0007Zx-Vt
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2009 19:39:29 -0400
+	id 1Me2EP-0005sT-20
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MdukZ-0007ZP-WC
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 19:39:28 -0400
+	id 1Me2EN-0005s1-Oc
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MdukZ-0007Z7-B5
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 19:39:27 -0400
-Received: from [199.232.76.173] (port=45106 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MdukZ-0007Yr-3v
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 19:39:27 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:3655)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MdukY-0001Cw-Md
-	for grub-devel@gnu.org; Wed, 19 Aug 2009 19:39:26 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1085429fge.7
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2009 16:39:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=dIXefrRcTAQ8oCOPlJkRYjfvog/syykbLO1py05XlgE=;
-	b=jDUcCDSGm6KBajhDVYhoVnKv25ihGM9OucJ+CiuE/+UuTV1m9ZnTrgseCUQZ6XofIr
-	XyeA7shrWMBuMsF5ZV74s84xvlpXyd+vGRK4Mfo0uJsZtHTQPTTXenB7qdfuhEm+yXDG
-	JV/xY/hmePbO/oNB5gJ7ME2CxCpxIuKMcd8mw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=tMW3/NL31H5Bw6Ztg+wVXDvOmXmgaxsKZ23n+b/B7N0bBO2XRWp6Fu+Xshq5f/YRfM
-	vE+CtkrJw7MIthMnfxEQNxOcNYWL88m7+ltnqN5dwln1jE/O2kFbFHWwuKpIJj7s2jXM
-	HWYtWR9oKe1GiO4z1KFGvv/105qxxkCpxq2GI=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.254.11 with SMTP id b11mr4597567fgi.62.1250725165349; Wed, 
-	19 Aug 2009 16:39:25 -0700 (PDT)
-In-Reply-To: <d7ead6de0908191400m17bc23dfn344fb657608e93eb@mail.gmail.com>
-References: <4A8BDB5B.5000407@labri.fr>
-	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>
-	<4A8C4F85.80102@duboucher.eu>
-	<d7ead6de0908191228g7f1d30f7m474301616fe8539b@mail.gmail.com>
-	<4A8C5CF7.9090408@duboucher.eu>
-	<d7ead6de0908191322g2d00583el6d5087d24fe980c2@mail.gmail.com>
-	<4A8C6293.7030102@duboucher.eu>
-	<a5d587fb0908191342g6149980y29690c33edd6da2d@mail.gmail.com>
-	<4A8C674E.4020401@duboucher.eu>
-	<d7ead6de0908191400m17bc23dfn344fb657608e93eb@mail.gmail.com>
-Date: Thu, 20 Aug 2009 01:39:25 +0200
-X-Google-Sender-Auth: d85eea8ca01e6094
-Message-ID: <a5d587fb0908191639i7a41fab4qd7fb9350fbda81d4@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1Me2EJ-0005r2-SH
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:43 -0400
+Received: from [199.232.76.173] (port=54375 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Me2EJ-0005qz-NB
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:39 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:31516)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <michael@gorven.za.net>)
+	id 1Me2EJ-0001K2-5J
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:39 -0400
+Received: from mammon.mene.za.net ([78.46.253.195] helo=mail.mene.za.net)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1Me2EI-0001ws-9Q
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:38:38 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id AF3CE7E2F6
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 09:38:31 +0200 (SAST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=0+aeRRbi5w+Md
+	3WsMkFqXnLjE48=; b=SIxR2jsNO3kfQCcxbDzXFBg4vDyt7i0+gG7yaY06KweKD
+	1G04i7vlcyXupOefnIi3MwX6t3hG23k8ABwk/cj7fi+/+QXWNEi7aOSJm2lgBHWG
+	HGhrbPjT8BK4hSQeaX5232nIis2YcGFkR2Rjw10hfDT/cD3MQLOERYij2dC2xM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=zVrA62v
+	vUHSPV+wzDttWAZRd9YSQ0/pd12ghE3QUuhoOSg5E/oDDBblWj98xHZX45hIiEHN
+	k9Fq71/AAkmdFvBWXG6QgsCAzOwhNdGr/tJIci3ZWEG/dMd/JqgbQkPmk30+4LEs
+	cvE8L4bpihw77xeTh+l2PC1eRw80e8AiG/DY=
+Received: from molech (dsl-241-125-225.telkomadsl.co.za [41.241.125.225])
+	by mail.mene.za.net (Postfix) with ESMTPSA id D45707E2EE
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 09:38:30 +0200 (SAST)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Date: Thu, 20 Aug 2009 09:38:14 +0200
+User-Agent: KMail/1.9.10
+References: <4A8BDB5B.5000407@labri.fr>
+	<20090819201340.GG3561@mammon.mene.za.net>
+	<d7ead6de0908191325j2c4bed9ela14332828d7cadab@mail.gmail.com>
+In-Reply-To: <d7ead6de0908191325j2c4bed9ela14332828d7cadab@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart3710035.Ff5i1uI910";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200908200938.26095.michael@gorven.za.net>
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
 Subject: Re: TPM support status ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -67,40 +66,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2009 23:39:28 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 07:38:44 -0000
 
-2009/8/19 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
-> On Wed, Aug 19, 2009 at 10:57 PM, Duboucher Thomas<thomas@duboucher.eu> w=
-rote:
->> -----BEGIN PGP SIGNED MESSAGE-----
->> Hash: SHA1
->>
->> Michal Suchanek a =C3=A9crit :
->>>>> Without threat model we're speaking placebo.
->>>>>
->>>> Stoned Bootkit?
->>>
->>> Coreboot can prevent that as well as TPM can.
->>>
->>
->> Coreboot can be "stoned" as easily as your MBR since you can easily
->> rewrite the MBR from the software. On MB that does not support online
->> overwriting, you may require physical access (but since you already have
->> to do some dirt work to replace your RO BIOS, that is not really difficu=
-lt).
-> You can remove TPM too
+--nextPart3710035.Ff5i1uI910
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-That would remove the keys, too. And the chips are designed to erase
-them in this case because then you could copy your media files from
-one device to other and not buy media for each device separately.
+On Wednesday 19 August 2009 22:25:00 Vladimir 'phcoder' Serbinenko wrote:
+> > 99% of people with this use case are not going to put their BIOS chip in
+> > concrete. Configuring a TPM chip a lot easier.
+>
+> 98% of people in this case don't really care if they are secure or not.
 
-But the bios on most boards is removable and/or upgradeable in place
-so you can do the same with TPM+BIOS as you could with coreboot+any
-crypto you choose but you get much fewer options in the case of
-TPM+BIOS.
+I said "with this use case".
 
-Thanks
+> >> Then I wait that you enter you password and leave machine unattended
+> >> and execute my cold boot attack. If you never left machine unattended
+> >> you don't need a chip to ensure the integrity.
+> >
+> > That's a completely different issue which you don't have a solution to
+> > either.
+>
+> And which makes all the hassle around TPM worth nothing
 
-Michal
+Cold boot attacks can be mitigated somewhat because the BIOS would be=20
+configured to only boot from the harddrive. The BIOS would have to be reset=
+=20
+before booting from another device, but this would break the trusted path=20
+which means that it has to happen during the attack itself.
+
+Michael
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 1E016BE8
+S/MIME Key ID AAF09E0E
+
+--nextPart3710035.Ff5i1uI910
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUASoz9cYOxIz1l+OmhAQptVg//TwrUr4+TRWLPgcB2gGxnwrAQcSMUy3da
+GHl7sLqIxmsSWagvEOSJgSGJU3brxXNjkw38o4JR3n8jeQJPmQeBzRaHt99CLFz2
+Uk74ZcvuKb5JaqkOFH0SzgacPpnyV3oqKtqJ7a2eh7P/5neP7KiSkWiaK7lG95oo
+54LSZ5rbhepgfGpDzOHNDT5CSXbiDSN0e30PRUHaLgZGvXrgSWKtKGqeL0jz3q81
+QpBrGKy9lSwKxxWy19gkXl1gA+810KOJV/0OloMPOoeTDj4jwGMOgxZCLvcfj9E/
+B0ZS6+FiPlqge65CkhNRSR2+N1ktTS411wOhRW2Ba6mnMnJKoA6dmxI7GUQ4ibWQ
+88BRdmU16YUg2ykLvVOQN/yVAgiQWShorHBEgiXz6El0xhrYbVJdKQd8SDwZ8vq6
+IqovUcRYCCOEuzcP5QNvCjDwr7e2mTaotKVr/6uJ9hajuOk0LImWTg8tbE8oSlFi
+likXN27jH0vaDfNjK1ZXbVG1RnU7/D0fKoCK9+UAjrh5Xt6QwtpSyoRl95cSjBHs
+mnTRH9G5ctQ2uByNL+dTVfG65HIoMDF6AaCBgS4CuPVaW2N+vzFrzpVwd9VmrZul
+Cx0osFRRJcFGPjs8KP0FQoux7/GmnZ1vKvQ4dtFvcZgS58w9USm6awMzPtrDHabD
+QjawIcfrb7Q=
+=a4hD
+-----END PGP SIGNATURE-----
+
+--nextPart3710035.Ff5i1uI910--
 
 
