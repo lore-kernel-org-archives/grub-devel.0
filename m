@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MeD2c-0005yI-0y
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 15:11:18 -0400
+	id 1MeDcx-0002zs-8M
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 15:48:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MeD2a-0005wf-Ga
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:11:16 -0400
+	id 1MeDcu-0002x1-3N
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:48:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MeD2V-0005uY-G4
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:11:15 -0400
-Received: from [199.232.76.173] (port=42421 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MeD2V-0005uN-9i
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:11:11 -0400
-Received: from mail-vw0-f182.google.com ([209.85.212.182]:46348)
+	id 1MeDcp-0002pT-Df
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:48:47 -0400
+Received: from [199.232.76.173] (port=33915 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MeDcp-0002p7-8S
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:48:43 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:52564)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1MeD2V-0005TP-0s
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:11:11 -0400
-Received: by vws12 with SMTP id 12so180093vws.24
-	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 12:11:09 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MeDco-0002kE-L3
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 15:48:42 -0400
+Received: by bwz22 with SMTP id 22so138275bwz.42
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 12:48:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=7f7NhQpDsJKSzmIZYuXyqeCMSiimkGF0CBNVdFjobOw=;
-	b=dmQSXsYcoz/vMFwB+cwGHISvlExkMD4RVFL05AOuXABLO+MDyQyUIbvTZO4TvTKt4P
-	h2c4tRN5ylENX2vVOlaGq+jzg4QQs0/TMK1CH0wbeOUMTX4rkrGlCDrCus4qBxELPVKH
-	fP4XJJqZlXaETlYtBGj7nLcAb8j2Bb3HOTVzA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=sdFpa3VrD4O5ydsJ8tzKUiGCzjlSy2z3vYj2lwa2f/npp+y4YRUGt2I4ImXCVVcW7h
-	EkxczvWmbP+ydmG2NyyV0dPJZvN/8p0H3IbSc8f+uQyRC9idxEp4qaYBVBCqhrh3Gz2L
-	k6Rip8twxIuMGTl1xWvlxS0B8I15Gva9uKnDY=
+	bh=2w5Mur8nV6NNlVyANDEmWHII1Z1vCqXoxFfHXjyZxXA=;
+	b=FA0cVK52KqbDYMzGWWEkyHVF7gkQSzSVHcWWL57e8kximvUM3UVxl0dQi4v+7UzYp1
+	L1AHq/pQr52rjIMjVv8voeTzkqgXNELHFX2rFxiq4z3uKWQjUBt7SEHkzEgKNG2Oyuru
+	xE/SL0ZevLrsyCvQsXimJFQ9kmfkLO4pwOPSs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=TPYhdryzc2J6RqM2pCOzSKC7hB2TkJW1r5ritKu6BYkgTsl6l87zseBXsjEp8KTHTv
+	nq4h3umJCcNfrt96L4BH76mjuiiWY8OTgqO58C3aTQIUbPPF3YBrziUtlAFBcV3G+L5M
+	RKmInbGh0Lv70R/rramdiR0TW8FjErcFgqGnw=
 MIME-Version: 1.0
-Received: by 10.220.44.146 with SMTP id a18mr317515vcf.11.1250795469601; Thu, 
-	20 Aug 2009 12:11:09 -0700 (PDT)
-Date: Thu, 20 Aug 2009 21:11:09 +0200
-Message-ID: <9b888b60908201211k5c04421pde5ecaababd8981e@mail.gmail.com>
-From: adrian15 adrian15 <adrian15sgd@gmail.com>
-To: grub-devel@gnu.org
+Received: by 10.204.34.20 with SMTP id j20mr169091bkd.57.1250797720478; Thu, 
+	20 Aug 2009 12:48:40 -0700 (PDT)
+In-Reply-To: <4A8D9776.9030809@own-hero.net>
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908201008.01687.michael@gorven.za.net>
+	<a5d587fb0908200120u631f3ae7o8819e12fad3aa042@mail.gmail.com>
+	<200908201033.21202.michael@gorven.za.net>
+	<a5d587fb0908200358j1a5a279as4175b322361b261b@mail.gmail.com>
+	<4A8D7A47.90704@duboucher.eu> <20090820174705.GA18371@thorin>
+	<4A8D9776.9030809@own-hero.net>
+Date: Thu, 20 Aug 2009 21:48:40 +0200
+Message-ID: <d7ead6de0908201248s1c388d74u90faa703adb634aa@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Osprober lua script problems when setting root
+Subject: Re: about smartcards (Re: TPM support status ?)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,42 +61,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2009 19:11:16 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 19:48:49 -0000
 
-Hi Grub-devel,
+> The TPM can't modify anything either. A TPM is a _passive_ crypto module.
+Even if it's so the question which was specifically discussed in
+parallel thread is TCG bootpath which is a bad thing
 
-     I have built a custom grub2-based cdrom (I am using grub2 from
-debian unstable) that uses osdetect.lua which I have fetched from
-phcoder git two or  three days ago.
-I have an Ubuntu 9.04 installation in my Virtualbox test machine.
-After running the AUTO MAGIC BOOT which actually sources
-$prefix/osdetect.lua I get an entry called:
-Linux 2.6.28-11-generic.
 
-Its content is:
-set root = hd0,1
-linux /boot/vmlinuz-2.6.28-11-generic root=UUID= ro
-initrd /boot/initrd.img-2.6.28-11-generic
-
-When booting the entry I get:  error: not an assignment.
-
-The first bug is that error message seems not meaningful to me.
-The second bug is that it seems that the set root line should not have
-spaces around the equals sign.
-So it should have produced: set root=hd0,1.
-
-Or is it maybe that Debian's grub2 is not updated enough to allow
-spaces around the equals sign and svn version it is?
-
-Thank you for you attention.
-
-phcoder, whenever the bug is fixed can you please send me a download
-url for the updated file? Thank you.
-
-adrian15
 -- 
-Support free software. Donate to Super Grub Disk. Apoya el software
-libre. Dona a Super Grub Disk.
-http://www.supergrubdisk.org/index.php?pid=10
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
