@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MeACS-0004rh-DC
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 12:09:16 -0400
+	id 1MeAGX-0000Kj-5r
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 12:13:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MeACQ-0004r0-Q4
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:09:14 -0400
+	id 1MeAGV-0000Hj-Uq
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:13:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MeACK-0004ov-Ff
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:09:12 -0400
-Received: from [199.232.76.173] (port=32811 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MeACK-0004oq-7H
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:09:08 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41157 helo=aybabtu.com)
+	id 1MeAGR-00006h-9l
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:13:27 -0400
+Received: from [199.232.76.173] (port=55490 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MeAGR-00006D-5f
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:13:23 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:60199 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MeACJ-00009C-Ht
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:09:07 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MeAGQ-0000lg-BF
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 12:13:22 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MeACF-0002mX-IK
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:09:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MeAGN-0002ms-3M
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:13:20 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MeACC-0006zf-GV
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:09:01 +0200
-Date: Thu, 20 Aug 2009 18:09:00 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MeAGJ-00086l-2I
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:13:15 +0200
+Date: Thu, 20 Aug 2009 18:13:15 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090820160857.GA10903@thorin>
+Message-ID: <20090820161315.GB10903@thorin>
 References: <4A8BDB5B.5000407@labri.fr>
 	<d7ead6de0908190451j6ea310eaj5ae0e6641b786921@mail.gmail.com>
 	<200908191425.29202.michael@gorven.za.net>
@@ -54,23 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2009 16:09:15 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 16:13:28 -0000
 
 On Wed, Aug 19, 2009 at 10:27:59PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> It could mean you can't read a book unless you use their designated
-> >> non-free
-> >> reader (with DRM restrictions, etc).
+> >> Right, but we're defending the rights of the legitimate owner of that
+> >> device,
+> >> which doesn't have to be the same as the end user (e.g. kiosk).
 > >
-> > So use a different bank and a different publisher.
-> How many record labels will not jump on occasion of an efficient DRM?
-> How many banks will resist the temptation to say "we're more secure
-> because of TPM"
+> > I don't see how you're defending the owner's rights. If the owner wants to
+> > lock down the device then they should be able to.
+> kiosks are physically protected
 
-And I forgot to mention tax filings, which may also end up preventing free
-software from being used to file taxes.  Likewise for many other tasks that
-citizens can't avoid.
+I can lock devices just fine without ressorting to appointing someone else as
+manager of my crypto chain.
 
-So, just move to another state and use a different IRS?
+TPM itself does *nothing* to lock down devices.  If using a TPM for this
+purpose is more convenient, that's only because of artificial reasons.
 
 -- 
 Robert Millan
