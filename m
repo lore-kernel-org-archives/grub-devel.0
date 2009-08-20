@@ -1,56 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Me2OX-0006Uv-Nt
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:13 -0400
+	id 1Me2Rs-0007OH-7B
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Me2OV-0006Ud-My
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:11 -0400
+	id 1Me2Rq-0007NU-Cj
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Me2OT-0006Ty-I5
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:10 -0400
-Received: from [199.232.76.173] (port=46952 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Me2OT-0006Tv-EO
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:09 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:31894)
+	id 1Me2Rp-0007N8-T6
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:38 -0400
+Received: from [199.232.76.173] (port=34695 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Me2Rp-0007N1-Pr
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:37 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:32040)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1Me2OS-0002Sm-U6
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:09 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152])
+	(Exim 4.60) (envelope-from <michael@gorven.za.net>)
+	id 1Me2Rp-0002rx-8M
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:37 -0400
+Received: from mammon.mene.za.net ([78.46.253.195] helo=mail.mene.za.net)
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Me2OS-0002Tq-8D
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:49:08 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1122737fge.7
-	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 00:49:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=frKbIN/H1WZcwQ3JvapHL/bkowRZrjqZM0pEWgPWhjs=;
-	b=BBOMOBxvqCeyLsnogaK8nDWk3K1nziPVGi+3yyp3e0Z0QBVtTNqDUCjMWgerqnA0Sj
-	Pu/KHdBoPLtBLi3DakowTliDDqCSjuUfvgZTEf3zk8vp341zVbbs9IHbqdJrxjLA1btp
-	iVAnfthCRIMdWwl6cEGWSIyQqx7Qxil7+pWKg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=LFYRAXKa5kxmlUTvkAD1ZJSAMpsXxiJQ1oHjQsQfCimejI/eSEbto4rCv0V75nCxnQ
-	ULR2puZzUSZD1tv9CtbapFg0mMYKSnVzWzydjcnzxYNQU6ZqzwXhOz9hDDg+16Yj5CHs
-	G5oVNVSfL88tahVDmIn15xWJosxVwjPYds4Bs=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.249.30 with SMTP id w30mr4845025fgh.35.1250754546503; Thu, 
-	20 Aug 2009 00:49:06 -0700 (PDT)
-In-Reply-To: <200908200941.55245.michael@gorven.za.net>
-References: <4A8BDB5B.5000407@labri.fr>
-	<d7ead6de0908191137p515fb213s6ae3504e26e5b86c@mail.gmail.com>
-	<a5d587fb0908191221q119890fbr7d3bd904d0036411@mail.gmail.com>
-	<200908200941.55245.michael@gorven.za.net>
-Date: Thu, 20 Aug 2009 09:49:06 +0200
-X-Google-Sender-Auth: ddf116289f6f7172
-Message-ID: <a5d587fb0908200049x6b666368v2130948b510d7627@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	(envelope-from <michael@gorven.za.net>) id 1Me2Ro-0002cd-52
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 03:52:36 -0400
+Received: from mail.mene.za.net (localhost [127.0.0.1])
+	by mail.mene.za.net (Postfix) with ESMTP id 772A87E2F6
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 09:52:34 +0200 (SAST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; s=alpha; bh=fIcJMtORKEX9J
+	nmBpT4uJgtHBL8=; b=KWE8XiGGryV3cDHMMVmORDjjP9c121mfGvrmt9p3vSJs+
+	ollUTE20CN0WY/2kf7s7xiPIxI0y6LVcKaTaf+fnP0vVyu7DbCVgrNldPpiKU2Eb
+	ob/1H7OaxD3eGsZNinTxQTqfcOXZLFZpm4ggNxNLoZ/vK1yeBrEwySdVyaXy9k=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to
+	:subject:date:references:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:message-id; q=dns; s=alpha; b=FzgizkW
+	t2tI83Jkcfa/Lmge7E+nsxSYo6Cb9Bd4Xmmu9AYJRslTDmlTw/P84qPUOvdSI2ie
+	Rb4SzULLosJHBv7viJ7H4od4GO5YzCsdpjUswCX/gDfYdhTixqoJEYn3zg5OQxwP
+	Td8aX38tFNvd0E+Umfx6czHhqdSaZ9a2iVsI=
+Received: from molech (dsl-241-125-225.telkomadsl.co.za [41.241.125.225])
+	by mail.mene.za.net (Postfix) with ESMTPSA id 8DC627E2EE
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 09:52:33 +0200 (SAST)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Date: Thu, 20 Aug 2009 09:52:28 +0200
+User-Agent: KMail/1.9.10
+References: <4A8BDB5B.5000407@labri.fr>
+	<200908200941.55245.michael@gorven.za.net>
+	<a5d587fb0908200049x6b666368v2130948b510d7627@mail.gmail.com>
+In-Reply-To: <a5d587fb0908200049x6b666368v2130948b510d7627@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart1629728.VbX2DBIO2k";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
+Message-Id: <200908200952.29010.michael@gorven.za.net>
 X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
@@ -67,23 +66,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2009 07:49:11 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 07:52:38 -0000
 
-2009/8/20 Michael Gorven <michael@gorven.za.net>:
-> On Wednesday 19 August 2009 21:21:28 Michal Suchanek wrote:
->> Tell me one technical benefit of TPM over coreboot.
+--nextPart1629728.VbX2DBIO2k
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+On Thursday 20 August 2009 09:49:06 Michal Suchanek wrote:
+> 2009/8/20 Michael Gorven <michael@gorven.za.net>:
+> > On Wednesday 19 August 2009 21:21:28 Michal Suchanek wrote:
+> >> Tell me one technical benefit of TPM over coreboot.
+> >
+> > Coreboot doesn't provide protected storage of secrets (e.g. harddrive
+> > decryption keys).
 >
-> Coreboot doesn't provide protected storage of secrets (e.g. harddrive
-> decryption keys).
+> TPM does not either at the time the BIOS is loaded. Remember, it's the
+> CPU what's running the BIOS, not the TPM chip.
+>
+> Only after BIOS enables TPM or coreboot enables any crypto device you
+> choose you get any secrets or keys.
 
-TPM does not either at the time the BIOS is loaded. Remember, it's the
-CPU what's running the BIOS, not the TPM chip.
+So? It's still protected storage. You can read a BIOS chip, but you can't j=
+ust=20
+read the contents of a TPM chip.
 
-Only after BIOS enables TPM or coreboot enables any crypto device you
-choose you get any secrets or keys.
+Michael
 
-Thanks
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 1E016BE8
+S/MIME Key ID AAF09E0E
 
-Michal
+--nextPart1629728.VbX2DBIO2k
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUASo0AvIOxIz1l+OmhAQpzTw/+N3DnaXDmjOnT0jB2AbFMuRRxaJPcd4Mo
+vZWTtWZBsXOQJpnwkeuw7Ik7Lfv5lZItH0qeeW0zMDG6NXpxETEnAwU6rsTGLfEh
+FAGn1hsqEGjznAVAkvXLknFcWX1nSfG8+/h7471P2Ue1EyJb1bg2ti3KPKea70sC
+c73VKyZ7vGkc83bVS8niwGJEEvVbDwXDgkH50zQvqhUYq7FFU5y6FfgTO4cT6CAh
+Sbs4I0R8YNNIhqXhyqY6fhnJylx5tqw3EriMlBAJorAN0+sSTop4VBs805T4U2Lc
+0/8M8NxMOrOMgNMsRzU4PhMzO12kQaHF6Niloet6sLTf/LzlmN4ufplROOfBmhBR
++7pAoF1OZhrVwQiZmN1KCnPs4GX4Gx4sedPkA3sL5DJSaC5F6gLxkfoHxziZKfic
+b/AEHRpNIP9vtYx3jsQMB09FmX5Y2IrSdrnA8W8MB4IYyxu9e5cpD7wcbB5OKjka
+wna6HAVw+6wmPAXKUIWMrWZLDvoshohu3hJb/iz3m2g9eohbLvNyvxkHQhWyjvTR
+Fk75xNqszMCBQj6k2Umk9ROeQrytSNGx1DmaIE3k3CMOUryPh3PUeN4BXZ8u+uLA
+Wgy6OlqZ/yYRuA+rl2hXPJzHImZYnTVWgkiOIzlzhqLScL46jZTnIViF1pBzihbU
+osIUTLGeX4Y=
+=n+6v
+-----END PGP SIGNATURE-----
+
+--nextPart1629728.VbX2DBIO2k--
 
 
