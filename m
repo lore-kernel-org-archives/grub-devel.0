@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MeFvw-0001IY-9d
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 18:16:36 -0400
+	id 1MeFy8-0002wr-BJ
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2009 18:18:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MeFvt-0001IM-Of
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:16:33 -0400
+	id 1MeFy6-0002vb-AG
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:18:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MeFvo-0001GI-Kd
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:16:32 -0400
-Received: from [199.232.76.173] (port=49130 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MeFvo-0001GF-Gk
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:16:28 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:26994)
+	id 1MeFy1-0002qH-Ft
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:18:49 -0400
+Received: from [199.232.76.173] (port=45510 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MeFy1-0002qA-Am
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:18:45 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:60085)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MeFvo-0006qI-8R
-	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:16:28 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MeFy0-0007Jr-QL
+	for grub-devel@gnu.org; Thu, 20 Aug 2009 18:18:45 -0400
 Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 20 Aug 2009 18:16:19 -0400
+	by c60.cesmail.net with ESMTP; 20 Aug 2009 18:18:44 -0400
 Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id B654834C6A
-	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 18:31:17 -0400 (EDT)
+	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 4992434C6A
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2009 18:33:34 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <d7ead6de0908190305o39906fbo3ac31665d050ca75@mail.gmail.com>
-References: <d7ead6de0908141353j1f8b394axd9c7c14b9272977c@mail.gmail.com>
-	<1250287249.8137.65.camel@mj>
-	<d7ead6de0908190305o39906fbo3ac31665d050ca75@mail.gmail.com>
+In-Reply-To: <20090819151821.GC7859@thorin>
+References: <1244022215.3429.17.camel@fz.local>
+	<1244062540.20653.11.camel@mj> <1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local> <1250617493.3810.15.camel@mj>
+	<d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+	<20090819151821.GC7859@thorin>
 Content-Type: text/plain
-Date: Thu, 20 Aug 2009 18:16:24 -0400
-Message-Id: <1250806584.2668.61.camel@mj>
+Date: Thu, 20 Aug 2009 18:18:41 -0400
+Message-Id: <1250806721.2668.62.camel@mj>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Split big and little endian BeFS and AtheFS
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,31 +50,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2009 22:16:34 -0000
+X-List-Received-Date: Thu, 20 Aug 2009 22:18:50 -0000
 
-On Wed, 2009-08-19 at 12:05 +0200, Vladimir 'phcoder' Serbinenko wrote:
+On Wed, 2009-08-19 at 17:18 +0200, Robert Millan wrote:
 
-> > I'm fine with the split, but please use something more descriptive than
-> > U16, U32 and U64.  Maybe fs_to_cpu16() etc.
-> >
-> U* was here before me but here is a patch w/o them
+> The eye candy is nice but not so important.  For me, gfxterm should be
+> default on platforms where it's available, because it implements UTF-8,
+> which is necessary to support l10n.
 
-Sorry, I didn't realize that.  Then maybe it would be better to apply
-that part separately after the split.
-
-Please define macros with arguments.  It makes the code more readable.
-
-Please don't introduce excessively long lines in *.rmk files.  Newlines
-are cheap :-)
-
-I don't think we should rename "byte_order" to "unused".  Just because
-we doesn't use it now to determine the endianess, it doesn't mean that
-the field becomes meaningless.  We may want to check it in the future.
-
-There are other fields in the superblock that we don't use, such as
-"flags", yet we don't rename them to "unusedN".
-
-Apart from that, I'm fine with the patch.
+Fine with me.   Just please don't rely on existence of modules.
 
 -- 
 Regards,
