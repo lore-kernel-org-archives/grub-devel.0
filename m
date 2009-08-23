@@ -1,52 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfApC-0003NX-9D
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 07:01:26 -0400
+	id 1MfArL-0004Ql-Hu
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 07:03:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfApA-0003MP-LF
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:01:24 -0400
+	id 1MfArK-0004Ps-2D
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:03:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfAp6-0003K0-0k
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:01:24 -0400
-Received: from [199.232.76.173] (port=34416 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfAp5-0003Jt-PQ
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:01:19 -0400
-Received: from mail-ew0-f211.google.com ([209.85.219.211]:41860)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MfAp4-00068r-MT
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:01:19 -0400
-Received: by ewy7 with SMTP id 7so1701624ewy.31
-	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 04:01:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=EwbzwLG/7jBBm5JrYHm+8KrWTuUW+BGeYArt6hRCKGg=;
-	b=KItiLTHf3X1dGdicicgjidzmKCrbczYk7NTlWt8vZV/7OFOU9q0u2iv3AxCNt4MViO
-	Bp0TycCmtMmahgEGXS9vfQLpY9OhW0YTGrTpfCGamc2ArDdptd+7czwYPW25/8HLrB/H
-	EqQRm7l3cGqYrxKulFBKO22TcikpEcI6EXbls=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Tzr3xwrPigjAFD+ef624z6erNN39+/AeLa19balxfHyhjG4GKOb6+5wB79M9X5Pi56
-	bdbq402VvzEhq1hvAO3BGnLplVvRq18H4Gy3pfoMyf5aRgKCtwhNK8gLI1Np44cStSHP
-	0ndolO/rx2UoVvdPhIDM5g6RDNzA5a4zqNKj8=
-MIME-Version: 1.0
-Received: by 10.210.17.14 with SMTP id 14mr3505758ebq.11.1251025276259; Sun, 
-	23 Aug 2009 04:01:16 -0700 (PDT)
-In-Reply-To: <20090823103254.GD4130@thorin>
-References: <d7ead6de0908161151w45621c35p6a6d6e1c69d21019@mail.gmail.com>
-	<20090817134956.GM32551@thorin>
-	<d7ead6de0908210557x2c15ed3dm725e36fec5d28943@mail.gmail.com>
-	<20090823103254.GD4130@thorin>
-Date: Sun, 23 Aug 2009 13:01:16 +0200
-Message-ID: <d7ead6de0908230401x3f2ba344he29469a0d009a3be@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MfArF-0004NO-1G
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:03:37 -0400
+Received: from [199.232.76.173] (port=57070 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfArE-0004NC-SR
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:03:32 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:57850 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1MfAr7-0006Vn-MD; Sun, 23 Aug 2009 07:03:26 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MfAr3-0007jA-V4; Sun, 23 Aug 2009 13:03:22 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MfAr3-0001x5-DR; Sun, 23 Aug 2009 13:03:21 +0200
+Date: Sun, 23 Aug 2009 13:03:21 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH 2/2] "auto" keyword in gfxmode and gfxpayload 
-	specification
+Message-ID: <20090823110321.GM4130@thorin>
+References: <1244022215.3429.17.camel@fz.local> <1244062540.20653.11.camel@mj>
+	<1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local> <1250617493.3810.15.camel@mj>
+	<d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+	<20090819151821.GC7859@thorin> <1250806721.2668.62.camel@mj>
+	<1251015769.3612.3.camel@fz.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1251015769.3612.3.camel@fz.local>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Pavel Roskin <proski@gnu.org>
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,43 +56,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 11:01:24 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 11:03:38 -0000
 
->
-> Ah, I see. =A0Yeah, we really should contemplate into detecting native
-> resolutions.
->
-> But is there any reason we don't want this behaviour when gfxmode was
-> not set? =A0If we can avoid an additional keyword, what we do fits better
-> with what the user would expect.
-When gfxmode wasn't set it's treated like if it was set to "auto".I
-feel like having keyword "auto" can be handy in situations like
-gfxpayload=3Dkeep,auto
-Which with payloads needing working graphics would mean "use current
-graphics mode if we're already in one, otherwise autodetect"
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Sun, Aug 23, 2009 at 10:22:49AM +0200, Felix Zielcke wrote:
+> Am Donnerstag, den 20.08.2009, 18:18 -0400 schrieb Pavel Roskin:
+> > On Wed, 2009-08-19 at 17:18 +0200, Robert Millan wrote:
+> > 
+> > > The eye candy is nice but not so important.  For me, gfxterm should be
+> > > default on platforms where it's available, because it implements UTF-8,
+> > > which is necessary to support l10n.
+> > 
+> > Fine with me.   Just please don't rely on existence of modules.
+> > 
+> 
+> Here's now a patch which moves the check for vbe.mod from 00_header to
+> grub-mkconfig and enables gfxterm if it's found.
 
+Just a min, I think Pavel's concern about reliing on existence of modules was
+resolved with this commit:
 
+2009-08-21  Pavel Roskin  <proski@gnu.org>
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+        * Makefile.in (install-local): When checking if a file is in the
+        build directory, use "test -e" to detect symlinks.
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+        * Makefile.in (install-local): Remove all files in
+        $(DESTDIR)$(pkglibdir) before installing new files there.
+
+Pavel, if you could confirm that you're ok with checking for module
+existance, maybe Felix' patch can be made simpler.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
