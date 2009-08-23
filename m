@@ -1,45 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfMDt-00057n-2A
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 19:11:41 -0400
+	id 1MfMiZ-0003GB-Iy
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 19:43:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfMDq-00053Y-P8
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:11:38 -0400
+	id 1MfMiX-0003G5-Ma
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:43:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfMDm-0004tW-UK
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:11:38 -0400
-Received: from [199.232.76.173] (port=35000 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfMDm-0004su-Ih
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:11:34 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43949 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfMDm-0003Uv-At
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:11:34 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfMDk-0001LF-Hf
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:11:32 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfMDj-0006pJ-VU
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:11:31 +0200
-Date: Mon, 24 Aug 2009 01:11:31 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823231131.GA26199@thorin>
-References: <20090822061012.27118.55715.stgit@ct.roinet.com>
-	<20090823105025.GH4130@thorin>
-	<d7ead6de0908230408h2c23bb01q83bff9466a96d21a@mail.gmail.com>
+	id 1MfMiT-0003FJ-2d
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:43:21 -0400
+Received: from [199.232.76.173] (port=35026 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfMiS-0003F7-Ul
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:43:16 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211]:53144)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MfMiS-00076g-Rn
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:43:17 -0400
+Received: by ewy7 with SMTP id 7so1991379ewy.31
+	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 16:43:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=l/DnCDqs6NlIf9B3eg1py/VrKhpsFjv6U5JsyHgSQXY=;
+	b=GfgxE8z8wldTj8hPm2QwZJnlx+KWnvWxFapztIr+5Fvdb34O2f8mgSeRA7bJn33pVI
+	V5NwbzNv6sVPRDDCJc3UDGfY3NOl+UZdvcAUIjFSaxIsaj2NEF6vetHMwKxl96ladf7z
+	3wa3muRILtjGOPdPe0YknNQmgBl2vh5o/mYe8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=rdxDWRMgh1Q1ZN8QKbl8vXA6s4VkY6YdbpvNqNRU+zU0vAunzKZnlGpXaomGkwAKoA
+	uzpRXh65oGn61eUKAq/Gxxd58MQVFUNO++eHx/Q0+FyfREeGUE/YDyWjG7LhmBtp4H5U
+	1NC7hSmBzvkhplgbDQ5FP1ZufbzopCVC5BXjE=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908230408h2c23bb01q83bff9466a96d21a@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Clean up struct grub_module_header
+Received: by 10.210.17.16 with SMTP id 16mr4184753ebq.17.1251070995808; Sun, 
+	23 Aug 2009 16:43:15 -0700 (PDT)
+In-Reply-To: <20090823225957.GF25769@thorin>
+References: <20090818175751.GA8971@thorin> <20090823120116.GP4130@thorin>
+	<d7ead6de0908231405i64962786s2a152605b3624ce@mail.gmail.com>
+	<20090823225957.GF25769@thorin>
+Date: Mon, 24 Aug 2009 01:43:15 +0200
+Message-ID: <d7ead6de0908231643i76c449e5jd0e37cd174522861@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: pc.mod -> part_msdos.mod (etc)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,39 +57,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 23:11:39 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 23:43:21 -0000
 
-On Sun, Aug 23, 2009 at 01:08:05PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Aug 23, 2009 at 12:50 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Sat, Aug 22, 2009 at 02:10:12AM -0400, Pavel Roskin wrote:
-> >> +enum
-> >> +{
-> >> +  OBJ_TYPE_ELF,
-> >> +  OBJ_TYPE_MEMDISK,
-> >> +  OBJ_TYPE_CONFIG
-> >> +};
-> >
-> > Do we actually use OBJ_TYPE_CONFIG ?  I think it's there in the framework,
-> > but we don't provide any means to use it.  Instead, grub-mkrescue puts grub.cfg
-> > in the memdisk filesystem.
-> >
-> > Does it even make sense to support this object type?  AFAICT the situation has
-> > been like this for a long while and nobody complained.
-> >
-> Actually OBJ_TYPE_CONFIG is useful and it provides a way to execute a
-> file with rescue parser before other parsers are available. It's
-> useful to find root in special configurations. One of my TODO items is
-> to replace (UUID=...)/ syntax with using search command based on this
-> feature
+On Mon, Aug 24, 2009 at 12:59 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Sun, Aug 23, 2009 at 11:05:47PM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> It broke grub-install. I already fixed it.
+>
+> Sorry, and thanks! :-)
+>
+Actually my first fix wasn't ok for efi and LVM users. New fix opens
+new door: currently grub-probe transforms partition name into module
+name. Why not actually make them coincide? E.g. rename
+'msdos_partition_map' to 'part_msdos' ?
+This would simplify the code
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Ok.  I'm not very fond of the (UUID=...) hack either (yeah, I guess I'm the
-one to blame for it).
 
--- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
