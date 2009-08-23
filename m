@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfBgU-0004Cq-IE
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 07:56:30 -0400
+	id 1MfBl2-0006MR-7J
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 08:01:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfBgR-0004CF-NT
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:56:27 -0400
+	id 1MfBl0-0006Ke-4M
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:01:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfBgN-0004BG-1E
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:56:27 -0400
-Received: from [199.232.76.173] (port=45477 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfBgM-0004BA-52
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:56:22 -0400
-Received: from mail-ew0-f211.google.com ([209.85.219.211]:37733)
+	id 1MfBkz-0006Jg-Gh
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:01:09 -0400
+Received: from [199.232.76.173] (port=60599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfBky-0006JA-N8
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:01:09 -0400
+Received: from ey-out-1920.google.com ([74.125.78.145]:62373)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MfBgL-000620-Cf
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 07:56:21 -0400
-Received: by ewy7 with SMTP id 7so1719608ewy.31
-	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 04:56:20 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MfBky-0007Cm-7U
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:01:08 -0400
+Received: by ey-out-1920.google.com with SMTP id 5so500197eyb.24
+	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 05:01:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=+FzBvjG0QzgGbaMZTx2bl1+vB7ZdfPTmb93CVay/Kcw=;
-	b=Q7pdEg9uOGZ9ooMlkHLLy7CZNaF5CDGobHTEMXK3t5SiT6mcOna/0IWC4UOr7a9YP1
-	pqOT85KbiRGGJRANuGxzLyYkKSHqdxqHFr4yx4hC+6MVbKfJ/4CJ+B8GD6rWqoDuXwGW
-	MD5YxSD9FzLrzRJ8H1s90WqMPNcSUK9hFjbts=
+	bh=qy62aB1CZuqK/gxfr/fqzJLdOTaU322ecJjSwJsm49I=;
+	b=cbqg7FsrrG2dHHOUU6Oi95FAytgUCnXX+eK7LMvIXt8kBikrZOK7dCtFOLlvCu8XE0
+	I6RMFDczwzB40o30foQ+wT7z6Rmw5X9NdYAg2f6JHjykk3GuQCdlWrsK8HzhZBmb0Wqm
+	q0mfGdzmQIatFCsNf4Cd7aqo8mzHFvuIMUhDA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=q/ZvUd2CH76yUBzkHg/Y7tzbBObjER3Y9Fdow11cDCJb7cikSfvFpZYfI06TtmEAmP
-	x86WJQhJWmosyST+tPGDbNRu1Bq1DROnB9wp5IFJ+1n322LYwsNw4aT4WbZDqZoTCPER
-	FPA1lr2rEVlBAg4Xjy0jugKCw2eQWTFEQgSn0=
+	b=nKDlcjZKsn8cHBs8+iJYZ4q+MsOVm7yZPhmedB6KQt64R46hvjDtbAvhRwpX6FcIvg
+	DKvBfO2rKd/sstYHMfkzkl2jgZISQJdvYz4khvEByIvz2bdn5h+HXjyXDFr/IGAG3Mx2
+	IqdKVQUDBX3I9IqNO/5T64wP3Qgjd4A9f1Mws=
 MIME-Version: 1.0
-Received: by 10.210.19.16 with SMTP id 16mr3056942ebs.25.1251028580057; Sun, 
-	23 Aug 2009 04:56:20 -0700 (PDT)
-Date: Sun, 23 Aug 2009 13:56:20 +0200
-Message-ID: <d7ead6de0908230456j2d45489ei96680a3927ae1952@mail.gmail.com>
+Received: by 10.210.17.14 with SMTP id 14mr3553343ebq.11.1251028866970; Sun, 
+	23 Aug 2009 05:01:06 -0700 (PDT)
+Date: Sun, 23 Aug 2009 14:01:06 +0200
+Message-ID: <d7ead6de0908230501y6d140cb0y1d9bdc8f24bd43c4@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=000e0cd1e0281e41860471cdcac2
+Content-Type: multipart/mixed; boundary=0015174be6ea3832e40471cddb55
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Support --no-smp and --no-acpi for NetBSD
+Subject: [PATCH] NetBSD64 support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,10 +50,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 11:56:28 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 12:01:10 -0000
 
---000e0cd1e0281e41860471cdcac2
+--0015174be6ea3832e40471cddb55
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
 -- 
 Regards
@@ -61,53 +62,34 @@ Vladimir 'phcoder' Serbinenko
 
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
---000e0cd1e0281e41860471cdcac2
-Content-Type: text/plain; charset=US-ASCII; name="netbsdacpi.diff"
-Content-Disposition: attachment; filename="netbsdacpi.diff"
+--0015174be6ea3832e40471cddb55
+Content-Type: text/plain; charset=US-ASCII; name="netbsd64.diff"
+Content-Disposition: attachment; filename="netbsd64.diff"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fypq3o6j0
+X-Attachment-Id: f_fypqa4kl0
 
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA2Y2YxMWE2Li45MmQ4ZDgw
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTQgQEAK
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA2Y2YxMWE2Li42YzM2OTAx
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTIgQEAK
 IDIwMDktMDgtMjMgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
-CVN1cHBvcnQgLS1uby1zbXAgYW5kIC0tbm8tYWNwaSBmb3IgTmV0QlNELgorCisJKiBpbmNsdWRl
-L2dydWIvaTM4Ni9ic2QuaCAoTkVUQlNEX0FCX05PU01QKTogTmV3IGRlZmluaXRpb24uCisJKE5F
-VEJTRF9BQl9OT0FDUEkpOiBMaWtld2lzZS4KKwkqIGxvYWRlci9pMzg2L2JzZC5jIChuZXRic2Rf
-b3B0cyk6IE5ldyBlbnRyaWVzIG5vLXNtcCBhbmQgbm8tYWNwaS4KKwkobmV0YnNkX2ZsYWdzKTog
-QWRkIE5FVEJTRF9BQl9OT1NNUCwgTkVUQlNEX0FCX05PQUNQSS4KKworMjAwOS0wOC0yMyAgVmxh
-ZGltaXIgU2VyYmluZW5rbyAgPHBoY29kZXJAZ21haWwuY29tPgorCiAJKiBsb2FkZXIvaTM4Ni9i
-c2QuYyAoZnJlZWJzZF9vcHRzKTogUmV3cml0dGVuIHRvIHVzZSBleHRjbWQuCiAJKG9wZW5ic2Rf
-b3B0cyk6IExpa2V3aXNlLgogCShuZXRic2Rfb3B0cyk6IExpa2V3aXNlLgpkaWZmIC0tZ2l0IGEv
-aW5jbHVkZS9ncnViL2kzODYvYnNkLmggYi9pbmNsdWRlL2dydWIvaTM4Ni9ic2QuaAppbmRleCAx
-MTdlZDVjLi5mMzlmYzlkIDEwMDY0NAotLS0gYS9pbmNsdWRlL2dydWIvaTM4Ni9ic2QuaAorKysg
-Yi9pbmNsdWRlL2dydWIvaTM4Ni9ic2QuaApAQCAtMTg5LDYgKzE4OSw4IEBAIHN0cnVjdCBncnVi
-X29wZW5ic2RfYm9vdGFyZ3MKICNkZWZpbmUgTkVUQlNEX0FCX1ZFUkJPU0UJKDEgPDwgMTcpIC8q
-IGJvb3QgdmVyYm9zZWx5ICovCiAjZGVmaW5lIE5FVEJTRF9BQl9TSUxFTlQJKDEgPDwgMTgpIC8q
-IGJvb3Qgc2lsZW50bHkgKi8KICNkZWZpbmUgTkVUQlNEX0FCX0RFQlVHCQkoMSA8PCAxOSkgLyog
-Ym9vdCB3aXRoIGRlYnVnIG1lc3NhZ2VzICovCisjZGVmaW5lIE5FVEJTRF9BQl9OT1NNUAkJKDEg
-PDwgMjgpIC8qIEJvb3Qgd2l0aG91dCBTTVAgc3VwcG9ydC4gICovCisjZGVmaW5lIE5FVEJTRF9B
-Ql9OT0FDUEkgICAgICAgICgxIDw8IDI5KSAvKiBCb290IHdpdGhvdXQgQUNQSSBzdXBwb3J0LiAg
-Ki8KIAogc3RydWN0IGdydWJfbmV0YnNkX2Jvb3RpbmZvCiB7CmRpZmYgLS1naXQgYS9sb2FkZXIv
-aTM4Ni9ic2QuYyBiL2xvYWRlci9pMzg2L2JzZC5jCmluZGV4IGQ1ZjY3N2EuLjEwYjkyZTMgMTAw
-NjQ0Ci0tLSBhL2xvYWRlci9pMzg2L2JzZC5jCisrKyBiL2xvYWRlci9pMzg2L2JzZC5jCkBAIC0x
-MDMsNiArMTAzLDggQEAgc3RhdGljIGNvbnN0IGdydWJfdWludDMyX3Qgb3BlbmJzZF9mbGFnc1td
-ID0KIAogc3RhdGljIGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gbmV0YnNkX29wdHNbXSA9
-CiAgIHsKKyAgICB7Im5vLXNtcCIsICcxJywgMCwgIkRpc2FibGUgU01QLiIsIDAsIDB9LAorICAg
-IHsibm8tYWNwaSIsICcyJywgMCwgIkRpc2FibGUgQUNQSS4iLCAwLCAwfSwKICAgICB7ImFza25h
-bWUiLCAnYScsIDAsICJBc2sgZm9yIGZpbGUgbmFtZSB0byByZWJvb3QgZnJvbS4iLCAwLCAwfSwK
-ICAgICB7ImhhbHQiLCAnYicsIDAsICJEb24ndCByZWJvb3QsIGp1c3QgaGFsdC4iLCAwLCAwfSwK
-ICAgICB7ImNvbmZpZyIsICdjJywgMCwgIkNoYW5nZSBjb25maWd1cmVkIGRldmljZXMuIiwgMCwg
-MH0sCkBAIC0xMTgsMTAgKzEyMCwxMCBAQCBzdGF0aWMgY29uc3Qgc3RydWN0IGdydWJfYXJnX29w
-dGlvbiBuZXRic2Rfb3B0c1tdID0KIAogc3RhdGljIGNvbnN0IGdydWJfdWludDMyX3QgbmV0YnNk
-X2ZsYWdzW10gPQogewotICBORVRCU0RfUkJfQVNLTkFNRSwgTkVUQlNEX1JCX0hBTFQsIE5FVEJT
-RF9SQl9VU0VSQ09ORklHLAotICBORVRCU0RfUkJfS0RCLCBORVRCU0RfUkJfTUlOSVJPT1QsIE5F
-VEJTRF9BQl9RVUlFVCwKLSAgTkVUQlNEX1JCX1NJTkdMRSwgTkVUQlNEX0FCX1ZFUkJPU0UsIE5F
-VEJTRF9BQl9ERUJVRywKLSAgTkVUQlNEX0FCX1NJTEVOVCwgMAorICBORVRCU0RfQUJfTk9TTVAs
-IE5FVEJTRF9BQl9OT0FDUEksIE5FVEJTRF9SQl9BU0tOQU1FLAorICBORVRCU0RfUkJfSEFMVCwg
-TkVUQlNEX1JCX1VTRVJDT05GSUcsIE5FVEJTRF9SQl9LREIsCisgIE5FVEJTRF9SQl9NSU5JUk9P
-VCwgTkVUQlNEX0FCX1FVSUVULCBORVRCU0RfUkJfU0lOR0xFLAorICBORVRCU0RfQUJfVkVSQk9T
-RSwgTkVUQlNEX0FCX0RFQlVHLCBORVRCU0RfQUJfU0lMRU5ULCAwCiB9OwogCiBzdGF0aWMgdm9p
-ZAo=
---000e0cd1e0281e41860471cdcac2--
+CVN1cHBvcnQgZm9yIDY0LWJpdCBOZXRCU0QuCisKKwkqIGxvYWRlci9pMzg2L2JzZC5jIChncnVi
+X2JzZF9sb2FkX2VsZik6IEFwcGx5IGNvcnJlY3QgbWFzayB0byBlbnRyeQorCXBvaW50IHdoZW4g
+Ym9vdGluZyBub24tRnJlZUJTRC4KKworMjAwOS0wOC0yMyAgVmxhZGltaXIgU2VyYmluZW5rbyAg
+PHBoY29kZXJAZ21haWwuY29tPgorCiAJKiBsb2FkZXIvaTM4Ni9ic2QuYyAoZnJlZWJzZF9vcHRz
+KTogUmV3cml0dGVuIHRvIHVzZSBleHRjbWQuCiAJKG9wZW5ic2Rfb3B0cyk6IExpa2V3aXNlLgog
+CShuZXRic2Rfb3B0cyk6IExpa2V3aXNlLgpkaWZmIC0tZ2l0IGEvbG9hZGVyL2kzODYvYnNkLmMg
+Yi9sb2FkZXIvaTM4Ni9ic2QuYwppbmRleCBkNWY2NzdhLi5kOWQ2MjhjIDEwMDY0NAotLS0gYS9s
+b2FkZXIvaTM4Ni9ic2QuYworKysgYi9sb2FkZXIvaTM4Ni9ic2QuYwpAQCAtNzc2LDggKzc3Niwx
+OCBAQCBncnViX2JzZF9sb2FkX2VsZiAoZ3J1Yl9lbGZfdCBlbGYpCiAgIGVsc2UgaWYgKGdydWJf
+ZWxmX2lzX2VsZjY0IChlbGYpKQogICAgIHsKICAgICAgIGlzXzY0Yml0ID0gMTsKLSAgICAgIGVu
+dHJ5ID0gZWxmLT5laGRyLmVoZHI2NC5lX2VudHJ5ICYgMHhmZmZmZmZmZjsKLSAgICAgIGVudHJ5
+X2hpID0gKGVsZi0+ZWhkci5laGRyNjQuZV9lbnRyeSA+PiAzMikgJiAweGZmZmZmZmZmOworCisg
+ICAgICAvKiBGcmVlQlNEIGhhcyA2NC1iaXQgZW50cnkgcG9pbnQuICAqLworICAgICAgaWYgKGtl
+cm5lbF90eXBlID09IEtFUk5FTF9UWVBFX0ZSRUVCU0QpCisJeworCSAgZW50cnkgPSBlbGYtPmVo
+ZHIuZWhkcjY0LmVfZW50cnkgJiAweGZmZmZmZmZmOworCSAgZW50cnlfaGkgPSAoZWxmLT5laGRy
+LmVoZHI2NC5lX2VudHJ5ID4+IDMyKSAmIDB4ZmZmZmZmZmY7CisJfQorICAgICAgZWxzZQorCXsK
+KwkgIGVudHJ5ID0gZWxmLT5laGRyLmVoZHI2NC5lX2VudHJ5ICYgMHgwZmZmZmZmZjsKKwkgIGVu
+dHJ5X2hpID0gMDsKKwl9CiAgICAgICByZXR1cm4gZ3J1Yl9lbGY2NF9sb2FkIChlbGYsIGdydWJf
+YnNkX2VsZjY0X2hvb2ssIDAsIDApOwogICAgIH0KICAgZWxzZQo=
+--0015174be6ea3832e40471cddb55--
 
 
