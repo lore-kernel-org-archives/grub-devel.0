@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfAlY-0001Qs-TY
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 06:57:40 -0400
+	id 1MfAmm-0002Iu-Et
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 06:58:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfAlX-0001Op-LS
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:57:39 -0400
+	id 1MfAmj-0002HX-6u
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:58:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfAlT-0001Ju-SH
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:57:39 -0400
-Received: from [199.232.76.173] (port=34364 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfAlT-0001JV-Mw
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:57:35 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:51796 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfAlT-0005Vi-6A
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:57:35 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfAlR-0007e0-Mb
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:57:33 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfAlQ-0001vs-Qj
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:57:32 +0200
-Date: Sun, 23 Aug 2009 12:57:32 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823105732.GJ4130@thorin>
-References: <d7ead6de0908220733td135723jdfc2e42202687ae6@mail.gmail.com>
+	id 1MfAme-0002DZ-He
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:58:52 -0400
+Received: from [199.232.76.173] (port=34382 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfAme-0002DM-Ar
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:58:48 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211]:45879)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MfAmd-0005ht-Rj
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:58:48 -0400
+Received: by ewy7 with SMTP id 7so1700722ewy.31
+	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 03:58:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=MVUVT8XHTRe8jM+357Yl7xRvHfKgwvKiUPjcxE6kCZo=;
+	b=bRLYGMibnCaoEm3l0jMQcFmpEy8zoyhNEzqAZROrVdTpxv+PpSgYPdF3KpyQ72lZYB
+	wWv3vc48CCy7ru2eEBCjI5S6q+fzbWKNZiEMD/MSTB1OWbKbLD0StE7dXnquFL38a7A9
+	wyonWBBWDmAbHxF6GYHPIzuOp254lDmqVG96U=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ZTIKI1ntU1x1PrEFuP9amnYWsGaZIAJmc6U+kT2gvAIjkLKRM14jU3YeG1e8MjUfv7
+	SaUBSduWmfuDO/isV1Loh1jDOVO75HFawIk8ZeKzfAQ+ddC6OpCm2fEoQBd1LlbAiJzX
+	G2/Sw1wNwKldU95iGFCwTAmR6X7AzazfSU8Og=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d7ead6de0908220733td135723jdfc2e42202687ae6@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Replace ad-hoc format in efiemu (for variables) and
-	XNU (for device tree) by environment variables
+Received: by 10.210.27.8 with SMTP id a8mr3337495eba.90.1251025127031; Sun, 23 
+	Aug 2009 03:58:47 -0700 (PDT)
+In-Reply-To: <20090823103010.GC4130@thorin>
+References: <d7ead6de0908161151k4bd2b22clb0a3a887c5ff1f70@mail.gmail.com>
+	<20090823103010.GC4130@thorin>
+Date: Sun, 23 Aug 2009 12:58:46 +0200
+Message-ID: <d7ead6de0908230358t67bdd20dj755c4a49f8ca248f@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH 1/2] Replace hook-based with flag-based approach for 
+	choosing video mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,34 +57,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 10:57:40 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 10:58:53 -0000
 
-On Sat, Aug 22, 2009 at 04:33:13PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> [...]
-> +
-> +pkglib_MODULES += utf.mod
-> +utf_mod_SOURCES = lib/utf.c
-> +utf_mod_CFLAGS = $(COMMON_CFLAGS)
-> +utf_mod_LDFLAGS = $(COMMON_LDFLAGS)
-> [...]
-> +#include <grub/utf.h>
-> +
-> +grub_ssize_t
-> +grub_utf8_to_utf16 (grub_uint16_t *dest, grub_size_t destsize,
-> +		    const grub_uint8_t *src, grub_size_t srcsize,
-> +		    const grub_uint8_t **srcend)
-> +{
+On Sun, Aug 23, 2009 at 12:30 PM, Robert Millan<rmh@aybabtu.com> wrote:
+>
+> I've only one comment, the rest looks fine.
+>
+> Btw, please include a ChangeLog entry next time.
+Ok. I will from now one but it will also mean a delay sending patches ;)
+> People usually associate "pure text" mode with a managed mode like 80x25
+> vga text. =A0I understand here it means something else,
+It means exactly the modes like 80x25
 
-This was moved from another file, right?  Please could you send it as a
-separate patch?
 
-Also, please remember to include a ChangeLog entry.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
