@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfAGL-0000tz-Li
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 06:25:25 -0400
+	id 1MfALF-0004ut-BY
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 06:30:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfAGI-0000rg-3B
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:25:22 -0400
+	id 1MfALC-0004uK-Vl
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:30:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfAGC-0000pj-Ck
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:25:20 -0400
-Received: from [199.232.76.173] (port=50680 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfAGC-0000pb-69
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:25:16 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:60252 helo=aybabtu.com)
+	id 1MfAL7-0004qE-FK
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:30:25 -0400
+Received: from [199.232.76.173] (port=53815 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfAL7-0004qA-9b
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:30:21 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35292 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfAGA-0000wQ-8y
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:25:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfAL6-0001XU-Fr
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 06:30:21 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfAG7-00075q-72
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:25:12 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfAL2-0007AG-NF
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:30:18 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfAFz-0001Ic-MP
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:25:03 +0200
-Date: Sun, 23 Aug 2009 12:25:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfAKw-0001RY-EC
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 12:30:10 +0200
+Date: Sun, 23 Aug 2009 12:30:10 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823102503.GB4130@thorin>
+Message-ID: <20090823103010.GC4130@thorin>
 References: <d7ead6de0908161151k4bd2b22clb0a3a887c5ff1f70@mail.gmail.com>
-	<20090817135146.GN32551@thorin>
-	<d7ead6de0908210554v49549b1cx1619bf1fc287e92f@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908210554v49549b1cx1619bf1fc287e92f@mail.gmail.com>
+In-Reply-To: <d7ead6de0908161151k4bd2b22clb0a3a887c5ff1f70@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -53,32 +50,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 10:25:22 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 10:30:27 -0000
 
-On Fri, Aug 21, 2009 at 02:54:32PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Mon, Aug 17, 2009 at 3:51 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Sun, Aug 16, 2009 at 08:51:06PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> After discussion on IRC it revealed that hook-based approach is
-> >> unpracticable because number of available modes grows exponentially
-> >> with every parameter available. Here is the patch to change to
-> >> flag-based approach
-> >
-> > Please can you ellaborate on this?  (if you still have a copy of the
-> > discussion, it'd be useful to post it)
-> >
-> There was no discussion on this point. But current design is to call a
-> hook with every available mode and see if it approves the mode.
-> Unfortunately it doesn't work as expected because some modes aren't
-> presented by driver unless explicitly requested. This may cause
-> appropriate mode to be missed. Making driver iterate through a lot of
-> modes will slow down mode switching. With flag-based approach driver
-> knows which mode upper layer wants and so can present appropriate one.
-> It has a drawback of limiting number of filtering possibilities but
-> currently no subsystem needs more than is done with this patch. If it
-> changes in the future interface can be extended to have new flags or
-> parameters
 
-Thank you.
+I've only one comment, the rest looks fine.
+
+Btw, please include a ChangeLog entry next time.
+
+On Sun, Aug 16, 2009 at 08:51:06PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> diff --git a/commands/videotest.c b/commands/videotest.c
+> index 6fe4b9b..07f61bd 100644
+> --- a/commands/videotest.c
+> +++ b/commands/videotest.c
+> @@ -30,7 +30,8 @@ grub_cmd_videotest (grub_command_t cmd __attribute__ ((unused)),
+>                      int argc __attribute__ ((unused)),
+>                      char **args __attribute__ ((unused)))
+>  {
+> -  if (grub_video_set_mode ("1024x768;800x600;640x480", 0) != GRUB_ERR_NONE)
+> +  if (grub_video_set_mode ("1024x768;800x600;640x480",
+> +			   GRUB_VIDEO_MODE_TYPE_PURE_TEXT, 0) != GRUB_ERR_NONE)
+>      return grub_errno;
+> [...]
+>  grub_err_t grub_video_set_mode (const char *modestring,
+> -				int NESTED_FUNC_ATTR (*hook) (grub_video_adapter_t p,
+> -							      struct grub_video_mode_info *mode_info));
+> +				unsigned int modemask,
+> +				unsigned int modevalue);
+
+People usually associate "pure text" mode with a managed mode like 80x25
+vga text.  I understand here it means something else, but is there some
+way this could be clearer?  Perhaps a different macro name or a comment.
 
 -- 
 Robert Millan
