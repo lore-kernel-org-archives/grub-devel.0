@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfCba-0000Cs-0t
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 08:55:30 -0400
+	id 1MfCcn-0000bC-VT
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 08:56:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfCbU-0000Bm-QO
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:55:25 -0400
+	id 1MfCck-0000Zb-Ru
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:56:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfCbP-00009u-N3
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:55:24 -0400
-Received: from [199.232.76.173] (port=35692 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfCbP-00009b-2M
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:55:19 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:60426 helo=aybabtu.com)
+	id 1MfCcg-0000YA-TL
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:56:42 -0400
+Received: from [199.232.76.173] (port=35706 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfCcg-0000Xx-9u
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:56:38 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:60427 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfCbO-0007rt-KN
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 08:55:18 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1MfCcb-00083U-JF; Sun, 23 Aug 2009 08:56:33 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfCbN-0008Ow-0m
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 14:55:17 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MfCcZ-0008P0-JD; Sun, 23 Aug 2009 14:56:31 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfCbM-0005o1-5J
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 14:55:16 +0200
-Date: Sun, 23 Aug 2009 14:55:16 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MfCcZ-0005o9-1J; Sun, 23 Aug 2009 14:56:31 +0200
+Date: Sun, 23 Aug 2009 14:56:31 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823125516.GA22272@thorin>
+Message-ID: <20090823125631.GB22272@thorin>
 References: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Description: efault in the build system,
-	I really don't mind.  What does everyone
 Content-Disposition: inline
 In-Reply-To: <ca0f59980907020148l2028fb3fl706fecc7d8d00f4d@mail.gmail.com>
 Organization: free as in freedom
@@ -38,6 +36,7 @@ X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Pavel Roskin <proski@gnu.org>
 Subject: Re: Some ideas about new features of grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,24 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 12:55:27 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 12:56:43 -0000
 
 On Thu, Jul 02, 2009 at 04:48:56PM +0800, Bean wrote:
 > 
-> Read/Write file system support
-> We can implement two kind of fs drivers. The boot time driver is
-> read-only, but after entering normal mode, we can optionally load
-> another driver for write support. This approach has been used by EFI.
-> For example, it has a default FAT driver, but you can also load an
-> extended FAT driver
-> later.
+> LUA integration.
+> LUA is quite powerful, it's more suitable to do complicated task than
+> sh script. For example, we can use it to detect os at runtime,
+> implement simple commands, or draw the graphic menu.
 
-This would have to be post-1.97, but as long as they're not enabled by
-default in the build system, I really don't mind.  What does everyone
-else think?
+I feel similarly about LUA as I do about writable filesystems.  In fact I'm
+considering a configure flag so that it's only enabled only when user
+requests it.
 
-What we can't accept is making core functionality rely on rw filesystem
-drivers.
+But I know both Marco and Pavel feel strongly about this.  Please can you
+comment?
 
 -- 
 Robert Millan
