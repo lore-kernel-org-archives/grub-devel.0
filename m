@@ -1,45 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfMA6-00076o-MK
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 19:07:46 -0400
+	id 1MfMBq-0001h3-Fa
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 19:09:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfMA4-00073G-Cg
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:07:44 -0400
+	id 1MfMBo-0001dD-PT
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:09:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfM9z-0006vA-FV
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:07:43 -0400
-Received: from [199.232.76.173] (port=37381 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfM9y-0006uk-SM
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:07:38 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:51485 helo=aybabtu.com)
+	id 1MfMBl-0001SX-4u
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:09:32 -0400
+Received: from [199.232.76.173] (port=37404 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfMBk-0001S9-PB
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:09:28 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:43948 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfM9y-00031E-N4
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:07:38 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfMBk-0003Fd-HX
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 19:09:28 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfM9w-0001Kr-MM
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:07:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfMBi-0001L6-Oa
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:09:26 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfM9w-0006oA-4d
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:07:36 +0200
-Date: Mon, 24 Aug 2009 01:07:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfMBh-0006oL-Vq
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 01:09:25 +0200
+Date: Mon, 24 Aug 2009 01:09:25 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823230736.GA26096@thorin>
-References: <d7ead6de0908210833p5dc96a48s95e96e4a5c9ba439@mail.gmail.com>
-	<20090823104812.GG4130@thorin>
-	<d7ead6de0908230405x3b1e7ac7vea4f0e8521e8b480@mail.gmail.com>
+Message-ID: <20090823230925.GB26096@thorin>
+References: <d7ead6de0908141353j1f8b394axd9c7c14b9272977c@mail.gmail.com>
+	<1250287249.8137.65.camel@mj>
+	<d7ead6de0908190305o39906fbo3ac31665d050ca75@mail.gmail.com>
+	<1250806584.2668.61.camel@mj> <20090823104031.GF4130@thorin>
+	<d7ead6de0908230404r15fdd3d6tdf05336b161def9e@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908230405x3b1e7ac7vea4f0e8521e8b480@mail.gmail.com>
+In-Reply-To: <d7ead6de0908230404r15fdd3d6tdf05336b161def9e@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Optimised 1bit blitters
+Subject: Re: [PATCH] Split big and little endian BeFS and AtheFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,23 +54,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 23:07:44 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 23:09:33 -0000
 
-On Sun, Aug 23, 2009 at 01:05:45PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Aug 23, 2009 at 12:48 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Fri, Aug 21, 2009 at 05:33:30PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> +  for (j = 0; j < height; j++)
-> >> +    {
-> >> +      for (i = 0; i < width; i++)
-> >> +        {
+On Sun, Aug 23, 2009 at 01:04:30PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Sun, Aug 23, 2009 at 12:40 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Thu, Aug 20, 2009 at 06:16:24PM -0400, Pavel Roskin wrote:
+> >> I don't think we should rename "byte_order" to "unused".  Just because
+> >> we doesn't use it now to determine the endianess,
 > >
-> > It's a bit odd, but GCC doesn't seem to optimize those in a single loop.  Could
-> > you use "i = 0; i < height * width; i++" instead?  (for this and the other
-> > similar instances)
-> There are some operations to do after completing inner loop.
+> > Shouldn't we be checking for it?  (and error out if mismatch).
+> This field is unstraightforward to use. We already have the same
+> information from the magic (which is stored in native-endian). I feel
+> like checking additional field will just lead to rejected FS
+> especially if I don't get this field right. In other words I prefer to
+> keep complexity to minimum especially in parts of code not used
+> extensively.
 
-Oh, right.  Sorry I missread it.  In that case, I have no objection but please
-let it rest a few days to see if someone else will review it.
+As long as you're confident that we're discarding invalid FS reliably, no
+problem with it.
 
 -- 
 Robert Millan
