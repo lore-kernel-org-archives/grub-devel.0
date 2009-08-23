@@ -1,40 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfEhH-00040F-Q8
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:31 -0400
+	id 1MfFBe-00040x-6z
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 11:40:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfEhF-0003y4-MH
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:29 -0400
+	id 1MfFBc-0003ya-Dh
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:40:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfEhA-0003p8-Qv
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:28 -0400
-Received: from [199.232.76.173] (port=49062 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfEhA-0003ok-G1
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:24 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:61438)
+	id 1MfFBX-0003tF-Op
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:40:52 -0400
+Received: from [199.232.76.173] (port=45899 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfFBX-0003so-HO
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:40:47 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211]:57608)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MfEh9-0006Tx-Is
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:23 -0400
-Received: from [85.180.2.245] (e180002245.adsl.alicedsl.de [85.180.2.245])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MfEh82VY9-000m6w; Sun, 23 Aug 2009 17:09:22 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>)
+	id 1MfFBT-0002Tj-RA; Sun, 23 Aug 2009 11:40:43 -0400
+Received: by ewy7 with SMTP id 7so1801860ewy.31
+	for <multiple recipients>; Sun, 23 Aug 2009 08:40:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=3PScNF+U8ad5SBLnECRk7OkZkBRIIzy25ZVgl2LCW68=;
+	b=O2UMrhMaJU1dkRt7Xqk/SU5gOowJOuhRJnnf1DnI8E9q8B1OaUkuiHfEl/8/1p2A/z
+	mShRGwcBE0ipC96cMmarKM7w2t3uVsvq+6PCDwFTYV9X8QrrSzIVlpnIv3QzUN6z8JrN
+	luNfQUip4lQeW/A8Z8wJcKo46usZoc/0Npogo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=LOXN51quFQ2RPa9m9MuNOiVIW+WfnFkkcZTnzNIeAubPSzaiMvXa0H/9y9d1IluyeU
+	IAXzBTGplyDd+vCAtlhX8sT0p6jkJTWhPBwRQWJdKgKTI5KdUwch9ge7zOKshrDGvGlp
+	Rzj7mvBopKDwzd2Hq8p++xdtMXKzYmK8bl2CE=
+MIME-Version: 1.0
+Received: by 10.210.142.6 with SMTP id p6mr3718026ebd.69.1251042042727; Sun, 
+	23 Aug 2009 08:40:42 -0700 (PDT)
+In-Reply-To: <20090728175514.GE32726@thorin>
+References: <1248454704.3510.67.camel@fz.local>
+	<1248463471.3510.77.camel@fz.local> <20090725163636.GL12326@thorin>
+	<d7ead6de0907250956j10e12acbl90c868c443bd6496@mail.gmail.com>
+	<1248559576.11389.33.camel@mj>
+	<d7ead6de0907251535v34e50f39w60149f89e3d1776b@mail.gmail.com>
+	<d7ead6de0907251558ib6cce10x15111b9baac25a95@mail.gmail.com>
+	<20090728175514.GE32726@thorin>
+Date: Sun, 23 Aug 2009 17:40:42 +0200
+Message-ID: <d7ead6de0908230840k7f0b21s541dcb67d81a5143@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090823143119.GZ11691@riva.ucam.org>
-References: <20090708153823.GA7367@riva.ucam.org>
-	<20090823125951.GC22272@thorin> <1251033761.3612.12.camel@fz.local>
-	<20090823143119.GZ11691@riva.ucam.org>
-Content-Type: text/plain
-Date: Sun, 23 Aug 2009 17:09:20 +0200
-Message-Id: <1251040160.3612.13.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.90 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19quu34m/k17qW4qbIaVeG4HXehjJgGGNPQa2y
-	jhOW4FBhqZdQTbgzLA/SG0h2BZ70QtqOqhGG2Ay0jr0h9azZYt
-	dr84IxHalfwf5BmSuAfPMNEuKlphU81
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Configuration option to disable os-prober?
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: Pavel Roskin <proski@gnu.org>
+Subject: Re: [PATCH] fix an infinite loop with a corrupted pc partition table
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,21 +62,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 15:09:30 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 15:40:52 -0000
 
-Am Sonntag, den 23.08.2009, 15:31 +0100 schrieb Colin Watson:
-> On Sun, Aug 23, 2009 at 03:22:41PM +0200, Felix Zielcke wrote:
-> > Doestn't grub-mkconfig need to export it so it's actually usable
-> > in /etc/default/grub?
-> 
-> Yes, that seems likely. Sorry about that.
-> 
+On Tue, Jul 28, 2009 at 7:55 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Sun, Jul 26, 2009 at 12:58:59AM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> + =A0 =A0 =A0/* This is our loop-detection algorithm. It works the follo=
+wing way:
+>> + =A0 =A0 =A0It saves last position which was a power of two. Then it co=
+mpares the
+>> + =A0 =A0 =A0saved value with a current one. This way it's guaranteed th=
+at the loop
+>> + =A0 =A0 =A0will be broken by at most third walk.
+>> + =A0 =A0 =A0 */
+>> + =A0 =A0 =A0if (lastaddr =3D=3D p.offset)
+>> + =A0 =A0 return grub_error (GRUB_ERR_BAD_PART_TABLE, "loop detected");
+>> +
+>> + =A0 =A0 =A0labeln++;
+>> + =A0 =A0 =A0if (labeln =3D=3D (lastlabeln << 1))
+>> + =A0 =A0 {
+>> + =A0 =A0 =A0 lastaddr =3D p.offset;
+>> + =A0 =A0 =A0 lastlabeln <<=3D 1;
+>> + =A0 =A0 }
+>
+> I would prefer something simpler, but if that's not possible, this is bet=
+ter
+> than hardcoding a number IMO.
+>
+> Unless Pavel has any objection, I think it's ok.
+Any problems with this one?
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Commited.
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
 
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
