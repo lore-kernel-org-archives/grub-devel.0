@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfLzG-00080h-0Y
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 18:56:34 -0400
+	id 1MfM0L-00007B-Ld
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 18:57:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfLzE-000802-3F
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:56:32 -0400
+	id 1MfM0K-00006q-DE
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:57:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfLz9-0007yw-TV
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:56:31 -0400
-Received: from [199.232.76.173] (port=39949 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfLz9-0007yc-CH
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:56:27 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34433 helo=aybabtu.com)
+	id 1MfM0E-00005R-4U
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:57:39 -0400
+Received: from [199.232.76.173] (port=55349 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfM0E-00005O-1T
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:57:34 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:34434 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfLz7-0001Pi-Q4
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:56:26 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfM0D-0001ei-F3
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 18:57:33 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfLz6-0001Jo-4S
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 00:56:24 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfM0B-0001Ju-Oh
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 00:57:32 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfLz5-0006lc-9X
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 00:56:23 +0200
-Date: Mon, 24 Aug 2009 00:56:23 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MfM0B-0006ln-6p
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 00:57:31 +0200
+Date: Mon, 24 Aug 2009 00:57:31 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823225623.GD25769@thorin>
+Message-ID: <20090823225731.GE25769@thorin>
 References: <20090812153520.GA11691@riva.ucam.org>
-	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
-	<20090812221431.GD11691@riva.ucam.org>
-	<d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
+	<20090823222745.GA25665@thorin>
+	<d7ead6de0908231541m4fd95cf2t4cf80b4d9b83a0c6@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908231541m4fd95cf2t4cf80b4d9b83a0c6@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -52,19 +52,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 22:56:32 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 22:57:40 -0000
 
-On Mon, Aug 24, 2009 at 12:46:29AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Why is it still asm? It can be done easily in C.
-> Actually here we have 2 extremes: nice code (C, transform to nice
-> flags (only one shift or 2 conrols and alts)) or small code (asm,
-> crude value). Where we choose the compromise is a question for
-> maintainer, not me.
+On Mon, Aug 24, 2009 at 12:41:38AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Mon, Aug 24, 2009 at 12:27 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Wed, Aug 12, 2009 at 04:35:21PM +0100, Colin Watson wrote:
+> >> +static int
+> >> +grub_at_keyboard_keystatus (void)
+> >> +{
+> >> +  /* FIXME: I don't know if getting key modifier status is possible without
+> >> +   * BIOS help.  */
+> >> +  return 0;
+> >> +}
+> >> +
+> >
+> > What we do in these cases is leave the function pointer undefined, which
+> > means NULL value (and check this in the caller of course).
+> >
+> > But in at_keyboard it's definitely possible (check how we handle e.g. CTRL
+> > or SHIFT keys).
+> >
+> Exactly what I meant
 
-Nice code, please.  We're pressed for space, but not *that* much.
-
-Besides, we can't use this asm code as-is, unless we get word from the
-people who wrote it (Colin wrote most of the patch, but not this).
+Oh, I'm sorry, I sometimes miss things.  Anyway, I hope it's clearer now that
+I repeated the same thing :-)
 
 -- 
 Robert Millan
