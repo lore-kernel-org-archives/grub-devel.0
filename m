@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfE6W-0005El-EZ
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 10:31:32 -0400
+	id 1MfEhH-00040F-Q8
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfE6T-0005CT-Vj
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 10:31:30 -0400
+	id 1MfEhF-0003y4-MH
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfE6P-00056o-3O
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 10:31:29 -0400
-Received: from [199.232.76.173] (port=53699 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfE6O-00056g-Vp
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 10:31:25 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:46748)
+	id 1MfEhA-0003p8-Qv
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:28 -0400
+Received: from [199.232.76.173] (port=49062 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfEhA-0003ok-G1
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:24 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:61438)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MfE6O-00089k-L9
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 10:31:24 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MfE6J-00045k-T5
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 14:31:19 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MfE6J-0007PY-00; Sun, 23 Aug 2009 15:31:19 +0100
-Date: Sun, 23 Aug 2009 15:31:19 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MfEh9-0006Tx-Is
+	for grub-devel@gnu.org; Sun, 23 Aug 2009 11:09:23 -0400
+Received: from [85.180.2.245] (e180002245.adsl.alicedsl.de [85.180.2.245])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1MfEh82VY9-000m6w; Sun, 23 Aug 2009 17:09:22 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090823143119.GZ11691@riva.ucam.org>
+In-Reply-To: <20090823143119.GZ11691@riva.ucam.org>
 References: <20090708153823.GA7367@riva.ucam.org>
 	<20090823125951.GC22272@thorin> <1251033761.3612.12.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1251033761.3612.12.camel@fz.local>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	<20090823143119.GZ11691@riva.ucam.org>
+Content-Type: text/plain
+Date: Sun, 23 Aug 2009 17:09:20 +0200
+Message-Id: <1251040160.3612.13.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.90 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19quu34m/k17qW4qbIaVeG4HXehjJgGGNPQa2y
+	jhOW4FBhqZdQTbgzLA/SG0h2BZ70QtqOqhGG2Ay0jr0h9azZYt
+	dr84IxHalfwf5BmSuAfPMNEuKlphU81
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Configuration option to disable os-prober?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,34 +47,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2009 14:31:30 -0000
+X-List-Received-Date: Sun, 23 Aug 2009 15:09:30 -0000
 
-On Sun, Aug 23, 2009 at 03:22:41PM +0200, Felix Zielcke wrote:
-> Doestn't grub-mkconfig need to export it so it's actually usable
-> in /etc/default/grub?
+Am Sonntag, den 23.08.2009, 15:31 +0100 schrieb Colin Watson:
+> On Sun, Aug 23, 2009 at 03:22:41PM +0200, Felix Zielcke wrote:
+> > Doestn't grub-mkconfig need to export it so it's actually usable
+> > in /etc/default/grub?
+> 
+> Yes, that seems likely. Sorry about that.
+> 
 
-Yes, that seems likely. Sorry about that.
-
-2009-08-23  Colin Watson  <cjwatson@ubuntu.com>
-
-	* util/grub-mkconfig.in: Export GRUB_DISABLE_OS_PROBER.
-
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2514)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -205,7 +205,8 @@
-   GRUB_SERIAL_COMMAND \
-   GRUB_DISABLE_LINUX_UUID \
-   GRUB_DISABLE_LINUX_RECOVERY \
--  GRUB_GFXMODE
-+  GRUB_GFXMODE \
-+  GRUB_DISABLE_OS_PROBER
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f ${grub_cfg}.new
+Commited.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
