@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfZD4-0004AE-CB
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:42 -0400
+	id 1MfZK2-0002l2-Ul
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 09:10:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfZD2-00048w-FO
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:40 -0400
+	id 1MfZJz-0002iQ-Cn
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:10:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfZCz-00045u-0y
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:40 -0400
-Received: from [199.232.76.173] (port=47549 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfZCy-00045n-K2
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:36 -0400
-Received: from mail-ew0-f211.google.com ([209.85.219.211]:47139)
+	id 1MfZJy-0002hs-Ry
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:10:50 -0400
+Received: from [199.232.76.173] (port=55678 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfZJy-0002hh-IR
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:10:50 -0400
+Received: from ey-out-1920.google.com ([74.125.78.148]:46957)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MfZCy-0002Gb-5y
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:36 -0400
-Received: by ewy7 with SMTP id 7so2381422ewy.31
-	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 06:03:34 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MfZJy-0003Lc-A0
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:10:50 -0400
+Received: by ey-out-1920.google.com with SMTP id 5so702563eyb.24
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 06:10:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=9HYoXQWW65k+R0ciHa+anSmfp8kNKUu6FR62d13JgFA=;
-	b=ma4ZT/9jc32i6Yu9S7xR8u25Mji4gvHekhYBJuPnFY1lABRPj+JgIAP+wKl2/+3h42
-	G+8qYpRl7ZkOaj2uD4Q5wLryCGrcwYwLFzKj5nVN9JZboQqYCweoE/7GvpXl9uSji83t
-	G5U+BCOC1VNFSVHp4EGZSxU3jMxBYjhcvkiuM=
+	:date:message-id:subject:from:to:content-type;
+	bh=Af+lwGRN7MsoK1nNEDkCMGyuCHSflb7sPLyIP8znUYo=;
+	b=m4m3RqFayOqW41i1EQE6nTI6/bCnYQEB0dMttLaT4GMNz8QIk1dpI+AQDwt/12uB/C
+	PQuShEiaw9fpq2r+fF6vP9JTSr9gzX9ywacFAGTHTgH/H4nf1gTYJLXnKRfPXl9na/nI
+	q3vCB614bvnaN33nS93paIJ1DZ7g0Kp6kidno=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=wPTUdIrooZxVoLl2VhDeTqSllHtsFMjwX6BkMMfpLbFPkK1yitVo5SOC9IlBuosIgG
-	W/57pmg/N6YmfA7ZxguutUtUUj3Jru5sI90DXmQeNPtMuBaUPTQ6QzXcb/lRgM1/rrXB
-	bsp6jt+bp56R6kd9h7Wzjx0F1jbY46pdiF4Cc=
+	:content-type;
+	b=JQEW/zumvf0cMYPqlQMBYfEDcfVhFCwWI4wEstVoUJRvqcm/0jIMv94rISBHk8uV+Y
+	tdKyCOpYJZxEjQ0n3JMQbPqL23HNZGG05HkbtoiHYqoB43cg7MtgadpGc0u+WSFrzgb5
+	hptmZ+zuk4g/XgqfPwqeUwxiIY1ZNgu3kQzoQ=
 MIME-Version: 1.0
-Received: by 10.210.17.14 with SMTP id 14mr4886885ebq.11.1251119014106; Mon, 
-	24 Aug 2009 06:03:34 -0700 (PDT)
-In-Reply-To: <d7ead6de0908230501y6d140cb0y1d9bdc8f24bd43c4@mail.gmail.com>
-References: <d7ead6de0908230501y6d140cb0y1d9bdc8f24bd43c4@mail.gmail.com>
-Date: Mon, 24 Aug 2009 15:03:34 +0200
-Message-ID: <d7ead6de0908240603p71810f5aia7c3cab413fec6e5@mail.gmail.com>
+Received: by 10.210.80.17 with SMTP id d17mr4324051ebb.67.1251119448457; Mon, 
+	24 Aug 2009 06:10:48 -0700 (PDT)
+In-Reply-To: <d7ead6de0908231128t65191c02le7f420792be35e78@mail.gmail.com>
+References: <d7ead6de0908231128t65191c02le7f420792be35e78@mail.gmail.com>
+Date: Mon, 24 Aug 2009 15:10:48 +0200
+Message-ID: <d7ead6de0908240610h466723a6ra9ac0f74471e829@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] NetBSD64 support
+Subject: Re: [PATCH] Add --root=DEVICE parameter support when boot NetBSD.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,12 +53,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 13:03:41 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 13:10:51 -0000
 
 Committed as approved by Robert Millan for fast-track acception.
 
-On Sun, Aug 23, 2009 at 2:01 PM, Vladimir 'phcoder'
+On Sun, Aug 23, 2009 at 8:28 PM, Vladimir 'phcoder'
 Serbinenko<phcoder@gmail.com> wrote:
+> Currently grub2 tries to guess root device name in OS notation basing
+> on BIOS number. This fails in multiple cases. This patch lets user
+> specify root device.
+>
 > --
 > Regards
 > Vladimir 'phcoder' Serbinenko
