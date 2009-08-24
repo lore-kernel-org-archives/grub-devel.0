@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfZ9Q-0001LW-SJ
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 08:59:56 -0400
+	id 1MfZD4-0004AE-CB
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfZ9P-0001Jy-Dd
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:59:55 -0400
+	id 1MfZD2-00048w-FO
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfZ9K-0001E2-M2
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:59:54 -0400
-Received: from [199.232.76.173] (port=51425 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfZ9K-0001Dl-Ga
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:59:50 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:57134)
+	id 1MfZCz-00045u-0y
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:40 -0400
+Received: from [199.232.76.173] (port=47549 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfZCy-00045n-K2
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:36 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211]:47139)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MfZ9J-0001c6-I0
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:59:49 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MfZ9I-0000EY-AA
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:59:48 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MfZ9H-0006Bu-00; Mon, 24 Aug 2009 13:59:47 +0100
-Date: Mon, 24 Aug 2009 13:59:47 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090824125947.GF11691@riva.ucam.org>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20090812153520.GA11691@riva.ucam.org>
-	<20090823222745.GA25665@thorin>
-	<20090824091109.GC11691@riva.ucam.org>
-	<20090824115726.GA18956@thorin>
+	(envelope-from <phcoder@gmail.com>) id 1MfZCy-0002Gb-5y
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:03:36 -0400
+Received: by ewy7 with SMTP id 7so2381422ewy.31
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 06:03:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=9HYoXQWW65k+R0ciHa+anSmfp8kNKUu6FR62d13JgFA=;
+	b=ma4ZT/9jc32i6Yu9S7xR8u25Mji4gvHekhYBJuPnFY1lABRPj+JgIAP+wKl2/+3h42
+	G+8qYpRl7ZkOaj2uD4Q5wLryCGrcwYwLFzKj5nVN9JZboQqYCweoE/7GvpXl9uSji83t
+	G5U+BCOC1VNFSVHp4EGZSxU3jMxBYjhcvkiuM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=wPTUdIrooZxVoLl2VhDeTqSllHtsFMjwX6BkMMfpLbFPkK1yitVo5SOC9IlBuosIgG
+	W/57pmg/N6YmfA7ZxguutUtUUj3Jru5sI90DXmQeNPtMuBaUPTQ6QzXcb/lRgM1/rrXB
+	bsp6jt+bp56R6kd9h7Wzjx0F1jbY46pdiF4Cc=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090824115726.GA18956@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
+Received: by 10.210.17.14 with SMTP id 14mr4886885ebq.11.1251119014106; Mon, 
+	24 Aug 2009 06:03:34 -0700 (PDT)
+In-Reply-To: <d7ead6de0908230501y6d140cb0y1d9bdc8f24bd43c4@mail.gmail.com>
+References: <d7ead6de0908230501y6d140cb0y1d9bdc8f24bd43c4@mail.gmail.com>
+Date: Mon, 24 Aug 2009 15:03:34 +0200
+Message-ID: <d7ead6de0908240603p71810f5aia7c3cab413fec6e5@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] NetBSD64 support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,27 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 12:59:55 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 13:03:41 -0000
 
-On Mon, Aug 24, 2009 at 01:57:26PM +0200, Robert Millan wrote:
-> On Mon, Aug 24, 2009 at 10:11:10AM +0100, Colin Watson wrote:
-> > No, that code only spots make scan codes arriving after GRUB's terminal
-> > starts up. AFAICS it has no way to tell whether e.g. Shift was held down
-> > already when GRUB started
-> 
-> Ah, you're right on this..
-> 
-> > (except through the vagaries of key repeat),
-> 
-> ..but on this too.  Why not check for key repeat?  The controller generates
-> them for all keys AFAIK.
+Committed as approved by Robert Millan for fast-track acception.
 
-If you want a delay of zero (i.e. "is Shift pressed? no? OK, boot
-immediately with no delay"), how long should you wait for key repeat? If
-there's a sensible answer to that question (IIRC key repeat speed is
-sometimes configurable in the BIOS) then we could do that ...
+On Sun, Aug 23, 2009 at 2:01 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
+
+
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
