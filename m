@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfYB9-0002zX-P3
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 07:57:39 -0400
+	id 1MfYJE-0004mK-MN
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 08:06:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfYB7-0002wl-PF
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 07:57:37 -0400
+	id 1MfYJD-0004lH-8B
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:05:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfYB4-0002qo-4r
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 07:57:37 -0400
-Received: from [199.232.76.173] (port=52670 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfYB3-0002qO-4b
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 07:57:33 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:36842 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfYB2-0007Bl-El
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 07:57:32 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfYAx-0003EE-1C
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 13:57:27 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfYAw-0004vz-FM
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 13:57:26 +0200
-Date: Mon, 24 Aug 2009 13:57:26 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090824115726.GA18956@thorin>
-References: <20090812153520.GA11691@riva.ucam.org>
-	<20090823222745.GA25665@thorin>
-	<20090824091109.GC11691@riva.ucam.org>
+	id 1MfYJ8-0004fq-J4
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:05:58 -0400
+Received: from [199.232.76.173] (port=57635 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfYJ8-0004fg-CD
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:05:54 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211]:44521)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MfYJ7-0000gw-R2
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:05:54 -0400
+Received: by ewy7 with SMTP id 7so2333101ewy.31
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 05:05:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=KHhmCBTaTDr/841tmTkFj0KtnDIu+cWhMQ8R/r+blOI=;
+	b=H9K+CdaYOONuXgPTi3whK6bf2iggCeV3dtWGV2DQWRwL7e8s0Q3uZdKZj4CPj9W6n7
+	9lllv55jrXYhK3fW+Dim6DvSgEjm66dZEip8/1toh6qtGoaJm+SufpN8fjlMwAde/ARs
+	HO5idkpVdh0wBG/5u4qstZ8Rf/sG0yzwBTU+Y=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=Cc5jTuCfyRLzChflaaylEKewqkHayVe/5Itli23BfIxuo4QB0KCvSMmGWR6uzbbjZ8
+	g3yC/BEoqQDRXhheP2HWEB2crWLt5KGSpHdgEOdbhlNMQPu4c5AD4rbJrwWzcggsSCqM
+	/9clNIVOSzu5hPX3pJu/Ed/b4B1WczoYsJyQQ=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090824091109.GC11691@riva.ucam.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
+Received: by 10.210.127.15 with SMTP id z15mr3971858ebc.35.1251115552776; Mon, 
+	24 Aug 2009 05:05:52 -0700 (PDT)
+In-Reply-To: <d7ead6de0908240435y14077305p93248c85264abdea@mail.gmail.com>
+References: <d7ead6de0908190454p48dc43fche73e968f8523e835@mail.gmail.com>
+	<20090819153453.GG7859@thorin>
+	<d7ead6de0908190838n635efb79hbfb4b3b45c410885@mail.gmail.com>
+	<20090820162856.GE10903@thorin>
+	<d7ead6de0908201356w28b393d2pd4982b09fa26289e@mail.gmail.com>
+	<20090823103905.GE4130@thorin>
+	<d7ead6de0908240435y14077305p93248c85264abdea@mail.gmail.com>
+Date: Mon, 24 Aug 2009 14:05:52 +0200
+Message-ID: <d7ead6de0908240505k22cc7d86r93e303bb6992b213@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] import multiboot1 specification in grub trunk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,28 +59,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 11:57:38 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 12:05:59 -0000
 
-On Mon, Aug 24, 2009 at 10:11:10AM +0100, Colin Watson wrote:
-> > But in at_keyboard it's definitely possible (check how we handle e.g. CTRL
-> > or SHIFT keys).
-> 
-> No, that code only spots make scan codes arriving after GRUB's terminal
-> starts up. AFAICS it has no way to tell whether e.g. Shift was held down
-> already when GRUB started
-
-Ah, you're right on this..
-
-> (except through the vagaries of key repeat),
-
-..but on this too.  Why not check for key repeat?  The controller generates
-them for all keys AFAIK.
-
+> 8) COPYING contains GPLv2. fdl.texi isn't imported.
+I'm not a lawyer but following is my analysis
+AFAICT only example kernel is under GPL (v2 to be precise) the rest is
+either custom license, unclaimed copyright or non-copyrightable.
+IMO multiboot specification should be FDL with cover text "Multiboot
+specification"
+example kernel should be under permissive license.
+configure.ac in GRUB2 could be moved to GPLv3+ instead of permissive
+license (now both GRUBs have this file under all-permissive license)
+(in multiboot module if we put it under GPLv3+, license will be bigger
+than covered file)
+autogen.sh is small
+AUTHORS, ChangeLog and NEWS (whatever remains of these files) are
+probably uncopyrightable
+INSTALL and README will be smaller once GRUB-specific parts are
+ditched. I would put them under FDL for uniformity
 -- 
-Robert Millan
+Regards
+Vladimir 'phcoder' Serbinenko
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
