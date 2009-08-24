@@ -1,49 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfN6I-00057f-Or
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2009 20:07:54 -0400
+	id 1MfVaC-0005dX-Cz
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 05:11:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfN6G-00056q-F9
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 20:07:52 -0400
+	id 1MfVaA-0005cT-OA
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 05:11:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfN6B-00054X-M9
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 20:07:52 -0400
-Received: from [199.232.76.173] (port=57584 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfN6B-00054Q-HJ
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 20:07:47 -0400
-Received: from mail-ew0-f211.google.com ([209.85.219.211]:64363)
+	id 1MfVa5-0005bc-Bg
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 05:11:17 -0400
+Received: from [199.232.76.173] (port=42925 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfVa5-0005bZ-2c
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 05:11:13 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:60614)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MfN6A-00024y-QU
-	for grub-devel@gnu.org; Sun, 23 Aug 2009 20:07:47 -0400
-Received: by ewy7 with SMTP id 7so1999138ewy.31
-	for <grub-devel@gnu.org>; Sun, 23 Aug 2009 17:07:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=QatfCvLnT4U+URgy3xvoUB5+R7EipsMwt8vkPpX1vuA=;
-	b=YkXUNfX2O79hLcYwLBxKrJnsqj+Kerkb/FfGrzE5Cs6iLlxmarphfkIf2pclkz+8Hv
-	qMtppiHhoJzt54CW6ACm4OLKycoaqp3no8FED5lziHtNEK7wKxKDiVhEU5+R5/6YSNhi
-	UaQMfgBHmkIY075sIpwpQZkM9b1z1yHI6CqUI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=DPBfYW+NF1hG1Lc5U0cZPKpOyTUD/VEgkd/v8HrIPhoJYOnSR04FT1yokLlEhwBmrO
-	oINGNV03i4VAYG/UIaK/1Ef9f6FCE+6oJNw6LXwMLQ+doCuiy6XF7Y672ijXMuYwTt6e
-	KvwaJO0B+tYggoYFkzgskycQEQ/mwsPRIqMQU=
-MIME-Version: 1.0
-Received: by 10.210.135.10 with SMTP id i10mr2095822ebd.91.1251072465742; Sun, 
-	23 Aug 2009 17:07:45 -0700 (PDT)
-In-Reply-To: <d7ead6de0908231643i76c449e5jd0e37cd174522861@mail.gmail.com>
-References: <20090818175751.GA8971@thorin> <20090823120116.GP4130@thorin>
-	<d7ead6de0908231405i64962786s2a152605b3624ce@mail.gmail.com>
-	<20090823225957.GF25769@thorin>
-	<d7ead6de0908231643i76c449e5jd0e37cd174522861@mail.gmail.com>
-Date: Mon, 24 Aug 2009 02:07:45 +0200
-Message-ID: <d7ead6de0908231707i5189b048ycb28762e49f820e7@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1MfVa4-00052e-P3
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 05:11:12 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MfVa3-00076S-Sy
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 09:11:12 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MfVa2-0004Hb-00; Mon, 24 Aug 2009 10:11:10 +0100
+Date: Mon, 24 Aug 2009 10:11:10 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0015174c121ae8ad0c0471d80172
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: pc.mod -> part_msdos.mod (etc)
+Message-ID: <20090824091109.GC11691@riva.ucam.org>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090812153520.GA11691@riva.ucam.org>
+	<20090823222745.GA25665@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090823222745.GA25665@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,178 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 00:07:52 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 09:11:18 -0000
 
---0015174c121ae8ad0c0471d80172
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+On Mon, Aug 24, 2009 at 12:27:45AM +0200, Robert Millan wrote:
+> On Wed, Aug 12, 2009 at 04:35:21PM +0100, Colin Watson wrote:
+> > +static int
+> > +grub_at_keyboard_keystatus (void)
+> > +{
+> > +  /* FIXME: I don't know if getting key modifier status is possible without
+> > +   * BIOS help.  */
+> > +  return 0;
+> > +}
+> > +
+> 
+> What we do in these cases is leave the function pointer undefined, which
+> means NULL value (and check this in the caller of course).
 
-On Mon, Aug 24, 2009 at 1:43 AM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Mon, Aug 24, 2009 at 12:59 AM, Robert Millan<rmh@aybabtu.com> wrote:
->> On Sun, Aug 23, 2009 at 11:05:47PM +0200, Vladimir 'phcoder' Serbinenko =
-wrote:
->>> It broke grub-install. I already fixed it.
->>
->> Sorry, and thanks! :-)
->>
-> Actually my first fix wasn't ok for efi and LVM users. New fix opens
-> new door: currently grub-probe transforms partition name into module
-> name. Why not actually make them coincide? E.g. rename
-> 'msdos_partition_map' to 'part_msdos' ?
-> This would simplify the code
-Patch for it
->> --
->> Robert Millan
->>
->> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
- (and
->> =A0how) you may access your data; but nobody's threatening your freedom:=
- we
->> =A0still allow you to remove your data and not access it at all."
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+OK.
 
+> But in at_keyboard it's definitely possible (check how we handle e.g. CTRL
+> or SHIFT keys).
 
+No, that code only spots make scan codes arriving after GRUB's terminal
+starts up. AFAICS it has no way to tell whether e.g. Shift was held down
+already when GRUB started (except through the vagaries of key repeat),
+which is important here.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---0015174c121ae8ad0c0471d80172
-Content-Type: text/plain; charset=US-ASCII; name="part.diff"
-Content-Disposition: attachment; filename="part.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fyqg8c5e0
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA4MGQzZjg5Li43NTliNTNk
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDkgKzEsMTggQEAK
-LTIwMDktMDgtMjMgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KLQot
-CUZpeCBncnViLWluc3RhbGwuCisyMDA5LTA4LTI0ICBWbGFkaW1pciBTZXJiaW5lbmtvICA8cGhj
-b2RlckBnbWFpbC5jb20+CiAKLQkqIHV0aWwvZ3J1Yi1wcm9iZS5jIChwcm9iZV9wYXJ0bWFwKTog
-UHJlZml4IHBhcnRtYXAgd2l0aCAncGFydF8nLgorCVJlbmFtZSAqX3BhcnRpdGlvbl9tYXAgdG8g
-cGFydF8qCiAKKwkqIHBhcnRtYXAvYWNvcm4uYyAoZ3J1Yl9hY29ybl9wYXJ0aXRpb25fbWFwKTog
-U2V0IG5hbWUgdG8gJ3BhcnRfYWNvcm4nLgorCSogcGFydG1hcC9hbWlnYS5jIChncnViX2FtaWdh
-X3BhcnRpdGlvbl9tYXApOiBTZXQgbmFtZSB0byAncGFydF9hbWlnYScuCisJKiBwYXJ0bWFwL2Fw
-cGxlLmMgKGdydWJfYXBwbGVfcGFydGl0aW9uX21hcCk6IFNldCBuYW1lIHRvICdwYXJ0X2FwcGxl
-Jy4KKwkqIHBhcnRtYXAvZ3B0LmMgKGdydWJfZ3B0X3BhcnRpdGlvbl9tYXApOiBTZXQgbmFtZSB0
-byAncGFydF9ncHQnLgorCUFsbCB1c2VycyB1cGRhdGVkLgorCSogcGFydG1hcC9tc2Rvcy5jIChn
-cnViX21zZG9zX3BhcnRpdGlvbl9tYXApOiBTZXQgbmFtZSB0byAncGFydF9tc2RvcycuCisJQWxs
-IHVzZXJzIHVwZGF0ZWQuCisJKiBwYXJ0bWFwL3N1bi5jIChncnViX3N1bl9wYXJ0aXRpb25fbWFw
-KTogU2V0IG5hbWUgdG8gJ3BhcnRfc3VuJy4KKwkqIHV0aWwvZ3J1Yi1wcm9iZS5jIChwcm9iZV9w
-YXJ0bWFwKTogRG9uJ3QgdHJhbnNmb3JtIHBhcnRpdGlvbiBuYW1lCisJdG8gZ2V0IG1vZHVsZSBu
-YW1lLgorCQogMjAwOS0wOC0yMyAgVmxhZGltaXIgU2VyYmluZW5rbyAgPHBoY29kZXJAZ21haWwu
-Y29tPgogCiAJKiBmcy9oZnNwbHVzLmMgKGdydWJfaGZzcGx1c19tb3VudCk6IERvbid0IGlnbm9y
-ZSBncnViX2hmc3BsdXNfcmVhZF9maWxlCmRpZmYgLS1naXQgYS9wYXJ0bWFwL2Fjb3JuLmMgYi9w
-YXJ0bWFwL2Fjb3JuLmMKaW5kZXggNDJmZDYxZi4uZTAwNTk3NSAxMDA2NDQKLS0tIGEvcGFydG1h
-cC9hY29ybi5jCisrKyBiL3BhcnRtYXAvYWNvcm4uYwpAQCAtMTg5LDcgKzE4OSw3IEBAIGFjb3Ju
-X3BhcnRpdGlvbl9tYXBfZ2V0X25hbWUgKGNvbnN0IGdydWJfcGFydGl0aW9uX3QgcCkKIC8qIFBh
-cnRpdGlvbiBtYXAgdHlwZS4gICovCiBzdGF0aWMgc3RydWN0IGdydWJfcGFydGl0aW9uX21hcCBn
-cnViX2Fjb3JuX3BhcnRpdGlvbl9tYXAgPQogewotICAubmFtZSA9ICJMaW51eC9BREZTIHBhcnRp
-dGlvbiBtYXAiLAorICAubmFtZSA9ICJwYXJ0X2Fjb3JuIiwKICAgLml0ZXJhdGUgPSBhY29ybl9w
-YXJ0aXRpb25fbWFwX2l0ZXJhdGUsCiAgIC5wcm9iZSA9IGFjb3JuX3BhcnRpdGlvbl9tYXBfcHJv
-YmUsCiAgIC5nZXRfbmFtZSA9IGFjb3JuX3BhcnRpdGlvbl9tYXBfZ2V0X25hbWUKZGlmZiAtLWdp
-dCBhL3BhcnRtYXAvYW1pZ2EuYyBiL3BhcnRtYXAvYW1pZ2EuYwppbmRleCBmZmI4MDdmLi5kY2U5
-ZjRmIDEwMDY0NAotLS0gYS9wYXJ0bWFwL2FtaWdhLmMKKysrIGIvcGFydG1hcC9hbWlnYS5jCkBA
-IC0xOTgsNyArMTk4LDcgQEAgYW1pZ2FfcGFydGl0aW9uX21hcF9nZXRfbmFtZSAoY29uc3QgZ3J1
-Yl9wYXJ0aXRpb25fdCBwKQogLyogUGFydGl0aW9uIG1hcCB0eXBlLiAgKi8KIHN0YXRpYyBzdHJ1
-Y3QgZ3J1Yl9wYXJ0aXRpb25fbWFwIGdydWJfYW1pZ2FfcGFydGl0aW9uX21hcCA9CiAgIHsKLSAg
-ICAubmFtZSA9ICJhbWlnYV9wYXJ0aXRpb25fbWFwIiwKKyAgICAubmFtZSA9ICJwYXJ0X2FtaWdh
-IiwKICAgICAuaXRlcmF0ZSA9IGFtaWdhX3BhcnRpdGlvbl9tYXBfaXRlcmF0ZSwKICAgICAucHJv
-YmUgPSBhbWlnYV9wYXJ0aXRpb25fbWFwX3Byb2JlLAogICAgIC5nZXRfbmFtZSA9IGFtaWdhX3Bh
-cnRpdGlvbl9tYXBfZ2V0X25hbWUKZGlmZiAtLWdpdCBhL3BhcnRtYXAvYXBwbGUuYyBiL3BhcnRt
-YXAvYXBwbGUuYwppbmRleCAwNGNjZmYxLi40ZGVhNTVhIDEwMDY0NAotLS0gYS9wYXJ0bWFwL2Fw
-cGxlLmMKKysrIGIvcGFydG1hcC9hcHBsZS5jCkBAIC0yNDEsNyArMjQxLDcgQEAgYXBwbGVfcGFy
-dGl0aW9uX21hcF9nZXRfbmFtZSAoY29uc3QgZ3J1Yl9wYXJ0aXRpb25fdCBwKQogLyogUGFydGl0
-aW9uIG1hcCB0eXBlLiAgKi8KIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl9wYXJ0aXRpb25fbWFwIGdydWJf
-YXBwbGVfcGFydGl0aW9uX21hcCA9CiAgIHsKLSAgICAubmFtZSA9ICJhcHBsZV9wYXJ0aXRpb25f
-bWFwIiwKKyAgICAubmFtZSA9ICJwYXJ0X2FwcGxlIiwKICAgICAuaXRlcmF0ZSA9IGFwcGxlX3Bh
-cnRpdGlvbl9tYXBfaXRlcmF0ZSwKICAgICAucHJvYmUgPSBhcHBsZV9wYXJ0aXRpb25fbWFwX3By
-b2JlLAogICAgIC5nZXRfbmFtZSA9IGFwcGxlX3BhcnRpdGlvbl9tYXBfZ2V0X25hbWUKZGlmZiAt
-LWdpdCBhL3BhcnRtYXAvZ3B0LmMgYi9wYXJ0bWFwL2dwdC5jCmluZGV4IGU4NjBmMzUuLjRhNDk1
-NzQgMTAwNjQ0Ci0tLSBhL3BhcnRtYXAvZ3B0LmMKKysrIGIvcGFydG1hcC9ncHQuYwpAQCAtMTc2
-LDcgKzE3Niw3IEBAIGdwdF9wYXJ0aXRpb25fbWFwX2dldF9uYW1lIChjb25zdCBncnViX3BhcnRp
-dGlvbl90IHApCiAvKiBQYXJ0aXRpb24gbWFwIHR5cGUuICAqLwogc3RhdGljIHN0cnVjdCBncnVi
-X3BhcnRpdGlvbl9tYXAgZ3J1Yl9ncHRfcGFydGl0aW9uX21hcCA9CiAgIHsKLSAgICAubmFtZSA9
-ICJncHRfcGFydGl0aW9uX21hcCIsCisgICAgLm5hbWUgPSAicGFydF9ncHQiLAogICAgIC5pdGVy
-YXRlID0gZ3B0X3BhcnRpdGlvbl9tYXBfaXRlcmF0ZSwKICAgICAucHJvYmUgPSBncHRfcGFydGl0
-aW9uX21hcF9wcm9iZSwKICAgICAuZ2V0X25hbWUgPSBncHRfcGFydGl0aW9uX21hcF9nZXRfbmFt
-ZQpkaWZmIC0tZ2l0IGEvcGFydG1hcC9tc2Rvcy5jIGIvcGFydG1hcC9tc2Rvcy5jCmluZGV4IDlm
-YzYyMGQuLmQwZmMxOGUgMTAwNjQ0Ci0tLSBhL3BhcnRtYXAvbXNkb3MuYworKysgYi9wYXJ0bWFw
-L21zZG9zLmMKQEAgLTMwMyw3ICszMDMsNyBAQCBwY19wYXJ0aXRpb25fbWFwX2dldF9uYW1lIChj
-b25zdCBncnViX3BhcnRpdGlvbl90IHApCiAvKiBQYXJ0aXRpb24gbWFwIHR5cGUuICAqLwogc3Rh
-dGljIHN0cnVjdCBncnViX3BhcnRpdGlvbl9tYXAgZ3J1Yl9tc2Rvc19wYXJ0aXRpb25fbWFwID0K
-ICAgewotICAgIC5uYW1lID0gIm1zZG9zX3BhcnRpdGlvbl9tYXAiLAorICAgIC5uYW1lID0gInBh
-cnRfbXNkb3MiLAogICAgIC5pdGVyYXRlID0gcGNfcGFydGl0aW9uX21hcF9pdGVyYXRlLAogICAg
-IC5wcm9iZSA9IHBjX3BhcnRpdGlvbl9tYXBfcHJvYmUsCiAgICAgLmdldF9uYW1lID0gcGNfcGFy
-dGl0aW9uX21hcF9nZXRfbmFtZQpkaWZmIC0tZ2l0IGEvcGFydG1hcC9zdW4uYyBiL3BhcnRtYXAv
-c3VuLmMKaW5kZXggY2U2ZDU4OC4uZTgxNmVjMSAxMDA2NDQKLS0tIGEvcGFydG1hcC9zdW4uYwor
-KysgYi9wYXJ0bWFwL3N1bi5jCkBAIC0xOTYsNyArMTk2LDcgQEAgc3VuX3BhcnRpdGlvbl9tYXBf
-Z2V0X25hbWUgKGNvbnN0IGdydWJfcGFydGl0aW9uX3QgcCkKIC8qIFBhcnRpdGlvbiBtYXAgdHlw
-ZS4gICovCiBzdGF0aWMgc3RydWN0IGdydWJfcGFydGl0aW9uX21hcCBncnViX3N1bl9wYXJ0aXRp
-b25fbWFwID0KICAgewotICAgIC5uYW1lID0gInN1bl9wYXJ0aXRpb25fbWFwIiwKKyAgICAubmFt
-ZSA9ICJwYXJ0X3N1biIsCiAgICAgLml0ZXJhdGUgPSBzdW5fcGFydGl0aW9uX21hcF9pdGVyYXRl
-LAogICAgIC5wcm9iZSA9IHN1bl9wYXJ0aXRpb25fbWFwX3Byb2JlLAogICAgIC5nZXRfbmFtZSA9
-IHN1bl9wYXJ0aXRpb25fbWFwX2dldF9uYW1lCmRpZmYgLS1naXQgYS9wYXJ0dG9vbC9tc2Rvc3Bh
-cnQuYyBiL3BhcnR0b29sL21zZG9zcGFydC5jCmluZGV4IDFiYjljZDMuLmRiYjI1YmMgMTAwNjQ0
-Ci0tLSBhL3BhcnR0b29sL21zZG9zcGFydC5jCisrKyBiL3BhcnR0b29sL21zZG9zcGFydC5jCkBA
-IC0xNDAsMTAgKzE0MCwxMCBAQCBzdGF0aWMgZ3J1Yl9lcnJfdCBncnViX3BjcGFydF90eXBlIChj
-b25zdCBncnViX2RldmljZV90IGRldiwKIAogR1JVQl9NT0RfSU5JVCAocGNwYXJ0KQogewotICBh
-Y3RpdmF0ZV90YWJsZV9oYW5kbGUgPSBncnViX3BhcnR0b29sX3JlZ2lzdGVyICgibXNkb3NfcGFy
-dGl0aW9uX21hcCIsCisgIGFjdGl2YXRlX3RhYmxlX2hhbmRsZSA9IGdydWJfcGFydHRvb2xfcmVn
-aXN0ZXIgKCJwYXJ0X21zZG9zIiwKIAkJCQkJCSAgZ3J1Yl9wY3BhcnRfYm9vdCwKIAkJCQkJCSAg
-Z3J1Yl9wY3BhcnRfYm9vdGFyZ3MpOwotICB0eXBlX3RhYmxlX2hhbmRsZSA9IGdydWJfcGFydHRv
-b2xfcmVnaXN0ZXIgKCJtc2Rvc19wYXJ0aXRpb25fbWFwIiwKKyAgdHlwZV90YWJsZV9oYW5kbGUg
-PSBncnViX3BhcnR0b29sX3JlZ2lzdGVyICgicGFydF9tc2RvcyIsCiAJCQkJCSAgICAgIGdydWJf
-cGNwYXJ0X3R5cGUsCiAJCQkJCSAgICAgIGdydWJfcGNwYXJ0X3R5cGVhcmdzKTsKIApkaWZmIC0t
-Z2l0IGEvdXRpbC9ncnViLXByb2JlLmMgYi91dGlsL2dydWItcHJvYmUuYwppbmRleCBjOGRiYzAx
-Li5hZmZhMWM4IDEwMDY0NAotLS0gYS91dGlsL2dydWItcHJvYmUuYworKysgYi91dGlsL2dydWIt
-cHJvYmUuYwpAQCAtODAsNyArODAsNiBAQCBzdGF0aWMgdm9pZAogcHJvYmVfcGFydG1hcCAoZ3J1
-Yl9kaXNrX3QgZGlzaykKIHsKICAgY2hhciAqbmFtZTsKLSAgY2hhciAqdW5kZXJzY29yZTsKIAog
-ICBpZiAoZGlzay0+cGFydGl0aW9uID09IE5VTEwpCiAgICAgewpAQCAtOTIsMTIgKzkxLDcgQEAg
-cHJvYmVfcGFydG1hcCAoZ3J1Yl9kaXNrX3QgZGlzaykKICAgaWYgKCEgbmFtZSkKICAgICBncnVi
-X3V0aWxfZXJyb3IgKCJOb3QgZW5vdWdoIG1lbW9yeSIpOwogCi0gIHVuZGVyc2NvcmUgPSBzdHJj
-aHIgKG5hbWUsICdfJyk7Ci0gIGlmICghIHVuZGVyc2NvcmUpCi0gICAgZ3J1Yl91dGlsX2Vycm9y
-ICgiSW52YWxpZCBwYXJ0aXRpb24gbWFwICVzIiwgbmFtZSk7Ci0KLSAgKnVuZGVyc2NvcmUgPSAn
-XDAnOwotICBwcmludGYgKCJwYXJ0XyVzXG4iLCBuYW1lKTsKKyAgcHJpbnRmICgiJXNcbiIsIG5h
-bWUpOwogICBmcmVlIChuYW1lKTsKIH0KIApkaWZmIC0tZ2l0IGEvdXRpbC9ob3N0ZGlzay5jIGIv
-dXRpbC9ob3N0ZGlzay5jCmluZGV4IDhhM2UyZWYuLmEwNmVjY2EgMTAwNjQ0Ci0tLSBhL3V0aWwv
-aG9zdGRpc2suYworKysgYi91dGlsL2hvc3RkaXNrLmMKQEAgLTk0OSw3ICs5NDksNyBAQCBncnVi
-X3V0aWxfYmlvc2Rpc2tfZ2V0X2dydWJfZGV2IChjb25zdCBjaGFyICpvc19kZXYpCiAgICAgICB7
-CiAgCXN0cnVjdCBncnViX21zZG9zX3BhcnRpdGlvbiAqcGNkYXRhID0gTlVMTDsKIAotCWlmIChz
-dHJjbXAgKHBhcnRpdGlvbi0+cGFydG1hcC0+bmFtZSwgIm1zZG9zX3BhcnRpdGlvbl9tYXAiKSA9
-PSAwKQorCWlmIChzdHJjbXAgKHBhcnRpdGlvbi0+cGFydG1hcC0+bmFtZSwgInBhcnRfbXNkb3Mi
-KSA9PSAwKQogCSAgcGNkYXRhID0gcGFydGl0aW9uLT5kYXRhOwogCiAJaWYgKHBjZGF0YSkKZGlm
-ZiAtLWdpdCBhL3V0aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMgYi91dGlsL2kzODYvcGMvZ3J1Yi1z
-ZXR1cC5jCmluZGV4IDBkYzJlMmMuLjdmMzhjNDIgMTAwNjQ0Ci0tLSBhL3V0aWwvaTM4Ni9wYy9n
-cnViLXNldHVwLmMKKysrIGIvdXRpbC9pMzg2L3BjL2dydWItc2V0dXAuYwpAQCAtMjc5LDcgKzI3
-OSw3IEBAIHNldHVwIChjb25zdCBjaGFyICpkaXIsCiAgICAgICBpZiAocm9vdF9kZXYtPmRpc2st
-PnBhcnRpdGlvbikKIAl7CiAJICBpZiAoc3RyY21wIChyb290X2Rldi0+ZGlzay0+cGFydGl0aW9u
-LT5wYXJ0bWFwLT5uYW1lLAotCQkgICAgICAibXNkb3NfcGFydGl0aW9uX21hcCIpID09IDApCisJ
-CSAgICAgICJwYXJ0X21zZG9zIikgPT0gMCkKIAkgICAgewogCSAgICAgIHN0cnVjdCBncnViX21z
-ZG9zX3BhcnRpdGlvbiAqcGNkYXRhID0KIAkJcm9vdF9kZXYtPmRpc2stPnBhcnRpdGlvbi0+ZGF0
-YTsKQEAgLTI4Nyw3ICsyODcsNyBAQCBzZXR1cCAoY29uc3QgY2hhciAqZGlyLAogCSAgICAgIGJz
-ZF9wYXJ0ID0gcGNkYXRhLT5ic2RfcGFydDsKIAkgICAgfQogCSAgZWxzZSBpZiAoc3RyY21wIChy
-b290X2Rldi0+ZGlzay0+cGFydGl0aW9uLT5wYXJ0bWFwLT5uYW1lLAotCQkJICAgImdwdF9wYXJ0
-aXRpb25fbWFwIikgPT0gMCkKKwkJCSAgICJwYXJ0X2dwdCIpID09IDApCiAJICAgIHsKIAkgICAg
-ICBkb3NfcGFydCA9IHJvb3RfZGV2LT5kaXNrLT5wYXJ0aXRpb24tPmluZGV4OwogCSAgICAgIGJz
-ZF9wYXJ0ID0gLTE7Cg==
---0015174c121ae8ad0c0471d80172--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
