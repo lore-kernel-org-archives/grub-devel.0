@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfYuU-0001GT-Eb
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 08:44:30 -0400
+	id 1MfZ0H-0008Jq-IA
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 08:50:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfYuS-0001Ej-FC
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:44:28 -0400
+	id 1MfZ0F-0008Gq-K2
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:50:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfYuP-0001B8-1b
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:44:28 -0400
-Received: from [199.232.76.173] (port=40836 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfYuO-0001Ap-NC
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:44:24 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:44521 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MfYuO-0007Sb-6u
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:44:24 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfYuM-0003Ob-A2
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:44:22 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MfYuL-0005Ap-F4
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:44:21 +0200
-Date: Mon, 24 Aug 2009 14:44:21 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090824124421.GA19876@thorin>
-References: <20090812153520.GA11691@riva.ucam.org>
-	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
-	<20090812221431.GD11691@riva.ucam.org>
-	<d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
-	<20090824092406.GE11691@riva.ucam.org>
-	<20090824122352.GB18956@thorin>
+	id 1MfZ0E-0008Fu-HY
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:50:27 -0400
+Received: from [199.232.76.173] (port=40906 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfZ0E-0008Fi-CW
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:50:26 -0400
+Received: from ey-out-1920.google.com ([74.125.78.148]:38525)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1MfZ0D-0008OM-My
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 08:50:26 -0400
+Received: by ey-out-1920.google.com with SMTP id 5so698604eyb.24
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 05:50:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=3cMAuk1K57XqfcN0JVRGUUGVaDa8dAuFSznPYluNUy4=;
+	b=TqRuQxJz7imSLSNU7yW5t/iYT1cVt2tYCVisuLpJSmOS7u0iy4ZmYuuEMKQWimjMIc
+	ZC9bwumPtspeAtitVHXDln8A12SELAm74xK8FqhwLsVV6r+l/qtRxwmn8/0giiipttyc
+	gp7ds5SYrVLb54HQAJF2zU481oM3fBIqEgNvI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ZQle+DEnwsJlb/u5mskdTfqHDji/UZkyI6vw0FZ27OiaN7ISrREAkBw958sDOUFNnT
+	SKt8TvL70yCRZSl/4REms7FN0oFTBKDwb4GfWIaibgapQP5Tcjz/idKgdB+2wu5aBssv
+	V5DQk+u/KP9tI4L9bBcAnjtRDaJij4d+7JG3U=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090824122352.GB18956@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.210.135.10 with SMTP id i10mr2798896ebd.91.1251118222267; Mon, 
+	24 Aug 2009 05:50:22 -0700 (PDT)
+In-Reply-To: <20090824115726.GA18956@thorin>
+References: <20090812153520.GA11691@riva.ucam.org>
+	<20090823222745.GA25665@thorin> <20090824091109.GC11691@riva.ucam.org>
+	<20090824115726.GA18956@thorin>
+Date: Mon, 24 Aug 2009 14:50:22 +0200
+Message-ID: <d7ead6de0908240550t61168403p26e6ee2dabc4914b@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,39 +57,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 12:44:28 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 12:50:27 -0000
 
-On Mon, Aug 24, 2009 at 02:23:52PM +0200, Robert Millan wrote:
-> Index: include/grub/i386/pc/memory.h
-> ===================================================================
-> --- include/grub/i386/pc/memory.h	(revision 2520)
-> +++ include/grub/i386/pc/memory.h	(working copy)
-> @@ -78,6 +78,15 @@
->  /* The data segment of the pseudo real mode.  */
->  #define GRUB_MEMORY_MACHINE_PSEUDO_REAL_DSEG	0x20
->  
-> +#define GRUB_MEMORY_MACHINE_BIOS_DATA_AREA_ADDR	0x400
-> +
-> +static struct grub_machine_bios_data_area
-> +{
-> +  grub_uint8_t unused1[0x17];
-> +  grub_uint16_t keyboard_status; /* 0x17 */ 
-> +  grub_uint8_t unused2[0xf0 - 0x19];
-> +}
-> +
+On Mon, Aug 24, 2009 at 1:57 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Mon, Aug 24, 2009 at 10:11:10AM +0100, Colin Watson wrote:
+>> > But in at_keyboard it's definitely possible (check how we handle e.g. =
+CTRL
+>> > or SHIFT keys).
+>>
+>> No, that code only spots make scan codes arriving after GRUB's terminal
+>> starts up. AFAICS it has no way to tell whether e.g. Shift was held down
+>> already when GRUB started
+>
+> Ah, you're right on this..
+>
+In this particular case yes. But I can imagine other cases when it
+doesn't matter. E.g. if a distro wants to show a notice before booting
+single user entry and user wants to press shift to bypass this notice.
+>> (except through the vagaries of key repeat),
+>
+> ..but on this too. =A0Why not check for key repeat? =A0The controller gen=
+erates
+> them for all keys AFAIK.
+>
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Btw, Colin pointed at this URL:
 
-  http://heim.ifi.uio.no/~stanisls/helppc/bios_data_area.html
 
-I suppose it'd be a good idea to include it in a comment next to the struct
-definition.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
