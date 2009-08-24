@@ -1,39 +1,25 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mfees-0001s8-5Q
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 14:52:46 -0400
+	id 1MfejE-0000Qw-5Y
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 14:57:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mfeep-0001nM-Mu
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:52:43 -0400
+	id 1MfejC-0000NY-6i
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:57:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mfeel-0001bi-2B
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:52:43 -0400
-Received: from [199.232.76.173] (port=56151 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mfeek-0001bJ-SF
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:52:38 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:60926)
+	id 1Mfej7-0000FB-1V
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:57:13 -0400
+Received: from [199.232.76.173] (port=37634 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mfej6-0000Ez-NC
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:57:08 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:57373)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mfeek-0003Ks-6I
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:52:38 -0400
-Received: by bwz22 with SMTP id 22so2155169bwz.42
-	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 11:52:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=dkeGhC2yS3GLaoflo2I0D70+6Wt1LFeLGEZ5Xb5VGko=;
-	b=FrKeIrLo21pIHioQ9zXNzru8JNzQXQuywgpnX/5N1qL7cywzN6dmmgTZzNB6eFWjH6
-	H+nIHZcC/2uc2KV9O7dgVsAkygj/w117p9GQXF9unKat9JylAaGcQqnhFoKF3G8F88oT
-	ljw6CVAiJO6tyv3FhxoBX5d2kTPETgwpEtlvM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=qjlBGIeRQbITMqT0hp0kLhwXGZ4x099LZ9jWdOTqAb8m6lvfTFrVMezDHMpeqIdO+F
-	exu2ToZfg0NKOed9v2w6JFxWGkCylXPS2T2n3R7OTNpByzX3pV9bV/foqZ8/5NbRKfBP
-	dlyQwZpGARytzL1g8fgRfn64uHUlSO7AzDVqg=
-MIME-Version: 1.0
-Received: by 10.204.34.201 with SMTP id m9mr241632bkd.77.1251139956814; Mon, 
-	24 Aug 2009 11:52:36 -0700 (PDT)
-In-Reply-To: <4A92DE2B.9030604@isaac.cedarswampstudios.org>
+	(envelope-from <fzielcke@z-51.de>) id 1Mfej5-0004VU-UO
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 14:57:08 -0400
+Received: from [85.180.2.166] (e180002166.adsl.alicedsl.de [85.180.2.166])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MKt2u-1Mfej20nOf-000Snp; Mon, 24 Aug 2009 20:57:04 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <d7ead6de0908241152s4d604cc1k545c57f67b79a9bb@mail.gmail.com>
 References: <d7ead6de0908190454p48dc43fche73e968f8523e835@mail.gmail.com>
 	<20090819153453.GG7859@thorin>
 	<d7ead6de0908190838n635efb79hbfb4b3b45c410885@mail.gmail.com>
@@ -43,13 +29,18 @@ References: <d7ead6de0908190454p48dc43fche73e968f8523e835@mail.gmail.com>
 	<d7ead6de0908240435y14077305p93248c85264abdea@mail.gmail.com>
 	<d7ead6de0908240505k22cc7d86r93e303bb6992b213@mail.gmail.com>
 	<4A92DE2B.9030604@isaac.cedarswampstudios.org>
-Date: Mon, 24 Aug 2009 20:52:36 +0200
-Message-ID: <d7ead6de0908241152s4d604cc1k545c57f67b79a9bb@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	<d7ead6de0908241152s4d604cc1k545c57f67b79a9bb@mail.gmail.com>
+Content-Type: text/plain
+Date: Mon, 24 Aug 2009 20:57:03 +0200
+Message-Id: <1251140223.3638.21.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.90 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Provags-ID: V01U2FsdGVkX1+3iineYJ/b9GIMBEtuny3WcOzlriXDsnSHGrF
+	blET0EmPbjmmtUgQUd59gxlj19KSEI/uGT5f0a24p7rnU82Gwo
+	XNmKD5ksDuPT3k3zOTO1kYy0+8z5y82
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] import multiboot1 specification in grub trunk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,23 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 18:52:43 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 18:57:14 -0000
 
-> If we have any, then it doesn't fall within the Debian Free
-> Software Guidelines and Debian et al. will be annoyed and not distribute it
-> as much.
-Actually this doesn't matter. GRUB is GNU project and invariant
-sections and cover texts are completely ok. Additionally it's a coder
-manual so it's not necessary that Debian distributes it at all. It
-gives no advantage to end user and kernel developpers always will be
-able to find it.
+Am Montag, den 24.08.2009, 20:52 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> > If we have any, then it doesn't fall within the Debian Free
+> > Software Guidelines and Debian et al. will be annoyed and not distribute it
+> > as much.
+> Actually this doesn't matter. GRUB is GNU project and invariant
+> sections and cover texts are completely ok. Additionally it's a coder
+> manual so it's not necessary that Debian distributes it at all. It
+> gives no advantage to end user and kernel developpers always will be
+> able to find it.
+> 
 
-
+We distribute multiboot-doc (as part of grub-legacy source package) in
+Debian main.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Felix Zielcke
+Proud Debian Maintainer
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
