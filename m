@@ -1,50 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MfjAR-0002SJ-0P
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 19:41:39 -0400
+	id 1MfjQo-00055V-Hg
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 19:58:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MfjAO-0002Qd-S3
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:41:36 -0400
+	id 1MfjQm-00053S-Vw
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:58:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfjAJ-0002JY-W7
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:41:35 -0400
-Received: from [199.232.76.173] (port=42432 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfjAJ-0002JK-Ow
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:41:31 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:38039)
+	id 1MfjQi-0004rk-82
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:58:32 -0400
+Received: from [199.232.76.173] (port=41355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MfjQi-0004rc-16
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:58:28 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:55529)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MfjAJ-00022l-9b
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:41:31 -0400
-Received: by bwz22 with SMTP id 22so2307809bwz.42
-	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 16:41:30 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MfjQh-0004IB-K7
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 19:58:27 -0400
+Received: by fxm26 with SMTP id 26so2325197fxm.42
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 16:58:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=JJp3OHZTfZT1Qq6TcWpe+LX3vDX/LxKgcJKfjPAM0Eg=;
-	b=I4eCMhlOnpCpk/w2BQrmZsOV3Jfz2T3wZmRHHQtjVnETXmts8u1309g7KRD7Z/mMFO
-	OYMxWuHPZCYe/Bg4XINm4r7etA9BHq62TlgRHqZCJeWQ9/M8itN5KbvaCcVW6HlgRz0+
-	/6MKVisalV8ehbnU/WZjt3O9KO6nXfq0ezxos=
+	bh=DZbczscwaSMMd+c0SWAR38iUbcX6qXpBT1h9y2RWRiU=;
+	b=bfVOq+34k8Flq0BwHvi6RLh4GiHy+JGAozQSk1ye2RISp/+GoQRll4AEFe1Fu4S1Fk
+	TtPAqqdOELXfc1WT02DHAU2WHuM62WI5LyYqnPGR7DYonCf+TTChONb3b1Ojeve5P7wP
+	LW7tsZ0IBr6aI8RrVOG+z1Y+XG7YF/pwc+ytM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=XATRrM4ky2TaOvZN1Cz6E/oaS/MzWNaNyYps8K7ZQG6KWBEvVrOmFlxbniCH0NA//1
-	eYxxrh/nV1xm89N1bmBaUziRX9hvfJxxqXGGt0Flt2waIva2aKPR7W+ZAz9Wuwhvurop
-	Df6fsS562I0wric8/H2GxTUDgv+zAT6GAbzQA=
+	b=tyWKmqgPrIr96KIHldB3s4eiYK9/avjPm8sRFnEk705UeeH9la82ulRNmYlrNYVNAX
+	ycAMd7Q82nU4ZC/GtJotU6C1aTGWcT0jo7aXLYm6KDCuYp2bRKGzt1SGZannoIkY20mh
+	IeXPM5KW8qjy8O3O4VaxZhwQHlyaTjTyf1jA0=
 MIME-Version: 1.0
-Received: by 10.204.151.207 with SMTP id d15mr517626bkw.137.1251157289915; 
-	Mon, 24 Aug 2009 16:41:29 -0700 (PDT)
-In-Reply-To: <20090824223006.GA25093@thorin>
-References: <ca0f59980908161246l6323fda0v66dcbf824c7cf367@mail.gmail.com>
-	<d7ead6de0908241214o232d7330t1cda04c1d3ae3b7b@mail.gmail.com>
-	<20090824223006.GA25093@thorin>
-Date: Tue, 25 Aug 2009 01:41:29 +0200
-Message-ID: <d7ead6de0908241641t713bda3bt4c47397b0548fd14@mail.gmail.com>
+Received: by 10.204.34.203 with SMTP id m11mr1893320bkd.79.1251158306511; Mon, 
+	24 Aug 2009 16:58:26 -0700 (PDT)
+In-Reply-To: <20090824223611.GB25093@thorin>
+References: <20090605173640.GW7367@riva.ucam.org>
+	<d7ead6de0906051055k16a46bd9vbcbcd7f0abd31eb0@mail.gmail.com>
+	<153689213.20090605201753@gmail.com>
+	<1248619241.25072.19.camel@fz.local>
+	<d7ead6de0907260920w23aae8ebn8a3aaf051bc590a@mail.gmail.com>
+	<d7ead6de0907261429l1d3947c9w7462f2bd51458b5a@mail.gmail.com>
+	<20090820164444.GB2856@thorin>
+	<d7ead6de0908210430ue83861fk412b7ded9cad4bb4@mail.gmail.com>
+	<20090823101446.GA4130@thorin> <20090824223611.GB25093@thorin>
+Date: Tue, 25 Aug 2009 01:58:26 +0200
+Message-ID: <d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Large disk support for XFS
+Subject: Re: Re[2]: 'password' command in GRUB 2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,20 +63,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 23:41:37 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 23:58:33 -0000
 
-On Tue, Aug 25, 2009 at 12:30 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Mon, Aug 24, 2009 at 09:14:48PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> On Sun, Aug 16, 2009 at 9:46 PM, Bean<bean123ch@gmail.com> wrote:
->> > Hi,
->> >
->> > This patch fixes a few size limits of xfs fs.
->> Ping
+On Tue, Aug 25, 2009 at 12:36 AM, Robert Millan<rmh@aybabtu.com> wrote:
 >
-> Isn't this already in SVN ?
+> I had a look at grub_cmdline_get(), and it would need some restructuring =
+in
+> order not to enforce static allocation. =A0I admit it doesn't make sense =
+to
+> put this patch on hold because of it.
 >
-No.
+> Vladimir, please go ahead with your latest patch. =A0I will try to change
+> grub_cmdline_get() semantics later if I get some time.
+>
+Comitted. Beware that it needs more review and testing before
+considering it somewhat secure (well we don't really need to be more
+secure than firmware password unless we're firmware).
+Additionally using plaintext support (currently the only supported) is
+a bad practise. I'll look if I have time to implement a form of
+cryptographic password (e.g. scrypt) before 1.97 freeze.
 > --
 > Robert Millan
 >
