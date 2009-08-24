@@ -1,53 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mfcpf-0005nG-SC
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 12:55:47 -0400
+	id 1Mfcqr-0007QO-Od
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2009 12:57:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mfcpe-0005kj-AR
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:55:46 -0400
+	id 1Mfcqq-0007PL-39
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:57:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MfcpZ-0005c3-FG
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:55:45 -0400
-Received: from [199.232.76.173] (port=41932 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MfcpZ-0005bl-82
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:55:41 -0400
-Received: from rv-out-0708.google.com ([209.85.198.242]:39269)
+	id 1Mfcql-0007M8-Gs
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:56:59 -0400
+Received: from [199.232.76.173] (port=45668 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mfcql-0007Ls-6n
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:56:55 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:47951)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MfcpY-00053n-K5
-	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:55:40 -0400
-Received: by rv-out-0708.google.com with SMTP id f25so1079571rvb.6
-	for <grub-devel@gnu.org>; Mon, 24 Aug 2009 09:55:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=/GHv+FY9eZreRUyVuGw9gkV+V37Zvf69WvV4FVZ1WKQ=;
-	b=e+/ruk6RK5n32vTXahzNBAj44vvoWnzgCyOg3QkteCED4WKEzD811TKPVrYgi7oiEs
-	WpOAb/gh84CeTwRAYxEBGi0DYLi73EVyE0+LSsSm3M+3tWGkjLxWjtQg9D86kGnZjyAf
-	I5ksQRkLWoJ74Mn+FkeeAX3a7zOqv7Ue59fJY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=AY9ehhAeTyeOcFFK4/FeZjdnkR20tp/VlX8idem3MErBqo2tPiIn5GpOlizkTNGnWd
-	zm0V/N56WLSValbZLtLkpqCK4WfrsmSGoubJNBNpW+hD8vQSyUIe2G2SYDu5AuX/qsCQ
-	AwLhjtwZG6OvUvyvunr3Y6zRn9vh28oCFjevE=
-MIME-Version: 1.0
-Received: by 10.140.140.3 with SMTP id n3mr2257229rvd.269.1251132939496; Mon, 
-	24 Aug 2009 09:55:39 -0700 (PDT)
-In-Reply-To: <ca0f59980908240928h2f1820d9iff86686ac1d6a889@mail.gmail.com>
-References: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
-	<20090817134639.GJ32551@thorin>
-	<ca0f59980908180626y644dd5b9idc64e0f424fb11ba@mail.gmail.com>
-	<20090819152224.GD7859@thorin> <20090823110755.GN4130@thorin>
-	<20090823111005.GA7578@thorin>
-	<ca0f59980908240928h2f1820d9iff86686ac1d6a889@mail.gmail.com>
-Date: Tue, 25 Aug 2009 00:55:39 +0800
-Message-ID: <ca0f59980908240955r1dd79c35jebec557b598c87ec@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mfcqk-0005Gx-Q4
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 12:56:54 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mfcqj-0002Zp-Ud
+	for grub-devel@gnu.org; Mon, 24 Aug 2009 16:56:54 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Mfcqj-00083q-00; Mon, 24 Aug 2009 17:56:53 +0100
+Date: Mon, 24 Aug 2009 17:56:53 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] FB driver for EFI
+Message-ID: <20090824165653.GJ11691@riva.ucam.org>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090812153520.GA11691@riva.ucam.org>
+	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
+	<20090812221431.GD11691@riva.ucam.org>
+	<d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
+	<20090824092406.GE11691@riva.ucam.org>
+	<20090824122352.GB18956@thorin>
+	<20090824132705.GG11691@riva.ucam.org>
+	<20090824142800.GA21147@thorin>
+	<20090824162300.GH11691@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090824162300.GH11691@riva.ucam.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,34 +55,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2009 16:55:46 -0000
+X-List-Received-Date: Mon, 24 Aug 2009 16:57:00 -0000
 
-Hi,
+On Mon, Aug 24, 2009 at 05:23:00PM +0100, Colin Watson wrote:
+> On Mon, Aug 24, 2009 at 04:28:00PM +0200, Robert Millan wrote:
+> > Please go ahead (I assume you've tested it, at least with QEMU's USB
+> > keyboard).
+> 
+> Hmm. Does GRUB actually work with that right now? Even without my patch
+> applied, this just gives me a prompt I can't type at:
+> 
+>   ./grub-mkrescue --modules='uhci usb_keyboard' --pkglibdir=. --grub-mkimage=./grub-mkimage ../t/disk
+>   qemu -boot d -cdrom ../t/disk -usb -usbdevice keyboard
 
-BTW, with this latest driver, it's possible to start Colin's graphics
-menu on EFI. I've re-packaged the configure files for EFI and post it
-at:
-
-http://grub4dos.sourceforge.net/gfxmenu.zip
-
-On Tue, Aug 25, 2009 at 12:28 AM, Bean<bean123ch@gmail.com> wrote:
-> Hi,
->
-> Update: Add double buffer support for efi fb.
->
-> --
-> Bean
->
-> gitgrub home: http://github.com/grub/grub/
-> my fork page: http://github.com/bean123/grub/
->
-
-
+Ah, Felix pointed me at adding 'terminal_input.usb_keyboard' to
+grub.cfg. I'm working on testing this now.
 
 -- 
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
