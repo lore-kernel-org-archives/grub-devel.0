@@ -1,57 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mg2mZ-0002R2-UX
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 16:38:19 -0400
+	id 1Mg2t1-00051X-RO
+	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 16:44:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mg2mY-0002Qn-0E
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:38:18 -0400
+	id 1Mg2sz-00050E-5N
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:44:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mg2mT-0002QO-61
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:38:17 -0400
-Received: from [199.232.76.173] (port=60843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg2mT-0002QL-32
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:38:13 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:46047)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1Mg2mS-0004Yb-Fw
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:38:12 -0400
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n7PKbtVK001926
-	for <grub-devel@gnu.org>; Tue, 25 Aug 2009 13:38:07 -0700 (PDT)
-MIME-version: 1.0
-Content-type: multipart/mixed; boundary="Boundary_(ID_f1UEJJnMu6Jz41To+HYTpA)"
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KOY00A0097ZQR00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Tue,
-	25 Aug 2009 13:37:55 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KOY00BM29B6YGD0@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Tue, 25 Aug 2009 13:37:55 -0700 (PDT)
-Date: Tue, 25 Aug 2009 13:35:54 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1Mg2ss-0004x8-Ul
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:44:55 -0400
+Received: from [199.232.76.173] (port=51521 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg2sr-0004ww-Oc
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:44:49 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:44661)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Mg2sq-0005Y9-Mt
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 16:44:49 -0400
+Received: by bwz22 with SMTP id 22so2798705bwz.42
+	for <grub-devel@gnu.org>; Tue, 25 Aug 2009 13:44:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=zSuuy45d/+I+P3wo78bUjHYsUN4bkZYfc/zgF9BAmLE=;
+	b=jYHh6FWfKVrf8CpJMy7Ob+iK2laQ++1L5xSvV+LGoY5K+RpyDF6Joe7EkHPu+c3ZvF
+	lrxAjeyDwcRf1d5qL9M6somNp73LzwJvn5bMJuPHkOJ6IrJd6sCMIyY0/nHv+RUgH9k6
+	06VbK4rzLRo95GP6p3XJPL2VIRFLFrbWZg4Ts=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=baRSFTH8E5eyOx7P4UK9lhhIEtg/hmk/FmLzlqIGZQ05PWKeJkpHRUToXv3vd2P/UQ
+	hqF2DY7pL3rLNgnPfKsgcR0ot7G6Yukiiyj3Cn+zC6AHIJPZI88fG+i1hoY7aFrez7Lu
+	SME7uGru5XCLzsoCuLSwNYgmfChVz8jrQk4C8=
+MIME-Version: 1.0
+Received: by 10.204.157.24 with SMTP id z24mr2815321bkw.208.1251232654017; 
+	Tue, 25 Aug 2009 13:37:34 -0700 (PDT)
+Date: Tue, 25 Aug 2009 22:37:33 +0200
+Message-ID: <d7ead6de0908251337x11bd5d3s32ef4fd8d1b5e120@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0908251335390.399388@oretfbsg.Jrfg.Fha.PBZ>
-References: <d7ead6de0906110851w2c309341p9f7dc20e9f82228f@mail.gmail.com>
-	<20090802220236.GG15139@thorin>
-	<d7ead6de0908021509v52a5aae7s34c55f25bbea6b35@mail.gmail.com>
-	<20090802222505.GI15139@thorin>
-	<d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
-	<20090804201512.GA15811@thorin>
-	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
-	<20090817140657.GP32551@thorin>
-	<d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>
-	<d7ead6de0908231557k4d41cd6dh3aecb6167d4747ba@mail.gmail.com>
-	<d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: [PATCH] nested partitions
+Content-Type: multipart/mixed; boundary=0015175d0640dfc6030471fd4dad
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Let user specify OpenBSD root device.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,118 +50,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2009 20:38:18 -0000
+X-List-Received-Date: Tue, 25 Aug 2009 20:44:57 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+--0015175d0640dfc6030471fd4dad
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
---Boundary_(ID_f1UEJJnMu6Jz41To+HYTpA)
-Content-type: TEXT/PLAIN; format=flowed; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-2.sun.com id n7PKbtVK001926
+OpenBSD recieves a root specification in a form of pair <device,
+partition>. I thought that device number referred to biosnumber AND'ed
+with 0x7f as it was implemented but experiments with grub-qemu showed
+that OpenBSD doesn't rely on BIOS at all. So hence this patch
 
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
-  Typo:
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
-+               grub_util_error ("Installing on doubly nested partitiond =
-is "
+--0015175d0640dfc6030471fd4dad
+Content-Type: text/plain; charset=US-ASCII; name="openbsdroot.diff"
+Content-Disposition: attachment; filename="openbsdroot.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fyt3jl1s0
 
-  --S
-
-
-Quoting Vladimir 'phcoder' Serbinenko, who wrote the following on Mon, 24=
-...:
-
-> Rediff
->
-> On Mon, Aug 24, 2009 at 12:57 AM, Vladimir 'phcoder'
-> Serbinenko<phcoder@gmail.com> wrote:
->> Rediff
->> On Mon, Aug 17, 2009 at 4:34 PM, Vladimir 'phcoder'
->> Serbinenko<phcoder@gmail.com> wrote:
->>> On Mon, Aug 17, 2009 at 4:06 PM, Robert Millan<rmh@aybabtu.com> wrote=
-:
->>>> On Mon, Aug 17, 2009 at 03:00:52PM +0200, Vladimir 'phcoder' Serbine=
-nko wrote:
->>>>> Rediff and few fixes
->>>>
->>>> Please note that after what we discussed on IRC, we need to find a s=
-olution
->>>> that wouldn't make boot time increase linearly with the number of fi=
-lesystems
->>>> or partmaps GRUB supports.
->>>>
->>> It probe time scales linearly no matter what we do. Fortunately with
->>> disk cache few first sectors are read and checked for different
->>> signatures which is fast. As for module autoload with search patch it
->>> doesn't happen except in the failure to access requested device.
->>>> I really think supporting every sort of combination is too extreme. =
-=A0For
->>>> example who would want an msdos/msdos chain? =A0OpenSolaris creates =
-one, but
->>>> it's a false positive.
->>>>
->>> minix does it and it's not a false positive.
->>>> The overall idea *is* nice. =A0Some combinations (e.g. msdos/bsd) ar=
-e cleaner
->>>> this way, but supporting everything doesn't scale well.
->>> AFAIK no partmap goes beyond first 16K for signature checking. Time
->>> for signature checking can be neglected and 16K would be read for
->>> filesystem probe too. Additionally e.g. (hd0,1) is probed for
->>> subpartitions only if (hd0,1,X) is requested or we're scanning throug=
-h
->>> partitions. In last case we're likely to fsprobe partition anyway so
->>> it doesn't create any overhead
->>>>
->>>> Perhaps we can explicitly list which combinations make sense? =A0So =
-when an
->>>> msdos label is found, its partitions are probed for bsd labels too, =
-but not
->>>> for msdos labels again, etc.
->>>>
->>>> --
->>>> Robert Millan
->>>>
->>>> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide =
-when (and
->>>> =A0how) you may access your data; but nobody's threatening your free=
-dom: we
->>>> =A0still allow you to remove your data and not access it at all."
->>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>
->>>
->>>
->>> --
->>> Regards
->>> Vladimir 'phcoder' Serbinenko
->>>
->>> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->>>
->>
->>
->>
->> --
->> Regards
->> Vladimir 'phcoder' Serbinenko
->>
->> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->>
->
->
->
-> --=20
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
-
---Boundary_(ID_f1UEJJnMu6Jz41To+HYTpA)--
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAxZGU2OGFkLi43MTc5MDRl
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTUgQEAK
+IDIwMDktMDgtMjUgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
+CUxldCB1c2VyIHNwZWNpZnkgT3BlbkJTRCByb290IGRldmljZS4KKworCSogbG9hZGVyL2kzODYv
+YnNkLmMgKG9wZW5ic2Rfcm9vdCk6IE5ldyB2YXJpYWJsZS4KKwkob3BlbmJzZF9vcHRzKTogTmV3
+IG9wdGlvbiAncm9vdCcuCisJKE9QRU5CU0RfUk9PVF9BUkcpOiBOZXcgbWFjcm8uCisJKGdydWJf
+b3BlbmJzZF9ib290KTogVXNlICdvcGVuYnNkX3Jvb3QnLgorCShncnViX2NtZF9vcGVuYnNkKTog
+RmlsbCAnb3BlbmJzZF9yb290Jy4KKworMjAwOS0wOC0yNSAgVmxhZGltaXIgU2VyYmluZW5rbyAg
+PHBoY29kZXJAZ21haWwuY29tPgorCiAJQ2xlYW51cCBOZXRCU0Qgcm9vdCBzdXBwb3J0LgogCiAJ
+KiBsb2FkZXIvaTM4Ni9ic2QuYyAoZ3J1Yl9uZXRic2RfYm9vdCk6IFJlbW92ZSBjYWxsIHRvCmRp
+ZmYgLS1naXQgYS9sb2FkZXIvaTM4Ni9ic2QuYyBiL2xvYWRlci9pMzg2L2JzZC5jCmluZGV4IDBi
+OWEyYjQuLjUwM2EwZWYgMTAwNjQ0Ci0tLSBhL2xvYWRlci9pMzg2L2JzZC5jCisrKyBiL2xvYWRl
+ci9pMzg2L2JzZC5jCkBAIC01Nyw2ICs1Nyw3IEBAIHN0YXRpYyBjaGFyICptb2RfYnVmOwogc3Rh
+dGljIGdydWJfdWludDMyX3QgbW9kX2J1Zl9sZW4sIG1vZF9idWZfbWF4LCBrZXJuX2VuZF9tZG9m
+czsKIHN0YXRpYyBpbnQgaXNfZWxmX2tlcm5lbCwgaXNfNjRiaXQ7CiBzdGF0aWMgY2hhciAqbmV0
+YnNkX3Jvb3QgPSBOVUxMOworc3RhdGljIGdydWJfdWludDMyX3Qgb3BlbmJzZF9yb290OwogCiBz
+dGF0aWMgY29uc3Qgc3RydWN0IGdydWJfYXJnX29wdGlvbiBmcmVlYnNkX29wdHNbXSA9CiAgIHsK
+QEAgLTkzLDYgKzk0LDcgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3Bl
+bmJzZF9vcHRzW10gPQogICAgIHsiY29uZmlnIiwgJ2MnLCAwLCAiQ2hhbmdlIGNvbmZpZ3VyZWQg
+ZGV2aWNlcy4iLCAwLCAwfSwKICAgICB7InNpbmdsZSIsICdzJywgMCwgIkJvb3QgaW50byBzaW5n
+bGUgbW9kZS4iLCAwLCAwfSwKICAgICB7ImtkYiIsICdkJywgMCwgIkVudGVyIGluIEtEQiBvbiBi
+b290LiIsIDAsIDB9LAorICAgIHsicm9vdCIsICdyJywgMCwgIlNldCByb290IGRldmljZS4iLCAi
+d2RYWSIsIEFSR19UWVBFX1NUUklOR30sCiAgICAgezAsIDAsIDAsIDAsIDAsIDB9CiAgIH07CiAK
+QEAgLTEwMiw2ICsxMDQsOCBAQCBzdGF0aWMgY29uc3QgZ3J1Yl91aW50MzJfdCBvcGVuYnNkX2Zs
+YWdzW10gPQogICBPUEVOQlNEX1JCX1NJTkdMRSwgT1BFTkJTRF9SQl9LREIsIDAKIH07CiAKKyNk
+ZWZpbmUgT1BFTkJTRF9ST09UX0FSRyAoQVJSQVlfU0laRSAob3BlbmJzZF9mbGFncykgLSAxKQor
+CiBzdGF0aWMgY29uc3Qgc3RydWN0IGdydWJfYXJnX29wdGlvbiBuZXRic2Rfb3B0c1tdID0KICAg
+ewogICAgIHsibm8tc21wIiwgJzEnLCAwLCAiRGlzYWJsZSBTTVAuIiwgMCwgMH0sCkBAIC01NjAs
+NyArNTY0LDYgQEAgZ3J1Yl9vcGVuYnNkX2Jvb3QgKHZvaWQpCiAgIGNoYXIgKmJ1ZiA9IChjaGFy
+ICopIEdSVUJfQlNEX1RFTVBfQlVGRkVSOwogICBzdHJ1Y3QgZ3J1Yl9vcGVuYnNkX2Jpb3NfbW1h
+cCAqcG07CiAgIHN0cnVjdCBncnViX29wZW5ic2RfYm9vdGFyZ3MgKnBhOwotICBncnViX3VpbnQz
+Ml90IGJvb3RkZXYsIGJpb3NkZXYsIHVuaXQsIHNsaWNlLCBwYXJ0OwogCiAgIGF1dG8gaW50IE5F
+U1RFRF9GVU5DX0FUVFIgaG9vayAoZ3J1Yl91aW50NjRfdCwgZ3J1Yl91aW50NjRfdCwgZ3J1Yl91
+aW50MzJfdCk7CiAgIGludCBORVNURURfRlVOQ19BVFRSIGhvb2sgKGdydWJfdWludDY0X3QgYWRk
+ciwgZ3J1Yl91aW50NjRfdCBzaXplLCBncnViX3VpbnQzMl90IHR5cGUpCkBAIC02MDksMTEgKzYx
+Miw3IEBAIGdydWJfb3BlbmJzZF9ib290ICh2b2lkKQogICBwYS0+YmFfdHlwZSA9IE9QRU5CU0Rf
+Qk9PVEFSR19FTkQ7CiAgIHBhKys7CiAKLSAgZ3J1Yl9ic2RfZ2V0X2RldmljZSAoJmJpb3NkZXYs
+ICZ1bml0LCAmc2xpY2UsICZwYXJ0KTsKLSAgYm9vdGRldiA9IChPUEVOQlNEX0JfREVWTUFHSUMg
+KyAodW5pdCA8PCBPUEVOQlNEX0JfVU5JVFNISUZUKSArCi0JICAgICAocGFydCA8PCBPUEVOQlNE
+X0JfUEFSVFNISUZUKSk7Ci0KLSAgZ3J1Yl91bml4X3JlYWxfYm9vdCAoZW50cnksIGJvb3RmbGFn
+cywgYm9vdGRldiwgT1BFTkJTRF9CT09UQVJHX0FQSVZFUiwKKyAgZ3J1Yl91bml4X3JlYWxfYm9v
+dCAoZW50cnksIGJvb3RmbGFncywgb3BlbmJzZF9yb290LCBPUEVOQlNEX0JPT1RBUkdfQVBJVkVS
+LAogCQkgICAgICAgMCwgKGdydWJfdWludDMyX3QpIChncnViX21tYXBfZ2V0X3VwcGVyICgpID4+
+IDEwKSwKIAkJICAgICAgIChncnViX3VpbnQzMl90KSAoZ3J1Yl9tbWFwX2dldF9sb3dlciAoKSA+
+PiAxMCksCiAJCSAgICAgICAoY2hhciAqKSBwYSAtIGJ1ZiwgYnVmKTsKQEAgLTk1MCwxMSArOTQ5
+LDM5IEBAIGdydWJfY21kX2ZyZWVic2QgKGdydWJfZXh0Y21kX3QgY21kLCBpbnQgYXJnYywgY2hh
+ciAqYXJndltdKQogc3RhdGljIGdydWJfZXJyX3QKIGdydWJfY21kX29wZW5ic2QgKGdydWJfZXh0
+Y21kX3QgY21kLCBpbnQgYXJnYywgY2hhciAqYXJndltdKQogeworICBncnViX3VpbnQzMl90IGJv
+b3RkZXY7CisKICAga2VybmVsX3R5cGUgPSBLRVJORUxfVFlQRV9PUEVOQlNEOwogICBib290Zmxh
+Z3MgPSBncnViX2JzZF9wYXJzZV9mbGFncyAoY21kLT5zdGF0ZSwgb3BlbmJzZF9mbGFncyk7CiAK
+KyAgaWYgKGNtZC0+c3RhdGVbT1BFTkJTRF9ST09UX0FSR10uc2V0KQorICAgIHsKKyAgICAgIGNv
+bnN0IGNoYXIgKmFyZyA9IGNtZC0+c3RhdGVbT1BFTkJTRF9ST09UX0FSR10uYXJnOworICAgICAg
+aW50IHVuaXQsIHBhcnQ7CisgICAgICBpZiAoKihhcmcrKykgIT0gJ3cnIHx8ICooYXJnKyspICE9
+ICdkJykKKwlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULAorCQkJICAg
+Ik9ubHkgZGV2aWNlIHNwZWNpZmljYXRpb25zIG9mIGZvcm0gIgorCQkJICAgIndkPG51bWJlcj48
+bG93ZXJjYXNlIGxldHRlcj4gYXJlIHN1cHBvcnRlZC4iKTsKKworICAgICAgdW5pdCA9IGdydWJf
+c3RydG91bCAoYXJnLCAoY2hhciAqKikgJmFyZywgMTApOworICAgICAgaWYgKCEgKGFyZyAmJiAq
+YXJnID49ICdhJyAmJiAqYXJnIDw9ICd6JykpCisJcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJS
+X0JBRF9BUkdVTUVOVCwKKwkJCSAgICJPbmx5IGRldmljZSBzcGVjaWZpY2F0aW9ucyBvZiBmb3Jt
+ICIKKwkJCSAgICJ3ZDxudW1iZXI+PGxldHRlcj4gYXJlIHN1cHBvcnRlZC4iKTsKKworICAgICAg
+cGFydCA9ICphcmcgLSAnYSc7CisKKyAgICAgIGJvb3RkZXYgPSAoT1BFTkJTRF9CX0RFVk1BR0lD
+ICsgKHVuaXQgPDwgT1BFTkJTRF9CX1VOSVRTSElGVCkgKworCQkgKHBhcnQgPDwgT1BFTkJTRF9C
+X1BBUlRTSElGVCkpOworICAgIH0KKyAgZWxzZQorICAgIGJvb3RkZXYgPSAwOworCiAgIGlmIChn
+cnViX2JzZF9sb2FkIChhcmdjLCBhcmd2KSA9PSBHUlVCX0VSUl9OT05FKQotICAgIGdydWJfbG9h
+ZGVyX3NldCAoZ3J1Yl9vcGVuYnNkX2Jvb3QsIGdydWJfYnNkX3VubG9hZCwgMSk7CisgICAgewor
+ICAgICAgZ3J1Yl9sb2FkZXJfc2V0IChncnViX29wZW5ic2RfYm9vdCwgZ3J1Yl9ic2RfdW5sb2Fk
+LCAxKTsKKyAgICAgIG9wZW5ic2Rfcm9vdCA9IGJvb3RkZXY7CisgICAgfQogCiAgIHJldHVybiBn
+cnViX2Vycm5vOwogfQo=
+--0015175d0640dfc6030471fd4dad--
 
 
