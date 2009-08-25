@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mg3Ks-0006ur-QM
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 17:13:46 -0400
+	id 1Mg4sq-0005Y0-HL
+	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 18:52:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mg3Kr-0006tb-B8
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 17:13:45 -0400
+	id 1Mg4sn-0005VJ-RV
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:52:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mg3Km-0006ou-TC
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 17:13:44 -0400
-Received: from [199.232.76.173] (port=39589 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg3Km-0006or-KT
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 17:13:40 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:54355 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mg3Kk-0001sa-VA
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 17:13:40 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg3KQ-0000FH-2C
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 23:13:18 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg3KP-00066e-G7
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 23:13:17 +0200
-Date: Tue, 25 Aug 2009 23:13:17 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090825211317.GA23440@thorin>
+	id 1Mg4sj-0005Rq-Up
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:52:53 -0400
+Received: from [199.232.76.173] (port=37464 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg4sj-0005Rg-OW
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:52:49 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:34970)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Mg4sj-0000R2-8x
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:52:49 -0400
+Received: by fxm26 with SMTP id 26so3226684fxm.42
+	for <grub-devel@gnu.org>; Tue, 25 Aug 2009 15:52:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=YeEnTm+MBO6zSp87WtSUO/vHm7Jjsk/v86jScwiYIx0=;
+	b=lT5VTMa+5ghquCscaCwX4vxnVWypOy/wzR71n4ZMoA9RrRxtQI1deWX2GN5vdQ7udI
+	TSbFfsGO71BopOXsDGdRtXMNj5lCR/8nJRQUioRYYWrQ7Qe1lP2tIMjqfXdiRTH/bXol
+	G5/B0VTCUiSt8RGWYLBdcPV1rz9pjmPvPjUHU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=xuCJw58ITHIHMaj5x5qvSus33hKqguGkeiWyxA0UiiovVQZaZ+OQyQVN689txRexFe
+	SdClns1u94ihppN5l/JqzaArlwy5DAaZDvOS6MFT+b7FdXrU4Tyzedok9FIpQP5UkGS5
+	Ufhs8P81U1YEPvil01GQWF0KZzk/560ZEq37M=
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="UugvWAfsgieZRqgk"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Remove framework for external modules
+Received: by 10.204.13.201 with SMTP id d9mr3020438bka.12.1251240767599; Tue, 
+	25 Aug 2009 15:52:47 -0700 (PDT)
+Date: Wed, 26 Aug 2009 00:52:47 +0200
+Message-ID: <d7ead6de0908251552o3fb751fcw52ee00845ce688be@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=00032555aa0e7b35830471ff31fd
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] NetBSD mmap support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,123 +50,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2009 21:13:45 -0000
+X-List-Received-Date: Tue, 25 Aug 2009 22:52:54 -0000
 
-
---UugvWAfsgieZRqgk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-
-My bad...
-
-When I proposed adding a framework for building GRUB modules externally, I
-was expecting it would end up being used.  I had grub-extras in mind.
-
-But it became much simpler and straightforwarded to build grub-extras by
-overlaiing it into GRUB tree and doing a one-line change in GRUB Makefile.in.
-
-So I wonder if there's anyone reliing on this.  I believe there isn't, and I
-noticed that it's a nuissance because it installs headers in /usr/include which
-may later be dragged in to a newer version of GRUB, causing breakage.
-
-So I admit having a bad idea and propose to undo it.  Maintaining features is
-costly, we should only maintain features that are useful.
+--00032555aa0e7b35830471ff31fd
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
 -- 
-Robert Millan
+Regards
+Vladimir 'phcoder' Serbinenko
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
---UugvWAfsgieZRqgk
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="remove_external_module_framework.diff"
+--00032555aa0e7b35830471ff31fd
+Content-Type: text/plain; charset=US-ASCII; name="netbsdmmap.diff"
+Content-Disposition: attachment; filename="netbsdmmap.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fyt8fttn0
 
-2009-08-25  Robert Millan  <rmh@aybabtu.com>
-
-	* Makefile.in (PKGLIB): Remove $(pkglib_BUILDDIR).
-	(pkglib_BUILDDIR): Remove.
-	(build_env.mk): Remove.
-	(include_DATA): Remove.
-	(install-local): Stop installing $(include_DATA) files in
-	$(includedir).
-
-Index: Makefile.in
-===================================================================
---- Makefile.in	(revision 2531)
-+++ Makefile.in	(working copy)
-@@ -117,7 +117,7 @@
- MKFILES = $(patsubst %.rmk,%.mk,$(RMKFILES))
- 
- PKGLIB = $(pkglib_IMAGES) $(pkglib_MODULES) $(pkglib_PROGRAMS) \
--	$(pkglib_DATA) $(pkglib_BUILDDIR)
-+	$(pkglib_DATA)
- PKGDATA = $(pkgdata_DATA)
- PROGRAMS = $(bin_UTILITIES) $(sbin_UTILITIES)
- SCRIPTS = $(bin_SCRIPTS) $(sbin_SCRIPTS) $(grub-mkconfig_SCRIPTS) \
-@@ -186,26 +186,6 @@
- endif
- endif
- 
--# Used for building modules externally
--pkglib_BUILDDIR += build_env.mk
--build_env.mk: Makefile
--	(\
--	echo "TARGET_CC=$(TARGET_CC)" ; \
--	echo "TARGET_CFLAGS=$(TARGET_CFLAGS)" ; \
--	echo "TARGET_ASFLAGS=$(TARGET_ASFLAGS)" ; \
--	echo "TARGET_CPPFLAGS=$(TARGET_CPPFLAGS) -I$(pkglibdir) -I$(includedir)" ; \
--	echo "STRIP=$(STRIP)" ; \
--	echo "OBJCONV=$(OBJCONV)" ; \
--	echo "TARGET_MODULE_FORMAT=$(TARGET_MODULE_FORMAT)" ; \
--	echo "TARGET_APPLE_CC=$(TARGET_APPLE_CC)" ; \
--	echo "COMMON_ASFLAGS=$(COMMON_ASFLAGS)" ; \
--	echo "COMMON_CFLAGS=$(COMMON_CFLAGS)" ; \
--	echo "COMMON_LDFLAGS=$(COMMON_LDFLAGS)"\
--	) > $@
--pkglib_BUILDDIR += config.h grub_script.tab.h
--include_DATA += $(shell find $(srcdir)/include -name \*.h | sed -e "s,^$(srcdir)/,,g") \
--	include/grub/cpu include/grub/machine
--
- all-local: $(PROGRAMS) $(PKGLIB) $(PKGDATA) $(SCRIPTS) $(MKFILES)
- 
- install: install-local
-@@ -219,20 +199,6 @@
- 	  dest="`echo $$file | sed 's,.*/,,'`"; \
- 	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(pkglibdir)/$$dest; \
- 	done
--	$(SHELL) $(mkinstalldirs) $(DESTDIR)$(includedir)
--	@list='$(include_DATA)'; \
--	for file in $$list; do \
--	  if test -e "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
--	  dest="`echo $$file | sed 's,include/,,'`"; \
--	  destdir="`echo $$dest | sed 's,[^/]*$$,,g'`"; \
--	  $(SHELL) $(mkinstalldirs) $(DESTDIR)$(includedir)/$$destdir; \
--	  if test -f "$$dir$$file"; then \
--	    $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(includedir)/$$dest; \
--	  elif test -L "$$dir$$file"; then \
--	    rm -rf $(DESTDIR)$(includedir)/$$dest && \
--	    cp -fR $$dir$$file $(DESTDIR)$(includedir)/$$dest; \
--	  fi; \
--	done
- 	$(SHELL) $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)
- 	@list='$(PKGDATA)'; \
- 	for file in $$list; do \
-@@ -313,11 +279,6 @@
- 	  dest="`echo $$file | sed 's,.*/,,' | sed '$(transform)'`"; \
- 	  rm -f $(DESTDIR)$(sysconfdir)/grub.d/$$dest; \
- 	done
--	@list='$(include_DATA)'; \
--	for file in $$list; do \
--	  dest="`echo $$file | sed 's,include/,,'`"; \
--	  rm -f $(DESTDIR)$(includedir)/$$dest; \
--	done
- 	@list='$(lib_SCRIPTS)'; \
- 	for file in $$list; do \
- 	  dest="`echo $$file | sed 's,.*/,,'`"; \
-
---UugvWAfsgieZRqgk--
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAxZGU2OGFkLi42MTcxZDAy
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTQgQEAK
+IDIwMDktMDgtMjUgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
+CU5ldEJTRCBtZW1vcnkgbWFwIHN1cHBvcnQuCisKKwkqIGluY2x1ZGUvZ3J1Yi9pMzg2L2JzZC5o
+IChORVRCU0RfQlRJTkZPX01FTU1BUCk6IE5ldyBkZWZpbml0aW9uLgorCShncnViX25ldGJzZF9i
+dGluZm9fbW1hcF9oZWFkZXIpOiBOZXcgc3RydWN0dXJlLgorCShncnViX25ldGJzZF9idGluZm9f
+bW1hcF9lbnRyeSk6IExpa2V3aXNlLgorCSogbG9hZGVyL2kzODYvYnNkLmMgKGdydWJfbmV0YnNk
+X2Jvb3QpOiBQYXNzIG1lbW9yeSBtYXAuCisKKzIwMDktMDgtMjUgIFZsYWRpbWlyIFNlcmJpbmVu
+a28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KKwogCUNsZWFudXAgTmV0QlNEIHJvb3Qgc3VwcG9ydC4K
+IAogCSogbG9hZGVyL2kzODYvYnNkLmMgKGdydWJfbmV0YnNkX2Jvb3QpOiBSZW1vdmUgY2FsbCB0
+bwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2kzODYvYnNkLmggYi9pbmNsdWRlL2dydWIvaTM4
+Ni9ic2QuaAppbmRleCAyOTM5MDM1Li44ZmZhZjdkIDEwMDY0NAotLS0gYS9pbmNsdWRlL2dydWIv
+aTM4Ni9ic2QuaAorKysgYi9pbmNsdWRlL2dydWIvaTM4Ni9ic2QuaApAQCAtMjAzLDYgKzIwMyw3
+IEBAIHN0cnVjdCBncnViX25ldGJzZF9ib290aW5mbwogI2RlZmluZSBORVRCU0RfQlRJTkZPX0JP
+T1RQQVRICQkwCiAjZGVmaW5lIE5FVEJTRF9CVElORk9fUk9PVERFVklDRQkxCiAjZGVmaW5lIE5F
+VEJTRF9CVElORk9fQk9PVERJU0sJCTMKKyNkZWZpbmUgTkVUQlNEX0JUSU5GT19NRU1NQVAJCTkK
+IAogc3RydWN0IGdydWJfbmV0YnNkX2J0aW5mb19jb21tb24KIHsKQEAgLTIxMCw2ICsyMTEsMjMg
+QEAgc3RydWN0IGdydWJfbmV0YnNkX2J0aW5mb19jb21tb24KICAgaW50IHR5cGU7CiB9OwogCitz
+dHJ1Y3QgZ3J1Yl9uZXRic2RfYnRpbmZvX21tYXBfaGVhZGVyCit7CisgIHN0cnVjdCBncnViX25l
+dGJzZF9idGluZm9fY29tbW9uIGNvbW1vbjsKKyAgZ3J1Yl91aW50MzJfdCBjb3VudDsKK307CisK
+K3N0cnVjdCBncnViX25ldGJzZF9idGluZm9fbW1hcF9lbnRyeQoreworICBncnViX3VpbnQ2NF90
+IGFkZHI7CisgIGdydWJfdWludDY0X3QgbGVuOworI2RlZmluZQlORVRCU0RfTU1BUF9BVkFJTEFC
+TEUJMQorI2RlZmluZQlORVRCU0RfTU1BUF9SRVNFUlZFRCAJMgorI2RlZmluZQlORVRCU0RfTU1B
+UF9BQ1BJCTMKKyNkZWZpbmUJTkVUQlNEX01NQVBfTlZTIAk0CisgIGdydWJfdWludDMyX3QgdHlw
+ZTsKK307CisKIHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fYm9vdHBhdGgKIHsKICAgc3RydWN0
+IGdydWJfbmV0YnNkX2J0aW5mb19jb21tb24gY29tbW9uOwpkaWZmIC0tZ2l0IGEvbG9hZGVyL2kz
+ODYvYnNkLmMgYi9sb2FkZXIvaTM4Ni9ic2QuYwppbmRleCAwYjlhMmI0Li42YjUzMmYyIDEwMDY0
+NAotLS0gYS9sb2FkZXIvaTM4Ni9ic2QuYworKysgYi9sb2FkZXIvaTM4Ni9ic2QuYwpAQCAtNjI2
+LDMwICs2MjYsODcgQEAgc3RhdGljIGdydWJfZXJyX3QKIGdydWJfbmV0YnNkX2Jvb3QgKHZvaWQp
+CiB7CiAgIHN0cnVjdCBncnViX25ldGJzZF9ib290aW5mbyAqYm9vdGluZm87CisgIGludCBjb3Vu
+dCA9IDA7CisgIHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fbW1hcF9oZWFkZXIgKm1tYXA7Cisg
+IHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fbW1hcF9lbnRyeSAqcG07CisgIHZvaWQgKmN1cmFy
+ZzsKKworICBhdXRvIGludCBORVNURURfRlVOQ19BVFRSIGNvdW50X2hvb2sgKGdydWJfdWludDY0
+X3QsIGdydWJfdWludDY0X3QsIGdydWJfdWludDMyX3QpOworICBpbnQgTkVTVEVEX0ZVTkNfQVRU
+UiBjb3VudF9ob29rIChncnViX3VpbnQ2NF90IGFkZHIgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkp
+LAorCQkJCSAgIGdydWJfdWludDY0X3Qgc2l6ZSBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCisJ
+CQkJICAgZ3J1Yl91aW50MzJfdCB0eXBlIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSkKKyAgewor
+ICAgIGNvdW50Kys7CisgICAgcmV0dXJuIDA7CisgIH0KKworICBhdXRvIGludCBORVNURURfRlVO
+Q19BVFRSIGZpbGxfaG9vayAoZ3J1Yl91aW50NjRfdCwgZ3J1Yl91aW50NjRfdCwgZ3J1Yl91aW50
+MzJfdCk7CisgIGludCBORVNURURfRlVOQ19BVFRSIGZpbGxfaG9vayAoZ3J1Yl91aW50NjRfdCBh
+ZGRyLCBncnViX3VpbnQ2NF90IHNpemUsIGdydWJfdWludDMyX3QgdHlwZSkKKyAgeworICAgIHBt
+LT5hZGRyID0gYWRkcjsKKyAgICBwbS0+bGVuID0gc2l6ZTsKKworICAgIHN3aXRjaCAodHlwZSkK
+KyAgICAgIHsKKyAgICAgIGNhc2UgR1JVQl9NQUNISU5FX01FTU9SWV9BVkFJTEFCTEU6CisJcG0t
+PnR5cGUgPSBORVRCU0RfTU1BUF9BVkFJTEFCTEU7CisJYnJlYWs7CisKKyAgICAgIGNhc2UgR1JV
+Ql9NQUNISU5FX01FTU9SWV9BQ1BJOgorCXBtLT50eXBlID0gTkVUQlNEX01NQVBfQUNQSTsKKwli
+cmVhazsKKworICAgICAgY2FzZSBHUlVCX01BQ0hJTkVfTUVNT1JZX05WUzoKKwlwbS0+dHlwZSA9
+IE5FVEJTRF9NTUFQX05WUzsKKwlicmVhazsKKworICAgICAgZGVmYXVsdDoKKwlwbS0+dHlwZSA9
+IE5FVEJTRF9NTUFQX1JFU0VSVkVEOworCWJyZWFrOworICAgICAgfQorICAgIHBtKys7CisKKyAg
+ICByZXR1cm4gMDsKKyAgfQorCisgIGdydWJfbW1hcF9pdGVyYXRlIChjb3VudF9ob29rKTsKIAog
+ICBpZiAoa2Vybl9lbmQgKyBzaXplb2YgKHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fcm9vdGRl
+dmljZSkKLSAgICAgICsgc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9uZXRic2RfYm9vdGluZm8pID4gZ3J1
+Yl9vc19hcmVhX2FkZHIKLSAgICAgICsgZ3J1Yl9vc19hcmVhX3NpemUpCisgICAgICArIHNpemVv
+ZiAoc3RydWN0IGdydWJfbmV0YnNkX2Jvb3RpbmZvKQorICAgICAgKyBzaXplb2YgKHN0cnVjdCBn
+cnViX25ldGJzZF9idGluZm9fbW1hcF9oZWFkZXIpCisgICAgICArIGNvdW50ICogc2l6ZW9mIChz
+dHJ1Y3QgZ3J1Yl9uZXRic2RfYnRpbmZvX21tYXBfZW50cnkpCisgICAgICA+IGdydWJfb3NfYXJl
+YV9hZGRyICsgZ3J1Yl9vc19hcmVhX3NpemUpCiAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJf
+RVJSX09VVF9PRl9NRU1PUlksICJObyBtZW1vcnkgZm9yIGJvb3QgaW5mby4iKTsKIAorICBjdXJh
+cmcgPSBtbWFwID0gKHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fbW1hcF9oZWFkZXIgKikga2Vy
+bl9lbmQ7CisgIHBtID0gKHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fbW1hcF9lbnRyeSAqKSAo
+bW1hcCArIDEpOworCisgIGdydWJfbW1hcF9pdGVyYXRlIChmaWxsX2hvb2spOworICBtbWFwLT5j
+b21tb24udHlwZSA9IE5FVEJTRF9CVElORk9fTUVNTUFQOworICBtbWFwLT5jb21tb24ubGVuID0g
+KGNoYXIgKikgcG0gLSAoY2hhciAqKSBtbWFwOworICBtbWFwLT5jb3VudCA9IGNvdW50OworICBj
+dXJhcmcgPSBwbTsKKwogICBpZiAobmV0YnNkX3Jvb3QpCiAgICAgewogICAgICAgc3RydWN0IGdy
+dWJfbmV0YnNkX2J0aW5mb19yb290ZGV2aWNlICpyb290ZGV2OwogCi0gICAgICByb290ZGV2ID0g
+KHN0cnVjdCBncnViX25ldGJzZF9idGluZm9fcm9vdGRldmljZSAqKSBrZXJuX2VuZDsKKyAgICAg
+IHJvb3RkZXYgPSAoc3RydWN0IGdydWJfbmV0YnNkX2J0aW5mb19yb290ZGV2aWNlICopIGN1cmFy
+ZzsKIAogICAgICAgcm9vdGRldi0+Y29tbW9uLmxlbiA9IHNpemVvZiAoc3RydWN0IGdydWJfbmV0
+YnNkX2J0aW5mb19yb290ZGV2aWNlKTsKICAgICAgIHJvb3RkZXYtPmNvbW1vbi50eXBlID0gTkVU
+QlNEX0JUSU5GT19ST09UREVWSUNFOwogICAgICAgZ3J1Yl9zdHJuY3B5IChyb290ZGV2LT5kZXZu
+YW1lLCBuZXRic2Rfcm9vdCwgc2l6ZW9mIChyb290ZGV2LT5kZXZuYW1lKSk7CiAKICAgICAgIGJv
+b3RpbmZvID0gKHN0cnVjdCBncnViX25ldGJzZF9ib290aW5mbyAqKSAocm9vdGRldiArIDEpOwot
+ICAgICAgYm9vdGluZm8tPmJpX2NvdW50ID0gMTsKLSAgICAgIGJvb3RpbmZvLT5iaV9kYXRhWzBd
+ID0gcm9vdGRldjsKKyAgICAgIGJvb3RpbmZvLT5iaV9jb3VudCA9IDI7CisgICAgICBib290aW5m
+by0+YmlfZGF0YVswXSA9IG1tYXA7CisgICAgICBib290aW5mby0+YmlfZGF0YVsxXSA9IHJvb3Rk
+ZXY7CiAgICAgfQogICBlbHNlCiAgICAgewotICAgICAgYm9vdGluZm8gPSAoc3RydWN0IGdydWJf
+bmV0YnNkX2Jvb3RpbmZvICopIGtlcm5fZW5kOwotICAgICAgYm9vdGluZm8tPmJpX2NvdW50ID0g
+MDsKKyAgICAgIGJvb3RpbmZvID0gKHN0cnVjdCBncnViX25ldGJzZF9ib290aW5mbyAqKSBjdXJh
+cmc7CisgICAgICBib290aW5mby0+YmlfY291bnQgPSAxOworICAgICAgYm9vdGluZm8tPmJpX2Rh
+dGFbMF0gPSBtbWFwOwogICAgIH0KIAogICBncnViX3VuaXhfcmVhbF9ib290IChlbnRyeSwgYm9v
+dGZsYWdzLCAwLCBib290aW5mbywK
+--00032555aa0e7b35830471ff31fd--
 
 
