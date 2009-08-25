@@ -1,52 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mfwfo-0000Iu-Hi
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 10:06:56 -0400
+	id 1Mfx7j-00071f-3g
+	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 10:35:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mfwfl-0000F6-E1
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:06:53 -0400
+	id 1Mfx7h-00071E-PE
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:35:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mfwfg-00009W-Nh
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:06:52 -0400
-Received: from [199.232.76.173] (port=36215 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mfwfg-00009I-Ef
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:06:48 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:47235)
+	id 1Mfx7d-00070c-Dt
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:35:45 -0400
+Received: from [199.232.76.173] (port=45863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mfx7d-00070Z-59
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:35:41 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:60358)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mfwff-0008TM-Dj
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:06:48 -0400
-Received: by fxm26 with SMTP id 26so2765938fxm.42
-	for <grub-devel@gnu.org>; Tue, 25 Aug 2009 07:06:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=0EDDNjttSqryWTa9ocNf+vhZml4YAuYv7usQTIQpJqM=;
-	b=QKqdRbV6isQlxjhZDWxkj2cqQzlZngiQZGJdEb+S/a4pFXVukSi5libPm5nqf4ExGA
-	4j+MLlFMsdO/FkSic1/d+9tUmRAojLfBBx6XWCRzCzvIVSUUQMLvniiT7u3gv6bJNbBt
-	XVt38VZy5BAKeLx7rECam0WiFHxsLysSWAVUM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=trZ1ZXo/uDhA7/nnCMZORY7fYn1GLCNJsh/SoJAuUBKd7HSx+Ue3CM8EHOeQgpW+b6
-	b1uhdYvAi+xgf74nKWNV3/QbshBaB5yLQsZ5+3BA0tyS/ijK/bEOUaUa83dCuhcf8IDC
-	ry/oMEk14/Y9UP+XJn0pvjzbM8XOjY4jGk2Ik=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.204.151.208 with SMTP id d16mr2526742bkw.115.1251209204194; 
-	Tue, 25 Aug 2009 07:06:44 -0700 (PDT)
-In-Reply-To: <20090823104812.GG4130@thorin>
-References: <d7ead6de0908210833p5dc96a48s95e96e4a5c9ba439@mail.gmail.com>
-	<20090823104812.GG4130@thorin>
-Date: Tue, 25 Aug 2009 16:06:43 +0200
-X-Google-Sender-Auth: 7517e5014db27508
-Message-ID: <a5d587fb0908250706v5b59a147v5f13e8a17821b423@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	(envelope-from <fzielcke@z-51.de>) id 1Mfx7c-0005I2-EX
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 10:35:40 -0400
+Received: from [85.180.29.247] (e180029247.adsl.alicedsl.de [85.180.29.247])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1Mfx7Z0QAb-000md7; Tue, 25 Aug 2009 16:35:37 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Optimised 1bit blitters
+In-Reply-To: <d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
+References: <20090605173640.GW7367@riva.ucam.org>
+	<d7ead6de0906051055k16a46bd9vbcbcd7f0abd31eb0@mail.gmail.com>
+	<153689213.20090605201753@gmail.com>
+	<1248619241.25072.19.camel@fz.local>
+	<d7ead6de0907260920w23aae8ebn8a3aaf051bc590a@mail.gmail.com>
+	<d7ead6de0907261429l1d3947c9w7462f2bd51458b5a@mail.gmail.com>
+	<20090820164444.GB2856@thorin>
+	<d7ead6de0908210430ue83861fk412b7ded9cad4bb4@mail.gmail.com>
+	<20090823101446.GA4130@thorin> <20090824223611.GB25093@thorin>
+	<d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
+Content-Type: text/plain
+Date: Tue, 25 Aug 2009 16:35:36 +0200
+Message-Id: <1251210936.2668.19.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.90 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/wsirlSPEwvUZ13NH/C+too6/GRXjqQEfUCSA
+	6qtEh7edbGXJQm5OL7PGLlPzEg3VKyML5a0KckvuIYdXKjBF8b
+	Ca+XQAsySRo3hs9UyHV0cZXuJLcp+qq
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Re[2]: 'password' command in GRUB 2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,40 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2009 14:06:53 -0000
+X-List-Received-Date: Tue, 25 Aug 2009 14:35:46 -0000
 
-2009/8/23 Robert Millan <rmh@aybabtu.com>:
-> On Fri, Aug 21, 2009 at 05:33:30PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> + =C2=A0for (j =3D 0; j < height; j++)
->> + =C2=A0 =C2=A0{
->> + =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i < width; i++)
->> + =C2=A0 =C2=A0 =C2=A0 =C2=A0{
->
-> It's a bit odd, but GCC doesn't seem to optimize those in a single loop. =
-=C2=A0Could
-> you use "i =3D 0; i < height * width; i++" instead? =C2=A0(for this and t=
-he other
-> similar instances)
->
-> I can't comment much on the rest of this patch, as my understanding of
-> graphics is limited. =C2=A0But please wait a few days before commit, hope=
-fully
-> someone else will review.
+Am Dienstag, den 25.08.2009, 01:58 +0200 schrieb Vladimir 'phcoder'
+Serbinenko:
+> On Tue, Aug 25, 2009 at 12:36 AM, Robert Millan<rmh@aybabtu.com>
+> wrote:
+> >
+> > I had a look at grub_cmdline_get(), and it would need some
+> restructuring in
+> > order not to enforce static allocation.  I admit it doesn't make
+> sense to
+> > put this patch on hold because of it.
+> >
+> > Vladimir, please go ahead with your latest patch.  I will try to
+> change
+> > grub_cmdline_get() semantics later if I get some time.
+> >
+> Comitted. Beware that it needs more review and testing before
+> considering it somewhat secure (well we don't really need to be more
+> secure than firmware password unless we're firmware).
+> Additionally using plaintext support (currently the only supported) is
+> a bad practise. I'll look if I have time to implement a form of
+> cryptographic password (e.g. scrypt) before 1.97 freeze. 
 
-Well, this is not rocket science. You cache a function call which
-would be done on every iteration otherwise. This is not feasible with
-other bitmap types (except perhaps 8bit index->8bit index) because
-they use many more colours.
+Does it has the same problem as CVE-2008-3896 published for grub-legacy?
 
-How well tested is this? There are quite a few blitters and some may
-not be ever used in current code.
+http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-3896
 
-The comment above the blend functions should probably not say they are
-replace blitters.
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
-Thanks
-
-Michal
 
 
