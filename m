@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mg4vB-0006bc-1Q
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 18:55:21 -0400
+	id 1Mg57D-0005Td-AK
+	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 19:07:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mg4v8-0006aU-ES
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:55:18 -0400
+	id 1Mg57B-0005TG-JV
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 19:07:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mg4v3-0006XA-Uv
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:55:18 -0400
-Received: from [199.232.76.173] (port=37503 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg4v3-0006Wu-Gs
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:55:13 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:50320)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mg4v2-0000lO-Mn
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 18:55:13 -0400
-Received: by bwz22 with SMTP id 22so2871786bwz.42
-	for <grub-devel@gnu.org>; Tue, 25 Aug 2009 15:55:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=rxJ/OBAMHpl1utre1bjechWYpX+Y4nawpWlVnNOforw=;
-	b=EnAD22PMTSe88d7Xw9uE4yFBZMZd9CdXhVSmxFzMy+tbjcKI/TOxvYt+AjM1Da9NPL
-	b6SWxM5LJMCCXv2668dVU3eyAppoCLDkyamvTRVttQwvhjKG3vAcU6R0ubWLWnP0sC9h
-	HXNSnp7OVyxLScGCCoSj+QaU1NpfFEjFbMIIQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=a2P+XqWXNmOELguRbfjSBvAMjToZZ9L5JqdEsc5xkgJbhxsxU2+ByOtySVJOd8EefK
-	ybBY3sGkf8wpG70YGiGThTNVz6ZDkQNqlkZp6crYLNrKMSO5BKqUJeawGRxNe0TsG1rc
-	WzkROaS/KBHv22y9hcKiGmNpB3g0Tb0l3K9Y0=
-MIME-Version: 1.0
-Received: by 10.204.13.201 with SMTP id d9mr3022342bka.12.1251240911726; Tue, 
-	25 Aug 2009 15:55:11 -0700 (PDT)
-Date: Wed, 26 Aug 2009 00:55:11 +0200
-Message-ID: <d7ead6de0908251555o46128a9cp10f72a1abcbb0811@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1Mg577-0005Qq-9K
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 19:07:45 -0400
+Received: from [199.232.76.173] (port=41568 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg576-0005Qa-LD
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 19:07:40 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:57038 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mg575-0002bO-Sh
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 19:07:40 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Mg573-0000Y7-S7
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 01:07:38 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Mg573-0006OC-00
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 01:07:37 +0200
+Date: Wed, 26 Aug 2009 01:07:36 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00032555aa0e1269280471ff3a36
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Enable bsd.mod on coreboot
+Message-ID: <20090825230736.GA24477@thorin>
+References: <d7ead6de0908021509v52a5aae7s34c55f25bbea6b35@mail.gmail.com>
+	<20090802222505.GI15139@thorin>
+	<d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
+	<20090804201512.GA15811@thorin>
+	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
+	<20090817140657.GP32551@thorin>
+	<d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>
+	<d7ead6de0908231557k4d41cd6dh3aecb6167d4747ba@mail.gmail.com>
+	<d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>
+	<d7ead6de0908251314g2dbeb8eds7dcdceb4c06ddf6e@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908251314g2dbeb8eds7dcdceb4c06ddf6e@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] nested partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,64 +58,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2009 22:55:19 -0000
+X-List-Received-Date: Tue, 25 Aug 2009 23:07:46 -0000
 
---00032555aa0e1269280471ff3a36
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Tue, Aug 25, 2009 at 10:14:45PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Robert's request I write about the usage cases I'm aware. It's by
+> no means complete
+> 
+> 1) bsdlabel on PC-style. By most *BSD flavours
+> 2) sunpc on PC-style. By Solaris
+> 3) Some kind on PC-style on PC-style by Minix. (not sure about this
+> one -it was a long time ago)
+> I vaguely heard of (I may be completely wrong):
+> 4) amiga on PC-style by AROS
+> 5) sun on apple. Polaris (?)
 
-Tested with grub-qemu. Testers on real hw are welcome. FreeBSD64,
-NetBSD64, OpenBSD64 and OpenBSD32 work (with 2 previous patches).
-FreeBSD32 and NetBSD32 try to do BIOS calls and crash.
+Can someone confirm the third one?  It's the only one that breaks the
+"contained label inside container label" pattern.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
-
---00032555aa0e1269280471ff3a36
-Content-Type: text/plain; charset=US-ASCII; name="corebsd.diff"
-Content-Disposition: attachment; filename="corebsd.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fyt8h0970
-
-ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAxZGU2OGFkLi5lNWQ3YmEw
-IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTcgQEAK
-IDIwMDktMDgtMjUgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
-CUVuYWJsZSBic2QubW9kIG9uIGNvcmVib290LgorCisJKiBjb25mL2kzODYtY29yZWJvb3Qucm1r
-IChwa2dsaWJfTU9EVUxFUyk6IEFkZCBic2QubW9kLgorCShic2RfbW9kX1NPVVJDRVMpOiBOZXcg
-dmFyaWFibGUuCisJKGJzZF9tb2RfQ0ZMQUdTKTogTGlrZXdpc2UuCisJKGJzZF9tb2RfTERGTEFH
-Uyk6IExpa2V3aXNlLgorCShic2RfbW9kX0FTRkxBR1MpOiBMaWtld2lzZS4KKwkqIGxvYWRlci9p
-Mzg2L2JzZC5jIFshR1JVQl9NQUNISU5FX1BDQklPU106IEZpeCBpbmNsdWRlcy4KKwkoZ3J1Yl9i
-c2RfZ2V0X2RldmljZSkgWyFHUlVCX01BQ0hJTkVfUENCSU9TXTogU2V0ICpiaW9zZGV2IHRvIDB4
-ZmYuCisKKzIwMDktMDgtMjUgIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNv
-bT4KKwogCUNsZWFudXAgTmV0QlNEIHJvb3Qgc3VwcG9ydC4KIAogCSogbG9hZGVyL2kzODYvYnNk
-LmMgKGdydWJfbmV0YnNkX2Jvb3QpOiBSZW1vdmUgY2FsbCB0bwpkaWZmIC0tZ2l0IGEvY29uZi9p
-Mzg2LWNvcmVib290LnJtayBiL2NvbmYvaTM4Ni1jb3JlYm9vdC5ybWsKaW5kZXggN2U5Zjg1My4u
-MTk2YWJlNiAxMDA2NDQKLS0tIGEvY29uZi9pMzg2LWNvcmVib290LnJtaworKysgYi9jb25mL2kz
-ODYtY29yZWJvb3Qucm1rCkBAIC0yMDQsNiArMjA0LDEzIEBAIGFvdXRfbW9kX1NPVVJDRVMgPSBs
-b2FkZXIvYW91dC5jCiBhb3V0X21vZF9DRkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpCiBhb3V0X21v
-ZF9MREZMQUdTID0gJChDT01NT05fTERGTEFHUykKIAorIyBGb3IgYnNkLm1vZAorcGtnbGliX01P
-RFVMRVMgKz0gYnNkLm1vZAorYnNkX21vZF9TT1VSQ0VTID0gbG9hZGVyL2kzODYvYnNkLmMgbG9h
-ZGVyL2kzODYvYnNkMzIuYyBsb2FkZXIvaTM4Ni9ic2Q2NC5jIGxvYWRlci9pMzg2L2JzZF9oZWxw
-ZXIuUyBsb2FkZXIvaTM4Ni9ic2RfdHJhbXBvbGluZS5TCitic2RfbW9kX0NGTEFHUyA9ICQoQ09N
-TU9OX0NGTEFHUykKK2JzZF9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xERkxBR1MpCitic2RfbW9k
-X0FTRkxBR1MgPSAkKENPTU1PTl9BU0ZMQUdTKQorCiAjIEZvciBwbGF5Lm1vZC4KIHBsYXlfbW9k
-X1NPVVJDRVMgPSBjb21tYW5kcy9pMzg2L3BjL3BsYXkuYwogcGxheV9tb2RfQ0ZMQUdTID0gJChD
-T01NT05fQ0ZMQUdTKQpkaWZmIC0tZ2l0IGEvbG9hZGVyL2kzODYvYnNkLmMgYi9sb2FkZXIvaTM4
-Ni9ic2QuYwppbmRleCAwYjlhMmI0Li4wY2IzYzc1IDEwMDY0NAotLS0gYS9sb2FkZXIvaTM4Ni9i
-c2QuYworKysgYi9sb2FkZXIvaTM4Ni9ic2QuYwpAQCAtMzcsMTAgKzM3LDEwIEBACiAKICNpZmRl
-ZiBHUlVCX01BQ0hJTkVfUENCSU9TCiAjaW5jbHVkZSA8Z3J1Yi9tYWNoaW5lL2Jpb3NudW0uaD4K
-KyNlbmRpZgogI2luY2x1ZGUgPGdydWIvZGlzay5oPgogI2luY2x1ZGUgPGdydWIvZGV2aWNlLmg+
-CiAjaW5jbHVkZSA8Z3J1Yi9wYXJ0aXRpb24uaD4KLSNlbmRpZgogCiAjZGVmaW5lIEFMSUdOX0RX
-T1JEKGEpCUFMSUdOX1VQIChhLCA0KQogI2RlZmluZSBBTElHTl9RV09SRChhKQlBTElHTl9VUCAo
-YSwgOCkKQEAgLTEzOCw3ICsxMzgsMTEgQEAgZ3J1Yl9ic2RfZ2V0X2RldmljZSAoZ3J1Yl91aW50
-MzJfdCAqIGJpb3NkZXYsCiAgIGNoYXIgKnA7CiAgIGdydWJfZGV2aWNlX3QgZGV2OyAKIAorI2lm
-ZGVmIEdSVUJfTUFDSElORV9QQ0JJT1MKICAgKmJpb3NkZXYgPSBncnViX2dldF9yb290X2Jpb3Nu
-dW1iZXIgKCkgJiAweGZmOworI2Vsc2UKKyAgKmJpb3NkZXYgPSAweGZmOworI2VuZGlmCiAgICp1
-bml0ID0gKCpiaW9zZGV2ICYgMHg3Zik7CiAgICpzbGljZSA9IDB4ZmY7CiAgICpwYXJ0ID0gMHhm
-ZjsK
---00032555aa0e1269280471ff3a36--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
