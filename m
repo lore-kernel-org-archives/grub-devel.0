@@ -1,56 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MgMMY-0006jT-H2
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 13:32:46 -0400
+	id 1MgNPC-00058B-UC
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 14:39:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MgMMW-0006hQ-IQ
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 13:32:44 -0400
+	id 1MgNPB-00057V-9n
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 14:39:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MgMMR-0006at-MT
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 13:32:43 -0400
-Received: from [199.232.76.173] (port=46520 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MgMMR-0006aZ-FH
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 13:32:39 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:43961)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MgMMR-0005W4-2e
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 13:32:39 -0400
-Received: by fxm26 with SMTP id 26so360161fxm.42
-	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 10:32:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=4Wz/05cCZ/zQgVQFP6XvpuVZexUidu2XjQBHtD8gLQo=;
-	b=GI8BJ+JB//oslWhrUo/yM6+EpyIiDrWRJQNQ6xhh2j2vkuX7G6M2Izta93jcyMYttV
-	fnuqVN77Q5AirTf0HqrHuKpzgqLeBVcNJeg+MtTXvCKUFs4t40z1BJ4dVwTdeU6kmrzF
-	Ms9L2CmD3QWLmjBAD0koEMgzJKemQPcowXP3w=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=YfrM6kichV+uZHvkPKJQcAEdZ2vQl5lzhigP/y9tOQ1JMdeAi2O4tYobi/SOflNaks
-	z9j8EJsiXeddqBFR4jAFHpkCTLfV9UqNBWG7ZKhad79v27p3RPvUkdprCtt4cRDU5RUl
-	m5l2XPb7z+QWHd9r5zhCigkWlznUN2PfW8o7o=
-MIME-Version: 1.0
-Received: by 10.204.29.22 with SMTP id o22mr3879458bkc.78.1251307957766; Wed, 
-	26 Aug 2009 10:32:37 -0700 (PDT)
-In-Reply-To: <a5d587fb0908260451g5e5ac7a5pe8b70720bc160240@mail.gmail.com>
-References: <20090605173640.GW7367@riva.ucam.org>
-	<d7ead6de0908210430ue83861fk412b7ded9cad4bb4@mail.gmail.com>
-	<20090823101446.GA4130@thorin> <20090824223611.GB25093@thorin>
-	<d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
-	<1251210936.2668.19.camel@fz.local>
-	<d7ead6de0908250750w4fb3ecf0uff121cb9e0a4afb1@mail.gmail.com>
-	<a5d587fb0908251155s7cfff1c2h98801c0fb6e7e462@mail.gmail.com>
-	<d7ead6de0908251254u169f8c05kfa0b3390886121e6@mail.gmail.com>
-	<a5d587fb0908260451g5e5ac7a5pe8b70720bc160240@mail.gmail.com>
-Date: Wed, 26 Aug 2009 19:32:37 +0200
-Message-ID: <d7ead6de0908261032y3afb1ca2t6655303a912b5d26@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MgNP4-00054r-Ex
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 14:39:32 -0400
+Received: from [199.232.76.173] (port=33614 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MgNP4-00054l-5g
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 14:39:26 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:40743 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MgNP2-0007fc-Lf
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 14:39:25 -0400
+Received: from [192.168.10.10] (helo=localhost)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MgNOe-0004Hf-TR
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 20:39:01 +0200
+Received: from rmh by localhost with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MgNOe-0005VU-9I
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 20:39:00 +0200
+Date: Wed, 26 Aug 2009 20:39:00 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Re[2]: 'password' command in GRUB 2?
+Message-ID: <20090826183900.GA21030@thorin>
+References: <20090812153520.GA11691@riva.ucam.org>
+	<d7ead6de0908120910u3b68dd76l39bf17a973b71d79@mail.gmail.com>
+	<20090812221431.GD11691@riva.ucam.org>
+	<d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
+	<20090824092406.GE11691@riva.ucam.org>
+	<20090824122352.GB18956@thorin>
+	<20090824220419.GA31998@riva.ucam.org>
+	<20090824224120.GC25093@thorin>
+	<20090824230217.GM11691@riva.ucam.org>
+	<20090826153356.GA6830@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090826153356.GA6830@riva.ucam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,49 +58,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2009 17:32:45 -0000
+X-List-Received-Date: Wed, 26 Aug 2009 18:39:33 -0000
 
-On Wed, Aug 26, 2009 at 1:51 PM, Michal Suchanek<hramrach@centrum.cz> wrote:
-> 2009/8/25 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->>> However, that CVE is about grub leaving its passwords in memory.
->>> Wiping memory used by grub should be fast - orders of magnitude faster
->>> than loading the OS kernel for example.
->> Actually this specific report is about BIOS leaving its keyboard
->> buffer - you can find BIOS password there too. As BIOS is proprietary
->> firmware whatever we do we can never ensure it being secure. Even the
->
-> Even if many BIOSes leave their password there it's not reason to be as sloppy.
->
-Let me clarify my position:
-1) If someone submits a patch with clean (E.g. shredding grub_free,
-ensure there is no memory leak and a shredder for BIOS buffer) then I
-would recomment to merge this patch
-2) This is a considerable amount of work and not a priority.
-3) It's not a reason to hold the release
-> I am not particularly concerned about this issue but the BIOS
-> typically requires a reboot after typing the password so if it is
-> half-decently implemented it clears the buffer during initialization.
-> If it does not it's not grub's concern, it should do its part by
-> clearing its own sensitive data (if any).
-Actually what was described in original link is exactly BIOS leaving data behind
->
-> Thanks
->
-> Michal
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+On Wed, Aug 26, 2009 at 04:33:56PM +0100, Colin Watson wrote:
+> Index: commands/sleep.c
+> ===================================================================
+> --- commands/sleep.c	(revision 2535)
+> +++ commands/sleep.c	(working copy)
+> [...]
+>  
+> +static int
+> +grub_check_keyboard (void)
+> +{
+> +  int mods = grub_getkeystatus ();
+> +  if (mods >= 0 && (mods & GRUB_TERM_STATUS_SHIFT) != 0)
+> +    return 1;
+> +
+> +  if (grub_checkkey () >= 0 &&
+> +      GRUB_TERM_ASCII_CHAR (grub_getkey ()) == GRUB_TERM_ESC)
+> +    return 1;
+> +
+> +  return 0;
+> +}
+> +
+>  /* Based on grub_millisleep() from kern/generic/millisleep.c.  */
+>  static int
+>  grub_interruptible_millisleep (grub_uint32_t ms)
+> @@ -52,8 +66,7 @@
+>    start = grub_get_time_ms ();
+>  
+>    while (grub_get_time_ms () - start < ms)
+> -    if (grub_checkkey () >= 0 &&
+> -	GRUB_TERM_ASCII_CHAR (grub_getkey ()) == GRUB_TERM_ESC)
+> +    if (grub_check_keyboard ())
+>        return 1;
 
+I'm still not convinced that we want the sleep bits.  They seem too ad-hoc,
+and I'd like to hear what others think first.
 
+But if I understood correctly, you plan on using keystatus command only?
+
+> +static int
+> +grub_console_getkeystatus (void)
+> +{
+> +  grub_uint8_t status = bios_data_area->keyboard_flag_lower;
+> +  int mods = 0;
+> +
+> +  if (status & 0x03)
+> +    mods |= GRUB_TERM_STATUS_SHIFT;
+> +  if (status & 0x04)
+> +    mods |= GRUB_TERM_STATUS_CTRL;
+> +  if (status & 0x08)
+> +    mods |= GRUB_TERM_STATUS_ALT;
+> +
+> +  return mods;
+> +}
+
+This should be macroified (but for the time being, I have no problem with
+our internal representation matching the one in BIOS Data Area, hence no
+translation would be needed on i386-pc).
+
+> +  /* Set idle time to the minimum offered by the spec (4 milliseconds) so
+> +     that we can find out the current state.  */
+> +  grub_usb_control_msg (usbdev, 0x21, 0x0A, 1<<8, 0, 0, 0);
+> +
+> +  grub_usb_control_msg (usbdev, (1 << 7) | (1 << 5) | 1, 0x02, 0, 0, 1, (char *) data);
+> +
+> [...]
+> +  /* Go back to reporting every time an event occurs and not more often than
+> +     that.  */
+> +  grub_usb_control_msg (usbdev, 0x21, 0x0A, 0<<8, 0, 0, 0);
+
+If they represent fixed numbers like registers/ports, these hex values should
+be macros too.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
