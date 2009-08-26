@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mg6Db-0000yF-OH
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 20:18:27 -0400
+	id 1Mg6HA-0004XI-0a
+	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 20:22:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mg6DZ-0000xy-Ux
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:18:26 -0400
+	id 1Mg6H8-0004Ur-Bn
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:22:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mg6DU-0000xm-Hz
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:18:24 -0400
-Received: from [199.232.76.173] (port=40624 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg6DU-0000xj-Bp
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:18:20 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:54138 helo=aybabtu.com)
+	id 1Mg6H3-0004Ls-St
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:22:06 -0400
+Received: from [199.232.76.173] (port=33196 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg6H3-0004Lc-Kq
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:22:01 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:49553 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mg6DT-0006Qx-R7
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:18:20 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mg6H3-000726-1i
+	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:22:01 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg6DR-0000k4-JR
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:18:17 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mg6H1-0000kD-EY
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:21:59 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg6DR-0006ZY-1Z
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:18:17 +0200
-Date: Wed, 26 Aug 2009 02:18:17 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mg6H0-0006a8-FM
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:21:58 +0200
+Date: Wed, 26 Aug 2009 02:21:58 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090826001817.GA25183@thorin>
-References: <ca0f59980908161246l6323fda0v66dcbf824c7cf367@mail.gmail.com>
-	<d7ead6de0908241214o232d7330t1cda04c1d3ae3b7b@mail.gmail.com>
-	<20090824223006.GA25093@thorin>
-	<d7ead6de0908241641t713bda3bt4c47397b0548fd14@mail.gmail.com>
+Message-ID: <20090826002158.GB25183@thorin>
+References: <d7ead6de0908251552o3fb751fcw52ee00845ce688be@mail.gmail.com>
+	<20090825231314.GC24477@thorin>
+	<d7ead6de0908251617m62bb8ca3hb65bdf112efe5452@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0908241641t713bda3bt4c47397b0548fd14@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d7ead6de0908251617m62bb8ca3hb65bdf112efe5452@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Large disk support for XFS
+Subject: Re: [PATCH] NetBSD mmap support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2009 00:18:26 -0000
+X-List-Received-Date: Wed, 26 Aug 2009 00:22:06 -0000
 
-On Tue, Aug 25, 2009 at 01:41:29AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Tue, Aug 25, 2009 at 12:30 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Mon, Aug 24, 2009 at 09:14:48PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> On Sun, Aug 16, 2009 at 9:46 PM, Bean<bean123ch@gmail.com> wrote:
-> >> > Hi,
-> >> >
-> >> > This patch fixes a few size limits of xfs fs.
-> >> Ping
+On Wed, Aug 26, 2009 at 01:17:07AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Wed, Aug 26, 2009 at 1:13 AM, Robert Millan<rmh@aybabtu.com> wrote:
+> > On Wed, Aug 26, 2009 at 12:52:47AM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >>  2009-08-25  Vladimir Serbinenko  <phcoder@gmail.com>
+> >>
+> >> +     NetBSD memory map support.
+> >> +
+> >> +     * include/grub/i386/bsd.h (NETBSD_BTINFO_MEMMAP): New definition.
+> >> +     (grub_netbsd_btinfo_mmap_header): New structure.
+> >> +     (grub_netbsd_btinfo_mmap_entry): Likewise.
+> >> +     * loader/i386/bsd.c (grub_netbsd_boot): Pass memory map.
 > >
-> > Isn't this already in SVN ?
+> > Didn't NetBSD move to Multiboot?  I thought our NetBSD loader was only for
+> > legacy versions.
 > >
-> No.
+> NetBSD32 supports both multiboot and own protocol. NetBSD64 supports
+> only own protocol. Our NetBSD loader handles both NetBSD32 and
+> NetBSD64
 
-Sorry, I confused it with another fix.
-
-Bean, for obvious fixes like this one feel free to commit them right away
-after waiting a short while, specially if it's been reviewed/okayed by
-someone else.
-
-Please go ahead with it, and next time please include a ChangeLog entry
-when submitting patches.
+Ok.  Please go ahead with your patch then.
 
 -- 
 Robert Millan
