@@ -1,59 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MgH2F-0000f0-RC
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:27 -0400
+	id 1MgIbg-0005jx-Dm
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 09:32:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MgH2D-0000cM-Sv
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:25 -0400
+	id 1MgIbd-0005jg-Um
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 09:32:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MgH29-0000Ru-OM
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:25 -0400
-Received: from [199.232.76.173] (port=52071 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MgH29-0000Rc-HT
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:21 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:45037)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MgH29-0004Zt-4T
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:21 -0400
-Received: by fxm26 with SMTP id 26so68150fxm.42
-	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 04:51:20 -0700 (PDT)
+	id 1MgIbZ-0005io-9a
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 09:32:05 -0400
+Received: from [199.232.76.173] (port=60659 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MgIbY-0005iV-MK
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 09:32:00 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:25771)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <ksenks@gmail.com>) id 1MgIbW-00075I-Kl
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 09:32:00 -0400
+Received: from mail-ew0-f211.google.com ([209.85.219.211])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ksenks@gmail.com>) id 1MgIbI-0000NV-Ag
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 09:31:44 -0400
+Received: by ewy7 with SMTP id 7so153605ewy.31
+	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 06:31:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=bQ8maFL7Hv37IPFY3hl9PVG5z19+yTGh/gObc/pYtZ8=;
-	b=qlR8KwG+k70aZlRUdk2gOAI1HK46pqWiQVPzaWA/jik893Tf0/j+eXmzj3WzVyttcE
-	aOIsg+lfrypSjOBorTMhqofXdJvIt+Bn+VmqHo0vEsaqkxY2I7noRlNNIi8lMbTzBZAR
-	mRe+B7DPHa4metDC5zLHDt8cqgfno756pXD/8=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=z7viJdMiUNfp5HsiheFaiHXwmm9qjG8AeP1+gtOyJ5M=;
+	b=hJBeCpN+sCah+ZSjX9/39fkWRHpib5GFTspu0yXZnNCNKatUlN77htVL/UdYvm3ONB
+	woJh6e4kE23TpB1eWq4aAUHctWuIhQEC3l6Z5FjhnkeYHR+p8OspzpRmeX1nWWOG71IL
+	raLG/R1XzWufBnU/avh4givtISu7NRpCxic4g=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=WiF8YZQIA+mPpixED2hPl4B6NqcMBlzK2kVClja9ycEb4iEJc3YO3OfgXpQ8OK0Bvc
-	b+nVxwULoE8eq+vkZ71XYhtY4bataSWH7lDfUDPdO+KgFVjXosNFeEb/2+hNfzg1Daak
-	pR+FAB71w32nxNwNhkk23UYrjf11xFOg3OfHc=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=lFE7nfpJefOgE6mPSvBkYCARErilMzYn5cZ3L4s7prCRyUKlWbCbiyL8N1SDEfEbfU
+	6zCcNCigy5ouBpHKYBqGh3yOocW9J1ZaAjEjKrbik666qomHCvIXs5I/UOLVnG3B7amY
+	bQ26zNdBFYJs4TxCGdXDzrbLgsWjvLTd65XOI=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.204.153.13 with SMTP id i13mr2200411bkw.161.1251287480129; 
-	Wed, 26 Aug 2009 04:51:20 -0700 (PDT)
-In-Reply-To: <d7ead6de0908251254u169f8c05kfa0b3390886121e6@mail.gmail.com>
-References: <20090605173640.GW7367@riva.ucam.org>
-	<20090820164444.GB2856@thorin>
-	<d7ead6de0908210430ue83861fk412b7ded9cad4bb4@mail.gmail.com>
-	<20090823101446.GA4130@thorin> <20090824223611.GB25093@thorin>
-	<d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
-	<1251210936.2668.19.camel@fz.local>
-	<d7ead6de0908250750w4fb3ecf0uff121cb9e0a4afb1@mail.gmail.com>
-	<a5d587fb0908251155s7cfff1c2h98801c0fb6e7e462@mail.gmail.com>
-	<d7ead6de0908251254u169f8c05kfa0b3390886121e6@mail.gmail.com>
-Date: Wed, 26 Aug 2009 13:51:20 +0200
-X-Google-Sender-Auth: 05f3f0f616167381
-Message-ID: <a5d587fb0908260451g5e5ac7a5pe8b70720bc160240@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Re[2]: 'password' command in GRUB 2?
+Received: by 10.216.19.130 with SMTP id n2mr1632274wen.151.1251293501210; Wed, 
+	26 Aug 2009 06:31:41 -0700 (PDT)
+Date: Wed, 26 Aug 2009 17:31:41 +0400
+Message-ID: <1188e7ea0908260631w44913d9fid0253a5132940b25@mail.gmail.com>
+From: Shkarupa Xeniya <ksenks@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016e6dee75aa641e504720b789f
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Boot XServe 2.1 from Grub2 on bootable CD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,26 +56,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2009 11:51:26 -0000
+X-List-Received-Date: Wed, 26 Aug 2009 13:32:06 -0000
 
-2009/8/25 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->> However, that CVE is about grub leaving its passwords in memory.
->> Wiping memory used by grub should be fast - orders of magnitude faster
->> than loading the OS kernel for example.
-> Actually this specific report is about BIOS leaving its keyboard
-> buffer - you can find BIOS password there too. As BIOS is proprietary
-> firmware whatever we do we can never ensure it being secure. Even the
+--0016e6dee75aa641e504720b789f
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Even if many BIOSes leave their password there it's not reason to be as sloppy.
+I want to install linux on XServe 2.1 using grub2 as bootloader.
 
-I am not particularly concerned about this issue but the BIOS
-typically requires a reboot after typing the password so if it is
-half-decently implemented it clears the buffer during initialization.
-If it does not it's not grub's concern, it should do its part by
-clearing its own sensitive data (if any).
+I created bootable CD and blessed directory with grub64.efi in it on CD.
 
-Thanks
+XServe can boot from grub64.efi and show grub prompt. Problem is grub can
+not detect data on CD.
 
-Michal
+Grub output:
+
+**
+
+*grub> ls*
+
+*(hd0) (hd1) (hd1,5) (hd1,4) (hd1,3) (hd1,2) (hd1,1)*
+
+*grub> ls -l*
+
+*Device hd0: Partition table*
+
+*Device hd1: Partition table*
+
+*               Partition hd1,5: Unknown filesystem*
+
+*               Partition hd1,4: Filesystem type ext2, Label /, Last
+modification...*
+
+*               Partition hd1,3: Filesystem type ext2, Label /boot1, Last
+modification...*
+
+*               Partition hd1,2: Filesystem type hfsplus, Last
+modification...*
+
+*               Partition hd1,1: Filesystem type fat, UUID ...*
+
+*grub> ls (hd0)/*
+
+*error: unknown filesystem*
+
+**
+
+Question: Does grub work with Apple Partition Map? Or in other words: what
+modules need to include to grub detect data from bootable Mac OS CD?
+
+
+PS: I try to use hybrid CD, grub2 detects them as ISO9660 can see data on
+them. But XServe doesn't detect hybrid CD as bootable. Any help will be
+appreciated.
+
+--0016e6dee75aa641e504720b789f
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+I want to install linux on XServe 2.1 using grub2 as bootloader.</p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+I created bootable CD and blessed directory with grub64.efi in it on CD.</p=
+>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+XServe can boot from grub64.efi and show grub prompt. Problem is grub can n=
+ot detect data on CD.</p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+Grub output:</p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; min-heig=
+ht: 14.0px"><i></i><br></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>grub&=
+gt; ls</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>(hd0)=
+ (hd1) (hd1,5) (hd1,4) (hd1,3) (hd1,2) (hd1,1)</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>grub&=
+gt; ls -l</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>Devic=
+e hd0: Partition table</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>Devic=
+e hd1: Partition table</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>=A0=
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 Partition hd1,5: Unknown filesystem</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>=A0=
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 Partition hd1,4: Filesystem type ext2, Label /,=
+ Last modification...</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>=A0=
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 Partition hd1,3: Filesystem type ext2, Label /b=
+oot1, Last modification...</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>=A0=
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 Partition hd1,2: Filesystem type hfsplus, Last =
+modification...</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>=A0=
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 Partition hd1,1: Filesystem type fat, UUID ...<=
+/i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>grub&=
+gt; ls (hd0)/</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier"><i>error=
+: unknown filesystem</i></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; min-heig=
+ht: 14.0px"><i></i><br></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+Question: Does grub work with Apple Partition Map? Or in other words: what =
+modules need to include to grub detect data from bootable Mac OS CD?</p>
+
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman; =
+min-height: 16.0px"><br></p>
+<p style=3D"margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times New Roman">=
+PS: I try to use hybrid CD, grub2 detects them as ISO9660 can see data on t=
+hem. But XServe doesn&#39;t detect hybrid CD as bootable. Any help will be =
+appreciated.=A0 <span style=3D"font: 12.0px Courier">=A0</span></p>
+
+--0016e6dee75aa641e504720b789f--
 
 
