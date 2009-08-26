@@ -1,52 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mg6iM-0006hz-Ox
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2009 20:50:14 -0400
+	id 1MgH2F-0000f0-RC
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mg6iK-0006cS-C3
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:50:12 -0400
+	id 1MgH2D-0000cM-Sv
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mg6iE-0006Xw-Tj
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:50:11 -0400
-Received: from [199.232.76.173] (port=38987 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mg6iE-0006Xt-O7
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:50:06 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:36002 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mg6iD-00029V-BM
-	for grub-devel@gnu.org; Tue, 25 Aug 2009 20:50:06 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg6iB-0000rw-JU
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:50:03 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mg6iA-0006fH-Tn
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 02:50:02 +0200
-Date: Wed, 26 Aug 2009 02:50:02 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090826005002.GF25183@thorin>
-References: <d7ead6de0908021544n7f11494aud56ff65b07d2d43e@mail.gmail.com>
-	<20090804201512.GA15811@thorin>
-	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>
-	<20090817140657.GP32551@thorin>
-	<d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>
-	<d7ead6de0908231557k4d41cd6dh3aecb6167d4747ba@mail.gmail.com>
-	<d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>
-	<d7ead6de0908251314g2dbeb8eds7dcdceb4c06ddf6e@mail.gmail.com>
-	<20090825230736.GA24477@thorin>
-	<d7ead6de0908251613r7232811ava6dec516257ccc72@mail.gmail.com>
+	id 1MgH29-0000Ru-OM
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:25 -0400
+Received: from [199.232.76.173] (port=52071 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MgH29-0000Rc-HT
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:21 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:45037)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MgH29-0004Zt-4T
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 07:51:21 -0400
+Received: by fxm26 with SMTP id 26so68150fxm.42
+	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 04:51:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=bQ8maFL7Hv37IPFY3hl9PVG5z19+yTGh/gObc/pYtZ8=;
+	b=qlR8KwG+k70aZlRUdk2gOAI1HK46pqWiQVPzaWA/jik893Tf0/j+eXmzj3WzVyttcE
+	aOIsg+lfrypSjOBorTMhqofXdJvIt+Bn+VmqHo0vEsaqkxY2I7noRlNNIi8lMbTzBZAR
+	mRe+B7DPHa4metDC5zLHDt8cqgfno756pXD/8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=WiF8YZQIA+mPpixED2hPl4B6NqcMBlzK2kVClja9ycEb4iEJc3YO3OfgXpQ8OK0Bvc
+	b+nVxwULoE8eq+vkZ71XYhtY4bataSWH7lDfUDPdO+KgFVjXosNFeEb/2+hNfzg1Daak
+	pR+FAB71w32nxNwNhkk23UYrjf11xFOg3OfHc=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0908251613r7232811ava6dec516257ccc72@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] nested partitions
+Sender: hramrach@gmail.com
+Received: by 10.204.153.13 with SMTP id i13mr2200411bkw.161.1251287480129; 
+	Wed, 26 Aug 2009 04:51:20 -0700 (PDT)
+In-Reply-To: <d7ead6de0908251254u169f8c05kfa0b3390886121e6@mail.gmail.com>
+References: <20090605173640.GW7367@riva.ucam.org>
+	<20090820164444.GB2856@thorin>
+	<d7ead6de0908210430ue83861fk412b7ded9cad4bb4@mail.gmail.com>
+	<20090823101446.GA4130@thorin> <20090824223611.GB25093@thorin>
+	<d7ead6de0908241658t3e8754a6t812d9e103c8d5a4@mail.gmail.com>
+	<1251210936.2668.19.camel@fz.local>
+	<d7ead6de0908250750w4fb3ecf0uff121cb9e0a4afb1@mail.gmail.com>
+	<a5d587fb0908251155s7cfff1c2h98801c0fb6e7e462@mail.gmail.com>
+	<d7ead6de0908251254u169f8c05kfa0b3390886121e6@mail.gmail.com>
+Date: Wed, 26 Aug 2009 13:51:20 +0200
+X-Google-Sender-Auth: 05f3f0f616167381
+Message-ID: <a5d587fb0908260451g5e5ac7a5pe8b70720bc160240@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Re[2]: 'password' command in GRUB 2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,40 +66,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2009 00:50:13 -0000
+X-List-Received-Date: Wed, 26 Aug 2009 11:51:26 -0000
 
-On Wed, Aug 26, 2009 at 01:13:11AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Wed, Aug 26, 2009 at 1:07 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> > On Tue, Aug 25, 2009 at 10:14:45PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> On Robert's request I write about the usage cases I'm aware. It's by
-> >> no means complete
-> >>
-> >> 1) bsdlabel on PC-style. By most *BSD flavours
-> >> 2) sunpc on PC-style. By Solaris
-> >> 3) Some kind on PC-style on PC-style by Minix. (not sure about this
-> >> one -it was a long time ago)
-> >> I vaguely heard of (I may be completely wrong):
-> >> 4) amiga on PC-style by AROS
-> >> 5) sun on apple. Polaris (?)
-> >
-> > Can someone confirm the third one?  It's the only one that breaks the
-> > "contained label inside container label" pattern.
-> 4 and 5 would break this pattern as well. Amiga and Sun are used
-> standalone on corresponding systems.
+2009/8/25 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+>> However, that CVE is about grub leaving its passwords in memory.
+>> Wiping memory used by grub should be fast - orders of magnitude faster
+>> than loading the OS kernel for example.
+> Actually this specific report is about BIOS leaving its keyboard
+> buffer - you can find BIOS password there too. As BIOS is proprietary
+> firmware whatever we do we can never ensure it being secure. Even the
 
-None of them seem to be acting as container and containee at the same time.
+Even if many BIOSes leave their password there it's not reason to be as sloppy.
 
-For example, amiga can be a containee, but it's never a container for
-anything (as far as we know).
+I am not particularly concerned about this issue but the BIOS
+typically requires a reboot after typing the password so if it is
+half-decently implemented it clears the buffer during initialization.
+If it does not it's not grub's concern, it should do its part by
+clearing its own sensitive data (if any).
 
-In fact, we only know one label that is used as container, possibly two if #5
-exists.
+Thanks
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Michal
 
 
