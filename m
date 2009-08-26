@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MgRuF-0002wk-6X
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 19:27:55 -0400
+	id 1MgSL6-0007ih-H1
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2009 19:55:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MgRuD-0002wd-19
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:27:53 -0400
+	id 1MgSL5-0007i5-MP
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:55:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MgRu8-0002wN-Iw
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:27:52 -0400
-Received: from [199.232.76.173] (port=39291 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MgRu8-0002wK-Dc
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:27:48 -0400
-Received: from mail-iw0-f185.google.com ([209.85.223.185]:65135)
+	id 1MgSL0-0007cu-7T
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:55:39 -0400
+Received: from [199.232.76.173] (port=59733 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MgSKz-0007cQ-Q0
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:55:33 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:48371)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <j.auricchio@gmail.com>) id 1MgRu8-0006PT-3n
-	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:27:48 -0400
-Received: by iwn15 with SMTP id 15so415050iwn.14
-	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 16:27:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=sdPX57f3JDgvWcg/IyTRNvwTeXfpDnqU3197BB/eNZg=;
-	b=wyTMGEh4A8axPgZrraUnZcVWEctSm/ImGg83AWrzNnnSlSGX4qt8rzqtY51Ua0UZu4
-	D7JtUVLn+xESpllfrai/Ll3WDc0NpSUT3bed3cKrzh51TT8Bs/zX0BWDsI+lpuIv6lls
-	TqNTOXOV2q26C5Yif5ntEoRV4Jm9K1hs+qH7E=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=A6VNTBIP/Jv4XpN78w39LoYYC0TcsGVYQHD2ThpQk3zE77BPkSxJVtFLwe0yidAvcO
-	v5ApTQ7iFR+hnkw3nNDyHrSZy1NQgNMaYlZPYbpbNyfXNpdeBmu8EHuFCLujj0Y3iP43
-	GMaMH/gUUaEzxmSb0RfaB0G5OjXSph5opveH8=
+	(envelope-from <cjwatson@ubuntu.com>) id 1MgSKy-0004UX-V0
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 19:55:33 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MgSKv-0002nR-KX
+	for grub-devel@gnu.org; Wed, 26 Aug 2009 23:55:31 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MgSKl-0006mN-00; Thu, 27 Aug 2009 00:55:19 +0100
+Date: Thu, 27 Aug 2009 00:55:18 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090826235518.GV11691@riva.ucam.org>
+Mail-Followup-To: grub-devel@gnu.org
 MIME-Version: 1.0
-Sender: j.auricchio@gmail.com
-Received: by 10.231.10.137 with SMTP id p9mr4998698ibp.52.1251329267030; Wed, 
-	26 Aug 2009 16:27:47 -0700 (PDT)
-In-Reply-To: <20090826003131.GC25183@thorin>
-References: <d7ead6de0908241222p3e61a83bg5f4cff7e57f26f25@mail.gmail.com>
-	<d7ead6de0908241223g54a60ab9yf32d6319db24db7f@mail.gmail.com>
-	<20090826003131.GC25183@thorin>
-Date: Wed, 26 Aug 2009 16:27:47 -0700
-X-Google-Sender-Auth: a58e773a2458847c
-Message-ID: <793523500908261627o2f8e8c42g6d3b3f97c3983d5b@mail.gmail.com>
-From: Joe Auricchio <jauricchio@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] UTF-8 to UTF-16 transformation
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Compiler warning in grub_cmdline_get
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,18 +46,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2009 23:27:53 -0000
+X-List-Received-Date: Wed, 26 Aug 2009 23:55:40 -0000
 
-On Tue, Aug 25, 2009 at 17:31, Robert Millan<rmh@aybabtu.com> wrote:
+I don't think this can actually cause a real problem, but it's a
+compiler warning since it might (e.g. if prompt ever contained "%").
 
-> GNU libc has "iconv" command and "iconv_*" facilities for charset conversion,
-> how about iconv.mod for consistency?
+  /home/cjwatson/src/ubuntu/grub2/tmp/grub2-1.96+20090826/normal/cmdline.c: In function ‘grub_cmdline_get’:
+  /home/cjwatson/src/ubuntu/grub2/tmp/grub2-1.96+20090826/normal/cmdline.c:276: warning: format not a string literal and no format arguments
 
-My 2 cents is: that might be confusing. At least, if I saw iconv.mod,
-I would assume it was really GNU libc's iconv library.
+2009-08-27  Colin Watson  <cjwatson@ubuntu.com>
 
-char_conv.mod?
-charset_conv.mod?
-charset.mod?
+	* normal/cmdline.c (grub_cmdline_get): Supply a format string as
+	the first argument to grub_printf.
+
+Index: normal/cmdline.c
+===================================================================
+--- normal/cmdline.c	(revision 2535)
++++ normal/cmdline.c	(working copy)
+@@ -273,7 +273,7 @@
+   if ((grub_getxy () >> 8) != 0)
+     grub_putchar ('\n');
+ 
+-  grub_printf (prompt);
++  grub_printf ("%s", prompt);
+ 
+   xpos = plen;
+   ystart = ypos = (grub_getxy () & 0xFF);
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
