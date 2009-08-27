@@ -1,51 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MgWTx-00038L-Aa
-	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2009 00:21:05 -0400
+	id 1MgaKm-0007iO-EN
+	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2009 04:27:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MgWTv-00037J-Qi
-	for grub-devel@gnu.org; Thu, 27 Aug 2009 00:21:03 -0400
+	id 1MgaKj-0007h4-RT
+	for grub-devel@gnu.org; Thu, 27 Aug 2009 04:27:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MgWTr-000344-Rj
-	for grub-devel@gnu.org; Thu, 27 Aug 2009 00:21:03 -0400
-Received: from [199.232.76.173] (port=43741 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MgWTr-00033j-B3
-	for grub-devel@gnu.org; Thu, 27 Aug 2009 00:20:59 -0400
-Received: from mail-iw0-f185.google.com ([209.85.223.185]:45203)
+	id 1MgaKg-0007ex-2v
+	for grub-devel@gnu.org; Thu, 27 Aug 2009 04:27:49 -0400
+Received: from [199.232.76.173] (port=38555 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MgaKf-0007er-OT
+	for grub-devel@gnu.org; Thu, 27 Aug 2009 04:27:45 -0400
+Received: from mail-px0-f176.google.com ([209.85.216.176]:59297)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <j.auricchio@gmail.com>) id 1MgWTr-0003vJ-2W
-	for grub-devel@gnu.org; Thu, 27 Aug 2009 00:20:59 -0400
-Received: by iwn15 with SMTP id 15so475700iwn.14
-	for <grub-devel@gnu.org>; Wed, 26 Aug 2009 21:20:58 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MgaKf-00010P-7y
+	for grub-devel@gnu.org; Thu, 27 Aug 2009 04:27:45 -0400
+Received: by pxi6 with SMTP id 6so962935pxi.27
+	for <grub-devel@gnu.org>; Thu, 27 Aug 2009 01:27:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=zst7GoS3+lO53VaWgrZrxB2S/kk0JnM6tEG9OG3oXUI=;
-	b=l6h7OvsVBQgQFSP1EaAXjb5gXXhGlMWsPFGzyHZgp5ot6gB5wpUc056LnikK6rKv6N
-	gFraqx6XUFyOYt4ayC+JMYckbwDBbFgY1i+fYw73zK9UgIVlQhOIr8+HV/ADboMJS+pm
-	GH2Q4LJGX8zzHPy+kNEW35ylqxv0gA5xaROTY=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=FzOC87uA3v1u042BB4LDck4FT+7+Qoi4lYjx41fRTk8=;
+	b=WFsabcFxEb6w1LOOqnFHhNy1zc5t3YvCtxuCQeA0a96SWmnJmCB6pTtETydSW7qyZm
+	Dx2st0bpil4bUEzM5m3LWtQ4MV8qpaMqYJZR4+3yEy5CLsgfTRiIIMkqMdClJqR5EYYw
+	dG/qnNqQ4/8yrbGebuhersAVXOa0z7pFyN/i0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=g03HpA5H51Zywa4IuFJmsw0h7vpj2QOSQ8LPQuhP9snCYtyeOSBBzwsw8vXjdyYNhz
-	aJunMQoVkut7McRt0xXW/kFcF9Hse1W23oyK0Aux61+YtWReB02BYTFv+GDUoP15BUsg
-	PxEgRndUPnALXBOtPqqbGY+H5i4EdCDyqk9+Q=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=h4D+gVc+JKjqkkTEnT+VDFK908jJpbTr0a66vIjAwFOU3e6VYw/kQptUJfGz9Oqcl9
+	YI3fE0rxBitn315mK6UBcrNmL+JgfT3P3Pl1OA1GzSxUeCHYraMxigJzKHDBpqqt4H6s
+	gil2SYP+ypdnuexUzeQTGJwqwoOUeRHgLg0zI=
 MIME-Version: 1.0
-Sender: j.auricchio@gmail.com
-Received: by 10.231.15.139 with SMTP id k11mr2104269iba.41.1251346858346; Wed, 
-	26 Aug 2009 21:20:58 -0700 (PDT)
-In-Reply-To: <20090825211317.GA23440@thorin>
-References: <20090825211317.GA23440@thorin>
-Date: Wed, 26 Aug 2009 21:20:58 -0700
-X-Google-Sender-Auth: fec48bfe3303d033
-Message-ID: <793523500908262120t65a88100y25f6c5e75a4979e0@mail.gmail.com>
-From: Joe Auricchio <jauricchio@gmail.com>
+Received: by 10.141.44.17 with SMTP id w17mr1481170rvj.67.1251361664365; Thu, 
+	27 Aug 2009 01:27:44 -0700 (PDT)
+Date: Thu, 27 Aug 2009 16:27:44 +0800
+Message-ID: <ca0f59980908270127o62d8d037l4c627d6abcff108d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary=000e0cd152807d741f04721b57ce
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Remove framework for external modules
+Subject: [PATCH] Detect endian in cpio fs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,57 +50,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Aug 2009 04:21:04 -0000
+X-List-Received-Date: Thu, 27 Aug 2009 08:27:50 -0000
 
-On Tue, Aug 25, 2009 at 14:13, Robert Millan<rmh@aybabtu.com> wrote:
->
-> My bad...
->
-> When I proposed adding a framework for building GRUB modules externally, =
-I
-> was expecting it would end up being used. =C2=A0I had grub-extras in mind=
-.
->
-> But it became much simpler and straightforwarded to build grub-extras by
-> overlaiing it into GRUB tree and doing a one-line change in GRUB Makefile=
-.in.
->
-> So I wonder if there's anyone reliing on this. =C2=A0I believe there isn'=
-t, and I
+--000e0cd152807d741f04721b57ce
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-I'm using it.
+Hi,
 
-I am (my employer is) writing a set of modules to make grub do
-something it doesn't do yet. My employer prefers that I not discuss
-details at this time.
+This patch allows to access big/little endian cpio archive from
+big/little endian machine.
 
-I really like keeping the module code completely separate from the
-common grub code. If the external build stuff goes away, I can work
-around it, but it's not preferred.
+-- 
+Bean
 
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
-> noticed that it's a nuissance because it installs headers in /usr/include=
- which
-> may later be dragged in to a newer version of GRUB, causing breakage.
+--000e0cd152807d741f04721b57ce
+Content-Type: text/x-diff; charset=US-ASCII; name="cpio.diff"
+Content-Disposition: attachment; filename="cpio.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fyv8gnch0
 
-I don't need headers in /usr/include. In fact I am happy with an -I
-flag pointing to the grub source dir. I vote we stop installing the
-headers.
-
-> So I admit having a bad idea and propose to undo it. =C2=A0Maintaining fe=
-atures is
-> costly, we should only maintain features that are useful.
-
-I understand this and I agree completely. But it doesn't seem to cost
-us anything *right now* to keep build_env.mk and the 'idea' of
-external modules. Can we leave this code alone until a real problem
-appears? I don't think it's hurting anyone right now?
-
--joe
-
-
-(footnote) We are applying GPL license to these modules, but they'll
-never end up in the grub tree. Our requirements are too weird. You
-won't want to merge this code, believe me.
+ZGlmZiAtLWdpdCBhL2ZzL2NwaW8uYyBiL2ZzL2NwaW8uYwppbmRleCAxZWM0ZWJlLi4yYWZmYTJl
+IDEwMDY0NAotLS0gYS9mcy9jcGlvLmMKKysrIGIvZnMvY3Bpby5jCkBAIC03Niw2ICs3NiwyMiBA
+QCBzdHJ1Y3QgZ3J1Yl9jcGlvX2RhdGEKIAogc3RhdGljIGdydWJfZGxfdCBteV9tb2Q7CiAKKyNp
+Zm5kZWYgTU9ERV9VU1RBUgorCitzdGF0aWMgdm9pZAorZ3J1Yl9jcGlvX2NvbnZlcnRfaGVhZGVy
+IChzdHJ1Y3QgaGVhZCAqaGVhZCkKK3sKKyAgaWYgKGhlYWQtPm1hZ2ljICE9IE1BR0lDX0JDUElP
+KQorICAgIHsKKyAgICAgIGhlYWQtPm1hZ2ljID0gZ3J1Yl9zd2FwX2J5dGVzMTYgKGhlYWQtPm1h
+Z2ljKTsKKyAgICAgIGhlYWQtPm5hbWVzaXplID0gZ3J1Yl9zd2FwX2J5dGVzMTYgKGhlYWQtPm5h
+bWVzaXplKTsKKyAgICAgIGhlYWQtPmZpbGVzaXplXzEgPSBncnViX3N3YXBfYnl0ZXMxNiAoaGVh
+ZC0+ZmlsZXNpemVfMSk7CisgICAgICBoZWFkLT5maWxlc2l6ZV8yID0gZ3J1Yl9zd2FwX2J5dGVz
+MTYgKGhlYWQtPmZpbGVzaXplXzIpOworICAgIH0KK30KKworI2VuZGlmCisKIHN0YXRpYyBncnVi
+X2Vycl90CiBncnViX2NwaW9fZmluZF9maWxlIChzdHJ1Y3QgZ3J1Yl9jcGlvX2RhdGEgKmRhdGEs
+IGNoYXIgKipuYW1lLAogCQkgICAgIGdydWJfdWludDMyX3QgKiBvZnMpCkBAIC04Niw2ICsxMDIs
+NyBAQCBncnViX2NwaW9fZmluZF9maWxlIChzdHJ1Y3QgZ3J1Yl9jcGlvX2RhdGEgKmRhdGEsIGNo
+YXIgKipuYW1lLAogICAgICAgaWYgKGdydWJfZGlza19yZWFkCiAJICAoZGF0YS0+ZGlzaywgMCwg
+ZGF0YS0+aG9mcywgc2l6ZW9mIChoZCksICZoZCkpCiAJcmV0dXJuIGdydWJfZXJybm87CisgICAg
+ICBncnViX2NwaW9fY29udmVydF9oZWFkZXIgKCZoZCk7CiAKICAgICAgIGlmIChoZC5tYWdpYyAh
+PSBNQUdJQ19CQ1BJTykKIAlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZTLCAiSW52
+YWxpZCBjcGlvIGFyY2hpdmUiKTsKQEAgLTE1Myw2ICsxNzAsNyBAQCBncnViX2NwaW9fbW91bnQg
+KGdydWJfZGlza190IGRpc2spCiAgICAgZ290byBmYWlsOwogCiAjaWZuZGVmIE1PREVfVVNUQVIK
+KyAgZ3J1Yl9jcGlvX2NvbnZlcnRfaGVhZGVyICgmaGQpOyAgCiAgIGlmIChoZC5tYWdpYyAhPSBN
+QUdJQ19CQ1BJTykKICNlbHNlCiAgIGlmIChncnViX21lbWNtcCAoaGQubWFnaWMsIE1BR0lDX1VT
+VEFSLAo=
+--000e0cd152807d741f04721b57ce--
 
 
