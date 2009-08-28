@@ -1,49 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mh8GM-00005w-I4
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 16:41:34 -0400
+	id 1Mh8kY-0005IN-3q
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 17:12:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mh8GK-0008W2-JR
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 16:41:32 -0400
+	id 1Mh8kU-0005H4-IQ
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 17:12:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mh8GG-0008Sc-RC
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 16:41:32 -0400
-Received: from [199.232.76.173] (port=34272 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh8GG-0008ST-Kx
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 16:41:28 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:54449)
+	id 1Mh8kO-0005GG-5V
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 17:12:42 -0400
+Received: from [199.232.76.173] (port=48347 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh8kN-0005GD-VD
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 17:12:36 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:37617)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mh8GG-0007DJ-5b
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 16:41:28 -0400
-Received: by bwz22 with SMTP id 22so2153903bwz.42
-	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 13:41:27 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Mh8eA-0005ra-J2
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 17:06:10 -0400
+Received: by bwz22 with SMTP id 22so2166132bwz.42
+	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 14:06:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=Epa0w8X8R+on2Ke1GdCXnl352zbFAKg2yWZ9ttc6EKU=;
-	b=LTqk2FIqd+Jjg0gpjsxH9gzi8WI82rLHvNB6djuf3NGTBlOBZJttBJNNBJnLmJZzBQ
-	wYg1QKT/0FF7kjZFjM8U/yZw+YtSDqJbGomHthIFFEM55CKL7Z5fwcyC+yGotnT7GlCy
-	eYcHKrVwOzhfieksoAmWDxqmRMfrbOEyNyGac=
+	bh=ke1HXFuDw8E01p+eQ+oCAPcDQNj//QyUfS2c5K+YUC8=;
+	b=olVgJPk0pTVVmgw0GRnNtNXonZg5b3OevZodh5o+xKDzrVXyZI2ijzXVesCHlk6TFe
+	J+aONq+C6pbKuqxaLkBARUxU8+VdLyoU5CvhK3u6QPIQtRt1HvLY6iNjE8NIBOuutBIm
+	dKE56kh9Rv0oj047//SZoJab/T2aLyEMWQIhw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=WpNGf15dPOpUQKPeaWrKXbogow/Px+Ddguaey7ZIKFcljZjPV2NoUPNiEZD4qxriwD
-	eHx9xbl/50e4Fd1NhqHvCs2BQ78Fjd4SvJ4YnSh/vhXB/XPVFvLbcHAkNPu5+judQ/RY
-	+2X7kuwQZTlqH5G4TjoEJoVjx3FEZ7+67w5fA=
+	b=NrM/6OgbmE+hMgN2c75hGbyWU2M65rTmmVxXsXhHNSzLtM3kzFJ5Ng3QVYRVkbN+BS
+	kiiZBMEPJ2e3lZmAY4sqTa1W/oyFPM3mZCoTLL5Uxob1cMloNgBZNOZUIEKYIf615/xI
+	8+IwT/AztVld2JFxCs8raPJfeirhe6V7JQWyI=
 MIME-Version: 1.0
-Received: by 10.204.11.9 with SMTP id r9mr1319288bkr.34.1251492087041; Fri, 28 
-	Aug 2009 13:41:27 -0700 (PDT)
-In-Reply-To: <20090716155631.GE6771@thorin>
-References: <d7ead6de0907151351y302c59c3xed2c4aaf6bc9c75f@mail.gmail.com>
-	<20090716155631.GE6771@thorin>
-Date: Fri, 28 Aug 2009 22:41:27 +0200
-Message-ID: <d7ead6de0908281341q24625c95g26cc2f6748f5356b@mail.gmail.com>
+Received: by 10.204.10.140 with SMTP id p12mr1330917bkp.76.1251493567770; Fri, 
+	28 Aug 2009 14:06:07 -0700 (PDT)
+In-Reply-To: <ca0f59980908281219v4efb3080m33cc249773540594@mail.gmail.com>
+References: <ca0f59980908210347hb4fd026h8d9e3cd209809384@mail.gmail.com>
+	<ca0f59980908220208s355dc19jfc082908b30a4586@mail.gmail.com>
+	<ca0f59980908230049m57c97dc0ved8decae9efb02d2@mail.gmail.com>
+	<ca0f59980908281219v4efb3080m33cc249773540594@mail.gmail.com>
+Date: Fri, 28 Aug 2009 23:06:07 +0200
+Message-ID: <d7ead6de0908281406t329eb679va5f1c3d17fd2169@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] reset USB controller
+Subject: Re: [GITGRUB] Support new object format for powerpc-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,46 +58,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2009 20:41:32 -0000
+X-List-Received-Date: Fri, 28 Aug 2009 21:12:43 -0000
 
-On Thu, Jul 16, 2009 at 5:56 PM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Wed, Jul 15, 2009 at 10:51:55PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> Hello, some BIOSes don't conform semaphore specification about handing
->> over the control on UHCI and/or EHCI controller. Most OS cope with it
->> by taking ownership regardless after some timeout. This however
->> increases booting time. Also some OSes don't cope with this quirk
->> correctly and are unable to access some devices. Here is a module to
->> forcibly remove BIOS ownership without timeout. It adds 2 commands:
->> ehcireste and uhcireset. I choose to name both functions analogously
->> even if actually only UHCI is really reset
+On Fri, Aug 28, 2009 at 9:19 PM, Bean<bean123ch@gmail.com> wrote:
+> Hi,
 >
-> Is there some way we can make this simpler without compromising on boot
-> speed? =A0Adding more setup burden to the user should be the last ressort
-> IMO.
+> Update: fix a few endian and relocation issue, I can now build all
+> i386/x64_64/powerpc targets from x86/powerpc OSX Tiger/Leopard.
 >
-The only way I can think of is to have a quirk list. Most OS deal with
-this situation properly and increased boot time by one up to few
-seconds because of buggy BIOS is an acceptable compromise. This patch
-is mainly as a optimisation trick if user knows about the problem.
-Another usage is if OS doesn't deal with situation correctly. With
-such OSes (I'm aware about some kinds of Darwin unless USB drivers are
-corrected and not official from Apple) normal reaction would be to do
-the long reset procedure but experience with USB drivers show that
-fixing one thing may bring another bug. Once we have reliable USB
-drivers we could just use their (long) ownership acquire function and
-have an environment variable to do it hard and fast way.
-If you consider this patch too hackish it can stay in my repo and
-people who really need can be said to use my repo or external module.
-If you consider this tweak possibility reasonable we can merge it
+> Note: when building on OSX, I recommend adding configure option
+> --disable-grub-fstest --disable-grub-emu --disable-mkfont. grub-fstest
+> can be built successfully, but OSX don't allow executing code from
+> stack, running grub-fstest would cause a segment fault.
+sysctl kern.nx=3D0
+> Here are some information on configure parameter:
+>
+> x86 OSX 10.5 (Leopard), Xcode 3.0, gcc 4.0
+> i386-pc:
+> ./configure --with-platform=3Dpc --disable-grub-fstest
+> --disable-grub-emu --disable-mkfont
+>
+> x86_64-efi:
+> ./configure --with-platform=3Defi =A0--target=3Dx86_64 --disable-grub-fst=
+est
+> --disable-grub-emu --disable-mkfont
+>
+> powerpc-ieee1275:
+> ./configure --with-platform=3Dieee1275 =A0--target=3Dpowerpc
+> TARGET_CC=3Dpowerpc-apple-darwin9-gcc-4.0.1 --disable-grub-fstest
+> --disable-grub-emu --disable-mkfont
+>
+> powerpc OSX 10.4 (Tiger), Xcode 2.5, gcc 4.0
+> i386-pc:
+> ./configure --with-platform=3Dpc --target=3Di386
+> TARGET_CC=3Di686-apple-darwin8-gcc-4.0.1 --disable-grub-fstest
+> --disable-grub-emu --disable-mkfont
+>
+> x86_64-efi:
+> ./configure --with-platform=3Defi =A0--target=3Dx86_64
+> TARGET_CC=3Di686-apple-darwin8-gcc-4.0.1 --disable-grub-fstest
+> --disable-grub-emu --disable-mkfont
+>
+> powerpc-ieee1275:
+> ./configure --with-platform=3Dieee1275 --disable-grub-fstest
+> --disable-grub-emu --disable-mkfont
+>
+> BTW, the default bison installed on OSX tiger would cause compile
+> error, install bison from macport and it would be ok.
+>
 > --
-> Robert Millan
+> Bean
 >
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
+> gitgrub home: http://github.com/grub/grub/
+> my fork page: http://github.com/bean123/grub/
 >
 >
 > _______________________________________________
