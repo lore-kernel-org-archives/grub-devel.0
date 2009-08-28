@@ -1,50 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mh24N-0001Gi-5U
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 10:04:47 -0400
+	id 1Mh3EP-0001Ye-K7
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 11:19:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mh24L-0001G6-MQ
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 10:04:45 -0400
+	id 1Mh3EO-0001Xz-97
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 11:19:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mh24H-0001EH-Hl
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 10:04:45 -0400
-Received: from [199.232.76.173] (port=38079 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh24H-0001EB-7w
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 10:04:41 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:49304)
+	id 1Mh3EJ-0001Tu-L0
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 11:19:11 -0400
+Received: from [199.232.76.173] (port=52814 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh3EJ-0001Tg-Du
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 11:19:07 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:65376)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mh24G-0002hB-ND
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 10:04:40 -0400
-Received: by fxm26 with SMTP id 26so1930745fxm.42
-	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 07:04:39 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Mh3EJ-0002kV-1O
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 11:19:07 -0400
+Received: by bwz22 with SMTP id 22so1966506bwz.42
+	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 08:19:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=8J8imSaDuId3u4Efj7xvwxwyX3SSyrkSITmPNaR+QtU=;
-	b=RnV2u64WXTjZOJPqIlQ5jBkZ9VsxRbwhMoScKSsZZYOlG3QpNQdC/gVGKbkhcSmriy
-	39eB3El589b22BXZuPLiPuBHGB7zEW+GC60WICRzXDfMCKx8LYxaDgHj3ddvbeMHqec6
-	ZbW+I5kCmLqaGU4XMhlCxT8aOdqsD6XLyk9+E=
+	bh=Vla+tCUwL0h7U+pXYl6Z0zjBE9RxT24GVysjh50HKXE=;
+	b=WSMDkl+ebFMlt0T7yriod8h2DdKWYkdnkwRxYXoFWLm9MnRX2u7r3b+u7ab3Iv2/Jf
+	U7ajjBVI9urTwOHgieVwwXVUszvZc9AG9TvB2oHR1sSnWmCL9bp5N1z20Uj2AhQtLcgI
+	uvKqghs4OoIHcHxtCz9CHO8dQLw0cGzk5vOnU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=CiFomYBZgzWtmoBVL40wF58L/e2SZ2xlSn8xzwdBundF7HoCK2UrZbS8LgwYPLT8eS
-	nCFMMCHQVCc5WCL+GnOW9uPFybNVjTQ46Tq0M4S5WMKHhM+YpXbTpznYmcWc+rJEeilL
-	5j8IZr1gbjCJufK/ThvbRZmFwyMCue26J0NDc=
+	b=VG7HlP/7ij84Zj4FR4DQFG2sSRJz8jb6O2LPeX9XFUQPSk7b2kzKO8qKWYq0k+eXCV
+	Q9TuoFzfHQw7dT26mBY5gIIitFK5eOmbafYpriOYIPR/wShGnU/aJs+ZJ90XPH/3Orox
+	RCTtpUEV26sblVYHGhop9+Bvk4lQjxHYDRY34=
 MIME-Version: 1.0
-Received: by 10.204.153.13 with SMTP id i13mr941540bkw.161.1251468279180; Fri, 
-	28 Aug 2009 07:04:39 -0700 (PDT)
-In-Reply-To: <20090828124803.GC15030@thorin>
-References: <20090825211317.GA23440@thorin>
-	<793523500908262120t65a88100y25f6c5e75a4979e0@mail.gmail.com>
-	<20090828124803.GC15030@thorin>
-Date: Fri, 28 Aug 2009 16:04:39 +0200
-Message-ID: <d7ead6de0908280704k4054354emb195f192ecaaa3c5@mail.gmail.com>
+Received: by 10.204.160.70 with SMTP id m6mr998481bkx.212.1251472745665; Fri, 
+	28 Aug 2009 08:19:05 -0700 (PDT)
+In-Reply-To: <20090621110527.GA27710@thorin>
+References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
+	<48f46e890906182308i67d33260w7e5c6ea71ab3c44c@mail.gmail.com>
+	<d7ead6de0906190453y7e5754cdm32f1931495afc56a@mail.gmail.com>
+	<20090621110527.GA27710@thorin>
+Date: Fri, 28 Aug 2009 17:19:05 +0200
+Message-ID: <d7ead6de0908280819j60d985c2l99d723e12689b296@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Remove framework for external modules
+Subject: Re: [PATCH] bless command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,20 +58,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2009 14:04:46 -0000
+X-List-Received-Date: Fri, 28 Aug 2009 15:19:12 -0000
 
->> (footnote) We are applying GPL license to these modules, but they'll
->> never end up in the grub tree. Our requirements are too weird. You
->> won't want to merge this code, believe me.
+On Sun, Jun 21, 2009 at 1:05 PM, Robert Millan<rmh@aybabtu.com> wrote:
+> On Fri, Jun 19, 2009 at 01:53:18PM +0200, Vladimir 'phcoder' Serbinenko w=
+rote:
+>> On Fri, Jun 19, 2009 at 8:08 AM, Peter Cros <pxwpxw8@gmail.com> wrote:
+>>
+>> > Hi again,
+>> >
+>> > Could the hfspbless patch be updated and hopefully committted to provi=
+de
+>> > the hfspbless module as standard in grub2.
+>> >
+>> =A0Attached to this e-mail and on my personal git repository in branch b=
+less
+>> the rediff. I was thinking of adding ppc mac support but haven't done it=
+ yet
+>> I think we can incorporate apple intel support without the ppc counterpa=
+rt
+>> yet. Does anyone object?
 >
-> I understand. =A0Good luck with it!
-This case is exactly something external module build want to prevent.
-If it wasn't available people wanting weird thing would be likely to
-end up with a badly maintained unsynced own fork. In turn this fork is
-likely to cause repeat of old bug reports on savannah. (I know posting
-fork bugs to savannah isn't appropriate but we have inapropriate bug
-reports even now (e.g. bugs in debian build system))
+> Hi!
 >
+> Please observe the usual hierrachy, i.e. ieee1275-specific stuff in a iee=
+e1275/
+> directory, same for powerpc-specific stuff, etc.
+>
+Actually it's not so platform-specific. It's just a value which stored
+in fs in a bit different places and not something to do with the
+platform itself
 > --
 > Robert Millan
 >
