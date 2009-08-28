@@ -1,37 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mh5iq-0004r2-FJ
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 13:58:48 -0400
+	id 1Mh5xd-0001Tz-Q9
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 14:14:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mh5io-0004pN-MV
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 13:58:46 -0400
+	id 1Mh5xa-0001TV-1t
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 14:14:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mh5ik-0004ji-OW
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 13:58:46 -0400
-Received: from [199.232.76.173] (port=33664 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh5ik-0004jF-H5
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 13:58:42 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:54142)
+	id 1Mh5xV-0001Sk-Ad
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 14:14:01 -0400
+Received: from [199.232.76.173] (port=52659 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh5xU-0001Sh-V9
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 14:13:56 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:37390)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Mh5ij-0006nV-Q1
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 13:58:42 -0400
-Received: from [85.180.33.51] (e180033051.adsl.alicedsl.de [85.180.33.51])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1Mh5ih3r0L-000CqL; Fri, 28 Aug 2009 19:58:40 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1Mh5xU-0000wa-F4
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 14:13:56 -0400
+Received: by fxm26 with SMTP id 26so2092353fxm.42
+	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 11:13:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=V/beW5mHDRZWHHQNsLK/hLgiSQ4wYc7IPWnYv9AcmBA=;
+	b=ty47GIHy0GrENoOLoKEbCJg3ViED/0gOzh26bfRqed1Obc9gjLIhGK//BejSz/mWeN
+	WsXcM2ll/VPiu04gKjQMEeAT2PCmHMz930f1vzOh3KJKazrQIlb/ZTrVSmx0RY/SXmHb
+	Z2jtHJSyO0kE7Gi6cPnkybOW2KJmRgFTZO2fU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=gUX//xklz0wJkvqNCNjeYzj4RldwKVQPKIyUMSx1N3f2hGP1wYrxDt5OJojJbZWCBp
+	p1fK3iO3aVjg23bqB/Vl8hk3kMhilEW/PN2PDwJ36aZ8YOc404A7NuiMATtunOyW+7bJ
+	CmgqJl0eRHkwhVeGtB3lu1nvflqtJc5S8yDRA=
+MIME-Version: 1.0
+Received: by 10.204.26.134 with SMTP id e6mr1199638bkc.87.1251483235268; Fri, 
+	28 Aug 2009 11:13:55 -0700 (PDT)
+Date: Fri, 28 Aug 2009 20:13:54 +0200
+Message-ID: <d7ead6de0908281113o5bc61c56w7d726d60fdc209ab@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090828162828.GB14976@thorin>
-References: <1251463992.2547.24.camel@fz.local> <20090828162828.GB14976@thorin>
-Content-Type: multipart/mixed; boundary="=-ZjypZ8xUfAmV9VxfpjlF"
-Date: Fri, 28 Aug 2009 19:58:39 +0200
-Message-Id: <1251482319.2547.48.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-X-Provags-ID: V01U2FsdGVkX18iUkEK+SJ4fQERuMYVlov9H5NB81mNc1eGPRk
-	HVI5gTHHdHtJmnuXDE/8AICbJQRK/1m3u7znZZMG7eZq6w8oyl
-	mxTuFcMynWpLYq6tOVuTicLFcZE3VjZ
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATH] grub-mkrelpath
+Content-Type: multipart/mixed; boundary=00032555b50aae52af047237a5d1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Move grub_usb_get_string out of usb.mod
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,366 +50,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2009 17:58:47 -0000
+X-List-Received-Date: Fri, 28 Aug 2009 18:14:02 -0000
 
+--00032555b50aae52af047237a5d1
+Content-Type: text/plain; charset=ISO-8859-1
 
---=-ZjypZ8xUfAmV9VxfpjlF
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Freitag, den 28.08.2009, 18:28 +0200 schrieb Robert Millan:
-> On Fri, Aug 28, 2009 at 02:53:12PM +0200, Felix Zielcke wrote:
-> > +      if (stat (buf, &st) < 0)
-> > +	grub_util_error ("can not stat %s", buf);
-> 
-> We should give a reason.  E.g:
-> 
->   grub_util_error ("can not stat %s: %s", p, strerror (errno));
-
-Ok done.
-
-> Also, I believe some of the comments in the old shell function
-> (e.g. the one about trailing slash) would still make sense in the
-> new one.
-
-I added now a few comments.
-Good catch with the trailing slashes. If realpath isn't used, it did
-output ones. Fixed now.
-
-> If you can fix these two things, it looks ok for commit.  Thanks.
-
-You're welcome.
-I also fixed now the handling of relative paths, that was broken.
-Oh and I changed some `x = xmalloc () ; strcpy (x,y)' to strdup.
-I think that's easier to read.
-
-Would be nice if you could have another quick lock, especially if the
-comments are now okay.
-Nice that you didn't had a problem with my 4 char pointers. I don't like
-that much but I haven't a better idea for them.
+usb.mod may be size-critical (if booting from usb) but usbtest.mod
+isn't. grub_usb_get_string is in usb.mod but used only in usbtest.mod.
+Furthermore it's the only potentially size-critical function except
+filesystems which uses grub_utf16_to_utf8. Making it non-size critical
+would allow to inline it and save few bytes. Here is a patch to fix
+situation
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Regards
+Vladimir 'phcoder' Serbinenko
 
---=-ZjypZ8xUfAmV9VxfpjlF
-Content-Disposition: attachment; filename="grub-mkrelpath.diff.2"
-Content-Type: text/plain; name="grub-mkrelpath.diff.2"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
-2009-08-28  Felix Zielcke  <fzielcke@z-51.de>
+--00032555b50aae52af047237a5d1
+Content-Type: text/plain; charset=US-ASCII; name="usb.diff"
+Content-Disposition: attachment; filename="usb.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fyx8shu60
 
-	* conf/common.rmk (bin_UTILITIES): Add grub-mkrelpath.
-	(grub_mkrelpath_SOURCES): New variable.
-	* configure.ac (AC_CHECK_FUNCS): Add realpath.
-	* util/grub-mkconfig_lib.in (make_system_path_relative_to_its_root):
-	Use grub-mkrelpath.
-	* util/grub-mkrelpath.c: New file.
-
-diff --git a/conf/common.rmk b/conf/common.rmk
-index 6d76746..9a2dc4c 100644
---- a/conf/common.rmk
-+++ b/conf/common.rmk
-@@ -55,6 +55,10 @@ grub_mkfont_CFLAGS = $(freetype_cflags)
- grub_mkfont_LDFLAGS = $(freetype_libs)
- endif
- 
-+# For grub-mkrelpath.
-+bin_UTILITIES += grub-mkrelpath
-+grub_mkrelpath_SOURCES = util/grub-mkrelpath.c util/misc.c
-+
- # For the parser.
- grub_script.tab.c grub_script.tab.h: script/sh/parser.y
- 	$(YACC) -d -p grub_script_yy -b grub_script $(srcdir)/script/sh/parser.y
-diff --git a/configure.ac b/configure.ac
-index 549b35c..ee5ebb1 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -172,7 +172,7 @@ if test x$grub_cv_apple_cc = xyes ; then
- fi
- 
- # Check for functions.
--AC_CHECK_FUNCS(posix_memalign memalign asprintf)
-+AC_CHECK_FUNCS(posix_memalign memalign asprintf realpath)
- 
- #
- # Check for target programs.
-diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-index 2385b08..c8d2736 100644
---- a/util/grub-mkconfig_lib.in
-+++ b/util/grub-mkconfig_lib.in
-@@ -32,49 +32,7 @@ grub_warn ()
- 
- make_system_path_relative_to_its_root ()
- {
--  path=$1
--  # abort if file doesn't exist
--  if test -e $path ; then : ;else
--    return 1
--  fi
--
--  # canonicalize
--  if path=`readlink -f $path` ; then : ; else
--    return 1
--  fi
--
--  # if not a directory, climb up to the directory containing it
--  if test -d $path ; then
--    dir=$path
--  else
--    dir=`echo $path | sed -e "s,/[^/]*$,,g"`
--  fi
--
--  num=`stat -c %d $dir`
--
--  # this loop sets $dir to the root directory of the filesystem we're inspecting
--  while : ; do
--    parent=`readlink -f $dir/..`
--    if [ "x`stat -c %d $parent`" = "x$num" ] ; then : ; else
--      # $parent is another filesystem; we found it.
--      break
--    fi
--    if [ "x$dir" = "x/" ] ; then
--      # / is our root.
--      break
--    fi
--    dir=$parent
--  done
--
--  # This function never prints trailing slashes (so that its output can be
--  # appended a slash unconditionally).  Each slash in $dir is considered a
--  # preceding slash, and therefore the root directory is an empty string.
--  if [ "$dir" = "/" ] ; then
--    dir=""
--  fi
--
--  # XXX: This fails if $dir contains ','.
--  path=`echo "$path" | sed -e "s,^$dir,,g"` || return 1
-+  path = "`grub-mkrelpath $1`"
- 
-   case "`uname 2>/dev/null`" in
-     CYGWIN*)
-diff --git a/util/grub-mkrelpath.c b/util/grub-mkrelpath.c
-index e69de29..f1ad191 100644
---- a/util/grub-mkrelpath.c
-+++ b/util/grub-mkrelpath.c
-@@ -0,0 +1,214 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <config.h>
-+#include <grub/util/misc.h>
-+#include <errno.h>
-+#include <limits.h>
-+#include <stdlib.h>
-+#include <sys/types.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <stdint.h>
-+#include <string.h>
-+#include <getopt.h>
-+
-+static struct option options[] =
-+  {
-+    {"help", no_argument, 0, 'h'},
-+    {"version", no_argument, 0, 'V'},
-+  };
-+#undef HAVE_REALPATH
-+
-+/* This function never prints trailing slashes (so that its output
-+   can be appended a slash unconditionally).  */
-+char *
-+make_system_path_relative_to_its_root (const char *path)
-+{
-+  struct stat st;
-+  char *p, *buf, *buf2, *buf3;
-+  uintptr_t offset = 0;
-+  dev_t num;
-+  size_t len;
-+
-+#ifdef HAVE_REALPATH
-+  /* canonicalize.  */
-+  p = realpath (path, NULL);
-+
-+  if (p == NULL) 
-+    {
-+      if (errno != EINVAL)
-+	grub_util_error ("failed to get realpath of %s", path);
-+      else
-+	grub_util_error ("realpath not supporting (path, NULL)");
-+    }
-+  len = strlen (p) + 1;
-+  buf = strdup (p);
-+  free (p);
-+#else /* ! HAVE_REALPATH */
-+  grub_util_warn ("grub-mkrelpath might not work on your OS correctly.");
-+  /* make relative path absolute.  */
-+  if (*path != '/')
-+    {
-+      len = 1024;
-+      buf2 = xmalloc (len);
-+      do
-+	{
-+	  buf2 = getcwd (buf2, len);
-+	  if (buf2 == NULL)
-+	    {
-+	      if (errno != ERANGE)
-+		grub_util_error ("can not get current working directory");
-+	      else
-+		len *= 2;
-+	      buf2 = xrealloc (buf2, len);
-+	    }
-+	} while (buf2 == NULL);
-+      buf = xmalloc (strlen (path) + strlen (buf2) + 1);
-+      strcpy (buf, buf2);
-+      strcat (buf, "/");
-+      strcat (buf, path);
-+    }
-+  else
-+      buf = strdup (path);
-+#endif /* ! HAVE_REALPATH */
-+
-+  if (stat (buf, &st) < 0)
-+    grub_util_error ("can not stat %s: %s", buf, strerror (errno));
-+
-+  buf2 = strdup (buf);
-+  num = st.st_dev;
-+
-+  /* This loop sets offset to the number of chars of the root
-+     directory we're inspecting.  */
-+  while (1)
-+    {
-+      p = strrchr (buf, '/');
-+      if (p == NULL)
-+	grub_util_error ("FIXME: no / in buf. (make_system_path_relative_to_its_root)");
-+      if (p != buf)
-+	*p = 0;
-+      else
-+	*++p = 0;
-+
-+      if (stat (buf, &st) < 0)
-+	grub_util_error ("can not stat %s: %s", buf, strerror (errno));
-+
-+      /* buf is another filesystem; we found it.  */
-+      if (st.st_dev != num)
-+	break;
-+
-+      offset = p - buf;
-+      /* offset == 1 means root directory.  */
-+      if (offset == 1)
-+	{
-+	  free (buf);
-+	  len = strlen (buf2);
-+	  while (buf2[len - 1] == '/' && len > 1)
-+	    {
-+	      buf2[len - 1] = '\0';
-+	      len--;
-+	    }
-+	  return buf2;
-+	}
-+    }
-+  free (buf);
-+  buf3 = strdup (buf2 + offset);
-+  free (buf2);
-+
-+  len = strlen (buf3);
-+  while (buf2[len - 1] == '/' && len > 1)
-+    {
-+      buf2[len - 1] = '\0';
-+      len--;
-+    }
-+    
-+  return buf3;
-+}
-+
-+static void
-+usage (int status)
-+{
-+  if (status)
-+    fprintf (stderr, "Try ``grub-mkrelpath --help'' for more information.\n");
-+  else
-+    printf ("\
-+Usage: grub-mkrelpath [OPTIONS] PATH\n\
-+\n\
-+Make a system path relative to it's root.\n\
-+\n\
-+Options:\n\
-+  -h, --help                display this message and exit\n\
-+  -V, --version             print version information and exit\n\
-+\n\
-+Report bugs to <%s>.\n", PACKAGE_BUGREPORT);
-+
-+  exit (status);
-+}
-+
-+int
-+main (int argc, char *argv[])
-+{
-+  char *argument, *relpath;
-+
-+  progname = "grub-mkrelpath";
-+
-+  /* Check for options.  */
-+  while (1)
-+    {
-+      int c = getopt_long (argc, argv, "hV", options, 0);
-+
-+      if (c == -1)
-+	break;
-+      else
-+	switch (c)
-+	  {
-+	  case 'h':
-+	    usage (0);
-+	    break;
-+
-+	  case 'V':
-+	    printf ("%s (%s) %s\n", progname, PACKAGE_NAME, PACKAGE_VERSION);
-+	    return 0;
-+
-+	  default:
-+	    usage (1);
-+	    break;
-+	  }
-+    }
-+
-+  if (optind >= argc)
-+    {
-+      fprintf (stderr, "No path is specified.\n");
-+      usage (1);
-+    }
-+
-+  if (optind + 1 != argc)
-+    {
-+      fprintf (stderr, "Unknown extra argument `%s'.\n", argv[optind + 1]);
-+      usage (1);
-+    }
-+
-+  argument = argv[optind];
-+
-+  relpath = make_system_path_relative_to_its_root (argument);
-+  printf ("%s\n",relpath);
-+  free (relpath);
-+
-+  return 0;
-+}
-
---=-ZjypZ8xUfAmV9VxfpjlF--
-
+ZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCBiNjU3ODg1Li4zZThkMjUz
+IDEwMDY0NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDUgKzEsMTIgQEAK
+IDIwMDktMDgtMjggIFZsYWRpbWlyIFNlcmJpbmVua28gIDxwaGNvZGVyQGdtYWlsLmNvbT4KIAor
+CSogYnVzL3VzYi91c2IuYyAoZ3J1Yl91c2JfZ2V0X3N0cmluZyk6IE1vdmUgZnJvbSBoZXJlIC4u
+LgorCSogY29tbWFuZHMvdXNidGVzdC5jIChncnViX3VzYl9nZXRfc3RyaW5nKTogLi4uIG1vdmUg
+aGVyZS4KKwkodXNiX3ByaW50X3N0cik6IEZpeCBlcnJvciBoYW5kbGluZy4KKwkqIGluY2x1ZGUv
+Z3J1Yi91c2IuaCAoZ3J1Yl91c2JfZ2V0X3N0cmluZyk6IFJlbW92ZS4KKworMjAwOS0wOC0yOCAg
+VmxhZGltaXIgU2VyYmluZW5rbyAgPHBoY29kZXJAZ21haWwuY29tPgorCiAJKiBrZXJuL2ZpbGUu
+YyAoZ3J1Yl9maWxlX3JlYWQpOiBDaGVjayBvZmZzZXQuCiAJKiBmcy9oZnMuYyAoZ3J1Yl9oZnNf
+cmVhZF9maWxlKTogUmVtb3ZlIHVubmVjZXNzYXJ5IG9mZnNldCBjaGVjay4KIAkqIGZzL2pmcy5j
+IChncnViX2pmc19yZWFkX2ZpbGUpOiBMaWtld2lzZS4KZGlmZiAtLWdpdCBhL2J1cy91c2IvdXNi
+LmMgYi9idXMvdXNiL3VzYi5jCmluZGV4IDMxMGI4Y2MuLjgyODkxODUgMTAwNjQ0Ci0tLSBhL2J1
+cy91c2IvdXNiLmMKKysrIGIvYnVzL3VzYi91c2IuYwpAQCAtMTU2LDQyICsxNTYsNiBAQCBncnVi
+X3VzYl9nZXRfZW5kcGRlc2NyaXB0b3IgKGdydWJfdXNiX2RldmljZV90IHVzYmRldiwgaW50IGFk
+ZHIpCiB9CiAKIGdydWJfdXNiX2Vycl90Ci1ncnViX3VzYl9nZXRfc3RyaW5nIChncnViX3VzYl9k
+ZXZpY2VfdCBkZXYsIGdydWJfdWludDhfdCBpbmRleCwgaW50IGxhbmdpZCwKLQkJICAgICBjaGFy
+ICoqc3RyaW5nKQotewotICBzdHJ1Y3QgZ3J1Yl91c2JfZGVzY19zdHIgZGVzY3N0cjsKLSAgc3Ry
+dWN0IGdydWJfdXNiX2Rlc2Nfc3RyICpkZXNjc3RycDsKLSAgZ3J1Yl91c2JfZXJyX3QgZXJyOwot
+Ci0gIC8qIE9ubHkgZ2V0IHRoZSBsZW5ndGguICAqLwotICBlcnIgPSBncnViX3VzYl9jb250cm9s
+X21zZyAoZGV2LCAxIDw8IDcsCi0JCQkgICAgICAweDA2LCAoMyA8PCA4KSB8IGluZGV4LAotCQkJ
+ICAgICAgbGFuZ2lkLCAxLCAoY2hhciAqKSAmZGVzY3N0cik7Ci0gIGlmIChlcnIpCi0gICAgcmV0
+dXJuIGVycjsKLQotICBkZXNjc3RycCA9IGdydWJfbWFsbG9jIChkZXNjc3RyLmxlbmd0aCk7Ci0g
+IGlmICghIGRlc2NzdHJwKQotICAgIHJldHVybiBHUlVCX1VTQl9FUlJfSU5URVJOQUw7Ci0gIGVy
+ciA9IGdydWJfdXNiX2NvbnRyb2xfbXNnIChkZXYsIDEgPDwgNywKLQkJCSAgICAgIDB4MDYsICgz
+IDw8IDgpIHwgaW5kZXgsCi0JCQkgICAgICBsYW5naWQsIGRlc2NzdHIubGVuZ3RoLCAoY2hhciAq
+KSBkZXNjc3RycCk7Ci0KLSAgKnN0cmluZyA9IGdydWJfbWFsbG9jIChkZXNjc3RyLmxlbmd0aCAv
+IDIpOwotICBpZiAoISAqc3RyaW5nKQotICAgIHsKLSAgICAgIGdydWJfZnJlZSAoZGVzY3N0cnAp
+OwotICAgICAgcmV0dXJuIEdSVUJfVVNCX0VSUl9JTlRFUk5BTDsKLSAgICB9Ci0KLSAgZ3J1Yl91
+dGYxNl90b191dGY4ICgoZ3J1Yl91aW50OF90ICopICpzdHJpbmcsIGRlc2NzdHJwLT5zdHIsIGRl
+c2NzdHJwLT5sZW5ndGggLyAyIC0gMSk7Ci0gICgqc3RyaW5nKVtkZXNjc3RyLmxlbmd0aCAvIDIg
+LSAxXSA9ICdcMCc7Ci0gIGdydWJfZnJlZSAoZGVzY3N0cnApOwotCi0gIHJldHVybiBHUlVCX1VT
+Ql9FUlJfTk9ORTsKLX0KLQotZ3J1Yl91c2JfZXJyX3QKIGdydWJfdXNiX2RldmljZV9pbml0aWFs
+aXplIChncnViX3VzYl9kZXZpY2VfdCBkZXYpCiB7CiAgIHN0cnVjdCBncnViX3VzYl9kZXNjX2Rl
+dmljZSAqZGVzY2RldjsKZGlmZiAtLWdpdCBhL2NvbW1hbmRzL3VzYnRlc3QuYyBiL2NvbW1hbmRz
+L3VzYnRlc3QuYwppbmRleCAwMThjMWEyLi4xYzQ5ZDgxIDEwMDY0NAotLS0gYS9jb21tYW5kcy91
+c2J0ZXN0LmMKKysrIGIvY29tbWFuZHMvdXNidGVzdC5jCkBAIC01OSwxOCArNTksNjAgQEAgc3Rh
+dGljIGNvbnN0IGNoYXIgKnVzYl9kZXZzcGVlZFtdID0KICAgICAiSGlnaCIKICAgfTsKIAorc3Rh
+dGljIGdydWJfdXNiX2Vycl90CitncnViX3VzYl9nZXRfc3RyaW5nIChncnViX3VzYl9kZXZpY2Vf
+dCBkZXYsIGdydWJfdWludDhfdCBpbmRleCwgaW50IGxhbmdpZCwKKwkJICAgICBjaGFyICoqc3Ry
+aW5nKQoreworICBzdHJ1Y3QgZ3J1Yl91c2JfZGVzY19zdHIgZGVzY3N0cjsKKyAgc3RydWN0IGdy
+dWJfdXNiX2Rlc2Nfc3RyICpkZXNjc3RycDsKKyAgZ3J1Yl91c2JfZXJyX3QgZXJyOworCisgIC8q
+IE9ubHkgZ2V0IHRoZSBsZW5ndGguICAqLworICBlcnIgPSBncnViX3VzYl9jb250cm9sX21zZyAo
+ZGV2LCAxIDw8IDcsCisJCQkgICAgICAweDA2LCAoMyA8PCA4KSB8IGluZGV4LAorCQkJICAgICAg
+bGFuZ2lkLCAxLCAoY2hhciAqKSAmZGVzY3N0cik7CisgIGlmIChlcnIpCisgICAgcmV0dXJuIGVy
+cjsKKworICBkZXNjc3RycCA9IGdydWJfbWFsbG9jIChkZXNjc3RyLmxlbmd0aCk7CisgIGlmICgh
+IGRlc2NzdHJwKQorICAgIHJldHVybiBHUlVCX1VTQl9FUlJfSU5URVJOQUw7CisgIGVyciA9IGdy
+dWJfdXNiX2NvbnRyb2xfbXNnIChkZXYsIDEgPDwgNywKKwkJCSAgICAgIDB4MDYsICgzIDw8IDgp
+IHwgaW5kZXgsCisJCQkgICAgICBsYW5naWQsIGRlc2NzdHIubGVuZ3RoLCAoY2hhciAqKSBkZXNj
+c3RycCk7CisKKyAgKnN0cmluZyA9IGdydWJfbWFsbG9jIChkZXNjc3RyLmxlbmd0aCAvIDIpOwor
+ICBpZiAoISAqc3RyaW5nKQorICAgIHsKKyAgICAgIGdydWJfZnJlZSAoZGVzY3N0cnApOworICAg
+ICAgcmV0dXJuIEdSVUJfVVNCX0VSUl9JTlRFUk5BTDsKKyAgICB9CisKKyAgZ3J1Yl91dGYxNl90
+b191dGY4ICgoZ3J1Yl91aW50OF90ICopICpzdHJpbmcsIGRlc2NzdHJwLT5zdHIsIGRlc2NzdHJw
+LT5sZW5ndGggLyAyIC0gMSk7CisgICgqc3RyaW5nKVtkZXNjc3RyLmxlbmd0aCAvIDIgLSAxXSA9
+ICdcMCc7CisgIGdydWJfZnJlZSAoZGVzY3N0cnApOworCisgIHJldHVybiBHUlVCX1VTQl9FUlJf
+Tk9ORTsKK30KKwogc3RhdGljIHZvaWQKIHVzYl9wcmludF9zdHIgKGNvbnN0IGNoYXIgKmRlc2Ny
+aXB0aW9uLCBncnViX3VzYl9kZXZpY2VfdCBkZXYsIGludCBpZHgpCiB7CiAgIGNoYXIgKm5hbWU7
+CisgIGdydWJfdXNiX2Vycl90IGVycjsKICAgLyogWFhYOiBMQU5HSUQgICovCiAKICAgaWYgKCEg
+aWR4KQogICAgIHJldHVybjsKIAotICBncnViX3VzYl9nZXRfc3RyaW5nIChkZXYsIGlkeCwgMHgw
+NDA5LCAmbmFtZSk7Ci0gIGdydWJfcHJpbnRmICgiJXM6IGAlcydcbiIsIGRlc2NyaXB0aW9uLCBu
+YW1lKTsKLSAgZ3J1Yl9mcmVlIChuYW1lKTsKKyAgZXJyID0gZ3J1Yl91c2JfZ2V0X3N0cmluZyAo
+ZGV2LCBpZHgsIDB4MDQwOSwgJm5hbWUpOworICBpZiAoZXJyKQorICAgIGdydWJfcHJpbnRmICgi
+RXJyb3IgJWQgcmV0cmlldmluZyAlc1xuIiwgZXJyLCBkZXNjcmlwdGlvbik7CisgIGVsc2UKKyAg
+ICB7CisgICAgICBncnViX3ByaW50ZiAoIiVzOiBgJXMnXG4iLCBkZXNjcmlwdGlvbiwgbmFtZSk7
+CisgICAgICBncnViX2ZyZWUgKG5hbWUpOworICAgIH0KIH0KIAogc3RhdGljIGludApkaWZmIC0t
+Z2l0IGEvaW5jbHVkZS9ncnViL3VzYi5oIGIvaW5jbHVkZS9ncnViL3VzYi5oCmluZGV4IDhkZDNi
+NmUuLmRjOTBlNzggMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi91c2IuaAorKysgYi9pbmNsdWRl
+L2dydWIvdXNiLmgKQEAgLTY0LDkgKzY0LDYgQEAgZ3J1Yl91c2JfZXJyX3QgZ3J1Yl91c2JfY2xl
+YXJfaGFsdCAoZ3J1Yl91c2JfZGV2aWNlX3QgZGV2LCBpbnQgZW5kcG9pbnQpOwogZ3J1Yl91c2Jf
+ZXJyX3QgZ3J1Yl91c2Jfc2V0X2NvbmZpZ3VyYXRpb24gKGdydWJfdXNiX2RldmljZV90IGRldiwK
+IAkJCQkJICAgaW50IGNvbmZpZ3VyYXRpb24pOwogCi1ncnViX3VzYl9lcnJfdCBncnViX3VzYl9n
+ZXRfc3RyaW5nIChncnViX3VzYl9kZXZpY2VfdCBkZXYsIGdydWJfdWludDhfdCBpbmRleCwKLQkJ
+CQkgICAgaW50IGxhbmdpZCwgY2hhciAqKnN0cmluZyk7Ci0KIHZvaWQgZ3J1Yl91c2JfY29udHJv
+bGxlcl9kZXZfcmVnaXN0ZXIgKGdydWJfdXNiX2NvbnRyb2xsZXJfZGV2X3QgdXNiKTsKIAogdm9p
+ZCBncnViX3VzYl9jb250cm9sbGVyX2Rldl91bnJlZ2lzdGVyIChncnViX3VzYl9jb250cm9sbGVy
+X2Rldl90IHVzYik7Cg==
+--00032555b50aae52af047237a5d1--
 
 
