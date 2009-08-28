@@ -1,53 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mh163-0003Wk-Jb
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 09:02:27 -0400
+	id 1Mh1O5-0007O4-0D
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 09:21:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mh160-0003UZ-Ho
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:02:24 -0400
+	id 1Mh1O2-0007Im-20
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:21:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mh15v-0003TV-M6
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:02:24 -0400
-Received: from [199.232.76.173] (port=34462 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh15u-0003T7-07
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:02:18 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:51317)
+	id 1Mh1Nx-0007Cw-Ad
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:21:01 -0400
+Received: from [199.232.76.173] (port=36202 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mh1Nw-0007Cm-9P
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:20:56 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:45111)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mh15t-0001U8-Ed
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:02:17 -0400
-Received: by bwz22 with SMTP id 22so1872075bwz.42
-	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 06:02:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=MOMIqSLKFmKqwI7cbrE0dMEbnfNWsaPX+k3RcEAmJnE=;
-	b=ASDmnIOsqRgjHWd6q/XOLeN2yOiBQ9jxRxMqu0XW0MQBPFmJYVJdDexW7zDIjFRmCJ
-	8WppABkKkARHNvH/UB54wOrVsv1vUXsEXeS902MwxdE2i0CXp42OzyCEVrorQ/aryAKR
-	WPs/Xhu5E8CGvNMCfQ6QjSGu5SlQZhSwbh/do=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=xDGvDOrF0eLnjdVkcJJwKKwJMxpuo4jAKvoEu4S6k1gjSbKME/uVb2OTRAzsDRtpCs
-	Gfzrd7c+XYO35/iUsrErDGWFsod6SisZBn8b9/eEwWKUja+rDauKdbC1wpTmc8+oAlcc
-	CuK5PAscUe7UGCj0bLTF/bb2dVApAtPflzP6Q=
-MIME-Version: 1.0
-Received: by 10.204.34.200 with SMTP id m8mr913316bkd.73.1251464536418; Fri, 
-	28 Aug 2009 06:02:16 -0700 (PDT)
-In-Reply-To: <20090823230925.GB26096@thorin>
-References: <d7ead6de0908141353j1f8b394axd9c7c14b9272977c@mail.gmail.com>
-	<1250287249.8137.65.camel@mj>
-	<d7ead6de0908190305o39906fbo3ac31665d050ca75@mail.gmail.com>
-	<1250806584.2668.61.camel@mj> <20090823104031.GF4130@thorin>
-	<d7ead6de0908230404r15fdd3d6tdf05336b161def9e@mail.gmail.com>
-	<20090823230925.GB26096@thorin>
-Date: Fri, 28 Aug 2009 15:02:16 +0200
-Message-ID: <d7ead6de0908280602r6e2a49d7k9fe157259bf57523@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mh1Nv-0001Ug-Ki
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 09:20:56 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Mh1Nt-0000MC-F8
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 13:20:53 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Mh1Nr-0000HN-00; Fri, 28 Aug 2009 14:20:51 +0100
+Date: Fri, 28 Aug 2009 14:20:50 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Split big and little endian BeFS and AtheFS
+Message-ID: <20090828132047.GF13423@riva.ucam.org>
+References: <d7ead6de0908231546t75088e82v7d15df0feabf8705@mail.gmail.com>
+	<20090824092406.GE11691@riva.ucam.org>
+	<20090824122352.GB18956@thorin>
+	<20090824220419.GA31998@riva.ucam.org>
+	<20090824224120.GC25093@thorin>
+	<20090824230217.GM11691@riva.ucam.org>
+	<20090826153356.GA6830@riva.ucam.org>
+	<20090826183900.GA21030@thorin>
+	<20090826202606.GR11691@riva.ucam.org>
+	<20090828124415.GB15030@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090828124415.GB15030@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Detect key modifier status in 'sleep --interruptible'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,52 +55,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2009 13:02:25 -0000
+X-List-Received-Date: Fri, 28 Aug 2009 13:21:02 -0000
 
-Comitted
+On Fri, Aug 28, 2009 at 02:44:15PM +0200, Robert Millan wrote:
+> On Wed, Aug 26, 2009 at 09:26:06PM +0100, Colin Watson wrote:
+> > If GRUB_HIDDEN_TIMEOUT is set to a non-zero value, I would use sleep
+> > rather than keystatus, I think. (At least, if I decided I wanted to
+> > support that configuration; I'm not quite sure yet.) In that case I'd
+> > want the sleep to be interruptible by pressing Shift for consistency
+> > with the zero-delay case.
+> > 
+> > However, since this is essentially an artifact of our configuration and
+> > doesn't introduce any new configuration file words, I could keep this
+> > part as an Ubuntu-specific patch with relatively little trouble.
+> 
+> Please do for now.  I'd rather not rush when discussing this part.
 
-On Mon, Aug 24, 2009 at 1:09 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Sun, Aug 23, 2009 at 01:04:30PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> On Sun, Aug 23, 2009 at 12:40 PM, Robert Millan<rmh@aybabtu.com> wrote:
->> > On Thu, Aug 20, 2009 at 06:16:24PM -0400, Pavel Roskin wrote:
->> >> I don't think we should rename "byte_order" to "unused". =A0Just beca=
-use
->> >> we doesn't use it now to determine the endianess,
->> >
->> > Shouldn't we be checking for it? =A0(and error out if mismatch).
->> This field is unstraightforward to use. We already have the same
->> information from the magic (which is stored in native-endian). I feel
->> like checking additional field will just lead to rejected FS
->> especially if I don't get this field right. In other words I prefer to
->> keep complexity to minimum especially in parts of code not used
->> extensively.
->
-> As long as you're confident that we're discarding invalid FS reliably, no
-> problem with it.
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Consider it done.
 
+> > OK, and doing so helped me notice that I'd left a Get_Idle request in
+> > there by mistake from debugging. Updated patch follows. There are a few
+> > changes unrelated to the main body of the patch as a result; do you want
+> > these split out?
+> 
+> No need, this looks good.  Please commit.
 
+Committed, thanks.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
