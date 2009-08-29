@@ -1,43 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhBI6-00047J-VW
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 19:55:35 -0400
+	id 1MhBwH-0003IP-Io
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 20:37:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhBI5-000461-KD
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 19:55:33 -0400
+	id 1MhBwG-0003II-0i
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:37:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhBI1-00041K-Ma
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 19:55:33 -0400
-Received: from [199.232.76.173] (port=38276 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhBI1-00040o-Fr
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 19:55:29 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:37118 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MhBI0-0005iO-L5
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 19:55:28 -0400
-Received: from [192.168.10.10] (helo=localhost)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MhBHm-0004Ha-Ul
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 01:55:15 +0200
-Received: from rmh by localhost with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MhBHm-0004f0-DV
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 01:55:14 +0200
-Date: Sat, 29 Aug 2009 01:55:14 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MhBwA-0003I6-HD
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:37:02 -0400
+Received: from [199.232.76.173] (port=51792 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhBwA-0003I3-Bs
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:36:58 -0400
+Received: from sca-es-mail-1.sun.com ([192.18.43.132]:56539)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MhBw9-0003nH-UQ
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:36:58 -0400
+Received: from fe-sfbay-10.sun.com ([192.18.43.129])
+	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n7T0ah3g027621
+	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 17:36:55 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KP400M0047S5E00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
+	28 Aug 2009 17:36:43 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KP400FXU4D77020@fe-sfbay-10.sun.com> for
+	grub-devel@gnu.org; Fri, 28 Aug 2009 17:36:43 -0700 (PDT)
+Date: Fri, 28 Aug 2009 17:34:37 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <d7ead6de0908281406t329eb679va5f1c3d17fd2169@mail.gmail.com>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090828235514.GA17856@thorin>
-References: <1251463992.2547.24.camel@fz.local> <20090828162828.GB14976@thorin>
-	<1251482319.2547.48.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1251482319.2547.48.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATH] grub-mkrelpath
+Message-id: <alpine.GSO.2.00.0908281733520.399388@oretfbsg.Jrfg.Fha.PBZ>
+References: <ca0f59980908210347hb4fd026h8d9e3cd209809384@mail.gmail.com>
+	<ca0f59980908220208s355dc19jfc082908b30a4586@mail.gmail.com>
+	<ca0f59980908230049m57c97dc0ved8decae9efb02d2@mail.gmail.com>
+	<ca0f59980908281219v4efb3080m33cc249773540594@mail.gmail.com>
+	<d7ead6de0908281406t329eb679va5f1c3d17fd2169@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: zfsinfo branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,53 +59,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2009 23:55:34 -0000
+X-List-Received-Date: Sat, 29 Aug 2009 00:37:04 -0000
 
-On Fri, Aug 28, 2009 at 07:58:39PM +0200, Felix Zielcke wrote:
-> +#else /* ! HAVE_REALPATH */
-> +  grub_util_warn ("grub-mkrelpath might not work on your OS correctly.");
-> +  /* make relative path absolute.  */
-> +  if (*path != '/')
-> +    {
-> +      len = 1024;
-> +      buf2 = xmalloc (len);
-> +      do
-> +	{
-> +	  buf2 = getcwd (buf2, len);
-> +	  if (buf2 == NULL)
-> +	    {
-> +	      if (errno != ERANGE)
-> +		grub_util_error ("can not get current working directory");
-> +	      else
-> +		len *= 2;
-> +	      buf2 = xrealloc (buf2, len);
-> +	    }
-> +	} while (buf2 == NULL);
-> +      buf = xmalloc (strlen (path) + strlen (buf2) + 1);
-> +      strcpy (buf, buf2);
-> +      strcat (buf, "/");
-> +      strcat (buf, path);
-> +    }
-> +  else
-> +      buf = strdup (path);
-> +#endif /* ! HAVE_REALPATH */
+Hi,
 
-Please can you leave this part out?  realpath() is POSIX, so it should be
-present in all systems we support, and if it isn't, we should be using a
-complete implementation from Gnulib instead, but we don't need to worry
-about this untill/unless someone reports it as a problem.
+   Any chance I could convince you to merge that in with the nested partition 
+and sunpc changes + the current trunk?  It would definitely make it easier for 
+me to merge the changes into my workspace...
 
-> +      p = strrchr (buf, '/');
-> +      if (p == NULL)
-> +	grub_util_error ("FIXME: no / in buf. (make_system_path_relative_to_its_root)");
+  Thanks,
+  --S
 
-Does this ever happen?
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
