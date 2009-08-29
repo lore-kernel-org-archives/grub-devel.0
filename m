@@ -1,52 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhHPu-0002Vf-6j
-	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2009 02:28:02 -0400
+	id 1MhIie-00076k-Vs
+	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhHPr-0002VB-AZ
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 02:27:59 -0400
+	id 1MhIid-00074c-N8
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhHPm-0002Uq-JS
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 02:27:58 -0400
-Received: from [199.232.76.173] (port=51824 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhHPm-0002Un-Be
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 02:27:54 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:37842)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MhHPl-0008AD-Vl
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 02:27:54 -0400
-Received: by bwz22 with SMTP id 22so2340308bwz.42
-	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 23:27:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=7fFGJXCBsqh6jNPQYqBUX4X01GCOB6UFxdfjy3D19PM=;
-	b=SCFxOJDDjUuYVSIYtcYXgVguxjJDIrJ9aRfGTG08Is0vZYJelBiomujcCyCHjt1pVi
-	SIPvlvnjA5/x8itd2BjHdDdrlTKDgebOcMD0CqkoGBB516Q2ML7FmxTWuIxsjZUvL7cN
-	HUk9F553NWwhSlxl2GZ55gdy7TRZF19mWVAGE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=kSZNlHhtX0q+kLysSIjBMykkvX4OHRB1QqevE+D0xGEGG9nE14GKrgqeHcVai5m3bO
-	9D6AE/NfL+4EY6FhRyhAfBzQn7cgDd7GNB9QzTckZv89YSRF/oMByNQ4gZeG+85Mubrc
-	PMNO8CTvw+mwFCKMVXmfGivvTpD2fUCq93Ffo=
-MIME-Version: 1.0
-Received: by 10.204.48.131 with SMTP id r3mr1666931bkf.195.1251527272820; Fri, 
-	28 Aug 2009 23:27:52 -0700 (PDT)
-In-Reply-To: <ca0f59980908282048w768f9224ua805c517d8647152@mail.gmail.com>
-References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
-	<48f46e890904182151t55ad5e29sd7a280c62574ba40@mail.gmail.com>
-	<d7ead6de0904190350k385a507al76d5211fed3db832@mail.gmail.com>
-	<48f46e890904190626l78773fdbp17f4ddd18566cdec@mail.gmail.com>
-	<d7ead6de0904190714n67079392g4b4e7b085d393f8d@mail.gmail.com>
-	<a5d587fb0908281559k56d6d65bsafc1925f2986351c@mail.gmail.com>
-	<ca0f59980908282048w768f9224ua805c517d8647152@mail.gmail.com>
-Date: Sat, 29 Aug 2009 08:27:52 +0200
-Message-ID: <d7ead6de0908282327x46dd0eb9lab8c641aabf843ab@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MhIiY-0006yO-RV
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:27 -0400
+Received: from [199.232.76.173] (port=33331 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhIiY-0006y3-J9
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:22 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:46532)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MhIiX-00021Q-2K
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:21 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MhIiV-0007o2-QR
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:20 -0400
+Received: from [85.180.7.230] (e180007230.adsl.alicedsl.de [85.180.7.230])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MhIiS14Lf-000Bxf; Sat, 29 Aug 2009 09:51:16 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] bless command
+In-Reply-To: <20090828235514.GA17856@thorin>
+References: <1251463992.2547.24.camel@fz.local>
+	<20090828162828.GB14976@thorin> <1251482319.2547.48.camel@fz.local>
+	<20090828235514.GA17856@thorin>
+Content-Type: text/plain
+Date: Sat, 29 Aug 2009 09:51:15 +0200
+Message-Id: <1251532275.2624.2.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.91 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/G2tEeUa1hXxfr4MgYxnouAYcte5npS/9+NLA
+	gmDcsMj7R4SHLvCXjvMj9XD++OaDlQVdChdKjX1FIP/83+nq3n
+	v6SeRsZk48a10caDZsfvEf0hQec2MSF
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATH] grub-mkrelpath
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,59 +53,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Aug 2009 06:27:59 -0000
+X-List-Received-Date: Sat, 29 Aug 2009 07:51:27 -0000
 
->> Wouldn't it be reasonable to bless both the file and the directory?
->
-> Hi,
->
-> Actually, I think the correct handling is to first bless a boot
-> directory (storing the directory id in header), then bless a boot file
-> (add +tbxi attribute), that's why the bless command in OSX needs needs
-> both --folder and --file option.
-AFAIK --file has no effect for intel macs.
->
->>
->>> intelmacbless and ppcmacbless both accepting file as an argument. First one
->>> updates finderInfo[1] and the second one updates finderInfo[0] and sets
->>> filetype of given file to tbxi and if any other file has the type tbxi in
->>> the same directory then change it to any other value (e.g. tbxj)
->>
->> Couldn't the bless command check the machine type of the file and
->> change file type on ppc files and bless the file for i386 files?
->>
->> It's OK if the command has parameters that specify what to do and are
->> explained in the help but it should just do the right thing when you
->> specify the file to bless.
->>
->> Would it be possible to make an i386+ppc efi boot CD this way? Would
->> the i386 grub boot on 64bit systems or are two CDs needed for i386 and
->> amd64?
->
-> Yeah, osx support fat binaries that contains code from multiple architecture.
->
-In the case of OFW (and not EFI) boot for ppc macs You can (and have
-to) specify a completely different file. OSX bootable disks and
-partitions do it that way
-> --
-> Bean
->
-> gitgrub home: http://github.com/grub/grub/
-> my fork page: http://github.com/bean123/grub/
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Am Samstag, den 29.08.2009, 01:55 +0200 schrieb Robert Millan:
+> On Fri, Aug 28, 2009 at 07:58:39PM +0200, Felix Zielcke wrote:
+> > +#else /* ! HAVE_REALPATH */
+> > +  grub_util_warn ("grub-mkrelpath might not work on your OS correctly.");
+> > +  /* make relative path absolute.  */
+> > +  if (*path != '/')
+> > +    {
+> > +      len = 1024;
+> > +      buf2 = xmalloc (len);
+> > +      do
+> > +	{
+> > +	  buf2 = getcwd (buf2, len);
+> > +	  if (buf2 == NULL)
+> > +	    {
+> > +	      if (errno != ERANGE)
+> > +		grub_util_error ("can not get current working directory");
+> > +	      else
+> > +		len *= 2;
+> > +	      buf2 = xrealloc (buf2, len);
+> > +	    }
+> > +	} while (buf2 == NULL);
+> > +      buf = xmalloc (strlen (path) + strlen (buf2) + 1);
+> > +      strcpy (buf, buf2);
+> > +      strcat (buf, "/");
+> > +      strcat (buf, path);
+> > +    }
+> > +  else
+> > +      buf = strdup (path);
+> > +#endif /* ! HAVE_REALPATH */
+> 
+> Please can you leave this part out?  realpath() is POSIX, so it should be
+> present in all systems we support, and if it isn't, we should be using a
+> complete implementation from Gnulib instead, but we don't need to worry
+> about this untill/unless someone reports it as a problem.
 
+Ok, but should I then check in configure.ac that realpath is required or
+something else?
+Or should I just assume that realpath is always avaible?
+
+> > +      p = strrchr (buf, '/');
+> > +      if (p == NULL)
+> > +	grub_util_error ("FIXME: no / in buf. (make_system_path_relative_to_its_root)");
+> 
+> Does this ever happen?
+
+As Vladimir said, it shouldn't ever happen, but I thought it would be
+better to check for this explicitly instead of core dumping in that
+case.
 
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Felix Zielcke
+Proud Debian Maintainer
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
