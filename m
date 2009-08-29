@@ -1,46 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhIie-00076k-Vs
-	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:29 -0400
+	id 1MhIkU-0000tS-G1
+	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhIid-00074c-N8
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:27 -0400
+	id 1MhIkT-0000sE-QV
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhIiY-0006yO-RV
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:27 -0400
-Received: from [199.232.76.173] (port=33331 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhIiY-0006y3-J9
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:22 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:46532)
+	id 1MhIkP-0000kY-8Z
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:21 -0400
+Received: from [199.232.76.173] (port=33382 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhIkP-0000kK-40
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:17 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:46624)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1MhIiX-00021Q-2K
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:21 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8])
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1MhIkO-0002O0-AS
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:16 -0400
+Received: from mail-yw0-f188.google.com ([209.85.211.188])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MhIiV-0007o2-QR
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:51:20 -0400
-Received: from [85.180.7.230] (e180007230.adsl.alicedsl.de [85.180.7.230])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MhIiS14Lf-000Bxf; Sat, 29 Aug 2009 09:51:16 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1MhIkN-0007uB-OJ
+	for grub-devel@gnu.org; Sat, 29 Aug 2009 03:53:15 -0400
+Received: by ywh26 with SMTP id 26so3676214ywh.5
+	for <grub-devel@gnu.org>; Sat, 29 Aug 2009 00:53:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=i8BcyJhjXWprzagSuKoKVJrSIMHIuMf1x60fI/US9Cc=;
+	b=he7ZoYg8cPVwEqOasmGkstyc9rk6bBgQmJgceYPbkyakm6mfE+H9r7mJJsUEVuDIEB
+	wgYl2aPX9e6PCf1X5L0gbHWU1J86vzjV6Md8kMSG9jCGqkCvuQ8p5CHAUKv315Ho0FVn
+	DyixrnRYcnZfFEp7ps37do/h9PKENAXN3Hxqw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=gic/bo9qrTEa1uqVw5c2l0bgdSysu4wdbJqx6wUaqNd42OjK8Ykpnw9Ky/eJEqerQY
+	pwQ22MlSrfKgT6cfPy996E45L5+r7a4EU1DNgBEGhbEVyTpzxKCWbP+vFjZVYup134hT
+	3hJyk6+Pq9JxAplfQ4UyiykeGi9i9izc/1Klg=
+MIME-Version: 1.0
+Received: by 10.150.213.18 with SMTP id l18mr2405749ybg.183.1251532393899; 
+	Sat, 29 Aug 2009 00:53:13 -0700 (PDT)
+In-Reply-To: <d7ead6de0908282327x46dd0eb9lab8c641aabf843ab@mail.gmail.com>
+References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
+	<48f46e890904182151t55ad5e29sd7a280c62574ba40@mail.gmail.com>
+	<d7ead6de0904190350k385a507al76d5211fed3db832@mail.gmail.com>
+	<48f46e890904190626l78773fdbp17f4ddd18566cdec@mail.gmail.com>
+	<d7ead6de0904190714n67079392g4b4e7b085d393f8d@mail.gmail.com>
+	<a5d587fb0908281559k56d6d65bsafc1925f2986351c@mail.gmail.com>
+	<ca0f59980908282048w768f9224ua805c517d8647152@mail.gmail.com>
+	<d7ead6de0908282327x46dd0eb9lab8c641aabf843ab@mail.gmail.com>
+Date: Sat, 29 Aug 2009 15:53:13 +0800
+Message-ID: <ca0f59980908290053v1f9ba93cjbfe779916ad35192@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090828235514.GA17856@thorin>
-References: <1251463992.2547.24.camel@fz.local>
-	<20090828162828.GB14976@thorin> <1251482319.2547.48.camel@fz.local>
-	<20090828235514.GA17856@thorin>
-Content-Type: text/plain
-Date: Sat, 29 Aug 2009 09:51:15 +0200
-Message-Id: <1251532275.2624.2.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/G2tEeUa1hXxfr4MgYxnouAYcte5npS/9+NLA
-	gmDcsMj7R4SHLvCXjvMj9XD++OaDlQVdChdKjX1FIP/83+nq3n
-	v6SeRsZk48a10caDZsfvEf0hQec2MSF
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
-	recognized.
+Content-Type: text/plain; charset=ISO-8859-1
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: [PATH] grub-mkrelpath
+Subject: Re: [PATCH] bless command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,61 +66,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Aug 2009 07:51:27 -0000
+X-List-Received-Date: Sat, 29 Aug 2009 07:53:22 -0000
 
-Am Samstag, den 29.08.2009, 01:55 +0200 schrieb Robert Millan:
-> On Fri, Aug 28, 2009 at 07:58:39PM +0200, Felix Zielcke wrote:
-> > +#else /* ! HAVE_REALPATH */
-> > +  grub_util_warn ("grub-mkrelpath might not work on your OS correctly.");
-> > +  /* make relative path absolute.  */
-> > +  if (*path != '/')
-> > +    {
-> > +      len = 1024;
-> > +      buf2 = xmalloc (len);
-> > +      do
-> > +	{
-> > +	  buf2 = getcwd (buf2, len);
-> > +	  if (buf2 == NULL)
-> > +	    {
-> > +	      if (errno != ERANGE)
-> > +		grub_util_error ("can not get current working directory");
-> > +	      else
-> > +		len *= 2;
-> > +	      buf2 = xrealloc (buf2, len);
-> > +	    }
-> > +	} while (buf2 == NULL);
-> > +      buf = xmalloc (strlen (path) + strlen (buf2) + 1);
-> > +      strcpy (buf, buf2);
-> > +      strcat (buf, "/");
-> > +      strcat (buf, path);
-> > +    }
-> > +  else
-> > +      buf = strdup (path);
-> > +#endif /* ! HAVE_REALPATH */
-> 
-> Please can you leave this part out?  realpath() is POSIX, so it should be
-> present in all systems we support, and if it isn't, we should be using a
-> complete implementation from Gnulib instead, but we don't need to worry
-> about this untill/unless someone reports it as a problem.
+On Sat, Aug 29, 2009 at 2:27 PM, Vladimir 'phcoder'
+Serbinenko<phcoder@gmail.com> wrote:
+>> Actually, I think the correct handling is to first bless a boot
+>> directory (storing the directory id in header), then bless a boot file
+>> (add +tbxi attribute), that's why the bless command in OSX needs needs
+>> both --folder and --file option.
+> AFAIK --file has no effect for intel macs.
 
-Ok, but should I then check in configure.ac that realpath is required or
-something else?
-Or should I just assume that realpath is always avaible?
+Hi,
 
-> > +      p = strrchr (buf, '/');
-> > +      if (p == NULL)
-> > +	grub_util_error ("FIXME: no / in buf. (make_system_path_relative_to_its_root)");
-> 
-> Does this ever happen?
+After more testing, I believe the booting process works like this:
 
-As Vladimir said, it shouldn't ever happen, but I thought it would be
-better to check for this explicitly instead of core dumping in that
-case.
+One important difference between openfirmware and efi is that
+openfirmware stores file path in nvram, while efi stores device path.
+The default boot file for openfirmware is like this:
 
+device:\\+tbxi
+
+Which means the files which +tbxi attribute in the blessed directory.
+
+But efi only store the boot device (uuid), so it needs to use the
+blessed file to boot.
+
+So to distinguish these two situation, we can have too options for bless:
+
+bless [--bootinfo PATH_TO_BOOTX] [[--bootefi PATH_TO_BOOTEFI]
+
+--bootinfo set the blessed directory plus +tbxi, while --bootefi set
+the blessed file, this way we could specify different boot files for
+openfirmware and efi, something like this:
+
+bless --bootinfo /grub.elf --bootefi grub.efi
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Bean
 
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
