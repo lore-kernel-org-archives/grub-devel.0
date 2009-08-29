@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhCHF-0000E7-8d
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 20:58:45 -0400
+	id 1MhEvl-0001Jg-LH
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2009 23:48:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhCHC-00007x-6s
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:58:42 -0400
+	id 1MhEvj-0001HH-BX
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 23:48:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhCH6-0008KZ-8h
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:58:41 -0400
-Received: from [199.232.76.173] (port=53424 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhCH6-0008KE-5F
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:58:36 -0400
-Received: from mail-fx0-f226.google.com ([209.85.220.226]:41949)
+	id 1MhEve-0001Aw-Qj
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 23:48:43 -0400
+Received: from [199.232.76.173] (port=51666 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhEve-0001AF-7k
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 23:48:38 -0400
+Received: from mail-pz0-f202.google.com ([209.85.222.202]:39450)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MhCH5-0007IL-J7
-	for grub-devel@gnu.org; Fri, 28 Aug 2009 20:58:35 -0400
-Received: by fxm26 with SMTP id 26so2275091fxm.42
-	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 17:58:30 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MhEvd-0008Ak-Hs
+	for grub-devel@gnu.org; Fri, 28 Aug 2009 23:48:37 -0400
+Received: by pzk40 with SMTP id 40so2428245pzk.26
+	for <grub-devel@gnu.org>; Fri, 28 Aug 2009 20:48:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=d5M8NUrpZic1GeKYuU8ka3bbfjIdaT4SEb4PI6Dd7BU=;
-	b=Qhl1nH0SK8zzaSJ3ulzsDLELN/Xq0VnCPG9HikyG7j6q0u+7Xpm+GpxXNs2HUzygL7
-	mY08P8eqJCSQSIhv2DlsmreRDV0za7hQnbh6wH5Ov+BblfZxI66umgSLIMu9Nv/FPCI6
-	wuJVFyaEd2c7hS3ypiDKO2epA0XV9VuNO2I/I=
+	bh=7eIE7DNmeAsjUOfZMqusKutzatFdX2uJyaDfc3OquYQ=;
+	b=FxFKIF5KADkvMvPFd65kBeIy6yPFE2EX3tQWfvMCeOrGXIriZykbZLB71kSa4uXf9X
+	7AsfNpMsppY8fxKCvsNucPtEfIpcPTvyJuwnS4AoRPAkNlSCm7M8ASW0pmDobGuzRpSH
+	qG6bNvidv6+i1SFBZmg9lrFBZEfF6AOm9YBuM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=JII3UCGWSXwBAuyUi/30LTiVBb17/qFXnD6c+qxdVfZSx60pN2G6/WjS3cWDThiEXO
-	u9r+e1eI5iCMizbuN3fC/KBLiqB/6o25xDntsoa5PyynxyZVm9yQIxmk9SkEXSPI1nr2
-	wdgUXoTZIu/mghFSXBljn5lQna6e/yByjeeDc=
+	b=ZBG4MTypXeztuj2HzWN9c2prywCwbzm6+p4sIAq5aVDdgfebOv5jPNsTrbzA2991Ea
+	YndTLPuGOTg6YjvronxRhXOpV0BIsjncxpBBbmr1teSbt38BworPz2ruNwz29NkXNAr8
+	u+CwBKVRAHE6UsbGW4+zWnF7MGlHYKlm/RTrc=
 MIME-Version: 1.0
-Received: by 10.204.26.134 with SMTP id e6mr1505944bkc.87.1251507509335; Fri, 
-	28 Aug 2009 17:58:29 -0700 (PDT)
-In-Reply-To: <20090828235514.GA17856@thorin>
-References: <1251463992.2547.24.camel@fz.local> <20090828162828.GB14976@thorin>
-	<1251482319.2547.48.camel@fz.local> <20090828235514.GA17856@thorin>
-Date: Sat, 29 Aug 2009 02:58:29 +0200
-Message-ID: <d7ead6de0908281758i6b7a1964mcb24ac8f13170b05@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Received: by 10.140.135.20 with SMTP id i20mr1024718rvd.145.1251517715097; 
+	Fri, 28 Aug 2009 20:48:35 -0700 (PDT)
+In-Reply-To: <a5d587fb0908281559k56d6d65bsafc1925f2986351c@mail.gmail.com>
+References: <d7ead6de0904181159m6dadb571mc610fdbb5b1758e8@mail.gmail.com>
+	<48f46e890904182151t55ad5e29sd7a280c62574ba40@mail.gmail.com>
+	<d7ead6de0904190350k385a507al76d5211fed3db832@mail.gmail.com>
+	<48f46e890904190626l78773fdbp17f4ddd18566cdec@mail.gmail.com>
+	<d7ead6de0904190714n67079392g4b4e7b085d393f8d@mail.gmail.com>
+	<a5d587fb0908281559k56d6d65bsafc1925f2986351c@mail.gmail.com>
+Date: Sat, 29 Aug 2009 11:48:35 +0800
+Message-ID: <ca0f59980908282048w768f9224ua805c517d8647152@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATH] grub-mkrelpath
+Subject: Re: [PATCH] bless command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,80 +60,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Aug 2009 00:58:42 -0000
+X-List-Received-Date: Sat, 29 Aug 2009 03:48:43 -0000
 
-On Sat, Aug 29, 2009 at 1:55 AM, Robert Millan<rmh@aybabtu.com> wrote:
-> On Fri, Aug 28, 2009 at 07:58:39PM +0200, Felix Zielcke wrote:
->> +#else /* ! HAVE_REALPATH */
->> + =A0grub_util_warn ("grub-mkrelpath might not work on your OS correctly=
-.");
->> + =A0/* make relative path absolute. =A0*/
->> + =A0if (*path !=3D '/')
->> + =A0 =A0{
->> + =A0 =A0 =A0len =3D 1024;
->> + =A0 =A0 =A0buf2 =3D xmalloc (len);
->> + =A0 =A0 =A0do
->> + =A0 =A0 {
->> + =A0 =A0 =A0 buf2 =3D getcwd (buf2, len);
->> + =A0 =A0 =A0 if (buf2 =3D=3D NULL)
->> + =A0 =A0 =A0 =A0 {
->> + =A0 =A0 =A0 =A0 =A0 if (errno !=3D ERANGE)
->> + =A0 =A0 =A0 =A0 =A0 =A0 grub_util_error ("can not get current working =
-directory");
->> + =A0 =A0 =A0 =A0 =A0 else
->> + =A0 =A0 =A0 =A0 =A0 =A0 len *=3D 2;
->> + =A0 =A0 =A0 =A0 =A0 buf2 =3D xrealloc (buf2, len);
->> + =A0 =A0 =A0 =A0 }
->> + =A0 =A0 } while (buf2 =3D=3D NULL);
->> + =A0 =A0 =A0buf =3D xmalloc (strlen (path) + strlen (buf2) + 1);
->> + =A0 =A0 =A0strcpy (buf, buf2);
->> + =A0 =A0 =A0strcat (buf, "/");
->> + =A0 =A0 =A0strcat (buf, path);
->> + =A0 =A0}
->> + =A0else
->> + =A0 =A0 =A0buf =3D strdup (path);
->> +#endif /* ! HAVE_REALPATH */
+On Sat, Aug 29, 2009 at 6:59 AM, Michal Suchanek<hramrach@centrum.cz> wrote=
+:
+> Hello
 >
-> Please can you leave this part out? =A0realpath() is POSIX, so it should =
-be
-> present in all systems we support, and if it isn't, we should be using a
-> complete implementation from Gnulib instead, but we don't need to worry
-> about this untill/unless someone reports it as a problem.
+> the bless command is nice.
 >
->> + =A0 =A0 =A0p =3D strrchr (buf, '/');
->> + =A0 =A0 =A0if (p =3D=3D NULL)
->> + =A0 =A0 grub_util_error ("FIXME: no / in buf. (make_system_path_relati=
-ve_to_its_root)");
+> 2009/4/19 Vladimir Serbinenko <phcoder@gmail.com>:
+>> Thank you for the testing and info.
+>>>
+>>> Redundant info -
+>>> I checked the OSX bless utility, it requires both folder and file, or i=
+t
+>>> will not agree to bless the file.
+>>
+>> I'm nearly sure now that folder blessing (+tbxi attribute) is used on pp=
+c
+>> macs and file blessing on=A0 intel macs. Now the question is how we do i=
+t. We
+>> can either keep the current syntax or IMO it's better to have two comman=
+ds:
 >
-> Does this ever happen?
-Difficult to say but this check makes grub give a useful error message
-instead of silent crash. IMO former is preferable for long-term
-maintainance.
+> Wouldn't it be reasonable to bless both the file and the directory?
 
-I'll test the patch on FreeBSD as soon as I get it back online.
->
-> --
-> Robert Millan
->
-> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
-(and
-> =A0how) you may access your data; but nobody's threatening your freedom: =
-we
-> =A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hi,
 
+Actually, I think the correct handling is to first bless a boot
+directory (storing the directory id in header), then bless a boot file
+(add +tbxi attribute), that's why the bless command in OSX needs needs
+both --folder and --file option.
 
+>
+>> intelmacbless and ppcmacbless both accepting file as an argument. First =
+one
+>> updates finderInfo[1] and the second one updates finderInfo[0] and sets
+>> filetype of given file to tbxi and if any other file has the type tbxi i=
+n
+>> the same directory then change it to any other value (e.g. tbxj)
+>
+> Couldn't the bless command check the machine type of the file and
+> change file type on ppc files and bless the file for i386 files?
+>
+> It's OK if the command has parameters that specify what to do and are
+> explained in the help but it should just do the right thing when you
+> specify the file to bless.
+>
+> Would it be possible to make an i386+ppc efi boot CD this way? Would
+> the i386 grub boot on 64bit systems or are two CDs needed for i386 and
+> amd64?
+
+Yeah, osx support fat binaries that contains code from multiple architectur=
+e.
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Bean
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
