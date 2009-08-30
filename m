@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhOXO-0008UF-Lm
-	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2009 10:04:14 -0400
+	id 1MhjPX-0000TG-V9
+	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhOXM-0008Tr-KK
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 10:04:12 -0400
+	id 1MhjPW-0000Rw-7f
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhOXI-0008Td-1y
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 10:04:12 -0400
-Received: from [199.232.76.173] (port=47625 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhOXH-0008Ta-Qt
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 10:04:07 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:60399)
+	id 1MhjPR-0000RS-Hp
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:29 -0400
+Received: from [199.232.76.173] (port=33175 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhjPR-0000RP-B8
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:25 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:53555)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MhOXG-0002B6-J7
-	for grub-devel@gnu.org; Sat, 29 Aug 2009 10:04:07 -0400
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 4D6274C80F9
-	for <grub-devel@gnu.org>; Sat, 29 Aug 2009 16:03:56 +0200 (CEST)
-Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 5BA774C805F
-	for <grub-devel@gnu.org>; Sat, 29 Aug 2009 16:03:54 +0200 (CEST)
-Message-Id: <11FE1333-A972-45CF-B1CD-6362686774CA@zetam.org>
-From: Yves Blusseau <blusseau@zetam.org>
+	(envelope-from <phcoder@gmail.com>) id 1MhjPQ-0005rB-WC
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:25 -0400
+Received: by bwz22 with SMTP id 22so2871178bwz.42
+	for <grub-devel@gnu.org>; Sun, 30 Aug 2009 05:21:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=AC/Fk8sypNP231O9Lpe/ORDFYDvS2IKfOqVdg2pTSng=;
+	b=hP3FM7SFKMAGQwJPekLQHYU77DMoo9fY8zuD6HkfA93hL1XHAJ+ACMSPKARsEsn17g
+	ZcQjtkFgXqVwv2fc05mIPaigpePGckQ1ZEKgX3QLOlYwAiz8uFPZbCXKcWzMVEP/cHV0
+	CxuLNhP7IBXzooek44T3/VM3qSBhz555dD9N0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=DzgtuFZRw3JXqcxZNO6C5Epr+iy2q3K/aktwlRxt8TgVMmuC3pC3G4wJtwnPYDqEmu
+	yXt1YBRVewoGtcw24NVK3c4/L+zTP4YjGniwFhKlsFGpNPBS88gBCXKRmmNjkMUAwOPN
+	U/HpbSVCpm0rJ9LaMeUWngOFe1jV4qadB17Jk=
+MIME-Version: 1.0
+Received: by 10.204.160.143 with SMTP id n15mr3068657bkx.183.1251634882858; 
+	Sun, 30 Aug 2009 05:21:22 -0700 (PDT)
+Date: Sun, 30 Aug 2009 14:21:22 +0200
+Message-ID: <d7ead6de0908300521g49834a90j2b28a95ecff1e9c4@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <894C77D2-2C31-46C5-86B7-4A0590048BFD@zetam.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
-Content-Transfer-Encoding: 7bit
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sat, 29 Aug 2009 16:03:53 +0200
-References: <894C77D2-2C31-46C5-86B7-4A0590048BFD@zetam.org>
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [Bug Report] loadenv module
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [RFC] Long environment variables.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,31 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Aug 2009 14:04:12 -0000
+X-List-Received-Date: Sun, 30 Aug 2009 12:21:30 -0000
 
+Currently we don't have a reliable autodetector to pass hardware info
+to xnu kernel.
+I wanted to let user specify it through environment variables - it
+allows user to e.g. correct wrong entry in dump at boot time. E.g:
+XNU.DeviceProperties.0.path.0=ACPI:167985616:0
+XNU.DeviceProperties.0.path.1=PCI:0:2
+XNU.DeviceProperties.0.property.AAPL01,DataJustify=01000000
+XNU.DeviceProperties.0.property.AAPL01,Pipe=01000000
+...
+But the problem is that in some dumps I recieved from users one of
+variables is 64K binary.
+As all values in hardware info are binaries they are all hexified.
+So it makes 128K environment variable. One problem is that 'set'
+floods the terminal and another problem is that source <dump> takes
+noticeable time.
+Solutions to consider (ideas collected over freenode):
+1) make set truncate variables on output unless user passes "set -a"
+or perhaps instead of displaying variable say
+'%s' is %d bytes long.
+unless user specifies 'set -a'
+Additionally make a command loadenvfile for fast loading of environment lists.
+2) Not use environment variables for this at all. Load binary dumps.
+Eventually have dedicated commands to modify device-properties. This
+perhaps makes faster booting too. (no hexification/dehexification).
+This allows to load dumps from dumping tool without preparsing done by
+userspace tool (not a real issue, dumper is userspace too).
+3) Use environment variables for only part of device-properties. It's
+both ad-hoc and hard to get right. I would avoid this solution.
+What do you think?
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
-> Hi,
->
-> i have compiled the current version of grub2 under OSX. I have an  
-> error when using the loadenv module:
-> I don't have any grub.cfg file. When i was at the prompt i do a  
-> save_env timeout and grub return me an "out of partition" error.
->
-> I have created a newly grubenv with grub-editenv command before the  
-> test.
->
-> I have check under qemu and OSX: same error. I was using a GPT drive  
-> and the grubenv file is in a hfsplus partition.
->
-> If i set a value with grub-editenv and try to load it from grub with  
-> the load_env command, all is working well and the variable is import  
-> in the environement.
-
-Another usefull information, the problem came from loadenv module  
-compiled on OSX because if i take only the loadenv.mod compiled on  
-linux it's work.
-
-Regards,
-Yves Blusseau
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
