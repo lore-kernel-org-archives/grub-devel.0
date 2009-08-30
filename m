@@ -1,54 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhlBb-00005i-RZ
-	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2009 10:15:16 -0400
+	id 1MhlpY-0007hS-6Q
+	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2009 10:56:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhlBV-0008VM-AX
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:15:09 -0400
+	id 1MhlpT-0007fv-LC
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:56:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhlBI-0008RH-Il
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:15:00 -0400
-Received: from [199.232.76.173] (port=51673 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhlBI-0008R8-Av
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:14:56 -0400
-Received: from mail-yw0-f178.google.com ([209.85.211.178]:50924)
+	id 1MhlpO-0007ea-9v
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:56:26 -0400
+Received: from [199.232.76.173] (port=35215 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhlpN-0007eO-7a
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:56:21 -0400
+Received: from mail-yw0-f178.google.com ([209.85.211.178]:54856)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1MhlBH-0008Dg-Lj
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:14:56 -0400
-Received: by ywh8 with SMTP id 8so313775ywh.14
-	for <grub-devel@gnu.org>; Sun, 30 Aug 2009 07:14:47 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MhlpL-0006e3-Ml
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 10:56:20 -0400
+Received: by ywh8 with SMTP id 8so344818ywh.14
+	for <grub-devel@gnu.org>; Sun, 30 Aug 2009 07:56:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:cc:subject
-	:message-id:in-reply-to:references:x-mailer:mime-version
-	:content-type:content-transfer-encoding;
-	bh=kYtAGV8cKwjWuFvV581YAt54ZPPm8BRhR/gz+8gcJPE=;
-	b=ASokd21xPHN0ux8pOU6GheeOGfoR5kBItnBgkraaLNpDVXbYvxBmCDyVaV9e8RaxWW
-	drN5LHhErtyJi1CDFp29b0XWjw1SAHKVG/m8taVVtNF1uZO7ao5eMuwU+7VIZRL65Ho2
-	9K66Zm4O+dlX0LxKB3F6kKT2IvMjQ7Q5NS5bM=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=cgdGp/kVJ7DihU2cJ/DonJ43k/tfbrLEF06AZ65FypQ=;
+	b=dksg2EMRS8S03GYQo5kOaeI6GkWWfvY1Ow8/S9NdkXRij+94UtrOthI7BzRkfXX+bH
+	HtOnQRM63dL96FSS94yyoAoSeNwYlkxEZocj+JltBDxn5d5vuF2EPlo3bQqemqwJZMcR
+	xu7TnhQBgvaMybdjPSyDT7ix4W7FBQtbIi+KQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	b=SlB1nrVSvZsCl+pFR++1kR3mRD9ux5sRRtvsF1ZMx1Jy7WYKQq9aZS7UeJ1IAEiipV
-	lbK8iXZ+thlGgmx0uCrVYtafw+irXWsv3TmKpq2dBo52MFklDzVGFsznUS+azDRa7ho6
-	rIcHvVh5yVhI51rKEIN1BlLteflrnuAHTntiQ=
-Received: by 10.90.140.1 with SMTP id n1mr3034350agd.69.1251641687064;
-	Sun, 30 Aug 2009 07:14:47 -0700 (PDT)
-Received: from shiva.selfip.org ([115.187.41.132])
-	by mx.google.com with ESMTPS id 20sm3090107agd.23.2009.08.30.07.14.44
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 30 Aug 2009 07:14:46 -0700 (PDT)
-Date: Sun, 30 Aug 2009 19:39:10 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=v/yA5VguGUJ1/8uSCh92jCwkQoYVFhQI2ibjYS+YXMwXCEysB/ZMUVA5EUqRzEBxG9
+	R5tf4JU3Qd248SLFGHpVv+1PEsI+pI50cf3sOIka6Lm04owX1PDAXEWJP49vHC3bHrTB
+	6a9oZLkUJjt93xMLnmcJB0dIpi07qXMHntsGM=
+MIME-Version: 1.0
+Received: by 10.150.235.8 with SMTP id i8mr5592240ybh.329.1251644164889; Sun, 
+	30 Aug 2009 07:56:04 -0700 (PDT)
+In-Reply-To: <11FE1333-A972-45CF-B1CD-6362686774CA@zetam.org>
+References: <894C77D2-2C31-46C5-86B7-4A0590048BFD@zetam.org>
+	<11FE1333-A972-45CF-B1CD-6362686774CA@zetam.org>
+Date: Sun, 30 Aug 2009 22:56:04 +0800
+Message-ID: <ca0f59980908300756l5c628fabva6c8e515007fee8c@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090830193911.14d164b5@shiva.selfip.org>
-In-Reply-To: <20090830134020.GA17186@thorin>
-References: <20090830134020.GA17186@thorin>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.16.5; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: rmh@aybabtu.com
-Subject: Re: Feature freeze for 1.97
+Subject: Re: [Bug Report] loadenv module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,18 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Aug 2009 14:15:12 -0000
+X-List-Received-Date: Sun, 30 Aug 2009 14:56:28 -0000
 
-On Sun, 30 Aug 2009 15:40:20 +0200
-Robert Millan <rmh@aybabtu.com> wrote:
+On Sat, Aug 29, 2009 at 10:03 PM, Yves Blusseau<blusseau@zetam.org> wrote:
+>
+>> Hi,
+>>
+>> i have compiled the current version of grub2 under OSX. I have an error
+>> when using the loadenv module:
+>> I don't have any grub.cfg file. When i was at the prompt i do a save_env
+>> timeout and grub return me an "out of partition" error.
+>>
+>> I have created a newly grubenv with grub-editenv command before the test.
+>>
+>> I have check under qemu and OSX: same error. I was using a GPT drive and
+>> the grubenv file is in a hfsplus partition.
+>>
+>> If i set a value with grub-editenv and try to load it from grub with the
+>> load_env command, all is working well and the variable is import in the
+>> environement.
+>
+> Another usefull information, the problem came from loadenv module compiled
+> on OSX because if i take only the loadenv.mod compiled on linux it's work.
 
-> 
-> Hi,
-> 
-> I'm hereby announcing a feature freeze in preparation for the 1.97
-> release.
+Hi,
 
-Great news !!
+This might be caused by some bug in objconv, you could try my github
+repo that uses native converter and see if the problem is still there.
 
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
