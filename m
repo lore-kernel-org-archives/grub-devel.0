@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MhjPX-0000TG-V9
-	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:31 -0400
+	id 1MhkXX-0005Wh-Lj
+	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2009 09:33:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MhjPW-0000Rw-7f
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:30 -0400
+	id 1MhkXV-0005UZ-Fl
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 09:33:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MhjPR-0000RS-Hp
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:29 -0400
-Received: from [199.232.76.173] (port=33175 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MhjPR-0000RP-B8
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:25 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:53555)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MhjPQ-0005rB-WC
-	for grub-devel@gnu.org; Sun, 30 Aug 2009 08:21:25 -0400
-Received: by bwz22 with SMTP id 22so2871178bwz.42
-	for <grub-devel@gnu.org>; Sun, 30 Aug 2009 05:21:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=AC/Fk8sypNP231O9Lpe/ORDFYDvS2IKfOqVdg2pTSng=;
-	b=hP3FM7SFKMAGQwJPekLQHYU77DMoo9fY8zuD6HkfA93hL1XHAJ+ACMSPKARsEsn17g
-	ZcQjtkFgXqVwv2fc05mIPaigpePGckQ1ZEKgX3QLOlYwAiz8uFPZbCXKcWzMVEP/cHV0
-	CxuLNhP7IBXzooek44T3/VM3qSBhz555dD9N0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=DzgtuFZRw3JXqcxZNO6C5Epr+iy2q3K/aktwlRxt8TgVMmuC3pC3G4wJtwnPYDqEmu
-	yXt1YBRVewoGtcw24NVK3c4/L+zTP4YjGniwFhKlsFGpNPBS88gBCXKRmmNjkMUAwOPN
-	U/HpbSVCpm0rJ9LaMeUWngOFe1jV4qadB17Jk=
-MIME-Version: 1.0
-Received: by 10.204.160.143 with SMTP id n15mr3068657bkx.183.1251634882858; 
-	Sun, 30 Aug 2009 05:21:22 -0700 (PDT)
-Date: Sun, 30 Aug 2009 14:21:22 +0200
-Message-ID: <d7ead6de0908300521g49834a90j2b28a95ecff1e9c4@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MhkXQ-0005Rf-V7
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 09:33:49 -0400
+Received: from [199.232.76.173] (port=41406 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MhkXQ-0005Rc-PT
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 09:33:44 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:47530 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MhkXQ-0001DW-94
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 09:33:44 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MhkXB-0002lo-OR
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 15:33:29 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MhkXB-0004SZ-7B
+	for grub-devel@gnu.org; Sun, 30 Aug 2009 15:33:29 +0200
+Date: Sun, 30 Aug 2009 15:33:29 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [RFC] Long environment variables.
+Message-ID: <20090830133329.GA17120@thorin>
+References: <d7ead6de0908281225p3f83624fg6b6bdecfe024d28@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d7ead6de0908281225p3f83624fg6b6bdecfe024d28@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Remove has_paritions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Aug 2009 12:21:30 -0000
+X-List-Received-Date: Sun, 30 Aug 2009 13:33:49 -0000
 
-Currently we don't have a reliable autodetector to pass hardware info
-to xnu kernel.
-I wanted to let user specify it through environment variables - it
-allows user to e.g. correct wrong entry in dump at boot time. E.g:
-XNU.DeviceProperties.0.path.0=ACPI:167985616:0
-XNU.DeviceProperties.0.path.1=PCI:0:2
-XNU.DeviceProperties.0.property.AAPL01,DataJustify=01000000
-XNU.DeviceProperties.0.property.AAPL01,Pipe=01000000
-...
-But the problem is that in some dumps I recieved from users one of
-variables is 64K binary.
-As all values in hardware info are binaries they are all hexified.
-So it makes 128K environment variable. One problem is that 'set'
-floods the terminal and another problem is that source <dump> takes
-noticeable time.
-Solutions to consider (ideas collected over freenode):
-1) make set truncate variables on output unless user passes "set -a"
-or perhaps instead of displaying variable say
-'%s' is %d bytes long.
-unless user specifies 'set -a'
-Additionally make a command loadenvfile for fast loading of environment lists.
-2) Not use environment variables for this at all. Load binary dumps.
-Eventually have dedicated commands to modify device-properties. This
-perhaps makes faster booting too. (no hexification/dehexification).
-This allows to load dumps from dumping tool without preparsing done by
-userspace tool (not a real issue, dumper is userspace too).
-3) Use environment variables for only part of device-properties. It's
-both ad-hoc and hard to get right. I would avoid this solution.
-What do you think?
+On Fri, Aug 28, 2009 at 09:25:15PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> diff --git a/disk/lvm.c b/disk/lvm.c
+> index 126b494..59bf2d7 100644
+> --- a/disk/lvm.c
+> +++ b/disk/lvm.c
+> @@ -97,7 +97,6 @@ grub_lvm_open (const char *name, grub_disk_t disk)
+>    if (! lv)
+>      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown LVM device %s", name);
+>  
+> -  disk->has_partitions = 0;
+>    disk->id = lv->number;
+>    disk->data = lv;
+>    disk->total_sectors = lv->size;
+
+Why would LVM users want to nest partition maps in them?
+
+This makes me think removing has_partitions is not such a good idea.
+
+Actually, LVM is a partition map of sorts.  If we're going to refurbish our
+partition handling model, I think we should contemplate the possibility of
+LVM (and perhaps swRAID) becoming less ad-hoc.
+
+But that is more an idea for 2.0.  What are our inmediate needs?
+
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
