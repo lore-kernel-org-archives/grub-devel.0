@@ -1,49 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mi33k-0004At-F0
-	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:20 -0400
+	id 1Mi4ac-00029U-Mz
+	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mi33g-0004AT-BF
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:16 -0400
+	id 1Mi4ab-00029N-JQ
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mi33a-0004AH-MQ
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:14 -0400
-Received: from [199.232.76.173] (port=52489 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mi33a-0004AE-Ej
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:10 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:7587)
+	id 1Mi4aZ-000293-7l
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:20 -0400
+Received: from [199.232.76.173] (port=45982 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mi4aZ-00028y-2x
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:19 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:12922)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1Mi33a-00052t-3r
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:10 -0400
-Received: from lo.gmane.org ([80.91.229.12])
+	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1Mi4aY-0000vx-HO
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:18 -0400
+Received: from fg-out-1718.google.com ([72.14.220.159])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Mi33W-0003Qq-06
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 05:20:06 -0400
-Received: from list by lo.gmane.org with local (Exim 4.50) id 1Mi33S-0002n6-QV
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 11:20:02 +0200
-Received: from e180007180.adsl.alicedsl.de ([85.180.7.180])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 11:20:02 +0200
-Received: from jochen3941 by e180007180.adsl.alicedsl.de with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 11:20:02 +0200
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Jochen <jochen3941@gmail.com>
-Date: Mon, 31 Aug 2009 11:15:03 +0200
-Message-ID: <h7g4am$6q8$1@ger.gmane.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: e180007180.adsl.alicedsl.de
-User-Agent: Unison/1.8.1
-Sender: news <news@ger.gmane.org>
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+	(envelope-from <hramrach@gmail.com>) id 1Mi4aU-0000A3-8Y
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 06:58:14 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so406337fge.12
+	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 03:58:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type; bh=GIk2udkq1TNt5l1aUbRXMkHC5zAuCQtPP/T0jABGegU=;
+	b=ijQUndfM2/kU6MmoEfTmy38Pww2Y5PWxPOSnFHgnY9CJTHXwSiiOItPjc8AE4xWIQU
+	003IVyY9pIcQII95xSar+VlI412rRfyne0KqKJ/bRZRQ5canlkYCwTZGq3E8dgMex+gV
+	LH7SRgdx1b7oRKG1Q1OWdTeo0Nl24YCwBObA4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=XMvWq55QUd2zqwFZ8/podsVAAh5XOvo+ZL5RZaPMP891p/enWZC3yYOvyNEOx6yOzr
+	om6Vf50bj2SxV4txD4i987/SqPkRzWN+t0ECErgJ0GBusDJz2ZKB65AIXeibU8uRKKmf
+	GPZ6c3Odrccsd6Gyf0xLiYV724ur/qgX/CaGQ=
+MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.184.35 with SMTP id h35mr986399fgf.18.1251716292580; Mon, 
+	31 Aug 2009 03:58:12 -0700 (PDT)
+In-Reply-To: <d7ead6de0908301437s45e0e42dk7ba45f80ae7c9666@mail.gmail.com>
+References: <d7ead6de0908301437s45e0e42dk7ba45f80ae7c9666@mail.gmail.com>
+Date: Mon, 31 Aug 2009 12:58:12 +0200
+X-Google-Sender-Auth: e318bcf2e617c225
+Message-ID: <a5d587fb0908310358j6b50bee8r24f89251ebfb9655@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: 64bit division/remainder in fsys_*.c
+Subject: Re: [PATCH] SDL
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,22 +61,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2009 09:20:17 -0000
+X-List-Received-Date: Mon, 31 Aug 2009 10:58:21 -0000
 
-Hi,
+2009/8/30 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+> Rediffed SDL patch. On top of my videomask, autogfx and doublebuf
+> patches. HTH for debugging before making release
+>
 
-I'm trying to port Edward Shishkin's btrfs patch to Gentoo. However, 
-when trying to compile, I get the following errors:
+Does SDL support rotation/mirroring of the graphical output? It would
+be nice if we could test that in SDL as well.
 
-undefined reference to "__udivdi3"
-undefined reference to "__udivdi3"
+Thanks
 
-This is because the code is doing 64bit divisions. What can I use to do 
-those in grub?
-
-Regards,
-Jochen
-
-
+Michal
 
 
