@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mi74O-0001QW-Hn
-	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2009 09:37:16 -0400
+	id 1MiAMS-0006ne-8B
+	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2009 13:08:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mi74M-0001Pt-59
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 09:37:14 -0400
+	id 1MiAMQ-0006mk-DT
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 13:08:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mi74H-0001PO-5y
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 09:37:13 -0400
-Received: from [199.232.76.173] (port=46673 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mi74G-0001PL-Vy
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 09:37:09 -0400
-Received: from posti7.jyu.fi ([130.234.4.44]:35169)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mikko.rantalainen@peda.net>) id 1Mi74G-0005Xv-Bi
-	for grub-devel@gnu.org; Mon, 31 Aug 2009 09:37:08 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n7VDb2Z8015821;
-	Mon, 31 Aug 2009 16:37:02 +0300
-X-Virus-Scanned: amavisd-new at cc.jyu.fi
-Received: from posti7.jyu.fi ([127.0.0.1])
-	by localhost (posti7.jyu.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id oJetX4Wq5-II; Mon, 31 Aug 2009 16:36:59 +0300 (EEST)
-Received: from [130.234.78.125] (semyol-329-b.ktl.jyu.fi [130.234.78.125])
-	(authenticated bits=0)
-	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n7VDawPU015816;
-	Mon, 31 Aug 2009 16:36:59 +0300
-Message-ID: <4A9BD1F3.6000008@peda.net>
-Date: Mon, 31 Aug 2009 16:36:51 +0300
-From: Mikko Rantalainen <mikko.rantalainen@peda.net>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
-MIME-Version: 1.0
+	id 1MiAML-0006kd-Tp
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 13:08:06 -0400
+Received: from [199.232.76.173] (port=37850 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiAML-0006kY-KS
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 13:08:01 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:35181)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <blusseau@zetam.org>) id 1MiAMK-0005oU-L1
+	for grub-devel@gnu.org; Mon, 31 Aug 2009 13:08:01 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id B74D04C8097
+	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 19:07:55 +0200 (CEST)
+Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 9C1324C81E3
+	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 19:07:52 +0200 (CEST)
+Message-Id: <751BF992-589A-4B57-B877-1E8AF32EBEDB@zetam.org>
+From: Yves Blusseau <blusseau@zetam.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d7ead6de0907151351y302c59c3xed2c4aaf6bc9c75f@mail.gmail.com>	<20090716155631.GE6771@thorin>
-	<d7ead6de0908281341q24625c95g26cc2f6748f5356b@mail.gmail.com>
-In-Reply-To: <d7ead6de0908281341q24625c95g26cc2f6748f5356b@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigDC5A5EE977E8C143D2B7DA85"
+In-Reply-To: <ca0f59980908300756l5c628fabva6c8e515007fee8c@mail.gmail.com>
+Content-Type: multipart/signed; boundary=Apple-Mail-1-700848982; micalg=sha1;
+	protocol="application/pkcs7-signature"
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Mon, 31 Aug 2009 19:07:52 +0200
+References: <894C77D2-2C31-46C5-86B7-4A0590048BFD@zetam.org>
+	<11FE1333-A972-45CF-B1CD-6362686774CA@zetam.org>
+	<ca0f59980908300756l5c628fabva6c8e515007fee8c@mail.gmail.com>
+X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] reset USB controller
+Subject: Re: [Bug Report] loadenv module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,73 +47,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2009 13:37:14 -0000
+X-List-Received-Date: Mon, 31 Aug 2009 17:08:06 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDC5A5EE977E8C143D2B7DA85
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 
-Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Jul 16, 2009 at 5:56 PM, Robert Millan<rmh@aybabtu.com> wrote:
->> On Wed, Jul 15, 2009 at 10:51:55PM +0200, Vladimir 'phcoder' Serbinenk=
-o wrote:
->>> Hello, some BIOSes don't conform semaphore specification about handin=
-g
->>> over the control on UHCI and/or EHCI controller. Most OS cope with it=
+--Apple-Mail-1-700848982
+Content-Type: text/plain;
+	charset=US-ASCII;
+	format=flowed;
+	delsp=yes
+Content-Transfer-Encoding: 7bit
 
->>> by taking ownership regardless after some timeout. This however
-
-Please, notice that the EHCI specification does not not specify the
-required timeout. Especially, there's no timeout after which the forced
-taking of ownership is safe.
-
-See http://bugzilla.kernel.org/show_bug.cgi?id=3D12148 for further discus=
-sion.
-
-Notice that once mainstream grub deals with USB keyboards without BIOS
-support, the obvious fix is to disable the (buggy) USB legacy support in
-the BIOS.
-
-The other obvious fix would be to upgrade to non-buggy BIOS version but
-unless your BIOS vendor fixes the issue, that's not really an option.
-
->> Is there some way we can make this simpler without compromising on boo=
-t
->> speed?  Adding more setup burden to the user should be the last ressor=
-t
->> IMO.
+> On Sat, Aug 29, 2009 at 10:03 PM, Yves Blusseau<blusseau@zetam.org>  
+> wrote:
 >>
-> [...]
-> Another usage is if OS doesn't deal with situation correctly.
-> [...]
-> If you consider this patch too hackish it can stay in my repo and
-> people who really need can be said to use my repo or external module.
-> If you consider this tweak possibility reasonable we can merge it
+>>> Hi,
+>>>
+>>> i have compiled the current version of grub2 under OSX. I have an  
+>>> error
+>>> when using the loadenv module:
+>>> I don't have any grub.cfg file. When i was at the prompt i do a  
+>>> save_env
+>>> timeout and grub return me an "out of partition" error.
+>>>
+>>> I have created a newly grubenv with grub-editenv command before  
+>>> the test.
+>>>
+>>> I have check under qemu and OSX: same error. I was using a GPT  
+>>> drive and
+>>> the grubenv file is in a hfsplus partition.
+>>>
+>>> If i set a value with grub-editenv and try to load it from grub  
+>>> with the
+>>> load_env command, all is working well and the variable is import  
+>>> in the
+>>> environement.
+>>
+>> Another usefull information, the problem came from loadenv module  
+>> compiled
+>> on OSX because if i take only the loadenv.mod compiled on linux  
+>> it's work.
+>
+> This might be caused by some bug in objconv, you could try my github
+> repo that uses native converter and see if the problem is still there.
 
-I don't know if the code quality is up to the requirements for getting
-in the official trunk but I don't think that any method to deal with
-broken BIOS or hardware cannot be too hackish. If the hardware (and this
-includes the firmware) is broken and there's some hack that can make it
-usable, just apply the hack. IMHO.
+Hi,
 
---=20
-Mikko
+if i add TARGET_CC=gcc-4.2 at the configure arguments the problem  
+disappear. I check with valgrind and gdb and the prb seems to be in  
+the function check_blocklists in commands/loadenv.c
 
+Regards,
+Yves
 
---------------enigDC5A5EE977E8C143D2B7DA85
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+PS: thanks phcoder for the tip
+--Apple-Mail-1-700848982
+Content-Disposition: attachment;
+	filename=smime.p7s
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Transfer-Encoding: base64
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGSTCCAwIw
+ggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
+JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0
+NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1
+c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb2
+4DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIx
+j/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBL
+BK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMo
+pYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+
+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIB
+AQQEAwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
+hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZd
+FbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6k
+r/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJKoZIhvcNAQEF
+BQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQBgNVBAcTCUNhcGUg
+VG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsTH0NlcnRpZmljYXRpb24g
+U2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBDQTEr
+MCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhhd3RlLmNvbTAeFw0wMzA3MTcwMDAw
+MDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29uc3Vs
+dGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWlu
+ZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me
+7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDXAmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r
+1fOCdz0Dviv+uxg+B79AgAJk16emu59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCB
+kTASBgNVHRMBAf8ECDAGAQH/AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3Rl
+LmNvbS9UaGF3dGVQZXJzb25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAg
+pB4wHDEaMBgGA1UEAxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPq
+Cy7MDaNmrGcPf6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUa
+C4J0niVQlGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx
+0x1G/11fZU8xggMQMIIDDAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
+c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNz
+dWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBbzAYBgkqhkiG9w0BCQMxCwYJ
+KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA4MzExNzA3NTJaMCMGCSqGSIb3DQEJBDEWBBS5
+BnS/pKXZimV59vRHo0VNLhlBUjCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
+A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
+bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAIL
+MXigdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRk
+LjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
+TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAlHebrQOiUgYXng1a24KnRa3Mp4EvyGKqrhqy0ax8
+1hlh5LphdnZncq8UIeaUBIJyRT/423Z85NX7VaKjtmFyKQXkUUfQo5lNYT7bAX37rhMRwW7zZd69
+ViivauO7KDFOrlPjEbDHfgD1YZEvPtRXP160QLFTfC8MKgOwJFBWINi8Tc9mnqT6aX18/Rl/9uu7
+jdf3vvXWwyPeBFVWFT9kS9OcbCP8ej9jiyEYQC4GgyDjNoHdPBSTKcyF27Z/hkjfPoI91XMoLipy
+rxBewtjITOlUdyYrtWeU7JyBGhZndCnCEDYNuoCmOVjNXh++weHKrLqhxBVvsQtG3npcD5KW9QAA
+AAAAAA==
 
-iEYEARECAAYFAkqb0foACgkQFNzRB1YxaOshfwCgk5+XdBNEm71FEkq/gyj72fkn
-tI4AnjA+46HP1g2vtSvkgC1wm7hvgvS0
-=j11i
------END PGP SIGNATURE-----
-
---------------enigDC5A5EE977E8C143D2B7DA85--
+--Apple-Mail-1-700848982--
 
 
