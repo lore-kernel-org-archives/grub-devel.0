@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiVt3-0001LS-K2
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 12:07:13 -0400
+	id 1MiW5T-0000B9-FP
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 12:20:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiVt2-0001Kb-3H
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:07:12 -0400
+	id 1MiW5Q-00007r-Je
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:20:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiVsx-0001H4-7r
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:07:11 -0400
-Received: from [199.232.76.173] (port=38495 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVsx-0001Gr-2g
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:07:07 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:48742 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MiVsw-0002bW-G3
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:07:06 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MiVsu-0005bS-MC
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:07:04 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MiVsu-0007CZ-5e
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:07:04 +0200
-Date: Tue, 1 Sep 2009 18:07:04 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090901160704.GB27042@thorin>
-References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
+	id 1MiW5L-0008U5-HY
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:19:59 -0400
+Received: from [199.232.76.173] (port=38991 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiW5L-0008TZ-5U
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:19:55 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:36112)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MiW5K-0007zT-Pz
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:19:54 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MiW5I-0001Bp-VF
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 16:19:53 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MiW5I-0001GD-00; Tue, 01 Sep 2009 17:19:52 +0100
+Date: Tue, 1 Sep 2009 17:19:51 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090901161951.GK13423@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Require at least gcc 4.2
+Subject: [PATCH] Filename default for grub-editenv
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,27 +44,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 16:07:12 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 16:20:01 -0000
 
-On Tue, Sep 01, 2009 at 03:44:18PM +0200, Vladimir 'phcoder' Serbinenko wrote:
->  
-> +AC_CACHE_CHECK([whether gcc is recent enough], grub_cv_cc_recent, [
-> +  CFLAGS=
-> +  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
-> +#if defined (__GNUC__) && (__GNUC__ < 4 || __GNUC_MINOR__ < 2)
-> +#error Use at least GCC 4.2
-> +#endif
+(Per a discussion with Robert on IRC, this can be post-1.97 if you
+like.)
 
-This would fail with e.g. GCC 5.0.  Other than this, the patch is fine.
+Would it make sense for grub-editenv to have a default for the filename?
+I dislike hardcoding something in package maintainer scripts that needs
+to match a #define. The interface would be a little awkward since it's
+grub-editenv FILENAME COMMAND, but we could just say that if you provide
+only one argument then we use the default filename.
 
-If Bean wants to add a configure option (e.g. like QEMU's --disable-gcc-check)
-so that this requirement can be overriden, that's ok too.
+Index: util/grub-editenv.c
+===================================================================
+--- util/grub-editenv.c	(revision 2556)
++++ util/grub-editenv.c	(working copy)
+@@ -72,7 +72,7 @@
+     fprintf (stderr, "Try ``grub-editenv --help'' for more information.\n");
+   else
+     printf ("\
+-Usage: grub-editenv [OPTIONS] FILENAME COMMAND\n\
++Usage: grub-editenv [OPTIONS] [FILENAME] COMMAND\n\
+ \n\
+ Tool to edit environment block.\n\
+ \nCommands:\n\
+@@ -85,7 +85,10 @@
+   -V, --version             print version information and exit\n\
+   -v, --verbose             print verbose messages\n\
+ \n\
+-Report bugs to <%s>.\n", PACKAGE_BUGREPORT);
++If not given explicitly, FILENAME defaults to %s.\n\
++\n\
++Report bugs to <%s>.\n",
++DEFAULT_DIRECTORY "/" GRUB_ENVBLK_DEFCFG, PACKAGE_BUGREPORT);
+ 
+   exit (status);
+ }
+@@ -282,13 +285,15 @@
+ 
+   if (optind + 1 >= argc)
+     {
+-      fprintf (stderr, "no command specified\n");
+-      usage (1);
++      filename = DEFAULT_DIRECTORY "/" GRUB_ENVBLK_DEFCFG;
++      command = argv[optind];
+     }
++  else
++    {
++      filename = argv[optind];
++      command = argv[optind + 1];
++    }
+ 
+-  filename = argv[optind];
+-  command = argv[optind + 1];
+-
+   if (strcmp (command, "create") == 0)
+     create_envblk_file (filename);
+   else if (strcmp (command, "list") == 0)
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
