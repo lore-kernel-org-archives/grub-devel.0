@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiVYF-0007dY-7a
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 11:45:43 -0400
+	id 1MiVor-0007Jb-JN
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiVYD-0007dT-8O
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:45:41 -0400
+	id 1MiVoo-0007Gr-2R
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiVY8-0007dH-3Z
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:45:40 -0400
-Received: from [199.232.76.173] (port=41462 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVY8-0007dE-0V
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:45:36 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:47514)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MiVY7-00068A-KU
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:45:35 -0400
-Received: by bwz22 with SMTP id 22so72717bwz.42
-	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 08:45:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=cxVHQOBMbvHbnywgs2y9ueLVZRdsH2zvRMK6jU9sgWE=;
-	b=sDg+TrkyZgMHOphEwj6ycfnHtCO+yiv0RqVVZdVLOQlMdpVEneWcYxPVlmGEKQImDG
-	JzC55Y1G7Gt7I4qiOzbbZH47TWvk2i6Ve7q8N7MjTtoEwZ4zMHwpZoBG5owhpIzQiLYb
-	ZNAdxR+9OINRvUyXyL3WQ2swQCLEyl3FUtR2I=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=rZWv20SYpqgOEbhuGoh5Lbi5BVhAABK1bB9w7A8q4vfCyjKJr1n4SGAQUHyGLv4z54
-	AXg18TRC+ardHMaQDYlPOuqTQ+2MT3Nu6m8MZ4cjHfsB0cZoGrOhXYLEINgoP4w9UX9V
-	YxZ1qlNWPHPaOU6pbvIaZvr1XGgeaFLmYAfNI=
-MIME-Version: 1.0
-Received: by 10.204.9.1 with SMTP id j1mr5642182bkj.185.1251819934590; Tue, 01 
-	Sep 2009 08:45:34 -0700 (PDT)
-Date: Tue, 1 Sep 2009 17:45:34 +0200
-Message-ID: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MiVoj-0007Dc-4I
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:49 -0400
+Received: from [199.232.76.173] (port=46780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVoi-0007DK-Lg
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:44 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41534 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MiVoi-0001cZ-4O
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:44 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MiVof-0005YN-64
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:02:41 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MiVoe-00072R-Lt
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:02:40 +0200
+Date: Tue, 1 Sep 2009 18:02:40 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [RFC] multiboot ammendment firmware info
+Message-ID: <20090901160240.GA27042@thorin>
+References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
+	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,30 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 15:45:41 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 16:02:50 -0000
 
-Hello I propose to define following additional structures for multiboot:
-If flags[11] is set the field in addresses 88-95 contains an address
-of RSDT as defined in ACPI specification
-If flags[12] is set the field in addresses 96-103 contains an address
-of SMBIOS anchor as defined in DMI specification
-If flags[13] is set 2 fields are defined on addresses 104-107 resp 108-116
-First field is firmware type
-0 - Unknown firmware or firmware unavailable. In this case only
-possible communication with firmware if any is possible only through
-multiboot information (e.g. vbe control pointer). Second field is in
-this case invalid
-1 - Coreboot. Does coreboot provides any services other than vbe to
-make distinguishing between Coreboot and no firmware wothy?
-2 - 32-bit OFW. Second field contains OFW call handle
-3 - 64-bit OFW. Second field contains OFW call handle
-4 - 32-bit EFI. Second field contains pointer to EFI system table.
-5 - 64-bit EFI. Second field contains pointer to EFI system table.
-All other values are reserved for future expansion
+On Tue, Sep 01, 2009 at 11:43:10PM +0800, Bean wrote:
+> On Tue, Sep 1, 2009 at 9:42 PM, Vladimir 'phcoder'
+> Serbinenko<phcoder@gmail.com> wrote:
+> > Hello. NESTED_ATTR_FUNC was introduced 6 years ago to workaround a bug
+> > in compiler. Now it creates only problems. In particular if they are
+> > used wrong it creates a bug of argument passing. Such bugs are
+> > difficult to find because it usually results in strange behaviour and
+> > in grub-emu NESTED_FUNC_ATTR is exteneded to an empty string so gdb
+> > and valgrind can't detect any error. Should we perhaps remove it
+> > coupled with adding a requirement for at least gcc 4.2? Can I run
+> > s/NESTED_FUNC_ATTR//g; on entire codebase and remove corresponding
+> > entry in configure.ac?
+> 
+> Hi,
+> 
+> I make an assembly dump of the code generated by gcc-4.2. Apparently,
+> the "FIX" is achieved by ignoring the regparm attribute at all.
+> __attribute__ ((__regparm__ (3))) doesn't have any effect any more, it
+> always pass the parameters on the stack. This defeats the original
+> purpose of -mregparm=3, which passes parameters using register and
+> therefore reduce module size. In fact, if we are going to use stack,
+> we could just remove -mregparm=3 option, this works for all version of
+> gcc.
+
+I have the impression that using stack isn't a good idea for GRUB, due to
+size and speed improvements, except in cases where we can't avoid it.
+
+If older versions of GCC ignore -mregparm, we need a configure check
+(I prefer one that checks for the feature itself, but a version check
+is also acceptable IMHO).
+
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+Robert Millan
 
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
