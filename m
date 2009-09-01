@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiVor-0007Jb-JN
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:53 -0400
+	id 1MiVrV-0000OB-Do
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 12:05:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiVoo-0007Gr-2R
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:50 -0400
+	id 1MiVrT-0000Mz-DG
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:05:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiVoj-0007Dc-4I
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:49 -0400
-Received: from [199.232.76.173] (port=46780 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVoi-0007DK-Lg
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:44 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41534 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MiVoi-0001cZ-4O
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:02:44 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MiVof-0005YN-64
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:02:41 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MiVoe-00072R-Lt
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 18:02:40 +0200
-Date: Tue, 1 Sep 2009 18:02:40 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090901160240.GA27042@thorin>
+	id 1MiVrO-0000KK-Nj
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:05:34 -0400
+Received: from [199.232.76.173] (port=38472 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVrO-0000KF-Jo
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:05:30 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:50686)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MiVrN-0002H6-W9
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 12:05:30 -0400
+Received: by pxi40 with SMTP id 40so104063pxi.5
+	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 09:05:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=bTj2Vm3m+AgXxhe44RKiacBuhoBrmOXNHCunnW05azY=;
+	b=I+1mD7leRuh3q0AxoCQgRvPdCceBrcvfBvwO/aArTjD6QZthqcTbr9aLlk84I9lRPp
+	8V1/R1bzIYNMX45d6VRWGeHEsW5w7eGB1Wj0TSlY8SSCtKpYuZz2PI5hGgsMvKBWDxgM
+	0u8wOt6njbAMEPeKzPFsv4c6i9nilk8EkiCHs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=Kjyf83JuqSc7qJc84eRuNLaKccgFCfUhLszvgg6OEEcLIE6FcccB7DzTQMnDVDAfOb
+	keDN/lB9PJox+9/wZNNUQpmd3uz0BAMeX52Tw77S1AODBOa7DaxP+xSqQMhtZBj4LGKJ
+	Q+iQiyyDfpuyz5CJqiXVDQYul4+98qZiTBY/o=
+MIME-Version: 1.0
+Received: by 10.140.166.20 with SMTP id o20mr1705791rve.75.1251821128372; Tue, 
+	01 Sep 2009 09:05:28 -0700 (PDT)
+In-Reply-To: <ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
 References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
 	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Date: Wed, 2 Sep 2009 00:05:28 +0800
+Message-ID: <ca0f59980909010905r136d142ds22c89c87e9592208@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,23 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 16:02:50 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 16:05:35 -0000
 
-On Tue, Sep 01, 2009 at 11:43:10PM +0800, Bean wrote:
+On Tue, Sep 1, 2009 at 11:43 PM, Bean<bean123ch@gmail.com> wrote:
 > On Tue, Sep 1, 2009 at 9:42 PM, Vladimir 'phcoder'
 > Serbinenko<phcoder@gmail.com> wrote:
-> > Hello. NESTED_ATTR_FUNC was introduced 6 years ago to workaround a bug
-> > in compiler. Now it creates only problems. In particular if they are
-> > used wrong it creates a bug of argument passing. Such bugs are
-> > difficult to find because it usually results in strange behaviour and
-> > in grub-emu NESTED_FUNC_ATTR is exteneded to an empty string so gdb
-> > and valgrind can't detect any error. Should we perhaps remove it
-> > coupled with adding a requirement for at least gcc 4.2? Can I run
-> > s/NESTED_FUNC_ATTR//g; on entire codebase and remove corresponding
-> > entry in configure.ac?
-> 
+>> Hello. NESTED_ATTR_FUNC was introduced 6 years ago to workaround a bug
+>> in compiler. Now it creates only problems. In particular if they are
+>> used wrong it creates a bug of argument passing. Such bugs are
+>> difficult to find because it usually results in strange behaviour and
+>> in grub-emu NESTED_FUNC_ATTR is exteneded to an empty string so gdb
+>> and valgrind can't detect any error. Should we perhaps remove it
+>> coupled with adding a requirement for at least gcc 4.2? Can I run
+>> s/NESTED_FUNC_ATTR//g; on entire codebase and remove corresponding
+>> entry in configure.ac?
+>
 > Hi,
-> 
+>
 > I make an assembly dump of the code generated by gcc-4.2. Apparently,
 > the "FIX" is achieved by ignoring the regparm attribute at all.
 > __attribute__ ((__regparm__ (3))) doesn't have any effect any more, it
@@ -75,19 +79,26 @@ On Tue, Sep 01, 2009 at 11:43:10PM +0800, Bean wrote:
 > therefore reduce module size. In fact, if we are going to use stack,
 > we could just remove -mregparm=3 option, this works for all version of
 > gcc.
+>
+> IMO, if we are to tackle the NESTED_FUNC_ATTR issue, we should do it
+> properly by removing nested function, this also has other advantages,
+> like allowing to run tools on systems like OSX that doesn't allow to
+> execute code in stack by default.
 
-I have the impression that using stack isn't a good idea for GRUB, due to
-size and speed improvements, except in cases where we can't avoid it.
+Hi,
 
-If older versions of GCC ignore -mregparm, we need a configure check
-(I prefer one that checks for the feature itself, but a version check
-is also acceptable IMHO).
+Oh BTW, I just remember a page comparing the benchmark of ubuntu, and
+find major slowdown in various tests after Ubuntu 7.04. Note that
+ubuntu 7.04 uses gcc 4.1, while ubuntu 8.04 uses gcc 4.2, could this
+be caused by the fact that gcc 4.2 starts to ignore some optimization
+flags ?
+
+http://www.phoronix.com/scan.php?page=article&item=ubuntu_bench_2008&num=1
 
 -- 
-Robert Millan
+Bean
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
