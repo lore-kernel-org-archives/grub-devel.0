@@ -1,54 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiNJE-0002Vc-6G
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:40 -0400
+	id 1MiRcQ-0002Vx-27
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 07:33:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiNJD-0002VX-5O
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:39 -0400
+	id 1MiRcJ-0002Us-D7
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 07:33:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiNJC-0002VK-6y
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:38 -0400
-Received: from [199.232.76.173] (port=44039 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiNJC-0002VH-48
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:38 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:64124)
+	id 1MiRcB-0002Tk-UJ
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 07:33:36 -0400
+Received: from [199.232.76.173] (port=35656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiRcA-0002Tb-Rb
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 07:33:30 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:42363 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1MiNJB-00012c-CY
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:37 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MiNJA-00065D-A8
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 02:57:36 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so630916fge.12
-	for <grub-devel@gnu.org>; Mon, 31 Aug 2009 23:57:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=HIVNEB7qMUPJgY6U22v222rF7IgbCk0MojmQ1DPZArc=;
-	b=o5mOI1R2fCLtEFald0Q7XbMXiq3r2KgMv8Jq8/CPOK3cSjJGkhheoYgM0+s0nTjl/b
-	FkeVgztpXsBfiBSsVtUH6fYq9qOeeVKFNjJ3E93JJLwtfPl1XRQxIvW2ZanYIrvMzvR+
-	jCA8ecVLRLDWzJ3RB8xdEW5OiSshaThvpByCs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=MQtbgxNrO3+p1KXsqnP97pah3pMlTtddUhfN7qv5hY/TTZfUO5qu+pP1hJCMVcyHp0
-	dWPno+qwqZoBZEfS6c4uzxTiKTiKt952Mhigae/ep62IDbpA+eJu74WCCn5UB0ZLArYr
-	FQnx9LTLoxlnC+o86zddWt0bpJ29lIFBHdet8=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.158.5 with SMTP id g5mr1341090fge.32.1251788255229; Mon, 31 
-	Aug 2009 23:57:35 -0700 (PDT)
-In-Reply-To: <20090830160124.GA10639@thorin>
-References: <20090830160124.GA10639@thorin>
-Date: Tue, 1 Sep 2009 08:57:35 +0200
-X-Google-Sender-Auth: 6705a13a2c35634b
-Message-ID: <a5d587fb0908312357wd1fb5d3v6e414ce51328a27a@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MiRcA-0006QH-Ac
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 07:33:30 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MiRc5-0003FR-OM
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:33:25 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MiRc4-0006aB-WC
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:33:25 +0200
+Date: Tue, 1 Sep 2009 13:33:24 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636025af149783104727eaa62
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Announcing GNU GRUB 1.97 beta1
+Message-ID: <20090901113324.GA25290@thorin>
+References: <d7ead6de0907151351y302c59c3xed2c4aaf6bc9c75f@mail.gmail.com>
+	<20090716155631.GE6771@thorin>
+	<d7ead6de0908281341q24625c95g26cc2f6748f5356b@mail.gmail.com>
+	<4A9BD1F3.6000008@peda.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4A9BD1F3.6000008@peda.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] reset USB controller
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,148 +52,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 06:57:39 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 11:33:40 -0000
 
---001636025af149783104727eaa62
-Content-Type: text/plain; charset=UTF-8
+On Mon, Aug 31, 2009 at 04:36:51PM +0300, Mikko Rantalainen wrote:
+> >> Is there some way we can make this simpler without compromising on boot
+> >> speed?  Adding more setup burden to the user should be the last ressort
+> >> IMO.
+> >>
+> > [...]
+> > Another usage is if OS doesn't deal with situation correctly.
+> > [...]
+> > If you consider this patch too hackish it can stay in my repo and
+> > people who really need can be said to use my repo or external module.
+> > If you consider this tweak possibility reasonable we can merge it
+> 
+> I don't know if the code quality is up to the requirements for getting
+> in the official trunk but I don't think that any method to deal with
+> broken BIOS or hardware cannot be too hackish. If the hardware (and this
+> includes the firmware) is broken and there's some hack that can make it
+> usable, just apply the hack. IMHO.
 
-Hello
+Working around broken BIOS or hardware can be ok.  It's putting burden on the
+user what sounds problematic.
 
-With 1.97 beta1 I cannot use config files like the one attached.
+-- 
+Robert Millan
 
-The message is 'You need to load the kernel first.'
-
-I did not try with 1.97 beta1 yet but with recent trunk I could not
-use the config file but I still could boot using these commands.
-
-linux /boot/vmlinuz-... root=/dev/sda7 ro
-initrd /boot/initrd.img-...
-boot
-
-A there is a suggestion in the Debian bug report to comment out the
-search lines but that does not help.
-
-Any ideas why booting with the config file might fail?
-
-
-Thanks
-
-Michal
-
---001636025af149783104727eaa62
-Content-Type: application/octet-stream; name="grub.cfg"
-Content-Disposition: attachment; filename="grub.cfg"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fz2a4x5h1
-
-IwojIERPIE5PVCBFRElUIFRISVMgRklMRQojCiMgSXQgaXMgYXV0b21hdGljYWxseSBnZW5lcmF0
-ZWQgYnkgL3Vzci9zYmluL2dydWItbWtjb25maWcgdXNpbmcgdGVtcGxhdGVzCiMgZnJvbSAvZXRj
-L2dydWIuZCBhbmQgc2V0dGluZ3MgZnJvbSAvZXRjL2RlZmF1bHQvZ3J1YgojCgojIyMgQkVHSU4g
-L2V0Yy9ncnViLmQvMDBfaGVhZGVyICMjIwpzZXQgZGVmYXVsdD0wCnNldCB0aW1lb3V0PTUKc2V0
-IHJvb3Q9KGhkMCw3KQpzZWFyY2ggLS1uby1mbG9wcHkgLS1mcy11dWlkIC0tc2V0IGFlN2Q1MDk1
-LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMwppZiBsb2FkZm9udCAvdXNyL3NoYXJlL2dydWIv
-dW5pY29kZS5wZjIgOyB0aGVuCiAgc2V0IGdmeG1vZGU9NjQweDQ4MAogIGluc21vZCBnZnh0ZXJt
-CiAgaW5zbW9kIHZiZQogIGlmIHRlcm1pbmFsX291dHB1dC5nZnh0ZXJtIDsgdGhlbiB0cnVlIDsg
-ZWxzZQogICAgIyBGb3IgYmFja3dhcmQgY29tcGF0aWJpbGl0eSB3aXRoIHZlcnNpb25zIG9mIHRl
-cm1pbmFsLm1vZCB0aGF0IGRvbid0CiAgICAjIHVuZGVyc3RhbmQgdGVybWluYWxfb3V0cHV0CiAg
-ICB0ZXJtaW5hbCBnZnh0ZXJtCiAgZmkKZmkKIyMjIEVORCAvZXRjL2dydWIuZC8wMF9oZWFkZXIg
-IyMjCgojIyMgQkVHSU4gL2V0Yy9ncnViLmQvMDVfZGViaWFuX3RoZW1lICMjIwpzZXQgbWVudV9j
-b2xvcl9ub3JtYWw9Y3lhbi9ibHVlCnNldCBtZW51X2NvbG9yX2hpZ2hsaWdodD13aGl0ZS9ibHVl
-CiMjIyBFTkQgL2V0Yy9ncnViLmQvMDVfZGViaWFuX3RoZW1lICMjIwoKIyMjIEJFR0lOIC9ldGMv
-Z3J1Yi5kLzEwX2xpbnV4ICMjIwptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGludXgsIExpbnV4IDIu
-Ni4zMC0xLWFtZDY0IiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1mbG9wcHkgLS1m
-cy11dWlkIC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMwoJbGludXgJ
-L2Jvb3Qvdm1saW51eC0yLjYuMzAtMS1hbWQ2NCByb290PVVVSUQ9YWU3ZDUwOTUtYzhiMy00MjA1
-LWFmMGUtMDMyYjBlMTI0ZWMzIHJvICBxdWlldAoJaW5pdHJkCS9ib290L2luaXRyZC5pbWctMi42
-LjMwLTEtYW1kNjQKfQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGludXgsIExpbnV4IDIuNi4zMC0x
-LWFtZDY0IChyZWNvdmVyeSBtb2RlKSIgewoJc2V0IHJvb3Q9KGhkMCw3KQoJc2VhcmNoIC0tbm8t
-ZmxvcHB5IC0tZnMtdXVpZCAtLXNldCBhZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRl
-YzMKCWxpbnV4CS9ib290L3ZtbGludXgtMi42LjMwLTEtYW1kNjQgcm9vdD1VVUlEPWFlN2Q1MDk1
-LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMyBybyBzaW5nbGUgCglpbml0cmQJL2Jvb3QvaW5p
-dHJkLmltZy0yLjYuMzAtMS1hbWQ2NAp9Cm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGlu
-dXggMi42LjMwLTEtYW1kNjQiIHsKCXNldCByb290PShoZDAsNykKCXNlYXJjaCAtLW5vLWZsb3Bw
-eSAtLWZzLXV1aWQgLS1zZXQgYWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzCgls
-aW51eAkvYm9vdC92bWxpbnV6LTIuNi4zMC0xLWFtZDY0IHJvb3Q9VVVJRD1hZTdkNTA5NS1jOGIz
-LTQyMDUtYWYwZS0wMzJiMGUxMjRlYzMgcm8gIHF1aWV0Cglpbml0cmQJL2Jvb3QvaW5pdHJkLmlt
-Zy0yLjYuMzAtMS1hbWQ2NAp9Cm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGludXggMi42
-LjMwLTEtYW1kNjQgKHJlY292ZXJ5IG1vZGUpIiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2gg
-LS1uby1mbG9wcHkgLS1mcy11dWlkIC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIw
-ZTEyNGVjMwoJbGludXgJL2Jvb3Qvdm1saW51ei0yLjYuMzAtMS1hbWQ2NCByb290PVVVSUQ9YWU3
-ZDUwOTUtYzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzIHJvIHNpbmdsZSAKCWluaXRyZAkvYm9v
-dC9pbml0cmQuaW1nLTIuNi4zMC0xLWFtZDY0Cn0KbWVudWVudHJ5ICJEZWJpYW4gR05VL0xpbnV4
-LCBMaW51eCAyLjYuMjktMS1hbWQ2NCIgewoJc2V0IHJvb3Q9KGhkMCw3KQoJc2VhcmNoIC0tbm8t
-ZmxvcHB5IC0tZnMtdXVpZCAtLXNldCBhZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRl
-YzMKCWxpbnV4CS9ib290L3ZtbGludXotMi42LjI5LTEtYW1kNjQgcm9vdD1VVUlEPWFlN2Q1MDk1
-LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMyBybyAgcXVpZXQKCWluaXRyZAkvYm9vdC9pbml0
-cmQuaW1nLTIuNi4yOS0xLWFtZDY0Cn0KbWVudWVudHJ5ICJEZWJpYW4gR05VL0xpbnV4LCBMaW51
-eCAyLjYuMjktMS1hbWQ2NCAocmVjb3ZlcnkgbW9kZSkiIHsKCXNldCByb290PShoZDAsNykKCXNl
-YXJjaCAtLW5vLWZsb3BweSAtLWZzLXV1aWQgLS1zZXQgYWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUt
-MDMyYjBlMTI0ZWMzCglsaW51eAkvYm9vdC92bWxpbnV6LTIuNi4yOS0xLWFtZDY0IHJvb3Q9VVVJ
-RD1hZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRlYzMgcm8gc2luZ2xlIAoJaW5pdHJk
-CS9ib290L2luaXRyZC5pbWctMi42LjI5LTEtYW1kNjQKfQptZW51ZW50cnkgIkRlYmlhbiBHTlUv
-TGludXgsIExpbnV4IDIuNi4yOC4zIiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1m
-bG9wcHkgLS1mcy11dWlkIC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVj
-MwoJbGludXgJL2Jvb3Qvdm1saW51ei0yLjYuMjguMyByb290PVVVSUQ9YWU3ZDUwOTUtYzhiMy00
-MjA1LWFmMGUtMDMyYjBlMTI0ZWMzIHJvICBxdWlldAoJaW5pdHJkCS9ib290L2luaXRyZC5pbWct
-Mi42LjI4LjMKfQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGludXgsIExpbnV4IDIuNi4yOC4zIChy
-ZWNvdmVyeSBtb2RlKSIgewoJc2V0IHJvb3Q9KGhkMCw3KQoJc2VhcmNoIC0tbm8tZmxvcHB5IC0t
-ZnMtdXVpZCAtLXNldCBhZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRlYzMKCWxpbnV4
-CS9ib290L3ZtbGludXotMi42LjI4LjMgcm9vdD1VVUlEPWFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBl
-LTAzMmIwZTEyNGVjMyBybyBzaW5nbGUgCglpbml0cmQJL2Jvb3QvaW5pdHJkLmltZy0yLjYuMjgu
-Mwp9Cm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGludXggMi42LjI2LTItYW1kNjQiIHsK
-CXNldCByb290PShoZDAsNykKCXNlYXJjaCAtLW5vLWZsb3BweSAtLWZzLXV1aWQgLS1zZXQgYWU3
-ZDUwOTUtYzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzCglsaW51eAkvYm9vdC92bWxpbnV6LTIu
-Ni4yNi0yLWFtZDY0IHJvb3Q9VVVJRD1hZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRl
-YzMgcm8gIHF1aWV0Cglpbml0cmQJL2Jvb3QvaW5pdHJkLmltZy0yLjYuMjYtMi1hbWQ2NAp9Cm1l
-bnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGludXggMi42LjI2LTItYW1kNjQgKHJlY292ZXJ5
-IG1vZGUpIiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1mbG9wcHkgLS1mcy11dWlk
-IC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMwoJbGludXgJL2Jvb3Qv
-dm1saW51ei0yLjYuMjYtMi1hbWQ2NCByb290PVVVSUQ9YWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUt
-MDMyYjBlMTI0ZWMzIHJvIHNpbmdsZSAKCWluaXRyZAkvYm9vdC9pbml0cmQuaW1nLTIuNi4yNi0y
-LWFtZDY0Cn0KbWVudWVudHJ5ICJEZWJpYW4gR05VL0xpbnV4LCBMaW51eCAyLjYuMjYtMS1hbWQ2
-NCIgewoJc2V0IHJvb3Q9KGhkMCw3KQoJc2VhcmNoIC0tbm8tZmxvcHB5IC0tZnMtdXVpZCAtLXNl
-dCBhZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRlYzMKCWxpbnV4CS9ib290L3ZtbGlu
-dXotMi42LjI2LTEtYW1kNjQgcm9vdD1VVUlEPWFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIw
-ZTEyNGVjMyBybyAgcXVpZXQKCWluaXRyZAkvYm9vdC9pbml0cmQuaW1nLTIuNi4yNi0xLWFtZDY0
-Cn0KbWVudWVudHJ5ICJEZWJpYW4gR05VL0xpbnV4LCBMaW51eCAyLjYuMjYtMS1hbWQ2NCAocmVj
-b3ZlcnkgbW9kZSkiIHsKCXNldCByb290PShoZDAsNykKCXNlYXJjaCAtLW5vLWZsb3BweSAtLWZz
-LXV1aWQgLS1zZXQgYWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzCglsaW51eAkv
-Ym9vdC92bWxpbnV6LTIuNi4yNi0xLWFtZDY0IHJvb3Q9VVVJRD1hZTdkNTA5NS1jOGIzLTQyMDUt
-YWYwZS0wMzJiMGUxMjRlYzMgcm8gc2luZ2xlIAoJaW5pdHJkCS9ib290L2luaXRyZC5pbWctMi42
-LjI2LTEtYW1kNjQKfQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGludXgsIExpbnV4IDIuNi4yNS0y
-LWFtZDY0IiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1mbG9wcHkgLS1mcy11dWlk
-IC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMwoJbGludXgJL2Jvb3Qv
-dm1saW51ei0yLjYuMjUtMi1hbWQ2NCByb290PVVVSUQ9YWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUt
-MDMyYjBlMTI0ZWMzIHJvICBxdWlldAoJaW5pdHJkCS9ib290L2luaXRyZC5pbWctMi42LjI1LTIt
-YW1kNjQKfQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGludXgsIExpbnV4IDIuNi4yNS0yLWFtZDY0
-IChyZWNvdmVyeSBtb2RlKSIgewoJc2V0IHJvb3Q9KGhkMCw3KQoJc2VhcmNoIC0tbm8tZmxvcHB5
-IC0tZnMtdXVpZCAtLXNldCBhZTdkNTA5NS1jOGIzLTQyMDUtYWYwZS0wMzJiMGUxMjRlYzMKCWxp
-bnV4CS9ib290L3ZtbGludXotMi42LjI1LTItYW1kNjQgcm9vdD1VVUlEPWFlN2Q1MDk1LWM4YjMt
-NDIwNS1hZjBlLTAzMmIwZTEyNGVjMyBybyBzaW5nbGUgCglpbml0cmQJL2Jvb3QvaW5pdHJkLmlt
-Zy0yLjYuMjUtMi1hbWQ2NAp9Cm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGludXggMi42
-LjI0LTEtYW1kNjQiIHsKCXNldCByb290PShoZDAsNykKCXNlYXJjaCAtLW5vLWZsb3BweSAtLWZz
-LXV1aWQgLS1zZXQgYWU3ZDUwOTUtYzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzCglsaW51eAkv
-Ym9vdC92bWxpbnV6LTIuNi4yNC0xLWFtZDY0IHJvb3Q9VVVJRD1hZTdkNTA5NS1jOGIzLTQyMDUt
-YWYwZS0wMzJiMGUxMjRlYzMgcm8gIHF1aWV0Cglpbml0cmQJL2Jvb3QvaW5pdHJkLmltZy0yLjYu
-MjQtMS1hbWQ2NAp9Cm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgTGludXggMi42LjI0LTEt
-YW1kNjQgKHJlY292ZXJ5IG1vZGUpIiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1m
-bG9wcHkgLS1mcy11dWlkIC0tc2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVj
-MwoJbGludXgJL2Jvb3Qvdm1saW51ei0yLjYuMjQtMS1hbWQ2NCByb290PVVVSUQ9YWU3ZDUwOTUt
-YzhiMy00MjA1LWFmMGUtMDMyYjBlMTI0ZWMzIHJvIHNpbmdsZSAKCWluaXRyZAkvYm9vdC9pbml0
-cmQuaW1nLTIuNi4yNC0xLWFtZDY0Cn0KIyMjIEVORCAvZXRjL2dydWIuZC8xMF9saW51eCAjIyMK
-CiMjIyBCRUdJTiAvZXRjL2dydWIuZC8yMF9tZW10ZXN0ODYgIyMjCm1lbnVlbnRyeSAiTWVtb3J5
-IHRlc3QgKG1lbXRlc3Q4NikiIHsKCWxpbnV4CS9tZW10ZXN0ODYuYmluCn0KIyMjIEVORCAvZXRj
-L2dydWIuZC8yMF9tZW10ZXN0ODYgIyMjCgojIyMgQkVHSU4gL2V0Yy9ncnViLmQvMjBfbWVtdGVz
-dDg2KyAjIyMKbWVudWVudHJ5ICJNZW1vcnkgdGVzdCAobWVtdGVzdDg2KykiIHsKCWxpbnV4CS9t
-ZW10ZXN0ODYrLmJpbgp9CiMjIyBFTkQgL2V0Yy9ncnViLmQvMjBfbWVtdGVzdDg2KyAjIyMKCiMj
-IyBCRUdJTiAvZXRjL2dydWIuZC8yMl9pbnZhZGVycyAjIyMKbWVudWVudHJ5ICJHUlVCIEludmFk
-ZXJzIiB7CglzZXQgcm9vdD0oaGQwLDcpCglzZWFyY2ggLS1uby1mbG9wcHkgLS1mcy11dWlkIC0t
-c2V0IGFlN2Q1MDk1LWM4YjMtNDIwNS1hZjBlLTAzMmIwZTEyNGVjMwoJbXVsdGlib290CS9ib290
-L2ludmFkZXJzCn0KIyMjIEVORCAvZXRjL2dydWIuZC8yMl9pbnZhZGVycyAjIyMKCiMjIyBCRUdJ
-TiAvZXRjL2dydWIuZC8zMF9vcy1wcm9iZXIgIyMjCiMjIyBFTkQgL2V0Yy9ncnViLmQvMzBfb3Mt
-cHJvYmVyICMjIwoKIyMjIEJFR0lOIC9ldGMvZ3J1Yi5kLzQwX2N1c3RvbSAjIyMKIyBUaGlzIGZp
-bGUgaXMgYW4gZXhhbXBsZSBvbiBob3cgdG8gYWRkIGN1c3RvbSBlbnRyaWVzCiMjIyBFTkQgL2V0
-Yy9ncnViLmQvNDBfY3VzdG9tICMjIwo=
---001636025af149783104727eaa62--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
