@@ -1,39 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiZ3f-0001ss-PL
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 15:30:23 -0400
+	id 1Miapb-0008Go-3b
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiZ3e-0001rw-J6
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 15:30:22 -0400
+	id 1MiapZ-0008GI-SF
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiZ3a-0001qM-6F
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 15:30:22 -0400
-Received: from [199.232.76.173] (port=37469 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiZ3a-0001qH-0h
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 15:30:18 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:33648)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MiZ3Z-0007Pt-5E
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 15:30:17 -0400
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id DE9B04C8157
-	for <grub-devel@gnu.org>; Tue,  1 Sep 2009 21:30:05 +0200 (CEST)
-Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 7BB214C80E6
-	for <grub-devel@gnu.org>; Tue,  1 Sep 2009 21:30:02 +0200 (CEST)
-Message-Id: <69BDFFD8-BF4F-4BFD-AE3C-A0C9A1A90A49@zetam.org>
-From: Yves Blusseau <blusseau@zetam.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
-Content-Type: multipart/signed; boundary=Apple-Mail-6-795778717; micalg=sha1;
-	protocol="application/pkcs7-signature"
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Tue, 1 Sep 2009 21:30:01 +0200
-References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
-	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
+	id 1MiapY-0008FR-6n
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:57 -0400
+Received: from [199.232.76.173] (port=54065 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiapY-0008FL-2m
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:56 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:45207)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <zorry@ume.nu>) id 1MiapX-0000TJ-MT
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:55 -0400
+Received: from ip1-68.bon.riksnet.se ([77.110.8.68] helo=micha.ume.nu)
+	by mx20.gnu.org with esmtp (Exim 4.60) (envelope-from <zorry@ume.nu>)
+	id 1MiapV-0007qQ-A5
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:53 -0400
+Received: from localhost (micha.ume.nu [127.0.0.1])
+	by micha.ume.nu (Postfix) with ESMTP id 7BDDF149A3
+	for <grub-devel@gnu.org>; Wed,  2 Sep 2009 00:13:54 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at ume.nu
+Received: from micha.ume.nu ([127.0.0.1])
+	by localhost (micha.ume.nu [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id fLUPozzfbalp for <grub-devel@gnu.org>;
+	Wed,  2 Sep 2009 00:13:40 +0200 (CEST)
+Received: from laptop1.localnet (ip1-67.bon.riksnet.se [77.110.8.67])
+	by micha.ume.nu (Postfix) with ESMTP id 2DC0014938
+	for <grub-devel@gnu.org>; Wed,  2 Sep 2009 00:13:40 +0200 (CEST)
+From: Magnus Granberg <zorry@ume.nu>
+Organization: Ume.nu
+To: grub-devel@gnu.org
+Date: Tue, 1 Sep 2009 23:46:21 +0200
+User-Agent: KMail/1.12.0 (Linux/2.6.30-gentoo-r5; KDE/4.3.0; x86_64; ; )
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200909012346.21400.zorry@ume.nu>
+X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-Greylist: delayed 1461 seconds by postgrey-1.27 at nadesico;
+	Tue, 01 Sep 2009 17:23:51 EDT
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: [PATCH] Some distributions ship compilers that include -fPIE in the
+	default specs (Gentoo Hardened)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,108 +59,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 19:30:23 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 21:23:58 -0000
 
+Hi
 
---Apple-Mail-6-795778717
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	format=flowed;
-	delsp=yes
-Content-Transfer-Encoding: quoted-printable
+On Gentoo Hardened we compile with -fPIE in the default specs and
+grub fails to compile.
+This patch check if the compiler use -fPIE in the default specs and add
+-fno-PIE to TARGET_CFLAGS.
 
+--- aclocal.m4.zorry	2008-02-03 14:11:28.000000000 +0100
++++ aclocal.m4	2009-08-22 01:05:56.000000000 +0200
+@@ -362,3 +362,31 @@
+   AC_MSG_RESULT([no])
+ [fi]
+ ])
++
++dnl Check if the C compiler supports `-fPIE'.
++AC_DEFUN(grub_CHECK_PIE,[
++[# Position independent executable.
++pie_possible=yes]
++AC_MSG_CHECKING([whether `$CC' has `-fPIE' as default])
++# Is this a reliable test case?
++AC_LANG_CONFTEST([[
++#ifdef __PIE__
++int main() {
++	return 0;
++}
++#else
++#error NO __PIE__ DEFINED
++#endif
++]])
++
++[# `$CC -c -o ...' might not be portable.  But, oh, well...  Is calling
++# `ac_compile' like this correct, after all?
++if eval "$ac_compile -S -o conftest.s" 2> /dev/null; then]
++  AC_MSG_RESULT([yes])
++  [# Should we clear up other files as well, having called `AC_LANG_CONFTEST'?
++  rm -f conftest.s
++else
++  pie_possible=no]
++  AC_MSG_RESULT([no])
++[fi]
++])
+--- configure.ac.zorry	2008-02-03 14:41:51.000000000 +0100
++++ configure.ac	2009-09-01 01:05:34.000000000 +0200
+@@ -251,6 +251,14 @@
+ # Compiler features.
+ #
+ 
++# Position independent executable.
++grub_CHECK_PIE
++[# Need that, because some distributions ship compilers that include
++# `-fPIE' in the default specs.
++if [ x"$pie_possible" = xyes ]; then
++  TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIE"
++fi]
++
+ # Smashing stack protector.
+ grub_CHECK_STACK_PROTECTOR
+ [# Need that, because some distributions ship compilers that include
 
-Le 1 sept. 09 =E0 17:43, Bean a =E9crit :
+---
+Hardened-Development Overlay
+Magnus Granberg (Zorry) <zorry@ume.nu>
 
-> On Tue, Sep 1, 2009 at 9:42 PM, Vladimir 'phcoder'
-> Serbinenko<phcoder@gmail.com> wrote:
->> Hello. NESTED_ATTR_FUNC was introduced 6 years ago to workaround a =20=
-
->> bug
->> in compiler. Now it creates only problems. In particular if they are
->> used wrong it creates a bug of argument passing. Such bugs are
->> difficult to find because it usually results in strange behaviour and
->> in grub-emu NESTED_FUNC_ATTR is exteneded to an empty string so gdb
->> and valgrind can't detect any error. Should we perhaps remove it
->> coupled with adding a requirement for at least gcc 4.2? Can I run
->> s/NESTED_FUNC_ATTR//g; on entire codebase and remove corresponding
->> entry in configure.ac?
->
-> Hi,
->
-> I make an assembly dump of the code generated by gcc-4.2. Apparently,
-> the "FIX" is achieved by ignoring the regparm attribute at all.
-> __attribute__ ((__regparm__ (3))) doesn't have any effect any more, it
-> always pass the parameters on the stack. This defeats the original
-> purpose of -mregparm=3D3, which passes parameters using register and
-> therefore reduce module size. In fact, if we are going to use stack,
-> we could just remove -mregparm=3D3 option, this works for all version =
-of
-> gcc.
->
-> IMO, if we are to tackle the NESTED_FUNC_ATTR issue, we should do it
-> properly by removing nested function, this also has other advantages,
-> like allowing to run tools on systems like OSX that doesn't allow to
-> execute code in stack by default.
-
-Agree with Bean, it's the last "issue" that made that we can't run =20
-tool on OSX directly.
-
-Regards,
-Yves Blusseau=
-
---Apple-Mail-6-795778717
-Content-Disposition: attachment;
-	filename=smime.p7s
-Content-Type: application/pkcs7-signature;
-	name=smime.p7s
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGSTCCAwIw
-ggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
-JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
-ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0
-NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1
-c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb2
-4DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIx
-j/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBL
-BK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMo
-pYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+
-b48p1/BLd8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIB
-AQQEAwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZd
-FbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6k
-r/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJKoZIhvcNAQEF
-BQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQBgNVBAcTCUNhcGUg
-VG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsTH0NlcnRpZmljYXRpb24g
-U2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBDQTEr
-MCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhhd3RlLmNvbTAeFw0wMzA3MTcwMDAw
-MDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29uc3Vs
-dGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWlu
-ZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me
-7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDXAmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r
-1fOCdz0Dviv+uxg+B79AgAJk16emu59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCB
-kTASBgNVHRMBAf8ECDAGAQH/AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3Rl
-LmNvbS9UaGF3dGVQZXJzb25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAg
-pB4wHDEaMBgGA1UEAxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPq
-Cy7MDaNmrGcPf6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUa
-C4J0niVQlGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx
-0x1G/11fZU8xggMQMIIDDAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNz
-dWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBbzAYBgkqhkiG9w0BCQMxCwYJ
-KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDExOTMwMDJaMCMGCSqGSIb3DQEJBDEWBBQ1
-UkozOGgqV94sLYAq8iQohAf5XTCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
-A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
-bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAIL
-MXigdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRk
-LjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
-TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAB7ose7tc3F5DI4DrDVCKmWqrCi8CrCVxfM2peunx
-nuQ9EdDcZWBOKf8sBFFs7bJafaAbwrUpTlDe6vki3CSx/kOEaMauUdiQfOI6BsDoZDKqzOZzfVhF
-tK6cYogPPnleX1g5LFAUqACuGg33w0ep/HrwLbAUjDjMQ5QzGHWL1YAI1WqJquQFHeprRiqLqDy3
-LB8MDiFKL29g0Z/0NVWuxkqWkTlYUeOW/0PFFiEpbzqp9iLtPPR5TtvYI/rDSp8C6FX6pDB7rTAg
-6S/4KsS7unCI1rfjMmo/IzIaSIGRkDLZqGe3MWXcVZabmmM7MV0ULE+BEaz490opdYEo9l1rJAAA
-AAAAAA==
-
---Apple-Mail-6-795778717--
+ 
 
 
