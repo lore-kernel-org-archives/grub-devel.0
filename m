@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiUDJ-0007pC-Gk
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 10:20:01 -0400
+	id 1MiVQB-00023K-43
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 11:37:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiUDH-0007lS-8R
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 10:19:59 -0400
+	id 1MiVQ7-00021z-9G
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:37:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiUDC-0007i3-Hl
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 10:19:58 -0400
-Received: from [199.232.76.173] (port=34319 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiUDC-0007hy-El
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 10:19:54 -0400
-Received: from mail-pz0-f193.google.com ([209.85.222.193]:57786)
+	id 1MiVQ1-00021H-Ti
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:37:18 -0400
+Received: from [199.232.76.173] (port=45928 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiVQ1-00021E-Mq
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:37:13 -0400
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:41223)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MiUDB-0005Aw-QU
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 10:19:54 -0400
-Received: by mail-pz0-f193.google.com with SMTP id 31so22876pzk.6
-	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 07:19:53 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MiVQ0-0004Er-CZ
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 11:37:13 -0400
+Received: by bwz22 with SMTP id 22so63624bwz.42
+	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 08:37:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=HW7L7jKW3bFDcGPBnWVPwUW3ONOtHfxeL1cII5aNCdU=;
-	b=iXH/e1FfYgGvoKhyKOpGVG6QqqopreANwuS1ECYEUNs0h8AMkArW/1tSv9qCSiqS91
-	EpyuHu0wWT8sVkTLDScufhR3MBYrOCPzCftAdo6WQvUP9kSfpkljFBeIRZW+FCanUdhL
-	FoqwkzgwXLc1azYXli+Gs0BRwfWzJLAi4VEkY=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=1n4FupcLskQIxZVgXJsLYM38dMeYsGqSssY0ZXNM7uo=;
+	b=A/SLbBunMF+hi3g+gICdq6kRurHqOvcp1HK/BCimdHiFlBU5fWj6+wNArTFHpysdtR
+	+8x2RyRcIX7XroDMDfUF9f0pc+OtH2LB/1rCZ3z5lNkII5uv2+Q3U5LP61JXNFx5FFrY
+	wv/a3JmdCb1Sd6Mta0H+K4aY+0v/0w4k9+TBk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=oVNRK/dFcGaBnniCDtkn/GN+t8rgzaoYT/KFOqaE8SHnKUI/xivJ7zhSnlL5wlVXPd
-	HbI6sze8GEac/3LDpP+PKU+g6kNqu5ukM1aFwH5NBnAZrqNQIr18/qjchd2oR1ywsv33
-	df+KqMgenGokFWBfVOka3dZkVgMFuVOiFR0Ls=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=R1lmBBiE8xRb+Gd3I7JN4jcJxE8oHhVtjcF5y2cJT+GNeHKZ59BdyE8ouCbKNfrS/z
+	48tlKDiD5AV/KhFJhJsJiMEDvfsD6+Q4QlXoZu77xOXTGB9TFAVOAGQ3QoYHMRUMhBoX
+	2dV1Bjm8yqc3rwUaqHb5mw8cPlczMjGYv/xj4=
 MIME-Version: 1.0
-Received: by 10.140.174.14 with SMTP id w14mr1594750rve.285.1251814793511; 
-	Tue, 01 Sep 2009 07:19:53 -0700 (PDT)
-In-Reply-To: <d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
-References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
-	<ca0f59980909010704l4d8bee3ewfa723212c0999c88@mail.gmail.com>
-	<d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
-Date: Tue, 1 Sep 2009 22:19:53 +0800
-Message-ID: <ca0f59980909010719w1996577fj455563f98a6a8e4b@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.204.153.20 with SMTP id i20mr5657859bkw.126.1251819431112; 
+	Tue, 01 Sep 2009 08:37:11 -0700 (PDT)
+Date: Tue, 1 Sep 2009 17:37:11 +0200
+Message-ID: <d7ead6de0909010837k285d1a88tdee3d999d3cd57e2@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Require at least gcc 4.2
+Subject: [RFC] Multiboot ammendment: non-VBE video
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,41 +50,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 14:19:59 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 15:37:19 -0000
 
-On Tue, Sep 1, 2009 at 10:12 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Tue, Sep 1, 2009 at 4:04 PM, Bean<bean123ch@gmail.com> wrote:
->> On Tue, Sep 1, 2009 at 9:44 PM, Vladimir 'phcoder'
->> Serbinenko<phcoder@gmail.com> wrote:
->>> It looks like grub2's codebase triggers bugs in old compiler. I don't
->>> feel like we should support these compilers at all. Hence this patch.
->>> If someone wants to use older compiler he's free to patch this check
->>> out but this way he's aware that we don't support gcc prior to 4.2
->>
->> Hi,
->>
->> I don't think it's gcc's version that's causing the problem, it's the
->> bug of some local port like apple's gcc. In fact, I've been using
->> mingw gcc 3.4.5 for a long time and doesn't seem to have issue. It'd
->> be nice to locate the specific bug and write a small test problem to
->> check for it (something like NESTED_FUNC_ATTR), instead of reply
->> blindly on gcc version. (what if apple's gcc-4.2 also contain some bug
->> ?)
-> There was a test to check for it but it was removed because there is
-> no way to do such check in cross-compiler environment.
-> Even if gcc<4.2 seem to work ok I think we shouldn't waste resources
-> on it and officially declare a minimal requirement ("you're free to go
-> under requirement but don't post bugreports if you do")
+Hello. I'm implementing video part of multiboot specification.
+Currently the only defined interface is for providing VBE info. I
+propose following way to set fields if video is non VBE:
+vbe_control_info=0xffffffff
+When vbe_control_info is set to 0xffffffff all VBE-specific fields are invalid
+vbe_mode set to 0xffff
+vbe_interface_seg=0xffff
+vbe_interface_off=0xffff
+vbe_interface_len=0xff
+vbe_mode_info points to structure similar to vbe_mode_info but with
+all vbe-specific fields set to zero. Remaining (valid) fields are
+(full structur is in include/grub/i386/pc/vbe.h)
 
-Hi,
+  grub_uint16_t bytes_per_scan_line;
+  grub_uint16_t x_resolution;
+  grub_uint16_t y_resolution;
+  grub_uint8_t bits_per_pixel;
+  grub_uint8_t memory_model;
 
-Could you post a small test problem that illustrate the bug ?
+  grub_uint8_t red_mask_size;
+  grub_uint8_t red_field_position;
+  grub_uint8_t green_mask_size;
+  grub_uint8_t green_field_position;
+  grub_uint8_t blue_mask_size;
+  grub_uint8_t blue_field_position;
+  grub_uint8_t rsvd_mask_size;
+  grub_uint8_t rsvd_field_position;
+  grub_uint8_t direct_color_mode_info;
+
+  grub_vbe_physptr_t phys_base_addr;
+
+  grub_uint16_t lin_bytes_per_scan_line;
+  grub_uint8_t lin_red_mask_size;
+  grub_uint8_t lin_red_field_position;
+  grub_uint8_t lin_green_mask_size;
+  grub_uint8_t lin_green_field_position;
+  grub_uint8_t lin_blue_mask_size;
+  grub_uint8_t lin_blue_field_position;
+  grub_uint8_t lin_rsvd_mask_size;
+  grub_uint8_t lin_rsvd_field_position;
+
 
 -- 
-Bean
+Regards
+Vladimir 'phcoder' Serbinenko
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
