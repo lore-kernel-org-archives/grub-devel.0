@@ -1,46 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiXVG-0003gG-GV
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 13:50:46 -0400
+	id 1MiXrn-0001ur-54
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiXVE-0003fZ-I2
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:50:44 -0400
+	id 1MiXrk-0001u6-Mf
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiXV9-0003dJ-2q
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:50:43 -0400
-Received: from [199.232.76.173] (port=44069 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiXV8-0003ct-R6
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:50:38 -0400
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:47185)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MiXV8-0005Fc-6d
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 13:50:38 -0400
-Received: by bwz22 with SMTP id 22so198842bwz.42
-	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 10:50:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=fL516Bl61VVZ4C90XoaUCgEuz9xcVOBHNCdE01+sO10=;
-	b=aBd9Qt/RRmCQrh4evdvb6/YpJwXDKdLqh5gjwQ1/NkucTwPCTsvYYiDVfXOgnOKYbo
-	BR3biRKbPvM/WJ2IHd5ZATKSbBVHkqUMZFVsWZgaYAPYK1cZdT30fkUIj+Uv9BgjnJIL
-	NQJu0bGyJkieJgONYdE2WydDPJuDf0FeOfnl8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=DaAZjKgX1F/8BkJpRTR5z9EUgxBereKW2IVBEjdBlpogSnA2nhxN999rK/zkka/YXL
-	Jfl5kNkjq95M98cCNYb3a6WssQbK0Y0PLmisk7BXYVx2YgsmCat6ZIePvy1JSAFXfYyY
-	2HdTEj9wyNiwzd348drSZ1xjrih7I8v9165tY=
-MIME-Version: 1.0
-Received: by 10.204.160.143 with SMTP id n15mr5737809bkx.183.1251827437089; 
-	Tue, 01 Sep 2009 10:50:37 -0700 (PDT)
-In-Reply-To: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
-References: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
-Date: Tue, 1 Sep 2009 19:50:36 +0200
-Message-ID: <d7ead6de0909011050g7a57ccedh1ad457b7d9da41ab@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	id 1MiXrg-0001tH-2o
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:00 -0400
+Received: from [199.232.76.173] (port=42380 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiXrf-0001tE-VO
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:13:55 -0400
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:41048)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MiXrf-00020O-HW
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:13:55 -0400
+Received: from fe-sfbay-09.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n81IDaQo027115
+	for <grub-devel@gnu.org>; Tue, 1 Sep 2009 11:13:48 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KPB0040016ZTD00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Tue,
+	01 Sep 2009 11:13:36 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KPB00GWE1AOV4H0@fe-sfbay-09.sun.com> for
+	grub-devel@gnu.org; Tue, 01 Sep 2009 11:13:36 -0700 (PDT)
+Date: Tue, 01 Sep 2009 11:11:23 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <d7ead6de0909011002q2c71c9fau57d7a76729b7b917@mail.gmail.com>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFC] multiboot ammendment firmware info
+Message-id: <alpine.GSO.2.00.0909011109420.499846@oretfbsg.Jrfg.Fha.PBZ>
+References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
+	<ca0f59980909010704l4d8bee3ewfa723212c0999c88@mail.gmail.com>
+	<d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
+	<ca0f59980909010719w1996577fj455563f98a6a8e4b@mail.gmail.com>
+	<d7ead6de0909011002q2c71c9fau57d7a76729b7b917@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Require at least gcc 4.2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,67 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 17:50:44 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 18:14:00 -0000
 
-On Tue, Sep 1, 2009 at 5:45 PM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> Hello I propose to define following additional structures for multiboot:
-> If flags[11] is set the field in addresses 88-95 contains an address
-> of RSDT as defined in ACPI specification
-> If flags[12] is set the field in addresses 96-103 contains an address
-> of SMBIOS anchor as defined in DMI specification
-> If flags[13] is set 2 fields are defined on addresses 104-107 resp 108-116
-> First field is firmware type
-> 0 - Unknown firmware or firmware unavailable. In this case only
-> possible communication with firmware if any is possible only through
-> multiboot information (e.g. vbe control pointer). Second field is in
-> this case invalid
-> 1 - Coreboot. Does coreboot provides any services other than vbe to
-> make distinguishing between Coreboot and no firmware wothy?
-> 2 - 32-bit OFW. Second field contains OFW call handle
-> 3 - 64-bit OFW. Second field contains OFW call handle
-> 4 - 32-bit EFI. Second field contains pointer to EFI system table.
-> 5 - 64-bit EFI. Second field contains pointer to EFI system table.
-> All other values are reserved for future expansion
-Sorry I forgot BIOS. So my proposition is:
+>>
+>> Hi,
+>>
+>> Could you post a small test problem that illustrate the bug ?
+> Yves Blusseau reported to me that modules compiled with gcc-4.0 based 
+> Apple's CC failed whereas the ones compiled with gcc-4.2 worked well. As 
+> MacOSX is the only OS I'm aware of which ships pre-4.2 gcc by default (the
 
-0 - Unknown firmware or firmware unavailable. In this case only
-possible communication with firmware if any is possible only through
-multiboot information (e.g. vbe control pointer). Second field is in
-this case invalid
-1 - Coreboot. Does coreboot provides any services other than vbe to
-make distinguishing between Coreboot and no firmware wothy?
-2 - BIOS. 16-bit mode BIOS interrupts are available. Second field is invalid
-3 - 32-bit OFW. Second field contains OFW call handle
-4 - 64-bit OFW. Second field contains OFW call handle
-5 - 32-bit EFI. Second field contains pointer to EFI system table.
-6 - 64-bit EFI. Second field contains pointer to EFI system table.
-All other values are reserved for future expansion
-Remark 1: firmware type only speaks about type and not quality of
-firmware. Any firmware call may hang, crash, malfunction or corrupt
-memory. Relying on firmware especially for non-firmware tasks is
-discouraged
-Remark 2: In case of EFI booter has to call EfiExitBootServices
-Another subject for discussion - if OS wants to make calls to EFI from
-protected mode it has to call set_virtual_address_map and for this it
-needs information about memory occupied by firmware do we add an
-additional pointer which contains an array of efi_memory_descriptors
-describing just the firmware or do we try to add this information to
-multiboot memory map?
+   Unfortunately, Solaris currently ships with
 
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
->
+% /usr/sfw/bin/gcc -v
+gcc version 3.4.3 (csl-sol210-3_4-20050802)
 
+   I'm not sure when we're updating to 4.x (hopefully soon, for many reasons, 
+but I just don't know).
 
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+  --S
 
 
