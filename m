@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MiXrn-0001ur-54
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:03 -0400
+	id 1MiYOU-0000Ii-Vb
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 14:47:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiXrk-0001u6-Mf
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:00 -0400
+	id 1MiYOU-0000Id-0m
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:47:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiXrg-0001tH-2o
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:14:00 -0400
-Received: from [199.232.76.173] (port=42380 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiXrf-0001tE-VO
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:13:55 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:41048)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MiXrf-00020O-HW
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:13:55 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n81IDaQo027115
-	for <grub-devel@gnu.org>; Tue, 1 Sep 2009 11:13:48 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPB0040016ZTD00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Tue,
-	01 Sep 2009 11:13:36 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPB00GWE1AOV4H0@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Tue, 01 Sep 2009 11:13:36 -0700 (PDT)
-Date: Tue, 01 Sep 2009 11:11:23 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <d7ead6de0909011002q2c71c9fau57d7a76729b7b917@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MiYOO-0000I4-4U
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:47:48 -0400
+Received: from [199.232.76.173] (port=55280 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MiYON-0000I1-T3
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:47:43 -0400
+Received: from arnold.marlboro.edu ([206.192.68.78]:38980)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1MiYON-0007WL-JE
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 14:47:43 -0400
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by arnold.marlboro.edu (Postfix) with ESMTP id 22C83178061;
+	Tue,  1 Sep 2009 14:47:34 -0400 (EDT)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id 10B3B11E5E9;
+	Tue,  1 Sep 2009 14:47:34 -0400 (EDT)
+Received: from [10.1.5.160] (mdhcp5-160.marlboro.edu [10.1.5.160])
+	by xyz.marlboro.edu (Postfix) with ESMTP id B5D613AC0C1;
+	Tue,  1 Sep 2009 14:47:32 -0400 (EDT)
+Message-ID: <4A9D6C47.3020806@isaac.cedarswampstudios.org>
+Date: Tue, 01 Sep 2009 14:47:35 -0400
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909011109420.499846@oretfbsg.Jrfg.Fha.PBZ>
-References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
-	<ca0f59980909010704l4d8bee3ewfa723212c0999c88@mail.gmail.com>
-	<d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
-	<ca0f59980909010719w1996577fj455563f98a6a8e4b@mail.gmail.com>
-	<d7ead6de0909011002q2c71c9fau57d7a76729b7b917@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Require at least gcc 4.2
+References: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
+	<d7ead6de0909011050g7a57ccedh1ad457b7d9da41ab@mail.gmail.com>
+In-Reply-To: <d7ead6de0909011050g7a57ccedh1ad457b7d9da41ab@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 22C83178061.AA5D5
+X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
+	score=-1.799, required 6, autolearn=disabled, ALL_TRUSTED -1.80,
+	BAYES_50 0.00)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1252435654.96713@pzKm4jp+CyHWrS6+BKPR+Q
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [RFC] multiboot ammendment firmware info
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,24 +60,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 18:14:00 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 18:47:50 -0000
 
->>
->> Hi,
->>
->> Could you post a small test problem that illustrate the bug ?
-> Yves Blusseau reported to me that modules compiled with gcc-4.0 based 
-> Apple's CC failed whereas the ones compiled with gcc-4.2 worked well. As 
-> MacOSX is the only OS I'm aware of which ships pre-4.2 gcc by default (the
+Vladimir 'phcoder' Serbinenko wrote:
+>> If flags[13] is set 2 fields are defined on addresses 104-107 resp 108-116
+>> First field is firmware type
+> 2 - BIOS. 16-bit mode BIOS interrupts are available. Second field is invalid
+> 5 - 32-bit EFI. Second field contains pointer to EFI system table.
 
-   Unfortunately, Solaris currently ships with
+What about on Apple's EFI with its "compatibility" BIOS also activated? 
+  Don't both firmware interfaces work then, and one could theoretically 
+want to pass both EFI and BIOS as parameter here?
 
-% /usr/sfw/bin/gcc -v
-gcc version 3.4.3 (csl-sol210-3_4-20050802)
-
-   I'm not sure when we're updating to 4.x (hopefully soon, for many reasons, 
-but I just don't know).
-
-  --S
+-Isaac
 
 
