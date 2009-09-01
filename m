@@ -1,52 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Miapb-0008Go-3b
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:59 -0400
+	id 1MibDW-0006sS-Bs
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 17:48:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MiapZ-0008GI-SF
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:57 -0400
+	id 1MibDU-0006sE-9d
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:48:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MiapY-0008FR-6n
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:57 -0400
-Received: from [199.232.76.173] (port=54065 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MiapY-0008FL-2m
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:56 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:45207)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <zorry@ume.nu>) id 1MiapX-0000TJ-MT
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:55 -0400
-Received: from ip1-68.bon.riksnet.se ([77.110.8.68] helo=micha.ume.nu)
-	by mx20.gnu.org with esmtp (Exim 4.60) (envelope-from <zorry@ume.nu>)
-	id 1MiapV-0007qQ-A5
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:23:53 -0400
-Received: from localhost (micha.ume.nu [127.0.0.1])
-	by micha.ume.nu (Postfix) with ESMTP id 7BDDF149A3
-	for <grub-devel@gnu.org>; Wed,  2 Sep 2009 00:13:54 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at ume.nu
-Received: from micha.ume.nu ([127.0.0.1])
-	by localhost (micha.ume.nu [127.0.0.1]) (amavisd-new, port 10024)
-	with LMTP id fLUPozzfbalp for <grub-devel@gnu.org>;
-	Wed,  2 Sep 2009 00:13:40 +0200 (CEST)
-Received: from laptop1.localnet (ip1-67.bon.riksnet.se [77.110.8.67])
-	by micha.ume.nu (Postfix) with ESMTP id 2DC0014938
-	for <grub-devel@gnu.org>; Wed,  2 Sep 2009 00:13:40 +0200 (CEST)
-From: Magnus Granberg <zorry@ume.nu>
-Organization: Ume.nu
-To: grub-devel@gnu.org
-Date: Tue, 1 Sep 2009 23:46:21 +0200
-User-Agent: KMail/1.12.0 (Linux/2.6.30-gentoo-r5; KDE/4.3.0; x86_64; ; )
+	id 1MibDT-0006rU-9L
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:48:39 -0400
+Received: from [199.232.76.173] (port=46631 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MibDS-0006rQ-Tv
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:48:39 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:27240)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <richardvoigt@gmail.com>) id 1MibDS-0007GF-E7
+	for grub-devel@gnu.org; Tue, 01 Sep 2009 17:48:38 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so205502fge.12
+	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 14:48:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=9IQ2q47QXV+3GAVi4hy4J/I0Ux7GCrGl+p+U1QcIkbE=;
+	b=SsdvGt3zpaTkGkfIJHsjwmpZUzG6FrWKIA+1ZV+xglCzL0kZr4WmUtOvgNVaF0y7ZU
+	cXgbPNjw05bwel2qXXVHkey784O9epVXI2ziEWKjtWNt7K7PWo6QajKqoMM0fzdmr1hZ
+	0FSHYAAkO9Czx09ipz+3ldF11oaZyUXR1xwgY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=erbZ2W1hh5DDhaOGjCmCOad/4t1jnvdlcKiT+LCAll9ZEPRaGWeH/9GcB7wo4ch+Td
+	QigjCh5TI9ixGie9QsXXpbFU0S2MYPk5XK/EFRtSjEjS2LwwkcCa/GCyMOp/sZKRV7qS
+	bnOZYZ83hXIC+qUwzu86slXO/0Jc7vCQD9oGk=
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200909012346.21400.zorry@ume.nu>
-X-Detected-Operating-System: by mx20.gnu.org: Genre and OS details not
-	recognized.
-X-Greylist: delayed 1461 seconds by postgrey-1.27 at nadesico;
-	Tue, 01 Sep 2009 17:23:51 EDT
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: [PATCH] Some distributions ship compilers that include -fPIE in the
-	default specs (Gentoo Hardened)
+Received: by 10.239.145.163 with SMTP id s35mr699588hba.42.1251841716400; Tue, 
+	01 Sep 2009 14:48:36 -0700 (PDT)
+In-Reply-To: <200909012346.21400.zorry@ume.nu>
+References: <200909012346.21400.zorry@ume.nu>
+Date: Tue, 1 Sep 2009 16:48:36 -0500
+Message-ID: <2e59e6970909011448n238e61ebgc000ae07d08266f1@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Some distributions ship compilers that include -fPIE in
+	the default specs (Gentoo Hardened)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,71 +56,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2009 21:23:58 -0000
+X-List-Received-Date: Tue, 01 Sep 2009 21:48:40 -0000
 
-Hi
+Why not just check if the compiler accepts -fno-PIE and use it?  No
+harm done if -fPIE wasn't default, right?
 
-On Gentoo Hardened we compile with -fPIE in the default specs and
-grub fails to compile.
-This patch check if the compiler use -fPIE in the default specs and add
--fno-PIE to TARGET_CFLAGS.
-
---- aclocal.m4.zorry	2008-02-03 14:11:28.000000000 +0100
-+++ aclocal.m4	2009-08-22 01:05:56.000000000 +0200
-@@ -362,3 +362,31 @@
-   AC_MSG_RESULT([no])
- [fi]
- ])
-+
-+dnl Check if the C compiler supports `-fPIE'.
-+AC_DEFUN(grub_CHECK_PIE,[
-+[# Position independent executable.
-+pie_possible=yes]
-+AC_MSG_CHECKING([whether `$CC' has `-fPIE' as default])
-+# Is this a reliable test case?
-+AC_LANG_CONFTEST([[
-+#ifdef __PIE__
-+int main() {
-+	return 0;
-+}
-+#else
-+#error NO __PIE__ DEFINED
-+#endif
-+]])
-+
-+[# `$CC -c -o ...' might not be portable.  But, oh, well...  Is calling
-+# `ac_compile' like this correct, after all?
-+if eval "$ac_compile -S -o conftest.s" 2> /dev/null; then]
-+  AC_MSG_RESULT([yes])
-+  [# Should we clear up other files as well, having called `AC_LANG_CONFTEST'?
-+  rm -f conftest.s
-+else
-+  pie_possible=no]
-+  AC_MSG_RESULT([no])
-+[fi]
-+])
---- configure.ac.zorry	2008-02-03 14:41:51.000000000 +0100
-+++ configure.ac	2009-09-01 01:05:34.000000000 +0200
-@@ -251,6 +251,14 @@
- # Compiler features.
- #
- 
-+# Position independent executable.
-+grub_CHECK_PIE
-+[# Need that, because some distributions ship compilers that include
-+# `-fPIE' in the default specs.
-+if [ x"$pie_possible" = xyes ]; then
-+  TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIE"
-+fi]
-+
- # Smashing stack protector.
- grub_CHECK_STACK_PROTECTOR
- [# Need that, because some distributions ship compilers that include
-
----
-Hardened-Development Overlay
-Magnus Granberg (Zorry) <zorry@ume.nu>
-
- 
+On Tue, Sep 1, 2009 at 4:46 PM, Magnus Granberg<zorry@ume.nu> wrote:
+> Hi
+>
+> On Gentoo Hardened we compile with -fPIE in the default specs and
+> grub fails to compile.
+> This patch check if the compiler use -fPIE in the default specs and add
+> -fno-PIE to TARGET_CFLAGS.
+>
+> --- aclocal.m4.zorry =C2=A0 =C2=A02008-02-03 14:11:28.000000000 +0100
+> +++ aclocal.m4 =C2=A02009-08-22 01:05:56.000000000 +0200
+> @@ -362,3 +362,31 @@
+> =C2=A0 AC_MSG_RESULT([no])
+> =C2=A0[fi]
+> =C2=A0])
+> +
+> +dnl Check if the C compiler supports `-fPIE'.
+> +AC_DEFUN(grub_CHECK_PIE,[
+> +[# Position independent executable.
+> +pie_possible=3Dyes]
+> +AC_MSG_CHECKING([whether `$CC' has `-fPIE' as default])
+> +# Is this a reliable test case?
+> +AC_LANG_CONFTEST([[
+> +#ifdef __PIE__
+> +int main() {
+> + =C2=A0 =C2=A0 =C2=A0 return 0;
+> +}
+> +#else
+> +#error NO __PIE__ DEFINED
+> +#endif
+> +]])
+> +
+> +[# `$CC -c -o ...' might not be portable. =C2=A0But, oh, well... =C2=A0I=
+s calling
+> +# `ac_compile' like this correct, after all?
+> +if eval "$ac_compile -S -o conftest.s" 2> /dev/null; then]
+> + =C2=A0AC_MSG_RESULT([yes])
+> + =C2=A0[# Should we clear up other files as well, having called `AC_LANG=
+_CONFTEST'?
+> + =C2=A0rm -f conftest.s
+> +else
+> + =C2=A0pie_possible=3Dno]
+> + =C2=A0AC_MSG_RESULT([no])
+> +[fi]
+> +])
+> --- configure.ac.zorry =C2=A02008-02-03 14:41:51.000000000 +0100
+> +++ configure.ac =C2=A0 =C2=A0 =C2=A0 =C2=A02009-09-01 01:05:34.000000000=
+ +0200
+> @@ -251,6 +251,14 @@
+> =C2=A0# Compiler features.
+> =C2=A0#
+>
+> +# Position independent executable.
+> +grub_CHECK_PIE
+> +[# Need that, because some distributions ship compilers that include
+> +# `-fPIE' in the default specs.
+> +if [ x"$pie_possible" =3D xyes ]; then
+> + =C2=A0TARGET_CFLAGS=3D"$TARGET_CFLAGS -fno-PIE"
+> +fi]
+> +
+> =C2=A0# Smashing stack protector.
+> =C2=A0grub_CHECK_STACK_PROTECTOR
+> =C2=A0[# Need that, because some distributions ship compilers that includ=
+e
+>
+> ---
+> Hardened-Development Overlay
+> Magnus Granberg (Zorry) <zorry@ume.nu>
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
