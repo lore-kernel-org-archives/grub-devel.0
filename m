@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mif3d-0005uk-8h
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2009 21:54:45 -0400
+	id 1MihKc-0005xU-Uh
+	for mharc-grub-devel@gnu.org; Wed, 02 Sep 2009 00:20:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mif3c-0005uX-8j
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 21:54:44 -0400
+	id 1MihKb-0005wy-TF
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 00:20:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mif3W-0005qf-WA
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 21:54:43 -0400
-Received: from [199.232.76.173] (port=38418 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mif3W-0005qB-NN
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 21:54:38 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:47196)
+	id 1MihKX-0005rM-2W
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 00:20:25 -0400
+Received: from [199.232.76.173] (port=36422 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MihKW-0005r2-Uy
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 00:20:20 -0400
+Received: from mail-pz0-f191.google.com ([209.85.222.191]:40724)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Mif3W-0006lG-7T
-	for grub-devel@gnu.org; Tue, 01 Sep 2009 21:54:38 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Mif3V-0006gD-KV
-	for grub-devel@gnu.org; Wed, 02 Sep 2009 01:54:37 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Mif3V-0005ni-00; Wed, 02 Sep 2009 02:54:37 +0100
-Date: Wed, 2 Sep 2009 02:54:37 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090902015437.GA22283@riva.ucam.org>
-References: <20090902014939.GM13423@riva.ucam.org>
+	(envelope-from <bean123ch@gmail.com>) id 1MihKW-000560-Ir
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 00:20:20 -0400
+Received: by pzk29 with SMTP id 29so495240pzk.1
+	for <grub-devel@gnu.org>; Tue, 01 Sep 2009 21:20:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=aqLPp9jvZbxH264wRaGND5JpzVjntS7hvUAsu4CHwv4=;
+	b=S6WItKcGDwZKtyLJHTx0cCrT8zQ9NlWLAHTy124sny+L3EHcauXYJytc+RL1wvq/l4
+	yNXKOdlYFt3bxGVLUbxkAZr3nL5LD2GfI6QujgnfCxBxb74MOh5sh/mc96mQDY09M1wl
+	1KAfJeTz579zbQBIMcv3P8mCKhWF4q5D3csNM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=g80cCtpyEcQqzUzwfhH/1cRSzfT3WglLbc/beCu9WHey4Eo4VCpZLzf0+0vhXm/hwo
+	UR5nBcpxTgDNl540qLIRS4cYbOHP/5VouEmfcFwRLF5JRYo9kFWB0ZZ+w6i1G5maEzg3
+	teP2qAlDxLB76emN+bkJeGcjeyWTq3nDUbrp4=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090902014939.GM13423@riva.ucam.org>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Introduce xasprintf
+Received: by 10.140.188.15 with SMTP id l15mr2148469rvf.42.1251865219537; Tue, 
+	01 Sep 2009 21:20:19 -0700 (PDT)
+In-Reply-To: <ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
+	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+Date: Wed, 2 Sep 2009 12:20:19 +0800
+Message-ID: <ca0f59980909012120m2c422e6flef0e9ba607036542@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +54,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Sep 2009 01:54:44 -0000
+X-List-Received-Date: Wed, 02 Sep 2009 04:20:26 -0000
 
-On Wed, Sep 02, 2009 at 02:49:39AM +0100, Colin Watson wrote:
-> I came across the idea of an xasprintf function in Gnulib a while back.
-> Using this both fixes the above class of warnings by always checking the
-> return value of asprintf, and also provides an IMO more intuitive
-> interface to formatting an allocated string. Do people like the
-> following patch? The warnings are minor so there's no problem with this
-> being post-1.97.
+On Tue, Sep 1, 2009 at 11:43 PM, Bean<bean123ch@gmail.com> wrote:
+> I make an assembly dump of the code generated by gcc-4.2. Apparently,
+> the "FIX" is achieved by ignoring the regparm attribute at all.
+> __attribute__ ((__regparm__ (3))) doesn't have any effect any more, it
+> always pass the parameters on the stack. This defeats the original
+> purpose of -mregparm=3, which passes parameters using register and
+> therefore reduce module size. In fact, if we are going to use stack,
+> we could just remove -mregparm=3 option, this works for all version of
+> gcc.
 
-Sorry, I forgot to supply a ChangeLog entry for this.
+Hi,
 
-2009-09-02  Colin Watson  <cjwatson@ubuntu.com>
+Oh, I was wrong previously, gcc does respect __attribute__
+((__regparm__ (3))) flag (I forget to add -Os so it still uses stack
+to store value). And the bug is still there ! Try this test program:
 
-	* configure.ac: Check for vasprintf.
-	* util/misc.c (asprintf): Move allocation from here ...
-	(vasprintf): ... to here.  New function.
-	(xasprintf): New function.
-	* include/grub/util/misc.h (vasprintf, xasprintf): Add
-	prototypes.
-	* util/getroot.c (grub_util_get_grub_dev): Use xasprintf.
-	* util/grub-mkfont.c (write_font): Likewise.
-	* util/grub-probe.c (probe): Likewise.
+#include <stdio.h>
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+void foo (int a, int b, void (*hook) (int aa, int bb, int cc))
+{
+  b += a;
+  hook (a, b, a + b);
+}
+
+void qq (int a)
+{
+  auto void q1 (int aa, int bb, int cc);
+  void q1 (int aa, int bb, int cc)
+    {
+      printf ("%d %d %d\n", a, aa + bb, cc);
+    }
+
+  foo (a, a + 1, q1);
+}
+
+int main()
+{
+  qq (10);
+}
+
+Compile with:
+gcc -m32 -mregparm=3 -Os test.c
+
+./a.out
+10 31 -6674368
+
+gcc is 4.3.4 from debian.
+---
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
