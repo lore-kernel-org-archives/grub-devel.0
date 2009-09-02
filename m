@@ -1,30 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MimTU-0006Qg-CG
-	for mharc-grub-devel@gnu.org; Wed, 02 Sep 2009 05:49:56 -0400
+	id 1Minb6-0005w4-Qv
+	for mharc-grub-devel@gnu.org; Wed, 02 Sep 2009 07:01:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MimTS-0006OC-7b
-	for grub-devel@gnu.org; Wed, 02 Sep 2009 05:49:54 -0400
+	id 1Minb4-0005vt-Tj
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 07:01:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MimTN-0006HS-G6
-	for grub-devel@gnu.org; Wed, 02 Sep 2009 05:49:53 -0400
-Received: from [199.232.76.173] (port=57607 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MimTN-0006HE-9X
-	for grub-devel@gnu.org; Wed, 02 Sep 2009 05:49:49 -0400
-Received: from smtpout01s1.x-echo.com ([193.252.149.37]:48351)
+	id 1Minb0-0005v7-DL
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 07:01:50 -0400
+Received: from [199.232.76.173] (port=56213 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Minb0-0005v4-9r
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 07:01:46 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:60930)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MimTM-0002PL-G7
-	for grub-devel@gnu.org; Wed, 02 Sep 2009 05:49:48 -0400
-Message-ID: <4A9E4022.2030102@zetam.org>
-Date: Wed, 02 Sep 2009 11:51:30 +0200
-From: Yves Blusseau <blusseau@zetam.org>
-User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Minaz-0006jl-PG
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 07:01:45 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Minay-0007ra-9k
+	for grub-devel@gnu.org; Wed, 02 Sep 2009 11:01:45 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Minaw-0000V6-00; Wed, 02 Sep 2009 12:01:42 +0100
+Date: Wed, 2 Sep 2009 12:01:42 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090902110141.GR13423@riva.ucam.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
-	micalg=sha1; boundary="------------ms040201070105010202050804"
-X-AV-Checked: ClamAV using ClamSMTP
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Embedding loadenv module into grub-emu
+Subject: [PATCH] save_env variable_name=value
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -37,194 +44,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Sep 2009 09:49:54 -0000
+X-List-Received-Date: Wed, 02 Sep 2009 11:01:51 -0000
 
-This is a cryptographically signed message in MIME format.
+This implements saving an environment variable with a given value
+without having to set that variable first, as suggested by Pavel here:
 
---------------ms040201070105010202050804
-Content-Type: multipart/mixed;
- boundary="------------010602030906010404060309"
+  http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00190.html
 
-This is a multi-part message in MIME format.
---------------010602030906010404060309
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
+2009-09-02  Colin Watson  <cjwatson@ubuntu.com>
 
-ChangeLog:
+	* commands/loadenv.c (grub_cmd_save_env): Allow an optional
+	explicit value (`save_env variable_name=value').
+	(GRUB_MOD_INIT (loadenv)): Update save_env summary.
 
-2009-09-02  Yves BLUSSEAU  <blusseau@zetam.org>
+Index: commands/loadenv.c
+===================================================================
+--- commands/loadenv.c	(revision 2558)
++++ commands/loadenv.c	(working copy)
+@@ -351,18 +351,32 @@
+ 
+   while (argc)
+     {
+-      char *value;
++      char *equals;
++      char *value = NULL;
+ 
+-      value = grub_env_get (args[0]);
++      equals = grub_strchr (args[0], '=');
++      if (equals)
++        {
++          *equals = 0;
++          value = equals + 1;
++        }
++
++      if (! value)
++        value = grub_env_get (args[0]);
+       if (value)
+         {
+           if (! grub_envblk_set (envblk, args[0], value))
+             {
+               grub_error (GRUB_ERR_BAD_ARGUMENT, "environment block too small");
++              if (equals)
++                *equals = '=';
+               goto fail;
+             }
+         }
+ 
++      if (equals)
++        *equals = '=';
++
+       argc--;
+       args++;
+     }
+@@ -396,7 +410,7 @@
+   cmd_save =
+     grub_register_extcmd ("save_env", grub_cmd_save_env,
+ 			  GRUB_COMMAND_FLAG_BOTH,
+-			  "save_env [-f FILE] variable_name [...]",
++			  "save_env [-f FILE] variable_name[=value] [...]",
+ 			  "Save variables to environment block file.",
+ 			  options);
+ }
 
-    Embedding loadenv module into grub-emu
-
-    * conf/i386-pc.rmk (grub_emu_SOURCES): add lib/envblk.c and
-    commands/loadenv.c
-    * conf/i386-coreboot.rmk (grub_emu_SOURCES): Likewise
-    * conf/i386-efi.rmk (grub_emu_SOURCES): Likewise
-    * conf/i386-ieee1275.rmk (grub_emu_SOURCES): Likewise
-    * conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Likewise
-    * conf/sparc64-ieee1275.rmk (grub_emu_SOURCES): Likewise
-    * conf/x86_64-efi.rmk (grub_emu_SOURCES): Likewise
----
- conf/i386-coreboot.rmk    |    1 +
- conf/i386-efi.rmk         |    1 +
- conf/i386-ieee1275.rmk    |    1 +
- conf/i386-pc.rmk          |    1 +
- conf/powerpc-ieee1275.rmk |    1 +
- conf/sparc64-ieee1275.rmk |    1 +
- conf/x86_64-efi.rmk       |    1 +
- 7 files changed, 7 insertions(+), 0 deletions(-)
-
-
-
---------------010602030906010404060309
-Content-Type: text/plain;
- name="grub-emu-loadenv.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
- filename="grub-emu-loadenv.patch"
-
-ZGlmZiAtLWdpdCBhL2NvbmYvaTM4Ni1jb3JlYm9vdC5ybWsgYi9jb25mL2kzODYtY29yZWJv
-b3Qucm1rDQppbmRleCA0ZTJkMWYxLi4wOWVjNzc4IDEwMDY0NA0KLS0tIGEvY29uZi9pMzg2
-LWNvcmVib290LnJtaw0KKysrIGIvY29uZi9pMzg2LWNvcmVib290LnJtaw0KQEAgLTExMiw2
-ICsxMTIsNyBAQCBncnViX2VtdV9TT1VSQ0VTID0gY29tbWFuZHMvbWluaWNtZC5jIGNvbW1h
-bmRzL2NhdC5jIGNvbW1hbmRzL2NtcC5jCVwNCiAJY29tbWFuZHMvZ3B0c3luYy5jIGNvbW1h
-bmRzL3Byb2JlLmMgY29tbWFuZHMveG51X3V1aWQuYwkJXA0KIAljb21tYW5kcy9wYXNzd29y
-ZC5jIGNvbW1hbmRzL2tleXN0YXR1cy5jCQkJXA0KIAlsaWIvaGV4ZHVtcC5jIGNvbW1hbmRz
-L2kzODYvY3B1aWQuYwkJCQlcDQorCWxpYi9lbnZibGsuYyBjb21tYW5kcy9sb2FkZW52LmMJ
-CQkJCVwNCiAJZGlzay9ob3N0LmMgZGlzay9sb29wYmFjay5jCQkJCQlcDQogCVwNCiAJZnMv
-YWZmcy5jIGZzL2NwaW8uYyBmcy9mYXQuYyBmcy9leHQyLmMgIGZzL2hmcy5jCQlcDQpkaWZm
-IC0tZ2l0IGEvY29uZi9pMzg2LWVmaS5ybWsgYi9jb25mL2kzODYtZWZpLnJtaw0KaW5kZXgg
-MThhOWE2My4uOTlhYjA2ZiAxMDA2NDQNCi0tLSBhL2NvbmYvaTM4Ni1lZmkucm1rDQorKysg
-Yi9jb25mL2kzODYtZWZpLnJtaw0KQEAgLTQwLDYgKzQwLDcgQEAgZ3J1Yl9lbXVfU09VUkNF
-UyA9IGNvbW1hbmRzL21pbmljbWQuYyBjb21tYW5kcy9jYXQuYyBjb21tYW5kcy9jbXAuYyAJ
-XA0KIAljb21tYW5kcy9oYWx0LmMgY29tbWFuZHMvcmVib290LmMgY29tbWFuZHMva2V5c3Rh
-dHVzLmMJCVwNCiAJY29tbWFuZHMvaTM4Ni9jcHVpZC5jCQkJCQkJXA0KIAljb21tYW5kcy9w
-YXNzd29yZC5jCQkJCQkJXA0KKwlsaWIvZW52YmxrLmMgY29tbWFuZHMvbG9hZGVudi5jCQkJ
-CQlcDQogCWRpc2svbG9vcGJhY2suYwkJCQkJCQlcDQogCVwNCiAJZnMvYWZmcy5jIGZzL2Nw
-aW8uYyBmcy9leHQyLmMgZnMvZmF0LmMgZnMvaGZzLmMJCQlcDQpkaWZmIC0tZ2l0IGEvY29u
-Zi9pMzg2LWllZWUxMjc1LnJtayBiL2NvbmYvaTM4Ni1pZWVlMTI3NS5ybWsNCmluZGV4IGI0
-MjZiZGQuLjRiNjQwZGUgMTAwNjQ0DQotLS0gYS9jb25mL2kzODYtaWVlZTEyNzUucm1rDQor
-KysgYi9jb25mL2kzODYtaWVlZTEyNzUucm1rDQpAQCAtNjQsNiArNjQsNyBAQCBncnViX2Vt
-dV9TT1VSQ0VTID0gY29tbWFuZHMvbWluaWNtZC5jIGNvbW1hbmRzL2NhdC5jIGNvbW1hbmRz
-L2NtcC5jCVwNCiAJY29tbWFuZHMvaGFuZGxlci5jIGNvbW1hbmRzL2xzLmMgY29tbWFuZHMv
-dGVzdC5jIAkJXA0KIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5kcy9ibG9ja2xpc3QuYyBj
-b21tYW5kcy9oZXhkdW1wLmMJXA0KIAlsaWIvaGV4ZHVtcC5jIGNvbW1hbmRzL2hhbHQuYyBj
-b21tYW5kcy9yZWJvb3QuYwkJCVwNCisJbGliL2VudmJsay5jIGNvbW1hbmRzL2xvYWRlbnYu
-YwkJCQkJXA0KIAljb21tYW5kcy9ncHRzeW5jLmMgY29tbWFuZHMvcHJvYmUuYyAgY29tbWFu
-ZHMveG51X3V1aWQuYwlcDQogCWNvbW1hbmRzL2kzODYvY3B1aWQuYwlcDQogCWNvbW1hbmRz
-L3Bhc3N3b3JkLmMgY29tbWFuZHMva2V5c3RhdHVzLmMJCQlcDQpkaWZmIC0tZ2l0IGEvY29u
-Zi9pMzg2LXBjLnJtayBiL2NvbmYvaTM4Ni1wYy5ybWsNCmluZGV4IDhkN2Q5ZmMuLmJmOGZi
-ZmIgMTAwNjQ0DQotLS0gYS9jb25mL2kzODYtcGMucm1rDQorKysgYi9jb25mL2kzODYtcGMu
-cm1rDQpAQCAtMTIyLDYgKzEyMiw3IEBAIGdydWJfZW11X1NPVVJDRVMgPSBjb21tYW5kcy9t
-aW5pY21kLmMgY29tbWFuZHMvY2F0LmMgY29tbWFuZHMvY21wLmMJXA0KIAljb21tYW5kcy9o
-YW5kbGVyLmMgY29tbWFuZHMvbHMuYyBjb21tYW5kcy90ZXN0LmMgCQlcDQogCWNvbW1hbmRz
-L3NlYXJjaC5jIGNvbW1hbmRzL2Jsb2NrbGlzdC5jIGNvbW1hbmRzL2hleGR1bXAuYwlcDQog
-CWxpYi9oZXhkdW1wLmMgY29tbWFuZHMvaTM4Ni9wYy9oYWx0LmMgY29tbWFuZHMvcmVib290
-LmMJCVwNCisJbGliL2VudmJsay5jIGNvbW1hbmRzL2xvYWRlbnYuYwkJCQkJXA0KIAljb21t
-YW5kcy9ncHRzeW5jLmMgY29tbWFuZHMvcHJvYmUuYyBjb21tYW5kcy94bnVfdXVpZC5jCQlc
-DQogCWNvbW1hbmRzL2kzODYvY3B1aWQuYwlcDQogCWNvbW1hbmRzL3Bhc3N3b3JkLmMgY29t
-bWFuZHMva2V5c3RhdHVzLmMJCQlcDQpkaWZmIC0tZ2l0IGEvY29uZi9wb3dlcnBjLWllZWUx
-Mjc1LnJtayBiL2NvbmYvcG93ZXJwYy1pZWVlMTI3NS5ybWsNCmluZGV4IGIyOTRkZTkuLmVl
-N2Y5ZWMgMTAwNjQ0DQotLS0gYS9jb25mL3Bvd2VycGMtaWVlZTEyNzUucm1rDQorKysgYi9j
-b25mL3Bvd2VycGMtaWVlZTEyNzUucm1rDQpAQCAtNDUsNiArNDUsNyBAQCBncnViX2VtdV9T
-T1VSQ0VTID0gY29tbWFuZHMvbWluaWNtZC5jIGNvbW1hbmRzL2NhdC5jIGNvbW1hbmRzL2Nt
-cC5jIAlcDQogCWNvbW1hbmRzL3NlYXJjaC5jIGNvbW1hbmRzL2hhbmRsZXIuYyBjb21tYW5k
-cy90ZXN0LmMgCQlcDQogCWNvbW1hbmRzL2xzLmMgY29tbWFuZHMvYmxvY2tsaXN0LmMgY29t
-bWFuZHMvaGV4ZHVtcC5jCQlcDQogCWxpYi9oZXhkdW1wLmMgY29tbWFuZHMvaGFsdC5jIGNv
-bW1hbmRzL3JlYm9vdC5jIAkJXA0KKwlsaWIvZW52YmxrLmMgY29tbWFuZHMvbG9hZGVudi5j
-CQkJCQlcDQogCWNvbW1hbmRzL2dwdHN5bmMuYyBjb21tYW5kcy9wcm9iZS5jIGNvbW1hbmRz
-L3hudV91dWlkLmMJCVwNCiAJY29tbWFuZHMvcGFzc3dvcmQuYyBjb21tYW5kcy9rZXlzdGF0
-dXMuYwkJCVwNCiAJZGlzay9sb29wYmFjay5jCQkJCQkJCVwNCmRpZmYgLS1naXQgYS9jb25m
-L3NwYXJjNjQtaWVlZTEyNzUucm1rIGIvY29uZi9zcGFyYzY0LWllZWUxMjc1LnJtaw0KaW5k
-ZXggYzQ0YzZjYS4uNjJlOTUxYSAxMDA2NDQNCi0tLSBhL2NvbmYvc3BhcmM2NC1pZWVlMTI3
-NS5ybWsNCisrKyBiL2NvbmYvc3BhcmM2NC1pZWVlMTI3NS5ybWsNCkBAIC0xMDMsNiArMTAz
-LDcgQEAgZ3J1Yl9lbXVfU09VUkNFUyA9IGNvbW1hbmRzL21pbmljbWQuYyBjb21tYW5kcy9j
-YXQuYyBjb21tYW5kcy9jbXAuYyAJXA0KIAljb21tYW5kcy9zZWFyY2guYyBjb21tYW5kcy9o
-YW5kbGVyLmMgY29tbWFuZHMvdGVzdC5jIAkJXA0KIAljb21tYW5kcy9scy5jIGNvbW1hbmRz
-L2Jsb2NrbGlzdC5jIGNvbW1hbmRzL2hleGR1bXAuYwkJXA0KIAlsaWIvaGV4ZHVtcC5jIGNv
-bW1hbmRzL2hhbHQuYyBjb21tYW5kcy9yZWJvb3QuYyAJCVwNCisJbGliL2VudmJsay5jIGNv
-bW1hbmRzL2xvYWRlbnYuYwkJCQkJXA0KIAljb21tYW5kcy9ncHRzeW5jLmMgY29tbWFuZHMv
-cHJvYmUuYyBjb21tYW5kcy94bnVfdXVpZC5jCQlcDQogCWNvbW1hbmRzL3Bhc3N3b3JkLmMg
-Y29tbWFuZHMva2V5c3RhdHVzLmMJCQlcDQogCWRpc2svbG9vcGJhY2suYwkJCQkJCQlcDQpk
-aWZmIC0tZ2l0IGEvY29uZi94ODZfNjQtZWZpLnJtayBiL2NvbmYveDg2XzY0LWVmaS5ybWsN
-CmluZGV4IDFhNGNmODkuLjkzNGNkNzIgMTAwNjQ0DQotLS0gYS9jb25mL3g4Nl82NC1lZmku
-cm1rDQorKysgYi9jb25mL3g4Nl82NC1lZmkucm1rDQpAQCAtMzgsNiArMzgsNyBAQCBncnVi
-X2VtdV9TT1VSQ0VTID0gY29tbWFuZHMvbWluaWNtZC5jIGNvbW1hbmRzL2NhdC5jIGNvbW1h
-bmRzL2NtcC5jIAlcDQogCWNvbW1hbmRzL2hhbHQuYyBjb21tYW5kcy9yZWJvb3QuYwkJCQlc
-DQogCWNvbW1hbmRzL2kzODYvY3B1aWQuYwkJCQkJCVwNCiAJY29tbWFuZHMvcGFzc3dvcmQu
-YyBjb21tYW5kcy9rZXlzdGF0dXMuYwkJCVwNCisJbGliL2VudmJsay5jIGNvbW1hbmRzL2xv
-YWRlbnYuYwkJCQkJXA0KIAlkaXNrL2xvb3BiYWNrLmMJCQkJCQkJXA0KIAlcDQogCWZzL2Fm
-ZnMuYyBmcy9jcGlvLmMgZnMvZmF0LmMgZnMvZXh0Mi5jIGZzL2hmcy5jCQkJXA0KDQo=
---------------010602030906010404060309--
-
---------------ms040201070105010202050804
-Content-Type: application/x-pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
-AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
-BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
-I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
-DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
-CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
-eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
-xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
-LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
-d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
-o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
-bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
-LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
-1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
-z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
-hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
-dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
-MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
-ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
-09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
-50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
-hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
-G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
-d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
-AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
-xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
-IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
-KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
-BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
-H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
-b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
-d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
-MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
-dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
-gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
-AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
-u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
-AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
-b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
-AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
-f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
-lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
-/11fZU8xggNxMIIDbQIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
-SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIB0DAYBgkqhkiG9w0B
-CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDIwOTUxMzBaMCMGCSqGSIb3
-DQEJBDEWBBSO5/pVadZd92LMw7ApnFsa36GpxjBfBgkqhkiG9w0BCQ8xUjBQMAsGCWCGSAFl
-AwQBAjAKBggqhkiG9w0DBzAOBggqhkiG9w0DAgICAIAwDQYIKoZIhvcNAwICAUAwBwYFKw4D
-AgcwDQYIKoZIhvcNAwICASgwgYUGCSsGAQQBgjcQBDF4MHYwYjELMAkGA1UEBhMCWkExJTAj
-BgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
-ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhADADkFGSg+rU0Yd9A35Av9MIGHBgsqhkiG
-9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5n
-IChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5n
-IENBAhADADkFGSg+rU0Yd9A35Av9MA0GCSqGSIb3DQEBAQUABIIBAI61FBA9/0gn3gmidrZh
-zoyxv2IvUmsAEPD8pke6eVhTykrwJsMA8zI7QOINuKf63I0lAUtIVnK5rI5CanWuwDmd2FHb
-zn5K2XGZYnN6J25y9/bRaQhXv4NNon9Ixret8a8u9Zl7UlUoAtA4NLSutkya17HFwKWrAcna
-giS5RYhZEXzkLEFZ6Q6vMXj5ZWDAKQWSKVxG7TMlkXwfIlKF7TzgmKQ39JkDE1TdNG+hFz7X
-IvUli7VOcYtX+xbuvgFX/TsmjwR+9sCe0LPVJFdn5pvqkilFKmUIu8KWCeR7IYcqnI962MhN
-AF7W7A2r2JGI5te/DMlptlt/CPGY3fJD7S0AAAAAAAA=
---------------ms040201070105010202050804--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
