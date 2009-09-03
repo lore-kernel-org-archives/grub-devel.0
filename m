@@ -1,52 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjDCT-000465-Nf
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 10:22:09 -0400
+	id 1MjDE0-0004il-7A
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 10:23:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjDCQ-000444-Iq
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:22:06 -0400
+	id 1MjDDy-0004hz-9q
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:23:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjDCK-00040E-3q
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:22:05 -0400
-Received: from [199.232.76.173] (port=58041 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjDCJ-0003zy-Ot
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:21:59 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:37007)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjDCI-0002nx-AE
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:21:59 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MjDCH-0007RL-MY
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:21:58 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MjDCF-00051v-Js; Thu, 03 Sep 2009 16:21:55 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MjDCF-0001mC-1F; Thu, 03 Sep 2009 16:21:55 +0200
-Date: Thu, 3 Sep 2009 16:21:55 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090903142155.GD6656@thorin>
-References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
-	<ca0f59980909010704l4d8bee3ewfa723212c0999c88@mail.gmail.com>
-	<d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
-	<20090901.152301.07080588.davem@davemloft.net>
+	id 1MjDDt-0004fs-J5
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:23:41 -0400
+Received: from [199.232.76.173] (port=58060 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjDDt-0004fl-Bb
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:23:37 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:58474)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MjDDs-0003Di-RX
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:23:37 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MjDDr-00071g-Vx
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:23:36 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MjDDr-00058j-00; Thu, 03 Sep 2009 15:23:35 +0100
+Date: Thu, 3 Sep 2009 15:23:35 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090903142335.GA19530@riva.ucam.org>
+References: <20090903102204.GU13423@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090901.152301.07080588.davem@davemloft.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <20090903102204.GU13423@riva.ucam.org>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Cc: phcoder@gmail.com
-Subject: Re: Require at least gcc 4.2
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Build with -fno-dwarf2-cfi-asm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,29 +46,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 14:22:07 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 14:23:42 -0000
 
-On Tue, Sep 01, 2009 at 03:23:01PM -0700, David Miller wrote:
-> From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-> Date: Tue, 1 Sep 2009 16:12:20 +0200
-> 
-> > Even if gcc<4.2 seem to work ok I think we shouldn't waste resources
-> > on it and officially declare a minimal requirement ("you're free to go
-> > under requirement but don't post bugreports if you do")
-> 
-> You're making it such that I won't be able to do development on my
-> main sparc development machine, which is using gcc-4.1.3
-> 
-> In my view, this is going a bit overboard as a method to address this
-> problem.
+I broke gcc < 4.4 by mistake, sorry. Updated patch follows.
 
-Why not just skip the check?  (e.g. --disable-gcc-check)
+With this patch and './grub-mkimage -d . -o tmp biosdisk ext2 part_msdos
+raid mdraid lvm fs_uuid':
+
+  gcc 4.3: 30370 bytes
+  gcc 4.4: 30331 bytes
+
+(Before this patch, gcc 4.4 produced an image that was 33000-some-odd
+bytes.)
+
+2009-09-03  Colin Watson  <cjwatson@ubuntu.com>
+
+	* configure.ac: By default, GCC 4.4 generates .eh_frame sections
+	containing unwind information in some cases where it previously did
+	not. Use -fno-dwarf2-cfi-asm if available to restore the old
+	behaviour. See http://patchwork.kernel.org/patch/8555/ for related
+	discussion.
+
+Index: configure.ac
+===================================================================
+--- configure.ac	(revision 2561)
++++ configure.ac	(working copy)
+@@ -246,6 +246,23 @@
+       TARGET_CFLAGS="$TARGET_CFLAGS -malign-jumps=1 -malign-loops=1 -malign-functions=1"
+     fi
+   fi
++
++  # By default, GCC 4.4 generates .eh_frame sections containing unwind
++  # information in some cases where it previously did not. GRUB doesn't need
++  # these and they just use up vital space. Restore the old compiler
++  # behaviour.
++  AC_CACHE_CHECK([whether -fno-dwarf2-cfi-asm works], [grub_cv_cc_fno_dwarf2_cfi_asm], [
++    SAVE_CFLAGS="$CFLAGS"
++    CFLAGS="$CFLAGS -fno-dwarf2-cfi-asm"
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++		      [grub_cv_cc_fno_dwarf2_cfi_asm=yes],
++		      [grub_cv_cc_fno_dwarf2_cfi_asm=no])
++    CFLAGS="$SAVE_CFLAGS"
++  ])
++
++  if test "x$grub_cv_cc_fno_dwarf2_cfi_asm" = xyes; then
++    TARGET_CFLAGS="$TARGET_CFLAGS -fno-dwarf2-cfi-asm"
++  fi
+ fi
+ 
+ grub_apple_target_cc
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
