@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjFFF-00040x-Fq
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:09 -0400
+	id 1MjFFZ-0004Cq-UZ
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjFFD-00040s-SH
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:07 -0400
+	id 1MjFFY-0004CV-Sl
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjFF8-00040Y-95
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:06 -0400
-Received: from [199.232.76.173] (port=50718 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjFF8-00040V-6A
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:02 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:48198)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MjFF7-0006NP-NE
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:02 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n83GWls5017592
-	for <grub-devel@gnu.org>; Thu, 3 Sep 2009 09:32:59 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPE00B00LY0XL00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	03 Sep 2009 09:32:47 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPE0025ZLYMY580@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 03 Sep 2009 09:32:47 -0700 (PDT)
-Date: Thu, 03 Sep 2009 09:30:31 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <20090903142423.GE6656@thorin>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MjFFU-00048s-3s
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:28 -0400
+Received: from [199.232.76.173] (port=50735 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjFFT-00048l-Q6
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:23 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53374 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjFFT-0006Rv-4V
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 12:33:23 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjFFQ-0005NC-DZ
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 18:33:20 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjFFP-0000Xw-RT
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 18:33:19 +0200
+Date: Thu, 3 Sep 2009 18:33:19 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909030928470.557336@oretfbsg.Jrfg.Fha.PBZ>
-References: <20090818175751.GA8971@thorin> <20090823120116.GP4130@thorin>
-	<d7ead6de0908231405i64962786s2a152605b3624ce@mail.gmail.com>
-	<alpine.GSO.2.00.0909012156230.499846@oretfbsg.Jrfg.Fha.PBZ>
-	<d7ead6de0909020207i45e725cch3a4a23b7e2f33575@mail.gmail.com>
-	<alpine.GSO.2.00.0909021644080.499846@oretfbsg.Jrfg.Fha.PBZ>
-	<20090903142423.GE6656@thorin>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Enable pager by default for the help command
+Message-ID: <20090903163319.GA28113@thorin>
+References: <200909012346.21400.zorry@ume.nu>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200909012346.21400.zorry@ume.nu>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Some distributions ship compilers that include -fPIE
+	in the default specs (Gentoo Hardened)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,35 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 16:33:08 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 16:33:29 -0000
 
+On Tue, Sep 01, 2009 at 11:46:21PM +0200, Magnus Granberg wrote:
+> Hi
+> 
+> On Gentoo Hardened we compile with -fPIE in the default specs and
+> grub fails to compile.
+> This patch check if the compiler use -fPIE in the default specs and add
+> -fno-PIE to TARGET_CFLAGS.
 
+Committed.  In the future, please include patches as text
+attachments.
 
-Quoting Robert Millan, who wrote the following on Thu, 3 Sep 2009:
+Thanks
 
-> On Wed, Sep 02, 2009 at 04:45:28PM -0700, Seth Goldberg wrote:
->> Hi,
->>
->>   I know I've been annoyed by this (as have many others I've talked to).
->> How about we enabling paging (set pager=1) automatically for the duration
->> of the help command, since it will inevitable scroll off of the screen
->> for console output devices with a limited number of lines?
->
-> We can't do this, as it could make GRUB unexpectedly require manual
-> assistance to boot in certain setups.
+-- 
+Robert Millan
 
-   Really?  When is the help command executed as part of boot?  I'm not asking 
-for pager to be set to 1 by default-- ONLY during the execution of the help 
-command.
-
->
-> If this problem is solved, I suppose it's fine, but it would have to be
-> post-1.97.
-
-   This is a big dissatisfier with pretty much everyone I've talked to who's 
-needed help.  I suppose as long as it's well-documented in the manual, that 
-would be a minor improvement.
-
-  --S
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
