@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjDNW-00087z-2g
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:34 -0400
+	id 1MjDSO-0001af-MG
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjDNU-000871-6D
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:32 -0400
+	id 1MjDSN-0001Zr-9J
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjDNO-00085Y-SU
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:31 -0400
-Received: from [199.232.76.173] (port=49087 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjDNO-00085R-Kn
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:26 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:37720)
+	id 1MjDSI-0001Wb-VI
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:34 -0400
+Received: from [199.232.76.173] (port=42073 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjDSI-0001WV-GM
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:30 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:38120)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjDNO-0006cB-7y
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:26 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjDSI-00083n-1F
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:30 -0400
 Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MjDNN-00087t-MG
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:33:25 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1MjDSH-0008V5-Af
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:38:29 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MjDNM-000532-QS
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 16:33:25 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MjDSG-00053H-2u
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 16:38:28 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MjDNL-0001ou-UW
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 16:33:23 +0200
-Date: Thu, 3 Sep 2009 16:33:23 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MjDSF-0001pU-Dt
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 16:38:27 +0200
+Date: Thu, 3 Sep 2009 16:38:27 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090903143323.GH6656@thorin>
-References: <20090902110141.GR13423@riva.ucam.org>
+Message-ID: <20090903143827.GI6656@thorin>
+References: <20090902141131.GS13423@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090902110141.GR13423@riva.ucam.org>
+In-Reply-To: <20090902141131.GS13423@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +42,7 @@ User-Agent: Mutt/1.5.18 (2008-05-17)
 X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] save_env variable_name=value
+Subject: Re: [PATCH] Updated savedefault patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,24 +55,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 14:33:32 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 14:38:35 -0000
 
-On Wed, Sep 02, 2009 at 12:01:42PM +0100, Colin Watson wrote:
-> This implements saving an environment variable with a given value
-> without having to set that variable first, as suggested by Pavel here:
+On Wed, Sep 02, 2009 at 03:11:32PM +0100, Colin Watson wrote:
 > 
->   http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00190.html
-> 
-> 2009-09-02  Colin Watson  <cjwatson@ubuntu.com>
-> 
-> 	* commands/loadenv.c (grub_cmd_save_env): Allow an optional
-> 	explicit value (`save_env variable_name=value').
-> 	(GRUB_MOD_INIT (loadenv)): Update save_env summary.
+> I realise that Robert already said that this was post-1.97 material, but
+> I'd like to see if we can agree on this in advance.
 
-Maybe it is better to handle the extra logic at grub-mkconfig level
-(for smaller/faster loadenv code).  Is this feasible?
-
-In any case, this would have to be post-1.97.
+This patch looks sane to me.  I'm afraid I can't fully commit to it (specially
+since noone else has commented yet), but if you start using this, we will be
+reasonable about it when the time comes.
 
 -- 
 Robert Millan
