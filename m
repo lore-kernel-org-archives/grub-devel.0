@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjGee-0001zm-Fu
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 14:03:28 -0400
+	id 1MjHO5-0006DV-0N
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 14:50:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjGec-0001xd-Ry
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:03:26 -0400
+	id 1MjHO2-0006CO-04
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:50:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjGeY-0001wG-9d
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:03:26 -0400
-Received: from [199.232.76.173] (port=46803 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjGeY-0001wD-7G
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:03:22 -0400
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:35334)
+	id 1MjHNx-0006Ak-Iq
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:50:21 -0400
+Received: from [199.232.76.173] (port=41157 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjHNx-0006AZ-Ac
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:50:17 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:35046)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MjGeX-0006tb-GZ
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:03:21 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n83I37OC016006
-	for <grub-devel@gnu.org>; Thu, 3 Sep 2009 11:03:19 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPE00E00PX3AM00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	03 Sep 2009 11:03:07 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPE00FMPQ57WV10@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 03 Sep 2009 11:03:07 -0700 (PDT)
-Date: Thu, 03 Sep 2009 11:00:51 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <20090903165523.GA2504@thorin>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1MjHNw-000815-T9
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 14:50:17 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id A425E262920
+	for <grub-devel@gnu.org>; Thu,  3 Sep 2009 20:50:11 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 86L+fiBYte1i for <grub-devel@gnu.org>;
+	Thu,  3 Sep 2009 20:50:05 +0200 (CEST)
+Received: from nubol.oskuro.net (unknown [85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTPA id EE3BE2626D7
+	for <grub-devel@gnu.org>; Thu,  3 Sep 2009 20:50:03 +0200 (CEST)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 6E75E3AE5B4; Thu,  3 Sep 2009 20:49:45 +0200 (CEST)
+Date: Thu, 3 Sep 2009 20:49:44 +0200
+From: Jordi Mallach <jordi@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909031059500.557336@oretfbsg.Jrfg.Fha.PBZ>
-References: <20090818175751.GA8971@thorin> <20090823120116.GP4130@thorin>
-	<d7ead6de0908231405i64962786s2a152605b3624ce@mail.gmail.com>
-	<alpine.GSO.2.00.0909012156230.499846@oretfbsg.Jrfg.Fha.PBZ>
-	<d7ead6de0909020207i45e725cch3a4a23b7e2f33575@mail.gmail.com>
-	<alpine.GSO.2.00.0909021644080.499846@oretfbsg.Jrfg.Fha.PBZ>
-	<20090903142423.GE6656@thorin>
-	<alpine.GSO.2.00.0909030928470.557336@oretfbsg.Jrfg.Fha.PBZ>
-	<20090903165523.GA2504@thorin>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Enable pager by default for the help command
+Message-ID: <20090903184944.GA22531@nubol.oskuro.net>
+References: <20090902090651.GN13423@riva.ucam.org>
+	<d7ead6de0909020213l36d1eb9cu42b91078689d0fe6@mail.gmail.com>
+	<20090902093008.GQ13423@riva.ucam.org>
+	<20090903143031.GG6656@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20090903143031.GG6656@thorin>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.30-1-686 i686)
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Some documentation updates
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,47 +58,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 18:03:27 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 18:50:22 -0000
 
+On Thu, Sep 03, 2009 at 04:30:31PM +0200, Robert Millan wrote:
+> I wonder if we should enable grub.texi in the build system.  Core docum=
+entation
+> is not complete yet, but it's better than nothing.
+> What do you think?
 
+If we do, I suggest it ships with a complete index, even if the missing
+sections have a "to be written" placeholder content.
 
-Quoting Robert Millan, who wrote the following on Thu, 3 Sep 2009:
+This way users know it's not just an omission (we know it's missing) and
+also know where the manual needs more help.
 
-> On Thu, Sep 03, 2009 at 09:30:31AM -0700, Seth Goldberg wrote:
->>
->>
->> Quoting Robert Millan, who wrote the following on Thu, 3 Sep 2009:
->>
->>> On Wed, Sep 02, 2009 at 04:45:28PM -0700, Seth Goldberg wrote:
->>>> Hi,
->>>>
->>>>   I know I've been annoyed by this (as have many others I've talked to).
->>>> How about we enabling paging (set pager=1) automatically for the duration
->>>> of the help command, since it will inevitable scroll off of the screen
->>>> for console output devices with a limited number of lines?
->>>
->>> We can't do this, as it could make GRUB unexpectedly require manual
->>> assistance to boot in certain setups.
->>
->>   Really?  When is the help command executed as part of boot?  I'm not
->> asking for pager to be set to 1 by default-- ONLY during the execution of
->> the help command.
->
-> Ah, sorry I overlooked this part.  Well, it wouldn't harm in help command,
-> but I suppose other commands are in the same situation.  Hopefully we could
-> find a more generic solution instead?
-
-   I was just looking for low-hanging fruit :).  I think we should examine 
-other cases as they arise.
-
->
->>   This is a big dissatisfier with pretty much everyone I've talked to
->> who's needed help.
->
-> Believe me, I'm annoyed by this problem too.
-
-   Is that an approval I hear to get it in to 1.97? ;) .
-
-  --S
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
