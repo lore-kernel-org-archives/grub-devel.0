@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjEEI-00060O-2k
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 11:28:06 -0400
+	id 1MjEMT-0002Ur-SM
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 11:36:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjEEG-000600-Mo
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:28:04 -0400
+	id 1MjEMS-0002Sg-5K
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:36:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjEEC-0005wd-3d
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:28:04 -0400
-Received: from [199.232.76.173] (port=45089 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjEEB-0005wP-TG
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:27:59 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:49894)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MjEEB-0001Ol-HB
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:27:59 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MjEEA-0007xD-EW
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 15:27:58 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MjEE9-0005nz-00; Thu, 03 Sep 2009 16:27:57 +0100
-Date: Thu, 3 Sep 2009 16:27:57 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	id 1MjEMN-0002MZ-EQ
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:36:31 -0400
+Received: from [199.232.76.173] (port=33494 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjEMN-0002MI-7G
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:36:27 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59777 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjEMM-0002mS-Ty
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:36:27 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjEMK-0005DS-46
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:36:24 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjEMJ-0004tn-Hu
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:36:23 +0200
+Date: Thu, 3 Sep 2009 17:36:23 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090903152757.GA13423@riva.ucam.org>
-References: <20090903102204.GU13423@riva.ucam.org>
-	<20090903144740.GJ6656@thorin>
+Message-ID: <20090903153623.GA18824@thorin>
+References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
+	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+	<ca0f59980909012120m2c422e6flef0e9ba607036542@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090903144740.GJ6656@thorin>
+In-Reply-To: <ca0f59980909012120m2c422e6flef0e9ba607036542@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Build with -fno-dwarf2-cfi-asm
+Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,57 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 15:28:04 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 15:36:32 -0000
 
-On Thu, Sep 03, 2009 at 04:47:40PM +0200, Robert Millan wrote:
-> On Thu, Sep 03, 2009 at 11:22:04AM +0100, Colin Watson wrote:
-> > I'd like to commit this for 1.97; it's important for users of recent
-> > distributions that use GCC 4.4 by default (which is the current release
-> > series of GCC). Otherwise, the core is too big to embed when using LVM
-> > and RAID (https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/423412).
-> > Any objections?
+On Wed, Sep 02, 2009 at 12:20:19PM +0800, Bean wrote:
 > 
-> Very nice that you found this.  I consider it a bug, and I agree it should
-> be fixed in 1.97.
+> Hi,
 > 
-> But shouldn't this be handled by `strip' instead?  IIRC we already do it
-> this way for other unwanted sections.
+> Oh, I was wrong previously, gcc does respect __attribute__
+> ((__regparm__ (3))) flag (I forget to add -Os so it still uses stack
+> to store value). And the bug is still there ! Try this test program:
 
-I just tried this out. It works in that the image is below 32KB again,
-but it's 30424 bytes rather than the 30331 bytes produced by not
-generating the unwind information in the first place.
+Thanks Bean.  I have opened an entry in GCC bugzilla, and submitted your
+test program in it:
 
-Based on the discussion in the patchwork.kernel.org URL, I think that
-GCC generates unwind information in two places in some cases; only one
-of those corresponds to an ELF section. I'm not terribly familiar with
-the details, though.
+  http://gcc.gnu.org/bugzilla/show_bug.cgi?id=41246
 
-For the record, this is the patch I tested:
-
-Index: genmk.rb
-===================================================================
---- genmk.rb	(revision 2561)
-+++ genmk.rb	(working copy)
-@@ -58,7 +58,7 @@
- 
- ifneq ($(TARGET_APPLE_CC),1)
- #{@name}: #{exe}
--	$(OBJCOPY) -O $(#{prefix}_FORMAT) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id $< $@
-+	$(OBJCOPY) -O $(#{prefix}_FORMAT) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R .eh_frame -R .eh_frame_hdr $< $@
- else
- ifneq (#{exe},kernel.exec)
- #{@name}: #{exe} ./grub-macho2img
-@@ -127,7 +127,7 @@
- 	-rm -f $@
- 	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) -Wl,-r,-d -o $@ #{pre_obj} #{mod_obj}
- 	if test ! -z \"$(TARGET_OBJ2ELF)\"; then ./$(TARGET_OBJ2ELF) $@ || (rm -f $@; exit 1); fi
--	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -K _grub_mod_init -K _grub_mod_fini -R .note -R .comment $@
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -K _grub_mod_init -K _grub_mod_fini -R .note -R .comment -R .eh_frame -R .eh_frame_hdr $@
- else
- #{@name}: #{pre_obj} #{mod_obj} $(TARGET_OBJ2ELF)
- 	-rm -f $@
+Hopefully they'll fix it in later versions, and hopefully people will
+upgrade soon.  In the meantime, we're stuck with it.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
