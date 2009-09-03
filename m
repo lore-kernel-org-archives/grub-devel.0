@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjEOT-0003fb-N5
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 11:38:37 -0400
+	id 1MjEZY-0005tQ-Lq
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 11:50:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjEOS-0003f7-Dn
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:38:36 -0400
+	id 1MjEZW-0005sT-Oy
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:50:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjEON-0003cn-ME
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:38:35 -0400
-Received: from [199.232.76.173] (port=33558 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjEON-0003ci-Ip
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:38:31 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59778 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjEOL-00037R-HD
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:38:30 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MjEOJ-0005Dj-MD
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:38:27 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MjEOJ-0004u3-3i
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:38:27 +0200
-Date: Thu, 3 Sep 2009 17:38:27 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1MjEZS-0005of-6Y
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:50:02 -0400
+Received: from [199.232.76.173] (port=60078 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjEZR-0005oR-So
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:49:57 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:60473)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MjEZQ-00062o-7L
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 11:49:57 -0400
+Received: from [85.180.60.30] (e180060030.adsl.alicedsl.de [85.180.60.30])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MjEZK3EU9-000D6z; Thu, 03 Sep 2009 17:49:51 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090903153827.GB18824@thorin>
-References: <20090903102204.GU13423@riva.ucam.org>
-	<20090903144740.GJ6656@thorin>
-	<20090903152757.GA13423@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090903152757.GA13423@riva.ucam.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Build with -fno-dwarf2-cfi-asm
+In-Reply-To: <20090903153623.GA18824@thorin>
+References: <d7ead6de0909010642yd2e4a96r565ce5328d65b078@mail.gmail.com>
+	<ca0f59980909010843w2bf56745j138f479732b1f721@mail.gmail.com>
+	<ca0f59980909012120m2c422e6flef0e9ba607036542@mail.gmail.com>
+	<20090903153623.GA18824@thorin>
+Content-Type: text/plain
+Date: Thu, 03 Sep 2009 17:49:49 +0200
+Message-Id: <1251992989.2870.8.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.91 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/MwS01zbR3CHlXNssrBXfiCOdHobl/i163UCQ
+	U8M3Dj+gt8+T9frWgtFDm6pP/UsNL9E0rdUn52D8nIn2VRjuMi
+	Oc/+/ckg2WMJHMTO6zzBa4PmG9JkILl
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] Eliminate NESTED_ATTR_FUNC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 15:38:36 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 15:50:03 -0000
 
-On Thu, Sep 03, 2009 at 04:27:57PM +0100, Colin Watson wrote:
-> On Thu, Sep 03, 2009 at 04:47:40PM +0200, Robert Millan wrote:
-> > On Thu, Sep 03, 2009 at 11:22:04AM +0100, Colin Watson wrote:
-> > > I'd like to commit this for 1.97; it's important for users of recent
-> > > distributions that use GCC 4.4 by default (which is the current release
-> > > series of GCC). Otherwise, the core is too big to embed when using LVM
-> > > and RAID (https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/423412).
-> > > Any objections?
+Am Donnerstag, den 03.09.2009, 17:36 +0200 schrieb Robert Millan:
+> On Wed, Sep 02, 2009 at 12:20:19PM +0800, Bean wrote:
 > > 
-> > Very nice that you found this.  I consider it a bug, and I agree it should
-> > be fixed in 1.97.
+> > Hi,
 > > 
-> > But shouldn't this be handled by `strip' instead?  IIRC we already do it
-> > this way for other unwanted sections.
+> > Oh, I was wrong previously, gcc does respect __attribute__
+> > ((__regparm__ (3))) flag (I forget to add -Os so it still uses stack
+> > to store value). And the bug is still there ! Try this test program:
 > 
-> I just tried this out. It works in that the image is below 32KB again,
-> but it's 30424 bytes rather than the 30331 bytes produced by not
-> generating the unwind information in the first place.
+> Thanks Bean.  I have opened an entry in GCC bugzilla, and submitted your
+> test program in it:
 > 
-> Based on the discussion in the patchwork.kernel.org URL, I think that
-> GCC generates unwind information in two places in some cases; only one
-> of those corresponds to an ELF section. I'm not terribly familiar with
-> the details, though.
+>   http://gcc.gnu.org/bugzilla/show_bug.cgi?id=41246
+> 
+> Hopefully they'll fix it in later versions, and hopefully people will
+> upgrade soon.  In the meantime, we're stuck with it.
+> 
 
-Ok.  Unless someone knows better, I'm fine with your previous approach.
+Is there any reason why we fallback to regparm 1 and not to regparm 2?
+According to the output of the testcase in the above bug report 2 seems
+to work too?
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
