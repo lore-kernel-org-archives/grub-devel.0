@@ -1,34 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjJRV-000723-L7
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 17:02:05 -0400
+	id 1MjJwQ-0008Vi-Mh
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 17:34:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjJRU-00071y-VG
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:02:05 -0400
+	id 1MjJwN-0008V7-EN
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:33:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjJRQ-00071m-GA
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:02:04 -0400
-Received: from [199.232.76.173] (port=57557 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjJRQ-00071j-AH
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:02:00 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:58600)
+	id 1MjJwI-0008Ue-U4
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:33:59 -0400
+Received: from [199.232.76.173] (port=56551 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjJwI-0008Ub-Oj
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:33:54 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:35767)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MjJRP-0000CE-9G
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:01:59 -0400
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 598764C81B8
-	for <grub-devel@gnu.org>; Thu,  3 Sep 2009 23:01:25 +0200 (CEST)
-Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id E4A774C80FD
-	for <grub-devel@gnu.org>; Thu,  3 Sep 2009 23:01:22 +0200 (CEST)
-Message-Id: <2EB51E44-E324-4EA0-9928-AC75C0432741@zetam.org>
-From: Yves Blusseau <blusseau@zetam.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	(envelope-from <phcoder@gmail.com>) id 1MjJwH-0000n3-Vb
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 17:33:54 -0400
+Received: by fxm26 with SMTP id 26so293161fxm.42
+	for <grub-devel@gnu.org>; Thu, 03 Sep 2009 14:33:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=nSwBknmiDgAyBJWGEQS+SZzCYQl1fymPpA6cNmAI+vc=;
+	b=n29xX6h974YxfHYDZvuiypKL6NjbAVvM8cQWE/s/HnFH9cK9PnT7wZOOPM3oQ4giNH
+	43hScaQKyQgJueBXmNzPq1gddQGVh76Ldw+yra63J+wiQuLncdC4DSGTQCrw3n+c4/1+
+	ZBVSRVDU3IYsnAvBs2EDtfsDi1H+jF41KORgE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=rPWNjpFFtB78eTUx7xIR5tnU6jKKGoOQsicCnHUc2uTxMPEQ120IjQS80QaPQWBH/f
+	y9Z/IhuG9Y2wOocM85JV4WGONJO2Pa3M8XOQLv7hskdXmE2uj/+rpkLBVrO6dmcawO4/
+	DEy6t0uKUFkRdtGJEjAok0qczeahQZIUbTaOY=
+MIME-Version: 1.0
+Received: by 10.204.10.131 with SMTP id p3mr8346978bkp.49.1252013631478; Thu, 
+	03 Sep 2009 14:33:51 -0700 (PDT)
 In-Reply-To: <20090901114643.GB25290@thorin>
-Content-Type: multipart/signed; boundary=Apple-Mail-8-974060717; micalg=sha1;
-	protocol="application/pkcs7-signature"
-Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Thu, 3 Sep 2009 23:01:23 +0200
 References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
 	<ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
 	<20090810114103.GG9344@thorin>
@@ -36,8 +41,13 @@ References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
 	<d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
 	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
 	<20090901114643.GB25290@thorin>
-X-Mailer: Apple Mail (2.935.3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Date: Thu, 3 Sep 2009 23:33:51 +0200
+Message-ID: <d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,144 +61,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 21:02:05 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 21:33:59 -0000
 
-
---Apple-Mail-8-974060717
-Content-Type: text/plain;
-	charset=WINDOWS-1252;
-	format=flowed;
-	delsp=yes
-Content-Transfer-Encoding: quoted-printable
-
-
-Le 1 sept. 09 =E0 13:46, Robert Millan a =E9crit :
-
-> On Mon, Aug 31, 2009 at 11:10:17PM +0200, Yves Blusseau wrote:
->>>> What about following compromise:
->>>> diff --git a/loader/i386/linux.c b/loader/i386/linux.c
->>>> index 4144384..1380eb8 100644
->>>> --- a/loader/i386/linux.c
->>>> +++ b/loader/i386/linux.c
->>>> @@ -543,7 +543,8 @@ grub_linux_boot (void)
->>>>  asm volatile ("lgdt %0" : : "m" (gdt_desc));
->>>>
->>>>  /* Enter Linux.  */
->>>> -  asm volatile ("jmp *%2" : : "b" (0), "S" (real_mode_mem), "g"
->>>> (params->code32_start));
->>>> +  asm volatile ("xorl %%ebx, %%ebx\n"
->>>> +                     "jmp *%1" : : "S" (real_mode_mem), "g"
->>>> (params->code32_start));
->>>>
->>>> #endif
->>>>
->>> Is this compromise acceptable?
 >>
 >> Compil and work on OSX.
 >>
 >> Is it ok to commit it ?
 >
-> Apple is free to cripple the version of GCC they're shipping (we =20
-> wanted
-> them to have this freedom, even if they're unfriendly towards free =20
-> software).
-> I think it's short-sighted, but it's their problem.
->
-> However, on our side, I'm not satisfied at all with accomodating to =20=
-
-> arbitrary
-> limitations like this one.  This seems like a slippery slope.  If we =20=
-
-> do it
+> However, on our side, I'm not satisfied at all with accomodating to arbit=
+rary
+> limitations like this one. =A0This seems like a slippery slope. =A0If we =
+do it
 > now, what's the next one?
+I agree that we shouldn't support a compiler if it requires a major
+inconvenience for GNU, GNU/* developers. However I also think it has
+to be decided on case-by-case basis. In this particular case I believe
+that using
+  /* Enter Linux.  */
+  asm volatile ("xorl %%ebx, %%ebx\n"
+                "jmp *%1" : : "S" (real_mode_mem), "a" (params->code32_star=
+t));
+is of any trouble.
 >
-> It's much easier to make official GCC a build requirement.  People =20
-> hacking
-> on GRUB source, or distributors (e.g. Fink) should have no problem =20
-> with a
+> It's much easier to make official GCC a build requirement. =A0People hack=
+ing
+> on GRUB source, or distributors (e.g. Fink) should have no problem with a
 > dependency on GCC.
+>
+It won't do a lot of difference for people really wanting to compile
+GRUB. However it makes entry barrier higher. I know that primary goal
+of GNU is to provide freedom to freedom-aware people and that users of
+proprietary OSes usually don't care about freedom but I also believe
+that spreading the word is important. I personally felt the power of
+software freedom only when I started coding and recompiling. If users
+try the freedom with GRUB they may in the future value it and convert
+at later time
+> --
+> Robert Millan
+>
+> =A0The DRM opt-in fallacy: "Your data belongs to us. We will decide when =
+(and
+> =A0how) you may access your data; but nobody's threatening your freedom: =
+we
+> =A0still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-So what you can do because currently we can't compil grub on OSX:
-
-gcc-4.2 -Iloader/i386 -I./loader/i386 -I. -I./include -I./include -=20
-Wall -W  -Wall -W -Wshadow -Wpointer-arith -Wmissing-=20
-prototypes                  -Wundef -Wstrict-prototypes -g -Os -falign-=20=
-
-jumps=3D1 -falign-loops=3D1 -falign-functions=3D1 -DAPPLE_CC=3D1 =
--fnested-=20
-functions -m32 -fno-stack-protector -mno-stack-arg-probe -fno-builtin -=20=
-
-mrtd -mregparm=3D3 -m32 -MD -c -o linux_mod-loader_i386_linux.o loader/=20=
-
-i386/linux.c
-loader/i386/linux.c: In function =91grub_linux_boot=92:
-loader/i386/linux.c:546: error: can't find a register in class =91BREG=92 =
-=20
-while reloading =91asm=92
-loader/i386/linux.c:542: error: =91asm=92 operand has impossible =
-constraints
-loader/i386/linux.c:543: error: =91asm=92 operand has impossible =
-constraints
-loader/i386/linux.c:546: error: =91asm=92 operand has impossible =
-constraints
-make: *** [linux_mod-loader_i386_linux.o] Error 1
 
 
-Regards,
-Yves Blusseau=
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
---Apple-Mail-8-974060717
-Content-Disposition: attachment;
-	filename=smime.p7s
-Content-Type: application/pkcs7-signature;
-	name=smime.p7s
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGSTCCAwIw
-ggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
-JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
-ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0
-NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1
-c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb2
-4DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIx
-j/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBL
-BK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMo
-pYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+
-b48p1/BLd8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIB
-AQQEAwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZd
-FbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6k
-r/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJKoZIhvcNAQEF
-BQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQBgNVBAcTCUNhcGUg
-VG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsTH0NlcnRpZmljYXRpb24g
-U2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBDQTEr
-MCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhhd3RlLmNvbTAeFw0wMzA3MTcwMDAw
-MDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29uc3Vs
-dGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWlu
-ZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me
-7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDXAmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r
-1fOCdz0Dviv+uxg+B79AgAJk16emu59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCB
-kTASBgNVHRMBAf8ECDAGAQH/AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3Rl
-LmNvbS9UaGF3dGVQZXJzb25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAg
-pB4wHDEaMBgGA1UEAxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPq
-Cy7MDaNmrGcPf6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUa
-C4J0niVQlGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx
-0x1G/11fZU8xggMQMIIDDAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNz
-dWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBbzAYBgkqhkiG9w0BCQMxCwYJ
-KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDMyMTAxMjRaMCMGCSqGSIb3DQEJBDEWBBT7
-qEFpzj9xl/oxsfWDObRdY88vrTCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
-A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
-bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAIL
-MXigdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRk
-LjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
-TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAgjH36w8ED+HDJyLE0uLAtCHpbXEuG0cG6zd96Iot
-rGB6pqSZM/3mglcZdSFJNnBchPjLCmy4gctHAsj6xYYuFe5EZ4Rd75XaBMGwFQ494+90TUmpKYb2
-YElF3oGcq+voLsB9xMBu6AAmtSBjYFV9nX5G1aDsHgdJkdSMUC+WFtb5lR2P2NMiH8tL55PF61lB
-1E/GbhzKnZ+MXoEwQ+/t3zqHTgcEskXDuQn96Ov3/MXLz23bxakSKwnRb/G1YdrQ24r0lWIdbtD5
-FoU8WHi1cD7C8IseqUyG86xUVD/9nJ1jc9eGvcjZeurxOKVfRmDooeV6/2G/p0AtUjd3p7+JTQAA
-AAAAAA==
-
---Apple-Mail-8-974060717--
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
