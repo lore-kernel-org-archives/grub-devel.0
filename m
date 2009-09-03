@@ -1,37 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mj9SJ-0000A2-Ke
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 06:22:15 -0400
+	id 1MjAw0-000637-Qh
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2009 07:57:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mj9SG-00009m-4J
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 06:22:12 -0400
+	id 1MjAvy-00062w-Ut
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 07:56:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mj9SB-00009a-KG
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 06:22:11 -0400
-Received: from [199.232.76.173] (port=45257 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mj9SB-00009X-Bl
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 06:22:07 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:35635)
+	id 1MjAvu-000627-Ff
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 07:56:58 -0400
+Received: from [199.232.76.173] (port=39678 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjAvu-000622-5L
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 07:56:54 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:56884)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Mj9SA-0004Ys-GX
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 06:22:06 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Mj9S9-0001Jb-GA
-	for grub-devel@gnu.org; Thu, 03 Sep 2009 10:22:05 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Mj9S8-0003N4-00; Thu, 03 Sep 2009 11:22:04 +0100
-Date: Thu, 3 Sep 2009 11:22:04 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090903102204.GU13423@riva.ucam.org>
+	(envelope-from <bean123ch@gmail.com>) id 1MjAvt-0003Jt-PK
+	for grub-devel@gnu.org; Thu, 03 Sep 2009 07:56:53 -0400
+Received: by pxi40 with SMTP id 40so1760931pxi.5
+	for <grub-devel@gnu.org>; Thu, 03 Sep 2009 04:56:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=6sXPqTGe79w8xjeKRtDrQVsPe97bA/H9bKuOdZa//4A=;
+	b=EKI9dAX3rBNDj4F8bYB4I9OHStIgtC67cI4RA5Bs/zrZlUb01wridlvQQ72MUbVNJf
+	llOpDM7m05VOzb3hBRTD+pYQq2jRknMc461fbqYycE17jUTQ8WW65UEaxjRoRsY+b06h
+	X19Sy1+q+QMxp22YTXjlOK7ay4J9oxPX3+S1o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=OpDv5I3gH0T7rn6u/y6q4MxAE3hPiroQDS1k697Mslj4ZZZCNObHuba9mVnAVBAfyH
+	uI9AK9Jq5UwG92Yp1uA1oQtU86ZQ3V+vYOCrlqNySaX5UAMsFDwtmUpOnpY5SEtP6q8l
+	OTf1ZDt9YpFN4uBay+lMaIsoHjzxGNb7ccTeE=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Build with -fno-dwarf2-cfi-asm
+Received: by 10.140.166.20 with SMTP id o20mr2889729rve.75.1251979012904; Thu, 
+	03 Sep 2009 04:56:52 -0700 (PDT)
+In-Reply-To: <a5d587fb0909030141o2df99d60g31540dd387b6f313@mail.gmail.com>
+References: <ca0f59980909020147x2f7f4fa9gf318a83946dd27fe@mail.gmail.com>
+	<a5d587fb0909020407x7316b6bdxb801a97a1566ce3e@mail.gmail.com>
+	<ca0f59980909020816k5f07e56bied777de384d227bc@mail.gmail.com>
+	<a5d587fb0909020827u4c131599s34467856f8ff88be@mail.gmail.com>
+	<ca0f59980909020844i57d96cbaj9ec0ea65a55a8a29@mail.gmail.com>
+	<a5d587fb0909021025u32d83a7cxaf245766eb7963fe@mail.gmail.com>
+	<ca0f59980909021203k36512342se5bb09a93c4ef06f@mail.gmail.com>
+	<a5d587fb0909021243jf005910oee76e3b628843da0@mail.gmail.com>
+	<ca0f59980909022131k6c566ae7mc95a18709eeee48f@mail.gmail.com>
+	<a5d587fb0909030141o2df99d60g31540dd387b6f313@mail.gmail.com>
+Date: Thu, 3 Sep 2009 19:56:52 +0800
+Message-ID: <ca0f59980909030456w183d37a0y35db37391cbb42b3@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,50 +62,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2009 10:22:12 -0000
+X-List-Received-Date: Thu, 03 Sep 2009 11:56:59 -0000
 
-I'd like to commit this for 1.97; it's important for users of recent
-distributions that use GCC 4.4 by default (which is the current release
-series of GCC). Otherwise, the core is too big to embed when using LVM
-and RAID (https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/423412).
-Any objections?
+On Thu, Sep 3, 2009 at 4:41 PM, Michal
+> And how would you place the menu items then? At random?
 
-2009-09-03  Colin Watson  <cjwatson@ubuntu.com>
+Hi,
 
-	* configure.ac: By default, GCC 4.4 generates .eh_frame sections
-	containing unwind information in some cases where it previously did
-	not. Use -fno-dwarf2-cfi-asm if available to restore the old
-	behaviour. See http://patchwork.kernel.org/patch/8555/ for related
-	discussion.
-
-Index: configure.ac
-===================================================================
---- configure.ac	(revision 2561)
-+++ configure.ac	(working copy)
-@@ -246,6 +246,21 @@
-       TARGET_CFLAGS="$TARGET_CFLAGS -malign-jumps=1 -malign-loops=1 -malign-functions=1"
-     fi
-   fi
-+
-+  # By default, GCC 4.4 generates .eh_frame sections containing unwind
-+  # information in some cases where it previously did not. GRUB doesn't need
-+  # these and they just use up vital space. Restore the old compiler
-+  # behaviour.
-+  AC_CACHE_CHECK([whether -fno-dwarf2-cfi-asm works], [grub_cv_cc_fno_dwarf2_cfi_asm], [
-+    CFLAGS="$CFLAGS -fno-dwarf2-cfi-asm"
-+    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-+		      [grub_cv_cc_fno_dwarf2_cfi_asm=yes],
-+		      [grub_cv_cc_fno_dwarf2_cfi_asm=no])
-+  ])
-+
-+  if test "x$grub_cv_cc_fno_dwarf2_cfi_asm" = xyes; then
-+    TARGET_CFLAGS="$TARGET_CFLAGS -fno-dwarf2-cfi-asm"
-+  fi
- fi
- 
- grub_apple_target_cc
+First we can implement the classic menu, which is basically multi-line
+text box, one item per line. Later we could add more style, perhaps by
+inserting a panel component that control the layout. For example, we
+can have iconic mode that each item is represented by an icon.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
