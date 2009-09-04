@@ -1,49 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjRVv-0005yg-Ku
-	for mharc-grub-devel@gnu.org; Fri, 04 Sep 2009 01:39:11 -0400
+	id 1MjXHx-0006FS-1S
+	for mharc-grub-devel@gnu.org; Fri, 04 Sep 2009 07:49:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjRVr-0005wi-UM
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 01:39:08 -0400
+	id 1MjXHu-0006E3-Nq
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 07:49:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjRVm-0005th-Ss
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 01:39:06 -0400
-Received: from [199.232.76.173] (port=50912 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjRVm-0005so-6y
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 01:39:02 -0400
-Received: from mail-pz0-f175.google.com ([209.85.222.175]:62690)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MjRVk-0000KY-PD
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 01:39:01 -0400
-Received: by pzk5 with SMTP id 5so440375pzk.10
-	for <grub-devel@gnu.org>; Thu, 03 Sep 2009 22:38:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=IyfgpYv95eV98Hg4roup6G6h3RJU3cn0dT1DoKx4Wdw=;
-	b=hbAtMCSJEJi10QSMwPOY+OBlFokIBZdTP2j6wsoxoCko0jRHWmHgA2YgKnQG70UtAu
-	mohWIBf9s55vA7/oYeMMb1fEbDaAQ355C8YlqVELD5BygsF5n6MRtY9f+okFXaPZwPws
-	tBwV80REuXzu0K/49g07DioZ443UqDM3U1w5k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=i+GbtG1YWYF6fARNjdvngp2Sc9/gf8PEs5M9QJerkaxYR5WfG2BYMf0JeThltht+XB
-	HLfxQ26WzYMJH7HcV1NVyTWKoeToK9JajtKo7lxVkteo/6/ylkjdP+jEad0LjQwMfHq7
-	wXR3nneHNmlA3nRqyJRh5McEqbmZn/9Nsn5uc=
-MIME-Version: 1.0
-Received: by 10.140.132.13 with SMTP id f13mr2948483rvd.124.1252042738858; 
-	Thu, 03 Sep 2009 22:38:58 -0700 (PDT)
-In-Reply-To: <d7ead6de0909031341g20e6b732pd2125b4e4c955cd2@mail.gmail.com>
-References: <ca0f59980909031220v53e9dba7qdd597f66d934a5e3@mail.gmail.com>
-	<d7ead6de0909031341g20e6b732pd2125b4e4c955cd2@mail.gmail.com>
-Date: Fri, 4 Sep 2009 13:38:58 +0800
-Message-ID: <ca0f59980909032238j3c5df45cuefc6135bb6a93be3@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1MjXHq-0006Bw-IE
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 07:49:06 -0400
+Received: from [199.232.76.173] (port=58560 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjXHq-0006Bn-8B
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 07:49:02 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59953 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MjXHp-0007E5-SM
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 07:49:02 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjXHn-0001am-7K
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 13:48:59 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MjXHm-0001ml-Mh
+	for grub-devel@gnu.org; Fri, 04 Sep 2009 13:48:58 +0200
+Date: Fri, 4 Sep 2009 13:48:58 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Bug fix for loadenv.c
+Message-ID: <20090904114858.GA6825@thorin>
+References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
+	<ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
+	<20090810114103.GG9344@thorin>
+	<d7ead6de0908221100r6d51bf63pff37697b5763c5e4@mail.gmail.com>
+	<d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
+	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
+	<20090901114643.GB25290@thorin>
+	<2EB51E44-E324-4EA0-9928-AC75C0432741@zetam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2EB51E44-E324-4EA0-9928-AC75C0432741@zetam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,35 +57,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Sep 2009 05:39:09 -0000
+X-List-Received-Date: Fri, 04 Sep 2009 11:49:07 -0000
 
-On Fri, Sep 4, 2009 at 4:41 AM, Vladimir 'phcoder'
-Serbinenko<phcoder@gmail.com> wrote:
-> On Thu, Sep 3, 2009 at 9:20 PM, Bean<bean123ch@gmail.com> wrote:
->> Hi,
+On Thu, Sep 03, 2009 at 11:01:23PM +0200, Yves Blusseau wrote:
 >>
->> This is the bug fix for command/loadenv.c. Here is a small program to
->> illustrate what happen:
-> Update your branch:
+>> It's much easier to make official GCC a build requirement.  People  
+>> hacking
+>> on GRUB source, or distributors (e.g. Fink) should have no problem  
+>> with a
+>> dependency on GCC.
 >
-> 2009-09-01 =A0Vladimir Serbinenko =A0<phcoder@gmail.com>
+> So what you can do because currently we can't compil grub on OSX:
 >
-> =A0 =A0 =A0 =A0* commands/loadenv.c (check_blocklists): Fix off-by-one er=
-ror.
-> =A0 =A0 =A0 =A0(write_blocklists): Likewise.
+> gcc-4.2 -Iloader/i386 -I./loader/i386 -I. -I./include -I./include -Wall 
+> -W  -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes                
+>   -Wundef -Wstrict-prototypes -g -Os -falign-jumps=1 -falign-loops=1 
+> -falign-functions=1 -DAPPLE_CC=1 -fnested-functions -m32 
+> -fno-stack-protector -mno-stack-arg-probe -fno-builtin -mrtd -mregparm=3 
+> -m32 -MD -c -o linux_mod-loader_i386_linux.o loader/i386/linux.c
+> loader/i386/linux.c: In function ‘grub_linux_boot’:
+> loader/i386/linux.c:546: error: can't find a register in class ‘BREG’  
+> while reloading ‘asm’
+> loader/i386/linux.c:542: error: ‘asm’ operand has impossible constraints
+> loader/i386/linux.c:543: error: ‘asm’ operand has impossible constraints
+> loader/i386/linux.c:546: error: ‘asm’ operand has impossible constraints
+> make: *** [linux_mod-loader_i386_linux.o] Error 1
 
-Hi,
+I assume you installed Apple's version of GCC.  Can you try with an official
+GCC release?
 
-Oh sorry, I miss that one, sync with cvs now.
+-- 
+Robert Millan
 
-But then I'm a little confused, if you have found the bug, then you
-should already know this is not gcc's fault, why would you suggest to
-bump up gcc's version to 4.2 ?
-
---=20
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
