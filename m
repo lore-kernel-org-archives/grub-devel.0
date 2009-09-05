@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mk1pu-0004m5-9e
-	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 16:26:14 -0400
+	id 1Mk1vc-0008IB-36
+	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 16:32:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mk1ps-0004ll-Dm
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:26:12 -0400
+	id 1Mk1va-0008HK-C3
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:32:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mk1po-0004lR-Tj
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:26:12 -0400
-Received: from [199.232.76.173] (port=33426 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mk1po-0004lO-Oh
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:26:08 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:35241 helo=aybabtu.com)
+	id 1Mk1vV-0008Cu-TR
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:32:06 -0400
+Received: from [199.232.76.173] (port=56366 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mk1vV-0008Cp-Mu
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:32:01 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:52359 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mk1po-0005j9-Av
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:26:08 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mk1vU-0006W6-KU
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 16:32:01 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mk1pk-0006KY-BP
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 22:26:04 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mk1vT-0006Kt-4q
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 22:31:59 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mk1pj-0003lp-Lu
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 22:26:03 +0200
-Date: Sat, 5 Sep 2009 22:26:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Mk1vS-0003mK-IP
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 22:31:58 +0200
+Date: Sat, 5 Sep 2009 22:31:58 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090905202603.GA14485@thorin>
+Message-ID: <20090905203158.GB14485@thorin>
 References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
 	<ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
 	<20090810114103.GG9344@thorin>
@@ -32,13 +32,13 @@ References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
 	<d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
 	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
 	<20090901114643.GB25290@thorin>
-	<2EB51E44-E324-4EA0-9928-AC75C0432741@zetam.org>
-	<20090904114858.GA6825@thorin>
-	<5B8EBC98-B6F4-49D7-87E9-3E03A54C1CC8@zetam.org>
+	<d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
+	<20090904115930.GB6825@thorin>
+	<a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5B8EBC98-B6F4-49D7-87E9-3E03A54C1CC8@zetam.org>
+In-Reply-To: <a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -58,35 +58,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Sep 2009 20:26:13 -0000
+X-List-Received-Date: Sat, 05 Sep 2009 20:32:06 -0000
 
-On Sat, Sep 05, 2009 at 01:47:52PM +0200, Yves Blusseau wrote:
->>
->> I assume you installed Apple's version of GCC.  Can you try with an  
->> official
->> GCC release?
->
-> Yes, i have compiled on a true mac (Leopard 10.5.7) with the gcc-4.2.1  
-> version.
->
-> I have tried to compil with a mac port of gcc 4.4 but configure report  
-> an error (about the linker):
->
-> checking whether target compiler is working... no
-> configure: error: cannot compile for the target
->
-> and if i look into the config.log it's because it use the default apple 
-> linker tool witch don't recognize some arguments:
->
-> configure:5882: gcc-mp-4.4 -o conftest -Wall -W -Wshadow -Wpointer-arith 
-> -Wmissing-prototypes  -Wundef -Wstrict-prototypes -g -Os -falign-jumps=1 
-> -falign-loops=1 -falign-functions=1 -fno-dwarf2-cfi-asm -m32 - 
-> fno-stack-protector -mno-stack-arg-probe -nostdlib -Wl,-- 
-> defsym,___main=0x8100   -m32 conftest.c  >&5
-> ld: unknown option: --defsym
-> collect2: ld returned 1 exit status
+On Sat, Sep 05, 2009 at 03:17:58PM +0200, Michal Suchanek wrote:
+> 
+> Still the time and space required to build GCC is much larger than
+> that required for building grub. The OS X platform is somewhat exotic
+> because it uses different object format and non-gnu linker so it is
+> more likely there will be issues with building GCC. Since the time I
+> tried GCC is no longer self-containded but relies on additional
+> libraries that have to be installed separately so the user has to
+> compile several interdependent packages from source which certainly
+> requires more planning than just building a single package.
 
-Did you try with GNU binutils?
+Is there no simple mechanism for installing software on MacOS ?  E.g. on
+Debian one would just use apt-get.  I heard about the Fink project,
+although I haven't used it myself.
+
+> The question here is if grub is supposed to be compatible with GNU
+> systems only
+
+We don't have this constraint.  It's fine to support non-GNU systems.  But
+as a GNU project, I think it's normal that some of our dependencies are
+GNU software.
+
+Other non-GNU systems (e.g. Solaris) don't seem to have so much trouble.
 
 -- 
 Robert Millan
