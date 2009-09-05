@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MjiT3-0006No-SE
-	for mharc-grub-devel@gnu.org; Fri, 04 Sep 2009 19:45:21 -0400
+	id 1MjtWo-0006gc-OC
+	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 07:33:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MjiT1-0006NZ-Qa
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 19:45:19 -0400
+	id 1MjtWe-0006ev-QD
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 07:33:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MjiSw-0006NN-El
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 19:45:18 -0400
-Received: from [199.232.76.173] (port=46950 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MjiSw-0006NK-8E
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 19:45:14 -0400
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:38621)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MjiSv-0007Oo-Ng
-	for grub-devel@gnu.org; Fri, 04 Sep 2009 19:45:14 -0400
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n84Nj0JO026275
-	for <grub-devel@gnu.org>; Fri, 4 Sep 2009 16:45:12 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPH005000970H00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
-	04 Sep 2009 16:45:00 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPH008TB0MXXP70@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Fri, 04 Sep 2009 16:44:57 -0700 (PDT)
-Date: Fri, 04 Sep 2009 16:42:39 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909011106300.499846@oretfbsg.Jrfg.Fha.PBZ>
-References: <d7ead6de0909010845s71e94333t97d486c8ab882ccd@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: [RFC] multiboot ammendment firmware info
+	id 1MjtWX-0006dc-VE
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 07:33:47 -0400
+Received: from [199.232.76.173] (port=53618 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MjtWV-0006dV-RY
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 07:33:40 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:44189)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <blusseau@zetam.org>) id 1MjtWU-0008DU-Q6
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 07:33:39 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 570F44C813C
+	for <grub-devel@gnu.org>; Sat,  5 Sep 2009 13:33:33 +0200 (CEST)
+Received: from yves.zetam.org (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 58B014C8108
+	for <grub-devel@gnu.org>; Sat,  5 Sep 2009 13:33:31 +0200 (CEST)
+Received: from [192.168.1.2] (localhost [127.0.0.1])
+	by yves.zetam.org (Postfix) with ESMTP id 0820B7DD1D9
+	for <grub-devel@gnu.org>; Sat,  5 Sep 2009 13:33:33 +0200 (CEST)
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
+To: grub-devel@gnu.org
+From: Yves Blusseau <blusseau@zetam.org>
+Date: Sat, 05 Sep 2009 13:33:32 +0200
+Message-ID: <20090905113332.17509.16781.stgit@localhost>
+User-Agent: StGit/0.15-rc1-15-g26e3
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Fix maintainer-clean rule
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,42 +45,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Sep 2009 23:45:19 -0000
+X-List-Received-Date: Sat, 05 Sep 2009 11:33:51 -0000
 
+This is a MIME message.
 
+--MIMEBOUNDARY
+Content-Disposition: inline
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-Quoting Vladimir 'phcoder' Serbinenko, who wrote the following on Tue, 1...:
+ChangeLog:
 
-> Hello I propose to define following additional structures for multiboot:
-> If flags[11] is set the field in addresses 88-95 contains an address
-> of RSDT as defined in ACPI specification
-> If flags[12] is set the field in addresses 96-103 contains an address
-> of SMBIOS anchor as defined in DMI specification
+2009-09-05  Yves Blusseau  <blusseau@zetam.org>
 
-  Do you want these as separate flags, or do you want to define 1 new flag to 
-indicate addresses 88-95 contains a pointer to a linked list of firmware table 
-structures, each describing a specific table and how to find it (I know you're 
-not a fan of indirection here -- I'm thinking of conserving flag bits).
+    * Makefile.in (RMKFILES): add i386-qemu.rmk
+    (MAINTAINER_CLEANFILES): add $(srcdir)/DISTLIST $(srcdir)/config.h.in
+    $(srcdir)/stamp-h.in
+---
+ ChangeLog   |    6 ++++++
+ Makefile.in |    5 +++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
+--MIMEBOUNDARY
+Content-Disposition: attachment; filename=fix-maintainer-clean.patch
+MIME-Version: 1.0
+Content-Type: text/plain; name=fix-maintainer-clean.patch; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-> If flags[13] is set 2 fields are defined on addresses 104-107 resp 108-116
-> First field is firmware type
->0 - Unknown firmware or firmware unavailable. In this case only
->possible communication with firmware if any is possible only through
->multiboot information (e.g. vbe control pointer). Second field is in
->this case invalid
->1 - Coreboot. Does coreboot provides any services other than vbe to
->make distinguishing between Coreboot and no firmware wothy?
->2 - BIOS. 16-bit mode BIOS interrupts are available. Second field is invalid
->3 - 32-bit OFW. Second field contains OFW call handle
->4 - 64-bit OFW. Second field contains OFW call handle
->5 - 32-bit EFI. Second field contains pointer to EFI system table.
->6 - 64-bit EFI. Second field contains pointer to EFI system table.
->All other values are reserved for future expansion
+diff --git a/ChangeLog b/ChangeLog
+index 7d4946b..c48456c 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,9 @@
++2009-09-05  Yves Blusseau  <blusseau@zetam.org>
++
++	* Makefile.in (RMKFILES): add i386-qemu.rmk
++	(MAINTAINER_CLEANFILES): add $(srcdir)/DISTLIST $(srcdir)/config.h.in
++	$(srcdir)/stamp-h.in
++
+ 2009-09-04  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* loader/i386/xnu.c (grub_cpu_xnu_fill_devicetree): Remove
+diff --git a/Makefile.in b/Makefile.in
+index 3af1266..ff84afb 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -111,7 +111,7 @@ enable_efiemu = @enable_efiemu@
+ ### General variables.
+ 
+ RMKFILES = $(addprefix conf/,common.rmk i386-coreboot.rmk i386-efi.rmk \
+-	i386-ieee1275.rmk i386-pc.rmk i386.rmk powerpc-ieee1275.rmk \
++	i386-qemu.rmk i386-ieee1275.rmk i386-pc.rmk i386.rmk powerpc-ieee1275.rmk \
+ 	sparc64-ieee1275.rmk x86_64-efi.rmk)
+ 
+ MKFILES = $(patsubst %.rmk,%.mk,$(RMKFILES))
+@@ -128,7 +128,8 @@ MOSTLYCLEANFILES =
+ DISTCLEANFILES = config.status config.cache config.log config.h \
+ 	Makefile stamp-h include/grub/cpu include/grub/machine \
+ 	gensymlist.sh genkernsyms.sh build_env.mk
+-MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix $(srcdir)/,$(MKFILES))
++MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix $(srcdir)/,$(MKFILES)) \
++	$(srcdir)/DISTLIST $(srcdir)/config.h.in $(srcdir)/stamp-h.in
+ 
+ # The default target.
+ all: all-local
 
-   Looks good to me.
-
-  --S
-
+--MIMEBOUNDARY--
 
 
