@@ -1,65 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mjv9f-0005Jh-3d
-	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:11 -0400
+	id 1Mjzwl-00064o-G2
+	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 14:25:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mjv9a-0005JN-Q2
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:07 -0400
+	id 1Mjzwj-00062T-4f
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 14:25:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mjv9Y-0005JA-2P
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:04 -0400
-Received: from [199.232.76.173] (port=40108 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mjv9X-0005J7-4m
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:03 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55213)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1Mjv9W-0006Lg-MU
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:02 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mjv9V-0002TG-6x
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 09:18:01 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1164246fge.12
-	for <grub-devel@gnu.org>; Sat, 05 Sep 2009 06:17:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=jqG1EqkyL+HytpbdYHMRrWUxbaUj/x0FVzSPAdLFijY=;
-	b=cdcK0q1q1tG0a+Rac0e5bGwEu13y3wp3wi4mzXbLaQIZbryHUV3SEmtYxz6bw9IrpU
-	LctELSprM4/DzMpzgDxEVRrHSN+UzKpGvm+3TKi4clYpg4j3JKyrRkxl/KWHe3w+1wjK
-	OWmu6KVC/YHd8SRCYiDSce/p5s+Dc45/hfh2o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=yGzCvNVekQrGMJ8N0NfUH4+WnjoBSIUqH44Tk/RYGRRgj6DNLPS8/HXvUoGIGY//xO
-	HoYbkXLN1OaahJHVkP3Mut1RKch1gs29GievSutT8ShfE/7/Q4NmO/44ZNSs34ET2G2J
-	fXrXInRjqhupOPr31V31k8Mgc80dV6dOQ1eas=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.221.25 with SMTP id t25mr6037341fgg.19.1252156679113; Sat, 
-	05 Sep 2009 06:17:59 -0700 (PDT)
-In-Reply-To: <20090904115930.GB6825@thorin>
-References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
-	<ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
-	<20090810114103.GG9344@thorin>
-	<d7ead6de0908221100r6d51bf63pff37697b5763c5e4@mail.gmail.com>
-	<d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
-	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
-	<20090901114643.GB25290@thorin>
-	<d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
-	<20090904115930.GB6825@thorin>
-Date: Sat, 5 Sep 2009 15:17:58 +0200
-X-Google-Sender-Auth: ac387d9f4088de49
-Message-ID: <a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	id 1Mjzwe-0005tB-59
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 14:25:08 -0400
+Received: from [199.232.76.173] (port=52476 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mjzwd-0005t8-Vp
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 14:25:04 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:57626)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Mjzwd-0005Uq-Fe
+	for grub-devel@gnu.org; Sat, 05 Sep 2009 14:25:03 -0400
+Received: from [85.180.18.78] (e180018078.adsl.alicedsl.de [85.180.18.78])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1Mjzwc0ooH-0003zI; Sat, 05 Sep 2009 20:25:02 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Detected-Operating-System: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Report: compil error on OSX for target=i386
+In-Reply-To: <20090904192657.GA4059@thorin>
+References: <1252090364.2888.12.camel@fz.local> <20090904192657.GA4059@thorin>
+Content-Type: text/plain
+Date: Sat, 05 Sep 2009 20:25:01 +0200
+Message-Id: <1252175101.6437.23.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.91 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19CTxgURrAH/s6L3xqzV+0ATGoKK+6ievCCmhP
+	R+B8qG+JJ8Gtro9NxIPEbgtDvZQqmNGpsvLDmttRQdKeCHFXLI
+	8/UPxX6R1olcvPYuTnvZw==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: r2558 made another use case for make_relative_to_its_root
+ visible (else SEGFAULT)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -72,74 +46,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Sep 2009 13:18:08 -0000
+X-List-Received-Date: Sat, 05 Sep 2009 18:25:09 -0000
 
-2009/9/4 Robert Millan <rmh@aybabtu.com>:
-> On Thu, Sep 03, 2009 at 11:33:51PM +0200, Vladimir 'phcoder' Serbinenko w=
-rote:
->> > It's much easier to make official GCC a build requirement. =C2=A0Peopl=
-e hacking
->> > on GRUB source, or distributors (e.g. Fink) should have no problem wit=
-h a
->> > dependency on GCC.
->> >
->> It won't do a lot of difference for people really wanting to compile
->> GRUB. However it makes entry barrier higher.
->
-> I can't participate in a debate about an entry barrier which hasn't been
-> explained. =C2=A0Installing GCC is a requirement, among others (autoconf,=
- ruby,
-> bison...) which are no problem at all on other platforms.
->
-> Is there any reason why having build requirements is a problem on MacOS? =
-=C2=A0If
-> there is, how come this is not a problem for e.g. autoconf?
->
-> Does installing GCC on MacOS require significant expertise that someone w=
-ho
-> wants to compile GRUB from source wouldn't be able to deal with?
+Am Freitag, den 04.09.2009, 21:26 +0200 schrieb Robert Millan:
+> On Fri, Sep 04, 2009 at 08:52:44PM +0200, Felix Zielcke wrote:
+> > r2558 actually enabled this code path which was (almost) never executed
+> > before in probe():
+> > 
+> >       if (S_ISREG (st.st_mode))
+> >         {
+> >           /* Regular file.  Verify that we can read it properly.  */
+> > 
+> >           grub_file_t file;
+> >           grub_util_info ("reading %s via OS facilities", path);
+> >           filebuf_via_sys = grub_util_read_image (path);
+> > 
+> >           grub_util_info ("reading %s via GRUB facilities", path);
+> >           asprintf (&grub_path, "(%s)%s", drive_name, path);
+> >           file = grub_file_open (grub_path);
+> >           filebuf_via_grub = xmalloc (file->size);
+> >           grub_file_read (file, filebuf_via_grub, file->size);
+> > 
+> >           grub_util_info ("comparing");
+> > 
+> >           if (memcmp (filebuf_via_grub, filebuf_via_sys, file->size))
+> >             grub_util_error ("files differ");
+> >         }
+> >       printf ("%s\n", fs->name);
+> > 
+> > If /boot is on a seperate partition and you run `grub-probe -t
+> > fs /boot/grub/core.img' grub_file_open returns 0 because grub_path is
+> > the full system path and not a relative path which GRUB needs.
+> 
+> A proper fix for this would be too intrusive for 1.97.  Unless someone
+> has a bright idea, I'll comment it out untill we've released.
 
-Hello,
-
-I think that the expertise required to build gcc on a somewhat exotic
-platform (OS X) is more than what is required to build a small package
-(grub).
-
-Typically the compilation of another C compiler is considered somewhat
-advanced while building a package is the common way of installing
-opensource software.
-
-I have built gcc a few times as a last resort when the compiler
-variant I wanted was not available prepackaged for my platform and I
-must say that it is not too difficult when building only well tested
-features for well tested architecture combination (C/C++ compiler i386
-GNU/Linux -> i386 GNU/Linux).
-
-Still the time and space required to build GCC is much larger than
-that required for building grub. The OS X platform is somewhat exotic
-because it uses different object format and non-gnu linker so it is
-more likely there will be issues with building GCC. Since the time I
-tried GCC is no longer self-containded but relies on additional
-libraries that have to be installed separately so the user has to
-compile several interdependent packages from source which certainly
-requires more planning than just building a single package.
-
-As for autoconf it is probably not required for building releases with
-pre-generated scripts and may be already present on OS X.
-
-The question here is if grub is supposed to be compatible with GNU
-systems only (in which case we may as well throw it away because there
-is no GNU system yet) or if it should follow the lead of software like
-emacs or gcc and try to be compatible with as many different systems
-as possible (within reason).
-
-In the later case using an exotic feature like nested functions might
-pose a problem on other systems as well and should be probably avoided
-to improve portability in general.
+For the release this is probable the best idea.
 
 
-Thanks
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
-Michal
 
 
