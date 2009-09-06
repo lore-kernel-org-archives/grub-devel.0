@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkHwp-0002g9-I4
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 09:38:27 -0400
+	id 1MkI29-00046L-38
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 09:43:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkHwn-0002g0-Cz
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:38:25 -0400
+	id 1MkI27-000469-Lt
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:43:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkHwi-0002fh-Sq
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:38:24 -0400
-Received: from [199.232.76.173] (port=53241 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkHwi-0002fe-NB
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:38:20 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:33932)
+	id 1MkI23-00045Z-31
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:43:55 -0400
+Received: from [199.232.76.173] (port=58868 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkI22-00045P-S0
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:43:50 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:57970)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MkHwi-0003xR-C7
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:38:20 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MkHwh-0002GG-FR
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:38:19 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MkHwh-0003Cz-00; Sun, 06 Sep 2009 14:38:19 +0100
-Date: Sun, 6 Sep 2009 14:38:18 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <fzielcke@z-51.de>) id 1MkI22-0004np-5P
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 09:43:50 -0400
+Received: from [85.180.47.88] (e180047088.adsl.alicedsl.de [85.180.47.88])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MKv5w-1MkI1z2B9b-0003nw; Sun, 06 Sep 2009 15:43:48 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090906133818.GI13423@riva.ucam.org>
+In-Reply-To: <20090906133818.GI13423@riva.ucam.org>
 References: <1252240143.3895.18.camel@fz.local>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1252240143.3895.18.camel@fz.local>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	<20090906133818.GI13423@riva.ucam.org>
+Content-Type: text/plain
+Date: Sun, 06 Sep 2009 15:43:46 +0200
+Message-Id: <1252244626.3895.52.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.91 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/J9hgtPKz8PK6q7CNYEYHQPQDZQ9b65IUmHcv
+	vz4d+9RcmgM3aJsCFoXUyo/Iuvt2ny9swPa/4+2EIFR7b5C+XU
+	NhZvGNZg5Pggg/kLb9S3A==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: chmod of generated grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,27 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 13:38:26 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 13:43:56 -0000
 
-On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
-> Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
-> Wouldn't it be better to use 400 now that we have plaintext password
-> support?
-> Or should we add support for a GRUB_CHMOD variable so users can override
-> this setting as they please?
+Am Sonntag, den 06.09.2009, 14:38 +0100 schrieb Colin Watson:
+> On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
+> > Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
+> > Wouldn't it be better to use 400 now that we have plaintext password
+> > support?
+> > Or should we add support for a GRUB_CHMOD variable so users can override
+> > this setting as they please?
+> 
+> I'd prefer to see this done only if they set a password. A GRUB_CHMOD
+> variable seems overkill, though.
 
-I'd prefer to see this done only if they set a password. A GRUB_CHMOD
-variable seems overkill, though.
+> > Else I'd need to add a /etc/grub.d/999_chmod file in grub-installer
+> > which changes the mode of grub.cfg.new if the user wants to have a
+> > password.
+> 
+> I think it'd be more sensible to do this in grub-mkconfig itself - it
+> doesn't really fit well into the /etc/grub.d/ hook system, which is
+> really just for generating output.
 
-> Else I'd need to add a /etc/grub.d/999_chmod file in grub-installer
-> which changes the mode of grub.cfg.new if the user wants to have a
-> password.
+You mean we check with grep if there's a password line in the generated
+config and then just use chmod 400 instead of 444?
+Sounds good.
 
-I think it'd be more sensible to do this in grub-mkconfig itself - it
-doesn't really fit well into the /etc/grub.d/ hook system, which is
-really just for generating output.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
