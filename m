@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkJHL-0004us-9y
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 11:03:43 -0400
+	id 1MkJIp-0005az-MR
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 11:05:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkJHJ-0004ud-Ua
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:03:41 -0400
+	id 1MkJIo-0005au-HK
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:05:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkJHE-0004uR-Oz
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:03:41 -0400
-Received: from [199.232.76.173] (port=51885 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJHE-0004uO-LO
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:03:36 -0400
-Received: from csmail.ucc.ie ([143.239.75.220]:59196)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <caffer@cs.ucc.ie>) id 1MkJHE-0002Sk-3l
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:03:36 -0400
-Received: by csmail.ucc.ie (Postfix, from userid 4060)
-	id 0082A5C002; Sun,  6 Sep 2009 16:03:28 +0100 (BST)
-Date: Sun, 6 Sep 2009 16:03:28 +0100
-From: Neil Cafferkey <n.cafferkey@cs.ucc.ie>
+	id 1MkJIj-0005ai-5a
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:05:13 -0400
+Received: from [199.232.76.173] (port=51904 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJIi-0005af-Vx
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:05:09 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:40203 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MkJIi-0002jO-Cd
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:05:08 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MkJIh-00010i-0V
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 17:05:07 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MkJIg-0000zC-ER
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 17:05:06 +0200
+Date: Sun, 6 Sep 2009 17:05:06 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090906150328.GA2394@csmail.ucc.ie>
-References: <d7ead6de0909010644v72251ee3j4d015dfad253d1bd@mail.gmail.com>
-	<ca0f59980909010704l4d8bee3ewfa723212c0999c88@mail.gmail.com>
-	<d7ead6de0909010712h441e45a5t967f053b0327b39b@mail.gmail.com>
-	<20090901.152301.07080588.davem@davemloft.net>
-	<20090903142155.GD6656@thorin>
-Mime-Version: 1.0
+Message-ID: <20090906150506.GD3548@thorin>
+References: <20090903145854.GL6656@thorin>
+	<d7ead6de0909051401g45e01b9bwac94b7e3fa2de420@mail.gmail.com>
+	<20090905212611.GA15045@thorin>
+	<20090905.151214.206539418.davem@davemloft.net>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20090903142155.GD6656@thorin>
-User-Agent: Mutt/1.4.2.1i
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+In-Reply-To: <20090905.151214.206539418.davem@davemloft.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Require at least gcc 4.2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,39 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 15:03:42 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 15:05:14 -0000
 
-On Thu, Sep 03, 2009 at 04:21:55PM +0200, Robert Millan wrote:
-> On Tue, Sep 01, 2009 at 03:23:01PM -0700, David Miller wrote:
-> > From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-> > Date: Tue, 1 Sep 2009 16:12:20 +0200
-> > 
-> > > Even if gcc<4.2 seem to work ok I think we shouldn't waste resources
-> > > on it and officially declare a minimal requirement ("you're free to go
-> > > under requirement but don't post bugreports if you do")
-> > 
-> > You're making it such that I won't be able to do development on my
-> > main sparc development machine, which is using gcc-4.1.3
-> > 
-> > In my view, this is going a bit overboard as a method to address this
-> > problem.
+On Sat, Sep 05, 2009 at 03:12:14PM -0700, David Miller wrote:
+> From: Robert Millan <rmh@aybabtu.com>
+> Date: Sat, 5 Sep 2009 23:26:11 +0200
 > 
-> Why not just skip the check?  (e.g. --disable-gcc-check)
+> > David et al, can we agree on a minimal version of GCC that we should
+> > recommend?
+> > 
+> > For mentioning in the INSTALL file only.  I assume nobody's interested in
+> > gcc 2.95.
+> 
+> I think gcc-4.1.x, maybe specifically gcc-4.1.3 is a reasonable
+> base point.
 
-The central issue IMO isn't whether this is enforced by configure, but
-whether it's legitimate to report failure to build with older compilers
-as a bug.
+Ok.  For the time being it'll list GCC 4.1.3.
 
-No offence, but this proposal strikes me as slightly lazy. In other words,
-I think these bugs should be identified instead of being "fixed" by
-declaring "your compiler is too old".
+-- 
+Robert Millan
 
-FWIW, I still use i386-elf-gcc 3.4.3 under Mac OS X, because (last time I
-checked) it's the most recent version available from macports. The fact is
-that a lot of people outside those who install a new version of Linux
-every six months or so are still using these old compilers.
-
-Regards,
-Neil
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
