@@ -1,38 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mk3UO-0006QS-A6
-	for mharc-grub-devel@gnu.org; Sat, 05 Sep 2009 18:12:08 -0400
+	id 1Mk9n8-0003KY-Ur
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 00:55:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mk3UM-0006OJ-AA
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 18:12:06 -0400
+	id 1Mk9n7-0003IS-7o
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 00:55:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mk3UK-0006Mo-L6
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 18:12:05 -0400
-Received: from [199.232.76.173] (port=47529 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mk3UK-0006Ml-Fs
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 18:12:04 -0400
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:42100 helo=sunset.davemloft.net)
+	id 1Mk9n2-00039F-G5
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 00:55:52 -0400
+Received: from [199.232.76.173] (port=43328 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mk9n2-00038u-Bs
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 00:55:48 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:58709)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1Mk3UK-0006aX-4E
-	for grub-devel@gnu.org; Sat, 05 Sep 2009 18:12:04 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id A7158C8C411;
-	Sat,  5 Sep 2009 15:12:14 -0700 (PDT)
-Date: Sat, 05 Sep 2009 15:12:14 -0700 (PDT)
-Message-Id: <20090905.151214.206539418.davem@davemloft.net>
-To: grub-devel@gnu.org, rmh@aybabtu.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <20090905212611.GA15045@thorin>
-References: <20090903145854.GL6656@thorin>
-	<d7ead6de0909051401g45e01b9bwac94b7e3fa2de420@mail.gmail.com>
-	<20090905212611.GA15045@thorin>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+	(envelope-from <blusseau@zetam.org>) id 1Mk9n1-0000iC-Ef
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 00:55:48 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id EF7F74C80B9
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 06:55:43 +0200 (CEST)
+Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
+	[88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 5D6634C801D
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 06:55:40 +0200 (CEST)
+Message-Id: <244FA39F-B89C-4233-8860-2EC26392A585@zetam.org>
+From: Yves Blusseau <blusseau@zetam.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090905203158.GB14485@thorin>
+Content-Type: multipart/signed; boundary=Apple-Mail-3--972164937; micalg=sha1;
+	protocol="application/pkcs7-signature"
+Mime-Version: 1.0 (Apple Message framework v935.3)
+Date: Sun, 6 Sep 2009 06:55:41 +0200
+References: <A0F6CD8D-6607-43E6-8299-4F7B8045F47A@zetam.org>
+	<ca0f59980908080744v688846e4sa81881ec7cded995@mail.gmail.com>
+	<20090810114103.GG9344@thorin>
+	<d7ead6de0908221100r6d51bf63pff37697b5763c5e4@mail.gmail.com>
+	<d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
+	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
+	<20090901114643.GB25290@thorin>
+	<d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
+	<20090904115930.GB6825@thorin>
+	<a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
+	<20090905203158.GB14485@thorin>
+X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: Require at least gcc 4.2
+Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,20 +55,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Sep 2009 22:12:06 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 04:55:53 -0000
 
-From: Robert Millan <rmh@aybabtu.com>
-Date: Sat, 5 Sep 2009 23:26:11 +0200
 
-> David et al, can we agree on a minimal version of GCC that we should
-> recommend?
-> 
-> For mentioning in the INSTALL file only.  I assume nobody's interested in
-> gcc 2.95.
+--Apple-Mail-3--972164937
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	format=flowed;
+	delsp=yes
+Content-Transfer-Encoding: quoted-printable
 
-I think gcc-4.1.x, maybe specifically gcc-4.1.3 is a reasonable
-base point.
 
-If we want to go back as far as gcc-3.4.x, probably gcc-3.4.6
+Le 5 sept. 09 =E0 22:31, Robert Millan a =E9crit :
+
+> On Sat, Sep 05, 2009 at 03:17:58PM +0200, Michal Suchanek wrote:
+>>
+>> Still the time and space required to build GCC is much larger than
+>> that required for building grub. The OS X platform is somewhat exotic
+>> because it uses different object format and non-gnu linker so it is
+>> more likely there will be issues with building GCC. Since the time I
+>> tried GCC is no longer self-containded but relies on additional
+>> libraries that have to be installed separately so the user has to
+>> compile several interdependent packages from source which certainly
+>> requires more planning than just building a single package.
+>
+> Is there no simple mechanism for installing software on MacOS ?  =20
+> E.g. on
+> Debian one would just use apt-get.  I heard about the Fink project,
+> although I haven't used it myself.
+
+On MacOS you can install external program by compiling it with =20
+software like Fink or MacPorts (http://www.macports.org/)
+
+Regards,
+Yves Blusseau=
+
+--Apple-Mail-3--972164937
+Content-Disposition: attachment;
+	filename=smime.p7s
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGSTCCAwIw
+ggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
+JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0
+NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1
+c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb2
+4DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIx
+j/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBL
+BK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMo
+pYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+
+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIB
+AQQEAwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
+hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZd
+FbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6k
+r/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJKoZIhvcNAQEF
+BQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQBgNVBAcTCUNhcGUg
+VG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsTH0NlcnRpZmljYXRpb24g
+U2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBDQTEr
+MCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhhd3RlLmNvbTAeFw0wMzA3MTcwMDAw
+MDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29uc3Vs
+dGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWlu
+ZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me
+7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDXAmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r
+1fOCdz0Dviv+uxg+B79AgAJk16emu59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCB
+kTASBgNVHRMBAf8ECDAGAQH/AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3Rl
+LmNvbS9UaGF3dGVQZXJzb25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAg
+pB4wHDEaMBgGA1UEAxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPq
+Cy7MDaNmrGcPf6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUa
+C4J0niVQlGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx
+0x1G/11fZU8xggMQMIIDDAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
+c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNz
+dWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBbzAYBgkqhkiG9w0BCQMxCwYJ
+KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDYwNDU1NDJaMCMGCSqGSIb3DQEJBDEWBBTp
+m/IDk5MaIb2CkHec+KKCeAaALjCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
+A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
+bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAIL
+MXigdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRk
+LjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
+TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAYGUpCY+vAAhBBA605I4bi4vr2sKY8NriQtjCZDz1
+3aocv3oXQ3gooymkwuwMXxfF6yufKIwRQIpZZzLOAW87VV1tF9nV6qIrJrvjS+X2yL7aFXBOrIGi
+kTGJzVyLBvtef8Zr+my1xY5Ox/XMQdjrgtdysjOiViUffXkbOevQzsWUWoRilNR8LY62lQ3ZGqoO
+W77n7i85gkXFZUJMm/Ioodhx+tmwY2QtU7vLPU/1zH/D33I/Y5MKK1GchbSpX+mhBLDIhOrF33m2
+hEHMa+yo2HUA12pk95LT9EwRhWgjjmL4MJmOVpNAqUBMatarwgisQx4x3yrxLsyfpeAG0F6OnAAA
+AAAAAA==
+
+--Apple-Mail-3--972164937--
 
 
