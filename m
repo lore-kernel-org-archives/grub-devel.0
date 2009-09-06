@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkJCb-00024b-W3
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 10:58:50 -0400
+	id 1MkJFS-0004ID-Ja
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 11:01:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkJCa-00023x-FE
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 10:58:48 -0400
+	id 1MkJFQ-0004G3-3E
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:01:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkJCW-00020q-05
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 10:58:47 -0400
-Received: from [199.232.76.173] (port=38524 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJCV-00020n-Oc
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 10:58:43 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:55492)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MkJCV-0001Iv-44
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 10:58:43 -0400
-Received: from [85.180.47.88] (e180047088.adsl.alicedsl.de [85.180.47.88])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MkJCT1FNP-000HwF; Sun, 06 Sep 2009 16:58:41 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MkJFL-0004EG-GQ
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:01:43 -0400
+Received: from [199.232.76.173] (port=38573 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJFL-0004E4-Ao
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:01:39 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36339 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MkJFK-00023B-KZ
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:01:38 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MkJFJ-00010S-16
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 17:01:37 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MkJFI-0000xF-Bo
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 17:01:36 +0200
+Date: Sun, 6 Sep 2009 17:01:36 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090906135742.GJ13423@riva.ucam.org>
+Message-ID: <20090906150136.GC3548@thorin>
 References: <1252240143.3895.18.camel@fz.local>
 	<20090906133818.GI13423@riva.ucam.org>
-	<1252244626.3895.52.camel@fz.local>
-	<20090906135742.GJ13423@riva.ucam.org>
-Content-Type: multipart/mixed; boundary="=-TEcHjBvqssojybrPw2sQ"
-Date: Sun, 06 Sep 2009 16:58:40 +0200
-Message-Id: <1252249120.3895.53.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-X-Provags-ID: V01U2FsdGVkX18EK80o4w5T2SQ2DbqxMIVRja1VMQ+yeIIFF2T
-	5x7YnX4dOxi0uxvfW3jfj8lUOQJHJ2/vigzcA7Q5Hbvf07p5fX
-	L7/G3c7D5GTX27jP2efcw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090906133818.GI13423@riva.ucam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: chmod of generated grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,62 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 14:58:48 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 15:01:44 -0000
 
-
---=-TEcHjBvqssojybrPw2sQ
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Sonntag, den 06.09.2009, 14:57 +0100 schrieb Colin Watson:
-> On Sun, Sep 06, 2009 at 03:43:46PM +0200, Felix Zielcke wrote:
-> > Am Sonntag, den 06.09.2009, 14:38 +0100 schrieb Colin Watson:
-> > > I think it'd be more sensible to do this in grub-mkconfig itself - it
-> > > doesn't really fit well into the /etc/grub.d/ hook system, which is
-> > > really just for generating output.
-> > 
-> > You mean we check with grep if there's a password line in the generated
-> > config and then just use chmod 400 instead of 444?
-> > Sounds good.
+On Sun, Sep 06, 2009 at 02:38:18PM +0100, Colin Watson wrote:
 > 
-> Yeah, that kind of thing.
-> 
+> A GRUB_CHMOD
+> variable seems overkill, though.
 
-Ok here's now a patch.
-Robert do you think this can go into 1.97?
+Yes.  Please not a new config option just for this.  Just pick a reasonable
+mode and set to it.
+
+Auto-detection doesn't sound bad, although I'd be fine with just using
+0400.
+
+> > Else I'd need to add a /etc/grub.d/999_chmod file in grub-installer
+> > which changes the mode of grub.cfg.new if the user wants to have a
+> > password.
+> 
+> I think it'd be more sensible to do this in grub-mkconfig itself - it
+> doesn't really fit well into the /etc/grub.d/ hook system, which is
+> really just for generating output.
+
+Agreed.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Robert Millan
 
---=-TEcHjBvqssojybrPw2sQ
-Content-Disposition: attachment; filename="chmod.diff"
-Content-Type: text/x-patch; name="chmod.diff"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-09-06  Felix Zielcke  <fzielcke@z-51.de>
-
-	* util/grub-mkconfig.in: Make generated config file mode 400 if
-	it contains a password and print a warning if it fails.
-
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2574)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -260,6 +260,11 @@ for i in ${grub_mkconfig_dir}/* ; do
-   esac
- done
- 
-+if [ "x${grub_cfg}" != "x" ] && grep -q "^password " ${grub_cfg}.new ; then
-+  chmod 400 ${grub_cfg}.new || grub_warn "Could not make ${grub_cfg}.new readable by only root.\
-+  This means your password is readable by everyone"
-+fi
-+
- if test "x${grub_cfg}" != "x" ; then
-   # none of the children aborted with error, install the new grub.cfg
-   mv -f ${grub_cfg}.new ${grub_cfg}
-
---=-TEcHjBvqssojybrPw2sQ--
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
