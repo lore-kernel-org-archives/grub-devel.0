@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkLlB-0005hJ-Kp
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 13:42:41 -0400
+	id 1MkLuI-0002wi-VJ
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 13:52:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkLlA-0005h0-Dd
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:42:40 -0400
+	id 1MkLuG-0002uc-QQ
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:52:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkLl6-0005gb-Ts
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:42:40 -0400
-Received: from [199.232.76.173] (port=57575 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkLl6-0005gY-Pq
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:42:36 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:49017)
+	id 1MkLuB-0002p9-Q9
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:52:04 -0400
+Received: from [199.232.76.173] (port=38862 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkLuB-0002oy-Lo
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:51:59 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:35363)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1MkLl6-0005mQ-0G
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:42:36 -0400
+	(envelope-from <blusseau@zetam.org>) id 1MkLuA-0007FY-3A
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 13:51:59 -0400
 Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id D6C984C818E
-	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 19:42:32 +0200 (CEST)
+	by smtp4-g21.free.fr (Postfix) with ESMTP id F03234C810A
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 19:51:54 +0200 (CEST)
 Received: from [192.168.1.2] (mar06-2-88-175-100-234.fbx.proxad.net
 	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 5EE484C80EB
-	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 19:42:29 +0200 (CEST)
-Message-Id: <5D1174A4-C204-4B2B-851E-1FA70E2FCB61@zetam.org>
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 58DD44C816D
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 19:51:51 +0200 (CEST)
+Message-Id: <02D30181-945E-421B-9161-0418E5EA775B@zetam.org>
 From: Yves Blusseau <blusseau@zetam.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4AA3D2C6.5040007@duboucher.eu>
-Content-Type: multipart/signed; boundary=Apple-Mail-2--926155832; micalg=sha1;
+In-Reply-To: <d7ead6de0909061017u7ea6f3dele190236455606528@mail.gmail.com>
+Content-Type: multipart/signed; boundary=Apple-Mail-3--925593761; micalg=sha1;
 	protocol="application/pkcs7-signature"
 Mime-Version: 1.0 (Apple Message framework v935.3)
-Date: Sun, 6 Sep 2009 19:42:30 +0200
-References: <4A9EA1E4.30909@zetam.org>	<E03A4F8E-2629-45B3-9903-178FEBA1B575@zetam.org>
-	<20090906145733.GB3548@thorin> <4AA3D2C6.5040007@duboucher.eu>
+Date: Sun, 6 Sep 2009 19:51:53 +0200
+References: <20090810114103.GG9344@thorin>
+	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
+	<20090901114643.GB25290@thorin>
+	<d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
+	<20090904115930.GB6825@thorin>
+	<a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
+	<20090905203158.GB14485@thorin>
+	<244FA39F-B89C-4233-8860-2EC26392A585@zetam.org>
+	<20090906145456.GA3548@thorin>
+	<65041725-91A5-453A-A4B9-7D617F3C5FB6@zetam.org>
+	<d7ead6de0909061017u7ea6f3dele190236455606528@mail.gmail.com>
 X-Mailer: Apple Mail (2.935.3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Change clean rules to properly remove files
+Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,10 +55,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 17:42:40 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 17:52:05 -0000
 
 
---Apple-Mail-2--926155832
+--Apple-Mail-3--925593761
 Content-Type: text/plain;
 	charset=ISO-8859-1;
 	format=flowed;
@@ -57,34 +66,37 @@ Content-Type: text/plain;
 Content-Transfer-Encoding: quoted-printable
 
 
-Le 6 sept. 09 =E0 17:18, Duboucher Thomas a =E9crit :
+Le 6 sept. 09 =E0 19:17, Vladimir 'phcoder' Serbinenko a =E9crit :
 
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
->
-> Robert Millan a =E9crit :
->> On Sun, Sep 06, 2009 at 02:19:54PM +0200, Yves Blusseau wrote:
->>> Is it ok to commit ?
+>> checking whether target compiler is working... no
+>> configure: error: cannot compile for the target
 >>
->> Please wait a few more days.  It's doubtful that anyone would be =20
->> interested
->> (and capable) of reviewing ruby code, but it's still worth a try.
+>> and if i look into the config.log it's because it use the default =20
+>> apple
+>> linker tool witch don't recognize some arguments:
 >>
->> If noone objects, you can commit this.
->>
->
-> 	I don't know if someone encountered the same issue yet, but, =
-when =20
-> doing
-> a 'make clean', 'rm' returned the error that it can't handle too much
-> files at a time.
+>> configure:5882: gcc-mp-4.4 -o conftest -Wall -W -Wshadow -Wpointer-=20=
 
-This it what the patch fix.
+>> arith
+>> -Wmissing-prototypes  -Wundef -Wstrict-prototypes -g -Os -falign-=20
+>> jumps=3D1
+>> -falign-loops=3D1 -falign-functions=3D1 -fno-dwarf2-cfi-asm -m32
+>> -fno-stack-protector -mno-stack-arg-probe -nostdlib
+>> -Wl,--defsym,___main=3D0x8100   -m32 conftest.c  >&5
+>> ld: unknown option: --defsym
+>> collect2: ld returned 1 exit status
+>>
+> The problem is my fault. The fixes I added for Apple port check for
+> Apple's CC whereas some of them should check for binutils. Can you
+> propose a simple way to check if gcc uses Apple's binutils?
+
+Yep i will try to find a way to compil with Mac Ports version of GCC =20
+on MacOSX
 
 Regards,
 Yves Blusseau=
 
---Apple-Mail-2--926155832
+--Apple-Mail-3--925593761
 Content-Disposition: attachment;
 	filename=smime.p7s
 Content-Type: application/pkcs7-signature;
@@ -123,19 +135,19 @@ C4J0niVQlGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx
 0x1G/11fZU8xggMQMIIDDAIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
 c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwgSXNz
 dWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIBbzAYBgkqhkiG9w0BCQMxCwYJ
-KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDYxNzQyMzFaMCMGCSqGSIb3DQEJBDEWBBSg
-BhTj7tuIwHqZ0e4qakJrfGKOWjCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
+KoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0wOTA5MDYxNzUxNTNaMCMGCSqGSIb3DQEJBDEWBBRv
+Dpbtue71dAQpMIK6JKR3cZpHijCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJaQTElMCMG
 A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
 bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6tTRh30DfkC/0wgYcGCyqGSIb3DQEJEAIL
 MXigdjBiMQswCQYDVQQGEwJaQTElMCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRk
 LjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEAMAOQUZKD6t
-TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAB7ZUDtuBSElKyaCeNPCzaaXq4xut4ceru+gqdyhG
-0dzQqSEIrwc+u/JhaHi5yuaGHIkfLeNazVBXD4de+1PwrwpaCTyzSsp6UPKPUsB4psM6J6KAn9XS
-vMPXsZghXxFhmZGAthXQVfURxmvoKWh8HgQ6y0CYpXuBH5bpnDnHIeMVt6P3VMjjgJtui3ABUUPL
-qcyO5kiskT2G2WTwn4jUimQhiITt234+g4TgIdPI/P/UEB+m3XB6flWKPrV5zS1nB3cUzLjKirYC
-9jHK3Tu2nPA3hSusz6aS5lpsPLEzzTKm0/JDRRnFoZs8ZXZikqDE5Vh5Y1XZhkpRbs4Dw2iUXgAA
+TRh30DfkC/0wDQYJKoZIhvcNAQEBBQAEggEAcn20RQiPA1WbX72TpkHaZ+kGLUxtX+CCUzOY6wWE
+S0SfnkWyIcsPpcSIZiDDIhFic8h+mxOY1/TYWQQJtzkP1sTPq5QPsTb7ZyBOlTqLWr0DWspQpGbm
+9U6Dd5AfncUYPC7z4yDGGlvBk6FIM4PelgIfjp+dDEt1+HDUpubpOnpZRuDL5cUS7lcI8a3TFh7v
+SS5Bt0HoOk5aTm1Wm9N9ZhNUQUQo++c7r4/h5wIJGFV2u+GUmhb1hroce8FRkfPAsN0BOaxdTIXh
+QpJSZHb1lDgnti88ujixZZD3ZCU31Bzv8HT+II2/4FKRJY3bN29sgdaDBPckkEPxqUF7Gfk55wAA
 AAAAAA==
 
---Apple-Mail-2--926155832--
+--Apple-Mail-3--925593761--
 
 
