@@ -1,37 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkM5W-00080J-OG
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 14:03:42 -0400
+	id 1MkM6i-0008On-P1
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 14:04:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkM5U-0007yg-9b
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:03:40 -0400
+	id 1MkM6g-0008Nf-Mo
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:04:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkM5P-0007wP-3Y
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:03:39 -0400
-Received: from [199.232.76.173] (port=38254 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkM5O-0007wL-UO
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:03:34 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:60484)
+	id 1MkM6c-0008MN-2h
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:04:54 -0400
+Received: from [199.232.76.173] (port=38268 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkM6b-0008MK-Ue
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:04:49 -0400
+Received: from csmail.ucc.ie ([143.239.75.220]:59372)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MkM5O-00027L-2K
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:03:34 -0400
-Received: from [85.180.47.88] (e180047088.adsl.alicedsl.de [85.180.47.88])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKv5w-1MkM5M20ET-0004ns; Sun, 06 Sep 2009 20:03:32 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Sun, 06 Sep 2009 20:03:31 +0200
-Message-Id: <1252260211.3895.79.camel@fz.local>
+	(envelope-from <caffer@cs.ucc.ie>) id 1MkM6b-0002TZ-Ex
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 14:04:49 -0400
+Received: by csmail.ucc.ie (Postfix, from userid 4060)
+	id 894D15C002; Sun,  6 Sep 2009 19:04:48 +0100 (BST)
+Date: Sun, 6 Sep 2009 19:04:48 +0100
+From: Neil Cafferkey <n.cafferkey@cs.ucc.ie>
+To: grub-devel@gnu.org
+Message-ID: <20090906180448.GA3439@csmail.ucc.ie>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19P1b8jwnG1j2+u/Dun7jU7Mc6DiVGm5aDEsRU
-	rE2UFJlDwjEdDJpJDIh4v6jzi14KmV2WU7mwIpMS7v49gOOUUZ
-	0ViYAkndLL97mx0Jn0Y3Q==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] hide `Try 'help' for usage' if help doestn't exist in
- rescue mode
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.4.2.1i
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
+Subject: grub_mod_init and grub_mod_fini missing from symbol table
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,38 +38,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 18:03:40 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 18:04:55 -0000
 
-I think we shouldn't tell users to type `help' if the command doestn't
-exist in rescue mode, i.e. minicmd isn't included in core.img
-This increases the size of kernel.img for me by 28 bytes. I think it's
-worth.
+Hi,
 
-It's so small I don't bother to attach it:
+When compiling GRUB with GCC 3.4.3, I had the problem that my modules
+didn't work, apparently because the symbols grub_mod_init and
+grub_mod_fini weren't in the modules' symbol tables.
 
-2009-09-06  Felix Zielcke  <fzielcke@z-51.de>
+Does the absence of these symbols indicate a bug in GCC, or does
+"__attribute__ ((used))" not in fact guarantee placement in the symbol
+table?
 
-	* kern/rescue_parser.c (grub_rescue_parse_line): Only suggest to try
-	`help' if the command exists.
+I got around the problem by making these functions non-static. Would this
+be undesirable in the main code tree? (Obviously it would be a problem if
+modules are to be linked together, but I don't know if this is ever done
+in GRUB.)
 
-diff --git a/kern/rescue_parser.c b/kern/rescue_parser.c
-index 79f32b8..1e0841e 100644
---- a/kern/rescue_parser.c
-+++ b/kern/rescue_parser.c
-@@ -61,7 +61,8 @@ grub_rescue_parse_line (char *line, grub_reader_getline_t getline)
-   else
-     {
-       grub_printf ("Unknown command `%s'\n", name);
--      grub_printf ("Try `help' for usage\n");
-+      if (grub_command_find ("help"))
-+	grub_printf ("Try `help' for usage\n");
-     }
- 
-  quit:
+BTW, does the call to grub_mod_init() from grub_##name##_init() not make
+"((used))" unnecessary in the former (and likewise for *fini)?
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
+I've included the macro from includes/grub/dl.h that generates these
+functions below.
 
+Regards,
+Neil
+
+#define GRUB_MOD_INIT(name)     \
+void grub_mod_init (grub_dl_t mod __attribute__ ((unused))) __attribute__ ((used)); \
+void grub_##name##_init (void); \
+void \
+grub_##name##_init (void) { grub_mod_init (0); } \
+void \
+grub_mod_init (grub_dl_t mod __attribute__ ((unused)))
+
+#define GRUB_MOD_FINI(name)     \
+void grub_mod_fini (void) __attribute__ ((used)); \
+void grub_##name##_fini (void); \
+void \
+grub_##name##_fini (void) { grub_mod_fini (); } \
+void \
+grub_mod_fini (void)
 
 
