@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkJUs-0002zj-MQ
-	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 11:17:42 -0400
+	id 1MkJVu-0003RW-7r
+	for mharc-grub-devel@gnu.org; Sun, 06 Sep 2009 11:18:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkJUr-0002zP-Kz
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:17:41 -0400
+	id 1MkJVp-0003Om-Gw
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:18:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkJUm-0002xI-OU
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:17:40 -0400
-Received: from [199.232.76.173] (port=49073 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJUm-0002xD-II
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:17:36 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:59552)
+	id 1MkJVn-0003OF-K7
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:18:40 -0400
+Received: from [199.232.76.173] (port=41907 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkJVn-0003O4-E2
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:18:39 -0400
+Received: from smtp23.services.sfr.fr ([93.17.128.19]:39759)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MkJUm-0004ia-0k
-	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:17:36 -0400
-Received: from [85.180.47.88] (e180047088.adsl.alicedsl.de [85.180.47.88])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MkJUl0Vzy-000GxN; Sun, 06 Sep 2009 17:17:35 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <thomas@duboucher.eu>) id 1MkJVm-0004wL-FX
+	for grub-devel@gnu.org; Sun, 06 Sep 2009 11:18:38 -0400
+Received: from filter.sfr.fr (localhost [127.0.0.1])
+	by msfrf2321.sfr.fr (SMTP Server) with ESMTP id E825E70000A9
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 17:18:32 +0200 (CEST)
+Received: from [127.0.0.1] (117.241.93-79.rev.gaoland.net [79.93.241.117])
+	by msfrf2321.sfr.fr (SMTP Server) with ESMTP id CBD25700009E
+	for <grub-devel@gnu.org>; Sun,  6 Sep 2009 17:18:32 +0200 (CEST)
+X-SFR-UUID: 20090906151832834.CBD25700009E@msfrf2321.sfr.fr
+Message-ID: <4AA3D2C6.5040007@duboucher.eu>
+Date: Sun, 06 Sep 2009 17:18:30 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20090906150921.GE3548@thorin>
-References: <1252240143.3895.18.camel@fz.local>
-	<20090906133818.GI13423@riva.ucam.org>
-	<1252244626.3895.52.camel@fz.local>
-	<20090906135742.GJ13423@riva.ucam.org>
-	<1252249120.3895.53.camel@fz.local> <20090906150921.GE3548@thorin>
-Content-Type: multipart/mixed; boundary="=-eN99l7QLo97p4Hb5pqck"
-Date: Sun, 06 Sep 2009 17:17:34 +0200
-Message-Id: <1252250254.3895.56.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-X-Provags-ID: V01U2FsdGVkX1+3tNPJYjtm5qY0/WsbgbnmZVIP7u4wxdfemLm
-	1PeR4vD1XcBDe1dtxMx6i/3EwxFRs9MyNxTaWJgIsBXQl3J/mU
-	Ktz/HS3nS2VXs3oPg5Upg==
+References: <4A9EA1E4.30909@zetam.org>	<E03A4F8E-2629-45B3-9903-178FEBA1B575@zetam.org>
+	<20090906145733.GB3548@thorin>
+In-Reply-To: <20090906145733.GB3548@thorin>
+X-Enigmail-Version: 0.96.0
+OpenPGP: id=A79F86A8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: chmod of generated grub.cfg
+Subject: Re: [PATCH] Change clean rules to properly remove files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,80 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Sep 2009 15:17:41 -0000
+X-List-Received-Date: Sun, 06 Sep 2009 15:18:42 -0000
 
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
---=-eN99l7QLo97p4Hb5pqck
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Robert Millan a =E9crit :
+> On Sun, Sep 06, 2009 at 02:19:54PM +0200, Yves Blusseau wrote:
+>> Is it ok to commit ?
+>=20
+> Please wait a few more days.  It's doubtful that anyone would be intere=
+sted
+> (and capable) of reviewing ruby code, but it's still worth a try.
+>=20
+> If noone objects, you can commit this.
+>=20
 
-Am Sonntag, den 06.09.2009, 17:09 +0200 schrieb Robert Millan:
-> On Sun, Sep 06, 2009 at 04:58:40PM +0200, Felix Zielcke wrote:
-> > 
-> > Ok here's now a patch.
-> > Robert do you think this can go into 1.97?
-> 
-> For 1.97 I'd be more comfortable with a simple s/444/400/.  An automated check
-> smells like it could have corner cases.  In fact I found one:
-> 
-> > @@ -260,6 +260,11 @@ for i in ${grub_mkconfig_dir}/* ; do
-> >    esac
-> >  done
-> >  
-> > +if [ "x${grub_cfg}" != "x" ] && grep -q "^password " ${grub_cfg}.new ; then
-> > +  chmod 400 ${grub_cfg}.new || grub_warn "Could not make ${grub_cfg}.new readable by only root.\
-> > +  This means your password is readable by everyone"
-> > +fi
-> 
-> There's a short time window in which /boot/grub/grub.cfg.new exists, has been
-> fully generated, and its mode is 444 rather than 400.  An attacker could poll
-> this file and with some luck extract a password from it.
-> 
+	I don't know if someone encountered the same issue yet, but, when doing
+a 'make clean', 'rm' returned the error that it can't handle too much
+files at a time.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-Oh right. So how about this?
+iEYEARECAAYFAkqj0sYACgkQBV7eXqefhqg0swCghrwbEK6GDqFsTGnfIZCPYr7m
+IREAnR+jYg0mQDJ/wtJkBlnCOU1gVBTI
+=3DIbj+
+-----END PGP SIGNATURE-----
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
-
---=-eN99l7QLo97p4Hb5pqck
-Content-Disposition: attachment; filename="chmod.diff.2"
-Content-Type: text/plain; name="chmod.diff.2"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-2009-09-06  Felix Zielcke  <fzielcke@z-51.de>
-
-	* util/grub-mkconfig.in: Make the temporary created config mode
-	400 and print a warning if it fails.  Change mode to 444 if it
-	does not contain a plaintext password.
-
-Index: util/grub-mkconfig.in
-===================================================================
---- util/grub-mkconfig.in	(revision 2574)
-+++ util/grub-mkconfig.in	(working copy)
-@@ -232,7 +232,8 @@ if test "x${grub_cfg}" != "x"; then
- 
-   # Allow this to fail, since /boot/grub/ might need to be fatfs to support some
-   # firmware implementations (e.g. OFW or EFI).
--  chmod 444 ${grub_cfg}.new || true
-+  chmod 400 ${grub_cfg}.new || grub_warn "Could not make ${grub_cfg}.new readable by only root.\
-+  This means that if the generated config contains a password it is readable by everyone"
- fi
- echo "Generating grub.cfg ..." >&2
- 
-@@ -260,6 +261,10 @@ for i in ${grub_mkconfig_dir}/* ; do
-   esac
- done
- 
-+if [ "x${grub_cfg}" != "x" ] && ! grep -q "^password " ${grub_cfg}.new ; then
-+  chmod 444 ${grub_cfg}.new || true
-+fi
-+
- if test "x${grub_cfg}" != "x" ; then
-   # none of the children aborted with error, install the new grub.cfg
-   mv -f ${grub_cfg}.new ${grub_cfg}
-
---=-eN99l7QLo97p4Hb5pqck--
 
 
 
