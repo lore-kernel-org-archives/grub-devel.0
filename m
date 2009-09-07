@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkaBo-0002rp-TM
-	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2009 05:07:08 -0400
+	id 1MkaYd-0002IC-Nx
+	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2009 05:30:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkaBm-0002q0-5B
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:07:06 -0400
+	id 1MkaYb-0002Hu-ON
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:30:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkaBh-0002oA-5K
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:07:05 -0400
-Received: from [199.232.76.173] (port=35727 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkaBg-0002o3-Uz
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:07:00 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:61775)
+	id 1MkaYW-0002GP-PI
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:30:41 -0400
+Received: from [199.232.76.173] (port=59740 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkaYW-0002GM-Jl
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:30:36 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:48248)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MkaBg-00051X-7p
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:07:00 -0400
-Received: from [85.180.16.101] (e180016101.adsl.alicedsl.de [85.180.16.101])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MKsym-1MkaBd15xu-000mQS; Mon, 07 Sep 2009 11:06:57 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <2e59e6970909061821k22e529dbwd8eabe4d76f2deca@mail.gmail.com>
-References: <1252240143.3895.18.camel@fz.local>
-	<20090906133818.GI13423@riva.ucam.org>
-	<d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
-	<2e59e6970909061821k22e529dbwd8eabe4d76f2deca@mail.gmail.com>
-Content-Type: text/plain
-Date: Mon, 07 Sep 2009 11:06:56 +0200
-Message-Id: <1252314416.3008.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/WDSsrcHBayuqmR9bhJkfvGkIEhP6EWTMpasR
-	kia3g7GFJ6bVIeNwhoBqItYft5zfnYcKWyN6yQVuhu7c0DLNgg
-	V4++dxdv4EOIYT5Ptm2T3r8HQ6f+/UL
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: chmod of generated grub.cfg
+	(envelope-from <cjwatson@ubuntu.com>) id 1MkaYW-00014r-8n
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 05:30:36 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1MkaYR-0002TT-Hi; Mon, 07 Sep 2009 09:30:31 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1MkaYQ-0003or-00; Mon, 07 Sep 2009 10:30:30 +0100
+Date: Mon, 7 Sep 2009 10:30:30 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090907093030.GL13423@riva.ucam.org>
+Mail-Followup-To: grub-devel@gnu.org, debian-boot@lists.debian.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: debian-boot@lists.debian.org
+Subject: Mad idea: grub-fuse
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,39 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Sep 2009 09:07:06 -0000
+X-List-Received-Date: Mon, 07 Sep 2009 09:30:42 -0000
 
-Am Sonntag, den 06.09.2009, 20:21 -0500 schrieb richardvoigt@gmail.com:
-> On Sun, Sep 6, 2009 at 12:22 PM, Vladimir 'phcoder'
-> Serbinenko<phcoder@gmail.com> wrote:
-> > On Sun, Sep 6, 2009 at 3:38 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
-> >> On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
-> >>> Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
-> >>> Wouldn't it be better to use 400 now that we have plaintext password
-> >>> support?
-> >>> Or should we add support for a GRUB_CHMOD variable so users can override
-> >>> this setting as they please?
-> >>
-> >> I'd prefer to see this done only if they set a password. A GRUB_CHMOD
-> >> variable seems overkill, though.
-> > Is there a reason a non-root would like to look at grub.cfg on
-> > production system? Developers can always override chmod. If there is
-> > no real reason for non-root to look into grub.cfg I would follow the
-> > best friend in security considerations called "paranoia" and just use
-> > mode 400
-> 
-> Shouldn't it be u+rw anyway, or 0600 ?
+os-prober mounts filesystems using Linux's filesystem drivers. This of
+course means that we have to go to special lengths to avoid replaying
+journals (we don't yet, but we should), we have to load huge piles of
+filesystem modules, etc.
 
-I don't think this would be good.
-The next grub-mkconfig run would just overwrite your changes you made
-directly in grub.cfg
-If any admin wants to do this nevertheless the warning at the top of it,
-then he can also just change the mode or use with vim for example `:w!'
+Today's crazy idea was to implement a FUSE wrapper for grub-fstest,
+thereby providing a read-only filesystem mount using GRUB's filesystem
+drivers. There would be lots of things you probably wouldn't be able to
+do this way, but it would be enough to support os-prober (which could of
+course only use this optionally, but even so).
 
+I can't decide whether or not this is a terrible idea, so I'm sending
+mail in case somebody thinks it's a good idea and wants to run with it.
+:-)
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
-
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
