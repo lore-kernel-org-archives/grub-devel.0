@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ml1uo-0006P5-Ls
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:43:26 -0400
+	id 1Ml1zf-0001kK-Rh
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ml1un-0006NL-Ai
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:43:25 -0400
+	id 1Ml1zc-0001hr-Uu
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ml1uh-0006Hp-JI
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:43:23 -0400
-Received: from [199.232.76.173] (port=54485 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml1uh-0006Hk-CE
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:43:19 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:48492 helo=aybabtu.com)
+	id 1Ml1zY-0001di-At
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:24 -0400
+Received: from [199.232.76.173] (port=50388 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml1zX-0001dY-Uo
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:20 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:56632 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ml1ug-0007Ed-Bq
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:43:19 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ml1zX-0008VA-CR
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:19 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ml1ue-0008EK-GH
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:43:16 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ml1zV-0008Eg-QY
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:48:18 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ml1ud-0003Zy-Uv
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:43:15 +0200
-Date: Tue, 8 Sep 2009 16:43:15 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ml1zV-0003as-8V
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:48:17 +0200
+Date: Tue, 8 Sep 2009 16:48:17 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090908144315.GB13674@thorin>
-References: <d7ead6de0909030808y6088bbafx3223925814d1d8af@mail.gmail.com>
-	<20090903.161716.111781837.davem@davemloft.net>
-	<d7ead6de0909051404r50473aeao44aae7842a7d443b@mail.gmail.com>
-	<20090905.152320.164499705.davem@davemloft.net>
-	<d7ead6de0909061012v4af7383cw3273b5308033cfaf@mail.gmail.com>
+Message-ID: <20090908144817.GC13674@thorin>
+References: <1252240143.3895.18.camel@fz.local>
+	<20090906133818.GI13423@riva.ucam.org>
+	<d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d7ead6de0909061012v4af7383cw3273b5308033cfaf@mail.gmail.com>
+In-Reply-To: <d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Fwd: [RFC] Eliminate NESTED_ATTR_FUNC
+Subject: Re: chmod of generated grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,21 +51,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2009 14:43:25 -0000
+X-List-Received-Date: Tue, 08 Sep 2009 14:48:25 -0000
 
-On Sun, Sep 06, 2009 at 07:12:45PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> 
-> We do file the bugs, but we recognize that 1) the fix won't
-> propagate for months, if that and 2) requiring a compiler update
-> decreases our testing base which is the most important thing we
-> have.
-> 
-> Do you get that?  "The size of your tester base is the most
-> important thing you have."
+On Sun, Sep 06, 2009 at 07:22:36PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> On Sun, Sep 6, 2009 at 3:38 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
+> > On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
+> >> Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
+> >> Wouldn't it be better to use 400 now that we have plaintext password
+> >> support?
+> >> Or should we add support for a GRUB_CHMOD variable so users can override
+> >> this setting as they please?
+> >
+> > I'd prefer to see this done only if they set a password. A GRUB_CHMOD
+> > variable seems overkill, though.
+> Is there a reason a non-root would like to look at grub.cfg on
+> production system? Developers can always override chmod. If there is
+> no real reason for non-root to look into grub.cfg I would follow the
+> best friend in security considerations called "paranoia" and just use
+> mode 400
 
-It's one of them.  Other things are important, too.
+I like the idea of using 0400 right away, for simplicity.
 
-I believe the best response is to aim for balance.
+OTOH, world-readable grub.cfg is useful, at least in Debian, because
+reportbug includes this file in bug reports.
+
+But if it's only useful for Debian, we shouldn't let this change our
+agenda (ah, the conflict of wearing two hats...).
 
 -- 
 Robert Millan
