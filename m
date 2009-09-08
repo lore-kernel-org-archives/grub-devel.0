@@ -1,48 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ml1pA-0002Nl-NC
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:37:36 -0400
+	id 1Ml1t9-0004Ym-7L
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:41:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ml1p7-0002Mx-LE
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:37:33 -0400
+	id 1Ml1t6-0004Wh-Vj
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:41:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ml1oy-0002Lf-Ap
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:37:28 -0400
-Received: from [199.232.76.173] (port=44276 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml1oy-0002Lb-3g
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:37:24 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:48544)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Ml1ox-00061M-Pu
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:37:23 -0400
-Received: by pxi40 with SMTP id 40so3346710pxi.5
-	for <grub-devel@gnu.org>; Tue, 08 Sep 2009 07:37:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=4f/tke9viFc2aB8wDmCcV/hA4zyVWr38t7S9sLtpXvA=;
-	b=Oz5U958zEXAJBLiqfHbO7qqUw7I/kKTC91Y54c6xxCZZj6XpfXF9YNcmfjQZVgJiAK
-	eLCPdvsW1rzNpzLpMrSUT8HEAUZ7a3nQy3GQZ5fn2+uF2b1Lkn6cbL12U9u6JwnBT9j4
-	her35qhqxneuIQwVUHhyAI5O5JqNVPGjEl9Jo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=nf88FAGJewWwRnK9YvxjMoay1LL6ZPicXZPwgKsaScO7NGHjqanAE/n5DhZI4GNzjp
-	Ic8x7e2rKRzocmWYHn88gD+xrll8zIaY/26h2oL3b6pUq1BDbCphsiDxZpaojBUXZkNu
-	fYW+EfBpzgoE+KlursCxoVUH7VeFqEgQFIe0E=
-MIME-Version: 1.0
-Received: by 10.140.143.19 with SMTP id q19mr3512387rvd.17.1252420642785; Tue, 
-	08 Sep 2009 07:37:22 -0700 (PDT)
-In-Reply-To: <ca0f59980909080414y7b8fc815i6ad8a685af839af7@mail.gmail.com>
-References: <ca0f59980909070310x697701d0y5e3de7d5dd8783c8@mail.gmail.com>
-	<a5d587fb0909080114s3f914652va09dfec47df50101@mail.gmail.com>
-	<ca0f59980909080414y7b8fc815i6ad8a685af839af7@mail.gmail.com>
-Date: Tue, 8 Sep 2009 22:37:22 +0800
-Message-ID: <ca0f59980909080737y862a847w229e1385df3f914f@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1Ml1t2-0004U9-AW
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:41:40 -0400
+Received: from [199.232.76.173] (port=56468 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml1t1-0004Tt-Vi
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:41:36 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:48491 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ml1t1-0006u6-Ks
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:41:35 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Ml1sx-0008E6-Lj
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:41:33 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Ml1st-0003Ym-6d
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:41:27 +0200
+Date: Tue, 8 Sep 2009 16:41:27 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (second draft)
+Message-ID: <20090908144127.GA13674@thorin>
+References: <d7ead6de0908281029g33910217r33ac9a10bd5f8d3b@mail.gmail.com>
+	<A7A1EA35-A1C7-4E33-85F9-6D6B26DBA606@zetam.org>
+	<20090901114643.GB25290@thorin>
+	<d7ead6de0909031433n5029a7c4obebe520e71108536@mail.gmail.com>
+	<20090904115930.GB6825@thorin>
+	<a5d587fb0909050617l15e987a0n2d430d0ab2394cae@mail.gmail.com>
+	<20090905203158.GB14485@thorin>
+	<244FA39F-B89C-4233-8860-2EC26392A585@zetam.org>
+	<20090906145456.GA3548@thorin>
+	<BDF694BA-C88F-4D4B-BDCB-FF4D6BEBEFE2@zetam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <BDF694BA-C88F-4D4B-BDCB-FF4D6BEBEFE2@zetam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Report: compil error on OSX for target=i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,84 +58,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2009 14:37:34 -0000
+X-List-Received-Date: Tue, 08 Sep 2009 14:41:41 -0000
 
-Hi,
+On Sun, Sep 06, 2009 at 08:56:59PM +0200, Yves Blusseau wrote:
+>
+> Bad news grub not compiled on a GCC 4.4.1 from MacPorts:
+>
+> gcc-mp-4.4 -Iloader/i386 -I./loader/i386 -I. -I./include -I./include - 
+> Wall -W  -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes           
+>        -Wundef -Wstrict-prototypes -g -Os -falign-jumps=1 -falign-loops=1 
+> -falign-functions=1 -fno-dwarf2-cfi-asm -DAPPLE_CC=1 -m32 
+> -fno-stack-protector -mno-stack-arg-probe -fno-builtin -mrtd -mregparm=3 
+> -m32 -MD -c -o linux_mod-loader_i386_linux.o loader/i386/linux.c
+> 20:16loader/i386/linux.c: In function 'grub_linux_boot':
+> 20:16loader/i386/linux.c:546: error: can't find a register in class  
+> 'BREG' while reloading 'asm'
+> 20:16loader/i386/linux.c:546: error: 'asm' operand has impossible  
+> constraints
+> 20:16make: * [linux_mod-loader_i386_linux.o] Error 1
+>
+> MacPorts don't use specific patch to build gcc so i think the behavior  
+> is coded somewhere in the gcc source code.
 
-After more consideration, perhaps we should use the following
-component structure:
+I guess that's the implicit -fPIC you mentioned on IRC?
 
-frame - window border
-panel - layout manager with scroll bar support
-window - frame + panel
-label - text
-image - image
-button - button
-list - list box
-edit - multi-line edit box
-term - terminal emulator  (extends edit component)
-menu - menu list (extends list box)
-
-We should be able to construct more powerful component using the above
-simple ones, I'm considering adding a dialog tree:
-
-+ dialog
-{
-  + edit
-  {
-    + window
-    {
-      class = "edit"
-      + edit
-      {
-      }
-    }
-  }
- + message
-  {
-    + window
-     {
-       class = "message"
-       + label
-       {
-         text = $1
-       }
-     }
-  }
-}
-
-Then we can use something like this to show a popup message dialog:
-
-popup message "Hello World"
-
-And for components with input focus, we can add hotkey node to add actions:
-
-+ screen
-{
-  + menu
-  {
-    + hotkey
-    {
-      key = "F1"
-      command = "popup message Hello"
-    }
-   + hotkey
-    {
-      key = "F9"
-      command = "reboot"
-    }
-   + hotkey
-    {
-      key = "F10"
-      command = "halt"
-    }
-  }
-}
+Does -fno-PIC help?
 
 -- 
-Bean
+Robert Millan
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
