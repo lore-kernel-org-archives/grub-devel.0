@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MkjdY-0000kY-Ql
-	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2009 15:12:24 -0400
+	id 1MkrkJ-0000I3-DS
+	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2009 23:51:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MkjdW-0000hu-S9
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 15:12:23 -0400
+	id 1MkrkG-0000GL-Th
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 23:51:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MkjdR-0000XR-Gj
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 15:12:22 -0400
-Received: from [199.232.76.173] (port=38975 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MkjdR-0000XF-AO
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 15:12:17 -0400
-Received: from gold.linx.net ([195.66.232.40]:34164)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <tony@linx.net>) id 1MkjdP-0003ZL-UZ
-	for grub-devel@gnu.org; Mon, 07 Sep 2009 15:12:16 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by gold.linx.net (Postfix) with ESMTP id 29D8410089
-	for <grub-devel@gnu.org>; Mon,  7 Sep 2009 20:12:12 +0100 (BST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=linx.net; h=
-	x-mailer:mime-version:message-id:date:organization:content-type
-	:from:subject:received:x-virus-scanned; s=dkim; t=1252350731;
-	bh=hfaKvc+8Wh9JBoFv5cnw1QwHnwx8qLjDI5PwyX3Ws0g=; b=xrcvIk4JojSw
-	qVK5biRovBJlsnKVjONbwf55TY+kcoGmqZznxjZfpPFOYIvlAIEmZOKnOx2kLhH4
-	1hhnefxp6F43V7PXwDkQmD8niQSxsWHeIkUg2PRXAbKJvRb/gSpEetcSEVOHPMEL
-	/U7wHH48hxAgprO79Vc/6jA0lW5uxWU=
-X-Virus-Scanned: amavisd-new at linx.net
-Received: from [192.168.252.2] (5ada4b3c.bb.sky.com [90.218.75.60])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: tony@linx.net)
-	by gold.linx.net (Postfix) with ESMTPSA id B97F910085
-	for <grub-devel@gnu.org>; Mon,  7 Sep 2009 20:12:11 +0100 (BST)
-From: Tony Vroon <tony@linx.net>
-To: grub-devel@gnu.org
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-QBJ8j+MREmbUs/3Pl5mm"
-Organization: London Internet Exchange (LINX; AS5459)
-Date: Mon, 07 Sep 2009 20:13:25 +0100
-Message-Id: <1252350805.4234.6.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: ~3TB ext4 volume not read correctly by ext2-fs driver in GRUB2
+	id 1MkrkB-0000Dz-DN
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 23:51:51 -0400
+Received: from [199.232.76.173] (port=37343 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MkrkB-0000Dn-8C
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 23:51:47 -0400
+Received: from mail-px0-f180.google.com ([209.85.216.180]:38283)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MkrkA-0004q5-S1
+	for grub-devel@gnu.org; Mon, 07 Sep 2009 23:51:47 -0400
+Received: by pxi10 with SMTP id 10so2765816pxi.24
+	for <grub-devel@gnu.org>; Mon, 07 Sep 2009 20:51:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=7jYikqSvpsw3GEq+BB+YbNGDURgYuRAqXeLoG63FtyY=;
+	b=TxXrfJ/pAOR3gxXhNHFk2pBP5jkg5aj4b6byMRwtdEj/UT2dZPU7yDWWX0h2A7S5UD
+	211RgpqZzHQh9drD7sFMH51POyRc0DvHa1qgefndt+ypuRGK9Ad+SqsB+32N3ksVeogQ
+	3EDFhbdhCkbTDeIFZX9B3/ZPeoZaeP9brW610=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=CZBP9U22OE47c8EEVFn9xBGTIccWG9neuvY049qz8+dLI3PbMNwEsYDtXc7UAmUKQP
+	d8of7y1RU/r50VQBHjXJCZzj3gsglFIBeGTuV8JvaH15cGomy+gvEDC7VM0DzMMSG+uy
+	BjNFE+2e6il1PlPqmuaqieWq0UlQeJ3tqA9C8=
+MIME-Version: 1.0
+Received: by 10.141.12.11 with SMTP id p11mr3407448rvi.14.1252381905235; Mon, 
+	07 Sep 2009 20:51:45 -0700 (PDT)
+In-Reply-To: <a5d587fb0909071210pe9a147ck36719fe5a6a45c17@mail.gmail.com>
+References: <20090907093030.GL13423@riva.ucam.org>
+	<d7ead6de0909071049pb769bedva31e3a38219f07ae@mail.gmail.com>
+	<a5d587fb0909071210pe9a147ck36719fe5a6a45c17@mail.gmail.com>
+Date: Tue, 8 Sep 2009 11:51:45 +0800
+Message-ID: <ca0f59980909072051v68def161teefe8e5aa5e07088@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Mad idea: grub-fuse
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,116 +55,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Sep 2009 19:12:23 -0000
+X-List-Received-Date: Tue, 08 Sep 2009 03:51:53 -0000
 
+On Tue, Sep 8, 2009 at 3:10 AM, Michal Suchanek<hramrach@centrum.cz> wrote:
+> 2009/9/7 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+>> On Mon, Sep 7, 2009 at 11:30 AM, Colin Watson<cjwatson@ubuntu.com> wrote:
+>>> os-prober mounts filesystems using Linux's filesystem drivers. This of
+>>> course means that we have to go to special lengths to avoid replaying
+>>> journals (we don't yet, but we should), we have to load huge piles of
+>>> filesystem modules, etc.
+>>>
+>>> Today's crazy idea was to implement a FUSE wrapper for grub-fstest,
+>>> thereby providing a read-only filesystem mount using GRUB's filesystem
+>>> drivers. There would be lots of things you probably wouldn't be able to
+>>> do this way, but it would be enough to support os-prober (which could of
+>>> course only use this optionally, but even so).
+>>>
+>>> I can't decide whether or not this is a terrible idea, so I'm sending
+>>> mail in case somebody thinks it's a good idea and wants to run with it.
+>>> :-)
+>>>
+>> Actually I had this idea before but haven't had any time to implement
+>> or think more about it. This would be useful for massive multi-OS
+>> environment since fuse is available on many platforms but many of FS
+>> drivers aren't. Implementing fuse wrapper for grub fs drivers is
+>> useful. However I'm not sure if it should go to main repository - this
+>> project isn't really about booting. I think that it's useful but
+>> should be a separate "spin-off" project
+>
+> Since we want grub use this module and at this point in time the FUSE
+> interface is more stable than grub interfaces I think it would be more
+> natural to start developing this kind of module with GRUB unless there
+> are some license issues. After all, grub includes other tools that are
+> meant for running outside of GRUB. The question remains who (if
+> anybody at all) writes the wrapper.
 
---=-QBJ8j+MREmbUs/3Pl5mm
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Ladies and gentlemen,
+I can check this out on my spare time, but for now, new menu interface
+has higher priority on my todo list.
 
-It would appear that the ext2-fs driver is not reliably able to read
-directories on my ~3TB / filesystem:
-/dev/root             3.4T  1.7T  1.6T  52% /
-/dev/root on / type ext4 (rw,noatime,barrier=3D1,data=3Dordered)
+-- 
+Bean
 
-Whilst doing some troubleshooting over IRC, I was given a debug patch.
-With this patch applied, I'll show you a working directory entry (/etc)
-and a non-working directory entry (/boot):
-prometheus ~ # grub-fstest -d ext2 -v /dev/sda3 ls /etc
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
-fs/ext2.c:688: got filename: '.', type 2
-fs/ext2.c:862: grub_fshelp_dir returning: 0
-fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
-fs/ext2.c:688: got filename: '.', type 2
-fs/ext2.c:688: got filename: '..', type 2
-fs/ext2.c:688: got filename: 'lost+found', type 2
-fs/ext2.c:688: got filename: 'lib', type 7
-fs/ext2.c:688: got filename: '.config', type 1
-fs/ext2.c:688: got filename: 'sbin', type 2
-fs/ext2.c:688: got filename: 'root', type 2
-fs/ext2.c:688: got filename: 'mnt', type 2
-fs/ext2.c:688: got filename: 'opt', type 2
-fs/ext2.c:688: got filename: 'var', type 2
-fs/ext2.c:688: got filename: 'usr', type 2
-fs/ext2.c:688: got filename: 'dev', type 2
-fs/ext2.c:688: got filename: 'lib32', type 2
-fs/ext2.c:688: got filename: 'home', type 2
-fs/ext2.c:688: got filename: 'tmp', type 2
-fs/ext2.c:688: got filename: 'media', type 2
-fs/ext2.c:688: got filename: 'sys', type 2
-fs/ext2.c:688: got filename: 'cvs', type 2
-fs/ext2.c:688: got filename: 'proc', type 2
-fs/ext2.c:688: got filename: 'etc', type 2
-fs/ext2.c:651: iterating inode size=3D0 mode=3D0x0
-fs/ext2.c:862: grub_fshelp_dir returning: 0
-
-prometheus ~ # grub-fstest -d ext2 -v /dev/sda3 ls /boot
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:862: grub_fshelp_dir returning: 9
-fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
-fs/ext2.c:688: got filename: '.', type 2
-fs/ext2.c:862: grub_fshelp_dir returning: 0
-fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
-fs/ext2.c:688: got filename: '.', type 2
-fs/ext2.c:688: got filename: '..', type 2
-fs/ext2.c:688: got filename: 'lost+found', type 2
-fs/ext2.c:688: got filename: 'lib', type 7
-fs/ext2.c:688: got filename: '.config', type 1
-fs/ext2.c:688: got filename: 'sbin', type 2
-fs/ext2.c:688: got filename: 'root', type 2
-fs/ext2.c:688: got filename: 'mnt', type 2
-fs/ext2.c:688: got filename: 'opt', type 2
-fs/ext2.c:688: got filename: 'var', type 2
-fs/ext2.c:688: got filename: 'usr', type 2
-fs/ext2.c:688: got filename: 'dev', type 2
-fs/ext2.c:688: got filename: 'lib32', type 2
-fs/ext2.c:688: got filename: 'home', type 2
-fs/ext2.c:688: got filename: 'tmp', type 2
-fs/ext2.c:688: got filename: 'media', type 2
-fs/ext2.c:688: got filename: 'sys', type 2
-fs/ext2.c:688: got filename: 'cvs', type 2
-fs/ext2.c:688: got filename: 'proc', type 2
-fs/ext2.c:688: got filename: 'etc', type 2
-fs/ext2.c:688: got filename: 'lib64', type 2
-fs/ext2.c:688: got filename: 'boot', type 2
-fs/ext2.c:651: iterating inode size=3D0 mode=3D0x0
-fs/ext2.c:862: grub_fshelp_dir returning: 0
-
-In order to help troubleshoot this, I can apply patches on top of
-current SVN, run fstest & test booting for you. Please note that making
-images of a 3TB drive is not practical and will not reflect the real
-situation to you.
-Sorry, but I am not comfortable offering SSH access to random internet
-strangers.
-
-Regards,
-Tony V.
-
---=-QBJ8j+MREmbUs/3Pl5mm
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.11 (GNU/Linux)
-
-iEYEABECAAYFAkqlW1UACgkQp5vW4rUFj5oFlwCgpuY6MzJeBbqVLUFFXKjppyG/
-iEIAn2h1L2j8VTw37sPOP93OCnQ/Xadx
-=+J5e
------END PGP SIGNATURE-----
-
---=-QBJ8j+MREmbUs/3Pl5mm--
-
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
