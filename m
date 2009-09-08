@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ml1zf-0001kK-Rh
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:27 -0400
+	id 1Ml21D-0003Ys-BC
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2009 10:50:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ml1zc-0001hr-Uu
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:25 -0400
+	id 1Ml21C-0003X2-4X
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:50:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ml1zY-0001di-At
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:24 -0400
-Received: from [199.232.76.173] (port=50388 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml1zX-0001dY-Uo
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:20 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:56632 helo=aybabtu.com)
+	id 1Ml217-0003PX-A2
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:50:01 -0400
+Received: from [199.232.76.173] (port=50483 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ml217-0003PI-6K
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:49:57 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:56633 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ml1zX-0008VA-CR
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:48:19 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ml216-0000SA-JG
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 10:49:56 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ml1zV-0008Eg-QY
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:48:18 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ml213-0008Ep-Dm
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:49:53 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Ml1zV-0003as-8V
-	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:48:17 +0200
-Date: Tue, 8 Sep 2009 16:48:17 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ml212-0003b6-Oi
+	for grub-devel@gnu.org; Tue, 08 Sep 2009 16:49:52 +0200
+Date: Tue, 8 Sep 2009 16:49:52 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090908144817.GC13674@thorin>
-References: <1252240143.3895.18.camel@fz.local>
-	<20090906133818.GI13423@riva.ucam.org>
-	<d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
+Message-ID: <20090908144952.GD13674@thorin>
+References: <1252260211.3895.79.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
+In-Reply-To: <1252260211.3895.79.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: chmod of generated grub.cfg
+Subject: Re: [PATCH] hide `Try 'help' for usage' if help doestn't exist in
+	rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +50,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2009 14:48:25 -0000
+X-List-Received-Date: Tue, 08 Sep 2009 14:50:02 -0000
 
-On Sun, Sep 06, 2009 at 07:22:36PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Sep 6, 2009 at 3:38 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
-> > On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
-> >> Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
-> >> Wouldn't it be better to use 400 now that we have plaintext password
-> >> support?
-> >> Or should we add support for a GRUB_CHMOD variable so users can override
-> >> this setting as they please?
-> >
-> > I'd prefer to see this done only if they set a password. A GRUB_CHMOD
-> > variable seems overkill, though.
-> Is there a reason a non-root would like to look at grub.cfg on
-> production system? Developers can always override chmod. If there is
-> no real reason for non-root to look into grub.cfg I would follow the
-> best friend in security considerations called "paranoia" and just use
-> mode 400
+On Sun, Sep 06, 2009 at 08:03:31PM +0200, Felix Zielcke wrote:
+> I think we shouldn't tell users to type `help' if the command doestn't
+> exist in rescue mode, i.e. minicmd isn't included in core.img
+> This increases the size of kernel.img for me by 28 bytes. I think it's
+> worth.
+> 
+> It's so small I don't bother to attach it:
+> 
+> 2009-09-06  Felix Zielcke  <fzielcke@z-51.de>
+> 
+> 	* kern/rescue_parser.c (grub_rescue_parse_line): Only suggest to try
+> 	`help' if the command exists.
+> 
+> diff --git a/kern/rescue_parser.c b/kern/rescue_parser.c
+> index 79f32b8..1e0841e 100644
+> --- a/kern/rescue_parser.c
+> +++ b/kern/rescue_parser.c
+> @@ -61,7 +61,8 @@ grub_rescue_parse_line (char *line, grub_reader_getline_t getline)
+>    else
+>      {
+>        grub_printf ("Unknown command `%s'\n", name);
+> -      grub_printf ("Try `help' for usage\n");
+> +      if (grub_command_find ("help"))
+> +	grub_printf ("Try `help' for usage\n");
+>      }
+>  
+>   quit:
 
-I like the idea of using 0400 right away, for simplicity.
-
-OTOH, world-readable grub.cfg is useful, at least in Debian, because
-reportbug includes this file in bug reports.
-
-But if it's only useful for Debian, we shouldn't let this change our
-agenda (ah, the conflict of wearing two hats...).
+Seems fine.
 
 -- 
 Robert Millan
