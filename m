@@ -1,38 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MlNpa-00047A-OK
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:30 -0400
+	id 1MlNpf-00049R-9v
+	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MlNpB-00041F-Og
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:05 -0400
+	id 1MlNpc-00048K-EB
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MlNp1-0003z8-6X
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:05 -0400
-Received: from [199.232.76.173] (port=34923 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MlNp0-0003z0-Uj
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:06:55 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:51868)
+	id 1MlNpT-00044u-Jm
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:30 -0400
+Received: from [199.232.76.173] (port=54395 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MlNpT-00044p-Bl
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:23 -0400
+Received: from qw-out-1920.google.com ([74.125.92.148]:8896)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MlNoz-0002mI-EJ
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:06:54 -0400
-Received: from [85.180.42.84] (e180042084.adsl.alicedsl.de [85.180.42.84])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0MKuxg-1MlNow2yDX-000RRC; Wed, 09 Sep 2009 16:06:50 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1252504622.2998.14.camel@fz.local>
-References: <1252504622.2998.14.camel@fz.local>
-Content-Type: text/plain
-Date: Wed, 09 Sep 2009 16:06:49 +0200
-Message-Id: <1252505209.2998.15.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
+	(envelope-from <lars.curator@gmail.com>) id 1MlNpS-0002qM-JG
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 10:07:22 -0400
+Received: by qw-out-1920.google.com with SMTP id 5so1481812qwf.24
+	for <grub-devel@gnu.org>; Wed, 09 Sep 2009 07:07:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	bh=NNK7qxMR06ShfNwp0oyZID3a+XONjqfiWqJz4ht+vWs=;
+	b=X9E2EQgVTbVZDjySHGcXTfs3ljCrOtvLNpYw31KB/8faWhuDGx8bhAzag+cqgx9s5b
+	rRN/BbGZOdKm7bT9q+uOmvKEHkMD9z2v2hLU+7pDwhzGZ1ozQRoKqGu+yTF5qZKoddZm
+	gY4QPTFHEf+EW97P2Px5YtcZebZlwjNWVQeUY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type:content-transfer-encoding;
+	b=xpYhOh6E05HksIsJtKHy2jHvU6zRbn4vv3lR/tgl9+hUx0g4IMBRWHp7X6fGrvpswI
+	4/jdDinFQB6aWoEg0XmUpR91yquk36rYGoF8bgFCsllwycsSl0XE5B17/IC6SFms2UBI
+	B10FWQv54tfFss903XA39GOUAq52URqQX3ShU=
+Received: by 10.224.71.233 with SMTP id i41mr182459qaj.89.1252505235986;
+	Wed, 09 Sep 2009 07:07:15 -0700 (PDT)
+Received: from ?192.168.0.101? (dsl-roibrasgw1-fe81fb00-228.dhcp.inet.fi
+	[84.251.129.228])
+	by mx.google.com with ESMTPS id 6sm2132qwk.11.2009.09.09.07.07.14
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 09 Sep 2009 07:07:15 -0700 (PDT)
+Message-ID: <4AA7B690.20909@gmail.com>
+Date: Wed, 09 Sep 2009 17:07:12 +0300
+From: Lars Nooden <lars.curator@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+X-Enigmail-Version: 0.95.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19WOjvupGLH8Cob0Fy6o5b/X72xiRyrnU7wFqJ
-	BGDN75oV2iDI8sagnw7sHSYnD0iKpwd/LZ6FtZivpLvpG/KqUY
-	hzqcoHLpaf4Vv/I9mAdIA==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: install-sh and docs/mdate-sh
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: PXEgrub development on grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,20 +60,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2009 14:07:06 -0000
+X-List-Received-Date: Wed, 09 Sep 2009 14:07:32 -0000
 
-Am Mittwoch, den 09.09.2009, 15:57 +0200 schrieb Felix Zielcke:
-> Is there any reason why we have install-sh and docs/mdate-sh?
-> We don't use them anywhere and they're shipped with automake, which
-> Okuji doestn't like anyway IIRC
-> 
+I see that all new work is on Grub2.  What timeline is there for
+bringing the pxegrub functionality forward to grub2 from legacy grub?
 
-Oh I didn't notice configure even checks for install-sh.
-But what about mdate-sh?
-
--- 
-Felix Zielcke
-Proud Debian Maintainer
-
+Regards
+-Lars
 
 
