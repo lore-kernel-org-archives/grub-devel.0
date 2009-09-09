@@ -1,39 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MlKNx-00078c-0W
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 06:26:45 -0400
+	id 1MlKnd-0005O8-Ah
+	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 06:53:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MlKNu-00077T-24
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:26:42 -0400
+	id 1MlKna-0005N9-O0
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:53:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MlKNo-00076g-NP
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:26:40 -0400
-Received: from [199.232.76.173] (port=48002 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MlKNo-00076Z-Fi
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:26:36 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:56916)
+	id 1MlKnZ-0005MT-A8
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:53:13 -0400
+Received: from [199.232.76.173] (port=46164 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MlKnY-0005ML-Ph
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:53:12 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:51948)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MlKNn-0001ZT-8e
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:26:36 -0400
-Received: from [85.180.42.84] (e180042084.adsl.alicedsl.de [85.180.42.84])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MKt72-1MlKNk3Zae-000DPN; Wed, 09 Sep 2009 12:26:33 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <hramrach@gmail.com>) id 1MlKnY-0006Cf-5T
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 06:53:12 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so1952468fge.12
+	for <grub-devel@gnu.org>; Wed, 09 Sep 2009 03:53:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=ZgdnWah8OKJlT1JghcxU1PYlDxtnt3AYOHH/rRoRQgw=;
+	b=JPPOAxvRVxO+qdSQBCpEz3RN6eaaDpJm/KlgbmWI0z0QFy0oduIx3NE0Mn1mcFmPgu
+	n/dnhHf541S5TtuZe/wxAkcvzwk/Tqgl2vQM4ni8YqjncRip9ghRtlp45Uy7s4NU7VHk
+	YQ7R6o4glYZDYu47gjj0g4/82GFJ0pPloNDno=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=MKahNJ3Op6bnhyzDxftEDdoLh7hNH4RD0kNhVRNFuKRcVoMihxn8/4xbYwYU9UTw+Z
+	b7CyOvqljIXW1H0xjzULh8yru6tyMEGce++MakVE0F65ruCUakYOcIHuxFkjN/uOjeVS
+	1a/+IDz6GMHuspSmDqEu5joqUu9azEle5FvYM=
+MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.231.19 with SMTP id d19mr40765fgh.48.1252493590233; Wed, 09 
+	Sep 2009 03:53:10 -0700 (PDT)
+In-Reply-To: <ca0f59980909080737y862a847w229e1385df3f914f@mail.gmail.com>
+References: <ca0f59980909070310x697701d0y5e3de7d5dd8783c8@mail.gmail.com>
+	<a5d587fb0909080114s3f914652va09dfec47df50101@mail.gmail.com>
+	<ca0f59980909080414y7b8fc815i6ad8a685af839af7@mail.gmail.com>
+	<ca0f59980909080737y862a847w229e1385df3f914f@mail.gmail.com>
+Date: Wed, 9 Sep 2009 12:53:10 +0200
+X-Google-Sender-Auth: 1c18893b67f3aa48
+Message-ID: <a5d587fb0909090353h5c2d059h42e66ab1efc0e86a@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4AA77CFD.3000806@redhat.com>
-References: <4AA77CFD.3000806@redhat.com>
-Content-Type: text/plain
-Date: Wed, 09 Sep 2009 12:26:32 +0200
-Message-Id: <1252491992.2998.11.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.91 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18a3bfUjv3uiI10d1TxJSiodJxo4O7CpDuiknC
-	nhirXmX3fgbwKdnuJOqlA1MzPLWcRiV1r7nqkYTsh0TP9n9V3p
-	Iw0hK9Gal6xqvtOfLF1yzFEktEcH48N
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Changes in device-mapper and LVM2 that can affect grub's
- functionality
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (second draft)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,92 +61,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2009 10:26:42 -0000
+X-List-Received-Date: Wed, 09 Sep 2009 10:53:15 -0000
 
-Am Mittwoch, den 09.09.2009, 12:01 +0200 schrieb Peter Rajnoha:
+2009/9/8 Bean <bean123ch@gmail.com>:
 > Hi,
-> 
-> (I'm speaking for the LVM/DM team)
-> 
-> we have integrated official udev support for device-mapper/LVM
-> devices lately which is now part of upstream LVM release (however
-> it's still turned off in default configuration). This includes
-> our own udev rules responsible for creating /dev nodes and
-> associated symlinks.
-> 
-> After discussing this with the udev team, we decided to create
-> DM nodes directly in /dev (with the kernel name of that particular
-> DM device, which is "dm-X", X being a number for now). The /dev/mapper
-> contains symlinks to these nodes then. This seems to be a standard
-> solution from udev point of view which is considered to be correct.
-> We would like to comply with this standard.
-> 
-> As for the LVM subsystem, the symlinks stay like in the old non-udev
-> approach -- /dev/VG_NAME subdir containing symlinks with LV names that
-> point to appropriate DM devices. The change here is only in their
-> target -- they point to /dev/dm-X devices now, not /dev/mapper ones.
-> 
-> However, we have to consider that not all configurations will have
-> this udev support turned on, therefore we still keep the old code
-> responsible for direct creation of the nodes/symlinks (this feature
-> can be turned on/off by particular configuration option).
-> 
-> Also, if we detect that udev daemon is not running or node/symlink
-> creation has failed for any reason, we fallback to the old way
-> of node/symlink creation.
-> 
-> To sum it up briefly, this means we have two layouts that should
-> be supported:
-> 
-> 1. old layout -- nodes /dev/mapper/DM_NAME,
->                  symlinks /dev/VG_NAME/LV_NAME
-> 
-> 2. new (udev) layout -- nodes /dev/dm-X,
->                         symlinks /dev/mapper/DM_NAME
->                         symlinks /dev/VG_NAME/LV_NAME
-> 
-> 
-> 
-> Such layout breaks grub-probe because of the symlinks used afaik
-> (particularly "find_root_device" function that is used in this
-> situation).
-> 
-> My question is if supporting this would be a problem from grub's
-> point of view and if appropriate corrections could be made.
-> 
-> Also, I've spotted that you use some hardcodings in your code,
-> particularly when filtering out /dev/dm-[0-9] devices
-> (e.g. in "find_root_device" fn). The thing is that this number
-> part of the DM name could be changed in the future, so such
-> assumptions should not be made as well.
-> 
-> I'd like to open a discussion here and any comments are welcome
-> so finally we could end up with a working solution.
-> 
+>
+> After more consideration, perhaps we should use the following
+> component structure:
+>
+> frame - window border
+> panel - layout manager with scroll bar support
+> window - frame + panel
 
-What's the point in having the /dev/dm-X devices at all?
-Does anything use them?
+What has window that frame+panel does no have?
 
-Currently all symlinks are ignored.
-If we use the target of the /dev/mapper/* symlinks, i.e. a /dev/dm-X
-device this would at least with the default Debian initrd not work and I
-doubt the responding persons for this will change this ever. Even
-root=UUID= isn't working for LVM devices, because only the root LV is
-activated and not all inside the initrd.
+I think it is reasonable to just put two elements when this
+functionality is wanted.
 
-If we would use the symlink itself for root= it could break if there
-were symlinks which aren't inside the initrd too.
+On the other hand, implementing a frame separately from panel has the
+disadvantage that the frame cannot be drawn between the panel
+children. Why not just add a frame to every element and make it
+optional so that it is shown only for elements where it is wanted? If
+somebody wants multiple frames (ie double frame) they can just stack
+multiple panes with frames and padding.
 
-I personally don't like this change at all.
-Why not just remove the dm-X devices and make the /dev/mapper/ ones the
-only and real ones?
-Maybe the udev maintainers just prefer cryptic numbers for every real
-device and only accept symlinks for descriptive ones.
+> label - text
+> image - image
 
+I don't think that image is a useful user-acessible component. Even if
+images are internally rendered differently from text there is no
+reason for image to be a separate component. Grub has no means of
+converting images to ascii art for displaying in text mode. Even if it
+did there is no guarantee that two images that looked distinct
+originally are converted to ascii art blobs that can be told apart.
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
+If you envision using ascii art a lot in grub then perhaps it should
+be implemented as a special graphics format that can be also displayed
+in text console. Still ascii art does not work on dumb terminals,
+braille terminals, etc.
 
+IMHO we should not encourage components that have only graphical (or
+semi-graphical) representation that cannot be represented as plain
+text. If an icon or image is wanted it should be packed into a label
+with a plaintext description. It is possible to hide the description
+when the element is shown on display that can render graphics (or use
+an empty description) but there should be no image-only component.
+
+> button - button
+
+What's the difference between label and button?
+What would the button typically do?
+
+> list - list box
+
+What's the difference between panel containing multiple labels and a list b=
+ox?
+
+> edit - multi-line edit box
+
+Yes, this is actually useful compound element. A multiline edit is
+more that a bunch of single line edits stacked inside a panel.
+
+I guess it should be possible to have a single-line edit or password
+edit. Currently grub does not have passwords in gfxterm so no such
+thing is used but they are in planning.
+This is probably also possible by limiting the multiline edit to single lin=
+e.
+
+> term - terminal emulator =C2=A0(extends edit component)
+> menu - menu list (extends list box)
+
+How does it differ from a listbox?
+
+I would rather have as few elements as possible.
+
+This way the implementation of the elements should be smaller and
+easier to maintain.
+
+Styling the menu should be easier with fewer elements with fewer
+baroque properties and obscure limitations.
+
+You would need to use some IDs or names for the elements and selectors
+like CSS selectors or X properties so that styles do not break if
+somebody adds a new label above the menu.
+
+The menuentry command could be removed altogether and the grub.d
+scripts updated accordingly or if you want to keep it for
+compatibility perhaps this command should just add labels to a panel
+identified by an environment variable.
+
+>
+> We should be able to construct more powerful component using the above
+> simple ones, I'm considering adding a dialog tree:
+>
+> + dialog
+> {
+> =C2=A0+ edit
+> =C2=A0{
+> =C2=A0 =C2=A0+ window
+> =C2=A0 =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0class =3D "edit"
+> =C2=A0 =C2=A0 =C2=A0+ edit
+> =C2=A0 =C2=A0 =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0}
+> =C2=A0}
+> =C2=A0+ message
+> =C2=A0{
+> =C2=A0 =C2=A0+ window
+> =C2=A0 =C2=A0 {
+> =C2=A0 =C2=A0 =C2=A0 class =3D "message"
+> =C2=A0 =C2=A0 =C2=A0 + label
+> =C2=A0 =C2=A0 =C2=A0 {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 text =3D $1
+> =C2=A0 =C2=A0 =C2=A0 }
+> =C2=A0 =C2=A0 }
+> =C2=A0}
+> }
+
+Couldn't this be done as a function in the support shell scripts that
+are used for generating the grub.cfg?
+
+>
+> Then we can use something like this to show a popup message dialog:
+>
+> popup message "Hello World"
+
+What would you report in these popups?
+
+Currently grub messages only happen outside of the menu while booting.
+
+It can possibly change but at best you could probably designate a log
+output element that gets the printf messages and displays them as
+multiline text.
+
+>
+> And for components with input focus, we can add hotkey node to add action=
+s:
+
+I think this could be also useful for components without focus.
+
+However, these keys (and especially key combinations with a modifier)
+might not work on some limited or broken key inputs (serial, efi).
+
+Thanks
+
+Michal
 
 
