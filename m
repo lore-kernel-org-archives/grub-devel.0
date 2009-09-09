@@ -1,45 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MlLs2-0008UL-RW
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 08:01:55 -0400
+	id 1MlNfg-0006YP-Kk
+	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2009 09:57:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MlLrt-0008Sd-O9
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 08:01:46 -0400
+	id 1MlNfd-0006SN-H6
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 09:57:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MlLro-0008R3-QI
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 08:01:45 -0400
-Received: from [199.232.76.173] (port=55866 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MlLro-0008Qs-3d
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 08:01:40 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:33326)
+	id 1MlNfY-0006KI-NT
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 09:57:13 -0400
+Received: from [199.232.76.173] (port=38205 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MlNfY-0006K2-H6
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 09:57:08 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:64212)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <prajnoha@redhat.com>) id 1MlLrn-0003oG-Ge
-	for grub-devel@gnu.org; Wed, 09 Sep 2009 08:01:39 -0400
-Received: from int-mx08.intmail.prod.int.phx2.redhat.com
-	(int-mx08.intmail.prod.int.phx2.redhat.com [10.5.11.21])
-	by mx1.redhat.com (8.13.8/8.13.8) with ESMTP id n89C1cTF015304
-	for <grub-devel@gnu.org>; Wed, 9 Sep 2009 08:01:38 -0400
-Received: from alatyr.englab.brq.redhat.com (alatyr.englab.brq.redhat.com
-	[10.34.33.30])
-	by int-mx08.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
-	id n89C1bVZ020549
-	for <grub-devel@gnu.org>; Wed, 9 Sep 2009 08:01:38 -0400
-Message-ID: <4AA79920.9030506@redhat.com>
-Date: Wed, 09 Sep 2009 14:01:36 +0200
-From: Peter Rajnoha <prajnoha@redhat.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.1) Gecko/20090814 Fedora/3.0-2.6.b3.fc11 Lightning/1.0pre
-	Thunderbird/3.0b3
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1MlNfX-0000Wa-SW
+	for grub-devel@gnu.org; Wed, 09 Sep 2009 09:57:08 -0400
+Received: from [85.180.42.84] (e180042084.adsl.alicedsl.de [85.180.42.84])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MKt72-1MlNfT3K5L-000Cjv; Wed, 09 Sep 2009 15:57:04 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AA77CFD.3000806@redhat.com> <1252491992.2998.11.camel@fz.local>
-In-Reply-To: <1252491992.2998.11.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain
+Date: Wed, 09 Sep 2009 15:57:02 +0200
+Message-Id: <1252504622.2998.14.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.91 
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.67 on 10.5.11.21
+X-Provags-ID: V01U2FsdGVkX1+2MSI/oI4d9o4X3oWCL7opZkhmUopFcq4VIqb
+	bRojB8z/ItXwv2ikulahEUAjTqsD+qo9sGomn9XFaZeB5NSgzA
+	D5tx13pEXnfyATEV5HNAYRlZPG5uG9c
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Changes in device-mapper and LVM2 that can affect grub's
-	functionality
+Subject: install-sh and docs/mdate-sh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,73 +43,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2009 12:01:46 -0000
+X-List-Received-Date: Wed, 09 Sep 2009 13:57:14 -0000
 
-On 09/09/2009 12:26 PM, Felix Zielcke wrote:
-> What's the point in having the /dev/dm-X devices at all?
-> Does anything use them?
+Is there any reason why we have install-sh and docs/mdate-sh?
+We don't use them anywhere and they're shipped with automake, which
+Okuji doestn't like anyway IIRC
 
-...nothing uses them and nothing ever should! These names are not
-stable (the number depends on the activation sequence of those
-devices). Not usable for anything, really, just to keep udev guys
-happy :)
+-- 
+Felix Zielcke
+Proud Debian Maintainer
 
-Actually, we wanted to abandon these nodes first, so they would never
-be visible under /dev. And keep the old way instead.
-
-But when we discussed this with Kay Sievers from udev:
-
-"In general we do not want any unneeded disconnect from kernel names
-and /dev names, and dm block devices should stay as /dev/dm-* device
-nodes."
-
-"Please do not rename kernel devices, they should match the kernel
-names. Only create SYMLINK+= to the kernel names..."
-
-"Sure, but there is still not enough reason to be different from the
-kernel name. You support rename, that should never happen, that a device
-node needs to be renamed, if the kernel does not change the device name."
-
-"Sounds fine, as long as the /dev names match the kernel devices."
-
-"There is the rule, that kernel block device names and /dev names match,
-and the kernel log shows device names which translate directly to the
-primary device nodes. DM is not an exception here, all block device
-behave like that , and we like to continue that, and not make needless
-rules just to be special here."
-
-...and so on and on...
-
-(the whole discussion is at http://markmail.org/message/bj4zkjo2peeocnhq)
-
-> Currently all symlinks are ignored.
-> If we use the target of the /dev/mapper/* symlinks, i.e. a /dev/dm-X
-> device this would at least with the default Debian initrd not work and I
-> doubt the responding persons for this will change this ever. Even
-> root=UUID= isn't working for LVM devices, because only the root LV is
-> activated and not all inside the initrd.
-> 
-> If we would use the symlink itself for root= it could break if there
-> were symlinks which aren't inside the initrd too.
-> 
-> I personally don't like this change at all.
-> Why not just remove the dm-X devices and make the /dev/mapper/ ones the
-> only and real ones?
-
-...we would like to, but...
-
-> Maybe the udev maintainers just prefer cryptic numbers for every real
-> device and only accept symlinks for descriptive ones.
-
-Yes, that's the case.
-
-OK, I'll try to talk with Kay again and discuss all the problems that
-this "udev law" brings in real-life situations for dm devices and
-everything using it.
-
-I just needed your opinion, too, thanks! So maybe we have one more
-argument against such layout for udev guys...
-
-Peter
 
 
