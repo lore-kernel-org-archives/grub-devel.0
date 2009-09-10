@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MlosB-0005w6-Rp
-	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 14:59:59 -0400
+	id 1Mlowz-0000zL-Cw
+	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 15:04:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MlosA-0005v2-8x
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 14:59:58 -0400
+	id 1Mlowx-0000wo-ML
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 15:04:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mlos5-0005o1-9z
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 14:59:57 -0400
-Received: from [199.232.76.173] (port=59465 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mlos5-0005nm-4v
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 14:59:53 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59615 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mlos4-0007AM-Il
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 14:59:52 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mlos2-0006sr-Vc
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 20:59:51 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mlos2-0004t8-A2
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 20:59:50 +0200
-Date: Thu, 10 Sep 2009 20:59:50 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1Mlowt-0000rx-5H
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 15:04:55 -0400
+Received: from [199.232.76.173] (port=46122 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mlows-0000rg-Lo
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 15:04:50 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:55724)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Mlowr-0007z6-VY
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 15:04:50 -0400
+Received: from [85.180.61.118] (e180061118.adsl.alicedsl.de [85.180.61.118])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1Mlowq3XZL-000lKo; Thu, 10 Sep 2009 21:04:49 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090910185950.GB18736@thorin>
-References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
-	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: PXEgrub development on grub2
+In-Reply-To: <20090910185652.GA18736@thorin>
+References: <1252240143.3895.18.camel@fz.local>
+	<20090906133818.GI13423@riva.ucam.org>
+	<d7ead6de0909061022w6121203bwf166bd034da0e99c@mail.gmail.com>
+	<20090908144817.GC13674@thorin> <1252421501.2872.5.camel@fz.local>
+	<20090910185652.GA18736@thorin>
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Sep 2009 21:04:47 +0200
+Message-Id: <1252609487.2908.42.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.92 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19YufaG8SrtbS6WxuZYO83Czv/g5ynWe5qZNKs
+	VgK/M6D1fPLJS3yQkg1p+ihLgL5kpfP9QsRCl9jtz6WOf9pxAi
+	ZZXIb47TeVhHPGiASTkhEMY25/ru6Sh
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: chmod of generated grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +49,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Sep 2009 18:59:58 -0000
+X-List-Received-Date: Thu, 10 Sep 2009 19:04:56 -0000
 
-On Wed, Sep 09, 2009 at 05:04:35PM +0200, Michal Suchanek wrote:
-> HEllo
+Am Donnerstag, den 10.09.2009, 20:56 +0200 schrieb Robert Millan:
+> On Tue, Sep 08, 2009 at 04:51:41PM +0200, Felix Zielcke wrote:
+> > Am Dienstag, den 08.09.2009, 16:48 +0200 schrieb Robert Millan:
+> > > On Sun, Sep 06, 2009 at 07:22:36PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> > > > On Sun, Sep 6, 2009 at 3:38 PM, Colin Watson<cjwatson@ubuntu.com> wrote:
+> > > > > On Sun, Sep 06, 2009 at 02:29:03PM +0200, Felix Zielcke wrote:
+> > > > >> Currently grub-mkconfig uses chmod 444 on the newly generated grub.cfg
+> > > > >> Wouldn't it be better to use 400 now that we have plaintext password
+> > > > >> support?
+> > > > >> Or should we add support for a GRUB_CHMOD variable so users can override
+> > > > >> this setting as they please?
+> > > > >
+> > > > > I'd prefer to see this done only if they set a password. A GRUB_CHMOD
+> > > > > variable seems overkill, though.
+> > > > Is there a reason a non-root would like to look at grub.cfg on
+> > > > production system? Developers can always override chmod. If there is
+> > > > no real reason for non-root to look into grub.cfg I would follow the
+> > > > best friend in security considerations called "paranoia" and just use
+> > > > mode 400
+> > > 
+> > > I like the idea of using 0400 right away, for simplicity.
+> > > 
+> > > OTOH, world-readable grub.cfg is useful, at least in Debian, because
+> > > reportbug includes this file in bug reports.
+> > > 
+> > > But if it's only useful for Debian, we shouldn't let this change our
+> > > agenda (ah, the conflict of wearing two hats...).
+> > > 
+> > 
+> > So in upstream we change it to 400 + warning and for Debian we use my
+> > last patch?
 > 
-> 2009/9/9 Felix Zielcke <fzielcke@z-51.de>:
-> > Am Mittwoch, den 09.09.2009, 17:07 +0300 schrieb Lars Nooden:
-> >> I see that all new work is on Grub2.  What timeline is there for
-> >> bringing the pxegrub functionality forward to grub2 from legacy grub?
-> >>
-> >> Regards
-> >> -Lars
-> >>
-> >
-> > I don't know what pxegrub can do, but GRUB 2 has PXE support:
-> > http://grub.enbug.org/PXEBOOT
-> >
+> Ok.
 > 
-> This would suffice for reading config and/or default from tftp so the
-> boot selection can be changed remotely on systems that have PXE.
-> 
-> Is it possible to do something similar on systems that do not have PXE
-> (ie systems without PXE BIOS or Apple EFI)?
 
-We should have network card drivers like GRUB Legacy had.  In GRUB Legacy,
-they were imported from Etherboot.  In GRUB 2 we can do the same, as long
-as they're GPL-compatible.
+Ok commited.
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
