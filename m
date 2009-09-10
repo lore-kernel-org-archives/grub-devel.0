@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mlmg7-0007lD-PG
-	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 12:39:23 -0400
+	id 1MlnD7-0004HL-Cm
+	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 13:13:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mlmg6-0007kn-6x
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 12:39:22 -0400
+	id 1MlnD5-0004Gz-A9
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 13:13:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mlmg0-0007iK-Fb
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 12:39:20 -0400
-Received: from [199.232.76.173] (port=48689 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mlmg0-0007iB-9U
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 12:39:16 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:58331)
+	id 1MlnD1-0004Fb-0z
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 13:13:26 -0400
+Received: from [199.232.76.173] (port=42003 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MlnD0-0004FY-Lg
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 13:13:22 -0400
+Received: from moutng.kundenserver.de ([212.227.17.9]:60574)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Mlmfz-0005lH-Td
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 12:39:16 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Mlmfz-0000F0-9Y; Thu, 10 Sep 2009 16:39:15 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1Mlmfy-0002l3-00; Thu, 10 Sep 2009 17:39:14 +0100
-Date: Thu, 10 Sep 2009 17:39:14 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20090910163914.GB13423@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Agostino Russo <agostino.russo@gmail.com>
-Subject: [PATCH] 64-bit file sizes in NTFS
+	(envelope-from <fzielcke@z-51.de>) id 1MlmyM-00023b-Ot
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 12:58:15 -0400
+Received: from [85.180.61.118] (e180061118.adsl.alicedsl.de [85.180.61.118])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MKt2u-1MlmyJ3Et5-000Rte; Thu, 10 Sep 2009 18:58:11 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090910153729.GA13423@riva.ucam.org>
+References: <20090910153729.GA13423@riva.ucam.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Sep 2009 18:58:10 +0200
+Message-Id: <1252601890.2908.39.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.27.92 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19gG3ylPJBxYzXqhgqR1bs3WhS6bHkqwPpUk1U
+	r8o+Pld43VubMIz0wvDsi8PidOilyUh7/tCbf9SG5cKjUv1iwR
+	04OBkPTaA5O9H0vpAyD8LsN13OujrGu
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Don't try to use help2man when cross-compiling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,52 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Sep 2009 16:39:22 -0000
+X-List-Received-Date: Thu, 10 Sep 2009 17:13:27 -0000
 
-NTFS "non-resident" files (i.e. ones for which pa[8] is true) may have
-64-bit sizes. This patch updates GRUB's NTFS driver to understand this.
+Am Donnerstag, den 10.09.2009, 16:37 +0100 schrieb Colin Watson:
+> John Taylor reported that this patch fixes one of his problems in
+> http://savannah.gnu.org/bugs/?27349. It's been a while since I had
+> anything to do with Autoconf's cross-compiling support, so does this
+> look reasonable? The "cross_compiling" variable was added in a
+> considerably older version of Autoconf than we already require.
+> 
+> 2009-09-10  Colin Watson  <cjwatson@ubuntu.com>
+> 
+> 	* configure.ac: Don't look for help2man when cross-compiling.  Fixes
+> 	part of bug #27349.
+> 
 
-(I ran into this when helping out one of the Wubi developers who was
-trying to use 'loopback' to look inside an ext3 filesystem image stored
-on an NTFS filesystem, and wondering why he was getting "out of disk"
-errors. Also, obviously, I didn't refer to Microsoft code in the process
-of fixing this.)
+Hm maybe there should be a warning, that there won't be any man pages
+(even though they would be anyway only the --help output)
 
-2009-09-10  Colin Watson  <cjwatson@ubuntu.com>
-
-	* include/grub/ntfs.h (struct grub_fshelp_node): Change `size'
-	to grub_uint64_t.
-	* fs/ntfs.c (init_file): Understand 64-bit sizes for
-	non-resident files.
-
-Index: include/grub/ntfs.h
-===================================================================
---- include/grub/ntfs.h	(revision 2584)
-+++ include/grub/ntfs.h	(working copy)
-@@ -133,7 +133,7 @@ struct grub_fshelp_node
- {
-   struct grub_ntfs_data *data;
-   char *buf;
--  grub_uint32_t size;
-+  grub_uint64_t size;
-   grub_uint32_t ino;
-   int inode_read;
-   struct grub_ntfs_attr attr;
-Index: fs/ntfs.c
-===================================================================
---- fs/ntfs.c	(revision 2584)
-+++ fs/ntfs.c	(working copy)
-@@ -543,7 +543,7 @@ init_file (struct grub_ntfs_file *mft, grub_uint32
-       if (!pa[8])
- 	mft->size = u32at (pa, 0x10);
-       else
--	mft->size = u32at (pa, 0x30);
-+	mft->size = u64at (pa, 0x30);
- 
-       if ((mft->attr.flags & AF_ALST) == 0)
- 	mft->attr.attr_end = 0;	/*  Don't jump to attribute list */
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
