@@ -1,43 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MlieV-0004iS-Hi
-	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 08:21:27 -0400
+	id 1Mliw8-0005As-U0
+	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 08:39:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MlieT-0004fQ-CC
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:21:25 -0400
+	id 1Mliw7-0005AI-Bh
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:39:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MlieO-0004Yo-2S
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:21:24 -0400
-Received: from [199.232.76.173] (port=33622 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MlieM-0004Yd-SA
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:21:19 -0400
-Received: from mail-bw0-f218.google.com ([209.85.218.218]:35457)
+	id 1Mliw6-00059m-7R
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:39:38 -0400
+Received: from [199.232.76.173] (port=44054 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mliw5-00059f-V1
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:39:37 -0400
+Received: from fg-out-1718.google.com ([72.14.220.159]:36701)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <xosemp@gmail.com>) id 1MlieM-0004vS-HD
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:21:18 -0400
-Received: by bwz18 with SMTP id 18so48573bwz.31
-	for <grub-devel@gnu.org>; Thu, 10 Sep 2009 05:21:16 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1Mliw5-0000Fz-GY
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 08:39:37 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so32894fge.12
+	for <grub-devel@gnu.org>; Thu, 10 Sep 2009 05:39:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=otvCPvRttKajuDx6kuAAmpGzzoRibWQlHFHGFcnAWyI=;
-	b=x4T1+rWfZMJiI7EXzCsfqcbvPdM/l7nPCgyCmkWD0SHU8sN4FVTuVaUM8G2a1B8cwL
-	ZSMqvwOdDuIwi9C9JAvEBpZI/XGPJ7qr4+KZojUnNjfyWi8gkA0noXCSgTQzyJv3cIdE
-	sCagOjvsSAuZsoAtxn4Deud7Zq+n2qUkfUnQ8=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=/nqg0e5B4zcNfB9Fn9jdhi2rWZYxa74nmCped6aAksw=;
+	b=AVPGMLST7VbKUiNoJ4xlkIAgRzQ8VVx9tcVmzB42rlAwSq4hYU2LsZNZvF4jgcmDb7
+	CEulnGbALb/rppVGHMzboB6WUfIM9TwFFz+TUGlDEH9w3j2fIMkAavIpSijLcfdH2v6y
+	1eQMz2kA5W7wOHVphyib8jZTjnc0Wz7RpkWIM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=qiIN83hYLfu+QxOzx2SHasHwE0yN31jGVuOQJovvCBEVdy/Vw8k3vYMVbYTKLrMX0j
-	CBe3xEqhQRg5mPkotr3eO8rentZmi9Kw4v2+hNRljcfks2neR8kBhBjgUmM4mmdMnQ6o
-	4tcuhy/XGQOWhG64X9fbcJsD4tu0uRSLqIDGE=
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=wIeZYSdIMpwuxIvv3KEDW1fXGw5JZxrD2A9SW22V2JdzxLeIrRxqzfUi3FHFd51MN5
+	8PP5bgRmvn505PnBQH/SCZWIRZdDYUhRCTFqRi5t2aWyeZdt642ZMBQ1oSBGaCW/w4hm
+	gxKikCUXi+C4pxahvxr1vrMy225JeMLNrfzq8=
 MIME-Version: 1.0
-Received: by 10.204.154.209 with SMTP id p17mr887247bkw.104.1252585275029; 
-	Thu, 10 Sep 2009 05:21:15 -0700 (PDT)
-Date: Thu, 10 Sep 2009 14:21:14 +0200
-Message-ID: <66be81dd0909100521p4b9c113ctd3b7e8827dc3fde7@mail.gmail.com>
-From: xose <xosemp@gmail.com>
-To: grub-devel@gnu.org
+Sender: hramrach@gmail.com
+Received: by 10.86.10.36 with SMTP id 36mr1115805fgj.61.1252586375682; Thu, 10 
+	Sep 2009 05:39:35 -0700 (PDT)
+In-Reply-To: <alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
+References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
+	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
+	<alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
+Date: Thu, 10 Sep 2009 14:39:35 +0200
+X-Google-Sender-Auth: 1e2bac4dfe42e239
+Message-ID: <a5d587fb0909100539n4483c76eh110741add9f39f13@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Fix 'acpi' command loading tables from disk
+Subject: Re: PXEgrub development on grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,30 +60,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Sep 2009 12:21:25 -0000
+X-List-Received-Date: Thu, 10 Sep 2009 12:39:39 -0000
 
-The 'acpi' command currently fails to add ACPI tables loaded from
-disk. The files are read and parsed correctly, but the tables are
-never actually added to the tables list.
+2009/9/9 Seth Goldberg <Seth.Goldberg@sun.com>:
+>
+>
+> Quoting Michal Suchanek, who wrote the following on Wed, 9 Sep 2009:
+>
+>> HEllo
+>>
+>> 2009/9/9 Felix Zielcke <fzielcke@z-51.de>:
+>>>
+>>> Am Mittwoch, den 09.09.2009, 17:07 +0300 schrieb Lars Nooden:
+>>>>
+>>>> I see that all new work is on Grub2. =C2=A0What timeline is there for
+>>>> bringing the pxegrub functionality forward to grub2 from legacy grub?
+>>>>
+>>>> Regards
+>>>> -Lars
+>>>>
+>>>
+>>> I don't know what pxegrub can do, but GRUB 2 has PXE support:
+>>> http://grub.enbug.org/PXEBOOT
+>>>
+>>
+>> This would suffice for reading config and/or default from tftp so the
+>> boot selection can be changed remotely on systems that have PXE.
+>>
+>> Is it possible to do something similar on systems that do not have PXE
+>> (ie systems without PXE BIOS or Apple EFI)?
+>
+> =C2=A0Have you looked at gPXE? http://etherboot.org/wiki/index.php
+>
 
-The following patch fixes this bug:
+It sounds good. Looks like gPXE should work on EFI.
 
+I will try to build an image.
 
-diff --git a/commands/acpi.c b/commands/acpi.c
-index d903d44..e7cb9e6 100644
---- a/commands/acpi.c
-+++ b/commands/acpi.c
-@@ -681,6 +681,9 @@ grub_cmd_acpi (struct grub_extcmd *cmd,
- 	  table->size = size;
- 	  table->addr = buf;
- 	  playground_size += table->size;
-+
-+	  table->next = acpi_tables;
-+	  acpi_tables = table;
- 	}
-     }
+Thanks
 
-
--xose
+Michal
 
 
