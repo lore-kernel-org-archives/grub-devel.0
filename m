@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mlr4G-0006YS-L3
-	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 17:20:36 -0400
+	id 1MlsTz-0006ju-6G
+	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2009 18:51:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mlr4F-0006WC-7X
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 17:20:35 -0400
+	id 1MlsTw-0006dI-4N
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 18:51:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mlr4A-0006Rs-7h
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 17:20:34 -0400
-Received: from [199.232.76.173] (port=43579 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mlr4A-0006RQ-27
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 17:20:30 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:39751)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1Mlr49-0000de-Nd
-	for grub-devel@gnu.org; Thu, 10 Sep 2009 17:20:29 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n8ALKRQA005277
-	for <grub-devel@gnu.org>; Thu, 10 Sep 2009 14:20:27 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPR00A00XJAFI00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	10 Sep 2009 14:20:27 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPR00GXFXY3TZ10@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 10 Sep 2009 14:20:27 -0700 (PDT)
-Date: Thu, 10 Sep 2009 14:17:56 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <1252587711.2908.38.camel@fz.local>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MlsTq-0006Qt-TI
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 18:51:11 -0400
+Received: from [199.232.76.173] (port=56783 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MlsTq-0006Q7-Jb
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 18:51:06 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:39983)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MlsTq-0005pY-1v
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 18:51:06 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MlsTp-0004va-5V
+	for grub-devel@gnu.org; Thu, 10 Sep 2009 22:51:05 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MlsTo-0007m4-00; Thu, 10 Sep 2009 23:51:04 +0100
+Date: Thu, 10 Sep 2009 23:51:04 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909101417010.13483@oretfbsg.Jrfg.Fha.PBZ>
-References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
-	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
-	<alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<a5d587fb0909100539n4483c76eh110741add9f39f13@mail.gmail.com>
-	<1252587711.2908.38.camel@fz.local>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: PXEgrub development on grub2
+Message-ID: <20090910225103.GE13423@riva.ucam.org>
+References: <20090910153729.GA13423@riva.ucam.org>
+	<20090910192019.GE18736@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20090910192019.GE18736@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Don't try to use help2man when cross-compiling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,19 +47,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Sep 2009 21:20:35 -0000
+X-List-Received-Date: Thu, 10 Sep 2009 22:51:12 -0000
 
+On Thu, Sep 10, 2009 at 09:20:19PM +0200, Robert Millan wrote:
+> On Thu, Sep 10, 2009 at 04:37:29PM +0100, Colin Watson wrote:
+> > Index: configure.ac
+> > ===================================================================
+> > --- configure.ac	(revision 2584)
+> > +++ configure.ac	(working copy)
+> > @@ -147,7 +147,9 @@
+> >  
+> >  # These are not a "must".
+> >  AC_PATH_PROG(RUBY, ruby)
+> > -AC_PATH_PROG(HELP2MAN, help2man)
+> > +if test "x$cross_compiling" = xno; then
+> > +  AC_PATH_PROG(HELP2MAN, help2man)
+> > +fi
+> 
+> Autoconf documentation says you can test for $cross_compiling being set to
+> "yes", but is unclear about the variable being defined or not when we're not
+> cross-compiling.
 
->> It sounds good. Looks like gPXE should work on EFI.
->>
->> I will try to build an image.
->>
->
-> Though that doestn't change that pxe.mod is currently only build for
-> i386-pc and nothing else
+It's always set during initialisation.
 
-  Does anyone have any patches that enable PXE on EFI-firmware-based systems?
+> Maybe we should test "x$cross_compiling" != xyes instead?
 
-  --S
+This is probably a good idea anyway. AC_RUN_IFELSE just checks against
+yes, so I think it's the right thing to do. Furthermore, if we move this
+down to after the compiler checks then we get a more reliable test.
+
+Revised patch follows, also addressing Felix's comment. Is this better?
+
+2009-09-10  Colin Watson  <cjwatson@ubuntu.com>
+
+	* configure.ac: Don't look for help2man when cross-compiling.  Fixes
+	part of bug #27349.
+
+Index: configure.ac
+===================================================================
+--- configure.ac	(revision 2585)
++++ configure.ac	(working copy)
+@@ -147,7 +147,6 @@
+ 
+ # These are not a "must".
+ AC_PATH_PROG(RUBY, ruby)
+-AC_PATH_PROG(HELP2MAN, help2man)
+ 
+ #
+ # Checks for host programs.
+@@ -171,6 +170,12 @@
+   ASFLAGS="$ASFLAGS -DAPPLE_CC=1"
+ fi
+ 
++if test "x$cross_compiling" = xyes; then
++  AC_MSG_WARN([cannot generate manual pages while cross compiling])
++else
++  AC_PATH_PROG(HELP2MAN, help2man)
++fi
++
+ # Check for functions.
+ AC_CHECK_FUNCS(posix_memalign memalign asprintf)
+ 
+
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
