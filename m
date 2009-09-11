@@ -1,51 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mm9aB-0001SH-Ej
-	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2009 13:06:47 -0400
+	id 1Mm9q8-0006t2-7X
+	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2009 13:23:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mm9a9-0001PJ-AI
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:06:45 -0400
+	id 1Mm9q7-0006qK-33
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:23:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mm9a8-0001OX-Mi
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:06:44 -0400
-Received: from [199.232.76.173] (port=40393 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mm9a8-0001OH-HT
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:06:44 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:27151)
+	id 1Mm9q2-0006hs-2L
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:23:14 -0400
+Received: from [199.232.76.173] (port=45279 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mm9q1-0006hj-Ul
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:23:10 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:59290)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1Mm9a8-0001XB-3s
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:06:44 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so381817fge.12
-	for <grub-devel@gnu.org>; Fri, 11 Sep 2009 10:06:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=jtg6rd9hrE3IPxAxgAuHZcjjH/wGgLV8x8V9UOT6Jv4=;
-	b=g2Yfxto9tdxtH6VHPQS0Uv/DHUH9DhvT/DrPf0M2Z69HlCjwZjQiw2jxKp54Mwz6xR
-	9/7baKKTlPDARI65gU3PhgjIKQBrhpmOOx4+9IoHNL/hgi7LGQNVAraVv9YB6rFMZzzU
-	oIS8oGqrmPnAqvv0qQAttDJFjy+VVYHl256Aw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	b=CeR51C3SNVoFKrmSZhw1WWcTilFmQdpho3FNG9wByHruEIbIIigMIoTxx9iWwIPAqk
-	dKh+yzP+9BiXNv+ULRilJtm1CQXyvoNnFcqIoSA5YWeXAmlspIhqE8FKLIb3sDJrBMv+
-	dmHohs7qsUDDCSUP06YjhnNnx2ZIQwt6TGsHQ=
-Received: by 10.86.240.9 with SMTP id n9mr2490942fgh.70.1252688802690;
-	Fri, 11 Sep 2009 10:06:42 -0700 (PDT)
-Received: from shiva.selfip.org ([115.187.40.207])
-	by mx.google.com with ESMTPS id 12sm841951fgg.16.2009.09.11.10.06.39
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 11 Sep 2009 10:06:41 -0700 (PDT)
-Date: Fri, 11 Sep 2009 22:30:30 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1Mm9q1-0004dC-AG
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 13:23:09 -0400
+Received: from [85.180.45.9] (e180045009.adsl.alicedsl.de [85.180.45.9])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MKsym-1Mm9px3wQJ-000mPa; Fri, 11 Sep 2009 19:23:06 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090911223030.117bc32c@shiva.selfip.org>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.16.5; i486-pc-linux-gnu)
+In-Reply-To: <20090911223030.117bc32c@shiva.selfip.org>
+References: <20090911223030.117bc32c@shiva.selfip.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 11 Sep 2009 19:23:05 +0200
+Message-Id: <1252689785.2881.12.camel@fz.local>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-Mailer: Evolution 2.27.92 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub 1.97 in debian ?
+X-Provags-ID: V01U2FsdGVkX1+0eDvhle9ZoJfHxoOgfCt1uMsQBaFJIzkL8zi
+	iH1mfWA9+TM8zjwviKi9BkE9yvvBXCkPD2mvR4Vx914sF6e4oN
+	8aCVHcT/GcNFESrpEdx9e0/23xmKfOZ
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub 1.97 in debian ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,12 +45,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Sep 2009 17:06:45 -0000
+X-List-Received-Date: Fri, 11 Sep 2009 17:23:15 -0000
 
-Hello list,
+Am Freitag, den 11.09.2009, 22:30 +0530 schrieb J. Bakshi:
+> Hello list,
+> 
+> When gurub 1.97 likely be appeared in debian testing ( squeeze) branch ?
+> 
+> thanks
+> 
 
-When gurub 1.97 likely be appeared in debian testing ( squeeze) branch ?
+Totally wrong list to ask this.
+But to answer your question:
+http://packages.qa.debian.org/g/grub2.html
+There you can always look up what the status is of the testing
+migration.
+Currently it's blocked due to a serious regression, which is already in
+squeeze version but did only came up now.
 
-thanks
+-- 
+Felix Zielcke
+Proud Debian Maintainer
+
 
 
