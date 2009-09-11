@@ -1,39 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MmBup-0007HQ-5B
-	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2009 15:36:15 -0400
+	id 1MmDNh-0005y8-98
+	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2009 17:10:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MmBuo-0007FH-EN
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 15:36:14 -0400
+	id 1MmDNf-0005wN-Hh
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 17:10:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MmBuj-000714-Fz
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 15:36:13 -0400
-Received: from [199.232.76.173] (port=57962 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MmBuj-00070i-By
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 15:36:09 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:50158)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MmBui-0008Ab-Mm
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 15:36:09 -0400
-Received: from [85.180.45.9] (e180045009.adsl.alicedsl.de [85.180.45.9])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MKv1o-1MmBuh1wFD-000HR4; Fri, 11 Sep 2009 21:36:07 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1MmDNa-0005sx-N7
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 17:10:07 -0400
+Received: from [199.232.76.173] (port=59372 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MmDNa-0005sm-ES
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 17:10:02 -0400
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:51325)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MmDNZ-0006uM-Sd
+	for grub-devel@gnu.org; Fri, 11 Sep 2009 17:10:02 -0400
+Received: from fe-sfbay-10.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n8BL9lA1000829
+	for <grub-devel@gnu.org>; Fri, 11 Sep 2009 14:10:00 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KPT00C00RNFJV00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
+	11 Sep 2009 14:09:47 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KPT0087XS4642C0@fe-sfbay-10.sun.com> for
+	grub-devel@gnu.org; Fri, 11 Sep 2009 14:09:43 -0700 (PDT)
+Date: Fri, 11 Sep 2009 14:07:10 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <20090911131709.GC7959@thorin>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <168a4c780909111215w79f2518cr8f9dbd85436e84e1@mail.gmail.com>
-References: <168a4c780909111215w79f2518cr8f9dbd85436e84e1@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 11 Sep 2009 21:36:04 +0200
-Message-Id: <1252697764.2881.14.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.92 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18hlmPx4VXU+SVkfdj5Dcq0WmzJI5aK/Tyrr6y
-	s36Hhcy5ThvA3i1Fpz44EHY0Vu7NB7memhuR4DKYcFnU/Kog55
-	FI7f8UOyODwiU7mb2ciOQ==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Upgrade bug: Misconfiguration of menu.lst in test stage of .97
- to  GRUB 2 upgrade
+Message-id: <alpine.GSO.2.00.0909111404510.13483@oretfbsg.Jrfg.Fha.PBZ>
+References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
+	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
+	<alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
+	<a5d587fb0909100539n4483c76eh110741add9f39f13@mail.gmail.com>
+	<1252587711.2908.38.camel@fz.local>
+	<alpine.GSO.2.00.0909101417010.13483@oretfbsg.Jrfg.Fha.PBZ>
+	<20090911131709.GC7959@thorin>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: PXEgrub development on grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,76 +61,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Sep 2009 19:36:14 -0000
+X-List-Received-Date: Fri, 11 Sep 2009 21:10:07 -0000
 
-Am Freitag, den 11.09.2009, 14:15 -0500 schrieb Christopher Whaley:
-> Ubuntu 9.04, kernel 2.6.28.15
-> Performing GRUB upgrade with debian installer
-> 
-> Hey Guys,
-> 
-> Pardon me if I'm off on the format of this message  -new to mailing
-> lists.
-> 
-> I performed an upgrade from GRUB v. 97 to GRUB 2 today and was
-> initially stymied by an error the install program made in editing my
-> original menu.lst.
-> 
-> After successfully running:
-> 
-> "sudo apt-get install grub2"
-> 
-> from a terminal and ignoring the prompt to make changes to the "kopt"
-> section (in the installer, the field meant to show my current setting
-> was blank - I assumed that leaving it blank and hitting enter would
-> cause the installer to use current UUID settings),
-> 
-> I rebooted the machine and attempted to boot boot through the
-> chainloader to the GRUB2 image and (after restart) to windows. I also
-> attempted to boot from what appeared to be my old item entries for my
-> current install of ubuntu. All attempts were unsuccessful
-> 
-> I was informed that the partitions or files did not exist.
-> 
-> in the menu item "Chainload into GRUB 2" I entered the editing screen
-> and replaced the UUID with the drive number (hd0.4) on the "root" line
-> and in the "root=" section of the "kernel" line.
-> 
-> That did the trick, allowing me to use the GRUB2 image to successfully
-> enter and boot from the GRUB2 menu.
-> 
-> After booting into linux, I ran "sudo upgrade-from-boot-legacy" and
-> had no trouble booting with the GRUB2 boot loader on subsequent boots.
-> 
-> I'm assuming that the installer added the UUIDs incorrectly into the
-> modified menu.lst - maybe the script failed to add "UUID=" to the
-> string before adding it to the "root" line of the boot items?
-> 
-> This is how that menu item looks in my modified menu.lst file (actual
-> UUID obscured):
-> 
-> title        Chainload into GRUB 2
-> root        XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
-> kernel        /boot/grub/core.img
-> 
-> The UUID in that section of the modified menu.lst file does match the
-> UUID of the partition holding the GRUB .97 files.
-> 
-> Hope that helps you guys work out the kinks before people start
-> migrating from ubuntu 9.04 to 9.10.
-> I think you guys have a great product and am looking forward to
-> exploring the capabilities of this latest version.
-> 
+Hi,
 
-Wrong mailinglist.
-This is (well was) an Ubuntu specific bug.
-This has been fixed in karmic and I think it should be also fixed in
-jaunty.
+Quoting Robert Millan, who wrote the following on Fri, 11 Sep 2009:
+
+> On Thu, Sep 10, 2009 at 02:17:56PM -0700, Seth Goldberg wrote:
+>>
+>>>> It sounds good. Looks like gPXE should work on EFI.
+>>>>
+>>>> I will try to build an image.
+>>>>
+>>>
+>>> Though that doestn't change that pxe.mod is currently only build for
+>>> i386-pc and nothing else
+>>
+>>  Does anyone have any patches that enable PXE on EFI-firmware-based systems?
+>
+> What we need is firmware-independant support.  I can live with the PXE-on-BIOS
+> hack if it's useful, but what we're supposed to have is a driver framework like
+> the one in GRUB Legacy, not a stub for each firmware type.
+>
+> Reliing on firmware is problematic, because it's usually proprietary and buggy,
+> we shouldn't do it if it can be avoided.
 
 
--- 
-Felix Zielcke
-Proud Debian Maintainer
+   I strongly disagree with you in this specific case.  Our experience in 
+Solaris has demonstrated that PXE firmware is surprisingly robust (when the 
+right combination of API calls (i.e. those tested by Windows) are used).  We 
+have been successfully using PXE-based firmware for netbooting for many years 
+now, and we would like to continue to do so.  Maintaining a driver collection 
+for NICs is futile, IMHO.  Using the firmware that's there, and that's 
+reliable should be the goal.  Not all firmware is our enemy :).
 
+  --S
 
 
