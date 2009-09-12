@@ -1,56 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MmGO3-00042V-Ud
-	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2009 20:22:43 -0400
+	id 1MmRxY-0002I2-Od
+	for mharc-grub-devel@gnu.org; Sat, 12 Sep 2009 08:44:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MmGO2-00042O-AI
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 20:22:42 -0400
+	id 1MmRxW-0002Hj-Ad
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:44:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MmGNy-00042B-PA
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 20:22:42 -0400
-Received: from [199.232.76.173] (port=40522 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MmGNy-000428-Ln
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 20:22:38 -0400
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:34956)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MmGNy-0003Qc-3f
-	for grub-devel@gnu.org; Fri, 11 Sep 2009 20:22:38 -0400
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n8C0MZlq000218
-	for <grub-devel@gnu.org>; Fri, 11 Sep 2009 17:22:35 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KPU004000S4BV00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
-	11 Sep 2009 17:22:35 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KPU005UO11N0600@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Fri, 11 Sep 2009 17:22:35 -0700 (PDT)
-Date: Fri, 11 Sep 2009 17:20:01 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <a5d587fb0909111705we57a568u65a06e23f0e6e116@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MmRxR-0002FN-L0
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:44:05 -0400
+Received: from [199.232.76.173] (port=45251 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MmRxR-0002FF-Bz
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:44:01 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:16196)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MmRxQ-0004vB-My
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:44:00 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1MmRxO-0006Cr-W8
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:43:59 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MmRxG-0005Mj-Sv
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:43:51 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MmRxG-0002vf-C7
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:43:50 +0200
+Date: Sat, 12 Sep 2009 14:43:50 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909111710450.13483@oretfbsg.Jrfg.Fha.PBZ>
-References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
-	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
-	<alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<a5d587fb0909100539n4483c76eh110741add9f39f13@mail.gmail.com>
-	<1252587711.2908.38.camel@fz.local>
-	<alpine.GSO.2.00.0909101417010.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<20090911131709.GC7959@thorin>
-	<alpine.GSO.2.00.0909111404510.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<a5d587fb0909111705we57a568u65a06e23f0e6e116@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: PXEgrub development on grub2
+Message-ID: <20090912124350.GA11249@thorin>
+References: <20090902110141.GR13423@riva.ucam.org>
+	<20090903143323.GH6656@thorin>
+	<20090903145243.GZ13423@riva.ucam.org>
+	<20090903150859.GA18316@thorin> <1252705386.2616.3.camel@mj>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1252705386.2616.3.camel@mj>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH] save_env variable_name=value
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,17 +58,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Sep 2009 00:22:42 -0000
+X-List-Received-Date: Sat, 12 Sep 2009 12:44:06 -0000
 
->
-> Real hardware drivers should provide much better functionality than
-> PXE (other firmwares may do better, though).
+On Fri, Sep 11, 2009 at 05:43:06PM -0400, Pavel Roskin wrote:
+> On Thu, 2009-09-03 at 17:08 +0200, Robert Millan wrote:
+> 
+> > Pavel, please comment on this when you can.  It seems to me that doing it
+> > in grub-mkconfig would require less ad-hoc code in loadenv.mod and make it
+> > more efficient.
+> 
+> I don't see how grub-mkconfig could compensate for a missing feature in
+> save_env.  Perhaps I'm missing the context here.
 
-   No argument there.  For Solaris, the PXE firmware has proven reliable enough 
-for us not to investigate other alternatives.  Sure, there are ranges of 
-PXE packet throughput between NICs of the same speed, but a few more 
-seconds of load time are no big deal.  For what we need, PXE is sufficient.
+Instead of issuing:
 
-  --S
+  save_env variable=value
+
+grub-mkconfig can issue:
+
+  set variable=value
+  save_env
+
+which doesn't need additional logic in save_env.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
