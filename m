@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MmS84-0003Ok-K0
-	for mharc-grub-devel@gnu.org; Sat, 12 Sep 2009 08:55:00 -0400
+	id 1MmSBe-0007I0-Uq
+	for mharc-grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MmS83-0003Lg-7G
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:54:59 -0400
+	id 1MmSBd-0007GG-9x
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MmS7y-0003Ds-OP
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:54:58 -0400
-Received: from [199.232.76.173] (port=39728 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MmS7y-0003Dc-LK
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:54:54 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:16763)
+	id 1MmSBY-0007ET-Q8
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:40 -0400
+Received: from [199.232.76.173] (port=52016 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MmSBY-0007EQ-N3
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:36 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:16951)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MmS7y-0008K8-9U
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:54:54 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MmSBY-0000pW-Ca
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:36 -0400
 Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1MmS7x-0006jS-Fj
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:54:53 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1MmSBX-0006tz-QU
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 08:58:36 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MmS7w-0005NG-Le
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:54:52 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MmSBX-0005NU-1s
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:58:35 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MmS7w-0002xQ-3L
-	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:54:52 +0200
-Date: Sat, 12 Sep 2009 14:54:52 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1MmSBW-0002xj-Bl
+	for grub-devel@gnu.org; Sat, 12 Sep 2009 14:58:34 +0200
+Date: Sat, 12 Sep 2009 14:58:34 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090912125452.GB11249@thorin>
-References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
-	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
-	<alpine.GSO.2.00.0909091240010.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<a5d587fb0909100539n4483c76eh110741add9f39f13@mail.gmail.com>
-	<1252587711.2908.38.camel@fz.local>
-	<alpine.GSO.2.00.0909101417010.13483@oretfbsg.Jrfg.Fha.PBZ>
-	<20090911131709.GC7959@thorin>
-	<alpine.GSO.2.00.0909111404510.13483@oretfbsg.Jrfg.Fha.PBZ>
+Message-ID: <20090912125834.GA11377@thorin>
+References: <1244067102.3407.51.camel@fz.local>
+	<d7ead6de0906110909s32ad2c4awdbeff98d9efbf3ca@mail.gmail.com>
+	<1248260661.3517.7.camel@fz.local> <1250617493.3810.15.camel@mj>
+	<d7ead6de0908181053l6118a575va407959826cd7339@mail.gmail.com>
+	<20090819151821.GC7859@thorin> <1250806721.2668.62.camel@mj>
+	<1251015769.3612.3.camel@fz.local>
+	<20090823110321.GM4130@thorin> <1252706059.2616.11.camel@mj>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <alpine.GSO.2.00.0909111404510.13483@oretfbsg.Jrfg.Fha.PBZ>
+In-Reply-To: <1252706059.2616.11.camel@mj>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -49,7 +48,7 @@ User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: About firmware facilities
+Subject: Re: grub-mkconfig fails on every non i386-pc because of gfxterm/vbe
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,33 +61,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Sep 2009 12:54:59 -0000
+X-List-Received-Date: Sat, 12 Sep 2009 12:58:41 -0000
 
-On Fri, Sep 11, 2009 at 02:07:10PM -0700, Seth Goldberg wrote:
->
->   I strongly disagree with you in this specific case.  Our experience in  
-> Solaris has demonstrated that PXE firmware is surprisingly robust (when 
-> the right combination of API calls (i.e. those tested by Windows) are 
-> used).  We have been successfully using PXE-based firmware for netbooting 
-> for many years now, and we would like to continue to do so.  Maintaining 
-> a driver collection for NICs is futile, IMHO.  Using the firmware that's 
-> there, and that's reliable should be the goal.  Not all firmware is our 
-> enemy :).
+On Fri, Sep 11, 2009 at 05:54:19PM -0400, Pavel Roskin wrote:
+> On Sun, 2009-08-23 at 13:03 +0200, Robert Millan wrote:
+> 
+> > Pavel, if you could confirm that you're ok with checking for module
+> > existance, maybe Felix' patch can be made simpler.
+> 
+> Generally, I would prefer not to rely on the existence of modules, as
+> it's a poor substitute for the knowledge whether they are actually
+> functional on the target hardware.
 
-Reliing on proprietary firmware is a compromise.  We don't install the blobs
-ourselves, so we're not responsible for them, but it is still problematic
-because user has less freedom (firmware bugs is just the most notable
-consequence of this).
-
-So our compromise is to use firmware when we have no other choice, or when
-the alternative is not reasonable (e.g. not mature or complete enough).
-
-My goal as maintainer is to encourage development of a usable and complete
-driver framework.  I'm open to discussion about accepting code for using
-hardware support from firmware, but keep in mind it's not our primary goal.
-
-In the specific case of network hardware, I'm more reluctant because it's
-a regression compared to what we had in GRUB Legacy.
+I suppose we could put that knowledge into *.rmk files (i.e. stop building
+gfxterm on platforms that don't have video backends).  But it's a bit
+annoying since it forces us to maintain duplicate declarations for it.
 
 -- 
 Robert Millan
