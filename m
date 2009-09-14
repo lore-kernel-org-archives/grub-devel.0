@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MnISs-0002Mt-7d
-	for mharc-grub-devel@gnu.org; Mon, 14 Sep 2009 16:47:58 -0400
+	id 1MnIUI-00035F-SP
+	for mharc-grub-devel@gnu.org; Mon, 14 Sep 2009 16:49:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MnISq-0002ME-78
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:47:56 -0400
+	id 1MnIUF-00033t-WC
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:49:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MnISo-0002Le-Ja
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:47:55 -0400
-Received: from [199.232.76.173] (port=44042 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MnISo-0002LP-EY
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:47:54 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:6807)
+	id 1MnIUB-00030s-0b
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:49:23 -0400
+Received: from [199.232.76.173] (port=44143 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MnIUA-00030i-LN
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:49:18 -0400
+Received: from mail-bw0-f220.google.com ([209.85.218.220]:56591)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MnISn-0003TT-It
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:47:53 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so968135fge.12
-	for <grub-devel@gnu.org>; Mon, 14 Sep 2009 13:47:52 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MnIU9-0003q4-Ie
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 16:49:18 -0400
+Received: by bwz20 with SMTP id 20so2489970bwz.42
+	for <grub-devel@gnu.org>; Mon, 14 Sep 2009 13:49:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=V0q2GEpn8dAuaoQM2j4GdcCb8vMiE4J6xGy7DcpORA0=;
-	b=aUlgiHDO2C1mvMfBE1xnOl902WAfSNLZgJeF1k5nL6MjCVlLB75VJw+9TF2v3Wd72/
-	Lc69lF/TuqapCFcovVkWF097BgE5al7U+Wk8kT79kEUNMH7mhHVxWyW2b/BmkF7wy5ja
-	dLtj7aEHjGxcJoojPnWaOas/lxKEuPhRYck6c=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=m/21xi+RP+lzxzC1/Ok2AbLq0pjCIMzLArThOg3Npq9kgzDh6m/7r37wV+fCali/ph
-	3w9me27Wk6T7taTKPx+XE8pYbino/oPNoJSdB8niBQFynxkct6u0W7JWG10E3fcDZRc7
-	VhJpwrR3dTVBOx9cB/wUjanYDDgkF1fzJX3CU=
+	bh=3/x0myYP8PXDsuyffFH4VFOknfdWceJ9ROZXoFiJq50=;
+	b=qfLRMZEHKq7nY89mHTn7k38P5o9RN4S2sYAOHH20tvPjRl7FlfaDDFtRoojYSbUX3t
+	Zu/yDLBgPf3obv3iMzYV4aiMWThmUsey8gGCDnFfwFhfapEq5wNNoBZxTQpHT5CVWiMo
+	c8NDcJ9Up4luK6PGhKrmQCE9PvGcjevCsdwG4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ZtO6JPlgJrXptSgtfAAdL7Aqb8qE4E4wV3TswbPGlOG16eIwrYk1mhjsYZT3WjIASt
+	RnrGISDkYBPstUE9dItrRJdk9oyUoL5+EHTSRQGbESXSckxu5HhE7tnh3lEaBSkpbBBy
+	/hSxVjR04Gzi56tlwv+Nk9u6lbspEWL2B0YcQ=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.169.25 with SMTP id r25mr1622762fge.17.1252961272652; Mon, 
-	14 Sep 2009 13:47:52 -0700 (PDT)
+Received: by 10.204.152.214 with SMTP id h22mr5577681bkw.197.1252961348922; 
+	Mon, 14 Sep 2009 13:49:08 -0700 (PDT)
 In-Reply-To: <b1ebdcad0909141312m1ed21f9agabf982660c6ede66@mail.gmail.com>
 References: <1252505468.2998.16.camel@fz.local>
 	<alpine.GSO.2.00.0909101417010.13483@oretfbsg.Jrfg.Fha.PBZ>
@@ -46,12 +44,11 @@ References: <1252505468.2998.16.camel@fz.local>
 	<b1ebdcad0909141157p5d4fb743o14b807f56b35b3d8@mail.gmail.com>
 	<1252955497.4336.5.camel@mj>
 	<b1ebdcad0909141312m1ed21f9agabf982660c6ede66@mail.gmail.com>
-Date: Mon, 14 Sep 2009 22:47:52 +0200
-X-Google-Sender-Auth: 6762a7ab44b4fdb7
-Message-ID: <a5d587fb0909141347p307f78e9kaee494b3c2fb4e2b@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Date: Mon, 14 Sep 2009 22:49:08 +0200
+Message-ID: <d7ead6de0909141349n68801d92v4c2bd319b0cde7ba@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: About firmware facilities
@@ -67,9 +64,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Sep 2009 20:47:56 -0000
+X-List-Received-Date: Mon, 14 Sep 2009 20:49:24 -0000
 
-2009/9/14 Brendan Trotter <btrotter@gmail.com>:
+On Mon, Sep 14, 2009 at 10:12 PM, Brendan Trotter <btrotter@gmail.com> wrot=
+e:
 > Hi,
 >
 > On Tue, Sep 15, 2009 at 4:41 AM, Pavel Roskin <proski@gnu.org> wrote:
@@ -81,8 +79,8 @@ X-List-Received-Date: Mon, 14 Sep 2009 20:47:56 -0000
 your
 >>> > customized GRUB to a different direction :-)
 >>> >
->>> > Anyhow, my priority for GRUB is strong driver-based support. =C2=A0We=
- could recruit
+>>> > Anyhow, my priority for GRUB is strong driver-based support. =A0We co=
+uld recruit
 >>> > someone to develop the framework in next year's GSoC (unless somebody=
  steps
 >>> > in, of course).
@@ -92,40 +90,78 @@ your
 >>> If proprietory ethernet ROMs aren't good enough, then what about
 >>> proprietory SCSI ROMs, and proprietory firmware/BIOS?
 >>
->> We are already doing it. =C2=A0There is functional ATA support, USB supp=
-ort
+>> We are already doing it. =A0There is functional ATA support, USB support
 >> is under development.
 >
 > But, are you doing it for valid technical reasons?
 >
+Yes. I have a borked firmware right on this laptop.
+>> GRUB can serve as BIOS together with Coreboot.
+>
+> I know. It'll break my code.
+>
+> The multi-boot specification says "However, other machine state should
+> be left by the boot loader in normal working order, i.e. as
+> initialized by the bios (or DOS, if that's what the boot loader runs
+> from)."; although I seem to remember it saying words to the effect of
+> "the firmware should be left in a usable state".
+>
+Firmware if present is left in usable state. However it may simply not
+be present.
+> Due to limitations in the original multi-boot specification my code
+> switches back to real mode and uses the BIOS to do memory detection,
+> do video mode detection, switch video modes and gather other
+> information.
 
-Many BIOSes are undeniably broken without any upgrade path provided by
-the original hardware manufacturer.
+Have you actually read the multiboot specification? Booter passes info
+about memory and video mode in mbi (video for multiboot isn't
+implemented yet). If you need firmware for basic bootup you're clearly
+doing something wrong and are firmware-dependent. Of course it's your
+freedom to make suboptimal software.
+> If GRUB is running on coreboot or UEFI I can't do this
+> (and can't work around the limitations any other way). Unless the
+> multi-boot specification is changed significantly (such that a
+> multi-boot compliant code needs no work-arounds, or at least so that
+> multi-boot compliant code can determine what sort of firmware there
+> was and use the firmware) then GRUB as a whole becomes useless to me.
+Just say in clean text what changes you need so we can discuss it.
+Don't expect us to understand the statement "your standard is borked,
+change it".
+>
+> The current draft (http://grub.enbug.org/MultibootDraft) is a small
+> step in the right direction; but it has changed much in 3 years.
+>
+It mainly introduces multi-CPU and another MBI format compared to multiboot=
+1
+>>> Why are you worrying about such silly things when the multi-boot
+>>> specification (which actually is relevant) is still severely borked?
+>>
+>> Patches are welcome.
+>
+> I'm not sure it's possible to write patches for a multi-boot compliant
+> boot loader without a specification that defines "multi-boot
+> compliant".
+>
+Read it here: http://www.gnu.org/software/grub/manual/multiboot/multiboot.h=
+tml
+>
+> Cheers,
+>
+> Brendan
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-On the hand, many more BIOSes are usable.
 
-If you think of the BIOS as a part of the hardware then the question
-is if there is value in supporting broken hardware. There are also
-numerous bugs in the silicon of many (probably most) PCs which are
-worked around in drivers or by not using a particular hardware
-feature.
 
-It may be more practical to throw away a piece of deficient or
-sub-spec hardware if it is easily replaced but many people are in a
-situation when they have dozens of systems with a particular defect.
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
-Using native ATA drivers in a boot loader might be good way around
-problems with BIOS drive size limitations and the like or it may just
-bring different problems. We will know only when grub2 is widely
-deployed on a wide variety of systems.
-
-However, it is necessary to keep in mind that the firmware might be
-able to initialize and use obscure devices for which grub does not
-have drivers and on which more traditional boot loaders would work. Be
-it disks, networking devices or anything else.
-
-Thanks
-
-Michal
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
