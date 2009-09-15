@@ -1,39 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MnLPt-0005b8-U7
-	for mharc-grub-devel@gnu.org; Mon, 14 Sep 2009 19:57:05 -0400
+	id 1MnLul-0007eH-3b
+	for mharc-grub-devel@gnu.org; Mon, 14 Sep 2009 20:28:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MnLPs-0005b2-DT
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 19:57:04 -0400
+	id 1MnLuj-0007dn-KT
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 20:28:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MnLPn-0005an-Ux
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 19:57:03 -0400
-Received: from [199.232.76.173] (port=41858 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MnLPn-0005ak-QV
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 19:56:59 -0400
-Received: from mail-yw0-f190.google.com ([209.85.211.190]:62012)
+	id 1MnLue-0007cB-8W
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 20:28:56 -0400
+Received: from [199.232.76.173] (port=41271 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MnLue-0007c8-29
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 20:28:52 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:37630)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <btrotter@gmail.com>) id 1MnLPn-0006Mm-6q
-	for grub-devel@gnu.org; Mon, 14 Sep 2009 19:56:59 -0400
-Received: by ywh28 with SMTP id 28so5301449ywh.15
-	for <grub-devel@gnu.org>; Mon, 14 Sep 2009 16:56:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=jsGyAZSmM7ixNH7hz5WCYWXSMFJfx/zyuqlERCJUEBY=;
-	b=GfGlhBg8+JFl2Kb6Ivl4bJ3FX9WdebL31dvG7bK09QIIGsqj5ZkbzK5yhSIDHofqQA
-	+4lfbRVuoYiuOO7ZY9uw1II9CqBJ6KNU1CZ8JTMroYF9qh+cvhF/l7H0GGsgngMs7W+T
-	9Gc4GxpSdgtEUXli/9bjzV9LYCVRFFiRH2rKk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=exGGRrFkwHd/x2kkUrAVhNBO7JwwqvfkO42VhLBDybJPJCL9p0nT6ZF1UK+imMRwR7
-	0OGF/rH7YPBJtbwfHcMdVuwvZgC3pR4c24Dkr4czF50D4rPyHIyYCwSPlSC5nNGvSBOz
-	4hZge1/m54PIHuijMFUha8xrf3bla60IHDdfk=
-MIME-Version: 1.0
-Received: by 10.151.87.1 with SMTP id p1mr11163240ybl.116.1252972616042; Mon, 
-	14 Sep 2009 16:56:56 -0700 (PDT)
-In-Reply-To: <20090914234355.GS13423@riva.ucam.org>
-References: <20090911131709.GC7959@thorin> <20090912125452.GB11249@thorin>
+	(envelope-from <cjwatson@ubuntu.com>) id 1MnLud-0008NB-Ce
+	for grub-devel@gnu.org; Mon, 14 Sep 2009 20:28:51 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MnLua-0004Gk-Ps
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 00:28:50 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MnLuR-0007lW-00; Tue, 15 Sep 2009 01:28:39 +0100
+Date: Tue, 15 Sep 2009 01:28:38 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090915002838.GT13423@riva.ucam.org>
+References: <20090912125452.GB11249@thorin>
 	<alpine.GSO.2.00.0909131353150.13483@oretfbsg.Jrfg.Fha.PBZ>
 	<20090914153226.GA25403@thorin>
 	<b1ebdcad0909141157p5d4fb743o14b807f56b35b3d8@mail.gmail.com>
@@ -42,12 +34,14 @@ References: <20090911131709.GC7959@thorin> <20090912125452.GB11249@thorin>
 	<d7ead6de0909141349n68801d92v4c2bd319b0cde7ba@mail.gmail.com>
 	<b1ebdcad0909141623n5a41d770t84b6b550b37b4bb9@mail.gmail.com>
 	<20090914234355.GS13423@riva.ucam.org>
-Date: Tue, 15 Sep 2009 09:26:55 +0930
-Message-ID: <b1ebdcad0909141656n644355desb08991ebb117d6db@mail.gmail.com>
-From: Brendan Trotter <btrotter@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<b1ebdcad0909141656n644355desb08991ebb117d6db@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b1ebdcad0909141656n644355desb08991ebb117d6db@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: About firmware facilities
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,45 +55,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Sep 2009 23:57:05 -0000
+X-List-Received-Date: Tue, 15 Sep 2009 00:28:57 -0000
 
-Hi,
+On Tue, Sep 15, 2009 at 09:26:55AM +0930, Brendan Trotter wrote:
+> An OS could choose to use the information provided by GRUB, or choose
+> to ignore the information provided by GRUB.
 
-On Tue, Sep 15, 2009 at 9:13 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
-> I don't have relevant experience regarding multiboot in general, but ...
->
-> On Tue, Sep 15, 2009 at 08:53:12AM +0930, Brendan Trotter wrote:
->> The same would apply to internationalization - GRUB should tell the OS
->> which language/locale it used, so that the OS can automatically use
->> the same language as a default (especially for OS installation CDs).
->
-> Speaking as an OS installer developer, I'd actively prefer GRUB not to
-> try to do this via specialised methods like multiboot. I don't want to
-> have to maintain language lists and what-have-you in yet another place,
-> cope with all the usual slight variations (e.g. things like pt_BR, or
-> God-help-us something like the hopelessly inadequate language list in
-> the USB keyboard specification), and cope with the fact that there are
-> still more boot loaders out there than just GRUB and so some other
-> mechanism needs to be maintained anyway.
+Sure, but the less code that needs to go in the boot loader the better.
 
-An OS could choose to use the information provided by GRUB, or choose
-to ignore the information provided by GRUB.
+> Assuming GRUB implements something that isn't hopelessly inadequate,
+> I'd prefer to attempt to use the information provided by GRUB (and
+> then have a fall-back). However, I may be a little unusual, in that
+> I'm willing to do a lot of extra work to avoid a little unnecessary
+> end-user configuration.
 
-Assuming GRUB implements something that isn't hopelessly inadequate,
-I'd prefer to attempt to use the information provided by GRUB (and
-then have a fall-back). However, I may be a little unusual, in that
-I'm willing to do a lot of extra work to avoid a little unnecessary
-end-user configuration.
+Don't get me wrong, I wasn't suggesting end-user configuration - I'd
+rather have it in grub-mkconfig than in the core, that's all.
 
-With this in mind, as an OS installer developer, what form of language
-identifier would you consider the 'least hopelessly inadequate"? What
-if GRUB used the exact same language identifiers that (for e.g.)
-Ubuntu already uses?
+> With this in mind, as an OS installer developer, what form of language
+> identifier would you consider the 'least hopelessly inadequate"? What
+> if GRUB used the exact same language identifiers that (for e.g.)
+> Ubuntu already uses?
 
+You mean glibc locale identifiers with any territory and character set
+information stripped off, and the variant stripped off unless it's
+Portuguese or Chinese since those are the only currently significant
+cases where language variants have significant enough differences to be
+worth considering as essentially separate languages?
 
+Oh, and locale configuration tends to go together with keyboard
+configuration to some extent (at least for the purpose of setting
+defaults); since text entry is possible in GRUB it makes some sense to
+be able to configure the keymap, and you want to be able to pass that on
+to the operating system as well. Language-to-keymap mapping is a
+non-trivial problem often involving dispute resolution among local users
+to figure out the most appropriate default, and, for us, the keymaps
+themselves are maintained as part of the xkeyboard-config project and
+change quite frequently.
+
+Beyond the provision of some generic core facilities such as setting a
+keymap, this honestly doesn't seem suitable for the boot loader core,
+and nor does it seem likely to be particularly portable among anything
+other than quite closely related operating systems. Of course it does
+pretty much exactly what we need, but it's far too ad-hoc to live
+outside a scripting language, IMO.
+
+If GRUB made up its own set of identifiers, then somebody would have to
+maintain the list, and my expectation would be that churn would be
+substantial and frequent. If it used some kind of generic superset, I'd
+expect that we'd end up ignoring it and doing our own thing anyway.
+
+I've just seen this done wrongly far too many times.
 
 Cheers,
 
-Brendan
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
