@@ -1,57 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MnPIJ-0007IZ-Ov
-	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2009 00:05:31 -0400
+	id 1MnQSv-0006oH-MF
+	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2009 01:20:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MnPII-0007Ht-AT
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 00:05:30 -0400
+	id 1MnQSu-0006oB-3M
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 01:20:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MnPIC-0007HP-TZ
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 00:05:29 -0400
-Received: from [199.232.76.173] (port=48095 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MnPIC-0007HM-PE
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 00:05:24 -0400
-Received: from mail-px0-f171.google.com ([209.85.216.171]:45632)
+	id 1MnQSp-0006nn-23
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 01:20:31 -0400
+Received: from [199.232.76.173] (port=40853 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MnQSo-0006nk-KS
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 01:20:26 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:49104)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MnPIC-0002YQ-5Q
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 00:05:24 -0400
-Received: by pxi1 with SMTP id 1so3013644pxi.1
-	for <grub-devel@gnu.org>; Mon, 14 Sep 2009 21:05:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Hxf9vONmvHJfgAnbtyi+0VFChRGkML4uwuWZ0TQPTIk=;
-	b=KP4MrzpppCw9QQenB+fk497aKlWERxtjBQPqOp4wIHHAPitySDAuk+6c2ECsHRchXs
-	bCMpuOa1hgdVyzbxVk2kjt3y4oKWOw787aioKnAT29doxJqpx7AbWIPYWSrmVvgVxxE7
-	emgys0o6xMR1ULG8TWDEx3WstlQ3KxMHRlRVw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=BNnw8kGsAVFZvn8HZ1pV0xyXaV5l8980UGkJLxQplbu3V51FAq/iua9dsFzL1mCaN2
-	9PE9uCaBGR5GYcOhWWfK35G7b4yzuCbDWPhqY8tDpV9Dopedt9bxRR412+6ObA59HYeV
-	MfMqMsbiikSMIEv66vXBoTohMwfwLc23ZTcD4=
+	(envelope-from <cjwatson@ubuntu.com>) id 1MnQSo-0004Cj-66
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 01:20:26 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MnQSk-0002DM-FD
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 05:20:25 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MnQSb-0008Jz-00; Tue, 15 Sep 2009 06:20:13 +0100
+Date: Tue, 15 Sep 2009 06:20:13 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20090915052012.GU13423@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.140.174.8 with SMTP id w8mr956704rve.133.1252987523083; Mon, 
-	14 Sep 2009 21:05:23 -0700 (PDT)
-In-Reply-To: <a5d587fb0909141114w347a9c66s7f4bca795755ff79@mail.gmail.com>
-References: <ca0f59980909070310x697701d0y5e3de7d5dd8783c8@mail.gmail.com>
-	<ca0f59980909092314p32a2fc77ifd1949a9768db931@mail.gmail.com>
-	<a5d587fb0909100026r4d7d3071l7ab276ec61448788@mail.gmail.com>
-	<ca0f59980909100141u2cedcf09m5e12b53d0c6932be@mail.gmail.com>
-	<a5d587fb0909100449t56f12188mabe9f911ca08da8a@mail.gmail.com>
-	<a5d587fb0909130426j5e8b9d1bh64112f9a307fdde1@mail.gmail.com>
-	<ca0f59980909132116h54f50a68m8260debbddf19f5f@mail.gmail.com>
-	<a5d587fb0909140256q504138dby72ce4ba4e4621dda@mail.gmail.com>
-	<ca0f59980909140703m6381a4d5md4c021b8196189c@mail.gmail.com>
-	<a5d587fb0909141114w347a9c66s7f4bca795755ff79@mail.gmail.com>
-Date: Tue, 15 Sep 2009 12:05:23 +0800
-Message-ID: <ca0f59980909142105ifef54b1tb0e2c0e549806ba6@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (second draft)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Build info documentation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,211 +44,187 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Sep 2009 04:05:30 -0000
+X-List-Received-Date: Tue, 15 Sep 2009 05:20:32 -0000
 
-On Tue, Sep 15, 2009 at 2:14 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
-e:
-> 2009/9/14 Bean <bean123ch@gmail.com>:
->> On Mon, Sep 14, 2009 at 5:56 PM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->>> 2009/9/14 Bean <bean123ch@gmail.com>:
->
->>>>
->>>> About edit boxes, I'd prefer to use a command like popup to open a new
->>>> window, perhaps something like:
->>>>
->>>> popup "+ term { class=3Dgfxterm }"
->>>>
->>>> Then we can bind it to specific keys using onkey event:
->>>>
->>>> +onkey
->>>> {
->>>> =A0key =3D "e"
->>>> =A0command =3D "popup \"+ edit { class=3Dedit_box text=3D\\\"$CURITEM\=
-\\" }\""
->>>> }
->>>
->>> I thought that the editbox should be able to actually edit something
->>> but currently it is not so, it loads a list of commands from the item
->>> and either the list is executed (possibly after modifications) or it
->>> is thrown away so this would probably work.
->>>
->>> But it is still somewhat problematic because this does not tie the
->>> edit the the particular label which is going to be edited.
->>>
->>> If the label was special in some way (ie linux kernel versus other
->>> kernel) and it was somehow reflected in its properties (which is easy
->>> because linux kernels are done with 10_linux in grub.d while others
->>> are done elsewhere) or it was the single user variant this information
->>> is lost now. What I have in mind here is that people might want the
->>> edit dialog for a red menu item to have red border or something like
->>> that.
->>>
->>> This also makes password protection somewhat hard to hook in. If
->>> editing the item is password protected and this key is bound globally
->>> then this seems to bypass the password unless special measures are
->>> taken.
->>>
->>> Also there is not only "edit action" but also "execute action" key
->>> binding that applies to labels with an action. This should be also
->>> globally(?) customizable,but possibly password protected.
->>>
->>> It's not like the "onkey" handler cannot check the password protection
->>> properties but it's more natural (and probably easier to understand in
->>> the code) if this is handled in the component itself.
->>>
->>
->> Hi,
->>
->> Right, the previous example doesn't cover the data binding between
->> edit box and popup window, perhaps we can write something like this:
->> (text is the attribute name).
->>
->> popup " + edit { src=3Dtext }"
->>
->> We could have multiple edit box, for example, one to edit label,
->> another to edit content.
->>
->> As for password protection, we could just use a attribute, for example:
->>
->> + onkey
->> {
->> =A0key =3D "F1"
->> =A0password =3D "true"
->> =A0command =3D "..."
->> }
->>
->> We could also put the password attribute in css. With this, we can
->> fine tune which command needs protection.
->>
->>>>
->>>> + onkey
->>>> {
->>>> =A0key =3D "c"
->>>> =A0command =3D "popup \"+ term { class=3Dterm_box }\""
->>>> }
->>>
->>> This is fine, it opens a terminal which is just a new toplevel window.
->>> I would prefer the keyword was "show" instead of "popup" because it
->>> should hide the current window and show the one specified instead.
->>> Popup typically refers to a small additional window in windowing
->>> systems (and we don't really need a windowing system, only
->>> single-window system should be fine).
->>>
->>> The other thing with onkey is that if you want to make the key known
->>> you have to replicate the information somewhere in a label.
->>> It might be better to have an element that reacts to a hotkey and also
->>> displays it.
->>>
->>> ie
->>>
->>> + label {
->>> =A0text =3D Help
->>> =A0hotkey =3D F1,h
->>> =A0action {
->>> =A0show {
->>>
->>> <message box with text generated in grub.d scripts>
->>> }}}
->>>
->>> or if this is easier
->>>
->>> + hotkey {
->>> =A0key =3D F1,h
->>> =A0+ label {
->>> =A0text =3D Help
->>> ....
->>>
->>> # problematic keys
->>> key =3D space,comma
->>
->> Each label can have associated hotkey, but onkey is different, it's
->> the event dispatcher, for example:
->>
->> + menu
->> {
->> =A0+ onkey
->> =A0{
->> =A0 =A0key =3D "c"
->> =A0 =A0password =3D "true"
->> =A0 =A0command =3D ""
->> =A0}
->
-> This is a severe regression from grub legacy which allows protecting
-> each item with a specific password or have some items protected but
-> not others. It also does not allow implementing the more advanced
-> password protection that has each item accessible and editable by
-> specific set of users (who then have their passwords).
+I'm not quite sure I've got everything right here, so please review.
 
-Hi,
+It seemed much simpler to add everything to Makefile.in than to go
+through conf/*.rmk for this, as there's no platform-specific work to be
+done here.
 
-If we set password=3Dtrue in onkey, password is checked every time we
-pressed 'c'. If we only wants to protect some item, just remove
-password attribute from onkey and set it in the specific label, just
-like the "1. Boot Windows" item. This is quite flexible, we can
-protect onkey event and/or individual item. The password attribute is
-just an example, a more advanced scheme may use attributes like
-allow_users for fine tune control.
+2009-09-15  Colin Watson  <cjwatson@ubuntu.com>
 
->
->> =A0+ onkey
->> =A0{
->> =A0 =A0key =3D "e"
->> =A0 =A0password =3D "true"
->> =A0 =A0command =3D ""
->> =A0}
->> =A0+ label
->> =A0{
->> =A0 =A0text =3D "help"
->> =A0 =A0hotkey =3D "F1"
->> =A0}
->> =A0+ label
->> =A0{
->> =A0 =A0text =3D "1. Boot Windows"
->> =A0 =A0password =3D "true"
->> =A0 =A0hotkey =3D "1"
->> =A0}
->> }
->>
->> Pressing F1 or 1 select the item, while pressing c or e laugh specific
->> command, regardless of which item is currently selected.
->
-> The hotkey should directly activate the item, no need for the middle
-> step. Normally if you press F1 to get help you do not press Enter
-> after pressing F1 to actually get help.
+	Build info documentation.  Some code borrowed from Automake.
 
-Yep, of course.
+	* configure.ac: Check for makeinfo.
+	* Makefile.in (MAKEINFO, INFOS, info_INFOS): New variables.
+	(MAINTAINER_CLEANFILES): Add $(INFOS), docs/stamp-vti, and
+	docs/version.texi.
+	(MOSTLYCLEANFILES): Add vti.tmp.
+	(docs/version.texi, docs/stamp-vti): Update automatically.
+	(docs/grub.info): Build info documentation.  Use --force and ignore
+	errors for now.
+	(all-local): Add $(INFOS).
+	(install-local): Install info files.
+	(uninstall): Uninstall info files.
+	* docs/version.texi: Remove from revision control.  This file is
+	automatically generated on build now.
+	* gendistlist.sh: Add `*.info'.
 
->
-> Menu accelerators that move to a specific item in the menu are
-> somewhat useful in menus with various items but the typical grub boot
-> menu will have a list of kernels which are almost the same so there is
-> no logical choice of accelerator.
->
-> You could perhaps get "L" accelerator for Linux and "W" for windows
-> but then windows typically do not have multiple kernels so you could
-> just install a "W" hotkey which boots windows directly and have the
-> first Linux kernel as the default.
->
-> If you have Gentoo and Debian Linux and you boot both of them often
-> then this might be handy. On the other hand, you can also use submenus
-> or two menus side by side, one for each distribution.
+Index: configure.ac
+===================================================================
+--- configure.ac	(revision 2596)
++++ configure.ac	(working copy)
+@@ -147,6 +147,7 @@ AC_PROG_MAKE_SET
+ 
+ # These are not a "must".
+ AC_PATH_PROG(RUBY, ruby)
++AC_PATH_PROG(MAKEINFO, makeinfo)
+ 
+ #
+ # Checks for host programs.
+Index: Makefile.in
+===================================================================
+--- Makefile.in	(revision 2596)
++++ Makefile.in	(working copy)
+@@ -86,6 +86,10 @@ OBJCOPY = @OBJCOPY@
+ STRIP = @STRIP@
+ NM = @NM@
+ RUBY = @RUBY@
++MAKEINFO = @MAKEINFO@
++ifeq (, $(MAKEINFO))
++MAKEINFO = true
++endif
+ HELP2MAN = @HELP2MAN@
+ ifeq (, $(HELP2MAN))
+ HELP2MAN = true
+@@ -122,6 +126,7 @@ PKGDATA = $(pkgdata_DATA)
+ PROGRAMS = $(bin_UTILITIES) $(sbin_UTILITIES)
+ SCRIPTS = $(bin_SCRIPTS) $(sbin_SCRIPTS) $(grub-mkconfig_SCRIPTS) \
+ 	$(lib_SCRIPTS)
++INFOS = $(info_INFOS)
+ 
+ CLEANFILES =
+ MOSTLYCLEANFILES =
+@@ -129,7 +134,7 @@ DISTCLEANFILES = config.status config.cache config
+ 	Makefile stamp-h include/grub/cpu include/grub/machine \
+ 	gensymlist.sh genkernsyms.sh build_env.mk
+ MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix $(srcdir)/,$(MKFILES)) \
+-	$(srcdir)/DISTLIST $(srcdir)/config.h.in $(srcdir)/stamp-h.in
++	$(srcdir)/DISTLIST $(srcdir)/config.h.in $(srcdir)/stamp-h.in $(INFOS)
+ 
+ # The default target.
+ all: all-local
+@@ -168,6 +173,27 @@ handler.lst: $(HANDLERFILES)
+ parttool.lst: $(PARTTOOLFILES)
+ 	cat $^ /dev/null | sort | uniq > $@
+ 
++info_INFOS += docs/grub.info
++
++MOSTLYCLEANFILES += vti.tmp
++MAINTAINER_CLEANFILES += docs/stamp-vti docs/version.texi
++docs/version.texi: docs/stamp-vti
++docs/stamp-vti: docs/grub.texi
++	(set `$(SHELL) $(srcdir)/docs/mdate-sh $<`; \
++	echo "@set UPDATED $$1 $$2 $$3"; \
++	echo "@set UPDATED-MONTH $$2 $$3"; \
++	echo "@set EDITION $(PACKAGE_VERSION)"; \
++	echo "@set VERSION $(PACKAGE_VERSION)") > vti.tmp
++	@cmp -s vti.tmp $(srcdir)/docs/version.texi \
++	  || (echo "Updating $(srcdir)/docs/version.texi"; \
++	      cp vti.tmp $(srcdir)/docs/version.texi)
++	-@rm -f vti.tmp
++	@cp $(srcdir)/docs/version.texi $@
++
++# Use --force until such time as the documentation is cleaned up.
++docs/grub.info: docs/grub.texi docs/version.texi docs/fdl.texi
++	$(MAKEINFO) --no-split --force $< -o $@ || :
++
+ ifeq (, $(UNIFONT_BDF))
+ else
+ 
+@@ -207,7 +233,7 @@ pkglib_BUILDDIR += config.h grub_script.tab.h
+ include_DATA += $(shell find $(srcdir)/include -name \*.h | sed -e "s,^$(srcdir)/,,g") \
+ 	include/grub/cpu include/grub/machine
+ 
+-all-local: $(PROGRAMS) $(PKGLIB) $(PKGDATA) $(SCRIPTS) $(MKFILES)
++all-local: $(PROGRAMS) $(PKGLIB) $(PKGDATA) $(SCRIPTS) $(INFOS) $(MKFILES)
+ 
+ install: install-local
+ 
+@@ -285,6 +311,17 @@ install-local: all
+ 	  dest="`echo $$file | sed 's,.*/,,'`"; \
+ 	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(libdir)/grub/$$dest; \
+ 	done
++	$(SHELL) $(mkinstalldirs) $(DESTDIR)$(infodir)
++	@list='$(info_INFOS)'; \
++	for file in $$list; do \
++	  if test -f "$$file"; then dir=; else dir="$(srcdir)/"; fi; \
++	  dest="`echo $$file | sed 's,.*/,,'`"; \
++	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(infodir); \
++	  if (install-info --version && \
++	       install-info --version 2>&1 | sed 1q | grep -i -v debian) >/dev/null 2>&1; then \
++	    install-info --info-dir="$(DESTDIR)$(infodir)" "$(DESTDIR)$(infodir)/$$dest" || :; \
++	  fi; \
++	done
+ 
+ install-strip:
+ 	$(MAKE) INSTALL_PROGRAM="$(INSTALL_STRIP_PROGRAM)" install
+@@ -325,6 +362,19 @@ uninstall:
+ 	  echo rm -f $(DESTDIR)$(libdir)/$$dest; \
+ 	  rm -f $(DESTDIR)$(libdir)/grub/$$dest; \
+ 	done
++	@list='$(info_INFOS)'; \
++	for file in $$list; do \
++	  dest="`echo $$file | sed 's,.*/,,'`"; \
++	  if (install-info --version && \
++	       install-info --version 2>&1 | sed 1q | grep -i -v debian) >/dev/null 2>&1; then \
++	    if install-info --info-dir="$(DESTDIR)$(infodir)" --remove "$(DESTDIR)$(infodir)/$$dest"; then \
++	      :; \
++	    else \
++	      test ! -f "$(DESTDIR)$(infodir)/$$dest" || exit 1; \
++	    fi; \
++	  fi; \
++	  rm -f $(DESTDIR)$(infodir)/$$dest; \
++	done
+ 
+ clean: $(CLEAN_IMAGE_TARGETS) $(CLEAN_MODULE_TARGETS) $(CLEAN_UTILITY_TARGETS)
+ 	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
 
-This can be implemented using onkey event handler, perhaps something like t=
-his:
+Property changes on: docs
+___________________________________________________________________
+Added: svn:ignore
+   + *.info
+stamp-vti
+version.texi
 
-+ onkey
-{
-  key =3D "W"
-  command =3D "boot_class windows"
-}
 
-command boot_class search items with specific class and boot them.
+Index: docs/version.texi
+===================================================================
+--- docs/version.texi	(revision 2596)
++++ docs/version.texi	(working copy)
+@@ -1,4 +0,0 @@
+-@set UPDATED 7 Ago 2009
+-@set UPDATED-MONTH Ago 2009
+-@set EDITION 1.97~beta3
+-@set VERSION 1.97~beta3
+Index: gendistlist.sh
+===================================================================
+--- gendistlist.sh	(revision 2596)
++++ gendistlist.sh	(working copy)
+@@ -38,7 +38,8 @@ for dir in $DISTDIRS; do
+   for d in `find $dir -type d | sed '/\/\.svn$/d;\/\.svn\//d' | sort`; do
+     find $d -maxdepth 1 -name '*.[chSy]' -o -name '*.mk' -o -name '*.rmk' \
+       -o -name '*.rb' -o -name '*.in' -o -name '*.tex' -o -name '*.texi' \
+-      -o -name 'grub.cfg' -o -name 'README' -o -name '*.sc' -o -name 'mdate-sh' \
+-      -o -name '*.sh' -o -name 'grub-dumpdevtree' -o -name '*.lua' | sort
++      -o -name '*.info' -o -name 'grub.cfg' -o -name 'README' \
++      -o -name '*.sc' -o -name 'mdate-sh' -o -name '*.sh' \
++      -o -name 'grub-dumpdevtree' -o -name '*.lua' | sort
+   done
+ done
 
---=20
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
