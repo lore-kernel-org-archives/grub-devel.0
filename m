@@ -1,60 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MnT8k-00065f-1k
-	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2009 04:11:54 -0400
+	id 1MnTsm-00029W-6e
+	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2009 04:59:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MnT8g-00064X-7Y
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:11:50 -0400
+	id 1MnTsk-00029B-1p
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:59:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MnT8e-000643-M6
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:11:49 -0400
-Received: from [199.232.76.173] (port=33701 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MnT8e-00063u-ID
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:11:48 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:61321)
+	id 1MnTsf-00028e-N0
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:59:25 -0400
+Received: from [199.232.76.173] (port=51733 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MnTsf-00028b-Ic
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:59:21 -0400
+Received: from mail-fx0-f226.google.com ([209.85.220.226]:41825)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MnT8e-0002wI-4C
-	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:11:48 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so676882fga.12
-	for <grub-devel@gnu.org>; Tue, 15 Sep 2009 01:11:47 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MnTse-0001UY-RX
+	for grub-devel@gnu.org; Tue, 15 Sep 2009 04:59:21 -0400
+Received: by fxm26 with SMTP id 26so2776178fxm.42
+	for <grub-devel@gnu.org>; Tue, 15 Sep 2009 01:59:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=cumglrW4DxCTrgnTeSym0m2cSqQFk0rB8iLVIGd/TSY=;
-	b=pFtv+eNc8kmQ96n4BF5YikO8EaIeTZB3FB6DaKZ71AerxgR0AgNHnC5b4lbbd8SGEA
-	9VW8Duzd3eVYfsP4e79H8PB53OeTEBcgDnXctKpv7+fpx28uJCmAO5VWF5WyA2E//3EE
-	LpnIwogwajrDVzOE9gvICqzDhpodCUlScrzsY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=TFldDOMCclGtcR9lvaxnik1rA3dk+dapssDlVrUwljKyRJjtVdeZOWl8hURejDx1CF
-	DPqDnlvx/8f/RbpBCJcZgYEQBZDdjGHBl6L8bErdCT27vlWfvri7eBQ3QVt0eAEKVFS3
-	zwxxbLEIdAz9oZXCfDbpTAVtYmwtswdt9aGpc=
+	bh=lWP/4LkTEsauwtNldENGkvjRUyNKLB4twgQqK0Bdrs8=;
+	b=p6Y6Huu0FEnKXWSmtXfnxpIAcQlncgZnHIqkRbyRwvWIER8dLGrSqUnrn1DYOXtrj6
+	VDVx+pv7TtgJLLdgxwKfPz5VLw1R0tEN/r98OnKfS2qMwAEzvsWsx6tJpuTnnQ3xATpe
+	NhxlMrU2NXClHTUEuv4NP4IfAOwpRQj8pNzWo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=m831bCW/VSbX/nTKcdSGGnjd3Vzvk8KrHqh6+TcfI29z8sHGuS4eiFz/PcWZMamK1K
+	pKzHAy20Xazb9ZIIEnFkGcAGXUZOSKQ/V6RP/IHF5qMhj4Y9QtUEkr0nj6mboK2OEMqJ
+	NmgeezNxpfW2qUwGNO9Xi6/Xp637v8GkiT7Bk=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.227.1 with SMTP id z1mr5898623fgg.56.1253002306994; Tue, 15 
-	Sep 2009 01:11:46 -0700 (PDT)
-In-Reply-To: <ca0f59980909142105ifef54b1tb0e2c0e549806ba6@mail.gmail.com>
-References: <ca0f59980909070310x697701d0y5e3de7d5dd8783c8@mail.gmail.com>
-	<a5d587fb0909100026r4d7d3071l7ab276ec61448788@mail.gmail.com>
-	<ca0f59980909100141u2cedcf09m5e12b53d0c6932be@mail.gmail.com>
-	<a5d587fb0909100449t56f12188mabe9f911ca08da8a@mail.gmail.com>
-	<a5d587fb0909130426j5e8b9d1bh64112f9a307fdde1@mail.gmail.com>
-	<ca0f59980909132116h54f50a68m8260debbddf19f5f@mail.gmail.com>
-	<a5d587fb0909140256q504138dby72ce4ba4e4621dda@mail.gmail.com>
-	<ca0f59980909140703m6381a4d5md4c021b8196189c@mail.gmail.com>
-	<a5d587fb0909141114w347a9c66s7f4bca795755ff79@mail.gmail.com>
-	<ca0f59980909142105ifef54b1tb0e2c0e549806ba6@mail.gmail.com>
-Date: Tue, 15 Sep 2009 10:11:46 +0200
-X-Google-Sender-Auth: 020ef0b68407ffc9
-Message-ID: <a5d587fb0909150111k77184e49i241f6cb2dd5758a8@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Received: by 10.204.161.197 with SMTP id s5mr6006353bkx.8.1253005159536; Tue, 
+	15 Sep 2009 01:59:19 -0700 (PDT)
+In-Reply-To: <b1ebdcad0909141623n5a41d770t84b6b550b37b4bb9@mail.gmail.com>
+References: <1252505468.2998.16.camel@fz.local>
+	<alpine.GSO.2.00.0909111404510.13483@oretfbsg.Jrfg.Fha.PBZ>
+	<20090912125452.GB11249@thorin>
+	<alpine.GSO.2.00.0909131353150.13483@oretfbsg.Jrfg.Fha.PBZ>
+	<20090914153226.GA25403@thorin>
+	<b1ebdcad0909141157p5d4fb743o14b807f56b35b3d8@mail.gmail.com>
+	<1252955497.4336.5.camel@mj>
+	<b1ebdcad0909141312m1ed21f9agabf982660c6ede66@mail.gmail.com>
+	<d7ead6de0909141349n68801d92v4c2bd319b0cde7ba@mail.gmail.com>
+	<b1ebdcad0909141623n5a41d770t84b6b550b37b4bb9@mail.gmail.com>
+Date: Tue, 15 Sep 2009 10:59:19 +0200
+Message-ID: <d7ead6de0909150159mbd1daafyc9264df9e64bf87f@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (second draft)
+Subject: Re: About firmware facilities
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,223 +64,240 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Sep 2009 08:11:52 -0000
+X-List-Received-Date: Tue, 15 Sep 2009 08:59:26 -0000
 
-2009/9/15 Bean <bean123ch@gmail.com>:
-> On Tue, Sep 15, 2009 at 2:14 AM, Michal Suchanek <hramrach@centrum.cz> wr=
-ote:
->> 2009/9/14 Bean <bean123ch@gmail.com>:
->>> On Mon, Sep 14, 2009 at 5:56 PM, Michal Suchanek <hramrach@centrum.cz> =
-wrote:
->>>> 2009/9/14 Bean <bean123ch@gmail.com>:
->>
->>>>>
->>>>> About edit boxes, I'd prefer to use a command like popup to open a ne=
-w
->>>>> window, perhaps something like:
->>>>>
->>>>> popup "+ term { class=3Dgfxterm }"
->>>>>
->>>>> Then we can bind it to specific keys using onkey event:
->>>>>
->>>>> +onkey
->>>>> {
->>>>> =C3=A1key =3D "e"
->>>>> =C3=A1command =3D "popup \"+ edit { class=3Dedit_box text=3D\\\"$CURI=
-TEM\\\" }\""
->>>>> }
->>>>
->>>> I thought that the editbox should be able to actually edit something
->>>> but currently it is not so, it loads a list of commands from the item
->>>> and either the list is executed (possibly after modifications) or it
->>>> is thrown away so this would probably work.
->>>>
->>>> But it is still somewhat problematic because this does not tie the
->>>> edit the the particular label which is going to be edited.
->>>>
->>>> If the label was special in some way (ie linux kernel versus other
->>>> kernel) and it was somehow reflected in its properties (which is easy
->>>> because linux kernels are done with 10_linux in grub.d while others
->>>> are done elsewhere) or it was the single user variant this information
->>>> is lost now. What I have in mind here is that people might want the
->>>> edit dialog for a red menu item to have red border or something like
->>>> that.
->>>>
->>>> This also makes password protection somewhat hard to hook in. If
->>>> editing the item is password protected and this key is bound globally
->>>> then this seems to bypass the password unless special measures are
->>>> taken.
->>>>
->>>> Also there is not only "edit action" but also "execute action" key
->>>> binding that applies to labels with an action. This should be also
->>>> globally(?) customizable,but possibly password protected.
->>>>
->>>> It's not like the "onkey" handler cannot check the password protection
->>>> properties but it's more natural (and probably easier to understand in
->>>> the code) if this is handled in the component itself.
->>>>
->>>
->>> Hi,
->>>
->>> Right, the previous example doesn't cover the data binding between
->>> edit box and popup window, perhaps we can write something like this:
->>> (text is the attribute name).
->>>
->>> popup " + edit { src=3Dtext }"
->>>
->>> We could have multiple edit box, for example, one to edit label,
->>> another to edit content.
->>>
->>> As for password protection, we could just use a attribute, for example:
->>>
->>> + onkey
->>> {
->>> =C3=A1key =3D "F1"
->>> =C3=A1password =3D "true"
->>> =C3=A1command =3D "..."
->>> }
->>>
->>> We could also put the password attribute in css. With this, we can
->>> fine tune which command needs protection.
->>>
->>>>>
->>>>> + onkey
->>>>> {
->>>>> =C3=A1key =3D "c"
->>>>> =C3=A1command =3D "popup \"+ term { class=3Dterm_box }\""
->>>>> }
->>>>
->>>> This is fine, it opens a terminal which is just a new toplevel window.
->>>> I would prefer the keyword was "show" instead of "popup" because it
->>>> should hide the current window and show the one specified instead.
->>>> Popup typically refers to a small additional window in windowing
->>>> systems (and we don't really need a windowing system, only
->>>> single-window system should be fine).
->>>>
->>>> The other thing with onkey is that if you want to make the key known
->>>> you have to replicate the information somewhere in a label.
->>>> It might be better to have an element that reacts to a hotkey and also
->>>> displays it.
->>>>
->>>> ie
->>>>
->>>> + label {
->>>> =C3=A1text =3D Help
->>>> =C3=A1hotkey =3D F1,h
->>>> =C3=A1action {
->>>> =C3=A1show {
->>>>
->>>> <message box with text generated in grub.d scripts>
->>>> }}}
->>>>
->>>> or if this is easier
->>>>
->>>> + hotkey {
->>>> =C3=A1key =3D F1,h
->>>> =C3=A1+ label {
->>>> =C3=A1text =3D Help
->>>> ....
->>>>
->>>> # problematic keys
->>>> key =3D space,comma
->>>
->>> Each label can have associated hotkey, but onkey is different, it's
->>> the event dispatcher, for example:
->>>
->>> + menu
->>> {
->>> =C3=A1+ onkey
->>> =C3=A1{
->>> =C3=A1 =C3=A1key =3D "c"
->>> =C3=A1 =C3=A1password =3D "true"
->>> =C3=A1 =C3=A1command =3D ""
->>> =C3=A1}
->>
->> This is a severe regression from grub legacy which allows protecting
->> each item with a specific password or have some items protected but
->> not others. It also does not allow implementing the more advanced
->> password protection that has each item accessible and editable by
->> specific set of users (who then have their passwords).
->
+On Tue, Sep 15, 2009 at 1:23 AM, Brendan Trotter <btrotter@gmail.com> wrote=
+:
 > Hi,
 >
-> If we set password=3Dtrue in onkey, password is checked every time we
-> pressed 'c'. If we only wants to protect some item, just remove
-> password attribute from onkey and set it in the specific label, just
-> like the "1. Boot Windows" item. This is quite flexible, we can
-> protect onkey event and/or individual item. The password attribute is
-> just an example, a more advanced scheme may use attributes like
-> allow_users for fine tune control.
-
-That sounds fine. However, if the key just activates a label we don't
-need this handling twice. And we probably would want all the keys that
-can be used described somewhere.
-
->
->>
->>> =C3=A1+ onkey
->>> =C3=A1{
->>> =C3=A1 =C3=A1key =3D "e"
->>> =C3=A1 =C3=A1password =3D "true"
->>> =C3=A1 =C3=A1command =3D ""
->>> =C3=A1}
->>> =C3=A1+ label
->>> =C3=A1{
->>> =C3=A1 =C3=A1text =3D "help"
->>> =C3=A1 =C3=A1hotkey =3D "F1"
->>> =C3=A1}
->>> =C3=A1+ label
->>> =C3=A1{
->>> =C3=A1 =C3=A1text =3D "1. Boot Windows"
->>> =C3=A1 =C3=A1password =3D "true"
->>> =C3=A1 =C3=A1hotkey =3D "1"
->>> =C3=A1}
->>> }
+> On Tue, Sep 15, 2009 at 6:19 AM, Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
+>> On Mon, Sep 14, 2009 at 10:12 PM, Brendan Trotter <btrotter@gmail.com> w=
+rote:
+>>> On Tue, Sep 15, 2009 at 4:41 AM, Pavel Roskin <proski@gnu.org> wrote:
+>>>> On Tue, 2009-09-15 at 04:27 +0930, Brendan Trotter wrote:
+>>>> We are already doing it. =A0There is functional ATA support, USB suppo=
+rt
+>>>> is under development.
 >>>
->>> Pressing F1 or 1 select the item, while pressing c or e laugh specific
->>> command, regardless of which item is currently selected.
+>>> But, are you doing it for valid technical reasons?
+>>>
+>> Yes. I have a borked firmware right on this laptop.
+>
+> Sounds like you need better firmware - Coreboot might be a good
+> alternative. I assume GRUB is meant to be a boot loader though (rather
+> than a project to rewrite every piece of dodgy software ever written).
+>
+Coreboot is a minimal firmware. It has no drivers
+>>>> GRUB can serve as BIOS together with Coreboot.
+>>>
+>>> I know. It'll break my code.
+>>>
+>>> The multi-boot specification says "However, other machine state should
+>>> be left by the boot loader in normal working order, i.e. as
+>>> initialized by the bios (or DOS, if that's what the boot loader runs
+>>> from)."; although I seem to remember it saying words to the effect of
+>>> "the firmware should be left in a usable state".
+>>>
+>> Firmware if present is left in usable state. However it may simply not
+>> be present.
+>
+> So if the firmware is present, GRUB won't alter the state that the
+> firmware left the hardware in (or if it does it'll restore all
+> hardware to the default firmware state before starting the OS);
+> including all devices that GRUB uses via. it's own device drivers
+> (except for specific things mentioned in the multi-boot specification,
+> like the A20 gate)?
+>
+No. Usuable means only that firmware isn't destroyed. Any device may
+be in a different state
+>>> Due to limitations in the original multi-boot specification my code
+>>> switches back to real mode and uses the BIOS to do memory detection,
+>>> do video mode detection, switch video modes and gather other
+>>> information.
 >>
->> The hotkey should directly activate the item, no need for the middle
->> step. Normally if you press F1 to get help you do not press Enter
->> after pressing F1 to actually get help.
+>> Have you actually read the multiboot specification? Booter passes info
+>> about memory and video mode in mbi (video for multiboot isn't
+>> implemented yet). If you need firmware for basic bootup you're clearly
+>> doing something wrong and are firmware-dependent. Of course it's your
+>> freedom to make suboptimal software.
 >
-> Yep, of course.
+> I've read the multi-boot specification. I've also read the code in
+> GRUB-legacy that does memory detection, and I'm unwilling to allow my
+> code to rely on it for "quality control" reasons. Without going into
+> details, GRUB-legacy tends to do a "minimal" job and then expects the
+> user to fix the problem if/when it goes wrong (but even then it only
+> offers a "uppermem" command without providing a way for the user to
+> specify a complete system memory map).
 >
->>
->> Menu accelerators that move to a specific item in the menu are
->> somewhat useful in menus with various items but the typical grub boot
->> menu will have a list of kernels which are almost the same so there is
->> no logical choice of accelerator.
->>
->> You could perhaps get "L" accelerator for Linux and "W" for windows
->> but then windows typically do not have multiple kernels so you could
->> just install a "W" hotkey which boots windows directly and have the
->> first Linux kernel as the default.
->>
->> If you have Gentoo and Debian Linux and you boot both of them often
->> then this might be handy. On the other hand, you can also use submenus
->> or two menus side by side, one for each distribution.
+What is "minimal job" and "quality control"? We use standard
+E820+(optionally)badram command. I've seen no OS do any more than
+this.
 >
-> This can be implemented using onkey event handler, perhaps something like=
- this:
+> My code gives the user a choice of any video modes that are supported
+> by the video card and my code (and doesn't allow them to choose video
+> modes that aren't supported by my code), including double scanned
+> modes (if supported by the video card) and a variety of refresh rates
+> (if supported by the video card). It also uses the monitor's EDID
+> information to try to prevent video modes that are supported by the
+> video card but not supported by the monitor from being used. This is
+> mostly automated, so that (for e.g.) the user can replace the monitor
+> with another monitor that doesn't support the video mode that was
+> previously used, and the software will find the best video mode that
+> the new monitor does support without the user changing anything.
+The mode listed in multiboot header is only suggested one. User or
+bootloader may choose any other mode. But I agree that multiboot2
+should have a way for better video mode suggesting.
+
+> It'd be nice if other output methods were exposed to the OS too. For
+> example, if GRUB is configured to use a serial terminal it'd be good
+> if it told the OS details for the serial port, so that the OS can
+> continue using the same serial terminal without resetting/restarting
+> an established connection or requiring the user to configure it in 2
+> separate places (in GRUB and in the OS).
+I'll think about it
 >
-> + onkey
-> {
-> =C2=A0key =3D "W"
-> =C2=A0command =3D "boot_class windows"
-> }
+> The same would apply to internationalization - GRUB should tell the OS
+> which language/locale it used, so that the OS can automatically use
+> the same language as a default (especially for OS installation CDs).
+Just add lang=3D$lang to multiboot line
 >
-> command boot_class search items with specific class and boot them.
+> For memory detection, ACPI 3.0 allows the BIOS (" INT 15H, E820H") to
+> return extended attributes - mostly only a volatile/non-volatile flag.
+> This isn't in GRUB's information. ACPI 3.0 also allows the BIOS to
+> return areas of the type "AddressRangeUnusable" (e.g. faulty RAM).
+This is mostly unnecessary. Basically you need only to know if you can
+use a memory range or not. The only useful additional code would be
+ReclaimMemory
+> If
+> the BIOS reports that the area from 0x00100000 to 0x001FFFFF is
+> faulty, then how is GRUB planning to handle that? My own code (if
+> using it's own boot loaders rather than GRUB) can tolerate RAM
+> failures anywhere in RAM except for about 64 KiB in low memory.
+GRUB can't do this right now because it doesn't recieve badram info
+soon enough. And even if it does most kernels expect first MiB to be
+usable.
+>
+> While I'm on the subject, I also want a list of RAM areas that the
+> boot loader has relied on. That way if a 24/7 server detects that any
+> RAM that the boot loader relies on has become faulty it can warn the
+> user that the computer may not be able to boot. Currently I assume
+> that all multi-boot compliant boot loaders (including GRUB) rely on
+> all RAM below 0x00100000, but it's a dodgy hack I'd rather avoid.
+Such list is a blatant encapsulation breach. If you want such test,
+add it to bootloader, not OS.
+>
+> In the memory map, GRUB should mark areas that it has used to pass
+> information to the OS (e.g. the multi-boot information structure) as
+> "multi-boot reclaimable" (in a similar way that ACPI uses the "ACPI
+> reclaimable" type). This would make it easier for the OS to avoid
+> overwriting this data before it attempts to read it.
+This information is available with a simple loop over mbi. I would
+rathjer avoid overcomplicating the standard because it increases a
+chance of having "half-compliant" OSes and "half-compliant" booters.
+> The area types
+> need to be "architecture independent" types too (e.g. GRUB converts
+> ACPI area types, UEFI area types, etc into "standard multi-boot area
+> types").
+It already is.
+>
+> The "Boot device" field in the multi-boot information structure should
+> be improved to handle a variety of conditions; including if the disk
+> was an emulated disk (e.g. "El Torito" emulating a hard drive). The
+> BIOS drive number isn't much use (especially if the firmware is
+> coreboot, UEFI, OpenFirmware, etc), and should be replaced with
+> something that identifies the corresponding drive structure (this
+> includes USB).
+Boot device shouldn't be used at all. It was a mistake. Booter has no
+good way to know how OS will see the device. You should pass this
+parameter via commandline either as device name or UUID. You have
+scripting to automate this
+> If the boot device was ethernet then the "Boot device"
+> field should contain a reference to a "network card information
+> structure" that includes the ethernet card's MAC address (and any IP
+> addresses, etc from DHCP, if applicable).
+I already discussed this with Seth Goldberg but no time to write
+multiboot ammendment yet.
 >
 
-I guess this is quite dodgy. We have no specific boot component, only
-components that execute commands. This makes it quite non-obvious what
-boot_class is. And again, it would be nicer if this was related to the
-actual label which is activated so that the key can be displayed next
-to the label.
+> The "boot loader name" field is nice, but it needs a "boot loader
+> version" field to go with it.
+it's a part of name. This field is more for displaying anyway and OS
+shouldn't do any checks based on it
+> A "firmware type" field is also needed.
+Can you respond in appropriate thread?
+>
+> The OS image also needs a different magic number to indicate that the
+> OS image is designed for future versions of the multi-boot
+> specification (rather than the old/current version). If the OS image
+> uses the new magic number, then the OS image must also include an
+> "version of the multi-boot specification that this image complies
+> with" field. If the OS image indicates that it's intended for a newer
+> version of the multi-boot specification than the boot loader complies
+> with, then the boot loader refuses to boot and displays a "this boot
+> loader needs to be upgraded" error. If the OS image has the old magic
+> number, and if the firmware is "PC BIOS" then the boot loader should
+> boot the old OS image. If the OS image has the old magic number, and
+> if the firmware is not "PC BIOS" then the boot loader refuses to boot
+> and displays a "this OS requires a PC BIOS" error message.
+Already implemented through feature fields
+>
+> In a similar way, if the OS image has the old magic number and the
+> boot loader is not running on 80x86 then the boot loader refuses to
+> boot and displays an error message. If the OS image has the new magic
+> number then it must also include a field that indicates which
+> architecture the OS is intended for, and the boot loader must check
+> this field and display a "this OS is intended for a different
+> architecture" error message (and refuse to boot) if it's wrong.
+>
+multiboot1 and multiboot2 have different magics
+>>> The current draft (http://grub.enbug.org/MultibootDraft) is a small
+>>> step in the right direction; but it has changed much in 3 years.
+>>>
+>> It mainly introduces multi-CPU and another MBI format compared to multib=
+oot1
+>
+> By "multi-CPU" you mean different architectures, rather than
+> SMT/SMP/NUMA support?
+I mean ARM, PPC, MIPS and so on.
+>
+>>>>> Why are you worrying about such silly things when the multi-boot
+>>>>> specification (which actually is relevant) is still severely borked?
+>>>>
+>>>> Patches are welcome.
+>>>
+>>> I'm not sure it's possible to write patches for a multi-boot compliant
+>>> boot loader without a specification that defines "multi-boot
+>>> compliant".
+>>>
+>> Read it here: http://www.gnu.org/software/grub/manual/multiboot/multiboo=
+t.html
+>
+> That's the old version of the multi-boot specification (for
+> GRUB_legacy). I'm looking forward to a new version of the multi-boot
+> specification (for GRUB 2) that is designed to support different
+> architectures, different types of firmware on the same architecture,
+> etc; and hopefully other improvements.
+>
+multiboot1 ISN'T depreceated and grub2 supports multiboot1
+>
+> Cheers,
+>
+> Brendan
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Thanks
 
-Michal
+
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
 
 
