@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MoDsT-00009d-KP
-	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2009 06:06:13 -0400
+	id 1MoPdZ-0001or-7E
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2009 18:39:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MoDsR-00008k-Mi
-	for grub-devel@gnu.org; Thu, 17 Sep 2009 06:06:11 -0400
+	id 1MoPdX-0001oh-P0
+	for grub-devel@gnu.org; Thu, 17 Sep 2009 18:39:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MoDsN-00008A-Tt
-	for grub-devel@gnu.org; Thu, 17 Sep 2009 06:06:11 -0400
-Received: from [199.232.76.173] (port=43160 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MoDsN-000086-OR
-	for grub-devel@gnu.org; Thu, 17 Sep 2009 06:06:07 -0400
-Received: from mail-px0-f191.google.com ([209.85.216.191]:54599)
+	id 1MoPdT-0001h3-7I
+	for grub-devel@gnu.org; Thu, 17 Sep 2009 18:39:35 -0400
+Received: from [199.232.76.173] (port=49999 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MoPdT-0001gv-1H
+	for grub-devel@gnu.org; Thu, 17 Sep 2009 18:39:31 -0400
+Received: from fed1rmmtao105.cox.net ([68.230.241.41]:33283)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MoDsM-0005ZY-Tz
-	for grub-devel@gnu.org; Thu, 17 Sep 2009 06:06:07 -0400
-Received: by pxi29 with SMTP id 29so256166pxi.14
-	for <grub-devel@gnu.org>; Thu, 17 Sep 2009 03:06:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=OLOWW7RvgE9j/93e50F3J5krO4V1WvQB5X/xP6r9PcY=;
-	b=AxA3kcvDOL5xGfdQR+R1A+y5m9rlDsUMDbrEJZLqksWcdksYyzKRJ/2wOHqdHC6pHY
-	z74zY7EgPtYAUP63CDE06t2Yo+SMhusIYIPze8jmhg61GzU/Mb+3gdWq1gR4PdPbCjt3
-	dSsaWTeqRNciuiM9YHVhqRUpsODcc0ENoRo5Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=hgRhm4UrkS6NckkgOYvG+Z3TyueXdMGsxX6URHW+YF7zceexLjtSe6HwtDAczaxrxI
-	pQWKWmJt8U2YUL8buRpTMDfyort9PUxpQXRY+8kLYLmF9gJDnvHXBFMpCaOdYMwcEMs6
-	JFSOpI/H/AiDk6QD1fUkACFy0h7Q+fotpk25g=
-MIME-Version: 1.0
-Received: by 10.140.131.5 with SMTP id e5mr1159380rvd.205.1253181965100; Thu, 
-	17 Sep 2009 03:06:05 -0700 (PDT)
-In-Reply-To: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-Date: Thu, 17 Sep 2009 18:06:05 +0800
-Message-ID: <ca0f59980909170306u5ef34d26ne9e1bdd9c031e68a@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <joey+lists@kidfixit.com>) id 1MoPdS-00046B-IS
+	for grub-devel@gnu.org; Thu, 17 Sep 2009 18:39:30 -0400
+Received: from fed1rmimpo01.cox.net ([70.169.32.71]) by fed1rmmtao105.cox.net
+	(InterMail vM.8.00.01.00 201-2244-105-20090324) with ESMTP id
+	<20090917223929.UZFY21106.fed1rmmtao105.cox.net@fed1rmimpo01.cox.net>
+	for <grub-devel@gnu.org>; Thu, 17 Sep 2009 18:39:29 -0400
+Received: from mail.phx1.kidfixit.com ([70.176.72.70])
+	by fed1rmimpo01.cox.net with bizsmtp
+	id hyfU1c0091Wz6ty03yfUdk; Thu, 17 Sep 2009 18:39:28 -0400
+X-VR-Score: -80.00
+X-Authority-Analysis: v=1.0 c=1 a=2gE2PFwcAAAA:8 a=wkFKrfxKe3xkwAOuPPAA:9
+	a=5JFc7HMFc5NZD28FBvkA:7 a=X-MqlGbkfAJJcfZS30FdRhMbQxAA:4
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 4AED98071445
+	for <grub-devel@gnu.org>; Thu, 17 Sep 2009 22:39:27 +0000 (UTC)
+References: <4AA7B690.20909@gmail.com> <1252505468.2998.16.camel@fz.local>
+	<a5d587fb0909090804o5ea8dcebke002718e1ad1d7d3@mail.gmail.com>
+	<20090910185950.GB18736@thorin>
+Message-ID: <cone.1253227166.502471.1607.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Date: Thu, 17 Sep 2009 15:39:26 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: PXEgrub development on grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,58 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Sep 2009 10:06:11 -0000
+X-List-Received-Date: Thu, 17 Sep 2009 22:39:36 -0000
 
-Hi,
+>> > I don't know what pxegrub can do, but GRUB 2 has PXE support:
+>> > http://grub.enbug.org/PXEBOOT
+>> >
+>> 
+>> This would suffice for reading config and/or default from tftp so the
+>> boot selection can be changed remotely on systems that have PXE.
 
-Update:
+I use PXE:UNDI all the time with Grub2, per that wiki. Works fine.
 
-Merge grub_menu_region_create_rect into
-grub_menu_region_create_bitmap, it first tries to load the bitmap, if
-it fails, fallback to rect. To create pure rect, just set the filename
-to NULL.
+>> 
+>> Is it possible to do something similar on systems that do not have PXE
+>> (ie systems without PXE BIOS or Apple EFI)?
+> 
+> We should have network card drivers like GRUB Legacy had.  In GRUB Legacy,
+> they were imported from Etherboot.  In GRUB 2 we can do the same, as long
+> as they're GPL-compatible.
+> 
 
-Adjust video fb function, exports grub_video_fbfill and
-grub_video_fbblit as they're useful for bitmap to bitmap blit.
+s/Etherboot/gPXE?
+I use gPXE's UNDI layer by way of pxelinux and that works fine. That 
+project has stayed active for quite a long time and I'd think it best to 
+integrate/shim their network stack onto GRUB2 than to reinvent the wheel 
+(such as what pxelinux->gpxelinux has done). I believe that code is all 
+GPL(.v?)
 
-Extends bitmap scaling support, here is some sample code from menu_test.c:
+-joey
 
-r3 = grub_menu_region_create_bitmap (w, h, "/r3.png",
-				       GRUB_VIDEO_BITMAP_SCALE_TYPE_TILING,
-				       get_color ("red", 1), ' ');
-
-It supports the following scaling type:
-
-GRUB_VIDEO_BITMAP_SCALE_TYPE_NORMAL
-Scale image to dest size
-
-GRUB_VIDEO_BITMAP_SCALE_TYPE_CENTER
-No scaling, draw the image at the center of dest. could leave blanks
-or truncate the image.
-
-GRUB_VIDEO_BITMAP_SCALE_TYPE_TILING
-No scaling, fill the whole dest area with tiling.
-
-GRUB_VIDEO_BITMAP_SCALE_TYPE_MINFIT
-Keep ratio scaling, it ensures the whole image is displayed (could
-leave blanks at the margin)
-
-GRUB_VIDEO_BITMAP_SCALE_TYPE_MAXFIT
-Keep ratio scaling, no blanks at the margin, but the image could be truncated.
-
-It can optionally OR with a constant that indicate the scaling
-algorithm, values are:
+ 
 
 
-GRUB_VIDEO_BITMAP_SCALE_METHOD_FASTEST (default)
-GRUB_VIDEO_BITMAP_SCALE_METHOD_BEST
-GRUB_VIDEO_BITMAP_SCALE_METHOD_NEAREST
-GRUB_VIDEO_BITMAP_SCALE_METHOD_BILINEAR	
-
----
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
 
 
