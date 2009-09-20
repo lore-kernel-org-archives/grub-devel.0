@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpHfR-0001dj-FT
-	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:09 -0400
+	id 1MpHmZ-0003bC-3Y
+	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 04:28:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MpHfP-0001dd-E6
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:07 -0400
+	id 1MpHmW-0003ax-3K
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:28:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MpHfK-0001dE-LG
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:06 -0400
-Received: from [199.232.76.173] (port=51740 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MpHfK-0001dB-FW
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:02 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:57221)
+	id 1MpHmR-0003aj-Gc
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:28:27 -0400
+Received: from [199.232.76.173] (port=58817 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MpHmR-0003ag-7t
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:28:23 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:15179)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MpHfJ-0001Rp-UT
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:02 -0400
-Received: by fxm1 with SMTP id 1so1744493fxm.31
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 01:21:01 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MpHmQ-0002q3-TW
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:28:23 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so753004fge.12
+	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 01:28:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=l27P8fXd7IueceBPnwUoVwOmD2K5egJJau6YzOsyHUM=;
-	b=dJUZR7Nsiv1o67/sZy4fQMWjx1DUEhUh2+Cl+a0FqT96oele6q99y5mC2vSu+hv96F
-	/qqpDKiyUL3jxaTRW646kSVilkx7AeAmV64+pD1C1XxY8Lp3/YQbK5So6qbrryEMdXjA
-	eKuEd3lsdQOJ7Aoj0nQ/+Ire21W7FT8Mk0quc=
+	bh=fLym4pxkuWpm+fa+nbpVJFY0FtdXoZT5ZjD4Q74ZA5U=;
+	b=D03TxxCZsS9c55SKkXeMeou8q4qbpYj12+5acLwV6T76yRTj2MaIDe2kqnyWzYCn0w
+	CXd5n6cnUfziLJFenASk2A7WkTTp6j+nArdJSITPClo4G6XK5f3fzZ0CBNApTtjK1+zB
+	wdkV1wKtqyPROpzgEPt42W7qLkxpaSj14agu4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=phBJoOspPlJ+CV+t+7IY4DGiy4bcuJqFAx9BkQ5FjGtlsog3JJ/kj6Vv35prsQSckq
-	O9UTw0eTtkk97ORkEfTBu7BJ7xKDoz0dfmD7SNCiLPiKVr0nlgTaN5ptHFMMyyFFRuyw
-	MTS2tLZ8HZRfAZBhnW7lWAN4Gfy94bhdTQapg=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=cbP3wGPNKe/zSe05GHifX8m881JR/a1L4znW1VfRRQrXTIaJjLi6voVtEhBx4196K3
+	z7hUI36a1Vk262e3ZfhtE0mogi7y9MWnib/rRO2Sd5uWZkyFwIE0i9Nv0QbclyA5qrYB
+	pA4G4kL6YtgD/9zpqUvBfGp/OTZAHYo9SFpLc=
+Received: by 10.86.158.5 with SMTP id g5mr3455901fge.32.1253435301557;
+	Sun, 20 Sep 2009 01:28:21 -0700 (PDT)
+Received: from ?192.168.1.16? (18-141.203-62.cust.bluewin.ch [62.203.141.18])
+	by mx.google.com with ESMTPS id 4sm4151965fge.4.2009.09.20.01.28.19
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 20 Sep 2009 01:28:20 -0700 (PDT)
+Message-ID: <4AB5E7A5.60404@gmail.com>
+Date: Sun, 20 Sep 2009 10:28:21 +0200
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.195.26 with SMTP id s26mr3441608fgf.23.1253434860962; Sun, 
-	20 Sep 2009 01:21:00 -0700 (PDT)
-In-Reply-To: <ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0909190738u2846ae42t3e08d8d9ce24056f@mail.gmail.com>
-	<ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
-Date: Sun, 20 Sep 2009 10:21:00 +0200
-X-Google-Sender-Auth: dadbf09b29a966f6
-Message-ID: <a5d587fb0909200121k51324e56tb2f1875c2260955@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20090916194214.GA22363@thorin> <4AB4E6EB.4010307@gmail.com>
+	<2e59e6970909192346h16fc71a2tc29d4441b951f7d3@mail.gmail.com>
+In-Reply-To: <2e59e6970909192346h16fc71a2tc29d4441b951f7d3@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: -Werror and --disable-werror
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,89 +61,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Sep 2009 08:21:08 -0000
+X-List-Received-Date: Sun, 20 Sep 2009 08:28:28 -0000
 
-2009/9/19 Bean <bean123ch@gmail.com>:
-> On Sat, Sep 19, 2009 at 10:38 PM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->> Hello
->>
->> 2009/9/16 Bean <bean123ch@gmail.com>:
->>
->>> set gfxmode=3D"640x480"
->>> loadfont /unifont.pf2
->>> ismod vbe
->>> insmod png
->>> menutest
+richardvoigt@gmail.com wrote:
+> On Sat, Sep 19, 2009 at 9:12 AM, Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
+>   
+>> Robert Millan wrote:
+>>     
+>>> Hi,
 >>>
->>> It runs four tests, it would pause after each test, press any key to co=
-ntinue.
+>>> -Werror is not in effect.  This will help ensuring that all new code is
+>>> checked to be warning-free before commit (incidentally, I found a newly
+>>> introduced bug thanks to this just minutes before enabling it).
 >>>
->>> 1, It starts with text mode with three rects, the second rect have 3
->>> texts, but the last one is outside the view port and therefore not
->>> visible.
->>> 2. It moves the second rect to the top and change the view port, now
->>> the third text is visible but the first is hidden.
 >>>
->>> 3-4 rerun the following test in graphic mode. If /r1.png, /r2.png, or
->>> /r3.png exists, the image will replace the corresponding rect box.
+>>>       
+>> If you mean this change:
+>>
+>> +  /* Any value different than `p.offset' will satisfy the check during
+>> +     first loop.  */
+>> +  lastaddr = !p.offset;
+>> +
+>>
+>> Then there was no bug here.
+>>      if (labeln && lastaddr == p.offset)
+>>        return grub_error (GRUB_ERR_BAD_PART_TABLE, "loop detected");
+>>
+>>      labeln++;
+>>      if ((labeln & (labeln - 1)) == 0)
+>>     
+>
+> This is a check for being an integral power of 2 (or 0), i.e. having a
+> single bit set.  Was that the intent?  It's probably worth an
+> explanatory comment for the sake of those who aren't familiar with the
+> test.
+>
+>   
+Read the code. There is a comment
+>>        lastaddr = p.offset;
+>>
+>> labeln is 0 during first loop run and then lastaddr is set. I explicitly
+>> omitted initing variables to have smaller loop detector
+>>     
+>
+> I suspect initializing lastaddr, which takes place outside the loop,
+> is less expensive than testing labeln on every iteration.
+>
+>   
+We optimise for size, not for speed.
+>>> Since -Werror may be a problem in some situations, I've added a
+>>> --disable-werror switch, which does the obvious thing.
 >>>
+>>>
+>>>       
 >>
->> Is it possible to change the demo so that the second rectangle does
->> not get to top?
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
 >>
->> To me it is not obvious where it is raised.
->>
->> If it is not possible it's fine with me, I do not think that
->> overlapping elements have to be supported but if they are not the demo
->> should look different, right?
+>>     
 >
-> Hi,
 >
-> The second rectangle is raised as we update it. Normally this is what
-> we want as the current selected item should be raised to top. If you
-> want to keep the third rect on top, just update it as well:
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
-> =C2=A0grub_menu_region_update (&head, r2, 0, 0, r2->common.width,
-> r2->common.height);
-> =C2=A0grub_menu_region_update (&head, r3, 0, 0, r3->common.width,
-> r3->common.height);
-> =C2=A0grub_menu_region_apply_update (head);
->
->> why does the menu system have a glyph drawing function?
->
->> Is the one in font.c not suitable?
->
-> The one in font.c is not usable, as it draws the whole glyph, but in
-> the menu system, sometimes we only want to update a portion of it.
+>   
 
-Couldn't you use viewport on the target for this?
-
-This would be a problem if you allowed overlapping but since you do
-not all regions are rectangular and setting up the viewport is easy.
-
->
->> Why are there two methods for returning text width and height, one in
->> gfx_region in pixels, the other in text_region in characters? Does
->> size in characters make any sense? There might be proportional fonts
->> or at least fonts of different size in the future.
->
-> For example, we need to find out the length of string "HELLO" so that
-> we can align it to the center of screen. In graphic mode, this would
-> be the pixel width, but in text mode, it's the number of characters,
-> 5.
-
-So the text region is intended for drawing on text screen and the
-graphics region on graphics screen. I assume the check for pure text
-mode is there to choose which one is used.
-
-However, wouldn't this switch in coordinate system complicate further
-extending of the menu system with additional components? With these
-different coordinates every compound component would likely have to
-check which kind of rectangle is currently in use.
-
-Thanks
-
-Michal
 
 
