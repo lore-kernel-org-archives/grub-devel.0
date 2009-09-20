@@ -1,49 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpRVJ-0003EH-NO
-	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 14:51:21 -0400
+	id 1Mpd18-0006IF-DG
+	for mharc-grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MpRVG-0003Di-Qv
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:51:18 -0400
+	id 1Mpd16-0006Hy-Ho
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MpRVC-0003DJ-Be
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:51:18 -0400
-Received: from [199.232.76.173] (port=55988 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MpRVC-0003DG-4y
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:51:14 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:40635)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1MpRVB-0001LM-NI
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:51:13 -0400
-Received: by fxm1 with SMTP id 1so1899968fxm.31
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 11:51:12 -0700 (PDT)
+	id 1Mpd12-0006HO-5D
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:56 -0400
+Received: from [199.232.76.173] (port=48363 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mpd11-0006HL-Uc
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:51 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:34334)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1Mpd11-0005DT-DF
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:51 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1Mpd10-0004YU-Om
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 03:08:50 -0400
+Received: by fxm1 with SMTP id 1so2089490fxm.31
+	for <grub-devel@gnu.org>; Mon, 21 Sep 2009 00:08:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=eq5ZK+k79Oi7x03/cSFSWqtTfzxzU19U52OHi9lY8UM=;
-	b=ludwTUaMFLhFURBA0Gp73wc3uIrDmuQXogBAe9EFTVq5gowU4A1RrtNRhn3DUWLrKH
-	QuJMKthp0thzrAwP35B0zmjf+VrM8xZ9jPlgJnQG37pgtm45Bu110+NUu5NC6drVLPJQ
-	NpFl7TXnCymFmK6H0WSeJQKGhXGUBhpPjfqWQ=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=up0WcjiKWOOjfK76JksyDWpDNuf9PEqKFH9DyJg0FvM=;
+	b=Gcq5ql9Yo/iLWaw2rRQZc8Zexun9/5F7s0te/GJrIDf12Wxi2Cxff9yv3ZixGovzEf
+	xdTvslwNB/FFOpuT4LxA5SLMb2H6yRdR+axrHX9XG7TNarqFKawhph6mXjT/2b3L7HWR
+	zlQGq4SHtj5q+uTr+02KhILaZ0DjEKtUZke8M=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=MhcIapEGXMCDpNW56m9zQdUZQhVHpl8kKVPsLaPjMRdinfeQ4cyWontN1+UyjAwJgr
-	T8vOG8s0+Ax2RRMoilPfc0R06PMaPMvQQ7DEhsTKVxd8otJikC5jbVUTdAC5ZRTq3wH4
-	EXa7bTzBs1jxWwDNI2ut8pyW9Ngi9uA04xD94=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=jfeaNAOWSDsXQ0c6HIgbZ/ezitAcfrvm9n3emXayNW9FvxuUTIQANhOpUjWTMdi4Ny
+	bxeIXFDeJ5wxApWzMEY/PW/BxKqx+lfZif4HxglUyP8Vce40s3c/qWyfUtiYt1iy6J87
+	Nexq9TBv1v804Bm4OM5mEVUjJpAEiRaKr1VTY=
+Received: by 10.86.169.3 with SMTP id r3mr4326992fge.15.1253516929615;
+	Mon, 21 Sep 2009 00:08:49 -0700 (PDT)
+Received: from ?82.130.80.149? (hg-public-dock-149-dhcp.ethz.ch
+	[82.130.80.149])
+	by mx.google.com with ESMTPS id d4sm5969393fga.13.2009.09.21.00.08.48
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 21 Sep 2009 00:08:48 -0700 (PDT)
+Message-ID: <4AB689CD.4060501@gmail.com>
+Date: Sun, 20 Sep 2009 22:00:13 +0200
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Received: by 10.239.139.165 with SMTP id t37mr305264hbt.75.1253472671813; Sun, 
-	20 Sep 2009 11:51:11 -0700 (PDT)
-In-Reply-To: <a5d587fb0909200131g4363ddedn5dd3d6a24d309c3f@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0909191145k7474fd01l12bf89ca94e15f68@mail.gmail.com>
-	<2e59e6970909191155m638c523fg7540528f37223f12@mail.gmail.com>
-	<a5d587fb0909200131g4363ddedn5dd3d6a24d309c3f@mail.gmail.com>
-Date: Sun, 20 Sep 2009 13:51:11 -0500
-Message-ID: <2e59e6970909201151s77de49aq25e42c7a92dde120@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4ab6528a.9153f10a.3360.ffffaa79SMTPIN_ADDED@mx.google.com>
+	<4AB6592E.7050704@gmail.com>
+In-Reply-To: <4AB6592E.7050704@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: Current Grub2 & problem with /boot on different drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,42 +68,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Sep 2009 18:51:19 -0000
+X-List-Received-Date: Mon, 21 Sep 2009 07:08:56 -0000
 
-On Sun, Sep 20, 2009 at 3:31 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> 2009/9/19 richardvoigt@gmail.com <richardvoigt@gmail.com>:
->> On Sat, Sep 19, 2009 at 1:45 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
->>> Hello
->>>
->>> why does the menu system have a glyph drawing function?
->>>
->>> Is the one in font.c not suitable?
->>>
->>> Why are there two methods for returning text width and height, one in
->>> gfx_region in pixels, the other in text_region in characters? Does
->>> size in characters make any sense? There might be proportional fonts
->>> or at least fonts of different size in the future.
->>
->> Pixels and proportional fonts are meaningless to a serial console.
->>
-> So is element placement.
+Dean Loros wrote:
+> Greetings--
+>
+> Ubuntu has been testing Grub2 for a number of months now & a
+> "interesting" problem has surfaced. If your /boot is on a different
+> drive than the MBR, you will have several minutes of drive use before
+> you get to the Grub2 menu. My current timing is 3min 50sec to menu--this
+> is with a i7-920 system with four internal drives--all SATA-II. My first
+> bug report on Launchpad was dated 8-28-2009 & this had started a few
+> days earlier. Before that date, Grub2 would take only 3~5 seconds to get
+> to menu. Updates after this have not cured this issue. The current
+> "work-around" in the bug report is to re-set MBR & /boot to the first
+> drive. This problem only shows up in multi-boot/multi-drive systems.
+>
+>   
+We have theoretically discussed this problem with Robert but weren't
+sure if instances of it exist. The problem is that (UUID=..) syntax
+rescans all drives on every access. We devised a solution to split
+search.mod into search_uuid.mod, search_file.mod and so on but we agreed
+that it will be done after 1.97 due to amount of changes it requires.
+I'm ok to implement it, it's not much work but I can't make any promises
+about my current disponibility.
+As a workaround for time being you can use one or more of the following:
+1) Increase cache size. Can this be done in 1.97?
+Change include/grub/disk.h and replace
+#define GRUB_DISK_CACHE_NUM     1021
+with a bigger number
+2) Modify scripts to hardcode boot device and not use UUID. If you
+change disk order it will result in boot failure but it may be a local
+workaround
+3) add search -s -u <UUID> as first command of your grub.cfg
 
-I know of multiple systems that support multiple columns, status bar,
-menu bar, popup dialogs, etc in text mode over a serial connection.
-If those things are considered out of scope for a bootloader, I'd tend
-to agree.  But people seem to be defining rich interfaces for grub and
-to do so requires the ability to measure sizes in characters.
 
->
-> Thanks
->
-> Michal
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+
 
 
