@@ -1,53 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpPiF-00018m-GO
-	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 12:56:35 -0400
+	id 1MpQyj-0005qU-6m
+	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 14:17:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MpPiD-00018U-E0
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 12:56:33 -0400
+	id 1MpQyh-0005qH-KZ
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:17:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MpPi8-00013o-St
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 12:56:33 -0400
-Received: from [199.232.76.173] (port=48203 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MpPi8-00013l-Ja
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 12:56:28 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:54137)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MpPi8-0001hk-1F
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 12:56:28 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n8KGuQh0030514
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 18:56:26 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 5814C20108
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 18:56:26 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 14601-10 for <grub-devel@gnu.org>;
-	Sun, 20 Sep 2009 18:56:21 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id E03F920107
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 18:56:21 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id C660E1C0C1E
-	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 18:56:21 +0200 (CEST)
-Message-ID: <4AB65EB6.8030001@zbh.uni-hamburg.de>
-Date: Sun, 20 Sep 2009 18:56:22 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090912)
+	id 1MpQyc-0005q5-1f
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:17:38 -0400
+Received: from [199.232.76.173] (port=50046 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MpQyb-0005q2-TR
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:17:33 -0400
+Received: from mail-px0-f171.google.com ([209.85.216.171]:43542)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MpQyb-0005Ia-Jc
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 14:17:33 -0400
+Received: by pxi1 with SMTP id 1so1943596pxi.1
+	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 11:17:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=+fzpDZNtnpkdlU8TY6P5ufylCREdN4yYLEGCnwGvplU=;
+	b=Lzy9TNuMU2f5laCcItomP2xGjmTcLm4NvLtqrPwNWhxkBNK2BE4HGe20ROct8kuknM
+	Hf+aByTyRuC7oAPk8VWrlbrSQ083zY4Au71JHa/gJ/CDD7DNdqH0jEFDZnx08/UmO0uQ
+	L3ntvidVjwSlsPnzopsl/yd2tQ6bLbNJmyVHo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=LPH2/zNyW6LLZ1MKaA9CILjTs4ants9N0uIT1DuoP/8+9/ybtN7z4h22IPBbHdJ3ze
+	ryuXLfi+O1DxWoZL4l9b93OLehjnCYw1wWAfsMXOnYMJWwPp+sFQ8B0gXC91PtGv8QAt
+	1zt/+VQf+9jt3tOvdC0HoHv5shP384OuSJxbQ=
 MIME-Version: 1.0
+Received: by 10.140.170.7 with SMTP id s7mr214336rve.170.1253470652682; Sun, 
+	20 Sep 2009 11:17:32 -0700 (PDT)
+In-Reply-To: <a5d587fb0909200130q5bd77617ida6078a85a50d44f@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909190738u2846ae42t3e08d8d9ce24056f@mail.gmail.com>
+	<ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
+	<a5d587fb0909200130q5bd77617ida6078a85a50d44f@mail.gmail.com>
+Date: Mon, 21 Sep 2009 02:17:32 +0800
+Message-ID: <ca0f59980909201117h220b9d72r5af31d4d3c5ab51b@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
-	<20090920164947.GA4089@thorin>
-In-Reply-To: <20090920164947.GA4089@thorin>
-X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Grub2 and Efi (MacBook 5,1)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,22 +56,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Sep 2009 16:56:33 -0000
+X-List-Received-Date: Sun, 20 Sep 2009 18:17:40 -0000
 
-Robert Millan wrote:
-> On Sun, Sep 20, 2009 at 06:38:36PM +0200, Stefan Bienert wrote:
->> Hi Grub2 fans!
->>
->> I'm trying to get Grub2 working on a Efi platform (MacBook 5,1).
->> In version 1.96
-> 
-> Don't use 1.96.
-> 
-After the first problems I used the SVN version like said on the Grub2
-pages on reporting bugs.
+On Sun, Sep 20, 2009 at 4:30 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
+>
+> So the text region is intended for drawing on text screen and the
+> graphics region on graphics screen. I assume the check for pure text
+> mode is there to choose which one is used.
+>
+> However, wouldn't this switch in coordinate system complicate further
+> extending of the menu system with additional components?
+>
+> With these different coordinates every compound component would likely
+> have to check which kind of rectangle is currently in use.
+>
+> Still it might work - borders have to be drawn differently, pictures
+> currently don't work, and alignment should work with any units (and
+> it's easier to see rounding errors if the units are large).
+>
+> There is slight issue with element placement, though, If somebody uses
+> pixel coordinates for placing elements then the offsets will suddenly
+> become huge in text mode. Shouldn't the layouts be more portable?
 
-greetings,
+Hi,
 
-Stefan
+I'm thinking about using the "c" unit as default, as it's usable in
+both text and graphic mode, this would help to create portable config
+file. If user really want to use pixel unit, he can add "p" suffix,
+such as 100p.
+
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
