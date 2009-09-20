@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpEFh-0000VA-9l
-	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 00:42:21 -0400
+	id 1MpGBq-0003MI-4G
+	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 02:46:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MpEFe-0000SQ-7j
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 00:42:18 -0400
+	id 1MpGBo-0003Lz-Az
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:46:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MpEFZ-0000Nu-Gb
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 00:42:17 -0400
-Received: from [199.232.76.173] (port=38735 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MpEFZ-0000NX-BH
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 00:42:13 -0400
-Received: from mail-px0-f171.google.com ([209.85.216.171]:47597)
+	id 1MpGBn-0003Ln-Cf
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:46:27 -0400
+Received: from [199.232.76.173] (port=42144 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MpGBn-0003Lk-64
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:46:27 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:61639)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MpEFZ-000486-0Y
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 00:42:13 -0400
-Received: by pxi1 with SMTP id 1so1671016pxi.1
-	for <grub-devel@gnu.org>; Sat, 19 Sep 2009 21:42:12 -0700 (PDT)
+	(envelope-from <richardvoigt@gmail.com>) id 1MpGBm-0007ur-7o
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:46:26 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so534363fga.12
+	for <grub-devel@gnu.org>; Sat, 19 Sep 2009 23:46:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
+	:date:message-id:subject:from:to:cc:content-type
 	:content-transfer-encoding;
-	bh=ZhRyb/lGLLS4DbgikktqZjIilYlKZwVa7RErobi3qVA=;
-	b=mOiwPWzajLm1D/+ndigbYUK5+XlH+6ex3oT1tSw7RWO/6Mt369gxSpOiprVT8ivaMa
-	zKMU4Nd5oSc5veBRu6lf4PCn5CE30xeLQx65knPQ9nj80nghQAbvkOQzrQD5/g10VWM4
-	tsgPTqbkLZ8Wg6YNfyrneS1Pa5IUlt/rjSDrQ=
+	bh=ZlKvqqiqOYyyE9euhNt7daE3snmbDEI/urhxubxxNp4=;
+	b=PrTyKwujHO1kYJwUE0KP1cnTa/bkJgHedCehLykegTVEhs9KvW4Kyt9ig5Rt6fL7aU
+	CGSCxVmfnKzYa/3JcI80Jnc+xb1QHoTjqDiXMGYr6nMcC9Cd9IzuitgLBGi2w1HzniMK
+	Sx4866HoeSwha6c0oGKlwp8Rc0N6KL7XE4rWw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=OBj1UPfExsw4OTTHoWNc4OHlOO45OE0IOrxS9gujJgj0+xLA13uQrY9n+tlNHEXcFj
-	ZaLyw8aHTmhaM3sa2dAquXWvkpDIxlom9EtgUxZibB/TuawMrmYsNQ98KwtXtT9zqD3+
-	5zTHE2YduzjBlIS28bvI/9WtfQNnBYeEoS8d0=
+	:cc:content-type:content-transfer-encoding;
+	b=nF2tnA8/7aKd7ox077TdbMZ/vGWDVEI7C05+0cIGc9ka4sqzSPN4sug0HATOO3insd
+	7WdJ3ngwtBCVzgB+Ut0W8n0fwuimUI971RcGW8fxuG0VYsU8dbkGen+EufJ7TeWX2rk8
+	/OEQKPr5zc+LVay3oVVX7izwoAVCBAECNjuMs=
 MIME-Version: 1.0
-Received: by 10.141.51.5 with SMTP id d5mr195894rvk.172.1253421731957; Sat, 19 
-	Sep 2009 21:42:11 -0700 (PDT)
-In-Reply-To: <20090919213948.GA16537@thorin>
-References: <20090919213948.GA16537@thorin>
-Date: Sun, 20 Sep 2009 12:42:11 +0800
-Message-ID: <ca0f59980909192142w1e26cf58t296d842b388d31bf@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Received: by 10.239.183.22 with SMTP id s22mr259879hbg.6.1253429185055; Sat, 
+	19 Sep 2009 23:46:25 -0700 (PDT)
+In-Reply-To: <4AB4E6EB.4010307@gmail.com>
+References: <20090916194214.GA22363@thorin> <4AB4E6EB.4010307@gmail.com>
+Date: Sun, 20 Sep 2009 01:46:25 -0500
+Message-ID: <2e59e6970909192346h16fc71a2tc29d4441b951f7d3@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: unnecessary parameter in grub_term_register_{input,output} ()
+Cc: rmh@aybabtu.com
+Subject: Re: -Werror and --disable-werror
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,55 +56,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Sep 2009 04:42:19 -0000
+X-List-Received-Date: Sun, 20 Sep 2009 06:46:28 -0000
 
-On Sun, Sep 20, 2009 at 5:39 AM, Robert Millan <rmh@aybabtu.com> wrote:
+On Sat, Sep 19, 2009 at 9:12 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Robert Millan wrote:
+>> Hi,
+>>
+>> -Werror is not in effect. =C2=A0This will help ensuring that all new cod=
+e is
+>> checked to be warning-free before commit (incidentally, I found a newly
+>> introduced bug thanks to this just minutes before enabling it).
+>>
+>>
+> If you mean this change:
 >
-> Maybe there's some subtle detail I'm missing, but it seems to me that it'=
-s
-> completely pointless to pass the `name' parameter in all calls to these
-> two functions:
+> + =C2=A0/* Any value different than `p.offset' will satisfy the check dur=
+ing
+> + =C2=A0 =C2=A0 first loop. =C2=A0*/
+> + =C2=A0lastaddr =3D !p.offset;
+> +
 >
-> =A0static inline void
-> =A0grub_term_register_input (const char *name __attribute__ ((unused)),
-> =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0grub_term_input_t term=
-)
-> =A0{
-> =A0 grub_handler_register (&grub_term_input_class, GRUB_AS_HANDLER (term)=
-);
-> =A0}
+> Then there was no bug here.
+> =C2=A0 =C2=A0 =C2=A0if (labeln && lastaddr =3D=3D p.offset)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0return grub_error (GRUB_ERR_BAD_PART_TABLE, "l=
+oop detected");
 >
-> =A0static inline void
-> =A0grub_term_register_output (const char *name __attribute__ ((unused)),
-> =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 grub_term_output_t te=
-rm)
-> =A0{
-> =A0 grub_handler_register (&grub_term_output_class, GRUB_AS_HANDLER (term=
-));
-> =A0}
->
-> Such as:
->
-> =A0void
-> =A0grub_console_init (void)
-> =A0{
-> =A0 =A0grub_term_register_output ("console", &grub_console_term_output);
-> =A0 =A0grub_term_register_input ("console", &grub_console_term_input);
-> =A0}
->
-> Since we don't use it, and the same information is in term->name anyway.
->
-> Does anyone see a reason not to simplify this?
+> =C2=A0 =C2=A0 =C2=A0labeln++;
+> =C2=A0 =C2=A0 =C2=A0if ((labeln & (labeln - 1)) =3D=3D 0)
 
-Hi,
+This is a check for being an integral power of 2 (or 0), i.e. having a
+single bit set.  Was that the intent?  It's probably worth an
+explanatory comment for the sake of those who aren't familiar with the
+test.
 
-This is used to generate handler.lst automatically, and as name is
-marked as unused, it won't generate extra code.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0lastaddr =3D p.offset;
+>
+> labeln is 0 during first loop run and then lastaddr is set. I explicitly
+> omitted initing variables to have smaller loop detector
 
---=20
-Bean
+I suspect initializing lastaddr, which takes place outside the loop,
+is less expensive than testing labeln on every iteration.
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+>> Since -Werror may be a problem in some situations, I've added a
+>> --disable-werror switch, which does the obvious thing.
+>>
+>>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
