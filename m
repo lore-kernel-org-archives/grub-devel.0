@@ -1,58 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpGGH-0004XF-Lp
-	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:05 -0400
+	id 1MpHfR-0001dj-FT
+	for mharc-grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MpGGF-0004Tf-DL
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:03 -0400
+	id 1MpHfP-0001dd-E6
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MpGGD-0004Qy-Ss
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:02 -0400
-Received: from [199.232.76.173] (port=60451 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MpGGD-0004Qv-Ol
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:01 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:15513)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <richardvoigt@gmail.com>)
-	id 1MpGGD-0008MF-6z
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:01 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1MpGGC-0005zg-Jd
-	for grub-devel@gnu.org; Sun, 20 Sep 2009 02:51:00 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so534669fga.12
-	for <grub-devel@gnu.org>; Sat, 19 Sep 2009 23:50:58 -0700 (PDT)
+	id 1MpHfK-0001dE-LG
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:06 -0400
+Received: from [199.232.76.173] (port=51740 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MpHfK-0001dB-FW
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:02 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:57221)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MpHfJ-0001Rp-UT
+	for grub-devel@gnu.org; Sun, 20 Sep 2009 04:21:02 -0400
+Received: by fxm1 with SMTP id 1so1744493fxm.31
+	for <grub-devel@gnu.org>; Sun, 20 Sep 2009 01:21:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=pb5QUSdK8MjcRmVb7dx1b+uDJNIa+/1cNu5rHZyfeOc=;
-	b=DtyWONUSl/A9m8J2cgaTSWUA6VqdbXPtWfxql9f2fTiDla/hNNAbLxUK3WSK3km93D
-	2g/lQURZBPLHEXVo/a4MV82zqN/24sedxwhSVA9mtvadYAq/HIAPooLKBv1o5cTQkaAu
-	y3/HUSnhVZrI3y6JEHk3sAW+S0rXowHxp0AqQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=jURVX4fVdVp3Z1kvXkO3mKYdd1yZyVjiZQ+lOtkskOa6T1Tw7/Yoz6P71YR1av6C98
-	uxw6M2K+gOR9O/fOuaqI+amqnMyxFma1/W9580kAvGzAsQnqnSbEI79+v+EfymBY9Dqo
-	936DkPd6fjk6s4SEcDo3103f/uLyHamDrOPpc=
+	bh=l27P8fXd7IueceBPnwUoVwOmD2K5egJJau6YzOsyHUM=;
+	b=dJUZR7Nsiv1o67/sZy4fQMWjx1DUEhUh2+Cl+a0FqT96oele6q99y5mC2vSu+hv96F
+	/qqpDKiyUL3jxaTRW646kSVilkx7AeAmV64+pD1C1XxY8Lp3/YQbK5So6qbrryEMdXjA
+	eKuEd3lsdQOJ7Aoj0nQ/+Ire21W7FT8Mk0quc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=phBJoOspPlJ+CV+t+7IY4DGiy4bcuJqFAx9BkQ5FjGtlsog3JJ/kj6Vv35prsQSckq
+	O9UTw0eTtkk97ORkEfTBu7BJ7xKDoz0dfmD7SNCiLPiKVr0nlgTaN5ptHFMMyyFFRuyw
+	MTS2tLZ8HZRfAZBhnW7lWAN4Gfy94bhdTQapg=
 MIME-Version: 1.0
-Received: by 10.239.179.98 with SMTP id c34mr233772hbg.17.1253429458419; Sat, 
-	19 Sep 2009 23:50:58 -0700 (PDT)
-In-Reply-To: <20090919220917.GE13423@riva.ucam.org>
-References: <c202cdf80909120705u58aff93x7215a2eb5252b044@mail.gmail.com>
-	<20090914153537.GB25403@thorin>
-	<c202cdf80909140844t1230b0fatf1a698d560f87fdf@mail.gmail.com>
-	<20090919211049.GB16223@thorin> <20090919220917.GE13423@riva.ucam.org>
-Date: Sun, 20 Sep 2009 01:50:58 -0500
-Message-ID: <2e59e6970909192350n4b8e67edv52c89ce471d20a24@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.195.26 with SMTP id s26mr3441608fgf.23.1253434860962; Sun, 
+	20 Sep 2009 01:21:00 -0700 (PDT)
+In-Reply-To: <ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909190738u2846ae42t3e08d8d9ce24056f@mail.gmail.com>
+	<ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
+Date: Sun, 20 Sep 2009 10:21:00 +0200
+X-Google-Sender-Auth: dadbf09b29a966f6
+Message-ID: <a5d587fb0909200121k51324e56tb2f1875c2260955@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH]: Save boot record before writing to the dest_drive
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,41 +60,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Sep 2009 06:51:04 -0000
+X-List-Received-Date: Sun, 20 Sep 2009 08:21:08 -0000
 
-On Sat, Sep 19, 2009 at 5:09 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
-> On Sat, Sep 19, 2009 at 11:10:49PM +0200, Robert Millan wrote:
->> I'm sorry, but I really see very limited usefulness in this. =C2=A0It's =
-only
->> potentially useful to expert users, but those should know how to backup
->> sectors in their disk already.
+2009/9/19 Bean <bean123ch@gmail.com>:
+> On Sat, Sep 19, 2009 at 10:38 PM, Michal Suchanek <hramrach@centrum.cz> w=
+rote:
+>> Hello
+>>
+>> 2009/9/16 Bean <bean123ch@gmail.com>:
+>>
+>>> set gfxmode=3D"640x480"
+>>> loadfont /unifont.pf2
+>>> ismod vbe
+>>> insmod png
+>>> menutest
+>>>
+>>> It runs four tests, it would pause after each test, press any key to co=
+ntinue.
+>>>
+>>> 1, It starts with text mode with three rects, the second rect have 3
+>>> texts, but the last one is outside the view port and therefore not
+>>> visible.
+>>> 2. It moves the second rect to the top and change the view port, now
+>>> the third text is visible but the first is hidden.
+>>>
+>>> 3-4 rerun the following test in graphic mode. If /r1.png, /r2.png, or
+>>> /r3.png exists, the image will replace the corresponding rect box.
+>>>
+>>
+>> Is it possible to change the demo so that the second rectangle does
+>> not get to top?
+>>
+>> To me it is not obvious where it is raised.
+>>
+>> If it is not possible it's fine with me, I do not think that
+>> overlapping elements have to be supported but if they are not the demo
+>> should look different, right?
 >
-> Of course, like many restore facilities, it's only useful if you
-> remembered or realised that you needed to do the backup before the data
-> was overwritten ...
+> Hi,
+>
+> The second rectangle is raised as we update it. Normally this is what
+> we want as the current selected item should be raised to top. If you
+> want to keep the third rect on top, just update it as well:
+>
+> =C2=A0grub_menu_region_update (&head, r2, 0, 0, r2->common.width,
+> r2->common.height);
+> =C2=A0grub_menu_region_update (&head, r3, 0, 0, r3->common.width,
+> r3->common.height);
+> =C2=A0grub_menu_region_apply_update (head);
+>
+>> why does the menu system have a glyph drawing function?
+>
+>> Is the one in font.c not suitable?
+>
+> The one in font.c is not usable, as it draws the whole glyph, but in
+> the menu system, sometimes we only want to update a portion of it.
 
-As a user of grub, I think that automatically making a backup is nice,
-as long as:
-(1) I can specify not to make the backup
-(2) It doesn't overwrite any existing file unless I explicitly specify
-the filename
+Couldn't you use viewport on the target for this?
+
+This would be a problem if you allowed overlapping but since you do
+not all regions are rectangular and setting up the viewport is easy.
 
 >
-> It would be nice to have a straightforward answer to the sort of bug
-> report that goes "argh, I installed Debian/Ubuntu and it ate the special
-> magic boot loader I carefully installed there five years ago", I must
-> admin.
+>> Why are there two methods for returning text width and height, one in
+>> gfx_region in pixels, the other in text_region in characters? Does
+>> size in characters make any sense? There might be proportional fonts
+>> or at least fonts of different size in the future.
 >
-> --
-> Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [=
-cjwatson@ubuntu.com]
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> For example, we need to find out the length of string "HELLO" so that
+> we can align it to the center of screen. In graphic mode, this would
+> be the pixel width, but in text mode, it's the number of characters,
+> 5.
+
+So the text region is intended for drawing on text screen and the
+graphics region on graphics screen. I assume the check for pure text
+mode is there to choose which one is used.
+
+However, wouldn't this switch in coordinate system complicate further
+extending of the menu system with additional components? With these
+different coordinates every compound component would likely have to
+check which kind of rectangle is currently in use.
+
+Thanks
+
+Michal
 
 
