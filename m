@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MpjoA-00036a-QA
-	for mharc-grub-devel@gnu.org; Mon, 21 Sep 2009 10:24:02 -0400
+	id 1MpkJO-0001ZI-Py
+	for mharc-grub-devel@gnu.org; Mon, 21 Sep 2009 10:56:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mpjo7-00034B-Sx
-	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:23:59 -0400
+	id 1MpkJN-0001WN-5C
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:56:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mpjo3-000319-Ul
-	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:23:59 -0400
-Received: from [199.232.76.173] (port=54971 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mpjo3-00030t-NX
-	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:23:55 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:49683)
+	id 1MpkJI-0001Pd-Se
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:56:16 -0400
+Received: from [199.232.76.173] (port=33675 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MpkJI-0001P7-KS
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:56:12 -0400
+Received: from mail-px0-f183.google.com ([209.85.216.183]:38594)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mpjo3-0000b9-0h
-	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:23:55 -0400
-Received: by fxm1 with SMTP id 1so2336587fxm.31
-	for <grub-devel@gnu.org>; Mon, 21 Sep 2009 07:23:53 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MpkJI-0001ti-1o
+	for grub-devel@gnu.org; Mon, 21 Sep 2009 10:56:12 -0400
+Received: by pxi13 with SMTP id 13so94851pxi.6
+	for <grub-devel@gnu.org>; Mon, 21 Sep 2009 07:56:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=0o1Uasf8LDzZdwaF9grhnWUkfHziQHrTpq5j9OZmjPs=;
-	b=fMWxYvan8697cbq8ViDyEnofvLmvSmVIyjEpeOu+T9Szsj2e9NSBNJFh8XXK+JuNL/
-	/7Nfv7H1FatC/udE/u/pZkyLIn9yw686Z52epDc5wXfkN/dgS6t3IBtXJnykIRSy6k/8
-	nFEbax47jjViBqWrRhOznridhY/4OTxHKeq1E=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=zARNWElqHmB/LUM0Dd9ge8BqgLkEH2wTBywoXHJkKb4=;
+	b=r0881qUU955rXe4J2BxxON20QLpV7duFjXffaGFnF0UUNLSyYWvwWNAIBnDCgQmeOX
+	D8bFkmhDbgCSIwGq+5iBKFHQGUKliy/WETr39kZT70aq6z/TEOhYX8VhJUv7f30+rpzy
+	eGhfKQVxM6BxLhLk8Mb7DGNOA3EnhelUW9mWg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=ZvqWdrLHwaSwIeI8UhFF9u5EuWtViTjxhWPQrstj65ziSQyUyE2BEzn9Wk5ASzhzsE
-	Z4G0MkNagWxIHOPdmzQKdLZUVWHi12t5aptyC64IgWeFtFedL7aTKYn1ikJ3ObbDjUh4
-	SR+rQZ/3f0w9bdQsMYikJ2GBgaifon/1VkZwM=
-Received: by 10.204.5.75 with SMTP id 11mr4337290bku.20.1253543032875;
-	Mon, 21 Sep 2009 07:23:52 -0700 (PDT)
-Received: from ?82.130.79.152? (ifw-public-dock-152-dhcp.ethz.ch
-	[82.130.79.152])
-	by mx.google.com with ESMTPS id 18sm174290fks.10.2009.09.21.07.23.50
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 21 Sep 2009 07:23:50 -0700 (PDT)
-Message-ID: <4AB78C74.6060400@gmail.com>
-Date: Mon, 21 Sep 2009 16:23:48 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=gq878iKxisMKpNMtrmUC+omJcM4nNcF411TYoC07aTvLM4F+mkmY1M9k3ttMVffelg
+	vd20u98Hepu2Yu2mrlP6NYQOkS5rI+2V/VpfPTwfkzyiHMAz+c+D/CrZxYHuyld4N7f2
+	hV4hrOLPKv1Gq8xWtF3bARnwX1WyfSKg4bh8Q=
 MIME-Version: 1.0
+Received: by 10.140.127.20 with SMTP id z20mr237036rvc.186.1253544970447; Mon, 
+	21 Sep 2009 07:56:10 -0700 (PDT)
+In-Reply-To: <a5d587fb0909210216l4d8ba41fi50fa625ba302e647@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909190738u2846ae42t3e08d8d9ce24056f@mail.gmail.com>
+	<ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
+	<a5d587fb0909200130q5bd77617ida6078a85a50d44f@mail.gmail.com>
+	<ca0f59980909201117h220b9d72r5af31d4d3c5ab51b@mail.gmail.com>
+	<a5d587fb0909210216l4d8ba41fi50fa625ba302e647@mail.gmail.com>
+Date: Mon, 21 Sep 2009 22:56:10 +0800
+Message-ID: <ca0f59980909210756g2466b73dide0f97edd550af01@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4ab726d8.9d53f10a.2065.414bSMTPIN_ADDED@mx.google.com>
-	<4AB78965.8000606@gmail.com>
-In-Reply-To: <4AB78965.8000606@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Current Grub2 & problem with /boot on different drive
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,77 +58,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Sep 2009 14:24:00 -0000
+X-List-Received-Date: Mon, 21 Sep 2009 14:56:17 -0000
 
-Dean Loros wrote:
-> Today's Topics:
->   
->>    7. Re: Current Grub2 & problem with /boot on different drive
->>       (Vladimir 'phcoder' Serbinenko)
->>
->>
->> ----------------------------------------------------------------------
->>   
->>     
->
-> Message: 7
-> Date: Sun, 20 Sep 2009 22:00:13 +0200
-> From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-> Subject: Re: Current Grub2 & problem with /boot on different drive
-> To: The development of GRUB 2 <grub-devel@gnu.org>
-> Message-ID: <4AB689CD.4060501@gmail.com>
-> Content-Type: text/plain; charset=UTF-8
->
-> Dean Loros wrote:
->
->   
->>> Greetings--
+On Mon, Sep 21, 2009 at 5:16 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> 2009/9/20 Bean <bean123ch@gmail.com>:
+>> On Sun, Sep 20, 2009 at 4:30 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
 >>>
->>> Ubuntu has been testing Grub2 for a number of months now & a
->>> "interesting" problem has surfaced. If your /boot is on a different
->>> drive than the MBR, you will have several minutes of drive use before
->>> you get to the Grub2 menu. My current timing is 3min 50sec to menu--this
->>> is with a i7-920 system with four internal drives--all SATA-II. My first
->>> bug report on Launchpad was dated 8-28-2009 & this had started a few
->>> days earlier. Before that date, Grub2 would take only 3~5 seconds to get
->>> to menu. Updates after this have not cured this issue. The current
->>> "work-around" in the bug report is to re-set MBR & /boot to the first
->>> drive. This problem only shows up in multi-boot/multi-drive systems.
+>>> So the text region is intended for drawing on text screen and the
+>>> graphics region on graphics screen. I assume the check for pure text
+>>> mode is there to choose which one is used.
 >>>
->>>   
->>>       
->>   
->>     
-> We have theoretically discussed this problem with Robert but weren't
-> sure if instances of it exist. The problem is that (UUID=..) syntax
-> rescans all drives on every access. We devised a solution to split
-> search.mod into search_uuid.mod, search_file.mod and so on but we agreed
-> that it will be done after 1.97 due to amount of changes it requires.
-> I'm ok to implement it, it's not much work but I can't make any promises
-> about my current disponibility.
-> As a workaround for time being you can use one or more of the following:
-> 1) Increase cache size. Can this be done in 1.97?
-> Change include/grub/disk.h and replace
-> #define GRUB_DISK_CACHE_NUM     1021
-> with a bigger number
-> 2) Modify scripts to hardcode boot device and not use UUID. If you
-> change disk order it will result in boot failure but it may be a local
-> workaround
-> 3) add search -s -u <UUID> as first command of your grub.cfg
+>>> However, wouldn't this switch in coordinate system complicate further
+>>> extending of the menu system with additional components?
+>>>
+>>> With these different coordinates every compound component would likely
+>>> have to check which kind of rectangle is currently in use.
+>>>
+>>> Still it might work - borders have to be drawn differently, pictures
+>>> currently don't work, and alignment should work with any units (and
+>>> it's easier to see rounding errors if the units are large).
+>>>
+>>> There is slight issue with element placement, though, If somebody uses
+>>> pixel coordinates for placing elements then the offsets will suddenly
+>>> become huge in text mode. Shouldn't the layouts be more portable?
+>>
+>> Hi,
+>>
+>> I'm thinking about using the "c" unit as default, as it's usable in
+>> both text and graphic mode, this would help to create portable config
+>> file. If user really want to use pixel unit, he can add "p" suffix,
+>> such as 100p.
 >
+> What does c mean in graphics mode? I can see that in text mode it's
+> one character cell in either direction but there is no such thing in
+> graphics mode be cause different fonts and even different letters of
+> the same font have different character cells.
 >
-> Hi Vladimir--
->
-> I have tried option #3 & have a question about syntax--should it be just search -s -u UUID number or should the number be in <> ?
->
-> I tried without the <> & grub took the same ammount of time as before--I have edited grub.cfg with the <>, but have not rebooted with it in that form until I hear from you on this.
->   
-It's without <>. Well I extected it to have only partial effect since
-grub.cfg is parsed quite lately
-> Thanks!!!!
-> Dean Loros
->
->   
+> What would be especially confusing when using such a unit is that most
+> fonts (except perhaps CJK) have different character width and height
+> so does this mean the average (maximum, ,,) width of a character,
+> height of a character, or a different thing depending on the direction
+> in which the unit is used (vertical, horizontal)?
 
+Hi,
+
+In graphic mode, 'c' unit is the width/height of the reference
+character ( I use 'O' as reference character in menu_test.c) using
+system default font, this ensure that 1c is always the same size in
+the current system.
+
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
