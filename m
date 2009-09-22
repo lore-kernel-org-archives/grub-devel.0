@@ -1,54 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MqAf9-00072d-KB
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 15:04:31 -0400
+	id 1MqAwi-0007le-Cq
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 15:22:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MqAf7-00071G-R0
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:04:29 -0400
+	id 1MqAwg-0007kq-1p
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:22:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MqAf7-00070f-6g
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:04:29 -0400
-Received: from [199.232.76.173] (port=44959 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MqAf7-00070c-3v
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:04:29 -0400
-Received: from ey-out-1920.google.com ([74.125.78.144]:56750)
+	id 1MqAwf-0007kR-Cd
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:22:37 -0400
+Received: from [199.232.76.173] (port=57769 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqAwf-0007kM-6E
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:22:37 -0400
+Received: from fg-out-1718.google.com ([72.14.220.152]:64584)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lars.curator@gmail.com>) id 1MqAf6-0005fZ-LZ
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:04:28 -0400
-Received: by ey-out-1920.google.com with SMTP id 3so17002eyh.34
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 12:04:27 -0700 (PDT)
+	(envelope-from <james.dutton@gmail.com>) id 1MqAwe-0001K4-TJ
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 15:22:37 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so1142949fga.12
+	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 12:22:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=5yJSPd3StuYddahJRGnN8yf5TVEepXCFmzBoxsRTHGA=;
-	b=qiAIV2rItPvsAdzvGGKH0yg7d0MXZNpsbSgUdoE3hnT+zCy03aklUdkgbXEn6U5Y5n
-	alNn6kW6YOYcz1v/BeATSvNYlNayzBbRXvDF3DH3SJk62j7xviS2VnbAucChJhDYM+Mp
-	QlA/QaL7MM9pScmVIjgSJ39t1m4bu+DS6ig98=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=I+39m9h+qRvGOyYlBTbu2X2aDaY6Nd3LAlIZQQcAwW4=;
+	b=I9SnOjbOPQ5A78NdYQZqjQV89gB1d5vrLHSbh8wTKE2GTksxHriLB6pb+/tDb6m3NO
+	lLipUMT3j6K/ll0PZ5sWx6ZhQgw3RBWOS2FzGdfr9L8GOOm0AExLqE729CTpXSIAvq+A
+	IiKSglyvr6K1xfCcyy7rJp0bOP1VBbswSUMLk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=EQs6TGwwG8BCPTz/f7eJZ570qsfIB356Xp26ZjGsui8kmR90BQIqiElfGtzuKDx4m9
-	3NaGj46dFhE3wPdNDnehhbrGsiAB8LUBVscUhL1caPb4kOLxmOPkaOKQg9FPgz1pUwPw
-	+CvlAv5lkzIXs5rq50ewIgr4D5zGd5jBC5nUo=
-Received: by 10.211.146.31 with SMTP id y31mr4867241ebn.72.1253646266895;
-	Tue, 22 Sep 2009 12:04:26 -0700 (PDT)
-Received: from ?192.168.11.32? (dsl-roibrasgw1-ff93c100-196.dhcp.inet.fi
-	[88.193.147.196])
-	by mx.google.com with ESMTPS id 10sm494376eyz.42.2009.09.22.12.04.25
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 22 Sep 2009 12:04:26 -0700 (PDT)
-Message-ID: <4AB91FB8.7000107@gmail.com>
-Date: Tue, 22 Sep 2009 22:04:24 +0300
-From: Lars Nooden <lars.curator@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=GipqU5Y6Hb76XcJ0NMFKqEMiAT4fM1D0uGBnP1vzhXjJYojeDSObmNVu1OGxjtAUVf
+	TM0LiTPeaxnFL8F78jrdeCo5Tt+8xFEi+GvvtmtaPClZofIGnjE5KoGdXOlCRPetdvK8
+	+Srg+Bszku7Prh81sS+MN/fjKdsHxFyArEkzg=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+Received: by 10.86.222.15 with SMTP id u15mr1226147fgg.33.1253647355691; Tue, 
+	22 Sep 2009 12:22:35 -0700 (PDT)
+In-Reply-To: <4AB91FB8.7000107@gmail.com>
 References: <ad2655cb0909221157q3737703m10b9b5401cc3acc8@mail.gmail.com>
-In-Reply-To: <ad2655cb0909221157q3737703m10b9b5401cc3acc8@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
+	<4AB91FB8.7000107@gmail.com>
+Date: Tue, 22 Sep 2009 20:22:35 +0100
+Message-ID: <ad2655cb0909221222x4db1897fgfa6bb8dace6d74@mail.gmail.com>
+From: James Courtier-Dutton <james.dutton@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Save boot record before writing to the dest_drive
 X-BeenThere: grub-devel@gnu.org
@@ -63,16 +54,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2009 19:04:29 -0000
+X-List-Received-Date: Tue, 22 Sep 2009 19:22:38 -0000
 
-James Courtier-Dutton wrote:
-> I think this would be a good feature, because if nothing else, I
-> permits the user to "uninstall grub" if they so wish.
+2009/9/22 Lars Nooden <lars.curator@gmail.com>:
+> James Courtier-Dutton wrote:
+>> I think this would be a good feature, because if nothing else, I
+>> permits the user to "uninstall grub" if they so wish.
+>
+> I would disagree with the use case described, but agree that having the
+> ability to roll back to the previous boot record could possibly be of
+> value.
+>
+> -Lars
+>
 
-I would disagree with the use case described, but agree that having the
-ability to roll back to the previous boot record could possibly be of
-value.
-
--Lars
+So, if one did a dd backup of the boot sector and the embedded area
+before the first partition, is there a tool that can replace those
+sectors but do it safely. E.g. Only replace the number of sectors that
+fit before the first partition, and preserve the current partition
+table, and not use the partition table from the dd backup.
 
 
