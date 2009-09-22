@@ -1,27 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mq9mE-0002WZ-RC
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 14:07:46 -0400
+	id 1MqABW-0004rG-TP
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 14:33:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mq9mD-0002Ui-LM
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:07:45 -0400
+	id 1MqABU-0004r3-I1
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:33:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mq9m9-0002ND-N4
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:07:45 -0400
-Received: from [199.232.76.173] (port=57761 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mq9m9-0002MW-EU
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:07:41 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:60367)
+	id 1MqABQ-0004qX-1V
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:33:52 -0400
+Received: from [199.232.76.173] (port=56261 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqABP-0004qU-S2
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:33:47 -0400
+Received: from mail-pz0-f201.google.com ([209.85.222.201]:40674)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Mq9m8-0004jq-P1
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:07:41 -0400
-Received: from [85.180.51.189] (e180051189.adsl.alicedsl.de [85.180.51.189])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0MKt2u-1Mq9m72acp-000Gzu; Tue, 22 Sep 2009 20:07:39 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	(envelope-from <bean123ch@gmail.com>) id 1MqABP-0000vq-F2
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 14:33:47 -0400
+Received: by pzk39 with SMTP id 39so258pzk.15
+	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 11:33:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=Vz0u2r6KGMdW4C2tekZllLjdf3GGnhGfrNOG1YgBxrk=;
+	b=h5BUgxdQdnWS3ZTDt4NaDBDtOQqZmzEEarJFmJA1X1qcyIAj50dXE0b9iC0MPz+BPu
+	t8k75sC4tUXzdMdPjOAXcEZhm5B2ioT6hN7EG9XerUkyZO6DB58GvHFPlmwNAKaGpGt8
+	a6GQAQlRNWa8qsD2s7iqvdSyuN4WbOHn8uBwE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=AtrPFFhAWJcis2tw/BSkMKEEUW7Z059bonx8zlVS6HfkwOZ51ZJo2C1Ke8pWZzXGHA
+	Oj6BQB5HwelGlPYg3G72JPn/tZVAAT4X88V83WfwsOSRJcl3WIV5WnBK64N0AGuJhZQ3
+	KiW261ZxEqJ4sCaJKIjqMznN2jlTm0ou5+qlo=
+MIME-Version: 1.0
+Received: by 10.140.202.12 with SMTP id z12mr73074rvf.112.1253644028609; Tue, 
+	22 Sep 2009 11:27:08 -0700 (PDT)
 In-Reply-To: <4AB90F3F.7020904@zbh.uni-hamburg.de>
 References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
-	<4AB689CA.3030404@gmail.com>	<4AB7C750.3050200@zbh.uni-hamburg.de>
 	<4AB7ECDD.8030007@zbh.uni-hamburg.de>
 	<a5d587fb0909220701x20395bd9k2917cbc9b9a43a5c@mail.gmail.com>
 	<4AB8E0DE.4040908@zbh.uni-hamburg.de>
@@ -31,17 +43,12 @@ References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
 	<4AB90A90.7000703@zbh.uni-hamburg.de>
 	<1253641375.2840.32.camel@fz.local>
 	<4AB90F3F.7020904@zbh.uni-hamburg.de>
-Content-Type: text/plain; charset="UTF-8"
-Date: Tue, 22 Sep 2009 20:07:38 +0200
-Message-Id: <1253642858.22288.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.27.92 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/FBXxv6jizXOjZ0TuOufG0UAeyW9u3hxvQpFd
-	Rw3t2RKx27bMsRutJFxaX9NcM0M/RCad+BPb9GAWCqLiwgr1Qs
-	s1pSiXahHr6/+H41CSsPwWtA3FEVM0w
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Date: Wed, 23 Sep 2009 02:27:08 +0800
+Message-ID: <ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Grub2 and Efi (MacBook 5,1)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,55 +62,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2009 18:07:46 -0000
+X-List-Received-Date: Tue, 22 Sep 2009 18:33:53 -0000
 
-Am Dienstag, den 22.09.2009, 19:54 +0200 schrieb Stefan Bienert:
+On Wed, Sep 23, 2009 at 1:54 AM, Stefan Bienert
+<bienert@zbh.uni-hamburg.de> wrote:
 > Felix Zielcke wrote:
-> > Am Dienstag, den 22.09.2009, 19:34 +0200 schrieb Stefan Bienert:
-> >> Michal Suchanek wrote:
-> >>> Unfortunately. grub refuses to pass on vga=ask for me.
-> > 
-> > vga=ask only works with the old linux loader, linux16.
-> > But that isn't avaible in EFI because in EFI you can't load the kernel
-> > with its 16 bit entry point.
-> > 
-> > 
-> >>> I am not sure what vbios is supposed to do for you. There is also the
-> >>> question when the graphics card is switched to vga. Normally the
-> >>> kernel expects the card to be in vga state so it should be probably
-> >>> done by grub.
-> >> OK...so, do we have any more dense tips, here? Sounds like the two of us
-> >> are somehow lost ;-) I tried playing around with video=... without any
-> >> success. Where can I find some docu on grub2 video and vga options?
-> >>
-> 
-> > you're searching in the wrong place. video and vga are options for the
-> > Linux kernel.
-> > Though vga= is parsed by grub, because the kernel excepts it's value in
-> > a different format then in the standard commandline.
-> > Note that `set gfxpayload=1024x768x16' (or whatever resolution/depth you
-> > want) is now the prefered way with the new Linux loader.
-> 
+>> Am Dienstag, den 22.09.2009, 19:34 +0200 schrieb Stefan Bienert:
+>>> Michal Suchanek wrote:
+>>>> Unfortunately. grub refuses to pass on vga=ask for me.
+>>
+>> vga=ask only works with the old linux loader, linux16.
+>> But that isn't avaible in EFI because in EFI you can't load the kernel
+>> with its 16 bit entry point.
+>>
+>>
+>>>> I am not sure what vbios is supposed to do for you. There is also the
+>>>> question when the graphics card is switched to vga. Normally the
+>>>> kernel expects the card to be in vga state so it should be probably
+>>>> done by grub.
+>>> OK...so, do we have any more dense tips, here? Sounds like the two of us
+>>> are somehow lost ;-) I tried playing around with video=... without any
+>>> success. Where can I find some docu on grub2 video and vga options?
+>>>
+>
+>> you're searching in the wrong place. video and vga are options for the
+>> Linux kernel.
+>> Though vga= is parsed by grub, because the kernel excepts it's value in
+>> a different format then in the standard commandline.
+>> Note that `set gfxpayload=1024x768x16' (or whatever resolution/depth you
+>> want) is now the prefered way with the new Linux loader.
+>
 > AHA! Well, confusion rises ...
-> 
+>
 > So, my grub-legacy configuration uses none of video or vga options...is
 > there a way to test if efifb is working with my kernel, anyway? I think
 > a hint where to search should be enough.
-> 
+>
 > Just to get this right: If I use any framebuffer beside efifb, I need to
 > load a video bios?
-
-I don't have any EFI system myself and thus never used it, so I can't
-help wit that.
+>
 > And last, but not least: What does "Linux loader" mean?
-> 
 
-The linux or linux16 commands in GRUB 2.
+Hi,
 
+You can try my repo at at http://github.com/bean123/grub/, I believe
+it has some uncommitted patches for the EFI platform.
+
+You can use the following menuentry:
+
+menuentry "Gentoo Linux 3 NOAGB NOEFI"
+{
+    root=(hd1,3)
+    fakebios
+    linux /boot/kernel-2.6.27-gentoo-r8-n root=/dev/sda4 video=efifb
+noefi acpi=force
+    initrd /boot/...
+}
+
+loadbios is only useful if you want to use accelerated graphic driver
+for some ati or intel card, mb 5.1 has nvidia card, so fakebios would
+do.
+
+noefi is used to work around a bug in 2.6.27-2.6.28 amd64 kernel.
+However, if you use noefi, you must also use fakebios/loadbios
+otherwise the keyboard is not responsive after boot. But
+fakebios/loadbios would cause problem in some new mb model. If that's
+the case, you can try the 2.6.26 amd64 kernel without fakebios and
+noefi option.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer
+Bean
 
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
