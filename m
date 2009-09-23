@@ -1,51 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MqMu3-0000br-9E
-	for mharc-grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:43 -0400
+	id 1MqQ2X-0000u6-9Q
+	for mharc-grub-devel@gnu.org; Wed, 23 Sep 2009 07:29:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MqMu1-0000bm-HL
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:41 -0400
+	id 1MqQ2U-0000rk-Ja
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 07:29:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MqMtx-0000ba-QA
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:41 -0400
-Received: from [199.232.76.173] (port=59856 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MqMtx-0000bX-Me
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:37 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:2762)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <mikko.rantalainen@peda.net>)
-	id 1MqMtx-00022u-4p
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:37 -0400
-Received: from posti7.jyu.fi ([130.234.4.44])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mikko.rantalainen@peda.net>) id 1MqMtt-00026P-C7
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:33 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n8N88TWi004997;
-	Wed, 23 Sep 2009 11:08:29 +0300
-X-Virus-Scanned: amavisd-new at cc.jyu.fi
-Received: from posti7.jyu.fi ([127.0.0.1])
-	by localhost (posti7.jyu.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id I1iV8wpVjxIS; Wed, 23 Sep 2009 11:08:26 +0300 (EEST)
-Received: from [130.234.78.125] (semyol-329-b.ktl.jyu.fi [130.234.78.125])
-	(authenticated bits=0)
-	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n8N88PqX004992;
-	Wed, 23 Sep 2009 11:08:26 +0300
-Message-ID: <4AB9D76C.5040307@peda.net>
-Date: Wed, 23 Sep 2009 11:08:12 +0300
-From: Mikko Rantalainen <mikko.rantalainen@peda.net>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	id 1MqQ2T-0000qj-I5
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 07:29:37 -0400
+Received: from [199.232.76.173] (port=36133 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqQ2T-0000qZ-D0
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 07:29:37 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:21707)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MqQ2S-0002T6-Vk
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 07:29:37 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so184774fge.12
+	for <grub-devel@gnu.org>; Wed, 23 Sep 2009 04:29:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=dTZXgFEvar8gNjDCGgV/c288mHNX7UnQkw7L4eRRN8E=;
+	b=Lh20YJOso7GKdkA+wwtIeF1uWeKyA6e2uQQ+LotN6PIT83SXb/kfKCDTz7jMvSku5P
+	FGx2x+soARkfeh+x8Tm8wi9dSmePgLEJ+qpxLBvpK6x10ti3i3Gfkb2ckxhpd8Sn6rwA
+	lFI6/fgs7zELIM9o0Zgn47BgDBU7a4PlgpZhE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=L/suo7X+m4jPUvXqclHlFAp09kAKlvdsljL1AtOPlOKpSQS2gioCLELgaBgZCrf1s3
+	IFGmIcpPtuE9Es10CgGV+0hd1t/5hbp8mZtc6FSaIQZNFtCiqgAGzjAWGE1S87E2QyLZ
+	1JQXjMyqfThnV4AHZ7/aNLOprxNyRTty/GaxU=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.170.4 with SMTP id s4mr1942531fge.9.1253705374948; Wed, 23 
+	Sep 2009 04:29:34 -0700 (PDT)
+In-Reply-To: <ca0f59980909210756g2466b73dide0f97edd550af01@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909190738u2846ae42t3e08d8d9ce24056f@mail.gmail.com>
+	<ca0f59980909191348g35d4887en849fc79c1bd26285@mail.gmail.com>
+	<a5d587fb0909200130q5bd77617ida6078a85a50d44f@mail.gmail.com>
+	<ca0f59980909201117h220b9d72r5af31d4d3c5ab51b@mail.gmail.com>
+	<a5d587fb0909210216l4d8ba41fi50fa625ba302e647@mail.gmail.com>
+	<ca0f59980909210756g2466b73dide0f97edd550af01@mail.gmail.com>
+Date: Wed, 23 Sep 2009 13:29:34 +0200
+X-Google-Sender-Auth: 407699cc5c4f2f18
+Message-ID: <a5d587fb0909230429i39ffb68fl3b5eb6630a83c4ee@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <c202cdf80909120705u58aff93x7215a2eb5252b044@mail.gmail.com>
-In-Reply-To: <c202cdf80909120705u58aff93x7215a2eb5252b044@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigD8357ECD0E4D31B18466370D"
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH]: Save boot record before writing to the dest_drive
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,91 +64,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Sep 2009 08:08:41 -0000
+X-List-Received-Date: Wed, 23 Sep 2009 11:29:38 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD8357ECD0E4D31B18466370D
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
+2009/9/21 Bean <bean123ch@gmail.com>:
+> On Mon, Sep 21, 2009 at 5:16 PM, Michal Suchanek <hramrach@centrum.cz> wr=
+ote:
+>> 2009/9/20 Bean <bean123ch@gmail.com>:
+>>> On Sun, Sep 20, 2009 at 4:30 PM, Michal Suchanek <hramrach@centrum.cz> =
+wrote:
+>>>>
+>>>> So the text region is intended for drawing on text screen and the
+>>>> graphics region on graphics screen. I assume the check for pure text
+>>>> mode is there to choose which one is used.
+>>>>
+>>>> However, wouldn't this switch in coordinate system complicate further
+>>>> extending of the menu system with additional components?
+>>>>
+>>>> With these different coordinates every compound component would likely
+>>>> have to check which kind of rectangle is currently in use.
+>>>>
+>>>> Still it might work - borders have to be drawn differently, pictures
+>>>> currently don't work, and alignment should work with any units (and
+>>>> it's easier to see rounding errors if the units are large).
+>>>>
+>>>> There is slight issue with element placement, though, If somebody uses
+>>>> pixel coordinates for placing elements then the offsets will suddenly
+>>>> become huge in text mode. Shouldn't the layouts be more portable?
+>>>
+>>> Hi,
+>>>
+>>> I'm thinking about using the "c" unit as default, as it's usable in
+>>> both text and graphic mode, this would help to create portable config
+>>> file. If user really want to use pixel unit, he can add "p" suffix,
+>>> such as 100p.
+>>
+>> What does c mean in graphics mode? I can see that in text mode it's
+>> one character cell in either direction but there is no such thing in
+>> graphics mode be cause different fonts and even different letters of
+>> the same font have different character cells.
+>>
+>> What would be especially confusing when using such a unit is that most
+>> fonts (except perhaps CJK) have different character width and height
+>> so does this mean the average (maximum, ,,) width of a character,
+>> height of a character, or a different thing depending on the direction
+>> in which the unit is used (vertical, horizontal)?
+>
+> Hi,
+>
+> In graphic mode, 'c' unit is the width/height of the reference
+> character ( I use 'O' as reference character in menu_test.c) using
+> system default font, this ensure that 1c is always the same size in
+> the current system.
 
-kashyap garimella wrote at 2009-09-12:
-> Greetings!
->=20
-> I have added the following new features:
->=20
-> 1) when grub-setup runs, it automatically stores the areas of (mbr + em=
-bed)
-> region, which are overwritten, into the file (in the following specifie=
-d
-> format) in root directory.
->=20
-> 2) grub-setup can restore the stored mbr in the following format back t=
-o
-> destination drive:
-> [...]
->=20
-> PROBLEMS:
-> A warning:
-> util/i386/pc/grub-setup.c:93: warning: =91backup_img=92 may be used
-> uninitialized in this function
-> When I remove the line (496 in the patched one):   free(backup_img);
-> the warning goes off.
-> I could not understand how to resolve it. I need some help
+IIRC traditionally X is used for height and m for width.
 
-I looked at the patch and it seems that the problem could be caused by
-following code:
+Either way it is a unit that is not the same when measured vertically
+and horizontally, and it is not possible to draw a square using this
+unit.
 
-> +  if (!backup_fp)
-> +  {
-> +    strcpy(grub_errmsg,"Unable to create the backup file");
-> +    goto unable_to_save;
-> +  }
-> +
-> +  /* 8 bytes for embed_region.start, another 8 for core_size */
-> +  int backup_img_size =3D  core_size + GRUB_DISK_SECTOR_SIZE + 8  + 8 =
-+ 1 /* seperation byte 0xff */ ;
-> +  backup_img =3D (char *) xmalloc (backup_img_size);
-=2E..
-> +save_finish: =20
-> +  fclose (backup_fp);
-> +  free(backup_path);
-> +  free(backup_img);
+Also when you want to make a box that accomodates n lines of text you
+need a unit for line-height. That is, you need to take into account
+the maximum rise of characters like =C3=85=C3=95=E1=B9=8C=E1=B9=8E, and max=
+imum fall of
+characters like =E1=B6=98=C9=80 and also include some space between the lin=
+es so
+that they do not merge visually.
 
-Notice that you're using "goto" to skip initialization of backup_img and
-you blindly free()ing it in "save_finish".
+I guess it would be quite common to either display a box that can
+accommodate a piece of text or a box that fits the most lines of text
+possible in a given space so it would be useful to have units for
+that.
 
-I think a nice way to fix this (if you want to use "goto") is to use
-multiple clean up labels. Like this:
+Thanks
 
-+save_cleanup_backup_img:
-+  free(backup_img);
-+save_cleanup_backup_fp:
-+  fclose (backup_fp);
-+save_cleanup_backup_path:
-+  free(backup_path);
-
-Note that you should release the resources in reverse order compared to
-the order of acquiring the resources. If you need to bail out after you
-have acquired the backup_fp but have not yet acquired the backup_img,
-use "goto save_cleanup_backup_fp".
-
---=20
-Mikko
-
-
---------------enigD8357ECD0E4D31B18466370D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAkq513kACgkQFNzRB1YxaOt3lACeOP7wp9rYhzZCbhC1GlVOVUmr
-t/QAoJSwqDVJqXsRlxsjd0GgczA02qT+
-=2Vi/
------END PGP SIGNATURE-----
-
---------------enigD8357ECD0E4D31B18466370D--
+Michal
 
 
