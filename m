@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MqBiq-0000fd-5B
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 16:12:24 -0400
+	id 1MqHAf-0007O3-36
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2009 22:01:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MqBio-0000ee-S1
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 16:12:22 -0400
+	id 1MqHAc-0007N2-48
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 22:01:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MqBik-0000dr-Bq
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 16:12:22 -0400
-Received: from [199.232.76.173] (port=50238 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MqBik-0000do-9x
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 16:12:18 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:36304)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MqBij-00027h-KS
-	for grub-devel@gnu.org; Tue, 22 Sep 2009 16:12:18 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n8MKCEOH050092
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 22:12:14 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 43BC6164D08
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 22:12:14 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 15214-10 for <grub-devel@gnu.org>;
-	Tue, 22 Sep 2009 22:12:09 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 91939164D1F
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 22:12:09 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 54F1C1C06D9
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 22:12:09 +0200 (CEST)
-Message-ID: <4AB92F99.3020302@zbh.uni-hamburg.de>
-Date: Tue, 22 Sep 2009 22:12:09 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090912)
+	id 1MqHAW-0007LA-QJ
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 22:01:25 -0400
+Received: from [199.232.76.173] (port=56859 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqHAW-0007L7-Jp
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 22:01:20 -0400
+Received: from web112116.mail.gq1.yahoo.com ([67.195.22.94]:24757)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <mr_hyro@yahoo.com>) id 1MqHAV-0007yn-Ru
+	for grub-devel@gnu.org; Tue, 22 Sep 2009 22:01:20 -0400
+Received: (qmail 2366 invoked by uid 60001); 23 Sep 2009 02:01:18 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1253671278; bh=hKVlHMIMwmcD98QdHv/B8R0TQxXqJgIg0qUSCNUj4KQ=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=Joerufv32zZj+QwYLZOlQXTV6zbSOpfpEVLzw/TJ0zO49hwVI46so77ubTsJjv6MjJml9/YI4wbanumg7uoz/6iMH0b2xcXt2qmeHf1K5emyCqcgG15iJdCu6i1DnSS3RSm+uAnnYy3Ebf8gJICsGpbBTTICIf9PItgQMSEX0Xc=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=2eBCeVrMKIGWYfLYjEOz+6flEj0NFqgRpltBd32kX/HuvFUPh16u9+iEod7N8kvPvxzl0bXlh7qJZMcew+VLW7T8nxWJC0nAmXs1lQAY07sqhDV08vDqm2c0AF4U9ELgC/D/If3atf9wzV0KhHdR5JMEEKOxDKDROHZGLX5pMeo=;
+Message-ID: <875790.2323.qm@web112116.mail.gq1.yahoo.com>
+X-YMail-OSG: uwUK8Z8VM1mW2BbU3nFPLkGYM3FpHL9pp.xMw7p6IoP2LWvjGEEwNyuWDJ6tQXRWVZqpG2QA2cr70l0rphuskaF_9Bu16UbZbN62TytSEDtIbdrSOyhyb58jNySHMt3JnT8X0m7Yw7ty5pB4CP30StQZRuBlzhIs3xbKJe4nvvEPMK_ZkBZ00chQGur3jZnQdgLSs9NEdAIxSfOu5hDT65PfvH7vxbyI.F1zq_LFX1SXARF47vn2XxUGkssUfHJfhdrCkhdF09EJfKuYhOm2aE5VWhwqbH3hQSZtoOz23O3O.Ab96vxom5izChYEoiYvpOJsWiz6JiS6gbH2nkoNHug_zsprzg--
+Received: from [98.109.157.67] by web112116.mail.gq1.yahoo.com via HTTP;
+	Tue, 22 Sep 2009 19:01:18 PDT
+X-Mailer: YahooMailClassic/7.0.14 YahooMailWebService/0.7.347.2
+Date: Tue, 22 Sep 2009 19:01:18 -0700 (PDT)
+From: Andrey Shuvikov <mr_hyro@yahoo.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<4AB7ECDD.8030007@zbh.uni-hamburg.de>	<a5d587fb0909220701x20395bd9k2917cbc9b9a43a5c@mail.gmail.com>	<4AB8E0DE.4040908@zbh.uni-hamburg.de>	<a5d587fb0909220741x17843680p11ddcab190ca4e64@mail.gmail.com>	<4AB8EA28.5010209@zbh.uni-hamburg.de>	<a5d587fb0909220829g6ba446d7p20f8dd67291d4467@mail.gmail.com>	<4AB90A90.7000703@zbh.uni-hamburg.de>	<1253641375.2840.32.camel@fz.local>	<4AB90F3F.7020904@zbh.uni-hamburg.de>
-	<ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>
-In-Reply-To: <ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Grub2 and Efi (MacBook 5,1)
+Content-Type: multipart/mixed; boundary="0-314543374-1253671278=:2323"
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: grub-install for FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,59 +46,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2009 20:12:23 -0000
+X-List-Received-Date: Wed, 23 Sep 2009 02:01:26 -0000
 
-> Hi,
-> 
-> You can try my repo at at http://github.com/bean123/grub/, I believe
-> it has some uncommitted patches for the EFI platform.
-> 
-> You can use the following menuentry:
-> 
-> menuentry "Gentoo Linux 3 NOAGB NOEFI"
-> {
->     root=(hd1,3)
->     fakebios
->     linux /boot/kernel-2.6.27-gentoo-r8-n root=/dev/sda4 video=efifb
-> noefi acpi=force
->     initrd /boot/...
-> }
-> 
-> loadbios is only useful if you want to use accelerated graphic driver
-> for some ati or intel card, mb 5.1 has nvidia card, so fakebios would
-> do.
-> 
-> noefi is used to work around a bug in 2.6.27-2.6.28 amd64 kernel.
-> However, if you use noefi, you must also use fakebios/loadbios
-> otherwise the keyboard is not responsive after boot. But
-> fakebios/loadbios would cause problem in some new mb model. If that's
-> the case, you can try the 2.6.26 amd64 kernel without fakebios and
-> noefi option.
-> 
+--0-314543374-1253671278=:2323
+Content-Type: text/plain; charset=us-ascii
 
-Thanks for the reply. I cloned your repo to my hard disk, compiled and
-now I'm at image generation:
+Hello,
 
-grub-mkimage -o grub.efi acpi affs afs_be afs appleldr befs_be befs
-bitmap blocklist boot bufio cat chain cmp configfile cpio crc datehook
-date dm_nv echo efi_fb elf ext2 extcmd fat fixvideo font fs_file fshelp
-fs_uuid gfxmenu gfxterm gptsync gzio halt handler hello help hexdump hfs
-hfspbless hfsplus iso9660 jfs jpeg keystatus linux loadbios loadenv
-loopback ls lspci lua lvm mdraid memrw minicmd minix mmap msdospart
-normal ntfscomp ntfs part_acorn part_amiga part_apple part_bsd part_gpt
-part_msdos part_sun part_sunpc parttool password pci png probe raid5rec
-raid6rec raid read reboot reiserfs scsi search setjmp sfs sh sleep tar
-terminfo test tga trig true udf ufs1 ufs2 utf video_fb video videotest
-xfs xnu xnu_uuid zfsinfo zfs
+I tried to install Grub2 under FreeBSD but grub-install failed because readlink doesn't understand -f and stat doesn't have -c. I edited grub-mkconfig_lib.in to use different commands instead. I'm not sure it's the right way to handle this difference but it worked. The patch is attached.
 
-But I get an error message:
+Regards,
+Andrey
 
-grub-mkimage: error: unresolved symbol grub_get_datetime
 
-Any suggestions?
+      
+--0-314543374-1253671278=:2323
+Content-Type: application/octet-stream; name="freebsd.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="freebsd.patch"
 
-greetings,
+SW5kZXg6IHV0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4KPT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PQotLS0gdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbgkocmV2
+aXNpb24gMjYwNykKKysrIHV0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4JKHdv
+cmtpbmcgY29weSkKQEAgLTI1LDYgKzI1LDE3IEBACiAKIGdydWJfcHJvYmU9
+JHtzYmluZGlyfS9gZWNobyBncnViLXByb2JlIHwgc2VkICR7dHJhbnNmb3Jt
+fWAKIAorY2FzZSAiYHVuYW1lIDI+L2Rldi9udWxsYCIgaW4KKyAgRnJlZUJT
+RCopCisgICAgZ3J1Yl9yZWFkbGluaz1yZWFscGF0aAorICAgIGdydWJfZ2V0
+ZGV2aWNlPSJzdGF0IC1mICVkIgorICAgIDs7CisgICopCisgICAgZ3J1Yl9y
+ZWFkbGluaz0icmVhZGxpbmsgLWYiCisgICAgZ3J1Yl9nZXRkZXZpY2U9InN0
+YXQgLWMgJWQiCisgICAgOzsKK2VzYWMKKwogZ3J1Yl93YXJuICgpCiB7CiAg
+IGVjaG8gIldhcm5pbmc6ICRAIiA+JjIKQEAgLTM5LDcgKzUwLDcgQEAKICAg
+ZmkKIAogICAjIGNhbm9uaWNhbGl6ZQotICBpZiBwYXRoPWByZWFkbGluayAt
+ZiAkcGF0aGAgOyB0aGVuIDogOyBlbHNlCisgIGlmIHBhdGg9YCRncnViX3Jl
+YWRsaW5rICRwYXRoYCA7IHRoZW4gOiA7IGVsc2UKICAgICByZXR1cm4gMQog
+ICBmaQogCkBAIC01MCwxMiArNjEsMTIgQEAKICAgICBkaXI9YGVjaG8gJHBh
+dGggfCBzZWQgLWUgInMsL1teL10qJCwsZyJgCiAgIGZpCiAKLSAgbnVtPWBz
+dGF0IC1jICVkICRkaXJgCisgIG51bT1gJGdydWJfZ2V0ZGV2aWNlICRkaXJg
+CiAKICAgIyB0aGlzIGxvb3Agc2V0cyAkZGlyIHRvIHRoZSByb290IGRpcmVj
+dG9yeSBvZiB0aGUgZmlsZXN5c3RlbSB3ZSdyZSBpbnNwZWN0aW5nCiAgIHdo
+aWxlIDogOyBkbwotICAgIHBhcmVudD1gcmVhZGxpbmsgLWYgJGRpci8uLmAK
+LSAgICBpZiBbICJ4YHN0YXQgLWMgJWQgJHBhcmVudGAiID0gIngkbnVtIiBd
+IDsgdGhlbiA6IDsgZWxzZQorICAgIHBhcmVudD1gJGdydWJfcmVhZGxpbmsg
+JGRpci8uLmAKKyAgICBpZiBbICJ4YCRncnViX2dldGRldmljZSAkcGFyZW50
+YCIgPSAieCRudW0iIF0gOyB0aGVuIDogOyBlbHNlCiAgICAgICAjICRwYXJl
+bnQgaXMgYW5vdGhlciBmaWxlc3lzdGVtOyB3ZSBmb3VuZCBpdC4KICAgICAg
+IGJyZWFrCiAgICAgZmkK
 
-Stefan
+--0-314543374-1253671278=:2323--
 
 
