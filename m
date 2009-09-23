@@ -1,53 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MqLSS-0004Zu-7Q
-	for mharc-grub-devel@gnu.org; Wed, 23 Sep 2009 02:36:08 -0400
+	id 1MqMu3-0000br-9E
+	for mharc-grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MqLSP-0004ZN-T5
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 02:36:05 -0400
+	id 1MqMu1-0000bm-HL
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MqLSL-0004Xe-7l
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 02:36:05 -0400
-Received: from [199.232.76.173] (port=42915 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MqLSL-0004XN-0p
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 02:36:01 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:57111)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MqLSK-0006gw-Os
-	for grub-devel@gnu.org; Wed, 23 Sep 2009 02:36:00 -0400
-Received: by fxm1 with SMTP id 1so326682fxm.31
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2009 23:35:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=OZscmzVUPoSwElHfOxavRaiCWGj5wHRYa884/25ceR4=;
-	b=F10mB1qg/S3XpAOKL8BzhCIEmzy/4kDR9vO3aktSnpbK3SsfgC5h8K9RrtEp7JVw5Q
-	sC7pp19xxiTvCD+r1dKpfmjp0K47mG9xdZ7XzE0hvPPoE4zS+VqBt/uv538qUsnj0oj1
-	6P+oypN6Xry7jm0+S1bbNLIfsgWSchwPjhPDw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=wyPXk77bnpoNt5ngx9w5HvlWkIGyrlJ+zOSU0jGolO+66nvIzXbHcaPhJrG0/n1bTd
-	z6RxiJ1bhFzqvccIT6ddZI17OGtuFPHuklUrQj1Rj73qI8gihIQywrdMAW1NPOHtFe5G
-	Jg+m+uZ7cWYaXf2ojA9+NsBBUMdxTU8T0a2Mo=
-Received: by 10.86.235.14 with SMTP id i14mr1545385fgh.52.1253687759809;
-	Tue, 22 Sep 2009 23:35:59 -0700 (PDT)
-Received: from ?82.130.80.94? (hg-public-dock-94-dhcp.ethz.ch [82.130.80.94])
-	by mx.google.com with ESMTPS id d4sm1092363fga.13.2009.09.22.23.35.58
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 22 Sep 2009 23:35:59 -0700 (PDT)
-Message-ID: <4AB9C1D1.9040004@gmail.com>
-Date: Wed, 23 Sep 2009 08:36:01 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	id 1MqMtx-0000ba-QA
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:41 -0400
+Received: from [199.232.76.173] (port=59856 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqMtx-0000bX-Me
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:37 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:2762)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <mikko.rantalainen@peda.net>)
+	id 1MqMtx-00022u-4p
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:37 -0400
+Received: from posti7.jyu.fi ([130.234.4.44])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mikko.rantalainen@peda.net>) id 1MqMtt-00026P-C7
+	for grub-devel@gnu.org; Wed, 23 Sep 2009 04:08:33 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n8N88TWi004997;
+	Wed, 23 Sep 2009 11:08:29 +0300
+X-Virus-Scanned: amavisd-new at cc.jyu.fi
+Received: from posti7.jyu.fi ([127.0.0.1])
+	by localhost (posti7.jyu.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id I1iV8wpVjxIS; Wed, 23 Sep 2009 11:08:26 +0300 (EEST)
+Received: from [130.234.78.125] (semyol-329-b.ktl.jyu.fi [130.234.78.125])
+	(authenticated bits=0)
+	by posti7.jyu.fi (8.13.8/8.13.8) with ESMTP id n8N88PqX004992;
+	Wed, 23 Sep 2009 11:08:26 +0300
+Message-ID: <4AB9D76C.5040307@peda.net>
+Date: Wed, 23 Sep 2009 11:08:12 +0300
+From: Mikko Rantalainen <mikko.rantalainen@peda.net>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <875790.2323.qm@web112116.mail.gq1.yahoo.com>
-In-Reply-To: <875790.2323.qm@web112116.mail.gq1.yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub-install for FreeBSD
+References: <c202cdf80909120705u58aff93x7215a2eb5252b044@mail.gmail.com>
+In-Reply-To: <c202cdf80909120705u58aff93x7215a2eb5252b044@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigD8357ECD0E4D31B18466370D"
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [PATCH]: Save boot record before writing to the dest_drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,29 +58,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Sep 2009 06:36:06 -0000
+X-List-Received-Date: Wed, 23 Sep 2009 08:08:41 -0000
 
-Andrey Shuvikov wrote:
-> Hello,
->
-> I tried to install Grub2 under FreeBSD but grub-install failed because readlink doesn't understand -f and stat doesn't have -c. I edited grub-mkconfig_lib.in to use different commands instead. I'm not sure it's the right way to handle this difference but it worked. The patch is attached.
->
->   
-We're aware of this problem. Felix Zielcke has a solution but at this
-point it's deemed too intrusive. We'll probably commit it once feature
-freeze is over
-> Regards,
-> Andrey
->
->
->       
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD8357ECD0E4D31B18466370D
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
+kashyap garimella wrote at 2009-09-12:
+> Greetings!
+>=20
+> I have added the following new features:
+>=20
+> 1) when grub-setup runs, it automatically stores the areas of (mbr + em=
+bed)
+> region, which are overwritten, into the file (in the following specifie=
+d
+> format) in root directory.
+>=20
+> 2) grub-setup can restore the stored mbr in the following format back t=
+o
+> destination drive:
+> [...]
+>=20
+> PROBLEMS:
+> A warning:
+> util/i386/pc/grub-setup.c:93: warning: =91backup_img=92 may be used
+> uninitialized in this function
+> When I remove the line (496 in the patched one):   free(backup_img);
+> the warning goes off.
+> I could not understand how to resolve it. I need some help
+
+I looked at the patch and it seems that the problem could be caused by
+following code:
+
+> +  if (!backup_fp)
+> +  {
+> +    strcpy(grub_errmsg,"Unable to create the backup file");
+> +    goto unable_to_save;
+> +  }
+> +
+> +  /* 8 bytes for embed_region.start, another 8 for core_size */
+> +  int backup_img_size =3D  core_size + GRUB_DISK_SECTOR_SIZE + 8  + 8 =
++ 1 /* seperation byte 0xff */ ;
+> +  backup_img =3D (char *) xmalloc (backup_img_size);
+=2E..
+> +save_finish: =20
+> +  fclose (backup_fp);
+> +  free(backup_path);
+> +  free(backup_img);
+
+Notice that you're using "goto" to skip initialization of backup_img and
+you blindly free()ing it in "save_finish".
+
+I think a nice way to fix this (if you want to use "goto") is to use
+multiple clean up labels. Like this:
+
++save_cleanup_backup_img:
++  free(backup_img);
++save_cleanup_backup_fp:
++  fclose (backup_fp);
++save_cleanup_backup_path:
++  free(backup_path);
+
+Note that you should release the resources in reverse order compared to
+the order of acquiring the resources. If you need to bail out after you
+have acquired the backup_fp but have not yet acquired the backup_img,
+use "goto save_cleanup_backup_fp".
+
+--=20
+Mikko
+
+
+--------------enigD8357ECD0E4D31B18466370D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAkq513kACgkQFNzRB1YxaOt3lACeOP7wp9rYhzZCbhC1GlVOVUmr
+t/QAoJSwqDVJqXsRlxsjd0GgczA02qT+
+=2Vi/
+-----END PGP SIGNATURE-----
+
+--------------enigD8357ECD0E4D31B18466370D--
 
 
