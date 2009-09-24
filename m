@@ -1,53 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MqtB1-0003Ab-BT
-	for mharc-grub-devel@gnu.org; Thu, 24 Sep 2009 14:36:23 -0400
+	id 1MqtRf-0000zG-LH
+	for mharc-grub-devel@gnu.org; Thu, 24 Sep 2009 14:53:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MqtAz-0003A0-Qm
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:36:21 -0400
+	id 1MqtRe-0000yU-GM
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:53:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MqtAu-00038Q-MI
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:36:21 -0400
-Received: from [199.232.76.173] (port=60760 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MqtAu-00038I-Ca
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:36:16 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:48840)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MqtAt-0004UK-Tm
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:36:16 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n8OIaCVs043064
-	for <grub-devel@gnu.org>; Thu, 24 Sep 2009 20:36:12 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 67C7F164D70
-	for <grub-devel@gnu.org>; Thu, 24 Sep 2009 20:36:12 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 10341-02 for <grub-devel@gnu.org>;
-	Thu, 24 Sep 2009 20:36:08 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id D0794164D08
-	for <grub-devel@gnu.org>; Thu, 24 Sep 2009 20:36:08 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id AE9461C0C19
-	for <grub-devel@gnu.org>; Thu, 24 Sep 2009 20:36:08 +0200 (CEST)
-Message-ID: <4ABBBC1B.7020102@zbh.uni-hamburg.de>
-Date: Thu, 24 Sep 2009 20:36:11 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090923)
+	id 1MqtRZ-0000vW-8r
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:53:33 -0400
+Received: from [199.232.76.173] (port=60606 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MqtRY-0000vJ-T6
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:53:28 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:55203)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MqtRY-0007Lt-FT
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:53:28 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MqtRW-00017J-RQ
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 18:53:26 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MqtRW-0004lO-00; Thu, 24 Sep 2009 19:53:26 +0100
+Date: Thu, 24 Sep 2009 19:53:26 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090924185325.GL13423@riva.ucam.org>
+References: <875790.2323.qm@web112116.mail.gq1.yahoo.com>
+	<4AB9C1D1.9040004@gmail.com> <20090924120921.GE4558@thorin>
+	<4ABBB3EC.9050505@castlejones.net>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<4AB8E0DE.4040908@zbh.uni-hamburg.de>	<a5d587fb0909220741x17843680p11ddcab190ca4e64@mail.gmail.com>	<4AB8EA28.5010209@zbh.uni-hamburg.de>	<a5d587fb0909220829g6ba446d7p20f8dd67291d4467@mail.gmail.com>	<4AB90A90.7000703@zbh.uni-hamburg.de>	<1253641375.2840.32.camel@fz.local>	<4AB90F3F.7020904@zbh.uni-hamburg.de>	<ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>	<4AB92F99.3020302@zbh.uni-hamburg.de>
-	<ca0f59980909222003v3a48c967n6ec8a8f7fb8e4248@mail.gmail.com>
-In-Reply-To: <ca0f59980909222003v3a48c967n6ec8a8f7fb8e4248@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Grub2 and Efi (MacBook 5,1)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4ABBB3EC.9050505@castlejones.net>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-install for FreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,31 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Sep 2009 18:36:22 -0000
+X-List-Received-Date: Thu, 24 Sep 2009 18:53:34 -0000
 
-> Hi,
-> 
-> The following modules should be enough:
-> 
-> minicmd part_msdos part_gpt fat ext2 hfsplus ntfs reiserfs xfs iso9660
-> ls search loopback linux chain reboot halt appleldr help configfile
-> hexdump loadbios fixvideo sh
-> 
+On Thu, Sep 24, 2009 at 11:01:16AM -0700, Brian R. Jones wrote:
+> Not sure if Felix's patch covers it, but there is also a problem with the 
+> 'sed' syntax in 10_freebsd and 30_os-prober.  It turns out that freebsd  
+> 'sed' is quite retarded (at least in 7.2) and doesn't know that '\t' is  
+> supposed to be tab.  Replacing 'sed' with 'gsed' or 'perl -p' fixes this 
+> issue.
 
-Yeah, it works! Thanks' a lot. I built the new grub.efi as you suggested
-and now I'm able to boot using efi.
+Does putting a hard tab in the source file fix this? It's not pretty,
+but we could do that.
 
-Now for the next problems ;-)
-I do not see any messages while booting. Just grub-menu, some lines
-about booting with command list, next thing that appears on the screen
-is the x-server. Same for shutdown.
-
-Next thing I'll test: How is the Nvidia 9400M performing after booting
-with efi.
-
-greetings,
-
-Stefan
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
