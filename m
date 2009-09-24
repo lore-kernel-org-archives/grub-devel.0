@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mqn1v-0002Nk-Vp
-	for mharc-grub-devel@gnu.org; Thu, 24 Sep 2009 08:02:36 -0400
+	id 1Mqn3d-0003B1-6E
+	for mharc-grub-devel@gnu.org; Thu, 24 Sep 2009 08:04:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mqn1r-0002Lo-Er
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:02:31 -0400
+	id 1Mqn3b-0003Ad-Q1
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:04:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mqn1k-0002Ik-PL
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:02:29 -0400
-Received: from [199.232.76.173] (port=47310 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mqn1k-0002IZ-J6
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:02:24 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:54343 helo=aybabtu.com)
+	id 1Mqn3X-000392-0y
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:04:19 -0400
+Received: from [199.232.76.173] (port=48297 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mqn3W-00038v-OQ
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:04:14 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:54344 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mqn1k-0002Fh-1e
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:02:24 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mqn3V-0002bj-Ta
+	for grub-devel@gnu.org; Thu, 24 Sep 2009 08:04:14 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mqn1f-0006Aq-V2
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:02:20 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Mqn3T-0006B2-I6; Thu, 24 Sep 2009 14:04:12 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1Mqn1f-0001Li-4X
-	for grub-devel@gnu.org; Thu, 24 Sep 2009 14:02:19 +0200
-Date: Thu, 24 Sep 2009 14:02:19 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Mqn3S-0001M6-K2; Thu, 24 Sep 2009 14:04:10 +0200
+Date: Thu, 24 Sep 2009 14:04:10 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090924120219.GA4558@thorin>
-References: <4ab7a42f.8353f10a.25a9.4896SMTPIN_ADDED@mx.google.com>
-	<4AB841B9.30708@gmail.com> <4AB88317.1070603@gmail.com>
+Message-ID: <20090924120410.GB4558@thorin>
+References: <4565.1253540345@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4AB88317.1070603@gmail.com>
+In-Reply-To: <4565.1253540345@redhat.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: patch to replace (UUID=) hack
+Cc: dhowells@redhat.com
+Subject: Re: (no subject)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,27 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Sep 2009 12:02:32 -0000
+X-List-Received-Date: Thu, 24 Sep 2009 12:04:20 -0000
 
-On Tue, Sep 22, 2009 at 09:56:07AM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Try attached WIP patch
+On Mon, Sep 21, 2009 at 02:39:05PM +0100, David Howells wrote:
+> Hi,
+> 
+> I've come across an interesting problem with grub and grub2 booting with only a
+> serial console: they won't finish booting if they don't have anything plugged
+> into the serial port.  The moment a serial cable is inserted, they throw up a
+> menu and continues booting.
 
-Excellent.  This was quite necessary.  I have to admit my (UUID=) kludge was
-a really poor solution (although in that time, the alternatives weren't
-so straightforwarded).
-
-I'm inclined to allow this for inclusion in 1.97, since it fixes a problem
-that could be seen as a bug (the overhead can be huge, specially in slow
-setups).
-
-> -        prefix_drive="(UUID=${uuid})"
-> -        modules="$modules fs_uuid"
-> +        config="search_fs_uuid ${uuid} root"
-> +        modules="$modules search_fs_uuid"
-
-Note we don't need to explicitly include "root" there.  This would save 5
-bytes, and make the behaviour a bit more consistent (since root is
-implicit afterwards).
+Could have something to do with a BIOS bug.  What happens if you convert
+grub_checkkey() and grub_getkey() (in kern/term.c) into dummy stubs?
 
 -- 
 Robert Millan
