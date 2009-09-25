@@ -1,49 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrJLP-00038a-7L
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 18:32:51 -0400
+	id 1MrJPf-0006Kh-T9
+	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 18:37:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrJLN-000380-Fa
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:32:49 -0400
+	id 1MrJPe-0006KX-12
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:37:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrJLI-00035X-32
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:32:48 -0400
-Received: from [199.232.76.173] (port=42742 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrJLH-00035U-TL
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:32:43 -0400
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:61704)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MrJLH-0006q7-G2
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:32:43 -0400
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n8PMWfH6025133
-	for <grub-devel@gnu.org>; Fri, 25 Sep 2009 15:32:41 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KQJ00G00SZ3FM00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
-	25 Sep 2009 15:32:41 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KQJ00DTYTAH9520@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Fri, 25 Sep 2009 15:32:41 -0700 (PDT)
-Date: Fri, 25 Sep 2009 15:29:47 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <alpine.GSO.2.00.0909251410330.1162@oretfbsg.Jrfg.Fha.PBZ>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MrJPY-0006KL-KL
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:37:12 -0400
+Received: from [199.232.76.173] (port=56713 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrJPY-0006KI-ET
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:37:08 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:41604)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrJPY-0007SB-3M
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:37:08 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrJPW-0001Ka-Pq
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 22:37:06 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MrJPW-0007qo-00; Fri, 25 Sep 2009 23:37:06 +0100
+Date: Fri, 25 Sep 2009 23:37:06 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909251527250.1162@oretfbsg.Jrfg.Fha.PBZ>
+Message-ID: <20090925223705.GT13423@riva.ucam.org>
 References: <ad2655cb0909251407tfa31a95sd5c05f07b6b6aa04@mail.gmail.com>
 	<alpine.GSO.2.00.0909251410330.1162@oretfbsg.Jrfg.Fha.PBZ>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: configure does not honor CC when testing for -mcmodel=large
+	<alpine.GSO.2.00.0909251527250.1162@oretfbsg.Jrfg.Fha.PBZ>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <alpine.GSO.2.00.0909251527250.1162@oretfbsg.Jrfg.Fha.PBZ>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: configure does not honor CC when testing for -mcmodel=large
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,24 +48,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Sep 2009 22:32:49 -0000
+X-List-Received-Date: Fri, 25 Sep 2009 22:37:14 -0000
 
-Hi,
+On Fri, Sep 25, 2009 at 03:29:47PM -0700, Seth Goldberg wrote:
+>  Setting $CC to another gcc (not in the path) fails when attempting to  
+> configure for 64-bit EFI if the installed gcc cannot handle 
+> -mcmodel=large. configure.in should be changed to honor $CC.  I'm 
+> horrible at m4 / autoconf, so I'm not sure what needs to be changed 
+> (otherwise, I'd provide a patch :)).
+>
+>  From config.log after running ( setenv CC gcc-4.3.2; ./configure --with-platform=efi --target=x86_64):
+>
+> configure:6612: result: no
+> configure:6617: WARNING: -mcmodel=large not supported. You won't be able to use the memory over 4GiB. Upgrade your gcc
+> configure:6624: checking whether option -mno-red-zone works
+> configure:6652: gcc -c -Os -m64 -DMCMODEL_SMALL=1 -m64 -mno-red-zone  conftest.c >&5
+> conftest.c:1: sorry, unimplemented: 64-bit mode not compiled in
 
-  Setting $CC to another gcc (not in the path) fails when attempting to 
-configure for 64-bit EFI if the installed gcc cannot handle -mcmodel=large. 
-configure.in should be changed to honor $CC.  I'm horrible at m4 / autoconf, 
-so I'm not sure what needs to be changed (otherwise, I'd provide a patch :)).
+Don't you need to set TARGET_CC for that? If the host and target are
+different, then CC is only used for the host compiler.
 
-  From config.log after running ( setenv CC gcc-4.3.2; ./configure --with-platform=efi --target=x86_64):
-
-configure:6612: result: no
-configure:6617: WARNING: -mcmodel=large not supported. You won't be able to use the memory over 4GiB. Upgrade your gcc
-configure:6624: checking whether option -mno-red-zone works
-configure:6652: gcc -c -Os -m64 -DMCMODEL_SMALL=1 -m64 -mno-red-zone  conftest.c >&5
-conftest.c:1: sorry, unimplemented: 64-bit mode not compiled in
-
-
-  --S
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
