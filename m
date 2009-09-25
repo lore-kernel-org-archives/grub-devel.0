@@ -1,55 +1,63 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mr4LJ-0005WS-N8
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 02:31:45 -0400
+	id 1Mr5iy-0004uC-M2
+	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mr4LH-0005WG-63
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 02:31:43 -0400
+	id 1Mr5iw-0004tn-TO
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mr4LB-0005VK-Uy
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 02:31:42 -0400
-Received: from [199.232.76.173] (port=40893 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mr4LB-0005VF-Ql
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 02:31:37 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:61976)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mr4LB-0005CV-EH
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 02:31:37 -0400
-Received: by fxm1 with SMTP id 1so1939681fxm.31
-	for <grub-devel@gnu.org>; Thu, 24 Sep 2009 23:31:36 -0700 (PDT)
+	id 1Mr5iq-0004s0-Py
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:13 -0400
+Received: from [199.232.76.173] (port=52244 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mr5iq-0004rn-Ly
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:08 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:31335)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1Mr5iq-0002VM-3G
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:08 -0400
+Received: from mail-px0-f178.google.com ([209.85.216.178])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1Mr5in-0000DP-C4
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 04:00:05 -0400
+Received: by pxi8 with SMTP id 8so2989712pxi.27
+	for <grub-devel@gnu.org>; Fri, 25 Sep 2009 01:00:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=BEN75+CvKVNH7yTSVE2cEwWxfTSV02Yi8ytAvKkOh4Y=;
-	b=odqHx+tZG1iEMyf3npwnSr191vns+SRHgODOL8nLZExMV5VRc8c6rmLa3Ev3LJSrRD
-	LB3bipo+GLQP2U6BiNvnu3gLLdRS5KXwWObwewrJtfGwnE9+fkGvlVBKVbkXtxO6o3op
-	JIwqgM5oc/WBYVLiawg00k/BSth8hn1Wb1AGY=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=21/3ErfBzaNhiZHh7k5XTn1qJTw/fK7t8ZfJPbk2C3A=;
+	b=SZDUZZl0UOSh+hDqu4Jl0ROw1u7qKsOC7UhpWwI3HJZxJETK1byH2f3CtqTnkXb+qI
+	zV+GMO4lPsQgeFi3vUer/pakX6zcK8hoXlyMKf6U4GYYjSPu4PwCps7RYLN6jmce708m
+	gv89sXqdnB9IduIk8L8m4avjfzDOOawXTyDh0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=JsB9hBylsYtMULM9isUVCWgvxVWK8W06NZVGAb29Ml7fAi2HV0kHU4yUHYt7CXTlMB
-	xeq6AF30jwalY8qyc3a+CVE1d1rJhrT+yXc98/KX3dgfE9Nf8mFGzua6UTyvwjnJO698
-	AZkr35yhsjU/nf5vluWO6uG/emmb8GOkOlRUc=
-Received: by 10.86.170.22 with SMTP id s22mr696048fge.37.1253860295883;
-	Thu, 24 Sep 2009 23:31:35 -0700 (PDT)
-Received: from ?82.130.80.106? (hg-public-dock-106-dhcp.ethz.ch
-	[82.130.80.106])
-	by mx.google.com with ESMTPS id 12sm947024fgg.0.2009.09.24.23.31.34
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 24 Sep 2009 23:31:35 -0700 (PDT)
-Message-ID: <4ABC63C6.4060903@gmail.com>
-Date: Fri, 25 Sep 2009 08:31:34 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=PVfwu3zwjS18NcCPzyBTAZNStmQEOWzMRMkNW1A15Xb5p9zFthDV6G4Hu345gQ4AmQ
+	4p4yUx5F4D5ETH5ZpM0Jfp+atWzX9GVrG8nnbeJlg/l0R88sWvVK5rLCo3O9bRAJ4mBG
+	6RpBgjCKvxe64KLjBFf2J30icyAGffhn95M/E=
 MIME-Version: 1.0
-To: Dean Loros <ubuntu1user@gmail.com>
-References: <4ABC4AD5.8070302@gmail.com>
-In-Reply-To: <4ABC4AD5.8070302@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: grub-devel@gnu.org, Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: Current Grub2 & problem with /boot on different drive
+Received: by 10.140.203.18 with SMTP id a18mr267192rvg.217.1253865602862; Fri, 
+	25 Sep 2009 01:00:02 -0700 (PDT)
+In-Reply-To: <a5d587fb0909241500wed0bdadi21f9fa711b7347cf@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909230429i39ffb68fl3b5eb6630a83c4ee@mail.gmail.com>
+	<ca0f59980909230511h6c44eec4p63ccebab5e6dd84c@mail.gmail.com>
+	<ca0f59980909231010w228b2265i49551c27ff8f3398@mail.gmail.com>
+	<ca0f59980909231226i359ae036m9ed9d83e62f2071c@mail.gmail.com>
+	<a5d587fb0909240020t3f8ca6e3h8360c3b89a4e449e@mail.gmail.com>
+	<ca0f59980909240151s741421b1wcceac97ee14eb89@mail.gmail.com>
+	<a5d587fb0909240240n20ce3eb6t78a05f102b7db539@mail.gmail.com>
+	<ca0f59980909240331u3ec9b3b8ob5a2c15a79640035@mail.gmail.com>
+	<a5d587fb0909241500wed0bdadi21f9fa711b7347cf@mail.gmail.com>
+Date: Fri, 25 Sep 2009 16:00:02 +0800
+Message-ID: <ca0f59980909250100w1069383dw9c0cbef2a63a5216@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,54 +70,248 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Sep 2009 06:31:44 -0000
+X-List-Received-Date: Fri, 25 Sep 2009 08:00:15 -0000
 
-Dean Loros wrote:
-> Greetings Colin & Vladimir--
-> Tried the patched grub2--I've gone back to the 3 1/2 minutes to menu
-> with it--before it was 3 min 50 sec--so it is a slight
-> improvement--any other ideas?
+On Fri, Sep 25, 2009 at 6:00 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
+e:
+> Certainly an element that does not have any parent is special.
+> Inventing a new element only for the purpose of not having a parent
+> seems over the board, though.
 >
-Can you issue "set" from grub console. Are you sure you really use my
-version?
-> Cheers!!!
-> Dean
->> I am "pub-crawling" tonight--I will do that tonight after (if I am
->> able ;)  )--if not, I will do it tomorrow evening (after 6pm
->> Pacific)----Here's to it working much better--have a pint tonight for
->> it working well.
->>
->> Cheers!!!
->>
->> Dean
->>
->> On Wed, Sep 23, 2009 at 10:51 AM, Colin Watson <cjwatson@ubuntu.com
->> <mailto:cjwatson@ubuntu.com>> wrote:
->> On Tue, Sep 22, 2009 at 07:11:44AM -0700, Dean Loros wrote:
->> > What do you think of Vladimir's WIP patch?  I'm "game" to give it a
->> > whirl...I have not had time to really look thru all the changes, but
->> > almost anything would be better than the current time to menu.
->>
->> Could you try upgrading grub-common and grub-pc from my PPA? They aren't
->> there yet, but should be fairly soon.
->>
->>  https://launchpad.net/~cjwatson/+archive/ppa
->> <https://launchpad.net/%7Ecjwatson/+archive/ppa>
->>
->> Make sure that you run 'sudo grub-install <your boot device>' after
->> installation and before rebooting. (The package may manage to do this
->> automatically, but it's best to make sure.)
->>
->> Thanks,
->>
->> --
->> Colin Watson                                      
->> [cjwatson@ubuntu.com <mailto:cjwatson@ubuntu.com>]
->
-> -- 
-> Dean Loros
-> autocrosser at ubuntuforums.org
-> Performance by Design Ltd.
+> There is certainly some check necessary for this situation but there
+> is no need to force the user to implement the check in the
+> configuration. What if the screen element is omitted and a panel or
+> label is created without any enclosing screen? Would it fail in some
+> way ? Crash even?
 
+Hi,
+
+Actually the config file format is designed to work with things other
+than graphic menu. Tree structure is quite common and can be used by
+other modules. Currently the loading is separated into two steps,
+first loadcfg /menu/theme.txt to load the config tree, and menutest
+search the config tree for a screen root node and interpret its
+children as widgets. If there are more than one screen node, the
+content is merged together.
+
+Another example for possible usage of tree structure is pxe config, we
+can load different config file based on current ip/mac address. So a
+config file may look like this:
+
+screen
+{
+  panel {}
+  panel {}
+}
+
+pxe
+{
+  config =3D "a1.cfg"
+  192.168.2
+  {
+    config =3D "a2.cfg"
+    10 { config =3D "a3.cfg" }
+    20 { config =3D "a4.cfg" }
+  }
+}
+
+graphic menu only uses the screen tree, it won't conflict with pxe module.
+
+This is somewhat similar to the structure of xorg.conf. It has many
+sections like "Files", "InputDevice", "Device", "Screen". Different
+module would inspect the sections it needs to find config information.
+
+>
+>> to cover the screen:
+>>
+>> screen
+>> {
+>> =A0panel
+>> =A0{
+>> =A0 =A0x =3D 0
+>> =A0 =A0y =3D 0
+>> =A0 =A0width =3D 100%
+>> =A0 =A0height =3D 100%
+>> =A0}
+>> }
+>>
+>>>
+>>>>
+>>>> As for menu, it's better to move it to a different tree, and reference
+>>>> it in the menu widget, perhaps something like this:
+>>>
+>>> What is a menu widget, and how does it relate to the other menu widget(=
+s)?
+>>>
+>>> I do not see the connection.
+>>>
+>>> I also do not see why the panel cannot be specified completely at the
+>>> very start.
+>>>
+>>> If need be it could be done like
+>>>
+>>> panel top_menu{
+>>> }
+>>>
+>>> # add to the panel
+>>> panel top_menu{
+>>> #these don't have a name
+>>> =E1label {
+>>> =E1text =3D Ubuntu Linux
+>>> =E1Icon =3D ubuntu.png
+>>> }}
+>>>
+>>> panel top_menu{
+>>> =E1label {
+>>> =E1text =3D Debian GNU/Linux
+>>> =E1icon =3D debian.png
+>>> }}
+>>>
+>>> show top_menu
+>>>
+>>> Adding to an already created object should be possible
+>>> programatically, and it is possible even in configuration. However,
+>>> this method is quite error-prone in case you mistype the element name.
+>>>
+>>> Defining the element tree all at once either succeeds or fails visibly.
+>>>
+>>
+>> Consider submenu, for example, in the first level, it shows three
+>> label aa, bb, cc, after clicking aa, it change to label dd, ee,ff. In
+>> this case, label can be set directly in panel, otherwise we need
+>> complex mechanism to add/remove them on the air.
+>>
+>> menu is a special widget that handles these for us. It reads the menu
+>> from another place and generate the labels inside a panel.
+>>
+>
+> I don't see submenus as a vital part of the system.
+>
+> If you start with submenus you have to solve the problem of opening a
+> submenu so that it fits on the screen and does not obscure the item
+> with which you activated it so that you know what you are doing. All
+> desktops I have seen so far fail miserably at this task and sometimes
+> manage to get around their failure with mouse navigation, sometimes
+> not.
+
+We can use in-place replacement, the sub menu would occupied space of
+original menu, This would avoid popups.
+
+>
+> A very good replacement for submenu is the option to make another
+> panel the toplevel panel.
+> This mechanism can be used for other tasks as well (ie messages, help
+> texts). The same mechanisms that works for message should work for
+> submenu.
+>
+> If you want something more cool consider
+>
+> panel main {
+> =A0direction =3D horizontal
+> =A0panel distro_choice {
+> =A0direction =3Dvertical
+> =A0label {
+> =A0 text =3D Debian GNU/Linux
+> =A0 action {
+> =A0 =A0# a simple general command is needed to manipulate the component t=
+ree
+> =A0 =A0parent[2] =3D debian
+> =A0 }
+> =A0}
+> =A0label {
+> =A0 text =3D Gentoo Linux
+> =A0 action {
+> =A0 =A0parent[2] =3D gentoo
+> =A0 }
+> =A0}
+> =A0}
+> =A0panel debian {}
+> }
+>
+> panel debian {
+> =A0direction =3D vertical
+> =A0label {
+> =A0text =3D Debian GNU/Linux kernel version 2.6.30
+> =A0action {
+> =A0 ...
+>
+> panel gentoo
+> =A0direction =3D vertical
+> =A0label {
+> =A0 text =3D Gentoo Linux kernel version 2.6.31
+> =A0...
+
+Actually I'd prefer to separate model and view. We can uses two config
+sections, menu section define the menu content, and a menu widget
+loads them and display the labels, something like this:
+
+# screen section
+screen
+{
+  panel
+  {
+    menu {}
+  }
+}
+
+# menu section
+menu
+{
+  "Boot Windows"
+  {
+    class =3D windows
+    command =3D "chainload +1\nboot"
+  }
+  "Tools"
+  {
+    "Shutdown"
+    {
+      class =3D tool
+      command =3D "halt"
+    }
+    "Reboot"
+     {
+       class =3D tool
+       command =3D "reboot"
+     }
+  }
+}
+
+The theme file is provided system wide, but users have to fill in the
+menu content, it's better to keep it as simple as possible, also the
+structure of menu is not depended on the gui system, we can change the
+widget interface without requires users to change the menu section.
+
+>
+> You should not need to specify anything in this case. The space should
+> be divided by the toplevel panel, and you may possibly tune one or two
+> values.
+>
+> panel {
+> =A0direction =3D vertical
+> =A0panel {}
+> =A0panel ()
+> =A0panel {}
+> }
+>
+> should suffice to divide the screen in thirds.
+>
+> They would probably not be exact thirds, if one of the panels has more
+> content it should get more space but that's usually what you want.
+
+I'm currently working on a new layout manager uses the following
+properties to control the position of children widgets:
+
+max_columns - maximum number of widgets per row (default 1)
+hspace - minimum horizontal space between widgets
+vspace - minimum vertical space between widgets
+halign - horizontal alignment, can be left, center and right
+valign - vertical alignment, can be top, center and bottom
+
+--=20
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
