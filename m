@@ -1,46 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrCdb-0004EF-Ry
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 11:23:11 -0400
+	id 1MrCnT-0007Ig-Ug
+	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 11:33:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrCda-0004Cr-4N
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:23:10 -0400
+	id 1MrCnS-0007Hy-Gd
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:33:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrCdV-00046X-87
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:23:09 -0400
-Received: from [199.232.76.173] (port=42127 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrCdV-00046M-2B
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:23:05 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59238 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MrCdU-00038b-K3
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:23:04 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MrCdF-0003bY-Q7; Fri, 25 Sep 2009 17:22:50 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1MrCdE-0001tL-Kp; Fri, 25 Sep 2009 17:22:48 +0200
-Date: Fri, 25 Sep 2009 17:22:48 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: Ric Wheeler <rwheeler@redhat.com>
-Message-ID: <20090925152248.GB7197@thorin>
+	id 1MrCnN-0007Fr-VE
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:33:22 -0400
+Received: from [199.232.76.173] (port=56564 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrCnN-0007Fi-Mb
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:33:17 -0400
+Received: from moutng.kundenserver.de ([212.227.17.8]:58474)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1MrCnN-0004dI-7g
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 11:33:17 -0400
+Received: from [85.180.49.3] (e180049003.adsl.alicedsl.de [85.180.49.3])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MgYIJ-1N456r1z1j-00No7I; Fri, 25 Sep 2009 17:33:14 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20090925150136.GQ13423@riva.ucam.org>
 References: <4ABBC1F5.70808@redhat.com> <20090924202146.GA16412@thorin>
-	<20090924223810.GA2638@brong.net>
-	<20090925140951.GA6318@thorin> <4ABCD0A9.4040408@redhat.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4ABCD0A9.4040408@redhat.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Bron Gondwana <brong@fastmail.fm>, Chris Mason <chris.mason@oracle.com>,
-	The development of BTRFS <linux-btrfs@vger.kernel.org>
+	<20090924223810.GA2638@brong.net> <20090925140951.GA6318@thorin>
+	<20090925150136.GQ13423@riva.ucam.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 25 Sep 2009 17:33:13 +0200
+Message-Id: <1253892793.26885.25.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.0 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+TTFSAgTk9HUnHq1J606lFrKW6WRQSlp4ulXp
+	LyLvLzM6/UIlrbEqdIVxA4eXrjUfv32Aiai0LbpfHokxuu+O6O
+	BDql4eVRntm5wRW/zwvgg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub-0.97: btrfs multidevice  support [PATCH]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,24 +47,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Sep 2009 15:23:10 -0000
+X-List-Received-Date: Fri, 25 Sep 2009 15:33:22 -0000
 
-On Fri, Sep 25, 2009 at 07:16:09AM -0700, Ric Wheeler wrote:
->
-> That would be rather unusual - we certainly discuss ext2 and ancient file 
-> systems in our ext development lists.
->
-> A lot of distros (and their users) still use grub, just like a lot of 
-> users still use ext2.
+Am Freitag, den 25.09.2009, 16:01 +0100 schrieb Colin Watson:
+> On Fri, Sep 25, 2009 at 04:09:51PM +0200, Robert Millan wrote:
+> > On Fri, Sep 25, 2009 at 08:38:10AM +1000, Bron Gondwana wrote:
+> > > On Thu, Sep 24, 2009 at 10:21:46PM +0200, Robert Millan wrote:
+> 
+> > > Edward - please do continue to develop patches for GRUB 1 (the one that
+> > > still actually works plenty well enough for lots of people) and ignore the
+> > > naysayers who are happy to throw out backwards compatibility.
+> 
+> It would be great if somebody could take up Edward's work and port it to
+> GRUB 2. If nobody else does then I'd be interested in doing so myself,
+> although I will not be able to start for a month or two from now.
 
-We support ext2 too.  And even awfully old things like fat (which is often
-used with supposedly modern *cough* EFI).
+
+Whoever wants to do this, needs also solve the problem that st.stat_rdev
+never matches st.st_dev of the real device.
+So `grub-probe -t device /' is broken with btrfs.
+
+This seems to be wanted:
+http://thread.gmane.org/gmane.comp.file-systems.btrfs/3609/focus=3610
+But I haven't read the other mails in that thread.
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
