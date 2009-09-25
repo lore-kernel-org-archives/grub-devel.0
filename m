@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mr6qb-0001Q4-Jd
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 05:12:13 -0400
+	id 1Mr7Nn-0005di-CO
+	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 05:46:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mr6qZ-0001OV-La
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:12:11 -0400
+	id 1Mr7Nl-0005dC-EG
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:46:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mr6qU-0001KI-PY
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:12:11 -0400
-Received: from [199.232.76.173] (port=49489 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mr6qU-0001KF-Lp
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:12:06 -0400
-Received: from mail-px0-f178.google.com ([209.85.216.178]:54922)
+	id 1Mr7Nk-0005cj-Go
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:46:28 -0400
+Received: from [199.232.76.173] (port=45470 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mr7Nk-0005cd-24
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:46:28 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:2688)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Mr6qU-00009Y-Bx
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:12:06 -0400
-Received: by pxi8 with SMTP id 8so3055700pxi.27
-	for <grub-devel@gnu.org>; Fri, 25 Sep 2009 02:12:05 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1Mr7Nj-0003BM-J6
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 05:46:27 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so762044fge.12
+	for <grub-devel@gnu.org>; Fri, 25 Sep 2009 02:46:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=edPCMxp5Pk839jTpe+jnDOES9BvY3AxofnngTXpRWIU=;
-	b=rxt3XbQaoYTpO5Nawe0H3GrLczlPMFJ4rewReEY2ElN+S4qI3F62f8bIhQR5uNm49y
-	tzEhSogLBaCmgkssPbluakfwQF5uroM1dCSm0au6bA6aLZ9GeEBr1VNZcR89+RSL7MBH
-	BaZ+laRgh9t7Zher9LhB3+rQYKgEAmgCclUPE=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=76PdqkXhkgToFH7V145KCbPJNdwUTyhC8r23sLjshTM=;
+	b=PhLWFmQACZRxyHiJyAdXHTikkKXl/O4vHPd3gTHqwNTQDiZPjqAJodcf1wzb29s5dK
+	fVP3Cy4mDaEO0gClB0SdJP7D6eXzSGJ4jjSOMzZJtxSHQcA7GOBlGX08sbdriV/xk6Tb
+	nBtm7I0EdaWA6OnqFdeUU69qcCTitODbKwiIA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=YB7pGVIu5o7+7vGTPuhQKf4r2V5Z4jTZ6Se0uonCz3UcWKRC7gVI37UDyqw4Oto2Oy
-	5yqN73wCquqX7eNqw0lUnPTy/Zk/1TNUUW4QckfJ5s64Wfe7k+y/i9ybYf5Dazd8htgc
-	LpYQmLrXbwUe85cXPNHqjaF0KFXC9uIk8+b0M=
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=x6/442pOfPhxK7Xl6gCCQzd9zELZXhr2J6e1/wZCvvI31QqQIZ4SP1+c2yBJN31xvF
+	plGHfJqktva4xY5NJLK0rfZCopJijqlXUfz+vM2VTI8xV1nbNEIhRdb5xSLhaOnjS4Tv
+	3R3ZNQZ+G1CIMeJYYeou3OaBydo5HSVt5Xqlo=
 MIME-Version: 1.0
-Received: by 10.141.37.19 with SMTP id p19mr277324rvj.29.1253869924983; Fri, 
-	25 Sep 2009 02:12:04 -0700 (PDT)
-In-Reply-To: <a5d587fb0909250200o2361d493oae57d31fa4091504@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.251.40 with SMTP id y40mr774890fgh.57.1253871986670; Fri, 
+	25 Sep 2009 02:46:26 -0700 (PDT)
+In-Reply-To: <ca0f59980909250212o198b66aeo519690e0a4ff9471@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909231010w228b2265i49551c27ff8f3398@mail.gmail.com>
 	<ca0f59980909231226i359ae036m9ed9d83e62f2071c@mail.gmail.com>
 	<a5d587fb0909240020t3f8ca6e3h8360c3b89a4e449e@mail.gmail.com>
 	<ca0f59980909240151s741421b1wcceac97ee14eb89@mail.gmail.com>
@@ -43,11 +45,14 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0909241500wed0bdadi21f9fa711b7347cf@mail.gmail.com>
 	<ca0f59980909250100w1069383dw9c0cbef2a63a5216@mail.gmail.com>
 	<a5d587fb0909250200o2361d493oae57d31fa4091504@mail.gmail.com>
-Date: Fri, 25 Sep 2009 17:12:04 +0800
-Message-ID: <ca0f59980909250212o198b66aeo519690e0a4ff9471@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	<ca0f59980909250212o198b66aeo519690e0a4ff9471@mail.gmail.com>
+Date: Fri, 25 Sep 2009 11:46:26 +0200
+X-Google-Sender-Auth: 33349806de64ac4a
+Message-ID: <a5d587fb0909250246k26d32f47kb6b13e4a15016cb@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -62,33 +67,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Sep 2009 09:12:11 -0000
+X-List-Received-Date: Fri, 25 Sep 2009 09:46:30 -0000
 
-On Fri, Sep 25, 2009 at 5:00 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> If I understand it correctly this means that a panel is a bunch of
-> cells which are laid out horizontally and at some random point (but at
-> most after max_columns cells) a row break is inserted and the later
-> cells start in a new row.
+2009/9/25 Bean <bean123ch@gmail.com>:
+> On Fri, Sep 25, 2009 at 5:00 PM, Michal Suchanek <hramrach@centrum.cz> wr=
+ote:
+>> If I understand it correctly this means that a panel is a bunch of
+>> cells which are laid out horizontally and at some random point (but at
+>> most after max_columns cells) a row break is inserted and the later
+>> cells start in a new row.
+>>
+>> I would prefer a more deterministic approach: the panel is either one
+>> column or one row (vertical or horizontal).
+>> This should cover the common cases, real tables are seldom needed.
 >
-> I would prefer a more deterministic approach: the panel is either one
-> column or one row (vertical or horizontal).
-> This should cover the common cases, real tables are seldom needed.
+> Hi,
+>
+> But max_columns can cover both case,
+>
+> max_columns =3D 1
+> one column
+>
+> max_columns =3D 1000 =C2=A0(or any big number)
+> one row, we could also use special number -1 to indicate infinite
+> number of widgets.
+>
 
-Hi,
+OK, it does but it is quite confusing way of achieving that.
 
-But max_columns can cover both case,
+What do the other possible values give you, though?
 
-max_columns = 1
-one column
+If I set max_colums to 3 then I get rows of 1-3 cells,
+non-deterministically. I can't say  in what row or column a particular
+cell will be. Is such layout useful for anything?
 
-max_columns = 1000  (or any big number)
-one row, we could also use special number -1 to indicate infinite
-number of widgets.
+Thanks
 
--- 
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Michal
 
 
