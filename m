@@ -1,55 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrJRM-0006XO-8t
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 18:39:00 -0400
+	id 1MrJmq-00087a-RB
+	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 19:01:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrJRL-0006XA-14
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:38:59 -0400
+	id 1MrJmp-00087V-LP
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 19:01:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrJRF-0006Wy-Ga
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:38:57 -0400
-Received: from [199.232.76.173] (port=36483 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrJRF-0006Wv-DC
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:38:53 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:15007)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Seth.Goldberg@Sun.COM>)
-	id 1MrJRE-00085W-VH
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:38:53 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MrJRE-0000qZ-9f
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 18:38:52 -0400
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n8PMcoJH005356
-	for <grub-devel@gnu.org>; Fri, 25 Sep 2009 15:38:50 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KQJ00600THL2X00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Fri,
-	25 Sep 2009 15:38:50 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KQJ00HTUTKQYKA0@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Fri, 25 Sep 2009 15:38:50 -0700 (PDT)
-Date: Fri, 25 Sep 2009 15:35:57 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <alpine.GSO.2.00.0909251527250.1162@oretfbsg.Jrfg.Fha.PBZ>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1MrJmk-00085b-8E
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 19:01:10 -0400
+Received: from [199.232.76.173] (port=59709 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrJmk-00085Y-3g
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 19:01:06 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:40647)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrJmj-0003NV-Gv
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 19:01:05 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrJmi-0008PD-Mt
+	for grub-devel@gnu.org; Fri, 25 Sep 2009 23:01:04 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MrJmi-0007yT-00; Sat, 26 Sep 2009 00:01:04 +0100
+Date: Sat, 26 Sep 2009 00:01:04 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0909251534330.1162@oretfbsg.Jrfg.Fha.PBZ>
+Message-ID: <20090925230104.GU13423@riva.ucam.org>
 References: <ad2655cb0909251407tfa31a95sd5c05f07b6b6aa04@mail.gmail.com>
 	<alpine.GSO.2.00.0909251410330.1162@oretfbsg.Jrfg.Fha.PBZ>
 	<alpine.GSO.2.00.0909251527250.1162@oretfbsg.Jrfg.Fha.PBZ>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by mx20.gnu.org: Solaris 10 (beta)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+	<alpine.GSO.2.00.0909251534330.1162@oretfbsg.Jrfg.Fha.PBZ>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <alpine.GSO.2.00.0909251534330.1162@oretfbsg.Jrfg.Fha.PBZ>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: configure does not honor CC when testing for -mcmodel=large
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,44 +49,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Sep 2009 22:38:59 -0000
+X-List-Received-Date: Fri, 25 Sep 2009 23:01:11 -0000
 
+On Fri, Sep 25, 2009 at 03:35:57PM -0700, Seth Goldberg wrote:
+>  Ok, setting TARGET_CC to gcc-4.3.2 works around this.  My assumption was 
+> that CC was the right environment variable (technically, it is, since I'm 
+> not "cross-compiling".
 
-  Ok, setting TARGET_CC to gcc-4.3.2 works around this.  My assumption was that 
-CC was the right environment variable (technically, it is, since I'm not 
-"cross-compiling".  This going back to the core problem of all autoconf 
-detecting Solaris as i386-pc-solaris and not x86_64-pc-solaris.
+Any reason not to use --host as well as --target then, so that Autoconf
+knows you want to force a specific host platform? If you do that and the
+values provided for host and target are the same, GRUB's configure
+script won't assume cross-compilation.
 
-  --S
+> This going back to the core problem of all autoconf detecting Solaris
+> as i386-pc-solaris and not x86_64-pc-solaris.
 
-Quoting Seth Goldberg, who wrote the following on Fri, 25 Sep 2009:
+That should be fixed in config.{guess,sub}, certainly.
 
-> Hi,
->
-> Setting $CC to another gcc (not in the path) fails when attempting to 
-> configure for 64-bit EFI if the installed gcc cannot handle -mcmodel=large. 
-> configure.in should be changed to honor $CC.  I'm horrible at m4 / autoconf, 
-> so I'm not sure what needs to be changed (otherwise, I'd provide a patch :)).
->
-> From config.log after running ( setenv CC gcc-4.3.2; ./configure 
-> --with-platform=efi --target=x86_64):
->
-> configure:6612: result: no
-> configure:6617: WARNING: -mcmodel=large not supported. You won't be able to 
-> use the memory over 4GiB. Upgrade your gcc
-> configure:6624: checking whether option -mno-red-zone works
-> configure:6652: gcc -c -Os -m64 -DMCMODEL_SMALL=1 -m64 -mno-red-zone 
-> conftest.c >&5
-> conftest.c:1: sorry, unimplemented: 64-bit mode not compiled in
->
->
-> --S
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
