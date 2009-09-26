@@ -1,38 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrT5u-0006Rn-9f
-	for mharc-grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:30 -0400
+	id 1MrTFp-00020A-Ao
+	for mharc-grub-devel@gnu.org; Sat, 26 Sep 2009 05:07:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrT5r-0006RO-0U
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:27 -0400
+	id 1MrTFn-0001zn-UC
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 05:07:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrT5m-0006Nt-BX
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:26 -0400
-Received: from [199.232.76.173] (port=56711 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrT5m-0006Ni-4r
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:22 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:59657)
+	id 1MrTFn-0001zb-2m
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 05:07:43 -0400
+Received: from [199.232.76.173] (port=56015 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrTFm-0001zY-Uf
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 05:07:42 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:17629)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MrT5l-0001zA-Os
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:21 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1MrT5k-00025X-Qp
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 08:57:20 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1MrT5k-0002HA-00; Sat, 26 Sep 2009 09:57:20 +0100
-Date: Sat, 26 Sep 2009 09:57:20 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20090926085720.GV13423@riva.ucam.org>
-References: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
+	(envelope-from <james.dutton@gmail.com>) id 1MrTFm-0003tV-7x
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 05:07:42 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so315598fga.12
+	for <grub-devel@gnu.org>; Sat, 26 Sep 2009 02:07:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=79jVe9OUCYMP3bpMJlBIMB9gqRKNOzhULAL3+i4SQOs=;
+	b=eXdR3UM1WtxL8hIq0Xhp7EYqabky9qLnq0BY6k+qyKc2sSS/HSXgmyKiz3CctsOnmZ
+	hp9jEvnF0pAV54wrDB1AoXkPMI/pmy3Rtbuy0S8D8w665bR0BtwO0T29t+X+Sy7EQxyE
+	xGNg2JMN9rqT+T1rTyekmtnqJr/mMzxaUOqBk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=RGrRaI1KK6p4M0bcLmdhZmjY0bMdvVmHLR2RYmlVdtWutulTE63KbSfrqh/QlGm49o
+	GJsLGOo7ES9e6XVS6MgOFE4bKxDJ7MmBWTJ9LbMT4rXk2ieQ+mLUGPYzwmWumCL0oJGE
+	Omoov0vCvS9uhzif/Trp52nArlhPwRBebGQ3o=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.86.243.15 with SMTP id q15mr1699759fgh.21.1253956061094; Sat, 
+	26 Sep 2009 02:07:41 -0700 (PDT)
+In-Reply-To: <20090926085720.GV13423@riva.ucam.org>
+References: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
+	<20090926085720.GV13423@riva.ucam.org>
+Date: Sat, 26 Sep 2009 10:07:41 +0100
+Message-ID: <ad2655cb0909260207h8fc6da3tb23695d1ba39cad9@mail.gmail.com>
+From: James Courtier-Dutton <james.dutton@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Protection of boot sector and embedded area
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,23 +54,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Sep 2009 08:57:27 -0000
+X-List-Received-Date: Sat, 26 Sep 2009 09:07:44 -0000
 
-On Sat, Sep 26, 2009 at 09:28:12AM +0100, James Courtier-Dutton wrote:
-> Is there a setting for grub-install/grub-setup where, if set, will
-> never actually over write the boot sector and embedded area of my HD?
-> I don't mind grub.conf being written to, I just do not want the boot
-> up executables written to.
-> For example, if I have an Ubuntu install, and the grub package gets
-> upgraded, is there a way to stop the automatic update from attacking
-> the boot and embedded area of my HD?
-
-At the moment, this is a recipe for GRUB becoming unusable, as the
-interface between the core image and grub.cfg is not yet stable. As
-such, I expect that the Ubuntu package will be changing to make this
-harder to do by accident.
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+2009/9/26 Colin Watson <cjwatson@ubuntu.com>:
+> On Sat, Sep 26, 2009 at 09:28:12AM +0100, James Courtier-Dutton wrote:
+>> Is there a setting for grub-install/grub-setup where, if set, will
+>> never actually over write the boot sector and embedded area of my HD?
+>> I don't mind grub.conf being written to, I just do not want the boot
+>> up executables written to.
+>> For example, if I have an Ubuntu install, and the grub package gets
+>> upgraded, is there a way to stop the automatic update from attacking
+>> the boot and embedded area of my HD?
+>
+> At the moment, this is a recipe for GRUB becoming unusable, as the
+> interface between the core image and grub.cfg is not yet stable. As
+> such, I expect that the Ubuntu package will be changing to make this
+> harder to do by accident.
+>
+I suppose I have a special case.
+My HD already has a custom boot sector and embedded area doing
+something else. So I cannot install grub there at all.
+I am currently installing grub onto a usb stick and booting Linux from
+the usb stick, with the usb stick just doing the grub bit for me.
+I want to make sure that if I do automatic upgrades in ubuntu, it will
+never accidentally wipe the custom boot sector and embedded areas of
+my HD.
+I will manually do grub-install to update the grub on my usb stick.
 
 
