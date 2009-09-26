@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrODb-0005Ow-Dl
-	for mharc-grub-devel@gnu.org; Fri, 25 Sep 2009 23:45:07 -0400
+	id 1MrSdl-0006zw-Si
+	for mharc-grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrODY-0005ND-1D
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 23:45:04 -0400
+	id 1MrSdj-0006zR-V6
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrODT-0005MP-NO
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 23:45:03 -0400
-Received: from [199.232.76.173] (port=42518 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrODT-0005MM-FO
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 23:44:59 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:61261)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MrODS-0005NG-Ul
-	for grub-devel@gnu.org; Fri, 25 Sep 2009 23:44:59 -0400
-Received: from unknown (HELO smtprelay2.cesmail.net) ([192.168.1.112])
-	by c60.cesmail.net with ESMTP; 25 Sep 2009 23:44:56 -0400
-Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by smtprelay2.cesmail.net (Postfix) with ESMTPSA id 381D734C6A
-	for <grub-devel@gnu.org>; Sat, 26 Sep 2009 00:05:06 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-Content-Type: text/plain
-Date: Fri, 25 Sep 2009 23:44:53 -0400
-Message-Id: <1253936693.11884.12.camel@mj>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Resignation
+	id 1MrSdf-0006xk-0m
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:23 -0400
+Received: from [199.232.76.173] (port=34044 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrSde-0006xY-Ov
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:18 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:34939)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <james.dutton@gmail.com>) id 1MrSdd-0006je-Up
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:18 -0400
+Received: by fxm1 with SMTP id 1so2637582fxm.31
+	for <grub-devel@gnu.org>; Sat, 26 Sep 2009 01:28:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=Zzo94J3dWqbGqU3QLLDSVsxluYYklBmO1n0nUW4PE+8=;
+	b=u3Ij9iiDtS1T06+HX/JAEomy7Lj95e9JilMBVjxPzfOT7STQvh2dAg13c8cJHCTfEc
+	wWd2YCwXjzz4cJTu3ocouRSkI7FZz3dE8Wl/YVHj9frcQ0F6RpIHoOMkp2z3MHXTpMzi
+	9o2fMyUJtqArq2NdL5tqLM1kB87WAljKaakJc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=dIkJEYF+ubRGax5ErCChfu4qNGYg7YbNprqyRqyoAhFkxjFTguuGbP7RQD9eJlsqHG
+	b4iHC4fKlKP1qGVw9hZ+5sQ73KVlbejl1Qa5K3k9Soovgwy8YlQIl2Fu9W7Zt6TOLmnT
+	iFE6cDGTJVQCcpcyIbtt+4CI6bM7Y4ucffSE4=
+MIME-Version: 1.0
+Received: by 10.86.158.29 with SMTP id g29mr1697931fge.4.1253953692084; Sat, 
+	26 Sep 2009 01:28:12 -0700 (PDT)
+Date: Sat, 26 Sep 2009 09:28:12 +0100
+Message-ID: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
+From: James Courtier-Dutton <james.dutton@gmail.com>
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Protection of boot sector and embedded area
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,22 +50,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Sep 2009 03:45:05 -0000
+X-List-Received-Date: Sat, 26 Sep 2009 08:28:24 -0000
 
-Hello!
+Hi
 
-I have very little time for GNU GRUB, and I don't want to exercise any
-authority in the project without being able to track the mailing list
-and participate in the discussions.
+Is there a setting for grub-install/grub-setup where, if set, will
+never actually over write the boot sector and embedded area of my HD?
+I don't mind grub.conf being written to, I just do not want the boot
+up executables written to.
+For example, if I have an Ubuntu install, and the grub package gets
+upgraded, is there a way to stop the automatic update from attacking
+the boot and embedded area of my HD?
 
-I would like to resign as comaintainer of GNU GRUB starting immediately.
+Kind Regards
 
-I'll try to participate if I have time.  However, I cannot promise I'll
-reply to any pending e-mail.  If there are any issues waiting for my
-response, please bring them to the list again.
-
--- 
-Regards,
-Pavel Roskin
+James
 
 
