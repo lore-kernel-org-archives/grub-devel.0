@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MrSdl-0006zw-Si
-	for mharc-grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:25 -0400
+	id 1MrT5u-0006Rn-9f
+	for mharc-grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MrSdj-0006zR-V6
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:24 -0400
+	id 1MrT5r-0006RO-0U
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MrSdf-0006xk-0m
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:23 -0400
-Received: from [199.232.76.173] (port=34044 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MrSde-0006xY-Ov
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:18 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:34939)
+	id 1MrT5m-0006Nt-BX
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:26 -0400
+Received: from [199.232.76.173] (port=56711 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MrT5m-0006Ni-4r
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:22 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:59657)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <james.dutton@gmail.com>) id 1MrSdd-0006je-Up
-	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:28:18 -0400
-Received: by fxm1 with SMTP id 1so2637582fxm.31
-	for <grub-devel@gnu.org>; Sat, 26 Sep 2009 01:28:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=Zzo94J3dWqbGqU3QLLDSVsxluYYklBmO1n0nUW4PE+8=;
-	b=u3Ij9iiDtS1T06+HX/JAEomy7Lj95e9JilMBVjxPzfOT7STQvh2dAg13c8cJHCTfEc
-	wWd2YCwXjzz4cJTu3ocouRSkI7FZz3dE8Wl/YVHj9frcQ0F6RpIHoOMkp2z3MHXTpMzi
-	9o2fMyUJtqArq2NdL5tqLM1kB87WAljKaakJc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=dIkJEYF+ubRGax5ErCChfu4qNGYg7YbNprqyRqyoAhFkxjFTguuGbP7RQD9eJlsqHG
-	b4iHC4fKlKP1qGVw9hZ+5sQ73KVlbejl1Qa5K3k9Soovgwy8YlQIl2Fu9W7Zt6TOLmnT
-	iFE6cDGTJVQCcpcyIbtt+4CI6bM7Y4ucffSE4=
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrT5l-0001zA-Os
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 04:57:21 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1MrT5k-00025X-Qp
+	for grub-devel@gnu.org; Sat, 26 Sep 2009 08:57:20 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1MrT5k-0002HA-00; Sat, 26 Sep 2009 09:57:20 +0100
+Date: Sat, 26 Sep 2009 09:57:20 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20090926085720.GV13423@riva.ucam.org>
+References: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.86.158.29 with SMTP id g29mr1697931fge.4.1253953692084; Sat, 
-	26 Sep 2009 01:28:12 -0700 (PDT)
-Date: Sat, 26 Sep 2009 09:28:12 +0100
-Message-ID: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
-From: James Courtier-Dutton <james.dutton@gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Protection of boot sector and embedded area
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Protection of boot sector and embedded area
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,20 +46,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Sep 2009 08:28:24 -0000
+X-List-Received-Date: Sat, 26 Sep 2009 08:57:27 -0000
 
-Hi
+On Sat, Sep 26, 2009 at 09:28:12AM +0100, James Courtier-Dutton wrote:
+> Is there a setting for grub-install/grub-setup where, if set, will
+> never actually over write the boot sector and embedded area of my HD?
+> I don't mind grub.conf being written to, I just do not want the boot
+> up executables written to.
+> For example, if I have an Ubuntu install, and the grub package gets
+> upgraded, is there a way to stop the automatic update from attacking
+> the boot and embedded area of my HD?
 
-Is there a setting for grub-install/grub-setup where, if set, will
-never actually over write the boot sector and embedded area of my HD?
-I don't mind grub.conf being written to, I just do not want the boot
-up executables written to.
-For example, if I have an Ubuntu install, and the grub package gets
-upgraded, is there a way to stop the automatic update from attacking
-the boot and embedded area of my HD?
+At the moment, this is a recipe for GRUB becoming unusable, as the
+interface between the core image and grub.cfg is not yet stable. As
+such, I expect that the Ubuntu package will be changing to make this
+harder to do by accident.
 
-Kind Regards
-
-James
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
