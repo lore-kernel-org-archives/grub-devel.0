@@ -1,46 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mrr9p-0005Ze-PR
-	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:09 -0400
+	id 1Mrr9z-0005dG-Kg
+	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mrr9n-0005ZO-W4
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:08 -0400
+	id 1Mrr9y-0005ce-1S
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mrr9i-0005Z0-3T
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:06 -0400
-Received: from [199.232.76.173] (port=55713 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mrr9h-0005Yx-UZ
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:01 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55504 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Mrr9h-0005T7-FK
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:01 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Mrr9c-0000QV-S2; Sun, 27 Sep 2009 12:38:57 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Mrr9b-0005wD-Ee; Sun, 27 Sep 2009 12:38:55 +0200
-Date: Sun, 27 Sep 2009 12:38:55 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: Bron Gondwana <brong@fastmail.fm>
-Message-ID: <20090927103855.GA22813@thorin>
-References: <4ABBC1F5.70808@redhat.com> <20090924202146.GA16412@thorin>
-	<20090924223810.GA2638@brong.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20090924223810.GA2638@brong.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Ric Wheeler <rwheeler@redhat.com>, Chris Mason <chris.mason@oracle.com>,
-	The development of BTRFS <linux-btrfs@vger.kernel.org>
-Subject: Re: grub-0.97: btrfs multidevice  support [PATCH]
+	id 1Mrr9t-0005aq-6K
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:17 -0400
+Received: from [199.232.76.173] (port=55716 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mrr9s-0005am-Qz
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:12 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:54563)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1Mrr9s-0005Uc-7z
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 06:39:12 -0400
+Received: from [85.180.3.117] (e180003117.adsl.alicedsl.de [85.180.3.117])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MQat7-1Mx3oI0bzJ-00Tyt9; Sun, 27 Sep 2009 12:39:11 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <4ABE7E32.70604@zbh.uni-hamburg.de>
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
+	<4AB8E0DE.4040908@zbh.uni-hamburg.de>
+	<a5d587fb0909220741x17843680p11ddcab190ca4e64@mail.gmail.com>
+	<4AB8EA28.5010209@zbh.uni-hamburg.de>
+	<a5d587fb0909220829g6ba446d7p20f8dd67291d4467@mail.gmail.com>
+	<4AB90A90.7000703@zbh.uni-hamburg.de>	<1253641375.2840.32.camel@fz.local>
+	<4AB90F3F.7020904@zbh.uni-hamburg.de>
+	<ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>
+	<4AB92F99.3020302@zbh.uni-hamburg.de>
+	<ca0f59980909222003v3a48c967n6ec8a8f7fb8e4248@mail.gmail.com>
+	<4ABBBC1B.7020102@zbh.uni-hamburg.de>	<4ABE0A5A.7020709@zbh.uni-hamburg.de>
+	<4ABE245E.5030909@gmail.com> <4ABE71A6.6000707@zbh.uni-hamburg.de>
+	<1253995266.4058.6.camel@fz.local> <4ABE7E32.70604@zbh.uni-hamburg.de>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 27 Sep 2009 12:39:10 +0200
+Message-Id: <1254047950.2872.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.0 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/lmuer0KUnVIic2NVFA3lhzIhbfeJ7kSVRV5o
+	WNH62GzI8W7kG728OK4Jjs34pwmwzU8PROszW1G+OXe0tIRUhJ
+	DR0Ud5ByCNE9i1WdcZU6Q==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,39 +57,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Sep 2009 10:39:08 -0000
+X-List-Received-Date: Sun, 27 Sep 2009 10:39:18 -0000
 
-On Fri, Sep 25, 2009 at 08:38:10AM +1000, Bron Gondwana wrote:
+Am Samstag, den 26.09.2009, 22:48 +0200 schrieb Stefan Bienert:
+> And another "Hi",
 > 
-> Edward - please do continue to develop patches for GRUB 1 (the one that
-> still actually works plenty well enough for lots of people) and ignore the
-> naysayers who are happy to throw out backwards compatibility.
+> update: Using '--file' in the search did the trick! I really start
+> loving Grub2: Really faster booting, seems to be easy to configure...
 > 
-> Sometimes you have to maintain crappy code because people out there depend
-> on it.  And we thank those who step up and do it rather than throw their
-> hands up and pretend it doesn't need doing!
+> >>>> 2 days of booting with grub2 in EFI mode and still happy...
+> >>>>
+> >>>> Now I have several further questions:
+> >>>>
+> >>>> - Depending on whether an USB disk is connected, or not, the hd numbers
+> >>>> change. Is there a setup to avoid changing the numbers in the entries on
+> >>>> boot?
+> >>>>   
+> >>> Use UUIDs
+> >> What is that?
+> > 
+> > http://en.wikipedia.org/wiki/UUID
+> 
+> You know, you make feeling me like a noob again.
+> 
+> >>  Where do I get it from? 
+> > 
+> > grub-probe -t fs_uuid /
+> > or grub-probe -t fs_uuid -d /dev/sda1
+> > 
+> >> How do I incorporate this into
+> >> grub.cg?
+> 
+> > search --set --fs-uuid abc-123...
+> 
+> Just for the sake of completion: abc-123.../path/to/kernel?
 
-Btw, I just wanted to add that although we decide to focus on the codebase
-that has a future, it doesn't bother me at all that GRUB Legacy is useful to
-others.  We made it free software so that it enables as many users as possible
-to use their computer in freedom, and so that distributors can adopt it
-despite our disrecommendation.
+No. If you use --fs-uuid instead of --file then you use the UUID.
+I thought it would be clear, to just use the UUID value grub-probe tells
+you. Without any path appended to it.
 
-I don't regret that they have the practical means to disagree with us and take
-a different path.  It's precisely the freedom we wanted them to benefit from!
+> I prefer using the search for a file, since I may switch disks without
+> resetting the uuid.
 
-Nevertheless, grub-devel is a mailing list for coordination of GRUB 2
-development.  Most of us are volunteers and our time is quite limited, so
-bringing up GRUB Legacy development here is at best a distraction.  I'll
-appreciate if you won't do that anymore.
+If the file you use for the search command only exists once in your
+system then it's fine.
 
-Thanks for listening
+
+
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
