@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mrwwx-000302-16
-	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 12:50:15 -0400
+	id 1Mry7X-0003g3-4q
+	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 14:05:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mrwwu-0002zx-I0
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 12:50:12 -0400
+	id 1Mry7W-0003fx-1y
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 14:05:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mrwwp-0002zk-6n
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 12:50:11 -0400
-Received: from [199.232.76.173] (port=43568 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mrwwp-0002zh-3G
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 12:50:07 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:60022)
-	by monty-python.gnu.org with esmtps
+	id 1Mry7U-0003eY-VK
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 14:05:13 -0400
+Received: from [199.232.76.173] (port=60181 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mry7U-0003eP-R9
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 14:05:12 -0400
+Received: from relay.hkfree.org ([89.248.240.5]:43318
+	helo=mail.hades.hkfree.org) by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1Mrwwo-0001Zb-IM
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 12:50:06 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n8RGo4KC068714
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 18:50:05 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id E29C9164D1F
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 18:50:04 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 25231-01 for <grub-devel@gnu.org>;
-	Sun, 27 Sep 2009 18:50:00 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 3798A164D09
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 18:50:00 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 1B8001C0C29
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 18:50:00 +0200 (CEST)
-Message-ID: <4ABF97B7.7020400@zbh.uni-hamburg.de>
-Date: Sun, 27 Sep 2009 18:49:59 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090923)
-MIME-Version: 1.0
+	(envelope-from <jezz@hkfree.org>) id 1Mry7U-0002hA-5M
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 14:05:12 -0400
+Received: from jezz-ipv6.hivenew.hkfree.org (jezz-pc1.hive.hkfree.org
+	[10.107.31.218]) (using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.hades.hkfree.org (Postfix) with ESMTP id 236F0B63C4
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 20:04:51 +0200 (CEST)
+Received: from jezberam by jezz-ipv6.hivenew.hkfree.org with local (Exim 4.69)
+	(envelope-from <jezz@hkfree.org>) id 1Mry79-0006Tn-T6
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 20:04:51 +0200
+Date: Sun, 27 Sep 2009 20:04:51 +0200
+From: jezz@hkfree.org
 To: grub-devel@gnu.org
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980909222003v3a48c967n6ec8a8f7fb8e4248@mail.gmail.com>	<4ABBBC1B.7020102@zbh.uni-hamburg.de>	<4ABE0A5A.7020709@zbh.uni-hamburg.de>	<ca0f59980909260613q789d8064v1d664f911088d8f1@mail.gmail.com>	<4ABF4F23.1010506@zbh.uni-hamburg.de>	<a5d587fb0909270448q69762f3eu1a3c86273f3c9a37@mail.gmail.com>	<4ABF6203.1040009@zbh.uni-hamburg.de>	<ca0f59980909270811s65329138p582754540f5c5903@mail.gmail.com>	<4ABF884F.2080502@zbh.uni-hamburg.de>
-	<a5d587fb0909270915t66c77aa1r5072fbdea58ad4c9@mail.gmail.com>
-In-Reply-To: <a5d587fb0909270915t66c77aa1r5072fbdea58ad4c9@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Macbook, Efi, Display mode
+Message-ID: <20090927180451.GA23688@titan>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="DKU6Jbt7q3WqK7+M"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Support for howmany option in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,54 +46,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Sep 2009 16:50:13 -0000
+X-List-Received-Date: Sun, 27 Sep 2009 18:05:14 -0000
 
-Michal Suchanek wrote:
-> 2009/9/27 Stefan Bienert <bienert@zbh.uni-hamburg.de>:
->> Bean wrote:
->>> On Sun, Sep 27, 2009 at 9:00 PM, Stefan Bienert
->>> <bienert@zbh.uni-hamburg.de> wrote:
->>>> For me, the screen freezes, so graphics seem not to be cleared.
->>>>
->>>>> I could perhaps try the efi graphics driver on some iMacs later
->>>>> this/next week (depending on the location where you are reading this).
->>>> That would be nice. I use Bean's repository.
->>> Hi,
->>>
->>> Most likely it doesn't get the frame buffer address right, so screen
->>> is written to somewhere else, this also consist with the fact you
->>> don't see any console output until x starts.
->>>
->>> BTW, when you use the linux command, it should show some line about
->>> detected video card info, can you paste it here.
->>>
->> Ok, here is what I get after choosing the linux menu entry. Everything
->> before the menu shows up, is to quick to read.
->>
->> OUTPUT-Start
->> Rom image present.
->>  [Linux-bzimage, setup=0x2c00, size=0x2784a0]
->>  Video mode: 1280x800-32
->>  Frame buffer base: 0x80010000
->>  Video line length: 8192
->> OUTPUT-End
->>
->> I hope this is the requested info. Do provide other stuff, I probably
->> need a detailed instruction.
->>
->> BTW, I cannot switch to terminal from X after starting with Grub2.
-> 
-> Meaning that the keyboard combo does nothing or that switching to the
-> console does nothing?
-> 
-> It should not do anything visible if the console is drawn in a wrong
-> place as  suggested.
 
-Screen switches to "nothing". So X switches to the console and then the
-screen stays black.
+--DKU6Jbt7q3WqK7+M
+Content-Type: multipart/mixed; boundary="Nq2Wo0NMKNjxTN9z"
+Content-Disposition: inline
 
-greetings,
 
-Stefan
+--Nq2Wo0NMKNjxTN9z
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+I am using Debian GNU/Linux as my primary system. As a loader I am using GR=
+UB.
+Actually I have upgraded to GRUB2. I don't know, if it was feature of origi=
+nal
+(legacy) GRUB or it was functionality provided by debian scripts (update-gr=
+ub),
+for generating menu.lst. There was feature - howmany. This option specifies
+number of kernels, that user wants to have in boot menu. Script, that modif=
+ies
+menu.lst, use this variable. I like this feature, because I have usually mo=
+re
+kernels, but I want to see only last two versions in GRUB menu. I have crea=
+ted
+patch, that add support for this to /etc/grub.d/10_linux. I have created th=
+is
+patch against version shipped with Debian (1.97~beta3-1) - I don't know if
+there are some Debian specific modifications. Also there should be variable
+GRUB_HOW_MANY propagated from /etc/default/grub (my patch don't do
+this).
+Kernel and it's rescue variant is counted as one kernel.
+
+I have already reported this bug to Debian BTS:
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D548600
+
+Regards
+
+--=20
+Jezz
+mail:   jezz@hkfree.org
+jabber: jezz@njs.netlab.cz
+
+--Nq2Wo0NMKNjxTN9z
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="howmany.patch"
+Content-Transfer-Encoding: quoted-printable
+
+--- 10_linux	2009-08-10 19:49:44.000000000 +0200
++++ 10_linux.new	2009-09-27 16:09:49.490014838 +0200
+@@ -66,7 +66,17 @@
+         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
+       done`
+=20
+-while [ "x$list" !=3D "x" ] ; do
++# Validate GRUB_HOW_MANY variable
++case "$GRUB_HOW_MANY" in
++  [0-9]|[0-9][0-9])
++    howmany=3D$GRUB_HOW_MANY
++    ;;
++  *)
++    howmany=3D99
++    ;;
++esac
++
++while [ "x$list" !=3D "x" -a $howmany -gt 0 ] ; do
+   linux=3D`version_find_latest $list`
+   echo "Found linux image: $linux" >&2
+   basename=3D`basename $linux`
+@@ -75,6 +85,7 @@
+   version=3D`echo $basename | sed -e "s,^[^0-9]*-,,g"`
+   alt_version=3D`echo $version | sed -e "s,\.old$,,g"`
+   linux_root_device_thisversion=3D"${LINUX_ROOT_DEVICE}"
++  howmany=3D$((howmany-1))
+=20
+   initrd=3D
+   for i in "initrd.img-${version}" "initrd-${version}.img" \
+
+--Nq2Wo0NMKNjxTN9z--
+
+--DKU6Jbt7q3WqK7+M
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAkq/qUMACgkQqyAtJTO7yRJEugCgk2Cvlz1GFn8leG/7OXEfA0TZ
+AXgAnj0IJ7wTz0JyPUVCsDS1Ys8LzGm1
+=M3fw
+-----END PGP SIGNATURE-----
+
+--DKU6Jbt7q3WqK7+M--
 
 
