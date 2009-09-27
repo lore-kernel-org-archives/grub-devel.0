@@ -1,57 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ms2kh-0002LJ-D3
-	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 19:01:59 -0400
+	id 1Ms3Hh-0002v1-Ji
+	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 19:36:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ms2kg-0002LE-G8
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:01:58 -0400
+	id 1Ms3He-0002u3-2G
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:36:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ms2ke-0002Kp-Mu
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:01:57 -0400
-Received: from [199.232.76.173] (port=32988 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ms2ke-0002Km-H5
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:01:56 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:46589)
+	id 1Ms3HW-0002rc-SR
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:35:59 -0400
+Received: from [199.232.76.173] (port=56000 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ms3HW-0002rV-M1
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:35:54 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:50596)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Ms2kd-0007S2-Qc
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:01:56 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1188387fge.12
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 16:01:55 -0700 (PDT)
+	(envelope-from <ubuntu1user@gmail.com>) id 1Ms3HW-0002om-7t
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 19:35:54 -0400
+Received: by pxi40 with SMTP id 40so4966992pxi.24
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 16:35:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=mFgbAhBK8v+NM1cIMjLKLEodmagcPs+MU0p67nmHNQI=;
-	b=EIZHanNAGn6e2GAhvUj3qFgLVUyMj1y6nmu0XPFmva8mdg3+aJXvLViC66nSNJW0Cv
-	15/2/iY/5a5yQOSVT4GkotWledCBffKLRpVUjMC47egqFvK+QjP+Ho7Qhc0n/Xqrfdn8
-	l94PLbIJnc6ohtDKGtkRQTciBCyv5lRPncy/o=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type:content-transfer-encoding;
+	bh=RGc/VcAMVZmUtuLajpcmcAjplt+N6qRQbL76q3h0xfQ=;
+	b=cTdwbKiuWskZUa4HIpH+I+t7NRrJ4eHOSgzhtX/gvO+M+ls/yvlX7k8mUoFsfPBMv7
+	IWsGYju07Tnhy/cazCv1KkfUTF3qOs5SCNRhN5pqM7JpMeR/jym7uzR/x8zzHDRe2KP/
+	Hc9AjDr3E6GcYZZ4VoftYSU3Y+NvQtaTU34QY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=IyBkwtEL+BlAM7cwlLCV2OYRxH9t8nI9P2uIaG2I40inYJQNmQ7atu04yj0QHrV4uz
-	rOIj76mrCwJtYTBEOsqliPHxCvNxrZDTZfffCBdwE4mNSWOsE6q9qyQu1jR6heuFC9h1
-	B58kfr2nhQG24khmtX0nNOgdh2oTnCkPHnAzU=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	b=CudcSZ0wGf2sYJ2YDSy6t8dIW5y7Qcayt7BPsjUc0n6/t99jjTDalsLKSiJ/s9e1QC
+	FOSgVjIRQ+z+pIE4GOFmTnutdpeUVJ6DJcbtAyWwN/qGBIZzS6EodiiTY/8XRAqSob+y
+	A1/e9n5b3vpX/2cCOokq3z2HfyZ4+VM8z0ZO4=
+Received: by 10.115.37.37 with SMTP id p37mr4622877waj.11.1254094553376;
+	Sun, 27 Sep 2009 16:35:53 -0700 (PDT)
+Received: from ?192.168.1.101? (or-71-53-71-107.dhcp.embarqhsd.net
+	[71.53.71.107])
+	by mx.google.com with ESMTPS id 20sm2013505pzk.5.2009.09.27.16.35.51
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 27 Sep 2009 16:35:52 -0700 (PDT)
+Message-ID: <4ABFF6D9.4030602@gmail.com>
+Date: Sun, 27 Sep 2009 16:35:53 -0700
+From: Dean Loros <ubuntu1user@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.4pre) Gecko/20090927 Shredder/3.0pre
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.243.15 with SMTP id q15mr2817744fgh.21.1254092515024; Sun, 
-	27 Sep 2009 16:01:55 -0700 (PDT)
-In-Reply-To: <ca0f59980909271133p633a34d7s2d4c92a86390291f@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909250212o198b66aeo519690e0a4ff9471@mail.gmail.com>
-	<a5d587fb0909250246k26d32f47kb6b13e4a15016cb@mail.gmail.com>
-	<ca0f59980909250302v5b8064f9jf05e2b31ed3d8dcd@mail.gmail.com>
-	<a5d587fb0909250313l7619ade4u1ffe73c0a145779a@mail.gmail.com>
-	<ca0f59980909250319j48350caahc7f509ab25e4eaa1@mail.gmail.com>
-	<a5d587fb0909250337m54bcc6qe42bee4962ce8d65@mail.gmail.com>
-	<ca0f59980909250845u3e524b2ekcc54bb6d2cd51cba@mail.gmail.com>
-	<a5d587fb0909270912u43e4882bpd05250fd93ff7ca0@mail.gmail.com>
-	<ca0f59980909271133p633a34d7s2d4c92a86390291f@mail.gmail.com>
-Date: Mon, 28 Sep 2009 01:01:54 +0200
-X-Google-Sender-Auth: 3bea4e2c0806e875
-Message-ID: <a5d587fb0909271601x5031219axcf3ddd5787eb3985@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485eb9daedf9fc20474972ac0
+To: grub-devel@gnu.org
+References: <4abfef16.8353f10a.4973.5642SMTPIN_ADDED@mx.google.com>
+In-Reply-To: <4abfef16.8353f10a.4973.5642SMTPIN_ADDED@mx.google.com>
+X-Enigmail-Version: 0.96a
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: Current Grub2 & problem with /boot on different drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,104 +64,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Sep 2009 23:01:58 -0000
+X-List-Received-Date: Sun, 27 Sep 2009 23:36:03 -0000
 
---001485eb9daedf9fc20474972ac0
-Content-Type: text/plain; charset=UTF-8
+Thank You Felix!!! That was the information I lacked!!! Sorry all about the prior overly-general subject
 
-Hello
+Information for Vladimir & Colin:
 
-I tried looking at the overflow but i seriously have no idea what are
-all these regions the gfx_region_update_* gets.
+Results of set:
 
-There is some scn_x and scn_y but these do not seem to be the screen
-coordinates of the region.
+sh:grub> set
+?=0
+color_highlight=magenta/black       *(custom colour to match grub image)*
+color_normal=red/black       *(same comment)*
+default=0
+gfxmode=640x480
+pager=
+prefix=(UUID=fc1446a5-94e9-40f8-9ebb-2442107fc13c)/boot/grub
+root=hd2,2
 
-If I could tell for what region I am doing the update (that is the
-x,y,width,height of the region in screen coordinates) I could set the
-viewport accordingly so that the content does not overflow.
+I can verify that I am using Colin's PPA versions of grub2, grub-pc &
+grub-common.
+Time to menu is constant @ 3 1/2 minutes--there is a additional 30sec
+after the booting kernel is selected.
 
-At the very least the patch replicates the same breakage in much fewer
-lines of code.
+Dean Loros
+autocrosser at ubuntuforums
 
-Thanks
 
-Michal
+> > I have looked as far as I can via Google to try to get into a terminal
+> > similar to how things were done in grub. There is little to no
+> > information available--I was very fluent in how to do things with
+> > grub--I am at a loss as to achieve this in grub2. 
+> >
+> >
+> > On 09/25/2009 12:36 PM, Dean Loros wrote:
+> >   
+>   
+>> >> Hi Vladimir--
+>> >>
+>> >> I am unclear as to your meaning of "set"----I have defined /dev/sda in
+>> >> console as the grub install to MBR & my /boot is in /dev/sdc1. This is
+>> >> after I installed the .deb from Colin's PPA that included the patch.
+>> >> So I would think that I am using your patched grub2. Please correct me
+>> >> if I have not understood you.
+>> >>
+>> >> Cheers!!!
+>> >> Dean
+>> >>
+>> >> On Fri, Sep 25, 2009 at 7:21 AM, Vladimir 'phcoder' Serbinenko
+>> >> <phcoder@gmail.com <mailto:phcoder@gmail.com>> wrote:
+>> >>
+>> >>     Dean Loros wrote:
+>> >>     > I have installed the patched Grub2 that Colin has in his PPA &
+>> >>     done the
+>> >>     > normal updating that he requested including confirming that it is
+>> >>     > installed to my first drive. It is the only grub installed on my
+>> >>     system,
+>> >>     > so I feel very certain that I was using it during my timed run last
+>> >>     > evening. To re-confirm:
+>> >>     >
+>> >>     > dean@linux:~/Desktop$ sudo grub-install /dev/sda
+>> >>     > Installation finished. No error reported.
+>> >>     > This is the contents of the device map /boot/grub/device.map.
+>> >>     > Check if this is correct or not. If any of the lines is incorrect,
+>> >>     > fix it and re-run the script `grub-install'.
+>> >>     >
+>> >>     > (hd0)    /dev/sda
+>> >>     > (hd1)    /dev/sdb
+>> >>     > (hd2)    /dev/sdc
+>> >>     > (hd3)    /dev/sdd
+>> >>     > dean@linux:~/Desktop$ grub-install -v
+>> >>     > grub-install (GNU GRUB 1.97~beta3)
+>> >>     >
+>> >>     > Is there anything else you want me to check?
+>> >>     >
+>> >>     >
+>> >>     I already said: try "set" from grub console
+>> >>     > Cheers!!!
+>> >>     > Dean
+>> >>
+>> >>     
+>>     
+> > Dean Loros
+> > autocrosser at ubuntuforums.org
+> > Performance by Design Ltd.
+> >
+> > -------------- next part --------------
+> > An HTML attachment was scrubbed...
+> > URL: http://lists.gnu.org/pipermail/grub-devel/attachments/20090927/e179025d/attachment.html
+> >
+> > ------------------------------
+> >
+> > Message: 2
+> > Date: Sun, 27 Sep 2009 16:56:51 +0200
+> > From: Felix Zielcke <fzielcke@z-51.de>
+> > Subject: Re: Current Grub2 & problem with /boot on different drive
+> > To: The development of GRUB 2 <grub-devel@gnu.org>
+> > Message-ID: <1254063411.2872.3.camel@fz.local>
+> > Content-Type: text/plain; charset="UTF-8"
+> >
+> > Am Sonntag, den 27.09.2009, 07:53 -0700 schrieb Dean Loros:
+> >   
+>   
+>> >> I have looked as far as I can via Google to try to get into a terminal
+>> >> similar to how things were done in grub. There is little to no
+>> >> information available--I was very fluent in how to do things with
+>> >> grub--I am at a loss as to achieve this in grub2.  
+>> >>
+>> >>     
+>>     
+> > Vladimir means to press `c' when the menu gets shown and to type `set'
+> > and then tell us the output.
+> >
+> >   
+>   
+>> >> On 09/25/2009 12:36 PM, Dean Loros wrote: 
+>> >>     
+>>     
+>>> >>> Hi Vladimir--
+>>> >>>
+>>> >>> I am unclear as to your meaning of "set"----I have defined /dev/sda
+>>> >>> in console as the grub install to MBR & my /boot is in /dev/sdc1.
+>>> >>> This is after I installed the .deb from Colin's PPA that included
+>>> >>> the patch. So I would think that I am using your patched grub2.
+>>> >>> Please correct me if I have not understood you.
+>>> >>>
+>>> >>> Cheers!!!
+>>> >>> Dean
+>>> >>>
+>>> >>> On Fri, Sep 25, 2009 at 7:21 AM, Vladimir 'phcoder' Serbinenko
+>>> >>> <phcoder@gmail.com> wrote:
+>>> >>>         Dean Loros wrote:
+>>> >>>         > I have installed the patched Grub2 that Colin has in his
+>>> >>>         PPA & done the
+>>> >>>         > normal updating that he requested including confirming
+>>> >>>         that it is
+>>> >>>         > installed to my first drive. It is the only grub installed
+>>> >>>         on my system,
+>>> >>>         > so I feel very certain that I was using it during my timed
+>>> >>>         run last
+>>> >>>         > evening. To re-confirm:
+>>> >>>         >
+>>> >>>         > dean@linux:~/Desktop$ sudo grub-install /dev/sda
+>>> >>>         > Installation finished. No error reported.
+>>> >>>         > This is the contents of the device
+>>> >>>         map /boot/grub/device.map.
+>>> >>>         > Check if this is correct or not. If any of the lines is
+>>> >>>         incorrect,
+>>> >>>         > fix it and re-run the script `grub-install'.
+>>> >>>         >
+>>> >>>         > (hd0)    /dev/sda
+>>> >>>         > (hd1)    /dev/sdb
+>>> >>>         > (hd2)    /dev/sdc
+>>> >>>         > (hd3)    /dev/sdd
+>>> >>>         > dean@linux:~/Desktop$ grub-install -v
+>>> >>>         > grub-install (GNU GRUB 1.97~beta3)
+>>> >>>         >
+>>> >>>         > Is there anything else you want me to check?
+>>> >>>         >
+>>> >>>         >
+>>> >>>         
+>>> >>>         I already said: try "set" from grub console
+>>> >>>         > Cheers!!!
+>>> >>>         > Dean
+>>>       
 
---001485eb9daedf9fc20474972ac0
-Content-Type: text/x-diff; charset=US-ASCII; name="menu-viewport.patch"
-Content-Disposition: attachment; filename="menu-viewport.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g04dinq30
 
-ZGlmZiAtLWdpdCBhL21lbnUvZ2Z4X3JlZ2lvbi5jIGIvbWVudS9nZnhfcmVnaW9uLmMKaW5kZXgg
-ODgxMmRhNy4uMzlkY2MxZCAxMDA2NDQKLS0tIGEvbWVudS9nZnhfcmVnaW9uLmMKKysrIGIvbWVu
-dS9nZnhfcmVnaW9uLmMKQEAgLTI3LDggKzI3LDggQEAKIAogI2RlZmluZSBERUZBVUxUX1ZJREVP
-X01PREUgImF1dG8iCiAKLXN0YXRpYyBpbnQgc2NyZWVuX3dpZHRoOwotc3RhdGljIGludCBzY3Jl
-ZW5faGVpZ2h0Oworc3RhdGljIHVuc2lnbmVkIHNjcmVlbl93aWR0aDsKK3N0YXRpYyB1bnNpZ25l
-ZCBzY3JlZW5faGVpZ2h0OwogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9nZnhfcmVnaW9uX2lu
-aXQgKHZvaWQpCkBAIC0zNiw2ICszNiw3IEBAIGdydWJfZ2Z4X3JlZ2lvbl9pbml0ICh2b2lkKQog
-ICBjb25zdCBjaGFyICptb2RldmFyOwogICBzdHJ1Y3QgZ3J1Yl92aWRlb19tb2RlX2luZm8gbW9k
-ZV9pbmZvOwogICBncnViX2Vycl90IGVycjsKKyAgdW5zaWduZWQgc2l6ZSA9IC0xOyAvKkZJWE1F
-IGludF9tYXg/ICovCiAKICAgbW9kZXZhciA9IGdydWJfZW52X2dldCAoImdmeG1vZGUiKTsKICAg
-aWYgKCEgbW9kZXZhciB8fCAqbW9kZXZhciA9PSAwKQpAQCAtNjEsOCArNjIsOCBAQCBncnViX2dm
-eF9yZWdpb25faW5pdCAodm9pZCkKICAgaWYgKGVycikKICAgICByZXR1cm4gZXJyOwogCi0gIHNj
-cmVlbl93aWR0aCA9IG1vZGVfaW5mby53aWR0aDsKLSAgc2NyZWVuX2hlaWdodCA9IG1vZGVfaW5m
-by5oZWlnaHQ7CisgIGdydWJfdmlkZW9fc2V0X3ZpZXdwb3J0KDAsIDAsIHNpemUsIHNpemUpOyAv
-KiBTZXQgbWF4aW11bSB2aWV3cG9ydC4gKi8KKyAgZ3J1Yl92aWRlb19nZXRfdmlld3BvcnQoJnNp
-emUsICZzaXplLCAmc2NyZWVuX3dpZHRoLCAmc2NyZWVuX2hlaWdodCk7CiAKICAgcmV0dXJuIGdy
-dWJfZXJybm87CiB9CkBAIC0xNDAsNyArMTQxLDggQEAgc3RhdGljIHZvaWQKIGdydWJfZ2Z4X3Jl
-Z2lvbl91cGRhdGVfcmVjdCAoc3RydWN0IGdydWJfbWVudV9yZWdpb25fcmVjdCAqcmVjdCwKIAkJ
-CSAgICAgaW50IHdpZHRoLCBpbnQgaGVpZ2h0LCBpbnQgc2NuX3gsIGludCBzY25feSkKIHsKLSAg
-Z3J1Yl92aWRlb19maWxsX3JlY3QgKHJlY3QtPmNvbG9yLCBzY25feCwgc2NuX3ksIHdpZHRoLCBo
-ZWlnaHQpOworICBncnViX3ZpZGVvX3NldF92aWV3cG9ydChzY25feCwgc2NuX3ksIHdpZHRoLCBo
-ZWlnaHQpOworICBncnViX3ZpZGVvX2ZpbGxfcmVjdCAocmVjdC0+Y29sb3IsIDAsIDAsIHdpZHRo
-LCBoZWlnaHQpOwogfQogCiBzdGF0aWMgdm9pZApAQCAtMTQ4LDYwICsxNTAsMTEgQEAgZ3J1Yl9n
-ZnhfcmVnaW9uX3VwZGF0ZV90ZXh0IChzdHJ1Y3QgZ3J1Yl9tZW51X3JlZ2lvbl90ZXh0ICp0ZXh0
-LAogCQkJICAgICBpbnQgeCwgaW50IHksIGludCB3aWR0aCwgaW50IGhlaWdodCwKIAkJCSAgICAg
-aW50IHNjbl94LCBpbnQgc2NuX3kpCiB7Ci0gIGludCBsZWZ0X3gsIGJhc2VfeTsKLSAgZ3J1Yl91
-aW50MzJfdCBjb2RlOwotICBjb25zdCBncnViX3VpbnQ4X3QgKnB0cjsKLSAgc3RydWN0IGdydWJf
-dmlkZW9fYml0bWFwIGdseXBoX2JpdG1hcDsKLQotICBzY25feCAtPSB4OwotICBzY25feSAtPSB5
-OwotCi0gIGdseXBoX2JpdG1hcC5tb2RlX2luZm8ubW9kZV90eXBlID0KLSAgICAoMSA8PCBHUlVC
-X1ZJREVPX01PREVfVFlQRV9ERVBUSF9QT1MpCi0gICAgfCBHUlVCX1ZJREVPX01PREVfVFlQRV8x
-QklUX0JJVE1BUDsKLSAgZ2x5cGhfYml0bWFwLm1vZGVfaW5mby5ibGl0X2Zvcm1hdCA9IEdSVUJf
-VklERU9fQkxJVF9GT1JNQVRfMUJJVF9QQUNLRUQ7Ci0gIGdseXBoX2JpdG1hcC5tb2RlX2luZm8u
-YnBwID0gMTsKLSAgZ2x5cGhfYml0bWFwLm1vZGVfaW5mby5ieXRlc19wZXJfcGl4ZWwgPSAwOwot
-ICBnbHlwaF9iaXRtYXAubW9kZV9pbmZvLm51bWJlcl9vZl9jb2xvcnMgPSAyOwotICBnbHlwaF9i
-aXRtYXAubW9kZV9pbmZvLmJnX3JlZCA9IDA7Ci0gIGdseXBoX2JpdG1hcC5tb2RlX2luZm8uYmdf
-Z3JlZW4gPSAwOwotICBnbHlwaF9iaXRtYXAubW9kZV9pbmZvLmJnX2JsdWUgPSAwOwotICBnbHlw
-aF9iaXRtYXAubW9kZV9pbmZvLmJnX2FscGhhID0gMDsKLSAgZ3J1Yl92aWRlb191bm1hcF9jb2xv
-cih0ZXh0LT5jb2xvciwKLQkJCSAmZ2x5cGhfYml0bWFwLm1vZGVfaW5mby5mZ19yZWQsCi0JCQkg
-JmdseXBoX2JpdG1hcC5tb2RlX2luZm8uZmdfZ3JlZW4sCi0JCQkgJmdseXBoX2JpdG1hcC5tb2Rl
-X2luZm8uZmdfYmx1ZSwKLQkJCSAmZ2x5cGhfYml0bWFwLm1vZGVfaW5mby5mZ19hbHBoYSk7Cisg
-IGludCBiYXNlX3k7CisgIGdydWJfdmlkZW9fc2V0X3ZpZXdwb3J0KHNjbl94LCBzY25feSwgd2lk
-dGgsIGhlaWdodCk7CiAKICAgYmFzZV95ID0gZ3J1Yl9mb250X2dldF9hc2NlbnQgKHRleHQtPmZv
-bnQpOwotICBmb3IgKHB0ciA9IChjb25zdCBncnViX3VpbnQ4X3QgKikgdGV4dC0+dGV4dCwgbGVm
-dF94ID0gMDsKLSAgICAgICBncnViX3V0ZjhfdG9fdWNzNCAoJmNvZGUsIDEsIHB0ciwgLTEsICZw
-dHIpID4gMDsgKQotICAgIHsKLSAgICAgIHN0cnVjdCBncnViX2ZvbnRfZ2x5cGggKmdseXBoOwot
-ICAgICAgaW50IHgxLCB5MSwgdzEsIGgxLCBveCwgb3k7Ci0KLSAgICAgIGdseXBoID0gZ3J1Yl9m
-b250X2dldF9nbHlwaF93aXRoX2ZhbGxiYWNrICh0ZXh0LT5mb250LCBjb2RlKTsKLSAgICAgIHgx
-ID0gbGVmdF94ICsgZ2x5cGgtPm9mZnNldF94OwotICAgICAgeTEgPSBiYXNlX3kgLSBnbHlwaC0+
-b2Zmc2V0X3kgLSBnbHlwaC0+aGVpZ2h0OwotICAgICAgb3ggPSB4MTsKLSAgICAgIG95ID0geTE7
-Ci0gICAgICB3MSA9IGdseXBoLT53aWR0aDsKLSAgICAgIGgxID0gZ2x5cGgtPmhlaWdodDsKLQot
-ICAgICAgaWYgKGdydWJfbWVudV9yZWdpb25fY2hlY2tfcmVjdCAoJngxLCAmeTEsICZ3MSwgJmgx
-LAotCQkJCSAgICAgICB4LCB5LCB3aWR0aCwgaGVpZ2h0KSkKLQl7Ci0JICBnbHlwaF9iaXRtYXAu
-bW9kZV9pbmZvLnBpdGNoID0gZ2x5cGgtPndpZHRoOwotCSAgZ2x5cGhfYml0bWFwLm1vZGVfaW5m
-by53aWR0aCA9IGdseXBoLT53aWR0aDsKLQkgIGdseXBoX2JpdG1hcC5tb2RlX2luZm8uaGVpZ2h0
-ID0gZ2x5cGgtPmhlaWdodDsKLQkgIGdseXBoX2JpdG1hcC5kYXRhID0gZ2x5cGgtPmJpdG1hcDsK
-LQkgIGdydWJfdmlkZW9fYmxpdF9iaXRtYXAgKCZnbHlwaF9iaXRtYXAsIEdSVUJfVklERU9fQkxJ
-VF9CTEVORCwKLQkJCQkgIHNjbl94ICsgeDEsIHNjbl95ICsgeTEsCi0JCQkJICB4MSAtIG94LCB5
-MSAtIG95LCB3MSwgaDEpOwotCX0KLQotICAgICAgbGVmdF94ICs9IGdseXBoLT5kZXZpY2Vfd2lk
-dGg7Ci0gICAgfQorICBncnViX2ZvbnRfZHJhd19zdHJpbmcodGV4dC0+dGV4dCwgdGV4dC0+Zm9u
-dCwgdGV4dC0+Y29sb3IsIC14LCAteSArIGJhc2VfeSk7CiB9CiAKIHN0YXRpYyB2b2lkCkBAIC0y
-MDksOCArMTYyLDkgQEAgZ3J1Yl9nZnhfcmVnaW9uX3VwZGF0ZV9iaXRtYXAgKHN0cnVjdCBncnVi
-X21lbnVfcmVnaW9uX2JpdG1hcCAqYml0bWFwLAogCQkJICAgICAgIGludCB4LCBpbnQgeSwgaW50
-IHdpZHRoLCBpbnQgaGVpZ2h0LAogCQkJICAgICAgIGludCBzY25feCwgaW50IHNjbl95KQogewor
-ICBncnViX3ZpZGVvX3NldF92aWV3cG9ydChzY25feCwgc2NuX3ksIHdpZHRoLCBoZWlnaHQpOwog
-ICBncnViX3ZpZGVvX2JsaXRfYml0bWFwIChiaXRtYXAtPmJpdG1hcCwgR1JVQl9WSURFT19CTElU
-X1JFUExBQ0UsCi0JCQkgIHNjbl94LCBzY25feSwgeCwgeSwgd2lkdGgsIGhlaWdodCk7CisJCQkg
-IDAsIDAsIHgsIHksIHdpZHRoLCBoZWlnaHQpOwogfQogCiBzdGF0aWMgc3RydWN0IGdydWJfbWVu
-dV9yZWdpb24gZ3J1Yl9nZnhfcmVnaW9uID0K
---001485eb9daedf9fc20474972ac0--
+-- 
+Dean Loros
+autocrosser at ubuntuforums.org
+Performance by Design Ltd.
+
 
 
