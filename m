@@ -1,60 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mrs4g-0008Ps-OA
-	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:54 -0400
+	id 1Mrs7I-0000xE-D0
+	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 07:40:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mrs4f-0008Pl-5j
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:53 -0400
+	id 1Mrs7G-0000wy-VI
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:40:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mrs4d-0008PZ-Fw
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:51 -0400
-Received: from [199.232.76.173] (port=41658 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mrs4d-0008PW-CR
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:51 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:7227)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1Mrs4c-00064C-TD
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:51 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mrs4b-00077N-0g
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:37:49 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1114864fge.12
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 04:37:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=JWrfETa13CmWDE1xhH5kmSOH4Rn2dBvqRYx6WKknp74=;
-	b=F5X2gNwwaHTUuEJ9fd8BCcBs9AKV96rrOzzX80L7vP96o9k55hZO7fVDXt7zJr7IsW
-	BlS2Euem9tCMarMTi4Gv859yRLimq7kajJ1RupPW2yXz6mUpGp74U9k4q8R3MYYCIdJ6
-	fHDWIdbwvEDpqQsk/XehwQ+fJiyL1kBD4QorY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=JQflQIqYzDq/DwbSLGLNISCwuG3Q5/KmZanb7+zDsKpYab825zb7GEusSeooj6K7CY
-	pTIYnyPpFOggrpYoy4nkHNEWqiejWBeq/XTR9/y2MtQqCNOk3PX/GRcyXV/j5ZWHIkOq
-	ZOET0MzFKPcEdR82BqL6AbvYPT1cbGNUUGIBI=
+	id 1Mrs7A-0000u6-Gy
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:40:34 -0400
+Received: from [199.232.76.173] (port=41673 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mrs7A-0000u3-BG
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:40:28 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:51013)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1Mrs78-0006ni-WF
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 07:40:27 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n8RBeP4F063506
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 13:40:25 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 4E532164D09
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 13:40:25 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 22349-05 for <grub-devel@gnu.org>;
+	Sun, 27 Sep 2009 13:40:20 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id B5F87164D1F
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 13:40:20 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 984391C0C29
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 13:40:20 +0200 (CEST)
+Message-ID: <4ABF4F23.1010506@zbh.uni-hamburg.de>
+Date: Sun, 27 Sep 2009 13:40:19 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090923)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.208.2 with SMTP id f2mr2471568fgg.16.1254051465265; Sun, 27 
-	Sep 2009 04:37:45 -0700 (PDT)
-In-Reply-To: <ad2655cb0909261547k231c672bu31656dae8dcae33e@mail.gmail.com>
-References: <ad2655cb0909260128y1fe1902bm11dcdafebbba8906@mail.gmail.com>
-	<20090926085720.GV13423@riva.ucam.org>
-	<ad2655cb0909260207h8fc6da3tb23695d1ba39cad9@mail.gmail.com>
-	<4ABE2A10.2010302@gmail.com>
-	<ad2655cb0909261457p1830bd0cq45b0ce1a62dd5730@mail.gmail.com>
-	<4ABE90AA.2010000@gmail.com>
-	<ad2655cb0909261547k231c672bu31656dae8dcae33e@mail.gmail.com>
-Date: Sun, 27 Sep 2009 13:37:45 +0200
-X-Google-Sender-Auth: 7a3eee2c08deae2f
-Message-ID: <a5d587fb0909270437q338ea071j1d6e6a91ad572e75@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Protection of boot sector and embedded area
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<a5d587fb0909220829g6ba446d7p20f8dd67291d4467@mail.gmail.com>	<4AB90A90.7000703@zbh.uni-hamburg.de>	<1253641375.2840.32.camel@fz.local>	<4AB90F3F.7020904@zbh.uni-hamburg.de>	<ca0f59980909221127l44459a9fucbf4730b08fe1d70@mail.gmail.com>	<4AB92F99.3020302@zbh.uni-hamburg.de>	<ca0f59980909222003v3a48c967n6ec8a8f7fb8e4248@mail.gmail.com>	<4ABBBC1B.7020102@zbh.uni-hamburg.de>	<4ABE0A5A.7020709@zbh.uni-hamburg.de>
+	<ca0f59980909260613q789d8064v1d664f911088d8f1@mail.gmail.com>
+In-Reply-To: <ca0f59980909260613q789d8064v1d664f911088d8f1@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,49 +60,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Sep 2009 11:37:53 -0000
+X-List-Received-Date: Sun, 27 Sep 2009 11:40:35 -0000
 
-2009/9/27 James Courtier-Dutton <james.dutton@gmail.com>:
-> 2009/9/26 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->> James Courtier-Dutton wrote:
->>> 2009/9/26 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
->>>
->>>> It's generally a bad idea to chase grub out of MBR+embed area. It often
->>>> results in unreliable configurations. Could you detail your usecase so
->>>> we can seek for a bettere solution?
->>>>
->>>
->>> The other thing sitting in the embedded area is a whole disc encryption product.
->>> It takes up about 60 sectors of the 64 sectors of the embedded area.
->>>
->> I guess you speak about truecrypt. In this case the solution I would
->> recommend is to make grub load truecrypt's embedding area from a file on
->> the disk (it probably can be extracted from truecrypt w/o installing
->> booter). It's not a difficult task, just nobody did it yet (volunteers
->> are welcome).
->> Beware that truecrypt is distributed under a license which has legal
->> danger to the end user.
->> https://fedoraproject.org/wiki/ForbiddenItems#TrueCrypt
->> Of course it's your choice to use it or not but I would suggest to avoid
->> such software especially for the data you need to protect
->
-> It is not truecrypt.
-> I would argue that a "full disk encryption" product should be in the
-> boot sector/embedded area and everything else, even grub should load
-> after it.
->
+>> - The menu is rather small, is it possible to expand the display to
+>> 1280x800?
+>>
+>> - Since I own a Macbook, I want my boot manager nice and shiny. How do I
+>> set the looks? E.g. Background image? Couldn't find helpful info in the
+>> manual-draft.
+> 
+> If you use my repo, you can enable graphic mode for EFI, it even
+> allows you to set a background image. Add these lines in grub.cfg:
 
-Obviously your encryption solution does not encrypt the linux volume
-which you boot using the USB stick so it has no reason to be loaded
-when loading Linux, it can only cause harm by trying to decrypt what
-is not encrypted.
+> set gfxmode="0x0"
+> loadfont /unifont.pf2
+> terminal_output.gfxterm
+> background_image /splash.png
 
-Also as Grub can access the disk drives by various means (BIOS, PCI
-device driver, ...) the encryption software would have to hijack all
-these access paths transparently which I can't imagine happening.
+So, my grub.cfg now contains:
 
-Thanks
+set gfxmode="0x0"
+search --set --file /boot/unifont.pf2
+loadfont /boot/unifont.pf2
+terminal_output.gfxterm
+search --set --file /boot/splash.jpg
+background_image /boot/splash.jpg
 
-Michal
+But this does not work. I also tried loading gfxterm in the
+grub2-console. Even with insmod video, insmod efi_fb before.
+If I cast terminal_output.gfxterm to the console, grub2 seems to hang.
+
+Any other ideas?
+
+greetings,
+
+Stefan
 
 
