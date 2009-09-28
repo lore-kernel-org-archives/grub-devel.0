@@ -1,48 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MsFWX-0002pA-5D
-	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 08:40:13 -0400
+	id 1MsGdq-0002fL-DM
+	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MsFWV-0002oP-2u
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 08:40:11 -0400
+	id 1MsGdo-0002fF-Qn
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MsFWQ-0002nj-FK
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 08:40:10 -0400
-Received: from [199.232.76.173] (port=51830 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MsFWP-0002ng-LR
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 08:40:05 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:19930)
+	id 1MsGdj-0002f3-EG
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:47 -0400
+Received: from [199.232.76.173] (port=50418 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MsGdj-0002f0-8w
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:43 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:41711)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <dhowells@redhat.com>) id 1MsFWP-0001dv-6m
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 08:40:05 -0400
-Received: from int-mx08.intmail.prod.int.phx2.redhat.com
-	(int-mx08.intmail.prod.int.phx2.redhat.com [10.5.11.21])
-	by mx1.redhat.com (8.13.8/8.13.8) with ESMTP id n8SCdx4g003841;
-	Mon, 28 Sep 2009 08:39:59 -0400
-Received: from warthog.cambridge.redhat.com
-	(kibblesnbits.boston.devel.redhat.com [10.16.60.12])
-	by int-mx08.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
-	id n8SCduXU026988
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Mon, 28 Sep 2009 08:39:59 -0400
-Received: from [127.0.0.1] (helo=redhat.com)
-	by warthog.cambridge.redhat.com with esmtp (Exim 4.69 #1 (Red Hat
-	Linux)) id 1MsFWF-0005da-Cn; Mon, 28 Sep 2009 13:39:55 +0100
-Organization: Red Hat UK Ltd. Registered Address: Red Hat UK Ltd, Amberley
-	Place, 107-111 Peascod Street, Windsor, Berkshire, SI4 1TE, United
-	Kingdom.
-	Registered in England and Wales under Company Registration No. 3798903
-From: David Howells <dhowells@redhat.com>
-In-Reply-To: <20090924120410.GB4558@thorin>
-References: <20090924120410.GB4558@thorin> <4565.1253540345@redhat.com>
-To: Robert Millan <rmh@aybabtu.com>
-Date: Mon, 28 Sep 2009 13:39:55 +0100
-Message-ID: <21673.1254141595@redhat.com>
-Sender: dhowells@redhat.com
-X-Scanned-By: MIMEDefang 2.67 on 10.5.11.21
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: dhowells@redhat.com, The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: (no subject)
+	(envelope-from <ubuntu1user@gmail.com>) id 1MsGdi-0004pX-9M
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:42 -0400
+Received: by pzk11 with SMTP id 11so2198817pzk.14
+	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 06:51:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type:content-transfer-encoding;
+	bh=wBuALFzUeUvdhnYeUn5NOs9yF1MNzlwQkyqLuQm8Xn0=;
+	b=mVUs1Ksw1PYkr7jHP8l1geR5Qe7GJkeU+a7mWP4vNFUZkoI8mKkAwfoxiNXBWbyJIY
+	t9IvEpC+1dvFHDcEWiWjHz+zG9Sfu2XRyxghtHI4CYKwAdWViKmdnX3PJOcAYlLAc0c7
+	qUfmwRWanbW9N32wkdPUxjs6N1YXFlqneIfio=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	b=gK4lShbo8O5vxKX/uLY2yNDXLQ8ZTkiij7fKvJDDtCeVKBesqg4t/zl0/RpWdyIFCo
+	5dXw1YnymK0MBp6kdmy83TU4t3vs390bAhrxXD7EnhIA5xVjVXrMfmdxmwkIO4Xy+EAT
+	frdY4Em6RgiSb2PhMMRoDtVIJ4QSK9tqR1SB0=
+Received: by 10.114.165.18 with SMTP id n18mr5906026wae.154.1254145901497;
+	Mon, 28 Sep 2009 06:51:41 -0700 (PDT)
+Received: from ?192.168.1.101? (or-71-53-71-107.dhcp.embarqhsd.net
+	[71.53.71.107])
+	by mx.google.com with ESMTPS id 21sm291147pzk.11.2009.09.28.06.51.40
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 28 Sep 2009 06:51:40 -0700 (PDT)
+Message-ID: <4AC0BF75.3050009@gmail.com>
+Date: Mon, 28 Sep 2009 06:51:49 -0700
+From: Dean Loros <ubuntu1user@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.4pre) Gecko/20090927 Shredder/3.0pre
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+References: <4ac08697.aa53f10a.0da9.fffff585SMTPIN_ADDED@mx.google.com>
+In-Reply-To: <4ac08697.aa53f10a.0da9.fffff585SMTPIN_ADDED@mx.google.com>
+X-Enigmail-Version: 0.96a
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Current Grub2 & problem with /boot on different drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,17 +64,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Sep 2009 12:40:11 -0000
+X-List-Received-Date: Mon, 28 Sep 2009 13:51:48 -0000
 
+I see that this mornings updates bring a update to Grub2, grub-common &
+grub-pc. Colin, has the patch been included with those updates?
 
-Robert Millan <rmh@aybabtu.com> wrote:
+Information for Vladimir & Colin:
+>
+> Results of set:
+>
+> sh:grub> set
+> ?=0
+> color_highlight=magenta/black       *(custom colour to match grub image)*
+> color_normal=red/black       *(same comment)*
+> default=0
+> gfxmode=640x480
+> pager=
+> prefix=(UUID=fc1446a5-94e9-40f8-9ebb-2442107fc13c)/boot/grub
+> root=hd2,2
+>
+>   
 
-> Could have something to do with a BIOS bug.  What happens if you convert
-> grub_checkkey() and grub_getkey() (in kern/term.c) into dummy stubs?
+With my patch (UUID=...) is eliminated. So someone of us three failed to
+propagate the change
 
-It doesn't seem to help.  Grub still waits until the PC is plugged in before
-displaying its menu.
+> > I can verify that I am using Colin's PPA versions of grub2, grub-pc &
+> > grub-common.
+> > Time to menu is constant @ 3 1/2 minutes--there is a additional 30sec
+> > after the booting kernel is selected.
+> >
+> > Dean Loros
+> > autocrosser at ubuntuforums
+> >
+>   
 
-David
+-- 
+Dean Loros
+autocrosser at ubuntuforums.org
+Performance by Design Ltd.
+
 
 
