@@ -1,56 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ms5Qw-00076V-Lr
-	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 21:53:46 -0400
+	id 1Ms6T4-0002ht-DG
+	for mharc-grub-devel@gnu.org; Sun, 27 Sep 2009 23:00:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ms5Qv-00076Q-N4
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 21:53:45 -0400
+	id 1Ms6T3-0002hn-EZ
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 23:00:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ms5Qr-00076C-3U
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 21:53:45 -0400
-Received: from [199.232.76.173] (port=33041 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ms5Qq-000769-Vi
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 21:53:41 -0400
-Received: from mail-pz0-f192.google.com ([209.85.222.192]:40158)
+	id 1Ms6Sy-0002hY-2X
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 23:00:00 -0400
+Received: from [199.232.76.173] (port=54309 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ms6Sx-0002hV-SA
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 22:59:55 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:52498)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bergwolf@gmail.com>) id 1Ms5Qq-0005VO-I5
-	for grub-devel@gnu.org; Sun, 27 Sep 2009 21:53:40 -0400
-Received: by pzk30 with SMTP id 30so1946682pzk.24
-	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 18:53:39 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Ms6Sx-0005jT-Ev
+	for grub-devel@gnu.org; Sun, 27 Sep 2009 22:59:55 -0400
+Received: by pxi40 with SMTP id 40so5055830pxi.24
+	for <grub-devel@gnu.org>; Sun, 27 Sep 2009 19:59:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=wsU6YQMbBqAOAVYv7McXxk1FGbOOTr4QnuCrc48u31g=;
-	b=biowfx/8miZb3t8VSPHYIZO3JzZhHAO6o6i735lWdBx6tzXC7ary1l3rQ8drqYapz5
-	pWjFkrgOIFoHQrivs4Gi0HsBrR27V0Lhc7h/nJg8HQ3mGu2s93dpLwCQDkuMka3PumB5
-	QoelfG/EF2Gfa5Uu/CXfk32ShcoUrAf0eorjU=
+	:date:message-id:subject:from:to:content-type;
+	bh=eOzrhkqf993VNORoA5dQBj6eUHMd/iRhne+6izOdh1E=;
+	b=Rs8wBv7JJlIWAwy7U8jHkIoGBJR9THFjbqUP1YkQKtucozQEGmt3gTjl9xG7nH1+ZA
+	yq/WTcwPKE+bsvblyvcrvbUnuGJOhvd268nENZOb9vhKEa51FdZ3LDUr5/Dpbqc4Lpzo
+	8YXlBFnNQVt7NOVsLhu7jQODOizY+MDNpQL7o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=h5eyEM3rRx9mwxLgkeCCiVmvyvVqoOyq/dSwziwhmiyZG/lKPFzGhnbVwdzSlJAvBT
-	ftPIcw9tDuZC+4Eo8S/QMVU6XpJfjXUUieXjDhp/PUW0+e/N7dLOtYdJardvpfaiCXhU
-	n6SfGrLR5HeMYVRRXj+SfnDoZx5dn+aV3S3Cw=
+	:content-type;
+	b=n1QdzPA0Pn0l2qRFhrzw+J9gZa73PRUHAQ+dH99v6KtUDkwqeOh2lnqRk3poU/kRaE
+	8zKkZcB6NO8MHo8Wlkr6Ls3CAFOqDU48D4n0K+Va1lc3qnmvayeX5IH9MG0QrefxXYOJ
+	lhxrv5WMjsI1ffvfpKreXrvkgeJ+T1W3ZlC9c=
 MIME-Version: 1.0
-Received: by 10.115.102.16 with SMTP id e16mr4809392wam.202.1254102789622; 
-	Sun, 27 Sep 2009 18:53:09 -0700 (PDT)
-In-Reply-To: <20090927101804.GA22642@thorin>
-References: <4ABBC1F5.70808@redhat.com> <20090924202146.GA16412@thorin>
-	<20090924223810.GA2638@brong.net> <20090925140951.GA6318@thorin>
-	<20090925150136.GQ13423@riva.ucam.org>
-	<6149e97b0909262029w30fe3adcq591515f0f2b156c4@mail.gmail.com>
-	<20090927101804.GA22642@thorin>
-Date: Mon, 28 Sep 2009 09:53:09 +0800
-Message-ID: <6149e97b0909271853g1de7abcage5356490e5a1d847@mail.gmail.com>
-From: Peng Tao <bergwolf@gmail.com>
+Received: by 10.140.247.10 with SMTP id u10mr101362rvh.2.1254106794408; Sun, 
+	27 Sep 2009 19:59:54 -0700 (PDT)
+In-Reply-To: <a5d587fb0909271601x5031219axcf3ddd5787eb3985@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0909250246k26d32f47kb6b13e4a15016cb@mail.gmail.com>
+	<ca0f59980909250302v5b8064f9jf05e2b31ed3d8dcd@mail.gmail.com>
+	<a5d587fb0909250313l7619ade4u1ffe73c0a145779a@mail.gmail.com>
+	<ca0f59980909250319j48350caahc7f509ab25e4eaa1@mail.gmail.com>
+	<a5d587fb0909250337m54bcc6qe42bee4962ce8d65@mail.gmail.com>
+	<ca0f59980909250845u3e524b2ekcc54bb6d2cd51cba@mail.gmail.com>
+	<a5d587fb0909270912u43e4882bpd05250fd93ff7ca0@mail.gmail.com>
+	<ca0f59980909271133p633a34d7s2d4c92a86390291f@mail.gmail.com>
+	<a5d587fb0909271601x5031219axcf3ddd5787eb3985@mail.gmail.com>
+Date: Mon, 28 Sep 2009 10:59:54 +0800
+Message-ID: <ca0f59980909271959h59a77a1buba24ed5d89b71521@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Colin Watson <cjwatson@ubuntu.com>, Bron Gondwana <brong@fastmail.fm>,
-	Ric Wheeler <rwheeler@redhat.com>,
-	The development of BTRFS <linux-btrfs@vger.kernel.org>,
-	Chris Mason <chris.mason@oracle.com>
-Subject: Re: grub-0.97: btrfs multidevice support [PATCH]
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,57 +62,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Sep 2009 01:53:45 -0000
+X-List-Received-Date: Mon, 28 Sep 2009 03:00:01 -0000
 
-On Sun, Sep 27, 2009 at 6:18 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Sep 27, 2009 at 11:29:11AM +0800, Peng Tao wrote:
->> >
->> > It would be great if somebody could take up Edward's work and port it =
-to
->> > GRUB 2. If nobody else does then I'd be interested in doing so myself,
->> > although I will not be able to start for a month or two from now.
->> Is there any guild lines for porting GPLv2 code to GRUB2? I've looked
->> at the GRUB2 wiki but very few things are documented there
->> (http://grub.enbug.org/). I'd like to see what it would take to port
->> the patches. If I can afford it, I'd like to try.
+On Mon, Sep 28, 2009 at 7:01 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> Hello
 >
-> I assume you mean GPLv2-only code (as opposed to GPLv2-or-later). First
-> step would be to contact the copyright holders and ask them to relicense
-> under v3-compatible terms (e.g. GPLv2-or-later). =C2=A0Chances are they d=
-idn't
-> chose these terms as an act of hostility, but were simply being zealous
-> about allowing something before they knew what it is.
+> I tried looking at the overflow but i seriously have no idea what are
+> all these regions the gfx_region_update_* gets.
 >
-> If that doesn't work, we'll always have Par^W clean room
-> (http://en.wikipedia.org/wiki/Clean_room_design).
-Edward's patch (stage2/fsys_btrfs.c) is declared GPLv2-or-later. But
-stage2/btrfs.h (which is extracted from btrfs-progs) is GPLv2-only. At
-the point, we only need a clean room for btrfs.h, right?
-And I'm not sure what a clean room design in GRUB2 looks like. Is
-there an example?
+> There is some scn_x and scn_y but these do not seem to be the screen
+> coordinates of the region.
 >
-> --
-> Robert Millan
+> If I could tell for what region I am doing the update (that is the
+> x,y,width,height of the region in screen coordinates) I could set the
+> viewport accordingly so that the content does not overflow.
 >
-> =C2=A0The DRM opt-in fallacy: "Your data belongs to us. We will decide wh=
-en (and
-> =C2=A0how) you may access your data; but nobody's threatening your freedo=
-m: we
-> =C2=A0still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> At the very least the patch replicates the same breakage in much fewer
+> lines of code.
 
+Hi,
 
+I've tried to use viewport method before, but there seems to be some
+bug in video system that the font doesn't drawn at all. I can see the
+text when removing grub_video_set_viewport, and the position is
+correct.
 
---=20
-Cheers,
-Peng Tao
-State Key Laboratory of Networking and Switching Technology
-Beijing Univ. of Posts and Telecoms.
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
