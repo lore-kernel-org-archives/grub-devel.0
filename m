@@ -1,61 +1,67 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MsAkj-0002dY-Es
-	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:33 -0400
+	id 1MsAxn-00082D-1l
+	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 03:48:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MsAkg-0002d9-TD
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:30 -0400
+	id 1MsAxl-00081y-2I
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:48:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MsAkc-0002cG-RM
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:30 -0400
-Received: from [199.232.76.173] (port=48608 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MsAkc-0002c8-OA
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:26 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:3383)
+	id 1MsAxf-00081Z-KI
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:59 -0400
+Received: from [199.232.76.173] (port=37118 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MsAxf-00081U-Gy
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:55 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:4298)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MsAkc-0003mA-2s
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:26 -0400
+	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MsAxf-00058i-11
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:55 -0400
 Received: from mail-fx0-f205.google.com ([209.85.220.205])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MsAka-0006br-J3
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:34:24 -0400
-Received: by fxm1 with SMTP id 1so3339429fxm.31
-	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 00:34:22 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MsAxd-0007T6-Pc
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:54 -0400
+Received: by fxm1 with SMTP id 1so3345047fxm.31
+	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 00:47:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=XfXOdruXgVFXoVfEI5DTpKhqhGwe0JiLfCfVodM+m1s=;
-	b=hJAfQ6yoJJkHFmTlRM9WxRESb0YpL3DIPBq5LMnUXmjSIqi17cx7qs94PqYBGFxAcx
-	44ni+X2cEFbmMG67kpcIp/AhEkDRTxSAbglU7ccv05oGjZJGXxkjiHw0DaTtMXGPVEs/
-	ZA87tWTWX4UYJvJLgxNqdGQtkPJPMRpPn7rCY=
+	bh=mON09chwr5R+qB7Ng9DkSglJIwB6O3TUKHrzoWrMCx8=;
+	b=DU9BphbG3HTmZljA71IdrF/U/Svw7GE6YIqSBQfO8qxRH4lf93+fd3QSrV0x/tswGV
+	NnBch5D58Tdxy4E39uSetU3qU5uUtxM2Cu/HVSgqJpwbG/lIQ3oFFDBJ3CTkDM45FYNt
+	fl2wceNPGN2/dITTIj3SiGe7ErWiqqEa+BhFU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=QGFY2JTreWg4yyoeXw4zL7iR4Ufy6pR5wmA6y9aj59laJke5X5bdUF25BLDRuYBhx2
-	xslsStlVMWfZRQntOs0Ph6vqqnesgC2R9/9eT2ikPNNo0HAI6xn3ULWBAZHOLeY4STs8
-	ypB3/X4rwFAOuCXwaZR6xUwy2Tk7cmdAY2EBU=
-Received: by 10.86.158.5 with SMTP id g5mr3103598fge.32.1254123262822;
-	Mon, 28 Sep 2009 00:34:22 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=V0wBpDIvM9ovqt3r85Fm/UExU0LnhbvQ5QuOabInPvswpoRmYYqu03wOWkwHk3enza
+	1O3FgLBDRRz5txYWoVpC2Vdw5TWdzfBT/NoLZMwpAjX9TJTGn4x8z8SJQRxykFgntboE
+	51yUH/006Wg8idyqUNo/FaIl6WuTJhvxKdYS0=
+Received: by 10.86.17.27 with SMTP id 27mr3088735fgq.31.1254124072100;
+	Mon, 28 Sep 2009 00:47:52 -0700 (PDT)
 Received: from ?82.130.80.209? (hg-public-dock-209-dhcp.ethz.ch
 	[82.130.80.209])
-	by mx.google.com with ESMTPS id 3sm1623785fge.13.2009.09.28.00.34.20
+	by mx.google.com with ESMTPS id e20sm1723402fga.8.2009.09.28.00.47.51
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 28 Sep 2009 00:34:21 -0700 (PDT)
-Message-ID: <4AC06572.3010509@gmail.com>
-Date: Mon, 28 Sep 2009 09:27:46 +0200
+	Mon, 28 Sep 2009 00:47:51 -0700 (PDT)
+Message-ID: <4AC06A26.1020004@gmail.com>
+Date: Mon, 28 Sep 2009 09:47:50 +0200
 From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4abfef16.8353f10a.4973.5642SMTPIN_ADDED@mx.google.com>
-	<4ABFF6D9.4030602@gmail.com>
-In-Reply-To: <4ABFF6D9.4030602@gmail.com>
+References: <4ABBC1F5.70808@redhat.com>
+	<20090924202146.GA16412@thorin>	<20090924223810.GA2638@brong.net>
+	<20090925140951.GA6318@thorin>	<20090925150136.GQ13423@riva.ucam.org>	<6149e97b0909262029w30fe3adcq591515f0f2b156c4@mail.gmail.com>	<20090927101804.GA22642@thorin>
+	<6149e97b0909271853g1de7abcage5356490e5a1d847@mail.gmail.com>
+In-Reply-To: <6149e97b0909271853g1de7abcage5356490e5a1d847@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Re: Current Grub2 & problem with /boot on different drive
+Cc: Chris Mason <chris.mason@oracle.com>, Bron Gondwana <brong@fastmail.fm>,
+	Ric Wheeler <rwheeler@redhat.com>,
+	The development of BTRFS <linux-btrfs@vger.kernel.org>,
+	Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: grub-0.97: btrfs multidevice support [PATCH]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -68,191 +74,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Sep 2009 07:34:31 -0000
+X-List-Received-Date: Mon, 28 Sep 2009 07:48:01 -0000
 
-Dean Loros wrote:
-> Thank You Felix!!! That was the information I lacked!!! Sorry all about the prior overly-general subject
->
-> Information for Vladimir & Colin:
->
-> Results of set:
->
-> sh:grub> set
-> ?=0
-> color_highlight=magenta/black       *(custom colour to match grub image)*
-> color_normal=red/black       *(same comment)*
-> default=0
-> gfxmode=640x480
-> pager=
-> prefix=(UUID=fc1446a5-94e9-40f8-9ebb-2442107fc13c)/boot/grub
-> root=hd2,2
->
+Peng Tao wrote:
+> On Sun, Sep 27, 2009 at 6:18 PM, Robert Millan <rmh@aybabtu.com> wrote:
 >   
-With my patch (UUID=...) is eliminated. So someone of us three failed to
-propagate the change
-> I can verify that I am using Colin's PPA versions of grub2, grub-pc &
-> grub-common.
-> Time to menu is constant @ 3 1/2 minutes--there is a additional 30sec
-> after the booting kernel is selected.
->
-> Dean Loros
-> autocrosser at ubuntuforums
->
->
->   
->>> I have looked as far as I can via Google to try to get into a terminal
->>> similar to how things were done in grub. There is little to no
->>> information available--I was very fluent in how to do things with
->>> grub--I am at a loss as to achieve this in grub2. 
->>>
->>>
->>> On 09/25/2009 12:36 PM, Dean Loros wrote:
->>>   
->>>       
->>   
+>> On Sun, Sep 27, 2009 at 11:29:11AM +0800, Peng Tao wrote:
 >>     
->>>>> Hi Vladimir--
->>>>>
->>>>> I am unclear as to your meaning of "set"----I have defined /dev/sda in
->>>>> console as the grub install to MBR & my /boot is in /dev/sdc1. This is
->>>>> after I installed the .deb from Colin's PPA that included the patch.
->>>>> So I would think that I am using your patched grub2. Please correct me
->>>>> if I have not understood you.
->>>>>
->>>>> Cheers!!!
->>>>> Dean
->>>>>
->>>>> On Fri, Sep 25, 2009 at 7:21 AM, Vladimir 'phcoder' Serbinenko
->>>>> <phcoder@gmail.com <mailto:phcoder@gmail.com>> wrote:
->>>>>
->>>>>     Dean Loros wrote:
->>>>>     > I have installed the patched Grub2 that Colin has in his PPA &
->>>>>     done the
->>>>>     > normal updating that he requested including confirming that it is
->>>>>     > installed to my first drive. It is the only grub installed on my
->>>>>     system,
->>>>>     > so I feel very certain that I was using it during my timed run last
->>>>>     > evening. To re-confirm:
->>>>>     >
->>>>>     > dean@linux:~/Desktop$ sudo grub-install /dev/sda
->>>>>     > Installation finished. No error reported.
->>>>>     > This is the contents of the device map /boot/grub/device.map.
->>>>>     > Check if this is correct or not. If any of the lines is incorrect,
->>>>>     > fix it and re-run the script `grub-install'.
->>>>>     >
->>>>>     > (hd0)    /dev/sda
->>>>>     > (hd1)    /dev/sdb
->>>>>     > (hd2)    /dev/sdc
->>>>>     > (hd3)    /dev/sdd
->>>>>     > dean@linux:~/Desktop$ grub-install -v
->>>>>     > grub-install (GNU GRUB 1.97~beta3)
->>>>>     >
->>>>>     > Is there anything else you want me to check?
->>>>>     >
->>>>>     >
->>>>>     I already said: try "set" from grub console
->>>>>     > Cheers!!!
->>>>>     > Dean
->>>>>
->>>>>     
->>>>>           
->>>     
->>> Dean Loros
->>> autocrosser at ubuntuforums.org
->>> Performance by Design Ltd.
->>>
->>> -------------- next part --------------
->>> An HTML attachment was scrubbed...
->>> URL: http://lists.gnu.org/pipermail/grub-devel/attachments/20090927/e179025d/attachment.html
->>>
->>> ------------------------------
->>>
->>> Message: 2
->>> Date: Sun, 27 Sep 2009 16:56:51 +0200
->>> From: Felix Zielcke <fzielcke@z-51.de>
->>> Subject: Re: Current Grub2 & problem with /boot on different drive
->>> To: The development of GRUB 2 <grub-devel@gnu.org>
->>> Message-ID: <1254063411.2872.3.camel@fz.local>
->>> Content-Type: text/plain; charset="UTF-8"
->>>
->>> Am Sonntag, den 27.09.2009, 07:53 -0700 schrieb Dean Loros:
->>>   
->>>       
->>   
->>     
->>>>> I have looked as far as I can via Google to try to get into a terminal
->>>>> similar to how things were done in grub. There is little to no
->>>>> information available--I was very fluent in how to do things with
->>>>> grub--I am at a loss as to achieve this in grub2.  
->>>>>
->>>>>     
->>>>>           
->>>     
->>> Vladimir means to press `c' when the menu gets shown and to type `set'
->>> and then tell us the output.
->>>
->>>   
->>>       
->>   
->>     
->>>>> On 09/25/2009 12:36 PM, Dean Loros wrote: 
->>>>>     
->>>>>           
->>>     
->>>       
->>>>>>> Hi Vladimir--
->>>>>>>
->>>>>>> I am unclear as to your meaning of "set"----I have defined /dev/sda
->>>>>>> in console as the grub install to MBR & my /boot is in /dev/sdc1.
->>>>>>> This is after I installed the .deb from Colin's PPA that included
->>>>>>> the patch. So I would think that I am using your patched grub2.
->>>>>>> Please correct me if I have not understood you.
->>>>>>>
->>>>>>> Cheers!!!
->>>>>>> Dean
->>>>>>>
->>>>>>> On Fri, Sep 25, 2009 at 7:21 AM, Vladimir 'phcoder' Serbinenko
->>>>>>> <phcoder@gmail.com> wrote:
->>>>>>>         Dean Loros wrote:
->>>>>>>         > I have installed the patched Grub2 that Colin has in his
->>>>>>>         PPA & done the
->>>>>>>         > normal updating that he requested including confirming
->>>>>>>         that it is
->>>>>>>         > installed to my first drive. It is the only grub installed
->>>>>>>         on my system,
->>>>>>>         > so I feel very certain that I was using it during my timed
->>>>>>>         run last
->>>>>>>         > evening. To re-confirm:
->>>>>>>         >
->>>>>>>         > dean@linux:~/Desktop$ sudo grub-install /dev/sda
->>>>>>>         > Installation finished. No error reported.
->>>>>>>         > This is the contents of the device
->>>>>>>         map /boot/grub/device.map.
->>>>>>>         > Check if this is correct or not. If any of the lines is
->>>>>>>         incorrect,
->>>>>>>         > fix it and re-run the script `grub-install'.
->>>>>>>         >
->>>>>>>         > (hd0)    /dev/sda
->>>>>>>         > (hd1)    /dev/sdb
->>>>>>>         > (hd2)    /dev/sdc
->>>>>>>         > (hd3)    /dev/sdd
->>>>>>>         > dean@linux:~/Desktop$ grub-install -v
->>>>>>>         > grub-install (GNU GRUB 1.97~beta3)
->>>>>>>         >
->>>>>>>         > Is there anything else you want me to check?
->>>>>>>         >
->>>>>>>         >
->>>>>>>         
->>>>>>>         I already said: try "set" from grub console
->>>>>>>         > Cheers!!!
->>>>>>>         > Dean
->>>>>>>               
->>>>       
+>>>> It would be great if somebody could take up Edward's work and port it to
+>>>> GRUB 2. If nobody else does then I'd be interested in doing so myself,
+>>>> although I will not be able to start for a month or two from now.
 >>>>         
+>>> Is there any guild lines for porting GPLv2 code to GRUB2? I've looked
+>>> at the GRUB2 wiki but very few things are documented there
+>>> (http://grub.enbug.org/). I'd like to see what it would take to port
+>>> the patches. If I can afford it, I'd like to try.
+>>>       
+>> I assume you mean GPLv2-only code (as opposed to GPLv2-or-later). First
+>> step would be to contact the copyright holders and ask them to relicense
+>> under v3-compatible terms (e.g. GPLv2-or-later).  Chances are they didn't
+>> chose these terms as an act of hostility, but were simply being zealous
+>> about allowing something before they knew what it is.
+>>
+>> If that doesn't work, we'll always have Par^W clean room
+>> (http://en.wikipedia.org/wiki/Clean_room_design).
+>>     
+> Edward's patch (stage2/fsys_btrfs.c) is declared GPLv2-or-later. But
+> stage2/btrfs.h (which is extracted from btrfs-progs) is GPLv2-only. At
+> the point, we only need a clean room for btrfs.h, right?
+>   
+Doing any clean room is needed only if other ways fail. And I hope
+Oracle and btrfs contributors could agree to license under
+GPLv3-compatible terms
+> And I'm not sure what a clean room design in GRUB2 looks like. Is
+> there an example?
+>   
+>> --
+>> Robert Millan
+>>
+>>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+>>  how) you may access your data; but nobody's threatening your freedom: we
+>>  still allow you to remove your data and not access it at all."
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>     
+>
 >
 >
 >   
-
 
 
 
