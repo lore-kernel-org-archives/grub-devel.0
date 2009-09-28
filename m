@@ -1,67 +1,63 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MsAxn-00082D-1l
-	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 03:48:03 -0400
+	id 1MsCbN-0004Xp-GH
+	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 05:33:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MsAxl-00081y-2I
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:48:01 -0400
+	id 1MsCbJ-0004XO-Pj
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 05:32:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MsAxf-00081Z-KI
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:59 -0400
-Received: from [199.232.76.173] (port=37118 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MsAxf-00081U-Gy
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:55 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:4298)
+	id 1MsCbE-0004WK-2U
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 05:32:56 -0400
+Received: from [199.232.76.173] (port=46014 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MsCbD-0004WE-PZ
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 05:32:51 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:11026)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1MsAxf-00058i-11
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:55 -0400
+	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1MsCbB-00013L-Ew
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 05:32:49 -0400
 Received: from mail-fx0-f205.google.com ([209.85.220.205])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MsAxd-0007T6-Pc
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 03:47:54 -0400
-Received: by fxm1 with SMTP id 1so3345047fxm.31
-	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 00:47:52 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MsCb9-0004vp-Ql
+	for grub-devel@gnu.org; Mon, 28 Sep 2009 05:32:48 -0400
+Received: by fxm1 with SMTP id 1so3395576fxm.31
+	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 02:32:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=mON09chwr5R+qB7Ng9DkSglJIwB6O3TUKHrzoWrMCx8=;
-	b=DU9BphbG3HTmZljA71IdrF/U/Svw7GE6YIqSBQfO8qxRH4lf93+fd3QSrV0x/tswGV
-	NnBch5D58Tdxy4E39uSetU3qU5uUtxM2Cu/HVSgqJpwbG/lIQ3oFFDBJ3CTkDM45FYNt
-	fl2wceNPGN2/dITTIj3SiGe7ErWiqqEa+BhFU=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type; bh=VZbdxchop/XERH+oQpaFxdW6/xaktcUXtNm69qwBEcg=;
+	b=DtO8mRJDXUiiVHwyspEqTVW+MSvcRfazelz35kFbzP+o5TrG5CaASWddpRHXDGRrSR
+	2M3cBcRZwurOZOTmGY5sLBmRWlgGW/5rKGg3zhSGH16q+Cpz8STafjVfBnsbj+yn9fbk
+	/hv0I6GDpMZLb0Q6gSaHBrDeibn4qDU3RwJV4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=V0wBpDIvM9ovqt3r85Fm/UExU0LnhbvQ5QuOabInPvswpoRmYYqu03wOWkwHk3enza
-	1O3FgLBDRRz5txYWoVpC2Vdw5TWdzfBT/NoLZMwpAjX9TJTGn4x8z8SJQRxykFgntboE
-	51yUH/006Wg8idyqUNo/FaIl6WuTJhvxKdYS0=
-Received: by 10.86.17.27 with SMTP id 27mr3088735fgq.31.1254124072100;
-	Mon, 28 Sep 2009 00:47:52 -0700 (PDT)
-Received: from ?82.130.80.209? (hg-public-dock-209-dhcp.ethz.ch
-	[82.130.80.209])
-	by mx.google.com with ESMTPS id e20sm1723402fga.8.2009.09.28.00.47.51
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 28 Sep 2009 00:47:51 -0700 (PDT)
-Message-ID: <4AC06A26.1020004@gmail.com>
-Date: Mon, 28 Sep 2009 09:47:50 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=YULZp6/vOM03AA9aQoDEnZu3PcxMgFLoVm4APa5jJX60k7r4KdJJvKYte2GB/Ne+jJ
+	A09IyeBY8QbGT4W5Cq5Kd4CHQ4+l5ubVds+NxLM3FaGgPwqdZJcR0qUS2RjQcVUMDco3
+	c3ogOpv7BUR2wqf1y0cUza3A9XypmWGr27iQA=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.251.40 with SMTP id y40mr3130024fgh.57.1254130366818; Mon, 
+	28 Sep 2009 02:32:46 -0700 (PDT)
+In-Reply-To: <ca0f59980909271959h59a77a1buba24ed5d89b71521@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980909250302v5b8064f9jf05e2b31ed3d8dcd@mail.gmail.com>
+	<a5d587fb0909250313l7619ade4u1ffe73c0a145779a@mail.gmail.com>
+	<ca0f59980909250319j48350caahc7f509ab25e4eaa1@mail.gmail.com>
+	<a5d587fb0909250337m54bcc6qe42bee4962ce8d65@mail.gmail.com>
+	<ca0f59980909250845u3e524b2ekcc54bb6d2cd51cba@mail.gmail.com>
+	<a5d587fb0909270912u43e4882bpd05250fd93ff7ca0@mail.gmail.com>
+	<ca0f59980909271133p633a34d7s2d4c92a86390291f@mail.gmail.com>
+	<a5d587fb0909271601x5031219axcf3ddd5787eb3985@mail.gmail.com>
+	<ca0f59980909271959h59a77a1buba24ed5d89b71521@mail.gmail.com>
+Date: Mon, 28 Sep 2009 11:32:46 +0200
+X-Google-Sender-Auth: 55c5ee52f9f8a89d
+Message-ID: <a5d587fb0909280232v92c02a8xe212116226fb8cd3@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4ABBC1F5.70808@redhat.com>
-	<20090924202146.GA16412@thorin>	<20090924223810.GA2638@brong.net>
-	<20090925140951.GA6318@thorin>	<20090925150136.GQ13423@riva.ucam.org>	<6149e97b0909262029w30fe3adcq591515f0f2b156c4@mail.gmail.com>	<20090927101804.GA22642@thorin>
-	<6149e97b0909271853g1de7abcage5356490e5a1d847@mail.gmail.com>
-In-Reply-To: <6149e97b0909271853g1de7abcage5356490e5a1d847@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Cc: Chris Mason <chris.mason@oracle.com>, Bron Gondwana <brong@fastmail.fm>,
-	Ric Wheeler <rwheeler@redhat.com>,
-	The development of BTRFS <linux-btrfs@vger.kernel.org>,
-	Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: grub-0.97: btrfs multidevice support [PATCH]
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -74,59 +70,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Sep 2009 07:48:01 -0000
+X-List-Received-Date: Mon, 28 Sep 2009 09:32:58 -0000
 
-Peng Tao wrote:
-> On Sun, Sep 27, 2009 at 6:18 PM, Robert Millan <rmh@aybabtu.com> wrote:
->   
->> On Sun, Sep 27, 2009 at 11:29:11AM +0800, Peng Tao wrote:
->>     
->>>> It would be great if somebody could take up Edward's work and port it to
->>>> GRUB 2. If nobody else does then I'd be interested in doing so myself,
->>>> although I will not be able to start for a month or two from now.
->>>>         
->>> Is there any guild lines for porting GPLv2 code to GRUB2? I've looked
->>> at the GRUB2 wiki but very few things are documented there
->>> (http://grub.enbug.org/). I'd like to see what it would take to port
->>> the patches. If I can afford it, I'd like to try.
->>>       
->> I assume you mean GPLv2-only code (as opposed to GPLv2-or-later). First
->> step would be to contact the copyright holders and ask them to relicense
->> under v3-compatible terms (e.g. GPLv2-or-later).  Chances are they didn't
->> chose these terms as an act of hostility, but were simply being zealous
->> about allowing something before they knew what it is.
+2009/9/28 Bean <bean123ch@gmail.com>:
+> On Mon, Sep 28, 2009 at 7:01 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
+>> Hello
 >>
->> If that doesn't work, we'll always have Par^W clean room
->> (http://en.wikipedia.org/wiki/Clean_room_design).
->>     
-> Edward's patch (stage2/fsys_btrfs.c) is declared GPLv2-or-later. But
-> stage2/btrfs.h (which is extracted from btrfs-progs) is GPLv2-only. At
-> the point, we only need a clean room for btrfs.h, right?
->   
-Doing any clean room is needed only if other ways fail. And I hope
-Oracle and btrfs contributors could agree to license under
-GPLv3-compatible terms
-> And I'm not sure what a clean room design in GRUB2 looks like. Is
-> there an example?
->   
->> --
->> Robert Millan
+>> I tried looking at the overflow but i seriously have no idea what are
+>> all these regions the gfx_region_update_* gets.
 >>
->>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
->>  how) you may access your data; but nobody's threatening your freedom: we
->>  still allow you to remove your data and not access it at all."
+>> There is some scn_x and scn_y but these do not seem to be the screen
+>> coordinates of the region.
 >>
+>> If I could tell for what region I am doing the update (that is the
+>> x,y,width,height of the region in screen coordinates) I could set the
+>> viewport accordingly so that the content does not overflow.
 >>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>     
+>> At the very least the patch replicates the same breakage in much fewer
+>> lines of code.
 >
+> Hi,
 >
->
->   
+> I've tried to use viewport method before, but there seems to be some
+> bug in video system that the font doesn't drawn at all. I can see the
+> text when removing grub_video_set_viewport, and the position is
+> correct.
 
+This patch has identical rendering of the sample so the text does
+render, and reduces code size and code duplication.
+
+If bitmaps/backgrounds render but text does not then it's likely a
+problem with the code that sets the region. All text/bitmap/fillrect
+should  use the same clipping method (unfortunately, there is no
+single clipping function and the code is duplicated so I cannot be
+sure). If there is a real problem with clipping of text then it should
+be fixed in fb.
+
+
+Thanks
+
+Michal
 
 
