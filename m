@@ -1,57 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MsGdq-0002fL-DM
-	for mharc-grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:50 -0400
+	id 1MsUoX-0008CR-QX
+	for mharc-grub-devel@gnu.org; Tue, 29 Sep 2009 00:59:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MsGdo-0002fF-Qn
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:48 -0400
+	id 1MsUoV-0008CL-It
+	for grub-devel@gnu.org; Tue, 29 Sep 2009 00:59:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MsGdj-0002f3-EG
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:47 -0400
-Received: from [199.232.76.173] (port=50418 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MsGdj-0002f0-8w
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:43 -0400
-Received: from mail-pz0-f181.google.com ([209.85.222.181]:41711)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ubuntu1user@gmail.com>) id 1MsGdi-0004pX-9M
-	for grub-devel@gnu.org; Mon, 28 Sep 2009 09:51:42 -0400
-Received: by pzk11 with SMTP id 11so2198817pzk.14
-	for <grub-devel@gnu.org>; Mon, 28 Sep 2009 06:51:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=wBuALFzUeUvdhnYeUn5NOs9yF1MNzlwQkyqLuQm8Xn0=;
-	b=mVUs1Ksw1PYkr7jHP8l1geR5Qe7GJkeU+a7mWP4vNFUZkoI8mKkAwfoxiNXBWbyJIY
-	t9IvEpC+1dvFHDcEWiWjHz+zG9Sfu2XRyxghtHI4CYKwAdWViKmdnX3PJOcAYlLAc0c7
-	qUfmwRWanbW9N32wkdPUxjs6N1YXFlqneIfio=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=gK4lShbo8O5vxKX/uLY2yNDXLQ8ZTkiij7fKvJDDtCeVKBesqg4t/zl0/RpWdyIFCo
-	5dXw1YnymK0MBp6kdmy83TU4t3vs390bAhrxXD7EnhIA5xVjVXrMfmdxmwkIO4Xy+EAT
-	frdY4Em6RgiSb2PhMMRoDtVIJ4QSK9tqR1SB0=
-Received: by 10.114.165.18 with SMTP id n18mr5906026wae.154.1254145901497;
-	Mon, 28 Sep 2009 06:51:41 -0700 (PDT)
-Received: from ?192.168.1.101? (or-71-53-71-107.dhcp.embarqhsd.net
-	[71.53.71.107])
-	by mx.google.com with ESMTPS id 21sm291147pzk.11.2009.09.28.06.51.40
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 28 Sep 2009 06:51:40 -0700 (PDT)
-Message-ID: <4AC0BF75.3050009@gmail.com>
-Date: Mon, 28 Sep 2009 06:51:49 -0700
-From: Dean Loros <ubuntu1user@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1.4pre) Gecko/20090927 Shredder/3.0pre
-MIME-Version: 1.0
+	id 1MsUoR-0008C8-VN
+	for grub-devel@gnu.org; Tue, 29 Sep 2009 00:59:47 -0400
+Received: from [199.232.76.173] (port=38696 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MsUoR-0008C5-PN
+	for grub-devel@gnu.org; Tue, 29 Sep 2009 00:59:43 -0400
+Received: from lo.gmane.org ([80.91.229.12]:40214)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1MsUoR-0007Wb-8e
+	for grub-devel@gnu.org; Tue, 29 Sep 2009 00:59:43 -0400
+Received: from list by lo.gmane.org with local (Exim 4.50) id 1MsUo2-0003M8-LX
+	for grub-devel@gnu.org; Tue, 29 Sep 2009 06:59:18 +0200
+Received: from 118.210.14.162 ([118.210.14.162])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 29 Sep 2009 06:59:18 +0200
+Received: from arthur.marsh by 118.210.14.162 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 29 Sep 2009 06:59:18 +0200
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-References: <4ac08697.aa53f10a.0da9.fffff585SMTPIN_ADDED@mx.google.com>
-In-Reply-To: <4ac08697.aa53f10a.0da9.fffff585SMTPIN_ADDED@mx.google.com>
-X-Enigmail-Version: 0.96a
-Content-Type: text/plain; charset=ISO-8859-1
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Tue, 29 Sep 2009 14:24:19 +0930
+Message-ID: <0hg8p6-mmi.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Current Grub2 & problem with /boot on different drive
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: 118.210.14.162
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: commands/search.c - not finding hd0
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,44 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Sep 2009 13:51:48 -0000
+X-List-Received-Date: Tue, 29 Sep 2009 04:59:47 -0000
 
-I see that this mornings updates bring a update to Grub2, grub-common &
-grub-pc. Colin, has the patch been included with those updates?
+Hi, looking at a fragment of commands/search.c:
 
-Information for Vladimir & Colin:
->
-> Results of set:
->
-> sh:grub> set
-> ?=0
-> color_highlight=magenta/black       *(custom colour to match grub image)*
-> color_normal=red/black       *(same comment)*
-> default=0
-> gfxmode=640x480
-> pager=
-> prefix=(UUID=fc1446a5-94e9-40f8-9ebb-2442107fc13c)/boot/grub
-> root=hd2,2
->
->   
+     else
+       {
+         /* type is SEARCH_FS_UUID or SEARCH_LABEL */
+         grub_device_t dev;
+         grub_fs_t fs;
+         int (*compare_fn) (const char *, const char *);
+         char *quid;
+	/* grub_printf added for debugging */
+         grub_printf(" %d", count);
+         dev = grub_device_open (name);
+         if (dev)
+           {
+             fs = grub_fs_probe (dev);
+             compare_fn =
+               (type == SEARCH_FS_UUID) ? grub_strcasecmp : grub_strcmp;
 
-With my patch (UUID=...) is eliminated. So someone of us three failed to
-propagate the change
+             if (fs && ((type == SEARCH_FS_UUID) ? fs->uuid : fs->label))
+               {
+                 if (type == SEARCH_FS_UUID)
+                   {
+                   fs->uuid (dev, &quid);
+                   grub_printf (" %s\n", name);
+                   }
 
-> > I can verify that I am using Colin's PPA versions of grub2, grub-pc &
-> > grub-common.
-> > Time to menu is constant @ 3 1/2 minutes--there is a additional 30sec
-> > after the booting kernel is selected.
-> >
-> > Dean Loros
-> > autocrosser at ubuntuforums
-> >
->   
 
--- 
-Dean Loros
-autocrosser at ubuntuforums.org
-Performance by Design Ltd.
+I added the first grub_printf statement to figure out what the value of 
+count was before each call to grub_device_open, and it would report "0" 
+four times before printing the first device found, and then only 
+partitions on hd1 and hd2 were found (listed by the second grub_printf 
+that I added).
+
+Can anyone suggest patches to the file that contains grub_device_open in 
+order to print out what devices it is trying to open, and why it is not 
+successfully opening hd0?
+
+Arthur.
 
 
 
