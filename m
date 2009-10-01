@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mt8UQ-0003s8-1a
-	for mharc-grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:42 -0400
+	id 1MtDs1-0003Iq-Ry
+	for mharc-grub-devel@gnu.org; Thu, 01 Oct 2009 01:06:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mt8UO-0003s0-Kf
-	for grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:40 -0400
+	id 1MtDrz-0003EB-My
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 01:06:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mt8UM-0003ro-4r
-	for grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:39 -0400
-Received: from [199.232.76.173] (port=54400 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mt8UM-0003rl-1Z
-	for grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:38 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:61723)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hramrach@gmail.com>) id 1Mt8UL-0007vs-MK
-	for grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:37 -0400
-Received: from fg-out-1718.google.com ([72.14.220.152])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mt8UK-000445-JL
-	for grub-devel@gnu.org; Wed, 30 Sep 2009 19:21:36 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so1404365fga.12
-	for <grub-devel@gnu.org>; Wed, 30 Sep 2009 16:21:34 -0700 (PDT)
+	id 1MtDru-000347-LK
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 01:06:23 -0400
+Received: from [199.232.76.173] (port=56896 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MtDru-00033t-Bm
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 01:06:18 -0400
+Received: from mail-px0-f185.google.com ([209.85.216.185]:34880)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1MtDrt-0001Kr-Kk
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 01:06:17 -0400
+Received: by pxi15 with SMTP id 15so7335533pxi.25
+	for <grub-devel@gnu.org>; Wed, 30 Sep 2009 22:06:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=0c9pH/BHwAosSnLNUAU7FW2ivI+iuL2Px6L/08N9GB4=;
-	b=ZxzFLFyQ0j7MY3q4EoGnhpR8Org9VVTkXzGIe6Ac9c4LGZQpCgm0tMXjLqrL+vfQjL
-	NXtz6nW36+kgsSkAqp36toW9ySvc7I1xvUgaSQKAdF0RnxtUQa2Yg0q1eUQ0RMT6f3bv
-	799LpWMYV/M3OQn3Lxp1HebW+elhtbw5j9Qfs=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=w/lpfn2Xh7zu0eEETkKd48fZx999R+VeSNvrsum4sek=;
+	b=dC3tMrwR+pofyt/GMzsMfn+sMUrRQMbAfojJTEO97rDEFONky09R8/vcwb9DFxT1nJ
+	Cnn3kAzACJhKz5EjEmPvWIxaCgo+5WC/n6A/BfgjNL6LGTYDRW7opdgWaYfcO1tV1kya
+	iZAjqKu70KpEFI9NB810XvSH/UJq1Vt8jovls=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=JvAitXYW7U30cyhCxlx1IYxIdNp61Nai9ozoZNvfwsjyZgyKWHdVxBOCG6RFOoQJhI
-	MnZeruhhPo9NUxNc7ZjadV9lQ6ideav3RYnAw1Q68Kr7MZSCFWW/DW7xRZfQLTeGyB0F
-	Lrdsw/UWdZmgLRKdXgEAV94dKqIuqFWR30Yww=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=IRzqhSQCvs0fOXywtL6vUiN94te9+9P+ZfAawaq/4Xgu4yym2J9aC2NJszkZhFcnKr
+	ndowFJjU16pEm0Ql12HDxTXE6Uwlkkl2p8Bbfsva7SM2P/O6HiGmD8tXnERnt5xTNgQH
+	Vhqh2jZktL9DQ1CcCDZ97Rgp5a5ZcSZY4AQMc=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.41.19 with SMTP id o19mr477280fgo.45.1254352894384; Wed, 30 
-	Sep 2009 16:21:34 -0700 (PDT)
-In-Reply-To: <ca0f59980909301252m4328f41bueac024c1a232f3bb@mail.gmail.com>
+Received: by 10.141.28.19 with SMTP id f19mr69833rvj.60.1254373576759; Wed, 30 
+	Sep 2009 22:06:16 -0700 (PDT)
+In-Reply-To: <a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909250845u3e524b2ekcc54bb6d2cd51cba@mail.gmail.com>
 	<a5d587fb0909270912u43e4882bpd05250fd93ff7ca0@mail.gmail.com>
 	<ca0f59980909271133p633a34d7s2d4c92a86390291f@mail.gmail.com>
 	<a5d587fb0909271346r776d59a3xcbb2ecabf4069b7f@mail.gmail.com>
@@ -48,15 +42,13 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980909280348y207d0189kff39fc4b17082174@mail.gmail.com>
 	<a5d587fb0909280444we46272ax6630584ed61152e3@mail.gmail.com>
 	<ca0f59980909301252m4328f41bueac024c1a232f3bb@mail.gmail.com>
-Date: Thu, 1 Oct 2009 01:21:34 +0200
-X-Google-Sender-Auth: 146ebf3fb9d0cd75
-Message-ID: <a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+	<a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
+Date: Thu, 1 Oct 2009 13:06:16 +0800
+Message-ID: <ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -70,63 +62,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Sep 2009 23:21:40 -0000
+X-List-Received-Date: Thu, 01 Oct 2009 05:06:23 -0000
 
-2009/9/30 Bean <bean123ch@gmail.com>:
-> Hi,
+On Thu, Oct 1, 2009 at 7:21 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> It is not. A label can have focus (the whole icon+text widget) but panel cannot.
 >
-> Update:
->
-> Change the region structure, remove region tree as it's duplicate with
-> similar function of widget.
-> Change layout manger, only allow one dimension (direction = horizontal
-> or vertical).
-> Add margin_top, margin_left, margin_right, margin_bottom,
-> border_width, border_height, border_color property for panel
+> It will be impossible to make both focused at once without special trickery.
 
-With these its should be quite easy to put together some nice designs
-(or at least ones that hint at the nice designs that would be
-possible).
+Hi,
 
-Unfortunately it seems I will have less time for playing with this now.
+It's possible to make both focused, actually my next demo would be to
+illustrate the menu interaction. The basic unit is panel, we can add
+"input" or "select" property to panel so that it can have input focus
+or can be selected, something like this:
 
-> Create transparent panel when background is null.
+  panel {
+    direction = vertical
+    space = 10/1
+    input = 1
 
-It's nice that a transparent bitmap is not required for that.
+    panel {
+      direction = horizontal
+      space = 10/1
+      command = ""
 
-> Remove label widget, adds image and text widget, as the layout
-> function of label is duplicate with panel.
+      image {
+        image = "/menu/ubuntu.png"
+      }
 
-It is not. A label can have focus (the whole icon+text widget) but panel cannot.
+      text {
+        text = "Ubuntu"
+        color = "yellow:light-green"
+      }
+    }
 
-It will be impossible to make both focused at once without special trickery.
+    panel {
+      direction = horizontal
+      space = 10/1
+      command = ""
 
-> Add selected state. You can specify the normal mode and selected mode
-> bitmap with something like this:
->
-> top_left = "/menu/menu_tl.png,,black/cyan,#0x250F:/menu/select_tl.png,,black/green,/"
->
-> Likewise, to set normal mode and selected mode color:
->
-> color = "yellow:light-green"
->
-> : is used to separate the two parts.
->
-> The demo first shows normal state, then selected state, then return.
+      image {
+        image = "/menu/debian.png"
+      }
 
-I finally found utility in the screen widget. While panels should
-enforce that their content is not overlapped and is nicely and orderly
-aligned it should be possible to place panels or labels freely in the
-screen widget so that they can be positioned over particular places of
-a bitmap if desired.
+      text {
+        text = "Debian"
+        color = "yellow:light-green"
+      }
+    }
 
-I hoped it would be possible to create custom layouts in lua but it's
-not necessary to use scripting in most cases and it's moved out of
-grub core now. Still I would want to see some way that would allow for
-creating arced panels or the like, eventually.
+    panel {
+      direction = horizontal
+      space = 10/1
+      command = ""
 
-Thanks
+      image {
+        image = "/menu/gentoo.png"
+      }
 
-Michal
+      text {
+        text = "Gentoo"
+        color = "yellow:light-green"
+      }
+    }
+  }
+
+There are two level interaction, "input" is used to indicate "window",
+we use tab key to switch between different window. "command" is used
+to indicate "item", each window can have multiple items, we use up or
+down key to navigate between items. The command property also contains
+the  command to execute when the item is clicked.
+
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
