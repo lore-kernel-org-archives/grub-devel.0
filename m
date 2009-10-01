@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MtHn4-0000IK-Gp
-	for mharc-grub-devel@gnu.org; Thu, 01 Oct 2009 05:17:34 -0400
+	id 1MtIUp-0006Kc-BB
+	for mharc-grub-devel@gnu.org; Thu, 01 Oct 2009 06:02:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MtHn1-0000Ex-6m
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 05:17:31 -0400
+	id 1MtIUl-0006F5-AS
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 06:02:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MtHmw-00008o-23
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 05:17:30 -0400
-Received: from [199.232.76.173] (port=46175 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MtHmv-00008A-OR
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 05:17:25 -0400
-Received: from mail-px0-f183.google.com ([209.85.216.183]:40737)
+	id 1MtIUf-00069G-UY
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 06:02:42 -0400
+Received: from [199.232.76.173] (port=51604 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MtIUe-000693-Ni
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 06:02:37 -0400
+Received: from mail-pz0-f175.google.com ([209.85.222.175]:41213)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MtHmv-00024L-85
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 05:17:25 -0400
-Received: by pxi13 with SMTP id 13so7825102pxi.6
-	for <grub-devel@gnu.org>; Thu, 01 Oct 2009 02:17:24 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MtIUe-0000ql-0d
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 06:02:36 -0400
+Received: by pzk5 with SMTP id 5so4824180pzk.18
+	for <grub-devel@gnu.org>; Thu, 01 Oct 2009 03:02:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type;
-	bh=Mx6BA5p9m/rW8VgqI9ZsGG0ZfEwDrhD9aS6SexoWCg0=;
-	b=OCCyWpKJL/40VmdMGgcIT1244IHnzkP359in94nxqYUabU+NzXP3HqImIqrw3aeLPt
-	RfxJ7+KI+vHi3H19w6YLO+t0koaY/vsBMWA1nAJeM7IHrG8+g8zgoJDvj7kYoKyZ/ZnQ
-	saXHQmcvx4c8tWBW0ePYBTZMZF1Bxz24KANos=
+	bh=U2OL7X3VmP6mRIl+CeJVXFW6HhpMHYJTjv7yv2K9DCA=;
+	b=dC22Mpimhu2zLx42zZZnuw/1V3VlA+iy4p1oS1bnHTAAdvi+gI3hNL6r0TUhpiEwxs
+	mnvkoMkK/fK8DGORtOXcjxv9j1CDPMAahptywyEOEfiPhC9DqYO6IKPfmMRfU2XhFGkI
+	FpVPonVSqNs1keMQJTdWn+WA1FDZwe/VI7Rd8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=l531DXF6XpjGzXARwCC/GW7zdHBpsNYP0dtI3itdBeyFTnMAOuJan6wlk2hJotH1Ss
-	O/j+yR7BhudR9Oom3trlbtFXf5Aa57a6N/tunouAHDr0rdEPT6jgnlI/+Ve/FUsc5O3B
-	VCHSl5ExwGAbQLKJBt6wOCj6YC/48wnmRVulY=
+	b=O1jSHlwaO4/yFdaE3/SlYXMgO2MNs4O5LD+37NAcpdGEzWxbmW4JX0Qa/pPcrt2C+c
+	0b8yr7r3oyaJLBH78FfBhQEiHt1eVra6BdcydefvfBdYSn2lSP3gXCrStImrTpbH1Wpq
+	zyScsoFtFfeu7NHo2/VT/U9Rw+jUYLWXy1Ag4=
 MIME-Version: 1.0
-Received: by 10.141.4.20 with SMTP id g20mr78268rvi.121.1254388644162; Thu, 01 
-	Oct 2009 02:17:24 -0700 (PDT)
-In-Reply-To: <a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
+Received: by 10.140.162.20 with SMTP id k20mr76454rve.255.1254391355049; Thu, 
+	01 Oct 2009 03:02:35 -0700 (PDT)
+In-Reply-To: <ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0909271346r776d59a3xcbb2ecabf4069b7f@mail.gmail.com>
 	<ca0f59980909272048m75ac1deen9d000fad5604c27d@mail.gmail.com>
 	<a5d587fb0909280247r4ed44414r986e17fd96bb1364@mail.gmail.com>
 	<ca0f59980909280348y207d0189kff39fc4b17082174@mail.gmail.com>
@@ -43,8 +42,9 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
 	<ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
 	<a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
-Date: Thu, 1 Oct 2009 17:17:24 +0800
-Message-ID: <ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
+	<ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
+Date: Thu, 1 Oct 2009 18:02:34 +0800
+Message-ID: <ca0f59980910010302o5743f8d2uea9eb7abae6464f0@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -62,41 +62,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Oct 2009 09:17:31 -0000
-
-On Thu, Oct 1, 2009 at 4:41 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> Cannot this be inferred automatically?
->
-> That is any panel that contains command items is a window.
+X-List-Received-Date: Thu, 01 Oct 2009 10:02:44 -0000
 
 Hi,
 
-Sometimes panel can be used to ground some widgets together, for
-example, a dialog may look like this:
+Update:
 
-panel
-{
-  direction = vertical
-  input = 1
+New properties for the layout manager:
 
-  panel
-  {
-    direction = horizontal
-    text { text="username"}
-    edit {}
-  }
+The previous version uses the simplified align and space property, but
+this is not enough for complete control, now it goes back to the
+previous four property valign, halign, vspace and hspace.
 
-  panel
-  {
-    direction = horizontal
-    text { text="password"}
-    edit {}
+Add extend property, if the children have different width/height, the
+menu looks a little awkward. When extend property is set, the
+width/height of children is the maximum value.
+
+Add min_width/max_width/min_height/max_height, it's used to limit the
+width/height calculated from children widgets. Width/Height set
+directly using property is not affected by these.
+
+When some of the margin property are not set, it's position is
+controlled by the parent alignment properties, for example, we can
+generate a OSX like dock with something like this:
+
+screen {
+halign = center
+
+  panel {
+    background = ",,blue,#32:,,green,#32"
+    direction = left_to_right
+    margin_bottom = 0
+    hspace = 10/0
+    vspace = 10/0
+
+    image {
+      image = "/menu/ubuntu.png"
+    }
+
+    image {
+      image = "/menu/debian.png"
+    }
+
+    image {
+      image = "/menu/gentoo.png"
+    }
   }
 }
 
-In this case, the outer panel should be a single window, and the edits
-are items. The inner panel is only used for layout, we don't want them
-to receive input focus.
+As panel only sets margin_bottom, it's x coordination can be set by screen.
+
+Now support four direction: left_to_right, right_to_left,
+top_to_bottom and bottom_to_top.
+
+The layout control function is moved from coreui.c to widget.c, now
+all container widget would inherit the layout manager automatically.
 
 -- 
 Bean
