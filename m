@@ -1,60 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MtN2K-0002pH-3D
-	for mharc-grub-devel@gnu.org; Thu, 01 Oct 2009 10:53:40 -0400
+	id 1MtNPb-0005qV-IH
+	for mharc-grub-devel@gnu.org; Thu, 01 Oct 2009 11:17:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MtN2H-0002o1-Iz
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 10:53:37 -0400
+	id 1MtNPa-0005py-5a
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 11:17:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MtN2F-0002nb-Vl
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 10:53:37 -0400
-Received: from [199.232.76.173] (port=58606 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MtN2F-0002nS-Oq
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 10:53:35 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:16148)
+	id 1MtNPU-0005nk-Q9
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 11:17:41 -0400
+Received: from [199.232.76.173] (port=57617 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MtNPU-0005nh-DQ
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 11:17:36 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:50445)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MtN2F-0007l0-3P
-	for grub-devel@gnu.org; Thu, 01 Oct 2009 10:53:35 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so91534fge.12
-	for <grub-devel@gnu.org>; Thu, 01 Oct 2009 07:53:32 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MtNPU-00064m-1Q
+	for grub-devel@gnu.org; Thu, 01 Oct 2009 11:17:36 -0400
+Received: by fxm1 with SMTP id 1so162677fxm.31
+	for <grub-devel@gnu.org>; Thu, 01 Oct 2009 08:17:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=yCRmNoYUc7elht+a9JGqbWDt6QgC6ItUYegV6GlH1jI=;
-	b=YpWvNNN1s3r0k0vcqT1qodXQbB/Cs7cX9cI83vKhmg7AhGq9p7Ubrx6N2QdwnYY7hu
-	QBYhF1BHNsKQ5lp4mka2ocW8WVKPEQ08LaadEtXY9MXUhJcMRPjsWJ0n5TROlyBe6fu0
-	lEe7AK0LFCsM/qGbT3hOL06Lvg6KEl6iyta5I=
+	h=domainkey-signature:mime-version:sender:received:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	bh=qeWE4sFvmLoRjHYnrq171/17dE9XHK5cgervU/vZA+0=;
+	b=I1RXIIS8hVFv4mdqF9aPj81SkBzCAGWcOjdOr1z+yxkEbvGhDnLxqm2cYWqdMNs/LB
+	7CMh4jQVsSef/TrM4fRQziFdmWyXBKFoAhvS80XMqj8GHsUQA6yVHm1vPXpdVC0VRYtj
+	A7KAjcTN1dR5AJMfs3wQ9e9U4wtxWZjJlcFBc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=Rzxnt8PTJkQIZjBBoNYfx4amPEQMmApHnNI4msQmq8gGI85XzkYaruHWqJavCTsD6s
-	4YoMwpDCSQjiy/MRvUWRvVh6E1xIkaxOmbkDTClJCA7xElH+eH+H2dKR2tjegsWYPLCS
-	PtlLRhFTwdgETmW4jjihLvNS/Q/uEikWWS33w=
+	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type;
+	b=T/W2WLpnMY3UED0UMDzr7qP5MU8SUKa+isaPBL8efc9f3b4OO4aTRELV/2uTx54Lb0
+	l0F0pjueOcNy+TuEBnOat7SxCIVGSjwUPk9U4gzk6KVjsq1J3hn7nfmUxhsqFoiolEdr
+	dw1oQdxMkprUQcvx7eqEc1TgtNL5wmFhI1zTI=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.184.35 with SMTP id h35mr1299960fgf.18.1254408812809; Thu, 
-	01 Oct 2009 07:53:32 -0700 (PDT)
-In-Reply-To: <ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909280348y207d0189kff39fc4b17082174@mail.gmail.com>
-	<a5d587fb0909280444we46272ax6630584ed61152e3@mail.gmail.com>
-	<ca0f59980909301252m4328f41bueac024c1a232f3bb@mail.gmail.com>
-	<a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
-	<ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
-	<a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
-	<ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
-	<a5d587fb0910010544k1a808a78x962276c241dedf71@mail.gmail.com>
-	<ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
-Date: Thu, 1 Oct 2009 16:53:32 +0200
-X-Google-Sender-Auth: d1ac568c5a36d11a
-Message-ID: <a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
+Received: by 10.86.184.35 with SMTP id h35mr1327435fgf.18.1254410255203; Thu, 
+	01 Oct 2009 08:17:35 -0700 (PDT)
+Date: Thu, 1 Oct 2009 17:17:35 +0200
+X-Google-Sender-Auth: 864d1ebf9097ce04
+Message-ID: <a5d587fb0910010817o1bfffb38vb9b76ee79637b7a1@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Creating an (Apple) EFI bootable media
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,86 +53,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Oct 2009 14:53:38 -0000
+X-List-Received-Date: Thu, 01 Oct 2009 15:17:42 -0000
 
-2009/10/1 Bean <bean123ch@gmail.com>:
-> On Thu, Oct 1, 2009 at 8:44 PM, Michal Suchanek <hramrach@centrum.cz> wro=
-te:
->> 2009/10/1 Bean <bean123ch@gmail.com>:
->>> On Thu, Oct 1, 2009 at 4:41 PM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->>>> Cannot this be inferred automatically?
->>>>
->>>> That is any panel that contains command items is a window.
->>>
->>> Hi,
->>>
->>> Sometimes panel can be used to ground some widgets together, for
->>> example, a dialog may look like this:
->>>
->>> panel
->>> {
->>> =C3=A1direction =3D vertical
->>> =C3=A1input =3D 1
->>>
->>> =C3=A1panel
->>> =C3=A1{
->>> =C3=A1 =C3=A1direction =3D horizontal
->>> =C3=A1 =C3=A1text { text=3D"username"}
->>> =C3=A1 =C3=A1edit {}
->>> =C3=A1}
->>>
->>> =C3=A1panel
->>> =C3=A1{
->>> =C3=A1 =C3=A1direction =3D horizontal
->>> =C3=A1 =C3=A1text { text=3D"password"}
->>> =C3=A1 =C3=A1edit {}
->>> =C3=A1}
->>> }
->>>
->>> In this case, the outer panel should be a single window, and the edits
->>> are items. The inner panel is only used for layout, we don't want them
->>> to receive input focus.
->>
->> Since the panel only contains one active item ( the edit ) this should
->> still work.
->>
->> I recall writing about this here already.
->
-> Hi,
->
-> It'd be ok if we only have one level input items, but I plans to add
-> two two level interaction, first is window, second is item, TAB switch
-> different window, while UP/DOWN switch different items. In this setup,
-> we need to mark the panel that acted as window.
->
+Hello
 
-Yes, there's no problem inferring the interaction from the widget tree.
+Is there a way to reproducibly create Grub bootable media (CD, USB
+stick) that can be used with Apple efi?
 
-Widgets that don't do anything don't get focus, they are ignored for
-purpose of determining focus.
+I tried some ways of blessing the boot loader which I found on the net
+but none works.
 
-An active item like edit or panel with command is an atomic widget for
-focus. A panel that contains exactly one atomic widget is also atomic.
+Also the default core image probably lacks some essential parts. I
+managed to load it as rEFIt shell command by placing it in the tools
+directory but it complained about "prefix" not being defined and I
+seemingly had no commands - the help command was not available, and
+pressing tab did not show anything.
 
-A panel that contains multiple atomic items (or alternatively in which
-atomic item is focused) acts on directional keys by switching focus to
-next item - this seems what window =3D 1 does.
+For some reason I cannot boot rEFIt from external media either but I
+can bless rEIFt on the built-in HDD.
 
-A panel that contains multiple panels that can focus but are not
-atomic handles (Shift +)TAB by switching to the (previous) next
-contained panel. In case the focused panel is its (first) last
-focusable item it passes the key to the upper panel.
-
-As an extension the panel direction can be taken into account, and
-panels can be seen as atomic in both directions (atomic) atomic in
-vertical direction (horizontal panel containing atomic widgets), ...
-
-This can work completely automagically without user setup and thus can
-eliminate errors in the setup.
-
-It perhaps might be useful to override the default in some cases but
-this should work for any menu I would want to put together.
+I don't know what the Apple bless commnad is supposed to do so I have
+no idea if whatever it did was correct.
+I suspect different arguments than those advised on the various web
+pages are needed when blessing a boot loader on an external medium (as
+opposed to the root volume).
 
 Thanks
 
