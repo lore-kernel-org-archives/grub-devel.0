@@ -1,60 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mtfau-0004pl-F4
-	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2009 06:42:36 -0400
+	id 1Mtjhw-0002aQ-KU
+	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mtfas-0004p2-MO
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 06:42:34 -0400
+	id 1Mtjhu-0002XY-UR
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mtfar-0004oE-Gx
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 06:42:33 -0400
-Received: from [199.232.76.173] (port=49037 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mtfar-0004o2-4c
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 06:42:33 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:60828)
+	id 1Mtjho-0002Nq-6O
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:04 -0400
+Received: from [199.232.76.173] (port=35241 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mtjhn-0002NQ-Sw
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:05:59 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:47652)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1Mtfaq-000636-E8
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 06:42:32 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so358491fge.12
-	for <grub-devel@gnu.org>; Fri, 02 Oct 2009 03:42:30 -0700 (PDT)
+	(envelope-from <richardvoigt@gmail.com>) id 1Mtjhn-0005by-CC
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:05:59 -0400
+Received: by fxm1 with SMTP id 1so1053461fxm.31
+	for <grub-devel@gnu.org>; Fri, 02 Oct 2009 08:05:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=Pi8r/r3N758/ZduDqabgI8WFRZbcwfB2uI9A66taYXY=;
-	b=X1WyBHfOOKms2JeHut7QgmHfzB99HnMxbjG6OJaPGNY7MDgJ18GYkYMElaEpuPOwQ9
-	/AkudYGwKZcshH7/0kack/CJGLSTQbXNOWTtIy4xVWER6zszTCdqcHLyEaw6m1QY5Si9
-	WLiyLIOZ9TlL1WQNVRLXtPUEDCEFrjvuyiJ/0=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=w/URXN4nWb2uy1iHjFCjew8jOhnul76zKqwlF6txaTc=;
+	b=BPIZ+Irph3tF6k3ktQD6+DWITELF2eTH73KAzTp/FbI6wdEvIZDDZBYpLHejtLdTrP
+	5koFpHm800laZ/u+tvCGu5dSCvoapc1z+0AD86yMh3vn5olL42rGqES13teMU/nFVgYV
+	v7osFok6OWHJZZT35hJZ57IAVPwj3qlzQFhEw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=Pknw/V7w6oigHJ2us+DawC0u4t0cM2NW/hFw2ENXop1PH3r7hTH9Rewi0ZFjG2JU/s
-	kBsKPqVX40XhaNc950O7kjLOApyE4Pd+GpdnZTgRfkMgLctIjL/O5946CCoEbTu7cFeC
-	5CELLqXCeJJNr5JTRgIjbkHq2fopIU9KbtF+0=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=nO/cnAjrxcVg1fiSepWyaod0+gsdC72/XwhqgvXoxpwEQ7ry6VAhCUowuFP0+aA0LP
+	RHeWNU4kq52K+xicEZ0M73m58rzdNKKerDMOX0sd3Bm6qLhm3A2rlSzjaz1RdilhTqrZ
+	8T1U4c94OjcoKJgbcwoSH/DR6Ddr0F7dmH/iw=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.217.8 with SMTP id p8mr2140934fgg.73.1254480150263; Fri, 02 
-	Oct 2009 03:42:30 -0700 (PDT)
-In-Reply-To: <ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909301252m4328f41bueac024c1a232f3bb@mail.gmail.com>
-	<a5d587fb0909301621l77ef1fb5q58ff66caa535a85@mail.gmail.com>
-	<ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
-	<a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
-	<ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
-	<a5d587fb0910010544k1a808a78x962276c241dedf71@mail.gmail.com>
-	<ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
-	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
-	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
-Date: Fri, 2 Oct 2009 12:42:30 +0200
-X-Google-Sender-Auth: e2eb99cd989fee52
-Message-ID: <a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Received: by 10.239.144.79 with SMTP id n15mr226480hba.107.1254495958538; Fri, 
+	02 Oct 2009 08:05:58 -0700 (PDT)
+In-Reply-To: <20091002085314.GD13423@riva.ucam.org>
+References: <20090930225430.GX13423@riva.ucam.org>
+	<2e59e6970910011931r6e8051a3qd74a316111603e8e@mail.gmail.com>
+	<20091002085314.GD13423@riva.ucam.org>
+Date: Fri, 2 Oct 2009 10:05:58 -0500
+Message-ID: <2e59e6970910020805t92e84bdn49ade2a72de6380f@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: [PATCH] Create environment block safely
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,128 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Oct 2009 10:42:35 -0000
+X-List-Received-Date: Fri, 02 Oct 2009 15:06:07 -0000
 
-2009/10/1 Bean <bean123ch@gmail.com>:
-> On Thu, Oct 1, 2009 at 10:53 PM, Michal Suchanek <hramrach@centrum.cz> wr=
-ote:
->> 2009/10/1 Bean <bean123ch@gmail.com>:
->>> On Thu, Oct 1, 2009 at 8:44 PM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->>>> 2009/10/1 Bean <bean123ch@gmail.com>:
->>>>> On Thu, Oct 1, 2009 at 4:41 PM, Michal Suchanek <hramrach@centrum.cz>=
- wrote:
->>>>>> Cannot this be inferred automatically?
->>>>>>
->>>>>> That is any panel that contains command items is a window.
->>>>>
->>>>> Hi,
->>>>>
->>>>> Sometimes panel can be used to ground some widgets together, for
->>>>> example, a dialog may look like this:
->>>>>
->>>>> panel
->>>>> {
->>>>> =C3=A1direction =3D vertical
->>>>> =C3=A1input =3D 1
->>>>>
->>>>> =C3=A1panel
->>>>> =C3=A1{
->>>>> =C3=A1 =C3=A1direction =3D horizontal
->>>>> =C3=A1 =C3=A1text { text=3D"username"}
->>>>> =C3=A1 =C3=A1edit {}
->>>>> =C3=A1}
->>>>>
->>>>> =C3=A1panel
->>>>> =C3=A1{
->>>>> =C3=A1 =C3=A1direction =3D horizontal
->>>>> =C3=A1 =C3=A1text { text=3D"password"}
->>>>> =C3=A1 =C3=A1edit {}
->>>>> =C3=A1}
->>>>> }
->>>>>
->>>>> In this case, the outer panel should be a single window, and the edit=
-s
->>>>> are items. The inner panel is only used for layout, we don't want the=
-m
->>>>> to receive input focus.
->>>>
->>>> Since the panel only contains one active item ( the edit ) this should
->>>> still work.
->>>>
->>>> I recall writing about this here already.
->>>
->>> Hi,
->>>
->>> It'd be ok if we only have one level input items, but I plans to add
->>> two two level interaction, first is window, second is item, TAB switch
->>> different window, while UP/DOWN switch different items. In this setup,
->>> we need to mark the panel that acted as window.
->>>
->>
->> Yes, there's no problem inferring the interaction from the widget tree.
->>
->> Widgets that don't do anything don't get focus, they are ignored for
->> purpose of determining focus.
->>
->> An active item like edit or panel with command is an atomic widget for
->> focus. A panel that contains exactly one atomic widget is also atomic.
->>
->> A panel that contains multiple atomic items (or alternatively in which
->> atomic item is focused) acts on directional keys by switching focus to
->> next item - this seems what window =3D 1 does.
->>
->> A panel that contains multiple panels that can focus but are not
->> atomic handles (Shift +)TAB by switching to the (previous) next
->> contained panel. In case the focused panel is its (first) last
->> focusable item it passes the key to the upper panel.
->>
->> As an extension the panel direction can be taken into account, and
->> panels can be seen as atomic in both directions (atomic) atomic in
->> vertical direction (horizontal panel containing atomic widgets), ...
->>
->> This can work completely automagically without user setup and thus can
->> eliminate errors in the setup.
->>
->> It perhaps might be useful to override the default in some cases but
->> this should work for any menu I would want to put together.
+>> You might also need to check for the alternate name, in case the
+>> operation failed after writing the new content and unlinking the old
+>> file, but before renaming the new file.
 >
-> Hi,
->
-> The window =3D 1 is used to group some input items together, for example:
->
-> screen {
-> =C2=A0panel { =C2=A0 # A
-> =C2=A0 =C2=A0window =3D 1
-> =C2=A0 =C2=A0panel { } =C2=A0#A1
-> =C2=A0 =C2=A0panel { } =C2=A0#A2
-> =C2=A0}
->
-> =C2=A0panel { # B
-> =C2=A0 =C2=A0window =3D 1
-> =C2=A0 =C2=A0panel { } #B1
-> =C2=A0 =C2=A0panel { } #B2
-> =C2=A0}
-> }
->
-> This define two menus, each with two items. Each menu remember its
-> current selection, for example, if panel A select a language, panel B
-> select theme, both can have current selection at the same time. You
+> There is no old file here, or if there is then the user has already
+> explicitly indicated that they don't care about it. There is no unlink
+> call in my code (and wouldn't be even if this weren't a create
+> operation; no need to bother when you're renaming over the top anyway).
 
-Yes, they should both remember their position.
+I guess I didn't look closely enough at the rename docs:
 
-I still don't see any reason why the window =3D 1 property could not be
-set automatically.
+The rename() system call causes the link named old to be renamed as new.
+     If new exists, it is first removed.  Both old and new must be of the same
+     type (that is, both must be either directories or non-directories) and
+     must reside on the same file system.
 
-> can walk from A to B as they represent two different things.
+     The rename() system call guarantees that an instance of new will always
+     exist, even if the system should crash in the middle of the operation.
 
-That's useful, and in case the number of panels is reasonably small so
-that you can put them together into a simple layout you could use the
-up/down keys to select the item in the panel and left/right to select
-the "window" panel.
 
-Thanks
-
-Michal
+So my unease was unfounded.
 
 
