@@ -1,48 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mtjhw-0002aQ-KU
-	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:08 -0400
+	id 1Mtkj4-0008Va-Qe
+	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2009 12:11:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mtjhu-0002XY-UR
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:06 -0400
+	id 1Mtkj3-0008Tf-6N
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 12:11:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mtjho-0002Nq-6O
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:06:04 -0400
-Received: from [199.232.76.173] (port=35241 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mtjhn-0002NQ-Sw
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:05:59 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:47652)
+	id 1Mtkiy-0008MS-8K
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 12:11:20 -0400
+Received: from [199.232.76.173] (port=60110 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mtkix-0008MC-W9
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 12:11:16 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:41831)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1Mtjhn-0005by-CC
-	for grub-devel@gnu.org; Fri, 02 Oct 2009 11:05:59 -0400
-Received: by fxm1 with SMTP id 1so1053461fxm.31
-	for <grub-devel@gnu.org>; Fri, 02 Oct 2009 08:05:58 -0700 (PDT)
+	(envelope-from <eraserix@gmail.com>) id 1Mtkix-0008W2-K8
+	for grub-devel@gnu.org; Fri, 02 Oct 2009 12:11:15 -0400
+Received: by fxm1 with SMTP id 1so1122139fxm.31
+	for <grub-devel@gnu.org>; Fri, 02 Oct 2009 09:11:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=w/URXN4nWb2uy1iHjFCjew8jOhnul76zKqwlF6txaTc=;
-	b=BPIZ+Irph3tF6k3ktQD6+DWITELF2eTH73KAzTp/FbI6wdEvIZDDZBYpLHejtLdTrP
-	5koFpHm800laZ/u+tvCGu5dSCvoapc1z+0AD86yMh3vn5olL42rGqES13teMU/nFVgYV
-	v7osFok6OWHJZZT35hJZ57IAVPwj3qlzQFhEw=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=WqY+NFYyn9enI7RcsMnuze/Utyg+px1CHIBfyV/2kUI=;
+	b=ilNlTSNsFK3LiiiMg7S8gclCCqKtIuGkRAcOB09bP/DTofZztOwJ0G9FAnnE2scn24
+	xUF4uV0kwWIqc7Ubvps7usGJ/dJvCoeNGNwxVOJdWS2ThfQvo4t/wbI4hjycaSfk+1cB
+	+j9+yonzzjSgC7ZXPz93rtjJxwLgbcipWIwDE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=nO/cnAjrxcVg1fiSepWyaod0+gsdC72/XwhqgvXoxpwEQ7ry6VAhCUowuFP0+aA0LP
-	RHeWNU4kq52K+xicEZ0M73m58rzdNKKerDMOX0sd3Bm6qLhm3A2rlSzjaz1RdilhTqrZ
-	8T1U4c94OjcoKJgbcwoSH/DR6Ddr0F7dmH/iw=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=uIJRg+NfD8p3ojC5p8BuEe/G7EBHfEsZIza7bzQXG+9f7dTYLmLupv8IeV+VKvDyqJ
+	1vwCqgndq8S+5b/XlBbrGOsR61SP9Bbm/eYD8QsUHz7IfHWLFnjo1LCtK0MnItqYv9+0
+	pMmTBOG4Q4EZdPdld0lmpxChOk0P8gJn1tRrM=
+Received: by 10.204.34.9 with SMTP id j9mr1365635bkd.10.1254499874387;
+	Fri, 02 Oct 2009 09:11:14 -0700 (PDT)
+Received: from ?192.168.1.41? (84-74-45-8.dclient.hispeed.ch [84.74.45.8])
+	by mx.google.com with ESMTPS id 10sm68719eyd.37.2009.10.02.09.11.10
+	(version=SSLv3 cipher=RC4-MD5); Fri, 02 Oct 2009 09:11:11 -0700 (PDT)
+Message-ID: <4AC6261D.2040201@gmail.com>
+Date: Fri, 02 Oct 2009 18:11:09 +0200
+From: Christoph Mathys <eraserix@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
-Received: by 10.239.144.79 with SMTP id n15mr226480hba.107.1254495958538; Fri, 
-	02 Oct 2009 08:05:58 -0700 (PDT)
-In-Reply-To: <20091002085314.GD13423@riva.ucam.org>
-References: <20090930225430.GX13423@riva.ucam.org>
-	<2e59e6970910011931r6e8051a3qd74a316111603e8e@mail.gmail.com>
-	<20091002085314.GD13423@riva.ucam.org>
-Date: Fri, 2 Oct 2009 10:05:58 -0500
-Message-ID: <2e59e6970910020805t92e84bdn49ade2a72de6380f@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+To: grub-devel@gnu.org
+References: <4AC51F54.1000701@gmail.com> <1254474950.5615.2.camel@fz.local>
+In-Reply-To: <1254474950.5615.2.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Create environment block safely
+Subject: Re: grub_prefix seems wrong for separate /boot partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,28 +59,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Oct 2009 15:06:07 -0000
+X-List-Received-Date: Fri, 02 Oct 2009 16:11:21 -0000
 
->> You might also need to check for the alternate name, in case the
->> operation failed after writing the new content and unlinking the old
->> file, but before renaming the new file.
->
-> There is no old file here, or if there is then the user has already
-> explicitly indicated that they don't care about it. There is no unlink
-> call in my code (and wouldn't be even if this weren't a create
-> operation; no need to bother when you're renaming over the top anyway).
+Felix Zielcke wrote:
+> Am Donnerstag, den 01.10.2009, 23:29 +0200 schrieb Christoph Mathys:
+>> Maybe grub_prefix should be setable on the command line of grub-install? 
+>>   Or some other bad mistake on my part because of scoping the amount of 
+>> documentation I read using google?
+> 
+> It should be never needed to change grub-install to fix this.
+> If /boot is a seperate partition then the prefix gets just /grub.
+> If not then it's a bug. And in that case the generated grub.cfg has the
+> same problem.
+> This is actually impossible that only grub-install but not grub-mkconfig
+> was affected in your case. They use both the same function to make it
+> relative to the root.
+> Did you run grub-install again after you mounted your /boot or did you
+> just copy the files?
 
-I guess I didn't look closely enough at the rename docs:
+I guess I just copied the files. You are right, mounting boot and 
+running the following commands results in the correct configuration 
+without twiddling on the scripts:
+'grub-install /dev/hda'
+'grub-mkconfig -o /boot/grub/grub.cfg'
 
-The rename() system call causes the link named old to be renamed as new.
-     If new exists, it is first removed.  Both old and new must be of the same
-     type (that is, both must be either directories or non-directories) and
-     must reside on the same file system.
-
-     The rename() system call guarantees that an instance of new will always
-     exist, even if the system should crash in the middle of the operation.
-
-
-So my unease was unfounded.
+Thanks for the pointer!
+Christoph
 
 
