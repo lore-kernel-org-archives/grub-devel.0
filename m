@@ -1,53 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MuBdR-00078P-BY
-	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2009 16:55:21 -0400
+	id 1MuDBA-0007OO-Ho
+	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MuBdP-00077P-Qz
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 16:55:19 -0400
+	id 1MuDB8-0007O1-HN
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MuBdK-00076W-Ft
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 16:55:18 -0400
-Received: from [199.232.76.173] (port=39422 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MuBdK-00076T-DS
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 16:55:14 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:43734)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MuBdJ-00060S-QU
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 16:55:14 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n93KtCdt043686
-	for <grub-devel@gnu.org>; Sat, 3 Oct 2009 22:55:12 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 0C158164D70
-	for <grub-devel@gnu.org>; Sat,  3 Oct 2009 22:55:12 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 17922-01 for <grub-devel@gnu.org>;
-	Sat,  3 Oct 2009 22:55:07 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 99EE2164D1F
-	for <grub-devel@gnu.org>; Sat,  3 Oct 2009 22:55:07 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 779E31C068C
-	for <grub-devel@gnu.org>; Sat,  3 Oct 2009 22:55:07 +0200 (CEST)
-Message-ID: <4AC7BA2D.20106@zbh.uni-hamburg.de>
-Date: Sat, 03 Oct 2009 22:55:09 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091002)
+	id 1MuDB4-0007Nl-4g
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:14 -0400
+Received: from [199.232.76.173] (port=42739 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MuDB3-0007Ni-VQ
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:10 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:50269)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MuDB3-0003Fo-BR
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:09 -0400
+Received: by fxm1 with SMTP id 1so1772015fxm.31
+	for <grub-devel@gnu.org>; Sat, 03 Oct 2009 15:34:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type; bh=Twjarc+vSt/s2XsbqVqX7/B4ph2ye6RF8Jg8puoaJNY=;
+	b=R/ubCD7W6so6sx1J1x5tKncMNSJu5ERzVy0oKEdHomQ4WDeuR73BC+wp3RZ1fr/8qV
+	QmryOpkKLBXdaLpY5ewLymWh3QdE51B/0a1Or7VogOiizX+YK6ORsRBPer8l5dswKrdY
+	uaD2y3Lys6LiNq8ZI+YOlEZkOOkJvrkE+jXrs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=dn2Tb52RaSpFQihzwCDYhlvY7gpl6UncYEnVPACanP/2lQA2dkypv2Ng3yWaeUKak6
+	3e52nZGXOh/1oy1WZH1sQQl7W/Sv0vY1ILnHTqAnkIKcu32shCo6tP+jf3sNaanSUdR0
+	ugGStrGFNBwROYBMH+xiskA5xKXKaxEg3PQxY=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.217.8 with SMTP id p8mr3739751fgg.73.1254609248427; Sat, 03 
+	Oct 2009 15:34:08 -0700 (PDT)
+In-Reply-To: <ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
+	<a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
+	<ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
+	<a5d587fb0910010544k1a808a78x962276c241dedf71@mail.gmail.com>
+	<ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
+	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
+	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
+	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
+	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
+Date: Sun, 4 Oct 2009 00:34:08 +0200
+X-Google-Sender-Auth: f774ed6db5b592ab
+Message-ID: <a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980909260613q789d8064v1d664f911088d8f1@mail.gmail.com>	<4ABF4F23.1010506@zbh.uni-hamburg.de>	<a5d587fb0909270448q69762f3eu1a3c86273f3c9a37@mail.gmail.com>	<4ABF6203.1040009@zbh.uni-hamburg.de>	<ca0f59980909270811s65329138p582754540f5c5903@mail.gmail.com>	<4ABF884F.2080502@zbh.uni-hamburg.de>	<ca0f59980909271139l166097d9vaa50ea2ceabc6971@mail.gmail.com>	<4ABFB39E.8020105@zbh.uni-hamburg.de>	<4AC7A1A8.6080901@zbh.uni-hamburg.de>
-	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>
-In-Reply-To: <ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Macbook, Efi, Display mode
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,26 +64,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Oct 2009 20:55:20 -0000
+X-List-Received-Date: Sat, 03 Oct 2009 22:34:14 -0000
 
-Hi again,
-
-sorry, my git-foo is not that good, can you help me getting into testing
-the demo from you menu branch?
-
-I already cloned a copy of your repo, but I do not know how to get into
-a particular branch, there.
-
-greetings,
-
-Stefan
-
+2009/10/3 Bean <bean123ch@gmail.com>:
 > Hi,
-> 
-> Oh, that could be the double buffer problem, perhaps you can try my
-> latest graphic menu test demo in the menu branch.
+>
+> Update:
+>
+> Add auto scrolling support, view port would be adjusted automatically
+> to show the current node. In the demo, there are five horizontal
+> widgets, total length exceed that of the screen, using 'N' and 'P' to
+> navigating between anchors, and you can see the hidden widget would
+> scroll into view automatically, ESC to exit the demo.
+>
 
+Hello,
 
+Do you have an update of the sample configuration for menu test?
 
+The old sample reports "class not found".
+
+Thanks
+
+Michal
 
 
