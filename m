@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MuYZW-0000Ty-7m
-	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:50 -0400
+	id 1MuZ4i-0004OC-1k
+	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 17:57:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MuYZU-0000Tl-49
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:48 -0400
+	id 1MuZ4g-0004NJ-QM
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:57:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MuYZS-0000TM-Fh
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:47 -0400
-Received: from [199.232.76.173] (port=56165 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MuYZS-0000TJ-AZ
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:46 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:32084)
+	id 1MuZ4f-0004MF-Vm
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:57:02 -0400
+Received: from [199.232.76.173] (port=45798 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MuZ4f-0004M6-NM
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:57:01 -0400
+Received: from fg-out-1718.google.com ([72.14.220.157]:11417)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MuYZS-0005GO-1g
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:46 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so313591fga.12
-	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 14:24:44 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MuZ4f-0000hs-3U
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:57:01 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so318251fga.12
+	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 14:57:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=/rmaqklWbrB0L3PnLH1oOHuox2lV772ZSq0otmZ5hzM=;
-	b=UMtE63FAH472K8pFFrq5rnl/+Fxr1LkmxbwPLI5yRz/Mwh365LGKSAnsXLRi2PwWMf
-	66MBoeI2v1y9z66AIUc4z7MPxT1vGIRr7wuwNW4PjLmZK+2zqEsNxn4Xq1wiq7WJzTb6
-	9XyS2vMehg1WIRSGGvgMsr/1qasNW962LrstQ=
+	bh=6nyehTSGH5bzwJ9BAL/qnoXNnM4p+MEFnepfTzbDCAs=;
+	b=evD4puc0/j3FWWjjyXY6Tb7VYF55gNlEmy8AxzygmEbzJuDmdr+Lqnk/XpgkKtcgnd
+	t6Ex/pVu0tltNUR/v6JsRcddMsk+fE+pJDxZUja7vJmw5+zjMCZkBzlzEchDK4KjrDp0
+	/idQASndcyZ5x0ataeOtDfPKhRZPWM2NUtS78=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=lAma1H13neiItxXK6s4AS6uY5aorMvCVVOhRDPyfMz/WzJ9mP+nbp5x1AD7rMg5mKT
-	amvZY0J5NRoodZTH0IuOFchzMAeY6vpHikjM5cs0jqtgqb4WGcHlDmO/yyuotMZLEme3
-	7Zon8cQ6Fin9cz4P6jZ8K0/KkRPeCPeenQCbM=
+	b=PGTi+yG6L4KuuJo+m6IWvW68nhqj7uQ+yRHTPLvD0iCpW5q7HmVPkZ/kBkT4KBHump
+	OHYHmWZ2/Bjybz78gz71Y8fSIWhd4vuZoz9kmoDzuxD6rYlC1dhkR9+jed7DJLrRNzQH
+	SMsojHTodhpUo2/CNS0cUJUBG0rk7nl9kSmck=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.222.15 with SMTP id u15mr4476505fgg.33.1254691484604; Sun, 
-	04 Oct 2009 14:24:44 -0700 (PDT)
-In-Reply-To: <ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
+Received: by 10.86.225.38 with SMTP id x38mr4568036fgg.59.1254693420143; Sun, 
+	04 Oct 2009 14:57:00 -0700 (PDT)
+In-Reply-To: <ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
+	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
 	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
 	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
 	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
@@ -44,11 +46,9 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
 	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
 	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
-	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
-	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
-Date: Sun, 4 Oct 2009 23:24:44 +0200
-X-Google-Sender-Auth: ac425b87f455f8f8
-Message-ID: <a5d587fb0910041424o66fbbc47vb1862467ff0d5b76@mail.gmail.com>
+Date: Sun, 4 Oct 2009 23:57:00 +0200
+X-Google-Sender-Auth: 9225f11d38108973
+Message-ID: <a5d587fb0910041457k2d0c49e5h5847198a6aca57ab@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
@@ -67,45 +67,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Oct 2009 21:24:48 -0000
+X-List-Received-Date: Sun, 04 Oct 2009 21:57:03 -0000
 
 2009/10/4 Bean <bean123ch@gmail.com>:
-> On Mon, Oct 5, 2009 at 12:06 AM, richardvoigt@gmail.com
-> <richardvoigt@gmail.com> wrote:
->>>> =C2=A0- the border settings offer many options but I miss the option f=
-or
->>>> =C2=A0 - setting the text border explicitly to single/double border
->>>> without using an image
->>>
->>> I think image is most flexible, who want ascii border in graphic mode
-
-It should be possible to construct a menu usable in both text and
-graphics without additional images.
-
->>> ? BTW, border in graphic mode doesn't necessary be full character
->>> size, so text may not draw properly anyway. About the single/double
->>> border, it's more suitable to config them using styles other that
->>> property.
+> On Sun, Oct 4, 2009 at 7:22 PM, Michal Suchanek <hramrach@centrum.cz> wro=
+te:
+>> Hi
 >>
->> Can't one obtain an N pixel solid border by using a parent panel with
->> background =3D border color, and client panel just a few pixels smaller
->> using the margin-positioning directives?
-
-Yes, that should be possible. I just expect that his would be a common
-task so it would be nicer to have also inner spacing that adds space
-inside the border without an additional panel.
-
+>> I only tried running the sample, did not look how things are done yet.
 >>
->> This should give a border without needing a new set of commands, nor
->> image files.
+>> The major problem is that the panels are not sorted in any way so the
+>> navigation is very confusing. There should be only a single toplevel
+>> panel which contains all active elements in a layout.
+>>
+>> However, when I put everything into a single panel I still get issues:
+>>
+>> =C2=A0- the content is not inside the panel border
+>> =C2=A0- focus is on an invisible element, not the first element
 >
 > Hi,
 >
-> You can use border_width, border_height and border_color property to
-> add a strip of solid color around a panel, no need to add another one.
+> Oh, that's a small bug, easy to fix.
+>
+>> =C2=A0- panels are not ordered left to right as specified
+>
+> I don't understand, it looks left to right to me. Or do you mean that
+> small bar in the bottom ? It has margin_bottom set so that it sticks
+> to the border.
 
-You need another one to get a a space between the border and the panel cont=
-ent.
+There are panels above it so it is not left to right.
+
+The margin should increase the outer size of the widget so that when
+space is allocated for it the margin is taken into account but not
+stick it to the bottom. That's what alignment (valign) is for.
+
+A width=3D100%, margin_left=3D3, margin_right=3D3 widget should occupy the
+available width minus 6 characters.
+
+>
+> The default unit is character, which have different width and height
+> value, you can use the pixel format as:
+>
+> border_width =3D "5/1"
+> border_height =3D "5/1"
+>
+> Then width/height would be 5 pixel in graphic mode.
+>
+
+One should only remember to set horizontal sizes twice of the vertical
+sizes in text. Not nice but there is no nice way to avoid it I guess.
+
+>> =C2=A0- background bitmap does not cover margins. I am not sure if it is
+>> desirable to cover them, though. CSS works that way but I am sure some
+>> systems work differently.
+>
+> I don't understand, can you be more specific ?
+
+The only useful case is probably resolved by adding a toplevel panel
+inside screen and setting background on the screen.
 
 Thanks
 
