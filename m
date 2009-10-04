@@ -1,57 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MuDBA-0007OO-Ho
-	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:16 -0400
+	id 1MuHIe-0006hb-D9
+	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2009 22:58:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MuDB8-0007O1-HN
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:14 -0400
+	id 1MuHIc-0006fm-BQ
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 22:58:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MuDB4-0007Nl-4g
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:14 -0400
-Received: from [199.232.76.173] (port=42739 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MuDB3-0007Ni-VQ
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:10 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:50269)
+	id 1MuHIX-0006b9-J5
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 22:58:13 -0400
+Received: from [199.232.76.173] (port=36689 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MuHIX-0006b5-Et
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 22:58:09 -0400
+Received: from mail-vw0-f201.google.com ([209.85.212.201]:41387)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MuDB3-0003Fo-BR
-	for grub-devel@gnu.org; Sat, 03 Oct 2009 18:34:09 -0400
-Received: by fxm1 with SMTP id 1so1772015fxm.31
-	for <grub-devel@gnu.org>; Sat, 03 Oct 2009 15:34:08 -0700 (PDT)
+	(envelope-from <pxwpxw8@gmail.com>) id 1MuHIX-0004BB-0u
+	for grub-devel@gnu.org; Sat, 03 Oct 2009 22:58:09 -0400
+Received: by vws39 with SMTP id 39so1158228vws.26
+	for <grub-devel@gnu.org>; Sat, 03 Oct 2009 19:58:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=Twjarc+vSt/s2XsbqVqX7/B4ph2ye6RF8Jg8puoaJNY=;
-	b=R/ubCD7W6so6sx1J1x5tKncMNSJu5ERzVy0oKEdHomQ4WDeuR73BC+wp3RZ1fr/8qV
-	QmryOpkKLBXdaLpY5ewLymWh3QdE51B/0a1Or7VogOiizX+YK6ORsRBPer8l5dswKrdY
-	uaD2y3Lys6LiNq8ZI+YOlEZkOOkJvrkE+jXrs=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=io1fpvlxJJ2n4LPA1s7sMhIzob1ObSjb2y6qJ29TVGQ=;
+	b=FQsWuE3LpgiKWDY+NZ4aizHVJABryABdf4RChVZFccEtNmgkLVLabVBK4E5GDlpMia
+	v4SWIKor3vIbHyn6WknRf+cubhKpH49VTDwgLHhUmn92R0TxzOnqu++nfA20BG82Zgbz
+	Qdk0m4jL72Y/DRi9zAAs5ZXva5xTnhOu4hVHg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=dn2Tb52RaSpFQihzwCDYhlvY7gpl6UncYEnVPACanP/2lQA2dkypv2Ng3yWaeUKak6
-	3e52nZGXOh/1oy1WZH1sQQl7W/Sv0vY1ILnHTqAnkIKcu32shCo6tP+jf3sNaanSUdR0
-	ugGStrGFNBwROYBMH+xiskA5xKXKaxEg3PQxY=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=OTK42t6dLJYH1YyXMEe7HDpdjt7ro0ZVGzLxp7t4E1RK8gijahaxy0m8jw/W0sjN/1
+	Fwo+8AD57RdbeEIHfZXFzUW5Zx8hAnLcfgVAHWUGCH9oeL61Sr+8qncl/fehnvpHM56h
+	KngQQ0UgBkMJeSdQ/PNizzsziFd8XPzE4IzRA=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.217.8 with SMTP id p8mr3739751fgg.73.1254609248427; Sat, 03 
-	Oct 2009 15:34:08 -0700 (PDT)
-In-Reply-To: <ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980909302206o35f79890s6be15dbd3cac9ebc@mail.gmail.com>
-	<a5d587fb0910010141v34a7a6edv6b32a9f3a539f5a7@mail.gmail.com>
-	<ca0f59980910010217i3276473fk889d9580fc77300a@mail.gmail.com>
-	<a5d587fb0910010544k1a808a78x962276c241dedf71@mail.gmail.com>
-	<ca0f59980910010633g56139482i7f9f6bf6349ce2e8@mail.gmail.com>
-	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
-	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
-	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
-	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
-Date: Sun, 4 Oct 2009 00:34:08 +0200
-X-Google-Sender-Auth: f774ed6db5b592ab
-Message-ID: <a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
+Received: by 10.220.79.140 with SMTP id p12mr7475133vck.57.1254625086817; Sat, 
+	03 Oct 2009 19:58:06 -0700 (PDT)
+In-Reply-To: <4AC7BA2D.20106@zbh.uni-hamburg.de>
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
+	<a5d587fb0909270448q69762f3eu1a3c86273f3c9a37@mail.gmail.com>
+	<4ABF6203.1040009@zbh.uni-hamburg.de>
+	<ca0f59980909270811s65329138p582754540f5c5903@mail.gmail.com>
+	<4ABF884F.2080502@zbh.uni-hamburg.de>
+	<ca0f59980909271139l166097d9vaa50ea2ceabc6971@mail.gmail.com>
+	<4ABFB39E.8020105@zbh.uni-hamburg.de>
+	<4AC7A1A8.6080901@zbh.uni-hamburg.de>
+	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>
+	<4AC7BA2D.20106@zbh.uni-hamburg.de>
+Date: Sun, 4 Oct 2009 13:58:06 +1100
+Message-ID: <48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>
+From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/alternative; boundary=0016e6477a10a046860475132a07
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,28 +62,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Oct 2009 22:34:14 -0000
+X-List-Received-Date: Sun, 04 Oct 2009 02:58:14 -0000
 
-2009/10/3 Bean <bean123ch@gmail.com>:
-> Hi,
+--0016e6477a10a046860475132a07
+Content-Type: text/plain; charset=ISO-8859-1
+
+There is a grub.efi binary with the double buffering fix and menutest  from
+Bean here on Ubuntuforms.org apple mac subforum thread
+
+grub2 EFI boot loader internal/external booting post #1054
+
+http://ubuntuforums.org/showpost.php?p=8034856&postcount=1054
+
+
+On Sun, Oct 4, 2009 at 7:55 AM, Stefan Bienert
+<bienert@zbh.uni-hamburg.de>wrote:
+
+> Hi again,
 >
-> Update:
+> sorry, my git-foo is not that good, can you help me getting into testing
+> the demo from you menu branch?
 >
-> Add auto scrolling support, view port would be adjusted automatically
-> to show the current node. In the demo, there are five horizontal
-> widgets, total length exceed that of the screen, using 'N' and 'P' to
-> navigating between anchors, and you can see the hidden widget would
-> scroll into view automatically, ESC to exit the demo.
+> I already cloned a copy of your repo, but I do not know how to get into
+> a particular branch, there.
+>
+> greetings,
+>
+> Stefan
+>
+> > Hi,
+> >
+> > Oh, that could be the double buffer problem, perhaps you can try my
+> > latest graphic menu test demo in the menu branch.
+>
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
-Hello,
 
-Do you have an update of the sample configuration for menu test?
 
-The old sample reports "class not found".
+-- 
+Cros (pxw)
 
-Thanks
+--0016e6477a10a046860475132a07
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Michal
+There is a grub.efi binary with the double buffering fix and menutest=A0 fr=
+om Bean here on Ubuntuforms.org apple mac subforum thread<br>=A0 <br>grub2 =
+EFI boot loader internal/external booting post #1054<br><br><a href=3D"http=
+://ubuntuforums.org/showpost.php?p=3D8034856&amp;postcount=3D1054">http://u=
+buntuforums.org/showpost.php?p=3D8034856&amp;postcount=3D1054</a><br>
+<br><br><div class=3D"gmail_quote">On Sun, Oct 4, 2009 at 7:55 AM, Stefan B=
+ienert <span dir=3D"ltr">&lt;<a href=3D"mailto:bienert@zbh.uni-hamburg.de">=
+bienert@zbh.uni-hamburg.de</a>&gt;</span> wrote:<br><blockquote class=3D"gm=
+ail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt =
+0pt 0pt 0.8ex; padding-left: 1ex;">
+Hi again,<br>
+<br>
+sorry, my git-foo is not that good, can you help me getting into testing<br=
+>
+the demo from you menu branch?<br>
+<br>
+I already cloned a copy of your repo, but I do not know how to get into<br>
+a particular branch, there.<br>
+<br>
+greetings,<br>
+<font color=3D"#888888"><br>
+Stefan<br>
+</font><div class=3D"im"><br>
+&gt; Hi,<br>
+&gt;<br>
+&gt; Oh, that could be the double buffer problem, perhaps you can try my<br=
+>
+&gt; latest graphic menu test demo in the menu branch.<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</div><div><div></div><div class=3D"h5">___________________________________=
+____________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<=
+br><br><br>
+
+--0016e6477a10a046860475132a07--
 
 
