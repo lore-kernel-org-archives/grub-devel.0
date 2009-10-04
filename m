@@ -1,53 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MuXvW-00075I-AY
-	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:30 -0400
+	id 1MuYZW-0000Ty-7m
+	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MuXvU-00075A-Dy
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:28 -0400
+	id 1MuYZU-0000Tl-49
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MuXvP-00074s-Ay
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:28 -0400
-Received: from [199.232.76.173] (port=37496 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MuXvP-00074p-94
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:23 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:37270)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MuXvO-0000QT-PA
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:23 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n94KhJKn030618
-	for <grub-devel@gnu.org>; Sun, 4 Oct 2009 22:43:19 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 8BA56164D70
-	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:19 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 29738-06 for <grub-devel@gnu.org>;
-	Sun,  4 Oct 2009 22:43:15 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 14C6D164D1F
-	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:15 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id EC9C11C06E3
-	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:14 +0200 (CEST)
-Message-ID: <4AC908E2.1000001@zbh.uni-hamburg.de>
-Date: Sun, 04 Oct 2009 22:43:14 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091002)
+	id 1MuYZS-0000TM-Fh
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:47 -0400
+Received: from [199.232.76.173] (port=56165 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MuYZS-0000TJ-AZ
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:46 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:32084)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MuYZS-0005GO-1g
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 17:24:46 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so313591fga.12
+	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 14:24:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=/rmaqklWbrB0L3PnLH1oOHuox2lV772ZSq0otmZ5hzM=;
+	b=UMtE63FAH472K8pFFrq5rnl/+Fxr1LkmxbwPLI5yRz/Mwh365LGKSAnsXLRi2PwWMf
+	66MBoeI2v1y9z66AIUc4z7MPxT1vGIRr7wuwNW4PjLmZK+2zqEsNxn4Xq1wiq7WJzTb6
+	9XyS2vMehg1WIRSGGvgMsr/1qasNW962LrstQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=lAma1H13neiItxXK6s4AS6uY5aorMvCVVOhRDPyfMz/WzJ9mP+nbp5x1AD7rMg5mKT
+	amvZY0J5NRoodZTH0IuOFchzMAeY6vpHikjM5cs0jqtgqb4WGcHlDmO/yyuotMZLEme3
+	7Zon8cQ6Fin9cz4P6jZ8K0/KkRPeCPeenQCbM=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.222.15 with SMTP id u15mr4476505fgg.33.1254691484604; Sun, 
+	04 Oct 2009 14:24:44 -0700 (PDT)
+In-Reply-To: <ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
+	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
+	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
+	<a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
+	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
+	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
+	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
+	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
+	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
+Date: Sun, 4 Oct 2009 23:24:44 +0200
+X-Google-Sender-Auth: ac425b87f455f8f8
+Message-ID: <a5d587fb0910041424o66fbbc47vb1862467ff0d5b76@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980909271139l166097d9vaa50ea2ceabc6971@mail.gmail.com>	<4ABFB39E.8020105@zbh.uni-hamburg.de>	<4AC7A1A8.6080901@zbh.uni-hamburg.de>	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>	<4AC7BA2D.20106@zbh.uni-hamburg.de>	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>	<4AC8B4F1.8030306@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>
-	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
-In-Reply-To: <ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Macbook, Efi, Display mode
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,29 +67,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Oct 2009 20:43:29 -0000
+X-List-Received-Date: Sun, 04 Oct 2009 21:24:48 -0000
 
->>> Hi,
+2009/10/4 Bean <bean123ch@gmail.com>:
+> On Mon, Oct 5, 2009 at 12:06 AM, richardvoigt@gmail.com
+> <richardvoigt@gmail.com> wrote:
+>>>> =C2=A0- the border settings offer many options but I miss the option f=
+or
+>>>> =C2=A0 - setting the text border explicitly to single/double border
+>>>> without using an image
 >>>
->>> What's your video card, intel or nvidia ?
->>>
->> Nvidia.
-> 
+>>> I think image is most flexible, who want ascii border in graphic mode
+
+It should be possible to construct a menu usable in both text and
+graphics without additional images.
+
+>>> ? BTW, border in graphic mode doesn't necessary be full character
+>>> size, so text may not draw properly anyway. About the single/double
+>>> border, it's more suitable to config them using styles other that
+>>> property.
+>>
+>> Can't one obtain an N pixel solid border by using a parent panel with
+>> background =3D border color, and client panel just a few pixels smaller
+>> using the margin-positioning directives?
+
+Yes, that should be possible. I just expect that his would be a common
+task so it would be nicer to have also inner spacing that adds space
+inside the border without an additional panel.
+
+>>
+>> This should give a border without needing a new set of commands, nor
+>> image files.
+>
 > Hi,
-> 
-> I found a small bug that could be the cause, please try the latest
-> code from menu branch. I also upload the binary file to ubuntu forum
-> in case you don't want to compile it yourself.
-> 
+>
+> You can use border_width, border_height and border_color property to
+> add a strip of solid color around a panel, no need to add another one.
 
-OK, I tried that. (BTW, my clone of your repo only has the master
-branch, what could I do about this?)
+You need another one to get a a space between the border and the panel cont=
+ent.
 
-Now I'm back with my old menu, no fancy graphics and no terminal.
-At least the menu is not disturbed any longer.
+Thanks
 
-greetings,
-
-Stefan
+Michal
 
 
