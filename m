@@ -1,55 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MuXVm-00049b-Tr
-	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 16:16:54 -0400
+	id 1MuXvW-00075I-AY
+	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MuXVl-000493-Ek
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:16:53 -0400
+	id 1MuXvU-00075A-Dy
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MuXVh-00047u-UF
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:16:53 -0400
-Received: from [199.232.76.173] (port=59384 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MuXVh-00047q-Sz
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:16:49 -0400
-Received: from mail-pz0-f187.google.com ([209.85.222.187]:42962)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MuXVh-0005Y5-KC
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:16:49 -0400
-Received: by pzk17 with SMTP id 17so2343646pzk.1
-	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 13:16:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=6/tIGdJyWjEnLmmXmn6rnVFLcS185MfJ02DTelnmF5c=;
-	b=iiofIFyygf2T/QhaTNxFThDCe/InVe0pCIhhX3BDmBWoIau6IXXHDcj3LrI0RdIjLw
-	NkNQJlS8hS7uWw2mCtDuPetFMJEfMC914XQt3TxhZqE1/zF8idfnOdJQoAbWWdj1Hh4r
-	l51rARoId3qm0dI9iUkRPTjW7ws9Qrxh6oexU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=bol4LU2Sif43zEDpOzS7TQQ1cLgSeSI3QnL+878et/mI3AA7MwC8ZwOrPrtmhi6jSS
-	OlagnpXg2Hh/kMFAE9bvrZ9WVNzUEhSHpJadLzimoakfRl1hvmstfzI6seFOJLxnXz2S
-	waT3OTdWe54Jk8ld/7+xakDi2CrIccEtBuyFs=
+	id 1MuXvP-00074s-Ay
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:28 -0400
+Received: from [199.232.76.173] (port=37496 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MuXvP-00074p-94
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:23 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:37270)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MuXvO-0000QT-PA
+	for grub-devel@gnu.org; Sun, 04 Oct 2009 16:43:23 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n94KhJKn030618
+	for <grub-devel@gnu.org>; Sun, 4 Oct 2009 22:43:19 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 8BA56164D70
+	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:19 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 29738-06 for <grub-devel@gnu.org>;
+	Sun,  4 Oct 2009 22:43:15 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 14C6D164D1F
+	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:15 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id EC9C11C06E3
+	for <grub-devel@gnu.org>; Sun,  4 Oct 2009 22:43:14 +0200 (CEST)
+Message-ID: <4AC908E2.1000001@zbh.uni-hamburg.de>
+Date: Sun, 04 Oct 2009 22:43:14 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091002)
 MIME-Version: 1.0
-Received: by 10.141.36.13 with SMTP id o13mr838302rvj.188.1254687408533; Sun, 
-	04 Oct 2009 13:16:48 -0700 (PDT)
-In-Reply-To: <ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
-	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
-	<a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
-	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
-	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
-	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
-	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
-	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
-	<ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
-Date: Mon, 5 Oct 2009 04:16:48 +0800
-Message-ID: <ca0f59980910041316j5fe482aej1e05ef1a154ee4f2@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980909271139l166097d9vaa50ea2ceabc6971@mail.gmail.com>	<4ABFB39E.8020105@zbh.uni-hamburg.de>	<4AC7A1A8.6080901@zbh.uni-hamburg.de>	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>	<4AC7BA2D.20106@zbh.uni-hamburg.de>	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>	<4AC8B4F1.8030306@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>
+	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
+In-Reply-To: <ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,60 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Oct 2009 20:16:53 -0000
+X-List-Received-Date: Sun, 04 Oct 2009 20:43:29 -0000
 
-On Mon, Oct 5, 2009 at 4:05 AM, Bean <bean123ch@gmail.com> wrote:
+>>> Hi,
+>>>
+>>> What's your video card, intel or nvidia ?
+>>>
+>> Nvidia.
+> 
 > Hi,
->
-> Update:
->
-> Select the first item when menu starts.
-> Fix a bug in border handling, now the position should be ok
-> Fix a bug in EFI linux loader
-> Add edit widget.
->
-> Properties for the edit widget:
-> lines: number of lines, default value is 1
-> columns: number of columns, default value 20
-> max_lines: maximum number of history, default value 100, if more lines
-> are entered, the oldest lines would be discard. If max_lines is set to
-> 0, no limit on the
-> lines stored.
-> font: font name
-> color: font color
->
-> Unlike gfxterm, edit widget support proportional font, the demo use
-> Helvetica to illustrate it.
->
-> Hotkey inside edit widget:
->
-> Up: Move up one line
-> Down: Move down one line
-> Left: Move left one character
-> Right: Move right one character
-> Backspace: Erase one character
-> TAB: Leave the widget and jump to next item
->
-> The widget support smart scrolling, when the text exceed the border,
-> it scroll the cursor to the center so that it have more blank space
-> (like emacs), it also remember the cursor position, you can edit some
-> text, then jump to another item. When you jump back to the edit
-> widget, the cursor would restore to the last position.
->
-> Resource file menu.zip updated for the new edit widget.
+> 
+> I found a small bug that could be the cause, please try the latest
+> code from menu branch. I also upload the binary file to ubuntu forum
+> in case you don't want to compile it yourself.
+> 
 
-Hi,
+OK, I tried that. (BTW, my clone of your repo only has the master
+branch, what could I do about this?)
 
-Oh, forget to mention these keys:
+Now I'm back with my old menu, no fancy graphics and no terminal.
+At least the menu is not disturbed any longer.
 
-Home: jump to the first character in the current line
-End: jump to the last character in the current line
+greetings,
 
-
--- 
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Stefan
 
 
