@@ -1,50 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MufRk-0004Lq-Bz
-	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:16 -0400
+	id 1Mufhb-0002eC-Gw
+	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MufRh-0004Lj-Hj
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:13 -0400
+	id 1MufhY-0002du-Gd
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MufRc-0004LX-TM
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:12 -0400
-Received: from [199.232.76.173] (port=37742 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MufRc-0004LU-Q7
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:08 -0400
-Received: from mail-pz0-f178.google.com ([209.85.222.178]:45443)
+	id 1MufhT-0002cq-NR
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:35 -0400
+Received: from [199.232.76.173] (port=38712 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MufhT-0002cf-HR
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:31 -0400
+Received: from mail-pz0-f178.google.com ([209.85.222.178]:58275)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MufRc-00076a-E4
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:08 -0400
-Received: by pzk8 with SMTP id 8so1413929pzk.8
-	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 21:45:07 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MufhT-0000Xv-12
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:31 -0400
+Received: by pzk8 with SMTP id 8so1424780pzk.8
+	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 22:01:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type;
-	bh=5Cx1fpPoa4p2jGSZ8BdDEeBmsO+i9bwmgiv5ayAk+xs=;
-	b=AUQigXfTnzZfGnmBJovf+JtkabIYldd5f9oA8alc+KGnZB3/kMhcrWa6WQ9AxgxVuG
-	VUBxy5vs4AA/SBuxrR1H4TvSDhH6l5PUJ5AI7tWYL6ZPco2IB17jLpNXbeaREe/lW27f
-	ZRyrcJxMjiThhVFuq95yjz1DNq6Yhdy4yFAFE=
+	bh=Qc/xtsMaCN3x2+RJqWgiwfHlc+DSTcy1cg2AyRZxkhE=;
+	b=PXQ+fdeT8tteIDP3Fl7l+ImHEZ5viF+v8PGj5R7O0aQZeSRsYbVKHYDEOxUza72nLj
+	eGdUNHnt4046tWBzDSbS/6iOmj3XnYVyEeshopYcslOoK2ZGnwLMFao1u+f8R5P0a1xY
+	5uOBPLplHhDvwidAFxHgM+7D+IjXESxRYCeNQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=U8rJZsyYnAy8IwH41o1k7Ui4xm1RjLBbqoTEMLl0Vp4Ikw3dEkso4xEGh4nvRCLkH+
-	FVF674HR3F0jaD5oou38C+IoJvBEr2dC4ZOhARb0+zVOkR1Tz0/N3G8yPfoICIAqMOQ+
-	iKkogBwFD0xHallmCY+o1C7N0yzwGq5nBjt8A=
+	b=dSD4qHPrP1CbeuIs3G6TlnaX0fY92onOZZ1QWK/jJayDlXHeo+ipfEGre4i8xA3Hcx
+	0hnsYT09+pOvFdJtngSANSwwgVkFtJOFLeisg+4emgKPJxzx4hLSZUlBQ45RkFFM9jcY
+	zX9MQ1WGj4LqRjbIjPPmp6kBcvi0S8TZE1avQ=
 MIME-Version: 1.0
-Received: by 10.141.41.18 with SMTP id t18mr373491rvj.264.1254717907485; Sun, 
-	04 Oct 2009 21:45:07 -0700 (PDT)
-In-Reply-To: <a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
+Received: by 10.141.41.18 with SMTP id t18mr374030rvj.264.1254718890008; Sun, 
+	04 Oct 2009 22:01:30 -0700 (PDT)
+In-Reply-To: <a5d587fb0910041457k2d0c49e5h5847198a6aca57ab@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
+	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
+	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
+	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
 	<a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
 	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
 	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
 	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
-	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
-	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
-	<ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
-	<ca0f59980910041316j5fe482aej1e05ef1a154ee4f2@mail.gmail.com>
-	<a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
-Date: Mon, 5 Oct 2009 12:45:07 +0800
-Message-ID: <ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
+	<a5d587fb0910041457k2d0c49e5h5847198a6aca57ab@mail.gmail.com>
+Date: Mon, 5 Oct 2009 13:01:29 +0800
+Message-ID: <ca0f59980910042201s132ec195u61846087b12e736a@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -62,36 +62,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Oct 2009 04:45:14 -0000
+X-List-Received-Date: Mon, 05 Oct 2009 05:01:36 -0000
 
-On Mon, Oct 5, 2009 at 6:20 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> Hello
+On Mon, Oct 5, 2009 at 5:57 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> There are panels above it so it is not left to right.
 >
-> I tried to get some borders into the previous demo but I got overlapping panels.
->
-> This should not happen because it is not supported. That's what the
-> layout manager is for.
+> The margin should increase the outer size of the widget so that when
+> space is allocated for it the margin is taken into account but not
+> stick it to the bottom. That's what alignment (valign) is for.
 
 Hi,
 
-I think you misunderstand the meaning of margin_* properties. It means
-that the widget is always at a constant distance from parent widget.
-Once it's set, their position is fixed, it's not subject to the layout
-manger. This is used to create sticky panels like docks. For example:
+To add space between widgets whose location is calculated by layout
+manger, use hspace and vspace, margin_bottom is used to indicate that
+widget is sticky to the south border and therefore not determined by
+the layout manger.
 
-panel
-{
-  panel { id="aa" margin_bottom=0 }
-  panel { id="bb" }
-  panel { id="cc" }
-  panel { id="dd"}
-}
+> A width=100%, margin_left=3, margin_right=3 widget should occupy the
+> available width minus 6 characters.
 
-aa's location is fixed, bb, cc and dd's location is calculated by the
-panel, they can overlap with aa.
+margin_left=3, margin_right=3 already means the widget would occupy
+the available width minus 6 characters, don't use width=100% as well
+otherwise it'd confuse the menu system.
 
-The sticky panel also doesn't move when view port is scrolled to
-display active item.
+The percentage is calculated using parent panel, for example, if
+parent panel width is 10, margin_left=3, margin_right=3 would generate
+a width of 4, but 100% calculated as 10, they're different.
 
 -- 
 Bean
