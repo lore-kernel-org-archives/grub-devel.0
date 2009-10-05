@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mukv9-0006xS-6J
-	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 06:35:59 -0400
+	id 1Mumcc-0005HD-MC
+	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 08:24:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mukv3-0006rA-Re
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 06:35:54 -0400
+	id 1Mumca-0005GK-68
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 08:24:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mukuy-0006lx-N7
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 06:35:52 -0400
-Received: from [199.232.76.173] (port=42663 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mukuy-0006lc-7u
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 06:35:48 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:56551)
+	id 1MumcV-0005G8-LO
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 08:24:55 -0400
+Received: from [199.232.76.173] (port=47863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MumcV-0005G5-G5
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 08:24:51 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:58396)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Mukux-0003Dx-H2
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 06:35:47 -0400
-Received: by pxi40 with SMTP id 40so3074539pxi.24
-	for <grub-devel@gnu.org>; Mon, 05 Oct 2009 03:35:46 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MumcV-0000Zp-4F
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 08:24:51 -0400
+Received: by pxi40 with SMTP id 40so3140430pxi.24
+	for <grub-devel@gnu.org>; Mon, 05 Oct 2009 05:24:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=SChojMdPe6jR4HmPqZmpWdOLJ8kJ5b5TDJNMFO9E50E=;
-	b=LXKtpc8QQhoxm/DNw7P/B4JJ+WYeyKaeieRbqG3s8FOtm0XItBMW0et/DUCBp8hCQZ
-	VqLV3pv6dGjR9dOuunEDZMGJtr+G13YP1pzT5p0Pdup2poAaCZ4FZS50SBPSashEwmaB
-	HRNl4xSJ18Xo7T3lu+HdF2YX9E2Wm2L9UzcBQ=
+	bh=+lXPl3DAPybZlqrMfS0vrfB0/W4z9nEedsD4zUI9/mE=;
+	b=JDknoL8vrbM+qh7NxEMdVEc1p2Gu9yLrHccV7sXrxAuin20pd2gNW5MeEUaRylMYAP
+	37Blu5/U656XZR2jNLFbFq2DMph7XyQP5mh4ZXTSmWArbBWPJr8mM0V9LbvVn8rWX6hn
+	wtUKS3/VWFkdVMAy/1DZ1mKPC68fFuLutXujI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=Tp+6sszQle2695nM6fLYdddwAb5sVjgsX1MxPZbqFkm/+Z70G8d00H3APKkxhe04db
-	fq/RMa+17f7Vf+iYECpQ4EX5CotAUV0bDzzHjvTdqxQgaHhNg0mBphChYKjqYGMGbjBn
-	C/PV5vTVQKwnBIHRhNNG1IoaK9Dq0a2oG8hKI=
+	b=AkQ1E9eGR4YF54cL2d5SUDho6YFNmBhQtJNwrAGfa6H8C3PGIUdvwNdtpXX1pInxMb
+	NK7a5gwUx4EvJ1j6dvIAvgTK4jngPHM6e+JGRr75mD1brwsqaOjv58wuk6P37sAu3a/6
+	icrdFxlxhUdVp/pJ/csGSjoRNcVpoxRkKokog=
 MIME-Version: 1.0
-Received: by 10.140.127.21 with SMTP id z21mr877804rvc.147.1254738946767; Mon, 
-	05 Oct 2009 03:35:46 -0700 (PDT)
+Received: by 10.140.225.3 with SMTP id x3mr876616rvg.135.1254745490102; Mon, 
+	05 Oct 2009 05:24:50 -0700 (PDT)
 In-Reply-To: <a5d587fb0910050207k7a2b0529l7ca61b3923179c78@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
@@ -44,8 +44,8 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
 	<ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
 	<a5d587fb0910050207k7a2b0529l7ca61b3923179c78@mail.gmail.com>
-Date: Mon, 5 Oct 2009 18:35:46 +0800
-Message-ID: <ca0f59980910050335i1b74a8dcn551073708acb675d@mail.gmail.com>
+Date: Mon, 5 Oct 2009 20:24:50 +0800
+Message-ID: <ca0f59980910050524t7a88ea72off0317c802e88707@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -64,79 +64,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Oct 2009 10:35:54 -0000
+X-List-Received-Date: Mon, 05 Oct 2009 12:24:56 -0000
 
 On Mon, Oct 5, 2009 at 5:07 PM, Michal Suchanek <hramrach@centrum.cz> wrote=
 :
-> 2009/10/5 Bean <bean123ch@gmail.com>:
->> On Mon, Oct 5, 2009 at 6:20 AM, Michal Suchanek <hramrach@centrum.cz> wr=
-ote:
->>> Hello
->>>
->>> I tried to get some borders into the previous demo but I got overlappin=
-g panels.
->>>
->>> This should not happen because it is not supported. That's what the
->>> layout manager is for.
->>
->> Hi,
->>
->> I think you misunderstand the meaning of margin_* properties. It means
->> that the widget is always at a constant distance from parent widget.
->> Once it's set, their position is fixed, it's not subject to the layout
->> manger. This is used to create sticky panels like docks. For example:
->>
->> panel
->> {
->> =A0panel { id=3D"aa" margin_bottom=3D0 }
->> =A0panel { id=3D"bb" }
->> =A0panel { id=3D"cc" }
->> =A0panel { id=3D"dd"}
->> }
->>
->> aa's location is fixed, bb, cc and dd's location is calculated by the
->> panel, they can overlap with aa.
->>
->> The sticky panel also doesn't move when view port is scrolled to
->> display active item.
->
-> No, dock is easily created like
->
-> panel
-> {
-> =A0panel { id=3D"aa" margin_bottom=3D0 }
-> =A0panel {
-> =A0panel { id=3D"bb" }
-> =A0panel { id=3D"cc" }
-> =A0panel { id=3D"dd"}
-> =A0}
-> }
->
 > A panel should never be removed from layout management, it then
 > becomes pointless.
-
-Hi,
-
-Sometimes it's useful to have absolute address, for example to adjust
-the window according to the background image, it's quite tricky to do
-this with dynamic positioning. If you want everything to be controlled
-by the layout manger, just don't use the property and wrap panels
-around widgets.
-
-From your previous description, I think your meaning of margin is some
-kind of space left around the border of panel, I think that could be
-useful as well, but perhaps with a different name, I'm considering the
-following properties:
-
-inner_left, inner_right, inner_top, inner_bottom: space reserved
-inside the border
-outer_left, outer_right, outer_top, outer_bottom: space reserved
-outside the border
-
-Perhaps the naming of margin_* property is a little misleading,
-perhaps I can rename them distance_* to remind it they're used as
-fixed distance to borders of parent.
-
 >
 > A top-aligned panel should be done with alignment, and should be only
 > possible in horizontal panels like this:
@@ -152,18 +85,55 @@ fixed distance to borders of parent.
 > In a top to bottom or bottom to top the first panel is aligned to
 > bottom/top side of the panel automatically.
 
-In the currently implementation, valign is for the parent widget
+Hi,
 
- panel{
-  direction =3D left_to_right
-  valign =3D center
-  panel{ id =3D"bb"}
-  panel{ id =3D"bb"}
-  panel{ id =3D"bb"}
-  }
+Actually, I just through of a possible issue with children assigned
+alignment. For the parent panel, there is a halign property, For
+example, if parent width is 50, each child's width is 10, there are
+three halign values:
+
+halign =3D right
+b1  b2  b3  empty
+10  10  10  20
+
+halign =3D center
+b1  empty b2  empty  b3
+10    10    10     10     10
+
+halign =3D right
+empty b1  b2  b3
+20      10  10   10
+
+halign is obviously not belonged to children, so you might write it as:
+
+panel{
+ direction =3D left_to_right
+ halign =3D center
+ panel{ id =3D"bb" ;valign =3D center}
+ panel{ id =3D"bb" ; valign =3D top}
+ panel{ id =3D"bb" ; valign =3D bottom}
  }
+}
 
-Align all child vertically, but I guess this can be implemented per child.
+But then there is problem, as panel can be children as well, for example:
+
+panel {
+ id =3D "top"
+ direction =3D top_to_bottom
+
+panel{
+ id =3D "aa"
+ direction =3D left_to_right
+ halign =3D center
+ panel{ id =3D"bb" ;valign =3D center}
+ panel{ id =3D"bb" ; valign =3D top}
+ panel{ id =3D"bb" ; valign =3D bottom}
+ }
+}
+}
+
+In this case, should halign of aa be used to control its own alignment
+from top, or that of its children ?
 
 --=20
 Bean
