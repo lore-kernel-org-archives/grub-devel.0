@@ -1,53 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mufhb-0002eC-Gw
-	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:39 -0400
+	id 1MujXE-00075Q-4G
+	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 05:07:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MufhY-0002du-Gd
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:36 -0400
+	id 1MujXA-00074X-7J
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 05:07:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MufhT-0002cq-NR
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:35 -0400
-Received: from [199.232.76.173] (port=38712 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MufhT-0002cf-HR
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:31 -0400
-Received: from mail-pz0-f178.google.com ([209.85.222.178]:58275)
+	id 1MujX4-00073E-K8
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 05:07:07 -0400
+Received: from [199.232.76.173] (port=53218 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MujX4-000736-4I
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 05:07:02 -0400
+Received: from mail-bw0-f220.google.com ([209.85.218.220]:58099)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MufhT-0000Xv-12
-	for grub-devel@gnu.org; Mon, 05 Oct 2009 01:01:31 -0400
-Received: by pzk8 with SMTP id 8so1424780pzk.8
-	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 22:01:30 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MujX3-000494-GH
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 05:07:01 -0400
+Received: by bwz20 with SMTP id 20so2380403bwz.42
+	for <grub-devel@gnu.org>; Mon, 05 Oct 2009 02:07:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=Qc/xtsMaCN3x2+RJqWgiwfHlc+DSTcy1cg2AyRZxkhE=;
-	b=PXQ+fdeT8tteIDP3Fl7l+ImHEZ5viF+v8PGj5R7O0aQZeSRsYbVKHYDEOxUza72nLj
-	eGdUNHnt4046tWBzDSbS/6iOmj3XnYVyEeshopYcslOoK2ZGnwLMFao1u+f8R5P0a1xY
-	5uOBPLplHhDvwidAFxHgM+7D+IjXESxRYCeNQ=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=sL24wn1catW8TMI0/Zrje+mPmsk61Ze41fc2F8qX75g=;
+	b=xMga06MpZYDvGFN5lEAck3iBJUOGT+GBjBfFIt8zwTj684bAzowYE96NGuKgmRWPpc
+	t8BGea/kNC4IQozJ6o57HIIrNnjbthV4oUF9gqQai55cxxzVYyfs/mb7jHwPxa8pHMka
+	nrGhah5a5G3yyfnJrKUNgrdhl8Hq/3xYJuMls=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=dSD4qHPrP1CbeuIs3G6TlnaX0fY92onOZZ1QWK/jJayDlXHeo+ipfEGre4i8xA3Hcx
-	0hnsYT09+pOvFdJtngSANSwwgVkFtJOFLeisg+4emgKPJxzx4hLSZUlBQ45RkFFM9jcY
-	zX9MQ1WGj4LqRjbIjPPmp6kBcvi0S8TZE1avQ=
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=Dd/WQ62oZOOndcabJqKtW50Bxj5Nh6LRz2Jjwal7w+FbmPUj5a9Y7fC+4+HT3mDA9l
+	xWsixOjL2doGmi+O9t8YgWHOOqongJSAIPihYopLsfwT/6VDimTuvWKOAM6BiyIBMzHX
+	S6RftYxjQMtAjiBqdZ2bWy4BNZg2pKnljhO4Q=
 MIME-Version: 1.0
-Received: by 10.141.41.18 with SMTP id t18mr374030rvj.264.1254718890008; Sun, 
-	04 Oct 2009 22:01:30 -0700 (PDT)
-In-Reply-To: <a5d587fb0910041457k2d0c49e5h5847198a6aca57ab@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.164.6 with SMTP id m6mr5043989fge.42.1254733620163; Mon, 05 
+	Oct 2009 02:07:00 -0700 (PDT)
+In-Reply-To: <ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910010753x14bcf8ete9ec36abfc5c5137@mail.gmail.com>
-	<ca0f59980910010922gf2e793axe1b27ca85aa2cc19@mail.gmail.com>
-	<a5d587fb0910020342m44cdb682scb245db68d9219f3@mail.gmail.com>
-	<ca0f59980910030825r2dac5e9bydc365f5df4041e4f@mail.gmail.com>
-	<a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
 	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
 	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
 	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
-	<a5d587fb0910041457k2d0c49e5h5847198a6aca57ab@mail.gmail.com>
-Date: Mon, 5 Oct 2009 13:01:29 +0800
-Message-ID: <ca0f59980910042201s132ec195u61846087b12e736a@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
+	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
+	<ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
+	<ca0f59980910041316j5fe482aej1e05ef1a154ee4f2@mail.gmail.com>
+	<a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
+	<ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
+Date: Mon, 5 Oct 2009 11:07:00 +0200
+X-Google-Sender-Auth: 7ad5c516644405e5
+Message-ID: <a5d587fb0910050207k7a2b0529l7ca61b3923179c78@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -62,37 +67,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Oct 2009 05:01:36 -0000
+X-List-Received-Date: Mon, 05 Oct 2009 09:07:09 -0000
 
-On Mon, Oct 5, 2009 at 5:57 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> There are panels above it so it is not left to right.
+2009/10/5 Bean <bean123ch@gmail.com>:
+> On Mon, Oct 5, 2009 at 6:20 AM, Michal Suchanek <hramrach@centrum.cz> wro=
+te:
+>> Hello
+>>
+>> I tried to get some borders into the previous demo but I got overlapping=
+ panels.
+>>
+>> This should not happen because it is not supported. That's what the
+>> layout manager is for.
 >
-> The margin should increase the outer size of the widget so that when
-> space is allocated for it the margin is taken into account but not
-> stick it to the bottom. That's what alignment (valign) is for.
+> Hi,
+>
+> I think you misunderstand the meaning of margin_* properties. It means
+> that the widget is always at a constant distance from parent widget.
+> Once it's set, their position is fixed, it's not subject to the layout
+> manger. This is used to create sticky panels like docks. For example:
+>
+> panel
+> {
+> =C2=A0panel { id=3D"aa" margin_bottom=3D0 }
+> =C2=A0panel { id=3D"bb" }
+> =C2=A0panel { id=3D"cc" }
+> =C2=A0panel { id=3D"dd"}
+> }
+>
+> aa's location is fixed, bb, cc and dd's location is calculated by the
+> panel, they can overlap with aa.
+>
+> The sticky panel also doesn't move when view port is scrolled to
+> display active item.
 
-Hi,
+No, dock is easily created like
 
-To add space between widgets whose location is calculated by layout
-manger, use hspace and vspace, margin_bottom is used to indicate that
-widget is sticky to the south border and therefore not determined by
-the layout manger.
+panel
+{
+ panel { id=3D"aa" margin_bottom=3D0 }
+ panel {
+  panel { id=3D"bb" }
+  panel { id=3D"cc" }
+  panel { id=3D"dd"}
+ }
+}
 
-> A width=100%, margin_left=3, margin_right=3 widget should occupy the
-> available width minus 6 characters.
+A panel should never be removed from layout management, it then
+becomes pointless.
 
-margin_left=3, margin_right=3 already means the widget would occupy
-the available width minus 6 characters, don't use width=100% as well
-otherwise it'd confuse the menu system.
+A top-aligned panel should be done with alignment, and should be only
+possible in horizontal panels like this:
 
-The percentage is calculated using parent panel, for example, if
-parent panel width is 10, margin_left=3, margin_right=3 would generate
-a width of 4, but 100% calculated as 10, they're different.
+panel{
+ direction =3D left_to_right
+  panel{ id =3D"bb" ;valign =3D center}
+  panel{ id =3D"bb" ; valign =3D top}
+  panel{ id =3D"bb" ; valign =3D bottom}
+ }
+}
 
--- 
-Bean
+In a top to bottom or bottom to top the first panel is aligned to
+bottom/top side of the panel automatically.
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+The margin property should not force a fixed position because it
+breaks layout to the point that elements overlap and it's completely
+pointless to have fixed position since position can be specified with
+margins and alignment once width is fixed to include margins.
+
+Thanks
+
+Michal
 
 
