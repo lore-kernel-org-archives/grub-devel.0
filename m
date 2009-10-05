@@ -1,55 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MucoM-0007fT-JG
-	for mharc-grub-devel@gnu.org; Sun, 04 Oct 2009 21:56:26 -0400
+	id 1MufRk-0004Lq-Bz
+	for mharc-grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MucoK-0007dX-NE
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 21:56:24 -0400
+	id 1MufRh-0004Lj-Hj
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MucoG-0007XU-28
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 21:56:24 -0400
-Received: from [199.232.76.173] (port=60496 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MucoG-0007XO-02
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 21:56:20 -0400
-Received: from mail-vw0-f201.google.com ([209.85.212.201]:40662)
+	id 1MufRc-0004LX-TM
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:12 -0400
+Received: from [199.232.76.173] (port=37742 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MufRc-0004LU-Q7
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:08 -0400
+Received: from mail-pz0-f178.google.com ([209.85.222.178]:45443)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1MucoF-0008At-Ga
-	for grub-devel@gnu.org; Sun, 04 Oct 2009 21:56:19 -0400
-Received: by vws39 with SMTP id 39so1399773vws.26
-	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 18:56:19 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MufRc-00076a-E4
+	for grub-devel@gnu.org; Mon, 05 Oct 2009 00:45:08 -0400
+Received: by pzk8 with SMTP id 8so1413929pzk.8
+	for <grub-devel@gnu.org>; Sun, 04 Oct 2009 21:45:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type;
-	bh=CPXC4veg8G2eNOIlbzU3FqMvDr7ubG3UB6PvWVEfibw=;
-	b=kmFkY6rDP2fKC+UOZXmjgSpx84Xn4q9MZfiqEBeX1prhG4oMof2tFRp41J+4UxZtOn
-	6Jyd2BmzA3jIkC6bUsL9EIcOE1FlmSKHECSZQ9dydyh7zfETGfPi+2vBw/ZYEllIhW44
-	X2os+GDKgNGh/+sCisGBE1i+Nu6t1FVII7yQs=
+	bh=5Cx1fpPoa4p2jGSZ8BdDEeBmsO+i9bwmgiv5ayAk+xs=;
+	b=AUQigXfTnzZfGnmBJovf+JtkabIYldd5f9oA8alc+KGnZB3/kMhcrWa6WQ9AxgxVuG
+	VUBxy5vs4AA/SBuxrR1H4TvSDhH6l5PUJ5AI7tWYL6ZPco2IB17jLpNXbeaREe/lW27f
+	ZRyrcJxMjiThhVFuq95yjz1DNq6Yhdy4yFAFE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=hMT86Ev5manHSai4tPzafn8ZUv+ctQS99LRzY6a7bInJwtR8LAq1UFra0dDT0cEFp+
-	Vp9Xv8JOnpIqMbDQsThqkzWsnOWC/MI/SlCW8t1JFXdtMwFMh6aw5t/++TvbW7eu9N59
-	8KdTyIEOHxNWSpKQ+NKoUk1WdOkHg9pdpoqDk=
+	b=U8rJZsyYnAy8IwH41o1k7Ui4xm1RjLBbqoTEMLl0Vp4Ikw3dEkso4xEGh4nvRCLkH+
+	FVF674HR3F0jaD5oou38C+IoJvBEr2dC4ZOhARb0+zVOkR1Tz0/N3G8yPfoICIAqMOQ+
+	iKkogBwFD0xHallmCY+o1C7N0yzwGq5nBjt8A=
 MIME-Version: 1.0
-Received: by 10.220.89.4 with SMTP id c4mr2106462vcm.38.1254707778862; Sun, 04 
-	Oct 2009 18:56:18 -0700 (PDT)
-In-Reply-To: <4AC908E2.1000001@zbh.uni-hamburg.de>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
-	<4AC7A1A8.6080901@zbh.uni-hamburg.de>
-	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>
-	<4AC7BA2D.20106@zbh.uni-hamburg.de>
-	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>
-	<4AC8B4F1.8030306@zbh.uni-hamburg.de>
-	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>
-	<4AC8DB16.70100@zbh.uni-hamburg.de>
-	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
-	<4AC908E2.1000001@zbh.uni-hamburg.de>
-Date: Mon, 5 Oct 2009 12:56:18 +1100
-Message-ID: <48f46e890910041856v2983a4ddv5c149f6e1db9144@mail.gmail.com>
-From: Peter Cros <pxwpxw8@gmail.com>
+Received: by 10.141.41.18 with SMTP id t18mr373491rvj.264.1254717907485; Sun, 
+	04 Oct 2009 21:45:07 -0700 (PDT)
+In-Reply-To: <a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0910031534w751233aj848e750eaf36962f@mail.gmail.com>
+	<ca0f59980910032127u3074582ai22cf9f7c3f7fdc04@mail.gmail.com>
+	<a5d587fb0910040422y1b05dac8xe33fd3f5697d209c@mail.gmail.com>
+	<ca0f59980910040654j4beecb79hcaad85ef1f23df6b@mail.gmail.com>
+	<2e59e6970910040906o4cd536bancb2655c7301d69ec@mail.gmail.com>
+	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
+	<ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
+	<ca0f59980910041316j5fe482aej1e05ef1a154ee4f2@mail.gmail.com>
+	<a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
+Date: Mon, 5 Oct 2009 12:45:07 +0800
+Message-ID: <ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016363b925e74bfe90475266b03
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Macbook, Efi, Display mode
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,93 +62,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Oct 2009 01:56:25 -0000
+X-List-Received-Date: Mon, 05 Oct 2009 04:45:14 -0000
 
---0016363b925e74bfe90475266b03
-Content-Type: text/plain; charset=ISO-8859-1
+On Mon, Oct 5, 2009 at 6:20 AM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> Hello
+>
+> I tried to get some borders into the previous demo but I got overlapping panels.
+>
+> This should not happen because it is not supported. That's what the
+> layout manager is for.
 
-$ git pull origin menu
+Hi,
 
-On Mon, Oct 5, 2009 at 7:43 AM, Stefan Bienert
-<bienert@zbh.uni-hamburg.de>wrote:
+I think you misunderstand the meaning of margin_* properties. It means
+that the widget is always at a constant distance from parent widget.
+Once it's set, their position is fixed, it's not subject to the layout
+manger. This is used to create sticky panels like docks. For example:
 
-> >>> Hi,
-> >>>
-> >>> What's your video card, intel or nvidia ?
-> >>>
-> >> Nvidia.
-> >
-> > Hi,
-> >
-> > I found a small bug that could be the cause, please try the latest
-> > code from menu branch. I also upload the binary file to ubuntu forum
-> > in case you don't want to compile it yourself.
-> >
->
-> OK, I tried that. (BTW, my clone of your repo only has the master
-> branch, what could I do about this?)
->
-> Now I'm back with my old menu, no fancy graphics and no terminal.
-> At least the menu is not disturbed any longer.
->
-> greetings,
->
-> Stefan
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+panel
+{
+  panel { id="aa" margin_bottom=0 }
+  panel { id="bb" }
+  panel { id="cc" }
+  panel { id="dd"}
+}
 
+aa's location is fixed, bb, cc and dd's location is calculated by the
+panel, they can overlap with aa.
 
+The sticky panel also doesn't move when view port is scrolled to
+display active item.
 
 -- 
-Cros (pxw)
+Bean
 
---0016363b925e74bfe90475266b03
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-$ git pull origin menu<br><br><div class=3D"gmail_quote">On Mon, Oct 5, 200=
-9 at 7:43 AM, Stefan Bienert <span dir=3D"ltr">&lt;<a href=3D"mailto:biener=
-t@zbh.uni-hamburg.de">bienert@zbh.uni-hamburg.de</a>&gt;</span> wrote:<br><=
-blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 2=
-04, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<div class=3D"im">&gt;&gt;&gt; Hi,<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; What&#39;s your video card, intel or nvidia ?<br>
-&gt;&gt;&gt;<br>
-&gt;&gt; Nvidia.<br>
-&gt;<br>
-&gt; Hi,<br>
-&gt;<br>
-&gt; I found a small bug that could be the cause, please try the latest<br>
-&gt; code from menu branch. I also upload the binary file to ubuntu forum<b=
-r>
-&gt; in case you don&#39;t want to compile it yourself.<br>
-&gt;<br>
-<br>
-</div>OK, I tried that. (BTW, my clone of your repo only has the master<br>
-branch, what could I do about this?)<br>
-<br>
-Now I&#39;m back with my old menu, no fancy graphics and no terminal.<br>
-At least the menu is not disturbed any longer.<br>
-<br>
-greetings,<br>
-<font color=3D"#888888"><br>
-Stefan<br>
-</font><div><div></div><div class=3D"h5"><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<=
-br><br><br>
-
---0016363b925e74bfe90475266b03--
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
