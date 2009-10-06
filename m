@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mv3UP-0004Ic-Io
-	for mharc-grub-devel@gnu.org; Tue, 06 Oct 2009 02:25:37 -0400
+	id 1Mv6gd-000458-IF
+	for mharc-grub-devel@gnu.org; Tue, 06 Oct 2009 05:50:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mv3UN-0004H2-LM
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 02:25:35 -0400
+	id 1Mv6ga-00044H-PY
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 05:50:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mv3UI-0004Cp-O1
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 02:25:34 -0400
-Received: from [199.232.76.173] (port=48434 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mv3UI-0004Cg-EY
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 02:25:30 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:63192)
+	id 1Mv6gZ-00043p-Lq
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 05:50:23 -0400
+Received: from [199.232.76.173] (port=33691 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mv6gZ-00043g-E5
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 05:50:23 -0400
+Received: from fg-out-1718.google.com ([72.14.220.156]:36660)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1Mv3UI-0003ZC-25
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 02:25:30 -0400
-Received: by fxm1 with SMTP id 1so3058882fxm.31
-	for <grub-devel@gnu.org>; Mon, 05 Oct 2009 23:25:29 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1Mv6gY-0001ox-Oe
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 05:50:23 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so1274336fge.12
+	for <grub-devel@gnu.org>; Tue, 06 Oct 2009 02:50:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=pAWE52OQRO5YqSQLApyY+r7yVd92VEdfg9YTOJxX8bU=;
-	b=rseRh5KJBzZ1x2epstTZoEioZHKg5zYnvKMrxfTK8XJgcfJk7A7fWiTqX0W62g3bvC
-	pOUFhamSB+KOv/BKaNrS5/gp2drDuo7RUM7td5BQ365TN3Riu7t7goo5HTdh0Va/wRl1
-	XHVvq/rTEXFehb2eGRZ4N+6uGB0K0aSe15Iig=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=EPEVmYPUoXi73QCKImIpz8syqXdkBSn83aXrJY76oLc=;
+	b=ooH2z9cyKJUOzbTwQJrMLiV0XDs/DNc56dMSbPHyGUmbBEPzmWESWnnIXJDVcpHGxQ
+	OR8uQEdux0TnOJiDDzYneYZN335uK2nifKNqJxJslw6y94i4Gk0rf2qHIl6lc13w9wOs
+	JBrSMA2prXj2KDd/xTMvnbzPfYGyW3sVVwfAw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=cYvXoxUem3IUehMuE5cREhdZw1WB+y3qKv2pffw9ErhthaWEwjVNIZW2kVrPbCN0gf
-	FkxKWwiCG8NYSyxDAXCj07a1VsgG1qunLaHCi18fzXUqNYZAX/icg72gRpBhZ1jPa8r2
-	6xYErUJVZ0Lmn5ZoanlmgutJW/nwlljQ+1S8c=
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=E8OBXDKfnbjbebzEh2P+DIHdBHm9J+WZlsOnBMFBJTFBlPGNt9HSbzzIp4Gt/U69RW
+	xEaG9JhJK6LMHJ7OOVg8TWqDIK3AWgL1xMS/t87lbrNyQ6k9x3XM3f6JVMwJc7gJsUuY
+	7D4zhiOm8Mt9UJwPD2jB8LIfRiDFq4+f8b/yo=
 MIME-Version: 1.0
-Received: by 10.239.179.91 with SMTP id c27mr89672hbg.51.1254810328882; Mon, 
-	05 Oct 2009 23:25:28 -0700 (PDT)
-In-Reply-To: <ca0f59980910052310o5906558dha8252dacc030ebd8@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.187.38 with SMTP id k38mr416148fgf.5.1254822621248; Tue, 06 
+	Oct 2009 02:50:21 -0700 (PDT)
+In-Reply-To: <ca0f59980910052233l5db8f7e6ic0565761d057edd@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910040916x6b7dff4ewb0d7d46a0975a36a@mail.gmail.com>
 	<ca0f59980910041305r5a5a7a37r34d67bdbcff3b1a@mail.gmail.com>
@@ -40,14 +43,16 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910041520p5de4c426k7261e9b91066702d@mail.gmail.com>
 	<ca0f59980910042145p4c491601v6dfc5d4ec182732c@mail.gmail.com>
 	<a5d587fb0910050207k7a2b0529l7ca61b3923179c78@mail.gmail.com>
-	<ca0f59980910050335i1b74a8dcn551073708acb675d@mail.gmail.com>
-	<a5d587fb0910050640p2d925492vc584b5919e20a232@mail.gmail.com>
-	<ca0f59980910052310o5906558dha8252dacc030ebd8@mail.gmail.com>
-Date: Tue, 6 Oct 2009 01:25:28 -0500
-Message-ID: <2e59e6970910052325q6933e99dmaa6053fa0b24d32d@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+	<ca0f59980910050524t7a88ea72off0317c802e88707@mail.gmail.com>
+	<a5d587fb0910050633s291e50bct5bf5a45b1e581a3@mail.gmail.com>
+	<ca0f59980910052233l5db8f7e6ic0565761d057edd@mail.gmail.com>
+Date: Tue, 6 Oct 2009 11:50:21 +0200
+X-Google-Sender-Auth: 1641418c49e59d0c
+Message-ID: <a5d587fb0910060250n3de1b641u92dbafc987fc876e@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -62,53 +67,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Oct 2009 06:25:35 -0000
+X-List-Received-Date: Tue, 06 Oct 2009 09:50:25 -0000
 
+2009/10/6 Bean <bean123ch@gmail.com>:
+> On Mon, Oct 5, 2009 at 9:33 PM, Michal Suchanek <hramrach@centrum.cz> wro=
+te:
+>> 2009/10/5 Bean <bean123ch@gmail.com>:
+>>> On Mon, Oct 5, 2009 at 5:07 PM, Michal Suchanek <hramrach@centrum.cz> w=
+rote:
+>>>> A panel should never be removed from layout management, it then
+>>>> becomes pointless.
+>>>>
+>>>> A top-aligned panel should be done with alignment, and should be only
+>>>> possible in horizontal panels like this:
+>>>>
+>>>> panel{
+>>>> =C2=A0direction =3D left_to_right
+>>>> =C2=A0panel{ id =3D"bb" ;valign =3D center}
+>>>> =C2=A0panel{ id =3D"bb" ; valign =3D top}
+>>>> =C2=A0panel{ id =3D"bb" ; valign =3D bottom}
+>>>> =C2=A0}
+>>>> }
+>>>>
+>>>> In a top to bottom or bottom to top the first panel is aligned to
+>>>> bottom/top side of the panel automatically.
+>>>
+>>> Hi,
+>>>
+>>> Actually, I just through of a possible issue with children assigned
+>>> alignment. For the parent panel, there is a halign property, For
+>>> example, if parent width is 50, each child's width is 10, there are
+>>> three halign values:
+>>>
+>>> halign =3D right
+>>> b1 =C2=A0b2 =C2=A0b3 =C2=A0empty
+>>> 10 =C2=A010 =C2=A010 =C2=A020
+>>>
+>>> halign =3D center
+>>> b1 =C2=A0empty b2 =C2=A0empty =C2=A0b3
+>>> 10 =C2=A0 =C2=A010 =C2=A0 =C2=A010 =C2=A0 =C2=A0 10 =C2=A0 =C2=A0 10
+>>
+>> This can be done with
+>>
+>> =C2=A0b1 =C2=A0 =C2=A0 hspace =C2=A0 b2 =C2=A0 =C2=A0 =C2=A0 hspace =C2=
+=A0 =C2=A0 b3
+>> =C2=A020% =C2=A020% =C2=A0 =C2=A0 =C2=A0 20% =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A020% =C2=A0 20%
+>>
+>> but why would you want such spacing?
+>>
+>> Normally you would want the panels take up most space possibly with
+>> some small spacing or the outer panel shrink around the inner panels.
+>>
+>>>
+>>> halign =3D right
+>>
+>> Perhaps use direction?
+>> Why do you want the empty space there?
+>>
+>> There are infinite possibilities of alignment so we should choose an
+>> alignment method that allows for commonly used alignments and perhaps
+>> some less common but useful, not all alignments that somebody can
+>> possibly think of.
+>>
+>
 > Hi,
 >
-> I think you've overlooked a detail about grub's menu layout. The
-> smallest elements, text and image, both have fixed size, The largest
-> element, the screen, also have fixed size, therefore, we need to
-> adjust the middle layers to fit both ends, it's not as simple as it
-> seems.
->
-> There are two method to calculate the size of window. It can be
-> calculate using children widget, with auto layout, or parent widget,
-> with x,y,width,height coordinate, as the smallest and largest element
-> are fixed, we need to switch from children determined size to parent
-> determined size at some point during the walk of ui tree.
->
-> For operation system, the switch is at the window boundary. Consider
-> web browser. Inside the browser, elements are placed with layout
-> manager, no coordinate is needed, but the browser itself is placed on
-> the screen using x,y,width,height coordinate by the OS. For some OS
-> like chrome, it seems to incorporate the concept of using the whole
-> screen as browser. The menu system support both method, it's just a
-> matter of how you define the border, that's, when to switch from
-> x,y,width,height positioning to layout manager positioning.
->
-> Therefore, it needs to have two set of margin properties:
->
-> inner_*, outer_* : calculate from children to parent
+> Consider the outer box as screen, whose size is fixed. If we want the
+> panels to span the whole screen instead of cluster at the left side,
+> then halign is quite useful, you can check out the demo to see how the
+> windows are placed.
 
-I think that "margin" and "padding" are the standard names for this
-spacing measurements (distance from content to border) and (distance
-from border to bounding box), respectively.  Also in some systems
-padding of adjacent elements can overlap.
+You wrap them in a panel and center that. If there is any content that
+would use the space it uses it. If not they stay in the center.
 
-> attach_* : calculate from parent to children
+If you really insist on spreading several panels over the screen I
+suggest panel properties that solve this problem: homogenous and
+stretch.
+
+homogenous allocates equal space to each child regardless of its size.
+Child alignment strategy can then be used to determine where to put
+the child in the allocated space in case it is larger/smaller than
+required.
+
+stretch inserts equal spacing between its children. This could be
+possibly a special spacing value. Given that we have unidirectional
+panels now perhaps we should reduce vspace/hspace to a single
+property.
+
 >
-> --
-> Bean
+>>> empty b1 =C2=A0b2 =C2=A0b3
+>>> 20 =C2=A0 =C2=A0 =C2=A010 =C2=A010 =C2=A0 10
+>>>
+>>> halign is obviously not belonged to children, so you might write it as:
+>>>
+>>> panel{
+>>> =C2=A0direction =3D left_to_right
+>>> =C2=A0halign =3D center
+>>> =C2=A0panel{ id =3D"bb" ;valign =3D center}
+>>> =C2=A0panel{ id =3D"bb" ; valign =3D top}
+>>> =C2=A0panel{ id =3D"bb" ; valign =3D bottom}
+>>> =C2=A0}
+>>> }
+>>>
+>>> But then there is problem, as panel can be children as well, for exampl=
+e:
+>>>
+>>> panel {
+>>> =C2=A0id =3D "top"
+>>> =C2=A0direction =3D top_to_bottom
+>>>
+>>> panel{
+>>> =C2=A0id =3D "aa"
+>>> =C2=A0direction =3D left_to_right
+>>> =C2=A0halign =3D center
+>>> =C2=A0panel{ id =3D"bb" ;valign =3D center}
+>>> =C2=A0panel{ id =3D"bb" ; valign =3D top}
+>>> =C2=A0panel{ id =3D"bb" ; valign =3D bottom}
+>>> =C2=A0}
+>>> }
+>>> }
+>>>
+>>> In this case, should halign of aa be used to control its own alignment
+>>> from top, or that of its children ?
+>>
+>> It should be used to align itself, obviously as you want to control
+>> the alignment of each child separately and if halign =3D center was
+>> applied to all this would not be possible.
 >
-> gitgrub home: http://github.com/grub/grub/
-> my fork page: http://github.com/bean123/grub/
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Right, perhaps it's more natural that the valign/halign are used for
+> the widget itself, but I still think it's useful to control parent's
+> alignment strategy, perhaps with a new property.
+
+We already have properties for controlling this strategy:
+ - direction
+ - hspace/vspace (spacing)
+ - inner_space (padding)
+ - outer_space on the children (margin)
+
+Thanks
+
+Michal
 
 
