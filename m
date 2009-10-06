@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MvIL9-0008Fi-Ki
-	for mharc-grub-devel@gnu.org; Tue, 06 Oct 2009 18:17:03 -0400
+	id 1MvIzv-0003Cn-1i
+	for mharc-grub-devel@gnu.org; Tue, 06 Oct 2009 18:59:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MvIL7-0008FK-Az
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:17:01 -0400
+	id 1MvIzr-0003C4-Ue
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:59:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MvIL5-0008Ex-TW
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:17:01 -0400
-Received: from [199.232.76.173] (port=60685 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MvIL5-0008Eu-OB
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:16:59 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:8726)
+	id 1MvIzq-0003BB-Q3
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:59:07 -0400
+Received: from [199.232.76.173] (port=47053 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MvIzq-0003Ax-2K
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:59:06 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:7662)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MvIL5-0000o0-AU
-	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:16:59 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so1508147fge.12
-	for <grub-devel@gnu.org>; Tue, 06 Oct 2009 15:16:57 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MvIzp-0002mG-Ca
+	for grub-devel@gnu.org; Tue, 06 Oct 2009 18:59:05 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so1518654fge.12
+	for <grub-devel@gnu.org>; Tue, 06 Oct 2009 15:59:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=sxqhcThg307sI1cWygdOCjML4ervTq+GLguV8i8O62g=;
-	b=Jwu5RACcOIYCNKTuTcPDDszxoPvq0Zt3yU+prnmZbEZXWDRmOaDYyrtg8WOqMJZnN4
-	CW1Wj2SXcdSuWcIp69iL4AhRcafWBsveiA2jURG3601fGfWBlOCqXnGPHICYwqluHfNG
-	OHgsHOQglYdjOQ8bdH5TPK9Zp91eUgetlw7Rs=
+	:content-type; bh=QBEm+cuCHJrfNelyD3aM+wZZJ3NToRyeZDV5etQeWFc=;
+	b=ExEcDY29wY1Vh88xE9EpjmH08hpM9gVnK9Cuca7wYF+baJjXpPhGqbAtX4B38YC7Wz
+	cW0wxDY3Zw9p3sfbHQUAJm7vF72RrtnXKp82X+ukQodr0bYycdhDGNW37HfAfAHSZbki
+	fWI6sr908yfwz3e5FJs2OR8Ds1Y/FP4H8B4kU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=EJSMbmWg3DVJhon/cN2TtL+/GLHQkRXohxWTW7YhLVbsBcyKGl7JIyUxpLSowaIiEp
-	FRUjiDdFD3IbccERYiVjCpo+YgJ+W9oiGCAulFHg1vU+2m3GgRRO+q/7xyRCNn2DW39s
-	B9C3z4fDqdDUKAow6oLXtnVt+g24Xl+aMxe5I=
+	b=Dqb/RZ2/9JfsCbtfvximLHjiKTbT0gNAlsk0/nXd7n8bBk5xPG0UMGxdmGOqmWcRs5
+	tbTue8lUU3sMHZ96KVJ8sL5btx/MxyGCoSvM9y/a1vRd8olzMM8qGTCJCo1NOK8x4G8J
+	39HOGBSHUbtuBDxLUkdPYWZ4GP2pjFU47lZ74=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.13.7 with SMTP id 7mr1015630fgm.64.1254867417832; Tue, 06 
-	Oct 2009 15:16:57 -0700 (PDT)
+Received: by 10.86.242.15 with SMTP id p15mr1053220fgh.14.1254869944234; Tue, 
+	06 Oct 2009 15:59:04 -0700 (PDT)
 In-Reply-To: <ca0f59980910060935y29d585bexbb8658c3dede66f5@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910050524t7a88ea72off0317c802e88707@mail.gmail.com>
@@ -44,12 +44,12 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910060614p51e4b9a8x6b58e22c4284cbb9@mail.gmail.com>
 	<a5d587fb0910060818i42757528w73f47d3f8bacce20@mail.gmail.com>
 	<ca0f59980910060935y29d585bexbb8658c3dede66f5@mail.gmail.com>
-Date: Wed, 7 Oct 2009 00:16:57 +0200
-X-Google-Sender-Auth: f4afbfc64fae3407
-Message-ID: <a5d587fb0910061516p26f52c36s422622430b23080f@mail.gmail.com>
+Date: Wed, 7 Oct 2009 00:59:04 +0200
+X-Google-Sender-Auth: f16239ed2d58072b
+Message-ID: <a5d587fb0910061559t59ea176dtc664791862a55400@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00c09ffb4c5fae1d0304754b963f
+Content-Type: multipart/mixed; boundary=001485e8e58743f53e04754c2d44
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -64,9 +64,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Oct 2009 22:17:01 -0000
+X-List-Received-Date: Tue, 06 Oct 2009 22:59:08 -0000
 
---00c09ffb4c5fae1d0304754b963f
+--001485e8e58743f53e04754c2d44
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -101,7 +101,7 @@ Thanks
 
 Michal
 
---00c09ffb4c5fae1d0304754b963f
+--001485e8e58743f53e04754c2d44
 Content-Type: text/plain; charset=US-ASCII; name="term.0.txt"
 Content-Disposition: attachment; filename="term.0.txt"
 Content-Transfer-Encoding: base64
@@ -139,7 +139,7 @@ DQogICAgICBwYWRkaW5nX2JvdHRvbSA9IDgvMA0KICAgICAgcGFkZGluZ19sZWZ0ID0gOC8xDQog
 ICAgICBwYWRkaW5nX3JpZ2h0ID0gOC8xDQogICAgICB3aWR0aCA9IDEwMCUNCiAgICAgIGhlaWdo
 dCA9IDEwMCUNCiAgICAgIGZvbnQgPSAiVGltZXMgUmVndWxhciAxOCINCiAgICAgIGNvbG9yID0g
 ImN5YW4vYmx1ZTpsaWdodC1ncmF5L2JsdWUiDQogICAgfQ0KICB9DQp9DQo=
---00c09ffb4c5fae1d0304754b963f
+--001485e8e58743f53e04754c2d44
 Content-Type: text/plain; charset=US-ASCII; name="term.txt"
 Content-Disposition: attachment; filename="term.txt"
 Content-Transfer-Encoding: base64
@@ -182,6 +182,6 @@ IHBhZGRpbmdfYm90dG9tID0gOC8wDQogICAgICBwYWRkaW5nX2xlZnQgPSA4LzENCiAgICAgIHBh
 ZGRpbmdfcmlnaHQgPSA4LzENCiAgICAgIHdpZHRoID0gMTAwJQ0KICAgICAgaGVpZ2h0ID0gMTAw
 JQ0KICAgICAgZm9udCA9ICJUaW1lcyBSZWd1bGFyIDE4Ig0KICAgICAgY29sb3IgPSAiY3lhbi9i
 bHVlOmxpZ2h0LWdyYXkvYmx1ZSINCiAgICB9DQogIH0NCn0NCg==
---00c09ffb4c5fae1d0304754b963f--
+--001485e8e58743f53e04754c2d44--
 
 
