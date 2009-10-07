@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MvU9s-0008QC-8r
-	for mharc-grub-devel@gnu.org; Wed, 07 Oct 2009 06:54:12 -0400
+	id 1MvUCk-0000mS-Az
+	for mharc-grub-devel@gnu.org; Wed, 07 Oct 2009 06:57:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MvU9p-0008Px-SH
-	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:54:09 -0400
+	id 1MvUCi-0000mL-Uu
+	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:57:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MvU9l-0008P1-BT
-	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:54:09 -0400
-Received: from [199.232.76.173] (port=40847 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MvU9l-0008Or-6l
-	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:54:05 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:33384)
+	id 1MvUCe-0000lt-Ev
+	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:57:08 -0400
+Received: from [199.232.76.173] (port=39574 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MvUCe-0000lq-5l
+	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:57:04 -0400
+Received: from mail-px0-f202.google.com ([209.85.216.202]:64242)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MvU9k-0004LM-SG
-	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:54:05 -0400
-Received: by pxi40 with SMTP id 40so5062844pxi.24
-	for <grub-devel@gnu.org>; Wed, 07 Oct 2009 03:54:04 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MvUCd-0004nq-MB
+	for grub-devel@gnu.org; Wed, 07 Oct 2009 06:57:03 -0400
+Received: by pxi40 with SMTP id 40so5064547pxi.24
+	for <grub-devel@gnu.org>; Wed, 07 Oct 2009 03:57:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type;
-	bh=Dax4VMEQaxHQQIevEBk1vFsgEunJMVNlFPuHQaSDYyY=;
-	b=LXWfEbL/IB+axZiNe6SDx38rlMGdMhK39tdDLZ0n+kWRbvlamVBYA588kwJE9UveRn
-	83lGxxJkYouWWyLQPIhsTdF/OPLqau/E+ecaslxWiK9l7KheLE1qZ9Cz/bSw/cAwAadM
-	yf4pPYU1FvE9l+RT1Hlfa5ao9Q/ADFJbIGU8k=
+	bh=9+mEGt7/GrqZiutPgQZ73Gn5RgbI8HYx1jpLLaNkPNE=;
+	b=FgBXB1Ubp+Th4Lfzmxw+pP1kVcXRa1pIElR4ubIfK+0GDuLsVYTaeFJ+sD3k97tUTz
+	lFjx6kUSTrXBpyJ19Syz8dLhbPQtrjGaA4+685RyZSEeNubDqNe8t/2lyqk10BPsruwt
+	v2A9eTuXC33w0wxJ+Ku0UiaHz3Ztpvdb53zWM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=XZPQWrszdKevp9kaE6JglxJyoTWyO5Zx8LScWge0Z0HALMKb24pFqsFLbg47uz1LRD
-	HUw/f+PEFux33AbP/D2+M60w+GejGMAuVLPivxXPyT6kjsWMldGb+RTHk+d1kRMXAA7M
-	NUDZwRKwKMBOn9gbVxtlE4oLoTlzhNAKTvFm4=
+	b=RT6NrZRxA9ypnNoO23bg9d375lrblpt/6onad+Cw08U0wmBtvVV552qGnbUqh+fEXI
+	/qpkgOBLkJYiEcd5dZ2vdUJYw3Xbl9AkxjbwldM3y4jRQFs+LucQT/lo8XNjTE5X0oLb
+	y4iPlJzFhXZH7qNtM97cVzw3IWhg+puKxhd98=
 MIME-Version: 1.0
-Received: by 10.140.225.3 with SMTP id x3mr404262rvg.135.1254912844114; Wed, 
-	07 Oct 2009 03:54:04 -0700 (PDT)
+Received: by 10.140.126.17 with SMTP id y17mr396748rvc.2.1254913022490; Wed, 
+	07 Oct 2009 03:57:02 -0700 (PDT)
 In-Reply-To: <a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910060250n3de1b641u92dbafc987fc876e@mail.gmail.com>
@@ -43,8 +43,8 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910061516p26f52c36s422622430b23080f@mail.gmail.com>
 	<ca0f59980910062305o172369f6y62850882d28d2d85@mail.gmail.com>
 	<a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
-Date: Wed, 7 Oct 2009 18:54:04 +0800
-Message-ID: <ca0f59980910070354p50c2b403yfde204f6f0909ef7@mail.gmail.com>
+Date: Wed, 7 Oct 2009 18:57:02 +0800
+Message-ID: <ca0f59980910070357w3fe3814ek2713d153e26d996d@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -62,62 +62,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Oct 2009 10:54:10 -0000
+X-List-Received-Date: Wed, 07 Oct 2009 10:57:09 -0000
+
+On Wed, Oct 7, 2009 at 4:54 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> This might make switching the direction of a panel more difficult but
+> there may be other issues. Either way the method with margin does not
+> work either.
 
 Hi,
 
-Update:
-
-Support align in both direction, for example, this works now:
-
-screen {
-  direction = left_to_right
-  position = center
-
-  panel { valign = extend halign = extend }
-  panel { valign = extend halign = extend }
-  }
-}
-
-The distributed of extra space is based on direction and position:
-direction = left_to_right
-position = near
-space is added to the rightmost widget
-
-direction = left_to_right
-position = center
-space is distributed evenly
-
-direction = left_to_right
-position = far
-space is added to the leftmost widget
-
-Remove hspace and vspace, as they're duplicated with margin
-properties, add space property which is the reserved space between two
-widgets.
-
-Image now support the following modes:
-
-top_left = "/menu/menu_tl.png,,black/cyan,#0x250F:/menu/select_tl.png,,black/green,#0x2554"
-Load bitmap in graphic mode, use box char in text mode,
-
-top_left = ",,black/cyan,#0x250F:,,black/green,#0x2554"
-Use box char in both graphic and text mode
-
-top_left = "/menu/menu_tl.png:/menu/select_tl.png"
-Load bitmap in graphic mode, empty in text mode
-
-top_left = "none,,black/cyan,#0x250F:none,,black/green,#0x2554"
-Use box char in text mode, empty in graphic mode
-
-Text widget support new property gfx_text, which can be used to
-displayed different text in graphic and text mode:
-
-text { text = "text mode" gfx_text="gfx mode" }
-
-Fix a few issue in edit/term widget, now it support the
-pageup/pagedown key, and backspace at the beginning of line would
-merge the current line with previous one.
+The latest version should work now, although there is a small issue,
+the margin_*, padding_* property only works for panel widget for now,
+so you should replace padding_* of the term with margin_* of parent
+panel.
 
 -- 
 Bean
