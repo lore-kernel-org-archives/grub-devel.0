@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mvt0m-00046G-0D
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:28 -0400
+	id 1Mw0cu-0007lU-Nu
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 17:34:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mvt0j-000460-Gr
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:25 -0400
+	id 1Mw0cs-0007ju-Gm
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 17:34:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mvt0e-00045K-Qe
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:24 -0400
-Received: from [199.232.76.173] (port=35746 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mvt0d-00044b-OE
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:20 -0400
-Received: from mail-pz0-f181.google.com ([209.85.222.181]:42189)
+	id 1Mw0cp-0007gN-RO
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 17:34:17 -0400
+Received: from [199.232.76.173] (port=59465 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw0cp-0007g1-MT
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 17:34:15 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:52191)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Mvt0c-0003ik-Oe
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:19 -0400
-Received: by pzk11 with SMTP id 11so4205965pzk.14
-	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 06:26:17 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1Mw0cp-0002kI-91
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 17:34:15 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so123631fga.12
+	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 14:34:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=h7+t1dUdErpKmiaVNwG082ZRebjAKkTTmiGIoKEQ4TE=;
-	b=q0bwb9HGbBP4QshQEUdUkh2M2LSv74reqB8rp7+lI3stIQBz74hr9SkRwK0b1nY5Q+
-	Vu7GyUTU26kSeX86+R5pvj6VcrHnE2mXqVJiLhs154Phnvv7qqFJ2fOGAaatOmxhDObV
-	GUxdtr5FDtGFg9mie1J9A9FRUGfQglxYh7ct8=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=1QtM+WHPsf+G3g6hGbNHeM4PImIYS0eCHKqYlYgl9so=;
+	b=X22AhM0jhMmK9dtDF5vtTyLPWg/UnvlgZGyBayzwyraQ/OHxf8Qy8PnqYgRsPYP1CL
+	vJFEdGSRENmxRsHJ4vu8HSknb1Rt9taKhWx53F2IGWSFUAFxeHInimBSrOnAiT0mdsH0
+	FQOaA8X3uNM6LskzweL8HaZ/885bpCJ7hEqfs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=nVLwhkHZADgvnqd2xaFrNWjCuxJOK3PBtXI72KH5Z+lBG0t/s+KdNYa6llZReM9zeI
-	aV/7B67Z6cJDfc5jTC3FLG9XOiGXjaaihqaJ7gQFbDKHaQWjAW6ywXcKJFw/Sb0rvCWJ
-	/bk/EUoURI+zluALB1CwnQ7mYri5tIrjBMfiA=
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=nxcpsVjWIXCXqJ6JqOst51tTWdnVwUiKaPeUTiMBAKCsMCKMwJHnhQMrFqyIQkG7cn
+	U7UoIdKf5duOyD2M7akkUp6ND2yEQm6AI9fT5DxnokBfPT7T6+W0fde6j82U4vtt3f7a
+	Qci3HeSqCxI5W/ubNoBH1Pspav7RGc9Q/ypcE=
 MIME-Version: 1.0
-Received: by 10.141.29.16 with SMTP id g16mr148964rvj.81.1255008377664; Thu, 
-	08 Oct 2009 06:26:17 -0700 (PDT)
-In-Reply-To: <a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.86.211.38 with SMTP id j38mr1643572fgg.26.1255037653086; Thu, 
+	08 Oct 2009 14:34:13 -0700 (PDT)
+In-Reply-To: <ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910061516p26f52c36s422622430b23080f@mail.gmail.com>
 	<ca0f59980910062305o172369f6y62850882d28d2d85@mail.gmail.com>
 	<a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
 	<ca0f59980910070357w3fe3814ek2713d153e26d996d@mail.gmail.com>
@@ -43,11 +45,14 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910072120x58315276x92e2598ec75dc7a3@mail.gmail.com>
 	<ca0f59980910072221r73db3b7dq5a91c08a0e1b7fe0@mail.gmail.com>
 	<a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
-Date: Thu, 8 Oct 2009 21:26:17 +0800
-Message-ID: <ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	<ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
+Date: Thu, 8 Oct 2009 23:34:13 +0200
+X-Google-Sender-Auth: 6a0c621271e29b44
+Message-ID: <a5d587fb0910081434s17144c62p258e1aa5cb1b06ee@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -62,45 +67,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Oct 2009 13:26:26 -0000
+X-List-Received-Date: Thu, 08 Oct 2009 21:34:19 -0000
 
-On Thu, Oct 8, 2009 at 7:26 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
-> I am not sure this is the right approach.
+2009/10/8 Bean <bean123ch@gmail.com>:
+> On Thu, Oct 8, 2009 at 7:26 PM, Michal Suchanek <hramrach@centrum.cz> wro=
+te:
+>> I am not sure this is the right approach.
+>>
+>> Style writers should be free to style any widget without special
+>> support in the widget.
 >
-> Style writers should be free to style any widget without special
-> support in the widget.
-
-Hi,
-
-The style property is parsed by the menu system, no special handling
-for individual widgets.
-
+> Hi,
 >
-> If there is special styling property it should not refer to a
-> particular visual representation. They should specify the purpose of
-> the widget and the style should decide how widgets of that type are
-> visually realized.
+> The style property is parsed by the menu system, no special handling
+> for individual widgets.
+>
+>>
+>> If there is special styling property it should not refer to a
+>> particular visual representation. They should specify the purpose of
+>> the widget and the style should decide how widgets of that type are
+>> visually realized.
+>
+> In order to support this, I can just add recursive handling to the
+> style section, something like this:
+>
+> screen { panel { style=3Ddialog }}
+>
+> style
+> {
+> =C2=A0frame {
+> =C2=A0}
+> =C2=A0padding {
+> =C2=A0}
+> =C2=A0dialog {
+> =C2=A0 =C2=A0style=3Dframe,padding
+> =C2=A0}
+> }
+>
 
-In order to support this, I can just add recursive handling to the
-style section, something like this:
+This is backwards. At first you want some separation of model and view
+and now you want to apply style only to elements that are explicitly
+styled.
 
-screen { panel { style=dialog }}
+Every element should have its default style which can be further
+modified by changing its properties through styling.
 
-style
-{
-  frame {
-  }
-  padding {
-  }
-  dialog {
-    style=frame,padding
-  }
-}
+There should be no need for the element to have any additional
+property for it to be affected by styles.
+There should be a way to assign additional identification to elements
+so that they can be affected by more specific style.
 
--- 
-Bean
+In X *foreground: yellow and *background: MidnightBlue changes the
+color on each and every element for which there is no more specific
+color declaration. Similarly in CSS * { color: black ; background:
+white ;} changes the properties of all elements.
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+The class is used only to target some elements more specifically.
+For example, in gfxterm it would be probably useful to add specific
+class (or similar property) to menu items that correspond  to linux
+kernels so that they can be styled differently from the other menu
+items.
+
+The problem with splitting text and image into separate widgets is
+that the image cannot be attached as icon property in  this case but I
+guess bitmap borders will work equally well.
+
+Thanks
+
+Michal
 
 
