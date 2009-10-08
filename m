@@ -1,60 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mw27y-0003pE-3O
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:30 -0400
+	id 1Mw2ET-0003mo-Dj
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 19:17:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mw27u-0003m4-EE
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:26 -0400
+	id 1Mw2ER-0003mS-Vy
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:17:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mw27o-0003eX-Ei
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:24 -0400
-Received: from [199.232.76.173] (port=54231 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw27n-0003e3-Sm
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:19 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:52540)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1Mw27n-0000KM-46
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:19 -0400
-Received: from mail-ew0-f228.google.com ([209.85.219.228])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mw27m-0002Ei-G4
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:10:18 -0400
-Received: by ewy28 with SMTP id 28so12174258ewy.42
-	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 16:10:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=zjGhu9ElpLwO9vRaPOBt8z7cjr1loOTH+wm2aMGupaw=;
-	b=GZ234hPK/Zmn8fB8xjwRUEszt42toV/45IbPcadrVdpuRNFMX+52kGW2eWE7Mlw85D
-	8rTts/3u2MbI+oOExDWkEuudxgJAMAkP/S1apsP4lypfK/0WUpH0Mj/WKBMqKUcH++Xz
-	8roiFisbARHvZo2AGXEuw3DDzIssAnaRQUeyw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=C0PO5mMbrR9JX3eChTLbGbrkbtWOzduxCMf/RBWaf/1RpA/AQ4nmcBB63ui1Q/yMur
-	xD20NIMSYIpNgldCT9Reir5H5RYkN8GzOfwMKUjlugMXXSMp4Ld5TlGKmQVew5c8amEd
-	FRHUkpLYltmF1f8GY4P+GWFKxAnFEZWmKhF/8=
-Received: by 10.211.172.11 with SMTP id z11mr8901759ebo.93.1255043416690;
-	Thu, 08 Oct 2009 16:10:16 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs25.swisscom-mobile.ch [193.247.250.25])
-	by mx.google.com with ESMTPS id 23sm581846eya.46.2009.10.08.16.10.14
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 08 Oct 2009 16:10:14 -0700 (PDT)
-Message-ID: <4ACE7154.9020405@gmail.com>
-Date: Fri, 09 Oct 2009 01:10:12 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	id 1Mw2EM-0003kb-Ka
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:17:10 -0400
+Received: from [199.232.76.173] (port=35039 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw2EM-0003kR-Dl
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:17:06 -0400
+Received: from web37103.mail.mud.yahoo.com ([209.191.85.105]:31225)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <love4boobies@yahoo.com>) id 1Mw2EM-0001J0-22
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 19:17:06 -0400
+Received: (qmail 92568 invoked by uid 60001); 8 Oct 2009 23:17:05 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1255043825; bh=AUTkPdund6Q5sDlgvujFb54E0utiKfTrpixRNoqu2aA=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=3l3uAqx4I2JkUgDRQN7Xn2iai9dmTALjmx7Sbojdbp7LjSpIrA6wnEW02cMefl09xK3IbDM2K0lDtjWRGoJ8Z52ZtaxJOQG8DaZdN9JwPeME3zFZBmrhfymycGCE138MHVXX/WwXFivg+OlFNj2mPZSAL30pMBwGlsYJbmRPEa0=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=GwPk9IifD3CfQxBlJrmtCJv3l/35K418CjKG/HztKlD4WQG3uRwwCXQFG3b6STBriEE1BvMXTKgF5MUMVxNfKG8wXL0GARLZpEs1RsrWheIWx93tAjSgN7jo89zm0/gqIb6/aGUlb8wC6u1eMRH9Pogpq3mmqGC7TE3e0HxffPI=;
+Message-ID: <219513.91960.qm@web37103.mail.mud.yahoo.com>
+X-YMail-OSG: RXzCjZMVM1kuNv44WH_Sj2.v3VSf5sNVjK0R97kbnkYSLFIVhhn.gdPwDyMOd0XWYmUGkmN0Y.sTlSs6hEjTAM4OpdfBbhq6y2cQsSFwxj1R1X4MBmg7gIld4hcP612OKiner.IWDtZ72iFlNJu11oPqcs.ce.PngOFY46756HoYcd8WE.1jKbubCa6NTF9u_jrlgVFgcHR3XU9vzKWDbw9bfZ6MXklsGwiHG4o8WOcMvbSFgD_OURg4TWlhzItQwKQWsIXHznP1.JSsgTbOrXSaLCfloZB7xmGzTXUV5QSi3Hid9e.36MW6b4t1AdjX8qd0BQ--
+Received: from [89.120.221.106] by web37103.mail.mud.yahoo.com via HTTP;
+	Thu, 08 Oct 2009 23:17:04 GMT
+X-Mailer: YahooMailRC/182.10 YahooMailWebService/0.7.347.2
+Date: Thu, 8 Oct 2009 23:17:04 +0000 (GMT)
+From: Bogdan <love4boobies@yahoo.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20091007211334.GA31055@thorin>
-In-Reply-To: <20091007211334.GA31055@thorin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Fail gracefuly when attempting to load 64-bit kFreeBSD
- on	IA32 CPU
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Fw: 16-bit bootloader support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,25 +46,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Oct 2009 23:10:27 -0000
+X-List-Received-Date: Thu, 08 Oct 2009 23:17:12 -0000
 
->Index: include/grub/i386/cpuid.h
->===================================================================
->--- include/grub/i386/cpuid.h	(revision 0)
->+++ include/grub/i386/cpuid.h	(revision 0)
+I'm sorry for the top-down mail but Yahoo! Mail is gay. No, I don't mean virtual 8086 mode, I mean the 16-bit protected mode - which is 16-bit and not 32-bit. Protected mode was introduced on the Intel 80286 which was still a 16-bit CPU. Protected mode was later extended for 32-bit allowing of course for backward compatibility. Windows 3.1 is a good example of an OS capable of handling 16-bit pmode.
 
-This file doesn't follow convention of having an ifdef around the file
+It's not legacy code I'm talking about.
 
->+extern unsigned char grub_cpuid_has_longmode;
-I don't like it being declared as a variable: user may inadvertently assign a value to it. I would be more confortable with a function
-
-Other than that patch looks good
+Cheers,
+Bogdan
 
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Bogdan wrote:
+> Most probably the developers of GRUB will say that this is useless but
+> did anyone think of adding 16-bit protected mode support to the
+> Multiboot specification and to GRUB?
+Which mode do you mean?
+protected mode=32-bit mode
+You may mean vm8086 mode but it's meant only for compatibility purposes.
+As such it's an OS responsibility to set it up when executing legacy code
+>
+> Cheers,
+> Bogdan
+>
 
+
+      
 
 
