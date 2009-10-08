@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mvsj5-0000qI-Gg
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 09:08:11 -0400
+	id 1Mvt0m-00046G-0D
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mvsj3-0000pY-Sr
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:08:09 -0400
+	id 1Mvt0j-000460-Gr
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mvsiz-0000m7-5l
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:08:09 -0400
-Received: from [199.232.76.173] (port=54767 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mvsiz-0000ls-2B
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:08:05 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:63603)
+	id 1Mvt0e-00045K-Qe
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:24 -0400
+Received: from [199.232.76.173] (port=35746 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mvt0d-00044b-OE
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:20 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:42189)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Mvsiw-0000X9-2d
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:08:04 -0400
-Received: by pxi40 with SMTP id 40so6247229pxi.24
-	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 06:07:59 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Mvt0c-0003ik-Oe
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 09:26:19 -0400
+Received: by pzk11 with SMTP id 11so4205965pzk.14
+	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 06:26:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=QJX7MTgxuaNgqaz6fEaOC7VH8NdtcCYZ8wKEm954SP0=;
-	b=rxXJyNSAh3Tn0K1ZUuFRmD/sxpP3jKSFibqNlxvApwlC9WjLDWZA8eF10lZZSsvkFr
-	R2f80AXYrEcf1Moa2cIWsaxaMcyefMe4FVArP5seicuA0+tnKrDsKb0LgSk71Ih57v0k
-	/wn+1eep5xtH1QYxqI9LPpiaNlwBHYM/IJSWs=
+	:date:message-id:subject:from:to:content-type;
+	bh=h7+t1dUdErpKmiaVNwG082ZRebjAKkTTmiGIoKEQ4TE=;
+	b=q0bwb9HGbBP4QshQEUdUkh2M2LSv74reqB8rp7+lI3stIQBz74hr9SkRwK0b1nY5Q+
+	Vu7GyUTU26kSeX86+R5pvj6VcrHnE2mXqVJiLhs154Phnvv7qqFJ2fOGAaatOmxhDObV
+	GUxdtr5FDtGFg9mie1J9A9FRUGfQglxYh7ct8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=X1Fj+n1n4NjvBiqo+Sxickf0zJbMofCaXUZKNiy5imkprCc8F+gLP/sOxVZtBQ9owX
-	aT/7mh9ScS+HeSX+1PsW5NwCdvRaUneuw5crFRCjAARw0lWpuSlG5HbutXZXmuAXGU6h
-	aB5yfLwckCt9rnr/IpxAWIyfPmjbvZQ0jP0o8=
+	:content-type;
+	b=nVLwhkHZADgvnqd2xaFrNWjCuxJOK3PBtXI72KH5Z+lBG0t/s+KdNYa6llZReM9zeI
+	aV/7B67Z6cJDfc5jTC3FLG9XOiGXjaaihqaJ7gQFbDKHaQWjAW6ywXcKJFw/Sb0rvCWJ
+	/bk/EUoURI+zluALB1CwnQ7mYri5tIrjBMfiA=
 MIME-Version: 1.0
-Received: by 10.141.34.20 with SMTP id m20mr141624rvj.120.1255007279761; Thu, 
-	08 Oct 2009 06:07:59 -0700 (PDT)
-In-Reply-To: <a5d587fb0910080418o7cc0ed9yac8aa4dd5bb582e9@mail.gmail.com>
+Received: by 10.141.29.16 with SMTP id g16mr148964rvj.81.1255008377664; Thu, 
+	08 Oct 2009 06:26:17 -0700 (PDT)
+In-Reply-To: <a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980910060935y29d585bexbb8658c3dede66f5@mail.gmail.com>
 	<a5d587fb0910061516p26f52c36s422622430b23080f@mail.gmail.com>
 	<ca0f59980910062305o172369f6y62850882d28d2d85@mail.gmail.com>
 	<a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
@@ -43,13 +41,13 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910070605n2257a457xb5babfafde8c6a6c@mail.gmail.com>
 	<a5d587fb0910071413j36500d19h2e222f25d7edd92c@mail.gmail.com>
 	<ca0f59980910072120x58315276x92e2598ec75dc7a3@mail.gmail.com>
-	<a5d587fb0910080418o7cc0ed9yac8aa4dd5bb582e9@mail.gmail.com>
-Date: Thu, 8 Oct 2009 21:07:59 +0800
-Message-ID: <ca0f59980910080607x4c108506sa72cd34e97d998c6@mail.gmail.com>
+	<ca0f59980910072221r73db3b7dq5a91c08a0e1b7fe0@mail.gmail.com>
+	<a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
+Date: Thu, 8 Oct 2009 21:26:17 +0800
+Message-ID: <ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -64,56 +62,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Oct 2009 13:08:10 -0000
+X-List-Received-Date: Thu, 08 Oct 2009 13:26:26 -0000
 
-On Thu, Oct 8, 2009 at 7:18 PM, Michal Suchanek <hramrach@centrum.cz> wrote=
-:
->> 2, You should use far position as you want to extend the widget at the
->> far side (top).
+On Thu, Oct 8, 2009 at 7:26 PM, Michal Suchanek <hramrach@centrum.cz> wrote:
+> I am not sure this is the right approach.
 >
-> This dependency is a problem. The rules for creating a working layout
-> are then complicated and hard to understand.
->
-> Also I have no idea why I should set position on the screen, it is
-> never positioned.
+> Style writers should be free to style any widget without special
+> support in the widget.
 
 Hi,
 
-For example, if parent width=3D10, two children, width=3D4, then the
-extend property decide how to assign the extra 2 space:
-
-extend=3Dfirst, space is added to first widget, which is 6,4
-extend=3Dall, space is distributed to alls widget, which is 5,5
-extend=3Dlast, space is added to last widget, which is 4,6
-
-This is different than the halign property of children, which indicate
-how it uses the extra space, for example, when extend=3Dfirst, the first
-widget gets two extra space, halign can be:
-
-left: starts at 0, width=3D4
-center: starts at 1, width=3D4
-right: starts at 2, width=3D4
-extend: starts at 0, width=3D6
+The style property is parsed by the menu system, no special handling
+for individual widgets.
 
 >
->>
->> 3, border_width only draws left/right border, to draw top/bottom
->> border, you need to add border_height as well.
->
-> That's quite surprising. In other layout systems I have seen so far there=
- is
-> =A0- border width (of all borders)
-> =A0- border top/left/bottom/right width (for particular borders,
-> sometimes not available)
->
-> It would be useful to have aliases for margin and padding so that
-> vertical./horizontal/all can be set in one assignment.
+> If there is special styling property it should not refer to a
+> particular visual representation. They should specify the purpose of
+> the widget and the style should decide how widgets of that type are
+> visually realized.
 
-Right, I can use border_top/border_left/border_right/border_bottom to
-control four different borders, if users want to set all of them at
-the same time, he can use border_size.
+In order to support this, I can just add recursive handling to the
+style section, something like this:
 
---=20
+screen { panel { style=dialog }}
+
+style
+{
+  frame {
+  }
+  padding {
+  }
+  dialog {
+    style=frame,padding
+  }
+}
+
+-- 
 Bean
 
 gitgrub home: http://github.com/grub/grub/
