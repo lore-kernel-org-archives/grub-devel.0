@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwKXN-0006HD-A1
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 14:49:57 -0400
+	id 1MwLz7-0004lx-0F
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 16:22:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwKXL-0006EM-H0
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:49:55 -0400
+	id 1MwLz5-0004kS-BS
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 16:22:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwKXF-00067v-Lo
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:49:54 -0400
-Received: from [199.232.76.173] (port=52453 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwKXF-00067a-G2
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:49:49 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:56493)
+	id 1MwLz0-0004e7-Hr
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 16:22:38 -0400
+Received: from [199.232.76.173] (port=59443 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwLz0-0004dy-Bw
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 16:22:34 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:50047)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MwKXE-0002tV-VW
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:49:49 -0400
-Received: by pxi40 with SMTP id 40so7562568pxi.24
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 11:49:48 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MwLyz-0008Pn-PO
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 16:22:34 -0400
+Received: by fxm1 with SMTP id 1so6221540fxm.31
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 13:22:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=04DQooFhQnq2fZPaIYqYOidV5SHPe8MSL+/p2VhAcKI=;
-	b=mjC4UfGnfYk/6nSjBuRvsnTuldQFgii3XdIHRiH5rGsXpmCdeNSJNU/TrGa+WZyu9u
-	PgiEimMNpmjTuPF2tAInaAzkcDQuvyJMKu5x+6PNkqezcNb6efESxJshd/nsD8s1Kj7p
-	0hYhXmRAMa/1MqYIhdO9MRq53z6uTCApLaf9s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=bwq43xavfuhpWK9mpYsymjbkFHpI/I+VXLd/6GaxFqFRUv5ID6VypHiRf4tfxa9umX
-	J5YzgcotG5nZsGCwEvK4p1hX1x4FB0I6FfhcDG7LrgSftCgDeXJ/UvSoVQYLLns1AcTe
-	KbxvpYvV7ai+XeU1ouxRCOCqxFKvD7hudb1Sc=
+	bh=yhKRGKJXkuBcDzR6xXZTwgmKFXOWG8MKD0vzbBZOKjI=;
+	b=dtRVT04X47u8EE14YWdfAZ5+VzOBKTIgEGoJYxc10c23x1NCvs8C8+Tbw2xxJ+HJvu
+	ICSJK7k7O67ipV3bcd6OhWg2gms8qyxVmxHlMG6Llb3xTzJkxNd890GhmKNzVfaau7mJ
+	Jd1M4Oef4IfrfxSuGb6lF93ihYaEsXOTNox8E=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=IoZCGH7uqnLYdFgK5p4kYW6P+af0ZXzKsO7X4dNdyxTyEl5dx2c7ua36EvTHMm4dNb
+	NVx7bqgdvrkiSJJkUjKK6A3/DdEj/QbFLzSldL3pigB2p/ZZ4TGljvUVZdDPQ41h/A/0
+	EQLckPvN+Eqqp2BBI9sNraKZ5iTH1b+s0oz44=
 MIME-Version: 1.0
-Received: by 10.140.177.21 with SMTP id z21mr277919rve.52.1255114188126; Fri, 
-	09 Oct 2009 11:49:48 -0700 (PDT)
+Sender: hramrach@gmail.com
+Received: by 10.86.229.18 with SMTP id b18mr2816624fgh.34.1255119752527; Fri, 
+	09 Oct 2009 13:22:32 -0700 (PDT)
 In-Reply-To: <2e59e6970910091128x697e46b1oc1ddddcc6718b3ca@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
@@ -44,11 +46,12 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<2e59e6970910090956n5da80ef3s48b7227e77dfbc50@mail.gmail.com>
 	<a5d587fb0910091009o3b968ebahee939b12a66b5f11@mail.gmail.com>
 	<2e59e6970910091128x697e46b1oc1ddddcc6718b3ca@mail.gmail.com>
-Date: Sat, 10 Oct 2009 02:49:48 +0800
-Message-ID: <ca0f59980910091149o1f616ef6nbf1e32b54398f6f1@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Date: Fri, 9 Oct 2009 22:22:32 +0200
+X-Google-Sender-Auth: 8f7ad4086c7a728d
+Message-ID: <a5d587fb0910091322w5cc23631ua02561262007f803@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
@@ -64,10 +67,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 18:49:56 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 20:22:39 -0000
 
-On Sat, Oct 10, 2009 at 2:28 AM, richardvoigt@gmail.com
-<richardvoigt@gmail.com> wrote:
+2009/10/9 richardvoigt@gmail.com <richardvoigt@gmail.com>:
 > On Fri, Oct 9, 2009 at 12:09 PM, Michal Suchanek <hramrach@centrum.cz> wr=
 ote:
 >> 2009/10/9 richardvoigt@gmail.com <richardvoigt@gmail.com>:
@@ -82,20 +84,23 @@ ote:
 >>>> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
 >>>>
 >>>> (class=3D=3Dbutton) {
->>>> =A0border_top =3D button_top
->>>> =A0border_left =3D button_left
->>>> =A0...
+>>>> =C2=A0border_top =3D button_top
+>>>> =C2=A0border_left =3D button_left
+>>>> =C2=A0...
 >>>> }
 >>>>
 >>>> }
 >>>
->>> I don't like this. =A0It's a unit testing nightmare. Matter of fact, so
->>> is auto-layout. =A0I don't want my bootloader to be a web browser. =A0I
+>>> I don't like this. =C2=A0It's a unit testing nightmare. Matter of fact,=
+ so
+>>> is auto-layout. =C2=A0I don't want my bootloader to be a web browser. =
+=C2=A0I
 >>> want it to be reliable and load fast.
 >>>
 >>> At the very least, please keep the actual boot sequencing (the stuff
 >>> equivalent to menu.lst of grub-0.97) separate and let the GUI stuff
->>> incorporate them by reference. =A0Then provide a hotkey (e.g. hold 'R'
+>>> incorporate them by reference. =C2=A0Then provide a hotkey (e.g. hold '=
+R'
 >>> during boot) to skip all GUI (and I mean skip everything configurable,
 >>> not just text vs graphics) and provide a simple selection with no
 >>> nesting, no icons, no borders, no fonts, no colors, no multiple lists,
@@ -116,7 +121,8 @@ ote:
 > an equivalent number of bugs), and design something that lends itself
 > to extension.
 >
-> You've already got modules. =A0I think that if you provide the following
+> You've already got modules. =C2=A0I think that if you provide the followi=
+ng
 > few functions, people will make mutually compatible extensions that
 > could then be merged into the main tree as desired:
 >
@@ -125,6 +131,24 @@ ote:
 > Enumeration of available boot sequences (and possibly bootable media
 > not listed in the user's configuration).
 > A function for executing a particular boot sequence by id-string.
+
+What do you mean by:
+
+- boot seqence
+
+- bootable media
+
+- structure for holding boot sequence commands
+
+I suspect you can think of the new (and old) menu configuration as a
+structure to hold boot sequence commands if by boot sequence you mean
+something like:
+  linux /boot/vmlinuz root=3D/dev/sda1 ro
+  initrd /boot/initrd.gz
+
+In the new menu configuration the style which specifies how this is
+drawn can be separate form the menu configuration.
+
 >
 > A function for printing text in text-mode.
 >
@@ -138,58 +162,78 @@ ote:
 > to help with highlighting selected items).
 > A function for drawing a bitmap.
 > A function for drawing a string (specify color).
+
+We already have these functions in video subsystem.
+
+Just having them does not make a nice menu magically appear on your
+screen. That's what the new menu system is about.
+
 >
 > A function for obtaining the user's stored GUI configuration (content
 > is specific to the extension).
 > And a global setting that specifies which GUI extension is to be loaded.
+
+We need a gui extension that actually works, even if it is the old
+console menu or gfxterm. They still do have configuration and layout
+that have to work reasonably for them to be usable but they are not
+customizable at all. This causes problems. For example the key
+bindings that include the Ctrl modifier do not work on Apple EFI and
+grub itself has to be patched to change these, they cannot be set in a
+configuration file.
+
 >
 > You can provide a couple prebuilt extensions such as simple scrolling
 > text list selectable with arrow keys ala grub-legacy (no GUI
 > configuration) and a fancier one more like rEFIt with one horizontal
 > list of kernel icons above and a set of tools below (GUI configuration
 > is the set of items to place in the toolbar, all others go in the
-> kernel list). =A0These are small enough in scope to get right and cover
+> kernel list). =C2=A0These are small enough in scope to get right and cove=
+r
 > completely with tests.
+
+Why should we bother?
+
+gfxterm is there but people complain it's too limited and even the
+rEFIt author acknowledges the UI is too limited and inflexible so we
+need something more general than that.
+
 >
-> Yes, fancier menus will emerge out on the net. =A0Yes, they'll be
+> Yes, fancier menus will emerge out on the net. =C2=A0Yes, they'll be
 > incompatible and have some duplication of effort in terms of
-> auto-layout. =A0But every one of the auto-layout routines will be far
+> auto-layout. =C2=A0But every one of the auto-layout routines will be far
+
+There is no need for numerous extensions if the menu system in grub
+can do what most people want.
+
 > simpler, because it doesn't have to let the user choose how to divide
-> space, etc. =A0Each only has to accommodate more items in the
-> already-defined layout. =A0Plus, users can always fallback to a good
+> space, etc. =C2=A0Each only has to accommodate more items in the
+
+Why so?
+
+You either manage screen space or your menu overflows on one edge when
+you have too many (or too long) items.
+
+> already-defined layout. =C2=A0Plus, users can always fallback to a good
 > version and recovery from a messed-up GUI configuration will be made
 > easier.
+
+Why should fallback in a more general system be difficult? You still
+have the command line and you can store and use multiple
+configurations, that's not going to change.
+
 >
 > And, you can work on an extension which is the infinitely-flexible
 > pseudo-CSS pseudo-HTML autolayout engine you're already started on.
 > But I'm suspicious that it'll never be finished because the scope is
 > so large.
 
-Hi,
+There are numerous toolkits far more complex than this, and they are
+finished and working.
 
-Actually the menu system is split into different modules, you can use
-it to build your own ui:
+I am also actively trying to keep this one as simple as possible.
 
-region:
-low level drawing api, use to construct ui that work in both text and
-graphic mode
+Thanks
 
-config loader:
-loads tree structure config file
-
-widget:
-widget infrastructure function
-
-ui component:
-widgets
-
-Users can extend ui by writing new widget, some of the complex task
-like layout manager is already handled by the widget manager.
-
---=20
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Michal
 
 
