@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwIeI-00084s-5D
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 12:48:58 -0400
+	id 1MwIm9-0003zF-2R
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 12:57:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwIeG-00083K-CM
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:48:56 -0400
+	id 1MwIm7-0003ya-P7
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:57:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwIeB-0007xq-E2
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:48:55 -0400
-Received: from [199.232.76.173] (port=56611 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwIeB-0007xT-6z
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:48:51 -0400
-Received: from mail-pz0-f181.google.com ([209.85.222.181]:44683)
+	id 1MwIm3-0003wA-7m
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:57:03 -0400
+Received: from [199.232.76.173] (port=57893 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwIm3-0003w6-3N
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:56:59 -0400
+Received: from mail-bw0-f220.google.com ([209.85.218.220]:44122)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MwIeA-00080W-Mg
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:48:50 -0400
-Received: by pzk11 with SMTP id 11so5269938pzk.14
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 09:48:49 -0700 (PDT)
+	(envelope-from <richardvoigt@gmail.com>) id 1MwIm2-0000kn-M4
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 12:56:58 -0400
+Received: by bwz20 with SMTP id 20so6836640bwz.42
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 09:56:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=sdzjjBU1nImDJK8winbPtC0FKVBu9WsNkFgp07jfz6o=;
-	b=eQ4EjbTPkxBfC4i8XtG5xXThAj1GNhCpZBeSap6A4244tUhe4u6TyKo3V/EksWDGOm
-	dyr8iWJAG8Zw+nsXlwUAhKoRvwhWtADTgHd5tCMmt+YsSUJqm8zroxBR/5DsRWy1GoB+
-	6XY/Omj35MDEIWP9GSjuBP0EQFpRxn+lZyv3s=
+	bh=QKp64z+OBxPOVjFkPgU9c0noyu3u+wO64FF0ZTK4Uq4=;
+	b=PZjt6v0krNRs5o7d/kQT+faDY2nqhEFxRyuvgTl78Xyu6FqlY5c9h/sx9rKva6bsaC
+	YQfRMfNTCcrHfqhdOZk83+IeexhycU0Wje70eIXFYkBtJwVbIFitq1tM8VrWBZ8E02m8
+	Oj8epwgaVK/ux7gSTOH3yqWQWaFGEO0bmlE78=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=Nw4hDZUmVttKdMqBnc3nl3pyJee0Lwqt3uZ07SthSPQ8YCMyRb+tgydI6oZhPhm0+s
-	J9oFkTYa2LM65rBuF6W2FmJYsvW4qMcnMUvP0YhJLTE+2tOjMoNZDDzYkiwqyJc1KoKE
-	ESO/wfPOGNtUzD2hiLlAl3WXLwWZSLiEp4V0Y=
+	b=gF7g5SwzXc1pT7Qu5q2vPHn4tyysIvX3b1DobC/5OJ9NcrwdHAtaLCTWwSRSsaR3jC
+	mhygyisUKw2XyInSuNmKryffvEKmmyKIFPaWL7S/Sk7og6pKmG88Kg8vZwLllHBXC3mE
+	dgEKKWkUdaCej1KaFS2BrduOIkBKDBuImxx8g=
 MIME-Version: 1.0
-Received: by 10.140.169.19 with SMTP id r19mr268103rve.235.1255106929887; Fri, 
-	09 Oct 2009 09:48:49 -0700 (PDT)
-In-Reply-To: <a5d587fb0910090929h31e816fj35766f5b1917b5c6@mail.gmail.com>
+Received: by 10.239.145.135 with SMTP id s7mr155201hba.143.1255107416596; Fri, 
+	09 Oct 2009 09:56:56 -0700 (PDT)
+In-Reply-To: <a5d587fb0910090857n3c3fe936jb83d2b4549896c3b@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
+	<ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
 	<a5d587fb0910081434s17144c62p258e1aa5cb1b06ee@mail.gmail.com>
 	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
 	<a5d587fb0910090452s436070bamae9da3f8afdbcf3b@mail.gmail.com>
@@ -42,13 +44,11 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910090720p51839490j69145593a02e55d2@mail.gmail.com>
 	<ca0f59980910090754n5dee715cxc6fa90c483ce49bb@mail.gmail.com>
 	<a5d587fb0910090857n3c3fe936jb83d2b4549896c3b@mail.gmail.com>
-	<ca0f59980910090917l5ad9ddeey23184d4f1f2ecb12@mail.gmail.com>
-	<a5d587fb0910090929h31e816fj35766f5b1917b5c6@mail.gmail.com>
-Date: Sat, 10 Oct 2009 00:48:49 +0800
-Message-ID: <ca0f59980910090948y7a3a179cjfc165ec49d19b767@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+Date: Fri, 9 Oct 2009 11:56:56 -0500
+Message-ID: <2e59e6970910090956n5da80ef3s48b7227e77dfbc50@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
@@ -64,162 +64,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 16:48:56 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 16:57:04 -0000
 
-On Sat, Oct 10, 2009 at 12:29 AM, Michal Suchanek <hramrach@centrum.cz> wro=
-te:
-> 2009/10/9 Bean <bean123ch@gmail.com>:
->> On Fri, Oct 9, 2009 at 11:57 PM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->>> I am suggesting an interface that allows style commands like
->>>
->>> style {
->>>
->>> (class=3D=3Dbutton).(text=3D=3DOK) { <style> }
->>>
->>> (class=3D=3Ddialog).<nothing here>.(class=3Dbutton) { <style> }
->>>
->>> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
->>>
->>> (class=3D=3Dbutton) {
->>> =A0border_top =3D button_top
->>> =A0border_left =3D button_left
->>> =A0...
->>> }
->>>
->>> }
->>>
->>> for
->>>
->>> panel { class =3D dialog ; direction =3D top_to_bottom
->>> =A0panel {
->>> =A0 scroll =3D auto
->>> =A0 =A0text { Blah blah blah... }
->>> =A0}
->>> =A0panel { class =3D buttonbar ;
->>> =A0panel { class =3D button ; img { check.png } ;text { OK } ; command =
-=3D
->>> <something> }
->>> =A0panel { class =3D button ; img { cross.png } ;text { Cancel } ;
->>> command =3D <something>}
->>> =A0}
->>> }
->>>
->>> The exact syntax and semantic of the selectors it to be defined.
->>>
->>> They may be imperative commands that are applied immediately to all
->>> widgets currently in existence or they may be stored in a style
->>> database that widgets consult each time they are drawn or some
->>> combination of the above (for example the style commands affect a
->>> style database in order of appearance but do not affect widgets
->>> directly).
->>>
->>> I guess the styles that appear in the main config (grub.cfg or loaded
->>> by loadcfg) should be added together so that scripts that generate
->>> different parts of the file can add style bits for their widgets.
->>>
->>> loadstyle command should reset all widget style properties to default
->>> (either widget default or the state after loading config) and then
->>> interpret the content of the file as if it was enclosed in style {}.
->>>
->>> When loadstyle is repeated the widgets should be reset again so that
->>> previous style cannot affect the newly loaded style.
->>
->> Hi,
->>
->> Perhaps it can be written like this:
->>
->> class {
->
-> perhaps this should be
+> I am suggesting an interface that allows style commands like
 >
 > style {
 >
->> =A0button.text_OK { <style>}
+> (class=3D=3Dbutton).(text=3D=3DOK) { <style> }
 >
-> text_OK is quite ugly for a selector that specifies that the property
-> text should be equal OK.
+> (class=3D=3Ddialog).<nothing here>.(class=3Dbutton) { <style> }
 >
-> What if the text contains a space or underscore or the property
-> contains underscore?
+> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
 >
->> =A0dialog.*button { <style> }
+> (class=3D=3Dbutton) {
+> =C2=A0border_top =3D button_top
+> =C2=A0border_left =3D button_left
+> =C2=A0...
+> }
 >
-> perhaps this should be
->
-> dialog.*.button
->
-> meaning there is one element in between or
->
-> dialog.**.button
->
-> meaning there can be zero or more elements in between {which is sorely
-> missing from CSS}
+> }
 
-Hi,
+I don't like this.  It's a unit testing nightmare. Matter of fact, so
+is auto-layout.  I don't want my bootloader to be a web browser.  I
+want it to be reliable and load fast.
 
-Do we need to distinguish the situation that exactly one element is in
-between ?
-
->
->> =A0buttonbar { direction =3D right_to_left }
->> =A0button { =A0border_top =3D button_top =A0border_left =3D button_left =
-}
->> }
->>
->> panel { class =3D dialog ; direction =3D top_to_bottom
->> =A0panel {
->> =A0 scroll =3D auto
->> =A0 =A0text { Blah blah blah... }
->> =A0}
->> =A0panel { class =3D buttonbar ;
->> =A0panel { class =3D button ; img { check.png } ;text { class=3Dtext_OK =
-} ;
->> command =3D<something> }
->> =A0panel { class =3D button ; img { cross.png } ;text { class=3Dtext_Can=
-cel
->> } ; command =3D <something>}
->> =A0}
->> =A0}
->>
->
-> This resolves the syntax issue somewhat but there is still problem
-> with the order in which the rules are applied.
-
-We can first try parent*class format, from near to far, then class
-itself. If class is not set, use the widget name, for example, in the
-following config:
-
-panel
-{
-  class =3D aa
-  panel {
-  class =3D bb
-  panel {
-    text { class=3Dcc id=3Dtext1 }
-  }
-  text { id=3Dtext2}
-}
-
-We scan the following section in order:
-
-text1:
-bb.cc
-bb.**.cc:
-aa.*.cc
-aa.**.cc
-cc
-
-text2:
-aa.text
-aa.**.text
-text
-
-
---=20
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+At the very least, please keep the actual boot sequencing (the stuff
+equivalent to menu.lst of grub-0.97) separate and let the GUI stuff
+incorporate them by reference.  Then provide a hotkey (e.g. hold 'R'
+during boot) to skip all GUI (and I mean skip everything configurable,
+not just text vs graphics) and provide a simple selection with no
+nesting, no icons, no borders, no fonts, no colors, no multiple lists,
+just everything in one big scrollable list, with access to the command
+line.
 
 
