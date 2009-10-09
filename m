@@ -1,44 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mw3vY-0000dB-Rz
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:48 -0400
+	id 1Mw6F8-0003eU-3F
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 23:34:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mw3vX-0000ay-9E
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:47 -0400
+	id 1Mw6F6-0003e3-9s
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 23:34:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mw3vS-0000Z5-T7
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:46 -0400
-Received: from [199.232.76.173] (port=46565 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw3vS-0000Z2-NM
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:42 -0400
-Received: from web37103.mail.mud.yahoo.com ([209.191.85.105]:26253)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <love4boobies@yahoo.com>) id 1Mw3vS-0006uc-3A
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:42 -0400
-Received: (qmail 42763 invoked by uid 60001); 9 Oct 2009 01:05:41 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1255050341; bh=CIcvcJkRDZuskMJPWhIM+7/PS3tR4LCP4aDY8UL8tqs=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=vskZr5DELnmJAOZGg6ltITaxGDi40os6kQ8Q25WtRywz7eYiu4v9RGaOE1aZeerldnzI8u0V/iPDWRGVZWrGDgGATAR0xZMrBMK2LRKxg3LKw+iv+mCckZuqfqpnqE9Kb/PLGkOnWIqLWO7j6HjhWh2DMQSI+TIaTMoRqJdPViA=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=MCstxtBu41QLq7+PxKgsIV+RwO2zwz5wEgm7OkXd8fc1c5yYlzeWsCIQMnxcMZiqrLwBfopmde752tP5kwcTDrJ0L4qOPLZY+mCj0Q2CWFLh09eWjsVl3iNAUZCoh8shGNxyAMz+XWqydysrmYQXniVwLeyaZeThLcui0ksWe9w=;
-Message-ID: <210463.42371.qm@web37103.mail.mud.yahoo.com>
-X-YMail-OSG: gMK5DbcVM1kE12VbTI.j475K0lsZ8bpK0ubxOxXXnsb5xb4_V2Qq58E0tpxtPOMpvTBoOuaBMw0iEdk4MAQ77C3Md4K4NM0O7Z6DR4BF97_zGhnnio7UcZ99mhOpVjmo8fcfmJARy9H86uYH5z7VeUj3_AV3..3G40TnvqG27nVUYloVhnuMxqba7UzrFpJJkP9f.XlP9k.j.pwTZV18XPxNPcnO9XMS31gmMkk5UIdJg2OHgE3PLU3MMR5Nt3H6_j8FKK8YMenE0Gd2VDPgtjWZuIjP4QNP00YKE0sWt3EmQtj1YJs2L2xrKu.9PVOeNwcWdijeuDs7oXJnoo6UpWq5LsmqRvl9HA--
-Received: from [89.120.221.106] by web37103.mail.mud.yahoo.com via HTTP;
-	Fri, 09 Oct 2009 01:05:41 GMT
-X-Mailer: YahooMailRC/182.10 YahooMailWebService/0.7.347.2
-References: <219513.91960.qm@web37103.mail.mud.yahoo.com>
-	<4ACE7732.8050506@gmail.com>
-	<573947.47644.qm@web37107.mail.mud.yahoo.com>
-	<4ACE81F2.4010409@gmail.com>
-Date: Fri, 9 Oct 2009 01:05:41 +0000 (GMT)
-From: Bogdan <love4boobies@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4ACE81F2.4010409@gmail.com>
+	id 1Mw6F0-0003dH-SP
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 23:34:08 -0400
+Received: from [199.232.76.173] (port=53369 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw6F0-0003dE-Mz
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 23:34:02 -0400
+Received: from mail-pz0-f192.google.com ([209.85.222.192]:57085)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1Mw6F0-0000GY-B2
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 23:34:02 -0400
+Received: by pzk30 with SMTP id 30so2616933pzk.24
+	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 20:34:01 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=k3TL1/y6Ev6lPhQ0rcyIrLTMQQL2/nZyg9q5ceVTxEg=;
+	b=eDPXG/xQcKIpobksqOlxxeVImxJlc48k4NBOfjwqfMx4Ax1u1Fkzof+UEXjCGn9mx1
+	eXyj5rwL9Mj4VAgYpJN8B59MLrfXC+1D3pIl4RFw5DuF6x+4hw9ZZQEZzlCImpzgIMWW
+	Z7d3ZLodtWPdFyk/0EOvZriR6ofbSUgwBL7FM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=SV70nUaUei+m/2a7fYj/PMuaubtPVI5w37W+bOsJTUCX/iUXiBtf75gIXxSm1flGsR
+	Lg5Hk0/QlWIbfb+1wnSHxmhE/cn3GZceRpY9kNYjoOc0QDUueJ28DQC3vlUQCVnNTG0c
+	KbZ29qOsbxv2c+qIAW9IUGtaMI7eAokH9f1DU=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: Fw: 16-bit bootloader support?
+Received: by 10.140.161.3 with SMTP id j3mr233312rve.27.1255059240984; Thu, 08 
+	Oct 2009 20:34:00 -0700 (PDT)
+In-Reply-To: <a5d587fb0910081446q12a3b457qd08ad1aee9512aa@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910062305o172369f6y62850882d28d2d85@mail.gmail.com>
+	<a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
+	<ca0f59980910070357w3fe3814ek2713d153e26d996d@mail.gmail.com>
+	<a5d587fb0910070605n2257a457xb5babfafde8c6a6c@mail.gmail.com>
+	<a5d587fb0910071413j36500d19h2e222f25d7edd92c@mail.gmail.com>
+	<ca0f59980910072120x58315276x92e2598ec75dc7a3@mail.gmail.com>
+	<a5d587fb0910080418o7cc0ed9yac8aa4dd5bb582e9@mail.gmail.com>
+	<ca0f59980910080607x4c108506sa72cd34e97d998c6@mail.gmail.com>
+	<a5d587fb0910081446q12a3b457qd08ad1aee9512aa@mail.gmail.com>
+Date: Fri, 9 Oct 2009 11:34:00 +0800
+Message-ID: <ca0f59980910082034o16eed268gae9e82ed31c1a976@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,125 +64,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 01:05:48 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 03:34:08 -0000
 
-I will need to look into any problems related with 16-bit code. ELF itself is not a problem - for instance binutils can work with 16-bit ELFs even if the standard doesn't actually define them. The Multiboot specification also lets people use other formats (e.g., a.out or plain binaries) so that souldn't be much of an issue anyway. If I run into any major problems that might create any maintainability issues in the future I will be sure to let you guys know before I commit any patches. However if I find an elegant solution I will come back to you soon.
-
-Cheers,
-Bogdan
-
-
------ Original Message ----
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Sent: Fri, October 9, 2009 3:21:06 AM
-Subject: Re: Fw: 16-bit bootloader support?
-
-Bogdan wrote:
-> The difference is basically that you have no paging, the linear address is the same as the physical address, no virtual 8086 mode, no way of going back to real mode, the segment address inside the descriptor table is 24 bits wide and the limit is 16 bits wide.
->
-> In response to Seth - there are still business and apparently research machines out there that still use the 80286. It's arguable whether one would actually need to be able to boot several OSes on such machines 
-For multi-OS on pre-386 use mbrldr (mbrldr.sf.net)
-> but I am an example of someone who is personally interested in this. If I write support for this can it be merged into GRUB 
-Rule of a thumb is "if you do it in a way it doesn't create a
-maintenance burden then it can be merged". Due to limited usefullness
-the amount of maintenance burden I'm ok to tolerate is small. I would
-define 286 as a separate architecture with perhaps some BIOS-related and
-realmode code reusage. This way it minimises the amount of it getting in
-the way
-Due to 16-bit pointers it's still likely to get in the way of a lot of
-code. Also even before you start you have to ensure grub2 can work with
-less than 1 MiB of memory.
-In whole I would say that maintaining 16-bit compatible code is a burden
-and probably not worth if only PC 286 is considered. Additionally
-without being able to load any kernel natively grub's usefulness
-decreases. Many other modules become useless too because newer standards
-aren't supported on 286 hardware. In whole I feel like multi-OS on 286
-and 8086 niche is well filled by mbrldr.
-(but I'm not maintainer)
-
-> (and the spec)?
->
->  
-multiboot spec is meant for 32-bit mode and relies on e.g. ELF standard.
-It's also not meant for any other arcitecture than i386. multiboot2 may
-be more appropriate because it's done with portability in mind.
-The issue is different however if we take into account that some embeded
-systems are 16-bit and some are even 8086 or 80286. Then we also have
-some free kernels we may want to support like uClinux. In this case
-maintenance issues are somewhat offset by greater usefullness.
-Do we want grub2 to go in embedded systems?
-Do we want grub2 to go in 16-bit embedded systems?
-Do we want grub2 to go in 8-bit and less embedded systems?
-> Cheers,
-> Bogdan
->
->
-> Bogdan wrote:
->  
->> I'm sorry for the top-down mail but Yahoo! Mail is gay. No, I don't mean virtual 8086 mode, I mean the 16-bit protected mode - which is 16-bit and not 32-bit. Protected mode was introduced on the Intel 80286 which was still a 16-bit CPU. Protected mode was later extended for 32-bit allowing of course for backward compatibility. Windows 3.1 is a good example of an OS capable of handling 16-bit pmode.
->>
->>  
->>    
-> What is the difference between 16-bit and 32-bit protected mode? Is
-> 16-bit protected mode like 32-bit protected mode, not paged mode but
-> with upper 16-bits ignored?
-> What are the benefits of supporting it?
->  
->> It's not legacy code I'm talking about.
->>
->> Cheers,
->> Bogdan
->>
->>
->> Bogdan wrote:
->>  
->>    
->>> Most probably the developers of GRUB will say that this is useless but
->>> did anyone think of adding 16-bit protected mode support to the
->>> Multiboot specification and to GRUB?
->>>    
->>>      
->> Which mode do you mean?
->> protected mode=32-bit mode
->> You may mean vm8086 mode but it's meant only for compatibility purposes.
->> As such it's an OS responsibility to set it up when executing legacy code
->>  
->>    
->>> Cheers,
->>> Bogdan
+On Fri, Oct 9, 2009 at 5:46 AM, Michal Suchanek <hramrach@centrum.cz> wrote=
+:
+> 2009/10/8 Bean <bean123ch@gmail.com>:
+>> On Thu, Oct 8, 2009 at 7:18 PM, Michal Suchanek <hramrach@centrum.cz> wr=
+ote:
+>>>> 2, You should use far position as you want to extend the widget at the
+>>>> far side (top).
 >>>
->>>    
->>>      
->>      
+>>> This dependency is a problem. The rules for creating a working layout
+>>> are then complicated and hard to understand.
+>>>
+>>> Also I have no idea why I should set position on the screen, it is
+>>> never positioned.
 >>
+>> Hi,
 >>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
+>> For example, if parent width=3D10, two children, width=3D4, then the
+>> extend property decide how to assign the extra 2 space:
 >>
->>  
->>    
+>> extend=3Dfirst, space is added to first widget, which is 6,4
+>> extend=3Dall, space is distributed to alls widget, which is 5,5
+>> extend=3Dlast, space is added to last widget, which is 4,6
+>
+> This should not be necessary. The default is to wrap the children with
+> any spacing the children specify. =A0This should work nicely for layouts
+> similar to the current gfxterm.
+>
+> If the panel is larger (because it is itself extended or fixed-width)
+> then children are packed at the start (which is determined by
+> direction). This should work nicely for buttons in a dialog box, for
+> example. If a dialog has two buttons they should be placed together,
+> placing one on each end can easily lead to situation when the user
+> notices only one of the buttons.
+>
+> If you want to explicitly control which children get the available
+> space then finer granularity is again achieved by setting properties
+> on the chidren. Any child that has the expand property will take a
+> share of the surplus space. If you want children to take space without
+> growing add another property which specifies that the space should be
+> taken without expanding the element.
+
+Hi,
+
+What if more than one children has the extend property, for example,
+how do we handle config like this:
+
+panel {
+  panel { halign=3D"extend" }
+  panel { }
+  panel { halign=3D"extend"}
+  panel { }
+}
+
+
+>
+> For example, gtk2 has properties expand and fill. Expand means that
+> the element will take surplus space and fill means that the element
+> enlarges to fill the surplus space.
+>
+> With these properties you can specify that third element out of four
+> can get extra space which is not available with extend property on the
+> parent. It is also more natural because you set the properties on the
+> element you want to grow together with its other dimensions.
+>
+> Thanks
+>
+> Michal
 >
 >
->  
-
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
-
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
 
-      
+--=20
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
