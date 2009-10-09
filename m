@@ -1,42 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwFfO-0004o0-Lk
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:54 -0400
+	id 1MwGL0-0005U9-4H
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 10:20:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwFfM-0004nZ-Ve
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:53 -0400
+	id 1MwGKx-0005Qx-Pt
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 10:20:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwFfH-0004mv-Eb
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:51 -0400
-Received: from [199.232.76.173] (port=47591 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwFfH-0004mq-9N
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:47 -0400
-Received: from web37104.mail.mud.yahoo.com ([209.191.85.106]:36864)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <love4boobies@yahoo.com>) id 1MwFfG-00009S-TJ
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:47 -0400
-Received: (qmail 95363 invoked by uid 60001); 9 Oct 2009 13:37:46 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1255095465; bh=lVrWr5ES40oSNd9cIUbahkydYgFL03RIrJxzMzvVAHE=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=cpXZpz2lW3nRa4S3T4DVHgumITMAgrgU6mdHLHo2SH85yNS3H3luSRYfIJ7adJZGSrkJf/qx6bc8CK8eiMo0mhFxbWzQdt/cMr9auYbbMg6w0ibvzpKw3pVth2UTAMPXAnjQLLwuKwGkeacdymk2SY3bkmh77fHY5u2g+a/pzVE=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=OQ0jWebaRIe7ZKDljEnM7Bu9s75BcPE3vDYUZJf+xtDLeoDhM7UKrbyT2UTr0ny+BUjZG3upS2iLJbFdosEhOsBdz97LV8n1129HUfW8uPs937g6eV4E1I2iweVHu8d99bz3t8jp6y4YVkgg8W6gqqEGuqsQZa4DIpeoAFArMk4=;
-Message-ID: <970783.94976.qm@web37104.mail.mud.yahoo.com>
-X-YMail-OSG: AjcqBWwVM1l80Reivk67Xrv.YTq18L7ZjkKUCYQSbj.4NW61RcgllYYkCunxG_17aeBQQ0xwlDDPmDosNu6FjJI8QMN2fmdSok8olFHA7rtCaASFO.QOkk8rrfkofCY0U7vOuoy253O7iksu3iEoVeHocaZJGFF66VCuyQoaXnSsRwlxvp2axIhCPtXiAqb5PMITCZmiFxuPLVOV_wEg8d1aby0vkUlHcCyVU4mUrO_qz.4F3DW74kmluNfL0VbvjvAeLD5lCjyw38ExE0mTUzXIAJhYNmr2.KE.mkZ2zKCecPdq_QlXhvl_gYnCnTaUlzx7qDUMYcRKtgTgu6HbVhsBmESrZSfIXk9UKuQ-
-Received: from [89.120.221.106] by web37104.mail.mud.yahoo.com via HTTP;
-	Fri, 09 Oct 2009 06:37:45 PDT
-X-Mailer: YahooMailRC/182.10 YahooMailWebService/0.7.347.3
-References: <OF4CC7CF7B.E25A21BD-ON86257648.006A5DC6-86257648.006AC821@ni.com>
-	<ad2655cb0910090606x6c965ec0md6784693c0bdac2c@mail.gmail.com>
-Date: Fri, 9 Oct 2009 06:37:45 -0700 (PDT)
-From: Bogdan <love4boobies@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ad2655cb0910090606x6c965ec0md6784693c0bdac2c@mail.gmail.com>
+	id 1MwGKw-0005PC-Rl
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 10:20:51 -0400
+Received: from [199.232.76.173] (port=57168 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwGKw-0005P4-Dd
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 10:20:50 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:2048)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1MwGKv-0003J8-Rh
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 10:20:50 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so2202309fge.12
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 07:20:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=KhSI4Eltfe/nazPDu6L9Pmy5iOgBMCy4mTLSwrJ5f0o=;
+	b=lxkgX6w8gZMLsxRX0HF27JCblUK+VHtC7tf3hgRr1rbngPUEuCoDe6vh/duUS8vKJH
+	H7fQ/TSmhNxZXA3Y9FJWiYGcDyixKGUhfzlWGs3ASEDjmU4W1szY7Y2IfY5/Ble9ThhQ
+	2FWJetdBNNfZdg/WvpLvA0xFpyyh6p7Txs+R0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=sBA7cHBQfF6YXTve6GZumvpd99ZYd81YKrMZLM9VWh2Cuc+H5kTrXX2nZtwRN3dSgA
+	YOJcUnepN73CgRlY0DgEsojM+j6FZLq2906IjlMYjHqB65ZNBZVWQ3zuPLtKxlBWXnau
+	YNWlBWkO0sXYgtTN6u/+B9ycyn0tpL2n/wdvE=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: 16-bit bootloader support?
+Sender: hramrach@gmail.com
+Received: by 10.86.235.14 with SMTP id i14mr2427414fgh.52.1255098048783; Fri, 
+	09 Oct 2009 07:20:48 -0700 (PDT)
+In-Reply-To: <ca0f59980910090548o16dd337cjf6b50212fa1e36e@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<a5d587fb0910071413j36500d19h2e222f25d7edd92c@mail.gmail.com>
+	<ca0f59980910072120x58315276x92e2598ec75dc7a3@mail.gmail.com>
+	<ca0f59980910072221r73db3b7dq5a91c08a0e1b7fe0@mail.gmail.com>
+	<a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
+	<ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
+	<a5d587fb0910081434s17144c62p258e1aa5cb1b06ee@mail.gmail.com>
+	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
+	<a5d587fb0910090452s436070bamae9da3f8afdbcf3b@mail.gmail.com>
+	<ca0f59980910090548o16dd337cjf6b50212fa1e36e@mail.gmail.com>
+Date: Fri, 9 Oct 2009 16:20:48 +0200
+X-Google-Sender-Auth: 4495f47f6091c621
+Message-ID: <a5d587fb0910090720p51839490j69145593a02e55d2@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,47 +67,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 13:37:53 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 14:20:52 -0000
 
-Well yes, that's exactly what this discussion was about, wasn't it? :)
-
-Cheers,
-Bogdan
-
-
-
-
------ Original Message ----
-From: James Courtier-Dutton <james.dutton@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Sent: Fri, October 9, 2009 4:06:45 PM
-Subject: Re: 16-bit bootloader support?
-
-2009/10/7 Gabe Black <Gabe.Black@ni.com>:
+2009/10/9 Bean <bean123ch@gmail.com>:
+> On Fri, Oct 9, 2009 at 7:52 PM, Michal Suchanek <hramrach@centrum.cz> wro=
+te:
+>> Yes, that's nice to name the dialog so that it can be styled more easily=
+.
+>>
+>> However, the text has no style assigned. Still the user should be able
+>> to do something like
+>>
+>> popup text { font-face: sans }
+>>
+>> or
+>>
+>> =C2=A0.dialog.mesasge text { font-face: sans }
+>>
+>> to override the font used in the dialog although the text element is
+>> not explicitly linked to any style.
 >
-> So I have a real-time OS named Pharlap that has a 16-bit bootloader that
-> ends up switching to 32-bit protected mode and loads the OS.  I think it
-> relies on the first sector of the partition being loaded and execution
-> simply started - but in real-mode.
+> Hi,
 >
-> Is there any way to have grub do this (legacy or grub2)?  I tried
-> chainloading, but I think that may be loading it in 32-bit mode.  Any
-> pointers on what code I would have to modify to create that option for grub?
+> Oh, perhaps the name style is not very appropriate here, class may be
+> a better one. As for the sub element, it can be handle it like this:
 >
-> Any help is appreciated.
+> panel { class=3Ddialog.message text { text=3D"Hello" }}
+>
+> class
+> {
+> =C2=A0dialog.message
+> =C2=A0{
+> =C2=A0 =C2=A0background =3D "/back.png"
+> =C2=A0 =C2=A0color=3D"blue"
+> =C2=A0}
+> }
+>
+> All widgets under the panel would looks in the dialog.message section
+> for default property, this is similar to Xterm*color in Xresource.
+> This method also make it easier to define a menu item:
+>
+> panel { class=3Dmenu.debian image {} text {}}
+>
+> class
+> {
+> =C2=A0menu.debian
+> =C2=A0{
+> =C2=A0 =C2=A0image =3D "/debian.png"
+> =C2=A0 =C2=A0text =3D "Boot debian"
+> =C2=A0}
+> }
 >
 
-I don't think grub can work on any CPU below a 80386.
-It probably will no work on 8086, 80186 and 80286.
+I don't understand what is what in this example. Which part is the style he=
+re?
+
+In my mind there are two separate parts of the menu.
+
+1) the content - text and icons separated into logical groups
+
+2) style which specifies how these logical groups are rendered
+
+By now we have enough styling properties that adding a style to bare
+widget tree should not require meaningless elements. The unit of user
+visible focus focus is a panel and the unit of content is an edit,
+text or bitmap.
+
+It is natural then that a panel is used to group several content
+elements (text and edit or bitmap) that represent aspects of a single
+action into a single panel and group related panels (such as the boot
+menu items in current gfxterm) into a larger panel.
 
 
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
+The widget properties that relate to content (text, the image for
+bitmap element, command/action, key shortcut) should not be affected
+by style. Even if it is possible right now we should forbid it for
+consistency and security reasons. Localization should be applied while
+generating the layout, possibly by generating the layout in multiple
+languages and allowing to switch between languages.
+
+A style should be generally applicable to any layout (mostly) without
+any help from the layout author. You can add user styles to your
+browser to fix style problems on existing sites, for example. I think
+in grub we do not need this level of control, it's fine if loading a
+new style completely replaces (rather than amends) the previous style.
+
+Still applying a style should not rely on every element having a class
+wherever the style is to change.
+
+For example, it is not possible to identify a toplevel panel of a
+dialog without setting a class on it. On the other hand, setting a
+class on the toplevel window should suffice for styling each and every
+element of the dialog separately without any further support from the
+dialog author. Sure, marking some elements with the intended use (ie
+marking all buttons in the default layouts with the same class) would
+make the styling easier but it should not be a requirement.
+Inheritance (=3D cascading) might be a nice thing but it is not required
+when you can selectively apply style to anonymous elements.
+
+Powerful selectors make it possible to amend omissions in the layout
+you style so that you can download a style, apply it, and it just
+works on the default layout in your distribution even if it styles the
+layout differently than originally intended.  Relying on support in
+the layout is error prone and limits style flexibility.
 
 
+Thanks
 
-      
+Michal
 
 
