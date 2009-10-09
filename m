@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwDxq-0001wA-Qc
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 07:48:50 -0400
+	id 1MwE1Q-0006wL-7R
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 07:52:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwDxp-0001tj-3X
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:48:49 -0400
+	id 1MwE1O-0006vH-Ah
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:52:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwDxo-0001s3-3G
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:48:48 -0400
-Received: from [199.232.76.173] (port=36671 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwDxn-0001rw-VN
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:48:48 -0400
-Received: from fg-out-1718.google.com ([72.14.220.154]:38254)
+	id 1MwE1N-0006up-Gq
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:52:29 -0400
+Received: from [199.232.76.173] (port=60479 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwE1N-0006uf-Bn
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:52:29 -0400
+Received: from fg-out-1718.google.com ([72.14.220.159]:31175)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MwDxn-0006hL-IN
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:48:47 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so257723fga.12
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 04:48:46 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MwE1M-0007Et-R8
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 07:52:29 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so258540fga.12
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 04:52:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=Lz1O9d7+/cEpHoKI3itDHDzVUFzT0rG6o6wh7f1qiO0=;
-	b=CLakwlxF108Pf7yKT8wzZuGl2CQnqRFDEyE5qgL0j53jpDrejeyJNg9bZMqzsI9Imd
-	lcrDcgZbdMWjd6c1LwxMa8vpNTksYFX/7Q00gypCEczI6p7nRg0YRgoJxKmdzdFqSvYe
-	/yiDF6bY01ykBcf+8S3G/aGzglKi0vpuoEwTI=
+	bh=9kdWpLHlVQVPLi4Xk8Hut92IrK+DxIiLZvNWbNA+Mpc=;
+	b=ITjgL/1LwXK3ceNeLaXYRFxCFDA6EYrn67pV0JJDrGNT/PoTeFwnmnbaSpZmvXDts9
+	OTBeV8oxVODxxxxAunkPSRqzwxHcsn/NGFRegwN1LAkbkyA8317SMN2TlgqBYrUTEdk4
+	AM2CboZOWrehoC4M4CLu9X2l1BUL3q2AK1KpA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=rWsB2ygT+T5pYxCHKPjFUBstf5Y79tZX1yAjHFRUjprck4LQcfonSd8eGuV8TTmkxf
-	GkhCE7gzR0eQIrqUoYdFZz0TEakOlAEJ/VG97ofHjJvWRReS/+ahUMFVgsnt2UZrhTwg
-	DfTZL7WD4cL8Ss9NiNR3xFExRBuUOBuyww6Ps=
+	b=qZnidscIqpuwku6wdjmOkXpjVQ4/5gpJny2xsqnp6qACWy8M//1jDgNOC25dl1zbyg
+	SGSTLSNKX+LbSUPhg9JbiHK8NYsZ51DZYkGxcTOZbcClSH78FiFGzDYPaj6Hb1Rd7Q4a
+	SY9EqzuYHj0euJeufRIgJA0zhEsGB26mMAoGE=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.214.34 with SMTP id m34mr2262933fgg.6.1255088926667; Fri, 
-	09 Oct 2009 04:48:46 -0700 (PDT)
-In-Reply-To: <ca0f59980910082034o16eed268gae9e82ed31c1a976@mail.gmail.com>
+Received: by 10.86.169.25 with SMTP id r25mr2249205fge.17.1255089147654; Fri, 
+	09 Oct 2009 04:52:27 -0700 (PDT)
+In-Reply-To: <ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910070154o4f91a7efl23b036bb53e561e2@mail.gmail.com>
 	<ca0f59980910070357w3fe3814ek2713d153e26d996d@mail.gmail.com>
 	<a5d587fb0910070605n2257a457xb5babfafde8c6a6c@mail.gmail.com>
 	<a5d587fb0910071413j36500d19h2e222f25d7edd92c@mail.gmail.com>
 	<ca0f59980910072120x58315276x92e2598ec75dc7a3@mail.gmail.com>
-	<a5d587fb0910080418o7cc0ed9yac8aa4dd5bb582e9@mail.gmail.com>
-	<ca0f59980910080607x4c108506sa72cd34e97d998c6@mail.gmail.com>
-	<a5d587fb0910081446q12a3b457qd08ad1aee9512aa@mail.gmail.com>
-	<ca0f59980910082034o16eed268gae9e82ed31c1a976@mail.gmail.com>
-Date: Fri, 9 Oct 2009 13:48:46 +0200
-X-Google-Sender-Auth: 4fafc1ed23787da6
-Message-ID: <a5d587fb0910090448r287fe0ffte19b0e449ee4b00a@mail.gmail.com>
+	<ca0f59980910072221r73db3b7dq5a91c08a0e1b7fe0@mail.gmail.com>
+	<a5d587fb0910080426x767345cdtdc4d6ec37e0a9ae9@mail.gmail.com>
+	<ca0f59980910080626o30578ba8v319344963107dbfb@mail.gmail.com>
+	<a5d587fb0910081434s17144c62p258e1aa5cb1b06ee@mail.gmail.com>
+	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
+Date: Fri, 9 Oct 2009 13:52:27 +0200
+X-Google-Sender-Auth: decb30704f1bb1a5
+Message-ID: <a5d587fb0910090452s436070bamae9da3f8afdbcf3b@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
@@ -67,69 +67,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 11:48:49 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 11:52:30 -0000
 
 2009/10/9 Bean <bean123ch@gmail.com>:
-> On Fri, Oct 9, 2009 at 5:46 AM, Michal Suchanek <hramrach@centrum.cz> wro=
+> On Fri, Oct 9, 2009 at 5:34 AM, Michal Suchanek <hramrach@centrum.cz> wro=
 te:
 >> 2009/10/8 Bean <bean123ch@gmail.com>:
->>> On Thu, Oct 8, 2009 at 7:18 PM, Michal Suchanek <hramrach@centrum.cz> w=
+>>> On Thu, Oct 8, 2009 at 7:26 PM, Michal Suchanek <hramrach@centrum.cz> w=
 rote:
->>>>> 2, You should use far position as you want to extend the widget at th=
-e
->>>>> far side (top).
+>>>> I am not sure this is the right approach.
 >>>>
->>>> This dependency is a problem. The rules for creating a working layout
->>>> are then complicated and hard to understand.
->>>>
->>>> Also I have no idea why I should set position on the screen, it is
->>>> never positioned.
+>>>> Style writers should be free to style any widget without special
+>>>> support in the widget.
 >>>
 >>> Hi,
 >>>
->>> For example, if parent width=3D10, two children, width=3D4, then the
->>> extend property decide how to assign the extra 2 space:
+>>> The style property is parsed by the menu system, no special handling
+>>> for individual widgets.
 >>>
->>> extend=3Dfirst, space is added to first widget, which is 6,4
->>> extend=3Dall, space is distributed to alls widget, which is 5,5
->>> extend=3Dlast, space is added to last widget, which is 4,6
+>>>>
+>>>> If there is special styling property it should not refer to a
+>>>> particular visual representation. They should specify the purpose of
+>>>> the widget and the style should decide how widgets of that type are
+>>>> visually realized.
+>>>
+>>> In order to support this, I can just add recursive handling to the
+>>> style section, something like this:
+>>>
+>>> screen { panel { style=3Ddialog }}
+>>>
+>>> style
+>>> {
+>>> =C2=A0frame {
+>>> =C2=A0}
+>>> =C2=A0padding {
+>>> =C2=A0}
+>>> =C2=A0dialog {
+>>> =C2=A0 =C2=A0style=3Dframe,padding
+>>> =C2=A0}
+>>> }
+>>>
 >>
->> This should not be necessary. The default is to wrap the children with
->> any spacing the children specify. =C2=A0This should work nicely for layo=
-uts
->> similar to the current gfxterm.
+>> This is backwards. At first you want some separation of model and view
+>> and now you want to apply style only to elements that are explicitly
+>> styled.
 >>
->> If the panel is larger (because it is itself extended or fixed-width)
->> then children are packed at the start (which is determined by
->> direction). This should work nicely for buttons in a dialog box, for
->> example. If a dialog has two buttons they should be placed together,
->> placing one on each end can easily lead to situation when the user
->> notices only one of the buttons.
+>> Every element should have its default style which can be further
+>> modified by changing its properties through styling.
 >>
->> If you want to explicitly control which children get the available
->> space then finer granularity is again achieved by setting properties
->> on the chidren. Any child that has the expand property will take a
->> share of the surplus space. If you want children to take space without
->> growing add another property which specifies that the space should be
->> taken without expanding the element.
+>> There should be no need for the element to have any additional
+>> property for it to be affected by styles.
+>> There should be a way to assign additional identification to elements
+>> so that they can be affected by more specific style.
+>>
+>> In X *foreground: yellow and *background: MidnightBlue changes the
+>> color on each and every element for which there is no more specific
+>> color declaration. Similarly in CSS * { color: black ; background:
+>> white ;} changes the properties of all elements.
+>>
+>> The class is used only to target some elements more specifically.
+>> For example, in gfxterm it would be probably useful to add specific
+>> class (or similar property) to menu items that correspond =C2=A0to linux
+>> kernels so that they can be styled differently from the other menu
+>> items.
+>>
+>> The problem with splitting text and image into separate widgets is
+>> that the image cannot be attached as icon property in =C2=A0this case bu=
+t I
+>> guess bitmap borders will work equally well.
 >
 > Hi,
 >
-> What if more than one children has the extend property, for example,
-> how do we handle config like this:
+> The main reason for style is to customized ui independent of code, for
+> example, to show a message box, we might use something like this in
+> code:
 >
-> panel {
-> =C2=A0panel { halign=3D"extend" }
-> =C2=A0panel { }
-> =C2=A0panel { halign=3D"extend"}
-> =C2=A0panel { }
-> }
+> popup { style=3Ddialog.message text { text=3D"Hello" }}
 >
+> Users can write a dialog.message section to customize the look of
+> dialog box without changing the code.
 >
 
-Then both get a share of the available space, obviously. It's similar
-to your extend=3Dall but each child can opt to get a share of the extra
-space individually.
+Yes, that's nice to name the dialog so that it can be styled more easily.
+
+However, the text has no style assigned. Still the user should be able
+to do something like
+
+popup text { font-face: sans }
+
+or
+
+ .dialog.mesasge text { font-face: sans }
+
+to override the font used in the dialog although the text element is
+not explicitly linked to any style.
 
 Thanks
 
