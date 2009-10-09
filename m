@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mw3EY-0001xT-Bb
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 20:21:22 -0400
+	id 1Mw3vY-0000dB-Rz
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mw3EV-0001t3-ID
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 20:21:19 -0400
+	id 1Mw3vX-0000ay-9E
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mw3EQ-0001kU-Fh
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 20:21:18 -0400
-Received: from [199.232.76.173] (port=42858 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw3EQ-0001kE-AD
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 20:21:14 -0400
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:61276)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mw3EP-0001Fc-Rz
-	for grub-devel@gnu.org; Thu, 08 Oct 2009 20:21:14 -0400
-Received: by ewy28 with SMTP id 28so12296810ewy.42
-	for <grub-devel@gnu.org>; Thu, 08 Oct 2009 17:21:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=uqpM1M1ymWm6JF4Wn0/fi7Kr0fEBDFM7Sdz3TAiEHc0=;
-	b=yAv+9G9E0wQfF37B41z7EOi3if1QINogUapBalhtx7rozHm2fED6Cwb/g6tY0WKCVB
-	riIJktnBj61lMWdYlT4bmMRKdROacBK8tzauregpBFkcOQi8R0G5oZAu/KL45ZvMsrTa
-	ftUt7SZT6tuhI34BXppeyfg/muQevvqUWNaHs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=HyS086InxpEQsG8MhDsJBh5bA8J2Nx2vl72Fj5WlnHqHguzcQceUVeN+0bFEuZW3Ku
-	jidm9GxKnDv0LDZ77osF9ajT3j04ZONc/7A/Dh1x7IPU0iAHtiLuwtQw/+bKVkucNaKz
-	gVcSdxMtSw5OgE1cv5m4pFQouhVq0+zm/wh48=
-Received: by 10.211.132.33 with SMTP id j33mr9052606ebn.20.1255047672353;
-	Thu, 08 Oct 2009 17:21:12 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs25.swisscom-mobile.ch [193.247.250.25])
-	by mx.google.com with ESMTPS id 7sm1254378eyb.21.2009.10.08.17.21.10
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 08 Oct 2009 17:21:11 -0700 (PDT)
-Message-ID: <4ACE81F2.4010409@gmail.com>
-Date: Fri, 09 Oct 2009 02:21:06 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <219513.91960.qm@web37103.mail.mud.yahoo.com>	<4ACE7732.8050506@gmail.com>
+	id 1Mw3vS-0000Z5-T7
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:46 -0400
+Received: from [199.232.76.173] (port=46565 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mw3vS-0000Z2-NM
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:42 -0400
+Received: from web37103.mail.mud.yahoo.com ([209.191.85.105]:26253)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <love4boobies@yahoo.com>) id 1Mw3vS-0006uc-3A
+	for grub-devel@gnu.org; Thu, 08 Oct 2009 21:05:42 -0400
+Received: (qmail 42763 invoked by uid 60001); 9 Oct 2009 01:05:41 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1255050341; bh=CIcvcJkRDZuskMJPWhIM+7/PS3tR4LCP4aDY8UL8tqs=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=vskZr5DELnmJAOZGg6ltITaxGDi40os6kQ8Q25WtRywz7eYiu4v9RGaOE1aZeerldnzI8u0V/iPDWRGVZWrGDgGATAR0xZMrBMK2LRKxg3LKw+iv+mCckZuqfqpnqE9Kb/PLGkOnWIqLWO7j6HjhWh2DMQSI+TIaTMoRqJdPViA=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=MCstxtBu41QLq7+PxKgsIV+RwO2zwz5wEgm7OkXd8fc1c5yYlzeWsCIQMnxcMZiqrLwBfopmde752tP5kwcTDrJ0L4qOPLZY+mCj0Q2CWFLh09eWjsVl3iNAUZCoh8shGNxyAMz+XWqydysrmYQXniVwLeyaZeThLcui0ksWe9w=;
+Message-ID: <210463.42371.qm@web37103.mail.mud.yahoo.com>
+X-YMail-OSG: gMK5DbcVM1kE12VbTI.j475K0lsZ8bpK0ubxOxXXnsb5xb4_V2Qq58E0tpxtPOMpvTBoOuaBMw0iEdk4MAQ77C3Md4K4NM0O7Z6DR4BF97_zGhnnio7UcZ99mhOpVjmo8fcfmJARy9H86uYH5z7VeUj3_AV3..3G40TnvqG27nVUYloVhnuMxqba7UzrFpJJkP9f.XlP9k.j.pwTZV18XPxNPcnO9XMS31gmMkk5UIdJg2OHgE3PLU3MMR5Nt3H6_j8FKK8YMenE0Gd2VDPgtjWZuIjP4QNP00YKE0sWt3EmQtj1YJs2L2xrKu.9PVOeNwcWdijeuDs7oXJnoo6UpWq5LsmqRvl9HA--
+Received: from [89.120.221.106] by web37103.mail.mud.yahoo.com via HTTP;
+	Fri, 09 Oct 2009 01:05:41 GMT
+X-Mailer: YahooMailRC/182.10 YahooMailWebService/0.7.347.2
+References: <219513.91960.qm@web37103.mail.mud.yahoo.com>
+	<4ACE7732.8050506@gmail.com>
 	<573947.47644.qm@web37107.mail.mud.yahoo.com>
-In-Reply-To: <573947.47644.qm@web37107.mail.mud.yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<4ACE81F2.4010409@gmail.com>
+Date: Fri, 9 Oct 2009 01:05:41 +0000 (GMT)
+From: Bogdan <love4boobies@yahoo.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <4ACE81F2.4010409@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
 Subject: Re: Fw: 16-bit bootloader support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,7 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 00:21:19 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 01:05:48 -0000
+
+I will need to look into any problems related with 16-bit code. ELF itself is not a problem - for instance binutils can work with 16-bit ELFs even if the standard doesn't actually define them. The Multiboot specification also lets people use other formats (e.g., a.out or plain binaries) so that souldn't be much of an issue anyway. If I run into any major problems that might create any maintainability issues in the future I will be sure to let you guys know before I commit any patches. However if I find an elegant solution I will come back to you soon.
+
+Cheers,
+Bogdan
+
+
+----- Original Message ----
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Sent: Fri, October 9, 2009 3:21:06 AM
+Subject: Re: Fw: 16-bit bootloader support?
 
 Bogdan wrote:
 > The difference is basically that you have no paging, the linear address is the same as the physical address, no virtual 8086 mode, no way of going back to real mode, the segment address inside the descriptor table is 24 bits wide and the limit is 16 bits wide.
@@ -88,7 +90,7 @@ and 8086 niche is well filled by mbrldr.
 
 > (and the spec)?
 >
->   
+>  
 multiboot spec is meant for 32-bit mode and relies on e.g. ELF standard.
 It's also not meant for any other arcitecture than i386. multiboot2 may
 be more appropriate because it's done with portability in mind.
@@ -104,16 +106,16 @@ Do we want grub2 to go in 8-bit and less embedded systems?
 >
 >
 > Bogdan wrote:
->   
+>  
 >> I'm sorry for the top-down mail but Yahoo! Mail is gay. No, I don't mean virtual 8086 mode, I mean the 16-bit protected mode - which is 16-bit and not 32-bit. Protected mode was introduced on the Intel 80286 which was still a 16-bit CPU. Protected mode was later extended for 32-bit allowing of course for backward compatibility. Windows 3.1 is a good example of an OS capable of handling 16-bit pmode.
 >>
 >>  
->>     
+>>    
 > What is the difference between 16-bit and 32-bit protected mode? Is
 > 16-bit protected mode like 32-bit protected mode, not paged mode but
 > with upper 16-bits ignored?
 > What are the benefits of supporting it?
->   
+>  
 >> It's not legacy code I'm talking about.
 >>
 >> Cheers,
@@ -122,23 +124,23 @@ Do we want grub2 to go in 8-bit and less embedded systems?
 >>
 >> Bogdan wrote:
 >>  
->>     
+>>    
 >>> Most probably the developers of GRUB will say that this is useless but
 >>> did anyone think of adding 16-bit protected mode support to the
 >>> Multiboot specification and to GRUB?
 >>>    
->>>       
+>>>      
 >> Which mode do you mean?
 >> protected mode=32-bit mode
 >> You may mean vm8086 mode but it's meant only for compatibility purposes.
 >> As such it's an OS responsibility to set it up when executing legacy code
 >>  
->>     
+>>    
 >>> Cheers,
 >>> Bogdan
 >>>
 >>>    
->>>       
+>>>      
 >>      
 >>
 >>
@@ -148,10 +150,10 @@ Do we want grub2 to go in 8-bit and less embedded systems?
 >> http://lists.gnu.org/mailman/listinfo/grub-devel
 >>
 >>  
->>     
+>>    
 >
 >
->   
+>  
 
 
 -- 
@@ -159,5 +161,15 @@ Regards
 Vladimir 'phcoder' Serbinenko
 Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+      
 
 
