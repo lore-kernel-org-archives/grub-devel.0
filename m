@@ -1,43 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwJdG-0004VW-PW
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 13:51:58 -0400
+	id 1MwJep-0005DG-JM
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 13:53:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwJdE-0004Tz-89
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:51:56 -0400
+	id 1MwJeo-0005CY-0p
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:53:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwJd8-0004Sm-O3
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:51:54 -0400
-Received: from [199.232.76.173] (port=38661 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwJd8-0004Sj-JU
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:51:50 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:58316 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MwJd8-0000SX-5W
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:51:50 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MwJd4-0000um-F0
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 19:51:46 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MwJd3-0001H2-Jf
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 19:51:45 +0200
-Date: Fri, 9 Oct 2009 19:51:45 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091009175145.GA4645@thorin>
-References: <20091007211334.GA31055@thorin> <1254996731.2857.13.camel@fz.local>
+	id 1MwJej-0005BG-6P
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:53:33 -0400
+Received: from [199.232.76.173] (port=38730 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwJei-0005BD-V0
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:53:28 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:52652)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MwJei-0000ki-EQ
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:53:28 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n99HrOh5025698
+	for <grub-devel@gnu.org>; Fri, 9 Oct 2009 19:53:24 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id A1B2A164BAF
+	for <grub-devel@gnu.org>; Fri,  9 Oct 2009 19:53:24 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 19707-09 for <grub-devel@gnu.org>;
+	Fri,  9 Oct 2009 19:53:20 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 36120164B8E
+	for <grub-devel@gnu.org>; Fri,  9 Oct 2009 19:53:20 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 18CD21C0C19
+	for <grub-devel@gnu.org>; Fri,  9 Oct 2009 19:53:20 +0200 (CEST)
+Message-ID: <4ACF7891.40702@zbh.uni-hamburg.de>
+Date: Fri, 09 Oct 2009 19:53:21 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091002)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1254996731.2857.13.camel@fz.local>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fail gracefuly when attempting to load 64-bit kFreeBSD
-	on IA32 CPU
+To: grub-devel@gnu.org
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<4ABFB39E.8020105@zbh.uni-hamburg.de>	<4AC7A1A8.6080901@zbh.uni-hamburg.de>	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>	<4AC7BA2D.20106@zbh.uni-hamburg.de>	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>	<4AC8B4F1.8030306@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
+	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>
+In-Reply-To: <a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +60,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 17:51:56 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 17:53:34 -0000
 
-On Thu, Oct 08, 2009 at 12:12:11PM +0200, Felix Zielcke wrote:
-> Am Mittwoch, den 07.10.2009, 23:13 +0200 schrieb Robert Millan:
+Hi again,
+
+thanks for that hint. I will try the new beta-3 next week. More than
+busy this weekend.
+
+BTW, what kernel options/ version do I need for gfxterm? Just in case
+that's my problem and everybody is searching in the wrong place ;-)
+
+greetings,
+
+Stefan
+
 > 
-> >         (grub_cpuid_has_longmode): ... this.  Update all users.  Remove
-> >         `unsigned' attribute.
+> For me gfxterm works on an iMac with Radeon X1600 card but I am not
+> sure what exact version I was running.
 > 
-> I think that should be `static' not `unsigned':
+> I forgot to load a font so the terminal only displayed question marks
+> at about 1cps but it certainly did display something.
 > 
-> -static unsigned char has_longmode = 0;
-> +unsigned char grub_cpuid_has_longmode = 0;
+> It says grub 1.97~beta3 but that is somewhat imprecise in this case.
+> 
+> Thanks
+> 
+> Michal
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
-Oh, right.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
