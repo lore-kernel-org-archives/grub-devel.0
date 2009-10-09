@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwKDB-0004WC-O6
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 14:29:05 -0400
+	id 1MwKGn-0001as-V6
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 14:32:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwKDA-0004TU-6L
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:29:04 -0400
+	id 1MwKGm-0001ac-9F
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:32:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwKD4-0004Gt-0I
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:29:02 -0400
-Received: from [199.232.76.173] (port=58926 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwKD3-0004GT-P8
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:28:57 -0400
-Received: from mail-bw0-f220.google.com ([209.85.218.220]:46414)
+	id 1MwKGh-0001W8-KE
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:32:48 -0400
+Received: from [199.232.76.173] (port=51481 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwKGh-0001Vz-GD
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:32:43 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:37123)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1MwKD3-0007kG-7f
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:28:57 -0400
-Received: by bwz20 with SMTP id 20so6909227bwz.42
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 11:28:55 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1MwKGg-0008VE-Uh
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 14:32:43 -0400
+Received: by pzk11 with SMTP id 11so5343633pzk.14
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 11:32:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=ZSsy71JGc4qxMMUa85Rqup8susmxY5Xj9yQXWKTV9/U=;
-	b=oF2Blqi0B7JnGP4VOLXXTCpAKx9MX6xjT1U/8DkdmWHDHRHc2mHGY9WDdiHVkyfCRv
-	vPrtiRCkBjRdRMkYsVbv5G55bzSUZWcjgGvWtQXfOPCh41gjg6uCKJUevTmoHiFMQFn8
-	XjTyPhQ+tF2Le7BE/EWNx/HGOCDBo3Aht9iLw=
+	bh=yA0+hGXZY42EXCcwgrYSJHHNzy8xuYvCfeo5ic+b9Nk=;
+	b=l3OFjAh2+Dn6cwuhJQ8Sneai3wmIAiqiNWlsav5OztY6hr4ilvlXwH03Fu2k/fniba
+	tAsls2l8XQqs4JDJEVyEfUs+5VLLdzk6PQ9YaNyvdn/PQ+BXQbDylt5bg1G0Tf7ye6va
+	SfnuwXmFpua5+8yDMy9uLzKJ17QaYDZfMYSZk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=i/Xx2W+QyCekVS6ziRGdfF6aBXtEdR8eW30OrIfAJQ1a28LrD9M47OmE0MYAgF+oK9
-	jCX2EhdjgCQaF8KQHNji/JByz94ib7QEo2qE6pIcu7ny70fcbhd+4dr9Vf/OYj4xyEBi
-	z8NdeVFN5k64uokRXIeMjHBACj1UZPcc8Mh98=
+	b=HWc6gbpNkx8xvmqJVHVNd1qCDJz/ulxYtJi+SNWPiw1YU/iovHPQAY692ImBfUxuPx
+	/KXBSMFyIthG4yKQVGvB52f2lMnMu1w/ISe7lJxMp52qCgE/kKt2s5on6D8Jzv+sdsjg
+	KrsRNg2QJYPEtyZZcC9uO95yE+euNH1lGpiuo=
 MIME-Version: 1.0
-Received: by 10.239.141.142 with SMTP id c14mr155285hba.1.1255112935644; Fri, 
-	09 Oct 2009 11:28:55 -0700 (PDT)
-In-Reply-To: <a5d587fb0910091009o3b968ebahee939b12a66b5f11@mail.gmail.com>
+Received: by 10.140.178.2 with SMTP id a2mr264618rvf.274.1255113161585; Fri, 
+	09 Oct 2009 11:32:41 -0700 (PDT)
+In-Reply-To: <a5d587fb0910091027k3744e2e7wd6944b9c10197614@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910081434s17144c62p258e1aa5cb1b06ee@mail.gmail.com>
-	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
 	<a5d587fb0910090452s436070bamae9da3f8afdbcf3b@mail.gmail.com>
 	<ca0f59980910090548o16dd337cjf6b50212fa1e36e@mail.gmail.com>
 	<a5d587fb0910090720p51839490j69145593a02e55d2@mail.gmail.com>
 	<ca0f59980910090754n5dee715cxc6fa90c483ce49bb@mail.gmail.com>
 	<a5d587fb0910090857n3c3fe936jb83d2b4549896c3b@mail.gmail.com>
-	<2e59e6970910090956n5da80ef3s48b7227e77dfbc50@mail.gmail.com>
-	<a5d587fb0910091009o3b968ebahee939b12a66b5f11@mail.gmail.com>
-Date: Fri, 9 Oct 2009 13:28:55 -0500
-Message-ID: <2e59e6970910091128x697e46b1oc1ddddcc6718b3ca@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+	<ca0f59980910090917l5ad9ddeey23184d4f1f2ecb12@mail.gmail.com>
+	<a5d587fb0910090929h31e816fj35766f5b1917b5c6@mail.gmail.com>
+	<ca0f59980910090948y7a3a179cjfc165ec49d19b767@mail.gmail.com>
+	<a5d587fb0910091027k3744e2e7wd6944b9c10197614@mail.gmail.com>
+Date: Sat, 10 Oct 2009 02:32:41 +0800
+Message-ID: <ca0f59980910091132q5df64f9clcbd3f8aa3d709d34@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
@@ -64,106 +64,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 18:29:04 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 18:32:48 -0000
 
-On Fri, Oct 9, 2009 at 12:09 PM, Michal Suchanek <hramrach@centrum.cz> wrot=
+On Sat, Oct 10, 2009 at 1:27 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
 e:
-> 2009/10/9 richardvoigt@gmail.com <richardvoigt@gmail.com>:
->>> I am suggesting an interface that allows style commands like
+> 2009/10/9 Bean <bean123ch@gmail.com>:
+>> On Sat, Oct 10, 2009 at 12:29 AM, Michal Suchanek <hramrach@centrum.cz> =
+wrote:
+>>> 2009/10/9 Bean <bean123ch@gmail.com>:
+>>>> On Fri, Oct 9, 2009 at 11:57 PM, Michal Suchanek <hramrach@centrum.cz>=
+ wrote:
+>>>>> I am suggesting an interface that allows style commands like
+>>>>>
+>>>>> style {
+>>>>>
+>>>>> (class=3D=3Dbutton).(text=3D=3DOK) { <style> }
+>>>>>
+>>>>> (class=3D=3Ddialog).<nothing here>.(class=3Dbutton) { <style> }
+>>>>>
+>>>>> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
+>>>>>
+>>>>> (class=3D=3Dbutton) {
+>>>>> =A0border_top =3D button_top
+>>>>> =A0border_left =3D button_left
+>>>>> =A0...
+>>>>> }
+>>>>>
+>>>>> }
+>>>>>
+>>>>> for
+>>>>>
+>>>>> panel { class =3D dialog ; direction =3D top_to_bottom
+>>>>> =A0panel {
+>>>>> =A0 scroll =3D auto
+>>>>> =A0 =A0text { Blah blah blah... }
+>>>>> =A0}
+>>>>> =A0panel { class =3D buttonbar ;
+>>>>> =A0panel { class =3D button ; img { check.png } ;text { OK } ; comman=
+d =3D
+>>>>> <something> }
+>>>>> =A0panel { class =3D button ; img { cross.png } ;text { Cancel } ;
+>>>>> command =3D <something>}
+>>>>> =A0}
+>>>>> }
+>>>>>
+>>>>> The exact syntax and semantic of the selectors it to be defined.
+>>>>>
+>>>>> They may be imperative commands that are applied immediately to all
+>>>>> widgets currently in existence or they may be stored in a style
+>>>>> database that widgets consult each time they are drawn or some
+>>>>> combination of the above (for example the style commands affect a
+>>>>> style database in order of appearance but do not affect widgets
+>>>>> directly).
+>>>>>
+>>>>> I guess the styles that appear in the main config (grub.cfg or loaded
+>>>>> by loadcfg) should be added together so that scripts that generate
+>>>>> different parts of the file can add style bits for their widgets.
+>>>>>
+>>>>> loadstyle command should reset all widget style properties to default
+>>>>> (either widget default or the state after loading config) and then
+>>>>> interpret the content of the file as if it was enclosed in style {}.
+>>>>>
+>>>>> When loadstyle is repeated the widgets should be reset again so that
+>>>>> previous style cannot affect the newly loaded style.
+>>>>
+>>>> Hi,
+>>>>
+>>>> Perhaps it can be written like this:
+>>>>
+>>>> class {
+>>>
+>>> perhaps this should be
 >>>
 >>> style {
 >>>
->>> (class=3D=3Dbutton).(text=3D=3DOK) { <style> }
+>>>> =A0button.text_OK { <style>}
 >>>
->>> (class=3D=3Ddialog).<nothing here>.(class=3Dbutton) { <style> }
+>>> text_OK is quite ugly for a selector that specifies that the property
+>>> text should be equal OK.
 >>>
->>> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
+>>> What if the text contains a space or underscore or the property
+>>> contains underscore?
 >>>
->>> (class=3D=3Dbutton) {
->>> =C2=A0border_top =3D button_top
->>> =C2=A0border_left =3D button_left
->>> =C2=A0...
->>> }
+>>>> =A0dialog.*button { <style> }
 >>>
->>> }
+>>> perhaps this should be
+>>>
+>>> dialog.*.button
+>>>
+>>> meaning there is one element in between or
+>>>
+>>> dialog.**.button
+>>>
+>>> meaning there can be zero or more elements in between {which is sorely
+>>> missing from CSS}
 >>
->> I don't like this. =C2=A0It's a unit testing nightmare. Matter of fact, =
-so
->> is auto-layout. =C2=A0I don't want my bootloader to be a web browser. =
-=C2=A0I
->> want it to be reliable and load fast.
+>> Hi,
 >>
->> At the very least, please keep the actual boot sequencing (the stuff
->> equivalent to menu.lst of grub-0.97) separate and let the GUI stuff
->> incorporate them by reference. =C2=A0Then provide a hotkey (e.g. hold 'R=
-'
->> during boot) to skip all GUI (and I mean skip everything configurable,
->> not just text vs graphics) and provide a simple selection with no
->> nesting, no icons, no borders, no fonts, no colors, no multiple lists,
->> just everything in one big scrollable list, with access to the command
->> line.
+>> Do we need to distinguish the situation that exactly one element is in
+>> between ?
+>>
+>>>
+>>>> =A0buttonbar { direction =3D right_to_left }
+>>>> =A0button { =A0border_top =3D button_top =A0border_left =3D button_lef=
+t }
+>>>> }
+>>>>
+>>>> panel { class =3D dialog ; direction =3D top_to_bottom
+>>>> =A0panel {
+>>>> =A0 scroll =3D auto
+>>>> =A0 =A0text { Blah blah blah... }
+>>>> =A0}
+>>>> =A0panel { class =3D buttonbar ;
+>>>> =A0panel { class =3D button ; img { check.png } ;text { class=3Dtext_O=
+K } ;
+>>>> command =3D<something> }
+>>>> =A0panel { class =3D button ; img { cross.png } ;text { class=3Dtext_C=
+ancel
+>>>> } ; command =3D <something>}
+>>>> =A0}
+>>>> =A0}
+>>>>
+>>>
+>>> This resolves the syntax issue somewhat but there is still problem
+>>> with the order in which the rules are applied.
+>>
+>> We can first try parent*class format, from near to far, then class
+>> itself. If class is not set, use the widget name, for example, in the
+>> following config:
+>>
+>> panel
+>> {
+>> =A0class =3D aa
+>> =A0panel {
+>> =A0class =3D bb
+>> =A0panel {
+>> =A0 =A0text { class=3Dcc id=3Dtext1 }
+>> =A0}
+>> =A0text { id=3Dtext2}
+>> }
+>>
+>> We scan the following section in order:
+>>
+>> text1:
+>> bb.cc
+>> bb.**.cc:
+>> aa.*.cc
+>> aa.**.cc
+>> cc
 >
-> The thing is that people *demand* that things are configurable, and
-> for grub legacy poorly written (possibly because grub-legacy was hard
-> to extend) patches for that were created which were not incorporated
-> into the mainline grub-legacy.
+> I would guess it should be
 >
-> So the choice here is to support configurable menu (and try to strip
-> features as much as possible to keep the complexity reasonable while
-> still maintain reasonable flexibility) or accept that several ad-hoc
-> graphics menu implementations will eventually emerge on the net.
+> * /* everything */
+> text /* =3D **.text */
+> cc /* class specified */
+> aa.**.text
+> aa.**.cc
+> bb.**.text /* nearer start*/
+> bb.**.cc
+> aa.*.text /* less starry */
+> aa.*,cc
+> bb.text
+> bb.cc
+> aa.bb..text /* more elements specified in the path */
+> aa.bb.cc
+>
+> meaning that a property can be set by any of the above but the later
+> styles (lower in the list) can override properties set earlier.
+>
+> This is similar to what X props or CSS would do - the resulting
+> properties do not depend on the order of styling in text but on how
+> "specific" the selector is.
+>
+> This requires a style store separate from the widgets but likely
+> results in somewhat tidier and better predicatble behaviour than
+> setting the properties directly on the widgets. The separate style
+> store also means that you can save the state before loading a style
+> and reset it later quite easily.
+>
+> Overriding styles in this system is problematic, that's why the
+> properties should be reset when a different style is loaded.
+>
+> The properties set directly on the widgets should be probably
+> consulted first, before the * style, and it should be possible to
+> restore them when the style is changed.
 
-Or you can stop trying to solve all the world's problems (and getting
-an equivalent number of bugs), and design something that lends itself
-to extension.
+Hi,
 
-You've already got modules.  I think that if you provide the following
-few functions, people will make mutually compatible extensions that
-could then be merged into the main tree as desired:
+Currently, the menu system don't store class property in widget, this
+make it easier to change theme, we just reload the class tree and
+reinit the screen. It checks local properties first, if not found,
+check the class tree for default value, so the scan order should be
+reversed, it quits as soon as one match is found.
 
-Some data structure for holding the boot sequence commands, like grub
-legacy's menu.lst but without the look-and-feel stuff.
-Enumeration of available boot sequences (and possibly bootable media
-not listed in the user's configuration).
-A function for executing a particular boot sequence by id-string.
+For starters, we can just implement two level pattern parent*class, as
+each property would need to scan the tree for matches, deep level
+would mean a lot of iteration and could have a impact on performance.
 
-A function for printing text in text-mode.
+--=20
+Bean
 
-A class for holding a screen-buffer. (readable attributes such as
-width and height)
-A function for presenting the screen-buffer, and returning after a key
-is pressed or timeout (or possibly if bootable media is inserted).
-A function for filling a rectangular subregion with a specific color.
-A function for drawing a box (flags for which sides to draw, color of
-sides, and single-or-double line, and raster-combining op such as XOR
-to help with highlighting selected items).
-A function for drawing a bitmap.
-A function for drawing a string (specify color).
-
-A function for obtaining the user's stored GUI configuration (content
-is specific to the extension).
-And a global setting that specifies which GUI extension is to be loaded.
-
-You can provide a couple prebuilt extensions such as simple scrolling
-text list selectable with arrow keys ala grub-legacy (no GUI
-configuration) and a fancier one more like rEFIt with one horizontal
-list of kernel icons above and a set of tools below (GUI configuration
-is the set of items to place in the toolbar, all others go in the
-kernel list).  These are small enough in scope to get right and cover
-completely with tests.
-
-Yes, fancier menus will emerge out on the net.  Yes, they'll be
-incompatible and have some duplication of effort in terms of
-auto-layout.  But every one of the auto-layout routines will be far
-simpler, because it doesn't have to let the user choose how to divide
-space, etc.  Each only has to accommodate more items in the
-already-defined layout.  Plus, users can always fallback to a good
-version and recovery from a messed-up GUI configuration will be made
-easier.
-
-And, you can work on an extension which is the infinitely-flexible
-pseudo-CSS pseudo-HTML autolayout engine you're already started on.
-But I'm suspicious that it'll never be finished because the scope is
-so large.
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
