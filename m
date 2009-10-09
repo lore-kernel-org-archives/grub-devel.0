@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwFBP-0002QX-Vz
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 09:06:56 -0400
+	id 1MwFfO-0004o0-Lk
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwFBN-0002Oe-In
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:06:53 -0400
+	id 1MwFfM-0004nZ-Ve
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwFBI-0002M6-Eh
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:06:52 -0400
-Received: from [199.232.76.173] (port=43949 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwFBI-0002Lz-AD
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:06:48 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:46449)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <james.dutton@gmail.com>) id 1MwFBH-0003IH-Qe
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:06:48 -0400
-Received: by fxm1 with SMTP id 1so5875195fxm.31
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 06:06:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=pRDno28LwV2XtLwJCnROKer0ddsRA4BhNqpiCdcWW/A=;
-	b=xA2RvQzqVk3GZU9BCcTHf7KLS4dzEBev9/021em7UDpfFbUqciGgFMOK3+UgARteHR
-	ROtkV7utK1c/lZnJgcKlAkIqErCfrogKGq927sumyegL3dls5RaDHTxjnQ8ORn0JbgMk
-	CT5u6/McbaHv5USf/LaoqzeXRDAW65kOcHSF4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=iPhEBpd013RlRlXPrjWZjaRHSR7jlHVjemMeyPgpKU0D4ex+r/L9JF0Z9+aInfnQk1
-	3hq0GeUzIrZ8q6KJ8zNnfFCFF23THGk+W+YPgFIxaKz28ab6GyJposxVRB9hUiKa94tK
-	9Nb9p8khvf5MDsyMfYYqgWfm9fCNtYMDWAsoU=
-MIME-Version: 1.0
-Received: by 10.86.17.4 with SMTP id 4mr2316103fgq.13.1255093606053; Fri, 09 
-	Oct 2009 06:06:46 -0700 (PDT)
-In-Reply-To: <OF4CC7CF7B.E25A21BD-ON86257648.006A5DC6-86257648.006AC821@ni.com>
+	id 1MwFfH-0004mv-Eb
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:51 -0400
+Received: from [199.232.76.173] (port=47591 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwFfH-0004mq-9N
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:47 -0400
+Received: from web37104.mail.mud.yahoo.com ([209.191.85.106]:36864)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <love4boobies@yahoo.com>) id 1MwFfG-00009S-TJ
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 09:37:47 -0400
+Received: (qmail 95363 invoked by uid 60001); 9 Oct 2009 13:37:46 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1255095465; bh=lVrWr5ES40oSNd9cIUbahkydYgFL03RIrJxzMzvVAHE=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=cpXZpz2lW3nRa4S3T4DVHgumITMAgrgU6mdHLHo2SH85yNS3H3luSRYfIJ7adJZGSrkJf/qx6bc8CK8eiMo0mhFxbWzQdt/cMr9auYbbMg6w0ibvzpKw3pVth2UTAMPXAnjQLLwuKwGkeacdymk2SY3bkmh77fHY5u2g+a/pzVE=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=OQ0jWebaRIe7ZKDljEnM7Bu9s75BcPE3vDYUZJf+xtDLeoDhM7UKrbyT2UTr0ny+BUjZG3upS2iLJbFdosEhOsBdz97LV8n1129HUfW8uPs937g6eV4E1I2iweVHu8d99bz3t8jp6y4YVkgg8W6gqqEGuqsQZa4DIpeoAFArMk4=;
+Message-ID: <970783.94976.qm@web37104.mail.mud.yahoo.com>
+X-YMail-OSG: AjcqBWwVM1l80Reivk67Xrv.YTq18L7ZjkKUCYQSbj.4NW61RcgllYYkCunxG_17aeBQQ0xwlDDPmDosNu6FjJI8QMN2fmdSok8olFHA7rtCaASFO.QOkk8rrfkofCY0U7vOuoy253O7iksu3iEoVeHocaZJGFF66VCuyQoaXnSsRwlxvp2axIhCPtXiAqb5PMITCZmiFxuPLVOV_wEg8d1aby0vkUlHcCyVU4mUrO_qz.4F3DW74kmluNfL0VbvjvAeLD5lCjyw38ExE0mTUzXIAJhYNmr2.KE.mkZ2zKCecPdq_QlXhvl_gYnCnTaUlzx7qDUMYcRKtgTgu6HbVhsBmESrZSfIXk9UKuQ-
+Received: from [89.120.221.106] by web37104.mail.mud.yahoo.com via HTTP;
+	Fri, 09 Oct 2009 06:37:45 PDT
+X-Mailer: YahooMailRC/182.10 YahooMailWebService/0.7.347.3
 References: <OF4CC7CF7B.E25A21BD-ON86257648.006A5DC6-86257648.006AC821@ni.com>
-Date: Fri, 9 Oct 2009 14:06:45 +0100
-Message-ID: <ad2655cb0910090606x6c965ec0md6784693c0bdac2c@mail.gmail.com>
-From: James Courtier-Dutton <james.dutton@gmail.com>
+	<ad2655cb0910090606x6c965ec0md6784693c0bdac2c@mail.gmail.com>
+Date: Fri, 9 Oct 2009 06:37:45 -0700 (PDT)
+From: Bogdan <love4boobies@yahoo.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+In-Reply-To: <ad2655cb0910090606x6c965ec0md6784693c0bdac2c@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
 Subject: Re: 16-bit bootloader support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,25 +49,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 13:06:54 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 13:37:53 -0000
+
+Well yes, that's exactly what this discussion was about, wasn't it? :)
+
+Cheers,
+Bogdan
+
+
+
+
+----- Original Message ----
+From: James Courtier-Dutton <james.dutton@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Sent: Fri, October 9, 2009 4:06:45 PM
+Subject: Re: 16-bit bootloader support?
 
 2009/10/7 Gabe Black <Gabe.Black@ni.com>:
 >
 > So I have a real-time OS named Pharlap that has a 16-bit bootloader that
-> ends up switching to 32-bit protected mode and loads the OS. =A0I think i=
-t
+> ends up switching to 32-bit protected mode and loads the OS.  I think it
 > relies on the first sector of the partition being loaded and execution
 > simply started - but in real-mode.
 >
-> Is there any way to have grub do this (legacy or grub2)? =A0I tried
-> chainloading, but I think that may be loading it in 32-bit mode. =A0Any
-> pointers on what code I would have to modify to create that option for gr=
-ub?
+> Is there any way to have grub do this (legacy or grub2)?  I tried
+> chainloading, but I think that may be loading it in 32-bit mode.  Any
+> pointers on what code I would have to modify to create that option for grub?
 >
 > Any help is appreciated.
 >
 
 I don't think grub can work on any CPU below a 80386.
 It probably will no work on 8086, 80186 and 80286.
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+      
 
 
