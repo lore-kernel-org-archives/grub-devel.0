@@ -1,60 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MwJG4-0000v3-OE
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 13:28:00 -0400
+	id 1MwJRB-0000LU-Ts
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2009 13:39:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MwJG2-0000tW-OZ
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:27:58 -0400
+	id 1MwJR9-0000If-On
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:39:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MwJFx-0000ox-55
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:27:57 -0400
-Received: from [199.232.76.173] (port=51035 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MwJFx-0000ou-1S
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:27:53 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:38471)
+	id 1MwJR8-0000HU-RB
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:39:27 -0400
+Received: from [199.232.76.173] (port=55398 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MwJR8-0000HI-Mp
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:39:26 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:44129)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1MwJFw-0005RW-HT
-	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:27:52 -0400
-Received: by fxm1 with SMTP id 1so6099186fxm.31
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 10:27:51 -0700 (PDT)
+	(envelope-from <hramrach@gmail.com>) id 1MwJR8-0007Bm-7Z
+	for grub-devel@gnu.org; Fri, 09 Oct 2009 13:39:26 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so368877fga.12
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2009 10:39:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:sender:received:in-reply-to
 	:references:date:x-google-sender-auth:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=PvGfJ8Y2Bzr07KYlhcs4lBHH6KfNi3Y/XKfkyoZl3uc=;
-	b=HVXaVTpDBkKsqCLxCuQTLs4ziJcbmLsKBAb1BDHuojBu7VaZqUWBFKZ1pIAp31/Spr
-	x0DyuLAMPLznohg7HP2I/5pPJ+XVRaRjD8E6snb+5G5wFAjDlAJbT/9earRhtFuFDmtg
-	3UjJ8XkPW2AdwbT6rFbx4c5PDrla27RUIE7a8=
+	bh=VgPVFZPPsvo5QDSAxyzzJvuqAa7rP9N67YW9C33icN0=;
+	b=eQcz/soOkSwq6OpY3Vei641nR7vX5L/yHC1bZ3npJ/0HIC0J4HZNM7mzLu2rTKNKJU
+	88mSVi+B/IX7PmvVIvcavxBA3isdwEP6WC/SKnqShGNO8WIv1An29ntX09xc0mY0rACI
+	xXIXqXnw8o0KIIgVCSgh1UreEQg6vHOu0HWUA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	b=OyPByzbi7lndww4fqzCK3BVg1O7oZUA1PgLkmOCCeNVeXDhtO+PGAZcFK++rlmBZ8u
-	x8AApqBtOErG5jS+swcY1WrjfPIU7W4HtaQGxehijVTuICGc0V2CFrS+dX5F7URza9Z8
-	5iH45tgAFUdvTGnirtAjjhq9u8hfm4wl+2PM8=
+	b=Hz4M6IOI+feQnT0pKhY5Tf7u2hrGxbhZVRgXRGceQ0G8Y+MQ0doVwq0CM0lDQYDHnx
+	YV5DZfddJkm/6bYlsTAHhSDjEH7PRPFDv2DJjLcXegJalqNBA809vfZeYuUmXum1EK2n
+	GdABdUZ2NwIFKDFAJ9GOmhuQCcT9lJbKwzCsg=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.86.240.9 with SMTP id n9mr2649637fgh.70.1255109271490; Fri, 09 
-	Oct 2009 10:27:51 -0700 (PDT)
-In-Reply-To: <ca0f59980910090948y7a3a179cjfc165ec49d19b767@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980910082045y5d955d28j7b0088bc23b119a1@mail.gmail.com>
-	<a5d587fb0910090452s436070bamae9da3f8afdbcf3b@mail.gmail.com>
-	<ca0f59980910090548o16dd337cjf6b50212fa1e36e@mail.gmail.com>
-	<a5d587fb0910090720p51839490j69145593a02e55d2@mail.gmail.com>
-	<ca0f59980910090754n5dee715cxc6fa90c483ce49bb@mail.gmail.com>
-	<a5d587fb0910090857n3c3fe936jb83d2b4549896c3b@mail.gmail.com>
-	<ca0f59980910090917l5ad9ddeey23184d4f1f2ecb12@mail.gmail.com>
-	<a5d587fb0910090929h31e816fj35766f5b1917b5c6@mail.gmail.com>
-	<ca0f59980910090948y7a3a179cjfc165ec49d19b767@mail.gmail.com>
-Date: Fri, 9 Oct 2009 19:27:51 +0200
-X-Google-Sender-Auth: aa3ec51d2d5b9f8a
-Message-ID: <a5d587fb0910091027k3744e2e7wd6944b9c10197614@mail.gmail.com>
+Received: by 10.86.254.17 with SMTP id b17mr2656535fgi.65.1255109965151; Fri, 
+	09 Oct 2009 10:39:25 -0700 (PDT)
+In-Reply-To: <48f46e890910012219p532d62c5j76639080867e72de@mail.gmail.com>
+References: <a5d587fb0910010817o1bfffb38vb9b76ee79637b7a1@mail.gmail.com>
+	<ca0f59980910010848s62564675jbbf39e9252ccf474@mail.gmail.com>
+	<a5d587fb0910011129x1aadc515k9358d4d4320c0fb7@mail.gmail.com>
+	<ca0f59980910011255o7a21fec3x1f5a89f3c77f6a39@mail.gmail.com>
+	<48f46e890910012219p532d62c5j76639080867e72de@mail.gmail.com>
+Date: Fri, 9 Oct 2009 19:39:25 +0200
+X-Google-Sender-Auth: a9ea89b65e214076
+Message-ID: <a5d587fb0910091039m68826c47t4977651bdcbd8e71@mail.gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: Creating an (Apple) EFI bootable media
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,188 +62,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 17:27:59 -0000
+X-List-Received-Date: Fri, 09 Oct 2009 17:39:28 -0000
 
-2009/10/9 Bean <bean123ch@gmail.com>:
-> On Sat, Oct 10, 2009 at 12:29 AM, Michal Suchanek <hramrach@centrum.cz> w=
-rote:
->> 2009/10/9 Bean <bean123ch@gmail.com>:
->>> On Fri, Oct 9, 2009 at 11:57 PM, Michal Suchanek <hramrach@centrum.cz> =
-wrote:
->>>> I am suggesting an interface that allows style commands like
->>>>
->>>> style {
->>>>
->>>> (class=3D=3Dbutton).(text=3D=3DOK) { <style> }
->>>>
->>>> (class=3D=3Ddialog).<nothing here>.(class=3Dbutton) { <style> }
->>>>
->>>> (class=3D=3Dbuttonbar) { direction =3D right_to_left }
->>>>
->>>> (class=3D=3Dbutton) {
->>>> =C2=A0border_top =3D button_top
->>>> =C2=A0border_left =3D button_left
->>>> =C2=A0...
->>>> }
->>>>
->>>> }
->>>>
->>>> for
->>>>
->>>> panel { class =3D dialog ; direction =3D top_to_bottom
->>>> =C2=A0panel {
->>>> =C2=A0 scroll =3D auto
->>>> =C2=A0 =C2=A0text { Blah blah blah... }
->>>> =C2=A0}
->>>> =C2=A0panel { class =3D buttonbar ;
->>>> =C2=A0panel { class =3D button ; img { check.png } ;text { OK } ; comm=
-and =3D
->>>> <something> }
->>>> =C2=A0panel { class =3D button ; img { cross.png } ;text { Cancel } ;
->>>> command =3D <something>}
->>>> =C2=A0}
->>>> }
->>>>
->>>> The exact syntax and semantic of the selectors it to be defined.
->>>>
->>>> They may be imperative commands that are applied immediately to all
->>>> widgets currently in existence or they may be stored in a style
->>>> database that widgets consult each time they are drawn or some
->>>> combination of the above (for example the style commands affect a
->>>> style database in order of appearance but do not affect widgets
->>>> directly).
->>>>
->>>> I guess the styles that appear in the main config (grub.cfg or loaded
->>>> by loadcfg) should be added together so that scripts that generate
->>>> different parts of the file can add style bits for their widgets.
->>>>
->>>> loadstyle command should reset all widget style properties to default
->>>> (either widget default or the state after loading config) and then
->>>> interpret the content of the file as if it was enclosed in style {}.
->>>>
->>>> When loadstyle is repeated the widgets should be reset again so that
->>>> previous style cannot affect the newly loaded style.
->>>
->>> Hi,
->>>
->>> Perhaps it can be written like this:
->>>
->>> class {
->>
->> perhaps this should be
->>
->> style {
->>
->>> =C2=A0button.text_OK { <style>}
->>
->> text_OK is quite ugly for a selector that specifies that the property
->> text should be equal OK.
->>
->> What if the text contains a space or underscore or the property
->> contains underscore?
->>
->>> =C2=A0dialog.*button { <style> }
->>
->> perhaps this should be
->>
->> dialog.*.button
->>
->> meaning there is one element in between or
->>
->> dialog.**.button
->>
->> meaning there can be zero or more elements in between {which is sorely
->> missing from CSS}
+2009/10/2 Peter Cros <pxwpxw8@gmail.com>:
+> OSX bless works for me with grub.efi in any hfsplus partition using the f=
+orm
+> =C2=A0 bless --folder /xyz=C2=A0 --file /xyz/grub/grub.efi
+> (if the file paths are correct - I use GUI and drag the file icon onto a
+> terminal commandline)
 >
-> Hi,
+> However it is not always necessary to bless. On Apple Mac, the UEFI spec
+> will boot *.efi=C2=A0 without needing to be blessed, and without refit, i=
+f it
+> fits the naming convention in the UEFI spec. So a simple bootable package
+> can be built.
 >
-> Do we need to distinguish the situation that exactly one element is in
-> between ?
+> http://www.uefi.org/specs/ -
+> =C2=A0EFI System Partition Subdirectory Registry
+> =C2=A0UEFI Specification Version 2.3
+> =C2=A03.4.1.1 Removable Media Boot Behavior - Table 9. UEFI Image Types
 >
->>
->>> =C2=A0buttonbar { direction =3D right_to_left }
->>> =C2=A0button { =C2=A0border_top =3D button_top =C2=A0border_left =3D bu=
-tton_left }
->>> }
->>>
->>> panel { class =3D dialog ; direction =3D top_to_bottom
->>> =C2=A0panel {
->>> =C2=A0 scroll =3D auto
->>> =C2=A0 =C2=A0text { Blah blah blah... }
->>> =C2=A0}
->>> =C2=A0panel { class =3D buttonbar ;
->>> =C2=A0panel { class =3D button ; img { check.png } ;text { class=3Dtext=
-_OK } ;
->>> command =3D<something> }
->>> =C2=A0panel { class =3D button ; img { cross.png } ;text { class=3Dtext=
-_Cancel
->>> } ; command =3D <something>}
->>> =C2=A0}
->>> =C2=A0}
->>>
->>
->> This resolves the syntax issue somewhat but there is still problem
->> with the order in which the rules are applied.
+> If grub.efi is renamed to bootx64.efi or bootia32.efi and placed in fat32=
+ or
+> hfsplus tree /efi/boot, it will then be shown on the restart with Optiion
+> key.
 >
-> We can first try parent*class format, from near to far, then class
-> itself. If class is not set, use the widget name, for example, in the
-> following config:
+> However to get an automatic default boot, probably requires the bless for=
+m
+> with the --setBoot option.
 >
-> panel
-> {
-> =C2=A0class =3D aa
-> =C2=A0panel {
-> =C2=A0class =3D bb
-> =C2=A0panel {
-> =C2=A0 =C2=A0text { class=3Dcc id=3Dtext1 }
-> =C2=A0}
-> =C2=A0text { id=3Dtext2}
-> }
+> For Apple Mac with 64 bit EFI -
+> =C2=A0pxw@im:~/test$ tree efi
+> =C2=A0efi
+> =C2=A0`-- boot
+> =C2=A0=C2=A0=C2=A0=C2=A0 |-- bootx64.efi
+> =C2=A0=C2=A0=C2=A0=C2=A0 |-- bootx64.icns
+> =C2=A0=C2=A0=C2=A0=C2=A0 `-- grub.cfg
 >
-> We scan the following section in order:
->
-> text1:
-> bb.cc
-> bb.**.cc:
-> aa.*.cc
-> aa.**.cc
-> cc
 
-I would guess it should be
+This works nicely for me. The steps are:
 
-* /* everything */
-text /* =3D **.text */
-cc /* class specified */
-aa.**.text
-aa.**.cc
-bb.**.text /* nearer start*/
-bb.**.cc
-aa.*.text /* less starry */
-aa.*,cc
-bb.text
-bb.cc
-aa.bb..text /* more elements specified in the path */
-aa.bb.cc
+1) build grub for efi 32bit a efi 64bit
+2) use mkimage to add all modules (except kernel) to grub.efi
+3) format a fat32/mbr flash disk
+3) copy the appropriate .efi images to the directory structure as above
+4) create a grub.cfg and remember to include a font if needed
 
-meaning that a property can be set by any of the above but the later
-styles (lower in the list) can override properties set earlier.
-
-This is similar to what X props or CSS would do - the resulting
-properties do not depend on the order of styling in text but on how
-"specific" the selector is.
-
-This requires a style store separate from the widgets but likely
-results in somewhat tidier and better predicatble behaviour than
-setting the properties directly on the widgets. The separate style
-store also means that you can save the state before loading a style
-and reset it later quite easily.
-
-Overriding styles in this system is problematic, that's why the
-properties should be reset when a different style is loaded.
-
-The properties set directly on the widgets should be probably
-consulted first, before the * style, and it should be possible to
-restore them when the style is changed.
+Now the plug the flash disk into a mac and start/restart it while
+holding ALT. The boot menu welcomes you with a EFI boot option even
+before it finds the OS X boot options ;-)
 
 Thanks
 
