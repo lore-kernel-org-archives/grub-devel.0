@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxI7m-0004YX-By
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 06:27:30 -0400
+	id 1MxI8h-00054I-Nd
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 06:28:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxI7k-0004WO-8t
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:27:28 -0400
+	id 1MxI8g-00053D-54
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:28:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxI7e-0004T5-RJ
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:27:27 -0400
-Received: from [199.232.76.173] (port=48714 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxI7e-0004Si-Bq
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:27:22 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:60490)
+	id 1MxI8e-000520-Na
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:28:25 -0400
+Received: from [199.232.76.173] (port=48761 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxI8e-00051q-FV
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:28:24 -0400
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:51083 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MxI7c-0000Kg-T4
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:27:21 -0400
-Received: from [85.180.51.101] (e180051101.adsl.alicedsl.de [85.180.51.101])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MbtTu-1MgJCC0hZW-00Jde5; Mon, 12 Oct 2009 12:27:02 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4AD2FD47.3050801@gmail.com>
-References: <1255337746.3204.23.camel@fz.local>
-	<20091012.020508.00113728.davem@davemloft.net>
-	<4AD2FD47.3050801@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 12 Oct 2009 12:27:01 +0200
-Message-Id: <1255343221.3204.41.camel@fz.local>
+	(envelope-from <davem@davemloft.net>) id 1MxI8d-0000Yb-DU
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:28:23 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id E9FB0C8C2A3;
+	Mon, 12 Oct 2009 03:28:38 -0700 (PDT)
+Date: Mon, 12 Oct 2009 03:28:38 -0700 (PDT)
+Message-Id: <20091012.032838.82254107.davem@davemloft.net>
+To: phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <4AD3043C.10204@gmail.com>
+References: <ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
+	<20091012.031430.106385568.davem@davemloft.net>
+	<4AD3043C.10204@gmail.com>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.28.0 
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+5/KUPHUraAtckNJ8JA0ZzA0qoA5FwJw9sa1o
-	VtiFGWaYfVwRCRgQUtlipVs5D0GBok+qpd7GjXOi+iRlwonpUg
-	1vU/7swmRBi4vsDESWc7g==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org, proski@gnu.org, bean123ch@gmail.com
 Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,25 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 10:27:28 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 10:28:26 -0000
 
-Am Montag, den 12.10.2009, 11:56 +0200 schrieb Vladimir 'phcoder'
-Serbinenko:
-> How accurate is qemu-system-sparc64?
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Date: Mon, 12 Oct 2009 12:26:04 +0200
 
-The qemu status page says `Dev only' in red.
-Both Debian lenny and testing sparc isos don't boot. It hangs at
-`Welcome to OpenBIOS'
-With qemu-system-sparc the cd boots but then complains that only 64bit
-sparc systems are now supported.
+> It was removed as a part of following commit
+> 2009-06-10  Pavel Roskin  <proski@gnu.org>
+> 
+>         * configure.ac: Use -nostdlib when probing for the target.  It
+>         should not be required to have libc for the target.
+> 
+>         * configure.ac: Remove checks for __bswapsi2 and __bswapdi2,
+>         they fail without libc headers for the target.
+>         * include/grub/powerpc/libgcc.h: Use weak attribute for all
+>         exports.
+>         * include/grub/sparc64/libgcc.h: Likewise.  Don't use
+>         preprocessor conditionals.
+> 
+> Do you think we should just revert it?
 
-The OpenSolaris sparc CD directly goes to an OpenFirmware prompt with
--sparc64
-With -sparc it prints some stuff and then `Unsupported image format'
-
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+Probably.
 
 
