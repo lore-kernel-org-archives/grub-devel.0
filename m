@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxHg3-0005zF-Rj
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 05:58:51 -0400
+	id 1MxHrg-0005bU-7O
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxHg1-0005xn-Ce
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:58:49 -0400
+	id 1MxHre-0005ay-BY
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxHfw-0005vI-Vw
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:58:48 -0400
-Received: from [199.232.76.173] (port=43716 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxHfw-0005vE-CA
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:58:44 -0400
-Received: from mail-pz0-f192.google.com ([209.85.222.192]:57366)
+	id 1MxHrc-0005aH-4v
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:49 -0400
+Received: from [199.232.76.173] (port=34885 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxHrb-0005a3-Ql
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:47 -0400
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:37145 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MxHfv-00047o-TL
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:58:44 -0400
-Received: by pzk30 with SMTP id 30so4865038pzk.24
-	for <grub-devel@gnu.org>; Mon, 12 Oct 2009 02:58:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=1vPVmzJR4nWefiUX8A6Av1ME95BtXHbw6PyqzWEcyC0=;
-	b=MHRk6ArPiYk34fgEtVkhkArAA5LYwPsUowQ9jjUJYCzaXbH5BoiAr3zn/TZatYi5o/
-	zrzAm533dTt5sdpVyhGBBxf5Xr23HmJRGKve0J15x6aggUru+zuOxIMq1+BukP2EkCE2
-	0FIUea7oHwy9Qe9lkaLq0RQJayEy4UfMIE/TQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=MVuGUmU1J0IzNIovpGKvUd7gBVxdq7KMZ35Ty4d3W8ve92rJgr145FDUlKDbpIvERO
-	lGdCfVTsdSMhWi2ax0BOY2Hw1acK9mm++ZfnSEEgcB8vwZQqHyiJg+QpQqsBoHnXZi4x
-	P+DJrZioS9cvNxBuLtbpNTCCdVE+qTOXoScBc=
-MIME-Version: 1.0
-Received: by 10.140.194.7 with SMTP id r7mr422487rvf.294.1255341522138; Mon, 
-	12 Oct 2009 02:58:42 -0700 (PDT)
-In-Reply-To: <1255337746.3204.23.camel@fz.local>
+	(envelope-from <davem@davemloft.net>) id 1MxHrb-00060C-F1
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:47 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 50653C8C2A3;
+	Mon, 12 Oct 2009 03:11:03 -0700 (PDT)
+Date: Mon, 12 Oct 2009 03:11:03 -0700 (PDT)
+Message-Id: <20091012.031103.170762083.davem@davemloft.net>
+To: phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <4AD2FD47.3050801@gmail.com>
 References: <1255337746.3204.23.camel@fz.local>
-Date: Mon, 12 Oct 2009 17:58:42 +0800
-Message-ID: <ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<20091012.020508.00113728.davem@davemloft.net>
+	<4AD2FD47.3050801@gmail.com>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org, fzielcke@z-51.de
 Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,42 +45,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 09:58:49 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 10:10:50 -0000
 
-On Mon, Oct 12, 2009 at 4:55 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> David are you still there?
-> And also anyone who has access to a powerpc machine (and experience)?
->
-> In Debian we the problem that the `__ashldi3' and `__bswapsi2' symbols
-> can't be found in the grub-ieee1275 build on powerpc and also sparc.
->
-> Jordi already noticed this with the 1.96+20090721-4 IIRC and now other
-> people noticed this with 1.97~beta3
-> AFAICS there wasn't anything relevant changed on our side, so seems to
-> be a gcc issue.
->
-> `__ashldi3' is listed in include/grub/powerpc/libgcc.h and `__bswapsi2'
-> in the sparc64 header.
-> But something has now changed that this isn't enough anymore, at least
-> in Debian.
->
-> We used gcc 4.3.3 at the time Jordi noticed this and now switched to
-> gcc-4.4.1.
->
-> And David we still have this sparc bug open, which I forwared to
-> grub-devel:
-> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=538030
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Date: Mon, 12 Oct 2009 11:56:23 +0200
 
-Hi,
+> How accurate is qemu-system-sparc64? We could have an automated
+> regression testing for it - this should keep grub-sparc reasonably
+> working and permit minor (and perhaps even major) developpement
 
-Try my branch, it includes the libgcc functions in grub instead of
-rely on external library. It builds and run properly for
-powerpc-ieee1275 last time I check.
-
--- 
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Personally, I don't know as I've never used it.
 
 
