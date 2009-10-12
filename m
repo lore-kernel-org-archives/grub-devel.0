@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxLXE-0005yA-UH
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 10:06:00 -0400
+	id 1MxMqR-0001ho-Hx
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 11:29:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxLXB-0005vr-21
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 10:05:57 -0400
+	id 1MxMqP-0001er-4K
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 11:29:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxLX4-0005tZ-8a
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 10:05:54 -0400
-Received: from [199.232.76.173] (port=46274 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxLX4-0005tN-3L
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 10:05:50 -0400
-Received: from mail-px0-f202.google.com ([209.85.216.202]:61703)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MxLX3-0003ER-FD
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 10:05:49 -0400
-Received: by pxi40 with SMTP id 40so9407939pxi.24
-	for <grub-devel@gnu.org>; Mon, 12 Oct 2009 07:05:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=8xTlFTJ34JXGM4rWox8H2H2nCGf+3VMChBH/X900sx4=;
-	b=VO+SpUHKM+BNkR8Tvnso555k9Q83klX7Z45isP4SOxFR4yFBXvh64M4DWtxNXFIfM0
-	axGzZ1ABUKU/nkigsxzshH3Ov/qeZbHWrIbkb5czmHuvhKrCIhHrGYwcb/vli6lsNase
-	0eSRlmQrNGO2PctwJkWbV4BP257WWhOQYSC2Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=KZ9y1cKFIZSF18Wm8rn1ksws2tkR7ANH6FHkS8JhtwrGLV1gG0BYZTUnJirREg6h78
-	48ji/wESxh2qxQ/1QCbQNv88tWCnoDdNIMikgcodLDRe/a/xNXFde8FtyxoXEYFyBlGn
-	tC/s16NjV9mJAjjlbNsmP0Q31REz7wPxylLnE=
-MIME-Version: 1.0
-Received: by 10.140.178.2 with SMTP id a2mr471392rvf.274.1255356346083; Mon, 
-	12 Oct 2009 07:05:46 -0700 (PDT)
-In-Reply-To: <20091012.040735.69101007.davem@davemloft.net>
+	id 1MxMqK-0001We-4G
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 11:29:52 -0400
+Received: from [199.232.76.173] (port=51651 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxMqJ-0001WI-Vp
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 11:29:48 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:20786)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MxMqJ-0000AI-Ko
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 11:29:47 -0400
+Received: from unknown (HELO smtprelay1.cesmail.net) ([192.168.1.111])
+	by c60.cesmail.net with ESMTP; 12 Oct 2009 11:29:46 -0400
+Received: from [192.168.0.22] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by smtprelay1.cesmail.net (Postfix) with ESMTPSA id EE4DA34C69;
+	Mon, 12 Oct 2009 11:29:44 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: David Miller <davem@davemloft.net>
+In-Reply-To: <20091012.032838.82254107.davem@davemloft.net>
 References: <ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
 	<20091012.031430.106385568.davem@davemloft.net>
-	<ca0f59980910120331web05451oa27a8a457ce16845@mail.gmail.com>
-	<20091012.040735.69101007.davem@davemloft.net>
-Date: Mon, 12 Oct 2009 22:05:46 +0800
-Message-ID: <ca0f59980910120705o792e0920i8ac8245ea2fde47@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<4AD3043C.10204@gmail.com>
+	<20091012.032838.82254107.davem@davemloft.net>
+Content-Type: text/plain
+Date: Mon, 12 Oct 2009 11:29:44 -0400
+Message-Id: <1255361384.27987.8.camel@mj>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 (2.26.3-1.fc11) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: phcoder@gmail.com, bean123ch@gmail.com, grub-devel@gnu.org
 Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,34 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 14:05:57 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 15:29:53 -0000
 
-On Mon, Oct 12, 2009 at 7:07 PM, David Miller <davem@davemloft.net> wrote:
-> From: Bean <bean123ch@gmail.com>
-> Date: Mon, 12 Oct 2009 18:31:12 +0800
->
->> To use the libgcc, we need to link the object file, this doesn't work
->> in system that use non ELF format like mach-o.
->
-> How can one even build programs in the mach-o format if linking
-> object files is not allowed? :-)
->
-> If this is just for embedded cross compile situations, just forget it.
->
-> We just require that you have a fully functioning cross build
-> environment and that means you need to have a C library around.
+On Mon, 2009-10-12 at 03:28 -0700, David Miller wrote:
+> > Do you think we should just revert it?
+> 
+> Probably.
 
-Hi,
+The purpose of the patch was to remove the requirement that the target
+libc development package is present.  That's a common situation for
+x86_64 systems that may have a 32-bit capable compiler, and maybe the
+32-bit libc installed as a dependency of a 32-bit package (e.g. wine),
+but no the files necessary to link against the 32-bit libc.
 
-One of the main platform of powerpc-ieee1275 is apple's ppc machine,
-which installs OSX by default. But OSX uses mach-o object and
-executable file, not ELF. The mach-o image generated by gcc of OSX
-isn't recognized by the ieee1275 firmware.
+I don't know why the checks need to be reinstated, but if it's really
+needed to be done, we could use the trick described in the gcc manual:
+
+`-print-libgcc-file-name'
+     Same as `-print-file-name=libgcc.a'.
+
+     This is useful when you use `-nostdlib' or `-nodefaultlibs' but
+     you do want to link with `libgcc.a'.  You can do
+
+          gcc -nostdlib FILES... `gcc -print-libgcc-file-name`
+
+This way, it should be possible to check if the functions are in libgcc
+without requiring libc.
 
 -- 
-Bean
-
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+Regards,
+Pavel Roskin
 
 
