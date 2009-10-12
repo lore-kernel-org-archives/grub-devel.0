@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxIkM-0006sv-QV
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 07:07:22 -0400
+	id 1MxJsX-000496-O6
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 08:19:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxIkL-0006sa-7M
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 07:07:21 -0400
+	id 1MxJsW-00047T-9q
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 08:19:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxIkK-0006sA-2w
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 07:07:20 -0400
-Received: from [199.232.76.173] (port=50213 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxIkJ-0006s6-QC
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 07:07:19 -0400
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:52337 helo=sunset.davemloft.net)
+	id 1MxJsR-0003wT-Lr
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 08:19:51 -0400
+Received: from [199.232.76.173] (port=48377 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxJsR-0003wH-98
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 08:19:47 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:58757)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1MxIkJ-00079l-6v
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 07:07:19 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 3FC07C8C2A3;
-	Mon, 12 Oct 2009 04:07:35 -0700 (PDT)
-Date: Mon, 12 Oct 2009 04:07:35 -0700 (PDT)
-Message-Id: <20091012.040735.69101007.davem@davemloft.net>
-To: grub-devel@gnu.org, bean123ch@gmail.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <ca0f59980910120331web05451oa27a8a457ce16845@mail.gmail.com>
-References: <ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
-	<20091012.031430.106385568.davem@davemloft.net>
-	<ca0f59980910120331web05451oa27a8a457ce16845@mail.gmail.com>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
+	(envelope-from <fzielcke@z-51.de>) id 1MxJsQ-0001uW-MA
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 08:19:47 -0400
+Received: from [85.180.51.101] (e180051101.adsl.alicedsl.de [85.180.51.101])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0LcCDx-1MXuk93fbZ-00k38h; Mon, 12 Oct 2009 14:19:45 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <4AA79920.9030506@redhat.com>
+References: <4AA77CFD.3000806@redhat.com>
+	<1252491992.2998.11.camel@fz.local>  <4AA79920.9030506@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 12 Oct 2009 14:19:44 +0200
+Message-Id: <1255349984.3204.57.camel@fz.local>
 Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+X-Mailer: Evolution 2.28.0 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: powerpc/sparc problems
+X-Provags-ID: V01U2FsdGVkX18PWGpcjLkTM7g8UVNpDhBFEr9uJ4pKOK7y1Zn
+	Cy0ESodpRJnDbgE167+dYnU3ojBFOjmC+nQeG9M/x9Nz9zgU5Z
+	NfM3pEvwodX8CHZJLpQZg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Peter Rajnoha <prajnoha@redhat.com>
+Subject: Re: Changes in device-mapper and LVM2 that can affect grub's
+ functionality
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +48,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 11:07:21 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 12:19:52 -0000
 
-From: Bean <bean123ch@gmail.com>
-Date: Mon, 12 Oct 2009 18:31:12 +0800
+CCing you cause I'm not sure if you're still subscribed.
 
-> To use the libgcc, we need to link the object file, this doesn't work
-> in system that use non ELF format like mach-o.
+Am Mittwoch, den 09.09.2009, 14:01 +0200 schrieb Peter Rajnoha:
+> 
+> OK, I'll try to talk with Kay again and discuss all the problems that
+> this "udev law" brings in real-life situations for dm devices and
+> everything using it.
+> 
+> I just needed your opinion, too, thanks! So maybe we have one more
+> argument against such layout for udev guys... 
 
-How can one even build programs in the mach-o format if linking
-object files is not allowed? :-)
+Did you had any luck?
+We just got a bug report now from the Debian lvm2 maintainer who wants
+to remove his change he made for us and make the LVM devices the
+upstream way.
 
-If this is just for embedded cross compile situations, just forget it.
 
-We just require that you have a fully functioning cross build
-environment and that means you need to have a C library around.
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
 
 
