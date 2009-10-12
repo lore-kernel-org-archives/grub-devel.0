@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxHrg-0005bU-7O
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:52 -0400
+	id 1MxHuz-0007QV-Th
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 06:14:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxHre-0005ay-BY
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:50 -0400
+	id 1MxHuy-0007P8-Ac
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:14:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxHrc-0005aH-4v
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:49 -0400
-Received: from [199.232.76.173] (port=34885 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxHrb-0005a3-Ql
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:47 -0400
+	id 1MxHux-0007NB-0g
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:14:15 -0400
+Received: from [199.232.76.173] (port=54253 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxHuw-0007Mn-NL
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:14:14 -0400
 Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:37145 helo=sunset.davemloft.net)
+	([74.93.104.97]:37149 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1MxHrb-00060C-F1
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:10:47 -0400
+	(envelope-from <davem@davemloft.net>) id 1MxHuw-0006aF-D9
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 06:14:14 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 50653C8C2A3;
-	Mon, 12 Oct 2009 03:11:03 -0700 (PDT)
-Date: Mon, 12 Oct 2009 03:11:03 -0700 (PDT)
-Message-Id: <20091012.031103.170762083.davem@davemloft.net>
-To: phcoder@gmail.com
+	by sunset.davemloft.net (Postfix) with ESMTP id 5516AC8C2A3;
+	Mon, 12 Oct 2009 03:14:30 -0700 (PDT)
+Date: Mon, 12 Oct 2009 03:14:30 -0700 (PDT)
+Message-Id: <20091012.031430.106385568.davem@davemloft.net>
+To: grub-devel@gnu.org, bean123ch@gmail.com
 From: David Miller <davem@davemloft.net>
-In-Reply-To: <4AD2FD47.3050801@gmail.com>
+In-Reply-To: <ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
 References: <1255337746.3204.23.camel@fz.local>
-	<20091012.020508.00113728.davem@davemloft.net>
-	<4AD2FD47.3050801@gmail.com>
+	<ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
 X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org, fzielcke@z-51.de
+Cc: 
 Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,15 +44,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 10:10:50 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 10:14:16 -0000
 
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Date: Mon, 12 Oct 2009 11:56:23 +0200
+From: Bean <bean123ch@gmail.com>
+Date: Mon, 12 Oct 2009 17:58:42 +0800
 
-> How accurate is qemu-system-sparc64? We could have an automated
-> regression testing for it - this should keep grub-sparc reasonably
-> working and permit minor (and perhaps even major) developpement
+> Try my branch, it includes the libgcc functions in grub instead of
+> rely on external library. It builds and run properly for
+> powerpc-ieee1275 last time I check.
 
-Personally, I don't know as I've never used it.
+Good luck when the compiler changes the interface and/or semantics of
+these routines in a future version.  Will you enumerate your in-tree
+copies by gcc version with ifdefs or similar?
+
+That's why gcc and it's libgcc are distributed together, and gcc
+configures itself to link with a specific libgcc and only that libgcc.
+
+This whole things perfectly fine in GRUB when I implemented the
+necessary machinery to find if these routines exist in libgcc at
+configure time and to reference them properly in the build.
+
+They've merely been broken meanwhile and someone just needs to rectify
+that regression.
 
 
