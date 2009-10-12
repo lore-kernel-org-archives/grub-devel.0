@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxGhE-0000wD-0h
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 04:56:00 -0400
+	id 1MxGpu-0005ZC-TY
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 05:04:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxGhB-0000ux-T0
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 04:55:57 -0400
+	id 1MxGpt-0005WU-5O
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:04:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxGh6-0000tB-7k
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 04:55:57 -0400
-Received: from [199.232.76.173] (port=35704 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxGh6-0000t2-11
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 04:55:52 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:57690)
+	id 1MxGpr-0005SY-98
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:04:56 -0400
+Received: from [199.232.76.173] (port=52469 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxGpq-0005SG-VA
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:04:55 -0400
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:33965 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MxGh5-0000dV-BF
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 04:55:51 -0400
-Received: from [85.180.51.101] (e180051101.adsl.alicedsl.de [85.180.51.101])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0LoKNd-1MM13y1bXF-00goJo; Mon, 12 Oct 2009 10:55:48 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 12 Oct 2009 10:55:46 +0200
-Message-Id: <1255337746.3204.23.camel@fz.local>
+	(envelope-from <davem@davemloft.net>) id 1MxGpq-0002Nr-Ag
+	for grub-devel@gnu.org; Mon, 12 Oct 2009 05:04:54 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 12E6FC8C2A3;
+	Mon, 12 Oct 2009 02:05:09 -0700 (PDT)
+Date: Mon, 12 Oct 2009 02:05:08 -0700 (PDT)
+Message-Id: <20091012.020508.00113728.davem@davemloft.net>
+To: fzielcke@z-51.de
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <1255337746.3204.23.camel@fz.local>
+References: <1255337746.3204.23.camel@fz.local>
+X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.28.0 
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18M+ldyVx3cjvJzJur/Aa1pIzq0gIrbUb7TX9c
-	WNBLAJ0X+usu6E2HwakXCTGjk04DyfqqRjxc0oySdl9PjPrJrW
-	qnVxwHmhoKvNV1prD1aYA==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: David Miller <davem@davemloft.net>
-Subject: powerpc/sparc problems
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org
+Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,35 +43,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 08:55:58 -0000
+X-List-Received-Date: Mon, 12 Oct 2009 09:04:57 -0000
 
-David are you still there?
-And also anyone who has access to a powerpc machine (and experience)?
+From: Felix Zielcke <fzielcke@z-51.de>
+Date: Mon, 12 Oct 2009 10:55:46 +0200
 
-In Debian we the problem that the `__ashldi3' and `__bswapsi2' symbols
-can't be found in the grub-ieee1275 build on powerpc and also sparc.
+> And David we still have this sparc bug open, which I forwared to
+> grub-devel:
+> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=538030
 
-Jordi already noticed this with the 1.96+20090721-4 IIRC and now other
-people noticed this with 1.97~beta3
-AFAICS there wasn't anything relevant changed on our side, so seems to
-be a gcc issue.
+I'm about to head to Tokyo for the Linux Kernel summit and
+the Japan Linux Symposium so I'll be out of commission for
+a few weeks again.
 
-`__ashldi3' is listed in include/grub/powerpc/libgcc.h and `__bswapsi2'
-in the sparc64 header.
-But something has now changed that this isn't enough anymore, at least
-in Debian.
+Right when I'm about to get back to even trying out the latest
+GRUB I hit another conference or major trip.
 
-We used gcc 4.3.3 at the time Jordi noticed this and now switched to
-gcc-4.4.1.
-
-And David we still have this sparc bug open, which I forwared to
-grub-devel:
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=538030
-
-
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+So please do not make me the critical link in the chain for Sparc
+things until later this year.  If these things are to be fixed sooner
+than that, someone else will need to look into them.
 
 
