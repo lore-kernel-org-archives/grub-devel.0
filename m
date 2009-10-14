@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MxUUK-0000LR-3S
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2009 19:39:36 -0400
+	id 1MxsAk-0002zM-Vs
+	for mharc-grub-devel@gnu.org; Tue, 13 Oct 2009 20:56:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MxUUI-0000Kg-Ln
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 19:39:34 -0400
+	id 1MxsAj-0002z8-FW
+	for grub-devel@gnu.org; Tue, 13 Oct 2009 20:56:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MxUUG-0000KM-7A
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 19:39:33 -0400
-Received: from [199.232.76.173] (port=58361 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MxUUG-0000KC-1k
-	for grub-devel@gnu.org; Mon, 12 Oct 2009 19:39:32 -0400
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:35718 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>)
-	id 1MxUUC-0000ld-82; Mon, 12 Oct 2009 19:39:28 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 7D3A3C8C2A3;
-	Mon, 12 Oct 2009 16:39:44 -0700 (PDT)
-Date: Mon, 12 Oct 2009 16:39:44 -0700 (PDT)
-Message-Id: <20091012.163944.49304084.davem@davemloft.net>
-To: grub-devel@gnu.org, phcoder@gmail.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <4AD34F1D.2060009@gmail.com>
-References: <20091012.032838.82254107.davem@davemloft.net>
-	<1255361384.27987.8.camel@mj> <4AD34F1D.2060009@gmail.com>
-X-Mailer: Mew version 6.2.51 on Emacs 22.1 / Mule 5.0 (SAKAKI)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: proski@gnu.org, bean123ch@gmail.com
-Subject: Re: powerpc/sparc problems
+	id 1MxsAe-0002xa-0K
+	for grub-devel@gnu.org; Tue, 13 Oct 2009 20:56:56 -0400
+Received: from [199.232.76.173] (port=57674 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MxsAd-0002xU-R9
+	for grub-devel@gnu.org; Tue, 13 Oct 2009 20:56:51 -0400
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:55878)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1MxsAd-0004q8-9Q
+	for grub-devel@gnu.org; Tue, 13 Oct 2009 20:56:51 -0400
+Received: from fe-sfbay-09.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	n9E0umaa029169
+	for <grub-devel@gnu.org>; Tue, 13 Oct 2009 17:56:49 -0700 (PDT)
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KRH00900BSRLY00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Tue,
+	13 Oct 2009 17:56:48 -0700 (PDT)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KRH00LO0BYOLG40@fe-sfbay-09.sun.com> for
+	grub-devel@gnu.org; Tue, 13 Oct 2009 17:56:48 -0700 (PDT)
+Date: Tue, 13 Oct 2009 17:53:39 -0700 (PDT)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-id: <alpine.GSO.2.00.0910131751120.10234@oretfbsg.Jrfg.Fha.PBZ>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Customizable fs.lst order
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,13 +53,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2009 23:39:34 -0000
+X-List-Received-Date: Wed, 14 Oct 2009 00:56:57 -0000
 
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Date: Mon, 12 Oct 2009 17:45:33 +0200
+Hi,
 
-> Another idea: we could use nm to generate list of functions in libgcc.
+   In thinking of optimizing the number of disk operations for various 
+operating systems deploying grub, the order of filesystems came up as a simple 
+way to reduce the amount of processing.  If, for example, GRUB2 is deployed on 
+Solaris, and the main use-case is to boot Solaris, there there are really only 
+2 filesystems involed -- either UFS (via the ufs1 module) or ZFS.  Currently, 
+the fs.lst is sorted alphabetically, so those two filesystems would be the 
+last to be probed, wasting time.  Besides hand-editing the filesystem order, 
+are there any plans to include an override or setting for "preferred" 
+filesystems in a particular GRUB2 deployment?
 
-Yes, 'nm' would work too.
+  --S
 
 
