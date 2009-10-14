@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1My6rI-0004c0-80
-	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2009 12:37:52 -0400
+	id 1My6zh-00087Y-Ly
+	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2009 12:46:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1My6rG-0004Yh-1V
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:37:50 -0400
+	id 1My6zg-000866-9n
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:46:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1My6rB-0004S3-Sw
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:37:49 -0400
-Received: from [199.232.76.173] (port=48933 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1My6rB-0004Rs-NQ
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:37:45 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34035 helo=aybabtu.com)
+	id 1My6zb-00081J-Ck
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:46:31 -0400
+Received: from [199.232.76.173] (port=49847 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1My6zb-000817-7X
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:46:27 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36993 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1My6rB-0007Vc-Ar
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:37:45 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1My6za-0000Z7-NF
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 12:46:26 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1My6r7-0001OH-J7
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 18:37:43 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1My6zZ-0001XK-4E
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 18:46:25 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1My6r6-0000TF-Tu
-	for grub-devel@gnu.org; Wed, 14 Oct 2009 18:37:40 +0200
-Date: Wed, 14 Oct 2009 18:37:40 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1My6zY-0000Tp-Fj
+	for grub-devel@gnu.org; Wed, 14 Oct 2009 18:46:24 +0200
+Date: Wed, 14 Oct 2009 18:46:24 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091014163740.GA1739@thorin>
-References: <1255337746.3204.23.camel@fz.local>
-	<ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
-	<20091012.031430.106385568.davem@davemloft.net>
-	<ca0f59980910120331web05451oa27a8a457ce16845@mail.gmail.com>
+Message-ID: <20091014164624.GB1739@thorin>
+References: <b2ac5deb0910070652y4ebecc46o7d7cdc1012f9dbcb@mail.gmail.com>
+	<1254926336.2818.5.camel@fz.local>
+	<b2ac5deb0910120521w5ea01b0eje50500ee46ec878b@mail.gmail.com>
+	<b1ebdcad0910121636j5fa9a946o24950fe0148f8d1@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ca0f59980910120331web05451oa27a8a457ce16845@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <b1ebdcad0910121636j5fa9a946o24950fe0148f8d1@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: powerpc/sparc problems
+Subject: Re: Handling multiple cores by GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,39 +53,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2009 16:37:50 -0000
+X-List-Received-Date: Wed, 14 Oct 2009 16:46:32 -0000
 
-On Mon, Oct 12, 2009 at 06:31:12PM +0800, Bean wrote:
-> On Mon, Oct 12, 2009 at 6:14 PM, David Miller <davem@davemloft.net> wrote:
-> >
-> > Good luck when the compiler changes the interface and/or semantics of
-> > these routines in a future version.  Will you enumerate your in-tree
-> > copies by gcc version with ifdefs or similar?
-> >
-> > That's why gcc and it's libgcc are distributed together, and gcc
-> > configures itself to link with a specific libgcc and only that libgcc.
-> >
-> > This whole things perfectly fine in GRUB when I implemented the
-> > necessary machinery to find if these routines exist in libgcc at
-> > configure time and to reference them properly in the build.
-> >
-> > They've merely been broken meanwhile and someone just needs to rectify
-> > that regression.
-> >
-> 
+On Tue, Oct 13, 2009 at 10:06:59AM +1030, Brendan Trotter wrote:
 > Hi,
 > 
-> To use the libgcc, we need to link the object file, this doesn't work
-> in system that use non ELF format like mach-o. And actually, the int
-> function rarely changed, and some project like openbios also include
-> the libgcc function directly.
+> On Mon, Oct 12, 2009 at 10:51 PM, Swapnil Pimpale
+> <swapnil.pict@gmail.com> wrote:
+> > Actually we are doing an academic project in which we need to have two cores
+> > of Intel Core 2 Duo, running inside the GRUB simultaneously. For that we
+> > need to send an IPI from primary core to the secondary core.  Can you
+> > suggest any pointers to implement this? Has someone done anything similar to
+> > this before?
+> 
+> Is there any sane reason for this? None of GRUB's code is designed for
+> multiple CPUs, and I'd assume that no firmware is designed to handle
+> multiple CPUs either (I know that "PC BIOS" isn't), and I expect that
+> if you wasted your time and got multiple CPUs running inside GRUB then
+> one of the CPUs would do everything while any extra CPU/s would do
+> nothing (until an OS is started and you need to shut down the "do
+> nothing" CPU/s).
 
-David is right.  We shouldn't embed a copy of libgcc code if we can avoid it.
+I don't buy the idea of GRUB having multi-thread;  we're a bootloader,
+not the kernel of an OS.  However, support for multiple CPUs could be
+useful if we treat secondary CPUs as a co-processor (i.e. without
+preemption) and sync with it the same way we do with other hardware,
+e.g.:
 
-If an OS uses mach-o, it just means when compiling native programs they need
-to be in that format, but this is unrelated with the format used by GRUB.  GRUB
-can be built on top of any OS, provided that its dependencies (including an
-ELF-capable toolchain) were installed.
+  int end = 0;
+  void foo () { do_stuff1 ();  end = 1; }
+  do_stuff_in_cpu2 (foo);
+  do_stuff2 ();
+  while (! end);
+
+But I don't think this would be desireable except in very specific situations,
+and I'm not sure which ones.  Perhaps loading a compressed file would be an
+example (so that uncompression and disk poll can be done in parallel).
 
 -- 
 Robert Millan
