@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MyTQx-00025N-HR
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:11 -0400
+	id 1MyVFp-0006Ae-8C
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 14:40:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MyTQw-00024u-27
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:10 -0400
+	id 1MyVFn-0006A6-KU
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 14:40:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MyTQr-000240-LK
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:09 -0400
-Received: from [199.232.76.173] (port=60241 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MyTQr-00023x-GR
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:05 -0400
-Received: from mail-fx0-f205.google.com ([209.85.220.205]:56460)
+	id 1MyVFi-00068E-Iq
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 14:40:46 -0400
+Received: from [199.232.76.173] (port=55998 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MyVFi-000682-4Z
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 14:40:42 -0400
+Received: from mail-fx0-f214.google.com ([209.85.220.214]:57532)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <james.dutton@gmail.com>) id 1MyTQr-0004Fw-18
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:05 -0400
-Received: by fxm1 with SMTP id 1so1314878fxm.31
-	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 09:44:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=L7OC06ZJwuvoWwfwdA427bXw4PTvHlPsogTM5e2yF0s=;
-	b=SLddrcxf85kqB2oahCPPQ7ZBHBXmxYmgv+eY6LmX7RFnakfvZ5jYP2PCA//9+v+r1G
-	uAHb4eQKAaJ1obAC70INlDZFY2NERRBZW9MyIdPhaZ4q6Of27rKlveAqzh0T1ZCsMzCQ
-	B4HElC6S+unx1/SvwT8FDXUgIvFOQ9P0CRSV8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=XRL+gDJdlGExSg9MlS5EBcdYW+HC769dKii04hJ86sQOm7S9emWwvE+qHeZXkbvvkT
-	ezILMH6w2hN/uYHjix10+zFxJVmdG71D9Cqb4ztVRDSiGMau+nXEFF0xdxnPgsGl+31y
-	C0FAs2ajYsBRxheGgy5aokpZamKPgjQxRHrhc=
+	(envelope-from <futur.andy@googlemail.com>) id 1MyVFg-000276-Hp
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 14:40:41 -0400
+Received: by fxm10 with SMTP id 10so1742435fxm.32
+	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 11:40:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=8kVulQsfwDTIBM+ww5xQZlASXtIL40aKhidNhVWUEPM=;
+	b=jjJF6x2Wtcsv8Wq2VLMOsep3nxApM+pzLyr0+mf3MEphGun7hOFEOqrlqhZiLdeS/8
+	5Y4efzB+ZUYcwD+6ZD5L6QhqqXUjCztH8z/MKG+D0C7EeDb0so2V/8P01ftvdtHoP9gx
+	GfOd8y7ZUYQC+dkkacM2eHR6DdIVzBeVyY4hc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=RrFXIa8jL1NjmMNu8UhePBgugbPnOwSeUapuUXkTg5yLQL6KX/7VHQdFjh2nUrBh3F
+	Ocr2U1sI+YhF3ccC0alNnydI7E5617VkhZ/cH35QDzNbS+zqx+YBwTR3lZfkOxsk1rfK
+	kWMlc2vZ6DTA7TP7S6MVS4VmTtmrmHz79nOto=
+Received: by 10.204.163.65 with SMTP id z1mr321290bkx.145.1255632038926;
+	Thu, 15 Oct 2009 11:40:38 -0700 (PDT)
+Received: from ?192.168.178.55? (p5B0CEA32.dip.t-dialin.net [91.12.234.50])
+	by mx.google.com with ESMTPS id 19sm526621fkr.53.2009.10.15.11.40.37
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 15 Oct 2009 11:40:38 -0700 (PDT)
+Message-ID: <4AD76CA5.3070102@googlemail.com>
+Date: Thu, 15 Oct 2009 20:40:37 +0200
+From: Andreas Born <futur.andy@googlemail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090827)
 MIME-Version: 1.0
-Received: by 10.86.254.23 with SMTP id b23mr431096fgi.21.1255625043079; Thu, 
-	15 Oct 2009 09:44:03 -0700 (PDT)
-In-Reply-To: <20091014164624.GB1739@thorin>
-References: <b2ac5deb0910070652y4ebecc46o7d7cdc1012f9dbcb@mail.gmail.com>
-	<1254926336.2818.5.camel@fz.local>
-	<b2ac5deb0910120521w5ea01b0eje50500ee46ec878b@mail.gmail.com>
-	<b1ebdcad0910121636j5fa9a946o24950fe0148f8d1@mail.gmail.com>
-	<20091014164624.GB1739@thorin>
-Date: Thu, 15 Oct 2009 17:44:03 +0100
-Message-ID: <ad2655cb0910150944o42c37ed6w3b05d7fddab28733@mail.gmail.com>
-From: James Courtier-Dutton <james.dutton@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+To: GRUB2 Devel <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------070404010004020109060204"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Handling multiple cores by GRUB
+Subject: [PATCH] create variables when exporting them
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,18 +57,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2009 16:44:10 -0000
+X-List-Received-Date: Thu, 15 Oct 2009 18:40:47 -0000
 
-2009/10/14 Robert Millan <rmh@aybabtu.com>:
-> But I don't think this would be desireable except in very specific situat=
-ions,
-> and I'm not sure which ones. =A0Perhaps loading a compressed file would b=
-e an
-> example (so that uncompression and disk poll can be done in parallel).
->
+This is a multi-part message in MIME format.
+--------------070404010004020109060204
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Not specifically related, but why is grub reading a file from a USB
-stick so slow when compared with say reading the HD.
-I mean slow, it is about 20 times slower here.
+This patch changes grub_env_export to create variables with empty value, 
+if necessary.
+This makes it possible to export variables before actually assigning 
+them any value and is the way bash behaves.
+
+Thanks
+Andreas
+
+ChangeLog:
+2009-10-15  Andreas Born  <futur.andy@googlemail.com>
+
+        * kern/env.c (grub_env_export): Create inexistent variables 
+before exporting.
+
+--------------070404010004020109060204
+Content-Type: text/x-patch;
+ name="export-create.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="export-create.diff"
+
+Index: kern/env.c
+===================================================================
+--- kern/env.c	(Revision 2631)
++++ kern/env.c	(Arbeitskopie)
+@@ -170,8 +171,13 @@
+   struct grub_env_var *var;
+ 
+   var = grub_env_find (name);
+-  if (var)
+-    var->type = GRUB_ENV_VAR_GLOBAL;
++  if (! var)
++  {
++    if (grub_env_set (name, "") != GRUB_ERR_NONE)
++        return grub_errno;
++    var = grub_env_find (name);
++  }    
++  var->type = GRUB_ENV_VAR_GLOBAL;
+ 
+   return GRUB_ERR_NONE;
+ }
+
+--------------070404010004020109060204--
 
 
