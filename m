@@ -1,51 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MyKCD-0007z3-Kk
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:21 -0400
+	id 1MyKER-0001M2-GK
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MyKC9-0007yI-Tp
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:17 -0400
+	id 1MyKEQ-0001KA-2e
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MyKC4-0007vQ-7K
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:17 -0400
-Received: from [199.232.76.173] (port=59506 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MyKC3-0007vF-TU
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:11 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:55998)
+	id 1MyKEL-0001GF-Hr
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:37 -0400
+Received: from [199.232.76.173] (port=57161 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MyKEL-0001Fy-2v
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:33 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:56145)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <kapica@fel.cvut.cz>) id 1MyKC3-0004bD-Bj
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:11 -0400
-Received: from max.feld.cvut.cz ([147.32.192.36])
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1MyKEK-0004rf-H9
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:32 -0400
+Received: from mail-pz0-f192.google.com ([209.85.222.192])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kapica@fel.cvut.cz>) id 1MyKC0-0007Ni-Qr
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:09 -0400
-Received: from localhost (unknown [192.168.200.4])
-	by max.feld.cvut.cz (Postfix) with ESMTP id 4DBDA19F33CA;
-	Thu, 15 Oct 2009 08:52:06 +0200 (CEST)
-X-Virus-Scanned: IMAP AMAVIS
-Received: from max.feld.cvut.cz ([192.168.200.1])
-	by localhost (styx.feld.cvut.cz [192.168.200.4]) (amavisd-new,
-	port 10044)
-	with ESMTP id szhT5u+6II+Q; Thu, 15 Oct 2009 08:52:02 +0200 (CEST)
-Received: from imap.feld.cvut.cz (imap.feld.cvut.cz [147.32.192.34])
-	by max.feld.cvut.cz (Postfix) with ESMTP id 07BDF19F33A0;
-	Thu, 15 Oct 2009 08:52:02 +0200 (CEST)
-Received: from woodstock (lkspc1.felk.cvut.cz [147.32.86.51])
-	(Authenticated sender: kapical1)
-	by imap.feld.cvut.cz (Postfix) with ESMTPSA id DA7E5FA003;
-	Thu, 15 Oct 2009 08:52:01 +0200 (CEST)
-Content-Type: multipart/mixed; boundary=----------vnpvVlmBduJqDNXMFSTfcQ
-Organization: =?utf-8?B?xIxWVVQgdiBQcmF6ZSAtIEZha3VsdGEgZWxla3Ryb3RlY2huaWNrw6E=?=
-Date: Thu, 15 Oct 2009 08:52:01 +0200
-To: grub-devel@gnu.org
+	(envelope-from <bean123ch@gmail.com>) id 1MyKEJ-0007WD-E3
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:54:31 -0400
+Received: by pzk30 with SMTP id 30so562377pzk.24
+	for <grub-devel@gnu.org>; Wed, 14 Oct 2009 23:54:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=F5lgirR2KVDxC2yi8cmsmB+eAb7fwegWL56rutm5jO8=;
+	b=bRx/PCfqnYdVCBiHr7ppfUkwBV7rqSoF5XkfhsnQzSC3v1wvJ/rfapMVE5hwLA/MSM
+	E6es2VyC8FXKcsaG1HpOORKQtTeoJ+4WvPpL+mwmfFu/RPwoRtq6ZZ4M80yCwUZEgI+6
+	qDid0j+3C6dt4FQ0ARpvKWGJmQfWsjTbqUw+4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=njY/te7gqI9BNZWtwT1PvImYYkU3KSYe6q4SQbM+z8hp7krJd/01iGxQxnCK0pkFsy
+	PwR8i71rM2yoFlOUW2t1/64BtW0M59ACIOZiXiHRx2J4E/7X2l0lUbXC7TnIkYTdFPRN
+	uR+5kazrCdVOqC/mOq1m/ACLhz6foFis0OWcI=
 MIME-Version: 1.0
-From: =?utf-8?B?QWxlxaEgS2FwaWNh?= <kapica@fel.cvut.cz>
-Message-ID: <op.u1txcyegdqmfw5@woodstock>
-User-Agent: Opera Mail/10.10 (Linux)
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.140.185.18 with SMTP id i18mr1028916rvf.87.1255589669840; Wed, 
+	14 Oct 2009 23:54:29 -0700 (PDT)
+In-Reply-To: <4AD6BBB6.9000305@mistur.org>
+References: <4AD60064.5020807@mistur.org>
+	<alpine.GSO.2.00.0910141156010.10234@oretfbsg.Jrfg.Fha.PBZ>
+	<4AD6BBB6.9000305@mistur.org>
+Date: Thu, 15 Oct 2009 14:54:29 +0800
+Message-ID: <ca0f59980910142354n1ffe1b61me90dbec7988079fa@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
 	seldom 2.4 (older, 4)
-Subject: Patch for export IP addresses from PXE into grub2 enviroment
- variables
+Subject: Re: grub2pxe give a specific cfg file per host
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,65 +63,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2009 06:52:18 -0000
+X-List-Received-Date: Thu, 15 Oct 2009 06:54:38 -0000
 
-------------vnpvVlmBduJqDNXMFSTfcQ
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-Content-Transfer-Encoding: quoted-printable
+On Thu, Oct 15, 2009 at 2:05 PM, Yoann Moulin <informatique@mistur.org> wro=
+te:
+>>> I'm testing grub2pxe and I'd like to know if it's possible to give
+>>> different configfile (diff that grub.cfg) per host/mac address such as
+>>> pxelinux does with mac address detection.
+>>> option-150 was used for that before but seem to not be implemented with
+>>> grub2
+>>>
+>>> I'd like to do something like into the dhcpd.conf file:
+>>>
+>>> host test1 {
+>>> hardware ethernet 00:1c:42:01:f8:18;
+>>> fixed-address test1.local;
+>>> filename "grub2pxe";
+>>> option option-150 "/boot/grub/test1.cfg";
+>>> }
+>>
+>> =A0 This is something that's absolutely essential to our customers. =A0I=
+t's
+>> something we rely on in Legacy GRUB and it's something that we'll need
+>> in GRUB2 when we make the transition.
+>
+> good :)
+>
+> but is that mean it's not possible yet to do something like that right no=
+w ?
 
-Could I ask you for apply patch from attachment on pxecmd.c in grub2, ple=
-ase? It's adding an option -s to the command pxe, which do make possible =
-set IP addresses of the server and the client machine, got from PXE, amon=
-g grub2 enviroment variables.
-DHCP gives IP according to MAC address, and we use it to identify the cli=
-ent station by IP address.
+Hi,
 
-Thanks a lot, with regards Ale=C5=A1 Kapica
+Yeah, it's impossible to do it now. But this feature is not difficult
+to add using the tree config loader from my menu branch, I'd post a
+patch soon.
 
 --=20
-Using Opera's revolutionary e-mail client: http://www.opera.com/mail/
-------------vnpvVlmBduJqDNXMFSTfcQ
-Content-Disposition: attachment; filename=set_pxeinfo_into_enviroment_variables.diff
-Content-Type: application/octet-stream; name=set_pxeinfo_into_enviroment_variables.diff
-Content-Transfer-Encoding: Base64
+Bean
 
-ZGlmZiAtLWdpdCBhL2dydWIyL2NvbW1hbmRzL2kzODYvcGMvcHhlY21kLmMgYi9n
-cnViMi9jb21tYW5kcy9pMzg2L3BjL3B4ZWNtZC5jCmluZGV4IGRmNTM4NzAuLjA2
-NmQ5YTAgMTAwNjQ0Ci0tLSBhL2dydWIyL2NvbW1hbmRzL2kzODYvcGMvcHhlY21k
-LmMKKysrIGIvZ3J1YjIvY29tbWFuZHMvaTM4Ni9wYy9weGVjbWQuYwpAQCAtMjIs
-MTIgKzIyLDE0IEBACiAjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+CiAjaW5jbHVkZSA8
-Z3J1Yi9tYWNoaW5lL3B4ZS5oPgogI2luY2x1ZGUgPGdydWIvZXh0Y21kLmg+Cisj
-aW5jbHVkZSA8Z3J1Yi9lbnYuaD4KIAogc3RhdGljIGNvbnN0IHN0cnVjdCBncnVi
-X2FyZ19vcHRpb24gb3B0aW9uc1tdID0KIHsKICAgICB7ImluZm8iLCAnaScsIDAs
-ICJzaG93IFBYRSBpbmZvcm1hdGlvbi4iLCAwLCAwfSwKICAgICB7ImJzaXplIiwg
-J2InLCAwLCAic2V0IFBYRSBibG9jayBzaXplIiwgMCwgQVJHX1RZUEVfSU5UfSwK
-ICAgICB7InVubG9hZCIsICd1JywgMCwgInVubG9hZCBQWEUgc3RhY2suIiwgMCwg
-MH0sCisgICAgeyJzZXQiLCAncycsIDAsICJzZXQgbmV0d29yayB2YXJpYWJsZXMg
-UFhFX0lQIGV0Yy4iLCAwLCAwfSwKICAgICB7MCwgMCwgMCwgMCwgMCwgMH0KICAg
-fTsKIApAQCAtNDMsNiArNDUsMTUgQEAgcHJpbnRfaXAgKGdydWJfdWludDMyX3Qg
-aXApCiAgICAgfQogICBncnViX3ByaW50ZiAoIiVkIiwgaXApOwogfQorc3RhdGlj
-IHZvaWQKK3NldF9pcDJlbnZfdmFyKGNoYXIgKnZhcl9uYW1lLCBncnViX3VpbnQz
-Ml90IGlwKQoreworCWNoYXIgc1syMF07CisJZ3J1Yl9zcHJpbnRmIChzLCIlZC4l
-ZC4lZC4lZCIsIChpcD4+MCkmMHhGRiwKKwkJKGlwPj44KSYweEZGLCAoaXA+PjE2
-KSYweEZGLCAoaXA+PjI0KSYweEZGKTsKKwlncnViX2Vudl9zZXQgKHZhcl9uYW1l
-LCBzKTsKK30KKwogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9jbWRfcHhlIChn
-cnViX2V4dGNtZF90IGNtZCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNl
-ZCkpLApAQCAtNzgsNiArODksMTMgQEAgZ3J1Yl9jbWRfcHhlIChncnViX2V4dGNt
-ZF90IGNtZCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogICAg
-ICAgZ3J1Yl9wcmludGYgKCJcbiIpOwogICAgIH0KIAorICBpZiAoc3RhdGVbM10u
-c2V0KQorICAgIHsKKwkJc2V0X2lwMmVudl92YXIgKCJweGVfeW91cl9pcCIsIGdy
-dWJfcHhlX3lvdXJfaXApOworCQlzZXRfaXAyZW52X3ZhciAoInB4ZV9zZXJ2ZXJf
-aXAiLCBncnViX3B4ZV9zZXJ2ZXJfaXApOworCQlzZXRfaXAyZW52X3ZhciAoInB4
-ZV9nYXRld2F5X2lwIiwgZ3J1Yl9weGVfZ2F0ZXdheV9pcCk7CisJfQorCiAgIGlm
-IChzdGF0ZVsyXS5zZXQpCiAgICAgZ3J1Yl9weGVfdW5sb2FkICgpOwogCkBAIC04
-OSw3ICsxMDcsNyBAQCBzdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWQ7CiBHUlVCX01P
-RF9JTklUKHB4ZWNtZCkKIHsKICAgY21kID0gZ3J1Yl9yZWdpc3Rlcl9leHRjbWQg
-KCJweGUiLCBncnViX2NtZF9weGUsIEdSVUJfQ09NTUFORF9GTEFHX0JPVEgsCi0J
-CQkgICAgICAicHhlIFstaXwtYnwtdV0iLAorCQkJICAgICAgInB4ZSBbLWl8LWJ8
-LXV8LXMnXSIsCiAJCQkgICAgICAiQ29tbWFuZCB0byBjb250cm9sIHRoZSBQWEUg
-ZGV2aWNlLiIsIG9wdGlvbnMpOwogfQogCg==
-
-------------vnpvVlmBduJqDNXMFSTfcQ--
-
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
