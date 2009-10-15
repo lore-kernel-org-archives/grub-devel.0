@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MyJTQ-0000og-M8
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 02:06:04 -0400
+	id 1MyKCD-0007z3-Kk
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MyJTH-0000hS-LC
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:05:55 -0400
+	id 1MyKC9-0007yI-Tp
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MyJTC-0000bV-Ix
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:05:54 -0400
-Received: from [199.232.76.173] (port=56394 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MyJTC-0000as-1N
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:05:50 -0400
-Received: from smtp2-g21.free.fr ([212.27.42.2]:45453)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <informatique@mistur.org>) id 1MyJTB-0006h2-2e
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:05:49 -0400
-Received: from smtp2-g21.free.fr (localhost [127.0.0.1])
-	by smtp2-g21.free.fr (Postfix) with ESMTP id 771F14B0015
-	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 08:05:44 +0200 (CEST)
-Received: from vaka.local (freebox.mistur.org [82.225.5.71])
-	by smtp2-g21.free.fr (Postfix) with ESMTP id 8E9104B007A
-	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 08:05:42 +0200 (CEST)
-Message-ID: <4AD6BBB6.9000305@mistur.org>
-Date: Thu, 15 Oct 2009 08:05:42 +0200
-From: Yoann Moulin <informatique@mistur.org>
-User-Agent: Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10.5; fr;
-	rv:1.9.1.4pre) Gecko/20090915 Thunderbird/3.0b4
-MIME-Version: 1.0
+	id 1MyKC4-0007vQ-7K
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:17 -0400
+Received: from [199.232.76.173] (port=59506 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MyKC3-0007vF-TU
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:11 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:55998)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <kapica@fel.cvut.cz>) id 1MyKC3-0004bD-Bj
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:11 -0400
+Received: from max.feld.cvut.cz ([147.32.192.36])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kapica@fel.cvut.cz>) id 1MyKC0-0007Ni-Qr
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 02:52:09 -0400
+Received: from localhost (unknown [192.168.200.4])
+	by max.feld.cvut.cz (Postfix) with ESMTP id 4DBDA19F33CA;
+	Thu, 15 Oct 2009 08:52:06 +0200 (CEST)
+X-Virus-Scanned: IMAP AMAVIS
+Received: from max.feld.cvut.cz ([192.168.200.1])
+	by localhost (styx.feld.cvut.cz [192.168.200.4]) (amavisd-new,
+	port 10044)
+	with ESMTP id szhT5u+6II+Q; Thu, 15 Oct 2009 08:52:02 +0200 (CEST)
+Received: from imap.feld.cvut.cz (imap.feld.cvut.cz [147.32.192.34])
+	by max.feld.cvut.cz (Postfix) with ESMTP id 07BDF19F33A0;
+	Thu, 15 Oct 2009 08:52:02 +0200 (CEST)
+Received: from woodstock (lkspc1.felk.cvut.cz [147.32.86.51])
+	(Authenticated sender: kapical1)
+	by imap.feld.cvut.cz (Postfix) with ESMTPSA id DA7E5FA003;
+	Thu, 15 Oct 2009 08:52:01 +0200 (CEST)
+Content-Type: multipart/mixed; boundary=----------vnpvVlmBduJqDNXMFSTfcQ
+Organization: =?utf-8?B?xIxWVVQgdiBQcmF6ZSAtIEZha3VsdGEgZWxla3Ryb3RlY2huaWNrw6E=?=
+Date: Thu, 15 Oct 2009 08:52:01 +0200
 To: grub-devel@gnu.org
-References: <4AD60064.5020807@mistur.org>
-	<alpine.GSO.2.00.0910141156010.10234@oretfbsg.Jrfg.Fha.PBZ>
-In-Reply-To: <alpine.GSO.2.00.0910141156010.10234@oretfbsg.Jrfg.Fha.PBZ>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2pxe give a specific cfg file per host
+MIME-Version: 1.0
+From: =?utf-8?B?QWxlxaEgS2FwaWNh?= <kapica@fel.cvut.cz>
+Message-ID: <op.u1txcyegdqmfw5@woodstock>
+User-Agent: Opera Mail/10.10 (Linux)
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Patch for export IP addresses from PXE into grub2 enviroment
+ variables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +58,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2009 06:05:56 -0000
+X-List-Received-Date: Thu, 15 Oct 2009 06:52:18 -0000
 
->> I'm testing grub2pxe and I'd like to know if it's possible to give
->> different configfile (diff that grub.cfg) per host/mac address such as
->> pxelinux does with mac address detection.
->> option-150 was used for that before but seem to not be implemented with
->> grub2
->>
->> I'd like to do something like into the dhcpd.conf file:
->>
->> host test1 {
->> hardware ethernet 00:1c:42:01:f8:18;
->> fixed-address test1.local;
->> filename "grub2pxe";
->> option option-150 "/boot/grub/test1.cfg";
->> }
-> 
->   This is something that's absolutely essential to our customers.  It's
-> something we rely on in Legacy GRUB and it's something that we'll need
-> in GRUB2 when we make the transition.
+------------vnpvVlmBduJqDNXMFSTfcQ
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+Content-Transfer-Encoding: quoted-printable
 
-good :)
+Could I ask you for apply patch from attachment on pxecmd.c in grub2, ple=
+ase? It's adding an option -s to the command pxe, which do make possible =
+set IP addresses of the server and the client machine, got from PXE, amon=
+g grub2 enviroment variables.
+DHCP gives IP according to MAC address, and we use it to identify the cli=
+ent station by IP address.
 
-but is that mean it's not possible yet to do something like that right now ?
+Thanks a lot, with regards Ale=C5=A1 Kapica
 
-Yoann
+--=20
+Using Opera's revolutionary e-mail client: http://www.opera.com/mail/
+------------vnpvVlmBduJqDNXMFSTfcQ
+Content-Disposition: attachment; filename=set_pxeinfo_into_enviroment_variables.diff
+Content-Type: application/octet-stream; name=set_pxeinfo_into_enviroment_variables.diff
+Content-Transfer-Encoding: Base64
+
+ZGlmZiAtLWdpdCBhL2dydWIyL2NvbW1hbmRzL2kzODYvcGMvcHhlY21kLmMgYi9n
+cnViMi9jb21tYW5kcy9pMzg2L3BjL3B4ZWNtZC5jCmluZGV4IGRmNTM4NzAuLjA2
+NmQ5YTAgMTAwNjQ0Ci0tLSBhL2dydWIyL2NvbW1hbmRzL2kzODYvcGMvcHhlY21k
+LmMKKysrIGIvZ3J1YjIvY29tbWFuZHMvaTM4Ni9wYy9weGVjbWQuYwpAQCAtMjIs
+MTIgKzIyLDE0IEBACiAjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+CiAjaW5jbHVkZSA8
+Z3J1Yi9tYWNoaW5lL3B4ZS5oPgogI2luY2x1ZGUgPGdydWIvZXh0Y21kLmg+Cisj
+aW5jbHVkZSA8Z3J1Yi9lbnYuaD4KIAogc3RhdGljIGNvbnN0IHN0cnVjdCBncnVi
+X2FyZ19vcHRpb24gb3B0aW9uc1tdID0KIHsKICAgICB7ImluZm8iLCAnaScsIDAs
+ICJzaG93IFBYRSBpbmZvcm1hdGlvbi4iLCAwLCAwfSwKICAgICB7ImJzaXplIiwg
+J2InLCAwLCAic2V0IFBYRSBibG9jayBzaXplIiwgMCwgQVJHX1RZUEVfSU5UfSwK
+ICAgICB7InVubG9hZCIsICd1JywgMCwgInVubG9hZCBQWEUgc3RhY2suIiwgMCwg
+MH0sCisgICAgeyJzZXQiLCAncycsIDAsICJzZXQgbmV0d29yayB2YXJpYWJsZXMg
+UFhFX0lQIGV0Yy4iLCAwLCAwfSwKICAgICB7MCwgMCwgMCwgMCwgMCwgMH0KICAg
+fTsKIApAQCAtNDMsNiArNDUsMTUgQEAgcHJpbnRfaXAgKGdydWJfdWludDMyX3Qg
+aXApCiAgICAgfQogICBncnViX3ByaW50ZiAoIiVkIiwgaXApOwogfQorc3RhdGlj
+IHZvaWQKK3NldF9pcDJlbnZfdmFyKGNoYXIgKnZhcl9uYW1lLCBncnViX3VpbnQz
+Ml90IGlwKQoreworCWNoYXIgc1syMF07CisJZ3J1Yl9zcHJpbnRmIChzLCIlZC4l
+ZC4lZC4lZCIsIChpcD4+MCkmMHhGRiwKKwkJKGlwPj44KSYweEZGLCAoaXA+PjE2
+KSYweEZGLCAoaXA+PjI0KSYweEZGKTsKKwlncnViX2Vudl9zZXQgKHZhcl9uYW1l
+LCBzKTsKK30KKwogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9jbWRfcHhlIChn
+cnViX2V4dGNtZF90IGNtZCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNl
+ZCkpLApAQCAtNzgsNiArODksMTMgQEAgZ3J1Yl9jbWRfcHhlIChncnViX2V4dGNt
+ZF90IGNtZCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogICAg
+ICAgZ3J1Yl9wcmludGYgKCJcbiIpOwogICAgIH0KIAorICBpZiAoc3RhdGVbM10u
+c2V0KQorICAgIHsKKwkJc2V0X2lwMmVudl92YXIgKCJweGVfeW91cl9pcCIsIGdy
+dWJfcHhlX3lvdXJfaXApOworCQlzZXRfaXAyZW52X3ZhciAoInB4ZV9zZXJ2ZXJf
+aXAiLCBncnViX3B4ZV9zZXJ2ZXJfaXApOworCQlzZXRfaXAyZW52X3ZhciAoInB4
+ZV9nYXRld2F5X2lwIiwgZ3J1Yl9weGVfZ2F0ZXdheV9pcCk7CisJfQorCiAgIGlm
+IChzdGF0ZVsyXS5zZXQpCiAgICAgZ3J1Yl9weGVfdW5sb2FkICgpOwogCkBAIC04
+OSw3ICsxMDcsNyBAQCBzdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWQ7CiBHUlVCX01P
+RF9JTklUKHB4ZWNtZCkKIHsKICAgY21kID0gZ3J1Yl9yZWdpc3Rlcl9leHRjbWQg
+KCJweGUiLCBncnViX2NtZF9weGUsIEdSVUJfQ09NTUFORF9GTEFHX0JPVEgsCi0J
+CQkgICAgICAicHhlIFstaXwtYnwtdV0iLAorCQkJICAgICAgInB4ZSBbLWl8LWJ8
+LXV8LXMnXSIsCiAJCQkgICAgICAiQ29tbWFuZCB0byBjb250cm9sIHRoZSBQWEUg
+ZGV2aWNlLiIsIG9wdGlvbnMpOwogfQogCg==
+
+------------vnpvVlmBduJqDNXMFSTfcQ--
+
 
 
