@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MyLLL-0003WO-7R
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 04:05:51 -0400
+	id 1MyLNG-0007aA-2H
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 04:07:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MyLLI-0003Sw-G1
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:05:48 -0400
+	id 1MyLNE-0007XY-2k
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:07:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MyLLD-0003Ji-B1
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:05:47 -0400
-Received: from [199.232.76.173] (port=51736 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MyLLD-0003JN-3m
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:05:43 -0400
-Received: from moutng.kundenserver.de ([212.227.17.10]:59939)
+	id 1MyLN9-0007QH-JS
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:07:47 -0400
+Received: from [199.232.76.173] (port=51792 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MyLN9-0007Pw-7g
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:07:43 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:60478)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1MyLLC-0006il-Cv
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:05:42 -0400
-Received: from [85.180.4.175] (e180004175.adsl.alicedsl.de [85.180.4.175])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0LkBS6-1MQfDb05xi-00bxu7; Thu, 15 Oct 2009 10:05:41 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <informatique@mistur.org>) id 1MyLN8-00071q-E9
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 04:07:43 -0400
+Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id D8BC74C8029
+	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 10:07:38 +0200 (CEST)
+Received: from vaka.local (ves78-2-82-232-204-47.fbx.proxad.net
+	[82.232.204.47])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id D5B4F4C806C
+	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 10:07:35 +0200 (CEST)
+Message-ID: <4AD6D847.3010402@mistur.org>
+Date: Thu, 15 Oct 2009 10:07:35 +0200
+From: Yoann Moulin <informatique@mistur.org>
+User-Agent: Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10.5; fr;
+	rv:1.9.1.4pre) Gecko/20090915 Thunderbird/3.0b4
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <alpine.GSO.2.00.0910150050380.10234@oretfbsg.Jrfg.Fha.PBZ>
-References: <op.u1txcyegdqmfw5@woodstock>
-	<alpine.GSO.2.00.0910142351390.10234@oretfbsg.Jrfg.Fha.PBZ>
-	<1255592280.3243.3.camel@fz.local>
-	<alpine.GSO.2.00.0910150050380.10234@oretfbsg.Jrfg.Fha.PBZ>
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 15 Oct 2009 10:05:40 +0200
-Message-Id: <1255593940.3243.6.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.0 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1+hSvNGIzBrLhplCw1ZPjOw29/XXfSBpTM9N80
-	9Z8WRUFRZjbBIJHjDPNlYzkDEVPyS9AewaW3hr4UZ2mp8hycnL
-	4aHJGzqGs6kUuW7n7J42A/UyRNv2Y+W
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+References: <op.u1txcyegdqmfw5@woodstock>	<alpine.GSO.2.00.0910142351390.10234@oretfbsg.Jrfg.Fha.PBZ>	<1255592280.3243.3.camel@fz.local>	<alpine.GSO.2.00.0910150050380.10234@oretfbsg.Jrfg.Fha.PBZ>
+	<4AD6D6B7.5010500@gmail.com>
+In-Reply-To: <4AD6D6B7.5010500@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Patch for export IP addresses from PXE into grub2 enviroment
  variables
 X-BeenThere: grub-devel@gnu.org
@@ -49,68 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2009 08:05:49 -0000
+X-List-Received-Date: Thu, 15 Oct 2009 08:07:48 -0000
 
-Am Donnerstag, den 15.10.2009, 00:51 -0700 schrieb Seth Goldberg:
->=20
-> Quoting Felix Zielcke, who wrote the following on Thu, 15 Oct 2009:
->=20
-> > Am Mittwoch, den 14.10.2009, 23:53 -0700 schrieb Seth Goldberg:
-> >> Hi,
-> >>
-> >>    That's actually not sufficient -- we need the entire DHCPACK to be =
-passed
-> >> (somehow) to the loading kernel.  I've discussed this a bit with phcod=
-er, and
-> >> he suggested adding another member to the multiboot structure off of w=
-hich we
-> >> can hang the DHCPACK packet.  The environment variables may also have =
-value,
-> >> for other OSes that don't use multiboot.
-> >>
-> >>   --S
-> >>
-> >> Quoting Ale=C5=A1 Kapica, who wrote the following on Thu, 15 Oct 2009:
-> >>
-> >>> Could I ask you for apply patch from attachment on pxecmd.c in grub2,=
- please?
-> >>> It's adding an option -s to the command pxe, which do make possible s=
-et IP
-> >>> addresses of the server and the client machine, got from PXE, among g=
-rub2
-> >>> enviroment variables.
-> >>> DHCP gives IP according to MAC address, and we use it to identify the=
- client
-> >>> station by IP address.
-> >>>
-> >>> Thanks a lot, with regards Ale=C5=A1 Kapica
-> >>>
-> >
-> > Having the Client IP avaible inside grub.cfg might be useful for some.
-> > Then you could have one grub.cfg for all your machines and if one or a
-> > small number of it needs some special stuff, you could just check for
-> > the IP inside the grub.cfg. Then you don't need to use a seperate one
-> > for them.
->=20
->   Please, no.  That's terribly non-scalable for a large number of clients=
-=20
-> (enterprise deployments).  We definitely need a solution that includes th=
-e=20
-> configuration file to use as a DHCP option.
+>>> Having the Client IP avaible inside grub.cfg might be useful for some.
+>>> Then you could have one grub.cfg for all your machines and if one or a
+>>> small number of it needs some special stuff, you could just check for
+>>> the IP inside the grub.cfg. Then you don't need to use a seperate one
+>>> for them.
+>>
+>>  Please, no.  That's terribly non-scalable for a large number of
+>> clients (enterprise deployments).  We definitely need a solution that
+>> includes the configuration file to use as a DHCP option.
+>>
+> One doesn't prevent another. And then it will be up to administrator to
+> choose the way they want their system to work
+>>  --S
 
-Both methods should coexist fine.
-I didn't meant to implement only this and not the option-150.
-I just thought that this method might have an advantage for some people
-over the other.
+might be good to get option-150 first for compatibility with old grub
+than developed new feature ? I mean, this feature can be useful for some
+people but option-150 must be need by more people ?
 
-As I said as last sentence
->But maybe this isn't that useful if option-150 gets implemented which
->Yoann requested.
-
-
---=20
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+Yoann
 
 
