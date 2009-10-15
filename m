@@ -1,54 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MyQNJ-0007h7-Tc
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 09:28:13 -0400
+	id 1MyTQx-00025N-HR
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MyQNI-0007gI-4a
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 09:28:12 -0400
+	id 1MyTQw-00024u-27
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MyQNC-0007dU-TL
-	for grub-devel@gnu.org; Thu, 15 Oct 2009 09:28:11 -0400
-Received: from [199.232.76.173] (port=37018 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1MyQNC-0007dR-P1; Thu, 15 Oct 2009 09:28:06 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:9874)
+	id 1MyTQr-000240-LK
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:09 -0400
+Received: from [199.232.76.173] (port=60241 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MyTQr-00023x-GR
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:05 -0400
+Received: from mail-fx0-f205.google.com ([209.85.220.205]:56460)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>)
-	id 1MyQNC-0001qu-9r; Thu, 15 Oct 2009 09:28:06 -0400
-Received: by fg-out-1718.google.com with SMTP id 16so434493fgg.12
-	for <multiple recipients>; Thu, 15 Oct 2009 06:28:05 -0700 (PDT)
+	(envelope-from <james.dutton@gmail.com>) id 1MyTQr-0004Fw-18
+	for grub-devel@gnu.org; Thu, 15 Oct 2009 12:44:05 -0400
+Received: by fxm1 with SMTP id 1so1314878fxm.31
+	for <grub-devel@gnu.org>; Thu, 15 Oct 2009 09:44:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type; bh=rYaSiRoweT0ExiPdY+wmjOu1tlhD8S49dVLdqn6Leb4=;
-	b=ldsazM4wEpbyGxx/emb4otmiYhUnTaXAvazIJJQI1I6IB1kpvneBQJUulg/+yMAq4R
-	3jP1XkDUyUhBdv+X1CNo6qGhr3aT1FDThmUy6Ri2fXO5JMHtrShqr5DFFWlK4SYPALDS
-	9MEtVKHVu7wnTlRy7wqg7O8iAeCubnTwHNj6k=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=L7OC06ZJwuvoWwfwdA427bXw4PTvHlPsogTM5e2yF0s=;
+	b=SLddrcxf85kqB2oahCPPQ7ZBHBXmxYmgv+eY6LmX7RFnakfvZ5jYP2PCA//9+v+r1G
+	uAHb4eQKAaJ1obAC70INlDZFY2NERRBZW9MyIdPhaZ4q6Of27rKlveAqzh0T1ZCsMzCQ
+	B4HElC6S+unx1/SvwT8FDXUgIvFOQ9P0CRSV8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	b=q15lU35BuR8kZXDc/L7IXnSTThpjFqWz8GuSy3bzIjvnfAoewAsl71STCgD1FJV6Tx
-	uDz/ZvLtAJzjWVbBugSn8PZOk1zMxc4n0XJAXk6CDa3wZgGzVQ+6AxI28w1WBuR7w0ut
-	7ljDqDYW550Q1h5RT9xvEg1rMRQSOshpNxcI8=
-Received: by 10.86.22.12 with SMTP id 12mr158030fgv.69.1255613284947;
-	Thu, 15 Oct 2009 06:28:04 -0700 (PDT)
-Received: from debian.bg45.phnet (hpx-public-dock-127-dhcp.ethz.ch
-	[82.130.83.127])
-	by mx.google.com with ESMTPS id 3sm2163037fge.14.2009.10.15.06.28.02
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 15 Oct 2009 06:28:02 -0700 (PDT)
-Message-ID: <4AD72362.3030805@gmail.com>
-Date: Thu, 15 Oct 2009 15:28:02 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=XRL+gDJdlGExSg9MlS5EBcdYW+HC769dKii04hJ86sQOm7S9emWwvE+qHeZXkbvvkT
+	ezILMH6w2hN/uYHjix10+zFxJVmdG71D9Cqb4ztVRDSiGMau+nXEFF0xdxnPgsGl+31y
+	C0FAs2ajYsBRxheGgy5aokpZamKPgjQxRHrhc=
 MIME-Version: 1.0
+Received: by 10.86.254.23 with SMTP id b23mr431096fgi.21.1255625043079; Thu, 
+	15 Oct 2009 09:44:03 -0700 (PDT)
+In-Reply-To: <20091014164624.GB1739@thorin>
+References: <b2ac5deb0910070652y4ebecc46o7d7cdc1012f9dbcb@mail.gmail.com>
+	<1254926336.2818.5.camel@fz.local>
+	<b2ac5deb0910120521w5ea01b0eje50500ee46ec878b@mail.gmail.com>
+	<b1ebdcad0910121636j5fa9a946o24950fe0148f8d1@mail.gmail.com>
+	<20091014164624.GB1739@thorin>
+Date: Thu, 15 Oct 2009 17:44:03 +0100
+Message-ID: <ad2655cb0910150944o42c37ed6w3b05d7fddab28733@mail.gmail.com>
+From: James Courtier-Dutton <james.dutton@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20091013-211116.sv74720.58002@savannah.gnu.org>
-In-Reply-To: <20091013-211116.sv74720.58002@savannah.gnu.org>
-Content-Type: multipart/mixed; boundary="------------060800020501010906020607"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: bug-grub@gnu.org, Andreas Born <futur.andy@googlemail.com>
-Subject: Re: [bug #27695] parser.sh ignores the closing quote when preceeded
- by	a variable
+Subject: Re: Handling multiple cores by GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,149 +59,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2009 13:28:12 -0000
+X-List-Received-Date: Thu, 15 Oct 2009 16:44:10 -0000
 
-This is a multi-part message in MIME format.
---------------060800020501010906020607
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+2009/10/14 Robert Millan <rmh@aybabtu.com>:
+> But I don't think this would be desireable except in very specific situat=
+ions,
+> and I'm not sure which ones. =A0Perhaps loading a compressed file would b=
+e an
+> example (so that uncompression and disk poll can be done in parallel).
+>
 
-Andreas Born wrote:
-> URL:
->   <http://savannah.gnu.org/bugs/?27695>
->
->                  Summary: parser.sh ignores the closing quote when preceeded
-> by a variable
->   
-Attached patch should fix this bug
->                  Project: GNU GRUB
->             Submitted by: shador
->             Submitted on: Di 13 Okt 2009 21:11:16 GMT
->                 Category: Terminal
->                 Severity: Major
->                 Priority: 5 - Normal
->               Item Group: Software Error
->                   Status: None
->                  Privacy: Public
->              Assigned to: None
->          Originator Name: 
->         Originator Email: 
->              Open/Closed: Open
->          Discussion Lock: Any
->                  Release: 
->                  Release: SVN
->          Reproducibility: Every Time
->          Planned Release: None
->
->     _______________________________________________________
->
-> Details:
->
-> The problem is reproducible with this example:
->   
->> set blub=blob
->> echo $blub
->>     
-> blob
->   
->> echo "${blub}"
->>     
-> blob
->   
->> echo "$blub"
->>
->>     
-> => fails, the closing quote is ignored
->   
->> echo "$blub""
->>     
-> blob
-> => works as workaround
->
-> The real trouble starts with strings containing spaces. But it can be fixed,
-> as shown, by adding another quote at the end or using ${...}.
->
-> This was tested with beta~4.
->
->
->
->
->     _______________________________________________________
->
-> Reply to this item at:
->
->   <http://savannah.gnu.org/bugs/?27695>
->
-> _______________________________________________
->   Nachricht geschickt von/durch Savannah
->   http://savannah.gnu.org/
->
->
->
-> _______________________________________________
-> Bug-grub mailing list
-> Bug-grub@gnu.org
-> http://lists.gnu.org/mailman/listinfo/bug-grub
->
->   
-
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
-
-
---------------060800020501010906020607
-Content-Type: text/x-patch;
- name="varquote.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="varquote.diff"
-
-diff --git a/ChangeLog b/ChangeLog
-index b0864a9..db30e9f 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,5 +1,10 @@
- 2009-10-15  Vladimir Serbinenko  <phcoder@gmail.com>
- 
-+	* script/sh/lexer.c (grub_script_yylex): Prevent character from changing
-+	state twice.
-+
-+2009-10-15  Vladimir Serbinenko  <phcoder@gmail.com>
-+
- 	* loader/i386/pc/xnu.c (grub_xnu_set_video): Fix loading splash image.
- 
- 2009-10-15  Vladimir Serbinenko  <phcoder@gmail.com>
-diff --git a/script/sh/lexer.c b/script/sh/lexer.c
-index a30e3c0..0c71dae 100644
---- a/script/sh/lexer.c
-+++ b/script/sh/lexer.c
-@@ -350,9 +350,11 @@ grub_script_yylex (union YYSTYPE *yylval, struct grub_parser_param *parsestate)
- 	      if (! (check_varstate (newstate)))
- 		{
- 		  if (state->state == GRUB_PARSER_STATE_VARNAME2
--		  || state->state == GRUB_PARSER_STATE_QVARNAME2)
--		    nextchar (state);
--		  state->state = newstate;
-+		      || state->state == GRUB_PARSER_STATE_QVARNAME2)
-+		    {
-+		      nextchar (state);
-+		      state->state = newstate;
-+		    }
- 		  break;
- 		}
- 
-@@ -378,7 +380,6 @@ grub_script_yylex (union YYSTYPE *yylval, struct grub_parser_param *parsestate)
- 
- 	  buffer[bufpos++] = 0;
- 
--	  state->state = newstate;
- 	  yylval->arg = grub_script_arg_add (parsestate, yylval->arg,
- 					     GRUB_SCRIPT_ARG_TYPE_VAR, buffer);
- 	  grub_dprintf ("scripting", "vartoken=`%s'\n", buffer);
-
---------------060800020501010906020607--
+Not specifically related, but why is grub reading a file from a USB
+stick so slow when compared with say reading the HD.
+I mean slow, it is about 20 times slower here.
 
 
