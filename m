@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MypVv-0005zq-RI
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 12:18:47 -0400
+	id 1MypyC-0008CW-O1
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 12:48:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MypVu-0005yX-IK
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:18:46 -0400
+	id 1MypyB-0008AR-4o
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:47:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MypVq-0005vl-Pl
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:18:46 -0400
-Received: from [199.232.76.173] (port=37555 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MypVq-0005vc-Gw
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:18:42 -0400
-Received: from mail-gx0-f224.google.com ([209.85.217.224]:38333)
+	id 1Mypy6-00082u-3c
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:47:58 -0400
+Received: from [199.232.76.173] (port=44422 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mypy5-00082V-Sd
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:47:53 -0400
+Received: from ey-out-1920.google.com ([74.125.78.149]:55125)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1MypVq-0000E2-8Z
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:18:42 -0400
-Received: by gxk24 with SMTP id 24so4295281gxk.6
-	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 09:18:40 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Mypy5-00051L-DE
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 12:47:53 -0400
+Received: by ey-out-1920.google.com with SMTP id 3so2402222eyh.34
+	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 09:47:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=mJ6OGZrGMdKGgWE4I06VYyViWSkeW0tTn3+iaSox2vs=;
-	b=PMptotj5FupAJBR+yp+rw5vZvQ7q6vlhsY3nM5C7OC3VLNaDJbEX0JLYq4ROBNzF7V
-	WYB7QQKaazgkedvydlNi444tWaiOwPnW2cuPMvOY6Ybd35iiOyP6B8RuF9iTD9MyhJVN
-	sq5jBJyu6f+0yPVOnpduLY4LHUAlWsPgCCKIg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=N7iKaz7TEbTBQPrtspY6Jg9mgM+orCkwM9kxeN80IjKasnmBDERHYDIUkJ2JzDdJDv
-	B891bTGCFZtfUqWsR0l8PnMYglwR5ANjYQ0rQANBM8KZyJOspoLWXCBwZYKX8VTGNpG0
-	0/9+DpiuFWkRuhfawMvEHYeR2igpDMtmeuhBg=
+	bh=qxSMBN2cVcyLCi7ZrMFZMqVG/tCDCgQ9xmirW1Yit78=;
+	b=Yw74dgVmauj6chntvJCjt40DPdF/jBdA7226APa6r8t60ao4+ZkV6Eap6fEB51aYEA
+	JOh7kt2YZStNfuedkMmaic+fr6rnv2yxA6DpdfXpq1oCjuyWqF+qDbXUmkvg1KTavL/g
+	eNcXWoH+ZcBOAYAhKxqExszsXnUYAQ7G3L5cA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=jmC6SEmSFq/Muu20EjfNSN0xeuvN8/aeQw/Bgz8oFo9MJ/Gm9mjXVV0IqKzrxx0CM/
+	2Ukfy6q/Xu2V/rsuPYSV4ZXjq95sF32HWxeL9YxoGLUfKtdq7YDyqbJYKo8qh6MblY2J
+	Dm5dvxbHP4iA9QojIJrFVj76H9MqtI14HOIkI=
+Received: by 10.210.60.13 with SMTP id i13mr1189216eba.8.1255711672557;
+	Fri, 16 Oct 2009 09:47:52 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
+	by mx.google.com with ESMTPS id 23sm1010756eya.20.2009.10.16.09.47.50
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 16 Oct 2009 09:47:51 -0700 (PDT)
+Message-ID: <4AD8A3B3.6030101@gmail.com>
+Date: Fri, 16 Oct 2009 18:47:47 +0200
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Received: by 10.239.144.137 with SMTP id o9mr147572hba.199.1255709919761; Fri, 
-	16 Oct 2009 09:18:39 -0700 (PDT)
-In-Reply-To: <ad2655cb0910150944o42c37ed6w3b05d7fddab28733@mail.gmail.com>
-References: <b2ac5deb0910070652y4ebecc46o7d7cdc1012f9dbcb@mail.gmail.com>
-	<1254926336.2818.5.camel@fz.local>
-	<b2ac5deb0910120521w5ea01b0eje50500ee46ec878b@mail.gmail.com>
-	<b1ebdcad0910121636j5fa9a946o24950fe0148f8d1@mail.gmail.com>
-	<20091014164624.GB1739@thorin>
-	<ad2655cb0910150944o42c37ed6w3b05d7fddab28733@mail.gmail.com>
-Date: Fri, 16 Oct 2009 11:18:39 -0500
-Message-ID: <2e59e6970910160918h49484d13r1f47a3b6ef3d208b@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980910160745t5a7bd7f2n2120a257cbe13402@mail.gmail.com>	<4AD8909E.4080207@gmail.com>
+	<ca0f59980910160913o32707807ia1b62d3e195adab@mail.gmail.com>
+In-Reply-To: <ca0f59980910160913o32707807ia1b62d3e195adab@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Handling multiple cores by GRUB
+Subject: Re: [GITGRUB] Support PXE option and new command pxecfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,36 +61,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 16:18:46 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 16:47:59 -0000
 
-On Thu, Oct 15, 2009 at 11:44 AM, James Courtier-Dutton
-<james.dutton@gmail.com> wrote:
-> 2009/10/14 Robert Millan <rmh@aybabtu.com>:
->> But I don't think this would be desireable except in very specific situa=
-tions,
->> and I'm not sure which ones. =C2=A0Perhaps loading a compressed file wou=
-ld be an
->> example (so that uncompression and disk poll can be done in parallel).
->>
+Bean wrote:
+> On Fri, Oct 16, 2009 at 11:26 PM, Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
+>   
+>> Hello. Could you send this as a patch?
+>>     
 >
-> Not specifically related, but why is grub reading a file from a USB
-> stick so slow when compared with say reading the HD.
-> I mean slow, it is about 20 times slower here.
+> Hi,
+>
+> This function depends on my menu branch, it can't be applied to svn
+> head, so patch file is not very useful.
+>
+>   
+Could you explain me why PXE depends on menu?
+>> Bean wrote:
+>>     
+>>> Hi,
+>>>
+>>> Extends pxe command:
+>>>
+>>> -i (--info)  now shows mac and dhcp options
+>>> -e (--export)  export a dhcp option as grub variable, for example:
+>>>
+>>> pxe -e 150
+>>>
+>>>
+>>>       
+>> Why can't this be exported unconditionally on pxe system startup?
+>>     
+>
+> Right, perhaps we can export PXE_IP, PXE_MAC and PXE_150 by default,
+> but this function is also useful in case we need to use other string
+> option.
+>
+>   
+Is it possible just enumerate all available options and export them to
+PXE.<option name> similarly to how we treat FreeBSD environment
+>>> Set variable PXE_150 to the value of dhcp option 150, you can then use
+>>> command like source to load it:
+>>>
+>>> source ${PXE_150}
+>>>
+>>> New command pxecfg, which allows you to run a command based on current ip/mac:
+>>>
+>>> pxecfg /pxe.txt
+>>>
+>>>
+>>>       
+>> What's wrong with standard if? I would prefer to extend "if" if
+>> necessary rather than having ad-hoc command for every condition (later
+>> is inexpandable)
+>>     
+>
+> IIRC the test command can't compare partial string.
+>
+>   
+We need an improvement to test command then. What about having
+test <string> -regexp <regexp>
 
-What model USB stick?  Consumer-grade NAND flash controllers really
-are 10-15x slower than a recent SATA hard disk.  (7MB/s vs 110MB/s on
-read).  Only the expensive SSD, which access many NAND flash chips in
-parallel, can meet or exceed hard disk speeds.  And USB 2.0 High Speed
-maxes out at about 1/3 of hard disk speed, Firewire 800 or USB 3.0
-Ultra or eSATA would overcome that.  But most likely you are just
-using slow flash memory with a cheap controller.
 
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+
 
 
