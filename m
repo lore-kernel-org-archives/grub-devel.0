@@ -1,43 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mytzr-0008Qn-8y
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 17:05:59 -0400
+	id 1Myu1L-0000es-4d
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 17:07:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mytzp-0008PW-RC
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:05:57 -0400
+	id 1Myu1J-0000e8-Gt
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:07:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mytzl-0008LU-LR
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:05:57 -0400
-Received: from [199.232.76.173] (port=49298 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mytzl-0008LN-Gp
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:05:53 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:65269)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1Mytzk-0005Kb-SZ
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:05:53 -0400
-Received: from [85.180.32.200] (e180032200.adsl.alicedsl.de [85.180.32.200])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0LnUdS-1MKeMV19pe-00h3vN; Fri, 16 Oct 2009 23:05:49 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1Myu1F-0000bs-QN
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:07:29 -0400
+Received: from [199.232.76.173] (port=39437 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Myu1F-0000bj-Kd
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:07:25 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:51656 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Myu1F-0005YP-5V
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:07:25 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Myu1D-00032e-GA
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 23:07:23 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Myu1C-0002Jp-S4
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 23:07:22 +0200
+Date: Fri, 16 Oct 2009 23:07:22 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4AD8AD9B.4000304@gmail.com>
-References: <ca0f59980910160745t5a7bd7f2n2120a257cbe13402@mail.gmail.com>
-	<4AD8909E.4080207@gmail.com>
-	<ca0f59980910160913o32707807ia1b62d3e195adab@mail.gmail.com>
-	<4AD8A3B3.6030101@gmail.com>
-	<ca0f59980910161020h17c980e4i3e46f8007268adbf@mail.gmail.com>
-	<4AD8AD9B.4000304@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 16 Oct 2009 23:05:48 +0200
-Message-Id: <1255727148.3181.4.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.0 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19dVkj3ZYJnyryzx0uIDqHUUQLh6Yb6AySbvGa
-	7QZiGtTWb2N4LOd60lyuWgHRXcgthtLQyKA9b+D2JfkPv3DgAT
-	24ibfRxsAqmTTnhLwz1BHM5P6moHUtT
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [GITGRUB] Support PXE option and new command pxecfg
+Message-ID: <20091016210722.GA8866@thorin>
+References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>
+	<20090812003800.GC8561@thorin>
+	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>
+	<20090813203736.GH22130@thorin>
+	<d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>
+	<20090813210506.GS22130@thorin> <4AD851E2.6020104@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AD851E2.6020104@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,28 +54,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 21:05:58 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 21:07:29 -0000
 
-Am Freitag, den 16.10.2009, 19:30 +0200 schrieb Vladimir 'phcoder'
-Serbinenko:
-> >> We need an improvement to test command then. What about having
-> >> test <string> -regexp <regexp>
+On Fri, Oct 16, 2009 at 12:58:42PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+> > On Thu, Aug 13, 2009 at 10:53:23PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >   
+> >>>> We may want to embed more in the future. Actually I think it's not
+> >>>> ad-hoc. Basically partition map defines a function which gives back
+> >>>> the sectors available for embedding.
+> >>>>         
+> >>> Is embedding useful elsewhere?
+> >>>       
+> >> Yes. Consider a world of checksummed filesystems. In such world you
+> >> can't change the contents of the file by just writing to its blocklist
+> >> since it will break the checksum. Similar problems exist with RAIDs
+> >> and LVMs. On some systems we can't put grub-env in a file. For these
+> >> cases we can embed grub-env somewhere where we can write it with ease
 > >>     
 > >
-> > I think that's a little overkill, regular expression parser can be
-> > quite complex.
+> > Ok.  Feel free to use partmap/ then.  But please make sure #ifdefs only
+> > enable those functions where they are going to be used.  That'd be
+> > GRUB_MACHINE_PCBIOS for now, if later code in other ports relies on them,
+> > this can be changed.
 > >
 > >   
-> We don't need to reinvent the wheel. We can import regexp parser from
-> GNU sed 
+> This patch fixes an important bug - namely overwriting extended
+> partition tables
 
-Would it be really that useful to have full regexp support inside GRUB?
-I can't currently imagine a case where I'd use that.
-Shouldn't be just normal shell wildcards (? and *) be enough?
+Is there a simpler way to resolve this?  I don't object to the
+restructuring you propose, but it seems too intrusive to do this
+just a few hours before we release 1.97.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
