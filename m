@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MynVX-0004CR-QA
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 10:10:15 -0400
+	id 1Myo3S-0003Tk-2v
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 10:45:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MynVR-0004BG-LQ
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:10:09 -0400
+	id 1Myo3P-0003SH-6V
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:45:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MynVM-000449-GM
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:10:08 -0400
-Received: from [199.232.76.173] (port=39937 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MynVM-00043t-9y
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:10:04 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:18662)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1MynVL-0003Zb-ON
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:10:03 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 16 Oct 2009 10:10:03 -0400
-Received: from c-76-117-212-247.hsd1.pa.comcast.net
-	(c-76-117-212-247.hsd1.pa.comcast.net [76.117.212.247]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 16 Oct 2009
-	10:10:02 -0400
-Message-ID: <20091016101002.i37z2i13400cow44-cebfxv@webmail.spamcop.net>
-Date: Fri, 16 Oct 2009 10:10:02 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: David Miller <davem@davemloft.net>
-References: <20091012.032838.82254107.davem@davemloft.net>
-	<4AD70E53.80004@gmail.com> <1255646501.13480.32.camel@mj>
-	<20091016.054440.193711272.davem@davemloft.net>
-In-Reply-To: <20091016.054440.193711272.davem@davemloft.net>
+	id 1Myo3K-0003QU-1A
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:45:14 -0400
+Received: from [199.232.76.173] (port=60813 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Myo3J-0003QO-Qe
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:45:09 -0400
+Received: from mail-px0-f191.google.com ([209.85.216.191]:40885)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1Myo3J-00015z-Dc
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 10:45:09 -0400
+Received: by pxi29 with SMTP id 29so1682962pxi.14
+	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 07:45:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=+uxeJ3m2mIE9IlzK3GWzv9VcKB9S17X3X6vwbPKql5Y=;
+	b=kZFCI9s+V7pF3SSl86d2gEPsH7pIL80sOY/xuUiPAximsBLQD9Um5bTAf5vTg+mTEq
+	r/UO3W0qqFuSEXFb2Eo1+7ej4s23r6S2mQ1MMtvO3NtPfkiNGMOthkqZ+atYg2lE+Qd1
+	Q/i7bvA0XFjqouKjsNHMwRVZ52w2/P9b81CoI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=k+4MPfcK+kaJIxrlTIYhbRIw39l4y88iaPZC5TCkSd231ltjd7FHPMfhofJeZKTCVY
+	OBIKqCv+7uPjDwXerVvnIeZngXynvh1OT01V0r5QZ3QnZ6ef9tHw1X9mYKOOuPQ0qdtR
+	bWuMsHCxqx3C1Q7gyMw2pQWjRdw5gRKpE+0J0=
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: phcoder@gmail.com, bean123ch@gmail.com, grub-devel@gnu.org
-Subject: Re: powerpc/sparc problems
+Received: by 10.140.174.8 with SMTP id w8mr61355rve.133.1255704308113; Fri, 16 
+	Oct 2009 07:45:08 -0700 (PDT)
+Date: Fri, 16 Oct 2009 22:45:08 +0800
+Message-ID: <ca0f59980910160745t5a7bd7f2n2120a257cbe13402@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [GITGRUB] Support PXE option and new command pxecfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,28 +50,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 14:10:11 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 14:45:15 -0000
 
-Quoting David Miller <davem@davemloft.net>:
+Hi,
 
-> From: Pavel Roskin <proski@gnu.org>
-> Date: Thu, 15 Oct 2009 18:41:41 -0400
->
->> This makes me think that checks for __bswapsi2 and  __bswapdi2 will fail
->> on Sparc64, even if those functions are present and even if
->> --disable-werror is used.
->
-> They worked perfectly fine for me on a real system with
-> a real compiler and glibc.
+Extends pxe command:
 
-I don't think we can rely on testing done months ago.  Now that we use  
--Werror by default, the checks would fail even natively.  It they  
-don't, I'd like to see the relevant excerpt from your config.log.
+-i (--info)  now shows mac and dhcp options
+-e (--export)  export a dhcp option as grub variable, for example:
 
-I'm going to test the native PowerPC build later today.
+pxe -e 150
+
+Set variable PXE_150 to the value of dhcp option 150, you can then use
+command like source to load it:
+
+source ${PXE_150}
+
+New command pxecfg, which allows you to run a command based on current ip/mac:
+
+pxecfg /pxe.txt
+
+Here is an example config file:
+
+pxe {
+  ip {
+    192 {
+      168.2 {
+        command = "echo ip 192.168.2.*"
+      }
+
+      169 {
+        command = "echo ip 192.169.*.*"
+      }
+
+      command = "echo ip 192.*.*.*"
+    }
+  }
+
+  mac {
+    00-0c-29-1a {
+      command = "echo mac 00-0c-29-1a-*-*"
+    }
+
+    command = "echo mac *-*-*-*-*-*"
+  }
+}
+
+The config file should be self-explaining, you can use \n to specify
+multiple line of commands:
+
+command = "linux /vmlinuz\ninitrd /initrd\nboot"
+
+Source is at http://github.com/bean123/grub/, master branch.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
