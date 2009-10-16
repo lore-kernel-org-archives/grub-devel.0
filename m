@@ -1,55 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Myu6f-0003Rz-Qz
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:01 -0400
+	id 1Myu7Q-0004Gv-5d
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Myu6d-0003OX-MC
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:12:59 -0400
+	id 1Myu7P-0004Fb-23
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Myu6a-0003Fw-34
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:12:59 -0400
-Received: from [199.232.76.173] (port=48225 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Myu6Z-0003FY-No
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:12:55 -0400
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:55843)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Myu6Z-0006Vd-FC
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:12:55 -0400
-Received: by fxm28 with SMTP id 28so2908625fxm.42
-	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 14:12:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=fZCfz0Ak/tqIVueJ5j5obmekuTwCm4LsqW0UaaTHLT8=;
-	b=L4Wq7KThs09H6C983T9oB0HggNBq/dS8LSxXMGIOrJa96Z5WLgEYSUpR4/U7jl+yva
-	TJFI9Pr6afhcItQcn+GayhwgijAazhO5QJkAOYcGI9C8FBxcCOYWEnSZic94KBp8VfN7
-	SWy8MUBuXngUXCTnTsAFFlGi0TihukH46NL7c=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=O6+l0vGFwabdLJ5W/dOw16YLmyjEPuK2twbwQMQSkmG/vxtszeAaQtAfs8yQVHLZt5
-	oDkQL6aoyg7h8SjUNyxcb+jyO7rKIQ9ktx+IsHumxxaX4KwrBeRg2B+H7Rt3aZem5Aj/
-	aZUikmBFSoduuIW4QSGx11YtkayBedgqvzsrE=
-Received: by 10.103.7.31 with SMTP id k31mr926161mui.48.1255727574421;
-	Fri, 16 Oct 2009 14:12:54 -0700 (PDT)
-Received: from debian.bg45.phnet (190-234.203-62.cust.bluewin.ch
-	[62.203.234.190])
-	by mx.google.com with ESMTPS id l19sm1675381fgb.6.2009.10.16.14.12.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 16 Oct 2009 14:12:53 -0700 (PDT)
-Message-ID: <4AD8E1D4.7090101@gmail.com>
-Date: Fri, 16 Oct 2009 23:12:52 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	id 1Myu7K-00049d-9o
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:46 -0400
+Received: from [199.232.76.173] (port=48240 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Myu7K-00049U-53
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:42 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:42151 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Myu7J-0006cf-RL
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 17:13:42 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Myu7H-00033g-IO
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 23:13:39 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1Myu7G-0002Mp-Uf
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 23:13:38 +0200
+Date: Fri, 16 Oct 2009 23:13:38 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>	<20090812003800.GC8561@thorin>	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>	<20090813203736.GH22130@thorin>	<d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>	<20090813210506.GS22130@thorin>
-	<4AD851E2.6020104@gmail.com> <20091016210722.GA8866@thorin>
-In-Reply-To: <20091016210722.GA8866@thorin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
+Message-ID: <20091016211338.GA9051@thorin>
+References: <ca0f59980910160745t5a7bd7f2n2120a257cbe13402@mail.gmail.com>
+	<4AD8909E.4080207@gmail.com>
+	<ca0f59980910160913o32707807ia1b62d3e195adab@mail.gmail.com>
+	<4AD8A3B3.6030101@gmail.com>
+	<ca0f59980910161020h17c980e4i3e46f8007268adbf@mail.gmail.com>
+	<4AD8AD9B.4000304@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AD8AD9B.4000304@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [GITGRUB] Support PXE option and new command pxecfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,58 +54,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 21:12:59 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 21:13:47 -0000
 
-Robert Millan wrote:
-> On Fri, Oct 16, 2009 at 12:58:42PM +0200, Vladimir 'phcoder' Serbinenko wrote:
->   
->> Robert Millan wrote:
->>     
->>> On Thu, Aug 13, 2009 at 10:53:23PM +0200, Vladimir 'phcoder' Serbinenko wrote:
->>>   
->>>       
->>>>>> We may want to embed more in the future. Actually I think it's not
->>>>>> ad-hoc. Basically partition map defines a function which gives back
->>>>>> the sectors available for embedding.
->>>>>>         
->>>>>>             
->>>>> Is embedding useful elsewhere?
->>>>>       
->>>>>           
->>>> Yes. Consider a world of checksummed filesystems. In such world you
->>>> can't change the contents of the file by just writing to its blocklist
->>>> since it will break the checksum. Similar problems exist with RAIDs
->>>> and LVMs. On some systems we can't put grub-env in a file. For these
->>>> cases we can embed grub-env somewhere where we can write it with ease
->>>>     
->>>>         
->>> Ok.  Feel free to use partmap/ then.  But please make sure #ifdefs only
->>> enable those functions where they are going to be used.  That'd be
->>> GRUB_MACHINE_PCBIOS for now, if later code in other ports relies on them,
->>> this can be changed.
->>>
->>>   
->>>       
->> This patch fixes an important bug - namely overwriting extended
->> partition tables
->>     
->
-> Is there a simpler way to resolve this?  I don't object to the
-> restructuring you propose, but it seems too intrusive to do this
-> just a few hours before we release 1.97.
->
->   
-Yes. It's my concern too. Solving this requires metadata info form
-partition map which is normally hidden and new code may have
-undiscovered bugs. On the other hand already present code has a bug but
-which is unlikely to be triggered.
-As a simple alternative one could keep current check + enumerte entries
-in MBR - this should be enough.
+On Fri, Oct 16, 2009 at 07:30:03PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> We don't need to reinvent the wheel. We can import regexp parser from
+> GNU sed
+
+I think there's one in GNU libc too (see regcomp()).
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
