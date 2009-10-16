@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MytmE-0008HB-8o
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 16:51:54 -0400
+	id 1MytnQ-0000C5-GO
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 16:53:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MytmC-0008Gq-41
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:51:52 -0400
+	id 1MytnO-0000Bq-NU
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:53:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mytm6-0008GG-JU
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:51:50 -0400
-Received: from [199.232.76.173] (port=50188 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mytm6-0008GD-E1
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:51:46 -0400
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:39424)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1Mytm5-0003Nv-U1
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:51:46 -0400
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	n9GKphhU021451
-	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 13:51:43 -0700 (PDT)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KRM00L00KCP8500@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
-	16 Oct 2009 13:51:43 -0700 (PDT)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KRM00IEOKM6JVA0@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Fri, 16 Oct 2009 13:51:43 -0700 (PDT)
-Date: Fri, 16 Oct 2009 13:51:42 -0700 (PDT)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <200910162012.47463.pisa@cmp.felk.cvut.cz>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: grub-devel@gnu.org
-Message-id: <alpine.GSO.2.00.0910161341560.10234@oretfbsg.Jrfg.Fha.PBZ>
-References: <op.u1v5gigbdqmfw5@woodstock> <4AD85FBB.6010507@gmail.com>
-	<200910162012.47463.pisa@cmp.felk.cvut.cz>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Using network informations from PXE as grub2 enviroment
-	variables
+	id 1MytnJ-0000BK-Ri
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:53:06 -0400
+Received: from [199.232.76.173] (port=38707 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MytnJ-0000BH-NA
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:53:01 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41269 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MytnJ-0003XT-A3
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 16:53:01 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MytnG-00030r-W8
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 22:52:59 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MytnG-0002Fr-Bi
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 22:52:58 +0200
+Date: Fri, 16 Oct 2009 22:52:58 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091016205258.GA8496@thorin>
+References: <4AD8514E.2040304@gmail.com> <4AD87D15.7060408@gmail.com>
+	<20091016160156.GA4986@nubol.oskuro.net>
+	<20091016183805.GE7037@thorin> <4AD8D305.5000806@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AD8D305.5000806@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Refuse to install on XFS destroying its superblock
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,58 +51,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 20:51:52 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 20:53:06 -0000
 
-Hi,
+On Fri, Oct 16, 2009 at 10:09:41PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+> > On Fri, Oct 16, 2009 at 06:01:56PM +0200, Jordi Mallach wrote:
+> >   
+> >> On Fri, Oct 16, 2009 at 04:03:01PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >>     
+> >>> +  if (memcmp (tmp_img, "XFSB", 4) == 0)
+> >>> +    grub_util_error ("Can't install on XFS.");
+> >>>       
+> >> Can this error message give some more detail on what the problem is?
+> >>     
+> >
+> > I suggest something like:
+> >
+> >   grub_util_warn ("Refusing to overwrite XFS meta-data.");
+> >
+> > This is more informative, and with grub_util_warn() user has an opportunity to
+> > override it if she knows what she's doing.
+> >
+> >   
+> Installing with blocklists/to partition is considered
+> backward-compatibility feature. We never supported a config with XFS why
+> we would want bw-compat for it?
 
-Quoting Pavel Pisa, who wrote the following on Fri, 16 Oct 2009:
+Because we can't reliably tell if it's a config with XFS, only the user can.
+This is an issue for both MBR or PBR installs.
 
->>> Nobody can't use options 150 from DHCP, because GRUB2 don't have any
->>> driver for network adapters. Network task are done only through
->>> adapters PXE firmware. PXE passes informations only about IP
->>> addresses, but no DHCP options.
+Maybe "XFSB" is only a remnant from one of this disk / partition former
+lifes.  Maybe it's a valid XFS but user no longer cares about it.  Or
+maybe a DOS-style label was created on top of it, without overwriting the first
+440 bytes.  Or maybe another filesystem had overwritten most XFS metadata
+but preserved the first block (this is conceivable since other filesystems
+tend to avoid using the first block).
 
-   Not true -- all DHCP options are available by inspecting the cached DHCPACK 
-that is available from a call to PXE firmware.  This is a stable interface and 
-works quite well.  In fact, we enhanced the Legacy GRUB we use in Solaris to 
-pass the entire DHCPACK via the multiboot structure (albeit in a non-standard 
-way -- and I'd like to rectify that by including the DHCPACK in the multiboot 
-structure explicitly) so it can be used by the kernel.  Note also that the 
-EFI PXE wrapper also provides access to the cached DHCPACK.
+If user has to workaround GRUB heuristics by dd'ing zeros into a partition
+before running grub-install, this is a sign GRUB isn't doing the right thing.
 
->>
->> I let someone more familiar with PXE than me to answer this.
->
-> The 150 option would be usesfull a lot, but I do not know PXE
-> good enough to support that. The PXE firmware seems to be
-> problematic (high probability of bugs and diversity) to me anyway
-> so we want to use as small subset as possible.
+-- 
+Robert Millan
 
-   In our experience (booting Solaris using PXE firmware), for our uses, the 
-firmware has been quite stable.  The trick it to ensure that you're using APIs 
-that Microsoft uses -- that's the only way these APIs will be stable enough 
-for general use.  This is the same story as with the multitude of BIOS calls 
--- as time has progressed, the only stable set of calls you can 100% rely 
-on are that set that are used by Windows.
-
-  We've been using DHCP Option 150 extensively without a problem.  In fact, we 
-made modification to Legacy GRUB to go a bit beyond Option 150, which includes 
-a search order for finding the appropriate GRUB menu.  The search order is as 
-follows (see the `solaris_config_file' in OpenSolaris's grub source base): 
-(1) We look for DHCP option 150; (2) We look for menu.lst.01<MAC>  using the 
-MAC address of the PXE-booted NIC; (3) We look for menu.lst.<BootFile> (but if 
-BootFile is "pxelinux.{X}" we just use {X} for <BootFile>; (4) Finally, if 
-those fail, we fall back on plain-old "menu.lst".
-
-  This allows a significant amount of customization, either at the DHCP server 
-level, or based on the MAC of the requesting client.  Our install-server 
-preparation scripts create the appropriate files automatically.
-
-   Since our customers have come to rely on this behavior, we will continue to 
-offer these options (obviously, with different menu filenames, though).  It 
-would be nice to include this functionality for all other GRUB2 users as well.
-
-   Thanks,
-  --S
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
