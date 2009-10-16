@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MykWK-0002sb-Q4
-	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 06:58:52 -0400
+	id 1MykY8-0003Rq-3L
+	for mharc-grub-devel@gnu.org; Fri, 16 Oct 2009 07:00:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MykWI-0002sD-Uy
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 06:58:51 -0400
+	id 1MykY6-0003Rl-Ii
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 07:00:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MykWE-0002rZ-9p
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 06:58:50 -0400
-Received: from [199.232.76.173] (port=50181 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MykWE-0002rW-4J
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 06:58:46 -0400
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:40714)
+	id 1MykY1-0003Qv-7n
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 07:00:41 -0400
+Received: from [199.232.76.173] (port=50227 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MykY1-0003Qs-47
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 07:00:37 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:49597)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1MykWD-0004Cy-LD
-	for grub-devel@gnu.org; Fri, 16 Oct 2009 06:58:45 -0400
-Received: by fxm28 with SMTP id 28so2227249fxm.42
-	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 03:58:44 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1MykY0-0004VP-LC
+	for grub-devel@gnu.org; Fri, 16 Oct 2009 07:00:36 -0400
+Received: by fg-out-1718.google.com with SMTP id 16so848416fgg.12
+	for <grub-devel@gnu.org>; Fri, 16 Oct 2009 04:00:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=xAzuy/X57UnmoZptJZYA9YFLXaJnNdphuU2EFumSk7g=;
-	b=vusaWEkgno8abx1j3UIEjufayReXwin9SzCQN7Li230YL49iMtomCNzMr4GOg4mNwU
-	KYaKOh0x+jEfT+Ptuo36T7uxtdJN4ot/KRAFiMtXE1yG+n3t4fyzcKA6ditAkjDDO8c8
-	Z7SqncZnFpLatfYT6FkVePPIHANqSsbgoIL28=
+	bh=IrfqmKrI2C+K1ks1o+N2u1oUJEmN+rrjrZiaJKRcnCk=;
+	b=v5xMPn9ZzXv4KjS/VBK8NwnTqsx947q6PbkBy+OXHntfV6mKgDrcE7AGTbIRg13BBB
+	S347gy7avTV4F7kaBxHVBo50KuWJWfSXOn2XENKloe7hyjGzKEgeENjLwZ4Qt2QLesTR
+	Rt7c+ad1cmEo9t62gFbFXQAAF//6X4qOEJDzU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=A9IJpPnSeywbL6P3Zy8RwTd0Phvw/lUbYhPuhAhm6fURR5Y6wL3+VrpHoW6GyJW+bi
-	o9RNK4HBS8nb8LBwos2OgPbyJDjXBHRle68HCZc/syA9pYVN2+zgAED/KUILTDHf6ijm
-	9bJtaBDSGhqxiRGPHsQw410dU2Tj5dmhKf6RQ=
-Received: by 10.223.4.214 with SMTP id 22mr222515fas.34.1255690724716;
-	Fri, 16 Oct 2009 03:58:44 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=aUNTixiXqM+LVBe/eZ3yHUoRyakrgM3etcPZg6Xw3JI2qAxiMusRhtv/QkfHocJ4ya
+	rVxp2W0SDfiNDWDm5Z6vAwVv/iqvArv7xUa5wSmeU3EbYuh+TEIQp/5XqUSkcuXi0k6/
+	LtwJJfd2tbEfi5YHHV3eU3TwViiSyUmP/bmh8=
+Received: by 10.86.247.18 with SMTP id u18mr1162173fgh.43.1255690835311;
+	Fri, 16 Oct 2009 04:00:35 -0700 (PDT)
 Received: from debian.bg45.phnet (hg-public-dock-129-dhcp.ethz.ch
 	[82.130.80.129])
-	by mx.google.com with ESMTPS id d6sm1430348fga.20.2009.10.16.03.58.42
+	by mx.google.com with ESMTPS id 4sm908038fgg.3.2009.10.16.04.00.32
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 16 Oct 2009 03:58:42 -0700 (PDT)
-Message-ID: <4AD851E2.6020104@gmail.com>
-Date: Fri, 16 Oct 2009 12:58:42 +0200
+	Fri, 16 Oct 2009 04:00:32 -0700 (PDT)
+Message-ID: <4AD8524F.3090801@gmail.com>
+Date: Fri, 16 Oct 2009 13:00:31 +0200
 From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d7ead6de0908110633s234ba1a1s3be4cb9adc5b5af2@mail.gmail.com>	<20090812003800.GC8561@thorin>	<d7ead6de0908120552g3610bb25j7b0490323b607159@mail.gmail.com>	<20090813203736.GH22130@thorin>	<d7ead6de0908131353w255dbe68gfdc5735a626577b9@mail.gmail.com>
-	<20090813210506.GS22130@thorin>
-In-Reply-To: <20090813210506.GS22130@thorin>
+References: <d7ead6de0908251337x11bd5d3s32ef4fd8d1b5e120@mail.gmail.com>	
+	<20090826003427.GD25183@thorin>
+	<d7ead6de0908251739o5ef85d7bk75d5175669e44e77@mail.gmail.com>
+In-Reply-To: <d7ead6de0908251739o5ef85d7bk75d5175669e44e77@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: rmh@aybabtu.com
-Subject: Re: [RFT,PATCH] Move embedding to appropriate partmap files
+Subject: Re: [PATCH] Let user specify OpenBSD root device.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,32 +63,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Oct 2009 10:58:51 -0000
+X-List-Received-Date: Fri, 16 Oct 2009 11:00:42 -0000
 
-Robert Millan wrote:
-> On Thu, Aug 13, 2009 at 10:53:23PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+Vladimir 'phcoder' Serbinenko wrote:
+> On Wed, Aug 26, 2009 at 2:34 AM, Robert Millan<rmh@aybabtu.com> wrote:
 >   
->>>> We may want to embed more in the future. Actually I think it's not
->>>> ad-hoc. Basically partition map defines a function which gives back
->>>> the sectors available for embedding.
->>>>         
->>> Is embedding useful elsewhere?
+>> On Tue, Aug 25, 2009 at 10:37:33PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+>>     
+>>> +  if (cmd->state[OPENBSD_ROOT_ARG].set)
+>>> +    {
+>>> +      const char *arg = cmd->state[OPENBSD_ROOT_ARG].arg;
+>>> +      int unit, part;
+>>> +      if (*(arg++) != 'w' || *(arg++) != 'd')
+>>> +     return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>>> +                        "Only device specifications of form "
+>>> +                        "wd<number><lowercase letter> are supported.");
+>>> +
+>>> +      unit = grub_strtoul (arg, (char **) &arg, 10);
+>>> +      if (! (arg && *arg >= 'a' && *arg <= 'z'))
+>>> +     return grub_error (GRUB_ERR_BAD_ARGUMENT,
+>>> +                        "Only device specifications of form "
+>>> +                        "wd<number><letter> are supported.");
 >>>       
->> Yes. Consider a world of checksummed filesystems. In such world you
->> can't change the contents of the file by just writing to its blocklist
->> since it will break the checksum. Similar problems exist with RAIDs
->> and LVMs. On some systems we can't put grub-env in a file. For these
->> cases we can embed grub-env somewhere where we can write it with ease
+>> Looks like the first error string could be used for both cases, saving
+>> a few bytes.
+>>
+>>     
+This was fixed. Can this patch be comitted before release to avoid
+changing command syntax after release?
+>> --
+>> Robert Millan
+>>
+>>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+>>  how) you may access your data; but nobody's threatening your freedom: we
+>>  still allow you to remove your data and not access it at all."
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >>     
 >
-> Ok.  Feel free to use partmap/ then.  But please make sure #ifdefs only
-> enable those functions where they are going to be used.  That'd be
-> GRUB_MACHINE_PCBIOS for now, if later code in other ports relies on them,
-> this can be changed.
+>
 >
 >   
-This patch fixes an important bug - namely overwriting extended
-partition tables
 
 
 -- 
