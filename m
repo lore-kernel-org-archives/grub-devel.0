@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mz8EZ-0003F0-Gi
-	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 08:18:07 -0400
+	id 1Mz8GY-0003jV-4R
+	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 08:20:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mz8EX-0003Ek-Hk
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:18:05 -0400
+	id 1Mz8GV-0003jH-QW
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:20:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mz8ES-0003EA-3V
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:18:04 -0400
-Received: from [199.232.76.173] (port=52671 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mz8ER-0003E7-Uo
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:17:59 -0400
-Received: from mailhub.sw.ru ([195.214.232.25]:47300 helo=relay.sw.ru)
+	id 1Mz8GQ-0003iN-Cs
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:20:06 -0400
+Received: from [199.232.76.173] (port=52686 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mz8GQ-0003iK-75
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:20:02 -0400
+Received: from mailhub.sw.ru ([195.214.232.25]:41811 helo=relay.sw.ru)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <vvs@parallels.com>) id 1Mz8ER-0004RB-EC
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:17:59 -0400
+	(envelope-from <vvs@parallels.com>) id 1Mz8GP-0004g7-Mq
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 08:20:02 -0400
 Received: from [10.30.3.27] ([10.30.3.27])
-	by relay.sw.ru (8.13.4/8.13.4) with ESMTP id n9HCHq6b007156;
-	Sat, 17 Oct 2009 16:17:56 +0400 (MSD)
-Message-ID: <4AD9B5F0.40304@parallels.com>
-Date: Sat, 17 Oct 2009 16:17:52 +0400
+	by relay.sw.ru (8.13.4/8.13.4) with ESMTP id n9HCJvJb023205
+	for <grub-devel@gnu.org>; Sat, 17 Oct 2009 16:19:59 +0400 (MSD)
+Message-ID: <4AD9B66D.2090502@parallels.com>
+Date: Sat, 17 Oct 2009 16:19:57 +0400
 From: Vasily Averin <vvs@parallels.com>
 User-Agent: Thunderbird 1.5.0.10 (X11/20060911)
 MIME-Version: 1.0
 To: grub-devel@gnu.org
 X-Enigmail-Version: 0.94.2.0
-Content-Type: multipart/mixed; boundary="------------040903040606010605080206"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: OpenBSD 3.0-3.9
-Cc: phcoder@gmail.com
-Subject: [patch] deadloop in grub_ext2_iterate_dir
+Subject: filesystem check on software raid partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,34 +41,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Oct 2009 12:18:05 -0000
+X-List-Received-Date: Sat, 17 Oct 2009 12:20:08 -0000
 
-This is a multi-part message in MIME format.
---------------040903040606010605080206
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Dear all,
 
-fix for deadloop in grub_ext2_iterate_dir:
-fpos is not updated if dirent.direntlen == 0
+I've noticed that grub2 tries to detect filesystem on software raid partitions.
+IMHO it isn't correct:
+- this partition can have correct filesystem header or superblock, and therefore
+it can look at the first glance as one having filesystem. However access to
+filesystem data is tricky, you will access wrong data block.
 
-Signed-off-by: Vasily Averin <vvs@parallels.com>
+For example I've got grub hang on the ext2 filesystem check of the first
+partition of software raid0 partition (see datails in "[patch] deadloop in
+grub_ext2_iterate_dir" letter).
+
+- even if filesystem check finishes correctly, it will report the same fs-uuid
+as filesystem on raid device, and It can confuse search by uuid command.
+
+Therefore I think grub2 should check partition for raid/lvm/swap before start
+of filesystem checks.
+
+thank you,
+	Vasily Averin
 
 
---------------040903040606010605080206
-Content-Type: text/plain;
- name="diff-grub2-ext2_readdir-20091017"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
- filename="diff-grub2-ext2_readdir-20091017"
 
-ZGlmZiAtdXAgLi9mcy9leHQyLmMuZTJyZHIgLi9mcy9leHQyLmMKLS0tIC4vZnMvZXh0Mi5j
-LmUycmRyCTIwMDktMDctMTkgMTc6NTk6MjEuMDAwMDAwMDAwICswNDAwCisrKyAuL2ZzL2V4
-dDIuYwkyMDA5LTEwLTE3IDE1OjI4OjExLjAwMDAwMDAwMCArMDQwMApAQCAtNjQ5LDYgKzY0
-OSw5IEBAIGdydWJfZXh0Ml9pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV8KICAgICAg
-IGlmIChncnViX2Vycm5vKQogCXJldHVybiAwOwogCisgICAgICBpZiAoZ3J1Yl9sZV90b19j
-cHUxNiAoZGlyZW50LmRpcmVudGxlbikgPT0gMCkKKyAgICAgICAgcmV0dXJuIDA7CisKICAg
-ICAgIGlmIChkaXJlbnQubmFtZWxlbiAhPSAwKQogCXsKIAkgIGNoYXIgZmlsZW5hbWVbZGly
-ZW50Lm5hbWVsZW4gKyAxXTsK
---------------040903040606010605080206--
 
 
