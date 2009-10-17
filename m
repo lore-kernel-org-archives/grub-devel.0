@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Mz9Vs-0007eU-IO
-	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:04 -0400
+	id 1Mz9Wa-0007uM-OT
+	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Mz9Vp-0007d3-RA
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:01 -0400
+	id 1Mz9WZ-0007te-3q
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Mz9Vk-0007bx-Ui
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:01 -0400
-Received: from [199.232.76.173] (port=51847 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Mz9Vk-0007bs-Mg
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:39:56 -0400
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:44423)
+	id 1Mz9WU-0007rF-B8
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:46 -0400
+Received: from [199.232.76.173] (port=51853 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Mz9WU-0007r9-2H
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:42 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:57687)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1Mz9Vk-0000rE-8k
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:39:56 -0400
-Received: by fxm28 with SMTP id 28so3423585fxm.42
-	for <grub-devel@gnu.org>; Sat, 17 Oct 2009 06:39:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=PpHUkqU2er4nNRckNyFQAgTG9j+EjWinwNy3DFmXm+0=;
-	b=Q2+WrqAlxFjKI1ORCdomaVMEBS7xii+/fv01TShrDkrrHs+MIbmpRf/V/QjKl0BIwX
-	ShUhYwIexSytLG8QckQT3nIsPt4UkmHkgUZ/wBu72KC9GmYAlRqrwF/95q2RVn4ZQkEy
-	s/x2mFemgrTWKDsBpFGTqcoxEuf09sD/J5ecw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=v8YCtTlwAbE/b57+kbqCh6HShTtyMmXoluFROC9hORIGONOMEZTCtuW4Ltc7n+CYD1
-	NTC00LZAzeBBCld5O40bn21U7VbtwEDV+HOGQ/DIcJmJN1veJADpZWnkYewjlswpxXw8
-	eMdngRUN2bo1ahHX8spp7ZWGKFqnyEXZ/obw8=
-Received: by 10.204.175.80 with SMTP id w16mr2464283bkz.207.1255786795095;
-	Sat, 17 Oct 2009 06:39:55 -0700 (PDT)
-Received: from debian.bg45.phnet (50-157.203-62.cust.bluewin.ch
-	[62.203.157.50])
-	by mx.google.com with ESMTPS id 14sm350766bwz.5.2009.10.17.06.39.52
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 17 Oct 2009 06:39:53 -0700 (PDT)
-Message-ID: <4AD9C926.8030104@gmail.com>
-Date: Sat, 17 Oct 2009 15:39:50 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1Mz9WT-0000wm-Gi
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 09:40:41 -0400
+Received: from [85.180.43.35] (e180043035.adsl.alicedsl.de [85.180.43.35])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0Ly95N-1MDQh30E7B-0157wG; Sat, 17 Oct 2009 15:40:40 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20091017125628.GT28534@riva.ucam.org>
 References: <4AD9B795.6000201@parallels.com>
-In-Reply-To: <4AD9B795.6000201@parallels.com>
-Content-Type: text/plain; charset=UTF-8
+	<1255783841.3373.20.camel@fz.local>
+	<20091017125628.GT28534@riva.ucam.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 17 Oct 2009 15:40:39 +0200
+Message-Id: <1255786839.3373.29.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.0 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Provags-ID: V01U2FsdGVkX19yH4eYeWEZc1ufkMjLlVkPKk2Ow1NWcudRcRO
+	fCv8vSw9db7mnC++gNLh0dc8DvqP1Ud9nQJBc8Wys7PAY1o1qU
+	18IaLGxbm1e0Kd9PYgMfw==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [patch] incorrect root device while /dev/ on tmpfs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,38 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Oct 2009 13:40:02 -0000
+X-List-Received-Date: Sat, 17 Oct 2009 13:40:47 -0000
 
-Vasily Averin wrote:
-> While /dev mounted as tmpfs it does not contain /dev/disk/by-uuid directory,
-> 10_linux script did not check it properly and do not set root device via UUID.
-> Therefore following kernel boot can fail (incorrect root device) if device names
-> was changed.
->
->   
-I would be inclined to say that for mainline presence of
-/dev/disk/by-uuid is a reasonable indication that initrd supports root
-specified by UUID. If it's not present then we should assume initrd is
-dumb and doesn't recognises UUID= and just hardcode the device. The
-distributors can modify it as they see fit.
-> Attached path fixes this issue. Please review and commit it
->
-> thank you,
-> 	Vasily Averin
->
->   
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Am Samstag, den 17.10.2009, 13:56 +0100 schrieb Colin Watson:
+> On Sat, Oct 17, 2009 at 02:50:41PM +0200, Felix Zielcke wrote:
+> > If /dev/disk/by-uuid/abc123 doestn't exit, then this implies
+> > that /dev/disk/by-uuid is not a directory.
+> 
+> I think you are misreading the original patch. Check it again ...
+> 
 
+Ok thanks to Vladimir on IRC I got it now.
+But I don't think it's a good idea to use root=UUID=
+if /dev/disk/by-uuid doestn't exist at all.
+
+The only case I can imagine where this would work, would be booting from
+a livecd, chrooting to the installed system, which still has the disk
+devices in the static dev so you don't need to bind mount /dev.
+But that should be only a one time situation.
+
+If in the then booted system /dev/disk/by-uuid still doesn't exist, I
+don't think the initrd supports root=UUID= and then every boot would
+fail as long as GRUB_LINUX_DISABLE_UUID=true isn't set.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
 
 
