@@ -1,42 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MzBY8-0001R4-JP
-	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 11:50:32 -0400
+	id 1MzBqV-0006Et-T0
+	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 12:09:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MzBY7-0001QL-2y
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 11:50:31 -0400
+	id 1MzBqU-0006E7-0t
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 12:09:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MzBY1-0001ND-IO
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 11:50:30 -0400
-Received: from [199.232.76.173] (port=49674 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MzBY1-0001NA-Cl
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 11:50:25 -0400
-Received: from sif.is.scarlet.be ([193.74.71.28]:37495)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <rubisher@scarlet.be>) id 1MzBY0-00080D-Q2
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 11:50:25 -0400
-Received: from [213.49.126.175] (ip-213-49-126-175.dsl.scarlet.be
-	[213.49.126.175]) (authenticated bits=0)
-	by sif.is.scarlet.be (8.14.2/8.14.2) with ESMTP id n9HFoJR1013993;
-	Sat, 17 Oct 2009 17:50:20 +0200
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
-	t=1255794621; bh=rpAm7ZDvePUA1fspbxtSYGBDMqhHG4iFa7BsMmT7l38=;
-	h=Message-ID:Date:From:MIME-Version:To:Subject:Content-Type:
-	Content-Transfer-Encoding;
-	b=PzsPMJF4n65rznzN1v3hkpy0pwhgjgzs/VWW6q2PVNWHseO46s6aUoxHBs1nnNrwL
-	dqDRmDTXdTv2hcRwxVeRsGitEz1Tg5jV7kh6QEeOk9es1tfZcFf7rH3Nd3wqrcY7wa
-	SQpy0U4VXuSpvtUKvDPLAAoyH+6K/MjjNIdwPl1I=
-Message-ID: <4AD9E7BB.9050702@scarlet.be>
-Date: Sat, 17 Oct 2009 15:50:19 +0000
-From: rubisher <rubisher@scarlet.be>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	id 1MzBqT-0006Df-Cq
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 12:09:29 -0400
+Received: from [199.232.76.173] (port=39325 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MzBqT-0006Db-7r
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 12:09:29 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:49725)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <richardvoigt@gmail.com>) id 1MzBqS-0003lv-Ri
+	for grub-devel@gnu.org; Sat, 17 Oct 2009 12:09:29 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so665552fga.12
+	for <grub-devel@gnu.org>; Sat, 17 Oct 2009 09:09:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=TevsgrsfIhbx4drcmEaN2jrmAKC3N0+wHZd3lPwKUaU=;
+	b=FXcTfnSNi3fD/NGKDGnk+m5P0MeO5imtqdEAymxU9s69RXygyPaysSY/WB8TMIdDm4
+	q2ncLe6vQHn3f5gpIjoibW0VPBj0YVy+VaPLJA5w0usrV/Kv7xkU7uLmjixMpa9Cmbm+
+	qgal06Hcwxl8lTr+2/hP39a4PbKR51RlztBhY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=WnSgd8oQ/qa6+l8BA/hMXX5FZOG2FYDie4tuiuRMqaYIVZrUD1vwPkmf1K7lkA5jLJ
+	oLNnOaFvywQbmctXG9034utb0NKwese9LtZ4fW83TxW0TiVrm/8wozUor2IFIHAFW1cD
+	oL/RuMoW9KUbIPjT2Xo3cnszLvSQYBXfKr8lY=
 MIME-Version: 1.0
+Received: by 10.239.181.165 with SMTP id m37mr254453hbg.11.1255795768135; Sat, 
+	17 Oct 2009 09:09:28 -0700 (PDT)
+In-Reply-To: <4AD9AD2B.8000604@gmail.com>
+References: <E1MyotA-0005ED-6E@cvs.savannah.gnu.org>
+	<20091017111852.GA30854@thorin> <4AD9AD2B.8000604@gmail.com>
+Date: Sat, 17 Oct 2009 11:09:28 -0500
+Message-ID: <2e59e6970910170909x571ed409if333a7d3e09bc74@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DCC-scarlet.be-Metrics: sif 20001; Body=2 Fuz1=2 Fuz2=2
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Test on powerpc: what means '/boot/grub must be a mount point.'
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: Colin Watson <cjwatson@debian.org>
+Subject: Re: [2637] 2009-10-16 Colin Watson <cjwatson@ubuntu.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,89 +57,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Oct 2009 15:50:31 -0000
+X-List-Received-Date: Sat, 17 Oct 2009 16:09:30 -0000
 
-Hello all,
+On Sat, Oct 17, 2009 at 6:40 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Robert Millan wrote:
+>> On Fri, Oct 16, 2009 at 03:38:44PM +0000, Colin Watson wrote:
+>>
+>>> Revision: 2637
+>>> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 http://svn.sv.gnu.org/viewvc/?view=
+=3Drev&root=3Dgrub&revision=3D2637
+>>> Author: =C2=A0 cjwatson
+>>> Date: =C2=A0 =C2=A0 2009-10-16 15:38:42 +0000 (Fri, 16 Oct 2009)
+>>> Log Message:
+>>> -----------
+>>> 2009-10-16 =C2=A0Colin Watson =C2=A0<cjwatson@ubuntu.com>
+>>>
+>>> =C2=A0 =C2=A0 =C2=A0* configure.ac (TARGET_CFLAGS): Add -mno-mmx -mno-s=
+se -mno-sse2
+>>> =C2=A0 =C2=A0 =C2=A0-mno-3dnow on x86 architectures. =C2=A0Some toolcha=
+ins enable these
+>>> =C2=A0 =C2=A0 =C2=A0features by default, but they rely on registers tha=
+t aren't enabled
+>>> =C2=A0 =C2=A0 =C2=A0in GRUB. =C2=A0Thanks to Vladimir Serbinenko for th=
+e suggestion.
+>>>
+>>
+>> Would it be preferable to enable those registers instead?
+>>
+>>
+> They are disabled for following simple reason:
+> imagine an OS which isn't aware of those registers. Then if user
+> simultaneously launches two applications which use those registers then
+> they won't be preserved accross context switches leading to bugs. I
+> don't know if there is a way to disable these registers again after
+> enabling them. I don't think grub2 will benefit a lot because of
 
-Some time ago, I tried to install a debian distro (iirc 5.0) with net-install cd on a IBM p510 lpar.
-All works fine, but the yaboot which cd installed failed to boot this installation :_(. I well reported the issue but never 
-get feedback :_(
-
-On the other hand I reach to install an opensuse 10.3 on another virtual SCSI disk which boot fine:
-
-It's a very simple disk layout:
-                                                    cfdisk (util-linux-ng 2.14.1)
-
-                                                         Disk Drive: /dev/sda
-                                                   Size: 10737418240 bytes, 10.7 GB
-                                         Heads: 255   Sectors per Track: 63   Cylinders: 1305
-
-       Name                Flags              Part Type        FS Type                     [Label]                 Size (MB)
- 
-----------------------------------------------------------------------------------------------------------------------------------
-       sda1                Boot                Primary         FAT16                       ['root'     ]               24.68 
-
-       sda2                                    Primary         Linux LVM                                            10709.32
+I think this cannot be accurate because virtual machines would be
+badly broken (registers enabled by the host, guest without awareness
+is exactly the situation you describe).
 
 
-and following mounted fs:
-  # mount
-/dev/mapper/system-root on / type ext3 (rw,acl,user_xattr)
-/proc on /proc type proc (rw)
-sysfs on /sys type sysfs (rw)
-debugfs on /sys/kernel/debug type debugfs (rw)
-udev on /dev type tmpfs (rw)
-devpts on /dev/pts type devpts (rw,mode=0620,gid=5)
-/dev/mapper/system-home on /home type ext3 (rw,acl,user_xattr)
+> mmx/sse/sse2/3dnow because we don't use floating point arithmetics. If I
+> remember correctly sse has some commands for operations on parallel
+> operations on integers but the only place I see where benefit could be
+> considerable is decompression and decryption. If it's proven that
 
+For example, memcpy is much faster using those extended instruction
+sets.  Maybe that's not an important use case for grub2 either.
 
-My debian disk layout is a bit more scattered:
-                                                    cfdisk (util-linux-ng 2.14.1)
-
-                                                         Disk Drive: /dev/sdb
-                                                   Size: 12884901888 bytes, 12.8 GB
-                                         Heads: 64   Sectors per Track: 32   Cylinders: 12288
-
-       Name                Flags              Part Type        FS Type                     [Label]                 Size (MB)
- 
-----------------------------------------------------------------------------------------------------------------------------------
-       sdb1                Boot                Primary         PPC PReP Boot                                            0.44 
-        *
-                                                               Unusable                                                22.64 
-        *
-       sdb2                                    Primary         Linux                                                    8.39
-       sdb3                                    Primary         Linux ext3                                             262.15
-       sdb5                                    Logical         Linux swap / Solaris                                  3144.68
-       sdb6                                    Logical         Linux ext3                                            2097.16 
-
-       sdb7                                    Logical         Linux LVM                                             7349.47
-
-but I can easily manage it with a chroot in the opensuse one with following additional mounted fs:
-/dev/sdb6 on /mnt/NewInst type ext3 (rw)
-/dev/sdb3 on /mnt/NewInst/boot type ext3 (rw)
-/dev/mapper/p5tst001vg-var on /mnt/NewInst/var type ext3 (rw)
-/dev/mapper/p5tst001vg-tmp on /mnt/NewInst/tmp type ext3 (rw)
-/dev/mapper/p5tst001vg-home on /mnt/NewInst/home type ext3 (rw)
-/dev/mapper/p5tst001vg-Sources on /mnt/NewInst/Sources type ext3 (rw)
-/proc on /mnt/NewInst/proc type none (rw,bind)
-/dev on /mnt/NewInst/dev type none (rw,bind)
-/dev/pts on /mnt/NewInst/dev/pts type none (rw,bind)
-/sys on /mnt/NewInst/sys type none (rw,bind)
-
-Now that debian as a precompiled grub-ieee1275 actually a grub2 1.96+20080724 for powerpc with an open firmware, before 
-compiling latest svn, I would like to get a try but:
-(p5_sid)root@p5tst001:~# grub-install hd1
-/boot/grub must be a mount point.
-
-I googled a bit but I just learn that '/boot/grub' must be a mount point, though.
-
-If so my guess is that I would have to reformat my sdb1 slice (currently a 'PPC PReP Boot' fs type) as a FAT16 so that I 
-would be able to use it as the /boot/grub mount point?
-
-Would it be what I have to do or would I have better to follow <http://grub.enbug.org/TestingOnPowerPC>?
-
-Thanks in advance for further advise/help,
-	r.
-
+> decompressing/decrypting with SSE makes it considerably faster then
+> enabling SSE would be a good thing. Anyhow for now we can just disable
+> MMX/SSE/SSE2/3dnow and when someone implements handling those registers
+> he can enable them again
+> On FreeBSD kernel itself is compiled without MMX, SSE, SSE2 and 3dnow to
+> avoid to have to handle them on kernel threads switches.
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+> Personal git repository: http://repo.or.cz/w/grub2/phcoder.git
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
