@@ -1,55 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MzFSt-0005dp-B5
-	for mharc-grub-devel@gnu.org; Sat, 17 Oct 2009 16:01:23 -0400
+	id 1MzXxf-0007zO-Qo
+	for mharc-grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MzFSr-0005dC-24
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 16:01:21 -0400
+	id 1MzXxd-0007xq-Cu
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MzFSm-0005cE-IK
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 16:01:20 -0400
-Received: from [199.232.76.173] (port=42532 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MzFSm-0005c4-9d
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 16:01:16 -0400
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:34625)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1MzFSl-0000tB-MT
-	for grub-devel@gnu.org; Sat, 17 Oct 2009 16:01:15 -0400
-Received: by pwj10 with SMTP id 10so460169pwj.26
-	for <grub-devel@gnu.org>; Sat, 17 Oct 2009 13:01:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=cHC154j8TxIiGl7K6/v4upeZEastE+9TeJAHi7qmg+g=;
-	b=nCebJK5xl9/X5RAz//A1wZNPYZ8pDIs8kqJpU2JSPBoG+LePExDIdVtuawXHdF57Er
-	lDtbBWZBUJYPrv+Uf8qr8IFG2mu3EHhpAjlAlPkCQS60tSvX6Nk7C3MEtRgfBep1fSOU
-	sCPJ0NCvwWS9w4dlF0C4Q6QnmtMLr8e6n9qbQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=U8xACSFM84oHtZEqOoaoQxXpRK4eFEoSt3a/fKUBiiFD1PJ+dl3h+iFp7c4Bws7bfY
-	pJlLpf5VNs8drPyuFdOXReIKc0P0an5x5S7MY6ScyuD247q3EC+Wlksq0fUJpTSRrT6q
-	8aYoUl7d0cM16B9QSyp7PjM7p2Xmcvg2CI8iU=
-MIME-Version: 1.0
-Received: by 10.141.40.7 with SMTP id s7mr1478461rvj.25.1255809673110; Sat, 17 
-	Oct 2009 13:01:13 -0700 (PDT)
-In-Reply-To: <ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980910091132q5df64f9clcbd3f8aa3d709d34@mail.gmail.com>
-	<a5d587fb0910091341v1b1f96ddwa4b6262972a16e8e@mail.gmail.com>
-	<ca0f59980910092043u6cf7568dl37129a7bd58b0c33@mail.gmail.com>
-	<a5d587fb0910100422p1b6e9d4bh7a8f2de181726b32@mail.gmail.com>
-	<ca0f59980910101221o79b203f8o792c2b4c31e63c5f@mail.gmail.com>
-	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com>
-	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com>
-	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com>
-	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
-Date: Sun, 18 Oct 2009 04:01:13 +0800
-Message-ID: <ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1MzXxY-0007ty-Ga
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:20 -0400
+Received: from [199.232.76.173] (port=46145 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MzXxY-0007tr-DB
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:16 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:43961 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MzXxY-0002WS-08
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:16 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MzXxR-0001jt-MZ
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 17:46:09 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1MzXxQ-0007A1-Qn
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 17:46:08 +0200
+Date: Sun, 18 Oct 2009 17:46:08 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Message-ID: <20091018154608.GA27494@thorin>
+References: <20091016183805.GE7037@thorin> <4AD8D305.5000806@gmail.com>
+	<20091016205258.GA8496@thorin> <4AD8E0CF.9080509@gmail.com>
+	<20091016215343.GA9378@thorin> <4AD8F11D.1030007@gmail.com>
+	<20091017112545.GA3556@thorin> <4AD9ADE9.3020004@gmail.com>
+	<20091017120013.GA4040@thorin> <4AD9B3FB.9000904@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AD9B3FB.9000904@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Refuse to install on XFS destroying its superblock
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,111 +53,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Oct 2009 20:01:21 -0000
+X-List-Received-Date: Sun, 18 Oct 2009 15:46:21 -0000
 
-Hi,
+On Sat, Oct 17, 2009 at 02:09:31PM +0200, Vladimir 'phcoder' Serbinenko wrote:
+> >> The danger is that fs_probe may reject filesystem as valid just because
+> >> it's newer than expected.
+> >>     
+> >
+> > What do you mean with "reject filesystem as valid"?
+> >
+> >   
+> Sorry for being unclear. I just meant that if some XFS structures are
+> updated then our xfs driver won't recognise it as xfs
 
-Update:
-
-Add sub menu support, generate widgets dynamically using menu entries.
-
-Now grub.cfg should look like this:
-
-menuentry "AAA" {
-  set root=(hd0,1)
-  chainloader +1
-}
-
-menuentry "BBB" --class ubuntu {
-  true
-}
-
-. /menu/menu.cfg
-
-The menu have three items, AAA, BBB and Tools, which is a menu
-appended in menu.cfg.
-
-Tools are a submenu, its content is defined using menu section:
-
-menu {
-  Tools {
-    "Toggle Mode" {
-      command = menu_toggle_mode
-    }
-
-    "Terminal" {
-      command = "menu_popup term_window"
-    }
-
-    "Change Theme" {
-      Default {
-        command="load_config /menu/blue.txt\nmenu_refresh"
-      }
-
-      Green {
-        command="load_config /menu/green.txt\nmenu_refresh"
-      }
-
-      White {
-        command="load_config /menu/white.txt\nmenu_refresh"
-      }
-    }
-
-    "Layout Demo" {
-      command = "menu_popup layout_test"
-    }
-
-    Halt {
-      command = "halt"
-    }
-
-    Reboot {
-      command = "reboot"
-    }
-  }
-}
-
-merge_config command would append this with user defined menu items.
-
-The screen section is very simple now:
-
-screen {
-  panel {
-    extend = 1
-    valign = center
-    halign = center
-
-    panel {
-      class = frame
-      id = __menu__
-    }
-  }
-}
-
-command menu_create would scan screen for id __menu__, and add widgets
-according to the menu content. The generated widget entry looks like
-this:
-
-panel
-{
-  class = select
-  command = COMMAND
-  image { class =  CLASS }
-  text { text = TITLE }
-}
-
-The submenu is this:
-
-panel
-{
-  class = frame
-  command = "menu_popup -r menu_tree N"
-}
+What do you mean with "updated"?  You mean a new implementation of XFS?  Or
+the same instance of XFS that has been modified after use?
 
 -- 
-Bean
+Robert Millan
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
