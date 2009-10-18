@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MzXxf-0007zO-Qo
-	for mharc-grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:24 -0400
+	id 1MzY45-0003dC-Va
+	for mharc-grub-devel@gnu.org; Sun, 18 Oct 2009 11:53:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MzXxd-0007xq-Cu
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:21 -0400
+	id 1MzY44-0003cz-I2
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:53:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MzXxY-0007ty-Ga
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:20 -0400
-Received: from [199.232.76.173] (port=46145 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MzXxY-0007tr-DB
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:16 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43961 helo=aybabtu.com)
+	id 1MzY3z-0003cX-2c
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:52:59 -0400
+Received: from [199.232.76.173] (port=60143 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MzY3y-0003cU-TO
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:52:54 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35972 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MzXxY-0002WS-08
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:46:16 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1MzY3x-00043B-Vu
+	for grub-devel@gnu.org; Sun, 18 Oct 2009 11:52:54 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MzXxR-0001jt-MZ
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 17:46:09 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MzY3q-0001kE-TV; Sun, 18 Oct 2009 17:52:47 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1MzXxQ-0007A1-Qn
-	for grub-devel@gnu.org; Sun, 18 Oct 2009 17:46:08 +0200
-Date: Sun, 18 Oct 2009 17:46:08 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1MzY3q-0007B5-BK; Sun, 18 Oct 2009 17:52:46 +0200
+Date: Sun, 18 Oct 2009 17:52:46 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091018154608.GA27494@thorin>
-References: <20091016183805.GE7037@thorin> <4AD8D305.5000806@gmail.com>
-	<20091016205258.GA8496@thorin> <4AD8E0CF.9080509@gmail.com>
-	<20091016215343.GA9378@thorin> <4AD8F11D.1030007@gmail.com>
-	<20091017112545.GA3556@thorin> <4AD9ADE9.3020004@gmail.com>
-	<20091017120013.GA4040@thorin> <4AD9B3FB.9000904@gmail.com>
+Message-ID: <20091018155246.GB27494@thorin>
+References: <E1MyotA-0005ED-6E@cvs.savannah.gnu.org>
+	<20091017111852.GA30854@thorin> <4AD9AD2B.8000604@gmail.com>
+	<2e59e6970910170909x571ed409if333a7d3e09bc74@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4AD9B3FB.9000904@gmail.com>
+In-Reply-To: <2e59e6970910170909x571ed409if333a7d3e09bc74@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Refuse to install on XFS destroying its superblock
+Cc: Colin Watson <cjwatson@debian.org>
+Subject: Re: [2637] 2009-10-16 Colin Watson <cjwatson@ubuntu.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,21 +52,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Oct 2009 15:46:21 -0000
+X-List-Received-Date: Sun, 18 Oct 2009 15:53:00 -0000
 
-On Sat, Oct 17, 2009 at 02:09:31PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> >> The danger is that fs_probe may reject filesystem as valid just because
-> >> it's newer than expected.
-> >>     
-> >
-> > What do you mean with "reject filesystem as valid"?
-> >
-> >   
-> Sorry for being unclear. I just meant that if some XFS structures are
-> updated then our xfs driver won't recognise it as xfs
+On Sat, Oct 17, 2009 at 11:09:28AM -0500, richardvoigt@gmail.com wrote:
+> > mmx/sse/sse2/3dnow because we don't use floating point arithmetics. If I
+> > remember correctly sse has some commands for operations on parallel
+> > operations on integers but the only place I see where benefit could be
+> > considerable is decompression and decryption. If it's proven that
+> 
+> For example, memcpy is much faster using those extended instruction
+> sets.  Maybe that's not an important use case for grub2 either.
 
-What do you mean with "updated"?  You mean a new implementation of XFS?  Or
-the same instance of XFS that has been modified after use?
+We have some code in our loaders that memcpy large chunks of data.  Not
+sure how relevant this is though.
+
+Anyhow, I bet our grub_memmove() is still suboptimal in comparison with those
+on Glibc.
 
 -- 
 Robert Millan
