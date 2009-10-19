@@ -1,63 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MzqIP-0002CK-Cb
-	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2009 07:21:01 -0400
+	id 1MztXP-0006AD-Fp
+	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MzqIN-0002Ar-7I
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 07:20:59 -0400
+	id 1MztXM-00068k-Rq
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MzqII-000275-4K
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 07:20:58 -0400
-Received: from [199.232.76.173] (port=35916 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MzqII-00026v-1A
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 07:20:54 -0400
-Received: from max.feld.cvut.cz ([147.32.192.36]:47261)
+	id 1MztXI-00066x-3W
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:40 -0400
+Received: from [199.232.76.173] (port=49040 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MztXI-00066u-0H
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:36 -0400
+Received: from mail-yw0-f194.google.com ([209.85.211.194]:51808)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kapica@fel.cvut.cz>) id 1MzqIH-00034z-FZ
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 07:20:53 -0400
-Received: from localhost (unknown [192.168.200.4])
-	by max.feld.cvut.cz (Postfix) with ESMTP id 39C0A19F3381
-	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 13:20:50 +0200 (CEST)
-X-Virus-Scanned: IMAP AMAVIS
-Received: from max.feld.cvut.cz ([192.168.200.1])
-	by localhost (styx.feld.cvut.cz [192.168.200.4]) (amavisd-new,
-	port 10044) with ESMTP id CuN9T2a9PkXb for <grub-devel@gnu.org>;
-	Mon, 19 Oct 2009 13:20:46 +0200 (CEST)
-Received: from imap.feld.cvut.cz (imap.feld.cvut.cz [147.32.192.34])
-	by max.feld.cvut.cz (Postfix) with ESMTP id E7C1619F3397
-	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 13:20:45 +0200 (CEST)
-Received: from woodstock (lkspc1.felk.cvut.cz [147.32.86.51])
-	(Authenticated sender: kapical1)
-	by imap.feld.cvut.cz (Postfix) with ESMTPSA id D611CFA004
-	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 13:20:45 +0200 (CEST)
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-X-Sieve: CMU Sieve 2.3
-Received: from viefep13-int.chello.at (viefep13-int.chello.at [62.179.121.33])
-	by max.feld.cvut.cz (Postfix) with ESMTP id 1532B19F338D for
-	<kapica@fel.cvut.cz>; Fri, 16 Oct 2009 20:12:49 +0200 (CEST)
-Received: from edge01.upc.biz ([192.168.13.236]) by viefep13-int.chello.at
-	(InterMail vM.7.09.01.00 201-2219-108-20080618) with ESMTP id
-	<20091016181249.OSXQ28202.viefep13-int.chello.at@edge01.upc.biz>;
-	Fri, 16 Oct 2009 20:12:49 +0200
-Received: from baree.pikron.com ([62.24.72.246]) by edge01.upc.biz with edge
-	id tWCo1c02c5JpFYE01WCp3x; Fri, 16 Oct 2009 20:12:49 +0200
-X-SourceIP: 62.24.72.246
-From: "Pavel Pisa" <pisa@cmp.felk.cvut.cz>
-To: grub-devel@gnu.org
-Date: Fri, 16 Oct 2009 20:12:47 +0200
-User-Agent: KMail/1.9.9
-References: <op.u1v5gigbdqmfw5@woodstock> <4AD85FBB.6010507@gmail.com>
-In-Reply-To: <4AD85FBB.6010507@gmail.com>
-Message-ID: <200910162012.47463.pisa@cmp.felk.cvut.cz>
-Resent-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <btrotter@gmail.com>) id 1MztXH-0007J8-Kt
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:35 -0400
+Received: by ywh32 with SMTP id 32so3776940ywh.14
+	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 07:48:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=QtTPSXtX3IumgbyRgpadMi5mLqMm0qtPD0Lo0LOLA70=;
+	b=afnrfCOzU9WuNt8klaqNmd+YywAUAt25gVieeBPyCPuQE0NPw+2sEBhlCEudLz1icJ
+	yOU4L+hDvy9/a2ZpX2YWACqclGyW9MuOImNh7yiKNzKl28UxLGd+y/e3/m2lkwntYv1Z
+	VtGYcY+fzAEGaa0PFpSeqjfTBaGw8unWo49kM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=gGfmRybXsw4uiHg/F8IcwF+H2K8pt09aHCiZLeDP62aK2z1rxp9PGv6ksltZmQl6M8
+	o+y5N7XuW38OLn4rRyKAytwwAvIVgLuude2W/czvlG2LRHb8t1QCYCEwR1Zl3mSg/DY1
+	oANDlm2j8dNAd9A2cmvSZFPJLw4SiEQFMvosY=
 MIME-Version: 1.0
-Resent-From: =?utf-8?B?QWxlxaEgS2FwaWNh?= <kapica@fel.cvut.cz>
-Resent-Date: Mon, 19 Oct 2009 13:20:45 +0200
-Resent-Message-ID: <op.u11ogucs3l3blg@woodstock>
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
-	Seth Goldberg <Seth.Goldberg@sun.com>,
-	=?utf-8?B?QWxlxaEgS2FwaWNh?= <kapica@fel.cvut.cz>
+Received: by 10.150.239.1 with SMTP id m1mr8265136ybh.152.1255963713408; Mon, 
+	19 Oct 2009 07:48:33 -0700 (PDT)
+In-Reply-To: <200910162012.47463.pisa@cmp.felk.cvut.cz>
+References: <op.u1v5gigbdqmfw5@woodstock> <4AD85FBB.6010507@gmail.com>
+	<200910162012.47463.pisa@cmp.felk.cvut.cz>
+Date: Tue, 20 Oct 2009 01:18:33 +1030
+Message-ID: <b1ebdcad0910190748l7d1e95f9x650d0a251486e79@mail.gmail.com>
+From: Brendan Trotter <btrotter@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Using network informations from PXE as grub2 enviroment
 	variables
 X-BeenThere: grub-devel@gnu.org
@@ -72,99 +55,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Oct 2009 11:20:59 -0000
+X-List-Received-Date: Mon, 19 Oct 2009 14:48:41 -0000
 
-Forwarding Pavel Pisa's e-mail to the subscribers only list.
+Hi,
 
-On Friday 16 October 2009 13:57:47 Vladimir 'phcoder' Serbinenko wrote:
-> Ale=C5=A1 Kapica wrote:
-> > Dear friends,
+On Sat, Oct 17, 2009 at 4:42 AM, Pavel Pisa <pisa@cmp.felk.cvut.cz> wrote:
+> As for scalability, I agree, that use of single config file with checking
+> for each IP is horrible hack, but there is no problem to source
+> to another IP specific file (menu-xxx.xxx.xxx.xxx.lst) with separate
+> menu configuration when own IP is known and if file is not found
+> switch do default one.
 
-Hello Vladimir and other GRUB2 developers,
+> So I strongly vote for a way to be able to use server IP provided
+> by DHCP/PXE.
 
-I am replying to your review as one of the patch authors.
+I vote for using the ethernet card's MAC address (which never changes)
+instead of whatever IP address the DHCP server felt like *dynamically*
+assigning...
 
-> > Nobody can't use options 150 from DHCP, because GRUB2 don't have any
-> > driver for network adapters. Network task are done only through
-> > adapters PXE firmware. PXE passes informations only about IP
-> > addresses, but no DHCP options.
->
-> I let someone more familiar with PXE than me to answer this.
+GRUB could (should?) download a configuration file from the TFTP
+server that's called "123456789ABC.cfg" or "123456789ABC/grub.cfg"
+(where "123456789ABC" is the ethernet card's MAC address) ; and if
+that's not found it should try something like "default.cfg".
 
-The 150 option would be usesfull a lot, but I do not know PXE
-good enough to support that. The PXE firmware seems to be
-problematic (high probability of bugs and diversity) to me anyway
-so we want to use as small subset as possible.
+Putting the ethernet card's MAC address and the current IP address
+into an environment variable (e.g. for use in command line parameters)
+might be fun too.
 
-As for scalability, I agree, that use of single config file with checking
-for each IP is horrible hack, but there is no problem to source
-to another IP specific file (menu-xxx.xxx.xxx.xxx.lst) with separate
-menu configuration when own IP is known and if file is not found
-switch do default one.
+Note 1: the easiest way to find the ethernet card's MAC address and
+the computer's IP address is to use the "GET_CACHED_INFO" function
+(opcode 7), with the Packet type field set to 2 (DHCP ACK from
+server); because you need to use this function to find the IP address
+of the TFTP server anyway.
 
-The knowledge of own IP can be even win in other situations.
-We use same diskless bootup setup provided by single server
- from multiple networks connected through more VLANs. The server
-provids NFS root through direct connection to the more subnets
-behind local firewall and server IP is different for these subnets.
-The knowledge of pxe_sever_ip from DHCP provides a simple way
-to use same conjfiguration with Linux commandline adjusted for right
-server IP for each subnet direct connection.
-
-So I strongly vote for a way to be able to use server IP provided
-by DHCP/PXE.
-
-The implementation details are other story. I have almost no Grub
-programming experience and I am prepared to follow your suggestions.
-
-> > In current state these informations is possible only to list, that
-> > means that they aren't a part of the grubs environment.
-> > My patch solve this. Now is this possible to set PXE informations as
-> > grubs environment variables, and use in them in grub.cfg for
-> > identification of the booting machine.
-> >
-> > Is there any problem with adding of my patch?
->
-> I've looked into your first patch. The idea is good however patch has
-> some problems:
-> 1) Don't hardcode array sizes. Use sizeof ("XXX.XXX.XXX.XXX") instead
-Yes, that a good idea, may it be add +1 or +2 for safety even that
-not required.
-> 2) Exporting variables shouldn't require user to run a command. Just
-> export them as soon as possible (e.g. on module load)
-I am not sure  about module initialization order, if the module is integr=
-ated
-to the main grub image. Is it ensured, that internal PXE C variables are =
-set
-before any module is loaded? May it be, better solution would be to
-ensure unconditional variables setting if PXE base is used. But is the
-environment variables subsystem ready at that time? My knowledge
-is not deep enough to reply to these without longer analysis so I would
-take this safe approach.
-> 3) "your_ip" is problematic name. I would prefer "local_ip" and "remote=
-_ip"
-
-I agree that name is strange but I tried to follow names already used in
-the sources. My personal vote would be to have "station_ip" and "server_i=
-p"
-but I do not see this so much important. Feel free to modify or suggest
-names according your preferences.
-
-If you prefer to receive new patch version, we will prepare and test
-it in university labs and VLANs infrastructure on Monday.
-
-By the way we have experienced some troubles with actual kernel image
-load over PXE with our motherboards. Short files reading and typing over
-PXE has no problems. Has somebody this experience. Can that be PXE
-mainboard firmware bug?
-
-Thanks in advance,
+Note 2: the name "your_ip" probably came from the PXE specification.
 
 
-                 Pavel Pisa
-     e-mail:     pisa@cmp.felk.cvut.cz
-     www:        http://cmp.felk.cvut.cz/~pisa
-     university: http://dce.felk.cvut.cz/
-     company:    http://www.pikron.com/
+Cheers,
+
+Brendan
 
 
