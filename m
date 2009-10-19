@@ -1,48 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1MztXP-0006AD-Fp
-	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:43 -0400
+	id 1MzyUN-0005Uq-PF
+	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2009 16:05:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1MztXM-00068k-Rq
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:40 -0400
+	id 1MzyUL-0005Ts-Cb
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 16:05:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1MztXI-00066x-3W
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:40 -0400
-Received: from [199.232.76.173] (port=49040 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1MztXI-00066u-0H
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:36 -0400
-Received: from mail-yw0-f194.google.com ([209.85.211.194]:51808)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <btrotter@gmail.com>) id 1MztXH-0007J8-Kt
-	for grub-devel@gnu.org; Mon, 19 Oct 2009 10:48:35 -0400
-Received: by ywh32 with SMTP id 32so3776940ywh.14
-	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 07:48:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=QtTPSXtX3IumgbyRgpadMi5mLqMm0qtPD0Lo0LOLA70=;
-	b=afnrfCOzU9WuNt8klaqNmd+YywAUAt25gVieeBPyCPuQE0NPw+2sEBhlCEudLz1icJ
-	yOU4L+hDvy9/a2ZpX2YWACqclGyW9MuOImNh7yiKNzKl28UxLGd+y/e3/m2lkwntYv1Z
-	VtGYcY+fzAEGaa0PFpSeqjfTBaGw8unWo49kM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=gGfmRybXsw4uiHg/F8IcwF+H2K8pt09aHCiZLeDP62aK2z1rxp9PGv6ksltZmQl6M8
-	o+y5N7XuW38OLn4rRyKAytwwAvIVgLuude2W/czvlG2LRHb8t1QCYCEwR1Zl3mSg/DY1
-	oANDlm2j8dNAd9A2cmvSZFPJLw4SiEQFMvosY=
+	id 1MzyUG-0005RF-5f
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 16:05:52 -0400
+Received: from [199.232.76.173] (port=43553 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1MzyUF-0005R7-Mb
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 16:05:47 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:44336)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1MzyTY-0001bj-MV
+	for grub-devel@gnu.org; Mon, 19 Oct 2009 16:05:05 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n9JK521q074574
+	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 22:05:02 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 78C36164B8E
+	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 22:05:02 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 31727-01 for <grub-devel@gnu.org>;
+	Mon, 19 Oct 2009 22:04:58 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 0DE99164BAF
+	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 22:04:58 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 20FA51C0C25
+	for <grub-devel@gnu.org>; Mon, 19 Oct 2009 22:04:56 +0200 (CEST)
+Message-ID: <4ADCC668.4090006@zbh.uni-hamburg.de>
+Date: Mon, 19 Oct 2009 22:04:56 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091002)
 MIME-Version: 1.0
-Received: by 10.150.239.1 with SMTP id m1mr8265136ybh.152.1255963713408; Mon, 
-	19 Oct 2009 07:48:33 -0700 (PDT)
-In-Reply-To: <200910162012.47463.pisa@cmp.felk.cvut.cz>
-References: <op.u1v5gigbdqmfw5@woodstock> <4AD85FBB.6010507@gmail.com>
-	<200910162012.47463.pisa@cmp.felk.cvut.cz>
-Date: Tue, 20 Oct 2009 01:18:33 +1030
-Message-ID: <b1ebdcad0910190748l7d1e95f9x650d0a251486e79@mail.gmail.com>
-From: Brendan Trotter <btrotter@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Using network informations from PXE as grub2 enviroment
-	variables
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980910031317u58bced91y1331165aaaf7cc93@mail.gmail.com>	<4AC7BA2D.20106@zbh.uni-hamburg.de>	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>	<4AC8B4F1.8030306@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>	<4ACF7891.40702@zbh.uni-hamburg.de>
+	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>
+In-Reply-To: <a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,44 +60,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Oct 2009 14:48:41 -0000
+X-List-Received-Date: Mon, 19 Oct 2009 20:05:53 -0000
 
-Hi,
+Hi Michal,
 
-On Sat, Oct 17, 2009 at 4:42 AM, Pavel Pisa <pisa@cmp.felk.cvut.cz> wrote:
-> As for scalability, I agree, that use of single config file with checking
-> for each IP is horrible hack, but there is no problem to source
-> to another IP specific file (menu-xxx.xxx.xxx.xxx.lst) with separate
-> menu configuration when own IP is known and if file is not found
-> switch do default one.
+sorry to contact you dircetly, but did you upload a binary somewhere? I
+accidentially deleted to many emails, so I wasn't sure anymore if you
+already posted a link...
 
-> So I strongly vote for a way to be able to use server IP provided
-> by DHCP/PXE.
+kind regards,
 
-I vote for using the ethernet card's MAC address (which never changes)
-instead of whatever IP address the DHCP server felt like *dynamically*
-assigning...
+Stefan
 
-GRUB could (should?) download a configuration file from the TFTP
-server that's called "123456789ABC.cfg" or "123456789ABC/grub.cfg"
-(where "123456789ABC" is the ethernet card's MAC address) ; and if
-that's not found it should try something like "default.cfg".
+Michal Suchanek wrote:
+> 2009/10/9 Stefan Bienert <bienert@zbh.uni-hamburg.de>:
+>> Hi again,
+>>
+>> thanks for that hint. I will try the new beta-3 next week. More than
+>> busy this weekend.
+> 
+> It's built from the Bean's repo so the version number is somewhat misleading.
+> 
+> I can upload the build somewhere so you can try if it works for you or
+> not or I can write a build script.
+> 
+> Thanks
+> 
+> Michal
 
-Putting the ethernet card's MAC address and the current IP address
-into an environment variable (e.g. for use in command line parameters)
-might be fun too.
-
-Note 1: the easiest way to find the ethernet card's MAC address and
-the computer's IP address is to use the "GET_CACHED_INFO" function
-(opcode 7), with the Packet type field set to 2 (DHCP ACK from
-server); because you need to use this function to find the IP address
-of the TFTP server anyway.
-
-Note 2: the name "your_ip" probably came from the PXE specification.
-
-
-Cheers,
-
-Brendan
 
 
