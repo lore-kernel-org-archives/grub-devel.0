@@ -1,45 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0J7N-0001Zh-KN
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 14:07:33 -0400
+	id 1N0K2n-0002Gp-Qm
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 15:06:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0J7L-0001Uy-71
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 14:07:31 -0400
+	id 1N0K2l-0002F0-Al
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 15:06:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0J7G-0001Kv-8o
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 14:07:30 -0400
-Received: from [199.232.76.173] (port=32929 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0J7F-0001Ka-Vq
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 14:07:26 -0400
-Received: from hel.is.scarlet.be ([193.74.71.26]:52431)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <rubisher@scarlet.be>) id 1N0J7F-00046I-Cb
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 14:07:25 -0400
-Received: from [213.49.126.102] (ip-213-49-126-102.dsl.scarlet.be
-	[213.49.126.102]) (authenticated bits=0)
-	by hel.is.scarlet.be (8.14.2/8.14.2) with ESMTP id n9KI7Krr020432;
-	Tue, 20 Oct 2009 20:07:21 +0200
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
-	t=1256062041; bh=U4z5h3hK5nKVm3KXIRciKIiU6lg3mxxMyKO6BLdhzOk=;
-	h=Message-ID:Date:From:MIME-Version:To:Subject:References:
-	In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	b=uDamoJItE4sxpu1nJbhGirsxB8ATCipRnnMN1pbLPZUaplRtPoh47NlmY7fXurGiv
-	w7sAUBZ8hBc6Gl/PTJmPISjpgLf6o1LrJ+vnToDM2DrZtsv9CMwoGLeCOG2EN3cmtO
-	0hNQr1Fi4rTAtfxeVmsVuhkEXOg+YwlJ1gEC/Qu0=
-Message-ID: <4ADDFC57.4080706@scarlet.be>
-Date: Tue, 20 Oct 2009 18:07:19 +0000
-From: rubisher <rubisher@scarlet.be>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	id 1N0K2i-0002Ch-P4
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 15:06:49 -0400
+Received: from [199.232.76.173] (port=38590 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0K2i-0002CS-Ao
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 15:06:48 -0400
+Received: from fg-out-1718.google.com ([72.14.220.153]:1250)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1N0K2h-00083S-Ff
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 15:06:47 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so1876462fga.12
+	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 12:06:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=MMR6Xw/xADIXsjQvGnyb0Co2S31fNZ/eGjbMo+4ipLc=;
+	b=Xf3/0UoOcF+BIJWV8fsAKOxEYy8SWtzZMip0uX/ZalUTGCTPpzADcFGrIURT0Nmj2x
+	3yvfgCoA31tgzIWMudwo44zzb6YIQxKkoDlTSBEeoOXH0p0TTE8sTXpSP65SodkhPb+2
+	6hTnKLlz/I9kVU42/l3gBXBmmirD4WFbvLTOE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=weoTxSoWDtOQfseR/M17WDY2aw+VTWFZNMuGkMs5tnkmvMViwquCqZunCxu82Xb4+O
+	Cet3kl4q87XrFbAcSwFKGqw5BsCMv3kQrNQZzQNJlhs76FoHex+LhQVbiM+EmS9M4zJV
+	/oaxWPopKNX1Hn3WS5+o2+S2guzjyfH3OZVzQ=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.86.170.22 with SMTP id s22mr3960075fge.37.1256065606144; Tue, 
+	20 Oct 2009 12:06:46 -0700 (PDT)
+In-Reply-To: <ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com> 
+	<a5d587fb0910091341v1b1f96ddwa4b6262972a16e8e@mail.gmail.com> 
+	<ca0f59980910092043u6cf7568dl37129a7bd58b0c33@mail.gmail.com> 
+	<a5d587fb0910100422p1b6e9d4bh7a8f2de181726b32@mail.gmail.com> 
+	<ca0f59980910101221o79b203f8o792c2b4c31e63c5f@mail.gmail.com> 
+	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com> 
+	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com> 
+	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com> 
+	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com> 
+	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Tue, 20 Oct 2009 21:06:25 +0200
+X-Google-Sender-Auth: 5840dcbe6c17e0a5
+Message-ID: <a5d587fb0910201206p6f376e40j5e80499cd5ab17f2@mail.gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1255337746.3204.23.camel@fz.local>
-	<1255339990.3204.25.camel@fz.local>
-In-Reply-To: <1255339990.3204.25.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DCC-scarlet.be-Metrics: hel 20001; Body=2 Fuz1=2 Fuz2=2
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: powerpc/sparc problems
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,43 +67,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Oct 2009 18:07:31 -0000
+X-List-Received-Date: Tue, 20 Oct 2009 19:06:51 -0000
 
-Felix Zielcke wrote:
-> Am Montag, den 12.10.2009, 10:55 +0200 schrieb Felix Zielcke:
-> 
->> And also anyone who has access to a powerpc machine (and experience)?
-> 
-> Oh and I forgot to mention, that the powerpc version doestn't even build
-> now with 1.97~beta4:
-> 
-> _restgpr_31_x in boot is not defined
-> 
-> Full build log is here:
-> https://buildd.debian.org/fetch.cgi?&pkg=grub2&ver=1.97~beta4-1&arch=powerpc&stamp=1254771207&file=log
-> 
-> 
-Hello Felix,
+Hello
 
-I now reach to install grub for my debian unstable installation on my ibm p5 lpar (the unstable 1.97~beta3-1) but 
-unfortunately failed to boot because failed to find a symbol (sorry I forget to take note of it).
-I so jump to svn (release 2641 and today 2642); no luck always this same error:
+2009/10/17 Bean <bean123ch@gmail.com>:
+> Hi,
+>
+> Update:
+>
+> Add sub menu support, generate widgets dynamically using menu entries.
 
-_restgpr_31_x in boot is not defined
+The example is very complex and I don't quite understand what is the
+advantage of this baroque scheme over generating the menus in grub.d
+in files like 00_header or 10_linux.
 
-I so re-try to build the deb pkg 1.97~beta3-1; too bad again this same error???
+For example, each menuentry for loading a linux kernel is generated by
+a function in 10_linux which in turn calls functions from
+grub-mkconfig_lib. Thus it is possible to create arbitrarily complex
+menu entries without additional C code in grub or user-edited
+configuration. I don't see why these shell scripts cannot include all
+the panels and stuff needed for the new menu and have to be generated
+by C code in grub.
 
-Could it be so a gcc issue (debian build of 1.97~beta3-1 was with gcc-4.4 4.4.1-3; here I rebuild with gcc-4.4 4.4.1-6 and 
-even most recent 4.4.2-1?)
+>
+> Now grub.cfg should look like this:
+>
+> menuentry "AAA" {
+> =C2=A0set root=3D(hd0,1)
+> =C2=A0chainloader +1
+> }
+>
+> menuentry "BBB" --class ubuntu {
+> =C2=A0true
+> }
+>
+> . /menu/menu.cfg
+>
+> The menu have three items, AAA, BBB and Tools, which is a menu
+> appended in menu.cfg.
+>
+> Tools are a submenu, its content is defined using menu section:
+>
+> menu {
+> =C2=A0Tools {
+> =C2=A0 =C2=A0"Toggle Mode" {
+> =C2=A0 =C2=A0 =C2=A0command =3D menu_toggle_mode
+> =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0"Terminal" {
+> =C2=A0 =C2=A0 =C2=A0command =3D "menu_popup term_window"
+> =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0"Change Theme" {
+> =C2=A0 =C2=A0 =C2=A0Default {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0command=3D"load_config /menu/blue.txt\nmenu_re=
+fresh"
+> =C2=A0 =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0 =C2=A0Green {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0command=3D"load_config /menu/green.txt\nmenu_r=
+efresh"
+> =C2=A0 =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0 =C2=A0White {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0command=3D"load_config /menu/white.txt\nmenu_r=
+efresh"
+> =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0"Layout Demo" {
+> =C2=A0 =C2=A0 =C2=A0command =3D "menu_popup layout_test"
+> =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0Halt {
+> =C2=A0 =C2=A0 =C2=A0command =3D "halt"
+> =C2=A0 =C2=A0}
+>
+> =C2=A0 =C2=A0Reboot {
+> =C2=A0 =C2=A0 =C2=A0command =3D "reboot"
+> =C2=A0 =C2=A0}
+> =C2=A0}
+> }
+>
+> merge_config command would append this with user defined menu items.
+>
+> The screen section is very simple now:
+>
+> screen {
+> =C2=A0panel {
+> =C2=A0 =C2=A0extend =3D 1
+> =C2=A0 =C2=A0valign =3D center
+> =C2=A0 =C2=A0halign =3D center
+>
+> =C2=A0 =C2=A0panel {
+> =C2=A0 =C2=A0 =C2=A0class =3D frame
+> =C2=A0 =C2=A0 =C2=A0id =3D __menu__
+> =C2=A0 =C2=A0}
+> =C2=A0}
+> }
 
-I so try to come back to gcc 4.3 and this time it build fine (not yet tested if this one boot, sorry).
+So you invent a new property here just to bind the menu to a panel. If
+you insist then screen should be a panel { id =3D __screen__ }.
 
-Any idea?
+>
+> command menu_create would scan screen for id __menu__, and add widgets
+> according to the menu content. The generated widget entry looks like
+> this:
+>
+> panel
+> {
+> =C2=A0class =3D select
+> =C2=A0command =3D COMMAND
+> =C2=A0image { class =3D =C2=A0CLASS }
+> =C2=A0text { text =3D TITLE }
+> }
 
-Tia,
-	j.
+And if I want a slightly different structure I have to patch and
+recompile grub. I also wonder how do you specify the image bitmap here
+because it's the sole content of the image so it should not be
+specified by style.
 
-ps: I also tried to test bean123 git branch (grab this Oct 19) but this failed to build early to compile normal/main.c (gcc 
-didn't find some references to some grub_... struct and fnct)
+>
+> The submenu is this:
+>
+> panel
+> {
+> =C2=A0class =3D frame
+> =C2=A0command =3D "menu_popup -r menu_tree N"
+> }
+>
+
+I have no idea what the above is supposed to mean. Care to explain?
+
+Thanks
+
+Michal
 
 
