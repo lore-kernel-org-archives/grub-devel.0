@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0S8h-0001pJ-Cq
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:31 -0400
+	id 1N0STr-0008QO-A9
+	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 00:07:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0S8g-0001oQ-5f
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:30 -0400
+	id 1N0STp-0008Pc-N7
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 00:07:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0S8b-0001ju-Dc
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:29 -0400
-Received: from [199.232.76.173] (port=50117 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0S8b-0001jl-AL
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:25 -0400
-Received: from mail-px0-f192.google.com ([209.85.216.192]:40234)
+	id 1N0STl-0008O4-23
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 00:07:21 -0400
+Received: from [199.232.76.173] (port=50347 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0STk-0008Ny-V0
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 00:07:16 -0400
+Received: from mail-px0-f192.google.com ([209.85.216.192]:38411)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N0S8a-0001jP-Rg
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:25 -0400
-Received: by pxi30 with SMTP id 30so276862pxi.14
-	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 20:45:23 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1N0STk-0004O7-Fn
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 00:07:16 -0400
+Received: by pxi30 with SMTP id 30so288171pxi.14
+	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 21:07:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=QQ1c+rU1Qireblv8bdoo0k0JpSQz8VkCVaz5u/E+Sks=;
-	b=d0IyBuocFA/H+G0tx7xwyFdQb1M4PsI+HdM6Aqa/LWi/79Et1aeeLOWyZyir/6ktYc
-	Zicpb4zGtddGUhxLBIXRAOYsB75XFUVyNhZYLKEl3LIzTbM/i5SKbWNeVH0b61CyeeSR
-	QC779x6xQyfmPjOWfw4C1eT8g68a18zoDy8Rk=
+	bh=w5a0+6yhONGGU/oX++mqc2tB+eNxarCYC9b16NLuEHo=;
+	b=d1LShPZ+uyq65LIXdJJQmRhD+9oSRbZxl/+tb5C5STlqlOLSznYNTCtUP8vjPgOAX/
+	l72GvMfLcjzDrQdW/GARjRScBbQ3bvXMytLOL+a7SQnKzZPAk8duFZoHQ+m9fIJ6uQ0u
+	tX9sE7e+f9RHW3owQvbmLVUq8HYKfp9A6Hds4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=sOEMnl+zD8Zumd/e/ke7entlV1wMCx36c8B85vcVaOOHWujjBFLHAGBFYMIAu1mmEP
-	k0CFQSreAMrPk2BML6dSB/bvK6heLpZ3Zq2jTzBvkv0BZ0+Zrc6/z18L2dC3O0HWSsa6
-	FOKCZL5djOFgjd5h13z6fnQzKbMaRrsGa1Ezg=
+	b=tumEmO1NpKaebmcWFyuZEw5jj00QJpUBpptRTbRqRfbtA2m4YY+8VqQkBNXAlS7KSX
+	LYY0vdX0/u+apAyMl1XP5og15A1mCoTHyYlxAglwAEu86vsfQWg6dZswzd8trpu96RXd
+	pTsXuGdXn6xsDVx+n2rsCn0pRMtJdKAilvIoQ=
 MIME-Version: 1.0
-Received: by 10.141.22.2 with SMTP id z2mr1662702rvi.122.1256096723773; Tue, 
-	20 Oct 2009 20:45:23 -0700 (PDT)
-In-Reply-To: <a5d587fb0910201220o677e522bxa277afa6c034998a@mail.gmail.com>
+Received: by 10.141.40.7 with SMTP id s7mr1682615rvj.25.1256098035384; Tue, 20 
+	Oct 2009 21:07:15 -0700 (PDT)
+In-Reply-To: <a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910100422p1b6e9d4bh7a8f2de181726b32@mail.gmail.com>
 	<ca0f59980910101221o79b203f8o792c2b4c31e63c5f@mail.gmail.com>
 	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com>
 	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com>
@@ -43,9 +42,10 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
 	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
 	<ca0f59980910181001m2bd8b87ck11117e8cec06b847@mail.gmail.com>
-	<a5d587fb0910201220o677e522bxa277afa6c034998a@mail.gmail.com>
-Date: Wed, 21 Oct 2009 11:45:23 +0800
-Message-ID: <ca0f59980910202045l44646f23h511567c3b5d32878@mail.gmail.com>
+	<ca0f59980910200752l28783c82xdbedfdef530276ee@mail.gmail.com>
+	<a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com>
+Date: Wed, 21 Oct 2009 12:07:15 +0800
+Message-ID: <ca0f59980910202107p4c1e53cbt2227faad0b45baef@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -64,114 +64,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 03:45:30 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 04:07:22 -0000
 
-On Wed, Oct 21, 2009 at 3:20 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
+On Wed, Oct 21, 2009 at 3:31 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
 e:
-> 2009/10/18 Bean <bean123ch@gmail.com>:
+> 2009/10/20 Bean <bean123ch@gmail.com>:
 >> Hi,
 >>
 >> Update:
 >>
->> Add mapkey section. For example:
+>> Add dialog support, it allows you to write a template and call it with
+>> different parameters, for example:
 >>
->> mapkey {
->> =A0f5 =3D ctrl-x
+>> dialog_edit {
+>> =A0panel {
+>> =A0 =A0parameters =3D "text=3Dedit.text"
+>> =A0 =A0class =3D frame
+>> =A0 =A0width =3D 80%
+>> =A0 =A0attach_hcenter =3D 0
+>> =A0 =A0attach_vcenter =3D 0
+>>
+>> =A0 =A0edit {
+>> =A0 =A0 =A0lines =3D 10
+>> =A0 =A0}
+>> =A0}
 >> }
 >
-> Does this also generate a mapkey text which you can dump into a text
-> box so that people know what is mapped to what (and the same for the
-> default bindings and grub version/last git commit)?
+> I can see this used for the edit boxen and text mesasge dialogs which
+> would be quite similar.
 >
-> Wouldn't it be more practical and transparent to just make the
-> mappings configurable?
+> Also the templating seems quite flexible and versatile.
 >
-> That is write the current mappings as key->function assignments and
-> then allow change mappings / add new mappings.
+> However, can't this be done with a shell function?
 >
->>
->> maps f5 key to ctrl-x, this is important for platforms like EFI as
->> ctrl-x can't be input.
->>
->> key name should be lowercase, it can be single character, f1 to f10,
->> ctrl-a to ctrl-z, left, right, up, down, home, end, delete, page_up,
->> page_down, esc, tab, backspace and space.
->>
->> Add onkey section, which allow you to assign a function when a key is
->> pressed. For example ,this is the onkey section for the demo:
->>
->> onkey {
->> =A0c =3D "menu_popup term_window"
->> =A0e =3D "menu_popup edit_window edit.text=3Dcommand"
->> =A0f7 =3D "menu_popup layout_test"
->> =A0f8 =3D menu_toggle_mode
->> =A0f9 =3D halt
->> =A0f10 =3D reboot
->> }
+> Both the grub.d scripts and grub.cfg can define a function with a few
+> parameters to achieve pretty much the same results.
 >
-> This should be merged with the mapkey into a single key mapping function.
+> IIRC one of the sample menu.cfg files defined functions as part of
+> grub configuration so we do not need another facility for this.
 >
 
 Hi,
 
-The difference of mapkey and onkey is when they're executed. The order
-is as follows:
+IMO it's more easy to write widget this way, you can still pack it in
+shell script as menu_popup support string argument:
 
-mapkey
-onkey function of current widget
-key binding in onkey section
+menu_popup -s "panel { width=3D100% height=3D100% }"
 
-For example in the edit widget, you use ctrl-x to finish current edit.
-But in EFI, you can't input ctrl-x. The way to solve this is to map
-another key as ctrl-x, which use mapkey function. Adding function in
-onkey doesn't help, as by the time it reaches there, the edit widget
-has finish handling.
-
-Also, if the key is used by widget, the binding in onkey doesn't help.
-This is actually a good thing, for example,  we can add hotkey c to
-open a terminal window. This has effect on main menu, but we certainly
-don't want it when inside term already. But if we do need to change a
-key used by widget, we can map it in mapkey section.
+This is fine for short code, but as the widget become more complex,
+it's quite difficult to use this notion, especially when you add
+command property which requires quotes. There seems to be some issue
+with embedded quote handling.
 
 >>
->> c open a terminal window, e open a edit box to edit the current
->> command, use ctrl-x to save it. f7 runs the layout demo test, f8
->> toggle between text and graphic mode, f9 shutdown, f10 reboot.
+>> The parameters property control the mapping between parameter and
+>> internal property name. To use it to edit current command:
 >>
->> Data binding for popup windows, for example, in the above example,
+>> menu_edit dialog_edit text=3Dcommand
 >>
->> menu_popup edit_window edit.text=3Dcommand
+>> It also allows you to edit other properties, for example, the demo add
+>> a hotkey t to edit the title:
 >>
->> property text in the edit widget in the popup dialog binds to the
->> command property of current node, this is used to implement the edit
->> function.
+>> t =3D "menu_edit dialog_edit text=3Dtitle\nmenu_refresh"
 >>
->> Add two property attach_hcenter and attach_vcenter for layout manager.
+>> The generated menu also uses templates, one for submenu, and one for men=
+uitem:
+>>
+>> menu_template {
+>> =A0panel {
+>> =A0 =A0class =3D frame
+>> =A0}
+>> }
+>>
+>> item_template {
+>> =A0panel {
+>> =A0 =A0parameters =3D "class=3Dimage.class:title=3Dtext.text"
+>> =A0 =A0class =3D select
+>> =A0 =A0image {}
+>> =A0 =A0text {}
+>> =A0}
+>> }
+>>
+>> The names of the template is passed to menu_create command:
+>>
+>> menu_create menu_template item_template.
+>>
+>> Smart popup window. The sub menu would pop to the direction with the
+>> most space, which would make sure it won't be truncated by the border.
 >
-> What is the actual use case for windows which are not managed in the
-> layout and thus potentially overlap other windows in a system where
-> window overlapping is not handled?
+> It won't. You cannot know how much space the "most space" is.
 
-Popup window. For example, the e hotkey popup a edit box to edit
-current command. The top window of popup is placed in screen directly
-and not controlled by layout manger.
-
->
->> The top widget of popup window must use absolute position, as widget
->> are already placed in screen and can't be moved without refresh. But
->> it's not easy to put the widget in the middle of screen using
->> attach_left/right/top/bottom, the new property attach_hcenter and
->> attach_vcenter defines the offset from the center of screen.
->
-> Can't you just make the popup fullscreen?
->
-> IMHO it rids us of quite a few things =A0that allow people to shoot
-> themselves in the foot and require documentation and maintenance while
-> not removing anything particularly useful.
-
-You can configure the sub menu to pop up full screen. But I like it
-alongside the parent menu. IMO, this is the most common way to display
-a submenu.
+First I calculate the central point of current node, if it's in the
+top-left quadrant, I pop up sub menu at its bottom-right corner, etc.
+The handling is quite simple and it should avoid popping up sub menu
+off screen.
 
 --=20
 Bean
