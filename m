@@ -1,53 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0PaK-0001w6-4q
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 21:01:52 -0400
+	id 1N0Rlm-0002w9-Hy
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0PaI-0001vk-A7
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 21:01:50 -0400
+	id 1N0Rll-0002w4-66
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0PaD-0001uu-De
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 21:01:49 -0400
-Received: from [199.232.76.173] (port=46803 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0PaD-0001ur-8R
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 21:01:45 -0400
-Received: from mail-vw0-f183.google.com ([209.85.212.183]:57829)
+	id 1N0Rlg-0002vR-Iy
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:48 -0400
+Received: from [199.232.76.173] (port=41770 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0Rlg-0002vO-Dm
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:44 -0400
+Received: from mail-px0-f192.google.com ([209.85.216.192]:44030)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1N0PaC-00062d-MB
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 21:01:44 -0400
-Received: by vws13 with SMTP id 13so2725668vws.14
-	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 18:01:43 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1N0Rlf-0006z6-Jz
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:44 -0400
+Received: by pxi30 with SMTP id 30so264910pxi.14
+	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 20:21:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=R7jKcTXxQieEwbfSF3bIpUaO+HOMYXxBLoPbWgrfV3w=;
-	b=D5eUlzMot9c3amF63NX2HtWnQCxTkxBHEkzJ3Iy16msl9cJu4sR7PxVwlxnkKtl0hk
-	l/YChUgc8rZ4CGtslSnsgYBdAF1zgZbnFB2Bpn9hvdUPFL45G2kp5teMdcY/XYHqgf+n
-	IXMqk/Qd/ooLITCSOfplrcetMF5gdnswTgLrk=
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=Sp6Rj25QGkG4JU6djf58XfAd3hE5jYS6E8yx3sexkhE=;
+	b=nEzeSJWnK/Vq90YF5s3ZlIxNbFkjBWwalmcD77y4LqSbVenTaP6cmQVEg/LbdQOqhQ
+	15EajF274/1CzeE2Epu8WknkqAdO5cGrFpkOXS8g5dw/0cGhbYbIfZz3VV7JETV6UTkD
+	uusngkpy+azqToYbn9hWE2xMy3TOcRwQYVGYU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=FkQ4vemNr98/hGtVCg8drV2H1Rxyiwng9EhRGrd9uBeAUfC9RRZGQY6NOYYIVnQAt8
-	NrHHag9ske0AJusE3VHeYdGQTXRX5fkt/YAUekYLp0UA1m9cb246jyjEhj/Dofwzq3SW
-	mxjEw5SU8iowBi1VUkwRFoFTDfyiz7efVb65Q=
+	:content-type:content-transfer-encoding;
+	b=AQ7guRULnLeRIw8lrSof187oeUCM2zklmv3SbFsD+p6O7XAmlRj3B8Or7asckSMVD7
+	geREuJTbmtjEJ4JpQGD80YIw5PT8RCS+pZBdu4BsaZ/c1c1E3YBw5/C6ZhxdTYMM6Rko
+	QUmcj7iFZ3oYdNYhYuooTZzGxlIZ7RaNEy//w=
 MIME-Version: 1.0
-Received: by 10.220.126.155 with SMTP id c27mr1471497vcs.81.1256086902979; 
-	Tue, 20 Oct 2009 18:01:42 -0700 (PDT)
-In-Reply-To: <a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com>
+Received: by 10.140.147.21 with SMTP id u21mr1669235rvd.250.1256095302333; 
+	Tue, 20 Oct 2009 20:21:42 -0700 (PDT)
+In-Reply-To: <a5d587fb0910201206p6f376e40j5e80499cd5ab17f2@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910092043u6cf7568dl37129a7bd58b0c33@mail.gmail.com>
+	<a5d587fb0910100422p1b6e9d4bh7a8f2de181726b32@mail.gmail.com>
 	<ca0f59980910101221o79b203f8o792c2b4c31e63c5f@mail.gmail.com>
 	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com>
 	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com>
 	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com>
 	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
 	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
-	<ca0f59980910181001m2bd8b87ck11117e8cec06b847@mail.gmail.com>
-	<ca0f59980910200752l28783c82xdbedfdef530276ee@mail.gmail.com>
-	<a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com>
-Date: Wed, 21 Oct 2009 12:01:42 +1100
-Message-ID: <48f46e890910201801r3998e459od1d93986085500ab@mail.gmail.com>
-From: Peter Cros <pxwpxw8@gmail.com>
+	<a5d587fb0910201206p6f376e40j5e80499cd5ab17f2@mail.gmail.com>
+Date: Wed, 21 Oct 2009 11:21:42 +0800
+Message-ID: <ca0f59980910202021g3183c916n711106ecf711635e@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016369209b2a8bd8404766785b8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -62,89 +64,187 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 01:01:50 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 03:21:49 -0000
 
---0016369209b2a8bd8404766785b8
-Content-Type: text/plain; charset=ISO-8859-1
-
-I find that the 2 terminal configuration with hotkey switch can be very
-useful alternative in some situations (debugging ...) , particularly on
-1920x1200 screen.  Single screen popup can be default for normal use.
-
-On Wed, Oct 21, 2009 at 6:31 AM, Michal Suchanek <hramrach@centrum.cz>wrote:
-
-> 2009/10/20 Bean <bean123ch@gmail.com>:
+On Wed, Oct 21, 2009 at 3:06 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
+e:
+> Hello
 >
-> > menu_prev_anchor, you can assign these to other keys. The demo adds
-> > the two terminal example. Inside terminal, direction key and TAB are
-> > all used, so you need to assign another hotkey to switch between the
-> > two window. The demo uses f6:
-> >
-> > f6 = menu_next_anchor
+> 2009/10/17 Bean <bean123ch@gmail.com>:
+>> Hi,
+>>
+>> Update:
+>>
+>> Add sub menu support, generate widgets dynamically using menu entries.
 >
-> This is an interesting addition but I'm not sure where this would be used.
+> The example is very complex and I don't quite understand what is the
+> advantage of this baroque scheme over generating the menus in grub.d
+> in files like 00_header or 10_linux.
 >
-> Normally one terminal is enough so you can just open it fullscreen and
-> close it when you want to do something else.
->
-> Thanks
->
-> Michal
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> For example, each menuentry for loading a linux kernel is generated by
+> a function in 10_linux which in turn calls functions from
+> grub-mkconfig_lib. Thus it is possible to create arbitrarily complex
+> menu entries without additional C code in grub or user-edited
+> configuration. I don't see why these shell scripts cannot include all
+> the panels and stuff needed for the new menu and have to be generated
+> by C code in grub.
 >
 
+Hi,
 
+Don't forget that menu items can be generated at runtime. For example,
+with my osdetect,lua script, it's possible to scan the disk for
+existing OS and add them to the menu automatically, so a generic
+config file can be used. This is quite useful in removable boot media
+like usb and cdrom, as you can't predict in advanced what OS would be
+present when the media boots. In this case, the menu have to be
+generated dynamically as well.
 
--- 
-Cros (pxw)
+>>
+>> Now grub.cfg should look like this:
+>>
+>> menuentry "AAA" {
+>> =A0set root=3D(hd0,1)
+>> =A0chainloader +1
+>> }
+>>
+>> menuentry "BBB" --class ubuntu {
+>> =A0true
+>> }
+>>
+>> . /menu/menu.cfg
+>>
+>> The menu have three items, AAA, BBB and Tools, which is a menu
+>> appended in menu.cfg.
+>>
+>> Tools are a submenu, its content is defined using menu section:
+>>
+>> menu {
+>> =A0Tools {
+>> =A0 =A0"Toggle Mode" {
+>> =A0 =A0 =A0command =3D menu_toggle_mode
+>> =A0 =A0}
+>>
+>> =A0 =A0"Terminal" {
+>> =A0 =A0 =A0command =3D "menu_popup term_window"
+>> =A0 =A0}
+>>
+>> =A0 =A0"Change Theme" {
+>> =A0 =A0 =A0Default {
+>> =A0 =A0 =A0 =A0command=3D"load_config /menu/blue.txt\nmenu_refresh"
+>> =A0 =A0 =A0}
+>>
+>> =A0 =A0 =A0Green {
+>> =A0 =A0 =A0 =A0command=3D"load_config /menu/green.txt\nmenu_refresh"
+>> =A0 =A0 =A0}
+>>
+>> =A0 =A0 =A0White {
+>> =A0 =A0 =A0 =A0command=3D"load_config /menu/white.txt\nmenu_refresh"
+>> =A0 =A0 =A0}
+>> =A0 =A0}
+>>
+>> =A0 =A0"Layout Demo" {
+>> =A0 =A0 =A0command =3D "menu_popup layout_test"
+>> =A0 =A0}
+>>
+>> =A0 =A0Halt {
+>> =A0 =A0 =A0command =3D "halt"
+>> =A0 =A0}
+>>
+>> =A0 =A0Reboot {
+>> =A0 =A0 =A0command =3D "reboot"
+>> =A0 =A0}
+>> =A0}
+>> }
+>>
+>> merge_config command would append this with user defined menu items.
+>>
+>> The screen section is very simple now:
+>>
+>> screen {
+>> =A0panel {
+>> =A0 =A0extend =3D 1
+>> =A0 =A0valign =3D center
+>> =A0 =A0halign =3D center
+>>
+>> =A0 =A0panel {
+>> =A0 =A0 =A0class =3D frame
+>> =A0 =A0 =A0id =3D __menu__
+>> =A0 =A0}
+>> =A0}
+>> }
+>
+> So you invent a new property here just to bind the menu to a panel. If
+>
+ you insist then screen should be a panel { id =3D __screen__ }.
+>
 
---0016369209b2a8bd8404766785b8
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+id can be useful in templates to name children widgets having the same name=
+.
 
-I find that the 2 terminal configuration with hotkey switch can be very use=
-ful alternative in some situations (debugging ...) , particularly on 1920x1=
-200 screen.=A0 Single screen popup can be default for normal use.<br><br><d=
-iv class=3D"gmail_quote">
-On Wed, Oct 21, 2009 at 6:31 AM, Michal Suchanek <span dir=3D"ltr">&lt;<a h=
-ref=3D"mailto:hramrach@centrum.cz">hramrach@centrum.cz</a>&gt;</span> wrote=
-:<br><blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(=
-204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-2009/10/20 Bean &lt;<a href=3D"mailto:bean123ch@gmail.com">bean123ch@gmail.=
-com</a>&gt;:<br><br><div class=3D"im">&gt; menu_prev_anchor, you can assign=
- these to other keys. The demo adds<br>
-&gt; the two terminal example. Inside terminal, direction key and TAB are<b=
-r>
-&gt; all used, so you need to assign another hotkey to switch between the<b=
-r>
-&gt; two window. The demo uses f6:<br>
-&gt;<br>
-&gt; f6 =3D menu_next_anchor<br>
-<br>
-</div>This is an interesting addition but I&#39;m not sure where this would=
- be used.<br>
-<br>
-Normally one terminal is enough so you can just open it fullscreen and<br>
-close it when you want to do something else.<br>
-<br>
-Thanks<br>
-<font color=3D"#888888"><br>
-Michal<br>
-</font><div><div></div><div class=3D"h5"><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<=
-br><br><br>
+>>
+>> command menu_create would scan screen for id __menu__, and add widgets
+>> according to the menu content. The generated widget entry looks like
+>> this:
+>>
+>> panel
+>> {
+>> =A0class =3D select
+>> =A0command =3D COMMAND
+>> =A0image { class =3D =A0CLASS }
+>> =A0text { text =3D TITLE }
+>> }
+>
+> And if I want a slightly different structure I have to patch and
+> recompile grub. I also wonder how do you specify the image bitmap here
+> because it's the sole content of the image so it should not be
+> specified by style.
+>
 
---0016369209b2a8bd8404766785b8--
+See my latest patch, this have already been replaced by templates. You
+specify the template names in menu_create command:
+
+menu_create menu_template item_template
+
+item_template {
+  panel {
+    parameters =3D "class=3Dimage.class:title=3Dtext.text"
+    class =3D select
+    direction =3D left_to_right
+    image {}
+    text { valign =3D center }
+  }
+}
+
+In the template, parameters property sets the mapping between external
+parameter name and internal properties. for example, this example
+shows class is mapped to class property of image widget, and title is
+mapped to text property of text widget.
+
+>>
+>> The submenu is this:
+>>
+>> panel
+>> {
+>> =A0class =3D frame
+>> =A0command =3D "menu_popup -r menu_tree N"
+>> }
+>>
+>
+> I have no idea what the above is supposed to mean. Care to explain?
+
+menu_popup create a popup window using template, menu_tree is an
+section auto generated by menu_create, N is the index of children
+widget. BTW, the syntax has changed in the latest patch to:
+
+menu_popup -ri N menu_tree
+
+The index is moved as option, as we can append assignment after the name.
+
+--=20
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
