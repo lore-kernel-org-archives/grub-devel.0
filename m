@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0fgT-00059i-Bk
-	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 14:13:17 -0400
+	id 1N0haV-0005KK-IH
+	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 16:15:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0fgR-00057v-1N
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 14:13:15 -0400
+	id 1N0haT-0005I7-Jq
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:15:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0fgM-00052t-UQ
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 14:13:14 -0400
-Received: from [199.232.76.173] (port=43797 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0fgM-00052n-BZ
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 14:13:10 -0400
-Received: from solo.fdn.fr ([80.67.169.19]:59015)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <samuel.thibault@labri.fr>) id 1N0fgL-0005bu-UN
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 14:13:10 -0400
-Received: from const.ipv6 (reverse-89.fdn.fr [80.67.176.89])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by solo.fdn.fr (Postfix) with ESMTP id 9674712EF46
-	for <grub-devel@gnu.org>; Wed, 21 Oct 2009 20:13:06 +0200 (CEST)
-Received: from samy by const.ipv6 with local (Exim 4.69)
-	(envelope-from <samuel.thibault@labri.fr>) id 1N0fgE-0001FD-CU
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 20:13:02 +0200
-Date: Wed, 21 Oct 2009 20:13:02 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: grub-devel@gnu.org
-Message-ID: <20091021181301.GA4419@const.famille.thibault.fr>
+	id 1N0haP-0005F2-Ig
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:15:13 -0400
+Received: from [199.232.76.173] (port=49682 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0haP-0005Ez-Dx
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:15:09 -0400
+Received: from mail-px0-f203.google.com ([209.85.216.203]:47990)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1N0haO-00085Q-Su
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:15:09 -0400
+Received: by pxi41 with SMTP id 41so127402pxi.24
+	for <grub-devel@gnu.org>; Wed, 21 Oct 2009 13:15:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=gR5tcGu8r1zNE6kDz1EDmCBNSZvLnDO/pqpigceF+CQ=;
+	b=b7lxPLBeCB8kZ/WCXb3CnwyGKS2jhdPnMAKLJvkGHuf67aC4ruepwmj3ZF3DigpQGl
+	q8GFo4UZB3JlLnMs+EzOiB7d9VRjCNulBfFINvtCOvBQOTsq4HHg+4t/i/wHh0PfUthQ
+	gbFKSfuQTefxmKdun2BeRUuA+a2tGe/QC/9rI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=P4yVBoihv6S9y1qQKFRxOtkZsOCSEoLM8jNmWa5xvpZlF/BiiAyATYmF23kE7iol/T
+	JdekQKy6+43A9DSd5S+3a2dbwpbwGRaleOKZgcRg9d5JlN71dMpm5opFJrbM9UWsUoRP
+	kBo7O0EMsSeMKid+fYklzlV3yxzkKkuXTlkJA=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-User-Agent: Mutt/1.5.12-2006-07-14
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH,HURD] Fix GNU/Hurd boot
+Received: by 10.140.186.10 with SMTP id j10mr1749808rvf.195.1256156107270; 
+	Wed, 21 Oct 2009 13:15:07 -0700 (PDT)
+In-Reply-To: <4ADF30DD.809@scarlet.be>
+References: <1255337746.3204.23.camel@fz.local>
+	<ca0f59980910120258x50007a88g8ae9623a94111c37@mail.gmail.com>
+	<4ADF30DD.809@scarlet.be>
+Date: Thu, 22 Oct 2009 04:15:07 +0800
+Message-ID: <ca0f59980910211315n36e9d0b6p548ccf69d3b046ee@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,57 +55,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 18:13:15 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 20:15:13 -0000
 
-Hello,
+On Thu, Oct 22, 2009 at 12:03 AM, rubisher <rubisher@scarlet.be> wrote:
+> Bean wrote:
+>>
+>> On Mon, Oct 12, 2009 at 4:55 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+>>>
+>>> David are you still there?
+>>> And also anyone who has access to a powerpc machine (and experience)?
+>>>
+>>> In Debian we the problem that the `__ashldi3' and `__bswapsi2' symbols
+>>> can't be found in the grub-ieee1275 build on powerpc and also sparc.
+>>>
+>>> Jordi already noticed this with the 1.96+20090721-4 IIRC and now other
+>>> people noticed this with 1.97~beta3
+>>> AFAICS there wasn't anything relevant changed on our side, so seems to
+>>> be a gcc issue.
+>>>
+>>> `__ashldi3' is listed in include/grub/powerpc/libgcc.h and `__bswapsi2'
+>>> in the sparc64 header.
+>>> But something has now changed that this isn't enough anymore, at least
+>>> in Debian.
+>>>
+>>> We used gcc 4.3.3 at the time Jordi noticed this and now switched to
+>>> gcc-4.4.1.
+>>>
+>>> And David we still have this sparc bug open, which I forwared to
+>>> grub-devel:
+>>> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=538030
+>>
+>> Hi,
+>>
+>> Try my branch, it includes the libgcc functions in grub instead of
+>> rely on external library. It builds and run properly for
+>> powerpc-ieee1275 last time I check.
+>>
+> Hello Mr bean ;<)
+>
+> I reach to grab your git tree but even a fresh pull still failed to build
+> from src as follow:
+> grub_emu-normal_main.o: In function `uitree_append':
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:169: undefined
+> reference to `grub_uitree_root'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:169: undefined
+> reference to `grub_uitree_root'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:169: undefined
+> reference to `grub_uitree_find'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:179: undefined
+> reference to `grub_uitree_create_node'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:184: undefined
+> reference to `grub_uitree_set_prop'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:185: undefined
+> reference to `grub_uitree_set_prop'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:186: undefined
+> reference to `grub_tree_add_child'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:172: undefined
+> reference to `grub_uitree_create_node'
+> /Sources/jso/Grub2.deb/grub2-git091021/normal/main.c:175: undefined
+> reference to `grub_tree_add_child'
+> collect2: ld returned 1 exit status
+> make[1]: *** [grub-emu] Error 1
+> make[1]: Leaving directory
+> `/Sources/jso/Grub2.deb/grub2-git091021/build/grub-common'
+> make: *** [build/grub-common] Error 2
+> dpkg-buildpackage: error: debian/rules build gave error exit status 2
+>
+> Any idea/advise?
 
-The patch compensates the behavior change in the module command: it
-repeats the module name since GNU Mach expects it in the command line.
+Hi,
 
-Samuel
+I forget to add some file for grub-emu previously, but it's fixed
+already, pull the latest code.
 
-Index: docs/grub.cfg
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- docs/grub.cfg	(r=E9vision 2643)
-+++ docs/grub.cfg	(copie de travail)
-@@ -15,13 +15,13 @@
- menuentry "GNU (aka GNU/Hurd)" {
- 	set root=3D(hd0,1)
- 	multiboot /boot/gnumach.gz root=3Ddevice:hd0s1
--	module /hurd/ext2fs.static --readonly \
-+	module /hurd/ext2fs.static ext2fs --readonly \
- 			--multiboot-command-line=3D'${kernel-command-line}' \
- 			--host-priv-port=3D'${host-port}' \
- 			--device-master-port=3D'${device-port}' \
- 			--exec-server-task=3D'${exec-task}' -T typed '${root}' \
- 			'$(task-create)' '$(task-resume)'
--	module /lib/ld.so.1 /hurd/exec '$(exec-task=3Dtask-create)'
-+	module /lib/ld.so.1 exec /hurd/exec '$(exec-task=3Dtask-create)'
- }
-=20
- # For booting GNU/Linux
-Index: util/grub.d/10_hurd.in
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- util/grub.d/10_hurd.in	(r=E9vision 2643)
-+++ util/grub.d/10_hurd.in	(copie de travail)
-@@ -74,12 +74,12 @@
- prepare_grub_to_access_device ${GRUB_DEVICE} | sed -e "s/^/\t/"
- cat << EOF
- 	multiboot ${kernel} root=3Ddevice:${GRUB_DEVICE}
--	module /hurd/${hurd_fs}.static --readonly \\
-+	module /hurd/${hurd_fs}.static ${hurd_fs} --readonly \\
- 			--multiboot-command-line=3D'\${kernel-command-line}' \\
- 			--host-priv-port=3D'\${host-port}' \\
- 			--device-master-port=3D'\${device-port}' \\
- 			--exec-server-task=3D'\${exec-task}' -T typed '\${root}' \\
- 			'\$(task-create)' '\$(task-resume)'
--	module /lib/ld.so.1 /hurd/exec '\$(exec-task=3Dtask-create)'
-+	module /lib/ld.so.1 exec /hurd/exec '\$(exec-task=3Dtask-create)'
- }
- EOF
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
