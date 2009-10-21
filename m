@@ -1,59 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0Uh5-0005aT-HO
-	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 02:29:11 -0400
+	id 1N0dXB-0005W5-55
+	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 11:55:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0Uh1-0005ZO-Tt
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 02:29:07 -0400
+	id 1N0dX8-0005TJ-RC
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 11:55:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0Ugx-0005XL-3A
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 02:29:07 -0400
-Received: from [199.232.76.173] (port=55110 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0Ugw-0005X5-TY
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 02:29:02 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:8730)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N0Ugo-0006kt-MK
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 02:29:02 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so2077858fga.12
-	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 23:28:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=geG8GGRrMEK9foIdKYuIlUP4doslSQnZ+0cgq/g3dsQ=;
-	b=tiVdD2f/wBZz4HZfvMUMJLN+6476fp7dqBdk5RjhO0XIc0qccvcE3WqtedtxqnW0ju
-	uFIai/4z7U5xDfkYv79xRqPoyD9Drbiu54klic8SM2DcHhxrfRk9fW12kSe+1amC2Oqy
-	iguIk7cdsXBhZ2ZZ0od8bM6p7ajVCxENKg7HA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=qpvUPRVwYdxyTpEf4j3ryaEHGkApoMoAfHo+oADJGaL9OB4zBVFbqdu31cwfYUbhlE
-	ycyuO8LhjSK5erqpgWBSyjISuFIqGuxP7utbg2BV7Gxe0DIXjOjfgyrxJeZbbw2J3SG4
-	P4nsRQTQ3kYvYOpoEk4ONUXRKgo8SlHbhccP0=
-Received: by 10.86.212.13 with SMTP id k13mr1759155fgg.33.1256106533155;
-	Tue, 20 Oct 2009 23:28:53 -0700 (PDT)
-Received: from debian.bg45.phnet (hg-public-dock-129-dhcp.ethz.ch
-	[82.130.80.129])
-	by mx.google.com with ESMTPS id 4sm1585419fge.19.2009.10.20.23.28.51
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 20 Oct 2009 23:28:51 -0700 (PDT)
-Message-ID: <4ADEAA22.9080200@gmail.com>
-Date: Wed, 21 Oct 2009 08:28:50 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+	id 1N0dX4-0005NZ-PG
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 11:55:30 -0400
+Received: from [199.232.76.173] (port=58058 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0dX4-0005NJ-JL
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 11:55:26 -0400
+Received: from sif.is.scarlet.be ([193.74.71.28]:50455)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <rubisher@scarlet.be>) id 1N0dX4-0004HO-01
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 11:55:26 -0400
+Received: from [213.49.126.232] (ip-213-49-126-232.dsl.scarlet.be
+	[213.49.126.232]) (authenticated bits=0)
+	by sif.is.scarlet.be (8.14.2/8.14.2) with ESMTP id n9LFtHOR024039;
+	Wed, 21 Oct 2009 17:55:18 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
+	t=1256140519; bh=zljvY9f+ymnJ0oHAia3KPvrcxtgwgrmF5XinY0ZTsG8=;
+	h=Message-ID:Date:From:MIME-Version:To:CC:Subject:References:
+	In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	b=xXK0n8tPMTuwsxCEAVhQMtIANdOd8GWByoEyA2cgetcKMJVfwFA0H77sMRqG8j50R
+	yECP/Gddtb5rWs9bQJM78jmQ9kbJik3UxqpqJWXgpmi/n4BvNFNsFGoEb0eL8j/jjP
+	XrCdwKcZlPtLcqkeKaB6KFf4PTK58uoT/MU7hHQ4=
+Message-ID: <4ADF2EE4.2020008@scarlet.be>
+Date: Wed, 21 Oct 2009 15:55:16 +0000
+From: rubisher <rubisher@scarlet.be>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-To: Robert Millan <rmh@aybabtu.com>
-References: <20091012.032838.82254107.davem@davemloft.net>
-	<4AD70E53.80004@gmail.com> <1255646501.13480.32.camel@mj>
-	<20091016.054440.193711272.davem@davemloft.net>
-	<1255742496.2746.26.camel@mj> <20091017101110.GA11305@thorin>
-	<20091020213841.GA8854@thorin>
-In-Reply-To: <20091020213841.GA8854@thorin>
-Content-Type: text/plain; charset=UTF-8
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20091012.032838.82254107.davem@davemloft.net>	<4AD70E53.80004@gmail.com>
+	<1255646501.13480.32.camel@mj>	<20091016.054440.193711272.davem@davemloft.net>	<1255742496.2746.26.camel@mj>
+	<20091017101110.GA11305@thorin>	<20091020213841.GA8854@thorin>
+	<4ADEAA22.9080200@gmail.com>
+In-Reply-To: <4ADEAA22.9080200@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, bean123ch@gmail.com,
-	David Miller <davem@davemloft.net>
+X-DCC-scarlet.be-Metrics: sif 20001; Body=5 Fuz1=5 Fuz2=5
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: bean123ch@gmail.com, David Miller <davem@davemloft.net>,
+	Robert Millan <rmh@aybabtu.com>
 Subject: Re: [PATCH] auto-generate libgcc.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -67,24 +56,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 06:29:08 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 15:55:31 -0000
 
-Robert Millan wrote:
-> This should be a much cleaner option than maintaining libgcc.h by hand.  Only
-> tested on sparc, but it should also cast out the build problems on powerpc.
->
->   
-1) Doesn't work in cross-compiler environment. You confused CC and TARGET_CC
-2) Symbols don't get included into symlist.c so it's unlikely to work.
-I'll test on imac g3 today
-3) Even if it works it would result in a largely bloated kernel.img due
-to unused libgcc routines
+Vladimir 'phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+>> This should be a much cleaner option than maintaining libgcc.h by hand.  Only
+>> tested on sparc, but it should also cast out the build problems on powerpc.
+>>
+>>   
+> 1) Doesn't work in cross-compiler environment. You confused CC and TARGET_CC
 
+Tbh, when I look in the libgcc.h, excepted the header, it was empty. It seems that the forked sh doesn't known anything 
+about CC, so I tried:
++	CC=$(TARGET_CC) /bin/sh $< > $@ || (rm -f $@; exit 1)
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+> 2) Symbols don't get included into symlist.c so it's unlikely to work.
+Well, finaly it doesn't help a lot, the dpkg-build... still failed at the same place:
 
+_restgpr_29_x in boot is not defined
+
+Just note that it's not any more _restgpr_31_x(), I presume just because nm list it first?
+
+> I'll test on imac g3 today
+> 3) Even if it works it would result in a largely bloated kernel.img due
+> to unused libgcc routines
+> 
+> 
+Well, whatever src tree (svn 2641, 2642, dpkg 1.9-beta3, 1.9-beta4) which I reach to all build with gcc-4.3, it always 
+failed to boot:
+
+Welcome to GRUB!
+
+the symbol `__lshrdi3' not found
+Aborted. Press any key to exit.
+
+As I am newbe to grub2 (and have few programming knowledge), can you advise me if it's a well known issue?
+
+Thanks for all effort,
+	J.
 
 
