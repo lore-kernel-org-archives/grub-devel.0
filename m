@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0Rlm-0002w9-Hy
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:50 -0400
+	id 1N0S8h-0001pJ-Cq
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0Rll-0002w4-66
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:49 -0400
+	id 1N0S8g-0001oQ-5f
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0Rlg-0002vR-Iy
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:48 -0400
-Received: from [199.232.76.173] (port=41770 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0Rlg-0002vO-Dm
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:44 -0400
-Received: from mail-px0-f192.google.com ([209.85.216.192]:44030)
+	id 1N0S8b-0001ju-Dc
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:29 -0400
+Received: from [199.232.76.173] (port=50117 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0S8b-0001jl-AL
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:25 -0400
+Received: from mail-px0-f192.google.com ([209.85.216.192]:40234)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N0Rlf-0006z6-Jz
-	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:21:44 -0400
-Received: by pxi30 with SMTP id 30so264910pxi.14
-	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 20:21:42 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1N0S8a-0001jP-Rg
+	for grub-devel@gnu.org; Tue, 20 Oct 2009 23:45:25 -0400
+Received: by pxi30 with SMTP id 30so276862pxi.14
+	for <grub-devel@gnu.org>; Tue, 20 Oct 2009 20:45:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=Sp6Rj25QGkG4JU6djf58XfAd3hE5jYS6E8yx3sexkhE=;
-	b=nEzeSJWnK/Vq90YF5s3ZlIxNbFkjBWwalmcD77y4LqSbVenTaP6cmQVEg/LbdQOqhQ
-	15EajF274/1CzeE2Epu8WknkqAdO5cGrFpkOXS8g5dw/0cGhbYbIfZz3VV7JETV6UTkD
-	uusngkpy+azqToYbn9hWE2xMy3TOcRwQYVGYU=
+	bh=QQ1c+rU1Qireblv8bdoo0k0JpSQz8VkCVaz5u/E+Sks=;
+	b=d0IyBuocFA/H+G0tx7xwyFdQb1M4PsI+HdM6Aqa/LWi/79Et1aeeLOWyZyir/6ktYc
+	Zicpb4zGtddGUhxLBIXRAOYsB75XFUVyNhZYLKEl3LIzTbM/i5SKbWNeVH0b61CyeeSR
+	QC779x6xQyfmPjOWfw4C1eT8g68a18zoDy8Rk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=AQ7guRULnLeRIw8lrSof187oeUCM2zklmv3SbFsD+p6O7XAmlRj3B8Or7asckSMVD7
-	geREuJTbmtjEJ4JpQGD80YIw5PT8RCS+pZBdu4BsaZ/c1c1E3YBw5/C6ZhxdTYMM6Rko
-	QUmcj7iFZ3oYdNYhYuooTZzGxlIZ7RaNEy//w=
+	b=sOEMnl+zD8Zumd/e/ke7entlV1wMCx36c8B85vcVaOOHWujjBFLHAGBFYMIAu1mmEP
+	k0CFQSreAMrPk2BML6dSB/bvK6heLpZ3Zq2jTzBvkv0BZ0+Zrc6/z18L2dC3O0HWSsa6
+	FOKCZL5djOFgjd5h13z6fnQzKbMaRrsGa1Ezg=
 MIME-Version: 1.0
-Received: by 10.140.147.21 with SMTP id u21mr1669235rvd.250.1256095302333; 
-	Tue, 20 Oct 2009 20:21:42 -0700 (PDT)
-In-Reply-To: <a5d587fb0910201206p6f376e40j5e80499cd5ab17f2@mail.gmail.com>
+Received: by 10.141.22.2 with SMTP id z2mr1662702rvi.122.1256096723773; Tue, 
+	20 Oct 2009 20:45:23 -0700 (PDT)
+In-Reply-To: <a5d587fb0910201220o677e522bxa277afa6c034998a@mail.gmail.com>
 References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980910092043u6cf7568dl37129a7bd58b0c33@mail.gmail.com>
 	<a5d587fb0910100422p1b6e9d4bh7a8f2de181726b32@mail.gmail.com>
 	<ca0f59980910101221o79b203f8o792c2b4c31e63c5f@mail.gmail.com>
 	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com>
@@ -43,9 +42,10 @@ References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
 	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com>
 	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
 	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
-	<a5d587fb0910201206p6f376e40j5e80499cd5ab17f2@mail.gmail.com>
-Date: Wed, 21 Oct 2009 11:21:42 +0800
-Message-ID: <ca0f59980910202021g3183c916n711106ecf711635e@mail.gmail.com>
+	<ca0f59980910181001m2bd8b87ck11117e8cec06b847@mail.gmail.com>
+	<a5d587fb0910201220o677e522bxa277afa6c034998a@mail.gmail.com>
+Date: Wed, 21 Oct 2009 11:45:23 +0800
+Message-ID: <ca0f59980910202045l44646f23h511567c3b5d32878@mail.gmail.com>
 From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
@@ -64,182 +64,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 03:21:49 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 03:45:30 -0000
 
-On Wed, Oct 21, 2009 at 3:06 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
+On Wed, Oct 21, 2009 at 3:20 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
 e:
-> Hello
->
-> 2009/10/17 Bean <bean123ch@gmail.com>:
+> 2009/10/18 Bean <bean123ch@gmail.com>:
 >> Hi,
 >>
 >> Update:
 >>
->> Add sub menu support, generate widgets dynamically using menu entries.
+>> Add mapkey section. For example:
+>>
+>> mapkey {
+>> =A0f5 =3D ctrl-x
+>> }
 >
-> The example is very complex and I don't quite understand what is the
-> advantage of this baroque scheme over generating the menus in grub.d
-> in files like 00_header or 10_linux.
+> Does this also generate a mapkey text which you can dump into a text
+> box so that people know what is mapped to what (and the same for the
+> default bindings and grub version/last git commit)?
 >
-> For example, each menuentry for loading a linux kernel is generated by
-> a function in 10_linux which in turn calls functions from
-> grub-mkconfig_lib. Thus it is possible to create arbitrarily complex
-> menu entries without additional C code in grub or user-edited
-> configuration. I don't see why these shell scripts cannot include all
-> the panels and stuff needed for the new menu and have to be generated
-> by C code in grub.
+> Wouldn't it be more practical and transparent to just make the
+> mappings configurable?
+>
+> That is write the current mappings as key->function assignments and
+> then allow change mappings / add new mappings.
+>
+>>
+>> maps f5 key to ctrl-x, this is important for platforms like EFI as
+>> ctrl-x can't be input.
+>>
+>> key name should be lowercase, it can be single character, f1 to f10,
+>> ctrl-a to ctrl-z, left, right, up, down, home, end, delete, page_up,
+>> page_down, esc, tab, backspace and space.
+>>
+>> Add onkey section, which allow you to assign a function when a key is
+>> pressed. For example ,this is the onkey section for the demo:
+>>
+>> onkey {
+>> =A0c =3D "menu_popup term_window"
+>> =A0e =3D "menu_popup edit_window edit.text=3Dcommand"
+>> =A0f7 =3D "menu_popup layout_test"
+>> =A0f8 =3D menu_toggle_mode
+>> =A0f9 =3D halt
+>> =A0f10 =3D reboot
+>> }
+>
+> This should be merged with the mapkey into a single key mapping function.
 >
 
 Hi,
 
-Don't forget that menu items can be generated at runtime. For example,
-with my osdetect,lua script, it's possible to scan the disk for
-existing OS and add them to the menu automatically, so a generic
-config file can be used. This is quite useful in removable boot media
-like usb and cdrom, as you can't predict in advanced what OS would be
-present when the media boots. In this case, the menu have to be
-generated dynamically as well.
+The difference of mapkey and onkey is when they're executed. The order
+is as follows:
+
+mapkey
+onkey function of current widget
+key binding in onkey section
+
+For example in the edit widget, you use ctrl-x to finish current edit.
+But in EFI, you can't input ctrl-x. The way to solve this is to map
+another key as ctrl-x, which use mapkey function. Adding function in
+onkey doesn't help, as by the time it reaches there, the edit widget
+has finish handling.
+
+Also, if the key is used by widget, the binding in onkey doesn't help.
+This is actually a good thing, for example,  we can add hotkey c to
+open a terminal window. This has effect on main menu, but we certainly
+don't want it when inside term already. But if we do need to change a
+key used by widget, we can map it in mapkey section.
 
 >>
->> Now grub.cfg should look like this:
+>> c open a terminal window, e open a edit box to edit the current
+>> command, use ctrl-x to save it. f7 runs the layout demo test, f8
+>> toggle between text and graphic mode, f9 shutdown, f10 reboot.
 >>
->> menuentry "AAA" {
->> =A0set root=3D(hd0,1)
->> =A0chainloader +1
->> }
+>> Data binding for popup windows, for example, in the above example,
 >>
->> menuentry "BBB" --class ubuntu {
->> =A0true
->> }
+>> menu_popup edit_window edit.text=3Dcommand
 >>
->> . /menu/menu.cfg
+>> property text in the edit widget in the popup dialog binds to the
+>> command property of current node, this is used to implement the edit
+>> function.
 >>
->> The menu have three items, AAA, BBB and Tools, which is a menu
->> appended in menu.cfg.
->>
->> Tools are a submenu, its content is defined using menu section:
->>
->> menu {
->> =A0Tools {
->> =A0 =A0"Toggle Mode" {
->> =A0 =A0 =A0command =3D menu_toggle_mode
->> =A0 =A0}
->>
->> =A0 =A0"Terminal" {
->> =A0 =A0 =A0command =3D "menu_popup term_window"
->> =A0 =A0}
->>
->> =A0 =A0"Change Theme" {
->> =A0 =A0 =A0Default {
->> =A0 =A0 =A0 =A0command=3D"load_config /menu/blue.txt\nmenu_refresh"
->> =A0 =A0 =A0}
->>
->> =A0 =A0 =A0Green {
->> =A0 =A0 =A0 =A0command=3D"load_config /menu/green.txt\nmenu_refresh"
->> =A0 =A0 =A0}
->>
->> =A0 =A0 =A0White {
->> =A0 =A0 =A0 =A0command=3D"load_config /menu/white.txt\nmenu_refresh"
->> =A0 =A0 =A0}
->> =A0 =A0}
->>
->> =A0 =A0"Layout Demo" {
->> =A0 =A0 =A0command =3D "menu_popup layout_test"
->> =A0 =A0}
->>
->> =A0 =A0Halt {
->> =A0 =A0 =A0command =3D "halt"
->> =A0 =A0}
->>
->> =A0 =A0Reboot {
->> =A0 =A0 =A0command =3D "reboot"
->> =A0 =A0}
->> =A0}
->> }
->>
->> merge_config command would append this with user defined menu items.
->>
->> The screen section is very simple now:
->>
->> screen {
->> =A0panel {
->> =A0 =A0extend =3D 1
->> =A0 =A0valign =3D center
->> =A0 =A0halign =3D center
->>
->> =A0 =A0panel {
->> =A0 =A0 =A0class =3D frame
->> =A0 =A0 =A0id =3D __menu__
->> =A0 =A0}
->> =A0}
->> }
+>> Add two property attach_hcenter and attach_vcenter for layout manager.
 >
-> So you invent a new property here just to bind the menu to a panel. If
+> What is the actual use case for windows which are not managed in the
+> layout and thus potentially overlap other windows in a system where
+> window overlapping is not handled?
+
+Popup window. For example, the e hotkey popup a edit box to edit
+current command. The top window of popup is placed in screen directly
+and not controlled by layout manger.
+
 >
- you insist then screen should be a panel { id =3D __screen__ }.
+>> The top widget of popup window must use absolute position, as widget
+>> are already placed in screen and can't be moved without refresh. But
+>> it's not easy to put the widget in the middle of screen using
+>> attach_left/right/top/bottom, the new property attach_hcenter and
+>> attach_vcenter defines the offset from the center of screen.
 >
-
-id can be useful in templates to name children widgets having the same name=
-.
-
->>
->> command menu_create would scan screen for id __menu__, and add widgets
->> according to the menu content. The generated widget entry looks like
->> this:
->>
->> panel
->> {
->> =A0class =3D select
->> =A0command =3D COMMAND
->> =A0image { class =3D =A0CLASS }
->> =A0text { text =3D TITLE }
->> }
+> Can't you just make the popup fullscreen?
 >
-> And if I want a slightly different structure I have to patch and
-> recompile grub. I also wonder how do you specify the image bitmap here
-> because it's the sole content of the image so it should not be
-> specified by style.
->
+> IMHO it rids us of quite a few things =A0that allow people to shoot
+> themselves in the foot and require documentation and maintenance while
+> not removing anything particularly useful.
 
-See my latest patch, this have already been replaced by templates. You
-specify the template names in menu_create command:
-
-menu_create menu_template item_template
-
-item_template {
-  panel {
-    parameters =3D "class=3Dimage.class:title=3Dtext.text"
-    class =3D select
-    direction =3D left_to_right
-    image {}
-    text { valign =3D center }
-  }
-}
-
-In the template, parameters property sets the mapping between external
-parameter name and internal properties. for example, this example
-shows class is mapped to class property of image widget, and title is
-mapped to text property of text widget.
-
->>
->> The submenu is this:
->>
->> panel
->> {
->> =A0class =3D frame
->> =A0command =3D "menu_popup -r menu_tree N"
->> }
->>
->
-> I have no idea what the above is supposed to mean. Care to explain?
-
-menu_popup create a popup window using template, menu_tree is an
-section auto generated by menu_create, N is the index of children
-widget. BTW, the syntax has changed in the latest patch to:
-
-menu_popup -ri N menu_tree
-
-The index is moved as option, as we can append assignment after the name.
+You can configure the sub menu to pop up full screen. But I like it
+alongside the parent menu. IMO, this is the most common way to display
+a submenu.
 
 --=20
 Bean
