@@ -1,60 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0iE4-000731-Hr
-	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 16:56:08 -0400
+	id 1N0iIS-0001E2-Ak
+	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 17:00:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0iE2-00072e-OK
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:56:06 -0400
+	id 1N0iIP-0001Dh-St
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 17:00:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0iDx-000711-CN
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:56:05 -0400
-Received: from [199.232.76.173] (port=48988 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0iDx-00070u-2k
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:56:01 -0400
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:63961)
+	id 1N0iIK-0001DB-EU
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 17:00:36 -0400
+Received: from [199.232.76.173] (port=35790 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0iIK-0001D2-7Y
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 17:00:32 -0400
+Received: from ey-out-1920.google.com ([74.125.78.150]:61774)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1N0iDw-0005KG-J4
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 16:56:00 -0400
-Received: by fxm28 with SMTP id 28so8339056fxm.42
-	for <grub-devel@gnu.org>; Wed, 21 Oct 2009 13:55:59 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1N0iIJ-0005zw-Ma
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 17:00:31 -0400
+Received: by ey-out-1920.google.com with SMTP id 3so7698562eyh.34
+	for <grub-devel@gnu.org>; Wed, 21 Oct 2009 14:00:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=orsIByxsajHwX/U/pbtpMKPAJYRe+CCYJqBYhC7XRaU=;
-	b=l49AnnQKEBEbEcxPWUeKDDAbCwNSq5DJKfH7vqIPQXQbMi7eEi7P3tIIs2eTx6iPuc
-	nVroyqyHqWyaM86/go7a7FDGEjEDkVOv9kbWCjMJUd0aAuopMZN0JVtWsz/ZofiA686p
-	T0OMvYb6DyuIdhRb83F7BioMere3Xz55RgklQ=
+	bh=RtKsKf/e+mORN0LgcZsxSFlkBMo3Bp82nhjO6hWJOuU=;
+	b=Ip1Fs39CEcbC+kfPNkrniXcZyqSOTPOxE8UEc/It+PIJB0xXvKeHN2R/yqAZCaifNy
+	pW5hhmpZgc5u+bHxL3Qf3+R873GK96Zsztt7rVJL55nKuI+e5oUqlSxAF5mUuDaelX7P
+	AEOUUE5OK75ILH9R/t3v1DpNrqap1VIGTUoNE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=QqdixCSog0uSWa/yeFRY5ugzW22Wc59NMe4odalLfMAWGKroJ8IbLmdaUvg8Ywf3xz
-	E20ml333BTJfbLUQHxuXi8CNt6Yl+kAUNgtULIQI2Pisljw341S6zjLviJLxXPwFhFIq
-	iVEu9Xddt0iBXochrXS/qQQMCCWjTWsAtWJHk=
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=w/Oc/VUjqYdGDgM022CKr124RsmqHw7qWB7F0kyI6129KL5FGEt5SSMGKfpDIqNel5
+	aRyrSywYUif5HXV+4a7+FsGHjLfoSI0BaLg5a5telaBzQqf1Hl/srwkOpIFrLgWIkyrd
+	iX3hHZRidbG+v16NmmFbnhMcODaJfEXjsUA3s=
+Received: by 10.211.159.6 with SMTP id l6mr9492835ebo.56.1256158830935;
+	Wed, 21 Oct 2009 14:00:30 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs25.swisscom-mobile.ch [193.247.250.25])
+	by mx.google.com with ESMTPS id 28sm507207eye.29.2009.10.21.14.00.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 21 Oct 2009 14:00:27 -0700 (PDT)
+Message-ID: <4ADF7668.30104@gmail.com>
+Date: Wed, 21 Oct 2009 23:00:24 +0200
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.204.3.22 with SMTP id 22mr8639988bkl.181.1256158559124; Wed, 
-	21 Oct 2009 13:55:59 -0700 (PDT)
-In-Reply-To: <ca0f59980910202107p4c1e53cbt2227faad0b45baef@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com> 
-	<a5d587fb0910101554v4475265le2a45465b5b9fa5d@mail.gmail.com> 
-	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com> 
-	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com> 
-	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com> 
-	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com> 
-	<ca0f59980910181001m2bd8b87ck11117e8cec06b847@mail.gmail.com> 
-	<ca0f59980910200752l28783c82xdbedfdef530276ee@mail.gmail.com> 
-	<a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com> 
-	<ca0f59980910202107p4c1e53cbt2227faad0b45baef@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Wed, 21 Oct 2009 22:55:39 +0200
-X-Google-Sender-Auth: 8e7259e4a0662808
-Message-ID: <a5d587fb0910211355q3e06249cr112564608b3a3ee3@mail.gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20091012.032838.82254107.davem@davemloft.net>	<4AD70E53.80004@gmail.com>	<1255646501.13480.32.camel@mj>	<20091016.054440.193711272.davem@davemloft.net>	<1255742496.2746.26.camel@mj>	<20091017101110.GA11305@thorin>	<20091020213841.GA8854@thorin>	<4ADEAA22.9080200@gmail.com>
+	<4ADF2EE4.2020008@scarlet.be>
+In-Reply-To: <4ADF2EE4.2020008@scarlet.be>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Cc: bean123ch@gmail.com, David Miller <davem@davemloft.net>,
+	Robert Millan <rmh@aybabtu.com>
+Subject: Re: [PATCH] auto-generate libgcc.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,76 +63,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Oct 2009 20:56:07 -0000
+X-List-Received-Date: Wed, 21 Oct 2009 21:00:38 -0000
 
-2009/10/21 Bean <bean123ch@gmail.com>:
-> On Wed, Oct 21, 2009 at 3:31 AM, Michal Suchanek <hramrach@centrum.cz> wr=
-ote:
->> 2009/10/20 Bean <bean123ch@gmail.com>:
->>> Hi,
+rubisher wrote:
+> Vladimir 'phcoder' Serbinenko wrote:
+>> Robert Millan wrote:
+>>> This should be a much cleaner option than maintaining libgcc.h by
+>>> hand.  Only
+>>> tested on sparc, but it should also cast out the build problems on
+>>> powerpc.
 >>>
->>> Update:
->>>
->>> Add dialog support, it allows you to write a template and call it with
->>> different parameters, for example:
->>>
->>> dialog_edit {
->>> =C3=A1panel {
->>> =C3=A1 =C3=A1parameters =3D "text=3Dedit.text"
->>> =C3=A1 =C3=A1class =3D frame
->>> =C3=A1 =C3=A1width =3D 80%
->>> =C3=A1 =C3=A1attach_hcenter =3D 0
->>> =C3=A1 =C3=A1attach_vcenter =3D 0
->>>
->>> =C3=A1 =C3=A1edit {
->>> =C3=A1 =C3=A1 =C3=A1lines =3D 10
->>> =C3=A1 =C3=A1}
->>> =C3=A1}
->>> }
->>
->> I can see this used for the edit boxen and text mesasge dialogs which
->> would be quite similar.
->>
->> Also the templating seems quite flexible and versatile.
->>
->> However, can't this be done with a shell function?
->>
->> Both the grub.d scripts and grub.cfg can define a function with a few
->> parameters to achieve pretty much the same results.
->>
->> IIRC one of the sample menu.cfg files defined functions as part of
->> grub configuration so we do not need another facility for this.
->>
+>>>   
+>> 1) Doesn't work in cross-compiler environment. You confused CC and
+>> TARGET_CC
 >
-> Hi,
+> Tbh, when I look in the libgcc.h, excepted the header, it was empty.
+> It seems that the forked sh doesn't known anything about CC, so I tried:
+> +    CC=$(TARGET_CC) /bin/sh $< > $@ || (rm -f $@; exit 1)
 >
-> IMO it's more easy to write widget this way, you can still pack it in
-> shell script as menu_popup support string argument:
+>> 2) Symbols don't get included into symlist.c so it's unlikely to work.
+> Well, finaly it doesn't help a lot, the dpkg-build... still failed at
+> the same place:
 >
-> menu_popup -s "panel { width=3D100% height=3D100% }"
+> _restgpr_29_x in boot is not defined
 >
-> This is fine for short code, but as the widget become more complex,
-> it's quite difficult to use this notion, especially when you add
-> command property which requires quotes. There seems to be some issue
-> with embedded quote handling.
+> Just note that it's not any more _restgpr_31_x(), I presume just
+> because nm list it first?
+>
+If _restgpr_31_x is really GOT table and building system pulls it from
+some library it will create bugs (all kind of bugs you can imagine
+caused by bad linking)
+>> I'll test on imac g3 today
+>> 3) Even if it works it would result in a largely bloated kernel.img due
+>> to unused libgcc routines
+>>
+>>
+> Well, whatever src tree (svn 2641, 2642, dpkg 1.9-beta3, 1.9-beta4)
+> which I reach to all build with gcc-4.3, it always failed to boot:
+>
+> Welcome to GRUB!
+>
+> the symbol `__lshrdi3' not found
+> Aborted. Press any key to exit.
+>
+> As I am newbe to grub2 (and have few programming knowledge), can you
+> advise me if it's a well known issue?
+>
+> Thanks for all effort,
+>     J.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
-Perhaps the notation is broken.
 
-Why do you need the quotes there? The panel should be delimited by its {}.
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
-Then you can write
-
-popup_text() {
- menu_popup -s panel { width =3D 100% ; height =3D 100% ; direction =3D top=
-_to_bottom
-  panel { valign =3D expand ; halign =3D expand ; text { text =3D "$1" } }
-  panel { halign =3D expand ; text { text =3D "OK" }}
- }
-
-
-Thanks
-
-Michal
 
 
