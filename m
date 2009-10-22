@@ -1,37 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N0lUm-0007GP-1m
-	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 20:25:36 -0400
+	id 1N0ody-00047H-Ly
+	for mharc-grub-devel@gnu.org; Wed, 21 Oct 2009 23:47:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N0lUk-0007Fh-3E
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 20:25:34 -0400
+	id 1N0odw-00043k-TC
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 23:47:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N0lUe-0007Dn-I9
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 20:25:33 -0400
-Received: from [199.232.76.173] (port=52326 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N0lUe-0007Di-DZ
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 20:25:28 -0400
-Received: from smtp103.biz.mail.mud.yahoo.com ([68.142.200.238]:30062)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bjones@castlejones.net>) id 1N0lUd-00086F-T8
-	for grub-devel@gnu.org; Wed, 21 Oct 2009 20:25:28 -0400
-Received: (qmail 32577 invoked from network); 22 Oct 2009 00:25:25 -0000
-Received: from unknown (HELO ?10.1.1.18?) (bjones@207.47.5.30 with plain)
-	by smtp103.biz.mail.mud.yahoo.com with SMTP; 22 Oct 2009 00:25:24 -0000
-X-Yahoo-SMTP: Bbwys1KswBD3337FUnZiIE55gVQORST4nEbCfAIFkrWpYxc-
-X-YMail-OSG: n5uJywUVM1nO1Qh3EILaX0P6mQ8FmGC8vlaxW.2WlqCqcRNeosiIdNYj_yhNy9chUT9Tqn9QZ_h9_kXImtMJ11u1Rytd8.XXDFBz13Vt9YhnvCC4xRLbkJa3aa6wrOms4p82tjwfjBUjhhE6Uc2OUFs7RomTXGKhoWd1EyL_a5c5owibR7GMoHcI8Y7KyGt9tia_yVXY0OvM9eWX6fFPKzmGqCJh9YE3HA6gJ6_7b2zmitbvbsh8lY5xV9iQbRgj_PgvL4U81S4Fc5ne4BguQTsPmyzaC0sUMHS6PpAmqWuj7J1QObrsTF6yvjS9WCTKzM1AzvuzAYOmXKAXqD3BWB6WD.ppNN4Qv6GXArAj0PueS62AGYLQ
-X-Yahoo-Newman-Property: ymail-3
-Message-ID: <4ADFA673.5040101@castlejones.net>
-Date: Wed, 21 Oct 2009 17:25:23 -0700
-From: "Brian R. Jones" <bjones@castlejones.net>
-Organization: dis
-User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
+	id 1N0ods-0003ta-6E
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 23:47:16 -0400
+Received: from [199.232.76.173] (port=39388 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N0odr-0003sy-Sn
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 23:47:11 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:52666)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1N0odr-0000va-5z
+	for grub-devel@gnu.org; Wed, 21 Oct 2009 23:47:11 -0400
+Received: by pzk11 with SMTP id 11so5219670pzk.14
+	for <grub-devel@gnu.org>; Wed, 21 Oct 2009 20:47:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=p5V+jLazaWOZh+X8Xdv6YlO+0ehW7X8je8E2vZA+qrw=;
+	b=lqfqzqH8+fEt/YIwcF6cZyg4pXSxWFnbR5wUswfTAYIs0YXeXQ6rBAWzxiyTKHDVav
+	V+dS+QOtBxo3rPpkmP8t+R91R8kIuktzJr/XHEC71DSKdHK7vCCOF7QUIcutF2icvnWi
+	HM0fz9liW8LL+/czANETxCAa26C67fNr9k2sU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=tS5CTNSQvxJWT/98oP4mO4aipn+Qh2JW9UHTfZwiQDNv71K798JFnahF+LFtMMjio9
+	tAnWqI11BNcU4nETtXzKgB40mcP9Mb6+8U1fClzqR9O1zeg4BtmgHFiPOTE0srWObzXB
+	Y5vmBuxE4KfxHO+KQ5KvlA2Qj1NW7tcrJWQXU=
 MIME-Version: 1.0
+Received: by 10.140.208.15 with SMTP id f15mr1715362rvg.49.1256183228069; Wed, 
+	21 Oct 2009 20:47:08 -0700 (PDT)
+In-Reply-To: <a5d587fb0910211355q3e06249cr112564608b3a3ee3@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910102058q367db508vb4f7b0454d3b90a@mail.gmail.com>
+	<a5d587fb0910110303h6852f332r4c80d0ce3d54948f@mail.gmail.com>
+	<ca0f59980910161347s34dc14c7g7f66d118bf777844@mail.gmail.com>
+	<ca0f59980910171301i59c1ae9cic26c6aa1fccec550@mail.gmail.com>
+	<ca0f59980910181001m2bd8b87ck11117e8cec06b847@mail.gmail.com>
+	<ca0f59980910200752l28783c82xdbedfdef530276ee@mail.gmail.com>
+	<a5d587fb0910201231y1d0acb1od3f3f2946bd6b31f@mail.gmail.com>
+	<ca0f59980910202107p4c1e53cbt2227faad0b45baef@mail.gmail.com>
+	<a5d587fb0910211355q3e06249cr112564608b3a3ee3@mail.gmail.com>
+Date: Thu, 22 Oct 2009 11:47:07 +0800
+Message-ID: <ca0f59980910212047j26be72b1k4f7b32d576de361b@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: using GRUB with FreeBSD gmirror
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,28 +64,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Oct 2009 00:25:34 -0000
+X-List-Received-Date: Thu, 22 Oct 2009 03:47:17 -0000
 
-I'm trying to get GRUB1.97~beta4 working with FreeBSD 8.0 RC1 amd64 and 
-gmirror, but I'm not sure the correct way to to a kernel module.  I'm 
-guessing something like:
+On Thu, Oct 22, 2009 at 4:55 AM, Michal Suchanek <hramrach@centrum.cz> wrot=
+e:
+> 2009/10/21 Bean <bean123ch@gmail.com>:
+>> On Wed, Oct 21, 2009 at 3:31 AM, Michal Suchanek <hramrach@centrum.cz> w=
+rote:
+>>> 2009/10/20 Bean <bean123ch@gmail.com>:
+>>>> Hi,
+>>>>
+>>>> Update:
+>>>>
+>>>> Add dialog support, it allows you to write a template and call it with
+>>>> different parameters, for example:
+>>>>
+>>>> dialog_edit {
+>>>> =E1panel {
+>>>> =E1 =E1parameters =3D "text=3Dedit.text"
+>>>> =E1 =E1class =3D frame
+>>>> =E1 =E1width =3D 80%
+>>>> =E1 =E1attach_hcenter =3D 0
+>>>> =E1 =E1attach_vcenter =3D 0
+>>>>
+>>>> =E1 =E1edit {
+>>>> =E1 =E1 =E1lines =3D 10
+>>>> =E1 =E1}
+>>>> =E1}
+>>>> }
+>>>
+>>> I can see this used for the edit boxen and text mesasge dialogs which
+>>> would be quite similar.
+>>>
+>>> Also the templating seems quite flexible and versatile.
+>>>
+>>> However, can't this be done with a shell function?
+>>>
+>>> Both the grub.d scripts and grub.cfg can define a function with a few
+>>> parameters to achieve pretty much the same results.
+>>>
+>>> IIRC one of the sample menu.cfg files defined functions as part of
+>>> grub configuration so we do not need another facility for this.
+>>>
+>>
+>> Hi,
+>>
+>> IMO it's more easy to write widget this way, you can still pack it in
+>> shell script as menu_popup support string argument:
+>>
+>> menu_popup -s "panel { width=3D100% height=3D100% }"
+>>
+>> This is fine for short code, but as the widget become more complex,
+>> it's quite difficult to use this notion, especially when you add
+>> command property which requires quotes. There seems to be some issue
+>> with embedded quote handling.
+>>
+>
+> Perhaps the notation is broken.
+>
+> Why do you need the quotes there? The panel should be delimited by its {}=
+.
+>
+> Then you can write
 
-freebsd_module=/boot/kernel/geom_mirror.ko type=???
+> popup_text() {
+>=A0menu_popup -s panel { width =3D 100% ; height =3D 100% ; direction =3D =
+top_to_bottom
+>=A0panel { valign =3D expand ; halign =3D expand ; text { text =3D "$1" } =
+}
+> =A0panel { halign =3D expand ; text { text =3D "OK" }}
+>=A0}
 
-or
+Hi,
 
-freebsd_module_elf=/boot/kernel/geom_mirror.ko
+The above syntax is not accepted by sh parser, you have to enclose the
+widget description it in strings:
 
-I'll probably have tried both of these before I get a response to this 
-email, but what would be really useful is if someone could give me a clue as 
-to where to look in the source for freebsd_whatever, as I have had no luck 
-so far finding it.
+popup_text() {
+ menu_popup -s "panel { width =3D 100%  height =3D 100%  direction =3D
+top_to_bottom panel { valign =3D expand  halign =3D expand  text { text =3D
+\"$1\" } }  panel { halign =3D expand text { text =3D \"OK\" }}"
+}
 
+--=20
+Bean
 
-and yes, I'll switch to beta5 and kfreebsd_whatever as soon as I get it working.
-
-
--- 
---Brian
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
