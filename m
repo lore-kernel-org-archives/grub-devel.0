@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N14KZ-0003mb-7C
-	for mharc-grub-devel@gnu.org; Thu, 22 Oct 2009 16:32:19 -0400
+	id 1N14Uy-0002Lo-VK
+	for mharc-grub-devel@gnu.org; Thu, 22 Oct 2009 16:43:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N14KW-0003ld-Ct
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:32:16 -0400
+	id 1N14Uw-0002Jc-Tb
+	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:43:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N14KR-0003jg-9M
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:32:15 -0400
-Received: from [199.232.76.173] (port=34991 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N14KR-0003jd-5c
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:32:11 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45535 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N14KQ-0005l6-Ps
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:32:10 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N14KN-0000Am-GC
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 22:32:07 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N14KM-0001ly-UF
-	for grub-devel@gnu.org; Thu, 22 Oct 2009 22:32:06 +0200
-Date: Thu, 22 Oct 2009 22:32:06 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091022203206.GA6773@thorin>
+	id 1N14Us-0002DV-3S
+	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:43:02 -0400
+Received: from [199.232.76.173] (port=43501 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N14Ur-0002DF-Ru
+	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:42:57 -0400
+Received: from mail-fx0-f228.google.com ([209.85.220.228]:38484)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jordan.uggla@gmail.com>) id 1N14Ur-0007Ig-4Z
+	for grub-devel@gnu.org; Thu, 22 Oct 2009 16:42:57 -0400
+Received: by fxm28 with SMTP id 28so9774510fxm.42
+	for <grub-devel@gnu.org>; Thu, 22 Oct 2009 13:42:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:from:date:message-id
+	:subject:to:content-type;
+	bh=Pk/sF3xEYOj0QKKTJOuJaPnQha45uaMRv3+3eJXTZkU=;
+	b=PcpqWDGt1zW0kcTskSnpfW2G5M9NbPltdfej4b8NsXcYAFQucfxxw5LFhwqaWxVb+K
+	o34XSKqRZJOXOFPqVSutrBBi0iwAK14l0aHzI3vu6pbWohssnRtdz2XJv1d7xygCYQCg
+	aiZB+DnXS45HgpPtZxUTfMT1M0zID/d/lwWNw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=Ot9R6orrwmxkoWSo+oHhzelnm2xKNM3mINkAyPNERsTJhpy44cSBnTfRXIrsv1lt7N
+	GTxvuglE6stxQ/DbNqmWy0ZAA2+7Np6iZvzocEKhOeDcaN7f0qDeXZ/i5VO8U+cfcR0x
+	pMHe07CKilkXdZjrvpJ+4kRNBll52u/Q8imH0=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: bazaar mirror available
+Received: by 10.204.148.78 with SMTP id o14mr10097984bkv.83.1256244168766; 
+	Thu, 22 Oct 2009 13:42:48 -0700 (PDT)
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Thu, 22 Oct 2009 13:42:28 -0700
+Message-ID: <9dd6c8710910221342t35874973r8585250443a7b682@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Sourcing scripts from lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,25 +50,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Oct 2009 20:32:17 -0000
+X-List-Received-Date: Thu, 22 Oct 2009 20:43:03 -0000
 
+Hi everyone,
 
-Hi,
+Is there a good way to source lua scripts from within lua? I've tried
+require() but the function doesn't exist. loadfile() and loadstring()
+exist but always return nil.
 
-As you may have noticed, a GNU Bazaar mirror of SVN trunk is now available.
-It can be accessed via:
-
-  bzr branch http://bzr.savannah.gnu.org/r/grub/trunk
-
-  bzr branch sftp://<membername>@bzr.savannah.gnu.org/srv/bzr/grub/trunk
-
-It'll be regularly resynced to latest SVN.
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--
+Jordan Uggla ( Jordan_U on irc.freenode.net )
 
 
