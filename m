@@ -1,48 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1KaX-0008PY-NF
-	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:53 -0400
+	id 1N1Kox-0007m3-GY
+	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2009 10:08:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1KaW-0008OP-IU
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:52 -0400
+	id 1N1Kov-0007lx-VM
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 10:08:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1KaR-0008Kb-Qg
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:52 -0400
-Received: from [199.232.76.173] (port=56053 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1KaR-0008KW-Lt
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:47 -0400
-Received: from mail-pz0-f192.google.com ([209.85.222.192]:50689)
+	id 1N1Koq-0007jc-FW
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 10:08:44 -0400
+Received: from [199.232.76.173] (port=54612 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1Koq-0007jZ-Bb
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 10:08:40 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:47467)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nando4eva@gmail.com>) id 1N1KaR-0004ew-4u
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:47 -0400
-Received: by pzk30 with SMTP id 30so6704819pzk.24
-	for <grub-devel@gnu.org>; Fri, 23 Oct 2009 06:53:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=4SK+K1y0RgV9zUy0r6HDJto4hovXJvNChIFOAaR2aHQ=;
-	b=IkWBxUhekFv8DKFWqzO0MxV8nVHEcS6hFr4aZHcRDQCno3Fwf177DeWgxPqR3DQBAz
-	yhwZ1/WTxG1rEM+33Wn6w66dDkdkh0M87LVZHJoY+x5CjTE2RmlOigxP8QZrBCLqPiYe
-	5zWTH1ZqFRe5Xcoxu0jWBG6pgxj/3ckywgWgc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=Dkc/eL5k3Zm0kN6LDKabrHlrVREe/jMDbqUrFMDE+x9DstGFjpzez+TDLo9lZCJ4yf
-	FIZ+U2OaA6IhjEuJXQzsNyxgrbV+jUWOv04iNUqQt0qL7Q1zNUOi75g4zjS0ZnoqAE6H
-	fUTlgIe/7irX7DiQbDheg9TcgKpp+vAPsoXw4=
-MIME-Version: 1.0
-Received: by 10.142.2.10 with SMTP id 10mr866130wfb.99.1256306025855; Fri, 23 
-	Oct 2009 06:53:45 -0700 (PDT)
-In-Reply-To: <4AE0475F.2050107@gmail.com>
-References: <4116f8730910220433ga7d2237q8a72589713c13d94@mail.gmail.com>
-	<4AE0475F.2050107@gmail.com>
-Date: Sat, 24 Oct 2009 00:53:45 +1100
-Message-ID: <4116f8730910230653s5f7e2bfatb17668ce91716ec@mail.gmail.com>
-From: Nando <nando4eva@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1N1Kop-0006u3-VJ
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 10:08:40 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1N1Koo-0002hz-GO
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 14:08:38 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1N1Kon-0001xr-00; Fri, 23 Oct 2009 15:08:37 +0100
+Date: Fri, 23 Oct 2009 15:08:37 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=00504502ad78667ac304769a8afe
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Feature Request: 32-bit mem write and 'setpci -s' type command
-	in menu.lst
+Message-ID: <20091023140837.GX28534@riva.ucam.org>
+References: <ca0f59980910220217p11cfeb6x75895dd6c0935d89@mail.gmail.com>
+	<20091022221708.GA8123@thorin>
+	<ca0f59980910230006x7ae63b7fq5e220f98dccd83ca@mail.gmail.com>
+	<20091023134528.GA7119@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091023134528.GA7119@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Experimental branch for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,62 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Oct 2009 13:53:52 -0000
+X-List-Received-Date: Fri, 23 Oct 2009 14:08:46 -0000
 
---00504502ad78667ac304769a8afe
-Content-Type: text/plain; charset=ISO-8859-1
+On Fri, Oct 23, 2009 at 03:45:28PM +0200, Robert Millan wrote:
+> I've to go soon and can go in more detail later, but user branches work
+> fine.  I put two of my local patchsets there just a few minutes ago,
+> check http://bzr.savannah.gnu.org/lh/grub/people/robertmh/.
+> 
+> I think building deb from snapshots of this experimental branch is a good
+> idea, and it can be done in any place you see fit, BUT if a proprietary
+> solution is used, the GNU project can't endorse those (e.g. we wouldn't
+> link to them).  I haven't followed the latest developments on which parts
+> of Launchpad have been liberated.
 
-Hi Vlad,
+Launchpad is entirely free software now (contrary to an earlier plan you
+may have heard of which involved holding back a couple of components;
+that plan was later discarded). I haven't thought much about whether it
+would be actively better for GRUB development, but I don't think there's
+an ideological reason preventing it nowadays.
 
-Thank you for this! Just what I was looking for. With pciexbar I'll be able
-to do the equivalent of setpci by calculating the addresses needing memory
-writes.
+I'd be overjoyed to make use of Bazaar for GRUB development; I use it
+for as many Ubuntu projects as possible, and these days for most of my
+personal projects too since it generally does a good job of not getting
+in my way. It would be easiest to do so if the Debian source package
+were maintained in it too, as a straightforward branch of the
+appropriate upstream revision; that way, it would be possible to simply
+'bzr merge' changes.
 
-Another question -  is there any "write_dump" sort of command where  I can
-give an address, a file and it writes the binary data of the file at the
-starting address up to the EOF marker? Would help overcome my mPCIe
-whitelisting where i have a DOS workaround in place to do exactly that. I
-see there is hexdump and dump but neither appear to provide such function.
-If it doesn't exist, can a request be made to add it? eg:
-
-write_dump ADDRESS FILE
-eg: write_dump 0xF8000000  dump_file
-
-Nando
-
-
-On Thu, Oct 22, 2009 at 10:51 PM, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
-> > write 0xFED93418 0xC330005
-> look at write_dword
-> >
->
-
---00504502ad78667ac304769a8afe
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hi Vlad,<br><br>Thank you for this! Just what I was looking for. With pciex=
-bar I&#39;ll be able to do the equivalent of setpci by calculating the addr=
-esses needing memory writes. <br><br>Another question -=A0 is there any &qu=
-ot;write_dump&quot; sort of command where=A0 I can give an
-address, a file and it writes the binary data of the file at the
-starting address up to the EOF marker? Would help overcome my mPCIe
-whitelisting where i have a DOS workaround in place to do exactly that. I s=
-ee there is hexdump and dump but neither appear to provide such function. I=
-f it doesn&#39;t exist, can a request be made to add it? eg:<br><br>write_d=
-ump ADDRESS FILE<br>
-eg: write_dump 0xF8000000=A0 dump_file<br><br>Nando<br><br><br><div class=
-=3D"gmail_quote">On Thu, Oct 22, 2009 at 10:51 PM, Vladimir &#39;phcoder&#3=
-9; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" ta=
-rget=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">&gt; write 0xFED9=
-3418 0xC330005<br>
-look at write_dword<br>
-<div>&gt;<br></div></blockquote><div><br></div></div>
-
---00504502ad78667ac304769a8afe--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
