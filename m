@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1KSk-0003A2-2I
-	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2009 09:45:50 -0400
+	id 1N1KaX-0008PY-NF
+	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1KSf-00039C-JW
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:45:45 -0400
+	id 1N1KaW-0008OP-IU
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1KSZ-00038T-6M
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:45:44 -0400
-Received: from [199.232.76.173] (port=54099 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1KSY-00038M-Vp
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:45:39 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:37672 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N1KSY-0003Xr-50
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:45:38 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N1KSO-0004Qr-Tw
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 15:45:29 +0200
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N1KSO-0001sM-BN
-	for grub-devel@gnu.org; Fri, 23 Oct 2009 15:45:28 +0200
-Date: Fri, 23 Oct 2009 15:45:28 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091023134528.GA7119@thorin>
-References: <ca0f59980910220217p11cfeb6x75895dd6c0935d89@mail.gmail.com>
-	<20091022221708.GA8123@thorin>
-	<ca0f59980910230006x7ae63b7fq5e220f98dccd83ca@mail.gmail.com>
+	id 1N1KaR-0008Kb-Qg
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:52 -0400
+Received: from [199.232.76.173] (port=56053 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1KaR-0008KW-Lt
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:47 -0400
+Received: from mail-pz0-f192.google.com ([209.85.222.192]:50689)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <nando4eva@gmail.com>) id 1N1KaR-0004ew-4u
+	for grub-devel@gnu.org; Fri, 23 Oct 2009 09:53:47 -0400
+Received: by pzk30 with SMTP id 30so6704819pzk.24
+	for <grub-devel@gnu.org>; Fri, 23 Oct 2009 06:53:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=4SK+K1y0RgV9zUy0r6HDJto4hovXJvNChIFOAaR2aHQ=;
+	b=IkWBxUhekFv8DKFWqzO0MxV8nVHEcS6hFr4aZHcRDQCno3Fwf177DeWgxPqR3DQBAz
+	yhwZ1/WTxG1rEM+33Wn6w66dDkdkh0M87LVZHJoY+x5CjTE2RmlOigxP8QZrBCLqPiYe
+	5zWTH1ZqFRe5Xcoxu0jWBG6pgxj/3ckywgWgc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=Dkc/eL5k3Zm0kN6LDKabrHlrVREe/jMDbqUrFMDE+x9DstGFjpzez+TDLo9lZCJ4yf
+	FIZ+U2OaA6IhjEuJXQzsNyxgrbV+jUWOv04iNUqQt0qL7Q1zNUOi75g4zjS0ZnoqAE6H
+	fUTlgIe/7irX7DiQbDheg9TcgKpp+vAPsoXw4=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980910230006x7ae63b7fq5e220f98dccd83ca@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Experimental branch for GRUB
+Received: by 10.142.2.10 with SMTP id 10mr866130wfb.99.1256306025855; Fri, 23 
+	Oct 2009 06:53:45 -0700 (PDT)
+In-Reply-To: <4AE0475F.2050107@gmail.com>
+References: <4116f8730910220433ga7d2237q8a72589713c13d94@mail.gmail.com>
+	<4AE0475F.2050107@gmail.com>
+Date: Sat, 24 Oct 2009 00:53:45 +1100
+Message-ID: <4116f8730910230653s5f7e2bfatb17668ce91716ec@mail.gmail.com>
+From: Nando <nando4eva@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=00504502ad78667ac304769a8afe
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Feature Request: 32-bit mem write and 'setpci -s' type command
+	in menu.lst
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,61 +55,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Oct 2009 13:45:45 -0000
+X-List-Received-Date: Fri, 23 Oct 2009 13:53:52 -0000
 
-On Fri, Oct 23, 2009 at 03:06:02PM +0800, Bean wrote:
-> 
-> Hi,
-> 
-> I take a quick look at bazaar, it seems to be working fine. However,
-> if we are to use bazaar, I suggest we host the project at launchpad,
-> for several reasons:
-> 
-> Launchpad have a nice web interface.
-> 
-> Launchpad can build ubuntu package from source code.
-> 
-> Like GITHUB, launchpad allows users to fork the project and work on
-> user branch. This is important for big patch as it usually go through
-> several few steps before completion.
-> 
-> We might want to create a unified repo for grub and grub-extra. As
-> grub doesn't  support external module building, split it in two parts
-> is not convenient for both developer and user. Therefore, we can
-> maintain an unified source tree in the experimental repo, and push
-> patch to the corresponding project when applied upstream.
-> 
-> We don't want to mix bug report for experiential feature with official
-> grub2. Launchpad has its own bug tracking system, we can use it to
-> process bug report concerning the experimental branch.
+--00504502ad78667ac304769a8afe
+Content-Type: text/plain; charset=ISO-8859-1
 
-I've to go soon and can go in more detail later, but user branches work
-fine.  I put two of my local patchsets there just a few minutes ago,
-check http://bzr.savannah.gnu.org/lh/grub/people/robertmh/.
+Hi Vlad,
 
-I think building deb from snapshots of this experimental branch is a good
-idea, and it can be done in any place you see fit, BUT if a proprietary
-solution is used, the GNU project can't endorse those (e.g. we wouldn't
-link to them).  I haven't followed the latest developments on which parts
-of Launchpad have been liberated.  In any case, if this turns out to be a
-problem I can assist with the deb-building process (I got almost a decade of
-experience with it).
+Thank you for this! Just what I was looking for. With pciexbar I'll be able
+to do the equivalent of setpci by calculating the addresses needing memory
+writes.
 
-GRUB does support external module building, but it's very impractical.  This
-is why in Debian we opted for integrating grub-extras at source level, which
-is also more solid (no need for ABI checks).  I intend to make it easier for
-external source modules to be integrated into GRUB without need for patching
-anything, but I haven't found the time to do this (maybe later this weekend).
+Another question -  is there any "write_dump" sort of command where  I can
+give an address, a file and it writes the binary data of the file at the
+starting address up to the EOF marker? Would help overcome my mPCIe
+whitelisting where i have a DOS workaround in place to do exactly that. I
+see there is hexdump and dump but neither appear to provide such function.
+If it doesn't exist, can a request be made to add it? eg:
 
-As for bug reports, due to the nature of an experimental branch I don't
-expect they will be very common.  Anyhow, I'll have a look at Savannah
-BTS' versioning capabilities.
+write_dump ADDRESS FILE
+eg: write_dump 0xF8000000  dump_file
 
--- 
-Robert Millan
+Nando
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+
+On Thu, Oct 22, 2009 at 10:51 PM, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> wrote:
+
+> > write 0xFED93418 0xC330005
+> look at write_dword
+> >
+>
+
+--00504502ad78667ac304769a8afe
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi Vlad,<br><br>Thank you for this! Just what I was looking for. With pciex=
+bar I&#39;ll be able to do the equivalent of setpci by calculating the addr=
+esses needing memory writes. <br><br>Another question -=A0 is there any &qu=
+ot;write_dump&quot; sort of command where=A0 I can give an
+address, a file and it writes the binary data of the file at the
+starting address up to the EOF marker? Would help overcome my mPCIe
+whitelisting where i have a DOS workaround in place to do exactly that. I s=
+ee there is hexdump and dump but neither appear to provide such function. I=
+f it doesn&#39;t exist, can a request be made to add it? eg:<br><br>write_d=
+ump ADDRESS FILE<br>
+eg: write_dump 0xF8000000=A0 dump_file<br><br>Nando<br><br><br><div class=
+=3D"gmail_quote">On Thu, Oct 22, 2009 at 10:51 PM, Vladimir &#39;phcoder&#3=
+9; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" ta=
+rget=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">&gt; write 0xFED9=
+3418 0xC330005<br>
+look at write_dword<br>
+<div>&gt;<br></div></blockquote><div><br></div></div>
+
+--00504502ad78667ac304769a8afe--
 
 
