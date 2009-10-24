@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1cPq-0000mP-4T
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 04:56:02 -0400
+	id 1N1dZH-0002To-Hf
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 06:09:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1cPn-0000kx-Vi
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 04:55:59 -0400
+	id 1N1dZF-0002Sg-O1
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:09:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1cPj-0000kJ-7A
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 04:55:59 -0400
-Received: from [199.232.76.173] (port=33747 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1cPj-0000kB-3f
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 04:55:55 -0400
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:46686)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N1cPi-0002Yn-MT
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 04:55:54 -0400
-Received: by pwj10 with SMTP id 10so2524814pwj.26
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 01:55:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=YWFGG60Ee8ANmFa6VxtCvirWL+gTZtEZbuIBRG2rZp4=;
-	b=h/mmG3eInYYcoOdt7uycGjDRrIV1mGWtD5od/g9ESU/irRuDEFa3kCXwOCXm2cKlBW
-	lrVSUijkyZXE30TqKqW1HULTy8KdfImv/7UTyu2xgi7yPTZAru37+cgDqCMngUAhDshZ
-	k84yT9/+ult0dTHgG3lP7lwzh9be3ImpnhVPk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=SmuY3x6QEIA4ha9jKkSCj5tjdAQf5CoMm1dCVvAdweDzdAIx6cFyZVYeLcQe6MbyEs
-	aN32MA+iQ89pAZqU9o9HiKrWjk7cwwcCjYbLSw6CORgCKp5hVtN7GMoP6vTwOGzsivB3
-	pDzqSocIXmhBTnu321UfmIi4fGm2kyfCAP9Ts=
+	id 1N1dZA-0002QS-W3
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:09:49 -0400
+Received: from [199.232.76.173] (port=52750 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1dZA-0002QD-Os
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:09:44 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:61465)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1N1dZA-0004QF-9A
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:09:44 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n9OA9fqi048356
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:09:41 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 9A8DF20101
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:09:40 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 29297-07 for <grub-devel@gnu.org>;
+	Sat, 24 Oct 2009 12:09:36 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 3E46E20102
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:09:36 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 10F191C0C1A
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:09:35 +0200 (CEST)
+Message-ID: <4AE2D260.3020300@zbh.uni-hamburg.de>
+Date: Sat, 24 Oct 2009 12:09:36 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091021)
 MIME-Version: 1.0
-Received: by 10.141.48.9 with SMTP id a9mr1868490rvk.249.1256374552281; Sat, 
-	24 Oct 2009 01:55:52 -0700 (PDT)
-In-Reply-To: <4116f8730910240142l35f0c204t1c6d5dcb0ca7bcd6@mail.gmail.com>
-References: <4116f8730910220433ga7d2237q8a72589713c13d94@mail.gmail.com>
-	<4AE0475F.2050107@gmail.com>
-	<4116f8730910230653s5f7e2bfatb17668ce91716ec@mail.gmail.com>
-	<4AE1C0E3.1090506@gmail.com>
-	<4116f8730910240142l35f0c204t1c6d5dcb0ca7bcd6@mail.gmail.com>
-Date: Sat, 24 Oct 2009 16:55:52 +0800
-Message-ID: <ca0f59980910240155w7561db25mc0dd1a288f352ba3@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: grub-devel@gnu.org
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<48f46e890910031958u6f91e482t3bbad03bdd327257@mail.gmail.com>	<4AC8B4F1.8030306@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>	<4ACF7891.40702@zbh.uni-hamburg.de>	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>	<4ADCC668.4090006@zbh.uni-hamburg.de>
+	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>
+In-Reply-To: <ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
 Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Feature Request: 32-bit mem write and 'setpci -s' type command
-	in menu.lst
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,27 +60,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Oct 2009 08:56:00 -0000
+X-List-Received-Date: Sat, 24 Oct 2009 10:09:50 -0000
 
-On Sat, Oct 24, 2009 at 4:42 PM, Nando <nando4eva@gmail.com> wrote:
-> Hi Vlad,
->
->> > able to do the equivalent of setpci by calculating the addresses
->> > needing memory writes.
->>
->> Except pciconf space
->
-> Are you saying that write_dword will not write to pciconf space?
+Hi again,
 
-Hi,
+> Hi,
+> 
+> I have compiled a binary version and uploaded at ubuntu forum:
+> 
+> http://ubuntuforums.org/showthread.php?t=1248647
 
-write_dword can write to MMIO space. In fact, my initial reason to add
-this command is to adjust the video card gart address for EFI.
+So, I've tried that binary: Now the menu, while it is still text based,
+takes the whole screen, which is an improvement.
 
--- 
-Bean
+But I still have no output while booting. As far as I understand, this
+would be the kernel side of the whole process. Hence, could it be that I
+did not configure it in the right way?
 
-gitgrub home: http://github.com/grub/grub/
-my fork page: http://github.com/bean123/grub/
+greetings,
+
+bienchen
+
 
 
