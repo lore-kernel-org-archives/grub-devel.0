@@ -1,52 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1dts-0004Ix-Bj
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 06:31:08 -0400
+	id 1N1e1L-0007Ml-KB
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 06:38:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1dtp-0004Hj-Su
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:31:05 -0400
+	id 1N1e1J-0007MU-U5
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:38:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1dtk-0004FF-VF
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:31:05 -0400
-Received: from [199.232.76.173] (port=51548 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1dtk-0004F4-Jd
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:31:00 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:61767)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1N1dtk-0007ED-0E
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:31:00 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n9OAUvlh065024
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:30:58 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id E239C20102
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:30:57 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 29346-07 for <grub-devel@gnu.org>;
-	Sat, 24 Oct 2009 12:30:53 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 75C2A20101
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:30:53 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 117141C0657
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 12:30:52 +0200 (CEST)
-Message-ID: <4AE2D75D.8030306@zbh.uni-hamburg.de>
-Date: Sat, 24 Oct 2009 12:30:53 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091021)
+	id 1N1e1E-0007Ln-KD
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:38:48 -0400
+Received: from [199.232.76.173] (port=44547 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1e1E-0007Lk-Cb
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:38:44 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:55478)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1N1e1D-0008Iz-Vu
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 06:38:44 -0400
+Received: by pzk11 with SMTP id 11so6591396pzk.14
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 03:38:43 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=grekx2uIgyM2FQF7hWoL+m0p/S4vQIxQ10lCaAgEPjo=;
+	b=Z8j+n/BlgNctXfbwBUmOabh8EV/ZmDcaJFGnp3HL+inOdU76gEIVyl66QW8ZGFirKY
+	MIki5KutGmG1DQkJXGYSaZJ2adpzmHXWD+XHz/1lH3t9Rz1UvF26B4FFnxGzbEEgPHBJ
+	Z71ZmE7/8F5kQ/nUrnQdwpeQdLKjnObNhmQ64=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=WbjwUP3SyZtkTOD7tSZfk9RjhiWBnXwjV7ZLQJgm24HuWJmmsLUeSK+sj4g13BIuTK
+	P0AyeRmvX+ZTVaxHw9Dcvp7nSNcN21gwJlur41uht7enZL1q61UlU3JET4v1PUCwnZuP
+	niCw6Hq9NVMGSOdVdEwaYx6kngkHM1liVkp1I=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980910040749y1a71473ev4c7537c82924fba5@mail.gmail.com>	<4AC8DB16.70100@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>	<4ACF7891.40702@zbh.uni-hamburg.de>	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>	<4ADCC668.4090006@zbh.uni-hamburg.de>	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>	<4AE2D260.3020300@zbh.uni-hamburg.de>
+Received: by 10.140.148.11 with SMTP id v11mr1927992rvd.58.1256380723204; Sat, 
+	24 Oct 2009 03:38:43 -0700 (PDT)
+In-Reply-To: <4AE2D75D.8030306@zbh.uni-hamburg.de>
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
+	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>
+	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>
+	<4ACF7891.40702@zbh.uni-hamburg.de>
+	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>
+	<4ADCC668.4090006@zbh.uni-hamburg.de>
+	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>
+	<4AE2D260.3020300@zbh.uni-hamburg.de>
 	<ca0f59980910240317l6a68b826k2011dd494199c2c8@mail.gmail.com>
-In-Reply-To: <ca0f59980910240317l6a68b826k2011dd494199c2c8@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
+	<4AE2D75D.8030306@zbh.uni-hamburg.de>
+Date: Sat, 24 Oct 2009 18:38:43 +0800
+Message-ID: <ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,44 +62,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Oct 2009 10:31:06 -0000
+X-List-Received-Date: Sat, 24 Oct 2009 10:38:50 -0000
 
-Bean wrote:
-> On Sat, Oct 24, 2009 at 6:09 PM, Stefan Bienert
-> <bienert@zbh.uni-hamburg.de> wrote:
->> Hi again,
+On Sat, Oct 24, 2009 at 6:30 PM, Stefan Bienert
+<bienert@zbh.uni-hamburg.de> wrote:
+> Bean wrote:
+>> On Sat, Oct 24, 2009 at 6:09 PM, Stefan Bienert
+>> <bienert@zbh.uni-hamburg.de> wrote:
+>>> Hi again,
+>>>
+>>>> Hi,
+>>>>
+>>>> I have compiled a binary version and uploaded at ubuntu forum:
+>>>>
+>>>> http://ubuntuforums.org/showthread.php?t=1248647
+>>> So, I've tried that binary: Now the menu, while it is still text based,
+>>> takes the whole screen, which is an improvement.
 >>
->>> Hi,
->>>
->>> I have compiled a binary version and uploaded at ubuntu forum:
->>>
->>> http://ubuntuforums.org/showthread.php?t=1248647
->> So, I've tried that binary: Now the menu, while it is still text based,
->> takes the whole screen, which is an improvement.
-> 
-> Hi,
-> 
-> Is graphic mode working ok in grub ?
+>> Hi,
+>>
+>> Is graphic mode working ok in grub ?
+>
+> Sorry for this probably dull question: How do I know?
+>
 
-Sorry for this probably dull question: How do I know?
+Hi,
 
->> But I still have no output while booting. As far as I understand, this
->> would be the kernel side of the whole process. Hence, could it be that I
->> did not configure it in the right way?
-> 
-> What's the command line option to boot kernel ?
+The easier way is to use my new menu test demo, download resource file at:
 
-linux /boot/kernel-2.6.27-gentoo-r8-n root=/dev/sda4 video=efifb noefi
-acpi=force
+http://grub4dos.sourceforge.net/menu.zip
 
-> In theory, if graphic
-> mode is working in grub, it should be ok in linux.
+Unzip to the boot partition, you should see many files under /menu/ directory.
 
-Oh, I saw on some web page, that I need soemthing like 'EFI based
-framebuffer support' in the kernel.
+Then you just need to add this line at the end of grub.cfg:
 
-greetings,
+source /menu/menu_efi.cfg
 
-Stefan
+It'd boot into graphic mode by default, you can use F8 to switch
+between text and graphic mode.
+
+>>> But I still have no output while booting. As far as I understand, this
+>>> would be the kernel side of the whole process. Hence, could it be that I
+>>> did not configure it in the right way?
+>>
+>> What's the command line option to boot kernel ?
+>
+> linux /boot/kernel-2.6.27-gentoo-r8-n root=/dev/sda4 video=efifb noefi
+> acpi=force
+>
+>> In theory, if graphic
+>> mode is working in grub, it should be ok in linux.
+>
+> Oh, I saw on some web page, that I need soemthing like 'EFI based
+> framebuffer support' in the kernel.
+
+Yep, you need that, debian will enable it by default, I don't know
+about gentoo thought.
+
+-- 
+Bean
+
+gitgrub home: http://github.com/grub/grub/
+my fork page: http://github.com/bean123/grub/
 
 
