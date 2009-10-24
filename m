@@ -1,54 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1pfP-0000vR-Jx
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 19:04:59 -0400
+	id 1N1q6s-0005BA-1b
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1pfN-0000uX-Ke
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:04:57 -0400
+	id 1N1q6p-0005Ap-Tl
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1pfI-0000sy-C3
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:04:56 -0400
-Received: from [199.232.76.173] (port=55498 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1pfI-0000sv-7w
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:04:52 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:21255)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N1pfH-0002bI-PK
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:04:51 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so542413fga.12
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 16:04:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=CcGcR6WeBwc6IWhZMmN37qngBdILM61sUqZ8NOtGtYw=;
-	b=m2RMJRXW4qmd7QjDQ8sFu6npiGQ6Ie9+/GL9zaWzMG/gy7CXd4Xh1O9peE21AYOXIm
-	hHKvtq3WP+NtdhfbXFWXh3nUSR+QybXcEOVDY406Zq0SCetTveHnwuEXcdmrnAMydRTU
-	2M1U5tnXFsffIsN9so9WEqTOgg13S3Tyzvduk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=rX/Eloou3ubMYOw4KYu5eK9bRKpcHt+ACh6agRQjB3hmszRluMH3dsqDRLtJjHJC47
-	BVP0zDc1+N0UmryodiI1nnpgmcp1hxRVIsEyIsFg777K5bgASZf5Imv6QtgLhINjH+TT
-	nU0eyf0XwQBlK57nxjsolnXlvF2Uq/tfS3nns=
-Received: by 10.86.173.4 with SMTP id v4mr2156611fge.78.1256425490827;
-	Sat, 24 Oct 2009 16:04:50 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.29.245])
-	by mx.google.com with ESMTPS id d4sm7604906fga.11.2009.10.24.16.04.49
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 24 Oct 2009 16:04:49 -0700 (PDT)
-Message-ID: <4AE38810.3040707@gmail.com>
-Date: Sun, 25 Oct 2009 01:04:48 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	id 1N1q6l-00058V-NQ
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:19 -0400
+Received: from [199.232.76.173] (port=47249 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1q6l-00058S-Ja
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:15 -0400
+Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:40494)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1N1q6l-00067D-35
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:15 -0400
+Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
+	[134.100.209.3])
+	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
+	n9ONXDJh063114
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:13 +0200
+Received: from localhost (localhost [127.0.0.1])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id E849020102
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:12 +0200 (CEST)
+Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
+	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 05606-02 for <grub-devel@gnu.org>;
+	Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
+Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
+	[134.100.209.143])
+	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 830FE20101
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 620221C06E3
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
+Message-ID: <4AE38EB4.7020502@zbh.uni-hamburg.de>
+Date: Sun, 25 Oct 2009 01:33:08 +0200
+From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091021)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20091022203206.GA6773@thorin> <4AE1C046.8000404@gmail.com>
-	<20091024123656.GA28987@thorin>
-In-Reply-To: <20091024123656.GA28987@thorin>
-Content-Type: text/plain; charset=UTF-8
+To: grub-devel@gnu.org
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>	<4ACF7891.40702@zbh.uni-hamburg.de>	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>	<4ADCC668.4090006@zbh.uni-hamburg.de>	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>	<4AE2D260.3020300@zbh.uni-hamburg.de>	<ca0f59980910240317l6a68b826k2011dd494199c2c8@mail.gmail.com>	<4AE2D75D.8030306@zbh.uni-hamburg.de>
+	<ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
+In-Reply-To: <ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: bazaar mirror available
+X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,43 +60,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Oct 2009 23:04:57 -0000
+X-List-Received-Date: Sat, 24 Oct 2009 23:33:20 -0000
 
-Robert Millan wrote:
-> On Fri, Oct 23, 2009 at 04:40:06PM +0200, Vladimir 'phcoder' Serbinenko wrote:
->   
->> What's preventing of using it as a main repository? This should allow
->> easy resync
->>     
->
-> Historically, it's been very hard for us to reach consensus on which revision
-> control system to use.  When we settled on SVN, it happened because we were
-> all fed up with CVS, not because it completely satisfied everyone.  In fact,
-> it was Bean who proposed it, even if he used GIT himself at the time!
->
-> Other developers were unsatisfied with this decision, but chose not to object
-> to it just so we could get rid of CVS.
->
-> Since a very wide consensus was reached, and it was so hard to archieve it,
-> I'm very reluctant to push for Bazaar as our trunk repository unless everyone
-> agrees this is what we want.
->
-> Personally, I prefer if we did this switch, but I also think SVN does a good
-> job at managing a trunk.  I don't mind living with it for the time being.
->
-> When I feel something is important, I don't hesitate to use my authority as
-> maintainer, but in this case I don't consider it necessary.  That said, if
-> I see consensus that we should switch to Bazaar as main repository, I won't
-> be the one to stop it.
->
->   
-Even though I'm git user and only bzr newbie, now when I started to
-learn it I like it and am for its adoption as main repo
+> Hi,
+> 
+> The easier way is to use my new menu test demo, download resource file at:
+> 
+> http://grub4dos.sourceforge.net/menu.zip
+> 
+> Unzip to the boot partition, you should see many files under /menu/ directory.
+> 
+> Then you just need to add this line at the end of grub.cfg:
+> 
+> source /menu/menu_efi.cfg
+> 
+> It'd boot into graphic mode by default, you can use F8 to switch
+> between text and graphic mode.
+> 
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Hi bean,
 
+I am such an idiot!
+
+I just placed the menu folder in the wrong directory. Placed it in
+/efi/grub on the MacOS partition. Once I've placed the folder on the
+whole path from / to /efi/grub and now it's working! Looks great.
+
+I really ope you didn't work on that problem, today.
+
+> 
+> Yep, you need that, debian will enable it by default, I don't know
+> about gentoo thought.
+> 
+
+I have an idea what might be wrong in my gentoo kernel. I hope I find
+the time for a little bit of testing, tomorrow.
+
+greetings,
+
+Stefan
 
 
