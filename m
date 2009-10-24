@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1q6s-0005BA-1b
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:22 -0400
+	id 1N1qB6-00060f-Ud
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 19:37:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1q6p-0005Ap-Tl
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:19 -0400
+	id 1N1qB4-00060S-D2
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:37:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1q6l-00058V-NQ
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:19 -0400
-Received: from [199.232.76.173] (port=47249 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1q6l-00058S-Ja
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:15 -0400
-Received: from rzaixsrv2.rrz.uni-hamburg.de ([134.100.32.71]:40494)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <bienert@zbh.uni-hamburg.de>) id 1N1q6l-00067D-35
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:33:15 -0400
-Received: from wendelstein.zbh.uni-hamburg.de (wendelstein.zbh.uni-hamburg.de
-	[134.100.209.3])
-	by rzaixsrv2.rrz.uni-hamburg.de (8.13.6/8.12.9) with ESMTP id
-	n9ONXDJh063114
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:13 +0200
-Received: from localhost (localhost [127.0.0.1])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id E849020102
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:12 +0200 (CEST)
-Received: from wendelstein.zbh.uni-hamburg.de ([127.0.0.1])
-	by localhost (wendelstein [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 05606-02 for <grub-devel@gnu.org>;
-	Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
-Received: from lausanne.zbh.uni-hamburg.de (lausanne.zbh.uni-hamburg.de
-	[134.100.209.143])
-	by wendelstein.zbh.uni-hamburg.de (Postfix) with ESMTP id 830FE20101
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by lausanne.zbh.uni-hamburg.de (Postfix) with ESMTP id 620221C06E3
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 01:33:08 +0200 (CEST)
-Message-ID: <4AE38EB4.7020502@zbh.uni-hamburg.de>
-Date: Sun, 25 Oct 2009 01:33:08 +0200
-From: Stefan Bienert <bienert@zbh.uni-hamburg.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091021)
+	id 1N1qB0-000600-0h
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:37:41 -0400
+Received: from [199.232.76.173] (port=34979 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1qAz-0005zx-RZ
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:37:37 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:43016 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N1qAz-0006YJ-Er
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 19:37:37 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N1qAw-0002GC-9W; Sun, 25 Oct 2009 01:37:34 +0200
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N1qAv-0004yV-Nd; Sun, 25 Oct 2009 01:37:33 +0200
+Date: Sun, 25 Oct 2009 01:37:33 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091024233733.GB18233@thorin>
+References: <4AD9B5F0.40304@parallels.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4AB65A8C.9020809@zbh.uni-hamburg.de>	<ca0f59980910041310h4d9fbd5dveb9ccbf7881dc116@mail.gmail.com>	<a5d587fb0910091044n368e240sf32f06cc06862e1f@mail.gmail.com>	<4ACF7891.40702@zbh.uni-hamburg.de>	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>	<4ADCC668.4090006@zbh.uni-hamburg.de>	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>	<4AE2D260.3020300@zbh.uni-hamburg.de>	<ca0f59980910240317l6a68b826k2011dd494199c2c8@mail.gmail.com>	<4AE2D75D.8030306@zbh.uni-hamburg.de>
-	<ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
-In-Reply-To: <ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
-X-Enigmail-Version: 0.95.7
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: AIX 4.3.2 and earlier
-Subject: Re: Macbook, Efi, Display mode
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AD9B5F0.40304@parallels.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: phcoder@gmail.com
+Subject: Re: [patch] deadloop in grub_ext2_iterate_dir
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,44 +50,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Oct 2009 23:33:20 -0000
+X-List-Received-Date: Sat, 24 Oct 2009 23:37:43 -0000
 
-> Hi,
-> 
-> The easier way is to use my new menu test demo, download resource file at:
-> 
-> http://grub4dos.sourceforge.net/menu.zip
-> 
-> Unzip to the boot partition, you should see many files under /menu/ directory.
-> 
-> Then you just need to add this line at the end of grub.cfg:
-> 
-> source /menu/menu_efi.cfg
-> 
-> It'd boot into graphic mode by default, you can use F8 to switch
-> between text and graphic mode.
-> 
+On Sat, Oct 17, 2009 at 04:17:52PM +0400, Vasily Averin wrote:
+> fix for deadloop in grub_ext2_iterate_dir:
+> fpos is not updated if dirent.direntlen == 0
 
-Hi bean,
+Committed, thanks.
 
-I am such an idiot!
+On Sat, Oct 17, 2009 at 02:54:24PM +0200, Felix Zielcke wrote:
+> For consistency we should either always use the grub_Xe_to_cpuYZ
+> functions or never when checking for a 0 value.
 
-I just placed the menu folder in the wrong directory. Placed it in
-/efi/grub on the MacOS partition. Once I've placed the folder on the
-whole path from / to /efi/grub and now it's working! Looks great.
+I've set it to keep not using it.
 
-I really ope you didn't work on that problem, today.
+-- 
+Robert Millan
 
-> 
-> Yep, you need that, debian will enable it by default, I don't know
-> about gentoo thought.
-> 
-
-I have an idea what might be wrong in my gentoo kernel. I hope I find
-the time for a little bit of testing, tomorrow.
-
-greetings,
-
-Stefan
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
