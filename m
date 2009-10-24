@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1frv-0000NU-RZ
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 08:37:15 -0400
+	id 1N1fzz-0003F7-Ho
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 08:45:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1frq-0000LV-V8
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:37:11 -0400
+	id 1N1fzp-0003DW-Va
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:45:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1frl-0000J3-Iu
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:37:09 -0400
-Received: from [199.232.76.173] (port=33443 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1frk-0000If-I3
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:37:04 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43175 helo=aybabtu.com)
+	id 1N1fzk-0003CY-4f
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:45:24 -0400
+Received: from [199.232.76.173] (port=34656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1fzi-0003CA-A2
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:45:19 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53723 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N1frk-0006Sb-7V
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:37:04 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N1fzh-0007Ly-Lc
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 08:45:18 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N1frg-0000aq-FL
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 14:37:02 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1N1fze-0000i8-O0
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 14:45:15 +0200
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N1frc-0007fj-Fl
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 14:36:56 +0200
-Date: Sat, 24 Oct 2009 14:36:56 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1N1fzb-0007gM-3g
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 14:45:11 +0200
+Date: Sat, 24 Oct 2009 14:45:11 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091024123656.GA28987@thorin>
-References: <20091022203206.GA6773@thorin> <4AE1C046.8000404@gmail.com>
+Message-ID: <20091024124511.GB28987@thorin>
+References: <ca0f59980910220217p11cfeb6x75895dd6c0935d89@mail.gmail.com>
+	<20091022221708.GA8123@thorin>
+	<ca0f59980910230006x7ae63b7fq5e220f98dccd83ca@mail.gmail.com>
+	<20091023134528.GA7119@thorin>
+	<20091023140837.GX28534@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4AE1C046.8000404@gmail.com>
+In-Reply-To: <20091023140837.GX28534@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: bazaar mirror available
+Subject: Re: Experimental branch for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,31 +53,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Oct 2009 12:37:11 -0000
+X-List-Received-Date: Sat, 24 Oct 2009 12:45:27 -0000
 
-On Fri, Oct 23, 2009 at 04:40:06PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> What's preventing of using it as a main repository? This should allow
-> easy resync
+On Fri, Oct 23, 2009 at 03:08:37PM +0100, Colin Watson wrote:
+> On Fri, Oct 23, 2009 at 03:45:28PM +0200, Robert Millan wrote:
+> > 
+> > I think building deb from snapshots of this experimental branch is a good
+> > idea, and it can be done in any place you see fit, BUT if a proprietary
+> > solution is used, the GNU project can't endorse those (e.g. we wouldn't
+> > link to them).  I haven't followed the latest developments on which parts
+> > of Launchpad have been liberated.
+> 
+> Launchpad is entirely free software now (contrary to an earlier plan you
+> may have heard of which involved holding back a couple of components;
+> that plan was later discarded). I haven't thought much about whether it
+> would be actively better for GRUB development, but I don't think there's
+> an ideological reason preventing it nowadays.
 
-Historically, it's been very hard for us to reach consensus on which revision
-control system to use.  When we settled on SVN, it happened because we were
-all fed up with CVS, not because it completely satisfied everyone.  In fact,
-it was Bean who proposed it, even if he used GIT himself at the time!
+Thank you Colin for clarifiing this.  Then I have no objection with endorsing
+binary packages built with this service.
 
-Other developers were unsatisfied with this decision, but chose not to object
-to it just so we could get rid of CVS.
+(A different question is whether we would consider them official; but this
+depends on whether they originate from an official source tree, not on which
+facility was used to build them)
 
-Since a very wide consensus was reached, and it was so hard to archieve it,
-I'm very reluctant to push for Bazaar as our trunk repository unless everyone
-agrees this is what we want.
+> I'd be overjoyed to make use of Bazaar for GRUB development; I use it
+> for as many Ubuntu projects as possible, and these days for most of my
+> personal projects too since it generally does a good job of not getting
+> in my way. It would be easiest to do so if the Debian source package
+> were maintained in it too, as a straightforward branch of the
+> appropriate upstream revision; that way, it would be possible to simply
+> 'bzr merge' changes.
 
-Personally, I prefer if we did this switch, but I also think SVN does a good
-job at managing a trunk.  I don't mind living with it for the time being.
+Slightly off-topic, but let's ignore that just this time ;-)
 
-When I feel something is important, I don't hesitate to use my authority as
-maintainer, but in this case I don't consider it necessary.  That said, if
-I see consensus that we should switch to Bazaar as main repository, I won't
-be the one to stop it.
+Speaking as Debian maintainer, I have no objection to it.  However, Felix
+would have to agree as well.  I'm fine with staying with SVN in the Debian
+package too.
 
 -- 
 Robert Millan
