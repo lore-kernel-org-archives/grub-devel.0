@@ -1,51 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N1qa0-0000ad-3x
-	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 20:03:28 -0400
+	id 1N1r45-0004uC-IK
+	for mharc-grub-devel@gnu.org; Sat, 24 Oct 2009 20:34:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N1qZx-0000X9-T6
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:03:25 -0400
+	id 1N1r43-0004tZ-Ef
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:34:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N1qZt-0000Ni-BI
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:03:25 -0400
-Received: from [199.232.76.173] (port=47213 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N1qZt-0000Nf-8I
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:03:21 -0400
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:48491)
+	id 1N1r3z-0004pt-Ct
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:34:31 -0400
+Received: from [199.232.76.173] (port=53274 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N1r3z-0004pq-AI
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:34:27 -0400
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:51925)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N1qZs-0001Br-Nk
-	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:03:20 -0400
-Received: by bwz7 with SMTP id 7so1506921bwz.26
-	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 17:03:19 -0700 (PDT)
+	(envelope-from <richardvoigt@gmail.com>) id 1N1r3y-00058v-WC
+	for grub-devel@gnu.org; Sat, 24 Oct 2009 20:34:27 -0400
+Received: by bwz7 with SMTP id 7so1512071bwz.26
+	for <grub-devel@gnu.org>; Sat, 24 Oct 2009 17:34:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=NrY8cFko2o7UXUFe7x53VbsXhx7FdFC0jK+JeOJvR5w=;
-	b=rawVYqDJ27NjJv0bZmUfaBK2EcN9/yHpPi/DZg5Dfsr4fD4Nav5EC1FlvcaC1AUqjb
-	LU1/shz8LcPzZqwfgfuaXDXX7k4f7X7g4S9yZbr+R3iRwurWV7UPFI5eBCn5OjvL1EeO
-	sVZQb3HvKFEqtvtvSyMd0/hDaNtgjLlCNWl6k=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=plZ1rFY7SLEklg7zSrA8SCSWhHWDUvie42S6Cthv/PM=;
+	b=YYVtpgJaRM1PIMs+nKbAkOM2Q4M6BVzrw0IRPjCyzQ13QqKKACVHF9Ypu1fvhwd6Gk
+	kKQX4PowaqHli1D4jpdZed7kWsKAPZxmq7S3QDnbInv9REJC7iw2jV4Hhl6Md4Ni69ft
+	GZVP679OZRX0WAoOXMyt98XCilztDJzSC/Zdg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=vc14y/8QDf/b6UXGCmIGtJhJURxAocQm6NGZHCZppQ82nYzkI3r2UiOxYnp0cREkK+
-	Ztm3Lk0XsS4kvJGJi/yAwigxaTE9EdXYeZWaaU5VfDrtnLMgjPK6xNmEO5yZzlGZyZTR
-	wixPkRoLnPJl/Gsr+zhf3TshU8vygs+2yvIhI=
-Received: by 10.204.154.211 with SMTP id p19mr7083310bkw.3.1256428998887;
-	Sat, 24 Oct 2009 17:03:18 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.29.245])
-	by mx.google.com with ESMTPS id 13sm601442bwz.10.2009.10.24.17.03.18
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 24 Oct 2009 17:03:18 -0700 (PDT)
-Message-ID: <4AE395C5.2050904@gmail.com>
-Date: Sun, 25 Oct 2009 02:03:17 +0200
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=TcWU8mI+O/Gu1Qagme9jrskTnMQ4dCfUkc73EoTySjwG9Tzn34+jimGkscrOQq2CoR
+	AwqDu/N5QE3NdVKjMbG9FjUcajSXIzOE6RexdjUrk3CRIqrcHOabt/JttRbb5vj6jMH+
+	LDloF773dU3gdXkPa5qdcTqYlYBc2BHgc1nAA=
 MIME-Version: 1.0
+Received: by 10.239.144.79 with SMTP id n15mr1056040hba.107.1256430862336; 
+	Sat, 24 Oct 2009 17:34:22 -0700 (PDT)
+In-Reply-To: <4AE38EB4.7020502@zbh.uni-hamburg.de>
+References: <4AB65A8C.9020809@zbh.uni-hamburg.de>
+	<4ACF7891.40702@zbh.uni-hamburg.de>
+	<a5d587fb0910091354l2e249158l6a2db6f64daee215@mail.gmail.com>
+	<4ADCC668.4090006@zbh.uni-hamburg.de>
+	<ca0f59980910192031w768038ua911b141271ff559@mail.gmail.com>
+	<4AE2D260.3020300@zbh.uni-hamburg.de>
+	<ca0f59980910240317l6a68b826k2011dd494199c2c8@mail.gmail.com>
+	<4AE2D75D.8030306@zbh.uni-hamburg.de>
+	<ca0f59980910240338g792b69c8md70caf553eed458d@mail.gmail.com>
+	<4AE38EB4.7020502@zbh.uni-hamburg.de>
+Date: Sat, 24 Oct 2009 19:34:22 -0500
+Message-ID: <2e59e6970910241734h750760cwf508ff8d205889c4@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [Announce] Initial GRUB2 on Yeeloong
+Subject: Re: Macbook, Efi, Display mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,43 +62,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2009 00:03:26 -0000
+X-List-Received-Date: Sun, 25 Oct 2009 00:34:31 -0000
 
+> I have an idea what might be wrong in my gentoo kernel. I hope I find
+> the time for a little bit of testing, tomorrow.
 
-Hello, I'm here to announce that grub2 port for yeeloong has already had
-its first output. You can see it here:
-http://robertmh.files.wordpress.com/2009/10/grub-yeeloong.jpeg (Thanks
-to Robert Millan for hosting the image)
-On the image you can see standard shell waiting for input.
-What already works: booting as ELF from pmon, loading modules, graphics
-output if gfx card is already inited (is a case when booted from pmon),
-platform-independent parts
-What doesn't work: keyboard and disks
-Not checked: linux booting (works on qemu)
-It also has stubs (e.g. "rtc" is just counting number of calls) and
-hardcodes (e.g. RAM size) but is already something.
-Compiling:
-get mips branch of http://repo.or.cz/w/grub2/phcoder.git
-./autogen.sh
-./configure --target=mipsel --with-platform=yeeloong
-make
-Create a font.bin as explained here: http://grub.enbug.org/gfxterm
-./grub-mkimage  -O elf -o grub.elf -d . -f font.bin sm712 gfxterm sh normal
-Boot it as if it was linux kernel
-Enjoy starring at unresponsive prompt
+Did you compile it yourself (emerge
+gentoo-sources/vanilla-sources/hardened-sources then make menuconfig
+then make bzImage) or did you use genkernel?
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
-
-
-
-
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
-
+>
+> greetings,
+>
+> Stefan
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
