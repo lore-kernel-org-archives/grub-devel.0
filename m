@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N29yG-00064M-FM
-	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 16:45:48 -0400
+	id 1N2ACr-00055v-7C
+	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N29yD-00062y-Mt
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 16:45:45 -0400
+	id 1N2ACp-00054e-11
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N29y9-00061K-5g
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 16:45:45 -0400
-Received: from [199.232.76.173] (port=53475 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N29y8-00061D-Sg
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 16:45:40 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:52102)
+	id 1N2ACk-00050B-0N
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:50 -0400
+Received: from [199.232.76.173] (port=40537 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2ACj-000508-Tr
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:45 -0400
+Received: from mail-pz0-f181.google.com ([209.85.222.181]:50942)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N29y8-0006WL-91
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 16:45:40 -0400
-Received: from [85.180.53.67] (e180053067.adsl.alicedsl.de [85.180.53.67])
-	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
-	id 0MMHYT-1N7ujG0M3B-008b9b; Sun, 25 Oct 2009 21:45:39 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1N2ACj-0000Et-FF
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:45 -0400
+Received: by pzk11 with SMTP id 11so7042530pzk.14
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 14:00:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=pjfBIHNgwHRl2nb++LEjL/JUPWC4diXwaKctcPBwCn8=;
+	b=grld6XdyNAZMd1m025e89zqrojxnMQlQo5GjLY0k+iS/8y/gGlDDcSRWzmSTY9sO5G
+	S6qr8sfSaNYq3sE4wZZ+xgVy3pC2mFmaTyxsAprsGyJ6jhDnUAVX1x8RETeUJeVHxmXq
+	tBciPu1EoKWGbyqgn9q0lrlr18XQSDfpCeV9Q=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=EZGqwUboiPsWBi69Qgq1g1mRDH7SEU3RDtMqOpR5RTfZ9IoudGjUHn0hkGlKzsn3KC
+	pQ6aQEE4lmqP7ps6CLV9JF9XpVcDfZUMZeGHILvD5emfAF93q5JjeJ/A6cLicrajZwzA
+	tksDCPIjXB60fJbHGRe32x60OlGE8ec5F9Ud0=
+MIME-Version: 1.0
+Received: by 10.141.13.18 with SMTP id q18mr1990914rvi.111.1256504444615; Sun, 
+	25 Oct 2009 14:00:44 -0700 (PDT)
+Date: Mon, 26 Oct 2009 05:00:44 +0800
+Message-ID: <ca0f59980910251400g5b308f8akb97997fc9edd1dc5@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ad2655cb0910251327n6badfcf2ic8877bd6b3452b4f@mail.gmail.com>
-References: <ad2655cb0910251327n6badfcf2ic8877bd6b3452b4f@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sun, 25 Oct 2009 21:45:38 +0100
-Message-ID: <1256503538.3317.16.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19T3OfP1gI3KHnR9u4H263R/HJ0MOZJ6GgQvfI
-	cfkBvOX1Zg2qGKqrPLOJwgC97IJKbRFS7wHYUdB2TYBql94azJ
-	JKy+P5dXN6iIqiM6K5RvNfMeJNrNaUK
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub2 problems
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: My personal repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,38 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2009 20:45:46 -0000
+X-List-Received-Date: Sun, 25 Oct 2009 21:00:51 -0000
 
-Am Sonntag, den 25.10.2009, 20:27 +0000 schrieb James Courtier-Dutton:
-> Hi,
-> 
-> What is the dependancy of the grub boot loader and the grub.cfg file.
-> I had a perfectly working grub2 install.
-> I changed my grub.cfg file, assuming that grub would automatically use
-> the new one, but grub failed to boot showing massed of errors in the
-> grub.cfg file it saw.
-> This was fixed by re-installing grub2 using grub-install.  (ubuntu karmic)
-> 
-> Is this a grub bug, or is it by design?
-> 
+Hi,
 
-Did you choose the right device in the debconf prompt on package
-install?
-If you didn't then grub-install does not get run on package upgrades.
-So it could be that the grub2 active in /boot/grub and MBR + embed area
-didn't understand your changes.
+I have switched from git to bzr, the repository is moved from github
+to launchpad:
 
-It would help to see what those errors were.
-sh.mod could have been broken/not loaded but that should only happen if
-you did something which you shouldn't do, like using grub-mkimage
-yourself.
-Or the embed core.img was out of sync with /boot/grub but that should
-only happen if you run grub-install on the wrong device or choose the
-wrong device in the debconf prompt so the package does it wrong.
+https://launchpad.net/burg
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+Bean
 
+My repository: https://launchpad.net/burg
 
 
