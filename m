@@ -1,43 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2ACr-00055v-7C
-	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:53 -0400
+	id 1N2AWW-0004jB-Lt
+	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 17:21:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2ACp-00054e-11
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:51 -0400
+	id 1N2AWU-0004io-4W
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:21:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2ACk-00050B-0N
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:50 -0400
-Received: from [199.232.76.173] (port=40537 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2ACj-000508-Tr
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:45 -0400
-Received: from mail-pz0-f181.google.com ([209.85.222.181]:50942)
+	id 1N2AWO-0004i0-S3
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:21:09 -0400
+Received: from [199.232.76.173] (port=47829 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2AWO-0004hx-L2
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:21:04 -0400
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:48890)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N2ACj-0000Et-FF
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:00:45 -0400
-Received: by pzk11 with SMTP id 11so7042530pzk.14
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 14:00:44 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1N2AWO-0002ql-9b
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 17:21:04 -0400
+Received: by ewy28 with SMTP id 28so4573122ewy.42
+	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 14:21:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=pjfBIHNgwHRl2nb++LEjL/JUPWC4diXwaKctcPBwCn8=;
-	b=grld6XdyNAZMd1m025e89zqrojxnMQlQo5GjLY0k+iS/8y/gGlDDcSRWzmSTY9sO5G
-	S6qr8sfSaNYq3sE4wZZ+xgVy3pC2mFmaTyxsAprsGyJ6jhDnUAVX1x8RETeUJeVHxmXq
-	tBciPu1EoKWGbyqgn9q0lrlr18XQSDfpCeV9Q=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=n1pCKaW12a/ikd/MFF1YsJhlixY37vLNj+o638OUTfo=;
+	b=ACvD3fza8hxXHWP8D6XWCqZ7H3q8oOKOQui+cbrerRyPNeOtALA0nsB3riFUwZSQMy
+	To5ixPktIiMRhdpxXA00WgiikNpI/9SBEfXKHG3ThmuWwhn25rhzMxIj/l8fk1yTK9OB
+	HJYsPMo4nQTvYfHFn+AW0evmhI2ojNZejF11M=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=EZGqwUboiPsWBi69Qgq1g1mRDH7SEU3RDtMqOpR5RTfZ9IoudGjUHn0hkGlKzsn3KC
-	pQ6aQEE4lmqP7ps6CLV9JF9XpVcDfZUMZeGHILvD5emfAF93q5JjeJ/A6cLicrajZwzA
-	tksDCPIjXB60fJbHGRe32x60OlGE8ec5F9Ud0=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=BCM1ASLpd0qJxKsecI29vzT6dUTjpAzqrJ5NKRUAULzQvDzTA+6ZK0rwGuy5JdRRA8
+	v66Ffo+ai/H9dGT+WflGsFmEJHDNi2iz3QyIId+1cXXJj7snhCsBMesp98Kcg5irP7Ux
+	mzZ3Dk4tVYb462FLvYjE4LMIZRG7n42LC4dn8=
+Received: by 10.211.159.19 with SMTP id l19mr2452842ebo.43.1256505662722;
+	Sun, 25 Oct 2009 14:21:02 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
+	by mx.google.com with ESMTPS id 10sm466399eyd.0.2009.10.25.14.21.01
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 25 Oct 2009 14:21:02 -0700 (PDT)
+Message-ID: <4AE4C13A.3000202@gmail.com>
+Date: Sun, 25 Oct 2009 22:20:58 +0100
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Received: by 10.141.13.18 with SMTP id q18mr1990914rvi.111.1256504444615; Sun, 
-	25 Oct 2009 14:00:44 -0700 (PDT)
-Date: Mon, 26 Oct 2009 05:00:44 +0800
-Message-ID: <ca0f59980910251400g5b308f8akb97997fc9edd1dc5@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <ca0f59980910251400g5b308f8akb97997fc9edd1dc5@mail.gmail.com>
+In-Reply-To: <ca0f59980910251400g5b308f8akb97997fc9edd1dc5@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: My personal repository
+Subject: Re: My personal repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,18 +60,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2009 21:00:51 -0000
+X-List-Received-Date: Sun, 25 Oct 2009 21:21:10 -0000
 
-Hi,
-
-I have switched from git to bzr, the repository is moved from github
-to launchpad:
-
-https://launchpad.net/burg
+Bean wrote:
+> Hi,
+>
+> I have switched from git to bzr, the repository is moved from github
+> to launchpad:
+>
+> https://launchpad.net/burg
+>
+>   
+Hello.Would you consider using bzr.sv.gnu.org rather than launchpad for
+this? This would make collaboration easier. In fact I'm interested in
+merging your changes that are usable into experimental
 
 -- 
-Bean
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
-My repository: https://launchpad.net/burg
 
 
