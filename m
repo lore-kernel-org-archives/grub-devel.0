@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N244F-0005Au-OI
-	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 10:27:35 -0400
+	id 1N24vj-0006NK-9m
+	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 11:22:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N244C-00059L-Ht
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 10:27:32 -0400
+	id 1N24vh-0006N1-Va
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 11:22:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2447-00056I-Oa
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 10:27:31 -0400
-Received: from [199.232.76.173] (port=48973 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2447-000563-H3
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 10:27:27 -0400
-Received: from mail-vw0-f183.google.com ([209.85.212.183]:51500)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pxwpxw8@gmail.com>) id 1N2446-0003Bq-W9
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 10:27:27 -0400
-Received: by vws13 with SMTP id 13so766196vws.14
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 07:27:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=Iz++PDfZC4R9yliSkRBxm7Bj1u4AkylEKWiTCUSaWyQ=;
-	b=lOpJAkDyaShhf3XWIRU+pXfaLo3KW0nBCQNaG6Xuz1nEl1n4hcPHLnmxUQ8ZTwYlDB
-	fBZngvoXpJcbDAaj0kcKfiSQEWxa2FL3DoHOttDoXSdbkifT3/eTmeDMYp1IXRrdG/+P
-	DCPLoobe3dxy4EHSSAjZQ4qW3evKhSzjDlzWI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=wBPx2UrHeO8aO1lNU/6c4UP5fFWF2LTBvaXW/KDQC7sRcwI6BxVVOOCJl/UCtNbY+e
-	12BZmMhPoG1l8K2Da2iOdpNUKVO6MFrhVYG41fGFE8LrMKhWlIdCIO7cIpwLVLXEJ9bt
-	3dAUx4/KtX67azH4pkAD3tiQPhmVTf6cxfVSk=
+	id 1N24vd-0006L1-6X
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 11:22:49 -0400
+Received: from [199.232.76.173] (port=55844 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N24vc-0006Kw-US
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 11:22:44 -0400
+Received: from eir.is.scarlet.be ([193.74.71.27]:41878)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <rubisher@scarlet.be>) id 1N24vc-0002Us-Ch
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 11:22:44 -0400
+Received: from [213.49.126.182] (ip-213-49-126-182.dsl.scarlet.be
+	[213.49.126.182]) (authenticated bits=0)
+	by eir.is.scarlet.be (8.14.2/8.14.2) with ESMTP id n9PFMcHW018327;
+	Sun, 25 Oct 2009 16:22:39 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
+	t=1256484160; bh=xY9g4UQccpxyHMmFAORLkcE4RKJDySsOJFPFSFHrgiA=;
+	h=Message-ID:Date:From:MIME-Version:To:Subject:References:
+	In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	b=0hB7AYFTlzTljqn3C4DLwTFG3hjv6KnzjcxR2g1NdKeIt+3oJ7r+tKyOgJhUsicw/
+	I0owOKdQXPBbaGQTOl3/svTYtlanTVJFrX+RmVNT3snryINo2tb6yJodq0iYGAszDv
+	nUHmcG6bEnZAAml59opqYMFD+bk4iz1sqtIYxWr0=
+Message-ID: <4AE46D3E.8050700@scarlet.be>
+Date: Sun, 25 Oct 2009 15:22:38 +0000
+From: rubisher <rubisher@scarlet.be>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Received: by 10.220.124.88 with SMTP id t24mr7924406vcr.67.1256480845559; Sun, 
-	25 Oct 2009 07:27:25 -0700 (PDT)
-In-Reply-To: <48f46e890910240104o47421525o2cb7013a12696dc3@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<a5d587fb0910201220o677e522bxa277afa6c034998a@mail.gmail.com>
-	<ca0f59980910202045l44646f23h511567c3b5d32878@mail.gmail.com>
-	<a5d587fb0910211347p609f5aecj5f518d3c522557dd@mail.gmail.com>
-	<ca0f59980910212134y2c4dd2b8pc2527d898ead34a9@mail.gmail.com>
-	<a5d587fb0910220041u54517d8cm3af9eeb93b491e01@mail.gmail.com>
-	<ca0f59980910220115gfdcdd43sc44a7515f477a390@mail.gmail.com>
-	<48f46e890910222259t1c8508b3h413d69020a373f32@mail.gmail.com>
-	<ca0f59980910230031j6bdeb36em1f5422cca6f0d2d5@mail.gmail.com>
-	<48f46e890910240104o47421525o2cb7013a12696dc3@mail.gmail.com>
-Date: Mon, 26 Oct 2009 01:27:25 +1100
-Message-ID: <48f46e890910250727g6bb5b762oeb8ca94f684b1cca@mail.gmail.com>
-From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001636ed6a1077763a0476c33e97
+References: <KRWS8O$9B9756AFC9719FB815AF808F58014F73@scarlet.be>	<ca0f59980910220231udbf5cb5jf2a8043304e0130e@mail.gmail.com>	<4AE21358.60906@scarlet.be>
+	<ca0f59980910232313h7e7e4d6eu223ad29d5f37d481@mail.gmail.com>
+In-Reply-To: <ca0f59980910232313h7e7e4d6eu223ad29d5f37d481@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DCC-scarlet.be-Metrics: eir 20001; Body=2 Fuz1=2 Fuz2=2
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Subject: Re: powerpc/sparc problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,44 +52,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2009 14:27:33 -0000
+X-List-Received-Date: Sun, 25 Oct 2009 15:22:50 -0000
 
---001636ed6a1077763a0476c33e97
-Content-Type: text/plain; charset=ISO-8859-1
+Bean wrote:
+> On Sat, Oct 24, 2009 at 4:34 AM, rubisher <rubisher@scarlet.be> wrote:
+[snip]
+>>
+>> As it seems that you have some experience with powerpc, may be can you
+>> advise me with some your tips (how did you build your image, a sample of one
+>> your menuentry?): I also tried to follow recipe of
+>> <http://grub.enbug.org/TestingOnPowerPC> i.e.
+>> # cd /usr/lib/grub/powerpc-ieee1275 (where *.mod stand)
+>> # /usr/bin/grub-mkelfimage -n --directory=/usr/lib/grub/powerpc-ieee1275
+>> --output=/boot/grub/grubof.modules *.mod
+>> (-n for pseries) but this image sadely make panicing ofs:
+>> DEFAULT CATCH!, exception-handler=fff00300
+>> at   %SRR0: 0000000000c3c25c   %SRR1: 800000000000b002
+>> Call History
+>> ------------
+>> @  - c3c1f0
+>> close-package  - c58060
+>> (poplocals)  - c3a758
+>> (init-program)  - c7e298
+>> boot  - c7ec7c
+>> evaluate  - c4a638
+>> invalid pointer - d83655
+>> invalid pointer - f
+>> invalid pointer - f
+>> catch  - c38fe8
+>> bt-task-boot-on-this  - d140d8
+>> (poplocals)  - c3a758
+>> catch  - c38fe8
+>> execute-device-method  - c58bcc
+>> (poplocals)  - c3a758
+>> (select-boot-seq)  - c59ba4
+>>
+>> Client's Fix Pt Regs:
+>> Client's Fix Pt Regs:
+>>  00 00100000000001f4 ffffffffffffffff 00000000deadbeef fffffffffffffffc
+>>  04 0000000000000000 0000000000000000 0000000000000000 0000000000000001
+>>  08 0000000000001000 0000030002001000 0000000000000003 0000000000007000
+>>  0c 0000000022800000 0000000000c17100 0000000000c18000 000000000009c4b0
+>>  10 0000000000db8c20 0000000000db8939 0000000000c57d80 0000000000c58060
+>>  14 0000000000000000 ffffffffffffffff 0000000000000000 0000000000000000
+>>  18 0000000000c13000 0000000000c38000 0000000000c14d40 0000000000c16ec0
+>>  1c 0000000000c20000 0000000000c3fdf0 0000000000c11ea0 0000000000c10fa8
+>> Special Regs:
+>>    %IV: 00000300     %CR: 84800000    %XER: 20000008  %DSISR: 08000000
+>>  %SRR0: 0000000000c3c25c   %SRR1: 800000000000b002
+>>    %LR: 0000000000c3c1f0    %CTR: 0000000000000000
+>>   %DAR: ffffffffffffffff
+>> Virtual PID = 0
+>>  ofdbg
+>>
+>> At this point I am worry that the change of optimization compile option (-Os
+>> -> -O0) break something or am I facing to some issue related to my ofs or
+>> something else in config file (e.g. I just figure out that I didn't change
+>> my grub.cfg with the usage of lasetest describe image grubof.modules: I
+>> didn't remove the 'insmod ext2', thought?)
+> 
+> Hi,
+> 
+> Don't include all modules, the boot image seems to be broken when it
+> exceed certain size. The following list should be enough:
+> 
+> minicmd fat part_msdos normal sh ls linux
+> 
+> in the grub shell, use ls command to list detected devices.
+> 
+Thanks;
 
-On Sat, Oct 24, 2009 at 7:04 PM, Peter Cros <pxwpxw8@gmail.com> wrote:
+at least i didn't encountered anymore ofs panic but in grub rescue sheel 'ls' just return an empty line;
+I can just grab 'lsmod' info:
+sh:grub> lsmod
+Name    Ref Count       Dependencies
+linux   1               boot,elf
+elf     2               gzio
+gzio    3
+ls      1               normal,extcmd
+extcmd  2
+sh      1               normal
+normal  4               boot
+boot    6
+part_msdos      1
+fat     1
+minicmd 1
 
-> I can use grub-mkrescue to create an El Torito image and burn CD which
-> boots and can run menu. Is that what you mean, or is there a way to boot
-> direct from iso?
->
-> Thanks
->
-> Nevermind, multiboot /grub.img works, with some bugs in gfx for bios boot
-on apple. (font missing no text on gfx, textmode is ok).
+but if I try to add another module (e.g. scsi or what else) it always respond:
+"error: invalid arch independent ELF magic"
 
-
-
--- 
-Cros (pxw)
-
---001636ed6a1077763a0476c33e97
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<br><br><div class=3D"gmail_quote">On Sat, Oct 24, 2009 at 7:04 PM, Peter C=
-ros <span dir=3D"ltr">&lt;<a href=3D"mailto:pxwpxw8@gmail.com">pxwpxw8@gmai=
-l.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"b=
-order-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; paddin=
-g-left: 1ex;">
-I can use grub-mkrescue to create an El Torito image and burn CD which boot=
-s and can run menu. Is that what you mean, or is there a way to boot=A0 dir=
-ect from iso?<br><br>Thanks <br><div><div></div><br></div></blockquote><div=
->
-Nevermind, multiboot /grub.img works, with some bugs in gfx for bios boot o=
-n apple. (font missing no text on gfx, textmode is ok).<br>=A0</div></div><=
-br clear=3D"all"><br>-- <br>Cros (pxw)<br><br><br>
-
---001636ed6a1077763a0476c33e97--
 
 
