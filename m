@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2PlB-0001bd-E2
-	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:21 -0400
+	id 1N2QQS-00052W-QZ
+	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 10:20:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2Pl7-0001a8-Lc
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:17 -0400
+	id 1N2QQQ-00051v-HN
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:19:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2Pl3-0001YH-CP
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:17 -0400
-Received: from [199.232.76.173] (port=43175 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2Pl3-0001YC-70
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:13 -0400
-Received: from mail2-relais-roc.national.inria.fr ([192.134.164.83]:48030)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
-	id 1N2Pl2-0005EO-My
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:13 -0400
-X-IronPort-AV: E=Sophos;i="4.44,626,1249250400"; d="scan'208";a="35621916"
-Received: from unknown (HELO const.ipv6) ([193.50.110.76])
-	by mail2-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	26 Oct 2009 14:37:10 +0100
-Received: from samy by const.ipv6 with local (Exim 4.69)
-	(envelope-from <samuel.thibault@labri.fr>) id 1N2Pl0-0000x4-0h
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 14:37:10 +0100
-Date: Mon, 26 Oct 2009 14:37:09 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+	id 1N2QQL-00050Z-C2
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:19:57 -0400
+Received: from [199.232.76.173] (port=46982 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2QQL-00050T-25
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:19:53 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:65191)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1N2QQK-0002iV-H6
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:19:52 -0400
+Received: from [85.180.33.155] (e180033155.adsl.alicedsl.de [85.180.33.155])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MXCef-1Mf4h22d3l-00VuPd; Mon, 26 Oct 2009 15:19:45 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091026133709.GI4643@const.bordeaux.inria.fr>
-References: <20091021181301.GA4419@const.famille.thibault.fr>
-	<20091026014001.GA4518@const.famille.thibault.fr>
-	<20091026014848.GA32685@thorin>
-	<20091026020116.GC4518@const.famille.thibault.fr>
-	<20091026123613.GA4893@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20091026123613.GA4893@thorin>
-User-Agent: Mutt/1.5.12-2006-07-14
+In-Reply-To: <20091026092407.GA7111@thorin>
+References: <20091026092407.GA7111@thorin>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 26 Oct 2009 15:19:44 +0100
+Message-ID: <1256566784.3276.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19H75rlI73I27AiHoIFmn5uecSUiG2Xu3J+hLM
+	Ck928KyTHxFyYo2YmvuYQfmio87RdFdghFaf/pYIZWr6GLFIkp
+	fhIS766EhGj4vDmH7NSbw==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH,HURD] Fix GNU/Hurd menu entry generation
+Subject: Re: Binary packages for experimental branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,20 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Oct 2009 13:37:17 -0000
+X-List-Received-Date: Mon, 26 Oct 2009 14:19:59 -0000
 
-Robert Millan, le Mon 26 Oct 2009 13:36:13 +0100, a écrit :
-> On Mon, Oct 26, 2009 at 03:01:16AM +0100, Samuel Thibault wrote:
-> > > Did you observe wrong entry generation in grub-mkconfig?
-> > 
-> > I didn't try that part of my patch as there are other things that
-> > prevent grub2 from working from inside GNU/Hurd itself.
+Am Montag, den 26.10.2009, 10:24 +0100 schrieb Robert Millan:
+> Binary packages for experimental branch are now available in
+> Debian experimental:
 > 
-> Which are these?
+>   http://packages.debian.org/experimental/grub-pc
+> 
+> They will be regularly resynced (it's semi-automatic).  Note that these aren't
+> official builds of GNU GRUB (as they include some grub-extras components and
+> a few minor changes) but they're pretty close.
+> 
+> It would be nice if someone could setup something analogous for Ubuntu
+> (for example a PPA or so).
+> 
 
-Various things that we never took the time to implement, like
-discovering disks & such.
+I do know:
 
-Samuel
+  https://launchpad.net/~fzielcke/+archive/grub-ppa
+
+For the start just a new snapshot of experimental with just the Debian
+packing and not the Ubuntu patches.
+
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
