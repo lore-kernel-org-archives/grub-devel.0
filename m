@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2OoB-0006zg-PS
-	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:23 -0400
+	id 1N2PlB-0001bd-E2
+	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2Oo9-0006ww-OG
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:21 -0400
+	id 1N2Pl7-0001a8-Lc
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2Oo4-0006uC-Gv
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:20 -0400
-Received: from [199.232.76.173] (port=35108 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2Oo4-0006u9-B5
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:16 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53497 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N2Oo3-0005B2-TP
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:16 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N2Oo1-0000y1-Qa
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 13:36:14 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N2Oo1-0001HB-8X
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 13:36:13 +0100
-Date: Mon, 26 Oct 2009 13:36:13 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1N2Pl3-0001YH-CP
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:17 -0400
+Received: from [199.232.76.173] (port=43175 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2Pl3-0001YC-70
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:13 -0400
+Received: from mail2-relais-roc.national.inria.fr ([192.134.164.83]:48030)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
+	id 1N2Pl2-0005EO-My
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 09:37:13 -0400
+X-IronPort-AV: E=Sophos;i="4.44,626,1249250400"; d="scan'208";a="35621916"
+Received: from unknown (HELO const.ipv6) ([193.50.110.76])
+	by mail2-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
+	26 Oct 2009 14:37:10 +0100
+Received: from samy by const.ipv6 with local (Exim 4.69)
+	(envelope-from <samuel.thibault@labri.fr>) id 1N2Pl0-0000x4-0h
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 14:37:10 +0100
+Date: Mon, 26 Oct 2009 14:37:09 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091026123613.GA4893@thorin>
+Message-ID: <20091026133709.GI4643@const.bordeaux.inria.fr>
 References: <20091021181301.GA4419@const.famille.thibault.fr>
 	<20091026014001.GA4518@const.famille.thibault.fr>
 	<20091026014848.GA32685@thorin>
 	<20091026020116.GC4518@const.famille.thibault.fr>
+	<20091026123613.GA4893@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20091026020116.GC4518@const.famille.thibault.fr>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20091026123613.GA4893@thorin>
+User-Agent: Mutt/1.5.12-2006-07-14
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH,HURD] Fix GNU/Hurd menu entry generation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,23 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Oct 2009 12:36:22 -0000
+X-List-Received-Date: Mon, 26 Oct 2009 13:37:17 -0000
 
-On Mon, Oct 26, 2009 at 03:01:16AM +0100, Samuel Thibault wrote:
-> > Did you observe wrong entry generation in grub-mkconfig?
+Robert Millan, le Mon 26 Oct 2009 13:36:13 +0100, a écrit :
+> On Mon, Oct 26, 2009 at 03:01:16AM +0100, Samuel Thibault wrote:
+> > > Did you observe wrong entry generation in grub-mkconfig?
+> > 
+> > I didn't try that part of my patch as there are other things that
+> > prevent grub2 from working from inside GNU/Hurd itself.
 > 
-> I didn't try that part of my patch as there are other things that
-> prevent grub2 from working from inside GNU/Hurd itself.
+> Which are these?
 
-Which are these?  It's unfortunate that nobody reported this before
-1.97 was released.  Perhaps I should test GRUB on GNU/Hurd before doing
-a release.
+Various things that we never took the time to implement, like
+discovering disks & such.
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Samuel
 
 
