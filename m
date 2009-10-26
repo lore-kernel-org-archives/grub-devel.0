@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2CVh-00079u-MY
-	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 19:28:29 -0400
+	id 1N2DWs-00035S-3Q
+	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2009 20:33:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2CVg-000787-36
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 19:28:28 -0400
+	id 1N2DWq-00034O-HV
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 20:33:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2CVb-00076P-Cf
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 19:28:27 -0400
-Received: from [199.232.76.173] (port=57946 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2CVb-00076B-9e
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 19:28:23 -0400
-Received: from mail-pz0-f181.google.com ([209.85.222.181]:48467)
+	id 1N2DWm-00033g-2y
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 20:33:44 -0400
+Received: from [199.232.76.173] (port=54873 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2DWl-00033d-U7
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 20:33:39 -0400
+Received: from moutng.kundenserver.de ([212.227.17.10]:54844)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nando4eva@gmail.com>) id 1N2CVa-0002qA-RY
-	for grub-devel@gnu.org; Sun, 25 Oct 2009 19:28:23 -0400
-Received: by pzk11 with SMTP id 11so7074200pzk.14
-	for <grub-devel@gnu.org>; Sun, 25 Oct 2009 16:28:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=xEGoM2/hyqvTE6m+UqL4JGLb0DX1YTZxW37cXrHpFIM=;
-	b=j0ixT5D7ojTH8WUjRvLtj8Bz3efxxPg8yPmlkwJmWYAx4XloYF4jIyuOXoHtdRQkwr
-	Qmj4dLXEa4B0n8uXOXVj0pjnU9OTsGbmHh0l5vuPBJF+2ny81d3n5ARlmbg6oX5dUVd2
-	RY2B68vXLo9f3A2logRITrNGvOFB+wbWGaZIw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=M86VSiba9WH1ZcCPpIyGCMbIMHVXS7vdHx3qXfU1sRlIhGueonvavvGk+ZfJMy/h1m
-	04jfqsf5xHZIJ9iWcAlkF3rgEGAcXYKtq8JDa8uoJI/W365SvAv9ziJUKA8yGD/f4rdk
-	ja0V/YN2xuwpnKtSLgaM7oLvmUzWst1ykj4Gg=
-MIME-Version: 1.0
-Received: by 10.142.122.24 with SMTP id u24mr1034444wfc.74.1256513301725; Sun, 
-	25 Oct 2009 16:28:21 -0700 (PDT)
-Date: Mon, 26 Oct 2009 10:28:21 +1100
-Message-ID: <4116f8730910251628g426fe7aflcc76620608074333@mail.gmail.com>
-From: Nando <nando4eva@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1N2DWl-0004Hi-ED
+	for grub-devel@gnu.org; Sun, 25 Oct 2009 20:33:39 -0400
+Received: from [85.180.53.67] (e180053067.adsl.alicedsl.de [85.180.53.67])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0LkRpr-1MVtiU1dWt-00cIrI; Mon, 26 Oct 2009 01:33:37 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001636e0b9c90140f60476cacd37
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ntldr support
+In-Reply-To: <1256494879.3317.0.camel@fz.local>
+References: <1248955606.6598.51.camel@fz.local> <4A719AA4.3000905@gmail.com>
+	<1248968735.27471.40.camel@mj> <20090731161958.GJ14675@thorin>
+	<1249910726.3579.12.camel@fz.local>  <20090810152818.GD11134@thorin>
+	<1256494879.3317.0.camel@fz.local>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 26 Oct 2009 01:33:36 +0100
+Message-ID: <1256517216.3317.21.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1/isLI7dRRtdb3VTilYFNx22/AdlW5g66iiucj
+	qBY3CTkp9HNVMgomy6RhNwTLjrfT1/W5TysDsI+9fylV94Q8pt
+	vjZ14sTu2lZDYYJfNpUy0PU80DPXAAJ
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Should the website still say that GRUB 2 is currently under
+ development?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,75 +49,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2009 23:28:28 -0000
+X-List-Received-Date: Mon, 26 Oct 2009 00:33:44 -0000
 
---001636e0b9c90140f60476cacd37
-Content-Type: text/plain; charset=ISO-8859-1
-
-> Agree.
-
->
-> A 'ntldr' or 'chainloader --ntldr' command is not mandatory. But it is
-'nice to have' because it allows to boot even if the boot
-> code (6 sectors) in the area > behind the PBR is not present for whatever
-reason. See my previsions mail with the test case.
->
-
-> --
-> Regards,
-> Christian Franke
-
-I've just checked the 0.97 release and find the ntldr patch is not
-included. What version of grub2 was the original ntldr.diff patch
-against??
-
-I would definitely would like to see this implemented. Plenty of ppl
-out there with "bootmgr is missing" error messages requiring
-Win7/Vista
-bootup into recovery console to correct..This solution would rectify
-that. Also means could bootup into XP or Win7/Vista with
-separate entries in grub.conf, rather than navigating the Vista
-bootloader to do it. Eg:
-
-menuentry "XP on /dev/sda1" {		
-root (hd0,1)
-ntldr /ntldr }
-
-menuentry "Win7 on /dev/sda2" {		
-root (hd0,2)
-ntldr /bootmgr }
-
-Nando
-
---001636e0b9c90140f60476cacd37
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<pre style=3D"margin: 0em;"><font size=3D"2">&gt; Agree.</font></pre><font =
-size=3D"2">&gt; <br><tt>&gt; A &#39;ntldr&#39; or &#39;chainloader --ntldr&=
-#39; command is not mandatory. But it is=20
-&#39;nice to have&#39; because it allows to boot even if the boot<br>&gt; c=
-ode (6=20
-sectors) in the area &gt; behind the PBR is not present for whatever reason=
-.=20
-See my previsions mail with the test case.</tt><br>&gt; <br></font>
+Am Sonntag, den 25.10.2009, 19:21 +0100 schrieb Felix Zielcke:
+> Am Montag, den 10.08.2009, 17:28 +0200 schrieb Robert Millan:
+> > On Mon, Aug 10, 2009 at 03:25:26PM +0200, Felix Zielcke wrote:
+> > > Am Freitag, den 31.07.2009, 18:19 +0200 schrieb Robert Millan:
+> > > > On Thu, Jul 30, 2009 at 11:45:35AM -0400, Pavel Roskin wrote:
+> > > > > On Thu, 2009-07-30 at 15:05 +0200, adrian15 wrote:
+> > > > > > Felix Zielcke escribi=C3=B3:
+> > > > > > > I think the currently under development part can be now remov=
+ed.
+> > > > > > > Or would it be better to wait for the 1.97 release? (which ho=
+pefully
+> > > > > > > comes before December)
+> > > > > > That would be nice because Debian freezes at December.
+> > > > >=20
+> > > > > I don't see anything wrong with being "under development".  I hop=
+e that
+> > > > > GRUB 2 will be under development even after the 1.97.  I don't se=
+e how
+> > > > > Debian can have any problem with that.
+> > > >=20
+> > > > It depends.  If we say GRUB 2 is "under development" but we don't s=
+ay anything
+> > > > about GRUB Legacy, people might think GRUB 2 is not ready.
 
 
-<pre style=3D"margin: 0em;"><font size=3D"2">&gt; --<br>&gt; Regards,<br>&g=
-t; Christian Franke<br><br></font>I&#39;ve just checked the 0.97 release an=
-d find the ntldr patch is not included. What version of grub2 was the origi=
-nal ntldr.diff patch against??<br>
-<br>I would <font size=3D"2">definitely would like to see this implemented.=
-</font> Plenty of ppl out there with &quot;bootmgr is missing&quot; error m=
-essages requiring Win7/Vista<br>bootup into recovery console to correct..Th=
-is solution would rectify that. Also means could bootup into XP or Win7/Vis=
-ta with <br>
-separate entries in grub.conf, rather than navigating the Vista bootloader =
-to do it. Eg:<br><br>menuentry &quot;XP on /dev/sda1&quot; {		<br>root (hd0=
-,1)<br>ntldr /ntldr }<br><br>menuentry &quot;Win7 on /dev/sda2&quot; {		<br=
->
-root (hd0,2)<br>ntldr /bootmgr }<br><br>Nando<br></pre>
+Oh I even forgot that there was in the meanwhile even someone in #grub
+who was a bit scared of GRUB 2 because of this sentence.
+But luckly not that scared to not ask how stable it is now.
 
---001636e0b9c90140f60476cacd37--
+
+
+--=20
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
