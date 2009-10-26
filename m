@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2LoI-0006eL-Ha
-	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 05:24:18 -0400
+	id 1N2OoB-0006zg-PS
+	for mharc-grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2LoG-0006dw-0y
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 05:24:16 -0400
+	id 1N2Oo9-0006ww-OG
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2LoB-0006dB-93
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 05:24:15 -0400
-Received: from [199.232.76.173] (port=57403 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2LoA-0006d7-Uj
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 05:24:10 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:56855 helo=aybabtu.com)
+	id 1N2Oo4-0006uC-Gv
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:20 -0400
+Received: from [199.232.76.173] (port=35108 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2Oo4-0006u9-B5
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:16 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53497 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N2LoA-0003OF-KW
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 05:24:10 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N2Oo3-0005B2-TP
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 08:36:16 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N2Lo7-0000VJ-Oq
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:24:07 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N2Oo1-0000y1-Qa
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 13:36:14 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N2Lo7-0001r5-6I
-	for grub-devel@gnu.org; Mon, 26 Oct 2009 10:24:07 +0100
-Date: Mon, 26 Oct 2009 10:24:07 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N2Oo1-0001HB-8X
+	for grub-devel@gnu.org; Mon, 26 Oct 2009 13:36:13 +0100
+Date: Mon, 26 Oct 2009 13:36:13 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091026092407.GA7111@thorin>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091026123613.GA4893@thorin>
+References: <20091021181301.GA4419@const.famille.thibault.fr>
+	<20091026014001.GA4518@const.famille.thibault.fr>
+	<20091026014848.GA32685@thorin>
+	<20091026020116.GC4518@const.famille.thibault.fr>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20091026020116.GC4518@const.famille.thibault.fr>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Binary packages for experimental branch
+Subject: Re: [PATCH,HURD] Fix GNU/Hurd menu entry generation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,20 +52,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Oct 2009 09:24:16 -0000
+X-List-Received-Date: Mon, 26 Oct 2009 12:36:22 -0000
 
+On Mon, Oct 26, 2009 at 03:01:16AM +0100, Samuel Thibault wrote:
+> > Did you observe wrong entry generation in grub-mkconfig?
+> 
+> I didn't try that part of my patch as there are other things that
+> prevent grub2 from working from inside GNU/Hurd itself.
 
-Binary packages for experimental branch are now available in
-Debian experimental:
-
-  http://packages.debian.org/experimental/grub-pc
-
-They will be regularly resynced (it's semi-automatic).  Note that these aren't
-official builds of GNU GRUB (as they include some grub-extras components and
-a few minor changes) but they're pretty close.
-
-It would be nice if someone could setup something analogous for Ubuntu
-(for example a PPA or so).
+Which are these?  It's unfortunate that nobody reported this before
+1.97 was released.  Perhaps I should test GRUB on GNU/Hurd before doing
+a release.
 
 -- 
 Robert Millan
