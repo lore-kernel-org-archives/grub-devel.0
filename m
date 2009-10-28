@@ -1,54 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3AdC-0003sd-Un
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:14 -0400
+	id 1N3Ahu-0001bO-1f
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3Ad9-0003pG-Sy
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:11 -0400
+	id 1N3Ahr-0001XL-63
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3Ad4-0003g9-AP
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:11 -0400
-Received: from [199.232.76.173] (port=45716 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3Ad4-0003fs-1R
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:06 -0400
-Received: from mail-yx0-f191.google.com ([209.85.210.191]:59218)
+	id 1N3Ahm-0001QZ-9U
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:02 -0400
+Received: from [199.232.76.173] (port=51605 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3Ahm-0001QI-3m
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:58 -0400
+Received: from mta3.srv.hcvlny.cv.net ([167.206.4.198]:58648)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1N3Ad3-00063G-OZ
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:05 -0400
-Received: by yxe29 with SMTP id 29so758742yxe.14
-	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 08:40:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=FjK/hmCgpXy9lgebu0W59CIdcPkRUtNjD91Lg8d4cPw=;
-	b=wRRRSMyx8mqSDiq+UtR1NhBY/O9LRTUR7TU+8am5Qg0PMh7WpHyzP3W1/Du5DesiHT
-	ekg3iprinqFy0cXQzYw6yB8/aDxUcaiONDhdH7dkNOjfIJy/7V2d7nC3o5GRG4htuWL1
-	3Gt9tRU6/YhkKPaP12Y+YAg5wh25BLMjH9toA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Xfagdomi5Wnn41uZowY2Xja84LFyVU1jjHygJGTa/HKnAMwsDawxMJGC+GLeTCBllA
-	GGvPxmLfctE5bXJxM6NsYgoJ6NdRRjK3vSNA4yev6fcTVEVSkpd699GzOKUfLr95mHAv
-	bq/7y0DN97F1YxN90q80lhHSZEvprqcwRmmaQ=
-Received: by 10.101.139.35 with SMTP id r35mr318133ann.68.1256744404223;
-	Wed, 28 Oct 2009 08:40:04 -0700 (PDT)
-Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 7sm475346yxd.26.2009.10.28.08.40.02
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 28 Oct 2009 08:40:02 -0700 (PDT)
-Message-ID: <4AE865D1.7040305@gmail.com>
-Date: Wed, 28 Oct 2009 10:40:01 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4AE7A573.4030002@gmail.com> <20091028092136.GT28534@riva.ucam.org>
-In-Reply-To: <20091028092136.GT28534@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub-1.97
+	(envelope-from <cjns1989@gmail.com>) id 1N3Ahl-0006rM-GQ
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:57 -0400
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta3.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KS800HTMEEU9QW0@mta3.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:55 -0400 (EDT)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1N3Ahi-000252-Eg	for grub-devel@gnu.org;
+	Wed, 28 Oct 2009 11:44:54 -0400
+Date: Wed, 28 Oct 2009 11:44:54 -0400
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <1256723729.3273.1.camel@fz.local>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091028154454.GE24128@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+References: <20091028032308.GC24128@turki.gavron.org>
+	<1256723729.3273.1.camel@fz.local>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: os-prober incorrectly generates stanza - wrong root= device.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,26 +51,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 15:40:12 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 15:45:04 -0000
 
-Colin Watson wrote:
-> On Tue, Oct 27, 2009 at 08:59:15PM -0500, Bruce Dubbs wrote:
->> I do have a question.  After building a package, we like to test it for 
->> those packages that have tests built in.  When I tried `make test`, I got 
->> an error about missing m2c.  I then went to the Debian repository and 
->> built m2c.  Now I get the error:
-> 
-> I don't see the string "m2c" anywhere in GRUB. This is part of the
-> default 'make' rule for building Modula-2 programs, which is irrelevant
-> here; it's an accident of how files happen to be named that it's used at
-> all.
-> 
-> GRUB does not have a regression test suite.
+On Wed, Oct 28, 2009 at 05:55:29AM EDT, Felix Zielcke wrote:
+> Am Dienstag, den 27.10.2009, 23:23 -0400 schrieb Chris Jones:
 
-Thanks for the confirmation.  I had checked to see where m2c was used and 
-couldn't find it either.
+[..]
 
-   -- Bruce
+> > Not sure this qualifies as a bug, or just incorrect setup my end.
+> > 
+
+> os-prober is a seperate package. It has nothing to do with us, except
+> that we call it to generate menuentries, if it's avaible.  It takes
+> the root= value for the Linux kernel out of lilo.conf, menu.lst or
+> grub.cfg depending what you have on that partition installed.  So you
+> have to change the bootloader configuration of your Debian etch.
+
+Ouch..!
+
+These legacy systems were restored from backups when moving to a larger
+hard drive and the grub-legacy configuration files are therefore
+obsolete.
+
+Rather than changing these retired configuration files, I will remove
+os-prober and add my other systems manually to 40_custom.
+
+Thanks much for prompt response.
+
+CJ
+
 
 
 
