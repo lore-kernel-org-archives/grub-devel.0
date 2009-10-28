@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2z80-0002la-LM
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:16 -0400
+	id 1N353X-0006hx-VW
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2z7y-0002l3-Vi
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:15 -0400
+	id 1N353W-0006hA-4t
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2z7u-0002jw-1f
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:14 -0400
-Received: from [199.232.76.173] (port=35148 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2z7t-0002jf-M9
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400
-Received: from mta1.srv.hcvlny.cv.net ([167.206.4.196]:47742)
+	id 1N353R-0006d2-22
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:01 -0400
+Received: from [199.232.76.173] (port=60815 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N34ip-0001m0-D9
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:21:39 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:46471)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjns1989@gmail.com>) id 1N2z7t-0006q6-Cp
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400
-Received: from turki.gavron.org
-	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
-	mta1.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
-	with ESMTP id <0KS700MK1G2K7AH0@mta1.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400 (EDT)
-Received: from gavron by turki.gavron.org with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1N2z7s-0007vG-P8	for grub-devel@gnu.org;
-	Tue, 27 Oct 2009 23:23:08 -0400
-Date: Tue, 27 Oct 2009 23:23:08 -0400
-From: Chris Jones <cjns1989@gmail.com>
-To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20091028032308.GC24128@turki.gavron.org>
-MIME-version: 1.0
-Content-type: text/plain; charset=us-ascii
-Content-transfer-encoding: 7BIT
-Content-disposition: inline
+	(envelope-from <cjwatson@ubuntu.com>) id 1N34ip-0007Sh-3R
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:21:39 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1N34in-0002Iv-S1
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 09:21:37 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1N34in-0000fz-00; Wed, 28 Oct 2009 09:21:37 +0000
+Date: Wed, 28 Oct 2009 09:21:36 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091028092136.GT28534@riva.ucam.org>
+References: <4AE7A573.4030002@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AE7A573.4030002@gmail.com>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: os-prober incorrectly generates stanza - wrong root= device.
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-1.97
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,37 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 03:23:15 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 09:43:02 -0000
 
-While detecting other kernels, update-grub generates the following:
+On Tue, Oct 27, 2009 at 08:59:15PM -0500, Bruce Dubbs wrote:
+> I do have a question.  After building a package, we like to test it for 
+> those packages that have tests built in.  When I tried `make test`, I got 
+> an error about missing m2c.  I then went to the Debian repository and 
+> built m2c.  Now I get the error:
 
-menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (on /dev/sda12)" {                    
-        insmod ext2                                                                              
-        set root=(hd0,12)                                                                        
-        search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
-        linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro                             
-        initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
-}                                                                                                
-menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (single-user mode) (on /dev/sda12)" { 
-        insmod ext2                                                                              
-        set root=(hd0,12)                                                                        
-        search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
-        linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro single                      
-        initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
-}                                                                                                
+I don't see the string "m2c" anywhere in GRUB. This is part of the
+default 'make' rule for building Modula-2 programs, which is irrelevant
+here; it's an accident of how files happen to be named that it's used at
+all.
 
-/dev/sda12 is the correct partition, which is correctly reported in the
-menuentry and set root= statements, but not on the linux statement.
+GRUB does not have a regression test suite.
 
-The result, when trying to boot these entries, is that another system
-which has its /root & /root/boot on /dev/sda5 is booted instead.
-
-This happens with grub 1.97 as shipped by ubuntu 9.10.
-
-Not sure this qualifies as a bug, or just incorrect setup my end.
-
-Thanks,
-
-CJ
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
