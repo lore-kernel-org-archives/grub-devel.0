@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N353X-0006hx-VW
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:04 -0400
+	id 1N35Fm-0006xL-PN
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 05:55:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N353W-0006hA-4t
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:02 -0400
+	id 1N35Fk-0006wk-2r
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:55:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N353R-0006d2-22
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:43:01 -0400
-Received: from [199.232.76.173] (port=60815 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N34ip-0001m0-D9
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:21:39 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:46471)
+	id 1N35Fe-0006wG-F7
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:55:38 -0400
+Received: from [199.232.76.173] (port=46886 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N35Fe-0006wD-B2
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:55:34 -0400
+Received: from moutng.kundenserver.de ([212.227.17.10]:64899)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1N34ip-0007Sh-3R
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:21:39 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1N34in-0002Iv-S1
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 09:21:37 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1N34in-0000fz-00; Wed, 28 Oct 2009 09:21:37 +0000
-Date: Wed, 28 Oct 2009 09:21:36 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <fzielcke@z-51.de>) id 1N35Fd-0003lS-Kp
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 05:55:34 -0400
+Received: from [85.180.49.145] (e180049145.adsl.alicedsl.de [85.180.49.145])
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0MMHYT-1N6e1H1HG1-008c39; Wed, 28 Oct 2009 10:55:30 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091028092136.GT28534@riva.ucam.org>
-References: <4AE7A573.4030002@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4AE7A573.4030002@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-1.97
+In-Reply-To: <20091028032308.GC24128@turki.gavron.org>
+References: <20091028032308.GC24128@turki.gavron.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 28 Oct 2009 10:55:29 +0100
+Message-ID: <1256723729.3273.1.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/O8oxw5d1d4FNKnyf23rdI0x/wUi7qL2KNmJM
+	GI1yyHpxy5/kcLvllvuRh4u0XlbYZdpZZs1P14QUhn21jDyWY/
+	v4Ms7+yIH3XkRy9jukni1G+TZaKd8W/
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: os-prober incorrectly generates stanza - wrong root= device.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,22 +45,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 09:43:02 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 09:55:40 -0000
 
-On Tue, Oct 27, 2009 at 08:59:15PM -0500, Bruce Dubbs wrote:
-> I do have a question.  After building a package, we like to test it for 
-> those packages that have tests built in.  When I tried `make test`, I got 
-> an error about missing m2c.  I then went to the Debian repository and 
-> built m2c.  Now I get the error:
+Am Dienstag, den 27.10.2009, 23:23 -0400 schrieb Chris Jones:
+> While detecting other kernels, update-grub generates the following:
+> 
+> menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (on /dev/sda12)" {                    
+>         insmod ext2                                                                              
+>         set root=(hd0,12)                                                                        
+>         search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
+>         linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro                             
+>         initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
+> }                                                                                                
+> menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (single-user mode) (on /dev/sda12)" { 
+>         insmod ext2                                                                              
+>         set root=(hd0,12)                                                                        
+>         search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
+>         linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro single                      
+>         initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
+> }                                                                                                
+> 
+> /dev/sda12 is the correct partition, which is correctly reported in the
+> menuentry and set root= statements, but not on the linux statement.
+> 
+> The result, when trying to boot these entries, is that another system
+> which has its /root & /root/boot on /dev/sda5 is booted instead.
+> 
+> This happens with grub 1.97 as shipped by ubuntu 9.10.
+> 
+> Not sure this qualifies as a bug, or just incorrect setup my end.
+> 
 
-I don't see the string "m2c" anywhere in GRUB. This is part of the
-default 'make' rule for building Modula-2 programs, which is irrelevant
-here; it's an accident of how files happen to be named that it's used at
-all.
+os-prober is a seperate package. It has nothing to do with us, except
+that we call it to generate menuentries, if it's avaible.
+It takes the root= value for the Linux kernel out of lilo.conf, menu.lst
+or grub.cfg depending what you have on that partition installed.
+So you have to change the bootloader configuration of your Debian etch.
 
-GRUB does not have a regression test suite.
+
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
