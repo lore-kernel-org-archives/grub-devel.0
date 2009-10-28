@@ -1,49 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N36nV-0006xt-6l
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 07:34:37 -0400
+	id 1N3AdC-0003sd-Un
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N36nQ-0006v1-Mu
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 07:34:32 -0400
+	id 1N3Ad9-0003pG-Sy
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N36nO-0006tK-B9
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 07:34:31 -0400
-Received: from [199.232.76.173] (port=43897 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N36nM-0006su-0A
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 07:34:28 -0400
-Received: from fg-out-1718.google.com ([72.14.220.158]:5897)
+	id 1N3Ad4-0003g9-AP
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:11 -0400
+Received: from [199.232.76.173] (port=45716 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3Ad4-0003fs-1R
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:06 -0400
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:59218)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1N36nL-0004h7-Ky
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 07:34:27 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so1614444fga.12
-	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 04:34:26 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1N3Ad3-00063G-OZ
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:40:05 -0400
+Received: by yxe29 with SMTP id 29so758742yxe.14
+	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 08:40:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=UKJEwyDOA8bxkwcXjXobEpFmXwkb9FYGQ3rk0zW9JEc=;
-	b=CR71WvvPBDhBOJNpcz/VoKu36TpfwzOwxrK26RO/hENrFRPudXoXoXJfbY8XqkuEi0
-	782zrTvXz0qCCnzgC6KDYL6MOXLzp2MxDqAhqF2wVtvsfdsf6cny17cLU3rV3UxdyZ0x
-	3TndYNzfYkRUYLp/KvpqEbayezrmXA1I4Y0nY=
+	bh=FjK/hmCgpXy9lgebu0W59CIdcPkRUtNjD91Lg8d4cPw=;
+	b=wRRRSMyx8mqSDiq+UtR1NhBY/O9LRTUR7TU+8am5Qg0PMh7WpHyzP3W1/Du5DesiHT
+	ekg3iprinqFy0cXQzYw6yB8/aDxUcaiONDhdH7dkNOjfIJy/7V2d7nC3o5GRG4htuWL1
+	3Gt9tRU6/YhkKPaP12Y+YAg5wh25BLMjH9toA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=aNRN7dWsH4V8n576pygB5PGNaiJbXgltYIfLFyUKyX64Ex2UyuWxGcAuAUnrFrvA+t
-	S5XNTKamogRFQ7gz9JSXeywrEVzj6ZYPBuTqRQMCJLWDQek84ClVL8AQi5ZKgBbCmnJh
-	JbmuP3OfgH6stBxBx+MKV+SxgjPjyKe12RY2M=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=Xfagdomi5Wnn41uZowY2Xja84LFyVU1jjHygJGTa/HKnAMwsDawxMJGC+GLeTCBllA
+	GGvPxmLfctE5bXJxM6NsYgoJ6NdRRjK3vSNA4yev6fcTVEVSkpd699GzOKUfLr95mHAv
+	bq/7y0DN97F1YxN90q80lhHSZEvprqcwRmmaQ=
+Received: by 10.101.139.35 with SMTP id r35mr318133ann.68.1256744404223;
+	Wed, 28 Oct 2009 08:40:04 -0700 (PDT)
+Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
+	by mx.google.com with ESMTPS id 7sm475346yxd.26.2009.10.28.08.40.02
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 28 Oct 2009 08:40:02 -0700 (PDT)
+Message-ID: <4AE865D1.7040305@gmail.com>
+Date: Wed, 28 Oct 2009 10:40:01 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.169.3 with SMTP id r3mr2003270fge.15.1256729666259; Wed, 28 
-	Oct 2009 04:34:26 -0700 (PDT)
-In-Reply-To: <4AE7A573.4030002@gmail.com>
-References: <4AE7A573.4030002@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Wed, 28 Oct 2009 12:34:06 +0100
-X-Google-Sender-Auth: 5bb845a1d7a3023b
-Message-ID: <a5d587fb0910280434l2f436fbfo9c6e01f86f0ba57@mail.gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <4AE7A573.4030002@gmail.com> <20091028092136.GT28534@riva.ucam.org>
+In-Reply-To: <20091028092136.GT28534@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: grub-1.97
 X-BeenThere: grub-devel@gnu.org
@@ -58,72 +61,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 11:34:34 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 15:40:12 -0000
 
-2009/10/28 Bruce Dubbs <bruce.dubbs@gmail.com>:
-> I am putting grub2 into the Linux From Scratch book and have built/tested=
- it
-> and it works quite well for us. =C2=A0Thank you.
->
-> I do have a question. =C2=A0After building a package, we like to test it =
-for
-> those packages that have tests built in. =C2=A0When I tried `make test`, =
-I got an
-> error about missing m2c. =C2=A0I then went to the Debian repository and b=
-uilt
-> m2c. =C2=A0Now I get the error:
->
-> bdubbs@core2:/usr/src/grub/grub-1.97$ make test
-> m2c =C2=A0 =C2=A0-o test -e test test.mod
-> m2c: unknown flag `-e'
-> make: *** [test] Error 1
->
-> What version of m2c are you using and where is it available? =C2=A0Is thi=
-s a
-> valid way to run a regression test for grub-1.97?
->
-> I'd also like to make a comment. =C2=A0It may be useful if you split up t=
-he build
-> into subdirectories by component. =C2=A0When I extracted the tarball, the=
-re were
-> 57 files/directories in the top of the build tree. =C2=A0After configure =
-it was
-> 64. =C2=A0So far so good. =C2=A0However, after make it was over 2400 file=
-s, many with
-> very long file names. =C2=A0This makes it almost impossible to navigate f=
-orm the
-> command line, even on a very big screen. =C2=A0If you split it up, you co=
-uld also
-> shorten the filenames. =C2=A0I would think that would be an advantage to
-> encourage programmers to read the code and contribute to the project.
->
+Colin Watson wrote:
+> On Tue, Oct 27, 2009 at 08:59:15PM -0500, Bruce Dubbs wrote:
+>> I do have a question.  After building a package, we like to test it for 
+>> those packages that have tests built in.  When I tried `make test`, I got 
+>> an error about missing m2c.  I then went to the Debian repository and 
+>> built m2c.  Now I get the error:
+> 
+> I don't see the string "m2c" anywhere in GRUB. This is part of the
+> default 'make' rule for building Modula-2 programs, which is irrelevant
+> here; it's an accident of how files happen to be named that it's used at
+> all.
+> 
+> GRUB does not have a regression test suite.
 
-I guess it's meant to be used like this:
+Thanks for the confirmation.  I had checked to see where m2c was used and 
+couldn't find it either.
 
-tar -jxvf grub-version.tar.bz2
-cd grub-version
-mkdir build
-cd build
-../configure --prefix=3D/some_prefix --options
-make
-make install
+   -- Bruce
 
-Now you have 2k files in the build directory but the ones that are
-useful can be found under /some_prefix
 
-You can find the files installed under /some_prefix in the build
-directory so you can use them directly as well.
-
-Many of the object files are replicated numerous times because of the
-way grub links its modules. This may be addressed at later time, there
-were some patches for simplifying this process.
-
-I have no problems navigating the directory from command line although
-the layout does seem a bit odd. Maybe it's related to the fact I have
-some 700 files (excluding .files) in ~.
-
-Thanks
-
-Michal
 
 
