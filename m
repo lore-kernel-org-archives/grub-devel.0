@@ -1,44 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3Ahu-0001bO-1f
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:06 -0400
+	id 1N3AyZ-0002p9-ES
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 12:02:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3Ahr-0001XL-63
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:03 -0400
+	id 1N3AyV-0002nO-63
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 12:02:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3Ahm-0001QZ-9U
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:45:02 -0400
-Received: from [199.232.76.173] (port=51605 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3Ahm-0001QI-3m
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:58 -0400
-Received: from mta3.srv.hcvlny.cv.net ([167.206.4.198]:58648)
+	id 1N3AyO-0002jd-SP
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 12:02:14 -0400
+Received: from [199.232.76.173] (port=44751 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3AyO-0002jF-Jy
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 12:02:08 -0400
+Received: from mail-yw0-f194.google.com ([209.85.211.194]:51386)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjns1989@gmail.com>) id 1N3Ahl-0006rM-GQ
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:57 -0400
-Received: from turki.gavron.org
-	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
-	mta3.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
-	with ESMTP id <0KS800HTMEEU9QW0@mta3.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Wed, 28 Oct 2009 11:44:55 -0400 (EDT)
-Received: from gavron by turki.gavron.org with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1N3Ahi-000252-Eg	for grub-devel@gnu.org;
-	Wed, 28 Oct 2009 11:44:54 -0400
-Date: Wed, 28 Oct 2009 11:44:54 -0400
-From: Chris Jones <cjns1989@gmail.com>
-In-reply-to: <1256723729.3273.1.camel@fz.local>
-To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20091028154454.GE24128@turki.gavron.org>
-MIME-version: 1.0
-Content-type: text/plain; charset=us-ascii
-Content-transfer-encoding: 7BIT
-Content-disposition: inline
-References: <20091028032308.GC24128@turki.gavron.org>
-	<1256723729.3273.1.camel@fz.local>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: os-prober incorrectly generates stanza - wrong root= device.
+	(envelope-from <bruce.dubbs@gmail.com>) id 1N3AyN-0001b7-VZ
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 12:02:08 -0400
+Received: by ywh32 with SMTP id 32so768213ywh.14
+	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 09:02:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=wofg6ohmg0QzxTEFzdXEhF/tHNJzSDURJkr8YxDIda8=;
+	b=ebW8C5H1TN12dPpEhDcbMOGQs9tHjsYelTccNbN4/JvOzeYN1J3WBB+wnv8AlkeURJ
+	ePGLdkgVw4vb4ZgHO/XUfqhmxlCnabvVgxyh3fDOJ/A15vl2bB+eRZvuU48KQ0DesCiY
+	lIPIN9YkoQtcgooKODUiWhGkSdnTjg14SmS/E=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=eiKVAILvk5L+SYaqc7GdcJ1Pyrldfc5Cd/JObR0qfp1kfyC/c2YLkMqH7MMjYmijxp
+	rgEw1mEetL3wpWLo8PLsERWSpV5b7k5QlWtiQgfZX7kEABi/3rcuYQDLTDWlVtdH361D
+	z9c39VQE5BiZFWuSsSNGOruzh0KDUFCVLgPnc=
+Received: by 10.100.224.3 with SMTP id w3mr349762ang.108.1256745724673;
+	Wed, 28 Oct 2009 09:02:04 -0700 (PDT)
+Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
+	by mx.google.com with ESMTPS id 9sm482488yxf.5.2009.10.28.09.02.02
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 28 Oct 2009 09:02:03 -0700 (PDT)
+Message-ID: <4AE86AF8.1060000@gmail.com>
+Date: Wed, 28 Oct 2009 11:02:00 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4AE7A573.4030002@gmail.com>
+	<a5d587fb0910280434l2f436fbfo9c6e01f86f0ba57@mail.gmail.com>
+In-Reply-To: <a5d587fb0910280434l2f436fbfo9c6e01f86f0ba57@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub-1.97
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,36 +62,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 15:45:04 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 16:02:16 -0000
 
-On Wed, Oct 28, 2009 at 05:55:29AM EDT, Felix Zielcke wrote:
-> Am Dienstag, den 27.10.2009, 23:23 -0400 schrieb Chris Jones:
+Michal Suchanek wrote:
+> 2009/10/28 Bruce Dubbs <bruce.dubbs@gmail.com>:
 
-[..]
+>> I'd also like to make a comment.  It may be useful if you split up the build
+>> into subdirectories by component.  When I extracted the tarball, there were
+>> 57 files/directories in the top of the build tree.  After configure it was
+>> 64.  So far so good.  However, after make it was over 2400 files, many with
+>> very long file names.  This makes it almost impossible to navigate form the
+>> command line, even on a very big screen.  If you split it up, you could also
+>> shorten the filenames.  I would think that would be an advantage to
+>> encourage programmers to read the code and contribute to the project.
+>>
+> 
+> I guess it's meant to be used like this:
+> 
+> tar -jxvf grub-version.tar.bz2
+> cd grub-version
+> mkdir build
+> cd build
+> ../configure./configure --prefix=/usr \
+             --sysconfdir=/etc \
+             --disable-largefile     \
+             --disable-grub-emu      \
+             --disable-grub-emu-usb  \
+             --disable-grub-fstest   \
+             --disable-efiemu --prefix=/some_prefix --options
+> make
+> make install
 
-> > Not sure this qualifies as a bug, or just incorrect setup my end.
-> > 
+Yes, that is exactly what we are doing.  Right now the configure line is
 
-> os-prober is a seperate package. It has nothing to do with us, except
-> that we call it to generate menuentries, if it's avaible.  It takes
-> the root= value for the Linux kernel out of lilo.conf, menu.lst or
-> grub.cfg depending what you have on that partition installed.  So you
-> have to change the bootloader configuration of your Debian etch.
+./configure --prefix=/usr           \
+             --sysconfdir=/etc       \
+             --disable-largefile     \
+             --disable-grub-emu      \
+             --disable-grub-emu-usb  \
+             --disable-grub-fstest   \
+             --disable-efiemu
 
-Ouch..!
+> Now you have 2k files in the build directory but the ones that are
+> useful can be found under /some_prefix
 
-These legacy systems were restored from backups when moving to a larger
-hard drive and the grub-legacy configuration files are therefore
-obsolete.
+Right and 1200 of them are *.lst files, many of which have 30+ character 
+filenames.  Doing an ls puts everything in one column.  Even if I expand my 
+terminal to 269 characters, I only get 4 columns of files.  It's just hard to 
+navigate.
 
-Rather than changing these retired configuration files, I will remove
-os-prober and add my other systems manually to 40_custom.
+> You can find the files installed under /some_prefix in the build
+> directory so you can use them directly as well.
 
-Thanks much for prompt response.
+Yes, but you have to do `ls -l|grep ^d` just to find out what the directories are.
 
-CJ
+> Many of the object files are replicated numerous times because of the
+> way grub links its modules. This may be addressed at later time, there
+> were some patches for simplifying this process.
 
+Since there is only one Makefile, I could take a shot at creating a patch to 
+address this problem.  Would you be interested in such a patch?
 
-
+   -- Bruce
 
 
