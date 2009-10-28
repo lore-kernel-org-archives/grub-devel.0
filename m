@@ -1,52 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N2xos-0001c3-W8
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2009 21:59:27 -0400
+	id 1N2z80-0002la-LM
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N2xop-0001bi-S5
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 21:59:23 -0400
+	id 1N2z7y-0002l3-Vi
+	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N2xok-0001Ya-C6
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 21:59:22 -0400
-Received: from [199.232.76.173] (port=51876 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N2xok-0001YX-67
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 21:59:18 -0400
-Received: from mail-yw0-f194.google.com ([209.85.211.194]:44741)
+	id 1N2z7u-0002jw-1f
+	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:14 -0400
+Received: from [199.232.76.173] (port=35148 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N2z7t-0002jf-M9
+	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400
+Received: from mta1.srv.hcvlny.cv.net ([167.206.4.196]:47742)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1N2xoj-0003zm-Oj
-	for grub-devel@gnu.org; Tue, 27 Oct 2009 21:59:17 -0400
-Received: by ywh32 with SMTP id 32so291675ywh.14
-	for <grub-devel@gnu.org>; Tue, 27 Oct 2009 18:59:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=7s6W3WcecXt7CHdlTdL8ur/vEbZXNszCZQUPhFv1ST4=;
-	b=Kfxy2Pad56jxlydq9H3YBXQnzkbt37bYTHFhG8359mnfWzOK1TZgmRuZDk2kgFdXeD
-	ArN8ZMU1tF9re8PZPEUQGAKAQGpp7Q4f2BEYCMY8vQ/Q/qvCmoyDkt2jRqTvwjY8XL2n
-	stYt1ku0Iq+wm2QZxAaAUum1YNOZNflrDt5D0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=tgQrcPFJV8mCZvk9PWlVQbrv20UUSKrwuIiR5g+gxYUK7q6yhvxX2KbRnF31tYBDkr
-	V5A3oFFXjqmUNGhAD3YU365h5n5FKlGYCgJl/jHL5H7RzeTOFfHBNmFhT4W9BN6GZtKL
-	UPtNlYZlUgrC7gLXRHV1BHcAZ+YOD3ER/rLxc=
-Received: by 10.90.128.9 with SMTP id a9mr1132395agd.117.1256695156691;
-	Tue, 27 Oct 2009 18:59:16 -0700 (PDT)
-Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 35sm238678yxh.15.2009.10.27.18.59.15
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 27 Oct 2009 18:59:16 -0700 (PDT)
-Message-ID: <4AE7A573.4030002@gmail.com>
-Date: Tue, 27 Oct 2009 20:59:15 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	(envelope-from <cjns1989@gmail.com>) id 1N2z7t-0006q6-Cp
+	for grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta1.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KS700MK1G2K7AH0@mta1.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Tue, 27 Oct 2009 23:23:09 -0400 (EDT)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1N2z7s-0007vG-P8	for grub-devel@gnu.org;
+	Tue, 27 Oct 2009 23:23:08 -0400
+Date: Tue, 27 Oct 2009 23:23:08 -0400
+From: Chris Jones <cjns1989@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub-1.97
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091028032308.GC24128@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: os-prober incorrectly generates stanza - wrong root= device.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,34 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 01:59:24 -0000
+X-List-Received-Date: Wed, 28 Oct 2009 03:23:15 -0000
 
-I am putting grub2 into the Linux From Scratch book and have built/tested it and 
-it works quite well for us.  Thank you.
+While detecting other kernels, update-grub generates the following:
 
-I do have a question.  After building a package, we like to test it for those 
-packages that have tests built in.  When I tried `make test`, I got an error 
-about missing m2c.  I then went to the Debian repository and built m2c.  Now I 
-get the error:
+menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (on /dev/sda12)" {                    
+        insmod ext2                                                                              
+        set root=(hd0,12)                                                                        
+        search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
+        linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro                             
+        initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
+}                                                                                                
+menuentry "Debian GNU/Linux, kernel 2.6.24-etchnhalf.1-686 (single-user mode) (on /dev/sda12)" { 
+        insmod ext2                                                                              
+        set root=(hd0,12)                                                                        
+        search --no-floppy --fs-uuid --set 042b6b67-5464-426e-a60a-21b71dfbcb74                  
+        linux /boot/vmlinuz-2.6.24-etchnhalf.1-686 root=/dev/hda5 ro single                      
+        initrd /boot/initrd.img-2.6.24-etchnhalf.1-686                                           
+}                                                                                                
 
-bdubbs@core2:/usr/src/grub/grub-1.97$ make test
-m2c    -o test -e test test.mod
-m2c: unknown flag `-e'
-make: *** [test] Error 1
+/dev/sda12 is the correct partition, which is correctly reported in the
+menuentry and set root= statements, but not on the linux statement.
 
-What version of m2c are you using and where is it available?  Is this a valid 
-way to run a regression test for grub-1.97?
+The result, when trying to boot these entries, is that another system
+which has its /root & /root/boot on /dev/sda5 is booted instead.
 
-I'd also like to make a comment.  It may be useful if you split up the build 
-into subdirectories by component.  When I extracted the tarball, there were 57 
-files/directories in the top of the build tree.  After configure it was 64.  So 
-far so good.  However, after make it was over 2400 files, many with very long 
-file names.  This makes it almost impossible to navigate form the command line, 
-even on a very big screen.  If you split it up, you could also shorten the 
-filenames.  I would think that would be an advantage to encourage programmers to 
-read the code and contribute to the project.
+This happens with grub 1.97 as shipped by ubuntu 9.10.
 
-   -- Bruce Dubbs
-      linuxfromscratch.org
+Not sure this qualifies as a bug, or just incorrect setup my end.
+
+Thanks,
+
+CJ
 
 
