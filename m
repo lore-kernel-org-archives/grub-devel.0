@@ -1,53 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3GoM-0005B7-51
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 18:16:10 -0400
+	id 1N3Gtb-0008V7-Ov
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2009 18:21:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3GoJ-0005Aa-5U
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:16:07 -0400
+	id 1N3GtZ-0008Sx-RH
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:21:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3GoC-00059k-Uq
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:16:06 -0400
-Received: from [199.232.76.173] (port=53759 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3GoC-00059h-P5
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:16:00 -0400
-Received: from ey-out-1920.google.com ([74.125.78.149]:5986)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N3GoC-0000J8-Dr
-	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:16:00 -0400
-Received: by ey-out-1920.google.com with SMTP id 3so1561672eyh.34
-	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 15:15:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=iGy84DJ+yh2apovGNqNrhmzAUX6XEgJs+nOuM2O85Yk=;
-	b=gRVRMi6bzehOKfbsIKwqjpAWKsJbRCNArQBxjgewTwseVrO0Gvjwg7i1Z6dG3pYMO+
-	CIok1oU7ZCqnRsA3L92+7UOVQ0Rju4G/nIBXvJaKWRCDWCnnMI//hhaLI+4QQR2s/Hn5
-	TsekA/fNFUGh787jZc/+gHttvFZLNoN2gKZOA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=JeXx68Q+ZSE4WgW5hddXfJdbf3d/ko03Mz/UVgq5Nbd5TSo6OfaJXlsoFm6Qram2Zb
-	ZHbh4a3L8nxjQZrkCfbucmS0dOe75WiYJT8IpvH6v8euK59g6a0FT9uaFj8h1vtI981l
-	1OIyRG4FkWn6dj/0YbqEmi0vrCJxVAB7TnfgU=
-Received: by 10.211.160.4 with SMTP id m4mr2073529ebo.24.1256768159167;
-	Wed, 28 Oct 2009 15:15:59 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
-	by mx.google.com with ESMTPS id 7sm4093422eyg.1.2009.10.28.15.15.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 28 Oct 2009 15:15:58 -0700 (PDT)
-Message-ID: <4AE8C29C.1070409@gmail.com>
-Date: Wed, 28 Oct 2009 23:15:56 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca5a3f590910281511l73d46fc2q458ecd67893199b2@mail.gmail.com>
-In-Reply-To: <ca5a3f590910281511l73d46fc2q458ecd67893199b2@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Problem building Grub2 on OSX
+	id 1N3GtU-0008MB-Ml
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:21:33 -0400
+Received: from [199.232.76.173] (port=37873 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3GtU-0008Lz-HI
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:21:28 -0400
+Received: from gold.linx.net ([195.66.232.40]:55482)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <tony@linx.net>) id 1N3GtU-000118-42
+	for grub-devel@gnu.org; Wed, 28 Oct 2009 18:21:28 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by gold.linx.net (Postfix) with ESMTP id 571EB10076
+	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 22:21:17 +0000 (GMT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=linx.net; h=
+	x-mailer:mime-version:message-id:date:organization:content-type
+	:from:subject:received:x-virus-scanned; s=dkim; t=1256768477;
+	bh=3xjpnF2OmOcv6SH4f+GeV7OjCR34pzsfzus0I87puV0=; b=pFPpNv0JKu/q
+	Y4a07xB4MzQXf0BQDZGIasy0QLYyBzUCCu+zuH5SPKFjzuLX0yCgH5EXxdJiSjL1
+	dCDPV1C03jweFfYE3dv/66UITkJLA6D82A5y/9AIsJXsQw0J1hWHc2NndpTbpxMU
+	czFcmz4yDjOD8TSHLp4vn29CEOQ558M=
+X-Virus-Scanned: amavisd-new at linx.net
+Received: from [192.168.252.2] (5ad8425f.bb.sky.com [90.216.66.95])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: tony@linx.net)
+	by gold.linx.net (Postfix) with ESMTPSA id CD2291005F
+	for <grub-devel@gnu.org>; Wed, 28 Oct 2009 22:21:16 +0000 (GMT)
+From: Tony Vroon <tony@linx.net>
+To: grub-devel@gnu.org
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-PSG7RD/6EmP/cuT15nyT"
+Organization: London Internet Exchange (LINX; AS5459)
+Date: Wed, 28 Oct 2009 22:21:21 +0000
+Message-Id: <1256768481.30393.0.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Repost: ~3TB ext4 volume not read correctly by ext2-fs driver in
+ GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,104 +57,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2009 22:16:07 -0000
-
-André Lopes wrote:
-> Hi all,
->
-> I'm trying to build Grub2 in my Macbook5,1. The OSX version is 10.5.8,
-> and the Grub2 source code was obtained from the SVN trunk
->
-> So, after the ./configure --with-platform=efi --target=i386 i get this:
-> *******************************************************
-> GRUB2 will be compiled with following components:
-> Platform: i386-efi
-> grub-emu: Yes
-> USB support for grub-emu: Yes
-> With memory debugging: No
-> efiemu runtime: No (cannot compile with -m64 -mcmodel=large
-> -mno-red-zone -nostdlib)
-> grub-fstest: Yes
-> grub-mkfont: Yes
-> *******************************************************
->
-> Everything looks fine, so i issue a make command, that gives me this
-> error:
-> cc1: warnings being treated as errors
-> kern/misc.c:62: warning: no previous prototype for ‘memcpy’
-> kern/misc.c:66: warning: no previous prototype for ‘memmove’
-> make: *** [kernel_mod-kern_misc.o] Error 1
->
-> I've tryied also to configure with the argument --disable-werror, but
-> on the make the error is similar:
-> gcc -I. -I./. -I. -I./include -I./include -Wall -W  -Wall -W -Wshadow
-> -Wpointer-arith -Wmissing-prototypes                  -Wundef
-> -Wstrict-prototypes -g -Os -falign-jumps=1 -falign-loops=1
-> -falign-functions=1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow
-> -DAPPLE_CC=1 -fnested-functions -m32 -fno-stack-protector
-> -mno-stack-arg-probe -fno-builtin -m32 -MD -c -o kernel_mod-symlist.o
-> symlist.c
-> symlist.c: In function ‘grub_register_exported_symbols’:
-> symlist.c:219: error: ‘memcmp’ undeclared (first use in this function)
-> symlist.c:219: error: (Each undeclared identifier is reported only once
-> symlist.c:219: error: for each function it appears in.)
-> symlist.c:219: warning: missing initializer
-> symlist.c:219: warning: (near initialization for ‘tab[157].addr’)
-> symlist.c:220: error: ‘memcpy’ undeclared (first use in this function)
-> symlist.c:220: warning: missing initializer
-> symlist.c:220: warning: (near initialization for ‘tab[158].addr’)
-> symlist.c:221: error: ‘memmove’ undeclared (first use in this function)
-> symlist.c:221: warning: missing initializer
-> symlist.c:221: warning: (near initialization for ‘tab[159].addr’)
-> symlist.c:222: error: ‘memset’ undeclared (first use in this function)
-> symlist.c:222: warning: missing initializer
-> symlist.c:222: warning: (near initialization for ‘tab[160].addr’)
-> symlist.c:226: error: duplicate case value
-> symlist.c:226: error: previously used here
-> make: *** [kernel_mod-symlist.o] Error 1
->  
-> Can anyone help me on this issue?
->
-It seems to be caused by following commit:
-  2009-10-25  Robert Millan  <rmh.grub@aybabtu.com>
- 
-          * include/grub/misc.h: Fix wrong evaluation of APPLE_CC.
-          (memset): Fix function prototype.
-In particular by following part:
---- include/grub/misc.h 2009-10-24 23:22:14 +0000
-+++ include/grub/misc.h 2009-10-25 15:14:08 +0000
-@@ -75,11 +75,11 @@
- }
- 
- /* Prototypes for aliases.  */
--#if !defined (GRUB_UTIL) || !defined (APPLE_CC)
-+#if !defined (GRUB_UTIL) && !defined (APPLE_CC)
- int EXPORT_FUNC(memcmp) (const void *s1, const void *s2, grub_size_t n);
- void *EXPORT_FUNC(memmove) (void *dest, const void *src, grub_size_t n);
- void *EXPORT_FUNC(memcpy) (void *dest, const void *src, grub_size_t n);
-
-It should have been
--#if !defined (GRUB_UTIL) || !defined (APPLE_CC)
-+#if !defined (GRUB_UTIL)
-Try this way and report back
+X-List-Received-Date: Wed, 28 Oct 2009 22:21:34 -0000
 
 
-> Many thanks,
-> -- 
-> André Lopes
-> ------------------------------------------------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
+--=-PSG7RD/6EmP/cuT15nyT
+Content-Type: multipart/mixed; boundary="=-y/YtD4bXIedD7AnsWCdv"
 
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+--=-y/YtD4bXIedD7AnsWCdv
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+
+Ladies and gentlemen,
+
+Reposting as this went unanswered.
+It would appear that the ext2-fs driver is not reliably able to read
+directories on my ~3TB / filesystem:
+/dev/root             3.4T  1.7T  1.6T  52% /
+/dev/root on / type ext4 (rw,noatime,barrier=3D1,data=3Dordered)
+
+Whilst doing some troubleshooting over IRC, I was given a debug patch.
+With this patch applied, I'll show you a working directory entry (/etc)
+and a non-working directory entry (/boot):
+prometheus ~ # grub-fstest -d ext2 -v /dev/sda3 ls /etc
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
+fs/ext2.c:688: got filename: '.', type 2
+fs/ext2.c:862: grub_fshelp_dir returning: 0
+fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
+fs/ext2.c:688: got filename: '.', type 2
+fs/ext2.c:688: got filename: '..', type 2
+fs/ext2.c:688: got filename: 'lost+found', type 2
+fs/ext2.c:688: got filename: 'lib', type 7
+fs/ext2.c:688: got filename: '.config', type 1
+fs/ext2.c:688: got filename: 'sbin', type 2
+fs/ext2.c:688: got filename: 'root', type 2
+fs/ext2.c:688: got filename: 'mnt', type 2
+fs/ext2.c:688: got filename: 'opt', type 2
+fs/ext2.c:688: got filename: 'var', type 2
+fs/ext2.c:688: got filename: 'usr', type 2
+fs/ext2.c:688: got filename: 'dev', type 2
+fs/ext2.c:688: got filename: 'lib32', type 2
+fs/ext2.c:688: got filename: 'home', type 2
+fs/ext2.c:688: got filename: 'tmp', type 2
+fs/ext2.c:688: got filename: 'media', type 2
+fs/ext2.c:688: got filename: 'sys', type 2
+fs/ext2.c:688: got filename: 'cvs', type 2
+fs/ext2.c:688: got filename: 'proc', type 2
+fs/ext2.c:688: got filename: 'etc', type 2
+fs/ext2.c:651: iterating inode size=3D0 mode=3D0x0
+fs/ext2.c:862: grub_fshelp_dir returning: 0
+
+prometheus ~ # grub-fstest -d ext2 -v /dev/sda3 ls /boot
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:862: grub_fshelp_dir returning: 9
+fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
+fs/ext2.c:688: got filename: '.', type 2
+fs/ext2.c:862: grub_fshelp_dir returning: 0
+fs/ext2.c:651: iterating inode size=3D4096 mode=3D0x41ed
+fs/ext2.c:688: got filename: '.', type 2
+fs/ext2.c:688: got filename: '..', type 2
+fs/ext2.c:688: got filename: 'lost+found', type 2
+fs/ext2.c:688: got filename: 'lib', type 7
+fs/ext2.c:688: got filename: '.config', type 1
+fs/ext2.c:688: got filename: 'sbin', type 2
+fs/ext2.c:688: got filename: 'root', type 2
+fs/ext2.c:688: got filename: 'mnt', type 2
+fs/ext2.c:688: got filename: 'opt', type 2
+fs/ext2.c:688: got filename: 'var', type 2
+fs/ext2.c:688: got filename: 'usr', type 2
+fs/ext2.c:688: got filename: 'dev', type 2
+fs/ext2.c:688: got filename: 'lib32', type 2
+fs/ext2.c:688: got filename: 'home', type 2
+fs/ext2.c:688: got filename: 'tmp', type 2
+fs/ext2.c:688: got filename: 'media', type 2
+fs/ext2.c:688: got filename: 'sys', type 2
+fs/ext2.c:688: got filename: 'cvs', type 2
+fs/ext2.c:688: got filename: 'proc', type 2
+fs/ext2.c:688: got filename: 'etc', type 2
+fs/ext2.c:688: got filename: 'lib64', type 2
+fs/ext2.c:688: got filename: 'boot', type 2
+fs/ext2.c:651: iterating inode size=3D0 mode=3D0x0
+fs/ext2.c:862: grub_fshelp_dir returning: 0
+
+In order to help troubleshoot this, I can apply patches on top of
+current SVN, run fstest & test booting for you. Please note that making
+images of a 3TB drive is not practical and will not reflect the real
+situation to you.
+Sorry, but I am not comfortable offering SSH access to random internet
+strangers.
+
+Regards,
+Tony V.
+
+--=-y/YtD4bXIedD7AnsWCdv
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCkdydWItZGV2
+ZWwgbWFpbGluZyBsaXN0DQpHcnViLWRldmVsQGdudS5vcmcNCmh0dHA6Ly9saXN0cy5nbnUub3Jn
+L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA0K
+
+
+--=-y/YtD4bXIedD7AnsWCdv--
+
+--=-PSG7RD/6EmP/cuT15nyT
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.11 (GNU/Linux)
+
+iEYEABECAAYFAkrow+EACgkQp5vW4rUFj5rqugCeIjrhRi22h9lOgAqo7DXhRzVl
+oSEAnAvb37rajdlrt43OwvFp0q0cRFiB
+=FpVV
+-----END PGP SIGNATURE-----
+
+--=-PSG7RD/6EmP/cuT15nyT--
 
 
 
