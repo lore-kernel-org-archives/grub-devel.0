@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3SWP-0003kO-4p
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 06:46:25 -0400
+	id 1N3WRi-0006D7-P2
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 10:57:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3SWM-0003hy-Iy
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 06:46:22 -0400
+	id 1N3WRg-0006CZ-7R
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:57:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3SWH-0003d7-QS
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 06:46:22 -0400
-Received: from [199.232.76.173] (port=55870 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3SWH-0003cn-Ev
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 06:46:17 -0400
-Received: from ey-out-1920.google.com ([74.125.78.150]:37719)
+	id 1N3WRb-0006Bc-Ea
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:57:47 -0400
+Received: from [199.232.76.173] (port=41685 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3WRb-0006BX-87
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:57:43 -0400
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:45654)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N3SWH-00067R-3k
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 06:46:17 -0400
-Received: by ey-out-1920.google.com with SMTP id 3so2008261eyh.34
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 03:46:16 -0700 (PDT)
+	(envelope-from <bakshi12@gmail.com>) id 1N3WRa-00029N-Li
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:57:42 -0400
+Received: by bwz7 with SMTP id 7so2439006bwz.26
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 07:57:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=kVGAVRy/NcIgDJwWrtR1NUXm788gAXj9t+fz8G2N6yU=;
-	b=rbFKPfe/yxTIRyraLnieBnhFUNH8SeFTWPYVDxHZB/OuBd2AwIjL2aR0UohDwTHExB
-	e0lJlSc3B8aMSDSTf0lBfivDaCOq+pyMn6FI8V/tGJBlX7pf+T3WNWcZe1hdogWWJVhR
-	XV9akRTPxkYRLTptPxkoUb4R7N5VKZ2i14U/A=
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=ChwgocXkilfTdtexmbiSJeE6753GdbTrJ/wCLmsyIXg=;
+	b=cCLpeLH22aROUrDqwhcp8bF4MBQ79+ZN62DfuRa8FAU3rOg11oi9AYgQFw/7RyGA/R
+	ATAcDEY2LDgwy0HRiJQXRYp7vv7gDhmcj8PcIUHV1Dtq6KrM+5JcLWAVq5c+ixW3bMXs
+	n+QKmyZg0WIP5jamINAJIeUZ5absc2D2A9WA0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=BZDYLSuJnmz8RCfmlY+DrQL+KyLSdeIdUkCmVytCuZChgHGZ8oKgYmkqvGyKHLILjO
-	aWClYVeUCUaGILttpY8fHmEv1GP1VdqW1WHecKvd2DzR3sfjnFSaVHBTa6UXMHSp+mMF
-	h+8WotRM10a6daZ6+CR5PjHXp55/a4gpIHc04=
-Received: by 10.211.154.7 with SMTP id g7mr6286061ebo.10.1256813176099;
-	Thu, 29 Oct 2009 03:46:16 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
-	by mx.google.com with ESMTPS id 7sm5368817eyb.40.2009.10.29.03.46.15
+	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	b=WuhxLShinmIr4zd/coPSeZdFfCmzCNoiKx49ewZIrE2yxn//x0LQG+N6qsjtMzaGnb
+	+ThQUpHuFNhZ/S20xQ3VVdpSkPbiIxLA6OxFVo/KwuUXBo6T+J7nDvILMBrlMgWFYPJ7
+	6K18Cu6HJNGoArvwAfxvbrOebbd28OEsqof1Y=
+Received: by 10.204.48.212 with SMTP id s20mr105215bkf.101.1256828260271;
+	Thu, 29 Oct 2009 07:57:40 -0700 (PDT)
+Received: from shiva.selfip.org ([115.187.38.58])
+	by mx.google.com with ESMTPS id p9sm4247017fkb.0.2009.10.29.07.57.36
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 29 Oct 2009 03:46:15 -0700 (PDT)
-Message-ID: <4AE97273.1020405@gmail.com>
-Date: Thu, 29 Oct 2009 11:46:11 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	Thu, 29 Oct 2009 07:57:39 -0700 (PDT)
+Date: Thu, 29 Oct 2009 20:20:00 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20091026161638.GA9371@thorin>
-	<20091028231622.GA19287@thorin>	<20091029101433.GA8145@thorin>
-	<20091029103618.GA10006@thorin>
-In-Reply-To: <20091029103618.GA10006@thorin>
-Content-Type: text/plain; charset=UTF-8
+Message-ID: <20091029202000.61a00e31@shiva.selfip.org>
+X-Mailer: Claws Mail 3.7.3 (GTK+ 2.18.2; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Add -nostdinc to TARGET_CFLAGS
+Subject: success booting hdt.c32 module with memdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,38 +58,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2009 10:46:23 -0000
+X-List-Received-Date: Thu, 29 Oct 2009 14:57:48 -0000
 
-Robert Millan wrote:
-> On Thu, Oct 29, 2009 at 11:14:33AM +0100, Robert Millan wrote:
->   
->> It appears that -nostdinc also excludes GCC internal header directory (for
->> e.g. stdarg.h), which I didn't expect.
->>
->> Does someone know a clean way to resolve this?  A quick check at GCC
->> command-line options didn't reveal a way to explicitly include that
->> directory afterwards without knowing its path.
->>
->> I.e. something similar to `gcc -print-file-name=libgcc.a`
->>     
->
-> Maybe with -isysroot=`pwd`/dummy instead of -nostdinc.
->
->   
-Why not to create a real sysdir? For gcc grub is just another OS
-environment so we can use same approach as if we were cross-compiling
-for another OS
-> It's an ugly kludge, but the alternatives look even worse.
->
-> Does someone have a better idea?
->
->   
+Hello list,
 
+Finally I got success booting hdt.c32 module ( hdt = hardware detection tool) with the latest floppy image released by hdt team. hdt.c32 is a syslinux module. As per their suggestion the following config works for me from usb stick.
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+menuentry HDT {
+linux16 /memdisk
+initrd16 /<hdt_floppy_image>
+}
 
+Though it would be nice to see grub's power to directly load syslinux module like this one :-)
+
+HDT is really a must to have collection in the tool collection. It does not need to load an OS to collect info of your H/W. you can know more from  http://syslinux.zytor.com/wiki/index.php/Hdt_(Hardware_Detection_Tool)
+
+cheers 
 
 
