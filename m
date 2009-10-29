@@ -1,46 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3WSE-0006Kv-3m
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 10:58:22 -0400
+	id 1N3X7x-0007pR-GO
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 11:41:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3WSB-0006Jr-8K
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:58:19 -0400
+	id 1N3X7v-0007od-DB
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 11:41:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3WS6-0006IT-8g
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:58:18 -0400
-Received: from [199.232.76.173] (port=41691 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3WS6-0006IP-1X
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:58:14 -0400
-Received: from mail-px0-f189.google.com ([209.85.216.189]:49160)
+	id 1N3X7r-0007o6-0D
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 11:41:27 -0400
+Received: from [199.232.76.173] (port=45121 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3X7q-0007o3-T9
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 11:41:22 -0400
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:33267)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <andrew.p.clausen@gmail.com>) id 1N3WS5-0002Dj-Gz
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 10:58:13 -0400
-Received: by pxi27 with SMTP id 27so1279946pxi.25
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 07:58:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1N3X7q-0001f0-Gw
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 11:41:22 -0400
+Received: by bwz7 with SMTP id 7so2487397bwz.26
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 08:41:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	bh=6fm0m2licvU7K1yFdAH0sTi2lSbf7Ohy1HNH4+oA9Ro=;
-	b=Xmm1BPiwDf6RnPAD4Vl2uTRbMza/rY4/Bfn923fiLW31C1Nxk7gaGMJ4DZiB4kKqBI
-	s02UPxteUCxOR3JsuNYS5KCXL5GNWSPaVSYk13MLUUr4CIlgkA9sXlMa/t9BzZ3www/U
-	TKiQ8WqckyithNLK8DsKqryO3A4qdIHHdl5hU=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=TU6FNts+XtOVTeTgSP9NL5bQwePxbFYBumKPZ9C4pN8=;
+	b=JCpsoiTRCMGFjmphMXSxv8IXeIxiHMvJJobz9YlbzOFGauuflREortRTkx+HrB29dF
+	qqT6+wICrh5rbqRdmnVh8LiGd+uiVLfhb7oP1h3H0UtMI15KEPShkARDxc+uaTmatX0j
+	Flo3dLrDP52pryCbYRfQe6jEDDzvMft+MCTic=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type;
-	b=S7nIgtd/I1d8qedu2GZJZTZFtszvfawLulkb/vg4X+A1mWG3Llb/sRP33l3+pS+6XU
-	NXjT6cPu8luk0ClV4Ep0Be8Oftx4/flwiw61rEhQFMcnOx+trQ41d/BlYkg5yw3denfb
-	GTedi+xVGUekqRgN9gucVMENGfXZB6ncH+RaQ=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=NIur3FzXXCArSNpyZLnleUDY2fICD+9opu4R8tFVLgiWOtwqGS0qJRg0Ffuf4Edi+D
+	dXCHS/5KWnWSJ3qUdycJldgM0YleMsYEE0A3jSxVzkfZjzcQ/Tnmmlzf/O5kxbGgqR+d
+	XYWMf0ByDSHebaKSbd2PBCEIcdJ0sqQnV9PgQ=
+Received: by 10.204.160.86 with SMTP id m22mr143350bkx.82.1256830881303;
+	Thu, 29 Oct 2009 08:41:21 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-dhcp3-170.ethz.ch
+	[129.132.210.170])
+	by mx.google.com with ESMTPS id y15sm75641fkd.28.2009.10.29.08.41.19
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 29 Oct 2009 08:41:20 -0700 (PDT)
+Message-ID: <4AE9B79D.7050408@gmail.com>
+Date: Thu, 29 Oct 2009 16:41:17 +0100
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Sender: andrew.p.clausen@gmail.com
-Received: by 10.140.226.14 with SMTP id y14mr7818rvg.8.1256828289841; Thu, 29 
-	Oct 2009 07:58:09 -0700 (PDT)
-Date: Thu, 29 Oct 2009 14:58:09 +0000
-X-Google-Sender-Auth: a84326c6915872df
-Message-ID: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>
-From: Andrew Clausen <clausen@econ.upenn.edu>
-To: grub-devel@gnu.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20091029202000.61a00e31@shiva.selfip.org>
+In-Reply-To: <20091029202000.61a00e31@shiva.selfip.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [patch] grub incorrectly identifies ext3 as fat
+Subject: Re: success booting hdt.c32 module with memdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,57 +61,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2009 14:58:19 -0000
+X-List-Received-Date: Thu, 29 Oct 2009 15:41:27 -0000
 
-Hi all,
+Hello
+J. Bakshi wrote:
+> Hello list,
+>
+> Finally I got success booting hdt.c32 module ( hdt = hardware detection tool) with the latest floppy image released by hdt team. hdt.c32 is a syslinux module. As per their suggestion the following config works for me from usb stick.
+>
+> menuentry HDT {
+> linux16 /memdisk
+> initrd16 /<hdt_floppy_image>
+> }
+>
+> Though it would be nice to see grub's power to directly load syslinux module like this one :-)
+>
+>   
+I would be happy to have syslinux com32 glue level. Are you willing to
+code one?
+> HDT is really a must to have collection in the tool collection. It does not need to load an OS to collect info of your H/W. you can know more from  http://syslinux.zytor.com/wiki/index.php/Hdt_(Hardware_Detection_Tool)
+>
+> cheers 
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>   
 
-grub (both the boot loader, and grub-probe) incorrectly identifies my
-ext3 partition as containing a fat file system. This means it can't
-boot without manual tweaking.  The problem is caused by stale fat
-signatures... this is probably a common problem, as mke2fs often
-doesn't wipe old signatures.
 
-I wrote a patch.  In order for a file system to be considered
-detected, dir() must not only succeed, it also must find at least one
-file or directory. This is pretty effective at ruling out misdetecting
-a filesystem based on a stale signature that wasn't wiped by mkfs.
-This shouldn't have any collateral damage, because empty file systems
-are useless to Grub.
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
-I filed a bug report here:
-https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/463015
-
---- grub-1.97~beta4/kern/fs.c 2009-07-16 18:14:09.000000000 -0400
-+++ grub-1.97~beta4-fixed/kern/fs.c 2009-10-28 22:36:49.000000000 -0400
-@@ -65,12 +65,14 @@
- grub_fs_probe (grub_device_t device)
- {
-   grub_fs_t p;
-+ int found_file;
-   auto int dummy_func (const char *filename,
-          const struct grub_dirhook_info *info);
-
-   int dummy_func (const char *filename __attribute__ ((unused)),
-     const struct grub_dirhook_info *info __attribute__ ((unused)))
-     {
-+ found_file = 1;
-       return 1;
-     }
-
-@@ -82,8 +84,10 @@
-       for (p = grub_fs_list; p; p = p->next)
-  {
-    grub_dprintf ("fs", "Detecting %s...\n", p->name);
-+
-+ found_file = 0;
-    (p->dir) (device, "/", dummy_func);
-- if (grub_errno == GRUB_ERR_NONE)
-+ if (grub_errno == GRUB_ERR_NONE && found_file)
-      return p;
-
-    grub_error_push ();
-
-Cheers,
-Andrew
 
 
