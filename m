@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3chM-000140-CW
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 17:38:24 -0400
+	id 1N3dLC-0003p9-3F
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 18:19:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3chK-00013v-NN
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 17:38:22 -0400
+	id 1N3dL9-0003oi-2A
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 18:19:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3chF-00012l-A6
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 17:38:21 -0400
-Received: from [199.232.76.173] (port=49273 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3chF-00012i-4I
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 17:38:17 -0400
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:49621)
+	id 1N3dL4-0003nR-IJ
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 18:19:30 -0400
+Received: from [199.232.76.173] (port=55807 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3dL4-0003nK-Bx
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 18:19:26 -0400
+Received: from mail-yw0-f194.google.com ([209.85.211.194]:52338)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <andrew.p.clausen@gmail.com>) id 1N3chE-0000r8-K2
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 17:38:16 -0400
-Received: by pwj10 with SMTP id 10so311841pwj.26
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 14:38:15 -0700 (PDT)
+	(envelope-from <afsalopes@gmail.com>) id 1N3dL3-0006YL-Vp
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 18:19:26 -0400
+Received: by ywh32 with SMTP id 32so2171916ywh.14
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 15:19:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type; bh=GBWGLA8oKaQMwOy21j6jxZmXXOHAUOu5ENf6vne8aWo=;
-	b=KZzVi67A0CfX3Zv0nCF6HMAwOd2gTOH5S2WiAlH/1tHYX+ulfmLRYBb5GQB5ljydY0
-	11WlaDpKswytxka1fVCeu2oZuq2Zy9qQmmExcSO7JT6dunKAjpPxTQnHabcLdqtTtroq
-	0PlSOg4IbEvdVXsiF5f+Fcs30NiBam0YQLcp4=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:from:date:message-id:subject:to:content-type;
+	bh=5Miz4EdAXveB+65iyCzXVJWpSwVKsMrxU2TU3cCW/RA=;
+	b=sV3U/fECM6lKp0erQm79CsCTm6ZkpYIv0rbv+lYl1mBup8iRYdv6NqbpPVXVku8Bxn
+	QFQZXocdobtV8fSFW6ddyuMeI77wsiQQoOCR9XWZR+moE6ZrMhA3JICRM/xS+2hMunLs
+	LIQppEQXqaUYxscFP9dLhR5atRMDwj5WWI54w=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=D69R6KOAIIegaj+jg3qwjXYjhydRjIWQ5+HyNItU6B7ipSZJn3Yzbdetn+iKvrbGjc
-	FE9lHc8TIh4t8kQNsBeS42Y7YfnPbsXwRVZb5n/tI3oGJFUO/05TFuwXTwuSypzWxcoF
-	jAC288ufaQKmmDzrwIJOd/0Q91bF9WoYQ2FKk=
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=vCT5wc+cEztn5AbrhWHNrqybr9pqsQkanF+sLDDrJ5bnC1cJyv+Vj58xaQkj0vd9ji
+	G7n9RhXChSBSOCSd29W4T2aPFPFOTI4ucjBr924+SvQVI+npneWriDeJPySNUWgyfqni
+	5KNhaoVALZeIv0HRGC7Bp8cuMqbL9GVRciItE=
 MIME-Version: 1.0
-Sender: andrew.p.clausen@gmail.com
-Received: by 10.140.143.11 with SMTP id q11mr30716rvd.180.1256852295783; Thu, 
-	29 Oct 2009 14:38:15 -0700 (PDT)
-In-Reply-To: <9dd6c8710910291426u5d8923d6gc3eb21ae0ab7ffa7@mail.gmail.com>
-References: <9dd6c8710910291426u5d8923d6gc3eb21ae0ab7ffa7@mail.gmail.com>
-Date: Thu, 29 Oct 2009 17:38:15 -0400
-X-Google-Sender-Auth: 9315930f711b7f56
-Message-ID: <57a6d2110910291438m1652a6b1idb89dd9b628a55b5@mail.gmail.com>
-From: Andrew Clausen <clausen@econ.upenn.edu>
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=000e0cd21708a0157d047719baf1
+Received: by 10.90.10.40 with SMTP id 40mr1906207agj.85.1256854765071; Thu, 29 
+	Oct 2009 15:19:25 -0700 (PDT)
+In-Reply-To: <20091028225610.GA16736@thorin>
+References: <ca5a3f590910281511l73d46fc2q458ecd67893199b2@mail.gmail.com> 
+	<4AE8C29C.1070409@gmail.com>
+	<ca5a3f590910281535t58837dc8j69cb9af18ced0e31@mail.gmail.com> 
+	<20091028225610.GA16736@thorin>
+From: =?ISO-8859-1?Q?Andr=E9_Lopes?= <afsalopes@gmail.com>
+Date: Thu, 29 Oct 2009 22:19:05 +0000
+Message-ID: <ca5a3f590910291519x48d7f165o3b954fcb8daa1cea@mail.gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0016361e88b2ce6cd604771a4dce
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Fwd: Your grub patch doesn't apply
+Subject: Re: Problem building Grub2 on OSX
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,86 +56,166 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2009 21:38:22 -0000
+X-List-Received-Date: Thu, 29 Oct 2009 22:19:31 -0000
 
---000e0cd21708a0157d047719baf1
-Content-Type: text/plain; charset=UTF-8
+--0016361e88b2ce6cd604771a4dce
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+Continuing this thread, today i was going to make grub.efi file, and then
+another error om grub-mkimage:
 
-My patch for the bug
-https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/463015 apparently
-had some tabbing problems.  Jordan Ugga kindly fixed the patch up.
+Command:
+./grub-mkimage -v -d . -o grub.efi part_gpt hfsplus fat ext2 normal sh chai=
+n
+boot configfile
 
-Cheers,
-Andrew
+Output:
+(...)
+grub-mkimage: info: locating grub_zalloc at 0x4829
+grub-mkimage: info: locating memcpy at 0x3b82
+grub-mkimage: info: locating memmove at 0x3bc6
+grub-mkimage: info: locating start at 0x400
+grub-mkimage: info: locating start at 0x400
+grub-mkimage: error: undefined symbol memcmp
 
 
----------- Forwarded message ----------
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: 2009/10/29
-Subject: Your grub patch doesn't apply
-To: clausen@econ.upenn.edu
+After this i've tried to "svn update"(r2672) the sources but in the make
+execution:
+
+gcc -Ikern -I./kern -nostdinc -I. -I./include -I./include -Wall -W  -Wall -=
+W
+-Wshadow -Wpointer-arith -Wmissing-prototypes                  -Wundef
+-Wstrict-prototypes -g -Os -falign-jumps=3D1 -falign-loops=3D1
+-falign-functions=3D1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -DAPPLE_CC=3D1
+-fnested-functions -m32 -fno-stack-protector -mno-stack-arg-probe -Werror
+-fno-builtin -m32 -MD -c -o kernel_mod-kern_main.o kern/main.c
+In file included from kern/main.c:21:
+./include/grub/misc.h:23:20: error: stdarg.h: No such file or directory
+In file included from kern/main.c:21:
+./include/grub/misc.h:178: error: syntax error before =91va_list=92
+cc1: warnings being treated as errors
+./include/grub/misc.h:178: warning: function declaration isn=92t a prototyp=
+e
+./include/grub/misc.h:180: error: syntax error before =91va_list=92
+./include/grub/misc.h:180: warning: function declaration isn=92t a prototyp=
+e
+make: *** [kernel_mod-kern_main.o] Error 1
+
+Any hints, on this problem? The svn tag release_1_97 compiles just fine wit=
+h
+the include of stdarg.h.
+
+On Wed, Oct 28, 2009 at 10:56 PM, Robert Millan <rmh@aybabtu.com> wrote:
+
+> On Wed, Oct 28, 2009 at 10:35:23PM +0000, Andr=E9 Lopes wrote:
+> > Yes it was that. Now it builds almost fine!
+>
+> Fixed in SVN, thank you.
+>
+> > Now it just gives an ignored error building the docs, i think:
+> >
+> > [...]
+> > make: [docs/grub.info] Error 1 (ignored)
+>
+> This is to be expected.  Patches welcome.
+>
+> --
+> Robert Millan
+>
+>  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (a=
+nd
+>  how) you may access your data; but nobody's threatening your freedom: we
+>  still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
-When I tried to apply your patch to Ubuntu's grub 1.97 beta4 source it
-did not apply, your indentation is wrong.
 
-I don't know if it's that your mail client mangled the indentation or
-you just were screwed up by the fact that they use tabs and spaces for
-indentation ( ugh ) but you should fix your patch, make sure your
-email ( the whole thing ) can be successfully applied as a patch and
-resend it. Also, you might want to rename dummy_func since your patch
-makes it actually do something. I've attached the patch that ended up
-on the mailing list and the launchpad bug report, and a working patch.
+--=20
+Andr=E9 Lopes
+Jonathan Swift<http://www.brainyquote.com/quotes/authors/j/jonathan_swift.h=
+tml>
+- "May you live every day of your life."
 
-Sorry if you already knew all of that and it was just an oversight /
-MUA bug / error on my end.
+--0016361e88b2ce6cd604771a4dce
+Content-Type: text/html; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
-Jordan Uggla ( Jordan_U on irc.freenode.net )
+Continuing this thread, today i was going to make grub.efi file, and then a=
+nother error om grub-mkimage:<br><br>Command:<br>./grub-mkimage -v -d . -o =
+grub.efi part_gpt hfsplus fat ext2 normal sh chain boot configfile<br><br>
 
---000e0cd21708a0157d047719baf1
-Content-Type: application/octet-stream; name=your_patch
-Content-Disposition: attachment; filename=your_patch
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1e0py1i0
+Output:<br>(...)<br>grub-mkimage: info: locating grub_zalloc at 0x4829<br>g=
+rub-mkimage: info: locating memcpy at 0x3b82<br>grub-mkimage: info: locatin=
+g memmove at 0x3bc6<br>grub-mkimage: info: locating start at 0x400<br>
+grub-mkimage: info: locating start at 0x400<br>
+grub-mkimage: error: undefined symbol memcmp<br><br><br>After this i&#39;ve=
+ tried to &quot;svn update&quot;(r2672) the sources but in the make executi=
+on:<br><br>gcc -Ikern -I./kern -nostdinc -I. -I./include -I./include -Wall =
+-W=A0 -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 -Wundef -Wstrict-prototypes -g -Os -fa=
+lign-jumps=3D1 -falign-loops=3D1 -falign-functions=3D1 -mno-mmx -mno-sse -m=
+no-sse2 -mno-3dnow -DAPPLE_CC=3D1 -fnested-functions -m32 -fno-stack-protec=
+tor -mno-stack-arg-probe -Werror -fno-builtin -m32 -MD -c -o kernel_mod-ker=
+n_main.o kern/main.c<br>
 
-LS0tIGdydWItMS45N35iZXRhNC9rZXJuL2ZzLmMgMjAwOS0wNy0xNiAxODoxNDowOS4wMDAwMDAw
-MDAgLTA0MDAKKysrIGdydWItMS45N35iZXRhNC1maXhlZC9rZXJuL2ZzLmMgMjAwOS0xMC0yOCAy
-MjozNjo0OS4wMDAwMDAwMDAgLTA0MDAKQEAgLTY1LDEyICs2NSwxNCBAQAogZ3J1Yl9mc19wcm9i
-ZSAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UpCiB7CiAgIGdydWJfZnNfdCBwOworIGludCBmb3VuZF9m
-aWxlOwogICBhdXRvIGludCBkdW1teV9mdW5jIChjb25zdCBjaGFyICpmaWxlbmFtZSwKICAgICAg
-ICAgIGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tfaW5mbyAqaW5mbyk7CgogICBpbnQgZHVtbXlf
-ZnVuYyAoY29uc3QgY2hhciAqZmlsZW5hbWUgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogICAg
-IGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tfaW5mbyAqaW5mbyBfX2F0dHJpYnV0ZV9fICgodW51
-c2VkKSkpCiAgICAgeworIGZvdW5kX2ZpbGUgPSAxOwogICAgICAgcmV0dXJuIDE7CiAgICAgfQoK
-QEAgLTgyLDggKzg0LDEwIEBACiAgICAgICBmb3IgKHAgPSBncnViX2ZzX2xpc3Q7IHA7IHAgPSBw
-LT5uZXh0KQogIHsKICAgIGdydWJfZHByaW50ZiAoImZzIiwgIkRldGVjdGluZyAlcy4uLlxuIiwg
-cC0+bmFtZSk7CisKKyBmb3VuZF9maWxlID0gMDsKICAgIChwLT5kaXIpIChkZXZpY2UsICIvIiwg
-ZHVtbXlfZnVuYyk7Ci0gaWYgKGdydWJfZXJybm8gPT0gR1JVQl9FUlJfTk9ORSkKKyBpZiAoZ3J1
-Yl9lcnJubyA9PSBHUlVCX0VSUl9OT05FICYmIGZvdW5kX2ZpbGUpCiAgICAgIHJldHVybiBwOwoK
-ICAgIGdydWJfZXJyb3JfcHVzaCAoKTsK
---000e0cd21708a0157d047719baf1
-Content-Type: application/octet-stream; name=working_patch
-Content-Disposition: attachment; filename=working_patch
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1e0qk7u1
+In file included from kern/main.c:21:<br>./include/grub/misc.h:23:20: error=
+: stdarg.h: No such file or directory<br>In file included from kern/main.c:=
+21:<br>./include/grub/misc.h:178: error: syntax error before =91va_list=92<=
+br>
 
-ZGlmZiAtLWdpdCBhL2tlcm4vZnMuYyBiL2tlcm4vZnMuYwppbmRleCAwYzQ1NjM3Li4wMTU0ZGI0
-IDEwMDY0NAotLS0gYS9rZXJuL2ZzLmMKKysrIGIva2Vybi9mcy5jCkBAIC02NSwxMiArNjUsMTQg
-QEAgZ3J1Yl9mc190CiBncnViX2ZzX3Byb2JlIChncnViX2RldmljZV90IGRldmljZSkKIHsKICAg
-Z3J1Yl9mc190IHA7CisgIGludCBmb3VuZF9maWxlOwogICBhdXRvIGludCBkdW1teV9mdW5jIChj
-b25zdCBjaGFyICpmaWxlbmFtZSwKIAkJICAgICAgIGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tf
-aW5mbyAqaW5mbyk7CiAKICAgaW50IGR1bW15X2Z1bmMgKGNvbnN0IGNoYXIgKmZpbGVuYW1lIF9f
-YXR0cmlidXRlX18gKCh1bnVzZWQpKSwKIAkJICBjb25zdCBzdHJ1Y3QgZ3J1Yl9kaXJob29rX2lu
-Zm8gKmluZm8gIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSkKICAgICB7CisgICAgICBmb3VuZF9m
-aWxlID0gMTsKICAgICAgIHJldHVybiAxOwogICAgIH0KIApAQCAtODIsOCArODQsMTAgQEAgZ3J1
-Yl9mc19wcm9iZSAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UpCiAgICAgICBmb3IgKHAgPSBncnViX2Zz
-X2xpc3Q7IHA7IHAgPSBwLT5uZXh0KQogCXsKIAkgIGdydWJfZHByaW50ZiAoImZzIiwgIkRldGVj
-dGluZyAlcy4uLlxuIiwgcC0+bmFtZSk7CisKKwkgIGZvdW5kX2ZpbGUgPSAwOwogCSAgKHAtPmRp
-cikgKGRldmljZSwgIi8iLCBkdW1teV9mdW5jKTsKLQkgIGlmIChncnViX2Vycm5vID09IEdSVUJf
-RVJSX05PTkUpCisJICBpZiAoZ3J1Yl9lcnJubyA9PSBHUlVCX0VSUl9OT05FICYmIGZpbGVfZm91
-bmQpKQogCSAgICByZXR1cm4gcDsKIAogCSAgZ3J1Yl9lcnJvcl9wdXNoICgpOwo=
---000e0cd21708a0157d047719baf1--
+cc1: warnings being treated as errors<br>./include/grub/misc.h:178: warning=
+: function declaration isn=92t a prototype<br>./include/grub/misc.h:180: er=
+ror: syntax error before =91va_list=92<br>./include/grub/misc.h:180: warnin=
+g: function declaration isn=92t a prototype<br>
+
+make: *** [kernel_mod-kern_main.o] Error 1<br>=A0<br>Any hints, on this pro=
+blem? The svn tag release_1_97 compiles just fine with the include of stdar=
+g.h.<br><br><div class=3D"gmail_quote">On Wed, Oct 28, 2009 at 10:56 PM, Ro=
+bert Millan <span dir=3D"ltr">&lt;<a href=3D"mailto:rmh@aybabtu.com">rmh@ay=
+babtu.com</a>&gt;</span> wrote:<br>
+
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><div class=3D"im"=
+>On Wed, Oct 28, 2009 at 10:35:23PM +0000, Andr=E9 Lopes wrote:<br>
+&gt; Yes it was that. Now it builds almost fine!<br>
+<br>
+</div>Fixed in SVN, thank you.<br>
+<div class=3D"im"><br>
+&gt; Now it just gives an ignored error building the docs, i think:<br>
+&gt;<br>
+</div>&gt; [...]<br>
+<div class=3D"im">&gt; make: [docs/<a href=3D"http://grub.info" target=3D"_=
+blank">grub.info</a>] Error 1 (ignored)<br>
+<br>
+</div>This is to be expected. =A0Patches welcome.<br>
+<div class=3D"im"><br>
+--<br>
+Robert Millan<br>
+<br>
+ =A0The DRM opt-in fallacy: &quot;Your data belongs to us. We will decide w=
+hen (and<br>
+ =A0how) you may access your data; but nobody&#39;s threatening your freedo=
+m: we<br>
+ =A0still allow you to remove your data and not access it at all.&quot;<br>
+<br>
+<br>
+_______________________________________________<br>
+</div><div><div></div><div class=3D"h5">Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br><br clear=3D"all"><br>-- <br>Andr=E9 Lop=
+es<br><a href=3D"http://www.brainyquote.com/quotes/authors/j/jonathan_swift=
+.html" target=3D"_blank">Jonathan Swift</a> =A0- &quot;May you live every d=
+ay of your life.&quot;
+
+--0016361e88b2ce6cd604771a4dce--
 
 
