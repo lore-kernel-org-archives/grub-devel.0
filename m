@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3R1Q-0003Z8-GR
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 05:10:20 -0400
+	id 1N3RGA-00019f-UG
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 05:25:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3R1N-0003Wn-Ek
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:10:17 -0400
+	id 1N3RG8-00018H-ID
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:25:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3R1G-0003S7-Lo
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:10:15 -0400
-Received: from [199.232.76.173] (port=54301 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3R1G-0003Ry-Ek
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:10:10 -0400
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:55263)
+	id 1N3RG3-00015M-TF
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:25:31 -0400
+Received: from [199.232.76.173] (port=33145 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3RG2-00015G-KI
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:25:26 -0400
+Received: from mail-px0-f189.google.com ([209.85.216.189]:53939)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N3R1G-0007Gg-1C
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:10:10 -0400
-Received: by ewy28 with SMTP id 28so311340ewy.42
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 02:10:09 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1N3RG2-00015U-0C
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 05:25:26 -0400
+Received: by pxi27 with SMTP id 27so1113816pxi.25
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 02:25:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=h9MFcG7r1JWukeBovefkfyP2yEU4EpMMqbvsM3qjWpE=;
-	b=sq8h37Sn8yvP5g8SxlqmLqSPpO6wtSyXsOH1XgBqI05a4ny6cclveqAxYntS3HU4g+
-	a2jq0xog/TMTfl3e65ulwjrXrt8Md6JAs/kQLbcmQpaTHcBH81VjOSva/FatHI7qKCQM
-	VX/fskNYSLt2zOtoAMQ6LiJN9caYcXMga2nkA=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=qcPlg2oshxGM9TanwF0KYTCjzvcSRWkvr8KO/4/90Ms=;
+	b=ssQtpzZxEsp7Dqt3q/l0Nu9O1/kZseBnjBlF0iYRdf/RNcygjcTRSUmPhxDd/LtZvt
+	2sZHbLedDHaVHzn12haH20mnHWFzXRFv53xe9vgCernSaaRkfXTDRAJi1GaA0DWcrVAH
+	NMqzAbmic4RqMRKtx6+RaoQ58qpvqqq1bqNcU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=mgHNduGRkVg+Cr/gSKW+LnzBV+7xw0FDHg7dAFT5VR9Jgbb4Fis2CR0DxxbJZtih9F
-	USzF8kHiv8B0NzCzyc4HddtThgCbfaA8KpuD/4cjH6Fb29kiIQ4d0xGZJVtaFvcCUVOD
-	Cv3CbNfZ1VUNOJXWkb3qSE+v8LVkV3ri3ex5c=
-Received: by 10.210.9.5 with SMTP id 5mr2128845ebi.78.1256807409427;
-	Thu, 29 Oct 2009 02:10:09 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
-	by mx.google.com with ESMTPS id 24sm5126830eyx.13.2009.10.29.02.10.07
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 29 Oct 2009 02:10:07 -0700 (PDT)
-Message-ID: <4AE95BEC.4040102@gmail.com>
-Date: Thu, 29 Oct 2009 10:10:04 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=iwfzAy3ziTxCTXioMrpSB6nL3lEt6nonq/JeWVxeqii5X8j0kMYhxrPwVMJ+xpRndy
+	LA4a/1OzZMTPl/c5/yAPQzaBLYKjAE/CB/1GiXptraRBmbhXSRqkvInhQMN/yjznM0ZZ
+	FZ53ikRgbt5DzH7bavRK/j00brO5CVl0faBUI=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>	<ca0f59980910220115gfdcdd43sc44a7515f477a390@mail.gmail.com>	<48f46e890910222259t1c8508b3h413d69020a373f32@mail.gmail.com>	<ca0f59980910230031j6bdeb36em1f5422cca6f0d2d5@mail.gmail.com>	<48f46e890910240104o47421525o2cb7013a12696dc3@mail.gmail.com>	<48f46e890910250727g6bb5b762oeb8ca94f684b1cca@mail.gmail.com>	<ca0f59980910261124k7c9fb2ej2247174fb34995f@mail.gmail.com>	<ca0f59980910271034t62c069efo3dec7ec986c24aa5@mail.gmail.com>	<ca0f59980910281329v336841e4oe96954b7368737d7@mail.gmail.com>	<4AE8B3B3.7090103@gmail.com>
+Received: by 10.140.162.8 with SMTP id k8mr2295674rve.82.1256808325298; Thu, 
+	29 Oct 2009 02:25:25 -0700 (PDT)
+In-Reply-To: <4AE95BEC.4040102@gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910230031j6bdeb36em1f5422cca6f0d2d5@mail.gmail.com>
+	<48f46e890910240104o47421525o2cb7013a12696dc3@mail.gmail.com>
+	<48f46e890910250727g6bb5b762oeb8ca94f684b1cca@mail.gmail.com>
+	<ca0f59980910261124k7c9fb2ej2247174fb34995f@mail.gmail.com>
+	<ca0f59980910271034t62c069efo3dec7ec986c24aa5@mail.gmail.com>
+	<ca0f59980910281329v336841e4oe96954b7368737d7@mail.gmail.com>
+	<4AE8B3B3.7090103@gmail.com>
 	<ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
-In-Reply-To: <ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+	<4AE95BEC.4040102@gmail.com>
+Date: Thu, 29 Oct 2009 17:25:25 +0800
+Message-ID: <ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
@@ -61,55 +62,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2009 09:10:17 -0000
+X-List-Received-Date: Thu, 29 Oct 2009 09:25:33 -0000
 
-Bean wrote:
-> On Thu, Oct 29, 2009 at 5:12 AM, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
->   
->> Bean wrote:
->>     
->>> Hi,
+On Thu, Oct 29, 2009 at 5:10 PM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Bean wrote:
+>> On Thu, Oct 29, 2009 at 5:12 AM, Vladimir 'phcoder' Serbinenko
+>> <phcoder@gmail.com> wrote:
+>>
+>>> Bean wrote:
 >>>
->>> Update:
+>>>> Hi,
+>>>>
+>>>> Update:
+>>>>
+>>>> Add timeout, progressbar and savedefault.
+>>>>
+>>>> savedefault:
+>>>>
+>>>> Variable savedefault set the system default value. If savedefault=1,
+>>>> save the current boot item.
+>>>>
+>>>> You can also overwrite the default value for individual items, in
+>>>> menuentry statement --save option always save this item, and --nosave
+>>>> never save the item. If neither --save nor --nosave is specified, the
+>>>> system default in savedefault variable is checked.
+>>>>
+>>>>
+>>>>
+>>> Why do you need this over having a normal save_env? I don't see any
+>>> reason to prefer an ad-hoc here over general solution
 >>>
->>> Add timeout, progressbar and savedefault.
->>>
->>> savedefault:
->>>
->>> Variable savedefault set the system default value. If savedefault=1,
->>> save the current boot item.
->>>
->>> You can also overwrite the default value for individual items, in
->>> menuentry statement --save option always save this item, and --nosave
->>> never save the item. If neither --save nor --nosave is specified, the
->>> system default in savedefault variable is checked.
->>>
->>>
->>>       
->> Why do you need this over having a normal save_env? I don't see any
->> reason to prefer an ad-hoc here over general solution
->>     
->
-> Hi,
->
-> This is more convenient than adding a save_env command to every entry.
-> Users can just set savedefault=1 and all items are saved by default,
-> remove it and it's not saved anymore. They can also config each item
-> individually with --save and --nosave option, which is similar to
-> adding a save_env command at the beginning, but easier to edit.
->
->   
-It may be more convinient in this case but when you start adding ad-hoc
-structures to any programming languages you end up only clobbering it.
-This is why a simple language C became more widespread than clobbered
-Ada. If you want to execute code on running entries you will need signals
+>>
+>> Hi,
+>>
+>> This is more convenient than adding a save_env command to every entry.
+>> Users can just set savedefault=1 and all items are saved by default,
+>> remove it and it's not saved anymore. They can also config each item
+>> individually with --save and --nosave option, which is similar to
+>> adding a save_env command at the beginning, but easier to edit.
+>>
+>>
+> It may be more convinient in this case but when you start adding ad-hoc
+> structures to any programming languages you end up only clobbering it.
+> This is why a simple language C became more widespread than clobbered
+> Ada. If you want to execute code on running entries you will need signals
 
+Hi,
+
+But menuentry statement is already changed for similar reason. Colin
+adds --class option, you add --users option, why would add another
+option --save and --nosave be any difference ?
+
+BTW, the save_env method doesn't works menu items generated
+dynamically. For example, the menu items added by osdetect.lua or sub
+menu items by menu_create.
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Bean
 
+My repository: https://launchpad.net/burg
 
 
