@@ -1,51 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3Y6y-0000Az-M8
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 12:44:32 -0400
+	id 1N3bm6-0004s2-ON
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2009 16:39:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3Y6w-0000A6-VN
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 12:44:31 -0400
+	id 1N3bm3-0004p0-Nm
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 16:39:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3Y6s-00006k-DF
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 12:44:30 -0400
-Received: from [199.232.76.173] (port=47417 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3Y6r-00006W-Ul
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 12:44:25 -0400
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:59335)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bakshi12@gmail.com>) id 1N3Y6r-0004eX-Hc
-	for grub-devel@gnu.org; Thu, 29 Oct 2009 12:44:25 -0400
-Received: by bwz7 with SMTP id 7so2556502bwz.26
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2009 09:44:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=YSCwAFzv+o3aGTxnATOJKDo9cqdOlTAzRjxdtRfY4k0=;
-	b=F+pQj7TiqYHg/lCBj9/80nkkDXxwCuA1SjwOIDkUm1H7bNRenh6Yn/JYDKOCs3NPfp
-	EGwmiVxdZE8vWl2M0YrupMJggeVb/pR8Rf8ex2f+cav29/7qP+n9pQf53l66LHU3f/8R
-	AyMkHxDxmRj5vFk5c0xWogv1S4d+NJHiG3K2I=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	b=AmmO6gF6Dat8/1FBtDUUVleAAkAegoEg3SUAw7ED2QJhB+UnxuNybMEkw0zNOrzRB9
-	ywTLTnKyV1Dzwkg3tZb+YYzHlax5gJjLEpIcqE2Nt/lOWxhesnwe5iXi0lMKwtU5J9Op
-	HBlxpzghS87RRGPXNKbVeYD9U/6992j8jkWMI=
-Received: by 10.204.24.69 with SMTP id u5mr224782bkb.1.1256834664568;
-	Thu, 29 Oct 2009 09:44:24 -0700 (PDT)
-Received: from shiva.selfip.org ([115.187.54.124])
-	by mx.google.com with ESMTPS id 28sm4435180fkx.31.2009.10.29.09.44.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 29 Oct 2009 09:44:23 -0700 (PDT)
-Date: Thu, 29 Oct 2009 22:06:44 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091029220644.61b50690@shiva.selfip.org>
-X-Mailer: Claws Mail 3.7.3 (GTK+ 2.18.2; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: one more success, dban is boot-able by grub2
+	id 1N3bly-0004k3-Gi
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 16:39:10 -0400
+Received: from [199.232.76.173] (port=48999 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3bly-0004jp-9r
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 16:39:06 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35446 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3blx-0000iV-EL
+	for grub-devel@gnu.org; Thu, 29 Oct 2009 16:39:06 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3blt-0006RE-RI; Thu, 29 Oct 2009 21:39:02 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3blt-00012b-Ms; Thu, 29 Oct 2009 21:39:01 +0100
+Date: Thu, 29 Oct 2009 21:39:01 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Stefan Reinauer <stepan@coresystems.de>
+Message-ID: <20091029203901.GF3840@thorin>
+References: <20091026202053.GA21647@flashgordon>
+	<20091029001756.GA12115@thorin> <4AE95936.5080408@coresystems.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4AE95936.5080408@coresystems.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"Andreas B. Mundt" <andi.mundt@web.de>, coreboot@coreboot.org
+Subject: Re: [coreboot] grub as coreboot payload
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,20 +52,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2009 16:44:31 -0000
+X-List-Received-Date: Thu, 29 Oct 2009 20:39:12 -0000
 
-Hello list,
+On Thu, Oct 29, 2009 at 09:58:30AM +0100, Stefan Reinauer wrote:
+> Robert Millan wrote:
+> > On Mon, Oct 26, 2009 at 09:20:53PM +0100, Andreas B. Mundt wrote:
+> >   
+> >> Hi,
+> >>
+> >> first, congratulations to the 1.97-release!
+> >>
+> >> I vainly tried to run the latest grub2 (Revision: 2663) as payload to
+> >> coreboot (Revision: 4852) following the wikipage: 
+> >>
+> >> 	  http://grub.enbug.org/CoreBoot
+> >>
+> >> Is this page still up to date and does anybody use grub2 as payload
+> >> successfully? How? 
+> >>     
+> >
+> > Hi,
+> >
+> > It appears that since r4534 (move to Kconfig), Multiboot information is no
+> > longer built in by default.  You have to enable it in "System tables" /
+> > "Generate Multiboot tables (for GRUB2)", then GRUB works fine (at least
+> > on QEMU, which I just tested).
+> >
+> > Coreboot developers: would you consider enabling it again?  The overhead
+> > is minimal, and it would make this less confusing for users.
+> >
+> >   
+> 
+> Just checked, they're placed somewhere in the F segment.
+> 
+> That means they'll be overwritten when SeaBIOS is used as payload. Not
+> tragic, but is there a better place we can put them? or would this even
+> be unhealthy or useless?
 
-I also get success to boot dban ima image ( hdd eraser )
+It is useless.  It would become useful when SeaBIOS supports Multiboot.
 
-menuentry dban {
+But then, in order to get the main benefit of that (being loadable from
+PC/BIOS + GRUB stack), it can't be linked in F segment anyway.
 
-linux16  /memdisk
-initrd18 /dban_ima_image
-}
+(Btw, I think a Multiboot SeaBIOS would be really interesting, specially
+on non-BIOS x86 platforms like OFW or EFI)
 
-Cheers.
+-- 
+Robert Millan
 
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
