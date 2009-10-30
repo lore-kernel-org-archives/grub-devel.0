@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3tHl-0007lS-Af
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 11:21:05 -0400
+	id 1N3wPz-0002Qt-Ok
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3tHi-0007ju-1K
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:21:02 -0400
+	id 1N3wPx-0002Mt-6I
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3tHa-0007eE-LB
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:58 -0400
-Received: from [199.232.76.173] (port=51873 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3tHa-0007e5-A4
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:54 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53031 helo=aybabtu.com)
+	id 1N3wPs-0002JE-If
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:44 -0400
+Received: from [199.232.76.173] (port=60429 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3wPs-0002J1-Ed
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:40 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:47157 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3tHZ-0002CN-Vr
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:54 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3wPs-0002cS-0a
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:40 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1N3tHV-00022Y-BJ; Fri, 30 Oct 2009 16:20:49 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N3wPj-0002cx-6d
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 19:41:33 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1N3tHV-0002a3-Ui; Fri, 30 Oct 2009 16:20:49 +0100
-Date: Fri, 30 Oct 2009 16:20:49 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N3wPg-0002y7-HM
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 19:41:28 +0100
+Date: Fri, 30 Oct 2009 19:41:28 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091030152049.GA9604@thorin>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091030184128.GA11320@thorin>
+References: <20091029202000.61a00e31@shiva.selfip.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20091029202000.61a00e31@shiva.selfip.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Vladimir Serbinenko <phcoder@gmail.com>, Colin Watson <cjwatson@ubuntu.com>
-Subject: Important notice regarding Bazaar repository
+Subject: Re: success booting hdt.c32 module with memdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,36 +49,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2009 15:21:02 -0000
+X-List-Received-Date: Fri, 30 Oct 2009 18:41:45 -0000
 
+On Thu, Oct 29, 2009 at 08:20:00PM +0530, J. Bakshi wrote:
+> 
+> Though it would be nice to see grub's power to directly load syslinux module like this one :-)
 
-Bazaar repository has been reconstructed and will soon be uploaded.  Here
-are some important notes to take into account in order to prevent this
-from happening again.
+If this module is free software, we can adjust it to support a true boot
+standard like Multiboot.  Then HDT would be useful in other setups (e.g.
+GRUB Legacy or coreboot).
 
-  - Don't use a bzr-svn version earlier than 1.0.0.  At 0.4.10 is buggy and
-    corrupts your repository.  Actually, if you can, avoid bzr-svn completely.
-    I will use it to resync trunk, and this should suffice for now.
+I think a patch that adds Multiboot support to HDT would be more useful
+than another standalone loader.
 
-  - Remove bzr-svn cache.  Data corruption most likely spread to it (this
-    happened to me):
-
-    $ rm -rf ~/.bazaar/svn-cache/
-
-  - Don't use bzr-svn to commit to trunk (either original or mirror).  Use
-    svn against the original svn repository.
-
-  - Some of the pre-existing branches were corrupted and must NOT be re-pushed
-    as-is.  Before pushing any new work to the repository (be it a new branch
-    or an update to an existing one), verify that it is clean:
-
-    - Make sure bzr-svn cache was removed.
-    - Enter a directory that is NOT part of any local shared-repo.
-    - bzr co ../path/to/local/branch
-
-    In some branches, (for example, /people/robertmh/ntldr), this will result
-    in bzr error indicating the data is corrupt.  If that doesn't happen, go
-    ahead with the push but please NOTIFY ME either by mail or IRC.
+(but failing that, we could have yet another loader, of course)
 
 -- 
 Robert Millan
