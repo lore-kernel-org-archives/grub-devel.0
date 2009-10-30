@@ -1,55 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3qGA-0008D6-9x
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 08:07:14 -0400
+	id 1N3tHl-0007lS-Af
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 11:21:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3qG7-0008CN-Cd
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 08:07:11 -0400
+	id 1N3tHi-0007ju-1K
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:21:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3qG1-0008Ac-Fq
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 08:07:09 -0400
-Received: from [199.232.76.173] (port=58849 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3qG1-0008AW-CZ
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 08:07:05 -0400
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:40864)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N3qG0-0000Yi-V3
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 08:07:05 -0400
-Received: by pwj10 with SMTP id 10so642803pwj.26
-	for <grub-devel@gnu.org>; Fri, 30 Oct 2009 05:07:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=eLb2x7UIHGuAW5k0Xw0pNkcNsxQetPsr32W+iGfrsrE=;
-	b=SXFq+79XMaQ+OLOOKR9YnXV1osvp+/GBBYGeCLSSG3ORcX6syn1Gjmml9imIkIfIK6
-	LxFGBJRMsnUjlEid6zhGccufgucXcGRnVPKdm+xClTgJrqxgaFNXEFn9onq5ylMw7REj
-	T5pUp5RU5dWVsEw3OSnItUf/SoqustXSPwnzo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=YkbN6qBuSCycSu7L+XKBA6yfNm4ZUmOpyEceSgpN0Sc4tmR167BGrValI7wSy1CW80
-	rNB1SlZM+T3TSgdk1smqUUwLOGwTMvIioSiGgluIpwk02LqgVc5ckA/oWhKGHtGH32Ma
-	geOVSOugVe6ibsUB5oU8Is7K46OQ+YT1NY0TU=
+	id 1N3tHa-0007eE-LB
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:58 -0400
+Received: from [199.232.76.173] (port=51873 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3tHa-0007e5-A4
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:54 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:53031 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3tHZ-0002CN-Vr
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 11:20:54 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3tHV-00022Y-BJ; Fri, 30 Oct 2009 16:20:49 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3tHV-0002a3-Ui; Fri, 30 Oct 2009 16:20:49 +0100
+Date: Fri, 30 Oct 2009 16:20:49 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20091030152049.GA9604@thorin>
 MIME-Version: 1.0
-Received: by 10.141.12.11 with SMTP id p11mr81462rvi.231.1256904424025; Fri, 
-	30 Oct 2009 05:07:04 -0700 (PDT)
-In-Reply-To: <ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
-References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
-	<ca0f59980910261124k7c9fb2ej2247174fb34995f@mail.gmail.com>
-	<ca0f59980910271034t62c069efo3dec7ec986c24aa5@mail.gmail.com>
-	<ca0f59980910281329v336841e4oe96954b7368737d7@mail.gmail.com>
-	<4AE8B3B3.7090103@gmail.com>
-	<ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
-	<4AE95BEC.4040102@gmail.com>
-	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
-	<4AE96168.8070605@gmail.com>
-	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
-Date: Fri, 30 Oct 2009 20:07:03 +0800
-Message-ID: <ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [GITGRUB] New menu interface (implementation)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Vladimir Serbinenko <phcoder@gmail.com>, Colin Watson <cjwatson@ubuntu.com>
+Subject: Important notice regarding Bazaar repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,33 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2009 12:07:11 -0000
+X-List-Received-Date: Fri, 30 Oct 2009 15:21:02 -0000
 
-Hi,
 
-Update:
+Bazaar repository has been reconstructed and will soon be uploaded.  Here
+are some important notes to take into account in order to prevent this
+from happening again.
 
-Support enter key in edit. You can use enter key to break a line into
-two. Use backspace at the beginning of a line to join two lines into
-one.
+  - Don't use a bzr-svn version earlier than 1.0.0.  At 0.4.10 is buggy and
+    corrupts your repository.  Actually, if you can, avoid bzr-svn completely.
+    I will use it to resync trunk, and this should suffice for now.
 
-Support md5 password. Use utility grub-mkpasswd to generate md5
-password, for example:
+  - Remove bzr-svn cache.  Data corruption most likely spread to it (this
+    happened to me):
 
-grub-mkpasswd 123456
+    $ rm -rf ~/.bazaar/svn-cache/
 
-Output:
-$1$qn6KtRs$nO9.aB.p85BBI2w.KYko6.
+  - Don't use bzr-svn to commit to trunk (either original or mirror).  Use
+    svn against the original svn repository.
 
-The use this in grub.cfg:
+  - Some of the pre-existing branches were corrupted and must NOT be re-pushed
+    as-is.  Before pushing any new work to the repository (be it a new branch
+    or an update to an existing one), verify that it is clean:
 
-password --md5 admin '$1$qn6KtRs$nO9.aB.p85BBI2w.KYko6.'
+    - Make sure bzr-svn cache was removed.
+    - Enter a directory that is NOT part of any local shared-repo.
+    - bzr co ../path/to/local/branch
 
-Don't forget the '' otherwise $ would be used to expand variable.
+    In some branches, (for example, /people/robertmh/ntldr), this will result
+    in bzr error indicating the data is corrupt.  If that doesn't happen, go
+    ahead with the push but please NOTIFY ME either by mail or IRC.
 
 -- 
-Bean
+Robert Millan
 
-My repository: https://launchpad.net/burg
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
