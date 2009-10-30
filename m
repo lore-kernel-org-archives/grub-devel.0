@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N3wPz-0002Qt-Ok
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:47 -0400
+	id 1N3wTt-0005OO-6L
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2009 14:45:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N3wPx-0002Mt-6I
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:45 -0400
+	id 1N3wTs-0005Nm-AW
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:45:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N3wPs-0002JE-If
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:44 -0400
-Received: from [199.232.76.173] (port=60429 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N3wPs-0002J1-Ed
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:40 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:47157 helo=aybabtu.com)
+	id 1N3wTn-0005Ml-RT
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:45:48 -0400
+Received: from [199.232.76.173] (port=46656 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N3wTn-0005Mi-NZ
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:45:43 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:40922 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3wPs-0002cS-0a
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:41:40 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N3wTn-0003A9-9d
+	for grub-devel@gnu.org; Fri, 30 Oct 2009 14:45:43 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N3wPj-0002cx-6d
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 19:41:33 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3wTi-0002dI-N9; Fri, 30 Oct 2009 19:45:40 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N3wPg-0002y7-HM
-	for grub-devel@gnu.org; Fri, 30 Oct 2009 19:41:28 +0100
-Date: Fri, 30 Oct 2009 19:41:28 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N3wTf-0002zv-N6; Fri, 30 Oct 2009 19:45:35 +0100
+Date: Fri, 30 Oct 2009 19:45:35 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091030184128.GA11320@thorin>
-References: <20091029202000.61a00e31@shiva.selfip.org>
+To: grub-devel@gnu.org
+Message-ID: <20091030184535.GB11320@thorin>
+References: <20091030152049.GA9604@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091029202000.61a00e31@shiva.selfip.org>
+In-Reply-To: <20091030152049.GA9604@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: success booting hdt.c32 module with memdisk
+Cc: Vladimir Serbinenko <phcoder@gmail.com>, Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: Important notice regarding Bazaar repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,20 +50,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2009 18:41:45 -0000
+X-List-Received-Date: Fri, 30 Oct 2009 18:45:48 -0000
 
-On Thu, Oct 29, 2009 at 08:20:00PM +0530, J. Bakshi wrote:
+On Fri, Oct 30, 2009 at 04:20:49PM +0100, Robert Millan wrote:
+>   - Some of the pre-existing branches were corrupted and must NOT be re-pushed
+>     as-is.  Before pushing any new work to the repository (be it a new branch
+>     or an update to an existing one), verify that it is clean:
 > 
-> Though it would be nice to see grub's power to directly load syslinux module like this one :-)
+>     - Make sure bzr-svn cache was removed.
+>     - Enter a directory that is NOT part of any local shared-repo.
+>     - bzr co ../path/to/local/branch
+> 
+>     In some branches, (for example, /people/robertmh/ntldr), this will result
+>     in bzr error indicating the data is corrupt.  If that doesn't happen, go
+>     ahead with the push but please NOTIFY ME either by mail or IRC.
 
-If this module is free software, we can adjust it to support a true boot
-standard like Multiboot.  Then HDT would be useful in other setups (e.g.
-GRUB Legacy or coreboot).
-
-I think a patch that adds Multiboot support to HDT would be more useful
-than another standalone loader.
-
-(but failing that, we could have yet another loader, of course)
+Btw, for extra safety I recommend that you create a new local shared-repo, and
+for each branch once it's been verified that it is not corrupt, you merge it
+into the new repo untill it is feasible to remove the old one.
 
 -- 
 Robert Millan
