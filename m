@@ -1,38 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4FGr-0001wA-Sh
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 10:49:37 -0400
+	id 1N4FcG-00017m-2D
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 11:11:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4FGp-0001up-RT
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 10:49:35 -0400
+	id 1N4FcE-00017X-Gy
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 11:11:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4FGk-0001uE-Qt
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 10:49:35 -0400
-Received: from [199.232.76.173] (port=39618 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4FGk-0001uB-LP
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 10:49:30 -0400
-Received: from moutng.kundenserver.de ([212.227.17.8]:53939)
+	id 1N4FcD-00017C-3Y
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 11:11:42 -0400
+Received: from [199.232.76.173] (port=50007 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4FcC-000179-UW
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 11:11:40 -0400
+Received: from apollo.dupie.be ([85.17.239.130]:47229)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N4FGk-0002Uv-1H
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 10:49:30 -0400
-Received: from [85.180.16.168] (e180016168.adsl.alicedsl.de [85.180.16.168])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MMYL0-1N5tgs1nI6-008TPV; Sat, 31 Oct 2009 15:49:29 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <info@dupondje.be>) id 1N4FcC-0006AV-KN
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 11:11:40 -0400
+Received: from [192.168.3.138] (235.167-78-194.adsl-static.isp.belgacom.be
+	[194.78.167.235]) (Authenticated sender: info@dupondje.be)
+	by apollo.dupie.be (Postfix) with ESMTP id B39791E507DF
+	for <grub-devel@gnu.org>; Sat, 31 Oct 2009 16:11:38 +0100 (CET)
+Message-ID: <4AEC53A9.6040907@dupondje.be>
+Date: Sat, 31 Oct 2009 16:11:37 +0100
+From: Jean-Louis Dupond <info@dupondje.be>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20091024130600.GA29752@thorin>
-References: <20091024130600.GA29752@thorin>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 31 Oct 2009 15:49:27 +0100
-Message-ID: <1257000567.3186.19.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19XFgFVuXSCkf9lOL1YysHqlA69oRJ5VPS5lni
-	Hdm5sB995mo1C1a4BKlRGGr6VYzOXrMUoT5YE+yCWFKO1cmolj
-	uh6N7R1CU5P/we72BC/UydjXEUD6zrr
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Experimental branch of GRUB
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: GRUB2 and DMRAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,24 +40,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2009 14:49:36 -0000
+X-List-Received-Date: Sat, 31 Oct 2009 15:11:42 -0000
 
-Am Samstag, den 24.10.2009, 15:06 +0200 schrieb Robert Millan:
-> 
-> An experimental branch of GNU GRUB is now available:
-> 
-[...]
-> 
-> I'm appointing Vladimir Serbinenko as the developer in charge of this branch.
-> Patches may be merged in it at his discretion. 
+Is there already a possibility to get DMRAID working with GRUB2?
+Even when the /boot device is on a DMRAID partition.
 
-Vladimir whats your policy for merging trunk into experimental?
-Do you want to track it on your own to keep them in sync?
+Seems like we have already a dmraid_nvidia module, but that doesn't work?
 
+It would be very nice to get grub2 & dmraid working nicely together.
+As we are now stuck to grub1 for that.
 
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+Greets
+JL
 
 
