@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4Hn1-000476-6B
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 13:30:59 -0400
+	id 1N4IHZ-0007Nf-Tj
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 14:02:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4Hmz-00045m-L5
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 13:30:57 -0400
+	id 1N4IHY-0007NM-3h
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:02:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4Hmv-00044X-0T
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 13:30:57 -0400
-Received: from [199.232.76.173] (port=60887 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4Hmu-00044L-FR
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 13:30:52 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:50907 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4Hmu-0000Pg-5Q
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 13:30:52 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4Hmn-00061i-0n
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 18:30:45 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4Hmo-0006jp-Hx
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 18:30:46 +0100
-Date: Sat, 31 Oct 2009 18:30:46 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091031173046.GA25795@thorin>
-References: <1257008516.3149.45.camel@ron-desktop>
+	id 1N4IHT-0007Mu-Fb
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:02:31 -0400
+Received: from [199.232.76.173] (port=47159 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4IHT-0007Mo-CK
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:02:27 -0400
+Received: from sif.is.scarlet.be ([193.74.71.28]:34338)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <rubisher@scarlet.be>) id 1N4IHS-0004To-Ou
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:02:27 -0400
+Received: from [213.49.126.237] (ip-213-49-126-237.dsl.scarlet.be
+	[213.49.126.237]) (authenticated bits=0)
+	by sif.is.scarlet.be (8.14.2/8.14.2) with ESMTP id n9VI2LKQ023729;
+	Sat, 31 Oct 2009 19:02:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
+	t=1257012143; bh=VmBgWXw2uhd4ygrGjAaWOKmpk4gT4cH9XjsgQ0iK9X4=;
+	h=Message-ID:Date:From:MIME-Version:To:Subject:References:
+	In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	b=2rdvEF8HsqApJkRM43xPTq2kCb5knhvu8/rApNuV++z0U1BOHp5JJaN0E1pwoks2B
+	yM6wpWmw8JlUDbzUCBP5PPo9frKtE7UYBdsrfbxtS6ou9ieyX70kNEjeVFssiTE1yv
+	7ocrcmUJP6n47PRT0cGaFj63jjfDWz8afIiFlqHw=
+Message-ID: <4AEC7BAD.3020903@scarlet.be>
+Date: Sat, 31 Oct 2009 18:02:21 +0000
+From: rubisher <rubisher@scarlet.be>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1257008516.3149.45.camel@ron-desktop>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>	<20091030185759.GA30150@thorin>	<57a6d2110910301219w236e2472oa28e726d7876e4ae@mail.gmail.com>	<20091030224639.GA32482@thorin>	<57a6d2110910302344x4209dcb4mb745e30487ad7428@mail.gmail.com>
+	<1256983491.3186.2.camel@fz.local>
+In-Reply-To: <1256983491.3186.2.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DCC-scarlet.be-Metrics: sif 20001; Body=2 Fuz1=2 Fuz2=2
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: "error: invalid magic number" when booting from ISO loopback
+Subject: Re: [patch] grub incorrectly identifies ext3 as fat
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,43 +52,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2009 17:30:58 -0000
+X-List-Received-Date: Sat, 31 Oct 2009 18:02:32 -0000
 
-On Sat, Oct 31, 2009 at 06:01:56PM +0100, Ron wrote:
-> Hi,
+Hello Felix,
+
+Felix Zielcke wrote:
+> Am Samstag, den 31.10.2009, 02:44 -0400 schrieb Andrew Clausen:
+>> Hi,
+>>
+>> 2009/10/30 Robert Millan <rmh@aybabtu.com>:
+>>>> What about probing in the boot-loader?
+>>> It's too late then.  grub-install needs to know which filesystem module has
+>>> to be included in core.img.
+>> What if the core.img contains modules for 2 or more file systems?
+>>
 > 
-> I was playing around with Grub2 (latest svn version) and its loopback
-> feature and had some problems to boot an ISO. The ISO file is the 32Bit
-> version of Ubuntu 9.10 which is located on a 8GB USB flash drive with
-> one FAT32 partition. I've tried to boot it with the following menu
-> entry:
+> That only happens if you use grub-install with --modules or you directly
+> create it with grub-mkimage.
+> By default there's just one module and there only needs to be one.
+> The one to access /boot/grub.
+> It doestn't make sense to include more then one fs module into core.img
+> With grub.efi the situation seems to be different though. But IMO it's a
+> bug there.
 > 
-> menuentry "Ubuntu" {
->     set isofile="/boot/isos/ubuntu-9.10-desktop-i386.iso"
 > 
->     loopback loop $isofile 
->     linux (loop)/casper/vmlinuz boot=casper iso-scan/filename=$isofile
-> quiet splash noprompt --
->     initrd (loop)/casper/initrd.lz
-> }
-> 
-> This entry fails silently and when the commands were executed one by one
-> the linux command shows the error message "error: invalid magic number".
+To boot my debian installation on an ibm p5 lpar, I am trying to install grub2 i.e. working with grub-ieee1275.
+I try first to rebuild grub-1.97~beta4 but it was failing.
+I finaly find out that I can build and boot grub2 (only) with another gcc optimization option (-O0 in place of default -Os).
 
-This error means vmlinuz wasn't read correctly.
+But it still failed to boot the linux kernel after grub-install:
+1/ here is the chrooted mount points:
+/dev/sdb6 on /mnt/NewInst type ext3 (rw)
+/dev/sdb3 on /mnt/NewInst/boot type ext3 (rw)
+/dev/sdb1 on /mnt/NewInst/boot/grub type vfat (rw)
+/dev/mapper/p5tst001vg-var on /mnt/NewInst/var type ext3 (rw)
 
-This could be either a problem in loopback/iso9660 or a problem in the
-partition that contains ubuntu-9.10-desktop-i386.iso.
+ps: /mnt/NewInst/boot/grub have to be a mount point for grub-install;
+if it wasn't: # grub-install hd1
+/boot/grub must be a mount point.
+and must be a fat16 (or iirc hfs) for ofs
 
-Can you figure out which applies?  For example, if you put a physical CD
-with ubuntu-9.10-desktop-i386.iso in the drive and access it from
-GRUB (via ata.mod), are you able to load Linux this way?
+2/ a typical menu entry:
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Debian GNU/Linux, with Linux 2.6.30-2-powerpc64" {
+         insmod ext2
+         set root=(hd1,3)
+         search --no-floppy --fs-uuid --set 16ef0754-c845-46e9-a948-b9669ee68329
+         linux   /vmlinux-2.6.30-2-powerpc64 root=UUID=3c51c43e-63a7-4ff1-9b1c-cf98addcb7ed ro  quiet
+         initrd  /initrd.img-2.6.30-2-powerpc64
+}
 
--- 
-Robert Millan
+and at the grub sh prompt, ls doesn't report any disk?
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Even thought: # more /boot/grub/device.map
+(hd0)	/dev/sda
+(hd1)	/dev/sdb
+
+Could it be for the reason you explained above?
+
+I am worry of it because when I copy vmlinux-2.6.30-2-powerpc64 and initrd.img-2.6.30-2-powerpc64 in the 
+/mnt/NewInst/boot/grub fs and this simple menuentry:
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Debian GNU/Linux, with Linux 2.6.30-2-powerpc64" {
+         linux   /vmlinux-2.6.30-2-powerpc64 root=UUID=3c51c43e-63a7-4ff1-9b1c-cf98addcb7ed ro sysrq=1 insmod=sym53c8xx 
+insmod=ipr quiet
+         initrd  /initrd.img-2.6.30-2-powerpc64
+}
+
+the debian installation finaly boot fine ;<)
+The problem is that this vfat fs afaik must be < then 24Mb and btw couldn't contained more then one kernel image (and its 
+initrd), though.
+
+Tia for further advise,
+	J.
 
 
