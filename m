@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4Iww-0007XT-Si
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 14:45:18 -0400
+	id 1N4Ixp-0007q2-L3
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 14:46:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4Iwv-0007XC-Jj
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:45:17 -0400
+	id 1N4Ixo-0007pp-MK
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:46:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4Iwq-0007Vj-W9
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:45:17 -0400
-Received: from [199.232.76.173] (port=48327 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4Iwq-0007Vg-TF
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:45:12 -0400
-Received: from moutng.kundenserver.de ([212.227.17.9]:60903)
+	id 1N4Ixk-0007p7-3v
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:46:12 -0400
+Received: from [199.232.76.173] (port=48337 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4Ixj-0007p1-UI
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:46:07 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:61311)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N4Iwq-0002Ts-CB
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:45:12 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1N4Ixj-0002aI-9F
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 14:46:07 -0400
 Received: from [85.180.16.168] (e180016168.adsl.alicedsl.de [85.180.16.168])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0Lb8B7-1MKHoU0Ecz-00kbYO; Sat, 31 Oct 2009 19:45:11 +0100
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0M5c8C-1MFfFe0snY-00xqbt; Sat, 31 Oct 2009 19:46:06 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <4AEC82E0.3010107@gmail.com>
-References: <20091024130600.GA29752@thorin>
-	<1257000567.3186.19.camel@fz.local>  <4AEC82E0.3010107@gmail.com>
+In-Reply-To: <4AEC7BAD.3020903@scarlet.be>
+References: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>
+	<20091030185759.GA30150@thorin>
+	<57a6d2110910301219w236e2472oa28e726d7876e4ae@mail.gmail.com>
+	<20091030224639.GA32482@thorin>
+	<57a6d2110910302344x4209dcb4mb745e30487ad7428@mail.gmail.com>
+	<1256983491.3186.2.camel@fz.local>  <4AEC7BAD.3020903@scarlet.be>
 Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 31 Oct 2009 19:45:10 +0100
-Message-ID: <1257014710.3186.35.camel@fz.local>
+Date: Sat, 31 Oct 2009 19:46:05 +0100
+Message-ID: <1257014765.3186.36.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.28.1 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX185eEW0Wy4n7qQuK6eEPkcbKwM1Sra8eLSyUqz
-	qksiRYfi2mw8Fptj+JGA5YzlSUIpv1bGYnv3JIlqRkOenYfHdq
-	0EcfvColNeVjzbyaGtx6mts8mDNyUNW
+X-Provags-ID: V01U2FsdGVkX19vf9USfjCX8LmjEpOelWqrhpodeD4O/ec/Rcp
+	z+UZpek9B0mluiJEvDE+CtajFfG8n4xu3GpUh1SS4eJKjS8rCb
+	ofD861jy5Iu8KuCNLZH0A==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Experimental branch of GRUB
+Subject: Re: [patch] grub incorrectly identifies ext3 as fat
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,37 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2009 18:45:17 -0000
+X-List-Received-Date: Sat, 31 Oct 2009 18:46:12 -0000
 
-Am Samstag, den 31.10.2009, 19:33 +0100 schrieb Vladimir 'phcoder'
-Serbinenko:
-> Felix Zielcke wrote:
-> > Am Samstag, den 24.10.2009, 15:06 +0200 schrieb Robert Millan:
-> >   
-> >> An experimental branch of GNU GRUB is now available:
-> >>
-> >>     
-> > [...]
-> >   
-> >> I'm appointing Vladimir Serbinenko as the developer in charge of this branch.
-> >> Patches may be merged in it at his discretion. 
-> >>     
-> >
-> > Vladimir whats your policy for merging trunk into experimental?
-> > Do you want to track it on your own to keep them in sync?
-> >
-> >
-> >   
-> As nyu said everything which is ok for mainline is ok for experimental
-> and so the only issue are conflicts but in practice any sane way to
-> resolve them is ok. So I feel like no discussion should be necessary
-> about this
+Am Samstag, den 31.10.2009, 18:02 +0000 schrieb rubisher:
+> and at the grub sh prompt, ls doesn't report any disk?
 > 
+> Even thought: # more /boot/grub/device.map
+> (hd0)   /dev/sda
+> (hd1)   /dev/sdb
 
-Well my question was mainly `Do you want to merge trunk into it or can
-anyone of us do it?'
-But seems like so :)
+device.map is only used for the utilities.
+real GRUB never uses it.
 
+> Could it be for the reason you explained above? 
+
+Sorry but I don't know anything at all about Openfirmware.
 
 -- 
 Felix Zielcke
