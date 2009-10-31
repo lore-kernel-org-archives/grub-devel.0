@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4JPO-0002gE-7q
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 15:14:42 -0400
+	id 1N4JQp-0003h5-KG
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4JPN-0002f0-43
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:14:41 -0400
+	id 1N4JQn-0003eN-LV
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4JPL-0002dn-Mi
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:14:39 -0400
-Received: from [199.232.76.173] (port=45896 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4JPL-0002db-Gq
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:14:39 -0400
-Received: from ey-out-1920.google.com ([74.125.78.144]:54913)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N4JPL-0007xq-4r
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:14:39 -0400
-Received: by ey-out-1920.google.com with SMTP id 4so78571eyg.2
-	for <grub-devel@gnu.org>; Sat, 31 Oct 2009 12:14:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=0iLIEP1+LempQE6OdkfQc/pBwrQBCPGrGCEmxLtkPQk=;
-	b=Hsb+FjOx2JXVY8cdqPs4wsBohtIhAh5554V7a45Be1w7j/eZcoc1718v4/ChqWKblt
-	LBHkRvPe0Lv2i/OXuIYH2Z2W0OdwXkqzzolF8ExDz3lachXaXEYpQZMRQBJlYRzd2dlr
-	DcXMyebHpTFRp6YXZdjX57iXZL3I53UmmieCM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=KUsYL8Gr7zoj0+ROvROulXe8YT62vANUJqf5QZehnfVdL1MsOts3pne1jR58eOBt7L
-	/FMOy+Aew5jv2wE/K+plwFgd2sgNEX6XYHLOv33EJT6e9+BkDWfXk4mDnFtQAaOmQgi8
-	LNpkEPY6MgAKoVqBM2/IhuoLY5whlthdetCU4=
-Received: by 10.216.87.75 with SMTP id x53mr2171611wee.13.1257016478055;
-	Sat, 31 Oct 2009 12:14:38 -0700 (PDT)
-Received: from debian.bg45.phnet (65.Red-88-21-98.staticIP.rima-tde.net
-	[88.21.98.65])
-	by mx.google.com with ESMTPS id 23sm11740852eya.36.2009.10.31.12.14.36
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 31 Oct 2009 12:14:37 -0700 (PDT)
-Message-ID: <4AEC8C91.3090703@gmail.com>
-Date: Sat, 31 Oct 2009 20:14:25 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	id 1N4JQj-0003YI-1Q
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:09 -0400
+Received: from [199.232.76.173] (port=45944 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4JQi-0003YA-Uy
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:04 -0400
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:49775 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4JQi-0008FC-E5
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:04 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N4JQd-0006Jf-LQ
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 20:16:01 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N4JQa-00077O-Rs
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 20:15:56 +0100
+Date: Sat, 31 Oct 2009 20:15:56 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d8658f80910310215t2892982era860dbf083c1c9c8@mail.gmail.com>	<d8658f80910311129r5b5beccdr748dc0b303b7c5b2@mail.gmail.com>	<4AEC8470.9060204@gmail.com>	<d8658f80910311150ibc0ae41ofc34fd956848d632@mail.gmail.com>	<4AEC8830.7040500@gmail.com>
-	<d8658f80910311209o2cf1463by8ffe80cf4c441258@mail.gmail.com>
-In-Reply-To: <d8658f80910311209o2cf1463by8ffe80cf4c441258@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GPT BIOS boot partition and installing to a partition
+Message-ID: <20091031191556.GB27249@thorin>
+References: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>
+	<20091030185759.GA30150@thorin>
+	<57a6d2110910301219w236e2472oa28e726d7876e4ae@mail.gmail.com>
+	<20091030224639.GA32482@thorin>
+	<57a6d2110910302344x4209dcb4mb745e30487ad7428@mail.gmail.com>
+	<1256983491.3186.2.camel@fz.local>
+	<57a6d2110910310839p7324bb59vf9184c2c29db3dbb@mail.gmail.com>
+	<20091031160641.GA24642@thorin>
+	<57a6d2110910311143rde5335ascf3895b9fc3c0745@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <57a6d2110910311143rde5335ascf3895b9fc3c0745@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [patch] grub incorrectly identifies ext3 as fat
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,45 +58,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2009 19:14:41 -0000
+X-List-Received-Date: Sat, 31 Oct 2009 19:16:10 -0000
 
-Dave Vasilevsky wrote:
-> phcoder wrote:
->   
->> Workaround for your problem is described here:
->> http://grub.enbug.org/TestingOnMacbook
->>     
->
-> Are you talking about fix_video? When I tested, without fix_video I
-> could use the console, but X was slow. With fix_video, X was
-> accelerated, but the console was scrambled as soon as X started.
->
->   
-This is X bug then
->>>> the best way is to use first sector of [BIOS Boot Partition]
->>>>         
->
-> This only works if the BBP is in the MBR. In my configuration, there
-> are already 4 partitions in the MBR, with no room for the BBP. That's
-> why I want to embed the boot-image in another partition, and have it
-> pass control to the BBP.
->   
-GRUB2 doesn't need BBP to be in pseudo-MBR to boot
-> Dave
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->   
+On Sat, Oct 31, 2009 at 02:43:19PM -0400, Andrew Clausen wrote:
+> > Or we can attempt to read a given file when we expect it's there.  For
+> > example, if we're looking for /boot/grub/, we can tell "/boot/grub" to the
+> > filesystem layer, so that it will require it as a precondition.
+> 
+> I can see that that would work will for some use cases...
 
+Most importantly, it's a net win.  If we know a file is there, there's no
+harm in requiring that the filesystem driver is capable of reading it.
+
+It's a pity, because we already had this check, and we were forced to
+disable it.  Would you like to help us restore it?  I can give more details.
+
+> I think this is very important: I spent hours trying to [...]
+
+Nobody questions that.  It certainly is very important to me, but even then,
+we should look for solutions that are good in long-term.
+
+When using heuristics, if one's not careful can end up in a slippery slope,
+in which adding an heuristic fixes a problem at the cost of introducing a
+new one, and then you can only fix that by adding yet another heuristic
+(which can be repeated ad nauseam).
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
-Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
