@@ -1,51 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4JQp-0003h5-KG
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:11 -0400
+	id 1N4JR2-0003tY-FB
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4JQn-0003eN-LV
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:09 -0400
+	id 1N4JQy-0003qA-SV
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4JQj-0003YI-1Q
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:09 -0400
-Received: from [199.232.76.173] (port=45944 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4JQi-0003YA-Uy
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:04 -0400
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:49775 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4JQi-0008FC-E5
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:04 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4JQd-0006Jf-LQ
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 20:16:01 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4JQa-00077O-Rs
-	for grub-devel@gnu.org; Sat, 31 Oct 2009 20:15:56 +0100
-Date: Sat, 31 Oct 2009 20:15:56 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091031191556.GB27249@thorin>
-References: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>
-	<20091030185759.GA30150@thorin>
-	<57a6d2110910301219w236e2472oa28e726d7876e4ae@mail.gmail.com>
-	<20091030224639.GA32482@thorin>
-	<57a6d2110910302344x4209dcb4mb745e30487ad7428@mail.gmail.com>
-	<1256983491.3186.2.camel@fz.local>
-	<57a6d2110910310839p7324bb59vf9184c2c29db3dbb@mail.gmail.com>
-	<20091031160641.GA24642@thorin>
-	<57a6d2110910311143rde5335ascf3895b9fc3c0745@mail.gmail.com>
+	id 1N4JQx-0003oW-DK
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:20 -0400
+Received: from [199.232.76.173] (port=45949 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4JQx-0003oI-84
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:19 -0400
+Received: from ey-out-1920.google.com ([74.125.78.144]:32246)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1N4JQw-0008HK-Or
+	for grub-devel@gnu.org; Sat, 31 Oct 2009 15:16:18 -0400
+Received: by ey-out-1920.google.com with SMTP id 4so78700eyg.2
+	for <grub-devel@gnu.org>; Sat, 31 Oct 2009 12:16:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=Ceed4tS0kO5eoqV4bsRKxTgLT+w+ouuduoRqvy13p+g=;
+	b=cz8D+Q/nzSk7H44diArFlULkh5U/7ToK7Dp0hYQlVeVPPKXIMV+jZd2su6QPBVMcFS
+	ipyrDX6+8WkYWIEHqj1uEj7PVQmyDkZ3SdZKeX2cots51g0H+s9/04f9Pr3PPrWp5JjI
+	ktpvskZxTIHYKK+NCD1ClM1faup9vNXwH0GUg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=b4IIP1wWguBI842iGHkBpgBKqiSTsHKzhEgfz/gvAllLRgr2jljd6SUkdc+KDw8svD
+	N114Oz64hRjx/yyesbNXQli+C9t8jgvYoQrzzkw9K5Z8SnD+cNa6FcgfK3fwBdBdeLm6
+	PpQofqBeyv+jrZC2x2JOZEc8rJqZL8cQNoWG4=
+Received: by 10.216.89.73 with SMTP id b51mr2047865wef.125.1257016577922;
+	Sat, 31 Oct 2009 12:16:17 -0700 (PDT)
+Received: from debian.bg45.phnet (65.Red-88-21-98.staticIP.rima-tde.net
+	[88.21.98.65])
+	by mx.google.com with ESMTPS id 10sm11760231eyz.11.2009.10.31.12.16.16
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 31 Oct 2009 12:16:17 -0700 (PDT)
+Message-ID: <4AEC8CFE.5010702@gmail.com>
+Date: Sat, 31 Oct 2009 20:16:14 +0100
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <57a6d2110910311143rde5335ascf3895b9fc3c0745@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [patch] grub incorrectly identifies ext3 as fat
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20091024130600.GA29752@thorin>	<1257000567.3186.19.camel@fz.local>
+	<4AEC82E0.3010107@gmail.com> <1257014710.3186.35.camel@fz.local>
+In-Reply-To: <1257014710.3186.35.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Experimental branch of GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,36 +62,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2009 19:16:10 -0000
+X-List-Received-Date: Sat, 31 Oct 2009 19:16:21 -0000
 
-On Sat, Oct 31, 2009 at 02:43:19PM -0400, Andrew Clausen wrote:
-> > Or we can attempt to read a given file when we expect it's there.  For
-> > example, if we're looking for /boot/grub/, we can tell "/boot/grub" to the
-> > filesystem layer, so that it will require it as a precondition.
-> 
-> I can see that that would work will for some use cases...
+Felix Zielcke wrote:
+> Am Samstag, den 31.10.2009, 19:33 +0100 schrieb Vladimir 'phcoder'
+> Serbinenko:
+>   
+>> Felix Zielcke wrote:
+>>     
+>>> Am Samstag, den 24.10.2009, 15:06 +0200 schrieb Robert Millan:
+>>>   
+>>>       
+>>>> An experimental branch of GNU GRUB is now available:
+>>>>
+>>>>     
+>>>>         
+>>> [...]
+>>>   
+>>>       
+>>>> I'm appointing Vladimir Serbinenko as the developer in charge of this branch.
+>>>> Patches may be merged in it at his discretion. 
+>>>>     
+>>>>         
+>>> Vladimir whats your policy for merging trunk into experimental?
+>>> Do you want to track it on your own to keep them in sync?
+>>>
+>>>
+>>>   
+>>>       
+>> As nyu said everything which is ok for mainline is ok for experimental
+>> and so the only issue are conflicts but in practice any sane way to
+>> resolve them is ok. So I feel like no discussion should be necessary
+>> about this
+>>
+>>     
+>
+> Well my question was mainly `Do you want to merge trunk into it or can
+> anyone of us do it?'
+> But seems like so :)
+>
+>   
+In case of no conflicts or its trivial resolution you can do it. If it's
+more problematic please contact me
 
-Most importantly, it's a net win.  If we know a file is there, there's no
-harm in requiring that the filesystem driver is capable of reading it.
-
-It's a pity, because we already had this check, and we were forced to
-disable it.  Would you like to help us restore it?  I can give more details.
-
-> I think this is very important: I spent hours trying to [...]
-
-Nobody questions that.  It certainly is very important to me, but even then,
-we should look for solutions that are good in long-term.
-
-When using heuristics, if one's not careful can end up in a slippery slope,
-in which adding an heuristic fixes a problem at the cost of introducing a
-new one, and then you can only fix that by adding yet another heuristic
-(which can be repeated ad nauseam).
 
 -- 
-Robert Millan
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
