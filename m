@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4iRH-0001OE-Fy
-	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:19 -0500
+	id 1N4iXd-0004QM-UA
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 17:04:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4iRF-0001O1-Qg
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:17 -0500
+	id 1N4iXb-0004P8-SI
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 17:04:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4iRB-0001NZ-Ca
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:17 -0500
-Received: from [199.232.76.173] (port=54289 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4iRB-0001NW-5J
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:13 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34173 helo=aybabtu.com)
+	id 1N4iXX-0004KJ-0S
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 17:04:51 -0500
+Received: from [199.232.76.173] (port=40696 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4iXW-0004K5-RG
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 17:04:46 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38077 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4iRA-0005oB-Oy
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:12 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4iXV-0006f9-Ur
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 17:04:46 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4iR4-0004SX-R1
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 22:58:07 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N4iXR-0004Ss-72; Sun, 01 Nov 2009 23:04:41 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N4iR7-0002le-BW
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 22:58:09 +0100
-Date: Sun, 1 Nov 2009 22:58:09 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N4iXT-0002oW-OQ; Sun, 01 Nov 2009 23:04:43 +0100
+Date: Sun, 1 Nov 2009 23:04:43 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091101215809.GA10489@thorin>
-References: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
+Message-ID: <20091101220443.GA10713@thorin>
+References: <1251463992.2547.24.camel@fz.local> <20090828162828.GB14976@thorin>
+	<1251482319.2547.48.camel@fz.local> <20090828235514.GA17856@thorin>
+	<1251532275.2624.2.camel@fz.local>
+	<1257089982.3407.1.camel@fz.local>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
+In-Reply-To: <1257089982.3407.1.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: On grub_strchr implementation
+Cc: Vladimir Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATH] grub-mkrelpath
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,26 +53,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Nov 2009 21:58:18 -0000
+X-List-Received-Date: Sun, 01 Nov 2009 22:04:52 -0000
 
-On Mon, Nov 02, 2009 at 12:24:33AM +0530, BVK wrote:
-> hi,
+On Sun, Nov 01, 2009 at 04:39:42PM +0100, Felix Zielcke wrote:
 > 
+> I added now a comment that this shouldn't ever happen.
 > 
-> As per http://www.opengroup.org/onlinepubs/009695399/functions/strchr.html
-> strchr method should consider '\0' as part of the string, which means,
-> strchr should return '\0' character position when it is passed as the
-> character to look for.
-> 
-> I believe, grub_strchr is intended to mimic standard strchr semantics,
-> but its implementation doesn't confrom the above requirement.  Same
-> goes for grub_strrchr function too.  Attached is the patch to fix both
-> of these.
+> New version avaible at
+> bzr+ssh://bzr.savannah.gnu.org/grub/people/fzielcke/mkrelpath
 
-Thanks.
+Vladimir, could you review and consider for inclusion in experimental?  Or
+if you're busy, let me know and I'll do it.
 
-But you also added a check for NULL dereference.  Is that also required by
-the standard?
+Btw, with this the "#if 0" in util/grub-probe.c can be removed.  Felix, if
+you like you can adjust that in the same patchset, or otherwise we can just
+do it later.
 
 -- 
 Robert Millan
