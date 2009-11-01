@@ -1,40 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4cX4-0006VH-1v
-	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 10:39:54 -0500
+	id 1N4e2r-0006CE-Dx
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 12:16:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4cX2-0006V4-Ok
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 10:39:52 -0500
+	id 1N4e2q-0006Br-5Q
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 12:16:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4cWy-0006Q1-7f
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 10:39:52 -0500
-Received: from [199.232.76.173] (port=58501 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4cWy-0006Pr-4q
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 10:39:48 -0500
-Received: from moutng.kundenserver.de ([212.227.126.188]:61187)
+	id 1N4e2k-00068a-Ol
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 12:16:46 -0500
+Received: from [199.232.76.173] (port=49845 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4e2k-00068X-Jd
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 12:16:42 -0500
+Received: from mail-pw0-f47.google.com ([209.85.160.47]:49655)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N4cWx-0000p9-JF
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 10:39:47 -0500
-Received: from [85.180.12.171] (e180012171.adsl.alicedsl.de [85.180.12.171])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MKdiF-1N3nRo24Gd-0027sI; Sun, 01 Nov 2009 16:39:44 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1N4e2k-00069X-52
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 12:16:42 -0500
+Received: by pwj10 with SMTP id 10so1524014pwj.26
+	for <grub-devel@gnu.org>; Sun, 01 Nov 2009 09:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=Y2H6PROE65dyTzn+p5jWq1iPDb8d30wUtgh/DLhMJHY=;
+	b=pq/z1gnjQwV2ScLadWder/WVXoJwNp+XWPPVjj535aK7ADWCJfNNpPnP4ePbP3cHsj
+	9CeChy8JeNKi1qu7At1yLmdd72G4D2giPBCHbP+1ybmg/rYU8Wf1Qifp477Pw0iw4gWA
+	PnGSQclAkWLTvpsyhfYAPWYyr+jJ9j6WmYwBE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=AZuSjJjnXd5LFR+J/20KJcgBKTKcc07VX8CmcX3dybZNN9Hr4ri8fjl0beqKQ3Nxtv
+	2MLo1sHiMy8+M4pcc0vIbu4fcbGn+ejkQMEhPFOPyRuhPofm57XkDrlOCwZQqi2o1v+z
+	87/U2CQXnj87S5/jI7+WHLb9BvNXlp73mK9wc=
+MIME-Version: 1.0
+Received: by 10.140.128.12 with SMTP id a12mr205680rvd.283.1257095800832; Sun, 
+	01 Nov 2009 09:16:40 -0800 (PST)
+In-Reply-To: <ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
+References: <ca0f59980909161355h35df69a8ra32ccc3b4b06a41f@mail.gmail.com>
+	<ca0f59980910271034t62c069efo3dec7ec986c24aa5@mail.gmail.com>
+	<ca0f59980910281329v336841e4oe96954b7368737d7@mail.gmail.com>
+	<4AE8B3B3.7090103@gmail.com>
+	<ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
+	<4AE95BEC.4040102@gmail.com>
+	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
+	<4AE96168.8070605@gmail.com>
+	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
+	<ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
+Date: Mon, 2 Nov 2009 01:16:40 +0800
+Message-ID: <ca0f59980911010916t619f4f5agf53e55751b1bde29@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1251532275.2624.2.camel@fz.local>
-References: <1251463992.2547.24.camel@fz.local>
-	<20090828162828.GB14976@thorin> <1251482319.2547.48.camel@fz.local>
-	<20090828235514.GA17856@thorin>  <1251532275.2624.2.camel@fz.local>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sun, 01 Nov 2009 16:39:42 +0100
-Message-ID: <1257089982.3407.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+Kfxu81cnKIxjE0dvbemg5UI0Uaj/BLLLSscS
-	PL7sHEw8nKUUWX0Pe4LPJb+y7VTHvK6XrsY5Cad14PcwL7ooRq
-	L/IpkFojDI+rZ7zgk4XPw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATH] grub-mkrelpath
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [GITGRUB] New menu interface (implementation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,68 +62,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Nov 2009 15:39:52 -0000
+X-List-Received-Date: Sun, 01 Nov 2009 17:16:48 -0000
 
-Am Samstag, den 29.08.2009, 09:51 +0200 schrieb Felix Zielcke:
-> Am Samstag, den 29.08.2009, 01:55 +0200 schrieb Robert Millan:
-> > On Fri, Aug 28, 2009 at 07:58:39PM +0200, Felix Zielcke wrote:
-> > > +#else /* ! HAVE_REALPATH */
-> > > +  grub_util_warn ("grub-mkrelpath might not work on your OS correctly.");
-> > > +  /* make relative path absolute.  */
-> > > +  if (*path != '/')
-> > > +    {
-> > > +      len = 1024;
-> > > +      buf2 = xmalloc (len);
-> > > +      do
-> > > +	{
-> > > +	  buf2 = getcwd (buf2, len);
-> > > +	  if (buf2 == NULL)
-> > > +	    {
-> > > +	      if (errno != ERANGE)
-> > > +		grub_util_error ("can not get current working directory");
-> > > +	      else
-> > > +		len *= 2;
-> > > +	      buf2 = xrealloc (buf2, len);
-> > > +	    }
-> > > +	} while (buf2 == NULL);
-> > > +      buf = xmalloc (strlen (path) + strlen (buf2) + 1);
-> > > +      strcpy (buf, buf2);
-> > > +      strcat (buf, "/");
-> > > +      strcat (buf, path);
-> > > +    }
-> > > +  else
-> > > +      buf = strdup (path);
-> > > +#endif /* ! HAVE_REALPATH */
-> > 
-> > Please can you leave this part out?  realpath() is POSIX, so it should be
-> > present in all systems we support, and if it isn't, we should be using a
-> > complete implementation from Gnulib instead, but we don't need to worry
-> > about this untill/unless someone reports it as a problem.
-> 
-> Ok, but should I then check in configure.ac that realpath is required or
-> something else?
-> Or should I just assume that realpath is always avaible?
+Hi,
 
-For now I assume that realpath is avaible.
+Update:
 
-> > > +      p = strrchr (buf, '/');
-> > > +      if (p == NULL)
-> > > +	grub_util_error ("FIXME: no / in buf. (make_system_path_relative_to_its_root)");
-> > 
-> > Does this ever happen?
-> 
-> As Vladimir said, it shouldn't ever happen, but I thought it would be
-> better to check for this explicitly instead of core dumping in that
-> case.
+New handler class menu_viewer, new menu system is now a menu viewer
+handler. (emenu.mod)
+Remove reader handler class.
+New module lib.mod containing helper functions. Move common function
+for normal.mod to lib.mod.
+Move the menu out of normal.mod as standalone menu viewer. (nmenu.mod)
+Use common history function to handle command history in new menu system.
+Rename textmenu module as txtrgn, gfxmenu module as gfxrgn.
+configfile can be used to open sub menu in both new and old menu viewer.
 
-I added now a comment that this shouldn't ever happen.
+To start the new menu system, add these lines at the end of grub.cfg (pc mode):
 
-New version avaible at
-bzr+ssh://bzr.savannah.gnu.org/grub/people/fzielcke/mkrelpath
+set gfxmode="640x480"
+set gfxfont="Unifont Regular 16"
+loadfont /menu/unifont.pf2
+insmod vbe
+insmod png
+insmod coreui
+load_config /menu/default.txt
+
+default.txt is the theme file for new menu. Without the load_config
+command, it starts the old menu viewer. When new menu is started, it
+checks gfxmode variable, if it's set, it attempts to start graphic
+mode, otherwise it uses text mode.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+Bean
 
+My repository: https://launchpad.net/burg
 
 
