@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4hHD-0003da-7D
-	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:51 -0500
+	id 1N4iRH-0001OE-Fy
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4hHA-0003a0-ME
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:48 -0500
+	id 1N4iRF-0001O1-Qg
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4hH5-0003XT-IX
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:48 -0500
-Received: from [199.232.76.173] (port=44950 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4hH5-0003XQ-Cp
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:43 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:36692
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1N4hH4-0004fB-Rz
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:43 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 04EB0288F3098
-	for <grub-devel@gnu.org>; Sun,  1 Nov 2009 21:43:39 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 5DF1915812; Sun,  1 Nov 2009 20:43:33 +0000 (GMT)
-Date: Sun, 1 Nov 2009 20:43:33 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091101204333.GA28343@pina.cat>
+	id 1N4iRB-0001NZ-Ca
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:17 -0500
+Received: from [199.232.76.173] (port=54289 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4iRB-0001NW-5J
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:13 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:34173 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N4iRA-0005oB-Oy
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 16:58:12 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N4iR4-0004SX-R1
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 22:58:07 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N4iR7-0002le-BW
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 22:58:09 +0100
+Date: Sun, 1 Nov 2009 22:58:09 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091101215809.GA10489@thorin>
+References: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
+In-Reply-To: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext branch
+Subject: Re: On grub_strchr implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,70 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Nov 2009 20:43:49 -0000
+X-List-Received-Date: Sun, 01 Nov 2009 21:58:18 -0000
 
+On Mon, Nov 02, 2009 at 12:24:33AM +0530, BVK wrote:
+> hi,
+> 
+> 
+> As per http://www.opengroup.org/onlinepubs/009695399/functions/strchr.html
+> strchr method should consider '\0' as part of the string, which means,
+> strchr should return '\0' character position when it is passed as the
+> character to look for.
+> 
+> I believe, grub_strchr is intended to mimic standard strchr semantics,
+> but its implementation doesn't confrom the above requirement.  Same
+> goes for grub_strrchr function too.  Attached is the patch to fix both
+> of these.
 
-Hello,
+Thanks.
 
-After some time of non-activity I'm back, and I think that during the
-next weeks with enough time to finish the gettext topic.
-
-The branch is here:
-
-bzr.savannah.gnu.org/grub/people/cpina/gettext2
-(notice the 2 at the end!)
-
-We have talked about the gettext two times, last time was last June:
-http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00256.html
-
-Or the full discussion (search for gettext support)
-http://lists.gnu.org/archive/html/grub-devel/2009-06/threads.html
-
-I've integrated the last patch in trunk:
-http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00279.html
-
-General approach: gettext implementation in a gettext module inside
-Grub. A simple function (_) that returns the same string, unless gettext
-module is loaded where then this function is replaced by another one
-that opens the .mo file following some variables and then gets the text
-from the .mo file. Right now it's getting the .mo file from
-/usr/share/locale/LANGUAGE/LC_MESSAGE
-
-There is some other part where I implemented gettext support in the Bash
-scrips that Grub is using (grub-mkconfig_lib.in and get_locale_lang)
-
-Ask for help (like last time :-) ):
-Work to be done and where I asked help and I think that phcoder wanted
-to help but he had holidays and after that I had some extra-busy
-season):
-
-a) make should compile the po/*.po to po/*.mo using something like:
-
-for pofile in *.po
-do
-	msgfmt "$pofile" -o $(basename "$pofile" .po).mo
-done
-(the equivalent in Make)
-
-b) make install should install the .mo files to
-/usr/share/locale/$LANGUAGE/LC_MESSAGE, something like:
-
-for mofile in *.mo
-do
-	LANGUAGE=$(basename $i .mo)
-	echo cp $LANGUAGE /usr/share/locale/$LANGUAGE/LC_MESSAGE
-done
-
-If someone give me a hand with this I will integrate in
-people/cpina/gettext2 . I don't know if this should go to experimental
-or trunk.
-
-When all integration will be done (above things, other things that will
-appear) I will add the "_" function to more strings and also me and some
-friends of a Catalan LUG (Catux) will translate the .po to Catalan.
+But you also added a check for NULL dereference.  Is that also required by
+the standard?
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
