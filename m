@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4fZa-0006JV-9K
-	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:42 -0500
+	id 1N4hHD-0003da-7D
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4fZY-0006JM-UC
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:40 -0500
+	id 1N4hHA-0003a0-ME
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4fZT-0006Ip-QZ
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:39 -0500
-Received: from [199.232.76.173] (port=44758 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4fZT-0006Im-Ks
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:35 -0500
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:33108)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N4fZS-0006Mn-Vf
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:35 -0500
-Received: by pwj10 with SMTP id 10so1547688pwj.26
-	for <grub-devel@gnu.org>; Sun, 01 Nov 2009 10:54:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=1xygl6o3mlfab07iZWKDO2dyhNGhPxump8V25fjzfgI=;
-	b=cBzlWISnMbjIbGBpMWXKPnt/dK7Uv12u8nEqZGJ9sUB3IWZnW9wvV6mkX3TcFUjWXI
-	V0TRdfd3PytWls4b7ksDa/wEfiAVIXr45KeEZbxbWgVN+56FIXfkJa3P52DqV3hOZvsL
-	Z4nusCcNKWw/jiDL6OdFe9D2uFn+91XJBYUSM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=tgUTLUzRWdTQWzw5rGbwD85CCDN3t39oTuNTir0rbIvvIqwNtNkltJvBtXYzA9fFR7
-	hJjLApLUq741n/gAk3Ta6sIL9NzGViVVNwh3x8rD243IBwW4jYtCtb8C7QCaBKG6Prr4
-	myQYExflPkE39+WIVKwRT/Mx4OqHqtJIW2H/E=
+	id 1N4hH5-0003XT-IX
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:48 -0500
+Received: from [199.232.76.173] (port=44950 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4hH5-0003XQ-Cp
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:43 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:36692
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1N4hH4-0004fB-Rz
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 15:43:43 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 04EB0288F3098
+	for <grub-devel@gnu.org>; Sun,  1 Nov 2009 21:43:39 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 5DF1915812; Sun,  1 Nov 2009 20:43:33 +0000 (GMT)
+Date: Sun, 1 Nov 2009 20:43:33 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091101204333.GA28343@pina.cat>
 MIME-Version: 1.0
-Received: by 10.142.151.5 with SMTP id y5mr402633wfd.329.1257101673914; Sun, 
-	01 Nov 2009 10:54:33 -0800 (PST)
-Date: Mon, 2 Nov 2009 00:24:33 +0530
-Message-ID: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
-From: BVK <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=000e0cd312d6b863c1047753caca
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: On grub_strchr implementation
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: gettext branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,51 +42,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Nov 2009 18:54:41 -0000
-
---000e0cd312d6b863c1047753caca
-Content-Type: text/plain; charset=ISO-8859-1
-
-hi,
+X-List-Received-Date: Sun, 01 Nov 2009 20:43:49 -0000
 
 
-As per http://www.opengroup.org/onlinepubs/009695399/functions/strchr.html
-strchr method should consider '\0' as part of the string, which means,
-strchr should return '\0' character position when it is passed as the
-character to look for.
+Hello,
 
-I believe, grub_strchr is intended to mimic standard strchr semantics,
-but its implementation doesn't confrom the above requirement.  Same
-goes for grub_strrchr function too.  Attached is the patch to fix both
-of these.
+After some time of non-activity I'm back, and I think that during the
+next weeks with enough time to finish the gettext topic.
 
+The branch is here:
 
-thanks,
+bzr.savannah.gnu.org/grub/people/cpina/gettext2
+(notice the 2 at the end!)
+
+We have talked about the gettext two times, last time was last June:
+http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00256.html
+
+Or the full discussion (search for gettext support)
+http://lists.gnu.org/archive/html/grub-devel/2009-06/threads.html
+
+I've integrated the last patch in trunk:
+http://lists.gnu.org/archive/html/grub-devel/2009-06/msg00279.html
+
+General approach: gettext implementation in a gettext module inside
+Grub. A simple function (_) that returns the same string, unless gettext
+module is loaded where then this function is replaced by another one
+that opens the .mo file following some variables and then gets the text
+from the .mo file. Right now it's getting the .mo file from
+/usr/share/locale/LANGUAGE/LC_MESSAGE
+
+There is some other part where I implemented gettext support in the Bash
+scrips that Grub is using (grub-mkconfig_lib.in and get_locale_lang)
+
+Ask for help (like last time :-) ):
+Work to be done and where I asked help and I think that phcoder wanted
+to help but he had holidays and after that I had some extra-busy
+season):
+
+a) make should compile the po/*.po to po/*.mo using something like:
+
+for pofile in *.po
+do
+	msgfmt "$pofile" -o $(basename "$pofile" .po).mo
+done
+(the equivalent in Make)
+
+b) make install should install the .mo files to
+/usr/share/locale/$LANGUAGE/LC_MESSAGE, something like:
+
+for mofile in *.mo
+do
+	LANGUAGE=$(basename $i .mo)
+	echo cp $LANGUAGE /usr/share/locale/$LANGUAGE/LC_MESSAGE
+done
+
+If someone give me a hand with this I will integrate in
+people/cpina/gettext2 . I don't know if this should go to experimental
+or trunk.
+
+When all integration will be done (above things, other things that will
+appear) I will add the "_" function to more strings and also me and some
+friends of a Catalan LUG (Catux) will translate the .po to Catalan.
+
 -- 
-bvk-chaitanya
-
---000e0cd312d6b863c1047753caca
-Content-Type: application/octet-stream; name="fix-strchar.patch"
-Content-Disposition: attachment; filename="fix-strchar.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1i5rnsu0
-
-PT09IG1vZGlmaWVkIGZpbGUgJ0NoYW5nZUxvZycKLS0tIENoYW5nZUxvZwkyMDA5LTEwLTMwIDIy
-OjUxOjUyICswMDAwCisrKyBDaGFuZ2VMb2cJMjAwOS0xMS0wMSAxODozOTo1NCArMDAwMApAQCAt
-MSwzICsxLDggQEAKKzIwMDktMTEtMDIgIEJWSyBDaGFpdGFueWEgIDxidmsuZ3JvdXBzQGdtYWls
-LmNvbT4KKworCSoga2Vybi9taXNjLmM6IEZpeGVkIGdydWJfc3RyY2hyIGFuZCBncnViX3N0cnJj
-aHIgZnVuY3Rpb25zIGZvcgorCSdcMCcgY2FzZS4KKwogMjAwOS0xMC0zMCAgUm9iZXJ0IE1pbGxh
-biAgPHJtaC5ncnViQGF5YmFidHUuY29tPgogCiAJRml4IGJ1aWxkIHByb2JsZW0uCgo9PT0gbW9k
-aWZpZWQgZmlsZSAna2Vybi9taXNjLmMnCi0tLSBrZXJuL21pc2MuYwkyMDA5LTA4LTI0IDE5OjQw
-OjQwICswMDAwCisrKyBrZXJuL21pc2MuYwkyMDA5LTExLTAxIDE4OjQ5OjA4ICswMDAwCkBAIC0y
-MjMsMTIgKzIyMywxNiBAQAogY2hhciAqCiBncnViX3N0cmNociAoY29uc3QgY2hhciAqcywgaW50
-IGMpCiB7Ci0gIHdoaWxlICgqcykKKyAgaWYgKCEgcykKKyAgICByZXR1cm4gMDsKKworICBkbwog
-ICAgIHsKICAgICAgIGlmICgqcyA9PSBjKQogCXJldHVybiAoY2hhciAqKSBzOwogICAgICAgcysr
-OwogICAgIH0KKyAgd2hpbGUgKCpzKTsKIAogICByZXR1cm4gMDsKIH0KQEAgLTIzOCwxMiArMjQy
-LDE1IEBACiB7CiAgIGNoYXIgKnAgPSAwOwogCi0gIHdoaWxlICgqcykKKyAgaWYgKCEgcykKKyAg
-ICByZXR1cm4gMDsKKworICBkbwogICAgIHsKICAgICAgIGlmICgqcyA9PSBjKQogCXAgPSAoY2hh
-ciAqKSBzOwotICAgICAgcysrOwogICAgIH0KKyAgd2hpbGUgKCpzKyspOwogCiAgIHJldHVybiBw
-OwogfQoK
---000e0cd312d6b863c1047753caca--
+Carles Pina i Estany
+	http://pinux.info
 
 
