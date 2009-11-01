@@ -1,47 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4el2-0001VA-52
-	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 13:02:28 -0500
+	id 1N4fZa-0006JV-9K
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4el0-0001Tq-LI
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:02:26 -0500
+	id 1N4fZY-0006JM-UC
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4ekw-0001QI-7P
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:02:26 -0500
-Received: from [199.232.76.173] (port=53059 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4ekv-0001Q7-V1
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:02:21 -0500
-Received: from mail-pz0-f192.google.com ([209.85.222.192]:52124)
+	id 1N4fZT-0006Ip-QZ
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:39 -0500
+Received: from [199.232.76.173] (port=44758 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4fZT-0006Im-Ks
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:35 -0500
+Received: from mail-pw0-f47.google.com ([209.85.160.47]:33108)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N4ekv-0007LO-D9
-	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:02:21 -0500
-Received: by pzk30 with SMTP id 30so2993298pzk.24
-	for <grub-devel@gnu.org>; Sun, 01 Nov 2009 10:02:20 -0800 (PST)
+	(envelope-from <bvk.groups@gmail.com>) id 1N4fZS-0006Mn-Vf
+	for grub-devel@gnu.org; Sun, 01 Nov 2009 13:54:35 -0500
+Received: by pwj10 with SMTP id 10so1547688pwj.26
+	for <grub-devel@gnu.org>; Sun, 01 Nov 2009 10:54:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=PwOVwegefk97suVck1b5ZZ6vbPcHpzKCtNq22MXL6KA=;
-	b=B+ZVYrn5J+hg7giaeETaFXpx7t7ccAWVhxcPJo1cY93c1zABViLghJNZUocEjBqM3D
-	sf9vATkt25VXwtczH9MN5nKWbwvgooGsjB5nL+8oc0NWoglB2ohFXAzHcAdiTe1JL5dn
-	Z2IjjsDXPchCokWqHxpNEfbG8XBPDgMiIG1Oc=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=1xygl6o3mlfab07iZWKDO2dyhNGhPxump8V25fjzfgI=;
+	b=cBzlWISnMbjIbGBpMWXKPnt/dK7Uv12u8nEqZGJ9sUB3IWZnW9wvV6mkX3TcFUjWXI
+	V0TRdfd3PytWls4b7ksDa/wEfiAVIXr45KeEZbxbWgVN+56FIXfkJa3P52DqV3hOZvsL
+	Z4nusCcNKWw/jiDL6OdFe9D2uFn+91XJBYUSM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=b5e7vwRid7dc5KHu9Xm6udBdjuIIyBq0G3h08BNOqevzT210RuaVJ/oa25XHbjOe4c
-	XOGBg/S/v+EbenXk7+z4wsf+9aWN5QNaNnJDCFWAArj08sRQgEkbumtuKt3TZEA3MZ/2
-	9wYHJHahqZIdZH8nFLVWA/T4MZ1Qu3lIaSTUQ=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=tgUTLUzRWdTQWzw5rGbwD85CCDN3t39oTuNTir0rbIvvIqwNtNkltJvBtXYzA9fFR7
+	hJjLApLUq741n/gAk3Ta6sIL9NzGViVVNwh3x8rD243IBwW4jYtCtb8C7QCaBKG6Prr4
+	myQYExflPkE39+WIVKwRT/Mx4OqHqtJIW2H/E=
 MIME-Version: 1.0
-Received: by 10.142.121.3 with SMTP id t3mr398217wfc.246.1257098540388; Sun, 
-	01 Nov 2009 10:02:20 -0800 (PST)
-In-Reply-To: <1257098402.3407.3.camel@fz.local>
-References: <d019d53c0911010928o2f1628e9v2f3168198491e1ae@mail.gmail.com>
-	<1257098402.3407.3.camel@fz.local>
-Date: Sun, 1 Nov 2009 23:32:20 +0530
-Message-ID: <d019d53c0911011002y48536513x572947c4071016ed@mail.gmail.com>
+Received: by 10.142.151.5 with SMTP id y5mr402633wfd.329.1257101673914; Sun, 
+	01 Nov 2009 10:54:33 -0800 (PST)
+Date: Mon, 2 Nov 2009 00:24:33 +0530
+Message-ID: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
 From: BVK <bvk.groups@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: multipart/mixed; boundary=000e0cd312d6b863c1047753caca
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: bzr trunk failed to build from separate build directory
+Subject: On grub_strchr implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,17 +50,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Nov 2009 18:02:26 -0000
+X-List-Received-Date: Sun, 01 Nov 2009 18:54:41 -0000
 
-On Sun, Nov 1, 2009 at 11:30 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Solution is to add `-I$(srcdir)/include' to TARGET_CPPFLAGS in Makefile
-> or Makefile.in and call configure again
+--000e0cd312d6b863c1047753caca
+Content-Type: text/plain; charset=ISO-8859-1
 
-
-Thanks.
+hi,
 
 
+As per http://www.opengroup.org/onlinepubs/009695399/functions/strchr.html
+strchr method should consider '\0' as part of the string, which means,
+strchr should return '\0' character position when it is passed as the
+character to look for.
+
+I believe, grub_strchr is intended to mimic standard strchr semantics,
+but its implementation doesn't confrom the above requirement.  Same
+goes for grub_strrchr function too.  Attached is the patch to fix both
+of these.
+
+
+thanks,
 -- 
 bvk-chaitanya
+
+--000e0cd312d6b863c1047753caca
+Content-Type: application/octet-stream; name="fix-strchar.patch"
+Content-Disposition: attachment; filename="fix-strchar.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_g1i5rnsu0
+
+PT09IG1vZGlmaWVkIGZpbGUgJ0NoYW5nZUxvZycKLS0tIENoYW5nZUxvZwkyMDA5LTEwLTMwIDIy
+OjUxOjUyICswMDAwCisrKyBDaGFuZ2VMb2cJMjAwOS0xMS0wMSAxODozOTo1NCArMDAwMApAQCAt
+MSwzICsxLDggQEAKKzIwMDktMTEtMDIgIEJWSyBDaGFpdGFueWEgIDxidmsuZ3JvdXBzQGdtYWls
+LmNvbT4KKworCSoga2Vybi9taXNjLmM6IEZpeGVkIGdydWJfc3RyY2hyIGFuZCBncnViX3N0cnJj
+aHIgZnVuY3Rpb25zIGZvcgorCSdcMCcgY2FzZS4KKwogMjAwOS0xMC0zMCAgUm9iZXJ0IE1pbGxh
+biAgPHJtaC5ncnViQGF5YmFidHUuY29tPgogCiAJRml4IGJ1aWxkIHByb2JsZW0uCgo9PT0gbW9k
+aWZpZWQgZmlsZSAna2Vybi9taXNjLmMnCi0tLSBrZXJuL21pc2MuYwkyMDA5LTA4LTI0IDE5OjQw
+OjQwICswMDAwCisrKyBrZXJuL21pc2MuYwkyMDA5LTExLTAxIDE4OjQ5OjA4ICswMDAwCkBAIC0y
+MjMsMTIgKzIyMywxNiBAQAogY2hhciAqCiBncnViX3N0cmNociAoY29uc3QgY2hhciAqcywgaW50
+IGMpCiB7Ci0gIHdoaWxlICgqcykKKyAgaWYgKCEgcykKKyAgICByZXR1cm4gMDsKKworICBkbwog
+ICAgIHsKICAgICAgIGlmICgqcyA9PSBjKQogCXJldHVybiAoY2hhciAqKSBzOwogICAgICAgcysr
+OwogICAgIH0KKyAgd2hpbGUgKCpzKTsKIAogICByZXR1cm4gMDsKIH0KQEAgLTIzOCwxMiArMjQy
+LDE1IEBACiB7CiAgIGNoYXIgKnAgPSAwOwogCi0gIHdoaWxlICgqcykKKyAgaWYgKCEgcykKKyAg
+ICByZXR1cm4gMDsKKworICBkbwogICAgIHsKICAgICAgIGlmICgqcyA9PSBjKQogCXAgPSAoY2hh
+ciAqKSBzOwotICAgICAgcysrOwogICAgIH0KKyAgd2hpbGUgKCpzKyspOwogCiAgIHJldHVybiBw
+OwogfQoK
+--000e0cd312d6b863c1047753caca--
 
 
