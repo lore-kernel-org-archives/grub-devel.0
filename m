@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4xYa-0005Tv-Nf
-	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2009 09:06:52 -0500
+	id 1N4xeE-0003YK-VF
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4xYY-0005Sf-GR
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:06:50 -0500
-Received: from [199.232.76.173] (port=36101 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4xYX-0005S9-Vd
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:06:50 -0500
-Received: from imr-da03.mx.aol.com ([205.188.105.145]:42206)
+	id 1N4xeD-0003X4-Lz
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:41 -0500
+Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
+	id 1N4xe8-0003PE-EY
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:40 -0500
+Received: from [199.232.76.173] (port=52874 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4xe8-0003Ok-6K
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:36 -0500
+Received: from mail-px0-f189.google.com ([209.85.216.189]:46035)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <demetrioussharpe@netscape.net>) id 1N4xYX-0007bn-F7
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:06:49 -0500
-Received: from imo-da04.mx.aol.com (imo-da04.mx.aol.com [205.188.169.202])
-	by imr-da03.mx.aol.com (8.14.1/8.14.1) with ESMTP id nA2E6j7I001015
-	for <grub-devel@gnu.org>; Mon, 2 Nov 2009 09:06:45 -0500
-Received: from demetrioussharpe@netscape.net
-	by imo-da04.mx.aol.com  (mail_out_v42.5.) id 7.c7d.5948c345 (45488)
-	for <grub-devel@gnu.org>; Mon, 2 Nov 2009 09:06:43 -0500 (EST)
-Received: from [10.214.84.37] (mobile-166-137-134-166.mycingular.net
-	[166.137.134.166]) by cia-mc07.mx.aol.com (v125.7) with ESMTP
-	id MAILCIAMC073-b1b04aeee771273; Mon, 02 Nov 2009 09:06:42 -0500
-Message-Id: <83D7BD21-615F-48FD-9180-D365E7DA7C13@netscape.net>
-From: Dee Sharpe <demetrioussharpe@netscape.net>
+	(envelope-from <bvk.groups@gmail.com>) id 1N4xe7-0000HL-SZ
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:36 -0500
+Received: by pxi27 with SMTP id 27so3395961pxi.25
+	for <grub-devel@gnu.org>; Mon, 02 Nov 2009 06:12:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ZHbObErTuAbFeC3AVRvdPbOBzGqZ/kNyC0vAOMtVpKE=;
+	b=J1unKZLW9MWcgPtVz4n707aRa8zRysupyHfdlSw8eqBbhVKjECGBEwSp6buxM8na+s
+	Tn5pW+TJgePwvuxaiwXqtl60pUCZDe8vc5Esi1Fv97CrSuV6QsczsOZy5KDowvGxQtXe
+	AbdvFsXNzyf9kUSOpMAtso7Rpln7ss9WpSqcE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=yG/B96E27BvFjpTcP2AZ4X8JWOSgr4Rs6pAmVHxrnk0cQzNtG82BkDfuzAwUPpMmWS
+	oX3Q7PlGdM7zISj34KC2XJ4P6oSXggcWlp6+9abitnhibAc3mZLw6X2drQgZtpk5tPI9
+	1VhUMfIPo6D1p0pdM7aTbT9KCmlHuLUq8+aM0=
+MIME-Version: 1.0
+Received: by 10.142.152.30 with SMTP id z30mr740964wfd.161.1257171154786; Mon, 
+	02 Nov 2009 06:12:34 -0800 (PST)
+In-Reply-To: <20091102134755.GB7765@thorin>
+References: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
+	<20091101215809.GA10489@thorin>
+	<d019d53c0911011651k15b4bdachb6246ba277ee294b@mail.gmail.com>
+	<20091102134755.GB7765@thorin>
+Date: Mon, 2 Nov 2009 19:42:34 +0530
+Message-ID: <d019d53c0911020612o323ba251qe97942abefc70593@mail.gmail.com>
+From: BVK <bvk.groups@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20091102134918.GC7765@thorin>
-Content-Type: text/plain;
-	charset=us-ascii;
-	format=flowed;
-	delsp=yes
-Content-Transfer-Encoding: 7bit
-X-Mailer: iPhone Mail (7D11)
-Mime-Version: 1.0 (iPhone Mail 7D11)
-Date: Mon, 2 Nov 2009 08:06:38 -0600
-References: <8CC29779AE8A2F8-910C-2C83@webmail-m064.sysops.aol.com>
-	<20091102134918.GC7765@thorin>
-X-AOL-IP: 166.137.134.166
-X-AOL-SENDER: demetrioussharpe@netscape.net
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Using Grub & Licensing....
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: On grub_strchr implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,37 +58,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Nov 2009 14:06:50 -0000
+X-List-Received-Date: Mon, 02 Nov 2009 14:12:41 -0000
 
-Yes.
+On Mon, Nov 2, 2009 at 7:17 PM, Robert Millan <rmh@aybabtu.com> wrote:
+>
+> Please see the commit I did yesterday. =A0Does this suffice?
+>
 
-Dee Sharpe
+Yes, it is sufficient.
 
-Sent from my iPhone
 
-On Nov 2, 2009, at 7:49 AM, Robert Millan <rmh@aybabtu.com> wrote:
 
-> On Sun, Nov 01, 2009 at 09:02:02PM -0500, demetrioussharpe@netscape.net 
->  wrote:
->> Is there any way of using the grub header without causing my kernel  
->> to become GPL? I'd like to use grub, but I also want to chose which  
->> license I use, rather than let grub's header choose for me.
->
-> You mean the Multiboot header?
->
-> -- 
-> Robert Millan
->
->  The DRM opt-in fallacy: "Your data belongs to us. We will decide  
-> when (and
->  how) you may access your data; but nobody's threatening your  
-> freedom: we
->  still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+--=20
+bvk-chaitanya
 
 
