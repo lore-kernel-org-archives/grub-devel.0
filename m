@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N4xeE-0003YK-VF
-	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:43 -0500
+	id 1N4z2M-0006zg-4p
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2009 10:41:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N4xeD-0003X4-Lz
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:41 -0500
+	id 1N4z2K-0006zF-FR
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 10:41:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N4xe8-0003PE-EY
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:40 -0500
-Received: from [199.232.76.173] (port=52874 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N4xe8-0003Ok-6K
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:36 -0500
-Received: from mail-px0-f189.google.com ([209.85.216.189]:46035)
+	id 1N4z2F-0006xx-Dr
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 10:41:39 -0500
+Received: from [199.232.76.173] (port=43255 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N4z2E-0006xh-Vb
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 10:41:35 -0500
+Received: from moutng.kundenserver.de ([212.227.126.187]:50487)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N4xe7-0000HL-SZ
-	for grub-devel@gnu.org; Mon, 02 Nov 2009 09:12:36 -0500
-Received: by pxi27 with SMTP id 27so3395961pxi.25
-	for <grub-devel@gnu.org>; Mon, 02 Nov 2009 06:12:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ZHbObErTuAbFeC3AVRvdPbOBzGqZ/kNyC0vAOMtVpKE=;
-	b=J1unKZLW9MWcgPtVz4n707aRa8zRysupyHfdlSw8eqBbhVKjECGBEwSp6buxM8na+s
-	Tn5pW+TJgePwvuxaiwXqtl60pUCZDe8vc5Esi1Fv97CrSuV6QsczsOZy5KDowvGxQtXe
-	AbdvFsXNzyf9kUSOpMAtso7Rpln7ss9WpSqcE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=yG/B96E27BvFjpTcP2AZ4X8JWOSgr4Rs6pAmVHxrnk0cQzNtG82BkDfuzAwUPpMmWS
-	oX3Q7PlGdM7zISj34KC2XJ4P6oSXggcWlp6+9abitnhibAc3mZLw6X2drQgZtpk5tPI9
-	1VhUMfIPo6D1p0pdM7aTbT9KCmlHuLUq8+aM0=
-MIME-Version: 1.0
-Received: by 10.142.152.30 with SMTP id z30mr740964wfd.161.1257171154786; Mon, 
-	02 Nov 2009 06:12:34 -0800 (PST)
-In-Reply-To: <20091102134755.GB7765@thorin>
-References: <d019d53c0911011054w24c3b28au8ab2e54fc85e28c2@mail.gmail.com>
-	<20091101215809.GA10489@thorin>
-	<d019d53c0911011651k15b4bdachb6246ba277ee294b@mail.gmail.com>
-	<20091102134755.GB7765@thorin>
-Date: Mon, 2 Nov 2009 19:42:34 +0530
-Message-ID: <d019d53c0911020612o323ba251qe97942abefc70593@mail.gmail.com>
-From: BVK <bvk.groups@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1N4z2D-0006jY-W9
+	for grub-devel@gnu.org; Mon, 02 Nov 2009 10:41:34 -0500
+Received: from [85.180.16.139] (e180016139.adsl.alicedsl.de [85.180.16.139])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MEaVh-1Myb6g03Xl-00FwSa; Mon, 02 Nov 2009 16:41:31 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: On grub_strchr implementation
+In-Reply-To: <20091102134529.GA7765@thorin>
+References: <1251463992.2547.24.camel@fz.local>
+	<20090828162828.GB14976@thorin> <1251482319.2547.48.camel@fz.local>
+	<20090828235514.GA17856@thorin> <1251532275.2624.2.camel@fz.local>
+	<1257089982.3407.1.camel@fz.local> <20091101220443.GA10713@thorin>
+	<1257152083.3220.0.camel@fz.local>  <20091102134529.GA7765@thorin>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 02 Nov 2009 16:41:30 +0100
+Message-ID: <1257176490.3299.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX18Bf6zh5dviGvbJv7r4VeFcx6A8WG3oz7GiwUQ
+	vGbe2rwt75nmaeQrnoekQ0wVXxVr0XRHv8QJ9FJZJZ+Cd3orIO
+	DgvzcACdPLcSK/mQB0Obg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATH] grub-mkrelpath
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,18 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Nov 2009 14:12:41 -0000
+X-List-Received-Date: Mon, 02 Nov 2009 15:41:40 -0000
 
-On Mon, Nov 2, 2009 at 7:17 PM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> Please see the commit I did yesterday. =A0Does this suffice?
->
+Am Montag, den 02.11.2009, 14:45 +0100 schrieb Robert Millan:
+> > I wasn't sure if I should do it at the same time or not.
+> > The just grub-mkrelpath way has the advantage that if something in
+> the
+> > function is still broken (which I don't think) then just
+> grub-mkrelpath
+> > is broken not also grub-probe.
+> 
+> Don't worry, if something is broken it's better to know early about
+> it.  We
+> have experimental branch for safety. 
 
-Yes, it is sufficient.
+I just pushed the grub-probe change.
+Works also for me.
+and I also changed the `reading %s via GRUB facilities' info message to
+use the grub_path instead of the OS path.
+IMO it's more useful then showing twice the same path.
 
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
-
---=20
-bvk-chaitanya
 
 
