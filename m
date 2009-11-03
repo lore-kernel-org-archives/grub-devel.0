@@ -1,50 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N5GWg-0003JN-VF
-	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2009 05:22:11 -0500
+	id 1N5GaT-000576-Q7
+	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2009 05:26:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N5GWe-0003HB-EU
-	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:22:08 -0500
+	id 1N5GaS-00056L-Ba
+	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:26:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N5GWZ-0003Ci-93
-	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:22:07 -0500
-Received: from [199.232.76.173] (port=41748 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N5GWZ-0003CS-18
-	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:22:03 -0500
-Received: from hel.is.scarlet.be ([193.74.71.26]:41524)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <rubisher@scarlet.be>) id 1N5GWY-0002e2-DD
-	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:22:02 -0500
-Received: from webmail.scarlet.be (gresham.is.scarlet.be [193.74.71.215])
-	by hel.is.scarlet.be (8.14.2/8.14.2) with ESMTP id nA3ALv43004017
-	for <grub-devel@gnu.org>; Tue, 3 Nov 2009 11:21:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=scarlet.be; s=scarlet;
-	t=1257243718; bh=T3hNmVReZu3sM/b9NzQTkaP5g390q8KfHBwH2z2hG1o=;
-	h=MIME-Version:Date:From:To:Subject:In-Reply-To:References:
-	Message-ID:Content-Transfer-Encoding:Content-Type;
-	b=E1Bsft2Ab4XiwbvA4monZVG+QlzFk0ThJtjoUm4F3/govtwqn0UKOW7FBrQtguCQd
-	1o7Y6MsLIlu3D6jblgfdMjY/5I09JumxYKl2g9tyZy/LaeyPxSXBrr9iAAbEh0efb1
-	d7m5qRWw0KWyi5Cd7hCS6lLyhCbGau4hNON92qCM=
+	id 1N5GaN-00054T-Qa
+	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:26:04 -0500
+Received: from [199.232.76.173] (port=43120 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N5GaN-00054O-LT
+	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:25:59 -0500
+Received: from mail-vw0-f176.google.com ([209.85.212.176]:63034)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <pxwpxw8@gmail.com>) id 1N5GaN-0003FS-68
+	for grub-devel@gnu.org; Tue, 03 Nov 2009 05:25:59 -0500
+Received: by vws6 with SMTP id 6so1512540vws.14
+	for <grub-devel@gnu.org>; Tue, 03 Nov 2009 02:25:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=VfxxrS3657iwvLALqldhnqnd6BUgS7vdk62UvtirbvA=;
+	b=j6i4TQPCrMgfBRYy6N3V/SvtWSC96ucz6nbGxfLUo3EhPhnpZKRiUziosgJiknd0zs
+	SM4iOfwqWkhpGfhsOYgxV6+YwTot8mxZjhG2mUbM876ofMlB7zTDNbGayETmKzidMZHE
+	Cwo9UbqEmiJFvf1Q93/qiluRPFysqM2NPuH6g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=PihdL4ICHSQSf+JN4Mbkg/9sqsiEyI1K1v8knjsuTsYoZg3Vi7tnueTknD67NOaAn7
+	ycoZ30L5Zt+J3WXdhSPAHbXMHqbkN5umMy5FHioDsy0+rv5/DloK0iR2TTVmWUN67XsA
+	KSeV2A7xE5va7WSPLkgV8QEZjWRU4ss23DuVM=
 MIME-Version: 1.0
-Received: from 57-67-177-38.mastercard.com [57.67.177.38]
-	with HTTP/1.1 (POST); Tue, 03 Nov 2009 11:21:57 +0100
-Date: Tue, 03 Nov 2009 11:21:57 +0100
-From: rubisher <rubisher@scarlet.be>
+Received: by 10.220.125.5 with SMTP id w5mr6414074vcr.90.1257243957993; Tue, 
+	03 Nov 2009 02:25:57 -0800 (PST)
+In-Reply-To: <ca0f59980911020915s6fb7942dn81f7e7835ce1c2dc@mail.gmail.com>
+References: <20091027201111.0d4af6c8@shiva.selfip.org>
+	<ca0f59980910271301m255961b4j88d4440d6a3ee847@mail.gmail.com>
+	<20091028222531.6bb05d8f@shiva.selfip.org>
+	<4AE8BD29.8010005@gmail.com>
+	<20091031103245.516cfe87@shiva.selfip.org>
+	<ca0f59980910302347k9b9cc37nbbade14b5a9148d6@mail.gmail.com>
+	<4AEC0A31.3060501@gmail.com>
+	<20091031172409.5c4c8b6b@shiva.selfip.org>
+	<ca0f59980911020915s6fb7942dn81f7e7835ce1c2dc@mail.gmail.com>
+Date: Tue, 3 Nov 2009 21:25:57 +1100
+Message-ID: <48f46e890911030225s17c9e9fmcd2df3be4f6f5867@mail.gmail.com>
+From: Peter Cros <pxwpxw8@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1257152083.3220.0.camel@fz.local>
-References: <1251463992.2547.24.camel@fz.local> <20090828162828.GB14976@thorin>
-	<1251482319.2547.48.camel@fz.local> <20090828235514.GA17856@thorin>
-	<1251532275.2624.2.camel@fz.local>
-	<1257089982.3407.1.camel@fz.local> <20091101220443.GA10713@thorin>
-	<1257152083.3220.0.camel@fz.local>
-Message-ID: <3dcabc6941f94354cfb8f8ba8422a07d@scarlet.be>
-X-Sender: rubisher@scarlet.be
-User-Agent: Scarlet Webmail
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset=UTF-8
-X-DCC-scarlet.be-Metrics: hel 20001; Body=1 Fuz1=1 Fuz2=1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATH] grub-mkrelpath
+Content-Type: multipart/alternative; boundary=001636d34df38320d6047774eb29
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Any tutorial to configure grub menu interface ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,52 +61,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Nov 2009 10:22:08 -0000
+X-List-Received-Date: Tue, 03 Nov 2009 10:26:04 -0000
 
-Hello Felix,
+--001636d34df38320d6047774eb29
+Content-Type: text/plain; charset=ISO-8859-1
 
-On Mon, 02 Nov 2009 09:54:43 +0100, Felix Zielcke <fzielcke@z-51.de>
-wrote:
-> Am Sonntag, den 01.11.2009, 23:04 +0100 schrieb Robert Millan:
->> On Sun, Nov 01, 2009 at 04:39:42PM +0100, Felix Zielcke wrote:
->> > 
->> > I added now a comment that this shouldn't ever happen.
->> > 
->> > New version avaible at
->> > bzr+ssh://bzr.savannah.gnu.org/grub/people/fzielcke/mkrelpath
->> 
-[snip]
+That is a very useful doc, a good read. Thanks.
 
-I am trying to build your mkrelpath branch on my ppc with debian gcc-4.4
-latest unstable release 4.4.2-1 and failed to build as far as I understand
-because isystem syntax is not correct; following diff help me to complete
-the build:
---- ./Makefile.in.orig  2009-11-03 09:21:53.000000000 +0000
-+++ ./Makefile.in       2009-11-03 09:22:12.000000000 +0000
-@@ -75,7 +75,7 @@
- TARGET_MODULE_FORMAT = @TARGET_MODULE_FORMAT@
- TARGET_APPLE_CC = @TARGET_APPLE_CC@
- OBJCONV = @OBJCONV@
--TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -isystem=$(srcdir)/include
--I$(builddir) -I$(builddir)/include \
-+TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -isystem $(srcdir)/include
--I$(builddir) -I$(builddir)/include \
-        -Wall -W
- TARGET_LDFLAGS = @TARGET_LDFLAGS@
- TARGET_IMG_LDSCRIPT = @TARGET_IMG_LDSCRIPT@
-=== <> ===
-(i.e. I have to rm '=' between isystem and its arg)
-
-I don't know if it's specific to ppc arch, sorry.
-
-Tx,
-    J.
+On Tue, Nov 3, 2009 at 4:15 AM, Bean
+>
+>
+> Hi,
+>
+> I just write a document on configuration of the new menu system:
+>
+> https://help.ubuntu.com/community/Burg
+>
+> --
+> Bean
+>
+> My repository: https://launchpad.net/burg
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
 
+-- 
+Cros (pxw)
 
+--001636d34df38320d6047774eb29
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
+<br>That is a very useful doc, a good read. Thanks.<br><br><div class=3D"gm=
+ail_quote">On Tue, Nov 3, 2009 at 4:15 AM, Bean <span dir=3D"ltr"></span><b=
+lockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 20=
+4, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+<br>
+Hi,<br>
+<br>
+I just write a document on configuration of the new menu system:<br>
+<br>
+<a href=3D"https://help.ubuntu.com/community/Burg" target=3D"_blank">https:=
+//help.ubuntu.com/community/Burg</a><br>
+<br>
+--<br>
+Bean<br>
+<br>
+My repository: <a href=3D"https://launchpad.net/burg" target=3D"_blank">htt=
+ps://launchpad.net/burg</a><br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br><br clear=3D"all"><br>-- <br>Cros (pxw)<br><br><br>
 
-
+--001636d34df38320d6047774eb29--
 
 
