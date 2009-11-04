@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N5dPc-0003wn-Ts
-	for mharc-grub-devel@gnu.org; Wed, 04 Nov 2009 05:48:24 -0500
+	id 1N5diI-0002XW-0c
+	for mharc-grub-devel@gnu.org; Wed, 04 Nov 2009 06:07:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N5dPa-0003vo-NH
-	for grub-devel@gnu.org; Wed, 04 Nov 2009 05:48:22 -0500
+	id 1N5diE-0002Wt-Qb
+	for grub-devel@gnu.org; Wed, 04 Nov 2009 06:07:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N5dPV-0003t1-Nq
-	for grub-devel@gnu.org; Wed, 04 Nov 2009 05:48:21 -0500
-Received: from [199.232.76.173] (port=36192 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N5dPV-0003sq-Fz
-	for grub-devel@gnu.org; Wed, 04 Nov 2009 05:48:17 -0500
-Received: from moutng.kundenserver.de ([212.227.17.9]:65377)
+	id 1N5di9-0002Vy-7A
+	for grub-devel@gnu.org; Wed, 04 Nov 2009 06:07:37 -0500
+Received: from [199.232.76.173] (port=43037 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N5di9-0002Vv-0B
+	for grub-devel@gnu.org; Wed, 04 Nov 2009 06:07:33 -0500
+Received: from moutng.kundenserver.de ([212.227.126.177]:51813)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N5dPU-0001xd-Rf
-	for grub-devel@gnu.org; Wed, 04 Nov 2009 05:48:17 -0500
+	(envelope-from <fzielcke@z-51.de>) id 1N5di8-0004cl-AM
+	for grub-devel@gnu.org; Wed, 04 Nov 2009 06:07:32 -0500
 Received: from [85.180.49.197] (e180049197.adsl.alicedsl.de [85.180.49.197])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0LqnUA-1MShlF1ln0-00eEnq; Wed, 04 Nov 2009 11:48:15 +0100
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0McAb5-1MpM0r3myN-00Jfgs; Wed, 04 Nov 2009 12:07:31 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20091029103618.GA10006@thorin>
-References: <20091026161638.GA9371@thorin> <20091028231622.GA19287@thorin>
-	<20091029101433.GA8145@thorin>  <20091029103618.GA10006@thorin>
+In-Reply-To: <bf230c153fb88afda22753b206d0e45a@scarlet.be>
+References: <1251463992.2547.24.camel@fz.local>
+	<20090828162828.GB14976@thorin> <1251482319.2547.48.camel@fz.local>
+	<20090828235514.GA17856@thorin> <1251532275.2624.2.camel@fz.local>
+	<1257089982.3407.1.camel@fz.local> <20091101220443.GA10713@thorin>
+	<1257152083.3220.0.camel@fz.local>
+	<3dcabc6941f94354cfb8f8ba8422a07d@scarlet.be>
+	<1257244422.3366.2.camel@fz.local>
+	<9780cc18280c05eadda3ae88117390eb@scarlet.be>
+	<1257257373.3366.3.camel@fz.local>
+	<bf230c153fb88afda22753b206d0e45a@scarlet.be>
 Content-Type: text/plain; charset="UTF-8"
-Date: Wed, 04 Nov 2009 11:48:14 +0100
-Message-ID: <1257331694.5000.34.camel@fz.local>
+Date: Wed, 04 Nov 2009 12:07:29 +0100
+Message-ID: <1257332849.5000.54.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.28.1 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/DuXMZlW4DaOL4+tNAEkIFkKMnmeeVMmKETqH
-	q4IVTLPMC5ymJylT04m/NBkJNnFoj7Dkn/lEEcW7DPNMTK2RRH
-	DMy7bu77y6p3Iga4kZVhnFRvgWue9jI
+X-Provags-ID: V01U2FsdGVkX19w2ghuSTApcjIhRdEgEBp6HVQnVYQFykYuxDF
+	6paajme8ANWpEypZRfhqkI7buVgkf3dfdatyoZzHvW8FKss0Ad
+	souJJDK7hu42BkUxXIubA==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Add -nostdinc to TARGET_CFLAGS
+Subject: Re: [PATH] grub-mkrelpath
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,34 +54,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Nov 2009 10:48:22 -0000
+X-List-Received-Date: Wed, 04 Nov 2009 11:07:39 -0000
 
-Am Donnerstag, den 29.10.2009, 11:36 +0100 schrieb Robert Millan:
-> On Thu, Oct 29, 2009 at 11:14:33AM +0100, Robert Millan wrote:
-> > 
-> > It appears that -nostdinc also excludes GCC internal header directory (for
-> > e.g. stdarg.h), which I didn't expect.
-> > 
-> > Does someone know a clean way to resolve this?  A quick check at GCC
-> > command-line options didn't reveal a way to explicitly include that
-> > directory afterwards without knowing its path.
-> > 
-> > I.e. something similar to `gcc -print-file-name=libgcc.a`
+Am Mittwoch, den 04.11.2009, 10:55 +0100 schrieb rubisher:
+
+> > Right trunk contains my -I($srcdir)/include fix.
+> > merged now.
+> Sorry I don't agree with your fix:
+
+As you might have thought already from the following sentence, I already
+suspected that it's not the proper way.
+
+By the way this topic really belongs to the -nostdinc Thread from
+Robert.
+This is not at all specific to my grub-mkrelpath.
+At least this fixed building with a seperate build directory.
+
 > 
-> Maybe with -isysroot=`pwd`/dummy instead of -nostdinc.
 > 
-> It's an ugly kludge, but the alternatives look even worse.
+> > But I still have the feeling using -isystem is wrong at all or at least
+> > the =.
+> Well as far as I understand, yes for cross-compiling that would make stuff
+> easier?
 > 
-> Does someone have a better idea?
+> A quick look at linux kernel build, it shows that also use -isystem but
+> not yet with '=' option so may be my previous patch would be more relevant.
+> 
+> I let you appreciate.
+
+IMO we should use the same approach as Linux kernel does. Using -isystem
+just for the gcc include headers.
+I don't think gcc should treat our own headers as system headers.
+
+> Tx,
+>     J.
+> 
+> PS: any idea where (in which part of this proj) should I have a look to
+> learn why ofs doesn't reach to find disks and their structures?)
 > 
 
-Thanks to the hint from rubisher I looked now at Linux Makefiles.
-They use this:
-
-NOSTDINC_FLAGS += -nostdinc -isystem $(shell $(CC) -print-file-name=include)
-
-# ls $(gcc-4.4 -print-file-name=include)/stdarg.h
-/usr/lib/gcc/x86_64-linux-gnu/4.4.2/include/stdarg.h
+No clue.
+Better ask such questions in a seperate mail, not hidden in a thread
+which has nothing to do with this. The chances are much higer that then
+who can answer the qestion will read it.
 
 
 -- 
