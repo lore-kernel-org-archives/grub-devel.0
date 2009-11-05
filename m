@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N5xmd-0007ts-1N
-	for mharc-grub-devel@gnu.org; Thu, 05 Nov 2009 03:33:31 -0500
+	id 1N66cd-0001Dm-Db
+	for mharc-grub-devel@gnu.org; Thu, 05 Nov 2009 12:59:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N5xma-0007sF-GX
-	for grub-devel@gnu.org; Thu, 05 Nov 2009 03:33:28 -0500
+	id 1N66cZ-00018V-MH
+	for grub-devel@gnu.org; Thu, 05 Nov 2009 12:59:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N5xmV-0007na-S5
-	for grub-devel@gnu.org; Thu, 05 Nov 2009 03:33:27 -0500
-Received: from [199.232.76.173] (port=60235 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N5xmV-0007nX-Lp
-	for grub-devel@gnu.org; Thu, 05 Nov 2009 03:33:23 -0500
-Received: from mail-px0-f183.google.com ([209.85.216.183]:33165)
+	id 1N66cU-0000zd-Az
+	for grub-devel@gnu.org; Thu, 05 Nov 2009 12:59:42 -0500
+Received: from [199.232.76.173] (port=58955 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N66cT-0000xy-JT
+	for grub-devel@gnu.org; Thu, 05 Nov 2009 12:59:37 -0500
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:63380)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N5xmV-00073H-9R
-	for grub-devel@gnu.org; Thu, 05 Nov 2009 03:33:23 -0500
-Received: by pxi13 with SMTP id 13so1430462pxi.28
-	for <grub-devel@gnu.org>; Thu, 05 Nov 2009 00:33:21 -0800 (PST)
+	(envelope-from <mardok45@gmail.com>) id 1N66cR-0006fp-Vl
+	for grub-devel@gnu.org; Thu, 05 Nov 2009 12:59:36 -0500
+Received: by ewy28 with SMTP id 28so265288ewy.42
+	for <grub-devel@gnu.org>; Thu, 05 Nov 2009 09:59:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=zNLz0qiS6zqxIt2Kq8S6PQOEaD2B4Wc2WZwyRag8Upg=;
-	b=i4MqEZ/X6DvsqLud07BmHjO1mD8aVBA5r78v0h04G4Zm69dlc14dMz8sr4yMCeZkfw
-	/n6eV0vYSfkcWrkBSF7X3RSDqMuNMryVfLHTatCYqfgJ9UtD8SCKwzXLIEPyx3gx+Nj7
-	/m9hl1ULJ0bEsVLOTtDqpercyb4c81bCu/lpc=
+	bh=qJ8isXS/8KOuaU7e/Sd/o9Tjui0ActXaeJ/Yl41H5/I=;
+	b=CMCcgVB5saGl3eW4paGv/atcH42O+S9rODnECz5tabiFtKrTKozx+zVmzrf/rC/q7U
+	wu01sGQOyuouovX+eCDfxX5aXCysH5iLWDS9CCgdTJPMfZrxLq6hrW+PaaM5E2qxglLY
+	3Et5uTzouBy3qi7cUnwxylZixDNT8AknlR47c=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=J8Qtt2Jr8i0Y55j/2B9N5v/haRgHsU56nswjlXRsWIhtNqgIO3ylOb5+5S2bovp+OI
-	0RKNlgHDUH9YsxzFzfkPDrdPKUdN3wEYRHNWiGsJ78ZJYum87cZlK6PDxmr12+7wPfDA
-	oFX6VIQs8qAbHKrEu62EgDsRp7/ddG58E6RM4=
+	b=tzzKT4yXKrGbji4UA233k+UzAuZT4Zp8+2gEASYTzrNalyNvqKMLiI+SlRKUIOtK+1
+	P4IYkEJWW6qrJSlTMBBy05zmo4vSBxup/uwFxiiZxEdoisWUuZZiqaodRsmyVCaTW+ID
+	U4WM7bL48UNnUBCsoyMu4eKgi5vprMUrMxk48=
 MIME-Version: 1.0
-Received: by 10.142.9.39 with SMTP id 39mr297568wfi.115.1257410001567; Thu, 05 
-	Nov 2009 00:33:21 -0800 (PST)
-Date: Thu, 5 Nov 2009 14:03:21 +0530
-Message-ID: <d019d53c0911050033l3e74b3cfs42c0cea51fc1e396@mail.gmail.com>
-From: BVK <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00504502b45f7b00a104779b947c
+Received: by 10.213.23.199 with SMTP id s7mr3714585ebb.80.1257443970840; Thu, 
+	05 Nov 2009 09:59:30 -0800 (PST)
+Date: Thu, 5 Nov 2009 12:59:30 -0500
+Message-ID: <8bb81f540911050959u4a240e62wc005f99ea2ee28de@mail.gmail.com>
+From: mardok45 <mardok45@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=000e0cdf986234fa7d0477a37d8e
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: bug in parsing escaped characters in dquoted string
+Subject: Feature request: network devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,78 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Nov 2009 08:33:28 -0000
+X-List-Received-Date: Thu, 05 Nov 2009 17:59:44 -0000
 
---00504502b45f7b00a104779b947c
+--000e0cdf986234fa7d0477a37d8e
 Content-Type: text/plain; charset=ISO-8859-1
 
-Hi,
+I'm attempting to load Grub2 off a DHCP server with Macintosh's (PowerPC)
+Netboot.
 
+I am able to boot Grub2, but it gives me the following errors:
 
-Current parsers (rescue-mode and sh-mode) parses don't seem to handle
-escape characters in double quoted strings like the way bash does.
-For example, in bash
+error: no such disk
+Unsupported type network for device last-boot
+Unsupported type network for device last-boot
+error: no such disk
 
-echo "\""
+I'd like to make a feature request to have network device drivers.  It'd be
+nice to be able to boot off the network and be prompted with a menu that
+allows you to boot into one of several different Linux environment contained
+on a server.  Maintenance and imaging are the main things I want to use this
+for.
 
-prints single double quote character with escape processing and
+--000e0cdf986234fa7d0477a37d8e
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-echo "\a"
+I&#39;m attempting to load Grub2 off a DHCP server with Macintosh&#39;s (Po=
+werPC) Netboot.<br><br>I am able to boot Grub2, but it gives me the followi=
+ng errors:<br><br>error: no such disk<br>Unsupported type network for devic=
+e last-boot<br>
+Unsupported type network for device last-boot<br>error: no such disk<br><br=
+>I&#39;d like to make a feature request to have network device drivers.=A0 =
+It&#39;d be nice to be able to boot off the network and be prompted with a =
+menu that allows you to boot into one of several different Linux environmen=
+t contained on a server.=A0 Maintenance and imaging are the main things I w=
+ant to use this for.<br>
 
-prints two characters without escape processing.
-
-
-But grub parsers are not handling the first case.  Attached patch
-fixes this issue.
-
-
-
-thanks,
--- 
-bvk-chaitanya
-
---00504502b45f7b00a104779b947c
-Content-Type: application/octet-stream; 
-	name="escaped-dquote-in-dquote-string.patch"
-Content-Disposition: attachment; 
-	filename="escaped-dquote-in-dquote-string.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1n9cnn40
-
-SW5kZXg6IGtlcm4vcGFyc2VyLmMKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLS0ga2Vybi9wYXJzZXIuYwkocmV2aXNp
-b24gMjY4MikKKysrIGtlcm4vcGFyc2VyLmMJKHdvcmtpbmcgY29weSkKQEAgLTM5LDcgKzM5LDEw
-IEBACiAKICAgeyBHUlVCX1BBUlNFUl9TVEFURV9EUVVPVEUsIEdSVUJfUEFSU0VSX1NUQVRFX1RF
-WFQsICdcIicsIDB9LAogICB7IEdSVUJfUEFSU0VSX1NUQVRFX0RRVU9URSwgR1JVQl9QQVJTRVJf
-U1RBVEVfUVZBUiwgJyQnLCAwfSwKKyAgeyBHUlVCX1BBUlNFUl9TVEFURV9EUVVPVEUsIEdSVUJf
-UEFSU0VSX1NUQVRFX0RRRVNDLCAnXFwnLCAxfSwKIAorICB7IEdSVUJfUEFSU0VSX1NUQVRFX0RR
-RVNDLCBHUlVCX1BBUlNFUl9TVEFURV9EUVVPVEUsIDAsIDF9LAorCiAgIHsgR1JVQl9QQVJTRVJf
-U1RBVEVfVkFSLCBHUlVCX1BBUlNFUl9TVEFURV9WQVJOQU1FMiwgJ3snLCAwfSwKICAgeyBHUlVC
-X1BBUlNFUl9TVEFURV9WQVIsIEdSVUJfUEFSU0VSX1NUQVRFX1ZBUk5BTUUsIDAsIDF9LAogICB7
-IEdSVUJfUEFSU0VSX1NUQVRFX1ZBUk5BTUUsIEdSVUJfUEFSU0VSX1NUQVRFX1RFWFQsICcgJywg
-MX0sCkBAIC0xODIsNiArMTg1LDE0IEBACiAJCSAgICAgICgqYXJnYykrKzsKIAkJICAgIH0KIAkJ
-fQorCSAgICAgIGVsc2UgaWYgKHN0YXRlID09IEdSVUJfUEFSU0VSX1NUQVRFX0RRRVNDCisJCSAg
-ICAgICAmJiBuZXdzdGF0ZSA9PSBHUlVCX1BBUlNFUl9TVEFURV9EUVVPVEUgJiYgdXNlID09ICci
-JykKKwkJeworCQkgIC8qIElmIGVzY2FwZWQgZG91YmxlIHF1b3RlIGluIGRvdWJsZSBxdW90ZWQg
-c3RyaW5nCisJCSAgICAgaXMgZm91bmQsIG92ZXJ3cml0ZSBpdCBvbiBiYWNrc2xhc2ggY2hhcmFj
-dGVyIGF0CisJCSAgICAgdG9wLiAgKi8KKwkJICAqKGJwIC0gMSkgPSB1c2U7CisJCX0KIAkgICAg
-ICBlbHNlIGlmICh1c2UpCiAJCSooYnArKykgPSB1c2U7CiAJICAgIH0KSW5kZXg6IGluY2x1ZGUv
-Z3J1Yi9wYXJzZXIuaAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09Ci0tLSBpbmNsdWRlL2dydWIvcGFyc2VyLmgJKHJldmlz
-aW9uIDI2ODIpCisrKyBpbmNsdWRlL2dydWIvcGFyc2VyLmgJKHdvcmtpbmcgY29weSkKQEAgLTI5
-LDYgKzI5LDcgQEAKICAgewogICAgIEdSVUJfUEFSU0VSX1NUQVRFX1RFWFQgPSAxLAogICAgIEdS
-VUJfUEFSU0VSX1NUQVRFX0VTQywKKyAgICBHUlVCX1BBUlNFUl9TVEFURV9EUUVTQywKICAgICBH
-UlVCX1BBUlNFUl9TVEFURV9RVU9URSwKICAgICBHUlVCX1BBUlNFUl9TVEFURV9EUVVPVEUsCiAg
-ICAgR1JVQl9QQVJTRVJfU1RBVEVfVkFSLApJbmRleDogc2NyaXB0L3NoL2xleGVyLmMKPT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PQotLS0gc2NyaXB0L3NoL2xleGVyLmMJKHJldmlzaW9uIDI2ODIpCisrKyBzY3JpcHQvc2gv
-bGV4ZXIuYwkod29ya2luZyBjb3B5KQpAQCAtMjk4LDYgKzI5OCwxMyBAQAogCQkgIGlmIChicmVh
-a291dCkKIAkJICAgIGJyZWFrOwogCQl9CisJICAgICAgLyogSWYgZXNjYXBlZCBkb3VibGUgcXVv
-dGUgaW4gZG91YmxlIHF1b3RlZCBzdHJpbmcgaXMKKwkJIGZvdW5kLCByZW1vdmUgYmFja3NsYXNo
-IGNoYXJhY3RlciBmcm9tIHRvcC4gICovCisJICAgICAgZWxzZSBpZiAobmV3c3RhdGUgPT0gR1JV
-Ql9QQVJTRVJfU1RBVEVfRFFVT1RFCisJCSAgICAgICAmJiBzdGF0ZS0+c3RhdGUgPT0gR1JVQl9Q
-QVJTRVJfU1RBVEVfRFFFU0MgJiYgdXNlID09ICciJykKKwkJeworCQkgIGJ1ZnBvcy0tOworCQl9
-CiAKIAkgICAgICBpZiAodXNlKQogCQl7Cg==
---00504502b45f7b00a104779b947c--
+--000e0cdf986234fa7d0477a37d8e--
 
 
