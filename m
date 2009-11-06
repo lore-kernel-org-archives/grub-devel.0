@@ -1,44 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N6QsU-0007YA-9o
-	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2009 10:37:30 -0500
+	id 1N6R4k-0008OK-Sj
+	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2009 10:50:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N6QsR-0007Wt-VY
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:37:28 -0500
+	id 1N6R4g-0008Ls-Mm
+	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:50:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N6QsN-0007TR-9o
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:37:27 -0500
-Received: from [199.232.76.173] (port=36513 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N6QsN-0007TI-0h
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:37:23 -0500
-Received: from mail-px0-f203.google.com ([209.85.216.203]:59808)
+	id 1N6R4c-0008JD-2y
+	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:50:06 -0500
+Received: from [199.232.76.173] (port=46445 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N6R4c-0008JA-0j
+	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:50:02 -0500
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:33858)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N6QsM-0007OW-LA
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:37:22 -0500
-Received: by pxi41 with SMTP id 41so770818pxi.24
-	for <grub-devel@gnu.org>; Fri, 06 Nov 2009 07:37:22 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1N6R4b-0001QY-Cg
+	for grub-devel@gnu.org; Fri, 06 Nov 2009 10:50:01 -0500
+Received: by ewy28 with SMTP id 28so1279365ewy.42
+	for <grub-devel@gnu.org>; Fri, 06 Nov 2009 07:50:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=33OofygIuC0dccHQKMAXuJz95TnFLUBbTCpuEiTxPT4=;
-	b=cu2bWuyfloNfDPGISZ8eQTuuJAv0ujxpK7K9ZuxUl8mQXo8rLwJUbnq+qkggHmxp82
-	5vzV5SLneJNllDkY7nCtNWQBMXdCHwz6zI8takPV1crQZ7FA3ko0uyqnh1aQjnbTDx6X
-	LpXpF88gqNtXznn7ukGx1vJ4/vBVFuoHB71DI=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=iQgrSpaZJZmoTIJSFUpz/YDfOIxJX8YxNjWZ+sLfEBo=;
+	b=oebnapHymWi7qtrK9SY9fnVXCOZP1+pEyd8bcAtTji+R10i0asxJ2mNCVwCxdg+Rmq
+	vCnragDVnOHndy9LqyWWsD/0PR0kCnzSjxvNqaRD86AsJSno2l6dU+7qdSUES6rNOpz7
+	Qq8a9RcMvxObv6o1lhRfxQglnDphkf9+XpaXM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=WfZAlszRFpTkcMuLmJMTLE6m+9DS8sJICxhBW96W/AyOSRw5rgRxQ848AtRqzL1TiY
-	fgtbCDDy6/BLOIyUgijM1l0ZCCub2nsGOzLlnm6jQJklYknFIYn2gs/zd1v4rw2MWf0S
-	hyIio6cqRwpchdQ0tv2ekaYzC/5DNQDXjBbfA=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=IKLbfPtXGXUSCAcxRsT7LFvIulEQ6BZMZhYlJUoaGlZFs9AgwUaYKsKBlopO2zp67p
+	R3Hzy1wg+NtGrzf7EiLQWtXvIYNaSERZglyVnWz7DzYPw9KqjUpL4wK3yXLyqLjDPp5d
+	/v+PxLSA+/2jBsl1lQnyhRaszXwzQq5kAi0jw=
+Received: by 10.213.0.218 with SMTP id 26mr792972ebc.7.1257522599961;
+	Fri, 06 Nov 2009 07:49:59 -0800 (PST)
+Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
+	by mx.google.com with ESMTPS id 7sm755496eyg.25.2009.11.06.07.49.57
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 06 Nov 2009 07:49:58 -0800 (PST)
+Message-ID: <4AF445A1.5020003@gmail.com>
+Date: Fri, 06 Nov 2009 16:49:53 +0100
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
 MIME-Version: 1.0
-Received: by 10.142.9.29 with SMTP id 29mr465809wfi.131.1257521841966; Fri, 06 
-	Nov 2009 07:37:21 -0800 (PST)
-Date: Fri, 6 Nov 2009 21:07:21 +0530
-Message-ID: <d019d53c0911060737s76ce913kdb011242ddb0655f@mail.gmail.com>
-From: BVK <bvk.groups@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00504502b851b00f520477b59e87
+References: <d019d53c0911060737s76ce913kdb011242ddb0655f@mail.gmail.com>
+In-Reply-To: <d019d53c0911060737s76ce913kdb011242ddb0655f@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] bug 27695: parser.sh ignores the closing quote when
-	preceeded by a variable
+Subject: Re: [PATCH] bug 27695: parser.sh ignores the closing quote
+ when	preceeded by a variable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,45 +61,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Nov 2009 15:37:28 -0000
+X-List-Received-Date: Fri, 06 Nov 2009 15:50:07 -0000
 
---00504502b851b00f520477b59e87
-Content-Type: text/plain; charset=ISO-8859-1
-
-Fix for bug,
-
-https://savannah.gnu.org/bugs/?27695
-
-which is about variable names not parsed properly in quoted strings.
-
+BVK wrote:
+> Fix for bug,
+>
+> https://savannah.gnu.org/bugs/?27695
+>
+> which is about variable names not parsed properly in quoted strings.
+>
+>   
+We already have the fix for this bug just I had no time to merge it yet
+>
+>   
+> ------------------------------------------------------------------------
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>   
 
 
 -- 
-bvk.chaitanya
+Regards
+Vladimir 'phcoder' Serbinenko
+Personal git repository: http://repo.or.cz/w/grub2/phcoder.git 
 
---00504502b851b00f520477b59e87
-Content-Type: application/octet-stream; 
-	name="fix-var-name-in-dquote-string.patch"
-Content-Disposition: attachment; 
-	filename="fix-var-name-in-dquote-string.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1p3xjd30
-
-SW5kZXg6IENoYW5nZUxvZwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tLSBDaGFuZ2VMb2cJKHJldmlzaW9uIDI2ODIp
-CisrKyBDaGFuZ2VMb2cJKHdvcmtpbmcgY29weSkKQEAgLTEsMyArMSw4IEBACisyMDA5LTExLTA2
-ICBCVksgQ2hhaXRhbnlhICA8YnZrLmdyb3Vwc0BnbWFpbC5jb20+CisKKwkqIHNjcmlwdC9zaC9s
-ZXhlci5jIChncnViX3NjcmlwdF95eWxleCk6IEZpeCBmb3IgIzI3Njk1LCB2YXJpYWJsZQorCXBh
-cnNpbmcgaW4gZG91YmxlIHF1b3RlZCBzdHJpbmdzLgorCiAyMDA5LTExLTA0ICBGZWxpeCBaaWVs
-Y2tlICA8ZnppZWxja2VAei01MS5kZT4KIAogCSogY29uZmlndXJlLmFjIChBQ19QUkVSRVEpOiBC
-dW1wIHRvIDIuNTlkLgpJbmRleDogc2NyaXB0L3NoL2xleGVyLmMKPT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLS0gc2Ny
-aXB0L3NoL2xleGVyLmMJKHJldmlzaW9uIDI2ODIpCisrKyBzY3JpcHQvc2gvbGV4ZXIuYwkod29y
-a2luZyBjb3B5KQpAQCAtMzQ5LDggKzM0OSw3IEBACiAJCSBhbnltb3JlLiAgKi8KIAkgICAgICBp
-ZiAoISAoY2hlY2tfdmFyc3RhdGUgKG5ld3N0YXRlKSkpCiAJCXsKLQkJICBpZiAoc3RhdGUtPnN0
-YXRlID09IEdSVUJfUEFSU0VSX1NUQVRFX1ZBUk5BTUUyCi0JCSAgfHwgc3RhdGUtPnN0YXRlID09
-IEdSVUJfUEFSU0VSX1NUQVRFX1FWQVJOQU1FMikKKwkJICBpZiAoISB1c2UpCiAJCSAgICBuZXh0
-Y2hhciAoc3RhdGUpOwogCQkgIHN0YXRlLT5zdGF0ZSA9IG5ld3N0YXRlOwogCQkgIGJyZWFrOwo=
---00504502b851b00f520477b59e87--
 
 
