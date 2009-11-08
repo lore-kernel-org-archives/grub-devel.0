@@ -1,45 +1,61 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N6aO1-0006qt-5l
-	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2009 20:46:41 -0500
+	id 1N71wb-00085l-L1
+	for mharc-grub-devel@gnu.org; Sun, 08 Nov 2009 02:12:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N6aNy-0006qP-7J
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 20:46:38 -0500
+	id 1N71wY-00083f-Ua
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 02:12:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N6aNs-0006px-Q7
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 20:46:36 -0500
-Received: from [199.232.76.173] (port=40073 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N6aNs-0006pu-K8
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 20:46:32 -0500
-Received: from mail-pz0-f192.google.com ([209.85.222.192]:33542)
+	id 1N71wU-0007zP-SI
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 02:12:10 -0500
+Received: from [199.232.76.173] (port=60049 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N71wU-0007zC-N8
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 02:12:06 -0500
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:50582)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nando4eva@gmail.com>) id 1N6aNs-0007BM-7D
-	for grub-devel@gnu.org; Fri, 06 Nov 2009 20:46:32 -0500
-Received: by pzk30 with SMTP id 30so1097134pzk.24
-	for <grub-devel@gnu.org>; Fri, 06 Nov 2009 17:46:30 -0800 (PST)
+	(envelope-from <bakshi12@gmail.com>) id 1N71wU-0003IJ-FV
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 02:12:06 -0500
+Received: by yxe29 with SMTP id 29so2162571yxe.14
+	for <grub-devel@gnu.org>; Sat, 07 Nov 2009 23:12:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=n7n1onS5X2vrCyNKCasNv65C5VTt2UqpHZn+svNPY2k=;
-	b=NWdOHjhZFRTkaJXgHDNHuNbP77YP71J5g561qPGV2g9U6nOxUwMda9LSmu5vV04sJM
-	VL7TQ69C5fXc0cAxiIaEm+LUBrZX5t6s+fEp53tPFHBEeOounUzaSE30rvjFAYy1g/dE
-	wyI8KhnQerqMcU+anJmdpSpktKrzGyES2HcdQ=
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
+	:content-type:content-transfer-encoding;
+	bh=fLkjGfN6TjzootajT+J+CzMFRuG+DjwlHwHwtE/dMVw=;
+	b=Zv4l2fuMdjSrVI2RZybaANoGu13Jv19UnvtEM1m8AhKdH9oSrAfpShzmEFvUU3wyqt
+	fOz7uFiDcXrVnnnXikKMyspi3z/yrtXffe+7VevajhJEvoC/LXXGMMVvO4A9kplwk/Wf
+	2PSaxBYdo7f/o1XhSFEBzhjWcKV/fXW6d5MzI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=W/rug/9JdkC/XivnnaIl0cHD+7MDnYvsWAao/Z0XXdqcsQhRPtspZ/ty1PU+tOT4PS
-	fBNZc4DjtnlHMlZSXs1rtdzVMmh/S3WC3PRxiWTPtGlPkZVg0vohv9FX+eTsFACkAq3Q
-	jJqx20y6PHELl2BiOJ3lYwa0q6E6+HXWCMYRE=
-MIME-Version: 1.0
-Received: by 10.142.7.11 with SMTP id 11mr530902wfg.140.1257558390029; Fri, 06 
-	Nov 2009 17:46:30 -0800 (PST)
-Date: Sat, 7 Nov 2009 12:46:29 +1100
-Message-ID: <4116f8730911061746n203b6a43t88e0a30c0f3cfcdd@mail.gmail.com>
-From: Nando <nando4eva@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=P7hvgvI6IANaHG0cwdVGNs5CDexlOFVB1Y3jnBeFoo/gOmKoMg8go53YotqDRXXmiu
+	dmF8ddbyLKxXIl3+WEmdMGU610v+1isD03rlJIOw1TX9S1who/xVSp2Mz5zZzz3YMnp1
+	dDAKjPSFJbOPr9iYLVV+9aWhq5ru/XiBxDLm4=
+Received: by 10.91.161.31 with SMTP id n31mr12228950ago.29.1257664325526;
+	Sat, 07 Nov 2009 23:12:05 -0800 (PST)
+Received: from shiva.selfip.org ([115.187.39.129])
+	by mx.google.com with ESMTPS id 15sm752511yxh.22.2009.11.07.23.12.01
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 07 Nov 2009 23:12:03 -0800 (PST)
+Date: Sun, 8 Nov 2009 12:34:14 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
+To: grub-devel@gnu.org
+Message-ID: <20091108123414.5f9b94fd@shiva.selfip.org>
+In-Reply-To: <ca0f59980911020915s6fb7942dn81f7e7835ce1c2dc@mail.gmail.com>
+References: <20091027201111.0d4af6c8@shiva.selfip.org>
+	<ca0f59980910271301m255961b4j88d4440d6a3ee847@mail.gmail.com>
+	<20091028222531.6bb05d8f@shiva.selfip.org>
+	<4AE8BD29.8010005@gmail.com>
+	<20091031103245.516cfe87@shiva.selfip.org>
+	<ca0f59980910302347k9b9cc37nbbade14b5a9148d6@mail.gmail.com>
+	<4AEC0A31.3060501@gmail.com>
+	<20091031172409.5c4c8b6b@shiva.selfip.org>
+	<ca0f59980911020915s6fb7942dn81f7e7835ce1c2dc@mail.gmail.com>
+X-Mailer: Claws Mail 3.7.3 (GTK+ 2.18.2; i486-pc-linux-gnu)
+Mime-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Possibility of a softfsb PLL overclocking grub2 module??
+Subject: Re: Any tutorial to configure grub menu interface ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,36 +68,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Nov 2009 01:46:38 -0000
+X-List-Received-Date: Sun, 08 Nov 2009 07:12:11 -0000
 
-Hi,
+On Tue, 3 Nov 2009 01:15:22 +0800
+Bean <bean123ch@gmail.com> wrote:
 
-I'm wondering if it is possible to create a PLL overclocking module to
-grub2? If this is a  "questionable topic" not suited to this forum,
-perhaps interested parties can perhaps chime in on the "SoftFSB OCing
-4 Linux (Dev)" thread:
-http://forum.notebookreview.com/showthread.php?t=3D430230 or volunteer
-their time??
+> On Sat, Oct 31, 2009 at 7:54 PM, J. Bakshi <bakshi12@gmail.com> wrote:
+> > On Sat, 31 Oct 2009 10:58:09 +0100
+> > Vladimir 'phcoder' Serbinenko <phcoder@gmail.com> wrote:
+> >
+> >> Bean wrote:
+> >> > On Sat, Oct 31, 2009 at 1:02 PM, J. Bakshi <bakshi12@gmail.com>
+> >> > wrote:
+> >> >> On Wed, 28 Oct 2009 22:52:41 +0100
+> >> >> Vladimir 'phcoder' Serbinenko <phcoder@gmail.com> wrote:
+> >> >>
+> >> >>
+> >> >>> J. Bakshi wrote:
+> >> >>>
+> >> >>>> On Wed, 28 Oct 2009 04:01:05 +0800
+> >> >>>> Bean <bean123ch@gmail.com> wrote:
+> >> >>>>
+> >> >>>>
+> >> >>>>
+> >> >>>>> On Tue, Oct 27, 2009 at 10:41 PM, J. Bakshi
+> >> >>>>> <bakshi12@gmail.com> wrote:
+> >> >>>>>
+> >> >>>>>
+> >> >>>>>> I wonder if there is any tutorial to crate cool grub menu
+> >> >>>>>> interface. Can we use the grub2 2009 summer project to get
+> >> >>>>>> those fancy interfaces ?
+> >> >>>>>>
+> >> >>>>>>
+> >> >>>>> Hi,
+> >> >>>>>
+> >> >>>>> There are actually two menu system. Colin has written a fancy
+> >> >>>>> menu patch as part of gsoc project, you can still get the
+> >> >>>>> code from http://grub.gibibit.com/, there are also some docs
+> >> >>>>> there. It looks good, but a little slow, and some feature
+> >> >>>>> like edit boot command hasn't been implemented.
+> >> >>>>>
+> >> >>>>> Recently, I have rewritten the menu system and it's almost
+> >> >>>>> done by now. The project is hosted at
+> >> >>>>> https://launchpad.net/burg, you can also follow this post in
+> >> >>>>> ubuntu forum:
+> >> >>>>>
+> >> >>>>> http://ubuntuforums.org/showthread.php?t=3D1248647
+> >> >>>>>
+> >> >>>>> I plans to add some doc on menu config soon.
+> >> >>>>>
+> >> >>>>>
+> >> >>>>>
+> >> >>>> Hello Bean,
+> >> >>>>
+> >> >>>> It is nice to know about your project. I hope it can be in
+> >> >>>> main line grub soon. Eagerly waiting for that and also for
+> >> >>>> your doc.
+> >> >>>>
+> >> >>>>
+> >> >>>>
+> >> >>> Till now Bean ignored all our requests to work on merging these
+> >> >>> changes in the mainline or experimental. Unless he
+> >> >>> collaborates on merging there is nothing we can do.
+> >> >>>
+> >> >> Bean, may I request you merge your great work in mainline
+> >> >> grub2 ? A Lot of grub2 users like me are really interested to
+> >> >> try your great work in =A0grub2.
+> >> >
+> >> > Hi,
+> >> >
+> >> > It's not that I don't merge it to mainline, but parts of my
+> >> > branch is not considered appropriate for grub2. So someone can
+> >> > just pull my branch, review it and merge whatever part they want.
+> >> >
+> >> >
+> >> Ok, then the next weekend I'll do the cherrypicking. This weekend I
+> >> just have no time for it (I'm on regional ACM)
+> >>
+> >>
+> >
+> > so grub2 users, be ready to enjoy some really cool menu interfaces
+> > with better control. Thanks a lot to you all developers to give us
+> > such a great boot loader.
+>=20
+> Hi,
+>=20
+> I just write a document on configuration of the new menu system:
+>=20
+> https://help.ubuntu.com/community/Burg
+>=20
 
-Windows has setfsb/softfsb/cpufsb tools but overclocking the PLL at
-the bootloader level would mean faster operation for other operating
-systems: Linux/Leopard/DOS, amongst others. My understanding is such a
-module would require=A0incorporating code from the existing Linux code
-for lfsb-0.4-1, i2c-dev/i2c-i801 driver as switch on the ICHx SMBUS
-interface if the bios has disabled it.
+Thanks a lot=20
 
-I've encompassed the steps involved to do this as steps (1) and (2)
-here:=A0 http://forum.notebookreview.com/showthread.php?p=3D5479271 . Same
-link has an example of the PLL configuration registers for the
-ics9lprs355 PLL as obtained from the setfsb (Windows) Diagnosis
-Window. It shows how easy it would be to add any of setfsb's PLLs to
-be supported by such a tool/module.
-
-grub2 is such a great tool to do various pci-e fixups and changes
-where bios facilities to do so don't exist making it perfect for such
-an application. Not sure however how much of 'Linux' kernel code would
-be needed to accomplish this.
-
-Nando
 
 
