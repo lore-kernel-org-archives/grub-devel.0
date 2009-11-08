@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7DNq-0005zx-BA
-	for mharc-grub-devel@gnu.org; Sun, 08 Nov 2009 14:25:06 -0500
+	id 1N7EQk-0000Hb-Go
+	for mharc-grub-devel@gnu.org; Sun, 08 Nov 2009 15:32:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7DNo-0005ze-4e
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 14:25:04 -0500
+	id 1N7EQi-0000FW-ET
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 15:32:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7DNj-0005zA-LL
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 14:25:03 -0500
-Received: from [199.232.76.173] (port=59004 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7DNj-0005z7-9j
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 14:24:59 -0500
-Received: from mailout01.t-online.de ([194.25.134.80]:34017)
+	id 1N7EQe-0000CQ-Me
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 15:32:08 -0500
+Received: from [199.232.76.173] (port=47725 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7EQe-0000CJ-Hf
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 15:32:04 -0500
+Received: from mail-px0-f192.google.com ([209.85.216.192]:39753)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1N7DNi-00023u-TS
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 14:24:59 -0500
-Received: from fwd10.aul.t-online.de by mailout01.t-online.de with smtp 
-	id 1N7BGk-0006vQ-02; Sun, 08 Nov 2009 18:09:38 +0100
-Received: from [10.3.2.2]
-	(ZYt9uuZTgh7iDBQNnBoP4hiozulkzQIuMhKHbAf4BipBaBK44qdgGKAEk+n8pP5gOz@[217.235.176.216])
-	by fwd10.aul.t-online.de
-	with esmtp id 1N7BGf-0Iy6Ay0; Sun, 8 Nov 2009 18:09:33 +0100
-Message-ID: <4AF6FB4D.8030501@t-online.de>
-Date: Sun, 08 Nov 2009 18:09:33 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.23) Gecko/20090825 SeaMonkey/1.1.18
+	(envelope-from <bean123ch@gmail.com>) id 1N7EQe-0002Sx-58
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 15:32:04 -0500
+Received: by pxi30 with SMTP id 30so1630752pxi.14
+	for <grub-devel@gnu.org>; Sun, 08 Nov 2009 12:32:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=w+xOVfiPgNBocG4OWAzB3hlw0JtCtei3TOw0xTAIQTM=;
+	b=xeONtgwhULW96VPfc67jjdN3Fyazf72cTeMxqgz6pRU5Ku3+msMa2AJLouSvYfk/s2
+	hZhbnFbhUHgBcqq1IEfnlUED+dLIGfn2RN/dMZJqFuKJqKJR8+JNGE5Pc4jfzq2Iep19
+	KB/+RDQFdzmpmVIYACMfoWlsZ20rH0nQ/oCDs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=opyBAhCwGnFw27zKrMYVZzGGYu6QIUyjCTndL4KiICQG37Cj0m2Z4QmdeFQMG59YKR
+	ufUaLLX6vpXTWoTn1u0O/chzgLBpSUu+/mEBvDnpBO2snaRknJMJNINlcOPW6by+U6H5
+	kRisdgc3d1dHnd/fx9pr8z3G1Va6/B1BflK3M=
 MIME-Version: 1.0
+Received: by 10.140.161.14 with SMTP id j14mr398514rve.246.1257712322734; Sun, 
+	08 Nov 2009 12:32:02 -0800 (PST)
+In-Reply-To: <4AF6E563.9070208@gmail.com>
+References: <4AF6E563.9070208@gmail.com>
+Date: Mon, 9 Nov 2009 04:32:02 +0800
+Message-ID: <ca0f59980911081232i73914bax5c275dbf8a543b14@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <COL111-W580589E568B8168F01DD22B0AD0@phx.gbl>
-In-Reply-To: <COL111-W580589E568B8168F01DD22B0AD0@phx.gbl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: ZYt9uuZTgh7iDBQNnBoP4hiozulkzQIuMhKHbAf4BipBaBK44qdgGKAEk+n8pP5gOz
-X-TOI-MSGID: f5e3e1f4-ee85-490b-9187-6dd70465a0b8
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: hdparm documentation
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: bzr is online
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,52 +53,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Nov 2009 19:25:04 -0000
+X-List-Received-Date: Sun, 08 Nov 2009 20:32:09 -0000
 
-Pedro A ARANDA wrote:
-> I'm trying to make the hdparm module run on my HP Mini 110. I have had 
-> no luck,
-> neither in doing so or finding documentation which could help me doing 
-> so. If I get
-> the right pointer and I make it run on my box, I'd be willing to post 
-> a HOWTO, to
-> make things easier to other people.
+On Sun, Nov 8, 2009 at 11:36 PM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Hello, all. As you may have heard or noticed we had a data corruption in
+> bzr repository. We couldn't find for sure what caused it but we could
+> recover it, Robert Millan is running regular backups. But please be
+> careful in the future.
+> 1) Don't use bzr-svn. The IDs won't match anyway so it's useless. I
+> removed bzr-svn altogether
+> 2) Don't use bzr+ssh. Old daemon on savannah is one of possible vectors.
+> --2a format should block it but don't even try please. Use
+> sftp://bzr.savannah.gnu.org/srv/bzr/grub/
+> <sftp://bzr.savannah.gnu.org/srv/bzr/grub/trunk/grub>
+> 3) Take precautions when handling your current branches. As the IDs
+> don't match the bzr trunk you need to migrate it anyway. If you have
+> small number of branches and history isn't important just create a patch
+> and apply it to new bzr branch of current trunk. If you have large
+> number of branches or no local copy contact me privately.
+> 4) Regularly run "bzr check" on your repository
+> 5) Sign your commits. For this add
+> create_signatures = always
+> to your bazaar.conf
+> This has double use: security and integrity.
 >
-> I'm currently running Ubuntu 2009.10 with grub2.
->
-> When I 
->
-> set debug=ata
-> insmod ata
->
-> I actually get my drive listed as (ata0,0) but when I then
-> try
->
-> insmod hdparm
-> hdparm -B 255 (ata0,0)
->
-> grub keeps telling me that the drive (hd0) is not known... 
->
+> Currentyl we haven't set up syncronisation between bzr and svn. Wait
+> further instructions before comitting to mainstream
 
-After 'insmod ata', loading of further modules typically fails because 
-the drive in the 'prefix' variable is no longer valid.
+Hi,
 
-The following works for me:
+I just sync my branch with main bzr repo, and find similar issue. It
+seems the bzr diff  has bug that could cause problem with renames, for
+example, don't use this:
 
-# Load needed modules first
-insmod hdparm
+old branch:
+bzr diff > aa.diff
 
-# Switch to ATA driver and load ATA pass-through support
-# (this invalidates prefix)
-insmod ata_pthru
+new branch:
+bzr patch aa.diff
 
-# Turn APM off
-hdparm -B 255 (ata0)
-
+The renamed file could get lost in the process. The only reliable way
+to apply patch is to export the whole tree from old branch, and add
+them in the new branch.
 
 -- 
-Regards,
-Christian Franke
+Bean
 
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
