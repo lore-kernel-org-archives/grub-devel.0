@@ -1,51 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N79oM-0003Fe-Sa
-	for mharc-grub-devel@gnu.org; Sun, 08 Nov 2009 10:36:14 -0500
+	id 1N7AOk-0002W2-IK
+	for mharc-grub-devel@gnu.org; Sun, 08 Nov 2009 11:13:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N79oK-0003Ey-W2
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 10:36:13 -0500
+	id 1N7AOj-0002VX-BS
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 11:13:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N79oF-0003Cg-Cm
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 10:36:11 -0500
-Received: from [199.232.76.173] (port=59113 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N79oF-0003Cd-7n
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 10:36:07 -0500
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:53407)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N79oE-0001aq-R4
-	for grub-devel@gnu.org; Sun, 08 Nov 2009 10:36:07 -0500
-Received: by ewy28 with SMTP id 28so2655677ewy.42
-	for <grub-devel@gnu.org>; Sun, 08 Nov 2009 07:36:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=ijNf2ACmq8c0mxkA4dzcRkQBv1E7qpfcn+pbZvzzaJs=;
-	b=nqwMzejdKRQVHfOSVQMofQQd0/CUFdDLTxLaApWkNb4orxunH97ypVahECqkJ6tmnY
-	Jys2AVN9jQfg88dEfG0PDI9xSVf7uUwZSIgTF1mubi3hsbKkOLlK5MO5FxW/E5TcHiTf
-	BP2RIRdaeblul22L0goC1pP8r/rvP/0NKnDq4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=B7g9SWU1GGW7yiXhVUeknm/XJh8uPXt/L8jQmV2qiVMBvvukEvwIjcxGJaruolY64R
-	nGmMzyKxB0taGQJ2KhWFJ9I1ZYO87ZTVNkLMzkPYLHX82G1PS76JSacq7XCCx5QSv3WS
-	41AB0DHm8fnFUlBdbgegRnxq06Q0CVBVFVluM=
-Received: by 10.213.100.168 with SMTP id y40mr2044025ebn.28.1257694565155;
-	Sun, 08 Nov 2009 07:36:05 -0800 (PST)
-Received: from debian.bg45.phnet (24-106.76-83.cust.bluewin.ch [83.76.106.24])
-	by mx.google.com with ESMTPS id 10sm3798583eyz.19.2009.11.08.07.36.03
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 08 Nov 2009 07:36:04 -0800 (PST)
-Message-ID: <4AF6E563.9070208@gmail.com>
-Date: Sun, 08 Nov 2009 16:36:03 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
-MIME-Version: 1.0
+	id 1N7AOe-0002TA-RS
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 11:13:48 -0500
+Received: from [199.232.76.173] (port=47613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7AOe-0002T6-Nh
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 11:13:44 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36804 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-sender-thzx2ayt@aybabtu.com>)
+	id 1N7AOe-0007Fi-72
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 11:13:44 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>) id 1N7AOc-0006kF-TL
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 17:13:43 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>) id 1N7AOc-0001ly-CN
+	for grub-devel@gnu.org; Sun, 08 Nov 2009 17:13:42 +0100
+Date: Sun, 8 Nov 2009 17:13:42 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: bzr is online
+Message-ID: <20091108161342.GA6803@thorin>
+References: <20091022203206.GA6773@thorin> <4AE1C046.8000404@gmail.com>
+	<20091024123656.GA28987@thorin> <4AE38810.3040707@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="+QahgC5+KEYLbs62"
+Content-Disposition: inline
+In-Reply-To: <4AE38810.3040707@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Bazaar as main repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,37 +52,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Nov 2009 15:36:13 -0000
-
-Hello, all. As you may have heard or noticed we had a data corruption in
-bzr repository. We couldn't find for sure what caused it but we could
-recover it, Robert Millan is running regular backups. But please be
-careful in the future.
-1) Don't use bzr-svn. The IDs won't match anyway so it's useless. I
-removed bzr-svn altogether
-2) Don't use bzr+ssh. Old daemon on savannah is one of possible vectors.
---2a format should block it but don't even try please. Use
-sftp://bzr.savannah.gnu.org/srv/bzr/grub/
-<sftp://bzr.savannah.gnu.org/srv/bzr/grub/trunk/grub>
-3) Take precautions when handling your current branches. As the IDs
-don't match the bzr trunk you need to migrate it anyway. If you have
-small number of branches and history isn't important just create a patch
-and apply it to new bzr branch of current trunk. If you have large
-number of branches or no local copy contact me privately.
-4) Regularly run "bzr check" on your repository
-5) Sign your commits. For this add
-create_signatures = always
-to your bazaar.conf
-This has double use: security and integrity.
-
-Currentyl we haven't set up syncronisation between bzr and svn. Wait
-further instructions before comitting to mainstream
-
--- 
-
-Regards
-Vladimir 'phcoder' Serbinenko
+X-List-Received-Date: Sun, 08 Nov 2009 16:13:49 -0000
 
 
+--+QahgC5+KEYLbs62
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Sun, Oct 25, 2009 at 01:04:48AM +0200, Vladimir 'phcoder' Serbinenko wro=
+te:
+> Robert Millan wrote:
+> > On Fri, Oct 23, 2009 at 04:40:06PM +0200, Vladimir 'phcoder' Serbinenko=
+ wrote:
+> >  =20
+> >> What's preventing of using it as a main repository? This should allow
+> >> easy resync
+> >
+> > Historically, it's been very hard for us to reach consensus on which re=
+vision
+> > control system to use.  When we settled on SVN, it happened because we =
+were
+> > all fed up with CVS, not because it completely satisfied everyone.  In =
+fact,
+> > it was Bean who proposed it, even if he used GIT himself at the time!
+> >
+> > Other developers were unsatisfied with this decision, but chose not to =
+object
+> > to it just so we could get rid of CVS.
+> >
+> > Since a very wide consensus was reached, and it was so hard to archieve=
+ it,
+> > I'm very reluctant to push for Bazaar as our trunk repository unless ev=
+eryone
+> > agrees this is what we want.
+> >
+> > Personally, I prefer if we did this switch, but I also think SVN does a=
+ good
+> > job at managing a trunk.  I don't mind living with it for the time bein=
+g.
+> >
+> > When I feel something is important, I don't hesitate to use my authorit=
+y as
+> > maintainer, but in this case I don't consider it necessary.  That said,=
+ if
+> > I see consensus that we should switch to Bazaar as main repository, I w=
+on't
+> > be the one to stop it.
+> >
+> >  =20
+> Even though I'm git user and only bzr newbie, now when I started to
+> learn it I like it and am for its adoption as main repo
+
+Hi,
+
+Vladimir would like to do this move;  I would like too, and can only assume
+that Colin Watson would be satisfied with it.
+
+So far nobody protested, and we finally sorted out the corruption problems.
+
+I stop resyncing with SVN now.  All developers are encouraged to commit
+directly to Bazaar (either trunk, experimental or personal branch depending
+on the nature of changes).
+
+Please remember to use sftp:// protocol, NOT bzr+ssh://.  If/when Savannah
+upgrades their bzr daemon, we might consider using bzr+ssh:// in the future.
+
+--=20
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
+
+--+QahgC5+KEYLbs62
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAEBCgAGBQJK9u42AAoJELd1onhloKnOIgAP/2670HuNRv8bkEjc4NGAQIxh
+8KfgBwAyiUZqnjCba3M9hdBs6RM8cLtmbTCSdUpfNPxGJ25sqelfwjLojlj1qGxy
+V1gKJK9RDpYybePxVhY4POpdB/DFuaR3fUVJk0P3xhJxwEieE9vekZdxxdNMHffK
+qmluQSUd/h+7y6d28IxRc9+m9fuqFVTCTPi5+1Crgl6O0gdXXhb/r6y069OL0MHe
+mrPOqO0N3r7TCx/NY25QX4zUPHGH/EmU7LubK90FcpLQcnvEm4vnrP3Wc+bi3iML
+joljJEuCtNwkaS0qH/aXA87P7Huw6quAZ8mTWHSX72HA4z4ytnJnsjZX9240tzC6
+ThidXJmFzWYgvj3OP8XUzuqriJFyHNMd/C9L/GEID54OVtZtQXXM76Fp8QFDzdjQ
+WukKEotL6fnOP133jQIx6lkVCV+WPXUEjwm0VAsYlZXMqDtgPoAD/zjWHE+0/b9N
+C2us9kbxS1PYVvoBK0fHH/teJ8Volo8N7QsTLHV/P9dbJq87crYZDOstJcc7fT41
+g8axydw2jNlbvdSeRU7XlwboFa6DH2uKsGcP+Q8RPRCrDouI9x/BqDetemeh/f14
+p+zbRuhEcxmLC7hdkYUv49/3TxJgyah2+K8/zipEOWkwm1yijMjAADyybk7y86lt
+06dH1f3NPJUcoM68pEVh
+=a1o/
+-----END PGP SIGNATURE-----
+
+--+QahgC5+KEYLbs62--
 
 
