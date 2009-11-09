@@ -1,43 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7VjH-0004jt-2H
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 10:00:27 -0500
+	id 1N7WVb-0000ic-Ue
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 10:50:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7VjF-0004j7-95
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:00:25 -0500
+	id 1N7WVa-0000h7-1d
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:50:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7VjA-0004gk-PO
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:00:24 -0500
-Received: from [199.232.76.173] (port=44410 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7VjA-0004gh-K9
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:00:20 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:58687 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N7VjA-0002gn-0z
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:00:20 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N7Vj8-0007nB-5n
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 16:00:18 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N7Vj7-0003Pc-0m
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 16:00:17 +0100
-Date: Mon, 9 Nov 2009 16:00:17 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091109150017.GA13079@thorin>
-References: <COL111-W580589E568B8168F01DD22B0AD0@phx.gbl>
-	<4AF6FB4D.8030501@t-online.de> <20091109141338.GB19358@thorin>
+	id 1N7WVY-0000g0-F2
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:50:21 -0500
+Received: from [199.232.76.173] (port=54933 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7WVY-0000fh-34
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:50:20 -0500
+Received: from fg-out-1718.google.com ([72.14.220.155]:29055)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1N7WVX-0004S0-8R
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 10:50:19 -0500
+Received: by fg-out-1718.google.com with SMTP id l26so1397916fgb.12
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 07:50:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=kf6mwIMYSG0EHsPvd5K02vzE5S33p8e+N6AVqYpJmz8=;
+	b=iv5n8kE7w/rb2WMNrImpcbDF6niXSSPfQxNs4Glv7Bj7/aowSBvzMRUdTQL+NpoEru
+	ijPa5TiyyJq9KHSJa+/JKvl++njLS4FniyZLaRu/X3ZvM//9iDVXwoFK2aGDCc9F7SZi
+	564WtiAmn7cPgjAN29c7D+pF/ke/HjDegIel4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=t9mJW1uDlwbPzhRKY//ez5og7fz7dYKo/vpMXD3j2ghoaDcbsEF7y2sRr+R6FNFs1F
+	H2275hkXPspQTm7707L/ndqoQb68xFltDyx14QUghFVl81OchfXBK/4KsKkl5JN4s1h0
+	4CsAmvRyVSowjsx02BJWMVBcRXmzSCGoP284M=
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="7JfCtLOvnd9MIVvH"
-Content-Disposition: inline
-In-Reply-To: <20091109141338.GB19358@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] prefix redefinition fix (Re: hdparm documentation)
+Sender: hramrach@gmail.com
+Received: by 10.86.237.18 with SMTP id k18mr8337693fgh.51.1257781818124; Mon, 
+	09 Nov 2009 07:50:18 -0800 (PST)
+In-Reply-To: <20091108161342.GA6803@thorin>
+References: <20091022203206.GA6773@thorin> <4AE1C046.8000404@gmail.com> 
+	<20091024123656.GA28987@thorin> <4AE38810.3040707@gmail.com> 
+	<20091108161342.GA6803@thorin>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Mon, 9 Nov 2009 16:49:58 +0100
+X-Google-Sender-Auth: a159bc179e31fccc
+Message-ID: <a5d587fb0911090749t65d5a45aobcda29475971c6d@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Bazaar as main repository
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,185 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 15:00:25 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 15:50:22 -0000
 
+2009/11/8 Robert Millan <rmh@aybabtu.com>:
+>
+> Hi,
+>
+> Vladimir would like to do this move; =C2=A0I would like too, and can only=
+ assume
+> that Colin Watson would be satisfied with it.
+>
+> So far nobody protested, and we finally sorted out the corruption problem=
+s.
+>
+> I stop resyncing with SVN now. =C2=A0All developers are encouraged to com=
+mit
+> directly to Bazaar (either trunk, experimental or personal branch dependi=
+ng
+> on the nature of changes).
 
---7JfCtLOvnd9MIVvH
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Hello,
 
-On Mon, Nov 09, 2009 at 03:13:38PM +0100, Robert Millan wrote:
-> On Sun, Nov 08, 2009 at 06:09:33PM +0100, Christian Franke wrote:
-> >
-> > After 'insmod ata', loading of further modules typically fails because  
-> > the drive in the 'prefix' variable is no longer valid.
-> 
-> Actually, there's a bit more to it:  even if you reset prefix, it won't
-> use the new path.
-> 
-> I'm working on a fix for that right now.
+is there a tool similar to git-svn that would import bzr repository into gi=
+t?
 
-Here.  The problem is that command.lst (and friends) are only processed
-once.  I fixed this by inserting a write hook in ${prefix}.
+Or will the be the bzr development mirrored in the svn repository?
 
-Would you please test and/or review?
+brz is very obscure system and even if it's good it may be hard to get
+started with.
 
--- 
-Robert Millan
+Thanks
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---7JfCtLOvnd9MIVvH
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="prefix_redefinition_fix.diff"
-
-
-sftp://bzr.savannah.gnu.org/srv/bzr/grub/people/robertmh/prefix-redefinition-fix/
-
-=== modified file 'normal/autofs.c'
---- normal/autofs.c	2009-11-09 14:45:28 +0000
-+++ normal/autofs.c	2009-11-09 14:55:27 +0000
-@@ -51,12 +51,6 @@
- read_fs_list (void)
- {
-   const char *prefix;
--  static int first_time = 1;
--
--  /* Make sure that this function does not get executed twice.  */
--  if (! first_time)
--    return;
--  first_time = 0;
- 
-   prefix = grub_env_get ("prefix");
-   if (prefix)
-@@ -72,6 +66,15 @@
- 	  file = grub_file_open (filename);
- 	  if (file)
- 	    {
-+	      /* Override previous fs.lst.  */
-+	      while (fs_module_list)
-+		{
-+		  grub_named_list_t tmp;
-+		  tmp = fs_module_list->next;
-+		  grub_free (fs_module_list);
-+		  fs_module_list = tmp;
-+		}
-+
- 	      while (1)
- 		{
- 		  char *buf;
-
-=== modified file 'normal/dyncmd.c'
---- normal/dyncmd.c	2009-11-09 14:50:20 +0000
-+++ normal/dyncmd.c	2009-11-09 14:55:27 +0000
-@@ -62,12 +62,6 @@
- read_command_list (void)
- {
-   const char *prefix;
--  static int first_time = 1;
--
--  /* Make sure that this function does not get executed twice.  */
--  if (! first_time)
--    return;
--  first_time = 0;
- 
-   prefix = grub_env_get ("prefix");
-   if (prefix)
-@@ -84,6 +78,16 @@
- 	  if (file)
- 	    {
- 	      char *buf = NULL;
-+
-+	      /* Override previous commands.lst.  */
-+	      while (grub_command_list)
-+		{
-+		  grub_command_t tmp;
-+		  tmp = grub_command_list->next;
-+		  grub_free (grub_command_list);
-+		  grub_command_list = tmp;
-+		}
-+
- 	      for (;; grub_free (buf))
- 		{
- 		  char *p, *name, *modname;
-
-=== modified file 'normal/handler.c'
---- normal/handler.c	2009-11-09 14:50:20 +0000
-+++ normal/handler.c	2009-11-09 14:55:27 +0000
-@@ -135,7 +135,6 @@
- read_handler_list (void)
- {
-   const char *prefix;
--  static int first_time = 1;
-   const char *class_name;
- 
-   auto int iterate_handler (grub_handler_t handler);
-@@ -162,11 +161,6 @@
-       return 0;
-     }
- 
--  /* Make sure that this function does not get executed twice.  */
--  if (! first_time)
--    return;
--  first_time = 0;
--
-   prefix = grub_env_get ("prefix");
-   if (prefix)
-     {
-@@ -182,6 +176,16 @@
- 	  if (file)
- 	    {
- 	      char *buf = NULL;
-+
-+	      /* Override previous handler.lst.  */
-+	      while (grub_handler_class_list)
-+		{
-+		  grub_handler_class_t tmp;
-+		  tmp = grub_handler_class_list->next;
-+		  grub_free (grub_handler_class_list);
-+		  grub_handler_class_list = tmp;
-+		}
-+
- 	      for (;; grub_free (buf))
- 		{
- 		  char *p;
-
-=== modified file 'normal/main.c'
---- normal/main.c	2009-08-24 23:55:06 +0000
-+++ normal/main.c	2009-11-09 14:55:27 +0000
-@@ -404,6 +404,16 @@
- 
- static int reader_nested;
- 
-+static char *
-+read_lists (struct grub_env_var *var __attribute__ ((unused)),
-+	    const char *val)
-+{
-+  read_command_list ();
-+  read_fs_list ();
-+  read_handler_list ();
-+  return val ? grub_strdup (val) : NULL;
-+}
-+
- /* Read the config file CONFIG and execute the menu interface or
-    the command line interface if BATCH is false.  */
- void
-@@ -411,9 +421,8 @@
- {
-   grub_menu_t menu = 0;
- 
--  read_command_list ();
--  read_fs_list ();
--  read_handler_list ();
-+  read_lists (NULL, NULL);
-+  grub_register_variable_hook ("prefix", NULL, read_lists);
-   grub_command_execute ("parser.sh", 0, 0);
- 
-   reader_nested = nested;
-
-
---7JfCtLOvnd9MIVvH--
+Michal
 
 
