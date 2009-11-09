@@ -1,53 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7dRd-0002HS-EQ
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 18:14:45 -0500
+	id 1N7dux-0002PP-BD
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 18:45:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7dRb-0002Gd-EW
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:14:43 -0500
+	id 1N7duv-0002PA-Co
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:45:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7dRW-0002DD-A1
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:14:42 -0500
-Received: from [199.232.76.173] (port=55799 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7dRW-0002D8-1z
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:14:38 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:51545 helo=aybabtu.com)
+	id 1N7duu-0002Oq-7e
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:45:01 -0500
+Received: from [199.232.76.173] (port=45872 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7duu-0002Om-2X
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:45:00 -0500
+Received: from 75-63-108-1.uvs.hstntx.sbcglobal.net ([75.63.108.1]:39588
+	helo=ubuntu-mail.griffin.net)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N7dRV-0005Az-Gi
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:14:37 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1N7dRT-0001w9-Hj; Tue, 10 Nov 2009 00:14:35 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1N7dRT-0005ZM-0x; Tue, 10 Nov 2009 00:14:35 +0100
-Date: Tue, 10 Nov 2009 00:14:35 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091109231435.GA21363@thorin>
-References: <57a6d2110910290758i23de79c1y2b87513f674023b@mail.gmail.com>
-	<20091030185759.GA30150@thorin>
-	<57a6d2110910301219w236e2472oa28e726d7876e4ae@mail.gmail.com>
-	<20091030224639.GA32482@thorin>
-	<57a6d2110910302344x4209dcb4mb745e30487ad7428@mail.gmail.com>
-	<1256983491.3186.2.camel@fz.local>
-	<57a6d2110910310839p7324bb59vf9184c2c29db3dbb@mail.gmail.com>
-	<20091031160641.GA24642@thorin>
-	<57a6d2110910311143rde5335ascf3895b9fc3c0745@mail.gmail.com>
-	<20091031191556.GB27249@thorin>
+	(Exim 4.60) (envelope-from <darron@griffin.net>) id 1N7dut-0001Ds-IJ
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:44:59 -0500
+Received: from [192.168.0.157] by ubuntu-mail.griffin.net with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.67)
+	(envelope-from <darron@griffin.net>) id 1N7erg-0001u9-Eq
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:45:44 -0600
+Message-ID: <4AF8A37B.9030108@griffin.net>
+Date: Mon, 09 Nov 2009 17:19:23 -0600
+From: Darron Black <darron@griffin.net>
+User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20091031191556.GB27249@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Andrew Clausen <clausen@econ.upenn.edu>
-Subject: Re: [patch] grub incorrectly identifies ext3 as fat
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam_score_int: -42
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Greylist: delayed 2089 seconds by postgrey-1.27 at monty-python;
+	Mon, 09 Nov 2009 18:44:49 EST
+Subject: GRUB2 partition numbers are 1-based now?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,32 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 23:14:43 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 23:45:01 -0000
 
-On Sat, Oct 31, 2009 at 08:15:56PM +0100, Robert Millan wrote:
-> On Sat, Oct 31, 2009 at 02:43:19PM -0400, Andrew Clausen wrote:
-> > > Or we can attempt to read a given file when we expect it's there.  For
-> > > example, if we're looking for /boot/grub/, we can tell "/boot/grub" to the
-> > > filesystem layer, so that it will require it as a precondition.
-> > 
-> > I can see that that would work will for some use cases...
-> 
-> Most importantly, it's a net win.  If we know a file is there, there's no
-> harm in requiring that the filesystem driver is capable of reading it.
-> 
-> It's a pity, because we already had this check, and we were forced to
-> disable it.  Would you like to help us restore it?  I can give more details.
+I'd like to make sure I'm not going crazy.
 
-Btw, the grub-probe check has just been reenabled in our experimental
-branch (see http://www.gnu.org/software/grub/grub-2-download.en.html).
+ From the Ubuntu 9.10 installs I've done recently, I've noticed 
+/dev/sda1 -> (hd0,1), /dev/sda2 -> (hd0,2), etc, etc.
 
-Perhaps you could test it and report if it fixes your problem?
+At first I thought it was a bug with the grub.cfg generation...  since I 
+was only getting the grub> prompt on boot and typing in the same line 
+with (hd0,N-1) worked.  (I guess because the UUID overrode it?) 
 
--- 
-Robert Millan
+I investigated and noticed that the function that built the device name 
+(on the wrong OS at the moment, so can't look it up) definitely did a + 1.
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+I've quickly searched the archive (probably somewhat clumsily) and I 
+didn't turn up anything definitive.
+
+So...  (hd0,N) partitions are officially 1-based now, right?   That's 
+super confusing.  Could a note be added to the autogenerated grub.cfg?  :)
+
+
+Darron
+
 
 
