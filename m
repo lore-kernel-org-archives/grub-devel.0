@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7X68-0001Kg-UP
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 11:28:09 -0500
+	id 1N7XAp-0003Ix-FM
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 11:32:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7X63-0001J4-U8
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:28:04 -0500
+	id 1N7XAk-0003I3-Ky
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:32:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7X5y-0001He-Uy
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:28:02 -0500
-Received: from [199.232.76.173] (port=51248 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1N7X5x-0001HA-Og; Mon, 09 Nov 2009 11:27:57 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:50690 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-sender-thzx2ayt@aybabtu.com>)
-	id 1N7X5x-0003eX-1w; Mon, 09 Nov 2009 11:27:57 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>)
-	id 1N7X5t-0000KI-Um; Mon, 09 Nov 2009 17:27:54 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>)
-	id 1N7X5t-0001P0-Cq; Mon, 09 Nov 2009 17:27:53 +0100
-Date: Mon, 9 Nov 2009 17:27:53 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org, info-gnu@gnu.org
-Message-ID: <20091109162753.GA5192@thorin>
+	id 1N7XAf-0003Fi-Ex
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:32:53 -0500
+Received: from [199.232.76.173] (port=55038 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7XAf-0003FJ-0y
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:32:49 -0500
+Received: from col0-omc3-s12.col0.hotmail.com ([65.55.34.150]:25301)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <paaguti@hotmail.com>) id 1N7XAe-0004Y9-JG
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:32:48 -0500
+Received: from COL111-W17 ([65.55.34.136]) by col0-omc3-s12.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.3959); 
+	Mon, 9 Nov 2009 08:31:17 -0800
+Message-ID: <COL111-W172512A81C14343B06FF54B0AC0@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_15ddd8ed-f603-414c-a580-2234169ae37d_"
+X-Originating-IP: [83.61.165.17]
+From: Pedro A ARANDA <paaguti@hotmail.com>
+To: <grub-devel@gnu.org>
+Date: Mon, 9 Nov 2009 16:31:17 +0000
+Importance: Normal
+In-Reply-To: <SNT0-MC2-F15cFWCKuJ0021eac4@snt0-mc2-f15.Snt0.hotmail.com>
+References: <SNT0-MC2-F15cFWCKuJ0021eac4@snt0-mc2-f15.Snt0.hotmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1LKvkjL3sHcu1TtY"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: coreboot@coreboot.org
-Subject: GRUB 1.97.1 released
+X-OriginalArrivalTime: 09 Nov 2009 16:31:17.0693 (UTC)
+	FILETIME=[1000F6D0:01CA615A]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: RE: Grub-devel Digest, Vol 69, Issue 16
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,113 +44,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 16:28:04 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 16:32:57 -0000
 
-
---1LKvkjL3sHcu1TtY
-Content-Type: multipart/mixed; boundary="gKMricLos+KVdGMg"
-Content-Disposition: inline
-
-
---gKMricLos+KVdGMg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--_15ddd8ed-f603-414c-a580-2234169ae37d_
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
 
-Hi,
+> Message: 4
+> Date: Mon=2C 9 Nov 2009 15:13:38 +0100
+> From: Robert Millan <rmh@aybabtu.com>
+> Subject: Re: hdparm documentation
+> To: The development of GNU GRUB <grub-devel@gnu.org>
+> Message-ID: <20091109141338.GB19358@thorin>
+> Content-Type: text/plain=3B charset=3Dus-ascii
+>=20
+> On Sun=2C Nov 08=2C 2009 at 06:09:33PM +0100=2C Christian Franke wrote:
+> >
+> > After 'insmod ata'=2C loading of further modules typically fails becaus=
+e =20
+> > the drive in the 'prefix' variable is no longer valid.
+>=20
+> Actually=2C there's a bit more to it:  even if you reset prefix=2C it won=
+'t
+> use the new path.
+>=20
+> I'm working on a fix for that right now.
+>=20
+> --=20
+> Robert Millan
 
-GNU GRUB version 1.97.1 has been released.
+Hi=2C :-) thanks a lot. BTW if you need a tester. let me know =3B-)
+=20
+>   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (=
+and
+>   how) you may access your data=3B but nobody's threatening your freedom:=
+ we
+>   still allow you to remove your data and not access it at all."
 
-GRUB, also known as the GRand Unified Bootloader, is a modular, portable
-bootloader that supports a number of platforms, including standard BIOS-bas=
-ed
-PCs, IEEE-1275 platforms (such as the OLPC and some PowerPC/Sparc64 hardwar=
-e)
-and coreboot, the free (as in freedom) pre-boot initialization framework.
+Good one :-) 		 	   		 =20
+_________________________________________________________________
+Windows Live: Friends get your Flickr=2C Yelp=2C and Digg updates when they=
+ e-mail you.
+http://www.microsoft.com/middleeast/windows/windowslive/see-it-in-action/so=
+cial-network-basics.aspx?ocid=3DPID23461::T:WLMTAGL:ON:WL:en-xm:SI_SB_3:092=
+010=
 
-  <http://www.gnu.org/software/grub/>
+--_15ddd8ed-f603-414c-a580-2234169ae37d_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-This is a bug-fix release for a number of problems (excerpt from NEWS file
-is attached) that weren't detected in time for GRUB 1.97, including a
-security fix, misc fixes for GNU/Hurd support, and a number of improvements
-in documentation and error messages (specially coreboot-related).
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 10pt=3B
+font-family:Verdana
+}
+--></style>
+</head>
+<body class=3D'hmmessage'>
+&gt=3B Message: 4<br>&gt=3B Date: Mon=2C 9 Nov 2009 15:13:38 +0100<br>&gt=
+=3B From: Robert Millan &lt=3Brmh@aybabtu.com&gt=3B<br>&gt=3B Subject: Re: =
+hdparm documentation<br>&gt=3B To: The development of GNU GRUB &lt=3Bgrub-d=
+evel@gnu.org&gt=3B<br>&gt=3B Message-ID: &lt=3B20091109141338.GB19358@thori=
+n&gt=3B<br>&gt=3B Content-Type: text/plain=3B charset=3Dus-ascii<br>&gt=3B =
+<br>&gt=3B On Sun=2C Nov 08=2C 2009 at 06:09:33PM +0100=2C Christian Franke=
+ wrote:<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B After 'insmod ata'=2C loading of =
+further modules typically fails because  <br>&gt=3B &gt=3B the drive in the=
+ 'prefix' variable is no longer valid.<br>&gt=3B <br>&gt=3B Actually=2C the=
+re's a bit more to it:  even if you reset prefix=2C it won't<br>&gt=3B use =
+the new path.<br>&gt=3B <br>&gt=3B I'm working on a fix for that right now.=
+<br>&gt=3B <br>&gt=3B -- <br>&gt=3B Robert Millan<br><br><div>Hi=2C :-) tha=
+nks a lot. BTW if you need a tester. let me know =3B-)<br><div>&nbsp=3B<br>=
+&gt=3B   The DRM opt-in fallacy: "Your data belongs to us. We will decide w=
+hen (and<br>&gt=3B   how) you may access your data=3B but nobody's threaten=
+ing your freedom: we<br>&gt=3B   still allow you to remove your data and no=
+t access it at all."<br><br></div><div>Good one :-)</div></div> 		 	   		  =
+<br /><hr />Windows Live:  <a href=3D'http://www.microsoft.com/middleeast/w=
+indows/windowslive/see-it-in-action/social-network-basics.aspx?ocid=3DPID23=
+461::T:WLMTAGL:ON:WL:en-xm:SI_SB_3:092010' target=3D'_new'>Friends get your=
+ Flickr=2C Yelp=2C and Digg updates when they e-mail you.</a></body>
+</html>=
 
-A source tarball for the new release can be found at:
-
-  http://alpha.gnu.org/gnu/grub/grub-1.97.1.tar.gz
-
-and its GPG detached signature [*]:
-
-  http://alpha.gnu.org/gnu/grub/grub-1.97.1.tar.gz.sig
-
-[*] You can use either of the above signature file to verify that
-the corresponding file (without the .sig suffix) is intact.  First,
-be sure to download both the .sig file and the corresponding tarball.
-Then, run a command like this:
-
-  gpg --verify grub-1.97.1.tar.gz.sig
-
-If that command fails because you don't have the required public key,
-then run this command to import it:
-
-  gpg --keyserver keys.gnupg.net --recv-keys DEA2C38E
-
-and rerun the `gpg --verify' command.
-
-This release was bootstrapped with the following tools:
-  Autoconf 2.61
-  Ruby 1.8.7
-
-GCC 4.4 is the recommended version for building it, although any version
-starting with 4.1.3 is supported in this release.
-
---=20
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
-
---gKMricLos+KVdGMg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename=NEWS
-
-New in 1.97.1:
-
-* Security fix in password-checking functionality.
-
-* Fixes for GNU/Hurd support.
-
-* Fix build problem on MacOSX.
-
-* Misc improvements in documentation and error messages.
-
---gKMricLos+KVdGMg--
-
---1LKvkjL3sHcu1TtY
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQIcBAEBCgAGBQJK+EMJAAoJELd1onhloKnO1REQALE+QEjedF5Hql9KsEymoeNu
-aYwbK/HAxfk/Q7+1VBcov6U3pfZ4u5Se6ISANx2nPSN6sEDYzNpJor72Dqjod+rP
-1jeNhyduu3gwAJ7b8v79ZDQZH4GtsgTL1P/3B6HDy9oHatITE2ZPvW6TDjvZvqeW
-Dt+5dbvVANVA5mXBlyp+GKaJDIuDV/nEigTdJM0NU/CGFfeaZ70NSlq6chjyf1He
-Q/Bj8SzbcgVfrIEONID7QfVUmcf/ldtlRxTGfdoNzYQIuhj2HMMud4gaeR6EJ3Mu
-/nk9lykwxrNcLeVy++dyrAcAtP1QP5m5qRA8Kr+k46XL5raR94JTUdp2oKUztadS
-ca325O8dAV34yiP6btOOWaLsxeLtPbIf/qhUNnYIHBh/iTOJgqkD50MpdQNSr43A
-uBUrMI/tA9JVc2DumT+RwyOzdK1mdPK8/OH50CwKyMF1OnChINv4Gq2z6fBDn0Fz
-QN1iu3q+isE9r4SK4d88BQNoclM3/JGUi0J5M8Gi4WeQ5k4SYoyb9mUL+1p5Sow0
-w5TI8re4n7XujtZ0rjjbnjbc3QN2/TpIydsp+N0gExGn69OSwFz12r3acTG9/5FR
-bp+M53mUPlVH6iz8SE8MPB3uD3Qhrs5m70TKf8kNr3vRPwvBU8iSv2Qo8N6LQwnb
-jdUNFo734uoiO3/layhN
-=LRR4
------END PGP SIGNATURE-----
-
---1LKvkjL3sHcu1TtY--
+--_15ddd8ed-f603-414c-a580-2234169ae37d_--
 
 
