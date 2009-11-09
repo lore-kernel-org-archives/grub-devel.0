@@ -1,55 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7Poh-0008Ci-Kt
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 03:41:39 -0500
+	id 1N7Q0O-0002xa-SZ
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 03:53:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7Pof-0008AO-Du
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:41:37 -0500
+	id 1N7Q0N-0002xN-Uo
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:53:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7Pob-00086g-Pw
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:41:37 -0500
-Received: from [199.232.76.173] (port=41048 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7Pob-00086Z-N9
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:41:33 -0500
-Received: from fg-out-1718.google.com ([72.14.220.157]:19647)
+	id 1N7Q0J-0002wo-E8
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:53:43 -0500
+Received: from [199.232.76.173] (port=48702 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7Q0J-0002wl-B7
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:53:39 -0500
+Received: from mail-px0-f189.google.com ([209.85.216.189]:60470)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1N7Pob-0003NW-6a
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:41:33 -0500
-Received: by fg-out-1718.google.com with SMTP id l26so1242743fgb.12
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 00:41:32 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1N7Q0I-0005Av-Tn
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 03:53:39 -0500
+Received: by pxi27 with SMTP id 27so910994pxi.25
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 00:53:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=hJQP4rBJq4aR1IOuvDfl6AxS1dGWsut4mc7Mj/pG+bg=;
-	b=b1xETnE25jmN9PVeIvTNbNLNM+/Ls3luZsyB5thvQMoPwN9SOEHZ4hGU4Wu+0fMX2S
-	RNebjuaNPQuY8y7dq7ewPcYdE70yfWxE17PvHQOxJ42VnCpUMjnLptWiYrx0SUUONDcK
-	XEwowDx1M0ibWJSyqAfJ+IGFqJxk1ixXQOcCA=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=cx7ex500swkqkXzpaD06XXd77A5qFgvUegeeEnV0zWw=;
+	b=TMt2O7VmjkdqpJ0urEdfv2sODgD5Eu6OHFakIYrkx2BfovXgzARNRYnLpznppqaPEE
+	H15/6dn+jmYwAhzEV6poDFBD9BvKCNv0n83+evZgxDSJ1YVJXK7iKuMw6/QUoqnaek4l
+	mQUoWqDc01zMCTbRfOExCDsvIFODbY4ObHbVI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=oWKyj4pMYCPmqsjpHk4S911Ox62pYfGFk4mexoyFzkaaHxsukwV2Wh5PqIC+3kayhr
-	l9xb3JaPnb0N+1bsd3w7MAUDyiEom/K+go4DILKAwKg4ZSp/107pfXWFYrDba20oVjJN
-	EUM+bAbezlYqDY3SlrYlXtCU5EQlcs2+WQVTM=
-Received: by 10.86.198.12 with SMTP id v12mr5943230fgf.17.1257756091870;
-	Mon, 09 Nov 2009 00:41:31 -0800 (PST)
-Received: from debian.bg45.phnet (hg-public-dock-104-dhcp.ethz.ch
-	[82.130.80.104])
-	by mx.google.com with ESMTPS id d6sm5132833fga.0.2009.11.09.00.41.30
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 09 Nov 2009 00:41:30 -0800 (PST)
-Message-ID: <4AF7D5A3.3050600@gmail.com>
-Date: Mon, 09 Nov 2009 09:41:07 +0100
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090701)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=R9apRkkNXXutCx/n8+nVipR0YaP7JLq5Yodsd43W5eQ5G2BmkhNzItpOzUwbPWY2R7
+	q/oB5H0TI+yxG4OWGF1rKaOezlySAFh6ee1B7JbCY1PzLRzhWFWCbaq3F8vmS/ABISdG
+	SY7HjOeo+oKGEZz5BTyrvjq7cVttcOgaaskYE=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4AF6E563.9070208@gmail.com>	<ca0f59980911081232i73914bax5c275dbf8a543b14@mail.gmail.com>	<4AF72DCE.0@gmail.com>
+Received: by 10.140.162.8 with SMTP id k8mr404779rve.82.1257756817813; Mon, 09 
+	Nov 2009 00:53:37 -0800 (PST)
+In-Reply-To: <4AF7D5A3.3050600@gmail.com>
+References: <4AF6E563.9070208@gmail.com>
+	<ca0f59980911081232i73914bax5c275dbf8a543b14@mail.gmail.com>
+	<4AF72DCE.0@gmail.com>
 	<ca0f59980911090026l64ce1cbej864920160430e40c@mail.gmail.com>
-In-Reply-To: <ca0f59980911090026l64ce1cbej864920160430e40c@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig2E42FDB43ED339C69291E63F"
+	<4AF7D5A3.3050600@gmail.com>
+Date: Mon, 9 Nov 2009 16:53:37 +0800
+Message-ID: <ca0f59980911090053q46744172g58f2d69d354dfcd8@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: bzr is online
 X-BeenThere: grub-devel@gnu.org
@@ -64,124 +59,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 08:41:37 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 08:53:44 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig2E42FDB43ED339C69291E63F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Bean wrote:
-> On Mon, Nov 9, 2009 at 4:45 AM, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
->  =20
->> Bean wrote:
->>    =20
->>> On Sun, Nov 8, 2009 at 11:36 PM, Vladimir 'phcoder' Serbinenko
->>> <phcoder@gmail.com> wrote:
+On Mon, Nov 9, 2009 at 4:41 PM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Bean wrote:
+>> On Mon, Nov 9, 2009 at 4:45 AM, Vladimir 'phcoder' Serbinenko
+>> <phcoder@gmail.com> wrote:
+>>
+>>> Bean wrote:
 >>>
->>>      =20
->>>> Hello, all. As you may have heard or noticed we had a data corruptio=
-n in
->>>> bzr repository. We couldn't find for sure what caused it but we coul=
-d
->>>> recover it, Robert Millan is running regular backups. But please be
->>>> careful in the future.
->>>> 1) Don't use bzr-svn. The IDs won't match anyway so it's useless. I
->>>> removed bzr-svn altogether
->>>> 2) Don't use bzr+ssh. Old daemon on savannah is one of possible vect=
-ors.
->>>> --2a format should block it but don't even try please. Use
->>>> sftp://bzr.savannah.gnu.org/srv/bzr/grub/
->>>> <sftp://bzr.savannah.gnu.org/srv/bzr/grub/trunk/grub>
->>>> 3) Take precautions when handling your current branches. As the IDs
->>>> don't match the bzr trunk you need to migrate it anyway. If you have=
-
->>>> small number of branches and history isn't important just create a p=
-atch
->>>> and apply it to new bzr branch of current trunk. If you have large
->>>> number of branches or no local copy contact me privately.
->>>> 4) Regularly run "bzr check" on your repository
->>>> 5) Sign your commits. For this add
->>>> create_signatures =3D always
->>>> to your bazaar.conf
->>>> This has double use: security and integrity.
+>>>> On Sun, Nov 8, 2009 at 11:36 PM, Vladimir 'phcoder' Serbinenko
+>>>> <phcoder@gmail.com> wrote:
 >>>>
->>>> Currentyl we haven't set up syncronisation between bzr and svn. Wait=
-
->>>> further instructions before comitting to mainstream
 >>>>
->>>>        =20
->>> Hi,
+>>>>> Hello, all. As you may have heard or noticed we had a data corruption=
+ in
+>>>>> bzr repository. We couldn't find for sure what caused it but we could
+>>>>> recover it, Robert Millan is running regular backups. But please be
+>>>>> careful in the future.
+>>>>> 1) Don't use bzr-svn. The IDs won't match anyway so it's useless. I
+>>>>> removed bzr-svn altogether
+>>>>> 2) Don't use bzr+ssh. Old daemon on savannah is one of possible vecto=
+rs.
+>>>>> --2a format should block it but don't even try please. Use
+>>>>> sftp://bzr.savannah.gnu.org/srv/bzr/grub/
+>>>>> <sftp://bzr.savannah.gnu.org/srv/bzr/grub/trunk/grub>
+>>>>> 3) Take precautions when handling your current branches. As the IDs
+>>>>> don't match the bzr trunk you need to migrate it anyway. If you have
+>>>>> small number of branches and history isn't important just create a pa=
+tch
+>>>>> and apply it to new bzr branch of current trunk. If you have large
+>>>>> number of branches or no local copy contact me privately.
+>>>>> 4) Regularly run "bzr check" on your repository
+>>>>> 5) Sign your commits. For this add
+>>>>> create_signatures =3D always
+>>>>> to your bazaar.conf
+>>>>> This has double use: security and integrity.
+>>>>>
+>>>>> Currentyl we haven't set up syncronisation between bzr and svn. Wait
+>>>>> further instructions before comitting to mainstream
+>>>>>
+>>>>>
+>>>> Hi,
+>>>>
+>>>> I just sync my branch with main bzr repo, and find similar issue. It
+>>>> seems the bzr diff =A0has bug that could cause problem with renames, f=
+or
+>>>> example, don't use this:
+>>>>
+>>>> old branch:
+>>>> bzr diff > aa.diff
+>>>>
+>>>> new branch:
+>>>> bzr patch aa.diff
+>>>>
+>>>> The renamed file could get lost in the process. The only reliable way
+>>>> to apply patch is to export the whole tree from old branch, and add
+>>>> them in the new branch.
+>>>>
+>>>>
+>>>>
+>>> I don't know what exactly do you mean but the concern is safety: your
+>>> approach may result in corruption to be transfered to new repo
 >>>
->>> I just sync my branch with main bzr repo, and find similar issue. It
->>> seems the bzr diff  has bug that could cause problem with renames, fo=
-r
->>> example, don't use this:
->>>
->>> old branch:
->>> bzr diff > aa.diff
->>>
->>> new branch:
->>> bzr patch aa.diff
->>>
->>> The renamed file could get lost in the process. The only reliable way=
+>>
+>> Hi,
+>>
+>> It's very easy to verify, for example, run these commands:
+>>
+>> bzr mv COPYING COPYING1
+>> bzr diff > aa.diff
+>>
+>> Output:
+>> =3D=3D=3D renamed file 'COPYING' =3D> 'COPYING1'
+>>
+>> This is obviously wrong, as neither "patch" nor "bzr patch" recognize
+>> this format, so if you apply it with:
+>>
+>> bzr patch aa.diff
+>>
+>> Nothing happens. Therefore, 'bzr diff' is useless to create patch file
+>> containing renames.
+>>
+>> BTW, my bzr version is 2.0.2
+>>
+>>
+> I understood this part but haven't understood what do you propose as an
+> alternative.
+> (BTW feel free to report this issue to bzr mainstream)
 
->>> to apply patch is to export the whole tree from old branch, and add
->>> them in the new branch.
->>>
->>>
->>>      =20
->> I don't know what exactly do you mean but the concern is safety: your
->> approach may result in corruption to be transfered to new repo
->>    =20
->
-> Hi,
->
-> It's very easy to verify, for example, run these commands:
->
-> bzr mv COPYING COPYING1
-> bzr diff > aa.diff
->
-> Output:
-> =3D=3D=3D renamed file 'COPYING' =3D> 'COPYING1'
->
-> This is obviously wrong, as neither "patch" nor "bzr patch" recognize
-> this format, so if you apply it with:
->
-> bzr patch aa.diff
->
-> Nothing happens. Therefore, 'bzr diff' is useless to create patch file
-> containing renames.
->
-> BTW, my bzr version is 2.0.2
->
->  =20
-I understood this part but haven't understood what do you propose as an
-alternative.
-(BTW feel free to report this issue to bzr mainstream)
+Hi,
 
+I use the following method to apply patches:
+
+find a common parent for old and new branch.
+move one revision up in old branch,
+remove all files expect .bzr in new branch, then copy files from old branch=
+.
+use bzr commit to commit in new branch, the move new branch up one
+revision, and it has an identical tree as old branch.
+repeat the steps until all revision is synced,
 
 --=20
-Regards
-Vladimir 'phcoder' Serbinenko
+Bean
 
-
-
---------------enig2E42FDB43ED339C69291E63F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkr31bkACgkQNak7dOguQglUXwD/YSnBOldjJw6WiJMAzkkCSNp2
-23tTcCTEvyPutInsSzgA/2JD+aZ9ff48Rm55QCCIjqRfdqini54F43PXbQTI2LFk
-=c2E7
------END PGP SIGNATURE-----
-
---------------enig2E42FDB43ED339C69291E63F--
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
