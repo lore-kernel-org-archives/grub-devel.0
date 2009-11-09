@@ -1,54 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7ZIr-0002Dw-Th
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 13:49:25 -0500
+	id 1N7aSp-0002n4-MY
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 15:03:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7ZIp-00029g-Ar
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 13:49:23 -0500
+	id 1N7aSn-0002mL-6a
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 15:03:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7ZIk-000216-HZ
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 13:49:22 -0500
-Received: from [199.232.76.173] (port=37079 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7ZIk-00020s-7b
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 13:49:18 -0500
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:37142)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N7ZIj-00053X-Kp
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 13:49:17 -0500
-Received: by pwi9 with SMTP id 9so413534pwi.26
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 10:49:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=tZb/P6oKFp0FtPxnYJbVEV9UCnNaPbdoS6ljvPjCjNw=;
-	b=bp+8b/OkE2ZUMiQ+u7zoGMllFroeDW9k7dOn948RzLLU3AQ9pbTMvctCRAtACeHzgb
-	p7iwAnd51IhPH0BftPrluowyjff1yPRGADd5/Hw9UC1bWqDrJ4OjMaQtqq+3x62K+3ah
-	Frzj+dxVEl6/AK24OS8pQx5c8kvfxQDMscAdg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=SBMeY1bjreaxN3po2O6KtI+FtTwc61sz8QnWStvkJuLOJqSis29EVUud7QcE0194CL
-	HfRpGvv51M3ZhkW/6kD1/9Awm7R4Dn9HOoRx3VltM7TeHpxUXVNnRzbXuVdUbrTmNncu
-	7rssn/2fjLpkvXPxrWaTKOke/MSoSYVsjj+TI=
-MIME-Version: 1.0
-Received: by 10.140.161.14 with SMTP id j14mr465978rve.246.1257792556898; Mon, 
-	09 Nov 2009 10:49:16 -0800 (PST)
-In-Reply-To: <4AF86387.7090307@gmail.com>
-References: <20091109010422.GA23417@thorin> <4AF81E2C.2090700@gmail.com>
-	<ca0f59980911090621r1529cfa3sff29fbf03b197e14@mail.gmail.com>
-	<4AF82868.6090803@gmail.com> <4AF85568.7080105@duboucher.eu>
-	<20091109181010.GA7372@thorin> <4AF85C54.3080302@gmail.com>
-	<20091109182518.GA14767@thorin>
-	<ca0f59980911091036n36a74f10r12fbe67434eeaf8d@mail.gmail.com>
-	<4AF86387.7090307@gmail.com>
-Date: Tue, 10 Nov 2009 02:49:16 +0800
-Message-ID: <ca0f59980911091049u2114ac5ft5bcf17178a3d2b77@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	id 1N7aSi-0002le-P2
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 15:03:44 -0500
+Received: from [199.232.76.173] (port=49578 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7aSi-0002lb-Ht
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 15:03:40 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:37601 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N7aSi-0002rt-0d
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 15:03:40 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N7aSf-0001G8-RG
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 21:03:38 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N7aSf-0004EN-At
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 21:03:37 +0100
+Date: Mon, 9 Nov 2009 21:03:37 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Imminent bugfix release (1.97.1)
+Message-ID: <20091109200337.GA15993@thorin>
+References: <ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
+	<4AE95BEC.4040102@gmail.com>
+	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
+	<4AE96168.8070605@gmail.com>
+	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
+	<ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
+	<ca0f59980911010916t619f4f5agf53e55751b1bde29@mail.gmail.com>
+	<ca0f59980911090755u7b60d2fft95516b8ab5a53502@mail.gmail.com>
+	<20091109161653.GA5006@thorin>
+	<ca0f59980911090846o246b9cc7xf77f8b97a550412a@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980911090846o246b9cc7xf77f8b97a550412a@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: mingw32 compile fixes (Re: [GITGRUB] New menu interface
+	(implementation))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,105 +59,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 18:49:23 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 20:03:45 -0000
 
-On Tue, Nov 10, 2009 at 2:46 AM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> Bean wrote:
->> On Tue, Nov 10, 2009 at 2:25 AM, Robert Millan <rmh@aybabtu.com> wrote:
->>
->>> On Mon, Nov 09, 2009 at 07:15:48PM +0100, Vladimir 'phcoder' Serbinenko=
- wrote:
->>>
->>>> Robert Millan wrote:
->>>>
->>>>> Actually, modern CPUs are very complex and the number of operations (=
-or
->>>>> time taken by them) isn't easy to predict.
->>>>>
->>>>>
->>>>>
->>>> It's generally a good practice to do exactly same operations
->>>> independently of result just store the result in a separate variable
->>>> it's how RSA is correctly implemented
->>>>
->>>> =A0 for (n =3D grub_strlen (s1); n >=3D 0; n--)
->>>> =A0 {
->>>> =A0 =A0 if (*s1 !=3D *s2)
->>>> =A0 =A0 =A0 ret |=3D 1;
->>>> =A0 =A0 else
->>>> =A0 =A0 =A0 ret |=3D 0;
->>>>
->>> Uhm I didn't check, but I'd suspect -Os would optimize this out.
->>>
->>> Anyhow, if we move the fixed time wait to the outer loop, it should no
->>> longer be a problem.
->>>
->>> We could also check the approach taken by e.g. su from coreutils.
->>>
->>
->> Hi,
->>
->> How about this one:
->>
->> int
->> grub_auth_strcmp (const char *s1, const char *s2)
->> {
->> =A0 int result =3D 0;
->>
->> =A0 for (; *s1 !=3D 0; s1++, s2++)
->> =A0 =A0 result +=3D (*s1 !=3D *s2);
->>
->> =A0 return (result !=3D 0);
->> }
->>
->>
->>
-> Welcome to club: try it with
-> "abc", "abcdef"
-> They will match :(. Exactly the same problem as with my code but I like
-> the approach. Perhaps:
->
-> int
-> grub_auth_strcmp (const char *s1, const char *s2)
-> {
-> =A0int result =3D 0;
->
-> =A0for (; *s1 !=3D 0; s1++, s2++)
-> =A0 =A0result +=3D (*s1 !=3D *s2);
->
-> =A0return !(result =3D=3D 0 && *s2 =3D=3D 0);
-> }
+On Tue, Nov 10, 2009 at 12:46:06AM +0800, Bean wrote:
+> 
+> MINGW don't have fnmatch.h, add fnmatch.h to include
+> MINGW don't define S_IROTH, S_IRGRP and u_char
+> MINGW don't have lstat, getuid and getgid.
 
-Hi,
+I started making some adjustments to these, and it was basically rewritten.  I
+verified current trunk cross-compiles for mingw32.  The only caveat is I had to
+use --disable-grub-mkfont.  Please try it out.
 
-This one work:
+> BTW, my mingw version is 3.4.5 from windows host, it'd be nice if
+> someone can verify the result with newer version.
 
-int
-auth_strcmp (const char *s1, const char *s2)
-{
-  int result =3D 0;
+I assume you mean your GCC version (mingw32 is still at 3.13).  Note that
+we don't support building GRUB with GCC < 4.1.3 anymore.
 
-  while (1)
-    {
-      result +=3D (*s1 !=3D *s2);
-      if (*s1 =3D=3D 0)
-	break;
+-- 
+Robert Millan
 
-      s1++;
-      s2++;
-    }
-
-  return (result !=3D 0);
-}
-
-The trick is to compare the ending '\0' as well, so that partial match
-is not satisfied.
-
---=20
-Bean
-
-My repository: https://launchpad.net/burg
-Document: https://help.ubuntu.com/community/Burg
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
