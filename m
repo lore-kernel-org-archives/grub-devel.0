@@ -1,55 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7WvK-0004Ny-2J
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:58 -0500
+	id 1N7WvP-0004RM-Ct
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 11:17:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7WvI-0004N0-8Z
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:56 -0500
+	id 1N7WvO-0004QW-0p
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:17:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7WvH-0004MC-8V
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:55 -0500
-Received: from [199.232.76.173] (port=37579 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7WvG-0004M3-R4
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:54 -0500
-Received: from fg-out-1718.google.com ([72.14.220.155]:4057)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1N7WvG-0001Jq-3W
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:54 -0500
-Received: by fg-out-1718.google.com with SMTP id e21so718948fga.12
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 08:16:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=7ZwVxmZ6IHR8/JtZLjvOXNA0y813psENfShbguO8uHE=;
-	b=CNUqQkgRGmLLDxmpeLC1/8gT7y9dEqf1wtJXj6V84GAxbaaagu7Uz5NNSkdwrfLO73
-	Nle25OEX0xu6Nj3kdunfVBxnoKT0DbAT3SbmxGyb7x84XmT/UzzggSfl9P7ZTRq0hNm5
-	9iH07IEzy4rtj/1E81sYopJl5lU2xSLmMfe2U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=nAsaeOb0/CBVikbGleU8r3pnjVFjyyT9q5a1EgNKsYad8Tl9uBkB5osVGd2bR5ZXHh
-	oblqG0PN5iarrVEphpDI/7vkXlHme/hsAv7vO+QgOxLh3ascuTfeNKotLgszyLdNZg1N
-	CyKZ1iv/JQH4jGeZLUKckB0ZgmDnUkcpPP6Ew=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.86.237.18 with SMTP id k18mr8356868fgh.51.1257783413112; Mon, 
-	09 Nov 2009 08:16:53 -0800 (PST)
-In-Reply-To: <20091109160201.GA4584@thorin>
-References: <20091022203206.GA6773@thorin> <4AE1C046.8000404@gmail.com> 
-	<20091024123656.GA28987@thorin> <4AE38810.3040707@gmail.com> 
-	<20091108161342.GA6803@thorin>
-	<a5d587fb0911090749t65d5a45aobcda29475971c6d@mail.gmail.com> 
-	<20091109160201.GA4584@thorin>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Mon, 9 Nov 2009 17:16:33 +0100
-X-Google-Sender-Auth: 4226b11705b0ca2c
-Message-ID: <a5d587fb0911090816l29a3f921ja1cf03f6a51e0eaa@mail.gmail.com>
+	id 1N7WvJ-0004O3-Sg
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:17:01 -0500
+Received: from [199.232.76.173] (port=37585 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7WvJ-0004Nr-Lf
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:57 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:35043 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N7WvI-0001K8-NW
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 11:16:56 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N7WvF-0000JL-OS
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 17:16:53 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N7WvF-0001J1-2W
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 17:16:53 +0100
+Date: Mon, 9 Nov 2009 17:16:53 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Bazaar as main repository
+Message-ID: <20091109161653.GA5006@thorin>
+References: <ca0f59980910281329v336841e4oe96954b7368737d7@mail.gmail.com>
+	<4AE8B3B3.7090103@gmail.com>
+	<ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
+	<4AE95BEC.4040102@gmail.com>
+	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
+	<4AE96168.8070605@gmail.com>
+	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
+	<ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
+	<ca0f59980911010916t619f4f5agf53e55751b1bde29@mail.gmail.com>
+	<ca0f59980911090755u7b60d2fft95516b8ab5a53502@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980911090755u7b60d2fft95516b8ab5a53502@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: mingw32 compile fixes (Re: [GITGRUB] New menu interface
+	(implementation))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,52 +59,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 16:16:56 -0000
+X-List-Received-Date: Mon, 09 Nov 2009 16:17:02 -0000
 
-2009/11/9 Robert Millan <rmh@aybabtu.com>:
-> On Mon, Nov 09, 2009 at 04:49:58PM +0100, Michal Suchanek wrote:
->> 2009/11/8 Robert Millan <rmh@aybabtu.com>:
->> >
->> > Hi,
->> >
->> > Vladimir would like to do this move; =C2=A0I would like too, and can o=
-nly assume
->> > that Colin Watson would be satisfied with it.
->> >
->> > So far nobody protested, and we finally sorted out the corruption prob=
-lems.
->> >
->> > I stop resyncing with SVN now. =C2=A0All developers are encouraged to =
-commit
->> > directly to Bazaar (either trunk, experimental or personal branch depe=
-nding
->> > on the nature of changes).
->>
->> Hello,
->>
->> is there a tool similar to git-svn that would import bzr repository into=
- git?
->
-> I think there is, but I'll let someone who knows better reply on that.
->
->> Or will the be the bzr development mirrored in the svn repository?
->
-> No plans for that.
->
->> brz is very obscure system and even if it's good it may be hard to get
->> started with.
->
-> Can you be more specific? =C2=A0I've only used it for a few weeks, and le=
-t aside
-> the problems related to svn->bzr conversion or bzr+ssh:// interaction, I
-> found it very easy to figure out.
->
+On Mon, Nov 09, 2009 at 11:55:11PM +0800, Bean wrote:
+> Sync with upstream r1810,
 
-At the very least there is the problem of existing git branches/local
-repositories.
+Nice.
 
-Thanks
+> also fix a few compile error of grub-mkisofs
+> in mingw and ubuntu karmic.
 
-Michal
+Could you perhaps send a patch for those compile fixes?
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
