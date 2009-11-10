@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7e61-0006rW-BY
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 18:56:29 -0500
+	id 1N7eLF-0005sM-Ns
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 19:12:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7e5y-0006qX-WE
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:56:27 -0500
+	id 1N7eLE-0005rn-5g
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:12:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7e5x-0006qJ-Uk
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:56:26 -0500
-Received: from [199.232.76.173] (port=40890 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7e5x-0006qG-QU
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:56:25 -0500
-Received: from 75-63-108-1.uvs.hstntx.sbcglobal.net ([75.63.108.1]:59288
+	id 1N7eLD-0005rF-BB
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:12:11 -0500
+Received: from [199.232.76.173] (port=56780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7eLD-0005r6-6D
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:12:11 -0500
+Received: from 75-63-108-1.uvs.hstntx.sbcglobal.net ([75.63.108.1]:43990
 	helo=ubuntu-mail.griffin.net)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <darron@griffin.net>) id 1N7e5x-0003Ao-CD
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 18:56:25 -0500
+	(Exim 4.60) (envelope-from <darron@griffin.net>) id 1N7eLC-0005qi-QG
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:12:11 -0500
 Received: from [192.168.0.157] by ubuntu-mail.griffin.net with esmtpsa
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.67)
-	(envelope-from <darron@griffin.net>) id 1N7fRE-0001vx-PO
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:22:29 -0600
-Message-ID: <4AF8AC18.1060206@griffin.net>
-Date: Mon, 09 Nov 2009 17:56:08 -0600
+	(envelope-from <darron@griffin.net>) id 1N7fgU-0001wP-0W
+	for grub-devel@gnu.org; Mon, 09 Nov 2009 19:38:14 -0600
+Message-ID: <4AF8AFC9.1040305@griffin.net>
+Date: Mon, 09 Nov 2009 18:11:53 -0600
 From: Darron Black <darron@griffin.net>
 User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4AF85568.7080105@duboucher.eu>	<ca0f59980911091036n36a74f10r12fbe67434eeaf8d@mail.gmail.com>	<4AF86387.7090307@gmail.com>	<ca0f59980911091049u2114ac5ft5bcf17178a3d2b77@mail.gmail.com>	<4AF885EE.7000709@duboucher.eu>
-	<4AF88AEF.8010102@gmail.com>	<4AF88D14.2030108@duboucher.eu>
-	<20091109220654.GA22226@thorin>	<4AF89BC1.5040608@duboucher.eu>
-	<4AF8A12B.1030908@griffin.net>
-	<2e59e6970911091550l7b1d6f87r240c1dbe7de11ec1@mail.gmail.com>
-In-Reply-To: <2e59e6970911091550l7b1d6f87r240c1dbe7de11ec1@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: grub-devel@gnu.org
+References: <4AF8A37B.9030108@griffin.net>
+In-Reply-To: <4AF8A37B.9030108@griffin.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Spam_score_int: -43
+X-Spam_score_int: -42
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: Imminent bugfix release (1.97.1)
+Subject: Re: GRUB2 partition numbers are 1-based now?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,70 +44,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2009 23:56:27 -0000
+X-List-Received-Date: Tue, 10 Nov 2009 00:12:12 -0000
 
-richardvoigt@gmail.com wrote:
->> Hello,
->>
->> I'd be concerned about (s1 != s2).  Depending on how efficiently this
->> compiles, could not branch prediction make this faster for match vs. not
->> match, etc?.  I'd be worried about all the ways (and future ways) compilers
->> might help us and introduce time differences.
->>     
+Darron Black wrote:
+> I'd like to make sure I'm not going crazy.
 >
-> I was avoiding suggesting new conditionals for that reason, but didn't
-> see the one already there.  Good find.
+> From the Ubuntu 9.10 installs I've done recently, I've noticed 
+> /dev/sda1 -> (hd0,1), /dev/sda2 -> (hd0,2), etc, etc.
 >
->   
->> I'd feel most comfortable with the time delay, but why not stick to complete
->> artithmetic?
->>     
+> At first I thought it was a bug with the grub.cfg generation...  since 
+> I was only getting the grub> prompt on boot and typing in the same 
+> line with (hd0,N-1) worked.  (I guess because the UUID overrode it?)
+> I investigated and noticed that the function that built the device 
+> name (on the wrong OS at the moment, so can't look it up) definitely 
+> did a + 1.
 >
-> I agree.  But I think you've inverted the return value (strcmp returns
-> 0 on perfect match).
+> I've quickly searched the archive (probably somewhat clumsily) and I 
+> didn't turn up anything definitive.
 >
->   
-Yeah, sorry.  That'd be a slightly larger security hole, eh? 
+> So...  (hd0,N) partitions are officially 1-based now, right?   That's 
+> super confusing.  Could a note be added to the autogenerated 
+> grub.cfg?  :)
+>
+>
+> Darron
+>
+>
 
-I meant to just show the "acc |= (*s1 ^ *s2);" line, but I decided to 
-throw the rest in for context and didn't really check it.  I noticed 
-that just AFTER sending.
+Nevermind.
 
->> int i;
->> int acc = 0;
->>
->> for(i=0;i<MAX_LEN;i++,s1++,s2++)
->> {
->>   acc |= (*s1 ^ *s2);
->>
->>   if (*s1 == 0)
->>      break;
->> }
->>
->> return (acc == 0);
->>
->>
->> Also, these strcmp functions don't properly return < or >.  Just = / !=.
->>  However, my context being so new is quite limited.
->>
->>
->> Darron
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>     
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
+I just did a fresh google search and turned up the archlinux wiki, which 
+clearly shows partitions starting at 1 now.
+
+I'm not sure why I couldn't find anything earlier.  It being 2am when I 
+had the problem might have had something to do with it.
+
+However, a quick mention in the grub.cfg would be nice.  :)
+
+
+Darron
 
 
 
