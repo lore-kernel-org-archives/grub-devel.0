@@ -1,40 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7fH8-0003qs-Vc
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2009 20:12:03 -0500
+	id 1N7jSB-00059f-94
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 00:39:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7fH5-0003pK-QM
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 20:11:59 -0500
+	id 1N7jS9-00059R-1h
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 00:39:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7fH1-0003nO-EI
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 20:11:59 -0500
-Received: from [199.232.76.173] (port=40063 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7fH1-0003nI-2P
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 20:11:55 -0500
-Received: from web110302.mail.gq1.yahoo.com ([67.195.8.202]:41529)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <roger_r_cruz@yahoo.com>) id 1N7fH0-0007Tq-Hl
-	for grub-devel@gnu.org; Mon, 09 Nov 2009 20:11:54 -0500
-Received: (qmail 77147 invoked by uid 60001); 10 Nov 2009 01:11:53 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1257815513; bh=xIj1DkRDkoIOfPp0npI+GFnBWpemhhw8PA2xixqXaqQ=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=En1JtLnDqysBNfiPBs5UU00ZKSs6a6/QxCr1mGX0v+FE52tJT6rjoGPIdJ9UTrJOzDAKBIioyN0CtLql/8jdmjPdujc3M9s/Okkuqdp1eXJSqSUWmwtEngAt1rH0Ql78bk7GEvtACIuJpZn/HuCTk0KXUsDtOt1+E/BqzqCo71A=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=E6PYH5QeYB1xO0sUC7tPIHnpo00EkODR1ozdggKpYJcOr0R44Dz6OG7K0CcqbVfpiQAdnfEItVY1u+mGRkmop3evOt9XG1tpJ3pz/GYfejf4V4dhV5uAZtE38e3zPDelZxwmE2Z4Y1+u2FA1+HiQB0wHVxUhzbm0U/5o0T7D99c=;
-Message-ID: <220770.76627.qm@web110302.mail.gq1.yahoo.com>
-X-YMail-OSG: lQ_xfYYVM1m6GOOM3UN9vyB4JMQGaHAoeFlBthUE7ziC5x4rCFNwYC_R0bUqKasNTXzRq6JMHzJvU3Em2kqLLBobEAcK82uc8Qz1BcfW56Mw8cXudJy_AeVLGVKduLWfkteZT67WHAA0S6R.ZLYkhDWsPoNMoKIQZXxKgYNe4Ge.YNfVoRMhqYjfCsppH8XGmLr.5qKjwybNITVtKXOW2PMT47ISm.CYqU97kRY_P3KaGb4cMh41_i.Ckom5ZfpE9t4zLLaaHe1kNZp_ZDK3VfeeG1kRDCRu3z6iHwdaVqdwCWDqCLqYQmv4E6n8TB22BYw-
-Received: from [75.150.106.249] by web110302.mail.gq1.yahoo.com via HTTP;
-	Mon, 09 Nov 2009 17:11:53 PST
-X-Mailer: YahooMailClassic/8.1.6 YahooMailWebService/0.8.100.260964
-Date: Mon, 9 Nov 2009 17:11:53 -0800 (PST)
-From: Roger Cruz <roger_r_cruz@yahoo.com>
-To: grub-devel@gnu.org
+	id 1N7jS4-00058p-5Q
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 00:39:40 -0500
+Received: from [199.232.76.173] (port=45186 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7jS4-00058m-06
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 00:39:36 -0500
+Received: from mail-pw0-f47.google.com ([209.85.160.47]:38407)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1N7jS3-00073w-KS
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 00:39:35 -0500
+Received: by pwi9 with SMTP id 9so739965pwi.26
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2009 21:39:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=DRMMdUquuKrlwTvaOcj7rr/nIE+95dtxuCe/uw+8w7E=;
+	b=tn/oqEPW3Taj8Z3to83xdcqBexfCwIgnJk06gRavg1sdqhHfqnHvOSiuBPmCfUZPdH
+	45NSwnZi9l6DGs5+aFYChY3HEMbMATyChttf+Nxz2KNxGv6Dev219PV8HM+OJxHBMW2J
+	7cHCmRXidqOTsQDW1na16GE5R36NwcpKL03Ws=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=at71nLJfbBvZ3FWqIcYrDxE2TxVseaS9Q4tRz4XPx8xXgqOnodZXl2QLhYgvGlSDmu
+	uSWadv4XzxRvtyUE1mVMERCYNryzd0nRhP7gtgq1wTUyr1M2niPWnkG2NuNK0zYjCrkC
+	gSnfdrW/fRGUHeOnQFCDWZWTGeBwAWk2URd0M=
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-189462247-1257815513=:76627"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: LVM write support from grub2. Writing to environment block in
-	core.img
+Received: by 10.140.174.7 with SMTP id w7mr500359rve.138.1257831573969; Mon, 
+	09 Nov 2009 21:39:33 -0800 (PST)
+In-Reply-To: <4AF88AEF.8010102@gmail.com>
+References: <20091109010422.GA23417@thorin> <4AF85568.7080105@duboucher.eu>
+	<20091109181010.GA7372@thorin> <4AF85C54.3080302@gmail.com>
+	<20091109182518.GA14767@thorin>
+	<ca0f59980911091036n36a74f10r12fbe67434eeaf8d@mail.gmail.com>
+	<4AF86387.7090307@gmail.com>
+	<ca0f59980911091049u2114ac5ft5bcf17178a3d2b77@mail.gmail.com>
+	<4AF885EE.7000709@duboucher.eu> <4AF88AEF.8010102@gmail.com>
+Date: Tue, 10 Nov 2009 13:39:33 +0800
+Message-ID: <ca0f59980911092139j243ea3a0r84981345010051cf@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Imminent bugfix release (1.97.1)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,80 +61,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2009 01:12:00 -0000
+X-List-Received-Date: Tue, 10 Nov 2009 05:39:41 -0000
 
---0-189462247-1257815513=:76627
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+On Tue, Nov 10, 2009 at 5:34 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> But now it has a technical problem: it may read post array definitions.
+> If any of post-array memory is MMIO or absent reading from it may have
+> peculiar consequences
+>> =A0 =A0 Also, because s1 and s2 have two differents roles, I think it wo=
+uld be
+>> best to give them names that better suits them. ;)
 
-I have a system where the boot partition is on top of an LVM.=A0 I'm using =
-the loadenv module to save state and remember the previously booted entry.=
-=A0 I have something like this:
+Hi,
 
-if [ ${prev_saved_entry} ]; then=A0 saved_entry=3D${prev_saved_entry}=A0 sa=
-ve_env saved_entry=A0 prev_saved_entry=3D=A0 save_env prev_saved_entryfi
-In examining why save_env is not writing to grubenv, I came across this LVM=
- routine that says LVM writes are not supported.
-static grub_err_t
-grub_lvm_write (grub_disk_t disk __attribute ((unused)),
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub_disk_addr_t sector __attribute ((=
-unused)),
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub_size_t size __attribute ((unused)=
-),
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 const char *buf __attribute ((unused)))
+Right, I think it'd be better to use fixed size array, perhaps we can
+define a type grub_password_t for it.
+
+BTW, with fixed size array, the following algorithm should run exactly
+the same amount of instruction each time:
+
+typedef char grub_password_t[1024];
+
+int
+grub_auth_strcmp (const grub_password_t s1, const grub_password_t s2)
 {
-=A0 return GRUB_ERR_NOT_IMPLEMENTED_YET;
+  int r1 =3D 0;
+  int r2 =3D 0;
+  int i, *p;
+
+  p =3D &r1;
+  for (i =3D 0; i < sizeof (grub_password_t); i++, s1++, s2++)
+    {
+      *p |=3D (*s1 ^ *s2);
+      if (*s1 =3D=3D '\0')
+	p =3D &r2;
+    }
+
+  return (r1 !=3D 0);
 }
-Is there a plan to add this support?=A0 Anyone currently working on it that=
- I may get an early implementation from?=A0 If not, is there a technical re=
-ason why this would be hard for someone (maybe me) to implement?
-
-As a work-around, I'm considering using the environment block in core.img.=
-=A0 Are there routines that can be run at boot time to allow grub to change=
- the variables there, perhaps using the same module (loadenv) and so it can=
- be used as "save_env -f core.img"?=A0 Anyone see any reasons why I shouldn=
-'t write to that space?
-
-Thanks
-Roger
 
 
+--=20
+Bean
 
---0-189462247-1257815513=:76627
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ><tr><td valign=3D"=
-top" style=3D"font: inherit;">I have a system where the boot partition is o=
-n top of an LVM.&nbsp; I'm using the loadenv module to save state and remem=
-ber the previously booted entry.&nbsp; I have something like this:<br><br><=
-div style=3D"border: 1pt solid black; padding: 4pt;"><pre style=3D"border: =
-medium none ; padding: 0in;">if [ ${prev_saved_entry} ]; then</pre><pre sty=
-le=3D"border: medium none ; padding: 0in;">&nbsp; saved_entry=3D${prev_save=
-d_entry}</pre><pre style=3D"border: medium none ; padding: 0in;">&nbsp; sav=
-e_env saved_entry</pre><pre style=3D"border: medium none ; padding: 0in;">&=
-nbsp; prev_saved_entry=3D</pre><pre style=3D"border: medium none ; padding:=
- 0in;">&nbsp; save_env prev_saved_entry</pre><pre style=3D"border: medium n=
-one ; padding: 0in;">fi</pre></div><br>In examining why save_env is not wri=
-ting to grubenv, I came across this LVM routine that says LVM writes are no=
-t
- supported.<br><pre><span class=3D"keyword">static</span> grub_err_t<br>gru=
-b_lvm_write (grub_disk_t disk __attribute ((unused)),<br>&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_disk_addr_t sec=
-tor __attribute ((unused)),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_size_t size __attribute ((unused)),<br>&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span clas=
-s=3D"keyword">const</span> <span class=3D"keywordtype">char</span> *buf __a=
-ttribute ((unused)))<br>{<br>&nbsp; <span class=3D"keywordflow">return</spa=
-n> GRUB_ERR_NOT_IMPLEMENTED_YET;<br>}</pre><br>Is there a plan to add this =
-support?&nbsp; Anyone currently working on it that I may get an early imple=
-mentation from?&nbsp; If not, is there a technical reason why this would be=
- hard for someone (maybe me) to implement?<br><br>As a work-around, I'm con=
-sidering using the environment block in core.img.&nbsp; Are there routines
- that can be run at boot time to allow grub to change the variables there, =
-perhaps using the same module (loadenv) and so it can be used as "save_env =
--f core.img"?&nbsp; Anyone see any reasons why I shouldn't write to that sp=
-ace?<br><br>Thanks<br>Roger<br><br><br></td></tr></table>
---0-189462247-1257815513=:76627--
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
