@@ -1,58 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7r7w-0005ys-TD
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:20 -0500
+	id 1N7rgU-0007wV-DC
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 09:27:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7r7v-0005yE-7H
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:19 -0500
+	id 1N7rgQ-0007ue-2L
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 09:26:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7r7q-0005uW-EW
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:18 -0500
-Received: from [199.232.76.173] (port=53005 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7r7q-0005uN-9c
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:14 -0500
-Received: from mail-px0-f178.google.com ([209.85.216.178]:55455)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N7r7p-0007Dr-Q7
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:13 -0500
-Received: by pxi8 with SMTP id 8so16073pxi.27
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 05:51:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=RUAu8JZwelX5XaxiNQJ+8h0rxKGfSDxI2+pwQFnvfk8=;
-	b=N67cnkJYwC0+WpQMG4ol2HdsxVO9mW+SCyxo0FtmgV+8jr2jo6FUCcYIYJiPA918xO
-	V0Z/Sg2CQSkz9aNJ/LBclexKS8alcvaIJ0/S0g2Vykyor51ptpFFHy6pqC5rK0ieFQto
-	YBBIjzmLNt3v1/M01DKt2a/PpF8MoNHM9oTF0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=PVRl8DfYkjYhi/IgBKsLEkiv+/URNKkIVEnD+f0icWyBxqpWl9+7e3IMhKM3zmLdbM
-	ozpAEAykEUf/tJUNj7Kdz1D7BFYWcChygnbSwg1NnhFuZTqRMN8+p50bcgleRyR6ALfY
-	uqWSRa/wMKsPwbhX88C71IIhVvWLgI7OtqFZo=
+	id 1N7rgJ-0007s4-4E
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 09:26:55 -0500
+Received: from [199.232.76.173] (port=37935 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7rgI-0007rr-AP
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 09:26:50 -0500
+Received: from esemetz.metz.supelec.fr ([193.48.224.212]:43936)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <thomas@duboucher.eu>) id 1N7rgH-000645-Lm
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 09:26:49 -0500
+Received: from mx1.metz.supelec.fr (mx1.metz.supelec.fr [193.48.224.216])
+	by esemetz.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nAAEQjUu025334
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 15:26:45 +0100
+Received: from [127.0.0.1] (duboucher.rez-metz.supelec.fr [193.48.225.222]
+	(may be forged))
+	by mx1.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nAAEQeFO012448
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 15:26:40 +0100
+Message-ID: <4AF977DD.5090801@duboucher.eu>
+Date: Tue, 10 Nov 2009 15:25:33 +0100
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
 MIME-Version: 1.0
-Received: by 10.140.174.14 with SMTP id w14mr4361rve.153.1257861072803; Tue, 
-	10 Nov 2009 05:51:12 -0800 (PST)
-In-Reply-To: <20091109200337.GA15993@thorin>
-References: <ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
-	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
-	<4AE96168.8070605@gmail.com>
-	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
-	<ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
-	<ca0f59980911010916t619f4f5agf53e55751b1bde29@mail.gmail.com>
-	<ca0f59980911090755u7b60d2fft95516b8ab5a53502@mail.gmail.com>
-	<20091109161653.GA5006@thorin>
-	<ca0f59980911090846o246b9cc7xf77f8b97a550412a@mail.gmail.com>
-	<20091109200337.GA15993@thorin>
-Date: Tue, 10 Nov 2009 21:51:12 +0800
-Message-ID: <ca0f59980911100551l40f551b6vf5130a620c744816@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20091109010422.GA23417@thorin>
+	<4AF86387.7090307@gmail.com>	<ca0f59980911091049u2114ac5ft5bcf17178a3d2b77@mail.gmail.com>	<4AF885EE.7000709@duboucher.eu>
+	<4AF88AEF.8010102@gmail.com>	<ca0f59980911092139j243ea3a0r84981345010051cf@mail.gmail.com>	<ca0f59980911100028g696e1067n4a16f24d03e10d05@mail.gmail.com>	<ca0f59980911100046s39ca6a90ta69c686f2466d444@mail.gmail.com>	<ca0f59980911100052l366af89eje38b4fd86ad7febd@mail.gmail.com>	<ca0f59980911100105tc4f2acau4ef52f62600230d@mail.gmail.com>
+	<ca0f59980911100437w7b6f8bcdi5519bf199496be7d@mail.gmail.com>
+In-Reply-To: <ca0f59980911100437w7b6f8bcdi5519bf199496be7d@mail.gmail.com>
+X-Enigmail-Version: 0.96.0
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: ClamAV 0.94.1/10005/Mon Nov 9 21:23:43 2009 on
+	mx1.metz.supelec.fr
+X-Virus-Status: Clean
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(esemetz.metz.supelec.fr [193.48.224.212]);
+	Tue, 10 Nov 2009 15:26:45 +0100 (CET)
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(mx1.metz.supelec.fr [193.48.224.216]);
+	Tue, 10 Nov 2009 15:26:45 +0100 (CET)
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: mingw32 compile fixes (Re: [GITGRUB] New menu interface 
-	(implementation))
+X-MIME-Autoconverted: from 8bit to quoted-printable by esemetz.metz.supelec.fr
+	id nAAEQjUu025334
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Imminent bugfix release (1.97.1)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,36 +63,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2009 13:51:19 -0000
+X-List-Received-Date: Tue, 10 Nov 2009 14:26:59 -0000
 
-On Tue, Nov 10, 2009 at 4:03 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Tue, Nov 10, 2009 at 12:46:06AM +0800, Bean wrote:
->>
->> MINGW don't have fnmatch.h, add fnmatch.h to include
->> MINGW don't define S_IROTH, S_IRGRP and u_char
->> MINGW don't have lstat, getuid and getgid.
->
-> I started making some adjustments to these, and it was basically rewritte=
-n. =A0I
-> verified current trunk cross-compiles for mingw32. =A0The only caveat is =
-I had to
-> use --disable-grub-mkfont. =A0Please try it out.
->
->> BTW, my mingw version is 3.4.5 from windows host, it'd be nice if
->> someone can verify the result with newer version.
->
-> I assume you mean your GCC version (mingw32 is still at 3.13). =A0Note th=
-at
-> we don't support building GRUB with GCC < 4.1.3 anymore.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi,
+Bean a =E9crit :
+> Hi,
+>=20
+> Oh, I just come up with a better way to do this:
+>=20
+> typedef char grub_password_t[1024];
+>=20
+> int
+> grub_auth_strcmp (const grub_password_t s1, const grub_password_t s2)
+> {
+>  char r1 =3D 0;
+>  char r2 =3D 0;
+>  char *p;
+>  int i, c;
+>=20
+>  p =3D &r1;
+>  c =3D 0;
+>  for (i =3D 0; i < sizeof (grub_password_t); i++, s1++, s2++)
+>    {
+>      *p | =3D (*s1 ^ *s2);
+>      if ((int) *s1 =3D=3D c)
+>        {
+> 	 p =3D &r2;
+> 	 c =3D 0x100;
+>        }
+>    }
+>=20
+>  return (r1 !=3D 0);
+> }
+>=20
+> The condition (int) *s1 =3D=3D c would be true exactly once.
+>=20
 
-I merge with r1818 and it can compile without error now.
+	Well, it seems I lost something somewhere. I don't understand the need
+of doing it exactly sizeof (grub_password_t) times, except from having a
+perfectly symetric function. IMHO, stopping the comparison when the
+input buffer is done reading, or when the maximum size of a passphrase
+is reached does not leak any information to the attacker. So I would
+stick to
 
---=20
-Bean
+typedef char grub_password_t[1024];
 
-My repository: https://launchpad.net/burg
-Document: https://help.ubuntu.com/community/Burg
+int
+auth_strcmp (const grub_password_t input, grub_password_t key)
+{
+  int retval, it;
+
+  for (it =3D retval =3D 0; it < PASSPHRASE_MAXSIZE; it++, input++, key++=
+)
+  {
+    retval |=3D (*input !=3D *key);
+
+    if (*input =3D=3D '\0')
+      break;
+  }
+
+  return !retval;
+}
+
+	Also, take care that it requires to check how the function is
+optimized; sometimes you have surprises ... ;)
+
+	Thomas.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iEYEARECAAYFAkr5d90ACgkQBV7eXqefhqio+QCfba54+l45DiQNyI3IzfnwgvVe
+tbUAnRTPI+yYSZoVZLfM9fze7c7cvRQN
+=3DEjYS
+-----END PGP SIGNATURE-----
 
 
