@@ -1,49 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7qow-0001ON-Nm
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 08:31:42 -0500
+	id 1N7r7w-0005ys-TD
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7qov-0001Ng-Sz
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:31:41 -0500
+	id 1N7r7v-0005yE-7H
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7qor-0001L9-Tq
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:31:41 -0500
-Received: from [199.232.76.173] (port=37258 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7qor-0001Kz-4h
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:31:37 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:47158)
+	id 1N7r7q-0005uW-EW
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:18 -0500
+Received: from [199.232.76.173] (port=53005 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7r7q-0005uN-9c
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:14 -0500
+Received: from mail-px0-f178.google.com ([209.85.216.178]:55455)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1N7qoq-0002s6-Dg
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:31:36 -0500
-Received: by bwz7 with SMTP id 7so11765bwz.26
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 05:31:35 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1N7r7p-0007Dr-Q7
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 08:51:13 -0500
+Received: by pxi8 with SMTP id 8so16073pxi.27
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 05:51:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
 	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=uy+D8yiZyLVqEEk7m6ljeIeSwbSacev+yxqHG1TtF7k=;
-	b=OgnJzFXzbrNXTI74VObkGWf9DRHqkrge3WYTWuZLfoeE5yeyoqZwe6NzKS/NeyLAXF
-	pCkHtkFFBNMmQHBi219uVqak10YXJ/gufYkVHrV9+4UxfZ9jHcoeq2duz5H5ayJJYdsh
-	jvXOKSKSvIdPXqkuPGo5HwLLvgu6i5b43nPwM=
+	bh=RUAu8JZwelX5XaxiNQJ+8h0rxKGfSDxI2+pwQFnvfk8=;
+	b=N67cnkJYwC0+WpQMG4ol2HdsxVO9mW+SCyxo0FtmgV+8jr2jo6FUCcYIYJiPA918xO
+	V0Z/Sg2CQSkz9aNJ/LBclexKS8alcvaIJ0/S0g2Vykyor51ptpFFHy6pqC5rK0ieFQto
+	YBBIjzmLNt3v1/M01DKt2a/PpF8MoNHM9oTF0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=wgFUhsadqY7s7wSmKaIrxORgw3fww444wtcoWhYkF07oi65UmSN7xTgbvlosJIaQv8
-	G/eka0Qw8ZvlnabRagcZvjh6xiEDuUn75B5QKQfAwM6bP3y9i9OmXBtc5V/JcgVr1OYN
-	QCTtsDygrq4FRnpQePHe+95xia/JwNYElFJPA=
+	b=PVRl8DfYkjYhi/IgBKsLEkiv+/URNKkIVEnD+f0icWyBxqpWl9+7e3IMhKM3zmLdbM
+	ozpAEAykEUf/tJUNj7Kdz1D7BFYWcChygnbSwg1NnhFuZTqRMN8+p50bcgleRyR6ALfY
+	uqWSRa/wMKsPwbhX88C71IIhVvWLgI7OtqFZo=
 MIME-Version: 1.0
-Received: by 10.239.184.159 with SMTP id y31mr4399hbg.192.1257859895155; Tue, 
-	10 Nov 2009 05:31:35 -0800 (PST)
-In-Reply-To: <COL111-W62DB10570A822A9879ABDEB0AB0@phx.gbl>
-References: <COL0-MC2-F16V1vqkG000669011@col0-mc2-f16.Col0.hotmail.com>
-	<COL111-W62DB10570A822A9879ABDEB0AB0@phx.gbl>
-Date: Tue, 10 Nov 2009 07:31:35 -0600
-Message-ID: <2e59e6970911100531j23533950udb50a5813ad089f6@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+Received: by 10.140.174.14 with SMTP id w14mr4361rve.153.1257861072803; Tue, 
+	10 Nov 2009 05:51:12 -0800 (PST)
+In-Reply-To: <20091109200337.GA15993@thorin>
+References: <ca0f59980910282024m63c4fc14na8c2e6f19d7b1aa6@mail.gmail.com>
+	<ca0f59980910290225g7dbbdea6id71b458db4b61bc2@mail.gmail.com>
+	<4AE96168.8070605@gmail.com>
+	<ca0f59980910290252w3767e00bm96f50cb1766038c4@mail.gmail.com>
+	<ca0f59980910300507w8f92b21r5f462099c85f936@mail.gmail.com>
+	<ca0f59980911010916t619f4f5agf53e55751b1bde29@mail.gmail.com>
+	<ca0f59980911090755u7b60d2fft95516b8ab5a53502@mail.gmail.com>
+	<20091109161653.GA5006@thorin>
+	<ca0f59980911090846o246b9cc7xf77f8b97a550412a@mail.gmail.com>
+	<20091109200337.GA15993@thorin>
+Date: Tue, 10 Nov 2009 21:51:12 +0800
+Message-ID: <ca0f59980911100551l40f551b6vf5130a620c744816@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub-devel Digest, Vol 69, Issue 19
+Subject: Re: mingw32 compile fixes (Re: [GITGRUB] New menu interface 
+	(implementation))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,74 +65,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2009 13:31:42 -0000
+X-List-Received-Date: Tue, 10 Nov 2009 13:51:19 -0000
 
-On Tue, Nov 10, 2009 at 4:06 AM, Pedro A ARANDA <paaguti@hotmail.com> wrote=
-:
-> Hi all,
->
-> just my .00002 euto-cents:
->
-> With this function, you always assume that strlen(s1) <=3D strlen(s2),
-> right?
->
->> int
->> grub_auth_strcmp (const char *s1, const char *s2)
->> {
->> int n;
->> volatile int ret =3D 0;
+On Tue, Nov 10, 2009 at 4:03 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Nov 10, 2009 at 12:46:06AM +0800, Bean wrote:
 >>
->> for (n =3D grub_strlen (s1); n >=3D 0; n--)
->> {
->> if (*s1 !=3D *s2)
->> ret |=3D 1;
->> else
->> ret |=3D 0;
->>
->> s1++; s2++;
->> }
->>
->> return ret;
->> }
+>> MINGW don't have fnmatch.h, add fnmatch.h to include
+>> MINGW don't define S_IROTH, S_IRGRP and u_char
+>> MINGW don't have lstat, getuid and getgid.
 >
-> because if not, you'd have to
+> I started making some adjustments to these, and it was basically rewritte=
+n. =A0I
+> verified current trunk cross-compiles for mingw32. =A0The only caveat is =
+I had to
+> use --disable-grub-mkfont. =A0Please try it out.
 >
-> if (*s1 =3D=3D 0 || *s2 =3D=3D 0)
-> break;
+>> BTW, my mingw version is 3.4.5 from windows host, it'd be nice if
+>> someone can verify the result with newer version.
 >
-> in the loop and the return would be something like
->
-> return *s1 =3D=3D 0 && *s2 =3D=3D 0 && ret =3D=3D 1;
->
-> And then you can continue simplifying to
->
-> while (1) {
-> =C2=A0 if (*s1 !=3D *s2) break;
-> =C2=A0 if (*s1 =3D=3D 0) break;
-> =C2=A0 if (*s2 =3D=3D 0) break;
-> =C2=A0 s1++; s2++;
-> }
-> return *s1 =3D=3D 0 && *s2 =3D=3D 0;
->
-> Again, just my .00002 euro-cents or less
+> I assume you mean your GCC version (mingw32 is still at 3.13). =A0Note th=
+at
+> we don't support building GRUB with GCC < 4.1.3 anymore.
 
-That's a good efficient strcmp, but the execution time leaks all kinds
-of information about the secret.  Specifically, when there's a front
-subset match, the function will run longer.  That allows a brute force
-attacker to break the password in linear time with the password length
-instead of exponential time.  auth_strcmp is specifically trying to
-avoid any data-dependent branching.
+Hi,
 
->
-> Cheers,/PA
->
-> ________________________________
-> Windows Live: Keep your friends up to date with what you do online.
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+I merge with r1818 and it can compile without error now.
+
+--=20
+Bean
+
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
