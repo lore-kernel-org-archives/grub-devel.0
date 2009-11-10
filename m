@@ -1,37 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N7ndp-0002qu-JF
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 05:08:01 -0500
+	id 1N7pyx-0003ft-43
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 07:37:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N7ndn-0002q6-Tj
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 05:07:59 -0500
+	id 1N7pyu-0003eh-Gq
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 07:37:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N7ndj-0002oc-St
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 05:07:59 -0500
-Received: from [199.232.76.173] (port=58740 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N7ndj-0002oV-LU
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 05:07:55 -0500
-Received: from col0-omc3-s11.col0.hotmail.com ([65.55.34.149]:3656)
+	id 1N7pyq-0003aH-Sk
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 07:37:56 -0500
+Received: from [199.232.76.173] (port=33115 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N7pyq-0003a5-OP
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 07:37:52 -0500
+Received: from mail-pz0-f192.google.com ([209.85.222.192]:62690)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <paaguti@hotmail.com>) id 1N7ndj-00042V-7C
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 05:07:55 -0500
-Received: from COL111-W62 ([65.55.34.136]) by col0-omc3-s11.col0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.3959); 
-	Tue, 10 Nov 2009 02:06:30 -0800
-Message-ID: <COL111-W62DB10570A822A9879ABDEB0AB0@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_a0dcc0b1-2f53-4605-a93b-ef135c508705_"
-X-Originating-IP: [195.235.92.26]
-From: Pedro A ARANDA <paaguti@hotmail.com>
-To: <grub-devel@gnu.org>
-Date: Tue, 10 Nov 2009 10:06:30 +0000
-Importance: Normal
-In-Reply-To: <COL0-MC2-F16V1vqkG000669011@col0-mc2-f16.Col0.hotmail.com>
-References: <COL0-MC2-F16V1vqkG000669011@col0-mc2-f16.Col0.hotmail.com>
+	(envelope-from <bean123ch@gmail.com>) id 1N7pyp-0000o2-8Z
+	for grub-devel@gnu.org; Tue, 10 Nov 2009 07:37:51 -0500
+Received: by pzk30 with SMTP id 30so2993460pzk.24
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 04:37:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=ttOlWRlMfyFF/6NSs3EPVOjxp0sbsbU78MRlRu4Qo8g=;
+	b=TlOcDgWpOo/0bVNdnaHQVuGWYDSTZ3tsFs30HTg5Xn6IzHvasZWRg6u+7tEnqQfQCd
+	aKEbW9x4J/2fLVV37zZc4BE+OWmxshMXd1p2MzcM0iVj+pQqFuzg2ienpL2TP/PFMuyC
+	HEnpiYjfe+bE6pXC3fXY/sovS9fblcSEjThUE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=NWMoTzLMRqzQ1wJeyBYtZ5wxwta9RkHLRx3MSSVDsKrWe3FQ/DMIq2iUXCFlJdtxCa
+	yPhO8u24T+NShgKEfjCIejU4LqhKqPyckKQtUiM/lYBe9IBsWTg7jw0FJbTwMqsfXZea
+	KOvzAuvV2929W6eYFCT5DC1VoChpxjgBMx8mk=
 MIME-Version: 1.0
-X-OriginalArrivalTime: 10 Nov 2009 10:06:30.0921 (UTC)
-	FILETIME=[79A0DF90:01CA61ED]
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: RE: Grub-devel Digest, Vol 69, Issue 19
+Received: by 10.140.166.21 with SMTP id o21mr505932rve.210.1257856670149; Tue, 
+	10 Nov 2009 04:37:50 -0800 (PST)
+In-Reply-To: <ca0f59980911100105tc4f2acau4ef52f62600230d@mail.gmail.com>
+References: <20091109010422.GA23417@thorin> <4AF86387.7090307@gmail.com>
+	<ca0f59980911091049u2114ac5ft5bcf17178a3d2b77@mail.gmail.com>
+	<4AF885EE.7000709@duboucher.eu> <4AF88AEF.8010102@gmail.com>
+	<ca0f59980911092139j243ea3a0r84981345010051cf@mail.gmail.com>
+	<ca0f59980911100028g696e1067n4a16f24d03e10d05@mail.gmail.com>
+	<ca0f59980911100046s39ca6a90ta69c686f2466d444@mail.gmail.com>
+	<ca0f59980911100052l366af89eje38b4fd86ad7febd@mail.gmail.com>
+	<ca0f59980911100105tc4f2acau4ef52f62600230d@mail.gmail.com>
+Date: Tue, 10 Nov 2009 20:37:50 +0800
+Message-ID: <ca0f59980911100437w7b6f8bcdi5519bf199496be7d@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Imminent bugfix release (1.97.1)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,110 +60,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2009 10:08:00 -0000
+X-List-Received-Date: Tue, 10 Nov 2009 12:37:56 -0000
 
---_a0dcc0b1-2f53-4605-a93b-ef135c508705_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
+Oh, I just come up with a better way to do this:
 
-Hi all=2C
+typedef char grub_password_t[1024];
 
-just my .00002 euto-cents:=20
-
-With this function=2C you always assume that strlen(s1) <=3D strlen(s2)=2C
-right?
-
-> int
-> grub_auth_strcmp (const char *s1=2C const char *s2)
-> {
->   int n=3B
->   volatile int ret =3D 0=3B
->=20
->   for (n =3D grub_strlen (s1)=3B n >=3D 0=3B n--)
->   {
->     if (*s1 !=3D *s2)
->       ret |=3D 1=3B
->     else
->       ret |=3D 0=3B
->=20
->     s1++=3B s2++=3B
->   }
->=20
->   return ret=3B
-> }
-
-because if not=2C you'd have to=20
-
-if (*s1 =3D=3D 0 || *s2 =3D=3D 0)=20
-break=3B
-
-in the loop and the return would be something like
-
-return *s1 =3D=3D 0 && *s2 =3D=3D 0 && ret =3D=3D 1=3B
-
-And then you can continue simplifying to
-
-while (1) {
-  if (*s1 !=3D *s2) break=3B
-  if (*s1 =3D=3D 0) break=3B
-  if (*s2 =3D=3D 0) break=3B
-  s1++=3B s2++=3B
-}
-return *s1 =3D=3D 0 && *s2 =3D=3D 0=3B
-
-Again=2C just my .00002 euro-cents or less
-
-Cheers=2C/PA
- 		 	   		 =20
-_________________________________________________________________
-Windows Live: Keep your friends up to date with what you do online.
-http://www.microsoft.com/middleeast/windows/windowslive/see-it-in-action/so=
-cial-network-basics.aspx?ocid=3DPID23461::T:WLMTAGL:ON:WL:en-xm:SI_SB_1:092=
-010=
-
---_a0dcc0b1-2f53-4605-a93b-ef135c508705_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<style><!--
-.hmmessage P
+int
+grub_auth_strcmp (const grub_password_t s1, const grub_password_t s2)
 {
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 10pt=3B
-font-family:Verdana
-}
---></style>
-</head>
-<body class=3D'hmmessage'>
-Hi all=2C<br><br>just my .00002 euto-cents: <br><br>With this function=2C y=
-ou always assume that strlen(s1) &lt=3B=3D strlen(s2)=2C<br>right?<br><br>&=
-gt=3B int<br>&gt=3B grub_auth_strcmp (const char *s1=2C const char *s2)<br>=
-&gt=3B {<br>&gt=3B   int n=3B<br>&gt=3B   volatile int ret =3D 0=3B<br>&gt=
-=3B <br>&gt=3B   for (n =3D grub_strlen (s1)=3B n &gt=3B=3D 0=3B n--)<br>&g=
-t=3B   {<br>&gt=3B     if (*s1 !=3D *s2)<br>&gt=3B       ret |=3D 1=3B<br>&=
-gt=3B     else<br>&gt=3B       ret |=3D 0=3B<br>&gt=3B <br>&gt=3B     s1++=
-=3B s2++=3B<br>&gt=3B   }<br>&gt=3B <br>&gt=3B   return ret=3B<br>&gt=3B }<=
-br><br>because if not=2C you'd have to <br><br>if (*s1 =3D=3D 0 || *s2 =3D=
-=3D 0) <br>break=3B<br><br>in the loop and the return would be something li=
-ke<br><br>return *s1 =3D=3D 0 &amp=3B&amp=3B *s2 =3D=3D 0 &amp=3B&amp=3B re=
-t =3D=3D 1=3B<br><br>And then you can continue simplifying to<br><br>while =
-(1) {<br>&nbsp=3B if (*s1 !=3D *s2) break=3B<br>&nbsp=3B if (*s1 =3D=3D 0) =
-break=3B<br>&nbsp=3B if (*s2 =3D=3D 0) break=3B<br>&nbsp=3B s1++=3B s2++=3B=
-<br>}<br>return *s1 =3D=3D 0 &amp=3B&amp=3B *s2 =3D=3D 0=3B<br><br>Again=2C=
- just my .00002 euro-cents or less<br><br>Cheers=2C/PA<br> 		 	   		  <br /=
-><hr />Windows Live: Keep your friends up to date <a href=3D'http://www.mic=
-rosoft.com/middleeast/windows/windowslive/see-it-in-action/social-network-b=
-asics.aspx?ocid=3DPID23461::T:WLMTAGL:ON:WL:en-xm:SI_SB_1:092010' target=3D=
-'_new'>with what you do online.</a></body>
-</html>=
+ char r1 = 0;
+ char r2 = 0;
+ char *p;
+ int i, c;
 
---_a0dcc0b1-2f53-4605-a93b-ef135c508705_--
+ p = &r1;
+ c = 0;
+ for (i = 0; i < sizeof (grub_password_t); i++, s1++, s2++)
+   {
+     *p | = (*s1 ^ *s2);
+     if ((int) *s1 == c)
+       {
+	 p = &r2;
+	 c = 0x100;
+       }
+   }
+
+ return (r1 != 0);
+}
+
+The condition (int) *s1 == c would be true exactly once.
+
+-- 
+Bean
+
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
