@@ -1,49 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N84sy-0005BD-KU
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2009 23:32:48 -0500
+	id 1N85Lz-0006Xm-Vt
+	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2009 00:02:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N84sx-0005AW-8a
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 23:32:47 -0500
+	id 1N85Lz-0006Xh-5J
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 00:02:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N84ss-00053V-Hg
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 23:32:46 -0500
-Received: from [199.232.76.173] (port=38577 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N84ss-00053E-1m
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 23:32:42 -0500
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:33588)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1N84sr-0000jI-K8
-	for grub-devel@gnu.org; Tue, 10 Nov 2009 23:32:41 -0500
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nAB4WdRt029468
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 20:32:39 -0800 (PST)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KSX00I00GKRT100@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Tue,
-	10 Nov 2009 20:32:39 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KSX004NTGMF16B0@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Tue, 10 Nov 2009 20:32:39 -0800 (PST)
-Date: Tue, 10 Nov 2009 20:32:15 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <8bb81f540911101628o3d0613eer1d9cf4423a99112a@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>
+	id 1N85Lu-0006Vd-9M
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 00:02:46 -0500
+Received: from [199.232.76.173] (port=53561 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N85Lu-0006Va-7V
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 00:02:42 -0500
+Received: from mail-pz0-f192.google.com ([209.85.222.192]:58080)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1N85Lt-0004Vl-K6
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 00:02:41 -0500
+Received: by pzk30 with SMTP id 30so544285pzk.24
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2009 21:02:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=G13t04Z1YFL5WvTAQHMbANirW/OMSN0l8cvi7yeYW8Y=;
+	b=IYWSfoRy7dgfMVs738yY4TH0cRMMPL4v+zNzVt7K/Yum9lWRHk8hIgVYeS6w9pw+Tq
+	/CyB2JhZXcAGxYRs7nRnd1pVm2ioEiVtpoxyN8HAdp6P88EiKazD3UQoOC/nEs86BU/u
+	GemWvpn2VFb1LOwgg2hFrCeuKIzv+ZeXkQG7g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=YaYYsk9a+y5HqVLtFbmMnNej5guzeh1AkMHBjNMzp6aanlFKsQWt2EFy5OzKfEJLpe
+	hH+VJCrhTzVTJ+Qre7quLpuGP2eQvWLfIOm5BSmweU4jtYtqiChjOaAt8p4xFcYeTDyo
+	RBh+t8U0Zk6BzU3s/tpnflrFQBoLj0CsAoKCY=
+MIME-Version: 1.0
+Received: by 10.140.132.7 with SMTP id f7mr58181rvd.296.1257915760677; Tue, 10 
+	Nov 2009 21:02:40 -0800 (PST)
+In-Reply-To: <alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>
 References: <8bb81f540911050959u4a240e62wc005f99ea2ee28de@mail.gmail.com>
 	<4AF3D2D7.10204@parallels.com>
 	<8bb81f540911101628o3d0613eer1d9cf4423a99112a@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+	<alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>
+Date: Wed, 11 Nov 2009 13:02:40 +0800
+Message-ID: <ca0f59980911102102t3cca9cdx6f58db6115aa8917@mail.gmail.com>
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Feature request: network devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -57,67 +58,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Nov 2009 04:32:47 -0000
+X-List-Received-Date: Wed, 11 Nov 2009 05:02:47 -0000
+
+On Wed, Nov 11, 2009 at 12:32 PM, Seth Goldberg <Seth.Goldberg@sun.com> wro=
+te:
+> Hi,
+>
+> =A0Enhancing the TFTP & PXE boot capabilities of GRUB2 is extremely impor=
+tant
+> to our use of GRUB2, so if you're interested in doing this work, please l=
+et
+> me know so we can coordinate our efforts.
 
 Hi,
 
-   Enhancing the TFTP & PXE boot capabilities of GRUB2 is extremely important 
-to our use of GRUB2, so if you're interested in doing this work, please let me 
-know so we can coordinate our efforts.
+Isn't TFTP and PXE boot support in GRUB2 ready ?
 
-  Thanks,
-  --S
+--=20
+Bean
 
-Quoting mardok45, who wrote the following on Tue, 10 Nov 2009:
-
-> Are you talking about Grub legacy?  I would like to use Grub2 just for the
-> sake of being up-to-date.
->
-> What needs to be added to Grub2 to be able to boot via TFTP?  I can't make
-> any promises, but I would like to see if I can add the features myself as a
-> side project (when I'm not busy with school).
->
-> On Fri, Nov 6, 2009 at 2:40 AM, Vasily Averin <vvs@parallels.com> wrote:
->
->> mardok45 wrote:
->>> I'm attempting to load Grub2 off a DHCP server with Macintosh's
->>> (PowerPC) Netboot.
->>>
->>> I am able to boot Grub2, but it gives me the following errors:
->>>
->>> error: no such disk
->>> Unsupported type network for device last-boot
->>> Unsupported type network for device last-boot
->>> error: no such disk
->>
->> I've used grub from bean's git repository and lightly patched it to add
->> memdisk
->> module for efi.
->> Then I've created grub.efi binary with embed grub.cfg and embed disk with
->> kernel
->> image.
->>
->>> I'd like to make a feature request to have network device drivers.  It'd
->>> be nice to be able to boot off the network and be prompted with a menu
->>> that allows you to boot into one of several different Linux environment
->>> contained on a server.  Maintenance and imaging are the main things I
->>> want to use this for.
->>>
->>>
->>> ------------------------------------------------------------------------
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
+My repository: https://launchpad.net/burg
+Document: https://help.ubuntu.com/community/Burg
 
 
