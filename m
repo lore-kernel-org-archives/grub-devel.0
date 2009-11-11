@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N87tZ-0003Cv-Ql
-	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2009 02:45:38 -0500
+	id 1N8AeG-00044K-LK
+	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2009 05:42:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N87tX-0003Ar-Bk
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 02:45:35 -0500
+	id 1N8AeD-00040Q-3T
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 05:41:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N87tS-00035x-Bh
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 02:45:34 -0500
-Received: from [199.232.76.173] (port=38666 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N87tR-00035n-JP
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 02:45:29 -0500
-Received: from mailhub.sw.ru ([195.214.232.25]:35977 helo=relay.sw.ru)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <vvs@parallels.com>) id 1N87tQ-00047c-G0
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 02:45:28 -0500
-Received: from [10.30.3.27] ([10.30.3.27])
-	by relay.sw.ru (8.13.4/8.13.4) with ESMTP id nAB7jOSJ028820
-	for <grub-devel@gnu.org>; Wed, 11 Nov 2009 10:45:26 +0300 (MSK)
-Message-ID: <4AFA6B94.3050103@parallels.com>
-Date: Wed, 11 Nov 2009 10:45:24 +0300
-From: Vasily Averin <vvs@parallels.com>
-User-Agent: Thunderbird 1.5.0.10 (X11/20060911)
-MIME-Version: 1.0
+	id 1N8Ae8-0003uz-4E
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 05:41:56 -0500
+Received: from [199.232.76.173] (port=32793 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8Ae7-0003uO-Ks
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 05:41:51 -0500
+Received: from moutng.kundenserver.de ([212.227.17.10]:63988)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1N8Ae7-0006Xx-08
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 05:41:51 -0500
+Received: from [85.180.61.117] (e180061117.adsl.alicedsl.de [85.180.61.117])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0MEtVS-1MsFX71w9i-00FWUn; Wed, 11 Nov 2009 11:41:47 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <8bb81f540911050959u4a240e62wc005f99ea2ee28de@mail.gmail.com>	<4AF3D2D7.10204@parallels.com>	<8bb81f540911101628o3d0613eer1d9cf4423a99112a@mail.gmail.com>	<alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>	<ca0f59980911102102t3cca9cdx6f58db6115aa8917@mail.gmail.com>	<4AFA618F.7070000@parallels.com>
-	<ca0f59980911102313ud071601td4fb2e6193c879ac@mail.gmail.com>
-In-Reply-To: <ca0f59980911102313ud071601td4fb2e6193c879ac@mail.gmail.com>
-X-Enigmail-Version: 0.94.2.0
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
+References: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 11 Nov 2009 11:41:46 +0100
+Message-ID: <1257936106.2864.5.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: OpenBSD 3.0-3.9
-Subject: Re: Feature request: network devices
+X-Provags-ID: V01U2FsdGVkX180hwXNeDmhrGwHi66ub3K1C/zWhlxVpzb26KK
+	69yMo4V/I5cd2Zgt6rLNrGKfZ5yO0L5H7+jSGBkW9siGON9h6y
+	JAXqwmcaMPJUDwzTSpm5eoDFj77B02K
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Roadmap for LUA support in GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,33 +45,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Nov 2009 07:45:35 -0000
+X-List-Received-Date: Wed, 11 Nov 2009 10:41:57 -0000
 
-Bean wrote:
-> On Wed, Nov 11, 2009 at 3:02 PM, Vasily Averin <vvs@parallels.com> wrote:
->> Bean wrote:
->>> On Wed, Nov 11, 2009 at 12:32 PM, Seth Goldberg <Seth.Goldberg@sun.com> wrote:
->>>> Hi,
->>>>
->>>>  Enhancing the TFTP & PXE boot capabilities of GRUB2 is extremely important
->>>> to our use of GRUB2, so if you're interested in doing this work, please let
->>>> me know so we can coordinate our efforts.
->>> Hi,
->>>
->>> Isn't TFTP and PXE boot support in GRUB2 ready ?
->> IMHO it works well for i386 arch only. For efi it isn't.
-> 
-> Hi,
-> 
-> Right, but it shouldn't be difficult to implement if firmware support
-> it. BTW, i see that UEFI have PXE header files, but don't know if it's
-> available in real hardware.
+Am Dienstag, den 10.11.2009, 19:38 -0800 schrieb Roman Shaposhnik:
+> Browsing the archives of grub-devel reveals that Lua support was moved to
+> grub-extras which makes me ask these two questions:
+>     1. Was the decision to move Lua based exclusively on the licensing concerns?
 
-In firmware on intel based Xserve I do not found PXE drivers. In firmware on
-Xserve 3,1 I see:
-intel e1000 driver
-simple network protocol driver
-apple netservices protocol driver
-apple net load driver (tftp?)
+I don't think it was exclusively only decided because of the license,
+but this is the top reason for it. License alone is the only reason why
+grub-extras has been created.
+But Robert or maybe Vladimir may be able to tell you more.
+
+>     2. Is there any hope of ever seeing GRUB v2 + Lua in major distributions
+>         once they start adopting GRUB v2 as a default boot loader? 
+
+Convince the major distributions that integrating lua in their builds is
+a good reason.
+In Debian we still dropped lua even though we already include
+grub-extras into our build system since it was created.
+In our opinion lua can be useful for a small amount of persons but is
+just a waste for the majority.
+lua.mod IIRC was 99K big and it was always included into the floppy
+rescue images.
+
+
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
