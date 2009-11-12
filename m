@@ -1,53 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8Wod-0007VD-Nc
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 05:22:11 -0500
+	id 1N8X56-0002oW-Mn
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 05:39:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8Wob-0007Uk-7u
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:22:09 -0500
+	id 1N8X54-0002mY-PP
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:39:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8WoZ-0007UW-Rl
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:22:08 -0500
-Received: from [199.232.76.173] (port=46335 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8WoZ-0007UT-KV
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:22:07 -0500
-Received: from ey-out-1920.google.com ([74.125.78.144]:63550)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <a.fettouhi@gmail.com>) id 1N8WoZ-0000xw-AI
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:22:07 -0500
-Received: by ey-out-1920.google.com with SMTP id 3so512087eyh.34
-	for <grub-devel@gnu.org>; Thu, 12 Nov 2009 02:22:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=rfyF8ubO/om8un+95log0g044AEuSMAOGClaTd2U7iQ=;
-	b=ZEDiRoS4dHSC527FSPHe3y+9xBz+9iUrQHCGzQ23XnmQ+lG8gCArtKQxhCFHmVYOgL
-	UCfvNZgvyOR8ghfFMq3MjHT4RhckaZx6HsWMzKrD6t0wC+uYdMqjPec0p3kir/K5dD63
-	qBnu0dpjut4yrmo26jVy2Mj7LzgFhKAgjFMWc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=V5ATsWcbjk5OIpfEQAv+UzKc45J0nvXqldyyKe5Qypve5KJ54zp8rvZzDjAkJdIq8s
-	9FydKaMwyijIK3AnBto66r/rM5/c7a6KhxxHANyiHGVetcR3/M5+zkXiCCZ2lETRA7KQ
-	1usYi4LNQL4yq8ecQQrsdZ4ilB5VP+lPYCzLY=
-Received: by 10.213.2.70 with SMTP id 6mr2455225ebi.30.1258021326172;
-	Thu, 12 Nov 2009 02:22:06 -0800 (PST)
-Received: from ?192.168.1.3?
-	(0x5da0ed46.cpe.ge-0-2-0-1101.svgnqu2.customer.tele.dk
-	[93.160.237.70])
-	by mx.google.com with ESMTPS id 7sm3042407eyg.41.2009.11.12.02.21.51
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 12 Nov 2009 02:21:53 -0800 (PST)
-Message-ID: <4AFBE146.7090300@gmail.com>
-Date: Thu, 12 Nov 2009 11:19:50 +0100
-From: "=?ISO-8859-1?Q?Andr=E9_Fettouhi?=" <a.fettouhi@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091001)
+	id 1N8X50-0002iU-QP
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:39:10 -0500
+Received: from [199.232.76.173] (port=56134 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8X50-0002i1-ED
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:39:06 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:46894 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N8X50-0003d5-06
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:39:06 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N8X4w-0000Dm-0O
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:39:03 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N8X4r-0007EE-09
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:38:57 +0100
+Date: Thu, 12 Nov 2009 11:38:56 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091112103856.GA27359@thorin>
+References: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub2 (1.97.1) on RAID0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Roadmap for LUA support in GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,40 +49,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 10:22:09 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 10:39:11 -0000
 
-I'm using Arch Linux 64bit and I want to switch to grub2 since 2.0 is
-getting somewhat close. I'm running a RAID0 (using dmraid) setup and I
-can't figure out how to install grub2 on RAID0. With the legacy grub I
-have to go into the grub command prompt and do the following
+On Tue, Nov 10, 2009 at 07:38:01PM -0800, Roman Shaposhnik wrote:
+> Hi!
+> 
+> I was very excited to see Ubuntu 9.10 being one of the first distributions to
+> officially switch to GRUB v2, but there was one fly in that ointment
+> of happiness -- the lack of Lua scripting :-(
+> 
+> Browsing the archives of grub-devel reveals that Lua support was moved to
+> grub-extras which makes me ask these two questions:
+>     1. Was the decision to move Lua based exclusively on the licensing concerns?
 
-# dmsetup mknodes
-# grub --device-map=/dev/null
-grub> device (hd0) /dev/mapper/raid_set
-grub> geometry (hd0) C H S
+Hi,
 
-grub> root (hd0,0)
-grub> setup (hd0)
-grub> quit
-# reboot
+Felix and Vladimir addressed some of the questions (size concerns, and the
+risk to lose focus on our native scripting engine).  There are some things
+I should clarify though:
 
-how can I do this in grub2?
+First of all, there's no license problem.  We usually write our own code, but
+when we have specific reasons to import it from another project, any license
+that is compatible with GPL (v3 and later) would be considered suitable.
+
+However, we only import code from external projects when there's an important
+reason to do so.  For example, we imported LZMA code because we needed the
+best compression around, and we didn't want to reinvent the wheel.  In the
+specific case of LUA, this compromise didn't make sense to us since we already
+had a scripting engine.
+
+When we import external code, we don't ask that project to sign any paperwork
+The GNU project considers it unpolite to make such requests to people who
+didn't submit code to us in first place (this is documented in GCS).
+
+The usual contributory agreement covers copyright assignment (so that FSF can
+ensure code will always stay free), but MORE IMPORTANT than that is legal
+assertion that the code you're submitting is your own.  The reason we do this
+is so that we can assure users and distributors that GRUB is a legally safe
+codebase, and that they won't be affected by claims of copyright infringement
+if they implement it.
 
 -- 
----------------------------------------------------------------
-Dr. rer. nat. André Fettouhi, Postdoc.
-Center for Phase Equilibria and Separation Processes (IVC-SEP)
-DTU Chemical Engineering
-Department of Chemical and Biochemical Engineering
-Technical University of Denmark
-Søltofts Plads
-Building 229, room 218
-2800 Kgs. Lyngby
-Denmark
-Telephone: +45-45252978
-Fax: +45-45882258
-E-Mail: af@kt.dtu.dk
----------------------------------------------------------------
+Robert Millan
 
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
