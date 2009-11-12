@@ -1,55 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8YYD-000809-SJ
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 07:13:21 -0500
+	id 1N8ajN-0001Ud-22
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 09:33:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8YYC-0007z6-5T
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:13:20 -0500
+	id 1N8ajL-0001UE-82
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 09:32:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8YYA-0007yU-Ke
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:13:19 -0500
-Received: from [199.232.76.173] (port=55051 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8YYA-0007yI-Db
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:13:18 -0500
-Received: from ey-out-1920.google.com ([74.125.78.149]:33066)
+	id 1N8ajH-0001Te-3M
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 09:32:58 -0500
+Received: from [199.232.76.173] (port=59055 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8ajG-0001Tb-Mc
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 09:32:54 -0500
+Received: from moutng.kundenserver.de ([212.227.126.171]:50777)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <a.fettouhi@gmail.com>) id 1N8Y4X-0005Q2-2D
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 06:42:41 -0500
-Received: by ey-out-1920.google.com with SMTP id 3so530549eyh.34
-	for <grub-devel@gnu.org>; Thu, 12 Nov 2009 03:42:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=40ntHFwoXUlxxyDDusCfRKutBevqc5R5cufY4x8yN10=;
-	b=U2qSyLvYSh0gDj5xC8m8chT+hsFWLWoX+BTmlMxZVLGzRTe/nd/u2Aule+hAFgpt2l
-	bTKsOBMhT+adukF6+SADWW//xVO73naHdZqFYQYrHRhfdNdoeEg/Ia1f1EXY//z6tZFO
-	6gSMy0Ew1Ps3WsddYUgWoQ3/O/Pstcx8O3tGg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=u+iDAVTVQvehhOIdixJsu3o2sOc+MYY3pP855hMZ2Qt8Bjng3GwaJHUVXaKEIeHgX7
-	McuP8Fuw/CmxdT1REdSfmTY/9gev4UOMh63mQgaAuuTu1JJrmleUZZwHwL88SRUvDOr6
-	Z8Wk+eIC/HgCuFXtsuRH9X5q3Cu2eJBf/ryZQ=
-Received: by 10.213.26.199 with SMTP id f7mr7456700ebc.72.1258026160131;
-	Thu, 12 Nov 2009 03:42:40 -0800 (PST)
-Received: from ?192.168.1.3?
-	(0x5da0ed46.cpe.ge-0-2-0-1101.svgnqu2.customer.tele.dk
-	[93.160.237.70])
-	by mx.google.com with ESMTPS id 28sm196174eyg.14.2009.11.12.03.42.37
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 12 Nov 2009 03:42:39 -0800 (PST)
-Message-ID: <4AFBF433.9@gmail.com>
-Date: Thu, 12 Nov 2009 12:40:35 +0100
-From: "=?UTF-8?B?QW5kcsOpIEZldHRvdWhp?=" <a.fettouhi@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091001)
-MIME-Version: 1.0
+	(envelope-from <fzielcke@z-51.de>) id 1N8ajG-0002SU-4e
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 09:32:54 -0500
+Received: from [85.180.46.174] (e180046174.adsl.alicedsl.de [85.180.46.174])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MZ9ey-1MnkUg0K8C-00L2x3; Thu, 12 Nov 2009 15:32:50 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4AFBF433.9@gmail.com>
 References: <4AFBE146.7090300@gmail.com>
-	<3d64908c272936895f4a8250f3f65262@localhost>
-In-Reply-To: <3d64908c272936895f4a8250f3f65262@localhost>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<3d64908c272936895f4a8250f3f65262@localhost>  <4AFBF433.9@gmail.com>
+Content-Type: multipart/mixed; boundary="=-cdFmCZcfn6fSZcSSPy1T"
+Date: Thu, 12 Nov 2009 15:32:49 +0100
+Message-ID: <1258036369.4591.2.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+X-Provags-ID: V01U2FsdGVkX19ytZcDhsG8MRFaArxvN+wkNkRNtrQmeHiUIB7
+	l9VnNgDKnJ5OkXhfCMI6l3QEVPHB9uXafLcxcmQbtiCcmvKO48
+	7L+3MyekiHqVa55Qche6w==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub2 (1.97.1) on RAID0
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,64 +45,277 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 12:13:20 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 14:32:59 -0000
 
-That sucks big time! <Sad>
 
-info@dupondje.be skrev:
-> To bad :)
-> Its not possible to use dmraid with Grub2 yet.
->
-> I had to switch bad to grub1 because its not possible to get it working.
-> Hopefully some developper wants to implement this :)
->
-> Sincerely,
-> Jean-Louis
->
-> On Thu, 12 Nov 2009 11:19:50 +0100, "André Fettouhi"
-> <a.fettouhi@gmail.com>
-> wrote:
->   
->> I'm using Arch Linux 64bit and I want to switch to grub2 since 2.0 is
->> getting somewhat close. I'm running a RAID0 (using dmraid) setup and I
->> can't figure out how to install grub2 on RAID0. With the legacy grub I
->> have to go into the grub command prompt and do the following
->>
->> # dmsetup mknodes
->> # grub --device-map=/dev/null
->> grub> device (hd0) /dev/mapper/raid_set
->> grub> geometry (hd0) C H S
->>
->> grub> root (hd0,0)
->> grub> setup (hd0)
->> grub> quit
->> # reboot
->>
->> how can I do this in grub2?
->>     
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
+--=-cdFmCZcfn6fSZcSSPy1T
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
--- 
----------------------------------------------------------------
-Dr. rer. nat. André Fettouhi, Postdoc.
-Center for Phase Equilibria and Separation Processes (IVC-SEP)
-DTU Chemical Engineering
-Department of Chemical and Biochemical Engineering
-Technical University of Denmark
-Søltofts Plads
-Building 229, room 218
-2800 Kgs. Lyngby
-Denmark
-Telephone: +45-45252978
-Fax: +45-45882258
-E-Mail: af@kt.dtu.dk
----------------------------------------------------------------
+Am Donnerstag, den 12.11.2009, 12:40 +0100 schrieb Andr=C3=A9 Fettouhi:
+> That sucks big time! <Sad>
+>=20
+> info@dupondje.be skrev:
+> > To bad :)
+> > Its not possible to use dmraid with Grub2 yet.
+> >
+> > I had to switch bad to grub1 because its not possible to get it working=
+.
+> > Hopefully some developper wants to implement this :)
+> >
+> > Sincerely,
+> > Jean-Louis
+> >
+
+If you have some /dev/mapper/nvida_ pdc_ or isw_ device you can try
+attached patch.
+But it's a dirty way to implement it and not really tested.
+I haven't checked it with recent releases but at the time I wrote it it
+worked with my nvidia dmraid device.
+isw_ devices seems to have different formats only one of them is
+supported.
+And pdc_ worked for Pavel but for someone else on IRC it didn't.
+
+
+
+--=20
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
+--=-cdFmCZcfn6fSZcSSPy1T
+Content-Disposition: attachment; filename="dmraid.patch.5"
+Content-Type: text/x-patch; name="dmraid.patch.5"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+diff --git a/util/getroot.c b/util/getroot.c
+index 120ab13..f1bfd4c 100644
+--- a/util/getroot.c
++++ b/util/getroot.c
+@@ -396,13 +396,38 @@ grub_guess_root_device (const char *dir)
+ 
+   return os_dev;
+ }
++int
++grub_util_is_dmraid (const char *os_dev)
++{
++  if (! strncmp (os_dev, "/dev/mapper/nvidia_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/isw_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/hpt37x_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/hpt45x_", 19))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/via_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/lsi_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/pdc_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/jmicron_", 20))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/asr_", 16))
++    return 1;
++  else if (! strncmp (os_dev, "/dev/mapper/sil_", 16))
++    return 1;
+ 
++  return 0;
++}
+ int
+ grub_util_get_dev_abstraction (const char *os_dev UNUSED)
+ {
+ #ifdef __linux__
+   /* Check for LVM.  */
+-  if (!strncmp (os_dev, "/dev/mapper/", 12))
++  if (!strncmp (os_dev, "/dev/mapper/", 12) && ! grub_util_is_dmraid (os_dev))
+     return GRUB_DEV_ABSTRACTION_LVM;
+ 
+   /* Check for RAID.  */
+diff --git a/util/hostdisk.c b/util/hostdisk.c
+index a06ecca..0d94ccd 100644
+--- a/util/hostdisk.c
++++ b/util/hostdisk.c
+@@ -25,6 +25,7 @@
+ #include <grub/util/misc.h>
+ #include <grub/util/hostdisk.h>
+ #include <grub/misc.h>
++#include <grub/file.h>
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -819,6 +820,27 @@ convert_system_partition_to_system_disk (const char *os_dev)
+ 	  p[4] = '\0';
+ 	  return path;
+ 	}
++      /* If this is a Nvidia fake raid.  */
++      if (strncmp ("mapper/nvidia_", p, 14) == 0 && p[22] >= '0' && p[22] <= '9')
++	{
++	  p[sizeof ("mapper/nvidia_abcdefgh") - 1] = '\0';
++	  return path;
++	}
++      if (strncmp ("mapper/pdc_", p, 11) == 0 && p[20] >= '0' && p[20] <= '9')
++	{
++	  p[sizeof ("mapper/pdc_abcdefghi") - 1] = '\0';
++	  return path;
++	}
++      if (strncmp ("mapper/isw_", p, 11) == 0 && p[29] >= '0' && p[29] <= '9')
++	{
++	  p[sizeof ("mapper/isw_abcdefghij_Volume0") - 1] = '\0';
++	  return path;
++	}
++      if (strncmp ("mapper/isw_", p, 11) == 0 && p[27] >= '0' && p[27] <= '9')
++	{
++	  p[sizeof ("mapper/isw_abcdefghij_ARRAY") - 1] = '\0';
++	  return path;
++	}
+     }
+ 
+   return path;
+@@ -869,6 +891,10 @@ device_is_wholedisk (const char *os_dev)
+ 
+   if (os_dev[len - 1] < '0' || os_dev[len - 1] > '9')
+     return 1;
++  if (strncmp ("/dev/mapper/isw_", os_dev, 16) == 0 && os_dev[34] == '\0')
++    return 1;
++  if (strncmp ("/dev/mapper/isw_", os_dev, 16) == 0 && os_dev[32] == '\0')
++    return 1;
+   return 0;
+ }
+ #endif
+@@ -935,7 +961,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+      does not count the extended partition and missing primary
+      partitions.  Use same method as on Linux here.  */
+   {
+-    char *name;
++    char *name, *os_dev_uuid;
+     grub_disk_t disk;
+     int fd;
+     struct hd_geometry hdg;
+@@ -985,7 +1011,44 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+ 
+ 	return 0;
+       }
++    auto int find_partition_by_uuid (const char *name);
+ 
++    int find_partition_by_uuid (const char *name)
++    {
++      grub_device_t dev;
++
++      if (name[0] == 'f' && name[1] == 'd'
++	  && name[2] >= '0' && name[2] <= '9')
++	return 0;
++
++      dev = grub_device_open (name);
++      if (dev)
++	{
++	  grub_fs_t fs;
++
++	  fs = grub_fs_probe (dev);
++
++	  if (fs && fs->uuid)
++	    {
++	      char *uuid, *p;
++
++	      (fs->uuid) (dev, &uuid);
++	      if (grub_errno == GRUB_ERR_NONE && uuid)
++		{
++		  if (grub_strcasecmp (uuid, os_dev_uuid) == 0)
++		    {
++		      p = strchr (name, ',');
++		      dos_part = atoi (p);
++		      free (uuid);
++		      return 1;
++		    }
++		  free (uuid);
++		}
++	    }
++	  grub_device_close (dev);
++	}
++      return 0;
++    }
+     name = make_device_name (drive, -1, -1);
+ 
+     if (MAJOR (st.st_rdev) == FLOPPY_MAJOR)
+@@ -1015,28 +1078,60 @@ grub_util_biosdisk_get_grub_dev (const char *os_dev)
+     if (hdg.start == 0 && device_is_wholedisk (os_dev))
+       return name;
+ 
+-    grub_util_info ("opening the device %s", name);
+-    disk = grub_disk_open (name);
+-    free (name);
+-
+-    if (! disk)
+-      return 0;
+ 
+-    grub_partition_iterate (disk, find_partition);
+-    if (grub_errno != GRUB_ERR_NONE)
++    if (hdg.sectors == 0)
+       {
+-	grub_disk_close (disk);
+-	return 0;
++	FILE *fp;
++	char *free_ptr, *p, *q;
++	int len = 512;
++
++	p = xmalloc (strlen (os_dev) + strlen ("blkid ") + 1);
++	strcpy (p, "blkid ");
++	strcat (p, os_dev);
++	fp = popen (p, "r");
++	free (p);
++	do {
++	  p = xmalloc (len);
++	  p = fgets (p, len, fp);
++	  if (! p)
++	    return 0;
++	  len *= 2;
++	} while (! strchr (p, '\n'));
++	free_ptr = p;
++	p = strstr (p , "UUID=");
++	if (! p)
++	  return 0;
++	p += strlen ("UUID=\"");
++	q = strchr (p, '\"');
++	if (q)
++	  *q = '\0';
++	os_dev_uuid = p;
++	pclose (fp);
++	grub_device_iterate (find_partition_by_uuid);
++	free (free_ptr);
+       }
+-
+-    if (dos_part < 0)
++    else
+       {
+-	grub_disk_close (disk);
+-	grub_error (GRUB_ERR_BAD_DEVICE,
+-		    "cannot find the partition of `%s'", os_dev);
+-	return 0;
+-      }
++	grub_util_info ("opening the device %s", name);
++	disk = grub_disk_open (name);
++	free (name);
+ 
++	if (! disk)
++	  return 0;
++	grub_partition_iterate (disk, find_partition);
++	if (grub_errno != GRUB_ERR_NONE)
++	  {
++	    grub_disk_close (disk);
++	    return 0;
++	  }
++	if (dos_part < 0)
++	  {
++	    grub_disk_close (disk);
++	    grub_error (GRUB_ERR_BAD_DEVICE,
++			"cannot find the partition of `%s'", os_dev);
++	    return 0;
++	  }
++      }
+     return make_device_name (drive, dos_part, bsd_part);
+   }
+ 
+
+--=-cdFmCZcfn6fSZcSSPy1T--
 
 
 
