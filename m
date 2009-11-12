@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8XPA-0000Yy-Tw
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 05:59:57 -0500
+	id 1N8YXf-0007an-Cp
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 07:12:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8XP7-0000W6-HZ
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:59:53 -0500
+	id 1N8YXb-0007Yq-Pg
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:12:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8XP6-0000UK-A5
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:59:52 -0500
-Received: from [199.232.76.173] (port=33098 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8XP5-0000Ty-W9
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:59:52 -0500
-Received: from apollo.dupie.be ([85.17.239.130]:37226)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <info@dupondje.be>) id 1N8XP5-0006qM-J2
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 05:59:51 -0500
-Received: by apollo.dupie.be (Postfix, from userid 71)
-	id BDB081E507D9; Thu, 12 Nov 2009 11:59:49 +0100 (CET)
-Received: from roundcube.dupie.be (apollo.dupie.be [127.0.0.1])
-	(Authenticated sender: info@dupondje.be)
-	by apollo.dupie.be (Postfix) with ESMTP id 509AB1E507D9
-	for <grub-devel@gnu.org>; Thu, 12 Nov 2009 11:59:49 +0100 (CET)
-MIME-Version: 1.0
-Date: Thu, 12 Nov 2009 11:59:49 +0100
-From: <info@dupondje.be>
+	id 1N8YXW-0007WE-F9
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:12:42 -0500
+Received: from [199.232.76.173] (port=55037 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8YXW-0007Vi-6F
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:12:38 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:60649 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N8YXV-0001u8-Qz
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 07:12:38 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N8YXS-0000Uv-Sa
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 13:12:35 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1N8YXS-0007Me-87
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 13:12:34 +0100
+Date: Thu, 12 Nov 2009 13:12:34 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4AFBE146.7090300@gmail.com>
-References: <4AFBE146.7090300@gmail.com>
-Message-ID: <3d64908c272936895f4a8250f3f65262@localhost>
-X-Sender: info@dupondje.be
-User-Agent: RoundCube Webmail/0.3.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <20091112121234.GA28300@thorin>
+References: <20091111215002.GA17025@thorin> <1257976838.2864.73.camel@fz.local>
+	<20091112104247.GB27359@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091112104247.GB27359@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 (1.97.1) on RAID0
+Subject: Re: [PATCH] Unification of grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 10:59:53 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 12:12:44 -0000
 
-To bad :)
-Its not possible to use dmraid with Grub2 yet.
+On Thu, Nov 12, 2009 at 11:42:47AM +0100, Robert Millan wrote:
+> > and support for floppy
+> > images.
+> 
+> I didn't consider this critical, but I'm fine with adding it back if
+> someone finds a way to do it cleanly.
 
-I had to switch bad to grub1 because its not possible to get it working.
-Hopefully some developper wants to implement this :)
+Sorry, I confused this with something else.  It's actually trivial;  I will
+do this before commit.
 
-Sincerely,
-Jean-Louis
+-- 
+Robert Millan
 
-On Thu, 12 Nov 2009 11:19:50 +0100, "Andr=C3=A9 Fettouhi"
-<a.fettouhi@gmail.com>
-wrote:
-> I'm using Arch Linux 64bit and I want to switch to grub2 since 2.0 is
-> getting somewhat close. I'm running a RAID0 (using dmraid) setup and I
-> can't figure out how to install grub2 on RAID0. With the legacy grub I
-> have to go into the grub command prompt and do the following
->=20
-> # dmsetup mknodes
-> # grub --device-map=3D/dev/null
-> grub> device (hd0) /dev/mapper/raid_set
-> grub> geometry (hd0) C H S
->=20
-> grub> root (hd0,0)
-> grub> setup (hd0)
-> grub> quit
-> # reboot
->=20
-> how can I do this in grub2?
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
