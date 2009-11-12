@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8cWz-0000Qi-Nt
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 11:28:21 -0500
+	id 1N8gPN-0005ac-8s
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 15:36:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8cWx-0000QC-4G
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:28:19 -0500
+	id 1N8gPK-0005Ym-BD
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 15:36:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8cWq-0000Jq-VZ
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:28:17 -0500
-Received: from [199.232.76.173] (port=37742 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8cWq-0000Jj-Ti
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:28:12 -0500
-Received: from mail-iw0-f174.google.com ([209.85.223.174]:39989)
+	id 1N8gPF-0005Vf-Lb
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 15:36:41 -0500
+Received: from [199.232.76.173] (port=60931 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8gPF-0005VT-9N
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 15:36:37 -0500
+Received: from moutng.kundenserver.de ([212.227.126.186]:63797)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N8cWq-0007MN-8S
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 11:28:12 -0500
-Received: by mail-iw0-f174.google.com with SMTP id 4so1775991iwn.14
-	for <grub-devel@gnu.org>; Thu, 12 Nov 2009 08:28:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=uzZekZucNiECtLbPtAPpExyuL39xTUwWZn+0s7PGFkM=;
-	b=P04ggaIq8zuxs8v7ToUBSUYmi+SeFoKwQx3+SYt1r9Im7qf+Dhze7qHIslykx6CmV5
-	8OaRsvnn5aSOtmZEE2lyM6niUBQ0/aJdnUz6bjcQZrdT9L2ttfhDOXoIwiGL2O6qgqUZ
-	toH11XyLMSLiPeoI7XCXwJWedLwoPUHMoaQ44=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=cvAHiPKfO2uiwqZnhz/9Zy7BSOUt/vKzIKD5cNJLWZ6hrwejRQOPZ431+fIuna28wj
-	Ne/+o42WPyy4Wj4Gp1FHo3zaGT9OV+5eQJ5l8TKaaJReJX32vbkvXsqqTmDNC40YB3b4
-	YasHGdu91Yl2PEmmxSJ9jrnARNDOldT2pLeI0=
-MIME-Version: 1.0
-Received: by 10.231.20.230 with SMTP id g38mr817147ibb.49.1258043289930; Thu, 
-	12 Nov 2009 08:28:09 -0800 (PST)
-In-Reply-To: <275d99b10911120804j82b12b2t22ee62bae4234eec@mail.gmail.com>
-References: <4afb3221.9b53f10a.1271.ffffa3c5SMTPIN_ADDED@mx.google.com>
-	<275d99b10911120804j82b12b2t22ee62bae4234eec@mail.gmail.com>
-Date: Fri, 13 Nov 2009 00:28:09 +0800
-Message-ID: <ca0f59980911120828r5ce4afc0t37bb76755d4538be@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1N8gPE-0005uj-Lx
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 15:36:37 -0500
+Received: from [85.180.46.174] (e180046174.adsl.alicedsl.de [85.180.46.174])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0LehKM-1MJdXh0kT0-00qj8h; Thu, 12 Nov 2009 21:36:35 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub-devel Digest, Vol 69, Issue 28
+In-Reply-To: <d019d53c0911120816x5f8e89cap915f262c4a30252f@mail.gmail.com>
+References: <d019d53c0911102000ycbd0100ncdb495b1bccf650c@mail.gmail.com>
+	<d019d53c0911120816x5f8e89cap915f262c4a30252f@mail.gmail.com>
+Content-Type: multipart/mixed; boundary="=-zA0kGsSTEVfz3HK5AexG"
+Date: Thu, 12 Nov 2009 21:36:34 +0100
+Message-ID: <1258058194.4779.6.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+X-Provags-ID: V01U2FsdGVkX1+Ods482+ofDkZBIoU4RpmL4n6u740MxVyPOMb
+	oYg9AkSDyslikC25xzFwRjQhz8clD+vNtS1tG3aeR3ZYe7FsVH
+	6USMC6qEYSeMzZZ1loOzQ==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] Re: Bug in read_handler_list (autoloading) ???
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,39 +45,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 16:28:19 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 20:36:42 -0000
 
-On Fri, Nov 13, 2009 at 12:04 AM, Battail Yannick
-<yannick.battail@gmail.com> wrote:
->> Hi,
->>
->> I just upload a ppa package for my experimental branch. The address is
->> as follows:
->>
->> deb http://ppa.launchpad.net/bean123ch/burg/ubuntu karmic main
->> deb-src http://ppa.launchpad.net/bean123ch/burg/ubuntu karmic main
->>
->> BTW, I also create a theme package contain three themes, proto, ubuntu
->> and winter. The resource file are based on Colin's menu demo:
->>
->> http://grub4dos.sourceforge.net/themes.tar.bz2
->>
->> Detail information can be found at the documentation page:
->>
->> https://help.ubuntu.com/community/Burg
->>
-> Good job !
->
-> Does burg has lua?
 
-Hi,
+--=-zA0kGsSTEVfz3HK5AexG
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-I plan to reintegrate the lua script engine into burg soon.
+Am Donnerstag, den 12.11.2009, 21:46 +0530 schrieb BVK:
+> Valgrind log is attached. It also reported invalid free for the same place.
+> 
+> BTW, valgrind is run as
+> 
+>     sudo valgrind -v --log-file=/tmp/valgrind.log ./grub-emu
+
+Here's a grub-emu tested patch to fix this
+
+
 
 -- 
-Bean
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
-My repository: https://launchpad.net/burg
-Document: https://help.ubuntu.com/community/Burg
+--=-zA0kGsSTEVfz3HK5AexG
+Content-Disposition: attachment; filename="fix_prefix_patch.diff"
+Content-Type: text/x-patch; name="fix_prefix_patch.diff"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+2009-11-12  Felix Zielcke  <fzielcke@z-51.de>
+
+	* normal/handler.c (read_handler_list): Use grub_handler_unregister
+	to properly remove the handlers.  Skip `rescue' and `console'
+	handlers defined in kernel.
+
+=== modified file 'normal/handler.c'
+--- normal/handler.c	2009-11-09 14:55:27 +0000
++++ normal/handler.c	2009-11-12 20:31:00 +0000
+@@ -176,14 +176,21 @@ read_handler_list (void)
+ 	  if (file)
+ 	    {
+ 	      char *buf = NULL;
+-
++	      grub_handler_class_t hcnext, hc = grub_handler_class_list;
++	      grub_handler_t hl;
+ 	      /* Override previous handler.lst.  */
+-	      while (grub_handler_class_list)
++	      for (; hc ; hc = hcnext)
+ 		{
+-		  grub_handler_class_t tmp;
+-		  tmp = grub_handler_class_list->next;
+-		  grub_free (grub_handler_class_list);
+-		  grub_handler_class_list = tmp;
++		  hcnext = hc->next;
++		  hl = hc->handler_list;
++		  while (hl)
++		    {
++		      grub_handler_t tmp = hl->next;
++		      if (grub_strcmp (hl->name, "rescue") != 0
++			  && grub_strcmp (hl->name, "console") != 0)
++			grub_handler_unregister (hc,hl);
++		      hl = tmp;
++		    }
+ 		}
+ 
+ 	      for (;; grub_free (buf))
+
+
+--=-zA0kGsSTEVfz3HK5AexG--
+
 
 
