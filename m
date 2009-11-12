@@ -1,51 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8OBI-0004dA-KY
-	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2009 20:09:00 -0500
+	id 1N8Phe-00082v-D6
+	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2009 21:46:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8OBG-0004an-EU
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 20:08:58 -0500
+	id 1N8Phd-00082g-9q
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 21:46:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8OBB-0004WL-FV
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 20:08:57 -0500
-Received: from [199.232.76.173] (port=45197 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8OBB-0004WE-9R
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 20:08:53 -0500
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:35116)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1N8OBA-00062H-O9
-	for grub-devel@gnu.org; Wed, 11 Nov 2009 20:08:53 -0500
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nAC18pIP022189
-	for <grub-devel@gnu.org>; Wed, 11 Nov 2009 17:08:51 -0800 (PST)
-MIME-version: 1.0
-Content-type: multipart/mixed; boundary="Boundary_(ID_NRuZVovOfeZLoyalv3wK3g)"
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KSZ00B001B40H00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Wed,
-	11 Nov 2009 17:08:51 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KSZ008211UQS240@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Wed, 11 Nov 2009 17:08:50 -0800 (PST)
-Date: Wed, 11 Nov 2009 17:08:27 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <ca0f59980911102102t3cca9cdx6f58db6115aa8917@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1N8PhY-00082D-Ms
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 21:46:28 -0500
+Received: from [199.232.76.173] (port=58361 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8PhY-000828-Ja
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 21:46:24 -0500
+Received: from mail-gx0-f224.google.com ([209.85.217.224]:39433)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shaposhnik@gmail.com>) id 1N8PhY-0003m2-9H
+	for grub-devel@gnu.org; Wed, 11 Nov 2009 21:46:24 -0500
+Received: by gxk24 with SMTP id 24so3948081gxk.6
+	for <grub-devel@gnu.org>; Wed, 11 Nov 2009 18:46:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type; bh=DmV53f4A4ST4q/+XJAbF+ts6YWQL0u4Q3ziNQatgAn4=;
+	b=waxCYw13PPsq48ZdR41MkFRNcMbLNQKDigVZlPGNC5cr1PhAGMkIKUdr6JSrh0WNrT
+	lazS17bmbxaZjYxsjiK5u8jLW35AfIWJ8VGLABEB4AKbIu9BKaCT6GjfzLzk492x+tDs
+	38deRy998mQE0jJaw5glSrc4Gpk3b63hrDy30=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=N9CWBD5PjbXaPw/VmADeRLxoX+fwlYKdo5MGrSjhK894/ZAKV3UZkxJyURJBtNliwW
+	8wxcZQ/fv74uLMt/btbjJxms/QcRIlHBpMWtaQ2ZuNI6ovBTTTmhdd4BxKxjLFCtEGZA
+	coYX3ga5UMhcOjh7t1gAWVapBbMEaDz+vcxSk=
+MIME-Version: 1.0
+Sender: shaposhnik@gmail.com
+Received: by 10.150.127.18 with SMTP id z18mr4138998ybc.61.1257993983513; Wed, 
+	11 Nov 2009 18:46:23 -0800 (PST)
+In-Reply-To: <4AFB0840.5000802@gmail.com>
+References: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
+	<1257936106.2864.5.camel@fz.local>
+	<e763acc10911111013s3ce034bfucf3afaecf87a6af1@mail.gmail.com>
+	<4AFB0840.5000802@gmail.com>
+Date: Wed, 11 Nov 2009 18:46:23 -0800
+X-Google-Sender-Auth: 7f92be7cb5a63039
+Message-ID: <e763acc10911111846h4b646324y87673c2f4acb6b73@mail.gmail.com>
+From: Roman Shaposhnik <roman@shaposhnik.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0911111703370.22969@oretfbsg.Jrfg.Fha.PBZ>
-References: <8bb81f540911050959u4a240e62wc005f99ea2ee28de@mail.gmail.com>
-	<4AF3D2D7.10204@parallels.com>
-	<8bb81f540911101628o3d0613eer1d9cf4423a99112a@mail.gmail.com>
-	<alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>
-	<ca0f59980911102102t3cca9cdx6f58db6115aa8917@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Feature request: network devices
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Roadmap for LUA support in GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,70 +58,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 01:08:59 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 02:46:29 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi!
 
---Boundary_(ID_NRuZVovOfeZLoyalv3wK3g)
-Content-type: TEXT/PLAIN; format=flowed; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-1.sun.com id nAC18pIP022189
-
-
-
-Quoting Bean, who wrote the following on Wed, 11 Nov 2009:
-
-> On Wed, Nov 11, 2009 at 12:32 PM, Seth Goldberg <Seth.Goldberg@sun.com>=
- wrote:
->> Hi,
+On Wed, Nov 11, 2009 at 10:53 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+>> I'd appreciated knowing non-licensing reasons as well.
 >>
->> =A0Enhancing the TFTP & PXE boot capabilities of GRUB2 is extremely im=
-portant
->> to our use of GRUB2, so if you're interested in doing this work, pleas=
-e let
->> me know so we can coordinate our efforts.
->
-> Hi,
->
-> Isn't TFTP and PXE boot support in GRUB2 ready ?
+> The only other reason was to encourage developpement of sh-like scripting.
 
-   Very basic support is.  We (Sun) added a number of other things to Leg=
-acy=20
-GRUB (i.e. the ability to select a configuration file based on informatio=
-n in=20
-the DHCP ACK without requiring the downloading of a base grub configurati=
-on=20
-file -- for the simplicity and consistency of our user base, that's what =
-I=20
-need from GRUB2.  Requiring the users to have a grub.cfg with a bunch of =
-if=20
-statements is a non-starter, so I'm "backporting" the grub configuration =
-file=20
-specialization logic to GRUB2.).  We also pass the entire DHCP ACK via a=20
-non-compliant method in the multiboot structure -- Vladimir suggested he'=
-d be=20
-cool with extended the multiboot spec to allow that explicitly.  It preve=
-nts=20
-the kernel from having to restart DHCP (and for it to know from which=20
-interface it was booted).  I need to check again, but i don't know if GRU=
-B's=20
-TFTP functionality supports different TFTP block sizes (which is importan=
-t for=20
-us, because the boot archive we load can be quite large and can overflow =
-the=20
-TFTP packet counter -- I'm not sure if GRUB2 deals with wraparound of tha=
-t=20
-counter either).  So, to sum up, there are a number of things we need tha=
-t=20
-don't exist right now.  And, as was mentioned, there's EFI support, which=
- is=20
-also essential.  PXE under EFI exists appears to be as widespread as PXE =
-on=20
-BIOS (modulo Apple hardware, as usual).
+Fair enough. Would it be, then, fair to say that Lua was never meant to be
+a scripting engine for GRUB, but was more of an oddity?
 
-  --S
+I was pretty excited when it first made its way into GRUB simply because it is
+such a delight to do scripting in. Don't get me wrong, but compared to Lua
+sh-like scripting feels like hard labor :-(
 
---Boundary_(ID_NRuZVovOfeZLoyalv3wK3g)--
+>> On the licensing front, though, what was an actual issue there?
+>> After all, Lua has a respectable FOSS license and I'm sure there's tons of
+>> MIT-licensed software in Debian. What made Lua different?
+>>
+> GNU isn't Debian. GNU has a very strong copyright policy and for code to
+> become GNU it usually has to be copyright-assigned to FSF. It's not the
+> case of LUA. So we created grub-extras specifically to hold code which
+> is perfectly legal, free and GPLv3-compatible but not suitable for GNU.
+> Any distribution which doesn't have anything against code not being
+> copyrighted by FSF shouldn't have any reason not to add grub-extras
+
+Got it! This makes perfect sense.
+
+Thanks,
+Roman.
 
 
