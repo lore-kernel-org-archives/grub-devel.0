@@ -1,53 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8Sfc-00020r-GT
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 00:56:36 -0500
+	id 1N8TPy-0004S4-Ba
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2009 01:44:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8Sfa-00020O-4Z
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 00:56:34 -0500
+	id 1N8TPw-0004Qe-AQ
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 01:44:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8SfV-0001zh-0x
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 00:56:33 -0500
-Received: from [199.232.76.173] (port=41281 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8SfU-0001za-R4
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 00:56:28 -0500
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:64776)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1N8SfU-0008UG-9k
-	for grub-devel@gnu.org; Thu, 12 Nov 2009 00:56:28 -0500
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nAC5uNhj005514
-	for <grub-devel@gnu.org>; Wed, 11 Nov 2009 21:56:23 -0800 (PST)
-MIME-version: 1.0
-Content-type: multipart/mixed; boundary="Boundary_(ID_VYpERx2Y5wkVqct/wJLgKw)"
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KSZ00A00F3VG400@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Wed,
-	11 Nov 2009 21:56:23 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KSZ009SBF5Z9O00@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Wed, 11 Nov 2009 21:56:23 -0800 (PST)
-Date: Wed, 11 Nov 2009 21:56:00 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <ca0f59980911112101n547174acjb63304c645133fe2@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0911112154540.22969@oretfbsg.Jrfg.Fha.PBZ>
-References: <8bb81f540911050959u4a240e62wc005f99ea2ee28de@mail.gmail.com>
-	<4AF3D2D7.10204@parallels.com>
-	<8bb81f540911101628o3d0613eer1d9cf4423a99112a@mail.gmail.com>
-	<alpine.GSO.2.00.0911102031250.22969@oretfbsg.Jrfg.Fha.PBZ>
-	<ca0f59980911102102t3cca9cdx6f58db6115aa8917@mail.gmail.com>
-	<alpine.GSO.2.00.0911111703370.22969@oretfbsg.Jrfg.Fha.PBZ>
-	<ca0f59980911112101n547174acjb63304c645133fe2@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Feature request: network devices
+	id 1N8TPq-0004LY-TO
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 01:44:27 -0500
+Received: from [199.232.76.173] (port=58735 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8TPq-0004L4-J7
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 01:44:22 -0500
+Received: from col0-omc3-s11.col0.hotmail.com ([65.55.34.149]:18632)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <paaguti@hotmail.com>) id 1N8TPq-0006Kc-5B
+	for grub-devel@gnu.org; Thu, 12 Nov 2009 01:44:22 -0500
+Received: from COL111-W56 ([65.55.34.136]) by col0-omc3-s11.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.3959); 
+	Wed, 11 Nov 2009 22:43:39 -0800
+Message-ID: <COL111-W564582D781B2EC4698A45AB0A90@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_c5c7f8ed-7a6e-4c75-a455-5097f251e0b4_"
+X-Originating-IP: [195.235.92.26]
+From: Pedro A ARANDA <paaguti@hotmail.com>
+To: <grub-devel@gnu.org>
+Date: Thu, 12 Nov 2009 06:43:40 +0000
+Importance: Normal
+In-Reply-To: <COL0-MC1-F14MZ9CxvH0084d84c@col0-mc1-f14.Col0.hotmail.com>
+References: <COL0-MC1-F14MZ9CxvH0084d84c@col0-mc1-f14.Col0.hotmail.com>
+MIME-Version: 1.0
+X-OriginalArrivalTime: 12 Nov 2009 06:43:39.0958 (UTC)
+	FILETIME=[77FECD60:01CA6363]
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Cc: rmh@aybabtu.com
+Subject: RE: [PATCH] prefix redefinition fix (Re: hdparm documentation)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,108 +45,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2009 05:56:34 -0000
+X-List-Received-Date: Thu, 12 Nov 2009 06:44:28 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---Boundary_(ID_VYpERx2Y5wkVqct/wJLgKw)
-Content-type: TEXT/PLAIN; format=flowed; charset=ISO-8859-1
+--_c5c7f8ed-7a6e-4c75-a455-5097f251e0b4_
+Content-Type: text/plain; charset="Windows-1252"
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-2.sun.com id nAC5uNhj005514
 
-Hi,
 
-  Thanks :).  I think what we need is a directory on the GRUB2 Wiki that=20
-contains pointers to major contributors' private repositories, and a=20
-reasonable up-to-date description of what's there -- that way, no one nee=
-d=20
-guess or duplicate effort for all the goodies that are already done!
+Hi Robert
 
-  --S
-
-Quoting Bean, who wrote the following on Thu, 12 Nov 2009:
-
-> On Thu, Nov 12, 2009 at 9:08 AM, Seth Goldberg <Seth.Goldberg@sun.com> =
-wrote:
->>
->>
->> Quoting Bean, who wrote the following on Wed, 11 Nov 2009:
->>
->>> On Wed, Nov 11, 2009 at 12:32 PM, Seth Goldberg <Seth.Goldberg@sun.co=
-m>
->>> wrote:
->>>>
->>>> Hi,
->>>>
->>>> =A0Enhancing the TFTP & PXE boot capabilities of GRUB2 is extremely
->>>> important
->>>> to our use of GRUB2, so if you're interested in doing this work, ple=
-ase
->>>> let
->>>> me know so we can coordinate our efforts.
->>>
->>> Hi,
->>>
->>> Isn't TFTP and PXE boot support in GRUB2 ready ?
->>
->> =A0Very basic support is. =A0We (Sun) added a number of other things t=
-o Legacy
->> GRUB (i.e. the ability to select a configuration file based on informa=
-tion
->> in the DHCP ACK without requiring the downloading of a base grub
->> configuration file -- for the simplicity and consistency of our user b=
-ase,
->> that's what I need from GRUB2. =A0Requiring the users to have a grub.c=
-fg with
->> a bunch of if statements is a non-starter, so I'm "backporting" the gr=
-ub
->> configuration file specialization logic to GRUB2.). =A0We also pass th=
-e entire
->> DHCP ACK via a non-compliant method in the multiboot structure -- Vlad=
-imir
->> suggested he'd be cool with extended the multiboot spec to allow that
->> explicitly. =A0It prevents the kernel from having to restart DHCP (and=
- for it
->> to know from which interface it was booted). =A0I need to check again,=
- but i
->> don't know if GRUB's TFTP functionality supports different TFTP block =
-sizes
->> (which is important for us, because the boot archive we load can be qu=
-ite
->> large and can overflow the TFTP packet counter -- I'm not sure if GRUB=
-2
->> deals with wraparound of that counter either). =A0So, to sum up, there=
- are a
->> number of things we need that don't exist right now.
->
-> Hi,
->
-> It's already implemented in my BURG branch, check this thread:
->
-> http://lists.gnu.org/archive/html/grub-devel/2009-10/msg00215.html
->
->> =A0And, as was mentioned,
->> there's EFI support, which is also essential. =A0PXE under EFI exists =
-appears
->> to be as widespread as PXE on BIOS (modulo Apple hardware, as usual).
->
-> If you can find related document on how to use the firmware interface,
-> I can integrate it into grub.
->
+> Message: 1
+> Date: Mon=2C 9 Nov 2009 16:00:17 +0100
+> From: Robert Millan <rmh@aybabtu.com>
+> Subject: [PATCH] prefix redefinition fix (Re: hdparm documentation)
+> To: The development of GNU GRUB <grub-devel@gnu.org>
+> Message-ID: <20091109150017.GA13079@thorin>
+> Content-Type: text/plain=3B charset=3D"us-ascii"
+>=20
+> On Mon=2C Nov 09=2C 2009 at 03:13:38PM +0100=2C Robert Millan wrote:
+> > On Sun=2C Nov 08=2C 2009 at 06:09:33PM +0100=2C Christian Franke wrote:
+> > >
+> > > After 'insmod ata'=2C loading of further modules typically fails beca=
+use =20
+> > > the drive in the 'prefix' variable is no longer valid.
+> >=20
+> > Actually=2C there's a bit more to it:  even if you reset prefix=2C it w=
+on't
+> > use the new path.
+> >=20
+> > I'm working on a fix for that right now.
+>=20
+> Here.  The problem is that command.lst (and friends) are only processed
+> once.  I fixed this by inserting a write hook in ${prefix}.
+>=20
+> Would you please test and/or review?
+>=20
 > --=20
-> Bean
->
-> My repository: https://launchpad.net/burg
-> Document: https://help.ubuntu.com/community/Burg
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Robert Millan
+>=20
 
---Boundary_(ID_VYpERx2Y5wkVqct/wJLgKw)--
+Sorry for the silence... to many things going on at once...
+I've been able to step-up the full grub 1.97 infrastructure=2C
+including the debian/ directory from the Ubuntu 09.10
+sources in order to have clean install/uninstall cycles.
+I'm running on a VirtualBox for all tests =3B-) but since it
+takes time to setup everything=2C its quite convenient to
+have snapshots you can revert to.=20
+
+Can I apply your patch on the stock 1.97 source or do
+I need the experimental sources? I had a lot of problems
+with them. In fact=2C I  haven't able to produce the deb=20
+packages from them.
+
+Cheers=2C/PA
+
+
+Cheers=2C/PA
+ 		 	   		 =20
+_________________________________________________________________
+Keep your friends updated=97even when you=92re not signed in.
+http://www.microsoft.com/middleeast/windows/windowslive/see-it-in-action/so=
+cial-network-basics.aspx?ocid=3DPID23461::T:WLMTAGL:ON:WL:en-xm:SI_SB_5:092=
+010=
+
+--_c5c7f8ed-7a6e-4c75-a455-5097f251e0b4_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 10pt=3B
+font-family:Verdana
+}
+--></style>
+</head>
+<body class=3D'hmmessage'>
+Hi Robert<br><br>&gt=3B Message: 1<br>&gt=3B Date: Mon=2C 9 Nov 2009 16:00:=
+17 +0100<br>&gt=3B From: Robert Millan &lt=3Brmh@aybabtu.com&gt=3B<br>&gt=
+=3B Subject: [PATCH] prefix redefinition fix (Re: hdparm documentation)<br>=
+&gt=3B To: The development of GNU GRUB &lt=3Bgrub-devel@gnu.org&gt=3B<br>&g=
+t=3B Message-ID: &lt=3B20091109150017.GA13079@thorin&gt=3B<br>&gt=3B Conten=
+t-Type: text/plain=3B charset=3D"us-ascii"<br>&gt=3B <br>&gt=3B On Mon=2C N=
+ov 09=2C 2009 at 03:13:38PM +0100=2C Robert Millan wrote:<br>&gt=3B &gt=3B =
+On Sun=2C Nov 08=2C 2009 at 06:09:33PM +0100=2C Christian Franke wrote:<br>=
+&gt=3B &gt=3B &gt=3B<br>&gt=3B &gt=3B &gt=3B After 'insmod ata'=2C loading =
+of further modules typically fails because  <br>&gt=3B &gt=3B &gt=3B the dr=
+ive in the 'prefix' variable is no longer valid.<br>&gt=3B &gt=3B <br>&gt=
+=3B &gt=3B Actually=2C there's a bit more to it:  even if you reset prefix=
+=2C it won't<br>&gt=3B &gt=3B use the new path.<br>&gt=3B &gt=3B <br>&gt=3B=
+ &gt=3B I'm working on a fix for that right now.<br>&gt=3B <br>&gt=3B Here.=
+  The problem is that command.lst (and friends) are only processed<br>&gt=
+=3B once.  I fixed this by inserting a write hook in ${prefix}.<br>&gt=3B <=
+br>&gt=3B Would you please test and/or review?<br>&gt=3B <br>&gt=3B -- <br>=
+&gt=3B Robert Millan<br>&gt=3B <br><br>Sorry for the silence... to many thi=
+ngs going on at once...<br>I've been able to step-up the full grub 1.97 inf=
+rastructure=2C<br>including the debian/ directory from the Ubuntu 09.10<br>=
+sources in order to have clean install/uninstall cycles.<br>I'm running on =
+a VirtualBox for all tests =3B-) but since it<br>takes time to setup everyt=
+hing=2C its quite convenient to<br>have snapshots you can revert to. <br><b=
+r>Can I apply your patch on the stock 1.97 source or do<br>I need the exper=
+imental sources? I had a lot of problems<br>with them. In fact=2C I&nbsp=3B=
+ haven't able to produce the deb <br>packages from them.<br><br>Cheers=2C/P=
+A<br><br><br>Cheers=2C/PA<br> 		 	   		  <br /><hr />Keep your friends upda=
+ted=97 <a href=3D'http://www.microsoft.com/middleeast/windows/windowslive/s=
+ee-it-in-action/social-network-basics.aspx?ocid=3DPID23461::T:WLMTAGL:ON:WL=
+:en-xm:SI_SB_5:092010' target=3D'_new'>even when you=92re not signed in.</a=
+></body>
+</html>=
+
+--_c5c7f8ed-7a6e-4c75-a455-5097f251e0b4_--
 
 
