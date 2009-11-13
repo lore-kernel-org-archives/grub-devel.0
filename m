@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N90DW-0006pT-1l
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2009 12:45:50 -0500
+	id 1N90OP-00066J-Qy
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2009 12:57:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N90DV-0006p7-46
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:45:49 -0500
+	id 1N90ON-00065X-MH
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:57:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N90DQ-0006n2-MO
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:45:48 -0500
-Received: from [199.232.76.173] (port=46909 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N90DQ-0006my-D5
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:45:44 -0500
-Received: from mail-px0-f192.google.com ([209.85.216.192]:59214)
+	id 1N90OJ-000642-Vt
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:57:03 -0500
+Received: from [199.232.76.173] (port=55847 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N90OJ-00063s-Ig
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:56:59 -0500
+Received: from moutng.kundenserver.de ([212.227.17.9]:52197)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1N90DO-00015B-Mc
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:45:43 -0500
-Received: by mail-px0-f192.google.com with SMTP id 30so2380772pxi.14
-	for <grub-devel@gnu.org>; Fri, 13 Nov 2009 09:45:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=SkYrjwcL1kgCmrxJmdNulaScX8d32Msu8lVLHz5eeHc=;
-	b=J+8OsgjdshH4U+Qv3H8swNBz635pCUTFtcQgf+Q4YuAN6KtZsDK9Lmn5JV90Gf4YmH
-	9GGz5+1qaSTonx3UiLbvYynyGD9VXhb0bhFWHcqiTrrlrpmhnsJ+toTA2GCLTwaX6X5M
-	0gkhBhwAp9Rv7T28i+oG8L3r2H1I/7T1xxalM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=wl0vCaYRNUBS5U8IKBPGoPVCsxdgMV4hu4TBFXbYNFAt1b0La+P1iNdoDlmgGBOFov
-	OJT4tX9W9GhPMtrUnbGcyvz8zY06Qz5MPoVNKnceh1KcPG51MtVvIBxITP6rjs0XbkOv
-	BX6sC9YGAD6RNfLEqtZXkyf8sAt+18HmRvDOE=
-MIME-Version: 1.0
-Received: by 10.142.55.11 with SMTP id d11mr362034wfa.334.1258134341642; Fri, 
-	13 Nov 2009 09:45:41 -0800 (PST)
-Date: Fri, 13 Nov 2009 23:15:41 +0530
-Message-ID: <d019d53c0911130945n7187640dj8a22e03f47494564@mail.gmail.com>
-From: BVK <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636b2bc83836a620478443a5b
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [RFC][PATCH] Basic unit testing support for GRUB
+	(envelope-from <fzielcke@z-51.de>) id 1N90OI-0002e1-I9
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 12:56:59 -0500
+Received: from [85.180.5.154] (e180005154.adsl.alicedsl.de [85.180.5.154])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0LoKNd-1MSlgr41FJ-00gqAF; Fri, 13 Nov 2009 18:56:53 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4AFD9755.90805@gmx.de>
+References: <4AFD9755.90805@gmx.de>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 13 Nov 2009 18:56:51 +0100
+Message-ID: <1258135011.2703.63.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/k8t+050p0M7YOjvZR0FwmD15ZvJ08N7flmQa
+	rL5vvMFweMn/2XMU/MhKOHU/G2p+eCG1cc54sWN0evRjxTL34t
+	yiRjOp4obpHtgXA9lymIpv+7RJuxVbl
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Booting TrueCrypt Windows Hard Drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,146 +45,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2009 17:45:49 -0000
+X-List-Received-Date: Fri, 13 Nov 2009 17:57:04 -0000
 
---001636b2bc83836a620478443a5b
-Content-Type: text/plain; charset=ISO-8859-1
+Am Freitag, den 13.11.2009, 18:28 +0100 schrieb Johannes Bauer:
+> Dear list,
+> 
+> I've read a whole lot about problems booting Windows through Grub - but
+> found no solution at all. By playing around with the options, I found a
+> solution which *almost* works:
+> 
+> My main (Linux) drive is /dev/sda. / and /boot are on /sda1, i.e. (hd0,1).
+> My crap (Windows) drive is /dev/sdb. There is only one partition
+> /dev/sdb1. The whole drive has been encrypted with TrueCrypt.
+> 
+> I've copied the MBR of /dev/sdb to /boot/truecrypt.mbr. Then I used the
+> following grub entry:
+> 
+> menuentry "Sigh" {
+> 	insmod drivemap
+> 	set root=(hd1,1)
+> 	drivemap (hd0) (hd1)
+> 	drivemap (hd1) (hd0)
+> 	chainloader (hd0,1)/boot/truecrypt.mbr
+> 	boot
+> }
+> 
+> This gets further than all other tutorials I've read before - it makes
+> Truecrypt actually ask for my password. After I've entered it
+> successfully, the Windows logo comes up and it appears to be booting.
+> However, after about 20 seocnds, it just resets hard. The next time I
+> boot Windows (7, BTW) that way, I get a message saying that it crashed
+> during bootup and if I want to use some kind of boot rescue restore
+> magic. When I say yes, a textmode progressbar comes up. When it reaches
+> 100%, the computer again resets hard.
+> 
+> I have a feeling that I'm almost there but am missing something - can
+> somebody please help me?
+> 
+> Kind regards,
+> Johannes
 
-Hi,
+On launchpad someone made a bugreport where removing the search and
+drivemap commands from the generated Win 7 menu entry by os-prober
+breaks booting it.
+So I removed drivemap command for Vista and 7.
+It wouldn't make much sense if the search line would break it.
 
+Did you try without drivemap?
+You could also try to directly chainload MBR with (hd1)
+Note that there's a difference if you use set root=(hd1,1) chainloader
++1 or just chainloader (hd1,1)+1
+So you could also play around a bit with them.
+The root device gets into %dl register and so the bootcode can make use
+of that one.
+If you specify the device inside chainloader command only GRUB itself
+knows that one.
 
-Attached is the (experimental branch) patch for unit testing that I
-have in mind for GRUB.  Please let me know your comments.
-
-It provides "make check" target which would build and execute test
-programs from "tests" directory.  We can write small programs to test
-specific functions in GRUB.  For example, attached patch has sample
-program comparing grub_sprintf behavior against standard sprintf
-output (from glibc).
-
-Note that it currently has few gotchas, like using TARGET_CC instead
-of BUILD_CC, no support for XPASS, XFAIL tests, etc.
-
-
-
-regards,
 -- 
-bvk.chaitanya
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
---001636b2bc83836a620478443a5b
-Content-Type: application/octet-stream; name="unit-testing-support.patch"
-Content-Disposition: attachment; filename="unit-testing-support.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g1z81ote0
-
-PT09IG1vZGlmaWVkIGZpbGUgJ01ha2VmaWxlLmluJwotLS0gb2xkL01ha2VmaWxlLmluCTIwMDkt
-MTEtMDkgMjI6NDg6NTMgKzAwMDAKKysrIG5ldy9NYWtlZmlsZS5pbgkyMDA5LTExLTEzIDE3OjAz
-OjE3ICswMDAwCkBAIC0xMjUsNiArMTI1LDcgQEAKIFNDUklQVFMgPSAkKGJpbl9TQ1JJUFRTKSAk
-KHNiaW5fU0NSSVBUUykgJChncnViLW1rY29uZmlnX1NDUklQVFMpIFwKIAkkKGxpYl9TQ1JJUFRT
-KQogSU5GT1MgPSAkKGluZm9fSU5GT1MpCitURVNUUyA9ICQoY2hlY2tfUFJPR1JBTVMpICQoY2hl
-Y2tfU0NSSVBUUykKIAogQ0xFQU5GSUxFUyA9CiBNT1NUTFlDTEVBTkZJTEVTID0KQEAgLTE1MSw2
-ICsxNTIsOSBAQAogaW5jbHVkZSAkKHNyY2RpcikvY29uZi8kKHRhcmdldF9jcHUpLSQocGxhdGZv
-cm0pLm1rCiBlbmRpZgogCisjIGZvciB0ZXN0cworaW5jbHVkZSAkKHNyY2RpcikvY29uZi90ZXN0
-cy5taworCiAjIEZvciBleHRlcm5hbCBtb2R1bGVzLgogLWluY2x1ZGUgJCh3aWxkY2FyZCAkKEdS
-VUJfQ09OVFJJQikvKi9jb25mL2NvbW1vbi5taykKIApAQCAtNDI4LDcgKzQzMiwxNSBAQAogCUBl
-Y2hvICIkKGRpc3RkaXIpLnRhci5neiBpcyByZWFkeSBmb3IgZGlzdHJpYnV0aW9uIiB8IFwKIAkg
-IHNlZCAnaDtzLy4vPS9nO3A7eDtwO3gnCiAKLWNoZWNrOgorY2hlY2s6ICQoVEVTVFMpCisJQGxp
-c3Q9JyQoVEVTVFMpJzsgXAorCWZvciBmaWxlIGluICQkbGlzdDsgZG8gXAorCSAgaWYgJChidWls
-ZGRpcikvJCRmaWxlOyB0aGVuIFwKKwkgICAgZWNobyAiJCRmaWxlOiBQQVNTIjsgXAorCSAgZWxz
-ZSBcCisJICAgIGVjaG8gIiQkZmlsZTogRkFJTCI7IFwKKwkgIGZpOyBcCisJZG9uZQogCiAuU1VG
-RklYOgogLlNVRkZJWDogLmMgLm8gLlMgLmQKCj09PSBhZGRlZCBmaWxlICdjb25mL3Rlc3RzLnJt
-aycKLS0tIG9sZC9jb25mL3Rlc3RzLnJtawkxOTcwLTAxLTAxIDAwOjAwOjAwICswMDAwCisrKyBu
-ZXcvY29uZi90ZXN0cy5ybWsJMjAwOS0xMS0xMyAxNzozMToxMiArMDAwMApAQCAtMCwwICsxLDYg
-QEAKKyMgLSotIG1ha2VmaWxlIC0qLQorCitjaGVja19QUk9HUkFNUyArPSBncnViX3NwcmludGYK
-K2dydWJfc3ByaW50Zl9TT1VSQ0VTID0gdGVzdHMvZ3J1Yl9zcHJpbnRmLmMgdGVzdHMvbWlzYy5j
-IGtlcm4vbWlzYy5jCitncnViX3NwcmludGZfQ0ZMQUdTID0gLVduby1lcnJvciAtV25vLWZvcm1h
-dAorCgo9PT0gYWRkZWQgZGlyZWN0b3J5ICd0ZXN0cycKPT09IGFkZGVkIGZpbGUgJ3Rlc3RzL2dy
-dWJfc3ByaW50Zi5jJwotLS0gb2xkL3Rlc3RzL2dydWJfc3ByaW50Zi5jCTE5NzAtMDEtMDEgMDA6
-MDA6MDAgKzAwMDAKKysrIG5ldy90ZXN0cy9ncnViX3NwcmludGYuYwkyMDA5LTExLTEzIDE3OjM0
-OjAwICswMDAwCkBAIC0wLDAgKzEsMTE2IEBACisjaW5jbHVkZSA8c3RkaW8uaD4KKyNpbmNsdWRl
-IDxzdGRhcmcuaD4KKyNpbmNsdWRlIDxzdGRsaWIuaD4KKyNpbmNsdWRlIDxzdHJpbmcuaD4KKwor
-I2luY2x1ZGUgPGdydWIvbWlzYy5oPgorI2luY2x1ZGUgInRlc3QuaCIKKworI2RlZmluZSBURVNU
-KHR5cGUsZm10LHZhbCkJCQkJXAorICBkbyB7CQkJCQkJCVwKKyAgICBpbnQgcjEsIHIyOwkJCQkJ
-CVwKKyAgICBjaGFyIGIxWzEwMjRdOwkJCQkJXAorICAgIGNoYXIgYjJbMTAyNF07CQkJCQlcCisJ
-CQkJCQkJXAorICAgIGIxWzBdID0gYjJbMF0gPSAnXDAnOwkJCQlcCisgICAgcjEgPSBzcHJpbnRm
-KGIxLCBmbXQsIHZhbCk7CQkJCVwKKyAgICByMiA9IGdydWJfc3ByaW50ZihiMiwgZm10LCB2YWwp
-OwkJCVwKKwkJCQkJCQlcCisgICAgaWYgKChzdHJjbXAoYjEsIGIyKSAhPSAwKSB8fCAocjEgIT0g
-cjIpKSB7CQlcCisgICAgICBwcmludGYoImZvciAoXCIlc1wiLCJ0eXBlIikgIgkJCVwKKwkgICAg
-ICJyZXN1bHQgc2hvdWxkIGJlIChcIiVzXCIsJWQpICIJCVwKKwkgICAgICJidXQgZ290IChcIiVz
-XCIsJWQpXG4iLAkJCVwKKwkgICAgIGZtdCwgdmFsLCBiMSwgcjEsIGIyLCByMik7CQkJXAorICAg
-ICAgZXhpdCgxKTsJCQkJCQlcCisgICAgfQkJCQkJCQlcCisJCQkJCQkJXAorICB9IHdoaWxlICgw
-KQorCisjZGVmaW5lIEQoZm10LHYpIFRFU1QoIiUyMGQiLGZtdCx2KQorI2RlZmluZSBVKGZtdCx2
-KSBURVNUKCIlMjB1IixmbXQsdikKKyNkZWZpbmUgeChmbXQsdikgVEVTVCgiJTIweCIsZm10LHYp
-CisjZGVmaW5lIFgoZm10LHYpIFRFU1QoIiUyMFgiLGZtdCx2KQorI2RlZmluZSBQKGZtdCx2KSBU
-RVNUKCIlMjBwIixmbXQsdikKKyNkZWZpbmUgUyhmbXQscykgVEVTVCgiJTIwcyIsZm10LHMpCisK
-K3N0YXRpYyB2b2lkCitzcHJpbnRmX2NoZWNrcyh2b2lkKQoreworICBEKCIlZCIsICAgLTEpOyBE
-KCIlZCIsICAgMCk7IEQoIiVkIiwgMSk7IAorICBEKCIlNWQiLCAgLTEpOyBEKCIlNWQiLCAgMCk7
-IEQoIiU1ZCIsIDEpOworICBEKCIlLTVkIiwgLTEpOyBEKCIlLTVkIiwgMCk7IEQoIiUtNWQiLCAx
-KTsKKyAgRCgiJS41ZCIsIC0xKTsgRCgiJS41ZCIsIDApOyBEKCIlLjVkIiwgMSk7CisgIEQoIiU1
-LjBkIiwgLTEpOyBEKCIlNS4wZCIsIDApOyBEKCIlNS4wZCIsIDEpOworICBEKCIlLTUuMGQiLCAt
-MSk7IEQoIiUtNS4wZCIsIDApOyBEKCIlLTUuMGQiLCAxKTsKKworICBVKCIlZCIsICAgLTEpOyBV
-KCIlZCIsICAgMCk7IFUoIiVkIiwgMSk7IAorICBVKCIlNWQiLCAgLTEpOyBVKCIlNWQiLCAgMCk7
-IFUoIiU1ZCIsIDEpOworICBVKCIlLTVkIiwgLTEpOyBVKCIlLTVkIiwgMCk7IFUoIiUtNWQiLCAx
-KTsKKyAgVSgiJS41ZCIsIC0xKTsgVSgiJS41ZCIsIDApOyBVKCIlLjVkIiwgMSk7CisgIFUoIiU1
-LjBkIiwgLTEpOyBVKCIlNS4wZCIsIDApOyBVKCIlNS4wZCIsIDEpOworICBVKCIlLTUuMGQiLCAt
-MSk7IFUoIiUtNS4wZCIsIDApOyBVKCIlLTUuMGQiLCAxKTsKKworICB4KCIlZCIsICAgLTEpOyB4
-KCIlZCIsICAgMCk7IHgoIiVkIiwgMSk7IAorICB4KCIlNWQiLCAgLTEpOyB4KCIlNWQiLCAgMCk7
-IHgoIiU1ZCIsIDEpOworICB4KCIlLTVkIiwgLTEpOyB4KCIlLTVkIiwgMCk7IHgoIiUtNWQiLCAx
-KTsKKyAgeCgiJS41ZCIsIC0xKTsgeCgiJS41ZCIsIDApOyB4KCIlLjVkIiwgMSk7CisgIHgoIiU1
-LjBkIiwgLTEpOyB4KCIlNS4wZCIsIDApOyB4KCIlNS4wZCIsIDEpOworICB4KCIlLTUuMGQiLCAt
-MSk7IHgoIiUtNS4wZCIsIDApOyB4KCIlLTUuMGQiLCAxKTsKKworICBYKCIlZCIsICAgLTEpOyBY
-KCIlZCIsICAgMCk7IFgoIiVkIiwgMSk7IAorICBYKCIlNWQiLCAgLTEpOyBYKCIlNWQiLCAgMCk7
-IFgoIiU1ZCIsIDEpOworICBYKCIlLTVkIiwgLTEpOyBYKCIlLTVkIiwgMCk7IFgoIiUtNWQiLCAx
-KTsKKyAgWCgiJS41ZCIsIC0xKTsgWCgiJS41ZCIsIDApOyBYKCIlLjVkIiwgMSk7CisgIFgoIiU1
-LjBkIiwgLTEpOyBYKCIlNS4wZCIsIDApOyBYKCIlNS4wZCIsIDEpOworICBYKCIlLTUuMGQiLCAt
-MSk7IFgoIiUtNS4wZCIsIDApOyBYKCIlLTUuMGQiLCAxKTsKKworICBQKCIlcCIsIE5VTEwpOwor
-ICBQKCIlcCIsIHNwcmludGZfY2hlY2tzKTsKKworICBTKCIlcyIsIChjaGFyKilOVUxMKTsKKyAg
-UygiJXMiLCAiYWJjZCIpOworICBTKCIlMTBzIiwgImFiY2QiKTsKKyAgUygiJTEwLjVzIiwgImFi
-Y2RlZmdoIik7CisgIFMoIiUxMC41cyIsICJhYiIpOworICBTKCIlMi41cyIsICJhIik7CisgIFMo
-IiUyLjVzIiwgImFiY2RlZmdoIik7CisKKyAgRCgiJTQuMmQiLDEpOworICBEKCIlNC4yZCIsMTIp
-OworICBEKCIlNC4yZCIsMTIzKTsKKyAgRCgiJTQuMmQiLDEyMzQpOworICBEKCIlNC4yZCIsMTIz
-NDUpOworICBEKCIlMy4zZCIsMTIpOworICBEKCIlMy4zZCIsMTIzKTsKKyAgRCgiJTMuM2QiLDEy
-MzQpOworICBEKCIlMi40ZCIsMTIzNDUpOworICBEKCIlMi40ZCIsMTIzNCk7CisgIEQoIiUyLjRk
-IiwxMjMpOworICBEKCIlMi40ZCIsMTIpOworICBEKCIlMi40ZCIsMSk7CisgIEQoIiUuMGQiLDAp
-OworICBEKCIlLjBkIiwxKTsKKworICBTKCIlNC4ycyIsIjEiKTsKKyAgUygiJTQuMnMiLCIxMiIp
-OworICBTKCIlNC4ycyIsIjEyMyIpOworICBTKCIlNC4ycyIsIjEyMzQiKTsKKyAgUygiJTQuMnMi
-LCIxMjM0NSIpOworICBTKCIlMy4zcyIsIjEyIik7CisgIFMoIiUzLjNzIiwiMTIzIik7CisgIFMo
-IiUzLjNzIiwiMTIzNCIpOworICBTKCIlMi40cyIsIjEyMzQ1Iik7CisgIFMoIiUyLjRzIiwiMTIz
-NCIpOworICBTKCIlMi40cyIsIjEyMyIpOworICBTKCIlMi40cyIsIjEyIik7CisgIFMoIiUyLjRz
-IiwiMSIpOworCisgIC8vIGFkZCBmZXcgbW9yZSBoZXJlLCBpZiBuZWNlc3NhcnkKK30KKworaW50
-CittYWluKGludCBhcmdjIF9fYXR0cmlidXRlX18oKHVudXNlZCkpLCBjaGFyICphcmd2W10gX19h
-dHRyaWJ1dGVfXygodW51c2VkKSkpCit7CisgIHNwcmludGZfY2hlY2tzKCk7CisgIHJldHVybiAw
-OworfQoKPT09IGFkZGVkIGZpbGUgJ3Rlc3RzL21pc2MuYycKLS0tIG9sZC90ZXN0cy9taXNjLmMJ
-MTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysgbmV3L3Rlc3RzL21pc2MuYwkyMDA5LTExLTEz
-IDE3OjAwOjU1ICswMDAwCkBAIC0wLDAgKzEsNTYgQEAKKyNpbmNsdWRlIDxzdGRpby5oPgorI2lu
-Y2x1ZGUgPHN0ZGxpYi5oPgorI2luY2x1ZGUgPHN0ZGFyZy5oPgorCisjaW5jbHVkZSAidGVzdC5o
-IgorCitjaGFyICoKK2dydWJfZW52X2dldCAoY29uc3QgY2hhciAqbmFtZSBfX2F0dHJpYnV0ZV9f
-ICgodW51c2VkKSkpCit7CisgIHJldHVybiBOVUxMOworfQorCitncnViX2Vycl90CitncnViX2Vy
-cm9yIChncnViX2Vycl90IG4sIGNvbnN0IGNoYXIgKmZtdCwgLi4uKQoreworICB2YV9saXN0IGFw
-OworCisgIHZhX3N0YXJ0IChhcCwgZm10KTsKKyAgdmZwcmludGYgKHN0ZGVyciwgZm10LCBhcCk7
-CisgIHZhX2VuZCAoYXApOworCisgIHJldHVybiBuOworfQorCit2b2lkICoKK2dydWJfbWFsbG9j
-IChncnViX3NpemVfdCBzaXplKQoreworICByZXR1cm4gbWFsbG9jIChzaXplKTsKK30KKwordm9p
-ZAorZ3J1Yl9yZWZyZXNoICh2b2lkKQoreworICBmZmx1c2ggKHN0ZG91dCk7Cit9CisKK3ZvaWQK
-K2dydWJfcHV0Y2hhciAoaW50IGMpCit7CisgIHB1dGNoYXIgKGMpOworfQorCitpbnQKK2dydWJf
-Z2V0a2V5ICh2b2lkKQoreworICByZXR1cm4gLTE7Cit9CisKK3ZvaWQKK2dydWJfZXhpdCAodm9p
-ZCkKK3sKKyAgZXhpdCAoMSk7Cit9CisKK3N0cnVjdCBncnViX2hhbmRsZXJfY2xhc3MgZ3J1Yl90
-ZXJtX2lucHV0X2NsYXNzOworc3RydWN0IGdydWJfaGFuZGxlcl9jbGFzcyBncnViX3Rlcm1fb3V0
-cHV0X2NsYXNzOwoKPT09IGFkZGVkIGZpbGUgJ3Rlc3RzL3Rlc3QuaCcKLS0tIG9sZC90ZXN0cy90
-ZXN0LmgJMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysgbmV3L3Rlc3RzL3Rlc3QuaAkyMDA5
-LTExLTEzIDE3OjM1OjI4ICswMDAwCkBAIC0wLDAgKzEsMjIgQEAKKyNpZm5kZWYgR1JVQl9URVNU
-X0hFQURFUgorI2RlZmluZSBHUlVCX1RFU1RfSEVBREVSCisKKyNpbmNsdWRlIDxncnViL2Vyci5o
-PgorI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4KKyNpbmNsdWRlIDxncnViL2hhbmRsZXIuaD4KKwor
-Ly8gQmVsb3cgZnVuY3Rpb25zIGFyZSBuZWNlc3NhcnkgZm9yIHN1Y2Nlc3NmdWxseSBsaW5raW5n
-IHRlc3RzLiAgV2UKKy8vIGRlZmluZSBkdW1teSB2ZXJzaW9ucyB0byBrZWVwIHRoZSBsaW5rZXIg
-ZnJvbSBjb21wbGFpbmluZy4KKworY2hhciAqICAgICBncnViX2Vudl9nZXQgKGNvbnN0IGNoYXIg
-Km5hbWUgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKTsKK2dydWJfZXJyX3QgZ3J1Yl9lcnJvciAg
-IChncnViX2Vycl90IG4sIGNvbnN0IGNoYXIgKmZtdCwgLi4uKTsKK3ZvaWQgKiAgICAgZ3J1Yl9t
-YWxsb2MgIChncnViX3NpemVfdCBzaXplKTsKK3ZvaWQgICAgICAgZ3J1Yl9yZWZyZXNoICh2b2lk
-KTsKK3ZvaWQgICAgICAgZ3J1Yl9wdXRjaGFyIChpbnQgYyk7CitpbnQgICAgICAgIGdydWJfZ2V0
-a2V5ICAodm9pZCk7Cit2b2lkICAgICAgIGdydWJfZXhpdCAgICAodm9pZCk7CisKK2V4dGVybiBz
-dHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIGdydWJfdGVybV9pbnB1dF9jbGFzczsKK2V4dGVybiBz
-dHJ1Y3QgZ3J1Yl9oYW5kbGVyX2NsYXNzIGdydWJfdGVybV9vdXRwdXRfY2xhc3M7CisKKyNlbmRp
-ZiAvKiAhIEdSVUJfVEVTVF9IRUFERVIgKi8KCg==
---001636b2bc83836a620478443a5b--
 
 
