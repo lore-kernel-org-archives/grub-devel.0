@@ -1,56 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N8rCs-00082m-PN
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:34 -0500
+	id 1N8skG-0002CJ-1V
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2009 04:47:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N8rCp-00082W-Tt
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:31 -0500
+	id 1N8skE-0002C6-Ii
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 04:47:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N8rCl-00081v-9f
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:31 -0500
-Received: from [199.232.76.173] (port=57476 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N8rCl-00081s-4n
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:27 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:30303)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <shaposhnik@gmail.com>)
-	id 1N8rCk-0002uF-Jt
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:26 -0500
-Received: from mail-yw0-f194.google.com ([209.85.211.194])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shaposhnik@gmail.com>) id 1N8rCj-0002uW-Lh
-	for grub-devel@gnu.org; Fri, 13 Nov 2009 03:08:25 -0500
-Received: by ywh32 with SMTP id 32so3085617ywh.14
-	for <grub-devel@gnu.org>; Fri, 13 Nov 2009 00:08:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:date:x-google-sender-auth:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=d2tI8W8SVJCa19I9eEiG95Snmu9n0SUf6f5/fGyQRxA=;
-	b=a3GJW2EdrlOUEuow6S5f0DqoTvAJiCsN7NScsLLqKnErvb0BdW3Ql15ZrcaVSNRHdY
-	M4lY/Gk5E8LYccYj9Ew4DW+0PwQMlKrDh2+bkd7B1im59Ug24EkCyBj7f371pqubshyv
-	K3ePUtzSndTQQz/pHPj5jz2I1GVg+N7Piu74U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=owHhlcVaRurd2im0UL9f9BlR8O5hJMiu1r3FaqTu5dc9IJBXZq8Fvi/AkaLQrIOVkH
-	Z4Le+q2NdiB4bKquV9ptgGMU1ExwupdpLFEJIg8mutWGbptoiq1ib6rMFjdFigbV6gp4
-	Wg/gWG/PXdbqz2Jc7hX/XY7yTN97a1RaIDgM4=
-MIME-Version: 1.0
-Sender: shaposhnik@gmail.com
-Received: by 10.150.108.32 with SMTP id g32mr7166075ybc.244.1258099704458; 
-	Fri, 13 Nov 2009 00:08:24 -0800 (PST)
-In-Reply-To: <20091112103856.GA27359@thorin>
+	id 1N8skA-0002BO-UV
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 04:47:06 -0500
+Received: from [199.232.76.173] (port=48018 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N8skA-0002BJ-CE
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 04:47:02 -0500
+Received: from moutng.kundenserver.de ([212.227.17.10]:51481)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1N8sk8-0004BC-Rp
+	for grub-devel@gnu.org; Fri, 13 Nov 2009 04:47:01 -0500
+Received: from [85.180.5.154] (e180005154.adsl.alicedsl.de [85.180.5.154])
+	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
+	id 0LxMeg-1M3Pp22zCk-016MkI; Fri, 13 Nov 2009 10:46:59 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <e763acc10911130008u42bf8c08wb39a5967af34e4ee@mail.gmail.com>
 References: <e763acc10911101938h131a1a0p7e4a9714e6d8d511@mail.gmail.com>
 	<20091112103856.GA27359@thorin>
-Date: Fri, 13 Nov 2009 00:08:24 -0800
-X-Google-Sender-Auth: 23b2d7f616139d29
-Message-ID: <e763acc10911130008u42bf8c08wb39a5967af34e4ee@mail.gmail.com>
-From: Roman Shaposhnik <roman@shaposhnik.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<e763acc10911130008u42bf8c08wb39a5967af34e4ee@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 13 Nov 2009 10:46:57 +0100
+Message-ID: <1258105617.2703.49.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+0xNyxfxNftQl6E/hxVwNazXR3tNTfQYRW8C4
+	hdyyx1p2a/cgKaP+t1o4de2jUWgamrRnI1tN0tdwW7FW+R89FY
+	fIfcgGwGL9qJIN1CzZfgzo1eLlnFSow
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: Roadmap for LUA support in GRUB
@@ -66,44 +47,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2009 08:08:32 -0000
+X-List-Received-Date: Fri, 13 Nov 2009 09:47:07 -0000
 
-On Thu, Nov 12, 2009 at 2:38 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> First of all, there's no license problem. =A0We usually write our own cod=
-e, but
-> when we have specific reasons to import it from another project, any lice=
-nse
-> that is compatible with GPL (v3 and later) would be considered suitable.
+Am Freitag, den 13.11.2009, 00:08 -0800 schrieb Roman Shaposhnik:
+> On Thu, Nov 12, 2009 at 2:38 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> > First of all, there's no license problem.  We usually write our own code, but
+> > when we have specific reasons to import it from another project, any license
+> > that is compatible with GPL (v3 and later) would be considered suitable.
+> 
+> Aha! So the Lua license really is a red herring here..
 
-Aha! So the Lua license really is a red herring here..
+My bad I used the wrong word, I should have said s/license/copyright/
+But anyway
+> > However, we only import code from external projects when there's an important
+> > reason to do so.  For example, we imported LZMA code because we needed the
+> > best compression around, and we didn't want to reinvent the wheel.  In the
+> > specific case of LUA, this compromise didn't make sense to us since we already
+> > had a scripting engine.
+> 
+> ...the real reason seems to be that you don't really believe in Lua as a primary
+> scripting language for GRUB, correct?
 
-> However, we only import code from external projects when there's an impor=
-tant
-> reason to do so. =A0For example, we imported LZMA code because we needed =
-the
-> best compression around, and we didn't want to reinvent the wheel. =A0In =
-the
-> specific case of LUA, this compromise didn't make sense to us since we al=
-ready
-> had a scripting engine.
+Why do you think Lua as a *primary* language/format/whatever for
+grub.cfg would be right?
+With sh grub.cfg isn't that different from any other normal config file
+or even GRUB Legacy's menu.lst
+Learning Lua might be not so difficult for average experienced Linux
+users.
+But things are moving. Not every average Linux user has now some
+experience.
 
-...the real reason seems to be that you don't really believe in Lua as a pr=
-imary
-scripting language for GRUB, correct?
 
-IOW, the inclusion of Lua was more of a fluke than a deliberate
-decision of investing
-in a different scripting engine.
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
-This is not a value judgment -- just an attempt to figure things out.
-Personally I'm really
-excited about Lua. I see that a lot folks share my opinion (I can't
-wait to see Lua as
-a scripting engine for NetBSD kernel, for example) and I thought that
-GRUB project
-was among these folks.
-
-Thanks,
-Roman.
 
 
