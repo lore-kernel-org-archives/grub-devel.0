@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9PuH-0006b4-Ne
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 16:11:41 -0500
+	id 1N9PzN-0008QJ-EA
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 16:16:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9PuG-0006az-DM
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:11:40 -0500
+	id 1N9PzK-0008O6-T7
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:16:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9PuB-0006Zv-Tz
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:11:40 -0500
-Received: from [199.232.76.173] (port=33067 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9PuB-0006Zs-Ox
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:11:35 -0500
-Received: from moutng.kundenserver.de ([212.227.17.8]:64639)
+	id 1N9PzF-0008Nd-EZ
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:16:53 -0500
+Received: from [199.232.76.173] (port=44679 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9PzF-0008Na-8r
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:16:49 -0500
+Received: from moutng.kundenserver.de ([212.227.126.188]:57194)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N9PuB-0005t1-8U
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:11:35 -0500
+	(envelope-from <fzielcke@z-51.de>) id 1N9PzE-0006oR-0k
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:16:48 -0500
 Received: from [85.180.1.205] (e180001205.adsl.alicedsl.de [85.180.1.205])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MZOd3-1MoIYL15HZ-00LkdX; Sat, 14 Nov 2009 22:11:32 +0100
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0M8MHm-1MDrLg3yra-00w2gg; Sat, 14 Nov 2009 22:16:47 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20091114153519.GA7084@thorin>
-References: <d019d53c0911102000ycbd0100ncdb495b1bccf650c@mail.gmail.com>
-	<d019d53c0911120816x5f8e89cap915f262c4a30252f@mail.gmail.com>
-	<1258058194.4779.6.camel@fz.local> <4AFDE128.6050408@gmail.com>
-	<20091114153519.GA7084@thorin>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1257331694.5000.34.camel@fz.local>
+References: <20091026161638.GA9371@thorin> <20091028231622.GA19287@thorin>
+	<20091029101433.GA8145@thorin>  <20091029103618.GA10006@thorin>
+	<1257331694.5000.34.camel@fz.local>
 Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 14 Nov 2009 22:11:31 +0100
-Message-ID: <1258233091.2749.2.camel@fz.local>
+Date: Sat, 14 Nov 2009 22:16:45 +0100
+Message-ID: <1258233405.2749.8.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.28.1 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/y3urpeiBCrOqGlm5QrtYO0ciOKnut1n55ffn
-	h4dSR0YbyV1arJvkt7VTTBDLUT3xmlbsbzq0b6LsgRLou5Sutz
-	wyVWNp0eHLddxZUdAfPMwvWF2wbCN4q
+X-Provags-ID: V01U2FsdGVkX187bVsmL/FPROhnQp7W7OKiCI2W8Wjnt6pcQIG
+	UY6j9xVljCK5t9+a3ieN2srMJhwkMAHyWxB89+ONiwCQbDUFK4
+	PLCC/6ecwPK3eVJmUNCow==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Re: Bug in read_handler_list (autoloading) ???
+Subject: Re: [PATCH] Add -nostdinc to TARGET_CFLAGS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,38 +47,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2009 21:11:40 -0000
+X-List-Received-Date: Sat, 14 Nov 2009 21:16:55 -0000
 
-Am Samstag, den 14.11.2009, 16:35 +0100 schrieb Robert Millan:
-> On Fri, Nov 13, 2009 at 11:43:52PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> > Felix Zielcke wrote:
-> > > Am Donnerstag, den 12.11.2009, 21:46 +0530 schrieb BVK:
-> > >   
-> > >> Valgrind log is attached. It also reported invalid free for the same place.
-> > >>
-> > >> BTW, valgrind is run as
-> > >>
-> > >>     sudo valgrind -v --log-file=/tmp/valgrind.log ./grub-emu
-> > >>     
-> > >
-> > > Here's a grub-emu tested patch to fix this
-> > >
-> > >
-> > >   
-> > Why are all handlers are removed on normal.mod unload? If user e.g.
-> > relies on special terminal he may lose terminal completely. I would say
-> > it's better not to touch already loaded modules. I temporarily unmerged
-> > it from experimental. We can remerge it once issues are fixed
+Am Mittwoch, den 04.11.2009, 11:48 +0100 schrieb Felix Zielcke:
+> Am Donnerstag, den 29.10.2009, 11:36 +0100 schrieb Robert Millan:
+> > On Thu, Oct 29, 2009 at 11:14:33AM +0100, Robert Millan wrote:
+> > > 
+> > > It appears that -nostdinc also excludes GCC internal header directory (for
+> > > e.g. stdarg.h), which I didn't expect.
+> > > 
+> > > Does someone know a clean way to resolve this?  A quick check at GCC
+> > > command-line options didn't reveal a way to explicitly include that
+> > > directory afterwards without knowing its path.
+> > > 
+> > > I.e. something similar to `gcc -print-file-name=libgcc.a`
+> > 
+> > Maybe with -isysroot=`pwd`/dummy instead of -nostdinc.
+> > 
+> > It's an ugly kludge, but the alternatives look even worse.
+> > 
+> > Does someone have a better idea?
+> > 
 > 
-> Did you unmerge Felix' fix, or the original prefix move fix?
-
-I didn't commit my fix.
-He reverted your original merge of this.
-
-> My goal was to make command and file-system auto-completion not break when
-> $prefix is changed.  Handlers are not the important change in my initial
-> patch, and if it's problematic it can be discarded IMO.
+> Thanks to the hint from rubisher I looked now at Linux Makefiles.
+> They use this:
 > 
+> NOSTDINC_FLAGS += -nostdinc -isystem $(shell $(CC) -print-file-name=include)
+> 
+> # ls $(gcc-4.4 -print-file-name=include)/stdarg.h
+> /usr/lib/gcc/x86_64-linux-gnu/4.4.2/include/stdarg.h
+> 
+
+Robert?
+IMO this makes at least more sense then what we have now
+and I just tested this now with and without a seperate build directory
+with experimental branch and it works
+TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -nostdinc -isystem $(shell $(CC)
+-print-file-name=include) -I$(srcdir)/include -I$(builddir)
+-I$(builddir)/include -Wall -W
 
 
 -- 
