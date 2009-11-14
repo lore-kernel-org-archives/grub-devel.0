@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9Kev-0002bS-Ps
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 10:35:29 -0500
+	id 1N9Kht-0003x8-49
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 10:38:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9Ket-0002ZF-JC
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:35:27 -0500
+	id 1N9Khr-0003wl-0L
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:38:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9Kep-0002YI-5C
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:35:27 -0500
-Received: from [199.232.76.173] (port=60944 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9Keo-0002YF-Vs
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:35:23 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:42068 helo=aybabtu.com)
+	id 1N9Khl-0003uz-Nb
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:38:30 -0500
+Received: from [199.232.76.173] (port=32769 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9Khl-0003uw-Kc
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:38:25 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:46116 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N9Keo-0004Th-JM
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:35:22 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N9Khl-0004xa-7g
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 10:38:25 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N9Kem-0003Ci-6A
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:35:20 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N9Khj-0003Cu-4f
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:38:23 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N9Kel-0002hc-Lh
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:35:19 +0100
-Date: Sat, 14 Nov 2009 16:35:19 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1N9Khi-0002iH-K9
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 16:38:22 +0100
+Date: Sat, 14 Nov 2009 16:38:22 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091114153519.GA7084@thorin>
-References: <d019d53c0911102000ycbd0100ncdb495b1bccf650c@mail.gmail.com>
-	<d019d53c0911120816x5f8e89cap915f262c4a30252f@mail.gmail.com>
-	<1258058194.4779.6.camel@fz.local> <4AFDE128.6050408@gmail.com>
+Message-ID: <20091114153822.GB7084@thorin>
+References: <20091114105926.GA9262@aybabtu.com> <4AFEA700.4030204@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4AFDE128.6050408@gmail.com>
+In-Reply-To: <4AFEA700.4030204@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Re: Bug in read_handler_list (autoloading) ???
+Subject: Re: gate A20 and i386-qemu port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2009 15:35:28 -0000
+X-List-Received-Date: Sat, 14 Nov 2009 15:38:31 -0000
 
-On Fri, Nov 13, 2009 at 11:43:52PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> Felix Zielcke wrote:
-> > Am Donnerstag, den 12.11.2009, 21:46 +0530 schrieb BVK:
-> >   
-> >> Valgrind log is attached. It also reported invalid free for the same place.
-> >>
-> >> BTW, valgrind is run as
-> >>
-> >>     sudo valgrind -v --log-file=/tmp/valgrind.log ./grub-emu
-> >>     
+On Sat, Nov 14, 2009 at 01:48:00PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+> > I'm wondering how come the i386-qemu port works if none of its
+> > initialization code takes into account gate A20.  Does this
+> > mean it's supposed to be already disabled in initial CPU state,
+> > and only enabled by BIOS?
 > >
-> > Here's a grub-emu tested patch to fix this
-> >
+> > Or maybe the code only works by chance and would break unexpectedly
+> > in specific situations?
 > >
 > >   
-> Why are all handlers are removed on normal.mod unload? If user e.g.
-> relies on special terminal he may lose terminal completely. I would say
-> it's better not to touch already loaded modules. I temporarily unmerged
-> it from experimental. We can remerge it once issues are fixed
+> Without disabling A20 even and odd mibibytes will be squashed together.
+> Following code can check A20:
+> *((volatile grub_uint8_t *) 0x200000) = 0;
+> *((volatile grub_uint8_t *) 0x300000) = 1;
+> if (*((volatile grub_uint8_t *) 0x200000))
+>   grub_printf ("Expect bugs\n");
+> else
+>   grub_printf ("You're safe\n");
 
-Did you unmerge Felix' fix, or the original prefix move fix?
+Yeah, in fact we have gate_a20_check_state() to check for this, but only
+in i386-pc.
 
-My goal was to make command and file-system auto-completion not break when
-$prefix is changed.  Handlers are not the important change in my initial
-patch, and if it's problematic it can be discarded IMO.
+I find it surprising that i386-qemu works at all without it.  I guess it
+only works because the high mem area that would overlap with our code in
+0x8200 is never used.
+
+I'll look into this...
 
 -- 
 Robert Millan
