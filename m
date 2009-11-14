@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9GLw-0000Ui-UH
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 05:59:36 -0500
+	id 1N9HYj-0005DH-OA
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 07:16:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9GLu-0000U0-Mp
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 05:59:34 -0500
+	id 1N9HYi-0005Cz-77
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 07:16:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9GLp-0000S5-Mo
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 05:59:33 -0500
-Received: from [199.232.76.173] (port=51476 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9GLp-0000Rn-CK
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 05:59:29 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:44179 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N9GLo-0003S8-Uq
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 05:59:29 -0500
-Received: from rmh by aybabtu.com with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N9GLm-0002PV-Nc
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 11:59:26 +0100
-Date: Sat, 14 Nov 2009 11:59:26 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091114105926.GA9262@aybabtu.com>
+	id 1N9HYc-00059j-1y
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 07:16:50 -0500
+Received: from [199.232.76.173] (port=59294 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9HYb-00059g-U5
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 07:16:45 -0500
+Received: from mail.gmx.net ([213.165.64.20]:57721)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dfnsonfsduifb@gmx.de>) id 1N9HYb-0007h4-Be
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 07:16:45 -0500
+Received: (qmail invoked by alias); 14 Nov 2009 12:16:43 -0000
+Received: from dslb-092-075-088-184.pools.arcor-ip.net (EHLO [192.168.2.2])
+	[92.75.88.184]
+	by mail.gmx.net (mp013) with SMTP; 14 Nov 2009 13:16:43 +0100
+X-Authenticated: #20629184
+X-Provags-ID: V01U2FsdGVkX1/LOCpFxp/LIP/4882O3radtS3JNdQ1nqMHsNGMJO
+	jZmkuVymmIhB5p
+Message-ID: <4AFE9FAA.40801@gmx.de>
+Date: Sat, 14 Nov 2009 13:16:42 +0100
+From: Johannes Bauer <dfnsonfsduifb@gmx.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091110)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gate A20 and i386-qemu port
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4AFD9755.90805@gmx.de> <4AFD9860.8050102@gmx.de>
+	<4AFD9AEC.1040906@duboucher.eu>
+In-Reply-To: <4AFD9AEC.1040906@duboucher.eu>
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.72
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Booting TrueCrypt Windows Hard Drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,18 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2009 10:59:35 -0000
+X-List-Received-Date: Sat, 14 Nov 2009 12:16:52 -0000
 
+Duboucher Thomas schrieb:
 
-I'm wondering how come the i386-qemu port works if none of its
-initialization code takes into account gate A20.  Does this
-mean it's supposed to be already disabled in initial CPU state,
-and only enabled by BIOS?
+> 	I suggest chainloading from bootmgr to Grub2, instead of the opposite.
+> You should give a try and it's not difficult to do.
 
-Or maybe the code only works by chance and would break unexpectedly
-in specific situations?
+Actually, I'd rather not. The reason for this is that the Linux hard
+drive is my productive drive and the Windows is only of secondary use
+and rather dispensable. At any point in time I want to be able to
+completely remove the Windows drive and have no impairment whatsoever to
+my productive environment.
 
--- 
-Robert Millan
+Also, I've just seen far too many fuckups with the crappy Windows boot
+loader - I do not trust it at all. Thinking about booting my productive
+environment through that junk gives me shivers.
+
+I guess I'll keep try fiddling around.
+
+Kind regards,
+Johannes
 
 
