@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9NYo-0003HW-BV
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 13:41:22 -0500
+	id 1N9NeP-0006Gz-4s
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 13:47:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9NYm-0003Gg-Ko
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:41:20 -0500
+	id 1N9NeN-0006GV-H5
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:47:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9NYh-0003E7-1H
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:41:19 -0500
-Received: from [199.232.76.173] (port=48337 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9NYg-0003Dv-O9
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:41:14 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34533 helo=aybabtu.com)
+	id 1N9NeI-0006Fm-7s
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:47:06 -0500
+Received: from [199.232.76.173] (port=59582 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9NeI-0006Fd-3Z
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:47:02 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41819 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N9NYg-0000O8-8W
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:41:14 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1N9NeH-0001dO-JN
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 13:47:01 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N9NYd-0003jc-6R
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 19:41:12 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N9NeE-0003jt-Fh; Sat, 14 Nov 2009 19:46:59 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1N9NYY-0007us-KJ
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 19:41:06 +0100
-Date: Sat, 14 Nov 2009 19:41:06 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1N9NeA-0007vx-U7; Sat, 14 Nov 2009 19:46:54 +0100
+Date: Sat, 14 Nov 2009 19:46:54 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091114184106.GA30339@thorin>
-References: <20091111215002.GA17025@thorin> <1257976838.2864.73.camel@fz.local>
-	<20091112104247.GB27359@thorin> <20091112121234.GA28300@thorin>
-	<1258036529.4591.5.camel@fz.local>
+To: Thomas Miletich <thomas.miletich@gmail.com>
+Message-ID: <20091114184654.GA30470@thorin>
+References: <4AFDEB81.7050507@gmail.com>
+	<422fdd8a0911140615n5e16d736l7462dfcf968e2f23@mail.gmail.com>
+	<4AFED378.3020908@gmail.com> <20091114173849.GA23651@thorin>
+	<422fdd8a0911141003j3839662dm30489e08e87da90e@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1258036529.4591.5.camel@fz.local>
+In-Reply-To: <422fdd8a0911141003j3839662dm30489e08e87da90e@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Unification of grub-mkrescue
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	etherboot-developers@lists.sourceforge.net
+Subject: Re: [Etherboot-developers] gPXE and GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,31 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2009 18:41:20 -0000
+X-List-Received-Date: Sat, 14 Nov 2009 18:47:08 -0000
 
-On Thu, Nov 12, 2009 at 03:35:29PM +0100, Felix Zielcke wrote:
-> Am Donnerstag, den 12.11.2009, 13:12 +0100 schrieb Robert Millan:
-> > On Thu, Nov 12, 2009 at 11:42:47AM +0100, Robert Millan wrote:
-> > > > and support for floppy
-> > > > images.
-> > > 
-> > > I didn't consider this critical, but I'm fine with adding it back if
-> > > someone finds a way to do it cleanly.
-> > 
-> > Sorry, I confused this with something else.  It's actually trivial;  I
-> > will
-> > do this before commit.
-> > 
+On Sat, Nov 14, 2009 at 07:03:51PM +0100, Thomas Miletich wrote:
+> On Sat, Nov 14, 2009 at 6:38 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > If he followed the instructions in http://grub.enbug.org/PXEBOOT it is
+> > to be expected that GRUB only starts in rescue mode, because that's what
+> > the selection of modules in that page provides.
+> >
+> > I don't think there's anything wrong in either gPXE or GRUB; perhaps the
+> > wiki page :-)
 > 
-> Thanks. Even in my opinion this isn't that critical.
-> Todays computers probable rarely have a floppy drive.
-> But if you have one and a spare floppy it's pretty useful.
-> Oh why do I _now_ get this idea only and not before. *sigh*
-> (See #grub why ;))
+> Loading the same GRUB 2 file that fails with gPXE works with a vendor
+> PXE rom. GRUB tries to fetch the file normal.mod over tftp, which gPXE
+> does. It fails to load normal.mod and goes to rescue mode then. It
+> doesn't fall back to rescue mode with a vendor PXE.
+> There are more details in the follow-up mails to
+> http://etherboot.org/pipermail/gpxe/2009-November/000008.html
 
-I made floppy support a separate command (grub-mkfloppy).  Multi-platform
-support was currently impossible, and the code was too different for a
-unified file to be useful.
+Ah, I see.  Well, as I said in previous mail, our support for using PXE
+callbacks is a temporary hack.  Our long-term goal is to replace it
+completely with standalone free drivers.
+
+So in this case, we'd use gPXE all the same but with a more efficient (and
+less error-prone) interface :-)
+
+That said, we're still going to carry with legacy support for a while, so
+if someone wants to debug this and figure out what's wrong, that'd be most
+welcome.
 
 -- 
 Robert Millan
