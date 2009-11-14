@@ -1,38 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9Idy-0000CU-7z
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 08:26:22 -0500
+	id 1N9J1C-0007Od-5j
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2009 08:50:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9Idw-0000C6-7T
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:26:20 -0500
+	id 1N9J19-0007OK-Vl
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:50:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9Idq-0000AC-HG
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:26:18 -0500
-Received: from [199.232.76.173] (port=54682 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9Idq-0000A0-7R
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:26:14 -0500
-Received: from moutng.kundenserver.de ([212.227.126.187]:56584)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1N9Idp-000179-P2
-	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:26:14 -0500
-Received: from [85.180.28.36] (e180028036.adsl.alicedsl.de [85.180.28.36])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0Ly8sz-1M4O2A3C3Z-0159a0; Sat, 14 Nov 2009 14:26:12 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1N9J15-0007Nk-Hl
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:50:19 -0500
+Received: from [199.232.76.173] (port=51892 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9J15-0007Nh-B3
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:50:15 -0500
+Received: from esemetz.metz.supelec.fr ([193.48.224.212]:53006)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <thomas@duboucher.eu>) id 1N9J14-0004Yr-RR
+	for grub-devel@gnu.org; Sat, 14 Nov 2009 08:50:15 -0500
+Received: from mx1.metz.supelec.fr (mx1.metz.supelec.fr [193.48.224.216])
+	by esemetz.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nAEDoC6o031950
+	for <grub-devel@gnu.org>; Sat, 14 Nov 2009 14:50:12 +0100
+Received: from [127.0.0.1] (Java_cJ@duboucher.rez-metz.supelec.fr
+	[193.48.225.222] (may be forged))
+	by mx1.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nAEDo75i013992
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Sat, 14 Nov 2009 14:50:08 +0100
+Message-ID: <4AFEB54B.4010001@duboucher.eu>
+Date: Sat, 14 Nov 2009 14:48:59 +0100
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4AFEA0FF.7090002@gmx.de>
-References: <4AFD9755.90805@gmx.de> <1258135011.2703.63.camel@fz.local>
-	<4AFEA0FF.7090002@gmx.de>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 14 Nov 2009 14:26:10 +0100
-Message-ID: <1258205170.2825.2.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18FO+0mkiAkELMt35kpDm4c7TCP3t1FwM394Tn
-	yq5wVTKR6aDJXSR1E3dmvMYSWQYdTCqBgQvCYVOaPvx05gLCy5
-	zrS1ndBEyMhFpRK59uGFw==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+References: <4AFD9755.90805@gmx.de>
+	<1258135011.2703.63.camel@fz.local>	<4AFEA0FF.7090002@gmx.de>
+	<1258205170.2825.2.camel@fz.local>
+In-Reply-To: <1258205170.2825.2.camel@fz.local>
+X-Enigmail-Version: 0.96.0
+OpenPGP: id=A79F86A8
+Content-Type: text/plain; charset=UTF-8
+X-Virus-Scanned: ClamAV 0.94.1/10023/Fri Nov 13 18:59:18 2009 on
+	mx1.metz.supelec.fr
+X-Virus-Status: Clean
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(esemetz.metz.supelec.fr [193.48.224.212]);
+	Sat, 14 Nov 2009 14:50:12 +0100 (CET)
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(mx1.metz.supelec.fr [193.48.224.216]);
+	Sat, 14 Nov 2009 14:50:12 +0100 (CET)
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by esemetz.metz.supelec.fr
+	id nAEDoC6o031950
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Booting TrueCrypt Windows Hard Drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,52 +62,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2009 13:26:20 -0000
+X-List-Received-Date: Sat, 14 Nov 2009 13:50:20 -0000
 
-Am Samstag, den 14.11.2009, 13:22 +0100 schrieb Johannes Bauer:
-> Felix Zielcke schrieb:
-> 
-> > On launchpad someone made a bugreport where removing the search and
-> > drivemap commands from the generated Win 7 menu entry by os-prober
-> > breaks booting it.
-> > So I removed drivemap command for Vista and 7.
-> > It wouldn't make much sense if the search line would break it.
-> 
-> Well, without the drivemap command, it doesn't boot up at all...
-> 
-> > Did you try without drivemap?
-> 
-> Yup. TrueCrypt immediately complains:
-> 
->  TrueCrypt Boot Loader
-> Loader Damaged! Use Rescue Disk: [blabla]
-> 
-> > You could also try to directly chainload MBR with (hd1)
-> 
-> Well, that's the same as "chainloader (hd0,1)/boot/truecrypt.mbr", isn't
-> it? I tried it and they yielded the same result.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-I meant with set root=(hd1) or set root=(hd0) and with/without drivemap.
-As I said there's a difference if you do set root=(hd1) chainloader
-(hd0)+1 or set root=(hd0) ; chainloader +1
+Felix Zielcke a =C3=A9crit :
+> MBR would be (hd1) or (hd0) not (hd1,1)
+>=20
+> But maybe it's really like Vladimir thinks and Truecrypt loader and
+> windows bootloader are different in this case.
+>=20
 
-> > Note that there's a difference if you use set root=(hd1,1) chainloader
-> > +1 or just chainloader (hd1,1)+1
-> 
-> The "chainloader (hd1,1)+1" which was what I originally tried does not
-> work at all since (hd1,1) is encrypted at that point and thus grub does
-> not know recognize the file format and won't boot - forcing the
-> chainload with "--force" causes the system to lock up at boot.
-> 
+If you have a 'pro' version of Windows Seven, you can give a try with
+Windows BitLocker.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-MBR would be (hd1) or (hd0) not (hd1,1)
-
-But maybe it's really like Vladimir thinks and Truecrypt loader and
-windows bootloader are different in this case.
-
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+iEYEARECAAYFAkr+tUsACgkQBV7eXqefhqj6aACfSbfDldbCXa//qS6olc4gai6P
+mqMAnjqRA+2mEh9icRjsU4dYrFNHgKa1
+=3Dlo04
+-----END PGP SIGNATURE-----
 
 
