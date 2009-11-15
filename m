@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1N9j1J-0008CD-Q5
-	for mharc-grub-devel@gnu.org; Sun, 15 Nov 2009 12:36:13 -0500
+	id 1N9jEd-0003vN-KD
+	for mharc-grub-devel@gnu.org; Sun, 15 Nov 2009 12:49:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1N9j1H-0008Bb-Ku
-	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:36:11 -0500
+	id 1N9jEc-0003vI-0z
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:49:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1N9j1D-0008B1-1H
-	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:36:11 -0500
-Received: from [199.232.76.173] (port=40576 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1N9j1C-0008Ay-Rw
-	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:36:06 -0500
-Received: from mail-iw0-f174.google.com ([209.85.223.174]:58258)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1N9j1C-0005mp-Hz
-	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:36:06 -0500
-Received: by iwn4 with SMTP id 4so3498146iwn.14
-	for <grub-devel@gnu.org>; Sun, 15 Nov 2009 09:36:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=nUa0BQ0szwaNgrTnNkgOkBuZ5A/TdncTBf9YM7iitLg=;
-	b=VyZpkwYkwErbBnmYjxCcSXn3A7XHuHd/tqTo+GT3L2sFDzFIuxT9iusLx3h0qI7uYZ
-	m46FP6omlor99pPAZ6FpzDhihflV6WoTWNgCJt89HY0fJUigr4n+eu3xBhmLI0sUjVfG
-	2m0MYligacImjRtKEuk2bAMX/bxv/g6QfIBX0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=GK0bHmCQuWH0drgEX/60/9mTt/NglnzzSzLMENLfxOdjanRXQHi4tNKHYqAKC4TdsF
-	/87pEqNcENWV8IIFCa6HkXkiICHwy3AmiKWnBsApC6dIdBSEtvDXrp8yUIeLHD1u7Hoo
-	A6T1nKv164NH2+cb+0kjLUtTLbcovSC8xFqGI=
+	id 1N9jEW-0003ps-Hq
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:49:56 -0500
+Received: from [199.232.76.173] (port=44163 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1N9jEW-0003pi-Ee
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:49:52 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:41108 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-sender-thzx2ayt@aybabtu.com>)
+	id 1N9jEW-0007Yv-2g
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 12:49:52 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>) id 1N9jER-0007ft-9B
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 18:49:47 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-sender-thzx2ayt@aybabtu.com>) id 1N9jEQ-0000XA-OP
+	for grub-devel@gnu.org; Sun, 15 Nov 2009 18:49:46 +0100
+Date: Sun, 15 Nov 2009 18:49:46 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20091115174946.GA2048@thorin>
 MIME-Version: 1.0
-Received: by 10.231.121.69 with SMTP id g5mr2432660ibr.44.1258306565742; Sun, 
-	15 Nov 2009 09:36:05 -0800 (PST)
-In-Reply-To: <20091115124642.32154ff7@shiva.selfip.org>
-References: <20091027201111.0d4af6c8@shiva.selfip.org>
-	<ca0f59980910271301m255961b4j88d4440d6a3ee847@mail.gmail.com>
-	<20091028222531.6bb05d8f@shiva.selfip.org>
-	<4AE8BD29.8010005@gmail.com>
-	<20091031103245.516cfe87@shiva.selfip.org>
-	<ca0f59980910302347k9b9cc37nbbade14b5a9148d6@mail.gmail.com>
-	<4AEC0A31.3060501@gmail.com>
-	<20091115124642.32154ff7@shiva.selfip.org>
-Date: Mon, 16 Nov 2009 01:36:05 +0800
-Message-ID: <ca0f59980911150936i58a5c3cejf3febdc0b2a3ce15@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Any tutorial to configure grub menu interface ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,22 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Nov 2009 17:36:11 -0000
+X-List-Received-Date: Sun, 15 Nov 2009 17:49:58 -0000
 
 On Sun, Nov 15, 2009 at 3:16 PM, J. Bakshi <bakshi12@gmail.com> wrote:
 > I just interested to know if the menu system is already there in grub2. My box is debian. Hope in a week I'll get the modification during package up-gradation.
 
-
-Hi,
-
-Binary package is only available for ubuntu karmic, although
-installation from source code is not complicated if you follow the
-steps in https://help.ubuntu.com/community/Burg
+Vladimir is currently reviewing Colin's work, and we expect that it will
+be merged into GRUB soon.
 
 -- 
-Bean
+Robert Millan
 
-My repository: https://launchpad.net/burg
-Document: https://help.ubuntu.com/community/Burg
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
