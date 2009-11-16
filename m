@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NA87X-0005gN-Su
-	for mharc-grub-devel@gnu.org; Mon, 16 Nov 2009 15:24:19 -0500
+	id 1NA8w1-0003cC-Be
+	for mharc-grub-devel@gnu.org; Mon, 16 Nov 2009 16:16:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NA87W-0005fe-7o
-	for grub-devel@gnu.org; Mon, 16 Nov 2009 15:24:18 -0500
+	id 1NA8vz-0003bL-0d
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 16:16:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NA87R-0005dj-OZ
-	for grub-devel@gnu.org; Mon, 16 Nov 2009 15:24:17 -0500
-Received: from [199.232.76.173] (port=60824 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NA87R-0005dg-KG
-	for grub-devel@gnu.org; Mon, 16 Nov 2009 15:24:13 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:36639 helo=aybabtu.com)
+	id 1NA8vt-0003Yv-ER
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 16:16:26 -0500
+Received: from [199.232.76.173] (port=41253 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NA8vt-0003Yf-4y
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 16:16:21 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:43255 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NA87R-0001DT-9d
-	for grub-devel@gnu.org; Mon, 16 Nov 2009 15:24:13 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NA8vs-0000EK-Oo
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 16:16:20 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1NA87N-0003xm-EN; Mon, 16 Nov 2009 21:24:09 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NA8vn-00046J-MQ
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 22:16:15 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1NA87M-0001al-Qu; Mon, 16 Nov 2009 21:24:08 +0100
-Date: Mon, 16 Nov 2009 21:24:08 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NA8vn-0001y1-30
+	for grub-devel@gnu.org; Mon, 16 Nov 2009 22:16:15 +0100
+Date: Mon, 16 Nov 2009 22:16:15 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091116202408.GA6077@thorin>
-References: <20091115231355.GA11962@thorin> <20091115235909.GA12905@thorin>
-	<20091116190956.GB19781@nubol.oskuro.net>
-	<20091116195606.GA31886@thorin>
+Message-ID: <20091116211615.GA7541@thorin>
+References: <4B015812.3040808@gmail.com> <20091116143510.GA25789@thorin>
+	<4B01681A.9070302@gmail.com> <20091116182647.GA30919@thorin>
+	<4B01AA4E.9010504@gmail.com> <20091116195906.GB31886@thorin>
+	<4B01B3F0.2010001@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091116195606.GA31886@thorin>
+In-Reply-To: <4B01B3F0.2010001@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Jordi Mallach <jordi@sindominio.net>
-Subject: Re: gettext in build system
+Subject: Import of libgcrypt 1.4.4 ciphers (was: Re: [PATCH] Cryptography)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,19 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Nov 2009 20:24:18 -0000
+X-List-Received-Date: Mon, 16 Nov 2009 21:16:27 -0000
 
+On Mon, Nov 16, 2009 at 09:20:00PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+> >
+> > Ok.  Then in principle we wouldn't contemplate resyncing this file, right?
+> Unless there will be a cryptographic or legal issue, no. PBKDF2 is a
+> static standard
 
-Btw, I gettextified util/grub.d/10_linux.in in my gettext branch, but adding
-it to POTFILES is a bit problematic.
+Alright.
 
-xgettext recognizes languages either by checking the file suffix or via
-explicit command-line option.  However 10_linux.in doesn't end in .sh and
---language=Shell in the generic xgettext call would break detection of C
-files.
+> and ChangeLog doesn't mention anything that would result in a different
+> import, except of the currently unused public-key cryptography files
+> (and which will require adaptations in import_gcry.py to be handled) and
+> unused files md.c/cipher.c included in import for reference.
+> So I recommend importing 1.4.4
 
-Is there a solution that doesn't involve renaming 10_linux.in nor maintaining
-a separate list of files for Shell language?
+I imported ciphers from 1.4.4 in this branch:
+
+  sftp://bzr.savannah.gnu.org/srv/bzr/grub/people/robertmh/libgcrypt
+
+also, I integrated your import_gcry.py script with autogen.sh.  This way
+auto-generated files don't have to be hosted in our repository.  If in
+the future original libgcrypt files need modification, this can be committed
+directly in lib/libgcrypt (provided that we coordinate with libgcrypt
+maintainers to have those changes merged back, of course).
+
+When you have confirmed that this seems correct to you, I'll write a
+ChangeLog entry and merge in trunk.
 
 -- 
 Robert Millan
