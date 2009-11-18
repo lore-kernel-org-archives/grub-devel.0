@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NAiaO-0001rz-8q
-	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:32 -0500
+	id 1NAmgI-0002pN-GC
+	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2009 10:42:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NAiaL-0001qN-UZ
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:29 -0500
+	id 1NAmgG-0002lD-GN
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 10:42:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NAiaH-0001lo-Op
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:29 -0500
-Received: from [199.232.76.173] (port=56953 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NAiaH-0001lZ-KJ
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:25 -0500
-Received: from flatline.sindominio.net ([82.144.4.26]:35186)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1NAiaF-0002kG-SM
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:25 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 412762628A9
-	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 12:20:22 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 67pUrEe2--DN for <grub-devel@gnu.org>;
-	Wed, 18 Nov 2009 12:20:19 +0100 (CET)
-Received: from nubol.oskuro.net (140.109.221.87.dynamic.jazztel.es
-	[87.221.109.140])
-	by flatline.sindominio.net (Postfix) with ESMTPA id C4D9A2627B8
-	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 12:20:18 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id E2C5E3AE749; Wed, 18 Nov 2009 12:20:16 +0100 (CET)
-Date: Wed, 18 Nov 2009 12:20:16 +0100
-From: Jordi Mallach <jordi@gnu.org>
+	id 1NAmgB-0002Yt-Ks
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 10:42:51 -0500
+Received: from [199.232.76.173] (port=40283 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NAmgB-0002Y5-Bv
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 10:42:47 -0500
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:39139)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bakshi12@gmail.com>) id 1NAmgB-0004Rm-0M
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 10:42:47 -0500
+Received: by yxe29 with SMTP id 29so2410167yxe.14
+	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 07:42:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
+	:content-type:content-transfer-encoding;
+	bh=IxQ7uEhy487yODokTKlNSE6Ad1DNlJf5b2yJXy5Pqcw=;
+	b=yFD3P1k9JhYr9X3jLQdx7UTl0+DyLerKVqoEfeKWbUqmsx+BNkoB1OcYsHqnN+uU7N
+	xMtHNY+pVY8WmGpxT61j1Vy/rleHrAQ7AL6mzcQOpL08t3ZqwIjVP6Wj/pflQq8l3N4B
+	ETLDtKI9De+b8EuLkAQyTL8K00RHMPygtmNWk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=D8/A7fYZRXOZoHHTHr2+F1HJK/HQGMgrLymPkaY5v5BlNMn53TCF/Ah8rwI0jaUlJr
+	Jm5jTgWDLiGLwMKQpTN6xvcNRk5A/NYutqmDrAfnXS+GS3R5bQS2DnnQE1D8T0GFyYyh
+	ezoshX3MUcoRyzTumXt3mgkfyK6hiix3qwe2g=
+Received: by 10.101.173.1 with SMTP id a1mr3220677anp.0.1258558965949;
+	Wed, 18 Nov 2009 07:42:45 -0800 (PST)
+Received: from shiva.selfip.org ([115.187.40.162])
+	by mx.google.com with ESMTPS id 8sm53364ywg.4.2009.11.18.07.42.42
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 18 Nov 2009 07:42:44 -0800 (PST)
+Date: Wed, 18 Nov 2009 21:04:42 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20091118112016.GA4032@nubol.oskuro.net>
-References: <20091117203959.GA17636@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20091117203959.GA17636@thorin>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.30-2-686 i686)
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Handling of translations
+Message-ID: <20091118210442.5ce8b7a6@shiva.selfip.org>
+In-Reply-To: <20091115174946.GA2048@thorin>
+References: <20091115174946.GA2048@thorin>
+X-Mailer: Claws Mail 3.7.3 (GTK+ 2.18.3; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Any tutorial to configure grub menu interface ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,27 +60,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Nov 2009 11:20:30 -0000
+X-List-Received-Date: Wed, 18 Nov 2009 15:42:52 -0000
 
-On Tue, Nov 17, 2009 at 09:39:59PM +0100, Robert Millan wrote:
-> Note to translators: Code needs to be prepared before we're ready to
-> accept new translations.  We'll need your help, but not yet!  :-)
+On Sun, 15 Nov 2009 18:49:46 +0100
+Robert Millan <rmh@aybabtu.com> wrote:
 
-We need to decide what to do about translators though. The GNU way is
-to delegate this to the Translation Project. This helps having translatio=
-ns
-disclaimed, and the GRUB release manager only needs to sync the po tree w=
-ith
-the latest files from the TP prior to a release, or periodically as they
-find convenient.
+> On Sun, Nov 15, 2009 at 3:16 PM, J. Bakshi <bakshi12@gmail.com> wrote:
+> > I just interested to know if the menu system is already there in
+> > grub2. My box is debian. Hope in a week I'll get the modification
+> > during package up-gradation.
+> 
+> Vladimir is currently reviewing Colin's work, and we expect that it
+> will be merged into GRUB soon.
+> 
 
-See http://translationproject.org/html/maintainers.html for some interest=
-ing
-info for upstream authors.
+It is really a great news for grub2 users..
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+Please continue the good work
 
 
