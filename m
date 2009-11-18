@@ -1,42 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NAUsb-0000mH-4w
-	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2009 15:42:25 -0500
+	id 1NAiaO-0001rz-8q
+	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NAUsZ-0000lS-Lf
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 15:42:23 -0500
+	id 1NAiaL-0001qN-UZ
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NAUsU-0000iQ-SX
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 15:42:23 -0500
-Received: from [199.232.76.173] (port=41194 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NAUsU-0000iE-Nb
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 15:42:18 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43887 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NAUsU-0001LS-4j
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 15:42:18 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NAUsR-0008PJ-Rd
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 21:42:17 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NAUsN-0004e2-R6
-	for grub-devel@gnu.org; Tue, 17 Nov 2009 21:42:11 +0100
-Date: Tue, 17 Nov 2009 21:42:11 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1NAiaH-0001lo-Op
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:29 -0500
+Received: from [199.232.76.173] (port=56953 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NAiaH-0001lZ-KJ
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:25 -0500
+Received: from flatline.sindominio.net ([82.144.4.26]:35186)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1NAiaF-0002kG-SM
+	for grub-devel@gnu.org; Wed, 18 Nov 2009 06:20:25 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 412762628A9
+	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 12:20:22 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 67pUrEe2--DN for <grub-devel@gnu.org>;
+	Wed, 18 Nov 2009 12:20:19 +0100 (CET)
+Received: from nubol.oskuro.net (140.109.221.87.dynamic.jazztel.es
+	[87.221.109.140])
+	by flatline.sindominio.net (Postfix) with ESMTPA id C4D9A2627B8
+	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 12:20:18 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id E2C5E3AE749; Wed, 18 Nov 2009 12:20:16 +0100 (CET)
+Date: Wed, 18 Nov 2009 12:20:16 +0100
+From: Jordi Mallach <jordi@gnu.org>
 To: grub-devel@gnu.org
-Message-ID: <20091117204211.GA17846@thorin>
+Message-ID: <20091118112016.GA4032@nubol.oskuro.net>
 References: <20091117203959.GA17636@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 In-Reply-To: <20091117203959.GA17636@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.30-2-686 i686)
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Gettext support merged
+Subject: Handling of translations
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,28 +56,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Nov 2009 20:42:24 -0000
+X-List-Received-Date: Wed, 18 Nov 2009 11:20:30 -0000
 
 On Tue, Nov 17, 2009 at 09:39:59PM +0100, Robert Millan wrote:
-> 
-> Note to developers: Feel free to add gettext support to new GRUB
-> utilities.  It is desireable for everything (or almost everything) under
-> util/.  Existing C and shell gettextizations could be useful as examples:
-> 
->   $ bzr diff -r 1840..1841 util/i386/pc/grub-mkimage.c \
->       util/grub.d/10_kfreebsd.in
+> Note to translators: Code needs to be prepared before we're ready to
+> accept new translations.  We'll need your help, but not yet!  :-)
 
-I forgot to mention: the gettext manual has some useful information for
-determining which strings are translatable or need some adjustment in order
-to be translator-friendly:
+We need to decide what to do about translators though. The GNU way is
+to delegate this to the Translation Project. This helps having translatio=
+ns
+disclaimed, and the GRUB release manager only needs to sync the po tree w=
+ith
+the latest files from the TP prior to a release, or periodically as they
+find convenient.
 
-  http://www.gnu.org/software/gettext/manual/gettext.html#Preparing-Strings
+See http://translationproject.org/html/maintainers.html for some interest=
+ing
+info for upstream authors.
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
