@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NAySa-0003Xr-7L
-	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2009 23:17:32 -0500
+	id 1NB329-0004yT-F4
+	for mharc-grub-devel@gnu.org; Thu, 19 Nov 2009 04:10:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NAySY-0003WC-E8
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 23:17:30 -0500
+	id 1NB327-0004xi-K2
+	for grub-devel@gnu.org; Thu, 19 Nov 2009 04:10:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NAySU-0003U1-UJ
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 23:17:30 -0500
-Received: from [199.232.76.173] (port=52279 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NAySU-0003Ty-RC
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 23:17:26 -0500
-Received: from mail-iw0-f174.google.com ([209.85.223.174]:50478)
+	id 1NB323-0004tW-0a
+	for grub-devel@gnu.org; Thu, 19 Nov 2009 04:10:31 -0500
+Received: from [199.232.76.173] (port=41250 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NB322-0004tN-Si
+	for grub-devel@gnu.org; Thu, 19 Nov 2009 04:10:26 -0500
+Received: from smtp1.hro.nl ([145.24.129.3]:55890)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1NAySU-00005M-J2
-	for grub-devel@gnu.org; Wed, 18 Nov 2009 23:17:26 -0500
-Received: by iwn4 with SMTP id 4so1402088iwn.14
-	for <grub-devel@gnu.org>; Wed, 18 Nov 2009 20:17:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=aoC2sjtrPodO2hPg35P+QrmMJSeNRdtCUUzLCyuNq4k=;
-	b=aVVTtFCT9BxE6074BboeevIrXH+6v2ZyVvSAQCJaQPtyxnm86AS6XMY7jUuVAMVPZ3
-	H0Piho1uQixdOI3OX3Wp1huqb4l1k5fpobvoucl1ju5qtgXzuGJGiS+dbcXybXfzRRfE
-	ka+4vj5DFu0j0cFpwosItAYwb46nQK5XrP7Ss=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=DGSLYLb0iW3ocJIFD4Vvy/nv7i8C1UhXA4MGQSRHS/8mSnZSHdkn+tJ2T+RuR6qUzn
-	vc0ZwDjzP1xcf5Sw/vm1id94i4gdL+sOEopPB72n06i/2Ydg/0YqqD12VTNY70fHx1LQ
-	ga48LvVLRqVMJVAOvs+60TrLpUsdKvTGCuh2Y=
-MIME-Version: 1.0
-Received: by 10.231.9.218 with SMTP id m26mr889422ibm.29.1258604245347; Wed, 
-	18 Nov 2009 20:17:25 -0800 (PST)
-In-Reply-To: <ca0f59980911170749x36e23971ib71724bfd25049ef@mail.gmail.com>
-References: <ca0f59980911170749x36e23971ib71724bfd25049ef@mail.gmail.com>
-Date: Thu, 19 Nov 2009 12:17:25 +0800
-Message-ID: <ca0f59980911182017s34b7b795r46aa27b27ed5a7c2@mail.gmail.com>
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Mailing list for BURG
+	(envelope-from <r.r.arends@hro.nl>) id 1NB322-0006TX-E9
+	for grub-devel@gnu.org; Thu, 19 Nov 2009 04:10:26 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by smtp1.hro.nl (Postfix) with ESMTP id 1A0147C4560
+	for <grub-devel@gnu.org>; Thu, 19 Nov 2009 10:10:26 +0100 (CET)
+X-Virus-Scanned: amavisd-new at hro.nl
+Received: from smtp1.hro.nl ([145.24.129.3])
+	by localhost (smtp1.hro.nl [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id XT3+KwL+1eA9 for <grub-devel@gnu.org>;
+	Thu, 19 Nov 2009 10:10:21 +0100 (CET)
+Received: from hermes01.hro.nl (hermes01.hro.nl [145.24.129.171])
+	by smtp1.hro.nl (Postfix) with ESMTP id 696AE7C456D
+	for <grub-devel@gnu.org>; Thu, 19 Nov 2009 10:10:21 +0100 (CET)
+Received: from IADOM1-MTA by hermes01.hro.nl
+	with Novell_GroupWise; Thu, 19 Nov 2009 10:10:21 +0100
+Message-Id: <4B05198C.7FDC.0010.0@hro.nl>
+X-Mailer: Novell GroupWise Internet Agent 7.0.3 
+Date: Thu, 19 Nov 2009 10:10:17 +0100
+From: "Arends, R.R." <r.r.arends@hro.nl>
+To: "Robert Millan" <rmh@aybabtu.com>,
+	"Thomas Miletich" <thomas.miletich@gmail.com>
+References: <4AFDEB81.7050507@gmail.com>
+	<422fdd8a0911140615n5e16d736l7462dfcf968e2f23@mail.gmail.com>
+	<4AFED378.3020908@gmail.com> <20091114173849.GA23651@thorin>
+	<422fdd8a0911141003j3839662dm30489e08e87da90e@mail.gmail.com>
+In-Reply-To: <422fdd8a0911141003j3839662dm30489e08e87da90e@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	etherboot-developers@lists.sourceforge.net
+Subject: Re: [Etherboot-developers] gPXE and GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,38 +58,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Nov 2009 04:17:30 -0000
+X-List-Received-Date: Thu, 19 Nov 2009 09:10:31 -0000
 
-On Tue, Nov 17, 2009 at 11:49 PM, Bean <bean123ch@gmail.com> wrote:
-> Hi,
->
-> I've created a mailing list for BURG:
->
-> burg@lists.launchpad.net
->
-> Subscription page:
->
-> https://launchpad.net/~burg
->
-> You need to be a team member to subscribe to the list, but I've
-> configured BURG as open team, so anyone with a launchpad account can
-> join in.
->
-> In future, all BURG related subject will be send to that list.
+Hi Thomas,
 
-Hi,
+I had the same issue after following that wiki and loading the grub2pxe =
+from gpxe.=20
 
-Oh, I think google groups is more easy to use and manage, therefore
-the mailing list is moved to
+You can fix it by renaming the grub2pxe file to grub2pxe.0, then the =
+pxestack of gpxe stays intact and it will try to load the needed mod's =
+from your tftp server (next-server).
+I didn't manage to get grub loadings its files over gpxe http yet tho... =
+So if anyone else managed that, i would like to know how :D.=20
 
-Group home page: http://groups.google.com/group/burg-devel
-Group email address: burg-devel@googlegroups.com
+Best regards,
 
--- 
-Bean
+Rene Arends
 
-Project: https://launchpad.net/burg
-Document: https://help.ubuntu.com/community/Burg
-Mailing list: burg-devel@googlegroups.com
+>>> On 14-11-2009 at 19:03, in message
+<422fdd8a0911141003j3839662dm30489e08e87da90e@mail.gmail.com>, Thomas =
+Miletich
+<thomas.miletich@gmail.com> wrote:
+> On Sat, Nov 14, 2009 at 6:38 PM, Robert Millan <rmh@aybabtu.com> wrote:
+>> If he followed the instructions in http://grub.enbug.org/PXEBOOT it is
+>> to be expected that GRUB only starts in rescue mode, because that's =
+what
+>> the selection of modules in that page provides.
+>>
+>> I don't think there's anything wrong in either gPXE or GRUB; perhaps =
+the
+>> wiki page :-)
+>=20
+> Loading the same GRUB 2 file that fails with gPXE works with a vendor
+> PXE rom. GRUB tries to fetch the file normal.mod over tftp, which gPXE
+> does. It fails to load normal.mod and goes to rescue mode then. It
+> doesn't fall back to rescue mode with a vendor PXE.
+> There are more details in the follow-up mails to
+> http://etherboot.org/pipermail/gpxe/2009-November/000008.html=20
+>=20
+> Thomas
+>=20
+>> --
+>> Robert Millan
+>>
+>=20
+> -------------------------------------------------------------------------=
+-----
+> Let Crystal Reports handle the reporting - Free Crystal Reports 2008 =
+30-Day=20
+> trial. Simplify your report design, integration and deployment - and =
+focus on=20
+>=20
+> what you do best, core application coding. Discover what's new with
+> Crystal Reports now.  http://p.sf.net/sfu/bobj-july=20
+> _______________________________________________
+> Etherboot-developers mailing list
+> Etherboot-developers@lists.sourceforge.net=20
+> https://lists.sourceforge.net/lists/listinfo/etherboot-developers
+
 
 
