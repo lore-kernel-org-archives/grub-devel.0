@@ -1,55 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NBbnw-0008WG-Qg
-	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2009 17:18:12 -0500
+	id 1NBcMx-0003EI-5v
+	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NBbnu-0008W0-E7
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:18:10 -0500
+	id 1NBcMu-0003Ai-UV
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NBbnq-0008VY-TN
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:18:10 -0500
-Received: from [199.232.76.173] (port=60724 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NBbnq-0008VV-QG
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:18:06 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:55886)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NBbnq-0002sH-Dn
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:18:06 -0500
-Received: by bwz7 with SMTP id 7so4118049bwz.26
-	for <grub-devel@gnu.org>; Fri, 20 Nov 2009 14:18:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=FpIarGTbzV741Dt0fAk66pd7GXq+nRSKvPz0W60e3ew=;
-	b=ryW0pj/Wg+fWN/Gqt/HkouLJ9cN7ONeXugEVREA2RCC3S7l8uqeID5Wc8X23iK6R5y
-	aqrFhU3lxTp43jrYLlxr1AYcTSqapbqLN2UgZaWWGENiNUY3OjHmV1iUSUo7BghLqnXn
-	Q5iVAofKjfC87NK84WMru/Edf8E7xCbkEh0I0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=Q7sXgacB905W8s7VQPzVKIyN6GMgLsZUFNKL4BIzj+Eo619+7ikKnZmrepsOa8Dihu
-	MweMYGOmCExgCsJ9B2EGF/04ePNHkGJdDwMGv2IUvAsvFLSv3plUpzZ/7t/4SbRwLKf4
-	KGEtc3bDtBRszEGsWbZvraUZHgSfzl4uVG0yU=
-Received: by 10.204.27.21 with SMTP id g21mr1814012bkc.133.1258755484779;
-	Fri, 20 Nov 2009 14:18:04 -0800 (PST)
-Received: from debian.bg45.phnet (gprs01.swisscom-mobile.ch [193.247.250.1])
-	by mx.google.com with ESMTPS id 14sm548301bwz.5.2009.11.20.14.18.03
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 20 Nov 2009 14:18:04 -0800 (PST)
-Message-ID: <4B07158F.2020404@gmail.com>
-Date: Fri, 20 Nov 2009 23:17:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>, 
-	Colin D Bennett <colin@gibibit.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig38E1FA1E5EBEF6EA7A3398F2"
+	id 1NBcMt-00038X-PK
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:20 -0500
+Received: from [199.232.76.173] (port=59776 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NBcMt-00038D-GQ
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:19 -0500
+Received: from gator297.hostgator.com ([74.53.228.114]:53226)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1NBcMt-0008KZ-0q
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:19 -0500
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
+	h=Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
+	b=PHb9Twlg1QiPMxHhm1sJbB4y/efRh2Ap2JOUZ7lQDYDGC/KvX2w5Z1zY3zSJzePme7wLNqLyJ7zGGbxM4OrsvBe/d5tTI3nyLFfJ8tL9f/xkC070naWBpiMlE6GRCfwc;
+Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:39232
+	helo=svelte)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1NBcMq-0000Sh-Rt; Fri, 20 Nov 2009 16:54:17 -0600
+Date: Fri, 20 Nov 2009 14:54:15 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091120145415.1bedabbc@svelte>
+In-Reply-To: <4B07158F.2020404@gmail.com>
+References: <4B07158F.2020404@gmail.com>
+X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/FvDcNKPCD07LR4obv_XLZ7F";
+	protocol="application/pgp-signature"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: gfxmenu available in experimental
+Cc: phcoder@gmail.com
+Subject: Re: gfxmenu available in experimental
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,68 +55,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Nov 2009 22:18:10 -0000
+X-List-Received-Date: Fri, 20 Nov 2009 22:54:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig38E1FA1E5EBEF6EA7A3398F2
+--Sig_/FvDcNKPCD07LR4obv_XLZ7F
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hello, all. After various delays with various cause I'm proud to
-announce the availability of Colin's gfxmenu into experimental branch of
-grub2.
-Experimental branch is a bzr branch available at
-http://bzr.savannah.gnu.org/r/grub/branches/experimental/ and of which I
-was appointed as developper in charge. It's use is to hold the code
-which needs testing or various fixes before being merged in mainstream
-but is generally good. Let's hope it will accelerate developpement avoid
-the code being put on hold too long and (together with bazaar) enhance
-collaboration.
-gfxmenu is a project done by Colin D Bennett during Google Summer of
-Code 2008 edition for adding GUI menu support for GRUB2. More infos are
-available at http://grub.gibibit.com/
-Google Summer of Code is an event sponsored and organised by Google with
-aim to promote Free Software developpement by paying students for
-implementing goals approved by various Free Software projects.
-Known issues with gfxmenu:
-1) It's slow. At least in qemu. More things are repainted than really nee=
-ded
-2) Menus aren't multi-resolutin adapted. We probably need the ability to
-specify coordinates in percents of width/height rather than in pixels
-Example menu is available at
-http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz . It's not yet
-decided whether central repository for themes will be created.
-GRUB developpers kindly request you to test experimental branch and
-report any bugs. Ideas and patches are of course welcome. But please
-retain from comments on what should be our priorities since developers
-spend their free time on what they feel is interesting/funny/useful. If
-you really want something to be done you have only 3 ways to do it:
-1) Do it yourself. Patches are welcome.
-2) Hire someone to do it. Many grub2 developpers including myself accept
-paid jobs in Free Software.
-3) Forbid your kids to do it. New generation of Free Software devs is
-welcome
+On Fri, 20 Nov 2009 23:17:51 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> Hello, all. After various delays with various cause I'm proud to
+> announce the availability of Colin's gfxmenu into experimental branch
+> of grub2.
+
+Thanks for keeping things moving forward even while I have not had time
+to do anything on gfxmenu for quite a while.
+
+> Known issues with gfxmenu:
+> 1) It's slow. At least in qemu. More things are repainted than really
+> needed
+
+Yes, it is slow. Whether or not it was to best decision at the time, I
+decided during the Summer of Code that I would keep the painting logic
+simple as by always repainting the entire screen whenever anything
+changes.  (I wanted to support fancy features like animated
+transitions, backgrounds, and widgets, and I knew that double-buffering
+would be necessary for this.)
+
+It would perhaps be best to keep track of dirty regions and only repaint
+those parts -- however, this gets more complicated when page flipping is
+being used as a double-buffering method.
 
 
+> 2) Menus aren't multi-resolutin adapted. We probably need the
+> ability to specify coordinates in percents of width/height rather
+> than in pixels
 
---------------enig38E1FA1E5EBEF6EA7A3398F2
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Yes, this has been on my to-do list for a while as well.  Obviously
+there are a wide range of screen resolutions and aspect ratios out
+there that we should support well.
+
+
+> If you really want something to be done you have only 3 ways to do it:
+> 1) Do it yourself. Patches are welcome.
+> 2) Hire someone to do it. Many grub2 developpers including myself
+> accept paid jobs in Free Software.
+> 3) Forbid your kids to do it. New generation of Free Software devs is
+> welcome
+
+LOL @ #3!
+
+Regards,
+Colin
+
+--Sig_/FvDcNKPCD07LR4obv_XLZ7F
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+Version: GnuPG v1.4.9 (GNU/Linux)
 
-iF4EAREKAAYFAksHFZcACgkQNak7dOguQgmNOgEAmLMfMt3zDlGtq3GyEQ3Vefh5
-RAGo0OqBHCM8GcdMYl8A/Ra9h3uiRgPA3bF0OqB90lmSJ3/lG4/z5K9+48vksp8X
-=y/fx
+iEYEARECAAYFAksHHhcACgkQokx8fzcGbYcn3QCgldb/HuTDRNNBgHxMdhEmJjRH
+k10AnRnuQFsZTrCK9IFs3a0Tw5KPlXTT
+=0vYr
 -----END PGP SIGNATURE-----
 
---------------enig38E1FA1E5EBEF6EA7A3398F2--
+--Sig_/FvDcNKPCD07LR4obv_XLZ7F--
 
 
