@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NBcMx-0003EI-5v
-	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:23 -0500
+	id 1NBfBS-0007RC-80
+	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2009 20:54:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NBcMu-0003Ai-UV
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:20 -0500
+	id 1NBfBQ-0007QP-2j
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 20:54:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NBcMt-00038X-PK
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:20 -0500
-Received: from [199.232.76.173] (port=59776 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NBcMt-00038D-GQ
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:19 -0500
-Received: from gator297.hostgator.com ([74.53.228.114]:53226)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1NBcMt-0008KZ-0q
-	for grub-devel@gnu.org; Fri, 20 Nov 2009 17:54:19 -0500
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
-	h=Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
-	b=PHb9Twlg1QiPMxHhm1sJbB4y/efRh2Ap2JOUZ7lQDYDGC/KvX2w5Z1zY3zSJzePme7wLNqLyJ7zGGbxM4OrsvBe/d5tTI3nyLFfJ8tL9f/xkC070naWBpiMlE6GRCfwc;
-Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:39232
-	helo=svelte)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1NBcMq-0000Sh-Rt; Fri, 20 Nov 2009 16:54:17 -0600
-Date: Fri, 20 Nov 2009 14:54:15 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1NBfBL-0007OC-D9
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 20:54:39 -0500
+Received: from [199.232.76.173] (port=37543 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NBfBL-0007O6-2r
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 20:54:35 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:43356
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NBfBK-0007KC-7a
+	for grub-devel@gnu.org; Fri, 20 Nov 2009 20:54:34 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id A3EA0288FBA3F
+	for <grub-devel@gnu.org>; Sat, 21 Nov 2009 02:54:31 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 304CCE774; Sat, 21 Nov 2009 01:54:36 +0000 (GMT)
+Date: Sat, 21 Nov 2009 01:54:36 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091120145415.1bedabbc@svelte>
-In-Reply-To: <4B07158F.2020404@gmail.com>
-References: <4B07158F.2020404@gmail.com>
-X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/FvDcNKPCD07LR4obv_XLZ7F";
-	protocol="application/pgp-signature"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: phcoder@gmail.com
-Subject: Re: gfxmenu available in experimental
+Message-ID: <20091121015436.GA16794@pina.cat>
+References: <20091119222257.GA1189@pina.cat>
+ <20091120133620.GA5413@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="bg08WKrSYDhXBjb5"
+Content-Disposition: inline
+In-Reply-To: <20091120133620.GA5413@thorin>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-mkrescue and hard links
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,71 +45,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Nov 2009 22:54:21 -0000
-
---Sig_/FvDcNKPCD07LR4obv_XLZ7F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, 20 Nov 2009 23:17:51 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
-
-> Hello, all. After various delays with various cause I'm proud to
-> announce the availability of Colin's gfxmenu into experimental branch
-> of grub2.
-
-Thanks for keeping things moving forward even while I have not had time
-to do anything on gfxmenu for quite a while.
-
-> Known issues with gfxmenu:
-> 1) It's slow. At least in qemu. More things are repainted than really
-> needed
-
-Yes, it is slow. Whether or not it was to best decision at the time, I
-decided during the Summer of Code that I would keep the painting logic
-simple as by always repainting the entire screen whenever anything
-changes.  (I wanted to support fancy features like animated
-transitions, backgrounds, and widgets, and I knew that double-buffering
-would be necessary for this.)
-
-It would perhaps be best to keep track of dirty regions and only repaint
-those parts -- however, this gets more complicated when page flipping is
-being used as a double-buffering method.
+X-List-Received-Date: Sat, 21 Nov 2009 01:54:40 -0000
 
 
-> 2) Menus aren't multi-resolutin adapted. We probably need the
-> ability to specify coordinates in percents of width/height rather
-> than in pixels
-
-Yes, this has been on my to-do list for a while as well.  Obviously
-there are a wide range of screen resolutions and aspect ratios out
-there that we should support well.
+--bg08WKrSYDhXBjb5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 
-> If you really want something to be done you have only 3 ways to do it:
-> 1) Do it yourself. Patches are welcome.
-> 2) Hire someone to do it. Many grub2 developpers including myself
-> accept paid jobs in Free Software.
-> 3) Forbid your kids to do it. New generation of Free Software devs is
-> welcome
+Hi,
 
-LOL @ #3!
+On Nov/20/2009, Robert Millan wrote:
+> On Thu, Nov 19, 2009 at 10:22:57PM +0000, Carles Pina i Estany wrote:
+> > 
+> > Hello,
+> > 
+> > grub-mkrescue is trying to execute cp -dpRl (l for link). If the origin
+> > and destination directories are in different file systems this fails.
+> 
+> One of the purposes of grub-mkrescue is to generate images that are
+> bootable using GRUB.  These images might be complete CDs or DVDs,
+> making a complete copy very undesireable.
 
-Regards,
-Colin
+I see...
 
---Sig_/FvDcNKPCD07LR4obv_XLZ7F
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+> I think I'd rather remove the copiing stage altogether and operate on
+> the original directory (this is not so strange, e.g. -boot-info-table
+> in mkisofs also modifies original data and is widely used).
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
+I'm not convinced about it, but I'm not familiar in these utilities
+either.
 
-iEYEARECAAYFAksHHhcACgkQokx8fzcGbYcn3QCgldb/HuTDRNNBgHxMdhEmJjRH
-k10AnRnuQFsZTrCK9IFs3a0Tw5KPlXTT
-=0vYr
------END PGP SIGNATURE-----
+Find attached a second patch that lets the user to specify where the
+utilities are.
 
---Sig_/FvDcNKPCD07LR4obv_XLZ7F--
+With this _and_ some manual things with the modules I've generated and
+ISO image that boots using qemu.
+
+Which approach do you have in mind for the modules? Which modules should
+be copied and where? 
+
+(I see some modules inside the core img, I guess that this is what
+should be in the core image and then the modules that the user specifies
+in the option --modules should be copied into boot/grub/ (or in 386-pc?)
+or something by default?)
+
+Yes, I know that could be better done (avoid copying, more options,
+etc.) but I'm doing this to do some comfortable tests with qemu and
+gettext :-)
+
+If you tell what you wanted to do I can try to do tomorrow and carry on
+with other things.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
+
+--bg08WKrSYDhXBjb5
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="ChangeLog-grub-mkrescue.in.patch"
+
+2009-11-21  Carles Pina i Estany <carles@pina.cat>
+
+	* util/grub-mkrescue.in: copies the files instead of hard linking
+	(removes option -l from cp)
+	* adds the option --grub-utilities-directory to specify the
+	directory of the grub utilities used by grub-mkrescue
+	* adds the optoin --pc_dir to overwrite the detected by
+	default
+	* source from /boot/grub/grub.cfg to the specific by architecture
+
+
+--bg08WKrSYDhXBjb5
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="grub-mkrescue.in.patch"
+
+=== modified file 'util/grub-mkrescue.in'
+--- util/grub-mkrescue.in	2009-11-14 18:38:11 +0000
++++ util/grub-mkrescue.in	2009-11-21 01:37:30 +0000
+@@ -30,19 +30,22 @@
+ 
+ coreboot_dir=${libdir}/$(echo ${PACKAGE_TARNAME} | sed ${transform})/${target_cpu}-coreboot
+ pc_dir=${libdir}/$(echo ${PACKAGE_TARNAME} | sed ${transform})/${target_cpu}-pc
+-grub_mkisofs="grub-mkisofs"
++grub_utilities_directory=""	# by default, from $PATH
+ 
+ # Usage: usage
+ # Print the usage.
+ usage () {
+     cat <<EOF
+-Usage: $0 [OPTION] SOURCE...
++Usage: $0 [OPTION] SOURCE... 
+ Make GRUB rescue image.
+ 
+   -h, --help              print this message and exit
+   -v, --version           print the version information and exit
+   --modules=MODULES       pre-load specified modules MODULES
+   --output=FILE           save output in FILE
++  --pc_dir=DIR            use images from directory DIR instead of ${pc_dir}
++  --grub-utilities-directory=DIR  use the grub utilities from DIR instead 
++                          of PATH (e.g. grub-mkisofs, grub-mkimage, ...)
+ 
+ $0 generates a bootable rescue image with specified source files or directories.
+ 
+@@ -63,6 +66,10 @@
+ 	modules=`echo "$option" | sed 's/--modules=//'` ;;
+     --output=*)
+ 	output_image=`echo "$option" | sed 's/--output=//'` ;;
++    --grub-utilities-directory=*)
++        grub_utilities_directory=`echo "${option}/" | sed 's/--grub-utilities-directory=//'` ;;
++    --pc_dir=*)
++        pc_dir=`echo "$option" | sed 's/--pc_dir=//'` ;;
+     -*)
+ 	echo "Unrecognized option \`$option'" 1>&2
+ 	usage
+@@ -92,6 +99,7 @@
+ 
+ # build coreboot core.img
+ if test -e ${coreboot_dir} ; then
++    echo "Generates coreboot"
+     memdisk_img=`mktemp`
+     memdisk_dir=`mktemp -d`
+     mkdir -p ${memdisk_dir}/boot/grub
+@@ -111,26 +119,28 @@
+ 
+     tar -C ${memdisk_dir} -cf ${memdisk_img} boot
+     rm -rf ${memdisk_dir}
+-    grub-mkelfimage -d ${coreboot_dir}/ -m ${memdisk_img} -o ${iso9660_dir}/boot/multiboot.img \
++    ${grub_utilities_directory}grub-mkelfimage -d ${coreboot_dir}/ -m ${memdisk_img} -o ${iso9660_dir}/boot/multiboot.img \
+         memdisk tar search iso9660 configfile sh \
+         ata at_keyboard
+     rm -f ${memdisk_img}
+-    grub_mkisofs="${grub_mkisofs} --modification-date=$(echo ${iso_uuid} | sed -e s/-//g)"
++    grub_mkisofs_arguments="--modification-date=$(echo ${iso_uuid} | sed -e s/-//g)"
+ fi
+ 
+ if [ "${source}" != "" ] ; then
+     for d in ${source}; do
+       echo "Processing $d"
+-      cp -dpRl "${d}" ${iso9660_dir}/
++      cp -dpR "${d}" ${iso9660_dir}/
+     done
+ fi
+ 
+ # build eltorito core.img
+ if test -e ${pc_dir} ; then
++    echo "Generates eltorito"
+     core_img=`mktemp`
+-    grub-mkimage -d ${pc_dir}/ -o ${core_img} --prefix=/boot/grub/i386-pc \
++    ${grub_utilities_directory}grub-mkimage -d ${pc_dir}/ -o ${core_img} --prefix=/boot/grub/i386-pc \
+         memdisk tar search iso9660 configfile sh \
+         biosdisk
++    mkdir -p ${iso9660_dir}/boot/grub/i386-pc/
+     cat ${pc_dir}/cdboot.img ${core_img} > ${iso9660_dir}/boot/grub/i386-pc/eltorito.img
+     rm -f ${core_img}
+ 
+@@ -138,14 +148,14 @@
+     (for i in ${modules} ; do
+         echo "insmod $i"
+     done ; \
+-    echo "source /boot/grub/grub.cfg") \
+-    > ${iso9660_dir}/boot/grub/i386-pc/grub.cfg
++    echo "source /boot/grub/i386-pc/grub.cfg") \
++    > ${iso9660_dir}/boot/grub/grub.cfg
+ 
+-    grub_mkisofs="${grub_mkisofs} -b boot/grub/i386-pc/eltorito.img -boot-info-table"
++    grub_mkisofs_arguments="-b boot/grub/i386-pc/eltorito.img -boot-info-table"
+ fi
+ 
+ # build iso image
+-${grub_mkisofs} -o ${output_image} -r -J ${iso9660_dir}
++${grub_utilities_directory}grub-mkisofs ${grub_mkisofs_arguments} -o ${output_image} -r -J ${iso9660_dir}
+ rm -rf ${iso9660_dir}
+ 
+ exit 0
+
+
+--bg08WKrSYDhXBjb5--
 
 
