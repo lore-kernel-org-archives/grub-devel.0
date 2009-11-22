@@ -1,45 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NBzZD-0005ZU-AR
-	for mharc-grub-devel@gnu.org; Sat, 21 Nov 2009 18:40:35 -0500
+	id 1NCBSU-0006hj-3x
+	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2009 07:22:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NBzZB-0005Yn-5i
-	for grub-devel@gnu.org; Sat, 21 Nov 2009 18:40:33 -0500
+	id 1NCBSM-0006cZ-9l
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 07:22:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NBzZ6-0005YC-MS
-	for grub-devel@gnu.org; Sat, 21 Nov 2009 18:40:32 -0500
-Received: from [199.232.76.173] (port=52622 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NBzZ6-0005Y9-Js
-	for grub-devel@gnu.org; Sat, 21 Nov 2009 18:40:28 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41726 helo=aybabtu.com)
+	id 1NCBSE-0006Yu-I3
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 07:22:15 -0500
+Received: from [199.232.76.173] (port=52598 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCBSB-0006YO-Uz
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 07:22:08 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:44696)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NBzZ5-000612-Va
-	for grub-devel@gnu.org; Sat, 21 Nov 2009 18:40:28 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NBzZ4-0002ap-3X
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 00:40:26 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NBzZ3-0007rT-7O
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 00:40:25 +0100
-Date: Sun, 22 Nov 2009 00:40:25 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091121234025.GA30211@thorin>
-References: <20091121212712.GA25254@pina.cat> <20091121220054.GA29354@thorin>
-	<20091121221410.GA26442@pina.cat>
-	<20091121230904.GA29740@thorin> <4B08754B.5000108@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B08754B.5000108@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: merging of gettext branch
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NCBSB-0003Ll-HB
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 07:22:07 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NCBS9-0006ML-Sn
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 13:22:05 +0100
+From: Translation Project Robot <robot@translationproject.org>
+To: grub-devel@gnu.org
+Message-Id: <E1NCBS9-0006ML-Sn@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Sun, 22 Nov 2009 13:22:05 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New Indonesian PO file for 'grub' (version 1.97+20091119)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,22 +36,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Nov 2009 23:40:33 -0000
+X-List-Received-Date: Sun, 22 Nov 2009 12:22:19 -0000
 
-On Sun, Nov 22, 2009 at 12:18:35AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> If it doesn't hurt to support them, then we should.
-> BTW it's
->   file = grub_gzfile_open (argv[0], 1);
-> actually. But what with seeking in .gz ? Is it efficient?
+Hello, gentle maintainer.
 
-Let's enable it in the code, but not make the user scripts use it
-untill someone has time to verify efficiency.
+This is a message from the Translation Project robot.
 
--- 
-Robert Millan
+A revised PO file for textual domain 'grub' has been submitted
+by the Indonesian team of translators.  The file is available at:
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+    http://translationproject.org/latest/grub/id.po
+
+(This file, 'grub-1.97+20091119.id.po', has just now been sent to you in
+a separate email.)
+
+All other PO files for your package are available in:
+
+    http://translationproject.org/latest/grub/
+
+Please consider including all of these in your next release, whether
+official or a pretest.
+
+Whenever you have a new distribution with a new version number ready,
+containing a newer POT file, please send the URL of that distribution
+tarball to the address below.  The tarball may be just a pretest or a
+snapshot, it does not even have to compile.  It is just used by the
+translators when they need some extra translation context.
+
+The following HTML page has been updated:
+
+    http://translationproject.org/domain/grub.html
+
+If any question arises, please contact the translation coordinator.
+
+Thank you for all your work,
+
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
+
 
 
