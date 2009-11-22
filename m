@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCLn0-0004Ky-3t
-	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2009 18:24:18 -0500
+	id 1NCMC7-0001WH-K7
+	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2009 18:50:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCLmx-0004KS-P3
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:24:15 -0500
+	id 1NCMC6-0001W4-HK
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:50:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCLms-0004IW-TD
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:24:14 -0500
-Received: from [199.232.76.173] (port=37308 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCLms-0004IR-Pa
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:24:10 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:56637
+	id 1NCMC2-0001Pf-5r
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:50:14 -0500
+Received: from [199.232.76.173] (port=41021 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCMC2-0001PK-0A
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:50:10 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:41810
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NCLms-0008VI-6Y
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:24:10 -0500
+	(envelope-from <carles@pina.cat>) id 1NCMC1-0003Kc-9d
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 18:50:09 -0500
 Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
 	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 2C0BC288FBA2F
-	for <grub-devel@gnu.org>; Mon, 23 Nov 2009 00:24:09 +0100 (CET)
+	by mail.pina.cat (Postfix) with ESMTP id 5C06B288FBA2F
+	for <grub-devel@gnu.org>; Mon, 23 Nov 2009 00:50:08 +0100 (CET)
 Received: by pinux (Postfix, from userid 1000)
-	id A3AEE8045; Sun, 22 Nov 2009 23:24:14 +0000 (GMT)
-Date: Sun, 22 Nov 2009 23:24:14 +0000
+	id 6FC172A01; Sun, 22 Nov 2009 23:50:13 +0000 (GMT)
+Date: Sun, 22 Nov 2009 23:50:13 +0000
 From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091122232414.GA19685@pina.cat>
-References: <20091122171919.GD11942@pina.cat> <20091122213240.GA13203@thorin>
-	<20091122224203.GC5440@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091122235013.GA12142@pina.cat>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="h31gzZEtNLTqOjlF"
 Content-Disposition: inline
-In-Reply-To: <20091122224203.GC5440@pina.cat>
 User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: errno handling
+Subject: gettextize normal/menu_text.c (print_timeout)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,72 +42,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Nov 2009 23:24:16 -0000
+X-List-Received-Date: Sun, 22 Nov 2009 23:50:14 -0000
 
 
-Hi,
+--h31gzZEtNLTqOjlF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Nov/22/2009, Carles Pina i Estany wrote:
-> 
-> Hello,
-> 
-> On Nov/22/2009, Robert Millan wrote:
-> > On Sun, Nov 22, 2009 at 05:19:19PM +0000, Carles Pina i Estany wrote:
-> > > 
-> > > Hello,
-> > > 
-> > > Last night I spent some time with a confussion that maybe it can be
-> > > avoided (or maybe not).
-> > > 
-> > > Let's say that a module calls grub_file_open and it fails (file doesn't
-> > > exist or whatever). grub_errno is setted up.
-> > > 
-> > > This module is not resetting grub_errno and makes another call to
-> > > grub_file_open with a valid file. But grub_file_open does:
-> > 
-> > In theory, each layer should check errno after a call that may be
-> > setting it.  It's up to the layer whether errno has to be ignored
-> > (and reset), handled or passed to the upper layer.
-> 
-> In my opinion grub_file_open should reset grub_errno because
-> grub_file_open behaviour is different up to the grub_errno when it
-> enters in the function (if grub_errno != GRUB_ERRNO then grub_file_open
-> will not open any file). And this for more functions.
 
-discussed in irc with phcoder: no changes here because would be a caller
-bug. Some day I will take a look on a possible callers that are not
-resetting grub_errno after functions that are setting up (so can lead to
-problems later)
+Hello,
 
-The discussion:
+Attached a proposal of gettextize for normal/menu_text.c
 
- <phcoder> cpina: there is nothing wrong with red herring on bugs for
- the sake of kernel size
+------
+2009-11-22  Carles Pina i Estany <carles@pina.cat>
 
- <cpina> phcoder: so you would not touch grub_file_open to keep the size
- as small as possible in the kernel and move this code to the users of
- grub_file_open?
+        * normal/menu_text.c (get_spaces): New function.
+        (print_timeout): Gettexttize and uses get_spaces.
+------
 
- <cpina> to keep the kernel size as you can understand :-)
-
- <phcoder> cpina: it's not what I said. Caller has to handle error
- return. If it doesn't it's a bug. If caller bugs core is allowed to do
- anything it wants
-
- <cpina> phcoder: i understand, but when i design api's i try to make it
- hard for the users to miss-use the api. And in this case it's easy to
- miss-use the api.
-
- <phcoder> cpina: with grub we have other requirements. If it really
- bothers you so much you can add assertions which would be enabled with
- ./configure --debug-mode
-
-...
+If accepted I can combine with the previous patch gettextizing some
+files in normal/*
 
 Cheers,
 
 -- 
 Carles Pina i Estany
 	http://pinux.info
+
+--h31gzZEtNLTqOjlF
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="gettext_print_timeout.patch"
+
+=== modified file 'normal/menu_text.c'
+--- normal/menu_text.c	2009-11-22 22:24:54 +0000
++++ normal/menu_text.c	2009-11-22 23:40:20 +0000
+@@ -262,12 +262,34 @@
+   return entry;
+ }
+ 
++static char*
++get_spaces (int number_spaces)
++{
++  char* spaces = grub_malloc(number_spaces + 1);
++  int i;
++
++  spaces[0] = '\0';
++  
++  for (i=0;i<number_spaces;i++)
++    {
++      grub_strcat(spaces, " ");
++    }
++  return spaces;
++}
++  
+ static void
+ print_timeout (int timeout, int offset, int second_stage)
+ {
+-  /* NOTE: Do not remove the trailing space characters.
+-     They are required to clear the line.  */
+-  char *msg = "   The highlighted entry will be booted automatically in %ds.    ";
++  const char *msg_localized = _("   The highlighted entry will be booted automatically in %ds.");
++  const int msg_localized_len = grub_strlen (msg_localized);
++  const int number_spaces = GRUB_TERM_WIDTH - msg_localized_len;
++  
++  char *msg = grub_malloc (msg_localized_len + number_spaces + 1);
++  char *spaces = get_spaces (number_spaces);
++
++  grub_sprintf (msg,"%s%s", msg_localized, spaces);
++  grub_free (spaces);
++
+   char *msg_end = grub_strchr (msg, '%');
+ 
+   grub_gotoxy (second_stage ? (msg_end - msg) : 0, GRUB_TERM_HEIGHT - 3);
+
+
+--h31gzZEtNLTqOjlF--
 
 
