@@ -1,31 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCCOM-0002L2-Bd
-	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2009 08:22:14 -0500
+	id 1NCFuE-0004xr-8T
+	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2009 12:07:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCCOK-0002JS-3i
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 08:22:12 -0500
+	id 1NCFuA-0004us-Jq
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 12:07:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCCOE-0002F6-LB
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 08:22:11 -0500
-Received: from [199.232.76.173] (port=57876 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCCOE-0002Ez-FZ
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 08:22:06 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:35432)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NCCOD-0004Cw-Rj
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 08:22:06 -0500
-Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NCCOC-0006p7-Am
-	for grub-devel@gnu.org; Sun, 22 Nov 2009 14:22:04 +0100
-From: Translation Project Robot <robot@translationproject.org>
-To: grub-devel@gnu.org
+	id 1NCFu5-0004rQ-IG
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 12:07:17 -0500
+Received: from [199.232.76.173] (port=59123 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCFu5-0004rE-DB
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 12:07:13 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:47475
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NCFu3-00064R-Ce
+	for grub-devel@gnu.org; Sun, 22 Nov 2009 12:07:12 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id E3321288FBA1E
+	for <grub-devel@gnu.org>; Sun, 22 Nov 2009 18:07:09 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 53A1AE169B; Sun, 22 Nov 2009 17:07:15 +0000 (GMT)
+Date: Sun, 22 Nov 2009 17:07:15 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091122170715.GC11942@pina.cat>
+References: <20091121212712.GA25254@pina.cat> <20091121220054.GA29354@thorin>
+	<20091121221410.GA26442@pina.cat> <20091121230904.GA29740@thorin>
+	<20091122124632.GA30899@pina.cat>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="=-=-="
-Message-Id: <E1NCCOC-0006p7-Am@neoduik.vrijschrift.org>
-Sender: Translation Project <tp@vrijschrift.org>
-Date: Sun, 22 Nov 2009 14:22:04 +0100
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Contents of PO file 'grub-1.97+20091122.id.po'
+Content-Type: multipart/mixed; boundary="cWoXeonUoKmBZSoM"
+Content-Disposition: inline
+In-Reply-To: <20091122124632.GA30899@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: merging of gettext branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,153 +47,584 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Nov 2009 13:22:12 -0000
+X-List-Received-Date: Sun, 22 Nov 2009 17:07:19 -0000
 
---=-=-=
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename=grub-1.97+20091122.id.po.gz
-Content-Transfer-Encoding: base64
 
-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
---=-=-=
+--cWoXeonUoKmBZSoM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-                                The Translation Project robot, in the
-                                name of your translation coordinator.
-                                <coordinator@translationproject.org>
 
---=-=-=--
+Hi,
+
+On Nov/22/2009, Carles Pina i Estany wrote:
+> 
+> Hello,
+> 
+> Briefly: applied the suggested changes, and new patch attached. Don't
+> hesitate to say anything back (I know that you don't :-) ). Later I will
+> spend some time with it again.
+
+I send attached gettext09.patch. It's the same than before but not using
+a temporary variable that I used for some debugging.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
+
+--cWoXeonUoKmBZSoM
+Content-Type: text/x-diff; charset=iso-8859-1
+Content-Disposition: attachment; filename="gettext09.patch"
+Content-Transfer-Encoding: quoted-printable
+
+=3D=3D=3D added file 'ChangeLog.gettext'
+--- ChangeLog.gettext	1970-01-01 00:00:00 +0000
++++ ChangeLog.gettext	2009-11-22 12:40:27 +0000
+@@ -0,0 +1,18 @@
++YYYY-MM-DD  Carles Pina i Estany <carles@pina.cat>
++
++	* conf/common.rmk: Add grub-gettext_lib target and updates
++	  lib_DATA and CLEANFILES. Adds gettext.mod SOURCES, CFLAGS,
++	  LDFLAGS.
++	* gettext/gettext.c: New file. (Reads mo files).
++	* include/grub/file.h (grub_file_pread): New prototype.
++	* include/grub/i18n.h (_): New prototype.
++	* include/grub/misc.h (grub_gettext_dummy, grub_gettext): New=20
++	  prototypes.
++	* kern/misc.c (grub_gettext_dummy): New function.
++	* menu/menu_text.c: Include <grub/i18n.h>.
++	* menu/menu_text.c (print_timeout): Gettexttize string.
++	* menu/menu_text.c (print_message): Gettexttize string.
++	* po/POTFILES: Add `normal/menu_text.c'.
++	* po/ca.po: Add new translations.
++	* util/grub.d/00_header.in: Define locale_dir and lang. insmod=20
++	  gettext module and defines locale_dir and lang in grub.cfg.
+
+=3D=3D=3D modified file 'conf/common.rmk'
+--- conf/common.rmk	2009-11-18 23:05:59 +0000
++++ conf/common.rmk	2009-11-22 12:02:01 +0000
+@@ -163,6 +163,12 @@
+ lib_SCRIPTS +=3D update-grub_lib
+ CLEANFILES +=3D update-grub_lib
+=20
++grub-gettext_lib: util/grub-gettext_lib.in config.status
++	./config.status --file=3D$@:$<
++	chmod +x $@
++lib_DATA +=3D grub-gettext_lib
++CLEANFILES +=3D grub-gettext_lib
++
+ %: util/grub.d/%.in config.status
+ 	./config.status --file=3D$@:$<
+ 	chmod +x $@
+@@ -610,6 +616,12 @@
+ bufio_mod_CFLAGS =3D $(COMMON_CFLAGS)
+ bufio_mod_LDFLAGS =3D $(COMMON_LDFLAGS)
+=20
++# For gettext.mod.
++pkglib_MODULES +=3D gettext.mod
++gettext_mod_SOURCES =3D gettext/gettext.c
++gettext_mod_CFLAGS =3D $(COMMON_CFLAGS)
++gettext_mod_LDFLAGS =3D $(COMMON_LDFLAGS)
++
+ # Misc.
+ pkglib_MODULES +=3D xnu_uuid.mod
+=20
+
+=3D=3D=3D added directory 'gettext'
+=3D=3D=3D added file 'gettext/gettext.c'
+--- gettext/gettext.c	1970-01-01 00:00:00 +0000
++++ gettext/gettext.c	2009-11-22 16:56:18 +0000
+@@ -0,0 +1,293 @@
++/* gettext.c - gettext module */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/dl.h>
++#include <grub/normal.h>
++#include <grub/file.h>
++#include <grub/kernel.h>
++#include <grub/gzio.h>
++
++/*=20
++   .mo file information from:=20
++   http://www.gnu.org/software/autoconf/manual/gettext/MO-Files.html .
++*/
++
++
++static grub_file_t fd_mo;
++
++static int grub_gettext_offsetoriginal;
++static int grub_gettext_max;
++
++static const char *(*grub_gettext_original) (const char *s);
++
++#define GETTEXT_MAGIC_NUMBER 		0
++#define GETTEXT_FILE_FORMAT		4
++#define GETTEXT_NUMBER_OF_STRINGS 	8
++#define GETTEXT_OFFSET_ORIGINAL 	12
++#define GETTEXT_OFFSET_TRANSLATION 	16
++
++#define MO_MAGIC_NUMBER 		0x950412de
++
++static grub_ssize_t
++grub_gettext_pread (grub_file_t file, void *buf, grub_size_t len,
++		    grub_off_t offset)
++{
++  if (grub_file_seek (file, offset) =3D=3D (grub_off_t) - 1)
++    {
++      return -1;
++    }
++  return grub_file_read (file, buf, len);
++}
++
++static grub_uint32_t
++grub_gettext_get_info (int offset)
++{
++  grub_uint32_t value;
++
++  grub_gettext_pread (fd_mo, (char *) &value, 4, offset);
++
++  value =3D grub_cpu_to_le32 (value);
++  return value;
++}
++
++static void
++grub_gettext_getstring_from_offset (grub_uint32_t offset,
++				    grub_uint32_t length, char *translation)
++{
++  grub_gettext_pread (fd_mo, translation, length, offset);
++  translation[length] =3D '\0';
++}
++
++static char *
++grub_gettext_gettranslation_from_position (int position)
++{
++  int offsettranslation;
++  int internal_position;
++  grub_uint32_t length, offset;
++  char *translation;
++
++  offsettranslation =3D grub_gettext_get_info (GETTEXT_OFFSET_TRANSLATIO=
+N);
++
++  internal_position =3D offsettranslation + position * 8;
++
++  grub_gettext_pread (fd_mo, (char *) &length, 4, internal_position);
++  length =3D grub_cpu_to_le32 (length);
++
++  grub_gettext_pread (fd_mo, (char *) &offset, 4, internal_position + 4)=
+;
++  offset =3D grub_cpu_to_le32 (offset);
++
++  translation =3D grub_malloc (length + 1);
++  grub_gettext_getstring_from_offset (offset, length, translation);
++
++  return translation;
++}
++
++static char *
++grub_gettext_getstring_from_position (int position)
++{
++  int internal_position;
++  int length, offset;
++  char *original;
++
++  /* Get position for string i.  */
++  internal_position =3D grub_gettext_offsetoriginal + (position * 8);
++
++  /* Get the length of the string i.  */
++  grub_gettext_pread (fd_mo, (char *) &length, 4, internal_position);
++
++  /* Get the offset of the string i.  */
++  grub_gettext_pread (fd_mo, (char *) &offset, 4, internal_position + 4)=
+;
++
++  /* Get the string i.  */
++  original =3D grub_malloc (length + 1);
++  grub_gettext_getstring_from_offset (offset, length, original);
++
++  return original;
++}
++
++static const char *
++grub_gettext_translate (const char *orig)
++{
++  char *current_string;
++  char *ret;
++
++  int min, max, current;
++
++  if (fd_mo =3D=3D 0)
++    return orig;
++
++  min =3D 0;
++  max =3D grub_gettext_max;
++
++  current =3D (max + min) / 2;
++
++  while (current !=3D min && current !=3D max)
++    {
++      current_string =3D grub_gettext_getstring_from_position (current);
++
++      /* Search by bisection.  */
++      if (grub_strcmp (current_string, orig) < 0)
++	{
++	  grub_free (current_string);
++	  min =3D current;
++	}
++      else if (grub_strcmp (current_string, orig) > 0)
++	{
++	  grub_free (current_string);
++	  max =3D current;
++	}
++      else if (grub_strcmp (current_string, orig) =3D=3D 0)
++	{
++	  grub_free (current_string);
++	  return grub_gettext_gettranslation_from_position (current);
++	}
++      current =3D (max + min) / 2;
++    }
++
++  ret =3D grub_malloc (grub_strlen (orig) + 1);
++  grub_strcpy (ret, orig);
++  return ret;
++}
++
++/* This is similar to grub_gzfile_open. */
++static grub_file_t
++grub_mofile_open (const char *filename)
++{
++  int unsigned magic;
++  int version;
++
++  /* Using fd_mo and not another variable because
++     it's needed for grub_gettext_get_info.  */
++
++  fd_mo =3D grub_gzfile_open (filename, 1);
++  grub_errno =3D GRUB_ERR_NONE;
++
++  if (!fd_mo)
++    {
++      grub_dprintf ("gettext", "Cannot read %s", filename);
++      return 0;
++    }
++
++  magic =3D grub_gettext_get_info (GETTEXT_MAGIC_NUMBER);
++
++  if (magic !=3D MO_MAGIC_NUMBER)
++    {
++      grub_error (GRUB_ERR_BAD_FILE_TYPE, "mo: invalid mo file: %s",
++		  filename);
++      grub_file_close (fd_mo);
++      fd_mo =3D 0;
++      return 0;
++    }
++
++  version =3D grub_gettext_get_info (GETTEXT_FILE_FORMAT);
++
++  if (version !=3D 0)
++    {
++      grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		  "mo: invalid mo version in file: %s", filename);
++      fd_mo =3D 0;
++      return 0;
++    }
++
++  return fd_mo;
++}
++
++static void
++grub_gettext_init_ext (const char *lang)
++{
++  char *mo_file;
++  char *locale_dir;
++
++  locale_dir =3D grub_env_get ("locale_dir");
++  if (locale_dir =3D=3D NULL)
++    {
++      grub_printf ("locale_dir variable is not setted up.");
++      return;
++    }
++
++  fd_mo =3D NULL;
++
++  /* mo_file e.g.: /boot/grub/locale/ca.mo   */
++
++  mo_file =3D
++    grub_malloc (grub_strlen (locale_dir) + grub_strlen ("/") +
++		 grub_strlen (lang) + grub_strlen (".mo") + 1);
++
++  /* Warning: if changing some paths in the below line, change the grub_=
+malloc
++     contents below.  */
++
++  grub_sprintf (mo_file, "%s/%s.mo", locale_dir, lang);
++
++  fd_mo =3D grub_mofile_open (mo_file);
++
++  /* Will try adding .gz as well.  */
++  if (fd_mo =3D=3D NULL)
++    {
++      grub_sprintf (mo_file, "%s.gz", mo_file);
++      fd_mo =3D grub_mofile_open (mo_file);
++    }
++
++  if (fd_mo)
++    {
++      grub_gettext_offsetoriginal =3D
++	grub_gettext_get_info (GETTEXT_OFFSET_ORIGINAL);
++      grub_gettext_max =3D grub_gettext_get_info (GETTEXT_NUMBER_OF_STRI=
+NGS);
++
++      grub_gettext_original =3D grub_gettext;
++      grub_gettext =3D grub_gettext_translate;
++    }
++}
++
++static char *
++grub_gettext_env_write_lang (struct grub_env_var *var
++			     __attribute__ ((unused)), const char *val)
++{
++  grub_gettext_init_ext (val);
++
++  return grub_strdup (val);
++}
++
++GRUB_MOD_INIT (gettext)
++{
++  (void) mod;			/* To stop warning.  */
++
++  const char *lang;
++
++  lang =3D grub_env_get ("lang");
++
++  grub_gettext_init_ext (lang);
++
++  /* Reload .mo file information if lang changes.  */
++  grub_register_variable_hook ("lang", NULL, grub_gettext_env_write_lang=
+);
++
++  /* Preserve hooks after context changes.  */
++  grub_env_export ("lang");
++}
++
++GRUB_MOD_FINI (gettext)
++{
++  if (fd_mo !=3D 0)
++    grub_file_close (fd_mo);
++
++  grub_gettext =3D grub_gettext_original;
++}
+
+=3D=3D=3D modified file 'include/grub/i18n.h'
+--- include/grub/i18n.h	2009-11-17 09:52:08 +0000
++++ include/grub/i18n.h	2009-11-21 23:52:17 +0000
+@@ -24,7 +24,7 @@
+ # include <libintl.h>
+ # define _(str) gettext(str)
+ #else
+-# define _(str) str
++# define _(str) grub_gettext(str)
+ #endif
+=20
+ #endif /* GRUB_I18N_H */
+
+=3D=3D=3D modified file 'include/grub/misc.h'
+--- include/grub/misc.h	2009-10-28 22:55:27 +0000
++++ include/grub/misc.h	2009-11-22 12:34:50 +0000
+@@ -1,7 +1,7 @@
+ /* misc.h - prototypes for misc functions */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002,2003,2005,2006,2007,2008,2009,2008  Free Software=
+ Foundation, Inc.
++ *  Copyright (C) 2002,2003,2005,2006,2007,2008,2009,2008,2009  Free Sof=
+tware Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -191,6 +191,9 @@
+ grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
+ 					  grub_uint32_t d, grub_uint32_t *r);
+=20
++const char *EXPORT_FUNC(grub_gettext_dummy) (const char *s);
++extern const char *(*EXPORT_VAR(grub_gettext)) (const char *s);
++
+ #ifdef NEED_ENABLE_EXECUTE_STACK
+ void EXPORT_FUNC(__enable_execute_stack) (void *addr);
+ #endif
+
+=3D=3D=3D modified file 'kern/misc.c'
+--- kern/misc.c	2009-11-01 23:03:09 +0000
++++ kern/misc.c	2009-11-21 23:55:37 +0000
+@@ -30,6 +30,8 @@
+   return (grub_isspace (c) || c =3D=3D ',' || c =3D=3D ';' || c =3D=3D '=
+|' || c =3D=3D '&');
+ }
+=20
++const char* (*grub_gettext) (const char *s) =3D grub_gettext_dummy;
++
+ void *
+ grub_memmove (void *dest, const void *src, grub_size_t n)
+ {
+@@ -984,6 +986,13 @@
+   return p - dest;
+ }
+=20
++/* grub_gettext_dummy is not translating anything.  */
++const char *
++grub_gettext_dummy (const char *s)
++{
++  return s;
++}
++
+ /* Abort GRUB. This function does not return.  */
+ void
+ grub_abort (void)
+
+=3D=3D=3D modified file 'normal/menu_text.c'
+--- normal/menu_text.c	2009-05-02 19:49:34 +0000
++++ normal/menu_text.c	2009-11-22 11:44:20 +0000
+@@ -25,6 +25,7 @@
+ #include <grub/time.h>
+ #include <grub/env.h>
+ #include <grub/menu_viewer.h>
++#include <grub/i18n.h>
+=20
+ /* Time to delay after displaying an error message about a default/fallb=
+ack
+    entry failing to boot.  */
+@@ -93,8 +94,8 @@
+     }
+   else
+     {
+-      grub_printf ("\n\
+-      Use the %C and %C keys to select which entry is highlighted.\n",
++      grub_printf (_("\n\
++      Use the %C and %C keys to select which entry is highlighted.\n"),
+ 		   (grub_uint32_t) GRUB_TERM_DISP_UP, (grub_uint32_t) GRUB_TERM_DISP_D=
+OWN);
+       grub_printf ("\
+       Press enter to boot the selected OS, \'e\' to edit the\n\
+@@ -266,7 +267,7 @@
+ {
+   /* NOTE: Do not remove the trailing space characters.
+      They are required to clear the line.  */
+-  char *msg =3D "   The highlighted entry will be booted automatically i=
+n %ds.    ";
++  const char *msg =3D _("   The highlighted entry will be booted automat=
+ically in %ds.    ");
+   char *msg_end =3D grub_strchr (msg, '%');
+=20
+   grub_gotoxy (second_stage ? (msg_end - msg) : 0, GRUB_TERM_HEIGHT - 3)=
+;
+
+=3D=3D=3D modified file 'po/POTFILES'
+--- po/POTFILES	2009-11-18 23:20:22 +0000
++++ po/POTFILES	2009-11-22 11:45:38 +0000
+@@ -10,3 +10,5 @@
+ util/mkisofs/rock.c
+ util/mkisofs/tree.c
+ util/mkisofs/write.c
++
++normal/menu_text.c
+
+=3D=3D=3D modified file 'po/ca.po'
+--- po/ca.po	2009-11-18 23:20:22 +0000
++++ po/ca.po	2009-11-22 16:59:12 +0000
+@@ -6,7 +6,7 @@
+ msgstr ""
+ "Project-Id-Version: GNU GRUB\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2009-11-19 00:16+0100\n"
++"POT-Creation-Date: 2009-11-22 11:45+0000\n"
+ "PO-Revision-Date: 2009-11-17 12:26+0100\n"
+ "Last-Translator: Robert Millan <rmh.grub@aybabtu.com>\n"
+ "Language-Team: None <no-team-yet@li.org>\n"
+@@ -63,7 +63,7 @@
+ #: util/i386/pc/grub-mkimage.c:321 util/i386/pc/grub-setup.c:587
+ #, c-format
+ msgid "Try ``%s --help'' for more information.\n"
+-msgstr "Proveu =C2=AB%s --help=C2=BB per a obtenir m=C3=A9s informaci=C3=
+=B3.\n"
++msgstr "Proveu =C3=82=C2=AB%s --help=C3=82=C2=BB per a obtenir m=C3=83=C2=
+=A9s informaci=C3=83=C2=B3.\n"
+=20
+ #: util/i386/pc/grub-mkimage.c:323
+ #, c-format
+@@ -882,6 +882,20 @@
+ msgid "Path table size(bytes): %d\n"
+ msgstr ""
+=20
++#: normal/menu_text.c:97
++#, c-format
++msgid ""
++"\n"
++"      Use the %C and %C keys to select which entry is highlighted.\n"
++msgstr ""
++"\n"
++"      Utilitzeu les tecles %C i %C per a seleccionar l'entrada.\n"
++
++#: normal/menu_text.c:270
++#, c-format
++msgid "   The highlighted entry will be booted automatically in %ds.    =
+"
++msgstr "   L' entrada seleccionada sera arrancada automaticament en %ds.=
+  "
++
+ #: util/grub.d/10_kfreebsd.in:40
+ msgid "%s, with kFreeBSD %s"
+ msgstr ""
+
+=3D=3D=3D modified file 'util/grub.d/00_header.in'
+--- util/grub.d/00_header.in	2009-08-25 19:42:56 +0000
++++ util/grub.d/00_header.in	2009-11-21 23:53:44 +0000
+@@ -22,6 +22,8 @@
+ exec_prefix=3D@exec_prefix@
+ libdir=3D@libdir@
+ grub_prefix=3D`echo /boot/grub | sed ${transform}`
++locale_dir=3D`echo /boot/grub/locale | sed ${transform}`
++grub_lang=3D`echo $LANG | cut -d _ -f 1`
+=20
+ . ${libdir}/grub/grub-mkconfig_lib
+=20
+@@ -100,6 +102,15 @@
+   ;;
+ esac
+=20
++# Gettext variables and module
++if [ "x${LANG}" !=3D "xC" ] ; then
++  cat << EOF
++set locale_dir=3D${locale_dir}
++set lang=3D${grub_lang}
++insmod gettext=20
++EOF
++fi
++
+ if [ "x${GRUB_HIDDEN_TIMEOUT}" !=3D "x" ] ; then
+   if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then=20
+     verbose=3D
+
+
+--cWoXeonUoKmBZSoM--
 
 
