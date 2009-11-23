@@ -1,31 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCaH7-00029y-L7
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:21 -0500
+	id 1NCaH9-0002Aa-Df
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCaH5-00029R-RX
+	id 1NCaH5-00029C-Gw
 	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCaGz-000270-VE
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:19 -0500
-Received: from [199.232.76.173] (port=36814 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCaGz-00026x-He
+	id 1NCaGz-00026q-PL
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:18 -0500
+Received: from [199.232.76.173] (port=36813 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCaGz-00026l-5r
 	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:13 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:50622)
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:50621)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NCaGy-0005Ym-Qv
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:13 -0500
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NCaGy-0005Yk-PW
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 09:52:12 -0500
 Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NCaGr-0005nW-E1
+	id 1NCaGr-0005nV-3a
 	for grub-devel@gnu.org; Mon, 23 Nov 2009 15:52:05 +0100
 From: Translation Project Robot <robot@translationproject.org>
 To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="=-=-="
-Message-Id: <E1NCaGr-0005nW-E1@neoduik.vrijschrift.org>
+Message-Id: <E1NCaGr-0005nV-3a@neoduik.vrijschrift.org>
 Sender: Translation Project <tp@vrijschrift.org>
 Date: Mon, 23 Nov 2009 15:52:05 +0100
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Contents of PO file 'grub-1.97+20091122.zh_CN.po'
+Subject: New Chinese (simplified) PO file for 'grub' (version 1.97+20091122)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,123 +38,42 @@ List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 23 Nov 2009 14:52:20 -0000
 
---=-=-=
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename=grub-1.97+20091122.zh_CN.po.gz
-Content-Transfer-Encoding: base64
+Hello, gentle maintainer.
 
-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
---=-=-=
+This is a message from the Translation Project robot.
+
+A revised PO file for textual domain 'grub' has been submitted
+by the Chinese (simplified) team of translators.  The file is available at:
+
+    http://translationproject.org/latest/grub/zh_CN.po
+
+(This file, 'grub-1.97+20091122.zh_CN.po', has just now been sent to you in
+a separate email.)
+
+All other PO files for your package are available in:
+
+    http://translationproject.org/latest/grub/
+
+Please consider including all of these in your next release, whether
+official or a pretest.
+
+Whenever you have a new distribution with a new version number ready,
+containing a newer POT file, please send the URL of that distribution
+tarball to the address below.  The tarball may be just a pretest or a
+snapshot, it does not even have to compile.  It is just used by the
+translators when they need some extra translation context.
+
+The following HTML page has been updated:
+
+    http://translationproject.org/domain/grub.html
+
+If any question arises, please contact the translation coordinator.
+
+Thank you for all your work,
 
                                 The Translation Project robot, in the
                                 name of your translation coordinator.
                                 <coordinator@translationproject.org>
 
---=-=-=--
 
 
