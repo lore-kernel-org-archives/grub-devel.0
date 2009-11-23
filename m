@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCXZF-0003vu-8S
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:53 -0500
+	id 1NCXa8-0004E3-8E
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 06:59:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCXZC-0003uu-Hl
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:50 -0500
+	id 1NCXa5-0004DC-Sc
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:59:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCXZ6-0003s6-Be
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:48 -0500
-Received: from [199.232.76.173] (port=45741 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXZ5-0003rz-PO
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:43 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:42580 helo=aybabtu.com)
+	id 1NCXa1-0004C7-PJ
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:59:45 -0500
+Received: from [199.232.76.173] (port=45768 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXa0-0004Bo-Ec
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:59:40 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:42582 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCXZ3-0000gZ-4S
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:43 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCXZy-0000uK-VH
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:59:39 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCXYy-00018x-Ph
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:58:37 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCXZw-000192-Hi
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:59:37 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCXYv-0006aH-Q4
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:58:33 +0100
-Date: Mon, 23 Nov 2009 12:58:33 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCXZt-0006ad-1N
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:59:33 +0100
+Date: Mon, 23 Nov 2009 12:59:33 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091123115833.GC25009@thorin>
-References: <20091123001518.GA13208@pina.cat> <4B09D4CA.9050903@gmail.com>
+Message-ID: <20091123115933.GD25009@thorin>
+References: <20091123001518.GA13208@pina.cat>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B09D4CA.9050903@gmail.com>
+In-Reply-To: <20091123001518.GA13208@pina.cat>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -50,29 +49,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 11:58:51 -0000
+X-List-Received-Date: Mon, 23 Nov 2009 11:59:46 -0000
 
-On Mon, Nov 23, 2009 at 01:18:18AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Carles Pina i Estany wrote:
-> > Hello,
-> >
-> > Tomorrow Monday I will probably gettextize the help of the all
-> > grub_register_command.
-> >
-> > Is it all right?
-> >
-> > In general, I would translate mainly all grub_printf that has user
-> > messages. I will do it in a different patch set than the
-> > grub_register_command.
-> >
-> >   
-> If you see a good spot where all messages should be translated avoid
-> adding _ to it. Function calls are expensive.
+On Mon, Nov 23, 2009 at 12:15:18AM +0000, Carles Pina i Estany wrote:
+> >From the utilities, something that would be good to priorize?
 
-Uhm I agree, but I'm not sure if grub_register_command() would be such
-spot.  Are we sure we want to translate _all_ of its messages?
+I think that, barring the obvious strings we'd like to translate (which
+you already spotted), utilities should be the top priority.  The other
+non-util strings need to be considered carefully, there's no hurry about
+them.
 
---
+-- 
 Robert Millan
 
   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
