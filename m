@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCXWy-0003PN-BR
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 06:56:32 -0500
+	id 1NCXZF-0003vu-8S
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCXWw-0003Oh-H2
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:56:30 -0500
+	id 1NCXZC-0003uu-Hl
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCXWr-0003N2-EH
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:56:29 -0500
-Received: from [199.232.76.173] (port=53604 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXWr-0003Mw-7T
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:56:25 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53954 helo=aybabtu.com)
+	id 1NCXZ6-0003s6-Be
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:48 -0500
+Received: from [199.232.76.173] (port=45741 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXZ5-0003rz-PO
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:43 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:42580 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCXWq-0000Hc-Ay
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:56:24 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCXZ3-0000gZ-4S
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 06:58:43 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1NCXWk-00018p-QN; Mon, 23 Nov 2009 12:56:19 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCXYy-00018x-Ph
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:58:37 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1NCXWh-0006Zz-DS; Mon, 23 Nov 2009 12:56:15 +0100
-Date: Mon, 23 Nov 2009 12:56:15 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCXYv-0006aH-Q4
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 12:58:33 +0100
+Date: Mon, 23 Nov 2009 12:58:33 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091123115615.GB25009@thorin>
-References: <20091122222822.GB5440@pina.cat>
+Message-ID: <20091123115833.GC25009@thorin>
+References: <20091123001518.GA13208@pina.cat> <4B09D4CA.9050903@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20091122222822.GB5440@pina.cat>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B09D4CA.9050903@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Jordi Mallach <jordi@sindominio.net>
-Subject: Re: gettextizing
+Subject: Re: gettext order
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,39 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 11:56:30 -0000
+X-List-Received-Date: Mon, 23 Nov 2009 11:58:51 -0000
 
-On Sun, Nov 22, 2009 at 10:28:22PM +0000, Carles Pina i Estany wrote:
->  
+On Mon, Nov 23, 2009 at 01:18:18AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Carles Pina i Estany wrote:
+> > Hello,
+> >
+> > Tomorrow Monday I will probably gettextize the help of the all
+> > grub_register_command.
+> >
+> > Is it all right?
+> >
+> > In general, I would translate mainly all grub_printf that has user
+> > messages. I will do it in a different patch set than the
+> > grub_register_command.
+> >
+> >   
+> If you see a good spot where all messages should be translated avoid
+> adding _ to it. Function calls are expensive.
 
-This one needs some cleanup before it can be gettextized.  Translators
-should receive complete messages with no kludges in them.  See
-info gettext "Preparing Strings" for more details on that.  For example,
-these shouldn't be part of the translatable string:
+Uhm I agree, but I'm not sure if grub_register_command() would be such
+spot.  Are we sure we want to translate _all_ of its messages?
 
-> -  grub_printf ("\
-> +  grub_printf (_("\
->   [ Minimal BASH-like line editing is supported. For the first word, TAB\n\
-    ^
->     lists possible command completions. Anywhere else TAB lists possible\n\
-                                                                  	  ^^
-> -   device/file completions.%s ]\n\n",
-> +   device/file completions.%s ]\n\n"),
-                              ^^
-
-Eliminating the newlines is not trivial, but it fixes another problem: this
-string doesn't render well on non-80x25 terminals.
-
-> -  grub_printf ("  Booting a command list\n\n");
-> +  grub_printf (_("  Booting a command list\n\n"));
-> [...]
-> -  grub_printf ("\nPress any key to continue...");
-> +  grub_printf (_("\nPress any key to continue..."));
-
-I'm not sure if the spaces and newlines here would be a problem.  Jordi,
-any comment?
-
--- 
+--
 Robert Millan
 
   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
