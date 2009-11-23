@@ -1,59 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCXhv-0006en-00
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 07:07:51 -0500
+	id 1NCXsS-0007cH-36
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 07:18:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCXhr-0006dd-TR
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:07:47 -0500
+	id 1NCXsP-0007Zs-SX
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:18:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCXhm-0006bK-NZ
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:07:47 -0500
-Received: from [199.232.76.173] (port=44386 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXhm-0006ay-77
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:07:42 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:49276)
+	id 1NCXsK-0007Ud-LZ
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:18:41 -0500
+Received: from [199.232.76.173] (port=45485 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCXsK-0007UK-69
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:18:36 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:52547)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NCXhl-0002dS-P3
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:07:41 -0500
-Received: by bwz7 with SMTP id 7so5333320bwz.26
-	for <grub-devel@gnu.org>; Mon, 23 Nov 2009 04:07:40 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NCXsJ-0004jU-OV
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 07:18:36 -0500
+Received: by bwz7 with SMTP id 7so5341603bwz.26
+	for <grub-devel@gnu.org>; Mon, 23 Nov 2009 04:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=t0GJr3VTImYJdGoUaFCKKTz1u1xYK1MBqusKAPgfi0k=;
-	b=VCl/RzcrY2S6N8mLC09sfelzdEt2n4lL23Sxs8HwUXQp05ly9+Sq8AK5uoyrI7nyje
-	200lBnw/vtoJW+uGdOlNaT0z72vI/g/dmf/V6hqiGt4T8BjtWWrGc5LGhhcCgIrmLDtW
-	NwrphMEqhU2yqUlmUJVXTgsKBTNxHx+RfYWTc=
+	bh=EjwUO5nvXEf7JFk96l7bpm7hk9Hm9QUHU/E5+zL4spo=;
+	b=JiqVyKRv09E4VUfdZUTUklkhZHIWdsAm9esKaQ0NfL1ZSBFVGAjctIXpzq5ChfmTyo
+	HPTU1+QJXr0XnMHgxehgmN5OoLfIyG668FYgrQu08QkLSILWk/QshbqJRJzZyAXb1w6/
+	oqGqtlTi8sI04oGK5t4mo4ijjgBYTPQa1bWf8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=P/40IFD72qFmE784dAIoPrBzE2RvPf7CyqX5eku97kyUq+uAr+4hl1sIzBY2G78zof
-	C5iothI/mfnSbu8qmXgJihoOeGGLSRHHUPA04GcFsWrjr3q2JiYYRJ9TqhHxcrFDnFSz
-	75mQeMy8IpuxE+cua/DneJkPQW7FHKG30CVhA=
-Received: by 10.204.24.83 with SMTP id u19mr4712166bkb.22.1258978060663;
-	Mon, 23 Nov 2009 04:07:40 -0800 (PST)
-Received: from debian.bg45.phnet (vpn-global-126-dhcp.ethz.ch
-	[129.132.211.126])
-	by mx.google.com with ESMTPS id 35sm5613796fkt.10.2009.11.23.04.07.39
+	b=mHPKE9M9TrM4NbI6keYBAa4J0cBYCZ21jETdkvyxcxb2RDBGLkHiX3iar7LtLNYFth
+	4vTdwwkhT7a4Xalbtc4PVdv9EZUdiqdMbKI06vc2MFwuA0jR1kIXAxPH81K8sIoLYMAp
+	rby3m8ClwwskIaD8IvsRljprLQl8Uq3FGvMs8=
+Received: by 10.204.2.133 with SMTP id 5mr622659bkj.5.1258978714492;
+	Mon, 23 Nov 2009 04:18:34 -0800 (PST)
+Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
+	by mx.google.com with ESMTPS id 15sm1062481bwz.8.2009.11.23.04.18.33
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 23 Nov 2009 04:07:39 -0800 (PST)
-Message-ID: <4B0A79A6.1090102@gmail.com>
-Date: Mon, 23 Nov 2009 13:01:42 +0100
+	Mon, 23 Nov 2009 04:18:34 -0800 (PST)
+Message-ID: <4B0A7D8C.6000104@gmail.com>
+Date: Mon, 23 Nov 2009 13:18:20 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20091123004418.GA14340@pina.cat>
-	<4B09E31C.7070207@gmail.com>	<4B09E80C.7010605@gmail.com>
-	<20091123093341.GB25694@thorin>
-In-Reply-To: <20091123093341.GB25694@thorin>
+References: <20091123001518.GA13208@pina.cat> <4B09D4CA.9050903@gmail.com>
+	<20091123115833.GC25009@thorin>
+In-Reply-To: <20091123115833.GC25009@thorin>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig19F805A922DD146246468AA4"
+	boundary="------------enig374A9625AD9F9A0A3AB5F11A"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [ISSUE SOLVED] Re: bazaar
+Subject: Re: gettext order
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,36 +64,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 12:07:48 -0000
+X-List-Received-Date: Mon, 23 Nov 2009 12:18:42 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig19F805A922DD146246468AA4
+--------------enig374A9625AD9F9A0A3AB5F11A
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 Robert Millan wrote:
-> On Mon, Nov 23, 2009 at 02:40:28AM +0100, Vladimir '=CF=86-coder/phcode=
+> On Mon, Nov 23, 2009 at 01:18:18AM +0100, Vladimir '=CF=86-coder/phcode=
 r' Serbinenko wrote:
 >  =20
->> I managed to unmerge our mainstream by using raw revid (visible with b=
-zr
->> log -n0 --show-ids) by
->> bzr branch -r revid:<..revid..> mainline mainline-real
->> If you comitted recently please check if nothing is missing
->> Carles: check your locations in
->> .bzr/branch/branch.conf
+>> Carles Pina i Estany wrote:
+>>    =20
+>>> Hello,
+>>>
+>>> Tomorrow Monday I will probably gettextize the help of the all
+>>> grub_register_command.
+>>>
+>>> Is it all right?
+>>>
+>>> In general, I would translate mainly all grub_printf that has user
+>>> messages. I will do it in a different patch set than the
+>>> grub_register_command.
+>>>
+>>>  =20
+>>>      =20
+>> If you see a good spot where all messages should be translated avoid
+>> adding _ to it. Function calls are expensive.
 >>    =20
 >
-> Thanks Vladimir.  Btw, there's also "bzr uncommit".
+> Uhm I agree, but I'm not sure if grub_register_command() would be such
+> spot.  Are we sure we want to translate _all_ of its messages?
 >
 >  =20
-Probably wouldn't have helped. Trunk was replaced by Carles' branch and
-original trunk was available only as a merge into this branch
-> Carles, can you explain the sequence of commands you used for this to h=
-appen?
-> I think I told you yesterday not to use "bzr push", and I can't think o=
-f
-> another way that would lead to this.
+We don't have to translate all of arguments. All depends on how we
+declare gettext keywords
+> --
+> Robert Millan
+>
+>   The DRM opt-in fallacy: "Your data belongs to us. We will decide when=
+ (and
+>   how) you may access your data; but nobody's threatening your freedom:=
+ we
+>   still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 >  =20
 
@@ -106,7 +124,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig19F805A922DD146246468AA4
+--------------enig374A9625AD9F9A0A3AB5F11A
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -115,12 +133,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAksKeaYACgkQNak7dOguQgloLgEAn6UWLe0EHDihIp0INAL9EgNQ
-kbsSCFjTGV0+6aTprN0A+wVBXNGNZOagEE0xEbTrL1p/oH4qc3i2gXiLoE5gE63I
-=WwDy
+iF4EAREKAAYFAksKfZQACgkQNak7dOguQgnXiwD/eoNfiDbNjCNkqqSnJ4jXtqyr
+3gPw4Frzz+Kj8KRDSTQBAMQ730TzEAi8vkkN7f1tIv6cGs0Sy1k9lIyQu9YMIHtR
+=od2O
 -----END PGP SIGNATURE-----
 
---------------enig19F805A922DD146246468AA4--
-
+--------------enig374A9625AD9F9A0A3AB5F11A--
 
 
