@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCVCk-0007fj-6a
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 04:27:30 -0500
+	id 1NCVIt-0001Ju-QZ
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 04:33:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCVCh-0007fJ-M9
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:27:27 -0500
+	id 1NCVIr-0001JT-GN
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:33:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCVCd-0007dl-2w
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:27:27 -0500
-Received: from [199.232.76.173] (port=45520 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCVCc-0007df-U2
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:27:22 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:54958 helo=aybabtu.com)
+	id 1NCVIm-0001Ii-6x
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:33:48 -0500
+Received: from [199.232.76.173] (port=51694 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCVIm-0001If-1V
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:33:44 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59586 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCVCc-0007ui-C8
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:27:22 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCVIl-0000Qt-MX
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 04:33:43 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCVCZ-0000bN-S5
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 10:27:20 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCVIk-0000er-48
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 10:33:42 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCVCZ-0006gz-BP
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 10:27:19 +0100
-Date: Mon, 23 Nov 2009 10:27:19 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCVIj-0006hf-Jn
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 10:33:41 +0100
+Date: Mon, 23 Nov 2009 10:33:41 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091123092719.GA25694@thorin>
-References: <20091122124853.GA10275@thorin> <4B09360C.7090809@gmail.com>
+Message-ID: <20091123093341.GB25694@thorin>
+References: <20091123004418.GA14340@pina.cat> <4B09E31C.7070207@gmail.com>
+	<4B09E80C.7010605@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B09360C.7090809@gmail.com>
+In-Reply-To: <4B09E80C.7010605@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] grub_video_fbrender_target
+Subject: Re: [ISSUE SOLVED] Re: bazaar
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,32 +51,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 09:27:27 -0000
+X-List-Received-Date: Mon, 23 Nov 2009 09:33:49 -0000
 
-On Sun, Nov 22, 2009 at 02:01:00PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Robert Millan wrote:
-> > According to its description, struct grub_video_fbrender_target is a
-> > driver-specific structure.  video_fb.c is generic code and shouldn't be
-> > using this struct to define its function calls, as this makes it impossible
-> > to use any of them from outside a driver.
-> >
-> >   
-> grub_video_render_target is driver-specific but
-> grub_video_fbrender_target isn't. Host driver can either put
-> #define grub_video_render_target grub_video_fbrender_target
-> In which case driver effectively adopts fbrender_target as its
-> render_target or add encapsulators for video_fb functions. I think this
-> patch does more harm than good since if grub_video_render_target isn't
-> grub_video_fbrender_target then compiler won't complain.
+On Mon, Nov 23, 2009 at 02:40:28AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> I managed to unmerge our mainstream by using raw revid (visible with bzr
+> log -n0 --show-ids) by
+> bzr branch -r revid:<..revid..> mainline mainline-real
+> If you comitted recently please check if nothing is missing
+> Carles: check your locations in
+> .bzr/branch/branch.conf
 
-Ah, I see what you mean.  This is unfortunate, as drivers can't be offloaded
-from the obligation to define generic handlers just to assert that they use
-the same struct definition.
+Thanks Vladimir.  Btw, there's also "bzr uncommit".
 
-I was trying to simplify driver registration by making it optional to define
-operations, making the fallback to generic code automatic.
-
-But well, it's not so important.
+Carles, can you explain the sequence of commands you used for this to happen?
+I think I told you yesterday not to use "bzr push", and I can't think of
+another way that would lead to this.
 
 -- 
 Robert Millan
