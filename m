@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCbnP-0002yx-QP
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 11:29:47 -0500
+	id 1NCbz9-0008Tu-Lu
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 11:41:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCbnO-0002yJ-AN
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:29:46 -0500
+	id 1NCbz7-0008Rh-SC
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:41:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCbnJ-0002vQ-H1
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:29:45 -0500
-Received: from [199.232.76.173] (port=36014 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCbnJ-0002vL-B3
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:29:41 -0500
-Received: from flatline.sindominio.net ([82.144.4.26]:35935)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1NCbnI-00067w-JJ
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:29:41 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id AD55D2629F8;
-	Mon, 23 Nov 2009 17:29:02 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024)
-	with ESMTP id jwLpfXIvh4X0; Mon, 23 Nov 2009 17:28:56 +0100 (CET)
-Received: from nubol.oskuro.net (60.109.221.87.dynamic.jazztel.es
-	[87.221.109.60])
-	by flatline.sindominio.net (Postfix) with ESMTPA id F0015262773;
-	Mon, 23 Nov 2009 17:28:55 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 02F9D3AE87A; Mon, 23 Nov 2009 17:28:51 +0100 (CET)
-Date: Mon, 23 Nov 2009 17:28:51 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: Robert Millan <rmh@aybabtu.com>
-Message-ID: <20091123162851.GA4462@nubol.oskuro.net>
-References: <20091122222822.GB5440@pina.cat>
- <20091123115615.GB25009@thorin>
+	id 1NCbz2-0008J0-M5
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:41:53 -0500
+Received: from [199.232.76.173] (port=34610 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCbz2-0008IV-FL
+	for grub-devel@gnu.org; Mon, 23 Nov 2009 11:41:48 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:48623 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1NCbz0-0008Jk-D6; Mon, 23 Nov 2009 11:41:46 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1NCbyw-0001wh-FT; Mon, 23 Nov 2009 17:41:42 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1NCbyv-0000Mk-TG; Mon, 23 Nov 2009 17:41:41 +0100
+Date: Mon, 23 Nov 2009 17:41:41 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Jordi Mallach <jordi@gnu.org>
+Message-ID: <20091123164141.GA1378@thorin>
+References: <20091122222822.GB5440@pina.cat> <20091123115615.GB25009@thorin>
+	<20091123162851.GA4462@nubol.oskuro.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091123115615.GB25009@thorin>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.31-1-686 i686)
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20091123162851.GA4462@nubol.oskuro.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: gettextizing
@@ -58,50 +51,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 16:29:46 -0000
+X-List-Received-Date: Mon, 23 Nov 2009 16:41:54 -0000
 
-On Mon, Nov 23, 2009 at 12:56:15PM +0100, Robert Millan wrote:
-> > +  grub_printf (_("\
-> >   [ Minimal BASH-like line editing is supported. For the first word, =
-TAB\n\
->     ^
-> >     lists possible command completions. Anywhere else TAB lists possi=
-ble\n\
->                                                                   	  ^^
-> > -   device/file completions.%s ]\n\n",
-> > +   device/file completions.%s ]\n\n"),
->                               ^^
->=20
-> Eliminating the newlines is not trivial, but it fixes another problem: =
-this
-> string doesn't render well on non-80x25 terminals.
+On Mon, Nov 23, 2009 at 05:28:51PM +0100, Jordi Mallach wrote:
+> > > -  grub_printf ("\nPress any key to continue...");
+> > > +  grub_printf (_("\nPress any key to continue..."));
+> > 
+> > I'm not sure if the spaces and newlines here would be a problem.  Jordi,
+> > any comment?
+> 
+> Not a big issue in this case. However, it makes it difficult to reuse these
+> strings, ie we can end up having 3 different strings:
+>  - \nPress any key to continue...
+>  - Press any key to continue...
+>  - Press any key to continue...\n
+> 
+> which makes it easy to make different translations for the same string if the
+> translator isn't careful.
 
-Right, this string is of the PAIN kind.
+Thanks Jordi.  This made me think, it also makes GCC allocate the string
+3 times.  So one more reason to handle those!
 
-> > -  grub_printf ("  Booting a command list\n\n");
-> > +  grub_printf (_("  Booting a command list\n\n"));
-> > [...]
-> > -  grub_printf ("\nPress any key to continue...");
-> > +  grub_printf (_("\nPress any key to continue..."));
->=20
-> I'm not sure if the spaces and newlines here would be a problem.  Jordi=
-,
-> any comment?
+-- 
+Robert Millan
 
-Not a big issue in this case. However, it makes it difficult to reuse the=
-se
-strings, ie we can end up having 3 different strings:
- - \nPress any key to continue...
- - Press any key to continue...
- - Press any key to continue...\n
-
-which makes it easy to make different translations for the same string if=
- the
-translator isn't careful.
-
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
