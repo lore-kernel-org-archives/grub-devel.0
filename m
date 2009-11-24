@@ -1,42 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCuGD-0004jI-Vi
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 07:12:46 -0500
+	id 1NCv2f-00071T-9c
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 08:02:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCuGC-0004j3-Fs
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:12:44 -0500
+	id 1NCv2d-00071E-FJ
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 08:02:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCuG7-0004hl-OP
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:12:43 -0500
-Received: from [199.232.76.173] (port=55822 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCuG7-0004hd-9Q
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:12:39 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:49966 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCuG7-0005w2-1s
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:12:39 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCuG5-0003in-Hj
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:12:37 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCuG5-00006Z-18
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:12:37 +0100
-Date: Tue, 24 Nov 2009 13:12:37 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1NCv2X-0006zs-Td
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 08:02:46 -0500
+Received: from [199.232.76.173] (port=49780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCv2X-0006zc-5W
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 08:02:41 -0500
+Received: from mail1-relais-roc.national.inria.fr ([192.134.164.82]:4150)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
+	id 1NCv2U-0003JW-Qt
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 08:02:39 -0500
+X-IronPort-AV: E=Sophos;i="4.47,278,1257116400"; d="scan'208";a="40701649"
+Received: from unknown (HELO const.ipv6) ([193.50.110.76])
+	by mail1-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
+	24 Nov 2009 14:02:35 +0100
+Received: from samy by const.ipv6 with local (Exim 4.69)
+	(envelope-from <samuel.thibault@labri.fr>) id 1NCv2R-0001P5-Eu
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 14:02:35 +0100
+Date: Tue, 24 Nov 2009 14:02:35 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091124121237.GB32380@thorin>
-References: <20091123235020.GA25886@pina.cat>
+Message-ID: <20091124130235.GA5154@const.bordeaux.inria.fr>
+References: <d7ead6de0908010737x319a647eodb696abd6f6d56a@mail.gmail.com>
+	<20090801150529.GD23133@thorin>
+	<d7ead6de0908010813j6c39661i573f14aad16b3f56@mail.gmail.com>
+	<20090802213836.GD15139@thorin>
+	<d7ead6de0908021442p5168a0d7ie641a84e889c02ff@mail.gmail.com>
+	<20090802224120.GJ15139@thorin>
+	<d7ead6de0908140820i4898ed36v4be0dd2ad7b7c8d8@mail.gmail.com>
+	<20091124112101.GA20451@fencepost.gnu.org>
+	<20091124113437.GA32380@thorin> <20091124114822.GA32552@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20091123235020.GA25886@pina.cat>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: should i18n.h include misc.h if internal ?
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20091124114822.GA32552@thorin>
+User-Agent: Mutt/1.5.12-2006-07-14
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] Don't pass filename in multiboot command line
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +56,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2009 12:12:44 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 13:02:47 -0000
 
-On Mon, Nov 23, 2009 at 11:50:20PM +0000, Carles Pina i Estany wrote:
+Robert Millan, le Tue 24 Nov 2009 12:48:22 +0100, a écrit :
+> On Tue, Nov 24, 2009 at 12:34:37PM +0100, Robert Millan wrote:
+> > You're right.  We should have documented this better.  Perhaps by mentioning
+> > it in NEWS and in the release announcement.  Sorry about that.
 > 
-> Other option would be to move these:
-> ----
-> const char *EXPORT_FUNC(grub_gettext_dummy) (const char *s);
-> extern const char *(*EXPORT_VAR(grub_gettext)) (const char *s);
-> ----
-> 
-> from misc.h to i18n.h (internal).
+> And in spite of that, both versions comply with the letter of the Multiboot
+> specification.  Always keep in mind, when implementing a standard you must
+> follow the text and not the reference implementation.  Never make any
+> assumptions about what an implementation can do other than what is
+> explicitly described in the text.
 
-Yes, they belong there.  Make sure they're wrapped around #ifndef GRUB_UTIL.
+But when the standard doesn't say anything and thus you can't rely
+on anything, you're doomed...  And thus you default to following the
+reference implementation.
 
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Samuel
 
 
