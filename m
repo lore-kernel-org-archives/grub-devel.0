@@ -1,55 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCzv9-0007tZ-2i
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 13:15:23 -0500
+	id 1ND08c-0006p2-Aj
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCzv3-0007lY-2i
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:15:18 -0500
+	id 1ND08b-0006oJ-30
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCzul-0007S8-7t
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:15:07 -0500
-Received: from [199.232.76.173] (port=60876 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCzul-0007Rw-26
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:14:59 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:62395)
+	id 1ND08W-0006mC-Cu
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:16 -0500
+Received: from [199.232.76.173] (port=40786 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ND08W-0006m7-4F
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:12 -0500
+Received: from moutng.kundenserver.de ([212.227.17.8]:53307)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NCzuj-0006Jg-CR
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:14:58 -0500
-Received: by fxm5 with SMTP id 5so7596214fxm.8
-	for <grub-devel@gnu.org>; Tue, 24 Nov 2009 10:14:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:x-enigmail-version
-	:content-type; bh=wgOXNzza8t9zq5wPgI0QA+LH4qJNoPtglgYpJK6iWe0=;
-	b=n+A+stVzJODt3qsmKXqLY67VkQbd9OTeacLF1nSvDL/TMdnVEO/rlkXrKd8YNzmJLG
-	2VZBzbH/VZi0+yqCtp1+/Dwc+XtBNDiJ1wG4uingNzHpfipesxeuJ5tg0WtG/TsjZZLv
-	Txel9DnzgF7WIlrpmum07vTctp5WQk+ae2EB0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:x-enigmail-version:content-type;
-	b=Sf7FrIdPxlAPtdQ+hadL5dImcdYMh6L9GAgiFWjlS49RLGAfr1J+7fXjtt2dzqW4uu
-	ZIddOXdsohVnOJGdHItQAcn0hXUB06M2cGkA88YUeonAGKmrHaMJeLeNCQta2/rJd8DK
-	q1mJ6gAvYv/hW/tgD8o5P3oIaXYCIjZ+kW6EE=
-Received: by 10.86.10.36 with SMTP id 36mr5678393fgj.61.1259086494230;
-	Tue, 24 Nov 2009 10:14:54 -0800 (PST)
-Received: from debian.bg45.phnet (ifw-public-dock-27-dhcp.ethz.ch
-	[82.130.79.27])
-	by mx.google.com with ESMTPS id 3sm10155849fge.20.2009.11.24.10.14.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 24 Nov 2009 10:14:53 -0800 (PST)
-Message-ID: <4B0C229C.5070007@gmail.com>
-Date: Tue, 24 Nov 2009 19:14:52 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
-To: Colin D Bennett <colin@gibibit.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
+	(envelope-from <fzielcke@z-51.de>) id 1ND08V-0000Cl-Hc
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:11 -0500
+Received: from [85.180.3.79] (e180003079.adsl.alicedsl.de [85.180.3.79])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0LaaTv-1NsdCv1y7L-00mFsq; Tue, 24 Nov 2009 19:29:06 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4B0C2208.8000607@gmail.com>
+References: <20091124121027.GA317@thorin>
+	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
+	<4B0C2208.8000607@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature";
-	boundary="------------enigBDD7346B614135F5D5AACA10"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Menu entry editor in gfxmenu
+	boundary="=-x93BEy2Bny7rQUkoSeBm"
+Date: Tue, 24 Nov 2009 19:29:05 +0100
+Message-ID: <1259087345.2808.5.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.2 
+X-Provags-ID: V01U2FsdGVkX1+97lL+1kTtBelTTirq+4FJJ9umqbY4dv5OZIg
+	sibhOhqfaK8tchyYmZiEOHTGMdE/cgL4pdOhSeLNc4V8UW8tGv
+	Is27wCFi8xWoiwrryXEgbGAwwS60Hgb
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,35 +48,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2009 18:15:19 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 18:29:17 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigBDD7346B614135F5D5AACA10
-Content-Type: text/plain; charset=UTF-8
+
+--=-x93BEy2Bny7rQUkoSeBm
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hello, Colin. Your gfxmenu doesn't have any editor. Was it somehow lost?
+Am Dienstag, den 24.11.2009, 19:12 +0100 schrieb Vladimir
+'=CF=86-coder/phcoder' Serbinenko:
+> Michal Suchanek wrote:
+> > 2009/11/24 Robert Millan <rmh@aybabtu.com>:
+> >  =20
+> >> Hi,
+> >>
+> >> Help is needed in order to provide the last bit that will make
+> gfxmenu
+> >> functional: fonts of multiple sizes.
+> >>
+> >> The sample tarball at
+> http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz
+> >> includes a set of prebuilt fonts.  They were built using a Java
+> utility
+> >> which ended up being replaced with grub-mkfont in our repository.
+> >>
+> >> In order to provide the basic infrastructure so that theme authors
+> can
+> >> begin developing their artwork, we need GRUB to build fonts from
+> the original
+> >> unifont files (unifont.bdf or unifont.pcf.gz).
+> >>
+> >> Can someone figure out appropiate parameters for grub-mkfont, such
+> that
+> >> when applied on unifont.bdf or unifont.pcf.gz they will output
+> suitable
+> >> PF2 font files?  A font file is suitable if it can be used to
+> replace the
+> >> prebuilt ones in overlay_2009-07-19.tar.gz and its themes can still
+> use
+> >> them.
+> >>    =20
+> >
+> > I suspect what you are asking is impossible.
+> >
+> > As far as I understand unifont is a single bitmap font in a single
+> > pixel size and the tarball you sent contains multiple font faces in
+> > multiple sizes.
+> >  =20
+> While usually it's a bad idea to scale bitmap font it can be done and
+> for our uses (mainly downscale and a bit of upscale) it may be
+> appropriate for our usage.
 
+grub-mkfont supports as input files everything libfreetype supports.
+TTF is supported and there's also a unifont.ttf.
+But our own .pf2 format is bitmap not outline.
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
-
-
---------------enigBDD7346B614135F5D5AACA10
+--=-x93BEy2Bny7rQUkoSeBm
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Content-Description: Dies ist ein digital signierter Nachrichtenteil
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAksMIpwACgkQNak7dOguQgllnwD/W11QIl2YN7HSoBHJfBf7kWhl
-WSLQKMQufNzi35ZZ7QkBALp3uaqjN9fNC+XDvczwogJXZaBgAIs880xhV1SsHUmH
-=DFe3
+iQEcBAABAgAGBQJLDCXxAAoJEH84BcfYL7nIErsH/RuaHKelXkY6AKGTDZ/vtuDM
+4hUACzqoFeeN/wtDOE0gT/4x6qCb5S+NeWY1AY6PVMXqdx2anRRme1ejkHtNc3Mb
+aFOvv1bIpwt5NBrwdVCaolSvkVn+scxTR/MyiIVmxk9bX1hzUTmXJ/Pj2ed/fvlz
+GWFIWKrFpAZhr/dR7ZllBWcDrmou8omovo70/TY7wQCu73zyFgJRI5laPLZAxQ6w
+PIihEpmFO+iPCtHmW0eHjsVPcQHc5YAAPUGlR7F8aLq30kubWd59bhmtjGIFFejo
+Q5M4Phv84jA1Tt0P7iqHO5UYrK9+y90YFKZFHKpbOS6ypWYfC7FvcrvBSpRNXYM=
+=9KKg
 -----END PGP SIGNATURE-----
 
---------------enigBDD7346B614135F5D5AACA10--
+--=-x93BEy2Bny7rQUkoSeBm--
+
 
 
