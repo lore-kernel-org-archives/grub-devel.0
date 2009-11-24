@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ND08c-0006p2-Aj
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:18 -0500
+	id 1ND0c2-0000MI-Jh
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 13:59:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ND08b-0006oJ-30
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:17 -0500
+	id 1ND0c0-0000Kq-AA
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:59:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ND08W-0006mC-Cu
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:16 -0500
-Received: from [199.232.76.173] (port=40786 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ND08W-0006m7-4F
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:12 -0500
-Received: from moutng.kundenserver.de ([212.227.17.8]:53307)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1ND08V-0000Cl-Hc
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:29:11 -0500
-Received: from [85.180.3.79] (e180003079.adsl.alicedsl.de [85.180.3.79])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0LaaTv-1NsdCv1y7L-00mFsq; Tue, 24 Nov 2009 19:29:06 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4B0C2208.8000607@gmail.com>
-References: <20091124121027.GA317@thorin>
-	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
-	<4B0C2208.8000607@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-x93BEy2Bny7rQUkoSeBm"
-Date: Tue, 24 Nov 2009 19:29:05 +0100
-Message-ID: <1259087345.2808.5.camel@fz.local>
+	id 1ND0by-0000Jp-SC
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:59:39 -0500
+Received: from [199.232.76.173] (port=38399 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ND0by-0000Jh-Gu
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:59:38 -0500
+Received: from gator297.hostgator.com ([74.53.228.114]:55687)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1ND0by-0003dy-02
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:59:38 -0500
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
+	h=Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
+	b=WCzmePpuc41JRbW2DHncuuNZ3Y6H8qwU9+VShp3+rnxtPBnLsft0iV45TXW7+hDhn5AQ0lmJaFRyv3wDTR5jfGdWZzG0TtVaR9hB8TwCszYLOWQ/lCEHGgab6rKQwocR;
+Received: from spk.venturedesignservices.com ([65.61.115.34]:3714 helo=svelte)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1ND0bw-0004GL-Mx; Tue, 24 Nov 2009 12:59:36 -0600
+Date: Tue, 24 Nov 2009 10:59:32 -0800
+From: Colin D Bennett <colin@gibibit.com>
+To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	<phcoder@gmail.com>
+Message-ID: <20091124105932.2eb5ce97@svelte>
+In-Reply-To: <4B0C229C.5070007@gmail.com>
+References: <4B0C229C.5070007@gmail.com>
+X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.29.2 
-X-Provags-ID: V01U2FsdGVkX1+97lL+1kTtBelTTirq+4FJJ9umqbY4dv5OZIg
-	sibhOhqfaK8tchyYmZiEOHTGMdE/cgL4pdOhSeLNc4V8UW8tGv
-	Is27wCFi8xWoiwrryXEgbGAwwS60Hgb
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: fonts for gfxmenu, help needed
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/+xqEa3J5lTy8sQLLWDJjkMd";
+	protocol="application/pgp-signature"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Menu entry editor in gfxmenu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,81 +55,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2009 18:29:17 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 18:59:40 -0000
 
-
---=-x93BEy2Bny7rQUkoSeBm
-Content-Type: text/plain; charset="UTF-8"
+--Sig_/+xqEa3J5lTy8sQLLWDJjkMd
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Am Dienstag, den 24.11.2009, 19:12 +0100 schrieb Vladimir
-'=CF=86-coder/phcoder' Serbinenko:
-> Michal Suchanek wrote:
-> > 2009/11/24 Robert Millan <rmh@aybabtu.com>:
-> >  =20
-> >> Hi,
-> >>
-> >> Help is needed in order to provide the last bit that will make
-> gfxmenu
-> >> functional: fonts of multiple sizes.
-> >>
-> >> The sample tarball at
-> http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz
-> >> includes a set of prebuilt fonts.  They were built using a Java
-> utility
-> >> which ended up being replaced with grub-mkfont in our repository.
-> >>
-> >> In order to provide the basic infrastructure so that theme authors
-> can
-> >> begin developing their artwork, we need GRUB to build fonts from
-> the original
-> >> unifont files (unifont.bdf or unifont.pcf.gz).
-> >>
-> >> Can someone figure out appropiate parameters for grub-mkfont, such
-> that
-> >> when applied on unifont.bdf or unifont.pcf.gz they will output
-> suitable
-> >> PF2 font files?  A font file is suitable if it can be used to
-> replace the
-> >> prebuilt ones in overlay_2009-07-19.tar.gz and its themes can still
-> use
-> >> them.
-> >>    =20
-> >
-> > I suspect what you are asking is impossible.
-> >
-> > As far as I understand unifont is a single bitmap font in a single
-> > pixel size and the tarball you sent contains multiple font faces in
-> > multiple sizes.
-> >  =20
-> While usually it's a bad idea to scale bitmap font it can be done and
-> for our uses (mainly downscale and a bit of upscale) it may be
-> appropriate for our usage.
+On Tue, 24 Nov 2009 19:14:52 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
 
-grub-mkfont supports as input files everything libfreetype supports.
-TTF is supported and there's also a unifont.ttf.
-But our own .pf2 format is bitmap not outline.
---=20
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+> Hello, Colin. Your gfxmenu doesn't have any editor. Was it somehow
+> lost?
 
---=-x93BEy2Bny7rQUkoSeBm
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Dies ist ein digital signierter Nachrichtenteil
+No... I have not yet created one. :-(
+
+Regards,
+Colin
+
+--Sig_/+xqEa3J5lTy8sQLLWDJjkMd
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
+Version: GnuPG v1.4.9 (GNU/Linux)
 
-iQEcBAABAgAGBQJLDCXxAAoJEH84BcfYL7nIErsH/RuaHKelXkY6AKGTDZ/vtuDM
-4hUACzqoFeeN/wtDOE0gT/4x6qCb5S+NeWY1AY6PVMXqdx2anRRme1ejkHtNc3Mb
-aFOvv1bIpwt5NBrwdVCaolSvkVn+scxTR/MyiIVmxk9bX1hzUTmXJ/Pj2ed/fvlz
-GWFIWKrFpAZhr/dR7ZllBWcDrmou8omovo70/TY7wQCu73zyFgJRI5laPLZAxQ6w
-PIihEpmFO+iPCtHmW0eHjsVPcQHc5YAAPUGlR7F8aLq30kubWd59bhmtjGIFFejo
-Q5M4Phv84jA1Tt0P7iqHO5UYrK9+y90YFKZFHKpbOS6ypWYfC7FvcrvBSpRNXYM=
-=9KKg
+iEYEARECAAYFAksMLRQACgkQokx8fzcGbYeuYQCgjNwIp5L7Tg+t/zhppMFcvV9h
+nDsAn34qfvaocGLEmz3pyePzWdvaRrdB
+=PXcd
 -----END PGP SIGNATURE-----
 
---=-x93BEy2Bny7rQUkoSeBm--
-
+--Sig_/+xqEa3J5lTy8sQLLWDJjkMd--
 
 
