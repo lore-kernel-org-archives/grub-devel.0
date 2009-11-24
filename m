@@ -1,35 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCifm-0007Z6-Ut
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2009 18:50:22 -0500
+	id 1NCp83-0006vz-Ut
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 01:44:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCifl-0007Yu-Hk
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 18:50:21 -0500
+	id 1NCp80-0006vL-Ce
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 01:43:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCifh-0007Vx-UM
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 18:50:21 -0500
-Received: from [199.232.76.173] (port=33030 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCifh-0007Vp-K1
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 18:50:17 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35611
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NCifh-0007SY-24
-	for grub-devel@gnu.org; Mon, 23 Nov 2009 18:50:17 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id C0FF3288F3098
-	for <grub-devel@gnu.org>; Tue, 24 Nov 2009 00:50:14 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 6F915D43; Mon, 23 Nov 2009 23:50:20 +0000 (GMT)
-Date: Mon, 23 Nov 2009 23:50:20 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091123235020.GA25886@pina.cat>
+	id 1NCp7v-0006uW-18
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 01:43:55 -0500
+Received: from [199.232.76.173] (port=51680 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCp7u-0006uR-Rj
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 01:43:50 -0500
+Received: from ey-out-1920.google.com ([74.125.78.148]:17402)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NCp7u-0006GS-C5
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 01:43:50 -0500
+Received: by ey-out-1920.google.com with SMTP id 26so1427808eyw.2
+	for <grub-devel@gnu.org>; Mon, 23 Nov 2009 22:43:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=q8N3ylkBVwNYxpJB/raJ4Ut/JFs3mYE7HaRQmebE4Bc=;
+	b=T++0E6DTAteFSVJL90ZiPbQRd/tu7xTac1ThIPfwzZzTkelLlLLRq1zv7fUwzKLNZw
+	IWtVKhvitSXcnt0lM8bW3IS1OPsy2HMnH/rrxJWVJshJqy4iKx9+NxrMESabCtpmNndy
+	NlyZHCvSqJjubpvL91byr62kqgEac1XfeKCxI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=W3QaSxvEMN+TQCNoloTurM/1DPiKBVHEhHDuTbaLcIJ21ti/jQOtI3fpm+t2suB7WG
+	pPR3DK2ynd76H3y/Chg9eKoL4e2gyQO0qwe1crDq+3mHlvNEs50fzcMdsm78rYmwpBZt
+	B2mZaRGAuJDFIrLipHPZ53jTE+eYo4t4zq/fE=
+Received: by 10.213.110.132 with SMTP id n4mr5744549ebp.88.1259045024509;
+	Mon, 23 Nov 2009 22:43:44 -0800 (PST)
+Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
+	by mx.google.com with ESMTPS id 16sm627598ewy.6.2009.11.23.22.43.41
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 23 Nov 2009 22:43:43 -0800 (PST)
+Message-ID: <4B0B8091.6060104@gmail.com>
+Date: Tue, 24 Nov 2009 07:43:29 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: should i18n.h include misc.h if internal ?
+To: Colin D Bennett <colin@gibibit.com>
+References: <4B07158F.2020404@gmail.com> <20091120145415.1bedabbc@svelte>
+In-Reply-To: <20091120145415.1bedabbc@svelte>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig038FC240ACE0D83A032799B3"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: gfxmenu available in experimental
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,44 +64,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2009 23:50:21 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 06:43:57 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig038FC240ACE0D83A032799B3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Colin D Bennett wrote:
+> On Fri, 20 Nov 2009 23:17:51 +0100
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
+>
+>  =20
+>> Hello, all. After various delays with various cause I'm proud to
+>> announce the availability of Colin's gfxmenu into experimental branch
+>> of grub2.
+>>    =20
+>
+> Thanks for keeping things moving forward even while I have not had time=
+
+> to do anything on gfxmenu for quite a while.
+>
+>  =20
+>> Known issues with gfxmenu:
+>> 1) It's slow. At least in qemu. More things are repainted than really
+>> needed
+>>    =20
+>
+> Yes, it is slow. Whether or not it was to best decision at the time, I
+> decided during the Summer of Code that I would keep the painting logic
+> simple as by always repainting the entire screen whenever anything
+> changes.  (I wanted to support fancy features like animated
+> transitions, backgrounds, and widgets, and I knew that double-buffering=
+
+> would be necessary for this.)
+>
+> It would perhaps be best to keep track of dirty regions and only repain=
+t
+> those parts -- however, this gets more complicated when page flipping i=
+s
+> being used as a double-buffering method.
+>
+>  =20
+I optimised it (pushed to branches/gfxmenu and experimental) and now it
+runs pretty fast on qemu with 1024x768 resolution but this amount of
+optimisation is far from maximum.
+Now the 2 main speed problems are initialising (takes few seconds) and
+scrolling in gfxterm (sluggish). Would you have an idea how to speed up
+those 2?
 
 
-Hello,
 
-Imagine that I'm going to gettexttize commands/true.c . I need to add
-#include <grub/i18n.h> , but this include defines:
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-# define _(str) grub_gettext(str)
 
-so I need #include <grub/misc.h>
 
-Any problem with this patch:
+--------------enig038FC240ACE0D83A032799B3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-=== modified file 'include/grub/i18n.h'
---- include/grub/i18n.h 2009-11-23 20:34:42 +0000
-+++ include/grub/i18n.h 2009-11-23 23:46:19 +0000
-@@ -24,6 +24,7 @@
- # include <libintl.h>
- # define _(str) gettext(str)
- #else
-+# include <grub/misc.h>
- # define _(str) grub_gettext(str)
- #endif
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-Other option would be to move these:
-----
-const char *EXPORT_FUNC(grub_gettext_dummy) (const char *s);
-extern const char *(*EXPORT_VAR(grub_gettext)) (const char *s);
-----
+iF4EAREKAAYFAksLgJoACgkQNak7dOguQgk+fgD/cWrYfiDZrOeRmvv45IbklVSX
+fPq6RHyEjY95AdrnwC8A/Aj6TV0HJXcRKKGJ3t8FFehBYN7vQaq2rxLa5/hytOE3
+=LUHe
+-----END PGP SIGNATURE-----
 
-from misc.h to i18n.h (internal). I haven't tested but if it works it
-includes less things of course and could be better if it's not needed.
-
-Thanks,
-
--- 
-Carles Pina i Estany
-	http://pinux.info
+--------------enig038FC240ACE0D83A032799B3--
 
 
