@@ -1,51 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCtsm-0000hf-Lv
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 06:48:32 -0500
+	id 1NCuED-0003Cj-P7
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 07:10:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCtsk-0000hN-Si
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 06:48:30 -0500
+	id 1NCuEB-0003Au-50
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:10:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCtsf-0000gL-4l
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 06:48:29 -0500
-Received: from [199.232.76.173] (port=37961 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCtse-0000gA-SK
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 06:48:24 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:53741 helo=aybabtu.com)
+	id 1NCuE6-00035u-6G
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:10:38 -0500
+Received: from [199.232.76.173] (port=51333 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCuE5-00035g-Nr
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:10:33 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:56204 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCtse-000385-CU
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 06:48:24 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCuE5-0005ka-7P
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 07:10:33 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCtsc-0003Pz-T9
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:48:23 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCuDz-0003h2-Tt
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:10:29 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NCtsc-0008TD-C0
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:48:22 +0100
-Date: Tue, 24 Nov 2009 12:48:22 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1NCuDz-00006O-6v
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 13:10:27 +0100
+Date: Tue, 24 Nov 2009 13:10:27 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091124114822.GA32552@thorin>
-References: <20090801143415.GD22989@thorin>
-	<d7ead6de0908010737x319a647eodb696abd6f6d56a@mail.gmail.com>
-	<20090801150529.GD23133@thorin>
-	<d7ead6de0908010813j6c39661i573f14aad16b3f56@mail.gmail.com>
-	<20090802213836.GD15139@thorin>
-	<d7ead6de0908021442p5168a0d7ie641a84e889c02ff@mail.gmail.com>
-	<20090802224120.GJ15139@thorin>
-	<d7ead6de0908140820i4898ed36v4be0dd2ad7b7c8d8@mail.gmail.com>
-	<20091124112101.GA20451@fencepost.gnu.org>
-	<20091124113437.GA32380@thorin>
+To: grub-devel@gnu.org
+Message-ID: <20091124121027.GA317@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091124113437.GA32380@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Don't pass filename in multiboot command line
+Subject: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,18 +47,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2009 11:48:31 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 12:10:39 -0000
 
-On Tue, Nov 24, 2009 at 12:34:37PM +0100, Robert Millan wrote:
-> 
-> You're right.  We should have documented this better.  Perhaps by mentioning
-> it in NEWS and in the release announcement.  Sorry about that.
 
-And in spite of that, both versions comply with the letter of the Multiboot
-specification.  Always keep in mind, when implementing a standard you must
-follow the text and not the reference implementation.  Never make any
-assumptions about what an implementation can do other than what is
-explicitly described in the text.
+Hi,
+
+Help is needed in order to provide the last bit that will make gfxmenu
+functional: fonts of multiple sizes.
+
+The sample tarball at http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz
+includes a set of prebuilt fonts.  They were built using a Java utility
+which ended up being replaced with grub-mkfont in our repository.
+
+In order to provide the basic infrastructure so that theme authors can
+begin developing their artwork, we need GRUB to build fonts from the original
+unifont files (unifont.bdf or unifont.pcf.gz).
+
+Can someone figure out appropiate parameters for grub-mkfont, such that
+when applied on unifont.bdf or unifont.pcf.gz they will output suitable
+PF2 font files?  A font file is suitable if it can be used to replace the
+prebuilt ones in overlay_2009-07-19.tar.gz and its themes can still use
+them.
 
 -- 
 Robert Millan
