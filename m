@@ -1,49 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NCxf5-0001ip-L3
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 10:50:39 -0500
+	id 1NCzJ8-0000MG-0S
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 12:36:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NCxf4-0001i6-Ip
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 10:50:38 -0500
+	id 1NCzJ6-0000LR-1a
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:36:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NCxf2-0001gZ-Ov
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 10:50:38 -0500
-Received: from [199.232.76.173] (port=50240 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NCxf2-0001gQ-I1
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 10:50:36 -0500
-Received: from gator297.hostgator.com ([74.53.228.114]:47532)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1NCxf2-0005wk-6a
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 10:50:36 -0500
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
-	h=Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
-	b=FRk4AKHLR2YZRQtSAwsg2+AzMss1Km2A+bGAdcuH/MOQbzCbyk0RP+VS9zF7NoU0fup1lDsG9xhAf+6cuq4Q6ZqkOhUdth4VrT4oWa57Qw4yJHr0x0FJHl0cv6IH7/IX;
-Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:45935
-	helo=svelte)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>)
-	id 1NCxez-0005y8-BZ; Tue, 24 Nov 2009 09:50:33 -0600
-Date: Tue, 24 Nov 2009 07:50:29 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	id 1NCzJ1-0000Hk-JI
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:36:03 -0500
+Received: from [199.232.76.173] (port=50613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NCzJ1-0000He-8t
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:35:59 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:46341 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NCzJ0-0002gC-Si
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 12:35:59 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1NCzIy-0007Tu-7A
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 18:35:56 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1NCzIx-0008NA-Fp
+	for grub-devel@gnu.org; Tue, 24 Nov 2009 18:35:55 +0100
+Date: Tue, 24 Nov 2009 18:35:55 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091124075029.34723a43@svelte>
-In-Reply-To: <4B09E31C.7070207@gmail.com>
-References: <20091123004418.GA14340@pina.cat>
-	<4B09E31C.7070207@gmail.com>
-X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/w.9SzwpB0DZEaQ1VE2nr+Gd";
-	protocol="application/pgp-signature"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: phcoder@gmail.com, Robert Millan <rmh@aybabtu.com>
-Subject: Re: [URGENT] Re: bazaar
+Message-ID: <20091124173555.GA32105@thorin>
+References: <20091124121027.GA317@thorin>
+	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,73 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2009 15:50:38 -0000
+X-List-Received-Date: Tue, 24 Nov 2009 17:36:04 -0000
 
---Sig_/w.9SzwpB0DZEaQ1VE2nr+Gd
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Nov 24, 2009 at 04:27:13PM +0100, Michal Suchanek wrote:
+> 
+> I suspect what you are asking is impossible.
+> 
+> As far as I understand unifont is a single bitmap font in a single
+> pixel size and the tarball you sent contains multiple font faces in
+> multiple sizes.
 
-On Mon, 23 Nov 2009 02:19:24 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
+Any idea how were those fonts built, then?
 
-> Carles Pina i Estany wrote:
-> > Hello,
-> >
-> > I have to go to sleep now, but I've realized about a mistake or at
-> > least unexpected behaviour.
-> ...
-> Looks like the mess is actually more profound than you describe.
-> You
-> replaced our mainstream with your branch. Looks like bzr failed at its
-> primary task: protect against unintentional or intentional  deletion
-> of files.  We should think of a way to make trunks and experimental
-> branch commit-only. Meanwhile nobody pushes until further notice.
-> I'll see how it can be recovered and protected.
-> Robert: What is your latest backup before this accidental replacement?
+> It could be achieved by converting the said fonts rather than unifont
+> but it seems you want to avoid that for some reason.
 
-The =E2=80=98append_revisions_only=E2=80=99 option should probably be set f=
-or all
-public branches to prevent accidental non-commit changes (i.e.,
-pushing that would reorder revisions, since =E2=80=98push=E2=80=99 is reall=
-y a
-mirroring operation and can change revision numbers for existing
-revisions).  Add =E2=80=98append_revisions_only =3D True=E2=80=99 to the
-branch's .bzr/branch/branch.conf (or, for new branches, use the
---append-revisions-only option when creating the branch with bzr init).
-See
-<http://doc.bazaar-vcs.org/bzr.2.0/en/user-reference/#append-revisions-only>
- for details.
+Why would I want to convert those fonts?  My goal is figuring out how to
+provide suitable font files out of the usual selection of free fonts that
+is provided by distributors.  So far I only know of unifont in this
+selection, but there's certainly more.  Can you help?
 
-When append_revisions_only is set, pushing to trunk can be done, but
-it won't alter existing revisions, so it will prevent problems.  You
-can't use the 'uncommit' command then, of course, but that is by
-design.  To revert a revision (e.g., revno 44) you would use=20
-'bzr merge -r 44..43 ; bzr commit' instead, as this is an appending
-operation only.
+-- 
+Robert Millan
 
-Obviously a malicious user can corrupt the repository since the
-SSH/SFTP transport we're using allows full raw file access for
-committers, but it's the accidental mess-ups we are really concerning
-ourselves with since we have to trust committers anyway--hopefully we
-have frequent automated backups.  (It might be worthwhile looking into
-using revision signing at some point though as well as an extra measure
-of security; I haven't used Bazaar's revision signing yet.)
-
-Regards,
-Colin
-
---Sig_/w.9SzwpB0DZEaQ1VE2nr+Gd
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAksMAMUACgkQokx8fzcGbYcCwQCfecplrtQerMKyIO8ilypbo8bT
-ymkAnjt8tf1kjfxMHSBs+jyVf7mg9byS
-=9qES
------END PGP SIGNATURE-----
-
---Sig_/w.9SzwpB0DZEaQ1VE2nr+Gd--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
