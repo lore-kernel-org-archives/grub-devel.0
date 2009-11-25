@@ -1,38 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ND5mh-0006Px-VL
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2009 19:31:04 -0500
+	id 1NDDlN-0004U2-PH
+	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2009 04:02:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ND5me-0006Of-93
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 19:31:00 -0500
+	id 1NDDlL-0004TN-PF
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 04:02:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ND5mZ-0006MX-2x
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 19:30:59 -0500
-Received: from [199.232.76.173] (port=58950 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ND5mY-0006MU-SV
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 19:30:54 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:51616
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1ND5mY-0002rU-52
-	for grub-devel@gnu.org; Tue, 24 Nov 2009 19:30:54 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 2AD7E288FBA11
-	for <grub-devel@gnu.org>; Wed, 25 Nov 2009 01:30:53 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 8AB926971; Wed, 25 Nov 2009 00:30:59 +0000 (GMT)
-Date: Wed, 25 Nov 2009 00:30:59 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091125003059.GA31362@pina.cat>
-References: <20091122235013.GA12142@pina.cat> <20091123120412.GE25009@thorin>
-	<20091125000812.GA30522@pina.cat>
+	id 1NDDlG-0004Ra-Pw
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 04:02:10 -0500
+Received: from [199.232.76.173] (port=46563 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NDDlG-0004RX-J0
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 04:02:06 -0500
+Received: from mail-fx0-f213.google.com ([209.85.220.213]:60651)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1NDDlE-0002lw-QR
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 04:02:05 -0500
+Received: by fxm5 with SMTP id 5so8141942fxm.8
+	for <grub-devel@gnu.org>; Wed, 25 Nov 2009 01:02:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=3mZiHclQRQEy9YkazEb+WbprJtLs3nl3VE298C8zbKo=;
+	b=pPjXFEhfN04N/cV3kS8urCHPvgYnK7wUk6N1u3diQJHV65E3I2S/7GfyavGrRjzXPT
+	uJthfP+a0RMAaUXKrAHBnD4Ew5j4o1S1UsONlBINmxK86YY5Bd/KrmNMd4kt4unIip7l
+	6qsqatk2VLD46TiUyFEI5p5wFnJH3i/hcQkqk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=ssxWP5B3iFVyZyM9rTzNmZjzCG5vhn76vZ3wZgJcbQBaw67/Apa5/tRuodVf3bsNaS
+	WwVIlmW9027YMrkmsu9mluyux+nipxRaJwGzqxtQaLjIMAj2I8JipY+1IuApCC2A6fEm
+	UY9gL+x9WISE5py3Z80jo78j7s62h2UP5evw0=
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="uAKRQypu60I7Lcqm"
-Content-Disposition: inline
-In-Reply-To: <20091125000812.GA30522@pina.cat>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettextize normal/menu_text.c (print_timeout)
+Sender: hramrach@gmail.com
+Received: by 10.239.139.89 with SMTP id s25mr780174hbs.113.1259139723090; Wed, 
+	25 Nov 2009 01:02:03 -0800 (PST)
+In-Reply-To: <20091124232059.GA5332@thorin>
+References: <20091124121027.GA317@thorin>
+	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com> 
+	<20091124173555.GA32105@thorin> <20091124110646.42f051d6@svelte> 
+	<4B0C3762.9000700@gmail.com> <20091124232059.GA5332@thorin>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Wed, 25 Nov 2009 10:01:43 +0100
+X-Google-Sender-Auth: e0b555c559aeceab
+Message-ID: <a5d587fb0911250101s53a34ccbo7d681ab6a74f3248@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,174 +61,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Nov 2009 00:31:00 -0000
+X-List-Received-Date: Wed, 25 Nov 2009 09:02:12 -0000
 
+2009/11/25 Robert Millan <rmh@aybabtu.com>:
+> On Tue, Nov 24, 2009 at 08:43:30PM +0100, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+>> I identified number of fonts as one of the reason of gfxmenu needing
+>> important amount of time to load. I prefer to have few nice looking free
+>> fonts with reasonable unicode coverage (we'll need it because of
+>> gettext) and load only ones really needed
+>> [...]
+>> > I think that true bitmap fonts will look much, much better than
+>> > converted outline fonts, but perhaps if we added an 8-bit alpha channe=
+l
+>> > to the font format and grub-mkfont could do anti-aliasing during the
+>> > conversion process; then I think we could make use of all the free
+>> > outline fonts
+>> I'm ok wth doing any kind of preprocessing in grub-mkfont but grub2 has
+>> to remain simple in order to ensure reasonable performance even on slow
+>> system (curren't it's not the case and more work is needed for
+>> optimising it)
+>
+> I understand there's a lot of room for improvement, but it'd be interesti=
+ng to
+> start providing a basic set of fonts so that we get the ball rolling and
+> theme authors can beging doing their artist work.
+>
+> Has someone obtained a working multi-size setup with grub-mkfont + unifon=
+t?
+> Currently I just know that the default ascii.pf2 works (but doesn't have =
+any
+> single-size theme that would play well with it).
+>
 
---uAKRQypu60I7Lcqm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+As I said that's pretty much impossible.
 
+unifont.ttf is just the bitmap squares recorded as outline, and even
+if you generate multiple sizes of bitmaps from that (and most of these
+are bound to be ugly bordering on useless) you still get only a single
+face which would not be acceptable for most theme authors.
 
-Hi,
+I would suggest looking at the bitmap fonts which used to be installed
+with X. They provide bitmaps in multiple sizes for multiple languages
+although the unicode coverage is much poorer than with unifont.
 
-On Nov/25/2009, Carles Pina i Estany wrote:
-> 
-> Hi,
-> 
-> > > +  const char *msg_localized = _("   The highlighted entry will be booted automatically in %ds.");
-> > > +  const int msg_localized_len = grub_strlen (msg_localized);
-> > > +  const int number_spaces = GRUB_TERM_WIDTH - msg_localized_len;
-> > 
-> > Seems like the right approach.  I wonder if we should do something
-> > about the preceding spaces too...
-> 
-> find attached a patch that gettextizes menu_text.c
+Other thing we might try is scaling the font in grub itself. This is
+poor typography because proper scalable fonts are adjusted for
+different sizes, the outlines aren't simply scaled.
 
-now yes, attached
+However, grub has decent scaling that can be applied to images so it
+can be applied to fonts to get things started. Then we need 2-3 type
+faces in a single size which is probably much easier to get.
 
-BTW, I left spaces on the left of lot of strings. In my opinion I would
-delete it and call print_spaces(3);. Fine? (or call grub_printf ("   ");
-).
+Note that with truetype fonts most fonts (besides the crappy
+English-only fonts) specialize on a family of languages that use the
+same writing system and the glyphs for other writing systems tend to
+be poorly drawn or non-existent.
 
-I removed the \n from the end of strings and used grub_putchar ('\n');
-or grub_printf ("\n\n"); to not bother the translators and reuse the
-strings.
+This is understandable as no font author can possibly know how the
+glyphs for all the various languages fit together. This also means
+that
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+ - you typically have to install fonts specifically for language(s)
+you intend to use
 
---uAKRQypu60I7Lcqm
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="gettext_menu_text.patch"
+ - glyph fallback is integral part of any decent font system. Some try
+to determine the nearest matching font automatically with varying
+success, in some systems you can specify different fonts for different
+unicode ranges (which are then scaled to fit together).
 
-=== modified file 'normal/menu_text.c'
---- normal/menu_text.c	2009-11-23 20:59:24 +0000
-+++ normal/menu_text.c	2009-11-25 00:02:18 +0000
-@@ -39,7 +39,8 @@ static grub_uint8_t grub_color_menu_high
- void
- grub_wait_after_message (void)
- {
--  grub_printf ("\nPress any key to continue...");
-+  grub_putchar('\n');
-+  grub_printf (_("Press any key to continue..."));
-   (void) grub_getkey ();
-   grub_putchar ('\n');
- }
-@@ -84,25 +85,31 @@ static void
- print_message (int nested, int edit)
- {
-   grub_setcolorstate (GRUB_TERM_COLOR_NORMAL);
--
-+  
-+  grub_putchar ('\n');
-   if (edit)
-     {
--      grub_printf ("\n\
-+      grub_printf (_("\
-       Minimum Emacs-like screen editing is supported. TAB lists\n\
-       completions. Press Ctrl-x to boot, Ctrl-c for a command-line\n\
--      or ESC to return menu.");
-+      or ESC to return menu."));
-     }
-   else
-     {
--      grub_printf (_("\n\
--      Use the %C and %C keys to select which entry is highlighted.\n"),
-+      grub_printf (_("\
-+      Use the %C and %C keys to select which entry is highlighted."),
- 		   (grub_uint32_t) GRUB_TERM_DISP_UP, (grub_uint32_t) GRUB_TERM_DISP_DOWN);
--      grub_printf ("\
-+      grub_putchar ('\n');
-+
-+      grub_printf (_("\
-       Press enter to boot the selected OS, \'e\' to edit the\n\
--      commands before booting or \'c\' for a command-line.");
-+      commands before booting or \'c\' for a command-line."));
-       if (nested)
--	grub_printf ("\n\
--      ESC to return previous menu.");
-+        {
-+	  grub_putchar ('\n');
-+	  grub_printf (_("\
-+        ESC to return previous menu."));
-+	}
-     }
- }
- 
-@@ -263,15 +270,28 @@ get_entry_number (const char *name)
- }
- 
- static void
-+print_spaces (int number_spaces)
-+{
-+  int i;
-+  for (i = 0; i < number_spaces; i++)
-+    grub_putchar(' ');
-+}
-+
-+static void
- print_timeout (int timeout, int offset, int second_stage)
- {
-   /* NOTE: Do not remove the trailing space characters.
-      They are required to clear the line.  */
--  char *msg = "   The highlighted entry will be booted automatically in %ds.    ";
-+  const char *msg = _("   The highlighted entry will be booted automatically in %ds.");
-+  const int msg_localized_len = grub_strlen (msg);
-+  const int number_spaces = GRUB_TERM_WIDTH - msg_localized_len;
-+  
-   char *msg_end = grub_strchr (msg, '%');
- 
-   grub_gotoxy (second_stage ? (msg_end - msg) : 0, GRUB_TERM_HEIGHT - 3);
-   grub_printf (second_stage ? msg_end : msg, timeout);
-+  print_spaces (second_stage ? number_spaces : 0);
-+
-   grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
-   grub_refresh ();
- };
-@@ -360,8 +380,7 @@ run_menu (grub_menu_t menu, int nested, 
- 	  if (timeout >= 0)
- 	    {
- 	      grub_gotoxy (0, GRUB_TERM_HEIGHT - 3);
--              grub_printf ("\
--                                                                        ");
-+	      print_spaces (GRUB_TERM_WIDTH - 1);
- 	      grub_env_unset ("timeout");
- 	      grub_env_unset ("fallback");
- 	      grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
-@@ -517,7 +536,8 @@ static void
- notify_booting (grub_menu_entry_t entry,
- 		void *userdata __attribute__((unused)))
- {
--  grub_printf ("  Booting \'%s\'\n\n", entry->title);
-+  grub_printf (_("  Booting \'%s\'"), entry->title);
-+  grub_printf ("\n\n");
- }
- 
- /* Callback invoked when a default menu entry executed because of a timeout
-@@ -527,7 +547,9 @@ static void
- notify_fallback (grub_menu_entry_t entry,
- 		 void *userdata __attribute__((unused)))
- {
--  grub_printf ("\n  Falling back to \'%s\'\n\n", entry->title);
-+  grub_putchar('\n');
-+  grub_printf (_("  Falling back to \'%s\'"), entry->title);
-+  grub_printf ("\n\n");
-   grub_millisleep (DEFAULT_ENTRY_ERROR_DELAY_MS);
- }
- 
-@@ -541,7 +563,9 @@ notify_execution_failure (void *userdata
-       grub_print_error ();
-       grub_errno = GRUB_ERR_NONE;
-     }
--  grub_printf ("\n  Failed to boot default entries.\n");
-+  grub_putchar ('\n');
-+  grub_printf (_("  Failed to boot default entries."));
-+  grub_putchar ('\n');
-   grub_wait_after_message ();
- }
+ - there is a problem with Simplified Chinese/Traditional
+Chinese/Japanese. Some of the glyphs used by these writing systems
+have the same unicode codepoint but are slightly different in each. To
+get these rendered correctly you need special font for each. Blame the
+Unicode people.
 
+Thanks
 
---uAKRQypu60I7Lcqm--
+Michal
 
 
