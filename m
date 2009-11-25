@@ -1,61 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NDHkT-0001Aj-St
-	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2009 08:17:33 -0500
+	id 1NDIND-0006Pa-8E
+	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2009 08:57:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NDHkR-00019M-MP
-	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:17:31 -0500
+	id 1NDIN9-0006LY-1X
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:57:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NDHkK-00017Z-Dl
-	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:17:29 -0500
-Received: from [199.232.76.173] (port=42722 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NDHkI-00016v-T9
-	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:17:23 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:53694)
+	id 1NDIN1-0006FZ-Ss
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:57:28 -0500
+Received: from [199.232.76.173] (port=56410 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NDIN0-0006Ea-7n
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:57:22 -0500
+Received: from mail-pw0-f47.google.com ([209.85.160.47]:56815)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NDHkH-0003Tc-Sj
-	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:17:22 -0500
-Received: by fxm5 with SMTP id 5so8351790fxm.8
-	for <grub-devel@gnu.org>; Wed, 25 Nov 2009 05:17:20 -0800 (PST)
+	(envelope-from <tumashu@gmail.com>) id 1NDIMz-0007Q1-U7
+	for grub-devel@gnu.org; Wed, 25 Nov 2009 08:57:22 -0500
+Received: by pwi9 with SMTP id 9so5520689pwi.26
+	for <grub-devel@gnu.org>; Wed, 25 Nov 2009 05:57:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=7lKM1IUck5LXloreX8TnqOsuu/hULLzMufkntokBb8Q=;
-	b=s5z6yq25z+pxcgHv+K/8qcHMx5Jt75tNOQfpngMmn6cbNp9dySoQl5KONv/bRTV1VU
-	8nYe05B5j3HI5ccBuz9wgVAFujwKKXPZVMuahLv2NrCuKLTTmTz492fegQFGcuFyfOZd
-	L2y6bitPNpVTkfFwnXuwmh9jTKVAhqvWBbQtA=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=aiy5/UciEFGc+cON4fL79gfHPk4+4kRxljx3do6fQgE=;
+	b=Ls/5i7pXQEadcYtd9/fzPgO7UHudXnKFtj+eRNA46teKfR/z2z0avgOjuA5iHYu6BC
+	vtEkkLNhvCnl0vd0yhlkU136P4nb6UvxiTb5qzf2/aA/sAkxqr5521IZBue2CIME6itR
+	sc7V8qBqkfTmDuklh1KG+PQB9U4tc2bOiz6VY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=s+BtWDQNkxUKnn5HLxsafQSL2pJCwQlLzQvw27etuU5t306qiV8Z2ZVnJN8MrQUOMA
-	YTYSqGiPbp3XvJ5nk0PlnMNL6IvR40tWoLNkqUDoZjdNRxB0jWxAl023c9M3LBkGUNKm
-	C/3lGJdVRvGUe1al8NfdeX0OM64gDRQtgC4i4=
-Received: by 10.87.40.30 with SMTP id s30mr6005888fgj.25.1259155040297;
-	Wed, 25 Nov 2009 05:17:20 -0800 (PST)
-Received: from debian.bg45.phnet (hg-public-dock-5-dhcp.ethz.ch [82.130.80.5])
-	by mx.google.com with ESMTPS id d8sm14569248fga.8.2009.11.25.05.17.19
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 25 Nov 2009 05:17:19 -0800 (PST)
-Message-ID: <4B0D2E57.9060203@gmail.com>
-Date: Wed, 25 Nov 2009 14:17:11 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=s20PdXlV5SwbDjweUvbmXMRgKkmWfAsBe1IRSwaKbxFG+JIdSDrRMiRXDh/+WNtnlL
+	ZAFzsFpHfD5crWuFR4Agv/2QIcQV8XE3GNfPuE9RBom+c9+21LIqfyfHBx9IAAQ2YIU5
+	QeKxRjdUWuUYdNOC98JzlkuAwrzcn4QqVQsak=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20091124121027.GA317@thorin>	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
-	<20091124173555.GA32105@thorin>
-	<20091124110646.42f051d6@svelte> <4B0C3762.9000700@gmail.com>
-	<20091124232059.GA5332@thorin>
+Received: by 10.143.21.36 with SMTP id y36mr904226wfi.211.1259157438336; Wed, 
+	25 Nov 2009 05:57:18 -0800 (PST)
+In-Reply-To: <4B0D16D1.70300@gmail.com>
+References: <20091124121027.GA317@thorin>
+	<a5d587fb0911240727v14777d94uc3cacb8b6528cc9@mail.gmail.com>
+	<20091124173555.GA32105@thorin> <20091124110646.42f051d6@svelte>
+	<4B0C3762.9000700@gmail.com> <20091124232059.GA5332@thorin>
 	<a5d587fb0911250101s53a34ccbo7d681ab6a74f3248@mail.gmail.com>
-	<4B0D07BB.9060400@gmail.com>	<a5d587fb0911250312v5683a19bjbfe14535c73d345b@mail.gmail.com>
+	<4B0D07BB.9060400@gmail.com>
+	<a5d587fb0911250312v5683a19bjbfe14535c73d345b@mail.gmail.com>
 	<4B0D16D1.70300@gmail.com>
-	<a5d587fb0911250429n119d07a7h8fc02f30fc06a447@mail.gmail.com>
-In-Reply-To: <a5d587fb0911250429n119d07a7h8fc02f30fc06a447@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3B1BC6ADCD6934A79B110E9A"
+Date: Wed, 25 Nov 2009 21:57:18 +0800
+Message-ID: <86dc1cfc0911250557i71443457mafb50aaf54cf389d@mail.gmail.com>
+From: feng shu <tumashu@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
@@ -70,78 +62,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Nov 2009 13:17:32 -0000
+X-List-Received-Date: Wed, 25 Nov 2009 13:57:31 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3B1BC6ADCD6934A79B110E9A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Michal Suchanek wrote:
-> 2009/11/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
-m>:
->  =20
->> Michal Suchanek wrote:
->>    =20
->>> The difference is that the font is only a bitmap whereas scaling
->>> inside grub can do blending which should give much better results tha=
-n
->>> scaling bitmap into another bitmap.
+2009/11/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Michal Suchanek wrote:
+>>
+>> The difference is that the font is only a bitmap whereas scaling
+>> inside grub can do blending which should give much better results than
+>> scaling bitmap into another bitmap.
+>>
+>>
+> What do you mean by blending? Do you mean pixels with alpha channels?
+>>> The best way to choose between pre-scaling and scaling in grub is
+>>> benchmarking. Multiple fonts take longer to load but scaling even with
+>>> caching is likely to cause more performance hit.
+>>> How much fonts does an author need? We need either decrease number of
+>>> fonts simultaneously used or have faster font loader (both in preferenc=
+e).
+>>> As Robert said most important is to get things going and theme creators
+>>> can use other free fonts as well
+>>>
+>>
+>> Typically people want at the very least
+>>
+>> =C2=A0- serif font
+>> =C2=A0- sans-serif font
+>> =C2=A0- multiple sizes of the above so that the menu can have a larger
+>> title / be scaled to different screen sizes
+>>
+>> Sure, some would want their exact font in which the logo of their
+>> distribution is writen but this is outside of scope of Grub.
+>>
+>>
+>>>> =C2=A0- there is a problem with Simplified Chinese/Traditional
+>>>> Chinese/Japanese. Some of the glyphs used by these writing systems
+>>>> have the same unicode codepoint but are slightly different in each. To
+>>>> get these rendered correctly you need special font for each. Blame the
+>>>> Unicode people.
+>>>>
+>>>>
+>>>>
+>>> Let's not get into Unihan flamewar. There are other problems with other
+>>> languages which are more serious. Here are few of them:
+>>> 1) combining diacritics.
+>>> 2) ligatures. Important for indic languages
+>>> 3) context variants. Important for Arabic writing system.
+>>> 4) bidi. Important for Hebrew and Arabic writing system.
+>>>
+>>> Generally current gfxterm is pretty much unsuited for any of these 4
+>>> problems. And gotoxy is pretty ambiguous in bidi context
+>>> Few useful links:
+>>> http://en.wikipedia.org/wiki/Help:Multilingual_support
+>>> http://fr.wikipedia.org/wiki/Wikip%C3%A9dia:Unicode/Test/arabe
 >>>
 >>>
->>>      =20
->> What do you mean by blending? Do you mean pixels with alpha channels?
->>    =20
+>>
+>> Not being able to use combining diacritics sucks. Does that mean that
+>> grub won't be able to draw decomposed Unicode strings?
+>>
+> I haven't checked. But I suppose it doesn't since it stores one
+> codepoint per on-screen place
+>> Either way the four points above are things that gfxterm simply does
+>> not support
+> It may need a major changes to support :( And these changes may
+> propagate through whole terminal system (gotoxy concept is flawed)
+>> whereas Unihan flamewars are inherent feature of Unicode
+>>
+> You seem have missed variant selectors
+> (last paragraph of
+> http://en.wikipedia.org/wiki/Unihan#Graphemes_versus_glyphs)
+> And we're back to multichar per on-screen place problem
+>> and the gfxterm technically should be able to display CJK languages
+>> given a good enough font.
+>>
+>> Also if worse comes to worst Indic, Arabic or Hebrew can be feasibly
+>> written in Latin, Chinese cannot.
+>>
+> pinyin. I know it's disagreable to read for native speakers, but it's
+> similar for Arabic.
+
+show grub menu with pinyin?  it is very very stupid.
+
+> In worst case we can just say Japanese people to install Japanese fonts
+> only and bear with Chinese having a bit wrong rendering and vice-versa.
+>> Thanks
+>>
+>> Michal
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
 >
-> I mean that you can render the font bitmap in its native size to a
-> 32bit surface and use the bilinear scaling feature to resize that, for
-> example.=20
-It's equivalent to have partially transparent pixels
-> The advantage of on-the-fly scaling is that you really need
-> only a single font, the differently sized glyphs are created as
-> needed. The disadvantage over native fonts of different sizes is, of
-> course, lower quality.
->  =20
-I still don't think on-the-fly scaling, especially complicated one is a
-good solution to a problem.
-I think the est way is to find a set of TrueType fonts with adapted
-typefaces, render them to different sizes and add unifont as fallback.
-We could use on-the-fly cached scaling for unifont fallback and so its
-slowness will be less of a problem and may be better alternative than
-time required to load multiple versions of unifont. Also quality in this
-case is less of an issue too.
-> That doesn't really help. There isn't really a canonical reading every
-> Chinese speaking person is supposed to understand, and even if you
-> choose one as the standard it's not possible to derive the meaning of
-> a word from the reading but it is possible from the Chinese character.
->  =20
-Chinese people are usually familiar with either pinyin or
-Cantonese-based transliteration since they are widely used in Input Metho=
-ds
-> Hebrew and Arabic use letters that correspond to consonants so anybody
-> who knows the language and Latin alphabet should be able to read a
-> Latin transcription, though possibly with gritting teeth.
 >
->  =20
-Transliterating Arabic isn't good idea. It will make GRUB look like a
-big SMS
-But we don't speak of same issues either. The only issues is that
-Japanese or Chinese may see a similar symbol with similar rendering but
-from other language. It may be unnice but is understandable. If we
-really care about right symbol I suggest to use glyph variant codes.
->> similar for Arabic.
->> In worst case we can just say Japanese people to install Japanese font=
-s
->> only and bear with Chinese having a bit wrong rendering and vice-versa=
-=2E
->>    =20
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
 >
-> Yes, that's certainly a possibility but one has to be aware of this
-> limitation and perhaps mention it somewhere.
->
-> Thanks
->
-> Michal
 >
 >
 > _______________________________________________
@@ -149,29 +169,6 @@ s
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
->  =20
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig3B1BC6ADCD6934A79B110E9A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAksNLl8ACgkQNak7dOguQgnGDQEAojOFblKfcSK0zRInuYIKug9G
-U9WxyMAJEMDWvZbZUQQA/1zAMZkCXhfjZIfCgQVRapblC5cPVJ3AHM9qxhrWY8HA
-=BARE
------END PGP SIGNATURE-----
-
---------------enig3B1BC6ADCD6934A79B110E9A--
+>
 
 
