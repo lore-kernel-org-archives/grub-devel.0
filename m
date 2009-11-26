@@ -1,54 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NDgFg-0000I9-TU
-	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:24 -0500
+	id 1NDiuz-00049m-Na
+	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 13:18:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NDgFe-0000GN-BV
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:22 -0500
+	id 1NDiuw-00045p-B2
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 13:18:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NDgFZ-0000Db-Lj
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:21 -0500
-Received: from [199.232.76.173] (port=46270 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NDgFZ-0000DX-Ak
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:17 -0500
-Received: from mail-qy0-f196.google.com ([209.85.221.196]:55616)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fangqq@gmail.com>) id 1NDgFZ-000720-8f
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:17 -0500
-Received: by qyk34 with SMTP id 34so405777qyk.14
-	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 07:27:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=A/bOVmgwPSVlJ/nuhGEUm3TogdjgAsLw6z5LWCd7qmk=;
-	b=hFNo6/NXZQGa1csSsLFDFm0t6a1yKPMTQaG4ci0FSBrVzc0k0Xc23sTlfWM9Utsf+V
-	m1CXY0TQ4Zaf+0xPbfmO0hPTdahc7qh4w+V+4bkCc80PK4FqJOMKuBANhXBesjX++Eb3
-	gcdGaQmEdBMfomL+lvmQORI5R7K9UQVp7iSRU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=V0j2LjVBCKVuhqhz5NrrZxj+2DUydd26+NK0HGkgid8gmrG7Nix8erMg5j6Il4s0Gr
-	ye1o+VwZWwU0mJKJelqP4dB/66Bu+7wsCtgAFeHfYxluDuMSLkpeiTTnoecIHm0haxGq
-	ugSoL4l2ytV6ZuRKLUAehsCPWXRfyP9Ae814E=
-Received: by 10.224.20.210 with SMTP id g18mr4756385qab.325.1259249236551;
-	Thu, 26 Nov 2009 07:27:16 -0800 (PST)
-Received: from ?192.168.1.5? (c-65-96-156-243.hsd1.ma.comcast.net
-	[65.96.156.243])
-	by mx.google.com with ESMTPS id 20sm617764qyk.1.2009.11.26.07.27.14
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 26 Nov 2009 07:27:15 -0800 (PST)
-Message-ID: <4B0E9E51.4090803@gmail.com>
-Date: Thu, 26 Nov 2009 10:27:13 -0500
-From: Qianqian Fang <fangqq@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
-MIME-Version: 1.0
+	id 1NDiut-00041N-9M
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 13:18:08 -0500
+Received: from [199.232.76.173] (port=53202 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NDius-00040y-UV
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 13:18:06 -0500
+Received: from gator297.hostgator.com ([74.53.228.114]:57174)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1NDius-0003NK-NR
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 13:18:06 -0500
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
+	h=Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
+	b=ChapNw92qURYqPlW82QBHFI72oylPf9/EtF5M2s9xS9bpy6ndLhcX1ft9f0utdRWEipL2AROCoXe+DBpR1KTMGBcQBANzQOcO4IzAfRmqj6V89iJIkeruGy994M+Mlex;
+Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:51541
+	helo=svelte)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>)
+	id 1NDiup-0005m8-Su; Thu, 26 Nov 2009 12:18:04 -0600
+Date: Thu, 26 Nov 2009 10:18:00 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B0E062F.6000000@gmail.com> <1259226689.2847.3.camel@fz.local>
-In-Reply-To: <1259226689.2847.3.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Message-ID: <20091126101800.3f6971ba@svelte>
+In-Reply-To: <1258827893.15387.16.camel@fz.local>
+References: <4B07158F.2020404@gmail.com> <20091121154357.GA988@thorin>
+	<20091121101701.72853d48@svelte>
+	<1258827893.15387.16.camel@fz.local>
+X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/zH5phh56YvyoXkjWNjiHKm+";
+	protocol="application/pgp-signature"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: fonts for gfxmenu, help needed
+Cc: fzielcke@z-51.de
+Subject: Re: gfxmenu available in experimental
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +57,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Nov 2009 15:27:22 -0000
+X-List-Received-Date: Thu, 26 Nov 2009 18:18:11 -0000
 
-Felix Zielcke wrote:
-> Even with the old .pff font format the whole unicode was possible but it
-> was just slow IIRC.
-> At least it was slow with first version of .pf2 or grub-mkfont.
-> The .pf2 format itself is bitmap but see below. As input for grub-mkfont
-> they can be TTF.
->   
+--Sig_/zH5phh56YvyoXkjWNjiHKm+
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-that's great, does the font have to be monospaced (or
-dual-width for CJK)? what code point range you want
-this CJK font file to provide? CJK glyphs only?
+On Sat, 21 Nov 2009 19:24:53 +0100
+Felix Zielcke <fzielcke@z-51.de> wrote:
 
-> As input format for grub-mkconf we support everything libfreetype
-> supports, so TTF too.
->   
+> Am Samstag, den 21.11.2009, 10:17 -0800 schrieb Colin D Bennett:
+> > On Sat, 21 Nov 2009 16:43:57 +0100
+> > Robert Millan <rmh@aybabtu.com> wrote:
+> >=20
+> > > On Fri, Nov 20, 2009 at 11:17:51PM +0100, Vladimir
+> > '=CF=86-coder/phcoder'
+> > > Serbinenko wrote:
+> > > > Example menu is available at
+> > > > http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz
+> > >=20
+> > > Colin, we would need to know more details about the theme support
+> > > files.
+> > >=20
+> > > Are all the theme files in that tarball written by you?  Which
+> > images
+> > > did you make yourself?  I'm specially interested in the
+> > > terminal-box ones.
+> >=20
+> > It would be easier perhaps if I list the elements that I did not
+> > create:
+> >=20
+> > - The 'winter' background.
+> > - The Ubuntu theme logo image/text.
+> >=20
+>=20
+> What is with the fonts?
+> Helvetica is IIRC a font MacOS shipped with (or was it previous
+> Windows versions? At least my local Vista doestn't seem to have it)
+> And New Century Schoolbook seems to be a commercial font.
+> But what about all the other fonts you use?
+> Like all the 4x6.pf2 etc. ones? or lime or kate?
+=20
+I don't know about my Helvetica font--it may just be a
+different sans-serif font.  And New Century Schoolbook was somehow
+provided by a Gentoo package, apparently.  If it's commerical I will
+make sure to take it down.
 
-I guess you meant grub-mkfont. If that's the case, i.e. grub can
-handle gray-scale bitmaps, then, use grub-mkconf to convert
-WenQuanYi Micro Hei (Mono) will be my second recommendation
-next to the wqy bitmap song solution.
+The lime & kate fonts are from the GPL2'ed Artwiz fonts:
+<http://artwizaleczapka.sourceforge.net/>
 
-If grub happens to use fontconfig to handle fallback relationship,
-you do need to be aware about this bug, as fontconfig does not
-have everything to handle sfnt ttf format:
-https://bugs.freedesktop.org/show_bug.cgi?id=23336
+The 4x6, etc. fonts are the X.org stock bitmap fonts exported using
+xmbfed.
 
+Regards,
+Colin
+
+--Sig_/zH5phh56YvyoXkjWNjiHKm+
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAksOxlgACgkQokx8fzcGbYcJAQCbB0M3rhO27mfYgPyh7cbZmssB
+h6MAnRpQ7Z4+SkoFIUbPk59YybBkdaq+
+=SDeH
+-----END PGP SIGNATURE-----
+
+--Sig_/zH5phh56YvyoXkjWNjiHKm+--
 
 
