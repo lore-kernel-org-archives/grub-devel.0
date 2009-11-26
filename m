@@ -1,49 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NDmc7-0005bg-BX
-	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 17:14:59 -0500
+	id 1NDnZa-00089G-67
+	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 18:16:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NDmc5-0005au-39
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 17:14:57 -0500
+	id 1NDnZY-00084I-9R
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 18:16:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NDmc0-0005Yn-H6
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 17:14:56 -0500
-Received: from [199.232.76.173] (port=37833 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NDmc0-0005Ye-4h
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 17:14:52 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:44983)
+	id 1NDnZX-00081r-0Y
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 18:16:23 -0500
+Received: from [199.232.76.173] (port=49249 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NDnZW-00081j-Th
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 18:16:22 -0500
+Received: from ey-out-1920.google.com ([74.125.78.148]:65518)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1NDmbz-00032x-QQ
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 17:14:52 -0500
-Received: by fxm5 with SMTP id 5so1028697fxm.8
-	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 14:14:50 -0800 (PST)
+	(envelope-from <robpwr@gmail.com>) id 1NDnZW-00011S-D5
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 18:16:22 -0500
+Received: by ey-out-1920.google.com with SMTP id 3so313369eyh.34
+	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 15:16:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
-	:content-type; bh=ef46ZbmY1l1b6B3yaWe+VtAlVHbkMV+GTsoDEUrK4Ms=;
-	b=JacuKKOfdpqvp7XxNPYcPsl/g+p23hU+5JmU6dA3x3kJr8a/Kir8a+A/C486zl70Cf
-	73zIJlEgzGkcSyxnXEBQ1Cdrr+aIQMTfTfeDei/u6KYhc2P8ebobth9I6c7Y5TiHgVzL
-	GpqFBJbvVZq9iyg05WqVdwWeGG+5L+QIHndhw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
+	h=domainkey-signature:mime-version:sender:received:from:date
 	:x-google-sender-auth:message-id:subject:to:content-type;
-	b=lODi505W39OYvzpCUV24DPSnHkRmCSRv1ZheMmFdBIfFMpNzSX9SUSSi8CxMA4R+Y/
-	AB0Ji3rxT7fglkyQg73iuFT3Vrav48EDrnbq/qUfnXL/Ssr/Jip+AXVVD5DOyzJ+a3IL
-	kCYl7TpmJpRF7tbf2IXw7KeYXbhIaY2vvuzdo=
+	bh=JOcCQ56LyhoOQqnGq1gKqV2JoV5tAKSj1TBFEib/auo=;
+	b=CTTxUUMI4qUTJW8qj62YYPZlbN2Q5KqLYTTgepis48532sHB37cjPB9KaRy4Ov5VeV
+	ELmvOCPW4PHFvevVSk/ZOifpO65otjDMF4pJhhfYWLMc8j4eY/nCE0+x4aGC1ZrtegwS
+	lOrgtQrQE05sx/EwFN1NCWDVH/dgAmLjqNvhs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:from:date:x-google-sender-auth:message-id
+	:subject:to:content-type;
+	b=j3OSrCVIDKYQnOmXLEZ9juSP48O+OWY7QO7xc5K+qAYvgiZ1YLV4FrIEag1IPFdZSV
+	u9YJztB5MbOcbOVK6GyK5eUbSGfztjjUYiv1Rrb9cJ8H/7egRsJ/DN0T8mqgmMVXx2Qf
+	WNk+fM5mfA9e2Cc/sWu/BgDjfeqO0DBIeSuuU=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.196.81 with SMTP id u17mr24614hbi.165.1259273690176; Thu, 
-	26 Nov 2009 14:14:50 -0800 (PST)
-In-Reply-To: <4B0E9E51.4090803@gmail.com>
-References: <4B0E062F.6000000@gmail.com> <1259226689.2847.3.camel@fz.local> 
-	<4B0E9E51.4090803@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Thu, 26 Nov 2009 23:14:30 +0100
-X-Google-Sender-Auth: 792adbeee1bb150c
-Message-ID: <a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com>
+Sender: robpwr@gmail.com
+Received: by 10.213.24.28 with SMTP id t28mr324129ebb.92.1259277380413; Thu, 
+	26 Nov 2009 15:16:20 -0800 (PST)
+From: Rob Power <robpwr+dev@gmail.com>
+Date: Fri, 27 Nov 2009 00:15:58 +0100
+X-Google-Sender-Auth: 82eabf841a0627ed
+Message-ID: <d3f40dd70911261515w384114b5l732754dba6372c83@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/alternative; boundary=000e0ce0d636eeeadb04794e5cda
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: fonts for gfxmenu, help needed
+Subject: Re: Booting TrueCrypt Windows Hard Drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,66 +53,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Nov 2009 22:14:57 -0000
+X-List-Received-Date: Thu, 26 Nov 2009 23:16:25 -0000
 
-2009/11/26 Qianqian Fang <fangqq@gmail.com>:
-> Felix Zielcke wrote:
->>
->> Even with the old .pff font format the whole unicode was possible but it
->> was just slow IIRC.
->> At least it was slow with first version of .pf2 or grub-mkfont.
->> The .pf2 format itself is bitmap but see below. As input for grub-mkfont
->> they can be TTF.
->>
+--000e0ce0d636eeeadb04794e5cda
+Content-Type: text/plain; charset=ISO-8859-1
+
+Hi to all!
+I have a similar problem with this configuration:
+sda1 : Ubuntu boot Partition
+sda2 : Ubuntu Encrypted root
+sda3 : Windows XP (other people have same problem with Vista) encrypted with
+Truecrypt.
+There's a bug report related to this problem here (
+https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/484102 ) opened by
+another user.
+
+With grub-legacy everything works well: It chainloads the XP Truecrypt boot
+manager from a dump file. Here's the old menu.lst.
+------------------- menu.lst ---------------------------
+title Windows XP
+rootnoverify (hd0,2)
+makeactive
+chainloader (hd0,0)/truecrypt.mbr
+boot
+------------------------------
+------------------------------
+
+Now, all what I get from Truecrypt boot loader is this message:
+"TrueCrypt Boot Loader: Load damaged! Use Rescue Disk: Repair > Options >
+Restore Truecrypt Boot Loader"
+Here is my actual grub.cfg entry.
+-------------------- grub.cfg ---------------------------
+menuentry "Windows XP" {
+        insmod chain
+        set root=(hd0,3)
+    parttool (hd0,3) boot+
+        chainloader (hd0,1)/truecrypt.mbr
+-------------------------------------------------------------
+
+How did you succeed to make it boot?
+I mean, you find a way using drivemap to swap hd0 and hd1: is there a way to
+use drivemap for partitions? I suppose it's only for drives.
+Is there another workaround? I'll be glad to try it on my system to find the
+solution.
+Thanks in advance.
+Rob
+
+--000e0ce0d636eeeadb04794e5cda
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi to all!<br>I have a similar problem with this configuration:<br>sda1 : U=
+buntu boot Partition<br>sda2 : Ubuntu Encrypted root<br>sda3 : Windows XP (=
+other people have same problem with Vista) encrypted with Truecrypt.<br>
+
+
+There&#39;s a bug report related to this problem here (<a href=3D"https://b=
+ugs.launchpad.net/ubuntu/+source/grub2/+bug/484102" target=3D"_blank">https=
+://bugs.launchpad.net/ubuntu/+source/grub2/+bug/484102</a> ) opened by anot=
+her user.<br>
+
+<br>
+With grub-legacy everything works well: It chainloads the XP Truecrypt boot=
+ manager from a dump file. Here&#39;s the old menu.lst.<br>----------------=
+--- menu.lst ---------------------------<br>title Windows XP<br>rootnoverif=
+y (hd0,2)<br>
+
+
+makeactive<br>chainloader (hd0,0)/truecrypt.mbr<br>boot<br>----------------=
+--------------<div id=3D":7m" class=3D"ii gt">-----------------------------=
+-<br><br>Now, all what I get from Truecrypt boot loader is this message:<br=
 >
-> that's great, does the font have to be monospaced (or
 
-Grub is capable of displaying variable width fonts but monospace fonts
-may be preferred for some uses.
+&quot;TrueCrypt Boot Loader: Load damaged! Use Rescue Disk: Repair &gt; Opt=
+ions &gt; Restore Truecrypt Boot Loader&quot;<br>
+Here is my actual grub.cfg entry.<br>-------------------- grub.cfg --------=
+-------------------<br>menuentry &quot;Windows XP&quot; {<br>=A0=A0=A0=A0=
+=A0=A0=A0 insmod chain<br>=A0=A0=A0=A0=A0=A0=A0 set root=3D(hd0,3)<br>=A0=
+=A0=A0 parttool (hd0,3) boot+<br>=A0=A0=A0=A0=A0=A0=A0 chainloader (hd0,1)/=
+truecrypt.mbr<br>
 
-> dual-width for CJK)? what code point range you want
-> this CJK font file to provide? CJK glyphs only?
 
-Ideally grub should use as few fonts as possible so a font with both
-CJK glyphs and Latin glyphs is preferable.
+-------------------------------------------------------------<br><br>How di=
+d you succeed to make it boot?<br>I
+mean, you find a way using drivemap to swap hd0 and hd1: is there a way
+to use drivemap for partitions? I suppose it&#39;s only for drives.<br>
+Is there another workaround? I&#39;ll be glad to try it on my system to fin=
+d the solution.<br>Thanks in advance.<br><font color=3D"#888888">Rob</font>=
+</div>
 
-As you pointed out the glyphs in Unifont are mostly ported from wqy
-fonts so unifont would be one such font.
-
-We may need a special font for Japanese and a method to load different
-primary font when displaying the grub menu in Japanese is desired or
-extend grub to support combining variant marks.
-
-Unfortunately, unifont is only provided in single variant and size
-which is most troublesome in my view.
-
-I expect that theme authors would want at least two font variants
-(Song, Hei) and some larger font sizes for captions or displaying
-simple few line menu on high resolution screens.
-
->
->> As input format for grub-mkconf we support everything libfreetype
->> supports, so TTF too.
->>
->
-> I guess you meant grub-mkfont. If that's the case, i.e. grub can
-> handle gray-scale bitmaps, then, use grub-mkconf to convert
-
-Grub does not support grayscale in its font format. The pf2 files are
-a collection of 1bit deep transparency masks.
-
-> WenQuanYi Micro Hei (Mono) will be my second recommendation
-> next to the wqy bitmap song solution.
->
-> If grub happens to use fontconfig to handle fallback relationship,
-> you do need to be aware about this bug, as fontconfig does not
-> have everything to handle sfnt ttf format:
-> https://bugs.freedesktop.org/show_bug.cgi?id=23336
-
-Grub does not use fontconfig.
-
-Thanks
-
-Michal
+--000e0ce0d636eeeadb04794e5cda--
 
 
