@@ -1,50 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NDdqI-0002Dq-FD
-	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 07:53:02 -0500
+	id 1NDgFg-0000I9-TU
+	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NDdqF-0002Ck-NX
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 07:53:00 -0500
+	id 1NDgFe-0000GN-BV
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NDdqB-0002A9-5E
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 07:52:59 -0500
-Received: from [199.232.76.173] (port=56011 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NDdqB-0002A5-1t
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 07:52:55 -0500
-Received: from flatline.sindominio.net ([82.144.4.26]:57948)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1NDdq9-00024Z-Up
-	for grub-devel@gnu.org; Thu, 26 Nov 2009 07:52:54 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id C04F726254D
-	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 13:52:48 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id KU8lGYgTWe2s for <grub-devel@gnu.org>;
-	Thu, 26 Nov 2009 13:52:44 +0100 (CET)
-Received: from nubol.oskuro.net (144.132.219.87.dynamic.jazztel.es
-	[87.219.132.144])
-	by flatline.sindominio.net (Postfix) with ESMTPA id 795D026249A
-	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 13:52:43 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 1B0413AE73D; Thu, 26 Nov 2009 13:52:39 +0100 (CET)
-Date: Thu, 26 Nov 2009 13:52:38 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091126125238.GA3511@nubol.oskuro.net>
-References: <20091125223104.GA1032@pina.cat> <20091126015335.GB32241@thorin>
-	<20091126123144.GL6439@riva.ucam.org>
+	id 1NDgFZ-0000Db-Lj
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:21 -0500
+Received: from [199.232.76.173] (port=46270 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NDgFZ-0000DX-Ak
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:17 -0500
+Received: from mail-qy0-f196.google.com ([209.85.221.196]:55616)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fangqq@gmail.com>) id 1NDgFZ-000720-8f
+	for grub-devel@gnu.org; Thu, 26 Nov 2009 10:27:17 -0500
+Received: by qyk34 with SMTP id 34so405777qyk.14
+	for <grub-devel@gnu.org>; Thu, 26 Nov 2009 07:27:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=A/bOVmgwPSVlJ/nuhGEUm3TogdjgAsLw6z5LWCd7qmk=;
+	b=hFNo6/NXZQGa1csSsLFDFm0t6a1yKPMTQaG4ci0FSBrVzc0k0Xc23sTlfWM9Utsf+V
+	m1CXY0TQ4Zaf+0xPbfmO0hPTdahc7qh4w+V+4bkCc80PK4FqJOMKuBANhXBesjX++Eb3
+	gcdGaQmEdBMfomL+lvmQORI5R7K9UQVp7iSRU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=V0j2LjVBCKVuhqhz5NrrZxj+2DUydd26+NK0HGkgid8gmrG7Nix8erMg5j6Il4s0Gr
+	ye1o+VwZWwU0mJKJelqP4dB/66Bu+7wsCtgAFeHfYxluDuMSLkpeiTTnoecIHm0haxGq
+	ugSoL4l2ytV6ZuRKLUAehsCPWXRfyP9Ae814E=
+Received: by 10.224.20.210 with SMTP id g18mr4756385qab.325.1259249236551;
+	Thu, 26 Nov 2009 07:27:16 -0800 (PST)
+Received: from ?192.168.1.5? (c-65-96-156-243.hsd1.ma.comcast.net
+	[65.96.156.243])
+	by mx.google.com with ESMTPS id 20sm617764qyk.1.2009.11.26.07.27.14
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 26 Nov 2009 07:27:15 -0800 (PST)
+Message-ID: <4B0E9E51.4090803@gmail.com>
+Date: Thu, 26 Nov 2009 10:27:13 -0500
+From: Qianqian Fang <fangqq@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20091126123144.GL6439@riva.ucam.org>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.31-1-686 i686)
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext: --no-hash in msgmft
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B0E062F.6000000@gmail.com> <1259226689.2847.3.camel@fz.local>
+In-Reply-To: <1259226689.2847.3.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,28 +61,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Nov 2009 12:53:00 -0000
+X-List-Received-Date: Thu, 26 Nov 2009 15:27:22 -0000
 
-On Thu, Nov 26, 2009 at 12:31:45PM +0000, Colin Watson wrote:
-> If nothing else, one could use something like 'msgunfmt - | msgfmt
-> --no-hash -'; but I'd expect that we'd want to generate separate .mo
-> files for /boot/grub anyway, since we don't need strings from util/ in
-> there.
+Felix Zielcke wrote:
+> Even with the old .pff font format the whole unicode was possible but it
+> was just slow IIRC.
+> At least it was slow with first version of .pf2 or grub-mkfont.
+> The .pf2 format itself is bitmap but see below. As input for grub-mkfont
+> they can be TTF.
+>   
 
-Yes, we'd probably want to make two domains: grub and grub-kernel or
-whatever.
+that's great, does the font have to be monospaced (or
+dual-width for CJK)? what code point range you want
+this CJK font file to provide? CJK glyphs only?
 
-To avoid having two domains, we could try to have the strings for both ut=
-ils
-and kernel in just one po file (like now) but generate a temporary pot fi=
-le
-with just the kernel strings. Merging the full pos against this pot would
-discard many strings, and compiling those temporary po files (w/o a hash)
-would get rid of the unused strings.
+> As input format for grub-mkconf we support everything libfreetype
+> supports, so TTF too.
+>   
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+I guess you meant grub-mkfont. If that's the case, i.e. grub can
+handle gray-scale bitmaps, then, use grub-mkconf to convert
+WenQuanYi Micro Hei (Mono) will be my second recommendation
+next to the wqy bitmap song solution.
+
+If grub happens to use fontconfig to handle fallback relationship,
+you do need to be aware about this bug, as fontconfig does not
+have everything to handle sfnt ttf format:
+https://bugs.freedesktop.org/show_bug.cgi?id=23336
+
 
 
