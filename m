@@ -1,51 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEBDH-0008AO-Cf
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2009 19:30:59 -0500
+	id 1NEC2r-0004m3-9i
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2009 20:24:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEBDF-00089n-Ua
-	for grub-devel@gnu.org; Fri, 27 Nov 2009 19:30:57 -0500
+	id 1NEC2p-0004lb-Tu
+	for grub-devel@gnu.org; Fri, 27 Nov 2009 20:24:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEBDA-00087j-Vl
-	for grub-devel@gnu.org; Fri, 27 Nov 2009 19:30:57 -0500
-Received: from [199.232.76.173] (port=48346 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEBDA-00087a-Rl
-	for grub-devel@gnu.org; Fri, 27 Nov 2009 19:30:52 -0500
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:56203)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NEBDA-0005fe-3q
-	for grub-devel@gnu.org; Fri, 27 Nov 2009 19:30:52 -0500
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nAS0UnTI004423
-	for <grub-devel@gnu.org>; Fri, 27 Nov 2009 16:30:49 -0800 (PST)
-MIME-version: 1.0
-Content-type: text/plain; delsp=yes; format=flowed; charset=utf-8
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KTS00C00MNGUW00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Fri,
-	27 Nov 2009 16:30:49 -0800 (PST)
-Received: from [10.136.135.130]
-	(166-205-136-003.mobile.mymmode.com [166.205.136.3])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KTS00I2KMRALR50@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Fri, 27 Nov 2009 16:30:49 -0800 (PST)
-Date: Fri, 27 Nov 2009 16:30:40 -0800
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <4B10681D.5090406@gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <F9CDEA0F-D2F5-4E1C-A6FD-E45640CD6E15@sun.com>
-X-Mailer: iPhone Mail (7D11)
-Content-transfer-encoding: QUOTED-PRINTABLE
-References: <ca0f59980908160020r481bc660k21f10df2279aca7c@mail.gmail.com>
-	<20090817134639.GJ32551@thorin>
-	<ca0f59980908180626y644dd5b9idc64e0f424fb11ba@mail.gmail.com>
-	<20091123112634.GA24427@thorin> <4B10681D.5090406@gmail.com>
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: UGA FB driver (Re: [GITGRUB] FB driver for EFI)
+	id 1NEC2l-0004hQ-8i
+	for grub-devel@gnu.org; Fri, 27 Nov 2009 20:24:15 -0500
+Received: from [199.232.76.173] (port=42990 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEC2l-0004hN-6e
+	for grub-devel@gnu.org; Fri, 27 Nov 2009 20:24:11 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:53846
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NEC2l-0001sy-4k
+	for grub-devel@gnu.org; Fri, 27 Nov 2009 20:24:11 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id F16B8281B6D0B
+	for <grub-devel@gnu.org>; Sat, 28 Nov 2009 02:24:09 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 57B7D1582C; Sat, 28 Nov 2009 01:24:17 +0000 (GMT)
+Date: Sat, 28 Nov 2009 01:24:17 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091128012417.GA8530@pina.cat>
+References: <20091128000948.GA2764@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091128000948.GA2764@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: gettext: normal_menu.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,41 +44,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Nov 2009 00:30:58 -0000
+X-List-Received-Date: Sat, 28 Nov 2009 01:24:16 -0000
 
 
+Hi,
 
-On Nov 27, 2009, at 4:00 PM, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko <phcoder@gmail.co=20
-m> wrote:
+On Nov/28/2009, Carles Pina i Estany wrote:
 
-> Robert Millan wrote:
->> I merged this patch, with some adjustments.
->>
->> GOP is intentionally left out.  It depends on missing struct =20
->> definitions
->> not present in the patch, which would be easy to reconstruct based=
- =20
->> reusing
->> UGA ones but I don't have the hardware to test it.
->>
->>
-> I reconstructed GOP parts using qemu-tianocore-x64 as test platform=
-.
-> Already merged.
+> Find attached the patch and ChangeLog for normal_menu.c
 
-  Excellent, thanks!
+new version with two improvements:
+a) uses grubcharwidth to calculate the width of the string (for the
+characters that doesn't have any width, etc.). This has to be consistent
+with GRUB_TERM_WIDTH.
 
->> And in any case, our future direction are standalone, free drivers=
-.
->>
-> Agreed but till our free drivers mature (I'm really looking forward=
- =20
-> for
-> your lib-linux) we'll need this fallback
+b) ensure that strings that doesn't fit in one line will be correctly
+handled and indented. This can happen in languages where the separator
+is not a space. I've checked if there is some unicode character to say
+"word separator" and I didn't find, so it adds the newline wherever is
+fine for the terminal width.
 
-  +100 :)).
+Question: getstringwidth should be in normal/menu_text.c like it's now
+or in kern/term.c like grub_getchardwidth.
 
-   --S
+Some suggestions before committing?
+
+Thanks,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
