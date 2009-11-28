@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NETGV-0002dS-4h
-	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 14:47:31 -0500
+	id 1NEVFE-0003u0-7e
+	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 16:54:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NETGS-0002bN-M8
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 14:47:28 -0500
+	id 1NEVFC-0003tv-Hg
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 16:54:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NETGO-0002ZU-DN
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 14:47:28 -0500
-Received: from [199.232.76.173] (port=56457 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NETGO-0002ZH-2h
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 14:47:24 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:54007)
+	id 1NEVF7-0003p3-K5
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 16:54:17 -0500
+Received: from [199.232.76.173] (port=36315 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEVF7-0003oy-EG
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 16:54:13 -0500
+Received: from mail-fx0-f213.google.com ([209.85.220.213]:49440)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NETGN-0003J5-OU
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 14:47:23 -0500
-Received: by bwz7 with SMTP id 7so1116312bwz.26
-	for <grub-devel@gnu.org>; Sat, 28 Nov 2009 11:47:22 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1NEVF6-0005WJ-Rn
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 16:54:13 -0500
+Received: by fxm5 with SMTP id 5so2339316fxm.8
+	for <grub-devel@gnu.org>; Sat, 28 Nov 2009 13:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=Wyy1EWmY/Iv4sglNyoDsAdNyDH3gZwhmHC62txUwxuY=;
-	b=Uh45LwqEpZVBp3Qec6ueQHstpzOOtu/dTirWHJTqqTrEVdRAqPvceBma5VH9OtVoc8
-	ix10YdkMgGdEQxcpIcqElcf/Pv86FzUS3N5G9OjxHFQIdF9KRcgIGDa/kCumkSaZKE/Z
-	4rNtY1PuzvH0RwO48hm2eVp9gWqK+5j2G+rnU=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=MAtIq9WJS3L9tV215/NpW7B3HahbuZ7jDLHqgFFoxLE=;
+	b=lPeoxRtx6wMSVUoXM31pA+4PAMs/to613QYMksYkaduZtSvMdGP+HGe2mG7tu29Qy7
+	7PVRbg6LXslHESm0Mehgj6OSAqEUyfxABbVFQxdluJZuKOOSJbyy5jEUeGeFwIQBi9xU
+	6n9GQOwcUmtUN/f4EW9RThts7YdsODQxRt8Bk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=WEerQgujVQ8Tb6SUshE1vjVkS/tUV3d+jLMFsYbqPjnjNxaF0YD1VuvK7NONq90L/6
-	MVZQ43QSXLT1gT7RMw/vxuSAJeLAbuLC3vag66d5fnRO8JqQViC2ySaXwoRZxTQeGPsD
-	cibqPCCgAKI2SKmSQ7EMANgUXeCdjRmCioQss=
-Received: by 10.204.141.3 with SMTP id k3mr2550084bku.177.1259437641661;
-	Sat, 28 Nov 2009 11:47:21 -0800 (PST)
-Received: from debian.bg45.phnet (62-220.2-85.cust.bluewin.ch [85.2.220.62])
-	by mx.google.com with ESMTPS id 16sm702097bwz.3.2009.11.28.11.47.20
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 28 Nov 2009 11:47:20 -0800 (PST)
-Message-ID: <4B117E3F.2010202@gmail.com>
-Date: Sat, 28 Nov 2009 20:47:11 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=ifDUGbkXuFTGcByBfodVa1D0IaO03Ysc6IT1jKv5nzCYiboOMLLXaK//QegQDuL3J/
+	3P9lS+gz1L4HiPiCpw5ee6B1N2j8syWZ/RofytWlodjq7gJMUaXXTvFwz2sqIywAFkt+
+	QeDlvgQDDsT0HuPaua4crKLzTHZKUpokmrXKQ=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.239.168.131 with SMTP id k3mr280635hbe.101.1259445251082; Sat, 
+	28 Nov 2009 13:54:11 -0800 (PST)
+In-Reply-To: <4B108113.5010407@gmail.com>
+References: <4B0E062F.6000000@gmail.com> <1259226689.2847.3.camel@fz.local> 
+	<4B0E9E51.4090803@gmail.com>
+	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com> 
+	<4B0F21C8.3@gmail.com>
+	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com> 
+	<4B108113.5010407@gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Sat, 28 Nov 2009 22:53:51 +0100
+X-Google-Sender-Auth: d0590f40f3aa58ee
+Message-ID: <a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B117BB9.2000203@lamamail.de>
-In-Reply-To: <4B117BB9.2000203@lamamail.de>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD94C2C49ABA39295E0000D82"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Can't boot Linux on Non-Macintosh EFI laptop
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,67 +63,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Nov 2009 19:47:28 -0000
+X-List-Received-Date: Sat, 28 Nov 2009 21:54:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD94C2C49ABA39295E0000D82
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Alexander Br=C3=BCning wrote:
-> Hi,
+2009/11/28 Qianqian Fang <fangqq@gmail.com>:
+> Michal Suchanek wrote:
+>>
+>> Thanks for these tips. I guess wider by one px is acceptable for an
+>> alternate font, the fonts need not be displayed both at the same time.
+>> I am not sure if lower quality glyphs of correct shape are preferred
+>> over higher quality Chinese glyphs, though. I guess it would also
+>> depend on reader preference but it would be nice to hear the opinion
+>> of somebody familiar with Japanese.
+>>
 >
-> I've got a Clevo M860TU Notebook that comes with a Phoenix SecureCore
-> NB BIOS which has a legacy and an EFI mode. Windows 7 (64 Bit) boots
-> fine in EFI mode but I can't get GRUB2 (I tried 1.97.1 with target=3Def=
-i
-> and arch=3Damd64) to work properly. Here's what I did:
+> Using different fonts for different language makes life easier.
+
+But slower. In grub loading a font and looking up glyphs in multiple
+fonts is quite slow, at least in qemu where most people test the
+feature.
+
+
 >
-> 1.) Install Windows in EFI mode
-> 2.) Install Linux in legacy mode (didn't find any working CD)
-> 3.) Rename the "/efi/microsoft" folder on the EFI partition and
-> overwrite the two .efi-files in "/efi/boot" with a GRUB image
-> 4.) Reboot in EFI mode
-> 5.) GRUB command line comes up (strangely with yellow text), try to
-> boot "linux (hd0,5)/boot/bzImage"
-I have yellow in tianocore too.
-> 6.) "error: cannot allocate protected mode pages"
+>> For me the Song/Mincho variant fonts seem more readable at small
+>> sizes. Although the serifs aren't clearly visible they often add
+>> weight to the stroke ends and make them easier to recognize. However,
+>> this may be matter of preference/reader familiarity with the
+>> language/overall font quality/...
+>>
+>> I think that there is not much need for smaller fonts than the default
+>> 16px/12pt Unifont. It would be nice addition to have a font for
+>> fine-print but I am personally more interested in larger font sizes
+>> for captions or simple menus on high resolution screens.
+>>
+>> In the larger sizes the difference between different font styles is
+>> more visible.
+>>
 >
-I have a way to solve it with my relocators but they need at the moment
-I haven't ported linux loader to relocator framework and it will
-probably take another week to do so.
-> Any help appreciated,
+> I misunderstood the call. You want to have fonts larger than 12pt,
+> not smaller, as we usually concern. That's fine, actually that is
+> a lot easier to handle.
 >
-> Alexander Bruening
+> I don't know what sizes you prefer, you can find bitmap resources
+> at typical sizes at 24px/32px/48px. Indeed, using freetype/autohint,
+> the rasterization of the popular CJK fonts may entirely usable
+> at these sizes.
 >
+> In the following links, I experimented to hint/instruct/rasterize
+> the common CJK fonts, and I think the results are quite usable:
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> Hei-style:
+> =C2=A0WQY Micro Hei@24px: http://wenq.org/upload/microhei_24px.png
+> =C2=A0WQY Micro Hei@32px: http://wenq.org/upload/microhei_32px.png
 >
+> Song-style:
+> =C2=A0Japanese Mincho@24px (efont f24):
+> http://wenq.org/upload/efont_micho_24px.png
+> =C2=A0Chinese Song@32px (uming): http://wenq.org/upload/uming_32px.png
+>
+> Except the efont 24px, all screenshots were made by rasterizing
+> vector fonts with freetype2 with autohints. Here are the steps
+> to reproduce:
+>
+> 1. open a TTF/TTC files in fontconfig, navigate to CJK zone (U4E00-U9FCB)
 
+Am I missing something? For me fontconfig was always a commandline
+tool. I do use some charmap tools but onen of them comes with
+fontconfig.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> 2. select tens to hundreds of glyphs, select menu Hint\Autohint
+> 3. then, goto menu Element\Font Info...\PS Private, hit Add and add
+> =C2=A0multiple PS hints, include StdHW and StdVW, use the guessed values
+> 4. select menu Hint\AutoInstruct
 
+I wonder if this is reproducible with grub-mkfont.
 
+Also is autohinting free enough to be enabled in Debian and other
+distribution packages? I don't recall the exact details of the patent
+issues with different font rendering methods.
 
---------------enigD94C2C49ABA39295E0000D82
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> 5. select menu Element\Bitmap Strikes Available\, type whatever
+> =C2=A0pixel sizes you want in the 3rd box, check freetype, and click ok
+> 6. now from menu View, select the strike you just generated
+>
+> As I mentioned earlier, if you want to produce Japanese Hei-style
+> Kanji bitmaps, you can apply the above procedures to
+> DroidSansJapanese. And of course, the bigger the size, the better the
+> results.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+I am not sure this is optimal method of rasterizing fonts. Perhaps
+grub should be improved to handle vector graphics or at least fonts
+rasterized into greyscale.
 
-iF4EAREKAAYFAksRfkcACgkQNak7dOguQgn4bwD+LWFk6ADCaQTwxsBowg42q6GP
-T1PQdSjUBIgOt9/sIWsA/1Q1A06ZW1063PlOJiOHCJ5lRCw/7wpZNl75ooADZdtu
-=MRB4
------END PGP SIGNATURE-----
+The uming_32px contains pretty large and mostly nice glyphs but they
+are still clearly pixelated, even at this size.
 
---------------enigD94C2C49ABA39295E0000D82--
+Given the 1-bit bitmap limitation most glyphs look pretty good but the
+=E7=81=B1 glyph just above the UmingCN title in the taskbar is particularly
+ugly. Is this an expected limitation of this rendering method that
+some glyphs simply turn out ugly or is this a bug in the font?
+
+Thanks
+
+Michal
 
 
