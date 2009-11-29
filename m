@@ -1,35 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEhws-00032v-8j
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 06:28:14 -0500
+	id 1NEkVb-0002er-N8
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEhwm-00031N-Ik
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:28:08 -0500
+	id 1NEkVZ-0002e6-PT
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEhwg-0002yc-Nk
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:28:07 -0500
-Received: from [199.232.76.173] (port=47888 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEhwf-0002yG-Ms
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:28:02 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:39860
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NEhwe-00055b-PY
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:28:01 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 6E329288FBA3F
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 12:27:55 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 7DCD2E1950; Sun, 29 Nov 2009 11:28:02 +0000 (GMT)
-Date: Sun, 29 Nov 2009 11:28:02 +0000
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1NEkVV-0002aD-2Y
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:13 -0500
+Received: from [199.232.76.173] (port=40231 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEkVU-0002aA-Sj
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:08 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:40287)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NEkVU-0003S1-HA
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:08 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NEkVQ-0007vo-2q
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 15:12:04 +0100
+From: Translation Project Robot <robot@translationproject.org>
 To: grub-devel@gnu.org
-Message-ID: <20091129112802.GA3272@pina.cat>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="envbJBWh7q8WU6mo"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext: install the *.mo files
+Message-Id: <E1NEkVQ-0007vo-2q@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Sun, 29 Nov 2009 15:12:04 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New Chinese (simplified) PO file for 'grub' (version 1.97+20091122)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,83 +36,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 11:28:09 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 14:12:14 -0000
 
+Hello, gentle maintainer.
 
---envbJBWh7q8WU6mo
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This is a message from the Translation Project robot.
 
+A revised PO file for textual domain 'grub' has been submitted
+by the Chinese (simplified) team of translators.  The file is available at:
 
-Hello,
+    http://translationproject.org/latest/grub/zh_CN.po
 
-Find attached a patch to install the *.mo files.
+(This file, 'grub-1.97+20091122.zh_CN.po', has just now been sent to you in
+a separate email.)
 
-I've tested grub-mkrescue.in but not grub-install.in (yet)
+All other PO files for your package are available in:
 
-Using for + if + cp and not cp with wildcards to really check that the
-files exists and so on (like other parts of the file).
+    http://translationproject.org/latest/grub/
 
-Comments?
+Please consider including all of these in your next release, whether
+official or a pretest.
 
-Thanks,
+Whenever you have a new distribution with a new version number ready,
+containing a newer POT file, please send the URL of that distribution
+tarball to the address below.  The tarball may be just a pretest or a
+snapshot, it does not even have to compile.  It is just used by the
+translators when they need some extra translation context.
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+The following HTML page has been updated:
 
---envbJBWh7q8WU6mo
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="ChangeLog.copy_mo"
+    http://translationproject.org/domain/grub.html
 
-2009-11-29  Carles Pina i Estany <carles@pina.cat>
+If any question arises, please contact the translation coordinator.
 
-	* util/grub-install.in: Install the gettext .mo files.
-	* util/grub-mkrescue.in (process_input_dir): Copy the gettext .mo
-	files
+Thank you for all your work,
 
---envbJBWh7q8WU6mo
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="copy_mo.patch"
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
 
-=== modified file 'util/grub-install.in'
---- util/grub-install.in	2009-11-12 12:23:11 +0000
-+++ util/grub-install.in	2009-11-29 11:21:46 +0000
-@@ -247,6 +247,14 @@ if [ "${target_cpu}-${platform}" = "i386
-     done
- fi
- 
-+# Copy gettext files
-+mkdir -p ${grubdir}/locale/
-+for file in ${grubdir}/locale/*.mo ${pkglibdir}/locale/*.mo; do
-+    if test -f "$file"; then
-+        cp -f "$file" ${grubdir}/locale/
-+    fi
-+done
-+
- # Write device to a variable so we don't have to traverse /dev every time.
- grub_device=`$grub_probe --target=device ${grubdir}`
- 
-
-=== modified file 'util/grub-mkrescue.in'
---- util/grub-mkrescue.in	2009-11-21 16:40:55 +0000
-+++ util/grub-mkrescue.in	2009-11-29 11:17:46 +0000
-@@ -100,6 +100,13 @@ process_input_dir ()
-             cp -f "$file" ${iso9660_dir}/boot/grub/${target_cpu}-${platform}/
-         fi
-     done
-+
-+    mkdir -p ${iso9660_dir}/boot/grub/locale
-+    for file in ${input_dir}/po/*.mo; do
-+        if test -f "$file"; then
-+	    cp -f "$file" ${iso9660_dir}/boot/grub/locale/
-+	fi
-+    done
- }
- 
- if [ "${override_dir}" = "" ] ; then
-
-
---envbJBWh7q8WU6mo--
 
 
