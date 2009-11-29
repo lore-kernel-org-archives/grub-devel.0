@@ -1,29 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEkVb-0002er-N8
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:15 -0500
+	id 1NEkVd-0002g6-VD
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEkVZ-0002e6-PT
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:13 -0500
+	id 1NEkVb-0002f8-WF
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEkVV-0002aD-2Y
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:13 -0500
-Received: from [199.232.76.173] (port=40231 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEkVU-0002aA-Sj
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:08 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:40287)
+	id 1NEkVX-0002bH-6Y
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:15 -0500
+Received: from [199.232.76.173] (port=40232 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEkVX-0002bC-0a
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:11 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:40288)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NEkVU-0003S1-HA
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:08 -0500
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NEkVW-0003S3-Fw
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 09:12:10 -0500
 Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NEkVQ-0007vo-2q
+	id 1NEkVQ-0007vp-2n
 	for grub-devel@gnu.org; Sun, 29 Nov 2009 15:12:04 +0100
 From: Translation Project Robot <robot@translationproject.org>
 To: grub-devel@gnu.org
-Message-Id: <E1NEkVQ-0007vo-2q@neoduik.vrijschrift.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=-=-="
+Message-Id: <E1NEkVQ-0007vp-2n@neoduik.vrijschrift.org>
 Sender: Translation Project <tp@vrijschrift.org>
 Date: Sun, 29 Nov 2009 15:12:04 +0100
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: New Chinese (simplified) PO file for 'grub' (version 1.97+20091122)
+Subject: Contents of PO file 'grub-1.97+20091122.zh_CN.po'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -36,44 +38,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 14:12:14 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 14:12:16 -0000
 
-Hello, gentle maintainer.
+--=-=-=
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename=grub-1.97+20091122.zh_CN.po.gz
+Content-Transfer-Encoding: base64
 
-This is a message from the Translation Project robot.
-
-A revised PO file for textual domain 'grub' has been submitted
-by the Chinese (simplified) team of translators.  The file is available at:
-
-    http://translationproject.org/latest/grub/zh_CN.po
-
-(This file, 'grub-1.97+20091122.zh_CN.po', has just now been sent to you in
-a separate email.)
-
-All other PO files for your package are available in:
-
-    http://translationproject.org/latest/grub/
-
-Please consider including all of these in your next release, whether
-official or a pretest.
-
-Whenever you have a new distribution with a new version number ready,
-containing a newer POT file, please send the URL of that distribution
-tarball to the address below.  The tarball may be just a pretest or a
-snapshot, it does not even have to compile.  It is just used by the
-translators when they need some extra translation context.
-
-The following HTML page has been updated:
-
-    http://translationproject.org/domain/grub.html
-
-If any question arises, please contact the translation coordinator.
-
-Thank you for all your work,
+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
+V1cAAA==
+--=-=-=
 
                                 The Translation Project robot, in the
                                 name of your translation coordinator.
                                 <coordinator@translationproject.org>
 
+--=-=-=--
 
 
