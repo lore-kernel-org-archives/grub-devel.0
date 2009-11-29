@@ -1,55 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEnIS-0001pU-5Y
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:52 -0500
+	id 1NEodQ-0001sg-4m
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 13:36:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEnIP-0001nc-TJ
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:50 -0500
+	id 1NEodO-0001rh-F4
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 13:36:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEnIJ-0001lU-Rc
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:48 -0500
-Received: from [199.232.76.173] (port=49506 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEnIJ-0001lJ-Iu
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:43 -0500
-Received: from mail-qy0-f178.google.com ([209.85.221.178]:36131)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fangqq@gmail.com>) id 1NEnIJ-000302-9g
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:43 -0500
-Received: by qyk8 with SMTP id 8so1302455qyk.24
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 09:10:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=y3tD5CP1mv7GcprXDFeAuXzKPikIV6B70ZA76AkCqHY=;
-	b=niDg/MJvyipDLtZm6EV6zCRRSTA6IXwgBzeFEkdAx+DVOZv0wUuB3SYqGfD8BN7nJD
-	PjtavKGOE+GntRG+R4SUCtW2uB6z70NMtp+eWhT2Jm5K6yNyhsY1WIaInMiivCT+cPII
-	Nl1nLGexAyI0awAoJ+iI8bYE82deZnnpFgFZg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=mIuagC+BRXXevr6gr/UMxSvLgA0vMvLrBmOMGGr/n51ClcOMYL38JL8B84TrPgG3ip
-	c7EP7HmD9ykZI9D85fAj4H+GjL/y18SSltTw3F/0n8e2fH0Z0a2HqurZCYHDeas1kmh0
-	V/47TwKLvCZiYX07dMAeex38G2IvXOv6UJLEg=
-Received: by 10.224.72.90 with SMTP id l26mr1630221qaj.92.1259514640991;
-	Sun, 29 Nov 2009 09:10:40 -0800 (PST)
-Received: from ?192.168.1.5? (c-24-128-82-101.hsd1.ma.comcast.net
-	[24.128.82.101])
-	by mx.google.com with ESMTPS id 7sm9270040qwf.14.2009.11.29.09.10.39
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 29 Nov 2009 09:10:40 -0800 (PST)
-Message-ID: <4B12AB0E.5030606@gmail.com>
-Date: Sun, 29 Nov 2009 12:10:38 -0500
-From: Qianqian Fang <fangqq@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	id 1NEodK-0001p2-Ie
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 13:36:34 -0500
+Received: from [199.232.76.173] (port=43321 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEodK-0001or-Au
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 13:36:30 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:48617
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NEodJ-000204-Lo
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 13:36:30 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 90A8D288FBA3F
+	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 19:36:27 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 8C48F8E18; Sun, 29 Nov 2009 18:36:34 +0000 (GMT)
+Date: Sun, 29 Nov 2009 18:36:34 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091129183634.GA19323@pina.cat>
+References: <20091129004950.GA7856@pina.cat> <20091129103625.GA31541@pina.cat>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B0E062F.6000000@gmail.com>	<1259226689.2847.3.camel@fz.local>	<4B0E9E51.4090803@gmail.com>	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com>	<4B0F21C8.3@gmail.com>	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com>	<4B108113.5010407@gmail.com>	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com>	<4B11A7A8.9010404@gmail.com>	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com>	<4B129DE3.6010009@gmail.com>
-	<4B129FE5.9090701@gmail.com>
-In-Reply-To: <4B129FE5.9090701@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: fonts for gfxmenu, help needed
+Content-Type: multipart/mixed; boundary="T4sUOijqQbZv57TR"
+Content-Disposition: inline
+In-Reply-To: <20091129103625.GA31541@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: gettext.c patch: reuse memory
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,30 +44,210 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 17:10:50 -0000
-
-Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Is it possible to have a font with only these characters plus if
-> necessary some computer-specific characters? I don't expect users to
-> write poems in grub and so such reduced font would be well-suited for
-> applications when size matters (e.g. embedding grub2 into flash rom)
->   
-certainly we can. However the problem is I don't have char-frequency
-statistics for Japanese Kanji/Korean Hanja, also even for Chinese,
-it's from 1980s.
-
-We can try IICore [1], which has about 10,000 char.
-
-[1] http://www.ogcio.gov.hk/ccli/eng/structure/iicorecompare.html
-
-> Another question: are glyphs imported into unifont from ttf fonts are
-> vector-based?
->   
-
-no, they are manually drawn, similar for WenQuanYi's bitmaps. Only that
-way, you can ensure the clearest look in small glyph sizes (and
-it took years).
+X-List-Received-Date: Sun, 29 Nov 2009 18:36:34 -0000
 
 
+--T4sUOijqQbZv57TR
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+
+Hi,
+
+On Nov/29/2009, Carles Pina i Estany wrote:
+
+> Find attached a new version of the same patch (same approach).
+
+new one. Original strings can be free-ed.
+
+Just some numbers: if there are 1000 strings used (far too much! Grub
+loader will not have so much or users will not use in the same session)
+and each string is 50 characters (far too much too :-) ) strings are
+usually shorter) and the translation is 50 characters the list will use
+aprox. 100 KB.
+
+(50 + 50) * 1000 / 1024 = 97.65 KB
+
+(very rough numbers discarting 1000 pointers to next and 2000 pointers
+to the original and translation strings, this would be aprox. 11.71 KB
+more)
+
+Cheers,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
+
+--T4sUOijqQbZv57TR
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="gettext_memory3.patch"
+
+=== modified file 'gettext/gettext.c'
+--- gettext/gettext.c	2009-11-24 21:42:14 +0000
++++ gettext/gettext.c	2009-11-29 18:29:02 +0000
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <grub/list.h>
+ #include <grub/types.h>
+ #include <grub/misc.h>
+ #include <grub/mm.h>
+@@ -33,7 +34,6 @@
+    http://www.gnu.org/software/autoconf/manual/gettext/MO-Files.html .
+ */
+ 
+-
+ static grub_file_t fd_mo;
+ 
+ static int grub_gettext_offsetoriginal;
+@@ -41,6 +41,16 @@ static int grub_gettext_max;
+ 
+ static const char *(*grub_gettext_original) (const char *s);
+ 
++struct grub_gettext_msg
++{
++  struct grub_gettext_msg *next;
++  const char *name;
++
++  const char *translated;
++};
++
++struct grub_gettext_msg *grub_gettext_msg_list = NULL;
++
+ #define GETTEXT_MAGIC_NUMBER 		0
+ #define GETTEXT_FILE_FORMAT		4
+ #define GETTEXT_NUMBER_OF_STRINGS 	8
+@@ -79,7 +89,7 @@ grub_gettext_getstring_from_offset (grub
+   translation[length] = '\0';
+ }
+ 
+-static char *
++static const char *
+ grub_gettext_gettranslation_from_position (int position)
+ {
+   int offsettranslation;
+@@ -130,9 +140,18 @@ static const char *
+ grub_gettext_translate (const char *orig)
+ {
+   char *current_string;
+-  char *ret;
++  const char *ret;
+ 
+   int min, max, current;
++  int found = 0;
++
++  struct grub_gettext_msg *cur;
++
++  cur = grub_named_list_find (GRUB_AS_NAMED_LIST (grub_gettext_msg_list),
++			      orig);
++
++  if (cur)
++    return cur->translated;
+ 
+   if (fd_mo == 0)
+     return orig;
+@@ -142,7 +161,7 @@ grub_gettext_translate (const char *orig
+ 
+   current = (max + min) / 2;
+ 
+-  while (current != min && current != max)
++  while (current != min && current != max && found == 0)
+     {
+       current_string = grub_gettext_getstring_from_position (current);
+ 
+@@ -160,13 +179,31 @@ grub_gettext_translate (const char *orig
+       else if (grub_strcmp (current_string, orig) == 0)
+ 	{
+ 	  grub_free (current_string);
+-	  return grub_gettext_gettranslation_from_position (current);
++	  found = 1;
+ 	}
+       current = (max + min) / 2;
+     }
+ 
+-  ret = grub_malloc (grub_strlen (orig) + 1);
+-  grub_strcpy (ret, orig);
++  ret = found ? grub_gettext_gettranslation_from_position (current) : orig;
++
++  if (found)
++    {
++      cur = grub_zalloc (sizeof (*cur));
++
++      if (cur)
++	{
++	  cur->name = grub_strdup (orig);
++	  if (cur->name)
++	    {
++	      cur->translated = ret;
++	      grub_list_push (GRUB_AS_LIST_P (&grub_gettext_msg_list),
++			      GRUB_AS_LIST (cur));
++	    }
++	}
++      else
++	grub_errno = GRUB_ERR_NONE;
++    }
++
+   return ret;
+ }
+ 
+@@ -259,12 +296,29 @@ grub_gettext_init_ext (const char *lang)
+     }
+ }
+ 
++static void
++grub_gettext_delete_list ()
++{
++  struct grub_gettext_msg *item;
++
++  while ((item =
++	  grub_list_pop (GRUB_AS_LIST_P (&grub_gettext_msg_list))) != 0)
++    {
++      char* original = (char*) ((struct grub_gettext_msg *) item)->name;
++      grub_free (original);
++
++      // Don't delete the translated message because could be in use.
++    }
++}
++
+ static char *
+ grub_gettext_env_write_lang (struct grub_env_var *var
+ 			     __attribute__ ((unused)), const char *val)
+ {
+   grub_gettext_init_ext (val);
+ 
++  grub_gettext_delete_list ();
++
+   return grub_strdup (val);
+ }
+ 
+@@ -307,5 +361,7 @@ GRUB_MOD_FINI (gettext)
+   if (fd_mo != 0)
+     grub_file_close (fd_mo);
+ 
++  grub_gettext_delete_list ();
++
+   grub_gettext = grub_gettext_original;
+ }
+
+
+--T4sUOijqQbZv57TR
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename="ChangeLog.memory"
+
+2009-11-29  Carles Pina i Estany <carles@pina.cat>
+
+	* gettext/gettext.c: Include `<grub/list.h>'. Define grub_gettext_msg,
+	grub_gettext_msg_list.
+	(grub_gettext_gettranslation_from_position): Return static const char *
+	and not static char *
+	(grub_gettext_translate): Add the translated strings into a list, 
+	returns from the list if existing there.
+	(grub_gettext_delete_list): Delete the list.
+	(grub_gettext_env_write_lang): Call grub_gettext_delete_list changes
+	the language.
+	(GRUB_MOD_FINI): Delete the list.
+
+--T4sUOijqQbZv57TR--
 
 
