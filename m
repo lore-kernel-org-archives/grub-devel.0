@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEYuN-0006I1-Na
-	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 20:49:03 -0500
+	id 1NEaSJ-0002n3-N5
+	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 22:28:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEYuK-0006Gn-VS
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 20:49:01 -0500
+	id 1NEaSI-0002my-0J
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:28:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEYuG-0006Da-GH
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 20:49:00 -0500
-Received: from [199.232.76.173] (port=49854 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEYuG-0006DX-9O
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 20:48:56 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:37950
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NEYuF-0003sk-Nf
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 20:48:55 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 90401281B6D06
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 02:48:54 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 483F71514C; Sun, 29 Nov 2009 01:49:02 +0000 (GMT)
-Date: Sun, 29 Nov 2009 01:49:02 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091129014902.GA12724@pina.cat>
+	id 1NEaSD-0002jz-4W
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:28:09 -0500
+Received: from [199.232.76.173] (port=58537 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEaSC-0002jw-Vz
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:28:05 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:54152 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NEaSC-0002lM-K4
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:28:04 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1NEaSA-0002Mq-DU
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 04:28:02 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh@aybabtu.com>) id 1NEaS9-0000cb-LM
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 04:28:01 +0100
+Date: Sun, 29 Nov 2009 04:28:01 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091129032801.GA2329@thorin>
+References: <20091129004950.GA7856@pina.cat>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
+In-Reply-To: <20091129004950.GA7856@pina.cat>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: savannah Browse Sources Repository
+Subject: Re: gettext.c patch: reuse memory
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,23 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 01:49:01 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 03:28:10 -0000
 
+On Sun, Nov 29, 2009 at 12:49:50AM +0000, Carles Pina i Estany wrote:
+> 
+> Hello,
+> 
+> This week I realised of a quite big mistake in the gettext module. Every
+> time that the user of this module was asking for string translation,
+> gettext module was allocating new memory and returning it. So if the
+> user was asking 10 times for the same string, gettext was creating 10
+> new strings and leaking memory.
+> 
+> With the attached patch, gettext module saves in a list the
+> translations.  So if a user asks again for the same translation it
+> returns the same pointer to the already allocated string instead of a
+> new one.
+> 
+> If someone wants to discuss things maybe in the IRC is better (but feel
+> free to talk it here too). There are different approaches, and the
+> current one is not perfect but I don't see any perfect design.
 
-Hello,
+How does GNU gettext handle this?  I suspect it could be simpler.
 
-From this webpage:
-https://savannah.gnu.org/projects/grub/
-
-Clicking on "Browse Sources Repository" (Bazaar one) appears:
-http://bzr.savannah.gnu.org/lh/grub
-
-I remember that last Sunday worked fine but not during the week. Maybe
-restoring the backup on Sunday after the incorrect merge something is
-not working? Or just a coincidence?
+For example, is it practical to allocate a big chunk of memory for the whole
+.mo, then return pointers to it?
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
