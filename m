@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEaUn-0004KT-ID
-	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 22:30:45 -0500
+	id 1NEaaO-0006jC-Jg
+	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2009 22:36:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEaUl-0004Ia-Rx
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:30:43 -0500
+	id 1NEaaM-0006il-G2
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:36:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEaUh-0004GX-Bq
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:30:43 -0500
-Received: from [199.232.76.173] (port=58578 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEaUh-0004GQ-5D
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:30:39 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:54153 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1NEaUg-0002tg-My
-	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:30:38 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NEaUf-0002N4-9R
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 04:30:37 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh@aybabtu.com>) id 1NEaUe-0000cr-Di
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 04:30:36 +0100
-Date: Sun, 29 Nov 2009 04:30:36 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091129033036.GB2329@thorin>
-References: <20091129014902.GA12724@pina.cat>
+	id 1NEaaH-0006h5-2Q
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:36:29 -0500
+Received: from [199.232.76.173] (port=36380 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEaaG-0006gy-SB
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:36:24 -0500
+Received: from solo.fdn.fr ([80.67.169.19]:36643)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <samuel.thibault@labri.fr>) id 1NEaaG-00038U-HH
+	for grub-devel@gnu.org; Sat, 28 Nov 2009 22:36:24 -0500
+Received: from const.ipv6 (youpi.is-a-geek.org [80.67.176.89])
+	(using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by solo.fdn.fr (Postfix) with ESMTP id 5B41A44336
+	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 04:36:23 +0100 (CET)
+Received: from samy by const.ipv6 with local (Exim 4.69)
+	(envelope-from <samuel.thibault@labri.fr>) id 1NEaaE-0003nw-AP
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 04:36:22 +0100
+Date: Sun, 29 Nov 2009 04:36:22 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: grub-devel@gnu.org
+Message-ID: <20091129033622.GY4679@const.famille.thibault.fr>
+References: <20091129010043.GK4679@const.famille.thibault.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="4ZLFUWh1odzi/v6L"
 Content-Disposition: inline
-In-Reply-To: <20091129014902.GA12724@pina.cat>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <20091129010043.GK4679@const.famille.thibault.fr>
+User-Agent: Mutt/1.5.12-2006-07-14
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: savannah Browse Sources Repository
+Subject: Re: grub-install crash on GNU/Hurd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,33 +47,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 03:30:44 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 03:36:30 -0000
 
-On Sun, Nov 29, 2009 at 01:49:02AM +0000, Carles Pina i Estany wrote:
-> 
-> Hello,
-> 
-> >From this webpage:
-> https://savannah.gnu.org/projects/grub/
-> 
-> Clicking on "Browse Sources Repository" (Bazaar one) appears:
-> http://bzr.savannah.gnu.org/lh/grub
-> 
-> I remember that last Sunday worked fine but not during the week. Maybe
-> restoring the backup on Sunday after the incorrect merge something is
-> not working? Or just a coincidence?
 
-Hi,
+--4ZLFUWh1odzi/v6L
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The web frontend tends to break often.  Anyway, there isn't much we can do
-about it.  If you think it's necessary, you could file a problem report on
-Savannah admin project.
+Here is the patch agains, with -w
 
--- 
-Robert Millan
+Samuel
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--4ZLFUWh1odzi/v6L
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename=patch
+
+=== modified file 'util/grub-probe.c'
+--- util/grub-probe.c	2009-11-25 23:10:02 +0000
++++ util/grub-probe.c	2009-11-29 03:30:50 +0000
+@@ -238,6 +238,8 @@
+ 
+   if (print == PRINT_FS)
+     {
++      if (path)
++        {
+       struct stat st;
+ 
+       stat (path, &st);
+@@ -266,6 +268,7 @@
+ 	  if (memcmp (filebuf_via_grub, filebuf_via_sys, file->size))
+ 	    grub_util_error ("files differ");
+ 	}
++	}
+ 
+       printf ("%s\n", fs->name);
+     }
+
+
+--4ZLFUWh1odzi/v6L--
 
 
