@@ -1,57 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEmde-0004Le-KB
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 11:28:42 -0500
+	id 1NEnIS-0001pU-5Y
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEmdb-0004J9-Pi
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 11:28:39 -0500
+	id 1NEnIP-0001nc-TJ
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEmdX-0004FX-4C
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 11:28:39 -0500
-Received: from [199.232.76.173] (port=60263 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEmdW-0004Ez-R7
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 11:28:34 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:40887)
+	id 1NEnIJ-0001lU-Rc
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:48 -0500
+Received: from [199.232.76.173] (port=49506 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEnIJ-0001lJ-Iu
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:43 -0500
+Received: from mail-qy0-f178.google.com ([209.85.221.178]:36131)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NEmdW-0006Z5-GC
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 11:28:34 -0500
-Received: by bwz7 with SMTP id 7so1461040bwz.26
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 08:28:33 -0800 (PST)
+	(envelope-from <fangqq@gmail.com>) id 1NEnIJ-000302-9g
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 12:10:43 -0500
+Received: by qyk8 with SMTP id 8so1302455qyk.24
+	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 09:10:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=/TB37ABk7xe2EZ7FnXugNdmRFzFNezcsKNgI9fU6+ok=;
-	b=fG1xg+BmnlveBPKwr5BRpVJQIxUlQbOlIeIzEWyQrFc+0I4g2ENopIq3JTt3/jA5tk
-	Mt8sne+IPJGNMseR+uldCU7/XKju8u9HYWcelDwoIIydWXTU+zTM7uLUzD1T8qRYkuh+
-	85dmTcx0H9CIQCIwCAHTezDi9u9uOj1Xf/kFA=
+	:content-type:content-transfer-encoding;
+	bh=y3tD5CP1mv7GcprXDFeAuXzKPikIV6B70ZA76AkCqHY=;
+	b=niDg/MJvyipDLtZm6EV6zCRRSTA6IXwgBzeFEkdAx+DVOZv0wUuB3SYqGfD8BN7nJD
+	PjtavKGOE+GntRG+R4SUCtW2uB6z70NMtp+eWhT2Jm5K6yNyhsY1WIaInMiivCT+cPII
+	Nl1nLGexAyI0awAoJ+iI8bYE82deZnnpFgFZg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qc6wgd6U7j/RSWkyDdUpc9OAWUvuJJ3/4QN4HfY2kZ6gMdadb2ExJWAyYfmLXMsFU0
-	5U1UK0PrJfbzJnIQy7oJrfkZlIbo8nE9COFqzxB+A6wtHfBhHJ9vv1CuuOHOwtR5GEEw
-	PzWub8KYLMg33DBD+Cj7bNFakW2e3+trN6Q+Q=
-Received: by 10.204.6.24 with SMTP id 24mr3498001bkx.25.1259512113080;
-	Sun, 29 Nov 2009 08:28:33 -0800 (PST)
-Received: from debian.bg45.phnet (130-55.76-83.cust.bluewin.ch [83.76.55.130])
-	by mx.google.com with ESMTPS id 14sm906901bwz.9.2009.11.29.08.28.32
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=mIuagC+BRXXevr6gr/UMxSvLgA0vMvLrBmOMGGr/n51ClcOMYL38JL8B84TrPgG3ip
+	c7EP7HmD9ykZI9D85fAj4H+GjL/y18SSltTw3F/0n8e2fH0Z0a2HqurZCYHDeas1kmh0
+	V/47TwKLvCZiYX07dMAeex38G2IvXOv6UJLEg=
+Received: by 10.224.72.90 with SMTP id l26mr1630221qaj.92.1259514640991;
+	Sun, 29 Nov 2009 09:10:40 -0800 (PST)
+Received: from ?192.168.1.5? (c-24-128-82-101.hsd1.ma.comcast.net
+	[24.128.82.101])
+	by mx.google.com with ESMTPS id 7sm9270040qwf.14.2009.11.29.09.10.39
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 29 Nov 2009 08:28:32 -0800 (PST)
-Message-ID: <4B12A128.5040208@gmail.com>
-Date: Sun, 29 Nov 2009 17:28:24 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	Sun, 29 Nov 2009 09:10:40 -0800 (PST)
+Message-ID: <4B12AB0E.5030606@gmail.com>
+Date: Sun, 29 Nov 2009 12:10:38 -0500
+From: Qianqian Fang <fangqq@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B12853E.70001@gmail.com>
-	<2e59e6970911290824t7998880fl55e931668c9469@mail.gmail.com>
-In-Reply-To: <2e59e6970911290824t7998880fl55e931668c9469@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4CEBFFD13D8809CE0363E99A"
+References: <4B0E062F.6000000@gmail.com>	<1259226689.2847.3.camel@fz.local>	<4B0E9E51.4090803@gmail.com>	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com>	<4B0F21C8.3@gmail.com>	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com>	<4B108113.5010407@gmail.com>	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com>	<4B11A7A8.9010404@gmail.com>	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com>	<4B129DE3.6010009@gmail.com>
+	<4B129FE5.9090701@gmail.com>
+In-Reply-To: <4B129FE5.9090701@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Faster glyph lookup by BMP index
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,69 +62,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 16:28:40 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 17:10:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4CEBFFD13D8809CE0363E99A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Is it possible to have a font with only these characters plus if
+> necessary some computer-specific characters? I don't expect users to
+> write poems in grub and so such reduced font would be well-suited for
+> applications when size matters (e.g. embedding grub2 into flash rom)
+>   
+certainly we can. However the problem is I don't have char-frequency
+statistics for Japanese Kanji/Korean Hanja, also even for Chinese,
+it's from 1980s.
 
-richardvoigt@gmail.com wrote:
-> Is this table stored in the file or built during font load? =20
-This table is generated on file load
-> 2009/11/29 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
-m>:
->  =20
->> Hello. Basic Multilingual Plane is range of Unicode characters in
->> 0-65535 and it contains most of the characters needed by most of the
->> languages of the world. By keeping an array with pointers to such
->> characters at the cost of 128KiB per font we can almost instantenously=
+We can try IICore [1], which has about 10,000 char.
 
->> lookup characters which are likely to be used in grub. Available in
->> experimental
->>
->> --
->> Regards
->> Vladimir '=CF=86-coder/phcoder' Serbinenko
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->>    =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+[1] http://www.ogcio.gov.hk/ccli/eng/structure/iicorecompare.html
+
+> Another question: are glyphs imported into unifont from ttf fonts are
+> vector-based?
+>   
+
+no, they are manually drawn, similar for WenQuanYi's bitmaps. Only that
+way, you can ensure the clearest look in small glyph sizes (and
+it took years).
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig4CEBFFD13D8809CE0363E99A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAksSoS8ACgkQNak7dOguQgl+pgEAotVGDSXvvW2KDz3E2Vi6P1uq
-nPr2vXBH8KoXtsTd92QA/AiKAcEM/zKfQtvIEJIm1mP+tHkKatP9oOwHiPymKAyW
-=oYhX
------END PGP SIGNATURE-----
-
---------------enig4CEBFFD13D8809CE0363E99A--
 
 
