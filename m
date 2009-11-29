@@ -1,37 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NEh93-0005pL-QK
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 05:36:45 -0500
+	id 1NEhot-0001CE-Ly
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2009 06:20:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NEh91-0005nu-HG
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 05:36:43 -0500
+	id 1NEhop-0001AU-EE
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:19:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NEh8w-0005ko-IU
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 05:36:42 -0500
-Received: from [199.232.76.173] (port=47392 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NEh8w-0005kl-93
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 05:36:38 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:49060
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NEh8u-0000ts-EW
-	for grub-devel@gnu.org; Sun, 29 Nov 2009 05:36:38 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id C45EB288FBA3F
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 11:36:27 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 6B9BED800A; Sun, 29 Nov 2009 10:36:25 +0000 (GMT)
-Date: Sun, 29 Nov 2009 10:36:25 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091129103625.GA31541@pina.cat>
-References: <20091129004950.GA7856@pina.cat>
+	id 1NEhon-000193-Ix
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:19:54 -0500
+Received: from [199.232.76.173] (port=37613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NEhom-00018O-Mq
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:19:52 -0500
+Received: from fg-out-1718.google.com ([72.14.220.157]:26368)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1NEhom-0004Cw-95
+	for grub-devel@gnu.org; Sun, 29 Nov 2009 06:19:52 -0500
+Received: by fg-out-1718.google.com with SMTP id l26so852849fgb.12
+	for <grub-devel@gnu.org>; Sun, 29 Nov 2009 03:19:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=ULAusOozOY/O7jIP9fjTKDsfK8StfLazl9jLJ7r/u/c=;
+	b=mvL7++IwWlOD5HnynFsWFJPegPy/Mt8VzWZKW5YUOyhfHDbh72t9kyAXSmirZW9RkT
+	irKhhxdNoIMVMFXOS0Utq9kDK3BNa2o2Xquh9g88T4ADNP/wulMVAYlMx8qFXFzssIJQ
+	+xC6sk8aX4UcGiEyc0iyA1s0+aQ3coYCsk0c4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=H9szW6MUHgAljVFpBwsdsEyQeTU3DbNiHBEgV61D3G0qccYwa58GzheuJJ9coVL/GL
+	pz8fY17CB8nwbcfV1A8l9pSUZmAheQE7d1xRILMUY07btbOBfaQOJMhspAO0p2rxp/1B
+	cEyWvd72Lzt0p5dRXXhasPzjDUifkq7AAMUns=
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="OgqxwSJOaUobr8KG"
-Content-Disposition: inline
-In-Reply-To: <20091129004950.GA7856@pina.cat>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext.c patch: reuse memory
+Sender: hramrach@gmail.com
+Received: by 10.239.196.81 with SMTP id u17mr305094hbi.165.1259493589119; Sun, 
+	29 Nov 2009 03:19:49 -0800 (PST)
+In-Reply-To: <4B11A7A8.9010404@gmail.com>
+References: <4B0E062F.6000000@gmail.com> <1259226689.2847.3.camel@fz.local> 
+	<4B0E9E51.4090803@gmail.com>
+	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com> 
+	<4B0F21C8.3@gmail.com>
+	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com> 
+	<4B108113.5010407@gmail.com>
+	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com> 
+	<4B11A7A8.9010404@gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Sun, 29 Nov 2009 12:19:29 +0100
+X-Google-Sender-Auth: 393e331c1345cacf
+Message-ID: <a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,191 +65,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2009 10:36:43 -0000
+X-List-Received-Date: Sun, 29 Nov 2009 11:19:55 -0000
 
+2009/11/28 Qianqian Fang <fangqq@gmail.com>:
+> Michal Suchanek wrote:
+>>
+>> Given the 1-bit bitmap limitation most glyphs look pretty good but the
+>> =E7=81=B1 glyph just above the UmingCN title in the taskbar is particula=
+rly
+>> ugly. Is this an expected limitation of this rendering method that
+>> some glyphs simply turn out ugly or is this a bug in the font?
+>>
+>
+> ok, now I see which glyph you were talking about. No, to me,
+> "=E7=81=B1" is not particularly ugly. It has comparable quality
+> to others. They are definitely sub-optimal compared with
+> the manually hinted bitmaps, but they are usable for this size.
 
---OgqxwSJOaUobr8KG
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+It's good enough to read the character but if I designed a theme with
+this character in some large caption I would immediately start looking
+for a font that has a decent glyph for this character. It's far from
+nice to look at.
 
+Thanks
 
-Hi,
-
-Find attached a new version of the same patch (same approach).
-
-Cheers,
-
--- 
-Carles Pina i Estany
-	http://pinux.info
-
---OgqxwSJOaUobr8KG
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="ChangeLog.memory"
-
-2009-11-29  Carles Pina i Estany <carles@pina.cat>
-
-	* gettext/gettext.c: Include `<grub/list.h>'. Define grub_gettext_msg,
-	grub_gettext_msg_list.
-	(grub_gettext_gettranslation_from_position): Return static const char *
-	and not static char *
-	(grub_gettext_translate): Add the translated strings into a list, 
-	returns from the list if existing there.
-	(grub_gettext_delete_list): Delete the list.
-	(grub_gettext_env_write_lang): Call grub_gettext_delete_list changes
-	the language.
-	(GRUB_MOD_FINI): Delete the list.
-
---OgqxwSJOaUobr8KG
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="gettext_memory2.patch"
-
-=== modified file 'gettext/gettext.c'
---- gettext/gettext.c	2009-11-24 21:42:14 +0000
-+++ gettext/gettext.c	2009-11-29 10:34:01 +0000
-@@ -17,6 +17,7 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
-+#include <grub/list.h>
- #include <grub/types.h>
- #include <grub/misc.h>
- #include <grub/mm.h>
-@@ -33,7 +34,6 @@
-    http://www.gnu.org/software/autoconf/manual/gettext/MO-Files.html .
- */
- 
--
- static grub_file_t fd_mo;
- 
- static int grub_gettext_offsetoriginal;
-@@ -41,6 +41,16 @@ static int grub_gettext_max;
- 
- static const char *(*grub_gettext_original) (const char *s);
- 
-+struct grub_gettext_msg
-+{
-+  struct grub_gettext_msg *next;
-+  const char *name;
-+
-+  const char *translated;
-+};
-+
-+struct grub_gettext_msg *grub_gettext_msg_list = NULL;
-+
- #define GETTEXT_MAGIC_NUMBER 		0
- #define GETTEXT_FILE_FORMAT		4
- #define GETTEXT_NUMBER_OF_STRINGS 	8
-@@ -79,7 +89,7 @@ grub_gettext_getstring_from_offset (grub
-   translation[length] = '\0';
- }
- 
--static char *
-+static const char *
- grub_gettext_gettranslation_from_position (int position)
- {
-   int offsettranslation;
-@@ -130,9 +140,18 @@ static const char *
- grub_gettext_translate (const char *orig)
- {
-   char *current_string;
--  char *ret;
-+  const char *ret;
- 
-   int min, max, current;
-+  int found = 0;
-+
-+  struct grub_gettext_msg *cur;
-+
-+  cur = grub_named_list_find (GRUB_AS_NAMED_LIST (grub_gettext_msg_list),
-+			      orig);
-+
-+  if (cur)
-+    return cur->translated;
- 
-   if (fd_mo == 0)
-     return orig;
-@@ -142,7 +161,7 @@ grub_gettext_translate (const char *orig
- 
-   current = (max + min) / 2;
- 
--  while (current != min && current != max)
-+  while (current != min && current != max && found == 0)
-     {
-       current_string = grub_gettext_getstring_from_position (current);
- 
-@@ -160,13 +179,31 @@ grub_gettext_translate (const char *orig
-       else if (grub_strcmp (current_string, orig) == 0)
- 	{
- 	  grub_free (current_string);
--	  return grub_gettext_gettranslation_from_position (current);
-+	  found = 1;
- 	}
-       current = (max + min) / 2;
-     }
- 
--  ret = grub_malloc (grub_strlen (orig) + 1);
--  grub_strcpy (ret, orig);
-+  ret = found ? grub_gettext_gettranslation_from_position (current) : orig;
-+
-+  if (found)
-+    {
-+      cur = grub_zalloc (sizeof (*cur));
-+
-+      if (cur)
-+	{
-+	  cur->name = grub_strdup (orig);
-+	  if (cur->name)
-+	    {
-+	      cur->translated = ret;
-+	      grub_list_push (GRUB_AS_LIST_P (&grub_gettext_msg_list),
-+			      GRUB_AS_LIST (cur));
-+	    }
-+	}
-+      else
-+	grub_errno = GRUB_ERR_NONE;
-+    }
-+
-   return ret;
- }
- 
-@@ -259,12 +296,26 @@ grub_gettext_init_ext (const char *lang)
-     }
- }
- 
-+static void
-+grub_gettext_delete_list ()
-+{
-+  struct grub_gettext_msg *item;
-+
-+  while ((item =
-+	  grub_list_pop (GRUB_AS_LIST_P (&grub_gettext_msg_list))) != 0)
-+    {
-+      // Don't delete the translated message because could be in use.
-+    }
-+}
-+
- static char *
- grub_gettext_env_write_lang (struct grub_env_var *var
- 			     __attribute__ ((unused)), const char *val)
- {
-   grub_gettext_init_ext (val);
- 
-+  grub_gettext_delete_list ();
-+
-   return grub_strdup (val);
- }
- 
-@@ -307,5 +358,7 @@ GRUB_MOD_FINI (gettext)
-   if (fd_mo != 0)
-     grub_file_close (fd_mo);
- 
-+  grub_gettext_delete_list ();
-+
-   grub_gettext = grub_gettext_original;
- }
-
-
---OgqxwSJOaUobr8KG--
+Michal
 
 
