@@ -1,31 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NF7Dh-00020o-NK
-	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:17 -0500
+	id 1NF874-00072U-2l
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NF7Dc-0001xq-JD
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:12 -0500
+	id 1NF872-00071g-3o
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NF7DW-0001ud-F3
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:11 -0500
-Received: from [199.232.76.173] (port=48931 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NF7DW-0001uQ-5E
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:06 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:34588)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NF7DV-0005Ls-G9
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:06 -0500
-Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NF7DT-0006wF-WA
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 15:27:04 +0100
-From: Translation Project Robot <robot@translationproject.org>
-To: grub-devel@gnu.org
+	id 1NF86v-0006zO-GB
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:25 -0500
+Received: from [199.232.76.173] (port=37900 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NF86v-0006z9-8c
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:21 -0500
+Received: from mail-qy0-f178.google.com ([209.85.221.178]:63404)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fangqq@gmail.com>) id 1NF86v-0004sx-0z
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:21 -0500
+Received: by qyk8 with SMTP id 8so1653284qyk.24
+	for <grub-devel@gnu.org>; Mon, 30 Nov 2009 07:24:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=pXo0jlmZaJ92B+LHf98Okrw/XFtPEHfNbv+br5Bkivk=;
+	b=BeOkyTp8qkXBCBiNawohqJZ6t6lbbcB5YEKziWyWtcYLzaMmn8IrMLW5/bFVGCldDH
+	4n7A3872U+AERD7xojtPKwbiijNzFShtf8K+AiXWK9Ln4Z248pisL5jv5119OiL9pC+l
+	dqU4ilUxE1AGLh+l2goL6Q0COkoutGGWtuunk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=FpJ1v3nZmMGlw9h7pf4XLx/ZAvlfysNUEimGSX/s1wnemw73sdo1+Xt1dexIINbph2
+	O95MXVLwNOcud7k4nSGc7rDPJCdmJoXGg6Ijg/l37JlZ+RyfLD9gdY/jBNucOsNd+1rV
+	X2FpM7ZQfHS8bCMHOk0/1VhXgvjFsZDuwRgxc=
+Received: by 10.224.116.212 with SMTP id n20mr2168467qaq.172.1259594660212;
+	Mon, 30 Nov 2009 07:24:20 -0800 (PST)
+Received: from ?192.168.1.5? (c-24-128-82-101.hsd1.ma.comcast.net
+	[24.128.82.101])
+	by mx.google.com with ESMTPS id 6sm11855725qwk.31.2009.11.30.07.24.05
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 30 Nov 2009 07:24:18 -0800 (PST)
+Message-ID: <4B13E394.7060309@gmail.com>
+Date: Mon, 30 Nov 2009 10:24:04 -0500
+From: Qianqian Fang <fangqq@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="=-=-="
-Message-Id: <E1NF7DT-0006wF-WA@neoduik.vrijschrift.org>
-Sender: Translation Project <tp@vrijschrift.org>
-Date: Mon, 30 Nov 2009 15:27:04 +0100
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B0E062F.6000000@gmail.com> <4B0E9E51.4090803@gmail.com>
+	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com>
+	<4B0F21C8.3@gmail.com>	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com>
+	<4B108113.5010407@gmail.com>	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com>
+	<4B11A7A8.9010404@gmail.com>	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com>
+	<4B129DE3.6010009@gmail.com>
+	<a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com>
+In-Reply-To: <a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Contents of PO file 'grub-1.97+20091122.zh_CN.po'
+Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,144 +67,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Nov 2009 14:27:15 -0000
+X-List-Received-Date: Mon, 30 Nov 2009 15:24:28 -0000
 
---=-=-=
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename=grub-1.97+20091122.zh_CN.po.gz
-Content-Transfer-Encoding: base64
+Michal Suchanek wrote:
+> Aestetics is relative but uniform stroke width is not.
+>
+> Yes, I suspected it would not be a common character, my character
+> table does not list a meaning for it.
+>
+> However, similar issue can be seen with the 刀 character in the
+> microhei_24px and microhei_32px rasterization. In fact, the stroke
+> width is almost inverted in these two rasterizations although they are
+> supposedly the same font.
+>   
 
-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
-EdQjw+nxBth63X2xjevNn/wDeIJR+gBbAAA=
---=-=-=
+I agree with you that the CJK autohinter is far from perfect.
+It does a much worse job in smaller sizes.
 
-                                The Translation Project robot, in the
-                                name of your translation coordinator.
-                                <coordinator@translationproject.org>
+Actually, you can find the unit that does the cjk autohinting, see
 
---=-=-=--
+http://opensource.apple.com/source/X11proto/X11proto-15.5/freetype/freetype-2.3.9/src/autofit/afcjk.c
+(this is a older version though, but just give you an idea)
+
+if anyone want to improve the algorithm in this unit, that
+will be really useful.
+
+> Thanks
+>
+> Michal
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>   
+
 
 
