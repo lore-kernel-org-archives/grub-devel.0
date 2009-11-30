@@ -1,59 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NF8pr-0007TJ-GH
-	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:48 -0500
+	id 1NFFQP-0005h8-ON
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 18:12:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NF8pl-0007S6-5p
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:41 -0500
+	id 1NFFQN-0005fD-OU
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 18:12:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NF8pe-0007QD-D8
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:38 -0500
-Received: from [199.232.76.173] (port=42545 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NF8pd-0007Po-NI
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:33 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:48568)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1NF8pc-0003KR-Jo
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:33 -0500
-Received: by bwz7 with SMTP id 7so2172754bwz.26
-	for <grub-devel@gnu.org>; Mon, 30 Nov 2009 08:10:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=fW4ZkrP5ZM99/j5S2xpzwgv9dhYyN1aUDhMn/mxZt4k=;
-	b=cdnmsj802/UyBl21cQjZZfs8pXkoA10+rMHdVdJ6aqpgvqvkAEb9EB8BNaaEvoOnnJ
-	H/3B9/nHaXiu8giD8cXWJe14Di7zM0ZCodsa8yTskn2FapPHUEI8qe+peSBYkh7CHlNX
-	njWFYUX8drhVhkD9PqNck5P54ieO2loiaEnYs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=r2Tcu39N17mPGi/M9M6uhuYiOI5X/DwfxP5/hr5+VboUvz9WgKp3MEOvTCARqI5sLX
-	gUBPWiGi0RhSEsM46KmLY3r9FuC1ypAW889I4CFts7SWaX2y++3OY/Q4ldYdq9v6evKp
-	ea0zegL89JRHZwTtmhWZBbRuxgFJ3D4NhyTKc=
+	id 1NFFQJ-0005ZY-1O
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 18:12:55 -0500
+Received: from [199.232.76.173] (port=41112 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NFFQI-0005ZV-Uz
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 18:12:50 -0500
+Received: from flatline.sindominio.net ([82.144.4.26]:44076)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1NFFQI-00075V-5Z
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 18:12:50 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 60CB3348023
+	for <grub-devel@gnu.org>; Tue,  1 Dec 2009 00:12:44 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id KcwMAWefELQE for <grub-devel@gnu.org>;
+	Tue,  1 Dec 2009 00:12:40 +0100 (CET)
+Received: from nubol.oskuro.net (91.109.221.87.dynamic.jazztel.es
+	[87.221.109.91])
+	by flatline.sindominio.net (Postfix) with ESMTPA id A5032348022
+	for <grub-devel@gnu.org>; Tue,  1 Dec 2009 00:12:40 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 85F9F3AE8B7; Tue,  1 Dec 2009 00:12:37 +0100 (CET)
+Date: Tue, 1 Dec 2009 00:12:37 +0100
+From: Jordi Mallach <jordi@gnu.org>
+To: grub-devel@gnu.org
+Message-ID: <20091130231237.GB4778@nubol.oskuro.net>
+References: <20091128111409.GA17183@pina.cat> <20091128190709.GC25683@thorin>
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.184.154 with SMTP id y26mr452831hbg.196.1259597431119; 
-	Mon, 30 Nov 2009 08:10:31 -0800 (PST)
-In-Reply-To: <4B13E394.7060309@gmail.com>
-References: <4B0E062F.6000000@gmail.com> <4B0F21C8.3@gmail.com> 
-	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com> 
-	<4B108113.5010407@gmail.com>
-	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com> 
-	<4B11A7A8.9010404@gmail.com>
-	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com> 
-	<4B129DE3.6010009@gmail.com>
-	<a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com> 
-	<4B13E394.7060309@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Mon, 30 Nov 2009 17:10:11 +0100
-X-Google-Sender-Auth: 75834c31e2f93de4
-Message-ID: <a5d587fb0911300810g2a5d19f4uc7551d7012d801b6@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20091128190709.GC25683@thorin>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.31-1-686 i686)
+User-Agent: Mutt/1.5.20 (2009-06-14)
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: fonts for gfxmenu, help needed
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: new function: grub_printfnl
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,48 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Nov 2009 16:10:42 -0000
+X-List-Received-Date: Mon, 30 Nov 2009 23:12:56 -0000
 
-2009/11/30 Qianqian Fang <fangqq@gmail.com>:
-> Michal Suchanek wrote:
->>
->> Aestetics is relative but uniform stroke width is not.
->>
->> Yes, I suspected it would not be a common character, my character
->> table does not list a meaning for it.
->>
->> However, similar issue can be seen with the =E5=88=80 character in the
->> microhei_24px and microhei_32px rasterization. In fact, the stroke
->> width is almost inverted in these two rasterizations although they are
->> supposedly the same font.
->>
->
-> I agree with you that the CJK autohinter is far from perfect.
-> It does a much worse job in smaller sizes.
+On Sat, Nov 28, 2009 at 08:07:09PM +0100, Robert Millan wrote:
+> > Gettextizzing files I have a very common situation:
+> > grub_printf ("Bla bla bla\n");
+> Uhm I wonder what's the common approach to this.  Maybe Jordi or someon=
+e
+> else can tell?
 
-If it does decent job on larger font sizes then perhaps we could
-render a large enough font and rely on bitmap fonts for smaller sizes.
+I think this is going too far. I don't think there's a need to remove all
+trailing nl's if the string is not going to be repeated in other slightly
+different ways, because adapting this means making the code a bit
+less readable for what I'm seeing.
 
-I guess I should also install some more fonts and try to convert them
-to bitmap in Fontforge.
+In some cases, it looks like a good idea where it's worth the extra
+effort; the gettext manual recommends plain strings and so on, but if it'=
+s
+just a trailing new line, I think in most cases it's not worth it.
+Translators know how to deal with them.
 
->
-> Actually, you can find the unit that does the cjk autohinting, see
->
-> http://opensource.apple.com/source/X11proto/X11proto-15.5/freetype/freety=
-pe-2.3.9/src/autofit/afcjk.c
-> (this is a older version though, but just give you an idea)
->
-> if anyone want to improve the algorithm in this unit, that
-> will be really useful.
->
-
-I can tell a uniform line thickness when I see it but if it was easy
-to get with the autohinter surely somebody would fix it up.
-
-
-Thanks
-
-Michal
+Jordi
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
