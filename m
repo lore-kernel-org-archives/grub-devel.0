@@ -1,27 +1,27 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NF741-0006Ne-IZ
-	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:17 -0500
+	id 1NF7Dd-0001yI-JY
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NF73z-0006Mu-MZ
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:15 -0500
+	id 1NF7Db-0001x5-I2
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NF73v-0006Lv-5g
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:15 -0500
-Received: from [199.232.76.173] (port=52108 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NF73u-0006Ls-UN
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:10 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:38228)
+	id 1NF7DW-0001uV-8r
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:10 -0500
+Received: from [199.232.76.173] (port=48932 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NF7DW-0001uR-5T
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:06 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:34589)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NF73u-0004SN-Lm
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:10 -0500
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NF7DV-0005Lu-RG
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:27:06 -0500
 Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NF73p-0006s3-Cl
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 15:17:05 +0100
+	id 1NF7DT-0006wE-Vx
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 15:27:04 +0100
 From: Translation Project Robot <robot@translationproject.org>
 To: grub-devel@gnu.org
-Message-Id: <E1NF73p-0006s3-Cl@neoduik.vrijschrift.org>
+Message-Id: <E1NF7DT-0006wE-Vx@neoduik.vrijschrift.org>
 Sender: Translation Project <tp@vrijschrift.org>
-Date: Mon, 30 Nov 2009 15:17:05 +0100
+Date: Mon, 30 Nov 2009 15:27:04 +0100
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: New Chinese (simplified) PO file for 'grub' (version 1.97+20091122)
 X-BeenThere: grub-devel@gnu.org
@@ -36,7 +36,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Nov 2009 14:17:16 -0000
+X-List-Received-Date: Mon, 30 Nov 2009 14:27:12 -0000
 
 Hello, gentle maintainer.
 
