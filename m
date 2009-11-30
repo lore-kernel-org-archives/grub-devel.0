@@ -1,34 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NF6cn-00021R-R0
-	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 08:49:09 -0500
+	id 1NF741-0006Ng-QS
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NF6cj-00020S-T5
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 08:49:05 -0500
+	id 1NF740-0006N6-7T
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NF6ce-0001zz-Ec
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 08:49:04 -0500
-Received: from [199.232.76.173] (port=53012 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NF6ce-0001zw-9C
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 08:49:00 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:44910
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NF6cd-0001jZ-O7
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 08:49:00 -0500
-Received: by mail.pina.cat (Postfix, from userid 1000)
-	id EA847288F3096; Mon, 30 Nov 2009 14:48:56 +0100 (CET)
-Date: Mon, 30 Nov 2009 14:48:56 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091130134856.GA328@pinux.info>
-References: <20091129183936.GB19323@pina.cat> <20091129184503.GA22104@pina.cat>
-	<20091130093949.GA6439@riva.ucam.org>
+	id 1NF73v-0006M7-Ed
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:15 -0500
+Received: from [199.232.76.173] (port=52109 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NF73v-0006M0-6O
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:11 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:38227)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NF73u-0004SL-Lg
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 09:17:11 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NF73p-0006s4-Cr
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 15:17:05 +0100
+From: Translation Project Robot <robot@translationproject.org>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20091130093949.GA6439@riva.ucam.org>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: var=foo should be valid?
+Content-Type: multipart/mixed; boundary="=-=-="
+Message-Id: <E1NF73p-0006s4-Cr@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Mon, 30 Nov 2009 15:17:05 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Contents of PO file 'grub-1.97+20091122.zh_CN.po'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,37 +38,144 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Nov 2009 13:49:06 -0000
+X-List-Received-Date: Mon, 30 Nov 2009 14:17:16 -0000
 
+--=-=-=
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename=grub-1.97+20091122.zh_CN.po.gz
+Content-Transfer-Encoding: base64
 
-Hello,
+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
+--=-=-=
 
-On Nov/30/2009, Colin Watson wrote:
-> On Sun, Nov 29, 2009 at 06:45:03PM +0000, Carles Pina i Estany wrote:
-> > On Nov/29/2009, Carles Pina i Estany wrote:
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
 
-> (I don't know what the bug you're referring to is; both 'foo=bar' and
-> 'set foo=bar' seem to work OK here. I may be missing some subtle
-> problem, but if I'm missing it then users will too.)
-
-the problem is easy to fix and I already have the fix ready (either fix
-the current the bug or delete the var=foo feature) (well, as I said,
-maybe we can re-implement the way that it's implemented now, but we can
-discuss it later)
-
-The bug is that if a module hooks into a variable (e.g. gettext does,
-grub_register_varaible_hook) and then the user changes the value of the
-variable using lang=newlang, the function that gets called is executed
-but grub_errno is 16 (I think that was 16). Because I use grub_file_open
-and grub_file_open is not working if grub_errno != 0 (no error) when
-it's called then the gettext module cannot translate the strings using
-the new language.
-
-(I'm talking about the gettext module but potentially can affect other
-modules of course)
-
--- 
-Carles Pina i Estany
-	http://pinux.info
+--=-=-=--
 
 
