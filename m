@@ -1,58 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NF874-00072U-2l
-	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:30 -0500
+	id 1NF8pr-0007TJ-GH
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NF872-00071g-3o
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:28 -0500
+	id 1NF8pl-0007S6-5p
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NF86v-0006zO-GB
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:25 -0500
-Received: from [199.232.76.173] (port=37900 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NF86v-0006z9-8c
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:21 -0500
-Received: from mail-qy0-f178.google.com ([209.85.221.178]:63404)
+	id 1NF8pe-0007QD-D8
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:38 -0500
+Received: from [199.232.76.173] (port=42545 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NF8pd-0007Po-NI
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:33 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:48568)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fangqq@gmail.com>) id 1NF86v-0004sx-0z
-	for grub-devel@gnu.org; Mon, 30 Nov 2009 10:24:21 -0500
-Received: by qyk8 with SMTP id 8so1653284qyk.24
-	for <grub-devel@gnu.org>; Mon, 30 Nov 2009 07:24:20 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1NF8pc-0003KR-Jo
+	for grub-devel@gnu.org; Mon, 30 Nov 2009 11:10:33 -0500
+Received: by bwz7 with SMTP id 7so2172754bwz.26
+	for <grub-devel@gnu.org>; Mon, 30 Nov 2009 08:10:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
 	:content-type:content-transfer-encoding;
-	bh=pXo0jlmZaJ92B+LHf98Okrw/XFtPEHfNbv+br5Bkivk=;
-	b=BeOkyTp8qkXBCBiNawohqJZ6t6lbbcB5YEKziWyWtcYLzaMmn8IrMLW5/bFVGCldDH
-	4n7A3872U+AERD7xojtPKwbiijNzFShtf8K+AiXWK9Ln4Z248pisL5jv5119OiL9pC+l
-	dqU4ilUxE1AGLh+l2goL6Q0COkoutGGWtuunk=
+	bh=fW4ZkrP5ZM99/j5S2xpzwgv9dhYyN1aUDhMn/mxZt4k=;
+	b=cdnmsj802/UyBl21cQjZZfs8pXkoA10+rMHdVdJ6aqpgvqvkAEb9EB8BNaaEvoOnnJ
+	H/3B9/nHaXiu8giD8cXWJe14Di7zM0ZCodsa8yTskn2FapPHUEI8qe+peSBYkh7CHlNX
+	njWFYUX8drhVhkD9PqNck5P54ieO2loiaEnYs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=FpJ1v3nZmMGlw9h7pf4XLx/ZAvlfysNUEimGSX/s1wnemw73sdo1+Xt1dexIINbph2
-	O95MXVLwNOcud7k4nSGc7rDPJCdmJoXGg6Ijg/l37JlZ+RyfLD9gdY/jBNucOsNd+1rV
-	X2FpM7ZQfHS8bCMHOk0/1VhXgvjFsZDuwRgxc=
-Received: by 10.224.116.212 with SMTP id n20mr2168467qaq.172.1259594660212;
-	Mon, 30 Nov 2009 07:24:20 -0800 (PST)
-Received: from ?192.168.1.5? (c-24-128-82-101.hsd1.ma.comcast.net
-	[24.128.82.101])
-	by mx.google.com with ESMTPS id 6sm11855725qwk.31.2009.11.30.07.24.05
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 30 Nov 2009 07:24:18 -0800 (PST)
-Message-ID: <4B13E394.7060309@gmail.com>
-Date: Mon, 30 Nov 2009 10:24:04 -0500
-From: Qianqian Fang <fangqq@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=r2Tcu39N17mPGi/M9M6uhuYiOI5X/DwfxP5/hr5+VboUvz9WgKp3MEOvTCARqI5sLX
+	gUBPWiGi0RhSEsM46KmLY3r9FuC1ypAW889I4CFts7SWaX2y++3OY/Q4ldYdq9v6evKp
+	ea0zegL89JRHZwTtmhWZBbRuxgFJ3D4NhyTKc=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B0E062F.6000000@gmail.com> <4B0E9E51.4090803@gmail.com>
-	<a5d587fb0911261414w45e90eacsd9dbf8241920a3a4@mail.gmail.com>
-	<4B0F21C8.3@gmail.com>	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com>
-	<4B108113.5010407@gmail.com>	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com>
-	<4B11A7A8.9010404@gmail.com>	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.239.184.154 with SMTP id y26mr452831hbg.196.1259597431119; 
+	Mon, 30 Nov 2009 08:10:31 -0800 (PST)
+In-Reply-To: <4B13E394.7060309@gmail.com>
+References: <4B0E062F.6000000@gmail.com> <4B0F21C8.3@gmail.com> 
+	<a5d587fb0911270142jb327bf6r2c4e9d1fb0b933e3@mail.gmail.com> 
+	<4B108113.5010407@gmail.com>
+	<a5d587fb0911281353s5f319a24kd873f3aec71cebe3@mail.gmail.com> 
+	<4B11A7A8.9010404@gmail.com>
+	<a5d587fb0911290319g479a63b1kf9d560185ccff25a@mail.gmail.com> 
 	<4B129DE3.6010009@gmail.com>
-	<a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com>
-In-Reply-To: <a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	<a5d587fb0911300144w3b7a2db6sd25f24611f97514b@mail.gmail.com> 
+	<4B13E394.7060309@gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Mon, 30 Nov 2009 17:10:11 +0100
+X-Google-Sender-Auth: 75834c31e2f93de4
+Message-ID: <a5d587fb0911300810g2a5d19f4uc7551d7012d801b6@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: fonts for gfxmenu, help needed
 X-BeenThere: grub-devel@gnu.org
@@ -67,42 +66,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Nov 2009 15:24:28 -0000
+X-List-Received-Date: Mon, 30 Nov 2009 16:10:42 -0000
 
-Michal Suchanek wrote:
-> Aestetics is relative but uniform stroke width is not.
+2009/11/30 Qianqian Fang <fangqq@gmail.com>:
+> Michal Suchanek wrote:
+>>
+>> Aestetics is relative but uniform stroke width is not.
+>>
+>> Yes, I suspected it would not be a common character, my character
+>> table does not list a meaning for it.
+>>
+>> However, similar issue can be seen with the =E5=88=80 character in the
+>> microhei_24px and microhei_32px rasterization. In fact, the stroke
+>> width is almost inverted in these two rasterizations although they are
+>> supposedly the same font.
+>>
 >
-> Yes, I suspected it would not be a common character, my character
-> table does not list a meaning for it.
+> I agree with you that the CJK autohinter is far from perfect.
+> It does a much worse job in smaller sizes.
+
+If it does decent job on larger font sizes then perhaps we could
+render a large enough font and rely on bitmap fonts for smaller sizes.
+
+I guess I should also install some more fonts and try to convert them
+to bitmap in Fontforge.
+
 >
-> However, similar issue can be seen with the 刀 character in the
-> microhei_24px and microhei_32px rasterization. In fact, the stroke
-> width is almost inverted in these two rasterizations although they are
-> supposedly the same font.
->   
-
-I agree with you that the CJK autohinter is far from perfect.
-It does a much worse job in smaller sizes.
-
-Actually, you can find the unit that does the cjk autohinting, see
-
-http://opensource.apple.com/source/X11proto/X11proto-15.5/freetype/freetype-2.3.9/src/autofit/afcjk.c
-(this is a older version though, but just give you an idea)
-
-if anyone want to improve the algorithm in this unit, that
-will be really useful.
-
-> Thanks
+> Actually, you can find the unit that does the cjk autohinting, see
 >
-> Michal
+> http://opensource.apple.com/source/X11proto/X11proto-15.5/freetype/freety=
+pe-2.3.9/src/autofit/afcjk.c
+> (this is a older version though, but just give you an idea)
 >
+> if anyone want to improve the algorithm in this unit, that
+> will be really useful.
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->   
 
+I can tell a uniform line thickness when I see it but if it was easy
+to get with the autohinter surely somebody would fix it up.
+
+
+Thanks
+
+Michal
 
 
