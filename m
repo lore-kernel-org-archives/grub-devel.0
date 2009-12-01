@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NFaqN-00085A-J9
-	for mharc-grub-devel@gnu.org; Tue, 01 Dec 2009 17:05:11 -0500
+	id 1NFaz1-0004c7-15
+	for mharc-grub-devel@gnu.org; Tue, 01 Dec 2009 17:14:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NFaqL-00084I-RX
-	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:05:09 -0500
+	id 1NFayz-0004bP-Co
+	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:14:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NFaqG-000810-V4
-	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:05:09 -0500
-Received: from [199.232.76.173] (port=51063 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NFaqG-00080p-PM
-	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:05:04 -0500
-Received: from mail-ew0-f224.google.com ([209.85.219.224]:40723)
+	id 1NFayu-0004Yh-Mg
+	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:14:04 -0500
+Received: from [199.232.76.173] (port=60883 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NFayu-0004Yb-EA
+	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:14:00 -0500
+Received: from mail-ew0-f224.google.com ([209.85.219.224]:49119)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NFaqF-0006XC-Tw
-	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:05:04 -0500
-Received: by ewy24 with SMTP id 24so5910316ewy.26
-	for <grub-devel@gnu.org>; Tue, 01 Dec 2009 14:05:02 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NFayu-0007Sb-5T
+	for grub-devel@gnu.org; Tue, 01 Dec 2009 17:14:00 -0500
+Received: by ewy24 with SMTP id 24so5919798ewy.26
+	for <grub-devel@gnu.org>; Tue, 01 Dec 2009 14:13:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=kaBtjcW3y+HLk6IDQY8hKAGpQmTKCKTh57Ix90qIA9Y=;
-	b=Tlq7KumWe0ZFcKneLTDi/BnSAPVCn7+a6Qen3p3VdSi78wfswsvkPKOr1goMOJzh4w
-	RIN7Sz4EFVu7LpFOoPuWlmeBiUu3TL2dkuy9H5yT/QhHQ1gOsBMshiZF4Bn1wfcN1QmU
-	/wP6k4z7EYeSQAxw0vEqSv+eA0jCIbGlin3J0=
+	bh=qQ8K4r1LP6quaHQwI+1o+WW3SUJEL5m/b729mQq/99M=;
+	b=ZgfGzfRWE+qXhYPPuRvI/vs/LoA5fOxkV33+YyYV+7H4rdOVmTS83ztWe3RMzKNoV6
+	794U8BoDpN4WR0HXbgS6q22US+hfmsw6b1I0gxkY6fi4HzUt+zkgQZHvwRTSnkvX6AQi
+	skWq97+zsvhPgPCZphNfH/colgQdlnNdDz1eY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=LVr4pAEpvWqrRDp0TiWK4Bd5+i2TIA9EdXD9ujuD8gbBQGvasFyrdpkiDoX5RQPLLZ
-	U0yuFw53s+22Bg6wfWs4h05cslwSJg8I0SbMiOlO8mULSbzxHR1iMEbHlVMnSsP1Q6If
-	GOflbw8EZ8Vfmt5pOB9iPz9u890aG2vWFS4OA=
-Received: by 10.213.99.134 with SMTP id u6mr6574350ebn.66.1259705101573;
-	Tue, 01 Dec 2009 14:05:01 -0800 (PST)
+	b=s5sKq3I5q5kOhEBQfHllt2gfrwTx4xo/pB20MLuPWfgOv0NYyolI4wrnJOMGjRhQVE
+	ixwUee+mxBe4iN3rwR416RYaTge8k10n/r/+log426hdyvJEhelQGP0d+304eLwAnHez
+	n2jc8WJlhF6aX6lM5I6XxzSQxeSmFt1+XY9hc=
+Received: by 10.213.44.134 with SMTP id a6mr4198894ebf.70.1259705638189;
+	Tue, 01 Dec 2009 14:13:58 -0800 (PST)
 Received: from debian.bg45.phnet (gprs01.swisscom-mobile.ch [193.247.250.1])
-	by mx.google.com with ESMTPS id 15sm339489ewy.8.2009.12.01.14.04.59
+	by mx.google.com with ESMTPS id 14sm342081ewy.15.2009.12.01.14.13.56
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 01 Dec 2009 14:05:00 -0800 (PST)
-Message-ID: <4B159308.3050503@gmail.com>
-Date: Tue, 01 Dec 2009 23:04:56 +0100
+	Tue, 01 Dec 2009 14:13:56 -0800 (PST)
+Message-ID: <4B159518.8060709@gmail.com>
+Date: Tue, 01 Dec 2009 23:13:44 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
@@ -49,7 +49,7 @@ In-Reply-To: <4B1582CD.2020906@gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigE9D710965554F8B9C340B71C"
+	boundary="------------enig925C2079C8AE98E10FFC1FDF"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Customization of GRUB2
 X-BeenThere: grub-devel@gnu.org
@@ -64,10 +64,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Dec 2009 22:05:10 -0000
+X-List-Received-Date: Tue, 01 Dec 2009 22:14:05 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE9D710965554F8B9C340B71C
+--------------enig925C2079C8AE98E10FFC1FDF
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -90,13 +90,14 @@ o
 > I quick check shows that GRUB2 has 287 .c files, but I suspect that
 > most of the menu customization is handled in the term/ directory.
 >
-Actually most is in normal/ and gfxmenu/. Some stuff is in term/gfxterm.c=
-
 > Are there and specifications, design documents, examples, or other
 > places that I can look at to better understand GRUB2 menu customization=
 ?
 >
-Well I'm not aware of any
+And of course you can ask question especially when writing texinfo
+documentation for us. And also be sure not to use external articles
+except ones written by grub authors without priorly saying so and
+obtaining ok from maintainer
 
 --=20
 Regards
@@ -104,7 +105,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigE9D710965554F8B9C340B71C
+--------------enig925C2079C8AE98E10FFC1FDF
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -113,11 +114,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAksVkwgACgkQNak7dOguQglaTgEAvdhCBMkfPIMsPH3uZ4Rrpa2R
-dTZ9upO5BcnQmWgjZ3sA/29GLG02bvGC0eZFH4ki9J009ze67mqNwQwLoUN076HJ
-=sben
+iF4EAREKAAYFAksVlSAACgkQNak7dOguQgnUlgEAmefexk9PfjphOw/X3bbl8IPk
+N3fqF37+mvHzh+bRg/4A/3fR+3ruYuhwHZIczqdby4MTE2Lf5pBJxd3zNZoCXjTT
+=DyA+
 -----END PGP SIGNATURE-----
 
---------------enigE9D710965554F8B9C340B71C--
+--------------enig925C2079C8AE98E10FFC1FDF--
 
 
