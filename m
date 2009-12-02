@@ -1,41 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NFmEJ-0006So-Us
-	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2009 05:14:39 -0500
+	id 1NFqxD-0005At-FA
+	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2009 10:17:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NFmEI-0006ST-1w
-	for grub-devel@gnu.org; Wed, 02 Dec 2009 05:14:38 -0500
+	id 1NFqx6-000527-Rh
+	for grub-devel@gnu.org; Wed, 02 Dec 2009 10:17:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NFmED-0006Rb-K0
-	for grub-devel@gnu.org; Wed, 02 Dec 2009 05:14:37 -0500
-Received: from [199.232.76.173] (port=47627 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NFmED-0006RY-FU
-	for grub-devel@gnu.org; Wed, 02 Dec 2009 05:14:33 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:55100)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NFmED-00033w-Cl
-	for grub-devel@gnu.org; Wed, 02 Dec 2009 05:14:33 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NFmEB-0001bB-J6
-	for grub-devel@gnu.org; Wed, 02 Dec 2009 10:14:32 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NFmE9-0007RE-00; Wed, 02 Dec 2009 10:14:29 +0000
-Date: Wed, 2 Dec 2009 10:14:29 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091202101429.GL6439@riva.ucam.org>
-References: <2d460de70912011836maee8ab8m58b4c626e6240eb5@mail.gmail.com>
-	<20091202084721.GJ6439@riva.ucam.org>
-	<2d460de70912020101l26498693k2e7b8a8e94821cd1@mail.gmail.com>
+	id 1NFqx2-0004xZ-A0
+	for grub-devel@gnu.org; Wed, 02 Dec 2009 10:17:12 -0500
+Received: from [199.232.76.173] (port=58771 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NFqx1-0004xG-TX
+	for grub-devel@gnu.org; Wed, 02 Dec 2009 10:17:08 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:53000)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NFqx1-0003s1-95
+	for grub-devel@gnu.org; Wed, 02 Dec 2009 10:17:07 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NFqwz-0005GM-E4
+	for grub-devel@gnu.org; Wed, 02 Dec 2009 16:17:05 +0100
+From: Translation Project Robot <robot@translationproject.org>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2d460de70912020101l26498693k2e7b8a8e94821cd1@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fixed some typos
+Content-Type: multipart/mixed; boundary="=-=-="
+Message-Id: <E1NFqwz-0005GM-E4@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Wed, 02 Dec 2009 16:17:05 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Contents of PO file 'grub-1.97+20091122.zh_CN.po'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,25 +38,152 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Dec 2009 10:14:38 -0000
+X-List-Received-Date: Wed, 02 Dec 2009 15:17:13 -0000
 
-On Wed, Dec 02, 2009 at 10:01:44AM +0100, Richard Hartmann wrote:
-> On Wed, Dec 2, 2009 at 09:47, Colin Watson <cjwatson@ubuntu.com> wrote:
-> > Thanks for your patch. However, it appears to be against GRUB Legacy,
-> > which no longer has an upstream maintainer. The same typos aren't
-> > present in GRUB 2.
-> 
-> Correct, GRUB 2 is fine.
-> 
-> Personally, I think it's worth committing to legacy because _if_, for
-> whatever reason, there is another release, it will help a tiny bit. If not,
-> no harm is done and no one needs to care.
+--=-=-=
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename=grub-1.97+20091122.zh_CN.po.gz
+Content-Transfer-Encoding: base64
 
-I'm not even sure how to go about committing to GRUB Legacy. :-) Is
-sftp://bzr.sv.gnu.org/srv/bzr/grub/trunk/grub-legacy/ likely to work, or
-is it meant to be a read-only mirror of something?
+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
+YVp5/AmeAOtPWo938HvzI/8DQBaCxtFgAAA=
+--=-=-=
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
+
+--=-=-=--
 
 
