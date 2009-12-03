@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGG08-0000yh-DO
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 13:02:00 -0500
+	id 1NGGwY-0002lj-9i
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 14:02:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGG06-0000xB-LU
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 13:01:58 -0500
+	id 1NGGwW-0002lD-WC
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 14:02:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGG01-0000rV-Pk
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 13:01:58 -0500
-Received: from [199.232.76.173] (port=45432 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGG01-0000rK-Jo
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 13:01:53 -0500
-Received: from mta1.srv.hcvlny.cv.net ([167.206.4.196]:62161)
+	id 1NGGwW-0002kc-D4
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 14:02:20 -0500
+Received: from [199.232.76.173] (port=36309 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGGwW-0002kX-90
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 14:02:20 -0500
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:32939 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjns1989@gmail.com>) id 1NGG01-0000t5-6V
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 13:01:53 -0500
-Received: from turki.gavron.org
-	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
-	mta1.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
-	with ESMTP id <0KU30094K8R4V3G0@mta1.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Thu, 03 Dec 2009 13:01:52 -0500 (EST)
-Received: from gavron by turki.gavron.org with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1NGG00-0000E2-3X	for grub-devel@gnu.org;
-	Thu, 03 Dec 2009 13:01:52 -0500
-Date: Thu, 03 Dec 2009 13:01:52 -0500
-From: Chris Jones <cjns1989@gmail.com>
-In-reply-to: <4B17D641.4070000@gmail.com>
-To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20091203180151.GH23641@turki.gavron.org>
-MIME-version: 1.0
-Content-type: text/plain; charset=utf-8
-Content-transfer-encoding: quoted-printable
-Content-disposition: inline
-References: <20091202202646.GD23641@turki.gavron.org>
-	<4B17D641.4070000@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: USB device not seen by grub
+	(envelope-from <davem@davemloft.net>) id 1NGGwV-000818-U1
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 14:02:20 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id B06E524C5DC;
+	Thu,  3 Dec 2009 11:02:18 -0800 (PST)
+Date: Thu, 03 Dec 2009 11:02:18 -0800 (PST)
+Message-Id: <20091203.110218.244112962.davem@davemloft.net>
+To: grub-devel@gnu.org, phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <4B17A04D.20505@gmail.com>
+References: <20091203.021729.127643119.davem@davemloft.net>
+	<4B17A04D.20505@gmail.com>
+X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=iso-2022-jp-2
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH]: Fix sparc64 build...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,38 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2009 18:01:58 -0000
+X-List-Received-Date: Thu, 03 Dec 2009 19:02:21 -0000
 
-On Thu, Dec 03, 2009 at 10:16:17AM EST, Vladimir '=CF=86-coder/phcoder' Ser=
-binenko wrote:
-> Chris Jones wrote:
+From: Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com>
+Date: Thu, 03 Dec 2009 12:26:05 +0100
 
-> > I am trying to have grub boot off a partition on a USB stick.
-> >
-> >  =20
-> You can't chainload to disk invisible by BIOS. But you can load
-> supported OSes from it.
-> > I issued the following command from the grub command line:
-> >
-> > % insmod uhci
-> >
-> > grub was hung and I had to do a hard reset.
-> >  =20
-> Can you issue:
-> debug=3Dall
-> insmod uhci
-> insmod usbms
-> debug=3Dall
-> ls -l
-> debug=3D
-> ls -l
-> And to post the result?
+> Hello, nice to see you again.
+> David Miller wrote:
+>> So I finally am about to have enough time to start looking into
+>> sparc64 support again.
+>>
+>>   
+> 
+>> And, surprise!  The trunk doesn't even build. :-)
+>>   
+> Committed.
 
-Certainly.
+Thanks.
 
-Any way I could redirect the output to something like a file, both in
-the interest of efficiency and accuracy?
+> BTW in experimental we merged sparc64's and i386's grub-install. Do
+> you think it would make sense to merge some other tools as well?
 
-CJ
+Maybe.  I made a lot of changes when I cribbed the i386 versions,
+and made some cleanups as well, but some portions should be sharable.
 
 
