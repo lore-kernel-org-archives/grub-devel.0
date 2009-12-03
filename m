@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGJml-0000br-92
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 17:04:27 -0500
+	id 1NGK7B-00066u-Fl
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGJmi-0000YX-S6
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:04:24 -0500
+	id 1NGK79-00065O-Je
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGJmg-0000X5-WB
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:04:24 -0500
-Received: from [199.232.76.173] (port=44382 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGJmg-0000X2-R5
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:04:22 -0500
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:60222 helo=sunset.davemloft.net)
+	id 1NGK75-00062O-51
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:31 -0500
+Received: from [199.232.76.173] (port=38665 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGK74-00062G-OJ
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:26 -0500
+Received: from mta5.srv.hcvlny.cv.net ([167.206.4.200]:50312)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1NGJmg-0000G9-BG
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:04:22 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id A5D0024C5DC;
-	Thu,  3 Dec 2009 14:04:21 -0800 (PST)
-Date: Thu, 03 Dec 2009 14:04:21 -0800 (PST)
-Message-Id: <20091203.140421.262820649.davem@davemloft.net>
-To: phcoder@gmail.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <4B183412.60109@gmail.com>
-References: <4B181E03.4080600@gmail.com>
-	<20091203.125900.90813059.davem@davemloft.net>
-	<4B183412.60109@gmail.com>
-X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=iso-2022-jp-2
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH]: Fix sparc64 build...
+	(envelope-from <cjns1989@gmail.com>) id 1NGK74-0002Bo-F4
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:26 -0500
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta5.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KU300MPGKYCSSK0@mta5.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Thu, 03 Dec 2009 17:25:26 -0500 (EST)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1NGK71-0005p0-O5	for grub-devel@gnu.org;
+	Thu, 03 Dec 2009 17:25:23 -0500
+Date: Thu, 03 Dec 2009 17:25:23 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4B181E7F.7030809@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091203222523.GA2969@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: QUOTED-PRINTABLE
+Content-disposition: inline
+References: <20091202202646.GD23641@turki.gavron.org>
+	<4B17D641.4070000@gmail.com> <20091203180151.GH23641@turki.gavron.org>
+	<4B181E7F.7030809@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,19 +52,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2009 22:04:25 -0000
+X-List-Received-Date: Thu, 03 Dec 2009 22:25:32 -0000
 
-From: Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com>
-Date: Thu, 03 Dec 2009 22:56:34 +0100
+On Thu, Dec 03, 2009 at 03:24:31PM EST, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+> Chris Jones wrote:
+> >> Can you issue:
+> >> debug=3Dall
+> >> insmod uhci
+> >> insmod usbms
+> >> debug=3Dall
+> >> ls -l
+> >> debug=3D
+> >> ls -l
+> >> And to post the result?
 
-> The problem is that nobody of us has such hardware. I would happily do a
-> sparc boot every 2 weeks but I just don't have a sparc
+Barring typos or omissions, the trace reveals that the perceived 'han=
+g'
+after issuing 'insmod uhci' is in fact grub looping over the followin=
+g
+code:
 
-You can get an Ultra5 for ~$100.00 USD on EBAY :-)
+/build/buildd/grub2-1.97~beta4/kern/disk.c:389 Reading hd0,11
 
-Anyways, no matter, I'm about to start working to get grub2
-functional again at least on a few of my machines.
+hda,11 correponds to the partition where grub is managed, but also
+perhaps more to the point, it happens to be the first bootable entry =
+in
+my grub.cfg
 
-Thanks!
+The version of grub is the one currently in the ubuntu 9.10 repos.
+
+Thanks,
+
+CJ
+
+
+
 
 
