@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGIX0-0003hM-6V
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 15:44:06 -0500
+	id 1NGIlV-00050T-Ey
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 15:59:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGIWz-0003gy-4c
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:44:05 -0500
+	id 1NGIlT-0004yb-KI
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:59:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGIWt-0003e3-NQ
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:44:04 -0500
-Received: from [199.232.76.173] (port=44421 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGIWt-0003e0-KB
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:43:59 -0500
-Received: from mta4.srv.hcvlny.cv.net ([167.206.4.199]:53059)
+	id 1NGIlS-0004wu-3X
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:59:03 -0500
+Received: from [199.232.76.173] (port=51274 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGIlR-0004wf-Ss
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:59:01 -0500
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:49302 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjns1989@gmail.com>) id 1NGIWt-0001AB-9o
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:43:59 -0500
-Received: from turki.gavron.org
-	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
-	mta4.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
-	with ESMTP id <0KU3008ENG97JT01@mta4.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Thu, 03 Dec 2009 15:43:55 -0500 (EST)
-Received: from gavron by turki.gavron.org with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1NGIWp-0007EQ-1W	for grub-devel@gnu.org;
-	Thu, 03 Dec 2009 15:43:55 -0500
-Date: Thu, 03 Dec 2009 15:43:54 -0500
-From: Chris Jones <cjns1989@gmail.com>
-In-reply-to: <4B181953.4050604@duboucher.eu>
-To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20091203204354.GJ23641@turki.gavron.org>
-MIME-version: 1.0
-Content-type: text/plain; charset=us-ascii
-Content-transfer-encoding: 7BIT
-Content-disposition: inline
-References: <20091202202646.GD23641@turki.gavron.org>
-	<4B17D641.4070000@gmail.com> <20091203180151.GH23641@turki.gavron.org>
-	<4B181953.4050604@duboucher.eu>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: USB device not seen by grub
+	(envelope-from <davem@davemloft.net>) id 1NGIlR-0002hS-CV
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:59:01 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id 8F3D524C5DC;
+	Thu,  3 Dec 2009 12:59:00 -0800 (PST)
+Date: Thu, 03 Dec 2009 12:59:00 -0800 (PST)
+Message-Id: <20091203.125900.90813059.davem@davemloft.net>
+To: grub-devel@gnu.org, phcoder@gmail.com
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <4B181E03.4080600@gmail.com>
+References: <4B17A04D.20505@gmail.com>
+	<20091203.110218.244112962.davem@davemloft.net>
+	<4B181E03.4080600@gmail.com>
+X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=iso-2022-jp-2
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [PATCH]: Fix sparc64 build...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2009 20:44:05 -0000
+X-List-Received-Date: Thu, 03 Dec 2009 20:59:03 -0000
 
-On Thu, Dec 03, 2009 at 03:02:27PM EST, Duboucher Thomas wrote:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
+From: Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com>
+Date: Thu, 03 Dec 2009 21:22:27 +0100
 
-[..]
+> For me the main reason for or against it is break probability. Merging
+> will avoid stupid breakages like ones you fixed but may introduce more
+> subtle ones
 
-> 	You could do this easily using a serial null-modem cable, but I don't
-> think you have one. :(
+You lack a cross-build environment?
 
-;-)
+I test build the Linux kernel for about 4 or 5 platforms, all on the
+same computer.
 
-Another fascinating hardware aspect I never got down to investigating.
+And also as we've seen, keeping the build working doesn't keep bugs
+from creeping in.  Someone just needs to actively build and install
+test the tree on the given platform if you really want to avoid
+problems.
 
-So if I had one, I would plug it into a serial port and connect that to
-the serial port of another host and then what?
+I have about half a year of potential regressions I'm about to
+discover on sparc64.  That's not an acceptable situation, long term.
 
-> 	Also, the uhci module was making Grub2 hang on an HP nc8430, though I
-> don' remember having reported this here.
+I might get hit by a bus or whatever, so it would be nice if someone
+other than me were at least testing the code base out on sparc64.
 
-OK, so it's just not me or my antique of a laptop, then.
-
-CJ
+That way problems get spotted when they get added, or soon afterwards,
+not 6 months later like some things are about to. :-)
 
 
