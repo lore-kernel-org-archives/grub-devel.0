@@ -1,53 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGHt7-0002KP-U2
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 15:02:53 -0500
+	id 1NGIEH-0004fA-QZ
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 15:24:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGHt6-0002Hr-6S
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:02:52 -0500
+	id 1NGIEG-0004f2-8D
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:24:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGHt1-0002Cr-5l
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:02:51 -0500
-Received: from [199.232.76.173] (port=47127 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGHt0-0002Co-TQ
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:02:46 -0500
-Received: from esemetz.metz.supelec.fr ([193.48.224.212]:54622)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <thomas@duboucher.eu>) id 1NGHt0-0005RJ-By
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:02:46 -0500
-Received: from mx1.metz.supelec.fr (mx1.metz.supelec.fr [193.48.224.216])
-	by esemetz.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nB3K2ehD012983
-	for <grub-devel@gnu.org>; Thu, 3 Dec 2009 21:02:40 +0100
-Received: from [127.0.0.1] (duboucher.rez-metz.supelec.fr [193.48.225.222]
-	(may be forged))
-	by mx1.metz.supelec.fr (8.14.1/8.14.1) with ESMTP id nB3K2Zth016709
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Thu, 3 Dec 2009 21:02:35 +0100
-Message-ID: <4B181953.4050604@duboucher.eu>
-Date: Thu, 03 Dec 2009 21:02:27 +0100
-From: Duboucher Thomas <thomas@duboucher.eu>
-User-Agent: Thunderbird 2.0.0.23 (Windows/20090812)
+	id 1NGIEB-0004dd-PH
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:24:43 -0500
+Received: from [199.232.76.173] (port=60675 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGIEB-0004dW-DY
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:24:39 -0500
+Received: from mail-ew0-f210.google.com ([209.85.219.210]:48128)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NGIEB-0007is-1Y
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 15:24:39 -0500
+Received: by ewy2 with SMTP id 2so924904ewy.8
+	for <grub-devel@gnu.org>; Thu, 03 Dec 2009 12:24:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=iMZ4qQJvZshU75mXk7W7gKzfwCFgFq0pG0SG8+8CkZw=;
+	b=Ztsj0zHWjXqzDZmM5C5f5ScZOGXql1zcxVES98amyoPxFJ+Z+QsPEdQ1hTECY2F0uv
+	WRUrr5QdY90wWSi9dNb4fTRoJOnsw+G9es0zSbzQdktwFK/xPLvDv5l5+J/6x0INsRqJ
+	JlA+vREwKTSdQoRtVYET8NaWrUzXfAA/QSVH8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=pCtrLh04AHhdArN3iKwJEpuXodrwcmHT3aoPeCRi8nmYbXHn/nrXF2khK6bPVOJDHq
+	lxva92hcaKuyTvCmBbE88Hr9QimtwHWcZy/86CpO8X2dNMojGiMA0Xyh0uwmF+5hEMCg
+	iNcK5HofhcwDVJau6pYZga/g0Zd5UAMh/9f5w=
+Received: by 10.213.38.200 with SMTP id c8mr2209926ebe.59.1259871877280;
+	Thu, 03 Dec 2009 12:24:37 -0800 (PST)
+Received: from debian.bg45.phnet (gprs01.swisscom-mobile.ch [193.247.250.1])
+	by mx.google.com with ESMTPS id 14sm1519460ewy.11.2009.12.03.12.24.34
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 03 Dec 2009 12:24:35 -0800 (PST)
+Message-ID: <4B181E7F.7030809@gmail.com>
+Date: Thu, 03 Dec 2009 21:24:31 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: grub-devel@gnu.org
 References: <20091202202646.GD23641@turki.gavron.org>	<4B17D641.4070000@gmail.com>
 	<20091203180151.GH23641@turki.gavron.org>
 In-Reply-To: <20091203180151.GH23641@turki.gavron.org>
-X-Enigmail-Version: 0.96.0
-OpenPGP: id=A79F86A8
-Content-Type: text/plain; charset=UTF-8
-X-Virus-Scanned: ClamAV 0.94.1/10107/Thu Dec 3 02:29:05 2009 on
-	mx1.metz.supelec.fr
-X-Virus-Status: Clean
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
-	(esemetz.metz.supelec.fr [193.48.224.212]);
-	Thu, 03 Dec 2009 21:02:40 +0100 (CET)
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
-	(mx1.metz.supelec.fr [193.48.224.216]);
-	Thu, 03 Dec 2009 21:02:40 +0100 (CET)
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by esemetz.metz.supelec.fr
-	id nB3K2ehD012983
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8C9FA9C7A2281CDE94B081E4"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,27 +64,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2009 20:02:52 -0000
+X-List-Received-Date: Thu, 03 Dec 2009 20:24:44 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8C9FA9C7A2281CDE94B081E4
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Chris Jones a =C3=A9crit :
-> On Thu, Dec 03, 2009 at 10:16:17AM EST, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
->> Chris Jones wrote:
->=20
->>> I am trying to have grub boot off a partition on a USB stick.
->>>
->>>  =20
->> You can't chainload to disk invisible by BIOS. But you can load
->> supported OSes from it.
->>> I issued the following command from the grub command line:
->>>
->>> % insmod uhci
->>>
->>> grub was hung and I had to do a hard reset.
->>>  =20
+Chris Jones wrote:
 >> Can you issue:
 >> debug=3Dall
 >> insmod uhci
@@ -91,36 +81,48 @@ Chris Jones a =C3=A9crit :
 >> debug=3D
 >> ls -l
 >> And to post the result?
->=20
+>>    =20
+>
 > Certainly.
->=20
+>
 > Any way I could redirect the output to something like a file, both in
 > the interest of efficiency and accuracy?
->=20
+>  =20
+No. We don't have any file writing support except saving environment
+because although handy for cases like this it's potentially dangerous. I
+guess you prefer to have to use your camera to take a picture of GRUB
+rather than having GRUB damage your FS.
 > CJ
->=20
-
-	You could do this easily using a serial null-modem cable, but I don't
-think you have one. :(
-	Also, the uhci module was making Grub2 hang on an HP nc8430, though I
-don' remember having reported this here.
-
-	Thomas.
-
->=20
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+>
+>  =20
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig8C9FA9C7A2281CDE94B081E4
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (MingW32)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iEYEARECAAYFAksYGVIACgkQBV7eXqefhqiO1gCfX3jZIoGe/f8bIx8OjeB4Obue
-MmAAoLPb9uVbMN7b97Halx8NnitzJqkE
-=3D2XT1
+iF4EAREKAAYFAksYHn8ACgkQNak7dOguQglaXgEAhEVvU5TO6r0bmf/8ywAOa1il
+aZo4n7HhEfG9j/Plq10A/1w0IViP4I455avScVRcK4Zu/6Ea5RzLUspNEq7Mi/Jm
+=Lynw
 -----END PGP SIGNATURE-----
+
+--------------enig8C9FA9C7A2281CDE94B081E4--
 
 
