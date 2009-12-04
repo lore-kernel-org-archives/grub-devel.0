@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGf5i-0008PV-85
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 15:49:26 -0500
+	id 1NGf7F-0001KJ-No
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 15:51:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGf5g-0008Nd-2G
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:49:24 -0500
+	id 1NGf7D-0001I2-Iw
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGf5a-0008LA-Bm
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:49:23 -0500
-Received: from [199.232.76.173] (port=38283 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGf5a-0008L6-9p
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:49:18 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59423 helo=aybabtu.com)
+	id 1NGf79-0001DT-0H
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:59 -0500
+Received: from [199.232.76.173] (port=53704 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGf78-0001DI-SJ
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:54 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59424 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGf5Y-0002I0-4b
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:49:18 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGf77-0002Pl-Gy
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:54 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf5S-0003gX-Hf
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:49:10 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf70-0003ge-9z
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:50:46 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf5S-0000Sd-0X
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:49:10 +0100
-Date: Fri, 4 Dec 2009 21:49:10 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf6z-0000Sl-Op
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:50:45 +0100
+Date: Fri, 4 Dec 2009 21:50:45 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091204204909.GB1528@thorin>
-References: <4B16960F.5090800@gmail.com>
+Message-ID: <20091204205045.GC1528@thorin>
+References: <20091203.021729.127643119.davem@davemloft.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B16960F.5090800@gmail.com>
+In-Reply-To: <20091203.021729.127643119.davem@davemloft.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Rename kernel.mod to kernel.img on EFI.
+Subject: Re: [PATCH]: Fix sparc64 build...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,13 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 20:49:24 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 20:50:59 -0000
 
-On Wed, Dec 02, 2009 at 05:30:07PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Fixes problem of users including kernel.mod as a module
+On Thu, Dec 03, 2009 at 02:17:29AM -0800, David Miller wrote:
+> 
+> So I finally am about to have enough time to start looking into
+> sparc64 support again.
+> 
+> And, surprise!  The trunk doesn't even build. :-)
 
-Great. Please do. Btw, this is a relief, I thought for some odd reason it
-actually *was* a module.
+I guess this one's my fault.  Must have left it when adding all those
+progname.c, progname.h and gettext calls everywhere.
+
+Glad there's someone watching! :-)
 
 -- 
 Robert Millan
