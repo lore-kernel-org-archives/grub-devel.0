@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGfeZ-0005CG-HX
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:25:27 -0500
+	id 1NGfjD-0008A7-Qu
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:30:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGfeX-0005CB-UE
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:25:25 -0500
+	id 1NGfjC-00089G-Jw
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:30:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGfeT-0005Al-5v
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:25:25 -0500
-Received: from [199.232.76.173] (port=38351 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfeS-0005Ai-Vy
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:25:21 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43287 helo=aybabtu.com)
+	id 1NGfj8-00087d-7o
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:30:14 -0500
+Received: from [199.232.76.173] (port=57536 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfj7-00087a-Vf
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:30:10 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:51514 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGfeS-0005iV-I4
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:25:20 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGfj7-0006ER-9e
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:30:09 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfeQ-0003j9-RR
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:25:19 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfj5-0003jQ-6i
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:30:07 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfeQ-0000dH-77
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:25:18 +0100
-Date: Fri, 4 Dec 2009 22:25:18 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfj4-0000ds-Hl
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:30:06 +0100
+Date: Fri, 4 Dec 2009 22:30:06 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091204212518.GM1528@thorin>
+Message-ID: <20091204213006.GN1528@thorin>
 References: <4B157A71.5060402@gmail.com> <4B157B51.2060402@gmail.com>
-	<4B1582CD.2020906@gmail.com> <4B159308.3050503@gmail.com>
+	<alpine.GSO.2.00.0912011313420.22969@oretfbsg.Jrfg.Fha.PBZ>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B159308.3050503@gmail.com>
+In-Reply-To: <alpine.GSO.2.00.0912011313420.22969@oretfbsg.Jrfg.Fha.PBZ>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -51,30 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 21:25:26 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 21:30:14 -0000
 
-On Tue, Dec 01, 2009 at 11:04:56PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Bruce Dubbs wrote:
-> > Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> >> Bruce Dubbs wrote:
-> >>> I am trying to provide documentation about GRUB2 (1.97.1)
-> >>> customization for the Linux From Scratch book.  I am having quite a
-> >>> bit of trouble finding anything describing how to set up a splash
-> >>> screen directly in grub.cfg.
-> >
-> >> Could you help us with documenting grub better? Patches against texinfo
-> >> manual are welcome
-> >
-> > I may be able to do that, however, I need to learn it myself.
-> > I don't really mind reading code either, but a general idea about
-> > where the drawing of the menu entries is located would be helpful.
-> >
-> > I quick check shows that GRUB2 has 287 .c files, but I suspect that
-> > most of the menu customization is handled in the term/ directory.
-> >
-> Actually most is in normal/ and gfxmenu/. Some stuff is in term/gfxterm.c
+On Tue, Dec 01, 2009 at 01:49:07PM -0800, Seth Goldberg wrote:
+> Hi,
+>
+>   I'm going to make an unpopular suggestion, so feel free to tell me to 
+> take a hike, but I think Bruce's question highlights a very important 
+> point-- the documentation that we have for GRUB2 at this point is very 
+> poor.  In order to continue to get new users to use GRUB2, we need 
+> quality documentation at least initially written by the people who 
+> authored the code.  User documentation is at least as important as the 
+> multitude of features that are pouring in, and I think we'll see a 
+> dramatic uptake of GRUB2 as well as a more-satisfied userbase with 
+> comprehensive documentation.  Feel free to flame me, but this is my 
+> opinion.
 
-And util/ (notably, util/grub.d) for the menu generation scripts.
+Seth,
+
+Feel free to speak your mind :-)
+
+And I think it's a very nice idea and would be cool if everyone followed
+it, but we can't make a rule out of this.  If it was mandatory for new code,
+contributors might feel encumbered by it, and it could stall development.
+
+Then again, whenever someone comes with code in one hand and docs in the
+other, that effort has all my appreciation ;-)
 
 -- 
 Robert Millan
