@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGfTG-0001dd-RC
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:13:46 -0500
+	id 1NGfW7-0003dk-GB
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:16:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGfTE-0001d8-93
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:13:44 -0500
+	id 1NGfW4-0003aR-PI
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:16:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGfT8-0001cW-T2
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:13:43 -0500
-Received: from [199.232.76.173] (port=48991 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfT8-0001cT-Ih
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:13:38 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59008 helo=aybabtu.com)
+	id 1NGfW0-0003Ux-Ad
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:16:40 -0500
+Received: from [199.232.76.173] (port=37683 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfVz-0003Ue-Ts
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:16:36 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59009 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGfT8-00047M-Bs
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:13:38 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGfVz-0004S0-4t
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:16:35 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfT6-0003iG-6X
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:13:36 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfVu-0003ib-Bk
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:16:33 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfT5-0000aa-9D
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:13:35 +0100
-Date: Fri, 4 Dec 2009 22:13:35 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfVt-0000ai-RW
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:16:29 +0100
+Date: Fri, 4 Dec 2009 22:16:29 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091204211335.GI1528@thorin>
-References: <4B12853E.70001@gmail.com>
+Message-ID: <20091204211629.GJ1528@thorin>
+References: <20091129183936.GB19323@pina.cat> <20091129184503.GA22104@pina.cat>
+	<20091130093949.GA6439@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B12853E.70001@gmail.com>
+In-Reply-To: <20091130093949.GA6439@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Faster glyph lookup by BMP index
+Subject: Re: var=foo should be valid?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,28 +50,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 21:13:44 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 21:16:41 -0000
 
-On Sun, Nov 29, 2009 at 03:29:18PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Hello. Basic Multilingual Plane is range of Unicode characters in
-> 0-65535 and it contains most of the characters needed by most of the
-> languages of the world. By keeping an array with pointers to such
-> characters at the cost of 128KiB per font we can almost instantenously
-> lookup characters which are likely to be used in grub. Available in
-> experimental
+On Mon, Nov 30, 2009 at 09:39:50AM +0000, Colin Watson wrote:
+> 
+> I would appreciate it if we left it as it is now. It is not
+> intrinsically bad to have both, and GRUB 2 is already deployed in
+> production so it's quite likely that people will in fact be using both
+> syntaxes. (Indeed, the configuration file I'm delivering by default in
+> Ubuntu 9.10 uses both syntaxes! I should probably normalise that but I
+> simply hadn't thought about it as being any kind of problem.) We should
+> not break production installations when there is no reason to do so.
 
-Seems fine (for trunk as well), just one thing:
-
-> +  grub_memset (font->bmp_idx, 0xff, 0x10000 * sizeof (grub_uint16_t));
-> [...]
-> +      if (entry->code < 0x10000)
-> [...]
-> +  /* Use BMP index if possible.  */
-> +  if (code < 0x10000)
-> +    {
-> +      if (font->bmp_idx[code] == 0xffff)
-
-Could these be macroified?  Makes it harder to do mistakes in the future.
+Don't worry, we can't promise we'll stick to an interface forever, but
+we're careful not to break existing setups.
 
 -- 
 Robert Millan
