@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGg87-000636-85
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:55:59 -0500
+	id 1NGgOh-0004Xt-V9
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGg84-0005zR-VF
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:55:57 -0500
+	id 1NGgOg-0004WE-BW
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGg80-0005sM-9N
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:55:56 -0500
-Received: from [199.232.76.173] (port=50124 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGg80-0005sG-5N
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:55:52 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35108
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NGg7z-0008VH-2J
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:55:51 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 45C01288FBA11
-	for <grub-devel@gnu.org>; Fri,  4 Dec 2009 22:55:49 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id BBA93FC44; Fri,  4 Dec 2009 21:55:58 +0000 (GMT)
-Date: Fri, 4 Dec 2009 21:55:58 +0000
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1NGgOb-0004Qg-1B
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:05 -0500
+Received: from [199.232.76.173] (port=40765 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGgOa-0004QW-OS
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:00 -0500
+Received: from sca-es-mail-2.sun.com ([192.18.43.133]:46675)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NGgOZ-0001tf-VN
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:00 -0500
+Received: from fe-sfbay-10.sun.com ([192.18.43.129])
+	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	nB4MCsGw007067
+	for <grub-devel@gnu.org>; Fri, 4 Dec 2009 14:12:55 -0800 (PST)
+MIME-version: 1.0
+Content-type: text/plain; delsp=yes; format=flowed; charset=utf-8
+Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KU500600ESOQK00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
+	04 Dec 2009 14:12:54 -0800 (PST)
+Received: from [10.101.241.2]
+	(166-205-135-139.mobile.mymmode.com [166.205.135.139])
+	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KU500AUXF1E6Q90@fe-sfbay-10.sun.com> for
+	grub-devel@gnu.org; Fri, 04 Dec 2009 14:12:54 -0800 (PST)
+Date: Fri, 04 Dec 2009 14:12:46 -0800
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <20091204212518.GM1528@thorin>
+Sender: Seth.Goldberg@Sun.COM
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091204215558.GA13421@pina.cat>
-References: <20091129183936.GB19323@pina.cat>
- <20091204212100.GK1528@thorin>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="PNTmBPCT7hxwcZjr"
-Content-Disposition: inline
-In-Reply-To: <20091204212100.GK1528@thorin>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: var=foo should be valid?
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Message-id: <EA095997-8522-4168-8FE5-057E259A4199@sun.com>
+X-Mailer: iPhone Mail (7D11)
+Content-transfer-encoding: QUOTED-PRINTABLE
+References: <4B157A71.5060402@gmail.com> <4B157B51.2060402@gmail.com>
+	<4B1582CD.2020906@gmail.com> <4B159308.3050503@gmail.com>
+	<20091204212518.GM1528@thorin>
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Customization of GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,97 +58,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 21:55:57 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 22:13:06 -0000
 
+It should be noted that use of the generation scripts is optional and=
+ =20
+may not be used on some systems...
 
---PNTmBPCT7hxwcZjr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+   --S
 
+On Dec 4, 2009, at 1:25 PM, Robert Millan <rmh@aybabtu.com> wrote:
 
-Hi,
-
-On Dec/04/2009, Robert Millan wrote:
-> On Sun, Nov 29, 2009 at 06:39:36PM +0000, Carles Pina i Estany wrote:
-> > (first one has a bug but very easy to fix, even thought I would maybe
-> > refactor this code to implement in other way)
-> 
-> Can you give more details about this bug and the refactor that would be
-> needed?
-
-Find attached the simple patch (without refactoring) (it resets
-grub_errno _before_ grub_env_set, because grub_env_set calls the hooked
-functions).
-
-The refactoring would be in file script/execute.c, function
-grub_script_execute_cmdline. See the attached file set_refactor.patch 
-for the idea.  It's more work/things in Grub but I think that more 
-robust since now will be the same code using set or without using set. 
-Of course, maybe this extra-complexity is not needed.
-
-I have not looked into the Grub parser: maybe the extra-best place to
-implement it it's there, but I'm not familiar with Lex/Yacc/Bison/... . 
-
-Cheers,
-
--- 
-Carles Pina i Estany
-	http://pinux.info
-
---PNTmBPCT7hxwcZjr
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="set_simple.patch"
-
-=== modified file 'script/execute.c'
---- script/execute.c	2009-11-23 15:37:33 +0000
-+++ script/execute.c	2009-12-04 21:43:28 +0000
-@@ -116,10 +116,11 @@ grub_script_execute_cmdline (struct grub
- 	      /* Create two strings and set the variable.  */
- 	      *eq = '\0';
- 	      eq++;
--	      grub_env_set (assign, eq);
- 
- 	      /* This was set because the command was not found.  */
- 	      grub_errno = GRUB_ERR_NONE;
-+
-+	      grub_env_set (assign, eq);
- 	    }
- 	  grub_free (assign);
- 
-
-
---PNTmBPCT7hxwcZjr
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="set_refactor.patch"
-
-=== modified file 'script/execute.c'
---- script/execute.c	2009-11-23 15:37:33 +0000
-+++ script/execute.c	2009-12-04 21:51:41 +0000
-@@ -113,13 +113,15 @@ grub_script_execute_cmdline (struct grub
- 
- 	  if (eq)
- 	    {
--	      /* Create two strings and set the variable.  */
--	      *eq = '\0';
--	      eq++;
--	      grub_env_set (assign, eq);
--
--	      /* This was set because the command was not found.  */
--	      grub_errno = GRUB_ERR_NONE;
-+	      // TODO
-+	      // New Command Line Function = set
-+	      // New arguments = Old Command Line Function concatenate Old arguments
-+	      // Call grub_script_execute_cmdline (newCmd)
-+	      //
-+	      // So if before user typed a=b we call recursively:
-+	      // set a=b
-+	      // 
-+	      // Alternatively: Don't need to check for "="
- 	    }
- 	  grub_free (assign);
- 
-
-
---PNTmBPCT7hxwcZjr--
+> On Tue, Dec 01, 2009 at 11:04:56PM +0100, Vladimir '=CF=86-coder/ph=
+coder'=20
+>  Serbinenko wrote:
+>> Bruce Dubbs wrote:
+>>> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>>> Bruce Dubbs wrote:
+>>>>> I am trying to provide documentation about GRUB2 (1.97.1)
+>>>>> customization for the Linux From Scratch book.  I am having =
+=20
+>>>>> quite a
+>>>>> bit of trouble finding anything describing how to set up a spla=
+sh
+>>>>> screen directly in grub.cfg.
+>>>
+>>>> Could you help us with documenting grub better? Patches against =
+=20
+>>>> texinfo
+>>>> manual are welcome
+>>>
+>>> I may be able to do that, however, I need to learn it myself.
+>>> I don't really mind reading code either, but a general idea about
+>>> where the drawing of the menu entries is located would be helpful=
+.
+>>>
+>>> I quick check shows that GRUB2 has 287 .c files, but I suspect th=
+at
+>>> most of the menu customization is handled in the term/ directory.
+>>>
+>> Actually most is in normal/ and gfxmenu/. Some stuff is in term/=
+=20
+>> gfxterm.c
+>
+> And util/ (notably, util/grub.d) for the menu generation scripts.
+>
+> --=20
+> Robert Millan
+>
+>  The DRM opt-in fallacy: "Your data belongs to us. We will decide =
+=20
+> when (and
+>  how) you may access your data; but nobody's threatening your =20
+> freedom: we
+>  still allow you to remove your data and not access it at all."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
