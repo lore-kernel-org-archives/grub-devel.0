@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGf7F-0001KJ-No
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 15:51:01 -0500
+	id 1NGf8i-0002DZ-6q
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 15:52:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGf7D-0001I2-Iw
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:59 -0500
+	id 1NGf8h-0002DM-7h
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:52:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGf79-0001DT-0H
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:59 -0500
-Received: from [199.232.76.173] (port=53704 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGf78-0001DI-SJ
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:54 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:59424 helo=aybabtu.com)
+	id 1NGf8c-0002C0-RG
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:52:31 -0500
+Received: from [199.232.76.173] (port=53805 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGf8c-0002Bx-Kq
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:52:26 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:59425 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGf77-0002Pl-Gy
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:50:54 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGf8c-0002eN-3x
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 15:52:26 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf70-0003ge-9z
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:50:46 +0100
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NGf8a-0003gp-BO; Fri, 04 Dec 2009 21:52:24 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NGf6z-0000Sl-Op
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:50:45 +0100
-Date: Fri, 4 Dec 2009 21:50:45 +0100
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NGf8Z-0000Su-QG; Fri, 04 Dec 2009 21:52:23 +0100
+Date: Fri, 4 Dec 2009 21:52:23 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091204205045.GC1528@thorin>
+Message-ID: <20091204205223.GD1528@thorin>
 References: <20091203.021729.127643119.davem@davemloft.net>
+	<4B17A04D.20505@gmail.com>
+	<20091203.110218.244112962.davem@davemloft.net>
+	<4B181E03.4080600@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20091203.021729.127643119.davem@davemloft.net>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B181E03.4080600@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: David Miller <davem@davemloft.net>
 Subject: Re: [PATCH]: Fix sparc64 build...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,19 +54,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 20:50:59 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 20:52:31 -0000
 
-On Thu, Dec 03, 2009 at 02:17:29AM -0800, David Miller wrote:
-> 
-> So I finally am about to have enough time to start looking into
-> sparc64 support again.
-> 
-> And, surprise!  The trunk doesn't even build. :-)
+On Thu, Dec 03, 2009 at 09:22:27PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> You can commit to bzr yourself actually. And unless Robert objects I
+> guess your permission to tangle with sparc parts as you see fit is still
+> valid
 
-I guess this one's my fault.  Must have left it when adding all those
-progname.c, progname.h and gettext calls everywhere.
-
-Glad there's someone watching! :-)
+Of course.
 
 -- 
 Robert Millan
