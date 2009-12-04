@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGM12-00016L-Ev
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 19:27:20 -0500
+	id 1NGNEW-0007KX-H1
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGM10-00015O-Pa
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 19:27:19 -0500
+	id 1NGNEV-0007Iw-0Z
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGM0w-00013I-7k
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 19:27:18 -0500
-Received: from [199.232.76.173] (port=37619 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGM0v-00013C-VY
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 19:27:14 -0500
-Received: from mail-fx0-f212.google.com ([209.85.220.212]:63228)
+	id 1NGNEQ-0007BO-Jt
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:18 -0500
+Received: from [199.232.76.173] (port=49635 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGNEQ-0007BL-8t
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:14 -0500
+Received: from mta5.srv.hcvlny.cv.net ([167.206.4.200]:37775)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1NGM0v-0005EG-Ci
-	for grub-devel@gnu.org; Thu, 03 Dec 2009 19:27:13 -0500
-Received: by fxm4 with SMTP id 4so2153589fxm.32
-	for <grub-devel@gnu.org>; Thu, 03 Dec 2009 16:27:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=6J7NgqqI5IIkAQ36KrjlVDLPQWcEF4j9tGZycv/lFEw=;
-	b=Ua7mgyV0qH2eurAF4hmONpg+k/HuAe+TA+LT0MpJNw3sGbTmw/SQG4Fbf7QihYHsM5
-	4AzsUbWkpKQ/s9qKOxlWK2SrOHfKh2JFA6lOwu5WCD0ECMHSN2ztj7FYMc4owof996q2
-	3uMr5uHWXogs9fhTQrkDn98MbXkhi2fjYxyQM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Y1g0hm7i5gGHraWyOuUpO679JcXUaDfpRaoEElvCQ4cwTg8iThPFG3yVLoIVDbUT3u
-	7Fw74nfjiPjF/CHBwNypT2OBx/iNEmZqJcFxTTSeEV8iQRVD0M7JGL0DTPJIFHtJ7QVn
-	KBpfwVxMmu/Sk26RyGpsN5+jS+6SNRXN0G8vc=
-MIME-Version: 1.0
-Received: by 10.239.156.193 with SMTP id n1mr224020hbc.187.1259886427784; Thu, 
-	03 Dec 2009 16:27:07 -0800 (PST)
-In-Reply-To: <4B17D641.4070000@gmail.com>
+	(envelope-from <cjns1989@gmail.com>) id 1NGNEQ-0002EH-Ak
+	for grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:14 -0500
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta5.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KU3007WRU77DGC0@mta5.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Thu, 03 Dec 2009 20:45:13 -0500 (EST)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1NGNEJ-0006PC-Bh	for grub-devel@gnu.org;
+	Thu, 03 Dec 2009 20:45:07 -0500
+Date: Thu, 03 Dec 2009 20:45:07 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4B184135.2090402@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091204014507.GA2966@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: QUOTED-PRINTABLE
+Content-disposition: inline
 References: <20091202202646.GD23641@turki.gavron.org>
-	<4B17D641.4070000@gmail.com>
-Date: Thu, 3 Dec 2009 18:27:07 -0600
-Message-ID: <2e59e6970912031627h5c9839b7wcf01171ee7574c8c@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<4B17D641.4070000@gmail.com> <20091203180151.GH23641@turki.gavron.org>
+	<4B181E7F.7030809@gmail.com> <20091203222523.GA2969@turki.gavron.org>
+	<4B184135.2090402@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,18 +53,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 00:27:19 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 01:45:19 -0000
 
-2009/12/3 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+On Thu, Dec 03, 2009 at 05:52:37PM EST, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
 > Chris Jones wrote:
->> I am trying to have grub boot off a partition on a USB stick.
->>
->>
-> You can't chainload to disk invisible by BIOS. But you can load
-> supported OSes from it.
 
-What would be necessary to enable chainload to such devices?  Install
-an IRQ 19 handler?  Invoke the extension ROM of the host adapter so
-that it hooks IRQ 19?  Hook some other system calls?
+[..]
+
+> > Barring typos or omissions, the trace reveals that the perceived
+> > 'hang' after issuing 'insmod uhci' is in fact grub looping over t=
+he
+> > following code:
+
+> > /build/buildd/grub2-1.97~beta4/kern/disk.c:389 Reading hd0,11
+> >
+
+> This is just module loading. I guess your terminal is slow which ca=
+uses
+> an enormous slowback when loading module. You can using
+
+> debug=3Dusb,uhci,ohci instead of debug=3Dall
+
+I did as you requested with the following results:
+
+---------------------------------------------------------------------=
+---
+$ debug=3Dusb,uhci,ohci
+$ insmod uhci
+
+[..]
+
+/build/buildd/grub2-1.97~beta4/kern/disk.c:543 transaction failed
+/build/buildd/grub2-1.97~beta4/kern/disk.c:403 transaction endp=3D0, =
+type=3D0, addr=3D0,toggle=3D0, size=3D8, data=3D0x7fc6c, td=3D0x1792b=
+040
+/build/buildd/grub2-1.97~beta4/kern/disk.c:403 transaction endp=3D0, =
+type=3D0, addr=3D0,toggle=3D1, size=3D0, data=3D0x0, td=3D0x1792b020
+/build/buildd/grub2-1.97~beta4/kern/disk.c:476 setup transaction 0
+/build/buildd/grub2-1.97~beta4/kern/disk.c:482 iniate transation
+/build/buildd/grub2-1.97~beta4/kern/disk.c:493 >t status=3D0xf000ff53=
+ data=3D0xf00ff50 td=3D0x0
+/build/buildd/grub2-1.97~beta4/kern/disk.c:539 transaction complete
+/build/buildd/grub2-1.97~beta4/kern/disk.c:543 transaction failed
+/build/buildd/grub2-1.97~beta4/kern/disk.c:631 detect=3D0x80 port=
+=3D1
+/build/buildd/grub2-1.97~beta4/kern/disk.c:633 registered
+
+$ insmod usbms
+
+[..]
+
+/build/buildd/grub2-1.97~beta4/kern/disk.c:403 transaction endp=3D0, =
+type=3D2, addr=3D1,toggle=3D8, size=3D8, data=3D0x7fcec, td=3D0x1792b=
+000
+/build/buildd/grub2-1.97~beta4/kern/disk.c:403 transaction endp=3D0, =
+type=3D0, addr=3D1,toggle=3D1, size=3D0, data=3D0x0, td=3D0x1792b040
+/build/buildd/grub2-1.97~beta4/kern/disk.c:476 setup transaction 0
+/build/buildd/grub2-1.97~beta4/kern/disk.c:482 iniate transation
+/build/buildd/grub2-1.97~beta4/kern/disk.c:493 >t status=3D0xf000ff53=
+ data=3D0xf00ff50 td=3D0x0
+/build/buildd/grub2-1.97~beta4/kern/disk.c:539 transaction complete
+/build/buildd/grub2-1.97~beta4/kern/disk.c:543 transaction failed
+
+$ ls -l
+
+[endless messages]
+
+I rebooted and issued the same commands, resetting debug=3D after the
+insmod's:
+
+---------------------------------------------------------------------=
+---
+$ debug=3Dusb,uhci,ohci
+$ insmod uhci
+
+[..]
+
+/build/buildd/grub2-1.97~beta4/kern/disk.c:633 registered
+
+$ insmod usbms
+
+[..]
+
+/build/buildd/grub2-1.97~beta4/kern/disk.c:539 transaction complete
+/build/buildd/grub2-1.97~beta4/kern/disk.c:543 transaction failed
+
+$ debug=3D
+
+$ ls -l
+
+Device usb0:
+---------------------------------------------------------------------=
+---
+
+Nothing further happened that I could see - gave up after about 10
+minutes.=20
+
+But, I did notice something rather promising: on both occasions the
+orange light on the USB stick came on just after the insmod usbms, I
+believe.
+
+Thanks,
+
+CJ
+
+
 
 
