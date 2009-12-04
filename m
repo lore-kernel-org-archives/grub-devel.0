@@ -1,51 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGgOh-0004Xt-V9
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:08 -0500
+	id 1NGgTK-0008NR-4w
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 17:17:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGgOg-0004WE-BW
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:06 -0500
+	id 1NGgTH-0008MF-T9
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:17:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGgOb-0004Qg-1B
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:05 -0500
-Received: from [199.232.76.173] (port=40765 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGgOa-0004QW-OS
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:00 -0500
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:46675)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NGgOZ-0001tf-VN
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:13:00 -0500
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nB4MCsGw007067
-	for <grub-devel@gnu.org>; Fri, 4 Dec 2009 14:12:55 -0800 (PST)
-MIME-version: 1.0
-Content-type: text/plain; delsp=yes; format=flowed; charset=utf-8
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KU500600ESOQK00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Fri,
-	04 Dec 2009 14:12:54 -0800 (PST)
-Received: from [10.101.241.2]
-	(166-205-135-139.mobile.mymmode.com [166.205.135.139])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KU500AUXF1E6Q90@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Fri, 04 Dec 2009 14:12:54 -0800 (PST)
-Date: Fri, 04 Dec 2009 14:12:46 -0800
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <20091204212518.GM1528@thorin>
-Sender: Seth.Goldberg@Sun.COM
+	id 1NGgTH-0008Ll-23
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:17:51 -0500
+Received: from [199.232.76.173] (port=58425 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGgTG-0008Le-Qm
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:17:50 -0500
+Received: from fg-out-1718.google.com ([72.14.220.155]:36324)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NGgTG-0002CF-JP
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 17:17:50 -0500
+Received: by fg-out-1718.google.com with SMTP id 19so94953fgg.12
+	for <grub-devel@gnu.org>; Fri, 04 Dec 2009 14:17:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=0IrwsMdDSBAwGQnPkNm3YOlEYMGnVeAOxazXCdKpD1s=;
+	b=A3NQn6tJHHdw/H2y5U1rDx4h3SS0oRGsEiQV2SHFJ18UuRllzw7ZpBJNxmuahmfVeR
+	soTeUfjH6Ia4E6mqoquW3uR1NFe+5/HWPwDp/GxL3dt8IQm45DIfRh96u6MYLRZhGd8C
+	DXJTQ55bzGIdnTFNhuLFaoWZQbpFhTjo3N5kA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=hlxceOV8P1IB5AASkn1FK3wgMVGwr0f4P9xnnUUSqjMhyWxD0C/l64zZ2s46cejMpJ
+	8mBz4CtXpT9/x8Y2kw9yUl8+HvyZB/l8ebthXnKGBieYpGG0NAWorrc3eMs6/TtLy6BJ
+	+QIZAITfKl+t83Ulq/8dMdyBzoCaEo2VenTZE=
+Received: by 10.86.184.35 with SMTP id h35mr3063618fgf.18.1259965067396;
+	Fri, 04 Dec 2009 14:17:47 -0800 (PST)
+Received: from debian.bg45.phnet (189-12.0-85.cust.bluewin.ch [85.0.12.189])
+	by mx.google.com with ESMTPS id l19sm22827105fgb.28.2009.12.04.14.17.45
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 04 Dec 2009 14:17:46 -0800 (PST)
+Message-ID: <4B198A82.7060505@gmail.com>
+Date: Fri, 04 Dec 2009 23:17:38 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <EA095997-8522-4168-8FE5-057E259A4199@sun.com>
-X-Mailer: iPhone Mail (7D11)
-Content-transfer-encoding: QUOTED-PRINTABLE
-References: <4B157A71.5060402@gmail.com> <4B157B51.2060402@gmail.com>
-	<4B1582CD.2020906@gmail.com> <4B159308.3050503@gmail.com>
-	<20091204212518.GM1528@thorin>
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Customization of GRUB2
+References: <20091202202646.GD23641@turki.gavron.org>	<4B17D641.4070000@gmail.com>	<2e59e6970912031627h5c9839b7wcf01171ee7574c8c@mail.gmail.com>
+	<20091204213649.GP1528@thorin>
+In-Reply-To: <20091204213649.GP1528@thorin>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigAF90666F347BA377F0DC5E73"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,64 +64,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 22:13:06 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 22:17:52 -0000
 
-It should be noted that use of the generation scripts is optional and=
- =20
-may not be used on some systems...
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigAF90666F347BA377F0DC5E73
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-   --S
+Robert Millan wrote:
+> On Thu, Dec 03, 2009 at 06:27:07PM -0600, richardvoigt@gmail.com wrote:=
 
-On Dec 4, 2009, at 1:25 PM, Robert Millan <rmh@aybabtu.com> wrote:
+>  =20
+>> 2009/12/3 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
+m>:
+>>    =20
+>>> Chris Jones wrote:
+>>>      =20
+>>>> I am trying to have grub boot off a partition on a USB stick.
+>>>>
+>>>>
+>>>>        =20
+>>> You can't chainload to disk invisible by BIOS. But you can load
+>>> supported OSes from it.
+>>>      =20
+>> What would be necessary to enable chainload to such devices?  Install
+>> an IRQ 19 handler?
+>>    =20
+>
+> Yeah, something like that.  In essence, GRUB acting as a BIOS.  Sounds =
+awful,
+> but hey we already have "efiemu".
+>
+>  =20
+It's by far not the same thing. EfiEmu emulates only RuntimeServices.
+EFI has two types of functions: BootServices and RuntimeServices.
+BootServices are only available when boot loader is running and are
+terminated on kernel launch. RuntimeServices are always available but
+have very small number of functions. And actually GRUB acts only as a
+loader to efiemu??.o and real functions are contained in efiemu??.o
+which is quite small
+For BIOS disks emulations we would need much more functions but we could
+adopt a similar approach. E.g:
+bioshook usbbios.o <parameters>
+chainloader (usb0,1)+1
+usbbiso.o may of course be compiled from GRUB files but has to be
+standalone. There are few tricky parts associated with this process but
+basically it would be an overblown drivemap.
 
-> On Tue, Dec 01, 2009 at 11:04:56PM +0100, Vladimir '=CF=86-coder/ph=
-coder'=20
->  Serbinenko wrote:
->> Bruce Dubbs wrote:
->>> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>>> Bruce Dubbs wrote:
->>>>> I am trying to provide documentation about GRUB2 (1.97.1)
->>>>> customization for the Linux From Scratch book.  I am having =
-=20
->>>>> quite a
->>>>> bit of trouble finding anything describing how to set up a spla=
-sh
->>>>> screen directly in grub.cfg.
->>>
->>>> Could you help us with documenting grub better? Patches against =
-=20
->>>> texinfo
->>>> manual are welcome
->>>
->>> I may be able to do that, however, I need to learn it myself.
->>> I don't really mind reading code either, but a general idea about
->>> where the drawing of the menu entries is located would be helpful=
-.
->>>
->>> I quick check shows that GRUB2 has 287 .c files, but I suspect th=
-at
->>> most of the menu customization is handled in the term/ directory.
->>>
->> Actually most is in normal/ and gfxmenu/. Some stuff is in term/=
-=20
->> gfxterm.c
->
-> And util/ (notably, util/grub.d) for the menu generation scripts.
->
-> --=20
-> Robert Millan
->
->  The DRM opt-in fallacy: "Your data belongs to us. We will decide =
-=20
-> when (and
->  how) you may access your data; but nobody's threatening your =20
-> freedom: we
->  still allow you to remove your data and not access it at all."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+But I don't see any real reason to make even small fraction of required
+effort since GRUB2 is able to load many free OS directly and so can load
+them of an BIOS-invisible disks without any problems. Some free OS are
+still out of GRUB family like Minix is but I would gladly accept a port
+of it (which is orders of magnitude easier to do)
+As of proprietary OS I think we need to support them only to the etent
+of what they are able to do themselves. Documentation on such OS are
+often scarce and anything we do may completely break with new version.
+And all of this only to make good to someone who would like to see every
+free software die?
+
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigAF90666F347BA377F0DC5E73
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAksZiogACgkQNak7dOguQglqJwD/UMpL5MleSprAf7G7JZSl9dvd
+Zwwfzq2vTxZfd4tNTp0A/jlImUk96kRBD9M2lMrOmiAJgCEMjKJRhFnEEYVLEmnF
+=Y7C6
+-----END PGP SIGNATURE-----
+
+--------------enigAF90666F347BA377F0DC5E73--
 
 
