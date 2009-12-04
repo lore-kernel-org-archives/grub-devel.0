@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGfnc-0004TV-Ig
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:34:48 -0500
+	id 1NGfph-0006tx-T2
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 16:36:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGfnb-0004Sc-BQ
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:34:47 -0500
+	id 1NGfpg-0006sr-Mn
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:36:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGfna-0004S1-Ns
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:34:47 -0500
-Received: from [199.232.76.173] (port=48829 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfna-0004Rs-IA
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:34:46 -0500
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:32827 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1NGfna-0006cY-0A
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:34:46 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 1A04824C5DC;
-	Fri,  4 Dec 2009 13:34:40 -0800 (PST)
-Date: Fri, 04 Dec 2009 13:34:39 -0800 (PST)
-Message-Id: <20091204.133439.20496286.davem@davemloft.net>
-To: grub-devel@gnu.org, rmh@aybabtu.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <20091204205825.GF1528@thorin>
-References: <4B181E03.4080600@gmail.com>
-	<20091203.130309.159359980.davem@davemloft.net>
-	<20091204205825.GF1528@thorin>
-X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+	id 1NGfpc-0006me-6K
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:36:56 -0500
+Received: from [199.232.76.173] (port=48904 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGfpc-0006mS-1U
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:36:52 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:57224 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NGfpb-0006re-OA
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 16:36:51 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfpZ-0003jo-I0
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:36:49 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NGfpZ-0000ew-1X
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 22:36:49 +0100
+Date: Fri, 4 Dec 2009 22:36:49 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091204213649.GP1528@thorin>
+References: <20091202202646.GD23641@turki.gavron.org>
+	<4B17D641.4070000@gmail.com>
+	<2e59e6970912031627h5c9839b7wcf01171ee7574c8c@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2e59e6970912031627h5c9839b7wcf01171ee7574c8c@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: [PATCH]: Fix sparc64 build...
+Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,47 +52,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2009 21:34:47 -0000
+X-List-Received-Date: Fri, 04 Dec 2009 21:36:56 -0000
 
-From: Robert Millan <rmh@aybabtu.com>
-Date: Fri, 4 Dec 2009 21:58:25 +0100
-
-> On Thu, Dec 03, 2009 at 01:03:09PM -0800, David Miller wrote:
->> 
->> Thanks, but I don't feel comfortable enough with bzr yet.
->> 
->> I had to struggle just to get things checked out, as the bzr
->> package in Debian stable is too old to use to access to repo.
->> 
->> (For the record I disagree with the source control system choosen,
->>  and the fact that a common current Linux distribution doesn't even
->>  provide a version of the tool necessary to access the repo really
->>  convinces me further of that.)
+On Thu, Dec 03, 2009 at 06:27:07PM -0600, richardvoigt@gmail.com wrote:
+> 2009/12/3 Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> > Chris Jones wrote:
+> >> I am trying to have grub boot off a partition on a USB stick.
+> >>
+> >>
+> > You can't chainload to disk invisible by BIOS. But you can load
+> > supported OSes from it.
 > 
-> For a Lenny system the following should do the trick:
-> 
->   echo "deb http://backports.org/debian lenny-backports main" | sudo tee -a /etc/apt/sources.list
->   gpg --keyserver pgp.mit.edu --recv-keys 16BA136C
->   gpg --export -a 16BA136C | sudo apt-key add -
->   sudo apt-get update
->   sudo apt-get install -t lenny-backports bzr
+> What would be necessary to enable chainload to such devices?  Install
+> an IRQ 19 handler?
 
-That's not a straightforward and low barrier of entry for new
-developers who want to simply check out the grub code and start
-contributing.  That's my point.
+Yeah, something like that.  In essence, GRUB acting as a BIOS.  Sounds awful,
+but hey we already have "efiemu".
 
-Do you want lots of people involved, or do you want people to have
-to jump through hoops and go out of their way to get at your tree?
+> Invoke the extension ROM of the host adapter so
+> that it hooks IRQ 19?
 
-Heck, for this reason alone, subversion was a better situation.
+There's usually no such ROM.  Except for adapters that come in discrete
+PCI cards.  And even then, I doubt it's always present.
 
-Mercurial, GIT, or pretty any other distributed source control system
-would have worked out of the box with the client versions provided in
-debian stable and other distributions.
+-- 
+Robert Millan
 
-So, I still believe BZR was a bad choice of a source control system.
-
-And how many times have you guys wrecked your repository already?
-:-)
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
