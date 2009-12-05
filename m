@@ -1,50 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGi9l-0002xr-KD
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 19:05:49 -0500
+	id 1NGjjG-00007X-8M
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGi9i-0002uX-VZ
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 19:05:47 -0500
+	id 1NGjjE-0008V9-2z
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGi9c-0002lC-LY
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 19:05:45 -0500
-Received: from [199.232.76.173] (port=53695 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGi9c-0002l2-CY
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 19:05:40 -0500
-Received: from mail-gx0-f224.google.com ([209.85.217.224]:54619)
+	id 1NGjj9-0008Lo-Db
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:31 -0500
+Received: from [199.232.76.173] (port=45233 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGjj9-0008LZ-51
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:27 -0500
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:43035)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NGi9c-0004hh-0i
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 19:05:40 -0500
-Received: by gxk24 with SMTP id 24so2303530gxk.6
-	for <grub-devel@gnu.org>; Fri, 04 Dec 2009 16:05:39 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NGjj8-0001vw-VI
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:27 -0500
+Received: by yxe29 with SMTP id 29so7662478yxe.14
+	for <grub-devel@gnu.org>; Fri, 04 Dec 2009 17:46:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=Cf5dyC1cZV0WZ9tUnPB1qU+/j7YQ7NE/PZa8R5icqcI=;
-	b=phB+Y/fq69+l42FCe60mRoVVcnNI6ijDoQVjI7i7rgeoO+60xQhouiBroUSEklelRu
-	xKKCVsxs86jh6v+gTypZ+x7/JBm9zyMteGndmOuOvyyVyU8XSa+i8HOSD5/hA4bDKNKt
-	KaTLeS+qoiZQGZ59sj4EP2CXlMuBoFEyNv+H4=
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=ICRur02Bn9XT20iZL2rHiEVdSnt3Dkdj90a5BcBweHo=;
+	b=mWJrTeRWKWR3C6ulYj7fiq3r4iCsdJV59dk6zMOtwBvBQA6YMAhKamGQyOfjV3mUIe
+	iqgMJKAHSvKGyWgNW3WR3uDv1oc+bibyFwWqecgzqddhPhTb+hoh118ozA9nZYfugMyv
+	4yEgnJCajLJ46bnjP33OnsCgbKTrLUeeJNujI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=Cjw0+3oIrAj5u9YmFLKHBdFf2WCvKn6Y2GdA0Xs6AviG3Z2tbLfyskmcdhUrqvZX12
-	RjxJ/2ivlRNa+ewvyIH4SU7wcNEs8Oi/iQFQh7gVeTogXVgByphVe3KQNEKjKhRT5JHm
-	cf+kKBV+tEXxINqZrUgQxXmykLqWJMXMoFzpo=
-Received: by 10.150.70.13 with SMTP id s13mr6588201yba.319.1259971539135;
-	Fri, 04 Dec 2009 16:05:39 -0800 (PST)
+	:content-type:content-transfer-encoding;
+	b=uvQGNs9/qMUHk8Fu7UV/nYPYiuabWob9qstnk3VJE4cLOgQHfkg0DCFwxLq/V7uC4H
+	KG+vo+/NdLe5BIg0LKjNPQ1p8ptHdxHMx2sn0vGaQNU2b9cwCVyPE8YG5xfkdts1IxYT
+	+eCq0QE6AgKVzb3/cIcGprHMbHEpBK9kyrzI8=
+Received: by 10.91.50.28 with SMTP id c28mr6092764agk.67.1259977585861;
+	Fri, 04 Dec 2009 17:46:25 -0800 (PST)
 Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 4sm1363518ywi.12.2009.12.04.16.05.38
+	by mx.google.com with ESMTPS id 8sm1789515yxg.60.2009.12.04.17.46.25
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 04 Dec 2009 16:05:38 -0800 (PST)
-Message-ID: <4B19A3D1.6090708@gmail.com>
-Date: Fri, 04 Dec 2009 18:05:37 -0600
+	Fri, 04 Dec 2009 17:46:25 -0800 (PST)
+Message-ID: <4B19BB70.8010509@gmail.com>
+Date: Fri, 04 Dec 2009 19:46:24 -0600
 From: Bruce Dubbs <bruce.dubbs@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
 	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------030201040706000601030600"
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Miscellaneous file cleanup
+Subject: Documenting the GRUB configure (during build)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,55 +59,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Dec 2009 00:05:47 -0000
+X-List-Received-Date: Sat, 05 Dec 2009 01:46:32 -0000
 
-This is a multi-part message in MIME format.
---------------030201040706000601030600
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+I want to submit an update to the INSTALL file.  In looking at 
+./configure, it does some guessing.  We have:
 
-As a first attempt at an update, I am attaching a minor change to 
-Makefile.in to remove left over files in docs when making distclean.
+`--enable-efiemu'
+      Build and install the efiemu runtimes (default=guessed)
 
-   -- Bruce
+`--enable-grub-emu'
+      Build and install the `grub-emu' debugging utility (default=guessed)
 
---------------030201040706000601030600
-Content-Type: text/plain;
- name="makefile.in.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="makefile.in.diff"
+`--enable-grub-emu-usb'
+      Build and install the `grub-emu' debugging utility with USB support
+      (default=guessed)
 
-=== modified file 'ChangeLog'
---- ChangeLog	2009-11-30 01:25:57 +0000
-+++ ChangeLog	2009-12-04 23:59:11 +0000
-@@ -1,3 +1,9 @@
-+2009-12-04  Bruce Dubbs  <bruce.dubbs@gmail.com>
-+
-+	Remove miscellaneous files in distclean target.
-+
-+	* Makefile.in: Remove docs/{grub.info,version.texi,stamp-vti}
-+
- 2009-11-30  Robert Millan  <rmh.grub@aybabtu.com>
- 
- 	Fix $srcdir != $objdir build.
+`--enable-grub-fstest'
+      Build and install the `grub-fstest' debugging utility 
+(default=guessed)
 
-=== modified file 'Makefile.in'
---- Makefile.in	2009-11-30 01:25:57 +0000
-+++ Makefile.in	2009-12-05 00:00:31 +0000
-@@ -139,7 +139,9 @@
- MOSTLYCLEANFILES =
- DISTCLEANFILES = config.status config.cache config.log config.h \
- 	Makefile stamp-h include/grub/cpu include/grub/machine \
--	gensymlist.sh genkernsyms.sh build_env.mk
-+	gensymlist.sh genkernsyms.sh build_env.mk \
-+	docs/{grub.info,version.texi,stamp-vti}
-+
- MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix $(srcdir)/,$(MKFILES)) \
- 	$(srcdir)/DISTLIST $(srcdir)/config.h.in $(srcdir)/stamp-h.in $(INFOS)
- 
+`--enable-grub-mkfont'
+      Build and install the `grub-mkfont' utility (default=guessed)
+------
+I am trying to see how configure guesses.  It looks like:
 
+enable-efiemu depends on gcc supporting
+    -m64 -mcmodel=large -mno-red-zone -nostdlib
 
---------------030201040706000601030600--
+enable-grub-emu depends on ncurses
+
+enable-grub-emu-usb depends on enable-grub-emu and libusb
+
+enable-grub-fstest really has a default of yes
+
+enable-grub-mkfont depends on fontconfig
+-------
+
+Is this analysis right?
+
+Should the description of enable-grub-fstest be changed to yes in 
+configure.ac?
+
+Actually, I would think the four testing/debug programs above should 
+default to no with perhaps a global --enable-testing-programs to turn 
+them all on.
+
+Of course grub-mkfont should be on by default if fontconfig is 
+available, as it is
+now.
+
+   --- Bruce
 
 
