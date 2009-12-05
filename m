@@ -1,35 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NH0LN-0005x7-Vm
-	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 14:31:02 -0500
+	id 1NH19c-0006La-0D
+	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 15:22:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NH0LL-0005uW-Iq
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:59 -0500
+	id 1NH19Z-0006K6-Vb
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 15:22:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NH0LG-0005q9-Qs
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:58 -0500
-Received: from [199.232.76.173] (port=59269 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NH0LG-0005py-JU
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:54 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:53639
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NH0LG-0001Ib-7d
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:54 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id DE138288F2FE0
-	for <grub-devel@gnu.org>; Sat,  5 Dec 2009 20:30:52 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id D7A931A9DF; Sat,  5 Dec 2009 19:31:02 +0000 (GMT)
-Date: Sat, 5 Dec 2009 19:31:02 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091205193102.GA25867@pina.cat>
+	id 1NH19V-0006Fa-9A
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 15:22:53 -0500
+Received: from [199.232.76.173] (port=54540 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NH19U-0006FR-Rl
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 15:22:48 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:37521 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NH19U-0005Dv-D8
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 15:22:48 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NH19R-00070v-Me
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:22:45 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NH19Q-0000s4-TK
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:22:44 +0100
+Date: Sat, 5 Dec 2009 21:22:44 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091205202244.GA32638@thorin>
+References: <20091202202646.GD23641@turki.gavron.org>
+	<4B17D641.4070000@gmail.com>
+	<2e59e6970912031627h5c9839b7wcf01171ee7574c8c@mail.gmail.com>
+	<20091204213649.GP1528@thorin> <4B198A82.7060505@gmail.com>
+	<2e59e6970912041928q57083b58yb5ed7aae8e6cd01f@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
+In-Reply-To: <2e59e6970912041928q57083b58yb5ed7aae8e6cd01f@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext: normal/*
+Subject: Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,38 +53,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Dec 2009 19:30:59 -0000
+X-List-Received-Date: Sat, 05 Dec 2009 20:22:54 -0000
 
+On Fri, Dec 04, 2009 at 09:28:32PM -0600, richardvoigt@gmail.com wrote:
+> > And all of this only to make good to someone who would like to see every
+> > free software die?
+> 
+> Not all supporters of free software share that philosophy, quite a few
+> of us like to be able to tell people "that proprietary software you
+> use, well, it works better with free software".  And sometimes free
+> software is enriched by playing well with closed-source.
 
-Hello,
+Our standpoint is very clear: proprietary software restraints users; this
+is unethical and therefore proprietary software should not exist.
 
-I have finished in my computer normal/* (looks very nice to see Grub2
-screens in Catalan :-) ).
+However, we do support interoperation with proprietary software.  In fact
+the Linux images that are loaded by GRUB include non-free firmware in them
+more often than not.  And we also support systems that are entirely non-free.
 
-There is one string in function grub_normal_reader_init:
+When we do this, it is not a matter of principle but a matter of strategy.
+MS Windows already has its own proprietary bootloader, and GRUB isn't even
+capable of acting as a full replacement to it.  GRUB isn't helping Microsoft
+build their proprietary OS (the GPL prevents this), so there's no benefit
+in refusing to support it.
 
--------
-  grub_printf (_("\
- [ Minimal BASH-like line editing is supported. For the first word, TAB\n\
-   lists possible command completions. Anywhere else TAB lists possible\n\
-   device/file completions.%s ]\n\n"),
-               reader_nested ? " ESC at any time exits." : "");
--------
+The situation is similar for e.g. MacOS X.
 
-I could use the grub_printf_indent but then on screen would look like:
+As for adding generic support for BIOS callbacks, I appreciate Vladimir's
+remarks, and conclude that this needs to be considered carefully.  Even from
+a purely technical point of view, I don't have a clear idea what it would be
+used for.  Perhaps you can explain the situations on which you think this is
+useful?
 
-    [ Minimal BASH-like line editing is supported. For the first word, TAB
-    lists possible command completions. Anywhere else TAB lists possible
-    device/file completions.  ESC at any time exits. ]
-
-Do you want to extend a bit grub_printf_indent to support the special indenting
-of "[" or doesn't matter?
-
-My opinion is that doesn't matter, keep it simple. But if we prefer the other
-way I would do.
+If you seek to persuade us, this is much more effective than the philosophical
+debate, since our goals are already well stablished, and the only question
+is whether this proposed feature helps us bring them further or does the
+opposite instead.
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
