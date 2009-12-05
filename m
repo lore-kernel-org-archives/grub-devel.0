@@ -1,52 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGjjG-00007X-8M
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:34 -0500
+	id 1NGkMW-0005Cn-0g
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2009 21:27:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGjjE-0008V9-2z
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:32 -0500
+	id 1NGkMU-0005Ak-Ft
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:27:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGjj9-0008Lo-Db
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:31 -0500
-Received: from [199.232.76.173] (port=45233 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGjj9-0008LZ-51
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:27 -0500
-Received: from mail-yx0-f191.google.com ([209.85.210.191]:43035)
+	id 1NGkMP-00052y-ML
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:27:06 -0500
+Received: from [199.232.76.173] (port=52824 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NGkMP-00052r-JA
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:27:01 -0500
+Received: from mta2.srv.hcvlny.cv.net ([167.206.4.197]:50967)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NGjj8-0001vw-VI
-	for grub-devel@gnu.org; Fri, 04 Dec 2009 20:46:27 -0500
-Received: by yxe29 with SMTP id 29so7662478yxe.14
-	for <grub-devel@gnu.org>; Fri, 04 Dec 2009 17:46:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=ICRur02Bn9XT20iZL2rHiEVdSnt3Dkdj90a5BcBweHo=;
-	b=mWJrTeRWKWR3C6ulYj7fiq3r4iCsdJV59dk6zMOtwBvBQA6YMAhKamGQyOfjV3mUIe
-	iqgMJKAHSvKGyWgNW3WR3uDv1oc+bibyFwWqecgzqddhPhTb+hoh118ozA9nZYfugMyv
-	4yEgnJCajLJ46bnjP33OnsCgbKTrLUeeJNujI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=uvQGNs9/qMUHk8Fu7UV/nYPYiuabWob9qstnk3VJE4cLOgQHfkg0DCFwxLq/V7uC4H
-	KG+vo+/NdLe5BIg0LKjNPQ1p8ptHdxHMx2sn0vGaQNU2b9cwCVyPE8YG5xfkdts1IxYT
-	+eCq0QE6AgKVzb3/cIcGprHMbHEpBK9kyrzI8=
-Received: by 10.91.50.28 with SMTP id c28mr6092764agk.67.1259977585861;
-	Fri, 04 Dec 2009 17:46:25 -0800 (PST)
-Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 8sm1789515yxg.60.2009.12.04.17.46.25
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 04 Dec 2009 17:46:25 -0800 (PST)
-Message-ID: <4B19BB70.8010509@gmail.com>
-Date: Fri, 04 Dec 2009 19:46:24 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Documenting the GRUB configure (during build)
+	(envelope-from <cjns1989@gmail.com>) id 1NGkMP-0004nJ-Ij
+	for grub-devel@gnu.org; Fri, 04 Dec 2009 21:27:01 -0500
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta2.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KU500700QSX6S80@mta2.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Fri, 04 Dec 2009 21:26:57 -0500 (EST)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1NGkML-0001PJ-2n	for grub-devel@gnu.org;
+	Fri, 04 Dec 2009 21:26:57 -0500
+Date: Fri, 04 Dec 2009 21:26:57 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4B184135.2090402@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091205022656.GC2958@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: quoted-printable
+Content-disposition: inline
+References: <20091202202646.GD23641@turki.gavron.org>
+	<4B17D641.4070000@gmail.com> <20091203180151.GH23641@turki.gavron.org>
+	<4B181E7F.7030809@gmail.com> <20091203222523.GA2969@turki.gavron.org>
+	<4B184135.2090402@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: [solved] Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,55 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Dec 2009 01:46:32 -0000
+X-List-Received-Date: Sat, 05 Dec 2009 02:27:06 -0000
 
-I want to submit an update to the INSTALL file.  In looking at 
-./configure, it does some guessing.  We have:
+On Thu, Dec 03, 2009 at 05:52:37PM EST, Vladimir '=CF=86-coder/phcoder' Ser=
+binenko wrote:
 
-`--enable-efiemu'
-      Build and install the efiemu runtimes (default=guessed)
+[..]
 
-`--enable-grub-emu'
-      Build and install the `grub-emu' debugging utility (default=guessed)
+> This is just module loading. I guess your terminal is slow which causes
+> an enormous slowback when loading module. You can using
 
-`--enable-grub-emu-usb'
-      Build and install the `grub-emu' debugging utility with USB support
-      (default=guessed)
+> debug=3Dusb,uhci,ohci
+> instead of
+> debug=3Dall
 
-`--enable-grub-fstest'
-      Build and install the `grub-fstest' debugging utility 
-(default=guessed)
+I was able to boot the partition I had copied over to the USB stick after
+this:
 
-`--enable-grub-mkfont'
-      Build and install the `grub-mkfont' utility (default=guessed)
-------
-I am trying to see how configure guesses.  It looks like:
+grub:> debug=3Duhci,ohci,usbms
+grub:> insmod uhci
+grub:> insmod usbms
+grub:> debug=3D
 
-enable-efiemu depends on gcc supporting
-    -m64 -mcmodel=large -mno-red-zone -nostdlib
+Why do I have to enable tracing to make it work?
 
-enable-grub-emu depends on ncurses
+Also, is there any way I can run the grub command line on a system
+that's already booted, so I can explore its possibities in a context
+where I have internet access, browse documentation, etc..?
 
-enable-grub-emu-usb depends on enable-grub-emu and libusb
+Thanks,
 
-enable-grub-fstest really has a default of yes
+CJ
 
-enable-grub-mkfont depends on fontconfig
--------
 
-Is this analysis right?
-
-Should the description of enable-grub-fstest be changed to yes in 
-configure.ac?
-
-Actually, I would think the four testing/debug programs above should 
-default to no with perhaps a global --enable-testing-programs to turn 
-them all on.
-
-Of course grub-mkfont should be on by default if fontconfig is 
-available, as it is
-now.
-
-   --- Bruce
 
 
