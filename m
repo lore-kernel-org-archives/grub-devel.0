@@ -1,57 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NGwon-00043A-Gc
-	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 10:45:09 -0500
+	id 1NH0LN-0005x7-Vm
+	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 14:31:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NGwok-00041Z-67
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 10:45:06 -0500
+	id 1NH0LL-0005uW-Iq
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NGwof-00040N-JQ
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 10:45:05 -0500
-Received: from [199.232.76.173] (port=55155 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NGwof-00040K-DZ
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 10:45:01 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:46212)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NGwoe-0001FH-Oq
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 10:45:01 -0500
-Received: by bwz7 with SMTP id 7so2870765bwz.26
-	for <grub-devel@gnu.org>; Sat, 05 Dec 2009 07:44:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=IakYMFSKJl1uydCU3q2sLmPy/ixnQTYc7XolOXxAZv8=;
-	b=V+qbML76ny9cej1xi8pflgLCUzq9TlqOizYBJsoC7QrNHt4N32cZp8K9Mczfxcn0X9
-	8SOix+xKGdYkhE4sJEKjzqPzLw23gaJOcDam46UiLQUFVBhPutX6jI5WWlYXujNXBQcb
-	RcuAOpgGd8oxSAQZxjZ+/LPFSih07G8SC2P/Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=fezVSfWMeyLb3Ln7YAlQDINVTppu92VkAn2hF8SIGcCH1mXQSWLqWYKIzw4QHrdOMB
-	Yi+YFxAd2VphmWHNS10O7oOAfp1dYgQFYxVEurTSKzynFomLA6BPjauqd1uyJj7Y2lq3
-	A3n7+n7flsSHmQEja5zcOMf6cQku56UJsHnBQ=
-Received: by 10.204.153.27 with SMTP id i27mr4694766bkw.155.1260027899449;
-	Sat, 05 Dec 2009 07:44:59 -0800 (PST)
-Received: from debian.bg45.phnet (176-232.2-85.cust.bluewin.ch [85.2.232.176])
-	by mx.google.com with ESMTPS id 16sm1136286bwz.11.2009.12.05.07.44.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 05 Dec 2009 07:44:57 -0800 (PST)
-Message-ID: <4B1A7FF1.6030604@gmail.com>
-Date: Sat, 05 Dec 2009 16:44:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	id 1NH0LG-0005q9-Qs
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:58 -0500
+Received: from [199.232.76.173] (port=59269 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NH0LG-0005py-JU
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:54 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:53639
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NH0LG-0001Ib-7d
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 14:30:54 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id DE138288F2FE0
+	for <grub-devel@gnu.org>; Sat,  5 Dec 2009 20:30:52 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id D7A931A9DF; Sat,  5 Dec 2009 19:31:02 +0000 (GMT)
+Date: Sat, 5 Dec 2009 19:31:02 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091205193102.GA25867@pina.cat>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B015812.3040808@gmail.com> <20091117122107.GA11991@thorin>
-	<20091117125626.GA12325@thorin>
-In-Reply-To: <20091117125626.GA12325@thorin>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig53D3377CE3433A26EBE63793"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Cryptography
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: gettext: normal/*
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,59 +42,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Dec 2009 15:45:06 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig53D3377CE3433A26EBE63793
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Robert Millan wrote:
-> On Tue, Nov 17, 2009 at 01:21:07PM +0100, Robert Millan wrote:
->  =20
->> On Mon, Nov 16, 2009 at 02:48:02PM +0100, Vladimir 'phcoder' Serbinenk=
-o wrote:
->>    =20
->>> =3D=3D=3D added file 'include/grub/cipher_wrap.h'
->>> --- include/grub/cipher_wrap.h	1970-01-01 00:00:00 +0000
->>> +++ include/grub/cipher_wrap.h	2009-11-13 16:51:09 +0000
->>>      =20
->> Can we avoid cluttering the grub/ namespace with glue code?
->>    =20
->
-> Sorry, what I said is confusing.  I didn't mean the grub/ namespace, I =
-mean
-> the "default" namespace (in which grub/* is included but also multiboot=
-=2Eh).
->
-> lib-linux has its own namespace where we put things like linux/* and as=
-m/*,
-> I think a similar approach would be desireable for consistency.
->
->  =20
-This and other problems were fixed and now crypto is in experimental
-except Simon Peter's and Michael Gorven's work
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+X-List-Received-Date: Sat, 05 Dec 2009 19:30:59 -0000
 
 
+Hello,
 
---------------enig53D3377CE3433A26EBE63793
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I have finished in my computer normal/* (looks very nice to see Grub2
+screens in Catalan :-) ).
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+There is one string in function grub_normal_reader_init:
 
-iF4EAREKAAYFAksaf/gACgkQNak7dOguQgk6UgD/WtARaUDMSAIcFCdjoUBrA2yP
-M2W3Vhyhd26B7e16dkIA/RqTANacXrqV91GYqj+hVbx6+UlunCJ9u1dTWXIFKm1C
-=rCPK
------END PGP SIGNATURE-----
+-------
+  grub_printf (_("\
+ [ Minimal BASH-like line editing is supported. For the first word, TAB\n\
+   lists possible command completions. Anywhere else TAB lists possible\n\
+   device/file completions.%s ]\n\n"),
+               reader_nested ? " ESC at any time exits." : "");
+-------
 
---------------enig53D3377CE3433A26EBE63793--
+I could use the grub_printf_indent but then on screen would look like:
+
+    [ Minimal BASH-like line editing is supported. For the first word, TAB
+    lists possible command completions. Anywhere else TAB lists possible
+    device/file completions.  ESC at any time exits. ]
+
+Do you want to extend a bit grub_printf_indent to support the special indenting
+of "[" or doesn't matter?
+
+My opinion is that doesn't matter, keep it simple. But if we prefer the other
+way I would do.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
