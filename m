@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NH7TZ-00064A-6E
-	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 22:07:57 -0500
+	id 1NHDAK-00075A-Mb
+	for mharc-grub-devel@gnu.org; Sun, 06 Dec 2009 04:12:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NH7TW-00061x-Sv
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 22:07:54 -0500
+	id 1NHDAH-00072o-6E
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 04:12:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NH7TS-0005vo-1j
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 22:07:54 -0500
-Received: from [199.232.76.173] (port=50955 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1NH7TN-0005uH-2c; Sat, 05 Dec 2009 22:07:45 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:50285 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>)
-	id 1NH7TM-0007D0-LE; Sat, 05 Dec 2009 22:07:44 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NH7TJ-00082U-Lv; Sun, 06 Dec 2009 04:07:41 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NH7TI-0007YV-Op; Sun, 06 Dec 2009 04:07:40 +0100
-Date: Sun, 6 Dec 2009 04:07:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Message-ID: <20091206030740.GA28972@thorin>
-References: <4AE36B5A.60303@gmail.com> <4AE44430.4050304@gmail.com>
-	<4AE8A33E.2080401@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4AE8A33E.2080401@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: gnewsense-dev@nongnu.org, The development of GRUB 2 <grub-devel@gnu.org>,
-	lemote@gnu.org
-Subject: Re: [Gnewsense-dev] Re: [Announce] Initial GRUB2 on Yeeloong
+	id 1NHDAC-0006zh-KP
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 04:12:24 -0500
+Received: from [199.232.76.173] (port=35192 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHDAC-0006zR-EW
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 04:12:20 -0500
+Received: from moutng.kundenserver.de ([212.227.126.187]:51689)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1NHDAC-00078n-1v
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 04:12:20 -0500
+Received: from [85.180.26.144] (e180026144.adsl.alicedsl.de [85.180.26.144])
+	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
+	id 0MGmEX-1NLHcW4893-00DLx2; Sun, 06 Dec 2009 10:12:18 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20091204.133439.20496286.davem@davemloft.net>
+References: <4B181E03.4080600@gmail.com>
+	<20091203.130309.159359980.davem@davemloft.net>
+	<20091204205825.GF1528@thorin>
+	<20091204.133439.20496286.davem@davemloft.net>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 06 Dec 2009 10:12:17 +0100
+Message-ID: <1260090737.4432.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.3 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19qqpXBs0c3NHAj/OKgZOyPiaPO7bfy1us1YZS
+	piNIoWrHJfAAhiutj0wtN4/sIVVS7bVx8yDEooZLLyYrmeXr6l
+	Hd7dV2jF+tM91GVm+R8pg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH]: Fix sparc64 build...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +48,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Dec 2009 03:07:55 -0000
+X-List-Received-Date: Sun, 06 Dec 2009 09:12:25 -0000
 
-On Wed, Oct 28, 2009 at 09:02:06PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> >> Create a font.bin as explained here: http://grub.enbug.org/gfxterm
->
-> ./grub-mkimage -O elf -o grub.elf -d . -f font.bin sm712 gfxterm sh normal at_keyboard ata linux part_msdos ext2
+Am Freitag, den 04.12.2009, 13:34 -0800 schrieb David Miller:
+> From: Robert Millan <rmh@aybabtu.com>
+> Date: Fri, 4 Dec 2009 21:58:25 +0100
+> 
+> > On Thu, Dec 03, 2009 at 01:03:09PM -0800, David Miller wrote:
+> >> 
+> >> Thanks, but I don't feel comfortable enough with bzr yet.
+> >> 
+> >> I had to struggle just to get things checked out, as the bzr
+> >> package in Debian stable is too old to use to access to repo.
+> >> 
+> >> (For the record I disagree with the source control system choosen,
+> >>  and the fact that a common current Linux distribution doesn't even
+> >>  provide a version of the tool necessary to access the repo really
+> >>  convinces me further of that.)
+> > 
+> > For a Lenny system the following should do the trick:
+> > 
+> >   echo "deb http://backports.org/debian lenny-backports main" | sudo
+> tee -a /etc/apt/sources.list
+> >   gpg --keyserver pgp.mit.edu --recv-keys 16BA136C
+> >   gpg --export -a 16BA136C | sudo apt-key add -
+> >   sudo apt-get update
+> >   sudo apt-get install -t lenny-backports bzr
+> 
+> That's not a straightforward and low barrier of entry for new
+> developers who want to simply check out the grub code and start
+> contributing.  That's my point.
+> 
+> Do you want lots of people involved, or do you want people to have
+> to jump through hoops and go out of their way to get at your tree?
+> 
+> Heck, for this reason alone, subversion was a better situation.
 
-Hi,
+When squeeze is out we hopefully won't have that problem again that we
+have to use newer versions then Debian stable.
+I hope that the bzr repository formats are now enough stable for our
+use.
 
-Vladimir's port of GRUB to the Yeeloong has been merged in GRUB experimental
-tree, and is now packaged and will be available in metad in a few hours.
+> Mercurial, GIT, or pretty any other distributed source control system
+> would have worked out of the box with the client versions provided in
+> debian stable and other distributions.
+> 
+> So, I still believe BZR was a bad choice of a source control system.
+> 
+> And how many times have you guys wrecked your repository already?
+> :-)
 
-There's no grub-install yet.  For those of you who want to try, install
-the grub-yeeloong package and follow Vladimir's instructions (quoted above).
+IIRC 3 times, but 2 times was because of the broken bzr-svn used to sync
+regulary SVN to Bazaar trunk.
 
-When running system-wide grub-mkimage, you may skip the "-d ." flag (in fact,
-you probably have to).
 
 -- 
-Robert Millan
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
 
 
