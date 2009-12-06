@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHQ3G-0005Q0-Pn
-	for mharc-grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:02 -0500
+	id 1NHQ3M-0005TX-6O
+	for mharc-grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHQ3E-0005Oz-Hq
-	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:00 -0500
+	id 1NHQ3K-0005S8-66
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHQ39-0005Nk-Oa
-	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:57:59 -0500
-Received: from [199.232.76.173] (port=37877 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHQ39-0005Nh-IW
-	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:57:55 -0500
+	id 1NHQ3F-0005Pa-I2
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:05 -0500
+Received: from [199.232.76.173] (port=37881 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHQ3F-0005PU-DY
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:01 -0500
 Received: from mail-fx0-f213.google.com ([209.85.220.213]:63936)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <futur.andy@googlemail.com>) id 1NHQ39-00026a-88
-	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:57:55 -0500
-Received: by fxm5 with SMTP id 5so4123401fxm.8
-	for <grub-devel@gnu.org>; Sun, 06 Dec 2009 14:57:53 -0800 (PST)
+	(envelope-from <futur.andy@googlemail.com>) id 1NHQ3F-00026a-6E
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 17:58:01 -0500
+Received: by mail-fx0-f213.google.com with SMTP id 5so4123401fxm.8
+	for <grub-devel@gnu.org>; Sun, 06 Dec 2009 14:58:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=googlemail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=cXRAvh47ToEyNCglZsQxrnZIjtFNWBlajFtJZBu74YU=;
-	b=eKW/Xb4JB8VzM6zTFyRPG4MGzjP643QfIv9gYhnZtUjlXVVwv06T+zIx4sZwulAiiy
-	0lcrs+63ul/ZkFargDbqAWN73OQEWnC5PGbaFatGAtyKO3ZfxlbHzusZC8oWtaMGvnHe
-	fypRd1FT5FLDqYJpcgQU7POZW5podOZVFZpkI=
+	:content-type; bh=jbMLsffuSsJone6GQ9rP2Eg4eJd6AaQr4sS3ifP/0m8=;
+	b=qQHckDsVhmn0pHIy64HSpP30FEJvu8JZIuuu3sw4qWekuLsP0GfiSZuh66UjZd/bA/
+	9Ej0EZhwXeH1U3+pxcTHlghpAPhcwN98tsBB8qkfkBt76QwQbgW1+uSrDrOQpmPB156A
+	fvZY3ARfs0Hi5X0z0+WOqDKysbUF8xHzF0RUQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	b=Y8g9S2GwiCbpF/USU6VDzpUJ8tn3jpXnmm0zDP7uNlRQ7RhGo8ZHZVCNQTriY4MEP7
-	6PBd2n/C2ZNaS0n843rI+wVLq+lhD1lidI96BlNw1wvjwevWoZqBM4hgfGjVCMiRKu/B
-	HiTmzSaI37SvRymVxajYVcoO4Hf/4tnDmBsyw=
-Received: by 10.102.168.11 with SMTP id q11mr1839230mue.135.1260140273270;
-	Sun, 06 Dec 2009 14:57:53 -0800 (PST)
+	b=GXXZEG+UNYeEFZ3Ni3D7uvj6EzNEKOpupTnyXFthyL+ej8gPOdBPrNUQxGBTCRFmze
+	jIs2r8oP3jMMnFaJBIKCSv5jfZHvbhBxpgB6AfS8C4sMKpLhPd5Ptkdjv2ZjfF0XZ4J1
+	yv9k3wy4sY9DcU9exLzESHiyLltG7BXWw2i58=
+Received: by 10.103.78.38 with SMTP id f38mr1888654mul.72.1260140280408;
+	Sun, 06 Dec 2009 14:58:00 -0800 (PST)
 Received: from ?192.168.178.55? (p5B0CF695.dip.t-dialin.net [91.12.246.149])
-	by mx.google.com with ESMTPS id y37sm13444733mug.47.2009.12.06.14.57.52
+	by mx.google.com with ESMTPS id b9sm6265592mug.9.2009.12.06.14.57.59
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 06 Dec 2009 14:57:52 -0800 (PST)
-Message-ID: <4B1C36EF.1030203@googlemail.com>
-Date: Sun, 06 Dec 2009 23:57:51 +0100
+	Sun, 06 Dec 2009 14:57:59 -0800 (PST)
+Message-ID: <4B1C36F6.1000504@googlemail.com>
+Date: Sun, 06 Dec 2009 23:57:58 +0100
 From: Andreas Born <futur.andy@googlemail.com>
 User-Agent: Thunderbird 2.0.0.23 (X11/20090827)
 MIME-Version: 1.0
-To: GRUB2 Devel <grub-devel@gnu.org>
-References: <20091013-211116.sv74720.58002@savannah.gnu.org>
-	<4AD72362.3030805@gmail.com>
-In-Reply-To: <4AD72362.3030805@gmail.com>
-Content-Type: multipart/mixed; boundary="------------050900000106030500080806"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4AD76CA5.3070102@googlemail.com>
+	<20091015191618.GI28534@riva.ucam.org>
+	<4AD77D60.6010207@googlemail.com>
+In-Reply-To: <4AD77D60.6010207@googlemail.com>
+Content-Type: multipart/mixed; boundary="------------070505010209020903020807"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [bug #27695] parser.sh ignores the closing quote when preceeded
- by	a variable
+Subject: Re: [PATCH] create variables when exporting them
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,151 +61,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Dec 2009 22:58:01 -0000
+X-List-Received-Date: Sun, 06 Dec 2009 22:58:06 -0000
 
 This is a multi-part message in MIME format.
---------------050900000106030500080806
-Content-Type: text/plain; charset=UTF-8; format=flowed
+--------------070505010209020903020807
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Problem exists still as of r1917. I've attached a rediffed version of 
-Vladimir's patch.
-The behaviour without the patch changed (it's even more confusing), but 
-it's basically still the same:
-grub> echo "$root"
-grub>"
-hd0,1
+Same here. Nothing changed as of r1917 and I didn't get any further 
+feedback either.
+I've attached a rediffed version, too.
 
-Vladimir 'phcoder' Serbinenko schrieb:
-> Andreas Born wrote:
->   
->> URL:
->>   <http://savannah.gnu.org/bugs/?27695>
->>
->>                  Summary: parser.sh ignores the closing quote when preceeded
->> by a variable
->>   
->>     
-> Attached patch should fix this bug
->   
->>                  Project: GNU GRUB
->>             Submitted by: shador
->>             Submitted on: Di 13 Okt 2009 21:11:16 GMT
->>                 Category: Terminal
->>                 Severity: Major
->>                 Priority: 5 - Normal
->>               Item Group: Software Error
->>                   Status: None
->>                  Privacy: Public
->>              Assigned to: None
->>          Originator Name: 
->>         Originator Email: 
->>              Open/Closed: Open
->>          Discussion Lock: Any
->>                  Release: 
->>                  Release: SVN
->>          Reproducibility: Every Time
->>          Planned Release: None
->>
->>     _______________________________________________________
->>
->> Details:
->>
->> The problem is reproducible with this example:
->>   
->>     
->>> set blub=blob
->>> echo $blub
->>>     
->>>       
->> blob
->>   
->>     
->>> echo "${blub}"
->>>     
->>>       
->> blob
->>   
->>     
->>> echo "$blub"
->>>
->>>     
->>>       
->> => fails, the closing quote is ignored
->>   
->>     
->>> echo "$blub""
->>>     
->>>       
->> blob
->> => works as workaround
->>
->> The real trouble starts with strings containing spaces. But it can be fixed,
->> as shown, by adding another quote at the end or using ${...}.
->>
->> This was tested with beta~4.
->>
->>
->>
->>
->>     _______________________________________________________
->>
->> Reply to this item at:
->>
->>   <http://savannah.gnu.org/bugs/?27695>
->>
->> _______________________________________________
->>   Nachricht geschickt von/durch Savannah
->>   http://savannah.gnu.org/
->>
->>
->>
->> _______________________________________________
->> Bug-grub mailing list
->> Bug-grub@gnu.org
->> http://lists.gnu.org/mailman/listinfo/bug-grub
->>
->>   
->>     
+Andreas Born schrieb:
+> Here you go:
+> ChangeLog:
+> 2009-10-15  Andreas Born  <futur.andy@googlemail.com>
+>
+>       * kern/env.c (grub_env_export): Create nonexistent variables 
+> before exporting.
 >
 >
->   
+> The mixed indentation (tabs and spaces) in kern/env.c was a bit 
+> confusing.
+>
+> Andreas
+>
+> Colin Watson schrieb:
+>> On Thu, Oct 15, 2009 at 08:40:37PM +0200, Andreas Born wrote:
+>>  
+>>> This patch changes grub_env_export to create variables with empty 
+>>> value,  if necessary.
+>>> This makes it possible to export variables before actually 
+>>> assigning  them any value and is the way bash behaves.
+>>>     
+>>
+>> This makes sense to me (although bash is "too big and too slow" and
+>> we'll never implement anything close to all of it, this is a pretty
+>> cheap way to reduce confusion due to differences), although probably for
+>> post-1.97. A couple of nits:
+>>
+>>  
+>>>        * kern/env.c (grub_env_export): Create inexistent variables  
+>>> before exporting.
+>>>     
+>>
+>> "nonexistent"
+>>
+>>  
+>>> +  if (! var)
+>>> +  {
+>>> +    if (grub_env_set (name, "") != GRUB_ERR_NONE)
+>>> +        return grub_errno;
+>>> +    var = grub_env_find (name);
+>>> +  }        
+>>
+>> GNU brace style involves indenting the braces as well, thus:
+>>
+>>   if (! var)
+>>     {
+>>       if (grub_env_set (name, "") != GRUB_ERR_NONE)
+>>           return grub_errno;
+>>       var = grub_env_find (name);
+>>     }   
+>>   
+>
 
 
---------------050900000106030500080806
+--------------070505010209020903020807
 Content-Type: text/x-patch;
- name="varquote.diff"
+ name="export-create.diff"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="varquote.diff"
+ filename="export-create.diff"
 
-=== modified file 'script/lexer.c'
---- script/lexer.c	2009-11-23 15:37:33 +0000
-+++ script/lexer.c	2009-11-29 00:16:30 +0000
-@@ -350,9 +350,11 @@
- 	      if (! (check_varstate (newstate)))
- 		{
- 		  if (state->state == GRUB_PARSER_STATE_VARNAME2
--		  || state->state == GRUB_PARSER_STATE_QVARNAME2)
--		    nextchar (state);
--		  state->state = newstate;
-+		      || state->state == GRUB_PARSER_STATE_QVARNAME2)
-+		    {
-+		      nextchar (state);
-+		      state->state = newstate;
-+		    }
- 		  break;
- 		}
+@@ -170,8 +171,13 @@
+   struct grub_env_var *var;
  
-@@ -378,7 +380,6 @@
+   var = grub_env_find (name);
+-  if (var)
+-    var->type = GRUB_ENV_VAR_GLOBAL;
++  if (! var)
++    {
++      if (grub_env_set (name, "") != GRUB_ERR_NONE)
++          return grub_errno;
++      var = grub_env_find (name);
++    }    
++  var->type = GRUB_ENV_VAR_GLOBAL;
  
- 	  buffer[bufpos++] = 0;
- 
--	  state->state = newstate;
- 	  yylval->arg = grub_script_arg_add (parsestate, yylval->arg,
- 					     GRUB_SCRIPT_ARG_TYPE_VAR, buffer);
- 	  grub_dprintf ("scripting", "vartoken=`%s'\n", buffer);
+   return GRUB_ERR_NONE;
+ }
 
---------------050900000106030500080806--
+--------------070505010209020903020807--
 
 
