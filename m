@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NH4yw-0004oC-Oj
-	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 19:28:10 -0500
+	id 1NH7Ko-0002c2-Fx
+	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2009 21:58:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NH4yv-0004nF-GH
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 19:28:09 -0500
+	id 1NH7Kl-0002bf-T2
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:58:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NH4yr-0004jl-3T
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 19:28:09 -0500
-Received: from [199.232.76.173] (port=56085 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NH4yq-0004jh-T7
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 19:28:04 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:34822
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NH4yq-0006y9-Lw
-	for grub-devel@gnu.org; Sat, 05 Dec 2009 19:28:05 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 4F77A288F2FE5
-	for <grub-devel@gnu.org>; Sun,  6 Dec 2009 01:28:02 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 248EE15C; Sun,  6 Dec 2009 00:28:11 +0000 (GMT)
-Date: Sun, 6 Dec 2009 00:28:11 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091206002810.GA12045@pina.cat>
-References: <20091205193102.GA25867@pina.cat> <20091205202423.GB32638@thorin>
-	<20091205204324.GA7066@pina.cat>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20091205204324.GA7066@pina.cat>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+	id 1NH7Kg-0002Zh-8l
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:58:50 -0500
+Received: from [199.232.76.173] (port=44548 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NH7Kg-0002Za-3f
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:58:46 -0500
+Received: from lo.gmane.org ([80.91.229.12]:34266)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1NH7Kf-0006WU-Nw
+	for grub-devel@gnu.org; Sat, 05 Dec 2009 21:58:45 -0500
+Received: from list by lo.gmane.org with local (Exim 4.50) id 1NH7Kc-0004oD-Ph
+	for grub-devel@gnu.org; Sun, 06 Dec 2009 03:58:42 +0100
+Received: from ppp118-210-249-193.lns20.adl6.internode.on.net
+	([118.210.249.193])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 06 Dec 2009 03:58:42 +0100
+Received: from arthur.marsh by ppp118-210-249-193.lns20.adl6.internode.on.net
+	with local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 06 Dec 2009 03:58:42 +0100
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Sun, 06 Dec 2009 13:25:43 +1030
+Message-ID: <l2jru6-ik6.ln1@ppp121-45-136-118.lns11.adl6.internode.on.net>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: ppp118-210-249-193.lns20.adl6.internode.on.net
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+Sender: news <news@ger.gmane.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext: normal/*
+Subject: kern/device.c and https://savannah.gnu.org/bugs/?26834
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,44 +51,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Dec 2009 00:28:09 -0000
+X-List-Received-Date: Sun, 06 Dec 2009 02:58:52 -0000
 
+Hi, I rebuilt grub2 from Debian unstable sources with the following 
+patch applied and have no longer had to manually remove the "search" 
+line in my grub.gfg in order to boot on a hard disk with /boot partition 
+visible to the BIOS where the entire disk is bigger than what the BIOS 
+recognises.
 
-Hello,
+This *is* a relatively common configuration for old machines with 
+replaced hard disks.
 
-I think that my patch is fine. I only want to ask for two particular
-things:
+Someone suggested posting this patch here. I forget who posted it in 
+IRC, but it worked (-:.
 
-> === modified file 'include/grub/normal.h'
-> --- include/grub/normal.h	2009-08-24 23:55:06 +0000
-> +++ include/grub/normal.h	2009-12-05 20:14:56 +0000
-> @@ -73,6 +73,7 @@ void grub_parse_color_name_pair (grub_ui
->  
->  /* Defined in `menu_text.c'.  */
->  void grub_wait_after_message (void);
-> +void print_message_indented (const char *msg);
+There is still one error message about a filesystem with a particular 
+UUID not being found, but the boot process is now automatic.
 
-Is it fine to add the declaration of print_message_indented in normal.h
-to be used from menu_text.c and main.c ? Or you would prefer some other
-place and declare the function in other .c file?
+Arthur.
 
-> -  if (!grub_cmdline_get ("Enter username: ", login, sizeof (login) - 1,
-> +  if (!grub_cmdline_get (_("Enter username: "), login, sizeof (login) - 1,
+*** kern/device.c       2009-11-30 13:12:15.000000000 +1030
+--- ../device.c 2009-11-30 19:27:03.000000000 +1030
+*************** grub_device_iterate (int (*hook) (const
+*** 109,114 ****
+--- 109,116 ----
+           (void) grub_partition_iterate (dev->disk, iterate_partition);
+           grub_device_close (dev);
 
-Is it fine to have a translatable string ended with a space? I think
-that it's fine (same case than \n, even thought in this case msgfmt is
-not warning).
++         grub_errno = GRUB_ERR_NONE;
++
+           p = ents;
+           while (p != NULL)
+             {
 
-(there are other 2 strings that ends with a space, but that ones are
-easier to replace with a grub_putchar after it)
-
-When these two things are confirmed I will commit (ok?) and then
-hopefully add i18n support to the grub modules or util.
-
-Thanks,
-
--- 
-Carles Pina i Estany
-	http://pinux.info
 
 
