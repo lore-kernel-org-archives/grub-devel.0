@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHnSj-0006lU-49
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:57:53 -0500
+	id 1NHnUA-0007MA-Kp
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:59:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHnSh-0006lP-TD
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:57:51 -0500
+	id 1NHnU9-0007Lo-H3
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:59:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHnSd-0006kV-7e
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:57:51 -0500
-Received: from [199.232.76.173] (port=50964 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHnSd-0006kR-2s
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:57:47 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57925)
+	id 1NHnU4-0007Jh-LE
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:59:20 -0500
+Received: from [199.232.76.173] (port=56254 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHnU4-0007Je-Eo
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:59:16 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:57406)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHnSc-0006Eq-W5
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:57:47 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnU4-0006LH-Bz
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:59:16 -0500
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHnSc-00029h-4V
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 23:57:46 +0000
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnU3-0007lH-FH
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 23:59:15 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
 	(Debian)) for grub-devel@gnu.org
-	id 1NHnSb-00037y-00; Mon, 07 Dec 2009 23:57:45 +0000
-Date: Mon, 7 Dec 2009 23:57:45 +0000
+	id 1NHnU3-00038C-00; Mon, 07 Dec 2009 23:59:15 +0000
+Date: Mon, 7 Dec 2009 23:59:15 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091207235745.GN6439@riva.ucam.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091207235915.GO6439@riva.ucam.org>
 References: <20091207140923.GA6439@riva.ucam.org>
 	<20091207201408.GA27276@pina.cat>
 	<20091207205420.GI6439@riva.ucam.org>
-	<20091207224630.GA31855@pina.cat> <4B1D8ECD.9090201@gmail.com>
+	<20091207224630.GA31855@pina.cat> <20091207233804.GA14236@pina.cat>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B1D8ECD.9090201@gmail.com>
+In-Reply-To: <20091207233804.GA14236@pina.cat>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
@@ -50,15 +49,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 23:57:52 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 23:59:21 -0000
 
-On Tue, Dec 08, 2009 at 12:25:01AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Your N_ patch superseeds Colin's patch. Feel free to use printf_ where
-> necessary. It solves format-security problems
+On Mon, Dec 07, 2009 at 11:38:04PM +0000, Carles Pina i Estany wrote:
+> On Dec/07/2009, Carles Pina i Estany wrote:
+> > So I would apply your patch, after understanding that it's only for
+> 
+> one more thing Colin. What do you think to not apply your patch and
+> apply the attached patch?
+> 
+> It force that the argument 1 of _ and N_ is a c-format (in this way
+> appears in grub.pot). This is, IMO, correct approach. And then msgfmt -c
+> checks the number of arguments.
 
-It only works around the compiler warning if functions have not been
-given the correct function attributes. It certainly doesn't solve the
-underlying issue.
+I really think that this is incorrect, I'm afraid. I've certainly never
+seen any other project do this. There's no reason to restrict _ and N_
+only to be used by printf-a-likes.
+
+Cheers,
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
