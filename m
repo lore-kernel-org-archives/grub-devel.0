@@ -1,56 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHjbv-00067h-TO
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 14:51:08 -0500
+	id 1NHjyC-0005Z7-Ca
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 15:14:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHjbs-00061g-3L
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 14:51:04 -0500
+	id 1NHjyA-0005YA-E7
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 15:14:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHjbn-0005tw-27
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 14:51:03 -0500
-Received: from [199.232.76.173] (port=45752 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHjbm-0005tW-SC
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 14:50:58 -0500
-Received: from mail-ew0-f215.google.com ([209.85.219.215]:52290)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NHjbm-0004NK-F4
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 14:50:58 -0500
-Received: by ewy7 with SMTP id 7so6122000ewy.32
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 11:50:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=Eya6xMVAj+68BKXtuFhQA9zRqMuNnN9aYgyBrPlIyHY=;
-	b=xtbwgnSAxfhBsZ3/t7YqAIhKUIZSvjNw6UOyvRv7oP6/TvDKldLP7A9TKNaDW9v8EF
-	ZAI6BhIS4vdQFfbBL1ENzgHn+FnGzntRdK7DMKS1fWfQ5l4ESu5ZJZRi8K4g/NZxkbEq
-	Q8newpYn8aXT3m4+PtVXVpcmGShedzU7L1744=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=El0J+PJ3WvJz3CArMpUZ+RnV1y4rwT+/HpXpQZdkL2/wudtoftnhZFtmiZwAJW384V
-	T5am5eZ4LmvKuimZAMVkrj+WpmhbiddytC8g5tpAlnbjfkqI+oCFuKdsWAEvr2e1+dK9
-	xnkenhQ2kk8O096LSJJTmdFQ1nT3vGf0yK7rg=
-Received: by 10.213.102.66 with SMTP id f2mr7642083ebo.12.1260215457045;
-	Mon, 07 Dec 2009 11:50:57 -0800 (PST)
-Received: from debian.bg45.phnet (gprs43.swisscom-mobile.ch [193.247.250.43])
-	by mx.google.com with ESMTPS id 15sm3580400ewy.0.2009.12.07.11.50.44
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 11:50:55 -0800 (PST)
-Message-ID: <4B1D5C89.8080104@gmail.com>
-Date: Mon, 07 Dec 2009 20:50:33 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	id 1NHjy6-0005Vn-8H
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 15:14:05 -0500
+Received: from [199.232.76.173] (port=40966 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHjy5-0005Ve-FL
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 15:14:01 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:33652
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NHjy4-0007Cy-QB
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 15:14:01 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 3725428415526
+	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 21:13:58 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id D79BC34B89; Mon,  7 Dec 2009 20:14:08 +0000 (GMT)
+Date: Mon, 7 Dec 2009 20:14:08 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B1D3D7E.5000909@gmail.com>
-In-Reply-To: <4B1D3D7E.5000909@gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD38376A3D1B81F76AA26F79B"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: autogen.sh warnings
+Message-ID: <20091207201408.GA27276@pina.cat>
+References: <20091207140923.GA6439@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091207140923.GA6439@riva.ucam.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,76 +44,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 19:51:04 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD38376A3D1B81F76AA26F79B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Bruce Dubbs wrote:
-> I did a fresh checkout of revision 1917 and autogen.sh produces
-> several warnings, although the configure and make stages are OK.  I am
-> using relatively new versions of autoconf and automake:
->
-> automake (GNU automake) 1.11
-> autoconf (GNU Autoconf) 2.64
->
-> When building, a lot of warnings is a red flag to me.  I've studied
-> the code and am attaching the fixes.  autogen.sh now runs cleanly for
-> me with a few informational messages.
->
-> Below are explanations of what was going on and attached are patches
-> to remove all the warnings.
->
-Thanks. I'll let someone more familiar with automake to review automake
-parts. Just a comment to import_gcry
->
-> These are generated by util/import_gcry.py by copying (and in some
-> cases modifying) the files in lib/libgcrypt to lib/libgcrypt-grub. It
-> also creates cipher.h, memory.h, and types.h.
->
-> The warnings above appear to be spurious for autogen.sh
-crypto and experimental branches have newer import_gcry.py which has
-less warning by skipping copying files unnecessary for grub2. If you
-want to fix remaining warnings (on rsa, dsa, elgamal, primegen and ecc)
-implement assymetric cryptography support (it's planned but may need
-changes to core to be useful, there are lower hanging fruits for crypto).=
-
->
-> I added code to util/import_gcry.py  supress the warnings if a third
-> parameter is passed.  I then changed autogen.sh to use:
->
-> python util/import_gcry.py lib/libgcrypt/ . NoWarn
-This NoWarn is just suppressing legitimate warnings
->
-> In a release, the lib/libgcrypt-grub/ directory should be released and
-> the lib/libgcrypt/ should probably be suppressed to avoid dependence
-> on ruby for non-developers.
-import_gcry.py is python, not ruby. Generally ./autogen.sh is ran before
-releasing tarball
+X-List-Received-Date: Mon, 07 Dec 2009 20:14:06 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Hello,
 
+On Dec/07/2009, Colin Watson wrote:
+> Ubuntu's GCC enables -Wformat-security by default. This causes GCC to
+> (IMO rightly!) complain about constructs such as this:
+> 
+>   grub_printf (_("foo"));
 
+I see...
+(actually some weeks ago I thought about gettext security implications,
+and I thought that if someone can change the .mo files there is some
+bigger problem for the user... but I understand the point)
 
---------------enigD38376A3D1B81F76AA26F79B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> ... because it's all too easy for a translator to (usually
+> accidentally) insert % sequences which would cause printf to behave
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+(side and non-relevant note: if the translator wants to do some damage on
+purpose he doesn't need to play with %s and %d, it's as easy as changing
+strings from "Press C to Cancel and D to delete" to something like (in another
+language) "Press D to Cancel and C to delete")
 
-iF4EAREKAAYFAksdXJAACgkQNak7dOguQgkULgD/c7umrVdTf5Oh8Iivx2/+3mn4
-3/lc4M9OW0dKHxbd9noA/RnQvju4VF0MwD5by+uukQNBfIfcOmHLf+MmMJrtd8yG
-=CWjT
------END PGP SIGNATURE-----
+> incorrectly. This should instead be:
+> 
+>   grub_printf ("%s", _("foo"));
 
---------------enigD38376A3D1B81F76AA26F79B--
+I like the general idea but I'm not 100% convinced of the
+implementation:
+
+a) It's a bit of false security because it's not fixing the case of file
+normal/menu_text.c, line 191 (search the string "Use the %C and %C keys
+to") or menu_text.c line 374 (search for "The highlighted entry")
+(I agree that it's better than before... but not very solid)
+
+b) How would you translate and handle:
+grub_printf (_("Hello %s"), name);
+
+The translator really needs "%s" because in other languages can be "%s
+hello" (not the best example but maybe you get the point)
+
+c) I'm thinking to implement grub_printf_ (str). I will send a patch
+later to see if everybody likes. Then the call for simple strings would
+be:
+grub_printf_ ("%s", N_("Hello"));
+
+Not much different from:
+grub_printf_ (N_("Hello"));
+
+But it's getting hard to print a string :-)
+
+d) (important, even if it's the last one):
+How it prevents mistakes from the current msgfmt checks?
+For example, and using the option -c in msgfmt:
+#: normal/misc.c:67
+#, c-format
+msgid "test %s t"
+msgstr "test %d test2"
+
+/usr/bin/msgfmt -c --statistics -o po/ca.mo po/ca.po
+po/ca.po:1183: format specifications in 'msgid' and 'msgstr' for argument 1 are
+not the same
+/usr/bin/msgfmt: found 1 fatal error
+26 translated messages, 213 untranslated messages.
+
+Using any different number of %X from msgid and msgstr ishalting msgfmt (so, if
+msgid contains 1 %s and 2 %d, msgstr has to contain the same)
+
+We are talking from _(" "), I see that -Wformat-security is for "string came
+from untrusted input and contains" when .mo are trusted. Are they?
+
+How are other projectes implementing it? Specially the dynamic strings.
+
+> Patch follows. I can't help thinking that this would be easier with a
+> grub_puts, but perhaps that isn't worth it given the relatively small
+> number of occurrences here?
+
+We could replace grub_puts with grub_printf... or some other idea.
+
+> Also, should the line in notify_execution_failure instead be:
+> 
+> -  grub_printf (_("Failed to boot default entries.\n"));
+> +  grub_printf ("%s\n", _("Failed to boot default entries."));
+> 
+> ... to get rid of the unsightly \n in this translated string?
+
+I really like that this fix the \n discussion that we had :-)
+
+I like the idea and I understand that it's easy to make mistakes
+translating strings. Actually I'm surprised that msgfmt is not giving
+any warning if the 
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
