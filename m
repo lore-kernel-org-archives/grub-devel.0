@@ -1,56 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHmyi-00041x-Jz
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:26:52 -0500
+	id 1NHn9c-0003Zr-6d
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHmyh-000406-30
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:26:51 -0500
+	id 1NHn9X-0003TW-62
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHmyc-0003sq-Bt
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:26:50 -0500
-Received: from [199.232.76.173] (port=41583 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmyc-0003ro-63
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:26:46 -0500
-Received: from mail-yx0-f191.google.com ([209.85.210.191]:57019)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NHmyb-0003Tr-KP
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:26:45 -0500
-Received: by yxe29 with SMTP id 29so13449899yxe.14
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 15:26:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=vy3figMVIM5IJirCe6NO3A2TPEBuLdBaX09UpK3dspg=;
-	b=M9s/Fi66hUKRZPr8BweteOBOQGkHdwRHkG7JS1zEa9byO30wGxSQ2RHSUpHAL3Nu9o
-	WCPu2xWlz8+Khv6rQszitA8zKlLEv1oCyI85vydYj6lQGhcdaRGqG6u1ILSldeuxy1vM
-	r/JeVbfnBf289SGxLpnr+yzCf8AV4Aq4XnMlM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Jw7nSL+YzWkuIj97YCy40BjGERWeRA5yO6eK2GJqeD1ZqhmXErWJR10clsy6mpMRL2
-	+W5vQNVxSKK+Q9H2qTAUBqz7mt5SVl5OuiIUwR+qXIy7Gg85xe9fR2aqKBhJ05AGOUR9
-	2BfynkV71r/qFW02vrhs/82ZtD52RX0p4wq+g=
-Received: by 10.151.88.36 with SMTP id q36mr12354055ybl.290.1260228404653;
-	Mon, 07 Dec 2009 15:26:44 -0800 (PST)
-Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 6sm2196674ywd.37.2009.12.07.15.26.43
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 15:26:44 -0800 (PST)
-Message-ID: <4B1D8F33.2030304@gmail.com>
-Date: Mon, 07 Dec 2009 17:26:43 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
+	id 1NHn9P-0003L4-AO
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:59 -0500
+Received: from [199.232.76.173] (port=36456 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHn9P-0003Ki-61
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:55 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:57650
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NHn9O-0004iT-VN
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:55 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id AE6DB28415527
+	for <grub-devel@gnu.org>; Tue,  8 Dec 2009 00:37:53 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 4BEBD26EF; Mon,  7 Dec 2009 23:38:04 +0000 (GMT)
+Date: Mon, 7 Dec 2009 23:38:04 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B1D3D7E.5000909@gmail.com>
-	<20091207192128.GG6439@riva.ucam.org>	<4B1D6563.3000807@gmail.com>
-	<20091207224027.GJ6439@riva.ucam.org>
-In-Reply-To: <20091207224027.GJ6439@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: autogen.sh warnings
+Message-ID: <20091207233804.GA14236@pina.cat>
+References: <20091207140923.GA6439@riva.ucam.org>
+	<20091207201408.GA27276@pina.cat>
+	<20091207205420.GI6439@riva.ucam.org>
+	<20091207224630.GA31855@pina.cat>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOKacYhQ+x31HxR3"
+Content-Disposition: inline
+In-Reply-To: <20091207224630.GA31855@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,28 +47,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 23:26:51 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 23:38:04 -0000
 
-Colin Watson wrote:
-> On Mon, Dec 07, 2009 at 02:28:19PM -0600, Bruce Dubbs wrote:
->> Colin Watson wrote:
 
-> It is very likely to be incorrect to suppress a warning about a missing
-> executable by touching an empty file.
+--BOKacYhQ+x31HxR3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> As I said, configure does use the output of config.rpath. You can verify
-> this for yourself by searching the configure script. Whether it makes a
-> practical difference probably depends on the platform.
 
-Two things:
+Hi,
 
-1.  GRUB doesn't have any config.rpath now, so configure can't use it. 
-I only have x86 and x86_64 architectures, so it's possible that it could 
-be installed on other platforms.
+On Dec/07/2009, Carles Pina i Estany wrote:
 
-2.  Further analysis shows that I induced the warning when I incorrectly 
-created Makefile.ac, so the issue should be moot.
+> So I would apply your patch, after understanding that it's only for
 
-   -- Bruce
+one more thing Colin. What do you think to not apply your patch and
+apply the attached patch?
+
+It force that the argument 1 of _ and N_ is a c-format (in this way
+appears in grub.pot). This is, IMO, correct approach. And then msgfmt -c
+checks the number of arguments.
+
+If other projects are not using this approach they could have some
+reason, like _("File") is a menu label and not a C format string. In
+this cases, if this happens in Grub it's not making things worse.
+
+Using it we should have all checks about the number of arguments and we
+are not programming warning oriented.
+
+If it's a linguism and wide accepted to do in the other way I personally
+don't have any strong objection.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
+
+--BOKacYhQ+x31HxR3
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="always_c_format.patch"
+
+=== modified file 'Makefile.in'
+--- Makefile.in	2009-11-30 01:25:57 +0000
++++ Makefile.in	2009-12-07 23:28:49 +0000
+@@ -477,7 +477,7 @@ genkernsyms.sh: genkernsyms.sh.in config
+ 	$(SHELL) ./config.status
+ 
+ $(srcdir)/po/$(PACKAGE).pot: po/POTFILES po/POTFILES-shell
+-	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f $< --keyword=_ --keyword=N_
++	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f $< --keyword=_ --keyword=N_ --flag=N_:1:c-format --flag=_:1:c-format
+ 	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f po/POTFILES-shell -j --language=Shell
+ 
+ $(foreach lang, $(LINGUAS), $(srcdir)/po/$(lang).po): po/$(PACKAGE).pot
+
+
+--BOKacYhQ+x31HxR3--
 
 
