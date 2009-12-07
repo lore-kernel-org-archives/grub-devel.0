@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHY3f-0006S9-4M
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 02:30:59 -0500
+	id 1NHZCt-0000Js-Da
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHY3c-0006Rv-T8
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 02:30:56 -0500
+	id 1NHZCs-0000JV-23
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHY3b-0006Rb-O7
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 02:30:55 -0500
-Received: from [199.232.76.173] (port=37061 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHY3b-0006RY-IM
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 02:30:55 -0500
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:53750 helo=sunset.davemloft.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1NHY3b-0007fS-DB
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 02:30:55 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 92F2424C6E2;
-	Sun,  6 Dec 2009 23:30:53 -0800 (PST)
-Date: Sun, 06 Dec 2009 23:30:53 -0800 (PST)
-Message-Id: <20091206.233053.45905914.davem@davemloft.net>
-To: fzielcke@z-51.de
-From: David Miller <davem@davemloft.net>
-X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+	id 1NHZCm-0000I6-Jp
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:32 -0500
+Received: from [199.232.76.173] (port=34460 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHZCm-0000I0-Cq
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:28 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:50118
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NHZCl-0004pW-Ox
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:28 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 451E028415528
+	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 09:44:26 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 6685934B89; Mon,  7 Dec 2009 08:44:36 +0000 (GMT)
+Date: Mon, 7 Dec 2009 08:44:36 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091207084436.GA23343@pina.cat>
+References: <20091206182228.GA15091@pina.cat> <20091207004951.GA21460@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091207004951.GA21460@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: mkrelpath doesn't do what it should...
+Subject: Re: gettext: commands/*
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,41 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 07:30:57 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 08:44:34 -0000
 
 
-I was trying to figure out why the kernel image paths generated
-automatically for me by grub-mkconfig were not correct.
+Hi,
 
-I have /boot on a seperate partition, but in the generated config
-files it uses paths like /boot/vmlinux-2632 etc.
+On Dec/07/2009, Carles Pina i Estany wrote:
 
-The problem is grub-mkrelpath and it's usage in the scrips such as
-"10_linux".
+> And then implement grub_printf_:
+> ---------
+> int
+> grub_printf_ (const char *fmt, ...)
+> {
+>   va_list ap;
+>   int ret;
+> 
+>   va_start (ap, fmt);
+>   ret = grub_vprintf (_(fmt), ap);
 
-"/boot" is given to "grub-mkrelpath", and this results in
-the identical "/boot" in rel_dirname.
+actually I would better call grub_printf here instead of grub_vprintf
 
-So all the paths emitted by 10_linux end up being "/boot" based
-instead of "/" based.
-
-grub-mkrelpath seems to do the right thing if I pass it a full path,
-f.e. giving it "/boot/vmlinux" emits the correct "/vmlinux"
-
-Casually inspecting make_system_path_relative_to_its_root() shows what
-appears to be another bug.  It seems to immediately break from the
-loop when a different device number than "/"'s is seen, but what if I
-have:
-
-/one/two/three
-
-Where / is /dev/hda1, /one/two is /dev/hda2 and /one/two/three is yet
-another mount from /dev/hda3.  It seems like the premature loop exit
-in this function will give us the wrong result here.
-
-The loop needs to remember the string prefix point at which every
-device number change occurs, and once the whole path has been
-traversed it should unwind back to that point in order to emit
-the result.
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
