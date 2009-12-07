@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHgqC-0000b7-23
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:40 -0500
+	id 1NHhL3-0003Jt-Fh
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 12:25:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHgqA-0000ZB-Hj
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:38 -0500
+	id 1NHhL0-0003G8-BQ
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 12:25:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHgq5-0000UY-A0
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:37 -0500
-Received: from [199.232.76.173] (port=38364 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHgq4-0000UN-JQ
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:32 -0500
-Received: from mail2-relais-roc.national.inria.fr ([192.134.164.83]:31456)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
-	id 1NHgq4-0001LW-Lj
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:32 -0500
-X-IronPort-AV: E=Sophos;i="4.47,356,1257116400"; d="scan'208";a="38162267"
-Received: from unknown (HELO const.ipv6) ([193.50.110.76])
-	by mail2-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	07 Dec 2009 17:53:29 +0100
-Received: from samy by const.ipv6 with local (Exim 4.69)
-	(envelope-from <samuel.thibault@labri.fr>) id 1NHgq1-0002SU-38
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:53:29 +0100
-Date: Mon, 7 Dec 2009 17:53:29 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091207165329.GE5040@const.bordeaux.inria.fr>
-References: <20091207150831.GA8047@thorin>
+	id 1NHhKv-0003AI-7r
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 12:25:29 -0500
+Received: from [199.232.76.173] (port=51114 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHhKu-0003A1-Vy
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 12:25:25 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:35402)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHhKv-0005ID-9N
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 12:25:25 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHhKt-0005Av-Gu
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:25:23 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHhKs-0008Bs-00; Mon, 07 Dec 2009 17:25:22 +0000
+Date: Mon, 7 Dec 2009 17:25:22 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20091207172522.GA31361@riva.ucam.org>
+References: <20091207142806.GB6439@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20091207150831.GA8047@thorin>
-User-Agent: Mutt/1.5.12-2006-07-14
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: my plan for Multiboot 2
+In-Reply-To: <20091207142806.GB6439@riva.ucam.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,19 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 16:53:38 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 17:25:31 -0000
 
-Robert Millan, le Mon 07 Dec 2009 16:08:31 +0100, a écrit :
->   - Release a new revision of Multiboot 1, with only modifications that don't
->     alter the spec.  I.e. GRUB Legacy continues to be compliant, and we don't
->     change the signature.  These modifications would basically cope with the
->     fact that Multiboot 1 is also usable on non-BIOS platforms, take advantage
->     of modern 64-bit types to define equivalent structures, resolve some
->     ambiguities, etc.
+On Mon, Dec 07, 2009 at 02:28:06PM +0000, Colin Watson wrote:
+> As Robert said recently, we're trying to get rid of our reliance on
+> device.map. Right now, it is still necessary to at least have entries in
+> device.map for any disks you wish to use with GRUB, although they don't
+> have to be particularly sensible; any bidirectional mapping will do (at
+> least as long as the 'search' command works).
+> 
+> I'd like to make it possible to run with no device.map at all, since
+> that makes it possible to plug in new disks without having to
+> reconfigure GRUB. Here's a draft patch to do this. I haven't supplied a
+> ChangeLog entry yet since it isn't suitable for commit yet, as noted in
+> TODO comments, but I'd welcome comments on the approach here.
 
-I'm wondering about the multiboot_mod_list structure & 64bits: would
-mod_start/end, cmdline and pad become 64bits?
+Ah, I hadn't noticed r1870, sorry. Am I right in believing that my patch
+is obsolete, then?
 
-Samuel
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
